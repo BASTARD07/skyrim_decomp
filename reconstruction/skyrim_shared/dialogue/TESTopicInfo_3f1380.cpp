@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the pinned image listing).
+// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_f_o2.cpp:473
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_o2.cpp:549 (KillTable)

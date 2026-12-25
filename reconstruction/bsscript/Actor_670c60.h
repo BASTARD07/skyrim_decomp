@@ -5,17 +5,25 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_e_f4_mbstarray.cpp:318
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c80000_6_f4.cpp:38 resembles BSCriticalSection::BSCriticalSection (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm comes from the merged skyrim_shared/forms/TESForm.h, BSHandleRefObject from skyrim_shared/refs/BSPointerHandleLookup.h.
-// OBJ_REFR, objectReference, angle, location, NiPoint3, x, y, z, BSTEventSink, BSTEventSink::~BSTEventSink, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::~IAnimationGraphManagerHolder, TESObjectREFR, TESObjectREFR::~TESObjectREFR, TESObjectREFR::data, parentCell, MagicTarget, MagicTarget::~MagicTarget, postUpdateDispelList, flags, ActorValueOwner, ActorValueOwner::~ActorValueOwner, IMovementInterface, IMovementInterface::~IMovementInterface, IMovementState, IMovementState::DoGetMovementSpeed, IMovementState::DoGetRotationSpeed, ActorState, ActorState::~ActorState, ActorState::Unk_14, ActorState::Unk_15, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, IPostAnimationChannelUpdateFunctor::~IPostAnimationChannelUpdateFunctor, IPostAnimationChannelUpdateFunctor::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::~IAnimationGraphManagerHolder, TESObjectREFR, TESObjectREFR::~TESObjectREFR, MagicTarget, MagicTarget::~MagicTarget, ActorValueOwner, ActorValueOwner::~ActorValueOwner, IMovementInterface, IMovementInterface::~IMovementInterface, IMovementState, IMovementState::DoGetMovementSpeed, IMovementState::DoGetRotationSpeed, ActorState, ActorState::~ActorState, ActorState::Unk_14, ActorState::Unk_15, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, IPostAnimationChannelUpdateFunctor::~IPostAnimationChannelUpdateFunctor, IPostAnimationChannelUpdateFunctor::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, Actor::~Actor, boolBits, updateTargetTimer, criticalStage, currentProcess, dialogueItemTarget, currentCombatTarget, myKiller, checkMyDeadBodyTimer, voiceTimer, underWaterTimer, thiefCrimeStamp, actionValue, timerOnAction, editorLocCoord, editorLocRot, editorLocForm, editorLocation, actorMover, movementController, combatController, vendorFaction, calculateVendorFactionTimer, emotionType, emotionValue, intimidateBribeDayStamp, addedSpells, magicCasters, selectedSpells, selectedPower, race, equippedWeight, boolFlags, avStorage, exclusiveBranch, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, lastUpdate, lastSeenTime, biped, armorRating, armorBaseFactorSum, soundCallBackSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); each offset is the community one plus 8
-// BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, _ptr, timeStamp, BSTArrayBase, _size, BSTSmallArrayHeapAllocator, _capacity, _data, heap, local, BSTSmallArray, ActorValueStorage::LocalMap, actorValues, entries, baseValues, ActorValueStorage::modifiers, criticalSection, CRITICAL_SECTION, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, BSCriticalSection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, _ptr, timeStamp, ActorValueStorage::LocalMap, actorValues, entries, baseValues, ActorValueStorage::modifiers, criticalSection, CRITICAL_SECTION, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, BSCriticalSection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI
 // ActorMagicCaster, ActorMover, AIProcess, BGSDialogueBranch, BGSLocation, BipedAnim, CombatController, MovementControllerNPC, SpellItem, TESFaction, TESPackage, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Actor, Actor::ConstructorInitialize, abAddToProcessList, AITimeStamp, ActorValueStorage, Modifiers, MagicTarget::MagicTarget, BSTSmallArrayHeapAllocator::BSTSmallArrayHeapAllocator, BSTSmartPointer::BSTSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectHandle, ObjectHandle::handle, BSTSmallArrayHeapAllocator::kLocal, ActorValueStorage::~ActorValueStorage, Modifiers::permanent, Modifiers::temporary, Modifiers::damage, BSCriticalSection::~BSCriticalSection, BSTSmallArray::~BSTSmallArray, a_section: GUESS(low)
 // BSCriticalSection::BSCriticalSection: GUESS(low)
-// BSTEventSink::Slot01, IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, MagicTarget::Slot*, ActorValueOwner::Slot*, Actor::Slot*: GUESS(low); placeholders, the slot counts are those of the tables in the image
-// TESObjectREFR::unk68, Actor::unk*: GUESS(low)
+// IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, MagicTarget::Slot*, ActorValueOwner::Slot*, Actor::Slot*: GUESS(low); placeholders, the slot counts are those of the tables in the image
+// Actor::unk*: GUESS(low)
 // InitializeCriticalSection: OBSERVED; the Windows import the listing calls
+// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
+// MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorState::ActorState1, ActorState::ActorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState, ActorState1::unk04, ActorState1::unk11, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14, ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::unk*: GUESS(low)
+// BSTSmallArray, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_data, heap, BSTSmallArrayHeapAllocator::local, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::unk04, BSTSmallArrayHeapAllocator::unk04: GUESS(low)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
+// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -23,8 +31,11 @@
 
 #include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "declarations/BSTEventSink.h"
 
 struct BSAnimationGraphEvent;
+struct LOADED_REF_DATA;
+class TESObjectCELL;
 class ActiveEffect;
 class ActorMagicCaster;
 class ActorMover;
@@ -59,15 +70,6 @@ struct OBJ_REFR
     NiPoint3        location;         // 14
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-// Receives events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-    virtual void Slot01();    // 01
-};
 
 // Keeps the animation graphs of an object. The virtual functions are not named.
 class IAnimationGraphManagerHolder
@@ -203,9 +205,15 @@ public:
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
 
-    OBJ_REFR      data;        // 40
-    void*         parentCell;  // 60
-    std::uint64_t unk68[7];    // 68
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70; the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
@@ -213,6 +221,8 @@ static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 class MagicTarget
 {
 public:
+    struct SpellDispelData;
+
     // Starts without effects to end.
     MagicTarget() : postUpdateDispelList(nullptr), flags(0) {}
 
@@ -229,8 +239,8 @@ public:
     virtual void Slot0A();  // 0A
     virtual void Slot0B();  // 0B
 
-    void*        postUpdateDispelList;  // 08
-    std::uint8_t flags;                 // 10
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
@@ -249,46 +259,88 @@ public:
     virtual void Slot08();  // 08
 };
 
-class IMovementInterface
+struct IMovementInterface
 {
-public:
     virtual ~IMovementInterface();  // 00
 };
 
-class IMovementState : public IMovementInterface
+struct IMovementState : public IMovementInterface
 {
-public:
-    virtual void Unk_01();                     // 01
-    virtual void Unk_02();                     // 02
-    virtual void Unk_03();                     // 03
-    virtual void Unk_04();                     // 04
-    virtual float DoGetMovementSpeed();        // 05
-    virtual float DoGetRotationSpeed();        // 06
-    virtual void Unk_07();                     // 07
-    virtual void Unk_08();                     // 08
-    virtual void Unk_09();                     // 09
-    virtual void Unk_0A();                     // 0A
-    virtual void Unk_0B();                     // 0B
-    virtual void Unk_0C();                     // 0C
-    virtual void Unk_0D();                     // 0D
-    virtual void Unk_0E();                     // 0E
-    virtual void Unk_0F();                     // 0F
-    virtual void Unk_10();                     // 10
-    virtual void Unk_11();                     // 11
-    virtual void Unk_12();                     // 12
-    virtual void Unk_13();                     // 13
+    virtual void Unk_01() = 0;                     // 01
+    virtual void Unk_02() = 0;                     // 02
+    virtual void Unk_03() = 0;                     // 03
+    virtual void Unk_04() = 0;                     // 04
+    virtual float DoGetMovementSpeed() const = 0;        // 05
+    virtual float DoGetRotationSpeed() = 0;        // 06
+    virtual void Unk_07() = 0;                     // 07
+    virtual void Unk_08() = 0;                     // 08
+    virtual void Unk_09() = 0;                     // 09
+    virtual void Unk_0A() = 0;                     // 0A
+    virtual void Unk_0B() = 0;                     // 0B
+    virtual void Unk_0C() = 0;                     // 0C
+    virtual void Unk_0D() = 0;                     // 0D
+    virtual void Unk_0E() = 0;                     // 0E
+    virtual void Unk_0F() = 0;                     // 0F
+    virtual void Unk_10() = 0;                     // 10
+    virtual void Unk_11() = 0;                     // 11
+    virtual void Unk_12() = 0;                     // 12
+    virtual void Unk_13() = 0;                     // 13
 };
 
+enum class ACTOR_LIFE_STATE : std::uint32_t;
+enum class ATTACK_STATE_ENUM : std::uint32_t;
+enum class FLY_STATE : std::uint32_t;
+enum class KNOCK_STATE_ENUM : std::uint32_t;
+enum class SIT_SLEEP_STATE : std::uint32_t;
+enum class WEAPON_STATE : std::uint32_t;
+
+// What an actor is doing, in two words of bits.
 class ActorState : public IMovementState
 {
 public:
-    ActorState();             // callee at 0x6e1460
-    ~ActorState() override;  // 00
-    virtual void Unk_14();                     // 14
-    virtual void Unk_15();                     // 15
+    struct ActorState1
+    {
+        std::uint32_t     movingBack : 1;        // 0:00
+        std::uint32_t     movingForward : 1;     // 0:01
+        std::uint32_t     movingRight : 1;       // 0:02
+        std::uint32_t     movingLeft : 1;        // 0:03
+        std::uint32_t     unk04 : 2;             // 0:04
+        std::uint32_t     walking : 1;           // 0:06
+        std::uint32_t     running : 1;           // 0:07
+        std::uint32_t     sprinting : 1;         // 0:08
+        std::uint32_t     sneaking : 1;          // 0:09
+        std::uint32_t     swimming : 1;          // 0:10
+        std::uint32_t     unk11 : 3;             // 0:11
+        SIT_SLEEP_STATE   sitSleepState : 4;     // 0:14
+        FLY_STATE         flyState : 3;          // 0:18
+        ACTOR_LIFE_STATE  lifeState : 4;         // 0:21
+        KNOCK_STATE_ENUM  knockState : 3;        // 0:25
+        ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
+    };
 
-    std::uint32_t actorState1;  // 08
-    std::uint32_t actorState2;  // 0C
+    struct ActorState2
+    {
+        std::uint32_t talkingToPlayer : 1;  // 0:00
+        std::uint32_t forceRun : 1;         // 0:01
+        std::uint32_t forceSneak : 1;       // 0:02
+        std::uint32_t headTracking : 1;     // 0:03
+        std::uint32_t reanimating : 1;      // 0:04
+        WEAPON_STATE  weaponState : 3;      // 0:05
+        std::uint32_t wantBlocking : 1;     // 0:08
+        std::uint32_t flightBlocked : 1;    // 0:09
+        std::uint32_t recoil : 2;           // 0:10
+        std::uint32_t allowFlying : 1;      // 0:12
+        std::uint32_t staggered : 1;        // 0:13
+        std::uint32_t unk14 : 18;           // 0:14
+    };
+
+    ActorState();             // callee at 0x6e1460
+    ~ActorState() override;   // 00
+    virtual void Unk_14();    // 14
+    virtual void Unk_15();    // 15
+
+    ActorState1 actorState1;  // 08
+    ActorState2 actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
@@ -310,9 +362,15 @@ public:
     std::uint32_t handle;  // 00
 };
 
+// How a smart pointer counts its object. It has no data; the image keeps room for it as a base of the pointer.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // Holds one reference to a shared object.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Starts empty.
@@ -338,7 +396,9 @@ public:
     ~BSTArrayBase();
 
     std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
 };
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
 // The storage of a small array, inside the object until it has to grow.
 template <std::uint32_t N>
@@ -350,7 +410,8 @@ public:
     // Starts with the storage inside the object.
     BSTSmallArrayHeapAllocator() : _capacity(kLocal) {}
 
-    std::uint32_t _capacity;  // 00
+    std::uint32_t _capacity;  // 00; the top bit tells that the elements are in local
+    std::uint32_t unk04;      // 04
     union Data
     {
         void*        heap;
@@ -364,6 +425,8 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public B
 public:
     ~BSTSmallArray();
 };
+static_assert(sizeof(BSTSmallArray<SpellItem*>) == 0x18, "BSTSmallArray size");
+
 static_assert(sizeof(BSTSmallArray<SpellItem*>) == 0x18, "BSTSmallArray size");
 
 struct ActorValueStorage

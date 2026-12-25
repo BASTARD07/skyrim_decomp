@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; merged units; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing; the list and model path helpers come from the included merged headers.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tescontainer.cpp:992 (GetBestWeapon, a callee here)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tescontainer.cpp:1129 (FindBestArmor, a callee here)

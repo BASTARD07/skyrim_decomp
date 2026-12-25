@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from f4blk_140db0000_0_o2.cpp:342 and corrected to the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -15,8 +15,8 @@
 // Finds the point to look at on the path ahead, at eye height; false without a path or a point.
 bool Actor::ComputePathLookAtPoint(float afMinDistance, float afMaxDistance, float afLookAhead, NiPoint3& arPoint) const
 {
-    const IMovementQueryPathFollowing* path = movementController ?
-        static_cast<const IMovementQueryPathFollowing*>(movementController->GetInterface(g_unk3350950)) : nullptr;
+    const IMovementQueryPathFollowing* path = movementController._ptr ?
+        static_cast<const IMovementQueryPathFollowing*>(movementController._ptr->QueryInterface(&g_movementInterfaceKey3350950)) : nullptr;
     bool found = path != nullptr;
     if (found) {
         float distance = DoGetMovementSpeed() * afLookAhead;

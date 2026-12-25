@@ -102,7 +102,7 @@ inline bool Reserve(BSTArray<T, BSTArrayHeapAllocator>& a_array, std::uint32_t a
 using NavmeshInfoArray = BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>;
 
 template <class T>
-struct BSTSingletonExplicit
+class BSTSingletonExplicit
 {
 };
 

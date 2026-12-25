@@ -1,17 +1,25 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing before f4blk_140ec0000_0_f2.cpp:158 was read; names from it are labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ec0000_0_f2.cpp:158
 // TESForm comes from the merged skyrim_shared/forms/TESForm.h, BSHandleRefObject and NiPointer from skyrim_shared/refs/BSPointerHandleLookup.h.
-// OBJ_REFR, objectReference, angle, location, NiPoint3, x, y, z, TESObjectREFR, TESObjectREFR::data, parentCell, MagicTarget, MagicTarget::~MagicTarget, ActorValueOwner, ActorValueOwner::~ActorValueOwner, ActorState, ActorState::~ActorState, ActorState1, actorState1, actorState2, Actor, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ActorValueOwner::GetActorValue, a_akValue, ActorValue, kStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ATTACK_STATE_ENUM, kNone, ActorState::GetAttackState, movingBack, movingForward, movingRight, movingLeft, ActorState1::unk04, walking, running, sprinting, sneaking, swimming, ActorState1::unk11, sitSleepState, flyState, lifeState, knockState, meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetMount, a_outMount, Actor::IsAttacking, Actor::IsOverEncumbered, Actor::IsBlocking, PlayerCharacter, PlayerCharacter::PlayerFlags, playerFlags, PlayerControls, PlayerControls::data, PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, NiPoint2, NiPoint2::x, NiPoint2::y, DEFAULT_OBJECT, kActionSprintStart, kActionSprintStop, Setting, Setting::~Setting, Setting::Data, Setting::data, Setting::name, b, i, u, f, s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActorValueOwner::GetActorValue, a_akValue, kStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::GetAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetMount, a_outMount, Actor::IsAttacking, Actor::IsOverEncumbered, Actor::IsBlocking, PlayerCharacter::PlayerFlags, playerFlags, PlayerControls, PlayerControls::data, PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, NiPoint2, NiPoint2::x, NiPoint2::y, DEFAULT_OBJECT, kActionSprintStart, kActionSprintStop, Setting, Setting::~Setting, Setting::Unk_01, Setting::Data, Setting::data, Setting::name, b, i, u, f, s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // travelUseDoor, fastTraveling, overAutoAimTarget, showQuestItems, hasQueuedEquipAnim, escaping, forceQuestTargetRepath, sleeping, greetingPlayer, aiControlledToPos, aiControlledFromPos, aiControlledPackage, returnToLastKnownGoodPosition, isBeingChased, isInThirdPersonMode, target3DDistant, isInCombat, attemptedYieldInCurrentCombat, isLoading, shouldUpdateCrosshair, healthTutorialShown, magickaTutorialShown, staminaTutorialShown, goToJailQueued, isSprinting, isSungazing, dragonRideTargetLocked, everModded, servingJailTime, PlayerFlags::unk0_4, PlayerFlags::unk1_0, PlayerFlags::unk1_1, PlayerFlags::unk1_3, PlayerFlags::unk1_4, PlayerFlags::unk1_5, PlayerFlags::unk1_7, PlayerFlags::unk2_0, PlayerFlags::unk2_6, PlayerFlags::unk2_7, PlayerFlags::unk3_1, PlayerFlags::unk3_2, PlayerFlags::unk3_3, PlayerFlags::unk3_7, PlayerFlags::unk4_2, PlayerFlags::unk4_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput, ActionInput::ACTIONPRIORITY, ActionInput::kTry, PlayerControls::DoAction, PlayerCharacter::UpdateControllerSprint, TESObjectREFR::GetWantSprinting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorState::DoGetMoveModeBits, Actor::IsRunning: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorState::kSprinting, a_bits, Actor::Function674890, ActorValueOwner::Slot*, a_action, a_priority, g_playerControls31a5698, g_setting20b82d8, mount, controls, wasSprinting, sprints, runs, blocks, isMoving, isBusy, isOverEncumbered, mayAttack, movesForward, movesStraight, hasStamina, isSprintingNow: GUESS(low)
-// MagicTarget::unk08, MagicTarget::unk10, TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk68, Actor::unkD0, Actor::unk100, PlayerCharacter::unk2B8, PlayerControls::unk00, PlayerFlags::unk5_5, PlayerFlags::unk5_6, PlayerFlags::unk5_7, PlayerFlags::unk6: GUESS(low)
+// ActorState::kSprinting, a_bits, Actor::Function674890, a_action, a_priority, g_playerControls31a5698, g_setting20b82d8, mount, controls, wasSprinting, sprints, runs, blocks, isMoving, isBusy, isOverEncumbered, mayAttack, movesForward, movesStraight, hasStamina, isSprintingNow: GUESS(low)
+// PlayerCharacter::unk2B8, PlayerControls::unk00, PlayerFlags::unk5_5, PlayerFlags::unk5_6, PlayerFlags::unk5_7, PlayerFlags::unk6: GUESS(low)
+// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
+// BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
+// Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
+// movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState, ActorState1::unk04, ActorState1::unk11, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14, ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the event bases of the player are left out
+// TESObjectREFR::unk*, Actor::unk*: GUESS(low)
+// ActorValue, ATTACK_STATE_ENUM::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 #pragma once
 
 #include <cmath>
@@ -20,6 +28,7 @@
 
 #include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "declarations/BSTEventSink.h"
 
 struct NiPoint3
 {
@@ -27,6 +36,10 @@ struct NiPoint3
     float y;  // 04
     float z;  // 08
 };
+
+struct LOADED_REF_DATA;
+struct BSAnimationGraphEvent;
+class TESObjectCELL;
 
 // The base object of a reference, its angle and its place.
 struct OBJ_REFR
@@ -37,46 +50,38 @@ struct OBJ_REFR
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+// Partial view: the virtual functions after the last one here are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view: the virtual functions after the last one here are left out.
+class TESObjectREFR :
+    public TESForm,                               // 00
+    public BSHandleRefObject,                     // 20
+    public BSTEventSink<BSAnimationGraphEvent>,   // 30
+    public IAnimationGraphManagerHolder           // 38
 {
 public:
     bool GetWantSprinting();  // callee at 0x6aec50; guess: whether the animation graph says that it sprints
 
-    std::uint64_t unk30;       // 30
-    std::uint64_t unk38;       // 38
-    OBJ_REFR      data;        // 40
-    void*         parentCell;  // 60
-    std::uint64_t unk68[7];    // 68
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70; the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-};
-static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 enum class ActorValue : std::uint32_t
 {
     kStamina = 26
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();                   // 00
-    virtual float GetActorValue(ActorValue a_akValue);  // 01
-    virtual void Slot02();                        // 02
-    virtual void Slot03();                        // 03
-    virtual void Slot04();                        // 04
-    virtual void Slot05();                        // 05
-    virtual void Slot06();                        // 06
-    virtual void Slot07();                        // 07
-    virtual void Slot08();                        // 08
 };
 
 enum class ATTACK_STATE_ENUM : std::uint32_t
@@ -84,45 +89,113 @@ enum class ATTACK_STATE_ENUM : std::uint32_t
     kNone = 0
 };
 
-class ActorState
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+class AIProcess;
+enum class ACTOR_LIFE_STATE : std::uint32_t;
+enum class FLY_STATE : std::uint32_t;
+enum class KNOCK_STATE_ENUM : std::uint32_t;
+enum class SIT_SLEEP_STATE : std::uint32_t;
+enum class WEAPON_STATE : std::uint32_t;
+
+// Partial view: the virtual functions after the last one here are left out.
+class MagicTarget
+{
+public:
+    struct SpellDispelData;
+
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the virtual functions after the last one here are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+    virtual float GetActorValue(ActorValue a_akValue);  // 01
+};
+
+struct IMovementInterface
+{
+    virtual ~IMovementInterface();  // 00
+};
+
+// Partial view: the virtual functions after the last one here are left out.
+struct IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
 {
 public:
     struct ActorState1
     {
-        std::uint32_t movingBack : 1;        // 0:00
-        std::uint32_t movingForward : 1;     // 0:01
-        std::uint32_t movingRight : 1;       // 0:02
-        std::uint32_t movingLeft : 1;        // 0:03
-        std::uint32_t unk04 : 2;             // 0:04
-        std::uint32_t walking : 1;           // 0:06
-        std::uint32_t running : 1;           // 0:07
-        std::uint32_t sprinting : 1;         // 0:08
-        std::uint32_t sneaking : 1;          // 0:09
-        std::uint32_t swimming : 1;          // 0:10
-        std::uint32_t unk11 : 3;             // 0:11
-        std::uint32_t sitSleepState : 4;     // 0:14
-        std::uint32_t flyState : 3;          // 0:18
-        std::uint32_t lifeState : 4;         // 0:21
-        std::uint32_t knockState : 3;        // 0:25
-        std::uint32_t meleeAttackState : 4;  // 0:28
+        std::uint32_t     movingBack : 1;        // 0:00
+        std::uint32_t     movingForward : 1;     // 0:01
+        std::uint32_t     movingRight : 1;       // 0:02
+        std::uint32_t     movingLeft : 1;        // 0:03
+        std::uint32_t     unk04 : 2;             // 0:04
+        std::uint32_t     walking : 1;           // 0:06
+        std::uint32_t     running : 1;           // 0:07
+        std::uint32_t     sprinting : 1;         // 0:08
+        std::uint32_t     sneaking : 1;          // 0:09
+        std::uint32_t     swimming : 1;          // 0:10
+        std::uint32_t     unk11 : 3;             // 0:11
+        SIT_SLEEP_STATE   sitSleepState : 4;     // 0:14
+        FLY_STATE         flyState : 3;          // 0:18
+        ACTOR_LIFE_STATE  lifeState : 4;         // 0:21
+        KNOCK_STATE_ENUM  knockState : 3;        // 0:25
+        ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
     };
-    static_assert(sizeof(ActorState1) == 0x4, "ActorState1 size");
+
+    struct ActorState2
+    {
+        std::uint32_t talkingToPlayer : 1;  // 0:00
+        std::uint32_t forceRun : 1;         // 0:01
+        std::uint32_t forceSneak : 1;       // 0:02
+        std::uint32_t headTracking : 1;     // 0:03
+        std::uint32_t reanimating : 1;      // 0:04
+        WEAPON_STATE  weaponState : 3;      // 0:05
+        std::uint32_t wantBlocking : 1;     // 0:08
+        std::uint32_t flightBlocked : 1;    // 0:09
+        std::uint32_t recoil : 2;           // 0:10
+        std::uint32_t allowFlying : 1;      // 0:12
+        std::uint32_t staggered : 1;        // 0:13
+        std::uint32_t unk14 : 18;           // 0:14
+    };
 
     // The bit of the sprinting state in the first word.
     static constexpr std::uint16_t kSprinting = 1 << 8;
 
-    virtual ~ActorState();  // 00
-
     bool DoGetMoveModeBits(std::uint16_t a_bits) const;  // callee at 0x6e1530
+    ATTACK_STATE_ENUM GetAttackState() const { return actorState1.meleeAttackState; }
 
-    ATTACK_STATE_ENUM GetAttackState() const { return static_cast<ATTACK_STATE_ENUM>(actorState1.meleeAttackState); }
-
-    ActorState1   actorState1;  // 08
-    std::uint32_t actorState2;  // 0C
+    ActorState1 actorState1;  // 08
+    ActorState2 actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState
+// Partial view: the virtual functions after the last one here are left out.
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view: the virtual functions and the members after the last ones here are left out.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     bool GetMount(NiPointer<Actor>& a_outMount);  // callee at 0x6d3890
@@ -130,16 +203,24 @@ public:
     bool IsBlocking() const;                      // callee at 0x6aef60
     bool IsOverEncumbered() const;                // callee at 0x685fc0
     bool Function674890() const;                  // callee at 0x674890; a state in which the mount cannot sprint
-
     bool IsAttacking() const { return GetAttackState() != ATTACK_STATE_ENUM::kNone; }
 
-    std::uint64_t unkD0[5];        // D0
-    void*         currentProcess;  // F8
-    std::uint64_t unk100[55];      // 100
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
+    std::uint64_t unk100[55];         // 100
 };
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(sizeof(Actor) == 0x2B8, "Actor size");
 
-class PlayerCharacter : public Actor
+class Character : public Actor
+{
+};
+
+// Partial view: the event bases after the first base are left out.
+class PlayerCharacter : public Character
 {
 public:
     struct PlayerFlags
@@ -201,7 +282,6 @@ public:
     std::uint64_t unk2B8[294];   // 2B8
     PlayerFlags   playerFlags;   // BE8
 };
-static_assert(offsetof(PlayerCharacter, playerFlags) == 0xBE8, "PlayerCharacter::playerFlags offset");
 
 enum DEFAULT_OBJECT : std::uint32_t
 {
@@ -259,7 +339,8 @@ public:
         char*         s;
     };
 
-    virtual ~Setting();  // 00
+    virtual ~Setting();     // 00
+    virtual bool Unk_01();  // 01
 
     Data  data;  // 08
     char* name;  // 10

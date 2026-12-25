@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; sibling sources; community headers; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; sibling sources; community headers; CrashLogger PDB names; the image's run-time type information).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:447
@@ -19,7 +19,7 @@ void BGSScene::EvaluateProgressionFlag(const TESObjectREFR* a_ref, ACTOR_ACTION_
     }
     const std::uint32_t firstBit = a_action * kBitsPerAction;
     std::uint32_t       progression = kNoProgression;
-    const std::uint32_t index = actors.GetItemIndex(alias);
+    const std::uint32_t index = GetItemIndex(actors, alias);
     if (index < actorProgressionFlags.size) {
         const std::uint32_t progressionFlags = actorProgressionFlags.data[index];
         for (std::uint32_t i = 0; progression == kNoProgression && i < kBitsPerAction; ++i) {

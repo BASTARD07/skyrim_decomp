@@ -8,13 +8,24 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142743640.cpp:41 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_3_o2.cpp:96 (the name GetRayCastPath)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:122 resembles BSIntrusiveRefCounted::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:123 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_9_o2.cpp:201 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathBuilder, BSPathingSearchRayCast: EXE_RTTI
 // BuildStraightPathUsingRayCasts, IPathBuilder, RAYCASTPATH_RESULT, BSRayCastPathRequest, BSRayCastPath, eType, eResult, spInitialPathRequest, StartLocation, GoalLocation, Edges, Nodes, spRequest, BuildPath, BSPathManager, QInstance, GetRayCastPath, BSPathManagerUtils, QIsTaskletThread, CopyTo, BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo, BSPathingCell, BSPathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z, BSIntrusiveRefCounted, IncRef, DecRef, BSTSmartPointer, BSTSmartPointer::a_rhs, BSTArray, BSTArrayHeapAllocator, data, capacity, BSTArrayBase, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3, x, y, z, BSIntrusiveRefCounted, IncRef, DecRef, BSTSmartPointer, BSTSmartPointer::a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentThreadId: OBSERVED; the import at 0x17c8440
-// kInProgress, kSucceeded, kFailed, kStraightPath, g_useRayCastPaths20d4278, IsMainThread, Slot00, Slot01, Slot02, a_threadID, a_from, a_to, a_outPath, a_request, a_start, a_goal, a_path, a_array, refCount, ptr, incoming, old, request, path, search, unk04, unk08, unk0C, unk2C, unk38, unk68, unk70, unk74, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0: GUESS(low); IsMainThread as in the merged PathSearch_4e5530.h; that the nodes are plain locations rests on the step of the array destructor
+// kInProgress, kSucceeded, kFailed, kStraightPath, g_useRayCastPaths20d4278, IsMainThread, Slot00, Slot01, Slot02, a_threadID, a_from, a_to, a_outPath, a_request, a_start, a_goal, a_path, a_array, incoming, old, request, path, search, unk04, unk08, unk0C, unk2C, unk38, unk68, unk70, unk74, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0: GUESS(low); IsMainThread as in the merged PathSearch_4e5530.h; that the nodes are plain locations rests on the step of the array destructor
+// BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
+// BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation::unk0C, BSPathingLocation::unk2C: GUESS(low)
+// BSIntrusiveRefCounted::_refCount, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
+
 #pragma once
 
 #include <cstddef>
@@ -33,40 +44,45 @@ struct NiPoint3
 };
 
 // The count of the holders of a shared object.
-class BSIntrusiveRefCounted
+struct BSIntrusiveRefCounted
 {
-public:
     // Counts one more holder.
     void IncRef()
     {
         // the count is shared across threads
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&_refCount);
     }
 
     // Counts one holder less and returns how many remain.
     long DecRef()
     {
         // the count is shared across threads
-        return _InterlockedDecrement(&refCount);
+        return _InterlockedDecrement(&_refCount);
     }
 
-    long refCount;  // 00
+    long _refCount;  // 00
+};
+
+// How a smart pointer counts its object. It has no data; the image keeps room for it as a base of the pointer.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
 };
 
 // Holds one reference to a shared object.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Starts empty.
     BSTSmartPointer() :
-        ptr(nullptr)
+        _ptr(nullptr)
     {}
 
     // Gives the object up; the last holder deletes it.
     ~BSTSmartPointer()
     {
-        T* const old = ptr;
+        T* const old = _ptr;
         if (old && old->DecRef() == 0) {
             delete old;
         }
@@ -75,13 +91,13 @@ public:
     // Shares the other pointer's object and gives the old one up.
     BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs)
     {
-        if (a_rhs.ptr != ptr) {
-            T* const old = ptr;
-            T* const incoming = a_rhs.ptr;
+        if (a_rhs._ptr != _ptr) {
+            T* const old = _ptr;
+            T* const incoming = a_rhs._ptr;
             if (incoming) {
                 incoming->IncRef();
             }
-            ptr = incoming;
+            _ptr = incoming;
             if (old && old->DecRef() == 0) {
                 delete old;
             }
@@ -89,13 +105,7 @@ public:
         return *this;
     }
 
-    T* ptr;  // 00
-};
-
-class BSPathingCell : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingCell();  // 00
+    T* _ptr;  // 00
 };
 
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -104,12 +114,18 @@ public:
     virtual ~BSPathingRequest();  // 00
 };
 
-// A point on the navmesh.
+class BSPathingCell : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSPathingCell();  // 00
+};
+
+// A place on the navigation meshes.
 class BSPathingLocation
 {
 public:
-    BSPathingLocation();                                          // callee at 0x11b65c0
-    ~BSPathingLocation();                                         // callee at 0x11b6ab0
+    BSPathingLocation();   // callee at 0x11b65c0
+    ~BSPathingLocation();  // callee at 0x11b6ab0
     BSPathingLocation& operator=(const BSPathingLocation& a_rhs);  // callee at 0x11b6ae0
 
     NiPoint3                       location;          // 00
@@ -127,29 +143,32 @@ static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
 template <class T>
 class BSScrapArray;
 
-// The heap block of an engine array.
+// The heap block of an array.
 class BSTArrayHeapAllocator
 {
 public:
     BSTArrayHeapAllocator();  // callee at 0xce0cb0
     ~BSTArrayHeapAllocator();
 
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
 };
+static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
+// The element count of an array.
 class BSTArrayBase
 {
 public:
     BSTArrayBase();  // callee at 0xce0970
 
-    std::uint32_t size;   // 00
+    std::uint32_t _size;  // 00
     std::uint32_t unk04;  // 04
 };
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     ~BSTArray();  // callee at 0x4f3660 for the nodes of a path, in steps of 0x30
@@ -157,6 +176,7 @@ public:
     // Copies the elements to another array.
     bool CopyTo(BSScrapArray<T>& a_array) const;  // callee at 0x11f6c20 for the nodes of a path
 };
+static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 class BSNavmeshEdgeLocation;
 

@@ -7,14 +7,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140645c50.cpp:527 (EntryDBBase::Release; read after this function matched)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140690000_5_o2.cpp:45 (BSTArray::Clear and DestructItems; read after this function matched, the two method names are from there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:545 resembles BSTArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_c_f4.cpp:481 resembles BSTArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_2_f4.cpp:46 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: RHandleType::~RHandleType, EntryBucketQueue::Push, EntryBucketQueue::PushAbsolute and EntryDBBase::Release after f4blk_140540000_a_f4.cpp:77 and f4g_1401c4510.cpp:565; EntryDBBaseUtil::ReleaseEntryAction after f4blk_141b60000_e_o2.cpp:104, with the loop of the merged unmapped/support/FreeFunction_bc8780.cpp; EntryQueue::Push after the merged unmapped/support/Obj509820.cpp; BSSpinLockGuard after the merged ProcessLists_785310.h; BSTArray::Clear after the merged bscore/BSTArray.h
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls the class AIProcess
 // BSResource, BSResource::Entry, BSResource::EntryDB, BSResource::EntryDBBase, BSResource::EntryDBTraits, CArgs, BShkbHkxDB, BShkbHkxDB::DBTraits: EXE_RTTI; the traits' data type is left out
 // BSResource::EntryBase, EntryBase::Ctrl, EntryDBBaseUtil, EntryDBBaseUtil::ReleaseEntryAction, BSResource::EntryQueue, EntryQueue::Push, BSResource::EntryBucketQueue, EntryBucketQueue::Push, EntryBucketQueue::PushAbsolute, Buckets, uiStep, EntryDBBase::Release, EntryDBBase::ReleaseQueue, BSResource::RHandleType, RHandleType::pEntry, pNext, apEntry, auiStepDelay, auiAbsoluteStep, BucketCount, BSTArray::Clear, BSTArray::DestructItems, aiCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); offsets and the count of two release queues are the listing's
 // uiLock, pHead, ppTail: GUESS(low); the names of the merged bssystem/EntryDB_246390.h
-// BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size, BSSpinLockGuard, a_lock, MiddleHighProcessData, AIProcess::middleLow, AIProcess::middleHigh, MiddleHighProcessData::unk1B8, MiddleHighProcessData::unk1E8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; NG declares an array at 1B8, whose first word is the pointer used here
-// ActorProcess::Function721a90, HkxDatabase, HkxHandleSet721a90, handles, HkxHandle, kLastReference, kReleased, kHandleSets, BSTArrayHeapAllocator::Free, elements, lock, current, expected, done, unk00, unk10, unk000, unk1C0: GUESS(low)
+// BSSpinLockGuard, a_lock, MiddleHighProcessData, AIProcess::middleLow, AIProcess::middleHigh, MiddleHighProcessData::unk1B8, MiddleHighProcessData::unk1E8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; NG declares an array at 1B8, whose first word is the pointer used here
+// ActorProcess::Function721a90, HkxDatabase, HkxHandleSet721a90, handles, HkxHandle, kLastReference, kReleased, kHandleSets, BSTArrayHeapAllocator::Free, lock, current, expected, done, unk00, unk10, unk000, unk1C0: GUESS(low)
 // SpinLock6437f0, Global32045f0: declared and labelled in the included headers; that the global is the database of animation files is a guess: f4blk_140540000_a_f4.cpp:77 asks that database at the same place
+// BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
+// BSTArray::size, BSTArray::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::DestructItems::elements: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -66,8 +73,9 @@ namespace BSResource
     };
 
     template <class T, class Args>
-    struct Entry : public EntryBase
+    class Entry : public EntryBase
     {
+    public:
         void*  unk10;  // 10
         Entry* pNext;  // 18
     };
@@ -172,29 +180,38 @@ namespace BShkbHkxDB
 using HkxDatabase = BSResource::EntryDB<BShkbHkxDB::DBTraits>;
 using HkxHandle = BSResource::RHandleType<HkxDatabase::EntryType, HkxDatabase>;
 
+// The heap block of an array.
 class BSTArrayHeapAllocator
 {
 public:
     void Free();  // callee at 0xce0ed0
 
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
 };
+static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
+// The element count of an array.
 class BSTArrayBase
 {
 public:
-    std::uint32_t size;  // 00
+    std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
 };
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
+    std::uint32_t size() const { return _size; }
+    T* data() const { return static_cast<T*>(this->_data); }
+
     // Ends the first elements of the array.
     void DestructItems(std::uint32_t aiCount)
     {
-        T* const elements = static_cast<T*>(data);
+        T* const elements = data();
         for (std::uint32_t i = 0; i < aiCount; ++i) {
             elements[i].~T();
         }
@@ -203,13 +220,14 @@ public:
     // Ends the elements and gives the block back.
     void Clear()
     {
-        if (data) {
-            DestructItems(size);
-            Free();
-            size = 0;
+        if (this->_data) {
+            DestructItems(size());
+            Allocator::Free();
+            _size = 0;
         }
     }
 };
+static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // Holds a spin lock for the guard's lifetime; a missing lock is skipped when releasing.
 class BSSpinLockGuard

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's class tables; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's class tables; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from missileprojectile.cpp:665 of fnv_decomp and checked against the pinned image listing; f3blk_007c0000_o2.cpp:40873 of f3_decomp was read after the match
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/combat/missileprojectile.cpp:665

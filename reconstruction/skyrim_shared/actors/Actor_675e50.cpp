@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names and layout).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names and layout; the image's run-time type information).
 // Code origin: adapted from f4blk_140d70000_4_o2.cpp:1139 and f4blk_140d70000_4_f4.cpp:538; offsets, slots, order and the extra test against the player come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_4_o2.cpp:1139
@@ -14,11 +14,11 @@ bool Actor::UpdateSkyCellSkin()
     bool applied = false;
     if (GetProcessLevel() == PROCESS_TYPE::kHigh) {
         bool farAway = false;
-        if (parentCell && parentCell->GetFormFlag(kSkyCellFlag)) {
+        if (parentCell && GetFormFlag(parentCell, kSkyCellFlag)) {
             const TESNPC*  npc = GetNPC();
             TESObjectARMO* farSkin = npc->farSkin;
             if (farSkin && !Function6abb90(g_player3230778)) {
-                const NiPoint3 toCamera = GetWorldCamera_1405B6060()->translate - data.location;
+                const NiPoint3 toCamera = GetWorldCamera_1405B6060()->world.translate - data.location;
                 const float    farDistance = npc->usFarDistance;
                 if (farDistance > 0.0f && toCamera.SqrLength() > farDistance * farDistance) {
                     farAway = true;

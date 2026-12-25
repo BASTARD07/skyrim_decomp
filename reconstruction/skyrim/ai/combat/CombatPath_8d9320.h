@@ -10,19 +10,37 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f1d8a0.cpp:104 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_0_f4.cpp:101 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// CombatPath, CombatPath::AddAvoidNode, arNode, BSPathingAvoidNode, BSPathingAvoidNode::Point1, BSPathingAvoidNode::Point2, BSPathingAvoidNode::fRadius, BSPathingAvoidNode::fCost, BSPathingAvoidNode::eType, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatPath::AddAvoidNode, arNode, BSPathingAvoidNode, BSPathingAvoidNode::Point1, BSPathingAvoidNode::Point2, BSPathingAvoidNode::fRadius, BSPathingAvoidNode::fCost, BSPathingAvoidNode::eType, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPathingRequest, PathingRequest, BSPathingRequest: EXE_RTTI; the bases of a request as the run-time type information of the image has them
 // BSPathingRequest::avoidNodeArray, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount: CRASHLOGGER_PDB(59818@2026.10.24); the array pointer is a member of BSPathingRestrictions there, at the same place in the request
-// CombatPath::GetRequest: GUESS(low); the name the merged unit skyrim/ai/combat/CombatPath_8d9290.h gives slot 05
-// NiPoint3, BSTSmartPointer, BSTSmartPointer::_ptr, a_ptr, a_rhs, a_value, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, BSTSmartPointer, BSTSmartPointer::_ptr, a_ptr, a_rhs, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // index: SIBLING(fo4-private@1b765c70, author-permission)
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
+// BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::AddUninitialized, BSTArray::Add, BSTArrayHeapAllocator::QBuffer, BSTArrayHeapAllocator::QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged header bscore/BSTArray_3aa130.h
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pBuffer, iAllocSize, iSize, pAllocator, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_allocator, a_allocSize, A: GUESS(low); the names of the merged header bscore/BSTArray_3aa130.h
-// request, nodes, held, old, a_other, a_size, unk*: GUESS(low)
+// a_allocator: GUESS(low); the names of the merged header bscore/BSTArray_3aa130.h
+// request, nodes, held, old, a_size, unk*: GUESS(low)
 // MemoryManager, CombatObject: from the included headers, labelled there
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_b_f4.cpp:548 (the name CombatPath::CreateRequest)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_6_f5_mbsscraparray-bstarrayheap-bstarray-nipoint3copy.cpp:47 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// CombatPath: EXE_RTTI
+// CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, STATE: CRASHLOGGER_PDB(59818@2026.10.24)
+// AITimer, AITimer::aiTimer, AITimer::timer, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatPath::CreateRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatPath::GetRequest: GUESS(low); the name the merged unit skyrim/ai/combat/CombatPath_8d9290.h gives slot 05
+// CombatPath::Slot*: GUESS(low)
+// BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSPathingStart, BSPathingStart::location, BSPathingStart::tangent, BSPathingRequest::start, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSPathingStart::unk34: GUESS(low)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
+// a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// functorOwner, a_functor, a_capacity: GUESS(low); as in the merged bscore/BSTArray_73c7e0.h
+// BSTArray::a_item: GUESS(low)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
+// BSPointerHandle: declared and labelled in the included headers
+// STATE::kNone, STATE::kStarted, STATE::kStopped, STATE::kUnreachable: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -32,6 +50,9 @@
 
 #include "../../../bscore/MemoryManager.h"
 #include "CombatObject.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class Actor;
 
 // The count of a shared object.
 struct BSIntrusiveRefCounted
@@ -39,10 +60,9 @@ struct BSIntrusiveRefCounted
     long _refCount;  // 00
 };
 
-class NiPoint3
+struct NiPoint3
 {
-public:
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
+    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
 
     float x;  // 00
     float y;  // 04
@@ -68,68 +88,77 @@ public:
     BSTArrayHeapAllocator();   // callee at 0xce0cb0
     ~BSTArrayHeapAllocator();  // callee at 0xce0f30
 
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
-    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize);
+    bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount, std::uint32_t a_elemSize);
     void Deallocate();
 
     // The elements.
-    void* QBuffer() { return pBuffer; }
+    void* QBuffer() { return _data; }
     // How many elements fit.
-    std::uint32_t QAllocSize() const { return iAllocSize; }
+    std::uint32_t QAllocSize() const { return _capacity; }
 
-    void*         pBuffer;     // 00
-    std::uint32_t iAllocSize;  // 08
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
     std::uint32_t unk0C;       // 0C
 };
 
-// The element count of an array and the growth step all arrays share.
+// The element count of an engine array and the growth step all arrays share.
 class BSTArrayBase
 {
 public:
     // How the growth step reaches the storage of the array it works for.
-    class IAllocatorFunctor
+    struct IAllocatorFunctor
     {
-    public:
-        virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const = 0;
-        virtual bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const = 0;
-        virtual void Deallocate() const = 0;
-        virtual ~IAllocatorFunctor() {}
+        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) = 0;           // 00
+        virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount,
+                                std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
+                                std::uint32_t a_elemSize) = 0;                              // 01
+        virtual void Deallocate() = 0;                                                      // 02
+        // Owns nothing.
+        virtual ~IAllocatorFunctor() {}  // 03
     };
 
-    BSTArrayBase();  // callee at 0xce0970
+    BSTArrayBase();   // callee at 0xce0970
 
-    std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);  // callee at 0xce0a20
+    // Makes room for one more element; returns its index, or 0xFFFFFFFF when there is no room.
+    std::uint32_t AddUninitialized(const IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elemSize);  // callee at 0xce0a20
 
-    std::uint32_t iSize;  // 00
+    std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
 };
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
-// Forwards the growth step's calls to one allocator.
-template <class A>
+// Works on the storage of one array.
+template <class Allocator>
 struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
-    explicit BSTArrayAllocatorFunctor(A* a_allocator) : pAllocator(a_allocator) {}
+    // Keeps the storage to work on.
+    explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : functorOwner(a_allocator) {}
+
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) override { return functorOwner->Allocate(a_num, a_elemSize); }
+    bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount,
+                    std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
+                    std::uint32_t a_elemSize) override
+    {
+        return functorOwner->Reallocate(a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_elemSize);
+    }
+    void Deallocate() override { functorOwner->Deallocate(); }
+    // Owns nothing.
     ~BSTArrayAllocatorFunctor() override {}
 
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const override { return pAllocator->Allocate(a_count, a_itemSize); }
-    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const override
-    {
-        return pAllocator->Reallocate(a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_itemSize);
-    }
-    void Deallocate() const override { pAllocator->Deallocate(); }
-
-    A* pAllocator;  // 08
+    Allocator* functorOwner;  // 08
 };
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     // Appends a copy of an element; returns its index, or 0xFFFFFFFF when there is no room.
-    std::uint32_t Add(const T& a_value)
+    std::uint32_t Add(const T& a_item)
     {
-        const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<A>(this), A::QAllocSize(), sizeof(T));
+        const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));
         if (index != 0xFFFFFFFF) {
-            new (static_cast<T*>(A::QBuffer()) + index) T(a_value);
+            new (static_cast<T*>(Allocator::QBuffer()) + index) T(a_item);
         }
         return index;
     }
@@ -146,9 +175,15 @@ public:
 };
 static_assert(sizeof(BSPathingAvoidNodeArray) == 0x20, "BSPathingAvoidNodeArray size");
 
+// How a smart pointer counts its object. It has no data; the image keeps room for it as a base of the pointer.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // Holds one reference to a shared object. The counts are changed atomically, since several threads hold references.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Shares an object.
@@ -192,13 +227,44 @@ public:
     T* _ptr;  // 00
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
+
+// A place on the navigation meshes.
+class BSPathingLocation
+{
+public:
+    ~BSPathingLocation();  // callee at 0x11b6ab0
+
+    NiPoint3                       location;          // 00
+    std::uint32_t                  unk0C;             // 0C
+    BSNavmeshInfo*                 navMeshInfo;       // 10
+    void*                          navMeshInfoArray;  // 18; an engine array of BSNavmeshInfo pointers
+    BSTSmartPointer<BSPathingCell> pathingCell;       // 20
+    std::uint16_t                  triangle;          // 28
+    std::uint8_t                   flags;             // 2A
+    std::uint8_t                   clientData;        // 2B
+    std::uint32_t                  unk2C;             // 2C
+};
+static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
+
+// Where a path starts and the direction it starts in.
+struct BSPathingStart
+{
+    BSPathingLocation location;  // 00
+    float             tangent;   // 30
+    std::uint32_t     unk34;     // 34
+};
+static_assert(sizeof(BSPathingStart) == 0x38, "BSPathingStart size");
+
 // What a path is asked for. Partial view: the slots after the destructor are left out.
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingRequest();  // 00
 
-    std::uint64_t                            unk10[17];       // 10
+    BSPathingStart                           start;           // 10
+    std::uint64_t                            unk48[10];       // 48
     BSTSmartPointer<BSPathingAvoidNodeArray> avoidNodeArray;  // 98
 };
 static_assert(offsetof(BSPathingRequest, avoidNodeArray) == 0x98, "avoidNodeArray offset");
@@ -211,10 +277,46 @@ class CombatPathingRequest : public PathingRequest
 {
 };
 
+using ActorHandle = BSPointerHandle<Actor>;
+
+// Where a path stands.
+enum class STATE : std::int32_t
+{
+    kNone = 0,
+    kStarted = 1,
+    kStopped = 4,
+    kUnreachable = 5
+};
+
+struct AITimer
+{
+    float aiTimer;  // 00
+    float timer;    // 04
+};
+static_assert(sizeof(AITimer) == 0x8, "AITimer size");
+
+// The way of an actor in combat. Its table has thirteen slots; the last eight are pure there.
 class CombatPath : public CombatObject
 {
 public:
-    virtual CombatPathingRequest* GetRequest();  // 05
+    ~CombatPath() override;                             // 00
+    virtual CombatPathingRequest* GetRequest() = 0;     // 05
+    virtual void                  Slot06() = 0;         // 06
+    virtual void                  Slot07() = 0;         // 07
+    virtual void                  Slot08() = 0;         // 08
+    virtual bool                  Slot09() = 0;         // 09
+    virtual void                  Slot0A() = 0;         // 0A
+    virtual void                  Slot0B() = 0;         // 0B
+    virtual CombatPathingRequest* CreateRequest() = 0;  // 0C
 
     void AddAvoidNode(const BSPathingAvoidNode& arNode);  // compared: 0x8d9320
+
+    ActorHandle   actorhandle;      // 10
+    STATE         state;            // 14
+    STATE         last_state;       // 18
+    std::uint32_t speed;            // 1C
+    AITimer       PathRetryTimer;   // 20
+    AITimer       timer;            // 28
+    void*         speedcontroller;  // 30
 };
+static_assert(sizeof(CombatPath) == 0x38, "CombatPath size");

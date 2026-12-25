@@ -11,7 +11,7 @@
 // Gives the patrol its points, starting from the one that the procedure's target stands for.
 void BGSProcedurePatrol::InitExecState(BGSProcessContext& arContext) const
 {
-    Actor&                       actor = arContext.rParams.rProcessingActor;
+    Actor&                       actor = *arContext.rParams.pActor;
     BGSProcedurePatrolExecState& execState = static_cast<BGSProcedurePatrolExecState&>(arContext.rExecState);
     if (execState.pPatrolData->QHasPatrolPoints()) {
         return;

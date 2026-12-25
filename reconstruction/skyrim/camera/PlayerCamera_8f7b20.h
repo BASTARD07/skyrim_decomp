@@ -11,12 +11,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424fbb00.cpp:43 resembles BSTSmartPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:460 resembles TESCameraState::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:123 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerCamera, PlayerCamera::~PlayerCamera, PlayerCamera::Unk120, unk120: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, PlayerCamera::rigidBody, objectFadeHandle, lock, worldFOV, firstPersonFOV, pos, idleTimer, yaw, allowAutoVanityMode, CameraStates, CameraState, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESCameraState, TESCameraState::Begin, TESCameraState::End, BSTSingletonSDM, BSTSmartPointer, BSTSmartPointer::reset, BSTSmartPointer::_ptr, NiNode, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiRefObject::DecRefCount, NiPointer, NiPointer::reset, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Function558420: GUESS(low); the name the merged unit unmapped/support/FreeFunction_558420.h gives the callee
-// CameraStateArray, CameraStateArray::clear, CameraStateArray::data, CameraStateArray::Free, CameraStateArray::capacity, CameraStateArray::heap, CameraStateArray::local, CameraStateArray::size, g_playerCamera31a5478, kHavokContext, held, state, states, count, first, a_root, T, unk*: GUESS(low)
+// CameraStateArray, CameraStateArray::clear, CameraStateArray::data, CameraStateArray::Free, CameraStateArray::capacity, CameraStateArray::heap, CameraStateArray::local, CameraStateArray::size, g_playerCamera31a5478, kHavokContext, held, states, count, a_root, T, unk*: GUESS(low)
 // AutoMemContext: from the included header bscore/AutoMemContext.h, labelled there
+// BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount, bhkRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
 #pragma once
 
 #include <cstddef>
@@ -70,8 +73,14 @@ public:
     T* _ptr;  // 00
 };
 
+// How a smart pointer counts its object. It has no data; the image keeps room for it as a base of the pointer.
 template <class T>
-class BSTSmartPointer
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T>
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     ~BSTSmartPointer()
@@ -97,22 +106,27 @@ public:
     T* _ptr;  // 00
 };
 
+// The count of a shared object.
+struct BSIntrusiveRefCounted
+{
+    // Drops one reference and returns how many are left.
+    long DecRef()
+    {
+        // The count is changed atomically, since several threads hold references.
+        return _InterlockedDecrement(&_refCount);
+    }
+
+    long _refCount;  // 00
+};
+
 // One way the camera behaves. Partial view: the slots after 02 are left out.
-class TESCameraState
+class TESCameraState : public BSIntrusiveRefCounted
 {
 public:
     virtual ~TESCameraState();  // 00
     virtual void Begin();       // 01
     virtual void End();         // 02
 
-    // Drops one reference and returns how many are left.
-    long DecRef()
-    {
-        // one holder fewer, counted atomically
-        return _InterlockedDecrement(&refCount);
-    }
-
-    long          refCount;  // 08
     std::uint32_t unk0C;     // 0C
     void*         camera;    // 10
     std::uint32_t id;        // 18
@@ -186,10 +200,14 @@ extern PlayerCamera* g_playerCamera31a5478;  // rva: 0x31a5478
 
 // The base of a class with one object.
 template <class T>
-class BSTSingletonSDM
+struct BSTSingletonSDM
 {
-public:
     ~BSTSingletonSDM() { g_playerCamera31a5478 = nullptr; }
+};
+
+// A body of the physics. Partial view: the bases between it and the counted base are left out.
+class bhkRigidBody : public NiRefObject
+{
 };
 
 class PlayerCamera : public TESCamera, public BSTSingletonSDM<PlayerCamera>
@@ -210,7 +228,7 @@ public:
     CameraStateArray                tempReturnStates;                    // 040
     BSTSmartPointer<TESCameraState> cameraStates[CameraStates::kTotal];  // 0B8
     Unk120*                         unk120;                              // 120
-    NiPointer<NiRefObject>          rigidBody;                           // 128
+    NiPointer<bhkRigidBody>         rigidBody;                           // 128
     std::uint32_t                   objectFadeHandle;                    // 130
     std::uint32_t                   lock[2];                             // 134
     float                           worldFOV;                            // 13C

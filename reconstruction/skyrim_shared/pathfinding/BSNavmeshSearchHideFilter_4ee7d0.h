@@ -18,9 +18,15 @@
 // CanCrossEdge, NavmeshSearchHideFilter, rThreatLocation, HideFilter, NavmeshSearchTraversalData, FromNodeCenter, ToNodeCenter, Length: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NavmeshSearchHighLevelSolutionFilter, rHighLevelSolution, LockMeshes, NavmeshSearchLedgeFilter, NavmeshSearchDistFromCenterFilter, rCenter, fSqrRadius, NavmeshSearchDoorFilter, spActorLockData, bCanOpenDoors, IgnoreLocks, NavmeshSearchBadNodeFilter, rBadNodes, fBadNodeCostMultiplier, HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshFlagCosts, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost, BSNavmeshFlagFilters, BSNavmeshFlagFilters::FlagCostsA, BSNavmeshFlagFilters::uiMustHaveFlags, BSNavmeshFlagFilters::uiCantHaveFlags, NavmeshSearchTriangleFlagFilter, FlagFilters, NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSNavmesh, BSNavmeshInfo, BSPathingAvoidNodeArray, BSPathingLockData, BSFastNavmeshEdgeHandle, BSScrapArray, BSTSmallArray, BSTSmallArray::capacity, BSTSmallArray::size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmesh, BSNavmeshInfo, BSPathingAvoidNodeArray, BSPathingLockData, BSFastNavmeshEdgeHandle, BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kNearFalloff, a_data, a_inOutCost, a_point, dx, dy, nearness, stepVector, toThreat, threatDistance, stepLength, approach, result, BSTSmallArray::heap, BSTSmallArray::local, BSTSmallArray::unk04, BSTSmallArray::unk0C: GUESS(low); the slot order and the size of BSNavmeshSearchFilters as in the merged unit BSNavmeshSearchMaxCostFilters_4f09e0
+// kNearFalloff, a_data, a_inOutCost, dx, dy, nearness, stepVector, toThreat, threatDistance, stepLength, approach, result: GUESS(low); the slot order and the size of BSNavmeshSearchFilters as in the merged unit BSNavmeshSearchMaxCostFilters_4f09e0
+// BSTSmallArray, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_data, heap, BSTSmallArrayHeapAllocator::local, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::unk04, BSTSmallArrayHeapAllocator::unk04: GUESS(low)
+// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NavmeshSearchTraversalData::T: GUESS(low)
+// N: GUESS(low)
+// BSTSmallArrayHeapAllocator::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cmath>
@@ -30,17 +36,17 @@
 struct NiPoint3
 {
     // The difference of two points.
-    NiPoint3 operator-(const NiPoint3& a_point) const
+    NiPoint3 operator-(const NiPoint3& a_rhs) const
     {
         NiPoint3 result;
-        result.x = x - a_point.x;
-        result.y = y - a_point.y;
-        result.z = z - a_point.z;
+        result.x = x - a_rhs.x;
+        result.y = y - a_rhs.y;
+        result.z = z - a_rhs.z;
         return result;
     }
 
     // The dot product.
-    float operator*(const NiPoint3& a_point) const { return x * a_point.x + y * a_point.y + z * a_point.z; }
+    float operator*(const NiPoint3& a_rhs) const { return x * a_rhs.x + y * a_rhs.y + z * a_rhs.z; }
 
     float Length() const { return std::sqrt(x * x + y * y + z * z); }
 
@@ -81,19 +87,32 @@ struct BSFastNavmeshEdgeHandle;
 template <class T>
 class BSScrapArray;
 
-// An array that keeps up to N bytes of elements in itself.
-template <class T, std::uint32_t N>
-struct BSTSmallArray
+// The number of entries of an array.
+class BSTArrayBase
 {
-    std::uint32_t capacity;  // 00; the top bit tells that the elements are in local
-    std::uint32_t unk04;     // 04
-    union
+public:
+    std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
+};
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
+
+// The storage of a small array, inside the object until it has to grow.
+template <std::uint32_t N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    std::uint32_t _capacity;  // 00; the top bit tells that the elements are in local
+    std::uint32_t unk04;      // 04
+    union Data
     {
-        T*           heap;
+        void*        heap;
         std::uint8_t local[N];
-    };                    // 08
-    std::uint32_t size;   // 08 + N
-    std::uint32_t unk0C;  // 0C + N
+    } _data;  // 08
+};
+
+template <class T, std::uint32_t N = 1>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase
+{
 };
 
 // guess: the members of the usual filters stand here as the cited sibling declares them; they add up to the size of the class in this image.
@@ -101,7 +120,7 @@ struct BSTSmallArray
 struct NavmeshSearchHighLevelSolutionFilter
 {
     const BSScrapArray<const BSNavmeshInfo*>& rHighLevelSolution;  // 000
-    BSTSmallArray<BSNavmesh*, 256>            LockMeshes;          // 008; counted pointers
+    BSTSmallArray<BSNavmesh*, 32>            LockMeshes;          // 008; counted pointers
 };
 static_assert(sizeof(NavmeshSearchHighLevelSolutionFilter) == 0x118, "NavmeshSearchHighLevelSolutionFilter size");
 
@@ -139,7 +158,7 @@ struct BSNavmeshFlagCosts
 
 struct BSNavmeshFlagFilters
 {
-    BSTSmallArray<BSNavmeshFlagCosts, 64> FlagCostsA;       // 00
+    BSTSmallArray<BSNavmeshFlagCosts, 4> FlagCostsA;       // 00
     std::uint32_t                         uiMustHaveFlags;  // 50
     std::uint32_t                         uiCantHaveFlags;  // 54
 };

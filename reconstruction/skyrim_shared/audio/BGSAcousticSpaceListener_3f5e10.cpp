@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; merged units; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/havok/bgsacousticspacelistener.cpp:169
 // Adapted bodies: BGSAcousticSpaceListener::ContactPointAddedCallback, after the cited sibling body; the reference counting follows the merged refs/BSPointerHandleLookup.h, ObjectRefHandleSet::Remove the merged bscore/BSTHashMap4b6800.h

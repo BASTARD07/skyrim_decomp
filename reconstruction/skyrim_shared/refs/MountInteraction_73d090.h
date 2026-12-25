@@ -7,18 +7,32 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140240000_1_f4.cpp:103 resembles BSTArray::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:109 resembles IAnimationGraphManagerHolder::GetAnimationGraphManager (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/I/IAnimationGraphManagerHolder.cpp:6 resembles IAnimationGraphManagerHolder::GetAnimationGraphManager (not opened while drafting; nothing was adapted from it; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_0_f5_mbsfixedstring-bsscraparray-bstarray.cpp:270 resembles BSTArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MountInteraction, RefrInteraction, SyncQueueObj, BSIntrusiveRefCounted: EXE_RTTI
 // MountInteraction::DesyncImpl, BSAnimationGraphManager::RemoveDependentManager, BSTArray::clear, BSTArray::DestructItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RefrInteraction::Unk_01, RefrInteraction::Unk_02, RefrInteraction::Unk_03, RefrInteraction::Unk_04, RefrInteraction::Unk_05, RefrInteraction::Unk_06, RefrInteraction::Unk_07, RefrInteraction::Unk_08, RefrInteraction::synced, SyncQueueObj::unk0C, BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NotifyAnimationGraph, GetAnimationGraphManagerImpl, GetAnimationGraphManager, BSAnimationGraphManager, BSAnimationGraphChannel, BSTSmartPointer, BSTSmartPointer::_ptr, BSTArray, BSFixedString, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// RefrInteraction::actor, RefrInteraction::targetRefr, BSEventNotifyControl, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); see the note above RefrInteraction on the two handles
-// BSTArray::capacity, BSTArray::size, BSTArray::a_start, BSTArray::a_count, a_out, a_event, a_eventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NotifyAnimationGraph, GetAnimationGraphManagerImpl, GetAnimationGraphManager, BSAnimationGraphManager, BSAnimationGraphChannel, BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// RefrInteraction::actor, RefrInteraction::targetRefr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); see the note above RefrInteraction on the two handles
+// BSTArray::a_start, BSTArray::a_count, a_out, a_event, a_eventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFRSync::Remove: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer: STANDIN GUESS(low); as in the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h, a third copy of the lookup
 // copyOnMountChannels: GUESS(low); named after the member of the cited sibling class
-// ObjectRefHandle, ActorPointer18ff80, ObjectRefHandlePtr17ebe0, BSTArray::elements, BSTArray::unk0C, BSTArray::unk14, Actor, ActorHandle, GraphManagerPtr, ChannelArray, a_eventSent, a_deleting, unk19, unk1A, unk1C, a_handle, a_ref, a_dispatcher, a_manager, a_channels: GUESS(low)
+// ObjectRefHandle, ActorPointer18ff80, ObjectRefHandlePtr17ebe0, ActorHandle, GraphManagerPtr, ChannelArray, a_eventSent, a_deleting, unk19, unk1A, unk1C, a_handle, a_ref, a_manager, a_channels: GUESS(low)
 // Adapted bodies: BSTSmartPointer::~BSTSmartPointer, BSTArray::clear and BSTArray::DestructItems follow the cited sibling file; HandleManager18ff80 follows the merged header named above
 // BSHandleRefObject, NiPointer, BSPointerHandle, HandleManager17ebe0, BSPointerHandleSmartPointer, TESForm: declared in the included headers
+// BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
+// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
+// BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
+// Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
+// movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState, ActorState1::unk04, ActorState1::unk11, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14, ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::unk*, Actor::unk*: GUESS(low)
+// BSTArray::size, BSTArray::data, BSAnimationGraphManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
+// BSTEventSink::a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -27,19 +41,27 @@
 
 #include "../forms/TESForm.h"
 #include "BSPointerHandleLookup.h"
+#include "../../declarations/BSTEventSink.h"
+#include "../../skyrim_shared/forms/TESForm.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 struct BSAnimationGraphEvent;
 class BSAnimationGraphManager;
 
-class BSIntrusiveRefCounted
+struct BSIntrusiveRefCounted
 {
-public:
     long _refCount;  // 0
+};
+
+// How a smart pointer counts its object. It has no data; the image keeps room for it as a base of the pointer.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
 };
 
 // Shares an object that counts its own references.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Starts out empty.
@@ -58,50 +80,50 @@ public:
     T* _ptr;  // 0
 };
 
-template <class T>
-class BSTArray
+// The heap block of an array.
+class BSTArrayHeapAllocator
 {
 public:
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
+};
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    std::uint32_t size() const { return _size; }
+    T* data() const { return static_cast<T*>(this->_data); }
+
     // Destroys a run of elements in place.
     void DestructItems(std::uint32_t a_start, std::uint32_t a_count)
     {
-        T* const first = elements + a_start;
+        T* const first = data() + a_start;
         for (std::uint32_t i = 0; i < a_count; ++i) {
             first[i].~T();
         }
     }
-
     // Destroys every element and keeps the storage.
     void clear()
     {
-        if (elements) {
-            DestructItems(0, size);
-            size = 0;
+        if (this->_data) {
+            DestructItems(0, size());
+            _size = 0;
         }
     }
-
-    T*            elements;  // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
-
-template <class Event>
-class BSTEventSource;
-
-enum class BSEventNotifyControl : std::int32_t
-{
-    kContinue = 0
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                              // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_dispatcher) = 0;  // 01
-};
+static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 class BSAnimationGraphChannel : public BSIntrusiveRefCounted
 {
@@ -116,31 +138,171 @@ class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, publ
 {
 public:
     ~BSAnimationGraphManager() override;                                                                                       // 00
-    BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_dispatcher) override;  // 01
+    BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override;  // 01
 
     bool RemoveDependentManager(const GraphManagerPtr& a_manager, const ChannelArray& a_channels);  // callee at 0xbc0fc0
 };
 
+struct LOADED_REF_DATA;
+class TESObjectCELL;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// The base object of a reference, its angle and its place.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// Partial view: the virtual functions after the last one here are left out.
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~IAnimationGraphManagerHolder();                                // 00
+    virtual ~IAnimationGraphManagerHolder();  // 00
     virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);   // 01
     virtual bool GetAnimationGraphManagerImpl(GraphManagerPtr& a_out) const = 0;  // 02
 
     bool GetAnimationGraphManager(GraphManagerPtr& a_out) const { return GetAnimationGraphManagerImpl(a_out); }
 };
 
-class TESObjectREFR : public TESForm,                              // 00
-                      public BSHandleRefObject,                    // 20
-                      public BSTEventSink<BSAnimationGraphEvent>,  // 30
-                      public IAnimationGraphManagerHolder          // 38
+// Partial view: the virtual functions after the last one here are left out.
+class TESObjectREFR :
+    public TESForm,                               // 00
+    public BSHandleRefObject,                     // 20
+    public BSTEventSink<BSAnimationGraphEvent>,   // 30
+    public IAnimationGraphManagerHolder           // 38
+{
+public:
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70; the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+class AIProcess;
+enum class ACTOR_LIFE_STATE : std::uint32_t;
+enum class ATTACK_STATE_ENUM : std::uint32_t;
+enum class FLY_STATE : std::uint32_t;
+enum class KNOCK_STATE_ENUM : std::uint32_t;
+enum class SIT_SLEEP_STATE : std::uint32_t;
+enum class WEAPON_STATE : std::uint32_t;
+
+// Partial view: the virtual functions after the last one here are left out.
+class MagicTarget
+{
+public:
+    struct SpellDispelData;
+
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the virtual functions after the last one here are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+struct IMovementInterface
+{
+    virtual ~IMovementInterface();  // 00
+};
+
+// Partial view: the virtual functions after the last one here are left out.
+struct IMovementState : public IMovementInterface
 {
 };
 
-class Actor : public TESObjectREFR
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
 {
+public:
+    struct ActorState1
+    {
+        std::uint32_t     movingBack : 1;        // 0:00
+        std::uint32_t     movingForward : 1;     // 0:01
+        std::uint32_t     movingRight : 1;       // 0:02
+        std::uint32_t     movingLeft : 1;        // 0:03
+        std::uint32_t     unk04 : 2;             // 0:04
+        std::uint32_t     walking : 1;           // 0:06
+        std::uint32_t     running : 1;           // 0:07
+        std::uint32_t     sprinting : 1;         // 0:08
+        std::uint32_t     sneaking : 1;          // 0:09
+        std::uint32_t     swimming : 1;          // 0:10
+        std::uint32_t     unk11 : 3;             // 0:11
+        SIT_SLEEP_STATE   sitSleepState : 4;     // 0:14
+        FLY_STATE         flyState : 3;          // 0:18
+        ACTOR_LIFE_STATE  lifeState : 4;         // 0:21
+        KNOCK_STATE_ENUM  knockState : 3;        // 0:25
+        ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
+    };
+
+    struct ActorState2
+    {
+        std::uint32_t talkingToPlayer : 1;  // 0:00
+        std::uint32_t forceRun : 1;         // 0:01
+        std::uint32_t forceSneak : 1;       // 0:02
+        std::uint32_t headTracking : 1;     // 0:03
+        std::uint32_t reanimating : 1;      // 0:04
+        WEAPON_STATE  weaponState : 3;      // 0:05
+        std::uint32_t wantBlocking : 1;     // 0:08
+        std::uint32_t flightBlocked : 1;    // 0:09
+        std::uint32_t recoil : 2;           // 0:10
+        std::uint32_t allowFlying : 1;      // 0:12
+        std::uint32_t staggered : 1;        // 0:13
+        std::uint32_t unk14 : 18;           // 0:14
+    };
+
+    ActorState1 actorState1;  // 08
+    ActorState2 actorState2;  // 0C
 };
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+// Partial view: the virtual functions after the last one here are left out.
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view: the virtual functions and the members after the last ones here are left out.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
+{
+public:
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
+};
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;

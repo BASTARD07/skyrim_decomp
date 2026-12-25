@@ -4,20 +4,31 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_a_o2.cpp:616
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158 (the context classes and GetFloatParam)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_d_f4.cpp:323 resembles BSTSmartPointer::reset (read after this function matched; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:434 (the names NameAndFlags, Data and QData)
 // Adapted bodies: BSTSmartPointer::reset after f4blk_1406e0000_a_o2.cpp:616, BGSProcedureBase::GetFloatParam after the merged unit skyrim/ai/BGSProcedureFollow_46ee20 and f4blk_1406d0000_a_f5.cpp:158
 // BGSProcedureOrbit, BGSProcedureTyped, BGSProcedureBase, IProcedure, BGSProcedureOrbitExecState, IProcedureTreeExecState, BGSVisitProceduresInitActorLocation, IVisitProcedures, IAIWorldLocation, IPackageData: EXE_RTTI; the bases as in the run-time type information of the image
 // BGSProcedureOrbit::InitActorLocation, BGSProcedureBase::InitExecState, arContext, arVisitor, bStop, bResult, pLocation, spPath, bLanded, IAIWorldLocation::GetLocation, IAIWorldLocation::GetCell, IAIWorldLocation::GetWorldSpace, IAIWorldLocation::IsValid, Actor::StartFlight, aeState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcessContext, BGSProcessParams, GetDataList, rParams, rExecState, pActor, pQuest, pDataList, BGSPackageDataList, BGSPackageDataFloat, fValue, GetValue, ParameterArray, GetParam, BGSProcedureBase::Parameters, BGSProcedureBase::GetFloatParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit BGSProcedureFollow_46ee20 has them
+// BGSProcessContext, BGSProcessParams, GetDataList, rParams, rExecState, pActor, pQuest, pDataList, BGSPackageDataList, ParameterArray, GetParam, BGSProcedureBase::Parameters, BGSProcedureBase::GetFloatParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit BGSProcedureFollow_46ee20 has them
 // BSIntrusiveRefCounted, _refCount, BSTSmartPointer, BSTSmartPointer::reset, _ptr, BSPathingRequest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the path is of this class is a guess, the sibling has a counted base there
-// TESObjectREFR, Actor, Get3D2, GetHeading, SetPosition, a_ignoreRaceSettings, a_pos, a_updateCharController, FLY_STATE, kCruising, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, OBJ_REFR::objectReference, TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, NiPoint3, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
-// MagicTarget, postUpdateDispelList, MagicTarget::flags, SpellDispelData, ActorValueOwner, ActorState, actorState1, actorState2, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an actor as the run-time type information of the image has them
+// Get3D2, GetHeading, SetPosition, a_ignoreRaceSettings, a_pos, a_updateCharController, kCruising, OBJ_REFR::location, NiPoint3, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // MoveRefToNewSpace, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetPositionBase, TaskQueueInterface, Function668bd0, g_taskQueue3242650: GUESS(low); the names of the merged units Actor_6770a0, TaskQueueInterface and GameFunctions_364530
 // NiPoint3::NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, BSHandleRefObject: declared in the included headers
 // parameters, resolved: GUESS(low); as in the merged unmapped/support/FreeFunction_45c350.h
-// a_other, unk08, unk18, unk28, unk30, unk070, unk090, unk09C, a_ref, a_heading, a_flag, a_newCell, a_newSpace, a_index, a_list, a_context, a_default, Unk01 to Unk11, Slot3B to SlotA8, HasValidLocation: GUESS(low)
+// unk18, unk28, unk30, a_ref, a_heading, a_flag, a_newCell, a_newSpace, a_index, a_list, a_context, a_default, HasValidLocation: GUESS(low)
+// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
+// BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
+// Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
+// movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState, ActorState1::unk04, ActorState1::unk11, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14, ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Slot*, TESObjectREFR::unk*, Actor::unk*, Actor::Slot*: GUESS(low)
+// BGSPackageDataFloat, BGSNamedPackageData, BGSPackageDataBasicTemplate, BGSPackageDataSaveableTemplate: EXE_RTTI; some template arguments left out
+// NameAndFlags, Data, QData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Base, V, unk08, IProcedure::Slot*: GUESS(low)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that it is a base rests on the offsets of the bases of CombatPathT in the image
+// NiPoint3::a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FLY_STATE::kNone, FLY_STATE::kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -26,6 +37,7 @@
 
 #include "../../skyrim_shared/forms/TESForm.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../declarations/BSTEventSink.h"
 
 class NiAVObject;
 class TESBoundObject;
@@ -36,17 +48,14 @@ class BSTransformDeltaEvent;
 class SpellDispelData;
 class bhkCharacterMoveFinishEvent;
 struct BSAnimationGraphEvent;
-template <class Event>
-class BSTEventSource;
 class BGSPackageDataList;
 class TESQuest;
 
-class NiPoint3
+struct NiPoint3
 {
-public:
     // Copies the three coordinates.
-    NiPoint3(const NiPoint3& a_other) :
-        x(a_other.x), y(a_other.y), z(a_other.z)
+    NiPoint3(const NiPoint3& a_rhs) :
+        x(a_rhs.x), y(a_rhs.y), z(a_rhs.z)
     {}
 
     float x;  // 00
@@ -55,7 +64,7 @@ public:
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-// What is placed, and where.
+// The base object of a reference, its angle and its place.
 struct OBJ_REFR
 {
     TESBoundObject* objectReference;  // 00
@@ -64,31 +73,22 @@ struct OBJ_REFR
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-enum class BSEventNotifyControl : std::int32_t
-{
-    kContinue = 0
-};
-
-// Receives events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                    // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
-
-// The base that keeps the animation graphs of an object; only its destructor is declared.
+// Partial view: the virtual functions after the last one here are left out.
 class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
-// A placed reference; only the slots up to the ones called here are declared.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+// A placed reference.
+class TESObjectREFR :
+    public TESForm,                               // 00
+    public BSHandleRefObject,                     // 20
+    public BSTEventSink<BSAnimationGraphEvent>,   // 30
+    public IAnimationGraphManagerHolder           // 38
 {
 public:
+    ~TESObjectREFR() override;  // 00
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -199,24 +199,35 @@ public:
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
-    std::uint64_t    unk070[4];     // 70
-    std::uint64_t    unk090;        // 90
+    std::uint64_t    unk70[4];      // 70; the extra data list
+    std::uint64_t    unk90;         // 90
     std::uint16_t    refScale;      // 98
     std::int8_t      modelState;    // 9A
     bool             preDestroyed;  // 9B
-    std::uint32_t    unk09C;        // 9C
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 enum class FLY_STATE : std::uint32_t
 {
-    kCruising = 2
+    kNone = 0,
+    kCruising = 2,
+    kPerching = 5
 };
 
-// The base that magic effects work on; only its destructor is declared.
+class AIProcess;
+enum class ACTOR_LIFE_STATE : std::uint32_t;
+enum class ATTACK_STATE_ENUM : std::uint32_t;
+enum class KNOCK_STATE_ENUM : std::uint32_t;
+enum class SIT_SLEEP_STATE : std::uint32_t;
+enum class WEAPON_STATE : std::uint32_t;
+
+// Partial view: the virtual functions after the last one here are left out.
 class MagicTarget
 {
 public:
+    struct SpellDispelData;
+
     virtual ~MagicTarget();  // 00
 
     SpellDispelData* postUpdateDispelList;  // 08
@@ -224,30 +235,76 @@ public:
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-// The base that keeps the actor values; only its destructor is declared.
+// Partial view: the virtual functions after the last one here are left out.
 class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();  // 00
 };
 
-// The base that keeps what an actor is doing; only its destructor is declared.
-class ActorState
+struct IMovementInterface
 {
-public:
-    virtual ~ActorState();  // 00
-
-    std::uint32_t actorState1;  // 08
-    std::uint32_t actorState2;  // 0C
+    virtual ~IMovementInterface();  // 00
 };
 
+// Partial view: the virtual functions after the last one here are left out.
+struct IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    struct ActorState1
+    {
+        std::uint32_t     movingBack : 1;        // 0:00
+        std::uint32_t     movingForward : 1;     // 0:01
+        std::uint32_t     movingRight : 1;       // 0:02
+        std::uint32_t     movingLeft : 1;        // 0:03
+        std::uint32_t     unk04 : 2;             // 0:04
+        std::uint32_t     walking : 1;           // 0:06
+        std::uint32_t     running : 1;           // 0:07
+        std::uint32_t     sprinting : 1;         // 0:08
+        std::uint32_t     sneaking : 1;          // 0:09
+        std::uint32_t     swimming : 1;          // 0:10
+        std::uint32_t     unk11 : 3;             // 0:11
+        SIT_SLEEP_STATE   sitSleepState : 4;     // 0:14
+        FLY_STATE         flyState : 3;          // 0:18
+        ACTOR_LIFE_STATE  lifeState : 4;         // 0:21
+        KNOCK_STATE_ENUM  knockState : 3;        // 0:25
+        ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
+    };
+
+    struct ActorState2
+    {
+        std::uint32_t talkingToPlayer : 1;  // 0:00
+        std::uint32_t forceRun : 1;         // 0:01
+        std::uint32_t forceSneak : 1;       // 0:02
+        std::uint32_t headTracking : 1;     // 0:03
+        std::uint32_t reanimating : 1;      // 0:04
+        WEAPON_STATE  weaponState : 3;      // 0:05
+        std::uint32_t wantBlocking : 1;     // 0:08
+        std::uint32_t flightBlocked : 1;    // 0:09
+        std::uint32_t recoil : 2;           // 0:10
+        std::uint32_t allowFlying : 1;      // 0:12
+        std::uint32_t staggered : 1;        // 0:13
+        std::uint32_t unk14 : 18;           // 0:14
+    };
+
+    ActorState1 actorState1;  // 08
+    ActorState2 actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+// Partial view: the virtual functions after the last one here are left out.
 class IPostAnimationChannelUpdateFunctor
 {
 public:
     virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
-// Partial view: the bases and the slots up to the last one called here.
+// Partial view: the virtual functions and the members after the last ones here are left out.
 class Actor :
     public TESObjectREFR,                              // 000
     public MagicTarget,                                // 0A0
@@ -258,6 +315,7 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
+    ~Actor() override;  // 00
     virtual void SlotA2();  // A2
     virtual void SlotA3();  // A3
     virtual float GetHeading(bool a_ignoreRaceSettings) const;  // A4
@@ -268,7 +326,14 @@ public:
     virtual void SetPosition(const NiPoint3& a_pos, bool a_updateCharController);  // A9
 
     void StartFlight(FLY_STATE aeState);  // 0x6a4530
+
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
 };
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 // Tells whether changes to the scene have to go through the task queue now.
 bool IsTaskPoolRequired();  // 0x6e49e0
@@ -281,9 +346,8 @@ public:
 extern TaskQueueInterface* g_taskQueue3242650;
 
 // Base of objects counted without virtual functions.
-class BSIntrusiveRefCounted
+struct BSIntrusiveRefCounted
 {
-public:
     long _refCount;  // the count is shared across threads
 };
 
@@ -294,9 +358,15 @@ public:
     virtual ~BSPathingRequest();  // 00
 };
 
+// How a smart pointer counts its object. It has no data; the image keeps room for it as a base of the pointer.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // Holds one count on an object.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Lets the object go and holds nothing.
@@ -340,23 +410,39 @@ public:
     virtual bool IsValid() const;  // 12
 };
 
+// Partial view: the virtual functions after the last one here are left out.
 class IPackageData
 {
 public:
     virtual ~IPackageData();  // 00
 };
 
+template <class Base>
+class BGSNamedPackageData : public Base
+{
+public:
+    std::uint64_t NameAndFlags;  // 08
+};
+
+template <class Base, class V>
+class BGSPackageDataBasicTemplate : public BGSNamedPackageData<Base>
+{
+public:
+    V Data;  // 10
+};
+
+template <class Base, class V>
+class BGSPackageDataSaveableTemplate : public BGSPackageDataBasicTemplate<Base, V>
+{
+};
+
 // A number of a package.
-class BGSPackageDataFloat : public IPackageData
+class BGSPackageDataFloat : public BGSPackageDataSaveableTemplate<IPackageData, float>
 {
 public:
     // The number itself.
-    float GetValue() const { return fValue; }
-
-    std::uint64_t unk08;   // 08
-    float         fValue;  // 10
+    float QData() const { return Data; }
 };
-static_assert(offsetof(BGSPackageDataFloat, fValue) == 0x10, "BGSPackageDataFloat value offset");
 
 // Who runs a procedure, and with what data.
 class BGSProcessParams
@@ -437,14 +523,14 @@ class IProcedure
 {
 public:
     virtual ~IProcedure();  // 00
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
+    virtual void Slot01();  // 01
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
+    virtual void Slot05();  // 05
+    virtual void Slot06();  // 06
+    virtual void Slot07();  // 07
+    virtual void Slot08();  // 08
     virtual void InitExecState(BGSProcessContext& arContext) const;  // 09
     virtual void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const;  // 0A
 };
@@ -462,7 +548,7 @@ protected:
     float GetFloatParam(const BGSProcessContext& a_context, std::uint32_t a_index, float a_default) const
     {
         const BGSPackageDataFloat* data = static_cast<const BGSPackageDataFloat*>(Parameters.GetParam(a_index, a_context.rParams.GetDataList()));
-        return data ? data->GetValue() : a_default;
+        return data ? data->QData() : a_default;
     }
 };
 static_assert(sizeof(BGSProcedureBase) == 0x38, "BGSProcedureBase size");

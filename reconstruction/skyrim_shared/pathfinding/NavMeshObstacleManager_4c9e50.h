@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTHashMap::size and BSTHashMap::empty, from CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
@@ -14,8 +14,9 @@
 // ReleaseQueues, Function4d3f50, Function4d4510, g_obstacleLock31ecc80, kObstacleMemContext, g_frameTime3275608: GUESS(low); as in the merged units that have them
 // kWaitingForPause, kSwapInterval, Function4cbce0, Function4cd090, Function4cbc60, Key, Value, unk00, unk08, unk14, unk18, unk20, unk28, unk008, unk00A, unk00C, unk010, unk1D8: GUESS(low)
 // CellAttachDetachEvent: EXE_RTTI; the event sink is the base of the manager in the run-time type information of the image
-// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext, BSReadWriteLock, BSWriteLockGuard: declared in the included headers
+// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
+// BSTEventSink::ProcessEvent, BSTEventSink::a_event, BSTEventSink::a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -23,25 +24,10 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSReadWriteLock.h"
+#include "../../declarations/BSTEventSink.h"
 
 class ObstacleTaskData;
 struct CellAttachDetachEvent;
-template <class Event>
-class BSTEventSource;
-
-enum class BSEventNotifyControl : std::int32_t
-{
-    kContinue = 0
-};
-
-// Receives events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                    // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 // Partial view of the hash table: only its entry counts are used.
 template <class Key, class Value>

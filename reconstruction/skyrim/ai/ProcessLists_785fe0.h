@@ -5,20 +5,28 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_f4.cpp:150 resembles IsBitSet (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:41 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ProcessLists, ProcessLists::highActorHandles, BSTArray, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size, BSTArray::size, BSTArray::data, BSTArray::operator[], a_pos, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array's members belong to its bases there
+// ProcessLists, ProcessLists::highActorHandles, BSTArray::size, BSTArray::data, a_pos, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array's members belong to its bases there
 // ProcessLists::ProcessHighActorsForFastTravel, AIProcess::fLastUpdateHour, IsBitSet, apLeader, afDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
-// TESObjectREFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
-// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
-// Actor, Actor::currentProcess, AIProcess, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsInCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot E3 there and in the listing
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives the callee
-// PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // Calendar, Calendar::GetHour: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_calendar21a05d0: GUESS(low); the name the merged header skyrim_shared/world/Calendar.h gives the global
 // g_player3230778: GUESS(low); the player, spelled as in other merged units
-// Actor::Function6a00c0, Actor::Function69ff80, Actor::Function679d50, ActorPointer, kStillLoadingBit, kDeletedBit, kDisabledBit, kHoursPerDay, kShortestStep, a_word, a_bit, T, unk*, TESObjectREFR::Slot*, Actor::Slot*: GUESS(low); the bit names follow the merged unit skyrim/ai/ProcessLists_77c280.h
+// Actor::Function69ff80, Actor::Function679d50, ActorPointer, kStillLoadingBit, kDeletedBit, kDisabledBit, kHoursPerDay, kShortestStep, a_word, a_bit, T, unk*, TESObjectREFR::Slot*, Actor::Slot*: GUESS(low); the bit names follow the merged unit skyrim/ai/ProcessLists_77c280.h
 // TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the included headers, labelled there
+// BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Allocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
+// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
+// BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
+// Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
+// movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState, ActorState1::unk04, ActorState1::unk11, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14, ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the event bases of the player are left out
+// TESObjectREFR::unk*, Actor::unk*: GUESS(low)
+// AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, MiddleLowProcessData, MiddleHighProcessData, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::IsEscortingPlayer: GUESS(low); the name the merged skyrim_shared/actors/Actor_6a81d0.h gives the callee
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -26,6 +34,7 @@
 
 #include "../../skyrim_shared/forms/TESForm.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../declarations/BSTEventSink.h"
 
 class PlayerCharacter;
 class TESBoundObject;
@@ -45,52 +54,84 @@ inline bool IsBitSet(std::uint32_t a_word, std::uint32_t a_bit)
     return ((a_word >> a_bit) & 1) != 0;
 }
 
-// Partial view of a dynamic array.
-template <class T>
-class BSTArray
+// The heap block of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    std::uint32_t size() const { return _size; }
-    T*            data() const { return static_cast<T*>(_data); }
-    T&            operator[](std::uint32_t a_pos) const { return data()[a_pos]; }
-
     void*         _data;      // 00
     std::uint32_t _capacity;  // 08
     std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-    std::uint32_t unk14;      // 14
 };
+static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
-// What drives an actor. Partial view.
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
+};
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    std::uint32_t size() const { return _size; }
+    T* data() const { return static_cast<T*>(this->_data); }
+    T& operator[](std::uint32_t a_pos) const { return data()[a_pos]; }
+};
+static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
+
+struct MiddleLowProcessData;
+struct MiddleHighProcessData;
+struct HighProcessData;
+
+// Partial view: the members after the last one here are left out.
 class AIProcess
 {
 public:
-    std::uint64_t unk00[9];         // 00
-    float         fLastUpdateHour;  // 48
+    MiddleLowProcessData*  middleLow;        // 000
+    MiddleHighProcessData* middleHigh;       // 008
+    HighProcessData*       high;             // 010
+    std::uint64_t          unk018[6];        // 018
+    float                  fLastUpdateHour;  // 048
 };
-static_assert(offsetof(AIProcess, fLastUpdateHour) == 0x48, "fLastUpdateHour offset");
 
 struct BSAnimationGraphEvent;
 
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
+struct NiPoint3
 {
-public:
-    virtual ~BSTEventSink();  // 00
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
 };
 
-// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+// The base object of a reference, its angle and its place.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// Partial view: the virtual functions after the last one here are left out.
 class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
-// Partial view of a placed reference.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+// A placed reference.
+class TESObjectREFR :
+    public TESForm,                               // 00
+    public BSHandleRefObject,                     // 20
+    public BSTEventSink<BSAnimationGraphEvent>,   // 30
+    public IAnimationGraphManagerHolder           // 38
 {
 public:
+    ~TESObjectREFR() override;  // 00
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -197,44 +238,55 @@ public:
 
     TESWorldSpace* GetWorldSpace() const;  // callee at 0x2f3e00
 
-    TESBoundObject*  objectReference;  // 40
-    float            angle[3];         // 48
-    float            location[3];      // 54
-    TESObjectCELL*   parentCell;       // 60
-    LOADED_REF_DATA* loadedData;       // 68
-    std::uint64_t    unk70[5];         // 70
-    std::uint16_t    refScale;         // 98
-    std::int8_t      modelState;       // 9A
-    bool             preDestroyed;     // 9B
-    std::uint32_t    unk9C;            // 9C
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70; the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// The effects of magic on an object. Partial view: the slots after the destructor are left out.
+struct IMovementInterface
+{
+    virtual ~IMovementInterface();  // 00
+};
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+
+enum class ACTOR_LIFE_STATE : std::uint32_t;
+enum class ATTACK_STATE_ENUM : std::uint32_t;
+enum class FLY_STATE : std::uint32_t;
+enum class KNOCK_STATE_ENUM : std::uint32_t;
+enum class SIT_SLEEP_STATE : std::uint32_t;
+enum class WEAPON_STATE : std::uint32_t;
+
+// Partial view: the virtual functions after the last one here are left out.
 class MagicTarget
 {
 public:
+    struct SpellDispelData;
+
     virtual ~MagicTarget();  // 00
 
-    void*        postUpdateDispelList;  // 08
-    std::uint8_t flags;                 // 10
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-// Partial view: the slots after the destructor are left out.
+// Partial view: the virtual functions after the last one here are left out.
 class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();  // 00
 };
 
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 00
-};
-
-class IMovementState : public IMovementInterface
+// Partial view: the virtual functions after the last one here are left out.
+struct IMovementState : public IMovementInterface
 {
 };
 
@@ -242,21 +294,55 @@ class IMovementState : public IMovementInterface
 class ActorState : public IMovementState
 {
 public:
-    std::uint32_t actorState1;  // 08
-    std::uint32_t actorState2;  // 0C
+    struct ActorState1
+    {
+        std::uint32_t     movingBack : 1;        // 0:00
+        std::uint32_t     movingForward : 1;     // 0:01
+        std::uint32_t     movingRight : 1;       // 0:02
+        std::uint32_t     movingLeft : 1;        // 0:03
+        std::uint32_t     unk04 : 2;             // 0:04
+        std::uint32_t     walking : 1;           // 0:06
+        std::uint32_t     running : 1;           // 0:07
+        std::uint32_t     sprinting : 1;         // 0:08
+        std::uint32_t     sneaking : 1;          // 0:09
+        std::uint32_t     swimming : 1;          // 0:10
+        std::uint32_t     unk11 : 3;             // 0:11
+        SIT_SLEEP_STATE   sitSleepState : 4;     // 0:14
+        FLY_STATE         flyState : 3;          // 0:18
+        ACTOR_LIFE_STATE  lifeState : 4;         // 0:21
+        KNOCK_STATE_ENUM  knockState : 3;        // 0:25
+        ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
+    };
+
+    struct ActorState2
+    {
+        std::uint32_t talkingToPlayer : 1;  // 0:00
+        std::uint32_t forceRun : 1;         // 0:01
+        std::uint32_t forceSneak : 1;       // 0:02
+        std::uint32_t headTracking : 1;     // 0:03
+        std::uint32_t reanimating : 1;      // 0:04
+        WEAPON_STATE  weaponState : 3;      // 0:05
+        std::uint32_t wantBlocking : 1;     // 0:08
+        std::uint32_t flightBlocked : 1;    // 0:09
+        std::uint32_t recoil : 2;           // 0:10
+        std::uint32_t allowFlying : 1;      // 0:12
+        std::uint32_t staggered : 1;        // 0:13
+        std::uint32_t unk14 : 18;           // 0:14
+    };
+
+    ActorState1 actorState1;  // 08
+    ActorState2 actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
-class BSTransformDeltaEvent;
-class bhkCharacterMoveFinishEvent;
-
+// Partial view: the virtual functions after the last one here are left out.
 class IPostAnimationChannelUpdateFunctor
 {
 public:
     virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
-// Partial view of an actor.
+// Partial view: the virtual functions and the members after the last ones here are left out.
 class Actor :
     public TESObjectREFR,                              // 000
     public MagicTarget,                                // 0A0
@@ -267,6 +353,7 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
+    ~Actor() override;  // 00
     virtual void SlotA2();  // A2
     virtual void SlotA3();  // A3
     virtual void SlotA4();  // A4
@@ -334,16 +421,17 @@ public:
     virtual void SlotE2();  // E2
     virtual bool IsInCombat() const;  // E3
 
-    bool Function6a00c0();                          // callee at 0x6a00c0
+    bool IsEscortingPlayer();                          // callee at 0x6a00c0
     bool Function69ff80(PlayerCharacter* apLeader);  // callee at 0x69ff80; guess: tells whether this actor follows the other one
     void Function679d50(float afDelta);             // callee at 0x679d50; guess: carries out what the actor did in that time
 
     std::uint32_t boolBits;           // 0E8
     float         updateTargetTimer;  // 0EC
     std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
     AIProcess*    currentProcess;     // 0F8
 };
-static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 typedef BSPointerHandle<Actor>                                               ActorHandle;
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>> ActorPointer;
@@ -355,8 +443,12 @@ public:
     float GetHour() const;  // callee at 0x645fe0
 };
 
-// The player's own actor. Partial view: its other bases and members are left out.
-class PlayerCharacter : public Actor
+class Character : public Actor
+{
+};
+
+// Partial view: the event bases after the first base are left out.
+class PlayerCharacter : public Character
 {
 };
 
@@ -369,7 +461,7 @@ class ProcessLists
 public:
     void ProcessHighActorsForFastTravel();  // compared: 0x785fe0
 
-    std::uint64_t         unk00[6];          // 00
-    BSTArray<ActorHandle> highActorHandles;  // 30
+    std::uint64_t         unk000[6];          // 000
+    BSTArray<ActorHandle> highActorHandles;  // 030
 };
 static_assert(offsetof(ProcessLists, highActorHandles) == 0x30, "highActorHandles offset");

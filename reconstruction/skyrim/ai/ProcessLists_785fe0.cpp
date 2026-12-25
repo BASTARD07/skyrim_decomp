@@ -26,7 +26,7 @@ void ProcessLists::ProcessHighActorsForFastTravel()
                 if (passed < kShortestStep) {
                     passed = 0.0F;
                 }
-                if (!actor->Function6a00c0() && !actor->Function69ff80(g_player3230778)) {
+                if (!actor->IsEscortingPlayer() && !actor->Function69ff80(g_player3230778)) {
                     actor->Function679d50(passed);
                 }
             }

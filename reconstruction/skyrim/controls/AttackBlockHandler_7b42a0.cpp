@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information).
 // Code origin: adapted from f4blk_140f40000_b_f2.cpp:154 and f4blk_140f40000_8_f2.cpp:513; offsets, sizes and order come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -12,13 +12,13 @@
 // Handles the right attack button: draws the weapon, casts the right hand's spell, or starts, continues and ends an attack.
 void AttackBlockHandler::HandleRightAttackEvent(const ButtonEvent* a_event)
 {
-    if (g_player3230778->actorState2.weaponState < kDrawn && a_event->QJustPressed()) {
+    if (g_player3230778->actorState2.weaponState < WEAPON_STATE::kDrawn && a_event->QJustPressed()) {
         g_player3230778->DrawWeaponMagicHands(true);
         return;
     }
 
-    if (g_player3230778->HasCastableSpell(MagicSystem::kRightHand) && !g_player3230778->WantsBlocking()) {
-        HandleMagicEvent(a_event, MagicSystem::kRightHand);
+    if (g_player3230778->HasCastableSpell(MagicSystem::CastingSource::kRightHand) && !g_player3230778->WantsBlocking()) {
+        HandleMagicEvent(a_event, MagicSystem::CastingSource::kRightHand);
         return;
     }
 

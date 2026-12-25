@@ -28,10 +28,10 @@ void Actor::CastPermanentMagic(bool abReset, bool abActorBase, bool abRace, bool
 
         if (abActorBase) {
             const TESActorBase* actorBase = static_cast<const TESActorBase*>(data.objectReference);
-            if (actorBase && actorBase->actorSpells.actorEffects) {
-                std::uint32_t spellCount = actorBase->actorSpells.actorEffects->numSpells;
+            if (actorBase && actorBase->actorEffects) {
+                std::uint32_t spellCount = actorBase->actorEffects->numSpells;
                 for (std::uint32_t i = 0; i < spellCount; ++i) {
-                    if (castPermanentMagic.Function5cfde0(actorBase->actorSpells.actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
+                    if (castPermanentMagic.Function5cfde0(actorBase->actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
                         i = spellCount;
                     }
                 }
@@ -40,10 +40,10 @@ void Actor::CastPermanentMagic(bool abReset, bool abActorBase, bool abRace, bool
 
         if (abRace) {
             const TESRace* actorRace = race;
-            if (actorRace && actorRace->actorSpells.actorEffects) {
-                std::uint32_t raceSpellCount = actorRace->actorSpells.actorEffects->numSpells;
+            if (actorRace && actorRace->actorEffects) {
+                std::uint32_t raceSpellCount = actorRace->actorEffects->numSpells;
                 for (std::uint32_t i = 0; i < raceSpellCount; ++i) {
-                    if (castPermanentMagic.Function5cfde0(actorRace->actorSpells.actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
+                    if (castPermanentMagic.Function5cfde0(actorRace->actorEffects->spells[i]) != BSContainer::ForEachResult::kContinue) {
                         i = raceSpellCount;
                     }
                 }
@@ -58,7 +58,7 @@ void Actor::CastPermanentMagic(bool abReset, bool abActorBase, bool abRace, bool
     }
 
     if (abEvery) {
-        TESForm* form = GetDefaultObject(kEveryActorAbility);
+        TESForm* form = BGSDefaultObjectManager::GetDefaultObject(kEveryActorAbility);
         if (form && caster) {
             SpellItem* spell = dynamic_cast<SpellItem*>(form);
             if (spell) {

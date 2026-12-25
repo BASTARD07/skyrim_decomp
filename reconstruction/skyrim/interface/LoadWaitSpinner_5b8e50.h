@@ -1,17 +1,19 @@
 // Source exposure: mixed (the pinned image listing; community declarations and helper bodies; the executable's RTTI; CrashLogger PDB names).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LoadWaitSpinner, IMenu, BSTEventSink, BSSystemEvent, BSGamerProfileEvent, BGSSaveLoadManagerEvent, BGSSaveLoadManager, BSTEventSource, BSSaveDataEvent, RaceSexMenuEvent::NameChangedEvent: EXE_RTTI
+// LoadWaitSpinner, IMenu, BSSystemEvent, BSGamerProfileEvent, BGSSaveLoadManagerEvent, BGSSaveLoadManager, BSTEventSource, BSSaveDataEvent, RaceSexMenuEvent::NameChangedEvent: EXE_RTTI
 // sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSSpinLock: from the included headers, labelled there
 // LoadWaitSpinner::~LoadWaitSpinner, LoadWaitSpinner::ProcessMessage, root, unk60, fadeIn, IMenu::~IMenu, Accept, PostCreate, Unk_03, IMenu::ProcessMessage, a_processor, a_message, CallbackProcessor, uiMovie, GFxMovieView, depthPriority, menuFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessage, menu, UI_MESSAGE_TYPE, kUpdate, kShow, kHide, UI_MESSAGE_RESULTS, kHandled, kIgnore, kPassOn, IUIMessageData, IUIMessageData::~IUIMessageData, BSUIMessageData, BSUIMessageData::~BSUIMessageData, str, fixedStr, BSUIMessageData::Data, b, u, f, p, BSFixedString, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSink::~BSTEventSink, ProcessEvent, a_event, a_eventSource, BSEventNotifyControl, InterfaceStrings, loadWaitSpinner, UIMessage::type, a_sink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InterfaceStrings, loadWaitSpinner, UIMessage::type, a_sink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::GetType, ObjectInterface, ValueType, kObject, kArray, kDisplayObject, kTypeMask, a_name, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadWaitSpinner::Function5b9170, LoadWaitSpinner::Function5b91b0, Function5b9680, GFxValue::IsObjectType, a_type, kSaveStarted, kSaveEnded, kListen, SpinnerUpdate: GUESS(low)
 // objectInterface, GFxValue::type, GFxValue::object, a_object, a_isDisplayObject, g_interfaceStrings21a05c8, g_saveLoadManager3223e60, g_fadeInMethod18f51d0, g_fadeOutMethod18f51e0, unk*: GUESS(low)
 // Adapted bodies: GFxValue::IsObjectType, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691 (GFxValue::IsObject) (MIT).
+// BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSEventNotifyControl: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -19,6 +21,7 @@
 
 #include "bscore/BSSpinLock.h"
 #include "bscore/BSTArray.h"
+#include "declarations/BSTEventSink.h"
 
 class BSSaveDataEvent;
 class BSSystemEvent;
@@ -35,9 +38,9 @@ class GFxMovieView;
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& a_rhs) const { return data == a_rhs.data; }
+    bool operator==(const BSFixedString& a_rhs) const { return _data == a_rhs._data; }
 
-    const char* data;  // 00
+    const char* _data;  // 00
 };
 
 // A value handed to or taken from a movie.
@@ -149,19 +152,6 @@ public:
     std::uint64_t unk20[2];       // 20
 };
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
-
-enum class BSEventNotifyControl : std::int32_t;
-
-template <class Event>
-class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                                     // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 template <class Event>
 class BSTEventSource

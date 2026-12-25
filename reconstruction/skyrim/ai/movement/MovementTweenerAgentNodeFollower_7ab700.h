@@ -10,17 +10,24 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/niconsolerenderer.cpp:22184 resembles operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/niconsolerenderer.cpp:22225 resembles operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_1_o2.cpp:241 resembles operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// MovementTweenerAgentNodeFollower, MovementTweenerAgent, MovementAgent, IMovementTweenerAgent, IPipelineStageInterface, ITweenerNodeFollowerSetup, IMovementInterface: EXE_RTTI; bases and slot numbers from the class's tables
+// MovementTweenerAgentNodeFollower, MovementTweenerAgent, MovementAgent, IMovementTweenerAgent, IPipelineStageInterface, ITweenerNodeFollowerSetup: EXE_RTTI; bases and slot numbers from the class's tables
 // MovementTweenerAgentNodeFollower::Update, MovementTweenerAgentNodeFollower::pRegisterInterface, MovementTweenerAgentNodeFollower::MyID, MovementTweenerAgentNodeFollower::hActor, MovementTweenerAgentNodeFollower::spNodeToFollow, MovementTweenerAgentNodeFollower::Lock, IMovementTweenerAgent::Update, MovementHandlerOutputDataSmallDelta, MovementTweenerAgentOutputData, MovementTweenerAgentOutputData::DeltaVector, IMovementControllerRegisterInterface, arData, arRetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, NiPoint3, NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject, NiAVObject::world, a_rhs, a_x, a_y, a_z, a_transform, TESObjectREFR, Actor, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the node's world transform 0x7C into it as there
-// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, NiPoint3, NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject, NiAVObject::world, a_rhs, a_x, a_y, a_z, a_transform, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the node's world transform 0x7C into it as there
 // TESObjectREFR::Slot*: GUESS(low); placeholders
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetTransform: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, a_handle, a_out, value_type: GUESS(low); named as in the merged header skyrim_shared/saveload/HandleManager18ff80_442be0.h
 // g_zeroPoint331c458: GUESS(low); the zero point, spelled as in other merged units
 // MovementTweenerAgentOutputData::rotation, NiMatrix3::SetToIdentity, a_lhs, a_vector, a_matrix, lock, actor, transform, offset, difference, ActorPointer, T, unk*, *::Slot*: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, TESForm, NiPointer, BSPointerHandle, BSPointerHandleLookup, BSPointerHandleSmartPointer, BSHandleRefObject: from the included headers, labelled there
+// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, LOADED_REF_DATA, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the last members of a reference stand 8 bytes further on in this build
+// BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of a reference as the run-time type information of the image has them
+// Actor, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, AIProcess, MagicTarget, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorValueOwner, ActorState, ActorState::ActorState1, ActorState::ActorState2, actorState1, actorState2, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the bases of an actor as the run-time type information of the image has them
+// movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState, ActorState1::unk04, ActorState1::unk11, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14, ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::unk*, Actor::unk*: GUESS(low)
+// NiCollisionObject, NiNode, parent, parentIndex, collisionObject, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::unk3C: GUESS(low)
+// BSTEventSink, BSTEventSource, BSEventNotifyControl, NiRefObject, NiObject, NiObjectNET: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -29,10 +36,11 @@
 #include "../../../bscore/BSReadWriteLock.h"
 #include "../../../skyrim_shared/forms/TESForm.h"
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "declarations/NiObjectNET.h"
+#include "declarations/BSTEventSink.h"
 
-class NiPoint3
+struct NiPoint3
 {
-public:
     NiPoint3() : x(0.0F), y(0.0F), z(0.0F) {}
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
 
@@ -59,9 +67,8 @@ inline NiPoint3 operator-(const NiPoint3& a_lhs, const NiPoint3& a_rhs)
     return difference;
 }
 
-class NiMatrix3
+struct NiMatrix3
 {
-public:
     // Makes this the rotation that turns nothing.
     void SetToIdentity()
     {
@@ -99,21 +106,22 @@ static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 extern const NiPoint3 g_zeroPoint331c458;  // rva: 0x331c458
 
-// A node of the scene. Partial view: the slots after the destructor are left out.
-class NiAVObject
+class NiCollisionObject;
+
+// Partial view: the virtual functions after the last one here are left out.
+class NiAVObject : public NiObjectNET
 {
 public:
-    virtual ~NiAVObject();  // 00
+    ~NiAVObject() override;  // 00
 
-    std::uint32_t refCount;   // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint64_t unk10[4];   // 10
-    NiAVObject*   parent;     // 30
-    std::uint32_t unk38[4];   // 38
-    NiTransform   local;      // 48
-    NiTransform   world;      // 7C
+    NiNode*                      parent;           // 30
+    std::uint32_t                parentIndex;      // 38
+    std::uint32_t                unk3C;            // 3C
+    NiPointer<NiCollisionObject> collisionObject;  // 40
+    NiTransform                  local;            // 48
+    NiTransform                  world;            // 7C
 };
-static_assert(offsetof(NiAVObject, world) == 0x7C, "world offset");
+static_assert(offsetof(NiAVObject, world) == 0x7C, "NiAVObject::world offset");
 
 class TESBoundObject;
 class TESObjectCELL;
@@ -121,148 +129,154 @@ struct LOADED_REF_DATA;
 
 struct BSAnimationGraphEvent;
 
-// Hears events of one kind. Partial view: the slot after the destructor is left out.
-template <class Event>
-class BSTEventSink
+// The base object of a reference, its angle and its place.
+struct OBJ_REFR
 {
-public:
-    virtual ~BSTEventSink();  // 00
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
 };
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+// Partial view: the virtual functions after the last one here are left out.
 class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
-// Partial view of a placed reference.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+// Partial view: the virtual functions after the last one here are left out.
+class TESObjectREFR :
+    public TESForm,                               // 00
+    public BSHandleRefObject,                     // 20
+    public BSTEventSink<BSAnimationGraphEvent>,   // 30
+    public IAnimationGraphManagerHolder           // 38
 {
 public:
     void GetTransform(NiTransform& a_transform) const;  // callee at 0x2eee20
 
-    virtual void Slot3B();  // 3B
-    virtual void Slot3C();  // 3C
-    virtual void Slot3D();  // 3D
-    virtual void Slot3E();  // 3E
-    virtual void Slot3F();  // 3F
-    virtual void Slot40();  // 40
-    virtual void Slot41();  // 41
-    virtual void Slot42();  // 42
-    virtual void Slot43();  // 43
-    virtual void Slot44();  // 44
-    virtual void Slot45();  // 45
-    virtual void Slot46();  // 46
-    virtual void Slot47();  // 47
-    virtual void Slot48();  // 48
-    virtual void Slot49();  // 49
-    virtual void Slot4A();  // 4A
-    virtual void Slot4B();  // 4B
-    virtual void Slot4C();  // 4C
-    virtual void Slot4D();  // 4D
-    virtual void Slot4E();  // 4E
-    virtual void Slot4F();  // 4F
-    virtual void Slot50();  // 50
-    virtual void Slot51();  // 51
-    virtual void Slot52();  // 52
-    virtual void Slot53();  // 53
-    virtual void Slot54();  // 54
-    virtual void Slot55();  // 55
-    virtual void Slot56();  // 56
-    virtual void Slot57();  // 57
-    virtual void Slot58();  // 58
-    virtual void Slot59();  // 59
-    virtual void Slot5A();  // 5A
-    virtual void Slot5B();  // 5B
-    virtual void Slot5C();  // 5C
-    virtual void Slot5D();  // 5D
-    virtual void Slot5E();  // 5E
-    virtual void Slot5F();  // 5F
-    virtual void Slot60();  // 60
-    virtual void Slot61();  // 61
-    virtual void Slot62();  // 62
-    virtual void Slot63();  // 63
-    virtual void Slot64();  // 64
-    virtual void Slot65();  // 65
-    virtual void Slot66();  // 66
-    virtual void Slot67();  // 67
-    virtual void Slot68();  // 68
-    virtual void Slot69();  // 69
-    virtual void Slot6A();  // 6A
-    virtual void Slot6B();  // 6B
-    virtual void Slot6C();  // 6C
-    virtual void Slot6D();  // 6D
-    virtual void Slot6E();  // 6E
-    virtual void Slot6F();  // 6F
-    virtual void Slot70();  // 70
-    virtual void Slot71();  // 71
-    virtual void Slot72();  // 72
-    virtual void Slot73();  // 73
-    virtual void Slot74();  // 74
-    virtual void Slot75();  // 75
-    virtual void Slot76();  // 76
-    virtual void Slot77();  // 77
-    virtual void Slot78();  // 78
-    virtual void Slot79();  // 79
-    virtual void Slot7A();  // 7A
-    virtual void Slot7B();  // 7B
-    virtual void Slot7C();  // 7C
-    virtual void Slot7D();  // 7D
-    virtual void Slot7E();  // 7E
-    virtual void Slot7F();  // 7F
-    virtual void Slot80();  // 80
-    virtual void Slot81();  // 81
-    virtual void Slot82();  // 82
-    virtual void Slot83();  // 83
-    virtual void Slot84();  // 84
-    virtual void Slot85();  // 85
-    virtual void Slot86();  // 86
-    virtual void Slot87();  // 87
-    virtual void Slot88();  // 88
-    virtual void Slot89();  // 89
-    virtual void Slot8A();  // 8A
-    virtual void Slot8B();  // 8B
-    virtual void Slot8C();  // 8C
-    virtual void Slot8D();  // 8D
-    virtual void Slot8E();  // 8E
-    virtual void Slot8F();  // 8F
-    virtual void Slot90();  // 90
-    virtual void Slot91();  // 91
-    virtual void Slot92();  // 92
-    virtual void Slot93();  // 93
-    virtual void Slot94();  // 94
-    virtual void Slot95();  // 95
-    virtual void Slot96();  // 96
-    virtual void Slot97();  // 97
-    virtual void Slot98();  // 98
-    virtual void Slot99();  // 99
-    virtual void Slot9A();  // 9A
-    virtual void Slot9B();  // 9B
-    virtual void Slot9C();  // 9C
-    virtual void Slot9D();  // 9D
-    virtual void Slot9E();  // 9E
-    virtual void Slot9F();  // 9F
-    virtual void SlotA0();  // A0
-    virtual void SlotA1();  // A1
-
-    TESBoundObject*  objectReference;  // 40
-    float            angle[3];         // 48
-    float            location[3];      // 54
-    TESObjectCELL*   parentCell;       // 60
-    LOADED_REF_DATA* loadedData;       // 68
-    std::uint64_t    unk70[5];         // 70
-    std::uint16_t    refScale;         // 98
-    std::int8_t      modelState;       // 9A
-    bool             preDestroyed;     // 9B
-    std::uint32_t    unk9C;            // 9C
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[4];      // 70; the extra data list
+    std::uint64_t    unk90;         // 90
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// Partial view: what an actor adds to a reference is not used here.
-class Actor : public TESObjectREFR
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+class AIProcess;
+enum class ACTOR_LIFE_STATE : std::uint32_t;
+enum class ATTACK_STATE_ENUM : std::uint32_t;
+enum class FLY_STATE : std::uint32_t;
+enum class KNOCK_STATE_ENUM : std::uint32_t;
+enum class SIT_SLEEP_STATE : std::uint32_t;
+enum class WEAPON_STATE : std::uint32_t;
+
+// Partial view: the virtual functions after the last one here are left out.
+class MagicTarget
+{
+public:
+    struct SpellDispelData;
+
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the virtual functions after the last one here are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+struct IMovementInterface
+{
+    virtual ~IMovementInterface();  // 00
+};
+
+// Partial view: the virtual functions after the last one here are left out.
+struct IMovementState : public IMovementInterface
 {
 };
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    struct ActorState1
+    {
+        std::uint32_t     movingBack : 1;        // 0:00
+        std::uint32_t     movingForward : 1;     // 0:01
+        std::uint32_t     movingRight : 1;       // 0:02
+        std::uint32_t     movingLeft : 1;        // 0:03
+        std::uint32_t     unk04 : 2;             // 0:04
+        std::uint32_t     walking : 1;           // 0:06
+        std::uint32_t     running : 1;           // 0:07
+        std::uint32_t     sprinting : 1;         // 0:08
+        std::uint32_t     sneaking : 1;          // 0:09
+        std::uint32_t     swimming : 1;          // 0:10
+        std::uint32_t     unk11 : 3;             // 0:11
+        SIT_SLEEP_STATE   sitSleepState : 4;     // 0:14
+        FLY_STATE         flyState : 3;          // 0:18
+        ACTOR_LIFE_STATE  lifeState : 4;         // 0:21
+        KNOCK_STATE_ENUM  knockState : 3;        // 0:25
+        ATTACK_STATE_ENUM meleeAttackState : 4;  // 0:28
+    };
+
+    struct ActorState2
+    {
+        std::uint32_t talkingToPlayer : 1;  // 0:00
+        std::uint32_t forceRun : 1;         // 0:01
+        std::uint32_t forceSneak : 1;       // 0:02
+        std::uint32_t headTracking : 1;     // 0:03
+        std::uint32_t reanimating : 1;      // 0:04
+        WEAPON_STATE  weaponState : 3;      // 0:05
+        std::uint32_t wantBlocking : 1;     // 0:08
+        std::uint32_t flightBlocked : 1;    // 0:09
+        std::uint32_t recoil : 2;           // 0:10
+        std::uint32_t allowFlying : 1;      // 0:12
+        std::uint32_t staggered : 1;        // 0:13
+        std::uint32_t unk14 : 18;           // 0:14
+    };
+
+    ActorState1 actorState1;  // 08
+    ActorState2 actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+// Partial view: the virtual functions after the last one here are left out.
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view: the virtual functions and the members after the last ones here are left out.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
+{
+public:
+    std::uint32_t boolBits;           // 0E8
+    float         updateTargetTimer;  // 0EC
+    std::uint32_t criticalStage;      // 0F0
+    std::uint32_t unk0F4;             // 0F4
+    AIProcess*    currentProcess;     // 0F8
+};
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
@@ -333,11 +347,6 @@ struct IMovementTweenerAgent : public IPipelineStageInterface
 
 class MovementTweenerAgent : public MovementAgent, public IMovementTweenerAgent
 {
-};
-
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();  // 00
 };
 
 class ITweenerNodeFollowerSetup : public IMovementInterface

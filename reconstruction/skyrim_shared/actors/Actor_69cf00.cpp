@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; merged units; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_3_f4.cpp:299
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469, include/RE/B/BSTArray.h:486, include/RE/B/BSTArray.h:489 and include/RE/B/BSTArray.h:493 resemble BSTArray::operator[], data, begin and end (not opened while drafting; the shape follows the merged skyrim/ai/ProcessLists_786610.h; MIT)

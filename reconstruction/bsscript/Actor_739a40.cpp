@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from f4blk_140db0000_4_o2.cpp:594 and corrected to the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -40,7 +40,9 @@ void Actor::DoReset3D(bool a_updateWeight)
         g_taskQueue3242650->Function668b50(this);
         return;
     }
-    currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(kModel | kSkin | kHead | kScale));
+    currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(
+        static_cast<std::uint32_t>(RESET_3D_FLAGS::kModel) | static_cast<std::uint32_t>(RESET_3D_FLAGS::kSkin) |
+        static_cast<std::uint32_t>(RESET_3D_FLAGS::kHead) | static_cast<std::uint32_t>(RESET_3D_FLAGS::kScale)));
     currentProcess->Update3DModel_Impl(this);
     if (Function6af250() == 0) {
         currentProcess->SetHeight(0.0f);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; sibling symbol map; community headers; CrashLogger PDB names; the image's class tables; the pinned image listing).
+// Source exposure: mixed (sibling sources; sibling symbol map; community headers; CrashLogger PDB names; the image's class tables; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from f4blk_1405f0000_1_f4.cpp:146 and the merged headers named under Adapted bodies; checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_1_f4.cpp:146
@@ -21,6 +21,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427f0000_b_o2.cpp:72 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_b_o2_mbstarray.cpp:42 resembles BSTArray::AddUninitialized (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_4_o2.cpp:43 resembles BSTArray::ConstructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,17 +34,17 @@ class TESQuest;
 
 constexpr std::uint32_t BSTArrayNoIndex = 0xFFFFFFFF;
 
-// The heap block of an engine array.
+// The heap block of an array.
 class BSTArrayHeapAllocator
 {
 public:
     BSTArrayHeapAllocator();   // callee at 0xce0cb0
     ~BSTArrayHeapAllocator();  // callee at 0xce0f30
-
     void Free();  // callee at 0xce0ed0
 
     void*         _data;      // 00
     std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
@@ -52,9 +53,8 @@ class BSTArrayBase
 {
 public:
     // How the growth step reaches the storage of the array it works for.
-    class IAllocatorFunctor
+    struct IAllocatorFunctor
     {
-    public:
         virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) = 0;           // 00
         virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount,
                                 std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount,
@@ -71,8 +71,9 @@ public:
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elemSize);  // callee at 0xce0a20
 
     std::uint32_t _size;  // 00
+    std::uint32_t unk04;  // 04
 };
-static_assert(sizeof(BSTArrayBase) == 0x4, "BSTArrayBase size");
+static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
 
 // Works on the storage of one array.
 template <class Allocator>

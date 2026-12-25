@@ -11,7 +11,7 @@
 void ActorProcess::SetCommandingActor(const ActorHandle& ahCommandingActor, Actor* apProcessOwner, ActiveEffect* apCommandEffect)
 {
     if (middleHigh) {
-        BSSpinLockGuard guard(g_commandedActorsLock32442a0);
+        BSSpinLockGuard guard(&g_commandedActorsLock32442a0);
         if (middleHigh->commandingActor.handle != ahCommandingActor.handle || g_saveLoadGame3223e18->GetFlag(BGSSaveLoadGame::kLoadingBit)) {
             CommandedActorData commandedActorData(apCommandEffect);
             commandedActorData.commandedActor = ActorHandle{ apProcessOwner ? apProcessOwner->CreateRefHandle().handle : g_invalidHandle219e55c };

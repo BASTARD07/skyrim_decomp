@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; merged units; CrashLogger PDB names; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_3_o2.cpp:45
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -18,9 +18,9 @@ enum class ExtraDataType : std::uint32_t;
 
 struct NiPoint3
 {
-    float x;
-    float y;
-    float z;
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
 };
 
 // guess: the save version whose float values are stored as half floats.
