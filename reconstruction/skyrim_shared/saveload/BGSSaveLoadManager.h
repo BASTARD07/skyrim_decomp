@@ -65,6 +65,7 @@ struct FixedString260
     bool Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x19ebc0
 
     // The text, or an empty one when none was written.
+    // literal: OBSERVED; empty string
     const char* c_str() const { return text ? text : ""; }
 
     char          buffer[260];  // 000
