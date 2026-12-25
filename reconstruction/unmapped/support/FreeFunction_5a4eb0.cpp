@@ -6,10 +6,14 @@
 // CI hash: 0x5a4eb0 ?stbi__parse_huffman_block@StbImageA@@YAHPEAUstbi__zbuf@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:69
 // Adapted bodies: stbi__parse_huffman_block.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp
+// Adapted bodies: stbi__zhuffman_decode.
 #include "FreeFunction_5a4eb0.h"
 
 namespace StbImageA
 {
+// Decodes one symbol, from the fast table when the code is short.
+// stb declares it stbi_inline, which is forced inlining for Visual C++.
 __forceinline int stbi__zhuffman_decode(stbi__zbuf *a, stbi__zhuffman *z)
 {
    int b,s;

@@ -10,6 +10,7 @@
 
 namespace StbImageC
 {
+// Reverses the order of the low 16 bits.
 static inline int stbi__bitreverse16(int n)
 {
    n = ((n & 0xAAAA) >>  1) | ((n & 0x5555) << 1);
@@ -19,6 +20,7 @@ static inline int stbi__bitreverse16(int n)
    return n;
 }
 
+// Reverses a code of the given length.
 static inline int stbi__bit_reverse(int v, int bits)
 {
    return stbi__bitreverse16(v) >> (16-bits);
