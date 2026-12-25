@@ -42963,6 +42963,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsinput/SixaxisEvent_7b1740` | `PlayerControls::Function7b1740` (GUESS) | `sse-steam-1-7-104` / `0x7b1740` / 34 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1740.json` | matched | full | - |
 | `unmapped/support/Obj7b1770` | `Function7b1770` (GUESS) | `sse-steam-1-7-104` / `0x7b1770` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1770.json` | matched | full | - |
 | `unmapped/support/Obj7b1780` | `Function7b1780` (GUESS) | `sse-steam-1-7-104` / `0x7b1780` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1780.json` | matched | full | - |
+| `bsinput/SixaxisEvent_7b1790` | `PlayerControls::Function7b1790` (GUESS) | `sse-steam-1-7-104` / `0x7b1790` / 193 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7b1790.json` | matched | full | - |
 | `unmapped/support/Obj7b1860` | `Function7b1860` (GUESS) | `sse-steam-1-7-104` / `0x7b1860` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1860.json` | matched | full | - |
 | `unmapped/support/Obj7b1870` | `Function7b1870` (GUESS) | `sse-steam-1-7-104` / `0x7b1870` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1870.json` | matched | full | - |
 | `unmapped/support/Obj7b1880` | `Function7b1880` (GUESS) | `sse-steam-1-7-104` / `0x7b1880` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1880.json` | matched | full | - |
