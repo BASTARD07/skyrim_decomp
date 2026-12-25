@@ -13,7 +13,7 @@
 void BSAnimationGraphManager::Functionbc0a40(const bool& a_flag)
 {
     BSSpinLockGuard guard(updateLock);
-    for (auto graph = graphs.begin(), last = graphs.end(); graph != last; ++graph) {
+    for (auto graph = graphs.Begin(), last = graphs.End(); graph != last; ++graph) {
         (*graph)->Functionbcf480(a_flag);
     }
 }

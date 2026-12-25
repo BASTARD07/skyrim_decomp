@@ -7,13 +7,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_f_o2.cpp:57 resembles the locked walk: an instance of ForEachAnimationGraph (opened after the draft matched; a relative, not the same function; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140470000_f_o2.cpp:580 resembles BSTSmartPointer::operator-> (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14249e3b0.cpp:79 resembles BSTSmallArray::empty (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_2_o2.cpp:226 resembles BSTSmallArray::begin and BSTSmallArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_2_o2.cpp:226 resembles BSTSmallArray::Begin and BSTSmallArray::End (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:182 resembles BSTArrayIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403969c0.cpp:41 resembles BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:108 resembles BSTArrayIterator::operator++ and BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSAnimationGraphManager, BSAnimationGraphManager::~BSAnimationGraphManager, boundChannels, bumpedChannels, graphs, updateLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the reference-counted base, placed directly in this view
-// BSTSmartPointer, operator->, _ptr, BSTArray, _capacity, _size, heap, local, data, size, empty, begin, end: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer, operator->, _ptr, BSTArray, _capacity, _size, heap, local, data, size, empty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the allocator base
 // BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class builds it from an allocator base and a size base, and its _capacity shares a word with the inline flag
 // BSAnimationGraphChannel, BShkbAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,6 +22,8 @@
 // operator bool: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sub_140AEF530: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionbc0480, guard, succeeded, graph, last, unk04, unk0C, unk58, unk70: GUESS(low)
+// BSTSmallArray::End: SYMBOLS(tesv-2013-map); an iterator getter of the engine arrays, as in the merged bscore/BSTArrayIterator.h
+// BSTSmallArray::Begin: GUESS(low); its counterpart for the first element
 #pragma once
 
 #include <cstddef>
@@ -85,12 +87,10 @@ struct BSTSmallArray
     std::uint32_t size() const { return _size; }
     // True when there is no entry.
     bool empty() const { return size() == 0; }
-    // NOTE: begin and end give an iterator here and a plain pointer in BSAnimationGraphManager_bc1a80.h. Each unit matches
-    // only with its own form; why the original differed is not known.
     // The first entry, or null when there is none.
-    BSTArrayIterator<T> begin() { return empty() ? nullptr : data(); }
+    BSTArrayIterator<T> Begin() { return empty() ? nullptr : data(); }
     // One past the last entry, or null when there is none.
-    BSTArrayIterator<T> end() { return empty() ? nullptr : data() + size(); }
+    BSTArrayIterator<T> End() { return empty() ? nullptr : data() + size(); }
 
     std::int32_t _capacity;  // 00; negative while the entries are stored inside
     std::uint32_t unk04;     // 04

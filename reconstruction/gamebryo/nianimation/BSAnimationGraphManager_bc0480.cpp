@@ -14,7 +14,7 @@ bool BSAnimationGraphManager::Functionbc0480()
 {
     BSSpinLockGuard guard(updateLock);
     bool            succeeded = true;
-    for (auto graph = graphs.begin(), last = graphs.end(); graph != last; ++graph) {
+    for (auto graph = graphs.Begin(), last = graphs.End(); graph != last; ++graph) {
         if (*graph) {
             succeeded &= (*graph)->sub_140AEF530();
         }
