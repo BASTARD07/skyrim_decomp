@@ -14,20 +14,26 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR, TESForm, ScriptEventSourceHolder, BSTEventSource, ObjectRefHandle, BSHandleRefObject, DeleteThis, IncRefCount, DecRefCount, kRefCountMask, NiPointer, reset, get, a_rhs, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:368 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:19 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESObjectREFR, TESForm, ScriptEventSourceHolder, BSTEventSource, ObjectRefHandle, BSHandleRefObject, DeleteThis, NiRefObject::_refCount, IncRefCount, DecRefCount, kRefCountMask, NiPointer, reset, get, a_rhs, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags, ExtraDataList, ExtraDataList::_extraData, BaseExtraList::data, BaseExtraList::presence, _lock, AddChange, a_changeFlags, kLockExtra, formFlags, formID, inGameFormFlags, formType, TESLockChangedEvent, lockedObject, SendEvent, a_event, REFR_LOCK, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLockData, GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/extradata/ExtraDataList_163940.h
 // RemoveLock: GUESS(low); the name of the merged unit skyrim_shared/extradata/BSExtraDataList.h
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
-// refCount, ptr, handle, HandleEntry, HandleEntry::flags, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, Lookup, BSPointerHandleSmartPointer, ObjectRefHandlePtr, a_out, unk04, unk0C: GUESS(low); the names of the merged unit skyrim_shared/refs/BSPointerHandleLookup.h
+// ptr, handle, HandleEntry, HandleEntry::flags, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, Lookup, BSPointerHandleSmartPointer, a_out, unk04, unk0C: GUESS(low); the names of the merged unit skyrim_shared/refs/BSPointerHandleLookup.h
 // SendLockChanged: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function there
 // GetHandle, ChangeFlags, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Attach: GUESS(low); the name of the merged unit bscore/CountedReference.h
-// Function3011f0, a_object, lockChangedEvent, old, entry, index, age, Unk01..Unk09, unk*: GUESS(low)
+// BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// lockOwner, lockCount: GUESS(low)
+// Function3011f0, ObjectRefHandlePtr, a_object, lockChangedEvent, old, entry, index, age, Unk01..Unk09, unk*: GUESS(low)
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
 // BaseFormComponent: EXE_RTTI; partial view, the base of a form
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
+// NiRefObject: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -35,34 +41,38 @@
 
 #include <intrin.h>
 
-// The count of a reference. Its base NiRefObject is written out here, as in the merged
-// skyrim_shared/refs/BSPointerHandleLookup.h.
-class BSHandleRefObject
+// The base of the counted objects.
+class NiRefObject
 {
 public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
 
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+// The count of a reference and the flags in its low bits.
+class BSHandleRefObject : public NiRefObject
+{
+public:
     void IncRefCount()
     {
         // the count is shared across threads
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&_refCount));
     }
 
     void DecRefCount()
     {
         // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&_refCount)) & kRefCountMask) == 0) {
             DeleteThis();
         }
     }
 
     static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
-static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
+static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 struct HandleEntry
 {
@@ -158,7 +168,7 @@ public:
             const HandleEntry&  entry = g_handleTable[index];
             a_out = static_cast<T*>(entry.ptr);
             if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
-                (static_cast<std::uint32_t>(a_out->refCount) >> kIndexShift) != index) {
+                (a_out->_refCount >> kIndexShift) != index) {
                 a_out.reset();
             }
         } else {
@@ -323,14 +333,47 @@ struct TESLockChangedEvent
 };
 static_assert(sizeof(TESLockChangedEvent) == 0x8, "TESLockChangedEvent size");
 
+// The storage of an array.
+class BSTArrayHeapAllocator
+{
+public:
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+};
+static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
+
+// Sends events of one kind to those who asked for them.
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x2fb290 for TESLockChangedEvent
-};
 
-// Partial view of the object that holds the event sources of the script system.
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+static_assert(sizeof(BSTEventSource<TESLockChangedEvent>) == 0x58, "BSTEventSource size");
+
+// Partial view of the object that holds the event sources of the script system. In merged ScriptEventSourceHolder_1da980.h
+// each source is a base class; here the one that is used is a member at the place of its base.
 class ScriptEventSourceHolder
 {
 public:

@@ -14,6 +14,7 @@
 // BSTSmartPointer, BSTSmartPointer::operator->, BSTSmartPointer::operator=, BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // g_selectIdleName3350a30, g_stateName3350a10, a_name, a_state, a_selectIdle, a_query, a_idle, a_correction, a_other, a_size, movementValues, parameters, times, unk*, Slot*: GUESS(low)
 // BSFixedString, BSIntrusiveRefCounted, MemoryManager: from the included headers, labelled there
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 #pragma once
 
 #include <cstddef>
@@ -86,8 +87,15 @@ static_assert(offsetof(PathIdleData, Correction) == 0x4, "PathIdleData::Correcti
 static_assert(offsetof(PathIdleData, IdleData) == 0x90, "PathIdleData::IdleData offset");
 static_assert(sizeof(PathIdleData) == 0xF8, "PathIdleData size");
 
+// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
+// unit CombatPathT_8e8f40.h.
 template <class T>
-class BSTSmartPointer
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T>
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     BSTSmartPointer& operator=(T* a_rhs);  // callee at 0x11d28e0 for PathIdleData

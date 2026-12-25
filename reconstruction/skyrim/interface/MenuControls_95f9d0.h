@@ -17,8 +17,11 @@
 // MenuControls::Function95f9d0, UI::Function1169d20, UI::Function116aa10, Function9acff0, a_flag, g_userEvents32048d0, kNoDevice, kNoIDCode, unk*, Unk_*: GUESS(low)
 // BSTEventSink, BSTEventSource, ICellAttachDetachEventSource, CellAttachDetachEvent, PositionPlayerEvent, ArchiveStreamOpenedEvent, MenuModeChangeEvent: EXE_RTTI; partial views, the bases of TES and MenuControls
 // BSTArray, sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// attachDetachEvents, lockOwner, lockCount: GUESS(low); the event source is a base class of its owner in the run-time type information
+// lockOwner, lockCount: GUESS(low)
+// BSTSingletonExplicit: EXE_RTTI; an empty base of the event source
 // BSIntrusiveRefCounted: from the included header, labelled there
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
+// BSFixedString::operator= is BSFixedString::Copy in the merged BSFixedString_eb11e0.h; CrashLogger calls the class of UI::IsMenuOpen MenuManager
 #pragma once
 
 #include <cstddef>
@@ -109,15 +112,26 @@ class MenuOpenHandler : public MenuEventHandler
 {
 };
 
-template <class T>
-class BSTArray
+// The storage of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    T*            data;      // 00
+    void*         data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -151,12 +165,18 @@ namespace BSResource
     struct ArchiveStreamOpenedEvent;
 }
 
-class ICellAttachDetachEventSource
+// The base of the classes with one object that is made by name.
+template <class T>
+struct BSTSingletonExplicit
+{
+};
+
+class ICellAttachDetachEventSource :
+    public BSTSingletonExplicit<ICellAttachDetachEventSource>,
+    public BSTEventSource<CellAttachDetachEvent>  // 08
 {
 public:
     virtual ~ICellAttachDetachEventSource();  // 00
-
-    BSTEventSource<CellAttachDetachEvent> attachDetachEvents;  // 08
 };
 static_assert(sizeof(ICellAttachDetachEventSource) == 0x60, "ICellAttachDetachEventSource size");
 
@@ -239,7 +259,7 @@ extern InterfaceStrings* g_interfaceStrings21a05c8;  // data at 0x21a05c8
 extern UserEvents*       g_userEvents32048d0;        // data at 0x32048d0
 extern UIMessageQueue*   g_uiMessageQueue21a05c0;    // data at 0x21a05c0
 
-// Partial view: the handler that opens menus.
+// Partial view: the handler that opens menus. The empty singleton base is left out.
 class MenuControls :
     public BSTEventSink<InputEvent*>,         // 00
     public BSTEventSink<MenuModeChangeEvent>  // 08

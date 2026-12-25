@@ -18,13 +18,8 @@ namespace
 // Runs once the 3D of the effect is there: attaches it, or else moves it to its place, then gives it the animation state kept from a save file.
 void ModelReferenceEffect::FinishArtReady()
 {
-    if (AttachHitEffectArt()) {
-        flags |= kAttached;
-    } else {
-        flags &= ~kAttached;
-    }
-    // NOTE: original: the flag that was just set or cleared is read back.
-    if (!(flags & kAttached)) {
+    SetAttached(AttachHitEffectArt());
+    if (!IsAttached()) {
         UpdatePosition();
     }
 

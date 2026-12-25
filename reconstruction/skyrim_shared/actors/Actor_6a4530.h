@@ -1,10 +1,11 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_c_f4.cpp:400
 // Adapted bodies: BGSDefaultObjectManager::GetObject and BGSDefaultObjectManager::IsObjectInitialized (CommonLibSSE-NG, MIT); BSTSmartPointer, BGSActionData and TESActionData follow the merged Actor_6a5040.h and PlayerCharacter_5c2bf0.h
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_f_f4.cpp:1616 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm: from skyrim_shared/forms/TESForm.h; BSFixedString: from bscore/BSFixedString.h; BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Actor::StartFlight, newState, Actor::SetFlyState, Actor::SetupGraphTweener, targetPosition, targetRotation, ActorMediator::DoAction, actionData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestFly, PathingRequestFly::flightIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); size and members as the merged pathfinding/PathingRequestFly_4f50b0.h and PathingRequestFly_4f5290.h have them
@@ -15,10 +16,18 @@
 // ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionInput::GetSourceActorState, ActionInput::Unk_02, ActionInput::GetSourceSequencer, ActorState, BGSAnimationSequencer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, a_event, a_eventSource, BSAnimationGraphEvent, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
-// ActionOutput::ActionOutput, ActorMediator, ActorMover, ActorMover::Function792040, PathingRequest, PathingRequest::GetTypeId, PathingRequest::refCount, g_3230a38, outRequest, ptr: GUESS(low); named as the merged units Actor_6a5040.h, ActorMediator_6dfe80.h and Character_69fb20.h name them
+// ActionOutput::ActionOutput, ActorMediator, ActorMover, ActorMover::Function792040, PathingRequest, BSPathingRequest::GetTypeId, g_3230a38, outRequest, ptr: GUESS(low); named as the merged units Actor_6a5040.h, ActorMediator_6dfe80.h and Character_69fb20.h name them
 // PathingRequestFlyTakeOff: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequestFlyTakeOff::FromRequest, a_request, PathingRequestFlyTakeOff::Function4f7960, kDefaultObjectCount, kActionPriority, a_unk20, a_source, a_action, a_target: GUESS(low)
 // TESIdleForm::unk20, unk0C, unk14, unk24, unk2C, unk5C, unkD34: GUESS(low)
+// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
+// postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last ones 8 bytes further on in this build
+// unk70, unk9C: GUESS(low)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// BSPathingRequest, BGSKeyword: EXE_RTTI; partial views
+// BSIntrusiveRefCounted: from the included header, labelled there
+// unk010: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -26,8 +35,14 @@
 #include <intrin.h>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/BSIntrusiveRefCounted.h"
 #include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+class SpellDispelData;
 
 class ActorState;
 class BGSAnimationSequencer;
@@ -75,15 +90,28 @@ public:
     virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
-// Partial view up to the placed data.
+// A placed reference. Partial view: the slots the class adds are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    OBJ_REFR data;  // 40
+    OBJ_REFR         data;          // 40
+    TESObjectCELL*   parentCell;    // 60
+    LOADED_REF_DATA* loadedData;    // 68
+    std::uint64_t    unk70[5];      // 70
+    std::uint16_t    refScale;      // 98
+    std::int8_t      modelState;    // 9A
+    bool             preDestroyed;  // 9B
+    std::uint32_t    unk9C;         // 9C
 };
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 
-class BGSAction : public TESForm
+// Partial view: the members are left out.
+class BGSKeyword : public TESForm
+{
+};
+
+class BGSAction : public BGSKeyword
 {
 };
 
@@ -104,6 +132,7 @@ struct DEFAULT_OBJECTS
     };
 };
 
+// The empty singleton base is left out.
 class BGSDefaultObjectManager : public TESForm
 {
 public:
@@ -178,6 +207,7 @@ public:
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 
+// Partial view: only the callee; its bases and its members are left out.
 class ActorMediator
 {
 public:
@@ -186,14 +216,17 @@ public:
 
 extern ActorMediator* g_3230a38;
 
-class PathingRequest
+class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
-    virtual ~PathingRequest();                // 00
+    virtual ~BSPathingRequest();              // 00
     virtual std::uint32_t GetTypeId() const;  // 01
+};
 
-    long refCount;             // 008
-    std::uint8_t unk0C[0xF4];  // 00C
+class PathingRequest : public BSPathingRequest
+{
+public:
+    std::uint64_t unk010[30];  // 010
 };
 static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 
@@ -213,9 +246,16 @@ public:
 static_assert(offsetof(PathingRequestFly, flightIdle) == 0x108, "PathingRequestFly::flightIdle offset");
 static_assert(sizeof(PathingRequestFly) == 0x128, "PathingRequestFly size");
 
+// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
+// unit CombatPathT_8e8f40.h.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // Shares an object that counts its owners.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Starts empty.
@@ -225,7 +265,7 @@ public:
     {
         T* const object = ptr;
         // the count is shared across threads
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->_refCount)) == 0) {
             delete object;
         }
     }
@@ -265,8 +305,61 @@ enum class FLY_STATE : std::uint32_t
     kTakeOff = 1
 };
 
-// An actor. Partial view: the bases after the reference and the members are left out.
-class Actor : public TESObjectREFR
+// The effects of magic on an object. Partial view: the slots after the destructor are left out.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the slots after the destructor are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();  // 00
+};
+
+class IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// An actor. Partial view: its members are left out.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     void StartFlight(FLY_STATE newState);  // compared: 0x6a4530

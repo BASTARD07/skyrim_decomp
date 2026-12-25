@@ -11,7 +11,8 @@
 // CombatPathUtilities, CombatPathUtilities::CreatePath, CombatPathUtilities::CreatePathToRef, apActor, arReferenceArray, aParameters, BSTTuple, BSTTuple::first, BSTTuple::second: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPathDestinationRef, CombatPathDestinationRef::hRef, CombatPathDestinationRef::Location, CombatPathDestinationRef::pCell, CombatPathDestinationRef::fRadius, CombatPathDestinationRef::UpdateRefTimer, CombatPathDestinationRefs, CombatPathDestinationRefs::ReferenceArray, CombatPathRequestMultiGoal, Request, Destination, destination: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, TESObjectREFR, BSTSmartPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatObject, BSPathingRequest, CombatPathRequest, CombatPathDestination, CombatPathingRequestMultiGoal: EXE_RTTI; with their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// BSPathingRequest: EXE_RTTI; partial view
+// CombatObject, CombatPathRequest, CombatPathDestination, CombatPathingRequestMultiGoal: EXE_RTTI; with their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 // BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess
 // ObjectRefHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MemoryManager, BSTArray, BSScrapArray, BSPointerHandle, BSPointerHandleSmartPointer, BSHandleRefObject: from the included headers, labelled there

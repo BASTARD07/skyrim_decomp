@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x7277f0 ActorProcess::UpdateDeferredHideDismemberedLimbs
-// Adapted bodies: ActorProcess::UpdateDeferredHideDismemberedLimbs, NiPointer::~NiPointer, NiRefObject::DecRefCount (f4_decomp and the community form).
+// Adapted bodies: ActorProcess::UpdateDeferredHideDismemberedLimbs from f4_decomp f4g_140e78710.cpp:117 (CC0-1.0), with one call that the cited fnv_decomp body has too; NiPointer::~NiPointer and NiRefObject::DecRefCount in the header from the merged unit gamebryo/nimain/NiPointer.h
 #include "ActorProcess_7277f0.h"
 
 // Ages the limbs that wait to be hidden. An entry goes away once nobody else holds its limb or the replacement, or once

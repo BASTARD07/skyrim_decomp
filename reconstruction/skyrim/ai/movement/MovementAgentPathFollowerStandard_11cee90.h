@@ -18,6 +18,7 @@
 // BSTSmartPointer, BSTSmartPointer::operator->, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSReadWriteLock, BSReadLockGuard, BSIntrusiveRefCounted: declared in the included headers
 // PathingNodeArray, PathingNodeArray::GetData, a_index, VirtualPathingNodeArray, data, capacity, size, IMovementQueryPathFollowing::Function11cee90, MovementAgentPathFollowerStandard::Function11cee90, lock, Slot01 to Slot05, kLastPathState, kPathState13, unk*: GUESS(low)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 #pragma once
 
 #include <cstddef>
@@ -101,15 +102,22 @@ public:
     virtual ~BSPathingRequest();  // 00
 
     std::uint64_t unk10[9];         // 10
-    NiPoint3      StartLocation;    // 58
+    NiPoint3      StartLocation;    // 58; the name in the sibling, doubtful: the code measures the gap at the end of the path with it
     std::uint32_t unk64[9];         // 64
     float         fGoalHalfHeight;  // 88
 };
 static_assert(offsetof(BSPathingRequest, fGoalHalfHeight) == 0x88, "BSPathingRequest::fGoalHalfHeight offset");
 
+// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
+// unit CombatPathT_8e8f40.h.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // The read side of a shared pointer.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     T*       operator->() const { return _ptr; }

@@ -23,6 +23,7 @@
 // IMovementState, IMovementInterface: EXE_RTTI; partial views, the bases of ActorState
 // IProcedure, BGSProcedureBase: EXE_RTTI STANDIN; as in the merged skyrim/ai/BGSProcedureBase.h, which has other names for the slots
 // unk28, unk30: GUESS(low); the names of that header
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 #pragma once
 
 #include <cstddef>
@@ -312,9 +313,16 @@ public:
     virtual ~BSPathingRequest();  // 00
 };
 
+// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
+// unit CombatPathT_8e8f40.h.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // Holds one count on an object.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Lets the object go and holds nothing.
@@ -359,7 +367,7 @@ public:
     IProcedureTreeExecState& rExecState;  // 08
 };
 
-// What a running flight grab remembers between steps.
+// What a running flight grab remembers between steps. The template between these two classes is left out.
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState
 {
 public:
@@ -419,7 +427,7 @@ public:
 };
 static_assert(sizeof(BGSProcedureBase) == 0x38, "BGSProcedureBase size");
 
-// The package procedure that makes a flying actor grab a target.
+// The package procedure that makes a flying actor grab a target. The template between these two classes is left out.
 class BGSProcedureFlightGrab : public BGSProcedureBase
 {
 public:

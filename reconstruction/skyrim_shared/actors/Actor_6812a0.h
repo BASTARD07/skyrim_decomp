@@ -16,7 +16,8 @@
 // TESPackage, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::GeneralFlag, PACKAGE_DATA::GeneralFlag::kMustComplete, TESPackage::packData, TESPackage::procedureType, PACKAGE_PROCEDURE_TYPE, PACKAGE_PROCEDURE_TYPE::kPackage, TESCustomPackageData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, BGSDefaultObjectManager::IsObjectInitialized, a_idx, objects, objectInit, DEFAULT_OBJECTS, DEFAULT_OBJECTS::kWaitForDialoguePackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::a_type, TESPackage::a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESPackage::CreatePackage, TESPackage::SetPackFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit skyrim/ai/ActorProcess_6f3370.h names it
+// TESPackage::SetPackFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESPackage::CreatePackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit skyrim/ai/ActorProcess_6f3370.h names it
 // TESPackage::GetCustomPackageData, AIProcess::HasRunOncePackage, AIProcess::SetTarget, AIProcess::ComputeLastTimeProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::GetTarget: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
 // AIProcess::a_actor, AIProcess::a_target, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the target handle is taken by value, as in the cited counterpart
@@ -29,6 +30,7 @@
 // boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk000, unk024, unk070, unk090, unk09C, unk0F4, unk100, unkD34: GUESS(low)
 // IMovementState, IMovementInterface: EXE_RTTI; partial views, the bases of ActorState
+// AIProcess is the class merged units and CrashLogger also call ActorProcess
 #pragma once
 
 #include <cstddef>
@@ -59,6 +61,7 @@ struct DEFAULT_OBJECTS
     };
 };
 
+// The empty singleton base is left out.
 class BGSDefaultObjectManager : public TESForm
 {
 public:
@@ -97,6 +100,7 @@ struct PACKAGE_DATA
     std::uint32_t packFlags;  // 0
 };
 
+// Partial view: only the two callees; its base and its members are left out.
 class TESCustomPackageData
 {
 public:

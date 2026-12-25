@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol-file names; the executable's run-time type information).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol map; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; the array and table bodies follow the merged units named below; names from the siblings are labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTScatterTable::begin, BSTScatterTable::end and Iterator from skyrim/ai/combat/CombatBehaviorTreeManager_874660.h; BSScrapArray::Clear, SetAllocSize and Add from bscore/BSTSmallArray_19aa30.h, bscore/BSTArray2d3e00.h and IAnimationGraphManagerHolder_553620.h.
@@ -19,6 +19,7 @@
 // lockOwner, lockCount: GUESS(low)
 // BSIntrusiveRefCounted: from the included header, labelled there
 // BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -57,7 +58,8 @@ class BSTArrayBase
 public:
     std::uint32_t AddUninitialized(const array_reserve::IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_itemSize);  // callee at 0xce0a20
 
-    std::uint32_t size;  // 00
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
 };
 
 // Gives an array room for more elements; false when there is no memory.
@@ -180,7 +182,7 @@ public:
 };
 static_assert(sizeof(BSTScatterTable<BSFixedString, std::int32_t>) == 0x30, "BSTScatterTable size");
 
-// Partial view: the project data of a behavior graph up to its variable table.
+// Partial view: the project data of a behavior graph up to its variable table; its bases are left out.
 struct ProjectDBData
 {
     std::uint8_t                                 unk00[0x70];      // 00
@@ -188,15 +190,18 @@ struct ProjectDBData
 };
 static_assert(offsetof(ProjectDBData, variableIndices) == 0x70, "variableIndices offset");
 
-template <class T>
-class BSTArray
+// The storage of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    T*            data;      // 00
+    void*         data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 };
 
 // Hears events of one kind. Partial view: the slot after the destructor is left out.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; through the merged units, sibling symbol-file names).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; through the merged units, sibling symbol map).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScrapArray::Add and BSScrapArray::SetAllocSize from IAnimationGraphManagerHolder_553620.h and bscore/BSTArray2d3e00.h; ID::ID(const ID&) and ID::FileKey from bssystem/EntryDBBase_20bd20.h.

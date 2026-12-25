@@ -13,6 +13,10 @@
 // BSReadWriteLock, BSReadLockGuard, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer, BSHandleRefObject: declared and labelled in the included headers
 // BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
 // BaseFormComponent: EXE_RTTI; partial view, the base of a form
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
+// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
+// postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObject: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -20,6 +24,9 @@
 
 #include "bscore/BSReadWriteLock.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+
+class TESBoundObject;
+class SpellDispelData;
 
 class Actor;
 class TESObjectCELL;
@@ -57,15 +64,26 @@ struct MarkerUsedData
 };
 static_assert(sizeof(MarkerUsedData) == 0xC, "MarkerUsedData size");
 
-template <class T>
-class BSTArray
+// The storage of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    T*            data;      // 00
+    void*         data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 };
 static_assert(sizeof(BSTArray<MarkerUsedData>) == 0x18, "BSTArray size");
 
@@ -141,7 +159,12 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class TESBoundObject : public TESForm
+// Partial view: the slots the class adds are left out.
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
 {
 };
 
@@ -184,8 +207,61 @@ static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
-// An actor. Partial view: the bases after the reference and the members are left out.
-class Actor : public TESObjectREFR
+// The effects of magic on an object. Partial view: the slots after the destructor are left out.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the slots after the destructor are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();  // 00
+};
+
+class IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// An actor. Partial view: its members are left out.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 };
 
@@ -199,6 +275,7 @@ public:
     ExtraReservedMarkers* pReservedMarkerExtraData;  // 18
 };
 
+// Partial view: only the callee; the classes between these two and its other bases are left out.
 class TESFurniture : public TESBoundObject
 {
 public:

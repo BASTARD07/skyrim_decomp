@@ -18,7 +18,13 @@
 // BSTSmallArrayHeapAllocator262530, BSTArray262530, QueuedResourceEntryArray, T, A, N: GUESS(low) STANDIN; the small array CrashLogger records for the queue; the merged bscore/BSTArray.h has the plain names, with less room and no constructor
 // QueuedResourceEntry: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPreloadable::QueueModelsImpl, capacity, isLocal, heap, local, unk2C, a_priority, a_parent, a_LODmult, a_size: GUESS(low)
-// TESForm, BaseFormComponent, BSAutoQueuedResourceCollection, PostFlushNotify152160, QueuedFile, BSTArrayBase_ce0970, MemoryManager: declared and labelled in the included headers
+// TESForm, BaseFormComponent, BSAutoQueuedResourceCollection, PostFlushNotify152160, named PostFlushNotify here, QueuedFile, BSTArrayBase_ce0970, MemoryManager, BSTArray: declared and labelled in the included headers
+// BSResource::EntryDB: EXE_RTTI; only its name is used
+// Database, Traits, Count: GUESS(low)
+// BSTEventSink, BSTEventSource, ICellAttachDetachEventSource, BSTSingletonExplicit, CellAttachDetachEvent, PositionPlayerEvent, ArchiveStreamOpenedEvent: EXE_RTTI; partial views, the bases of TES
+// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// lockOwner, lockCount: GUESS(low)
+// TESObject: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -68,8 +74,10 @@ class BSTArray262530 : public A, public BSTArrayBase_ce0970
 using QueuedResourceEntryArray = BSTArray262530<QueuedResourceEntry, BSTSmallArrayHeapAllocator262530<32>>;
 static_assert(sizeof(QueuedResourceEntryArray) == 0x30, "QueuedResourceEntryArray size");
 
+using PostFlushNotify = PostFlushNotify152160;
+
 // A task that loads several resources and hands them out together.
-class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify152160
+class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify
 {
 public:
     BSQueuedResourceCollectionBase(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfc8380
@@ -83,17 +91,22 @@ public:
 };
 static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");
 
-// A collection with room for one entry of 32 bytes in the object.
+namespace BSResource
+{
+// The database that queued entries of one kind come from; only its name is used here.
+template <class Traits>
+class EntryDB;
+}
+
+// A collection of queued entries of one database. Partial view: the entries are declared in the class below it.
+template <class Database, std::uint32_t Count>
 class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
 {
 public:
-    // Starts without entries.
+    // Hands the priority and the parent on.
     BSQueuedResourceCollection(std::uint32_t a_priority, QueuedFile* a_parent) : BSQueuedResourceCollectionBase(a_priority, a_parent) {}
     ~BSQueuedResourceCollection() override;
-
-    QueuedResourceEntryArray queue;  // 58
 };
-static_assert(sizeof(BSQueuedResourceCollection) == 0x88, "BSQueuedResourceCollection size");
 
 namespace BSModelDB
 {
@@ -115,12 +128,15 @@ struct DBTraits
     static_assert(sizeof(ArgsType) == 0xC, "ArgsType size");
 };
 
-class QueuedHandles : public BSQueuedResourceCollection
+// The models one task brings in together, with room for two entries in the object.
+class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
 {
 public:
     // Starts without entries.
     QueuedHandles(std::uint32_t a_priority, QueuedFile* a_parent) : BSQueuedResourceCollection(a_priority, a_parent) {}
     ~QueuedHandles() override;
+
+    QueuedResourceEntryArray queue;  // 58
 };
 }
 
@@ -160,7 +176,12 @@ public:
     const char* _data;  // 00
 };
 
-class TESBoundObject : public TESForm
+// Partial view: the slots the class adds are left out.
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
 {
 public:
     std::int16_t boundData[6];  // 20
@@ -218,8 +239,55 @@ struct BGSHazardData
 };
 static_assert(sizeof(BGSHazardData) == 0x38, "BGSHazardData size");
 
-// Partial view: only the callee; the bases and the members are left out.
-class TES
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Sends events of one kind to those who asked for them.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTArray<BSTEventSink<Event>*> sinks;                // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;     // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;   // 30
+    std::uint32_t                  lockOwner;            // 48
+    std::uint32_t                  lockCount;            // 4C
+    bool                           notifying;            // 50
+};
+
+struct CellAttachDetachEvent;
+struct PositionPlayerEvent;
+
+namespace BSResource
+{
+    struct ArchiveStreamOpenedEvent;
+}
+
+// The base of the classes with one object that is made by name.
+template <class T>
+struct BSTSingletonExplicit
+{
+};
+
+class ICellAttachDetachEventSource :
+    public BSTSingletonExplicit<ICellAttachDetachEventSource>,
+    public BSTEventSource<CellAttachDetachEvent>  // 08
+{
+public:
+    virtual ~ICellAttachDetachEventSource();  // 00
+};
+static_assert(sizeof(ICellAttachDetachEventSource) == 0x60, "ICellAttachDetachEventSource size");
+
+// Partial view: only the callee; the members are left out.
+class TES :
+    public ICellAttachDetachEventSource,                        // 000
+    public BSTEventSink<BSResource::ArchiveStreamOpenedEvent>,  // 060
+    public BSTEventSink<PositionPlayerEvent>                    // 068
 {
 public:
     // The kind of level-of-detail fade the object's model takes.

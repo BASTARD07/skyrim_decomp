@@ -6,10 +6,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_d_o2.cpp:602
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ba0000_6_o2.cpp:64 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ba0000_6_o2.cpp:66 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_a_o2.cpp:326 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_a_o2.cpp:329 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CalculateActorRange, apTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function there
 // CombatUtilities, CombatUtilities::CalculateItemRanges, CombatUtilities::IsOffensiveItem, CombatUtilities::IsActorUsingUnarmed, CombatUtilities::GetAttackerTargetExtents, CombatUtilities::CalculateItemMaxRange, apActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, Actor::currentProcess, AIProcess, AIProcess::EquippedObject, EquippedObject::object, EquippedObject::slot, AIProcess::equippedForms, AIProcess::GetEquippedLeftHand, AIProcess::GetEquippedRightHand, TESObjectREFR, TESObjectREFR::GetScale, BGSEquipSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSTArray, BSTArray::begin, BSTArray::end, BSTArray::empty, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last three belong to base classes there
+// BSTArray::begin, BSTArray::end, BSTArray::empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray.h
 // Actor::Function6874a0: GUESS(low); the name the merged unit gives the function at 0x6874a0
 // CombatUtilities::GetMaximumEquippedRange, Actor::GetEquippedItemArray, items, item, equipped, itemRange, maximum, T, apItem, apAttacker, apMinRange, apMaxRange, apAmmo, minRange, maxRange, unk*: GUESS(low)
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
@@ -17,6 +20,8 @@
 // MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
 // postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2, boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, BSHandleRefObject: from the included headers, labelled there
+// AIProcess is the class merged units and CrashLogger also call ActorProcess; Function6874a0 is a member of Character in its merged unit
+// IsOffensiveItem and GetAttackerTargetExtents are the sibling names for the functions that main has as TESForm::IsHostileUse86b1b0 (a guess there) and TESObjectREFR::sub_1407BA9C0
 #pragma once
 
 #include <cstddef>
@@ -31,22 +36,33 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 class SpellDispelData;
 
-// Partial view of a dynamic array.
-template <class T>
-class BSTArray
+// The storage of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    bool empty() const { return _size == 0; }
-    // The first element, or null when the array is empty.
-    const T* begin() const { return empty() ? nullptr : _data; }
-    // The place after the last element, or null when the array is empty.
-    const T* end() const { return empty() ? nullptr : _data + _size; }
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+};
 
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-    std::uint32_t unk14;      // 14
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+// A dynamic array.
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    bool empty() const { return size == 0; }
+    // The first element, or null when the array is empty.
+    const T* begin() const { return empty() ? nullptr : static_cast<const T*>(data); }
+    // The place after the last element, or null when the array is empty.
+    const T* end() const { return empty() ? nullptr : static_cast<const T*>(data) + size; }
 };
 
 // Partial view.

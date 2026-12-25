@@ -12,10 +12,13 @@
 // ExtraAttachedArrows3D::LoadGame, apLoadGameBuffer, BSTArray::SetSize, BSTArray::Clear, BSTArray::ConstructDefaultItems, BSTArray::DestructItems, aiNewSize, abFreeMemory, aiStartIndex, aiCount, QBuffer, QAllocSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayHeapAllocator::Allocate, BSTArrayHeapAllocator::Reallocate, BSTArrayHeapAllocator::Deallocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callees at 0xce0cd0, 0xce0d50 and 0xce0ed0
 // a_num, a_oldSize, a_frontCount, a_shiftCount, a_elemSize: GUESS(low)
-// BSTArray, BSTArray::operator[], BSTArray::a_pos, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base
+// BSTArray, BSTArray::operator[], BSTArray::a_pos, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function637e10, Function18ab60, a_buffer, unk04, unk0C, unk2C: GUESS(low)
-// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the counted base
+// NiObject, NiObjectNET, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the bases
+// BGSLoadFormData, formID, BGSLoadFormData::size, uncompressedSize, form, changeFlags, oldChangeFlags, version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unkFlags, unk22: GUESS(low)
+// the body behind BSTArrayHeapAllocator::Deallocate is shared by several classes in the image; main compares it as BGSTypedKeywordValueArray::Clear
 #pragma once
 
 #include <cstddef>
@@ -27,13 +30,39 @@
 
 class BGSProjectile;
 
-// A scene object; the classes between it and the counted base are left out.
-class NiAVObject : public NiRefObject
+// Partial views of the scene object classes: their slots and members are left out.
+class NiObject : public NiRefObject
 {
 };
 
-// The part of a save that belongs to one form. Partial view: its second base, the form data, is left out.
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class TESForm;
+
+// Which form a piece of a save file belongs to.
+class BGSLoadFormData
+{
+public:
+    std::uint32_t formID;            // 00
+    std::uint32_t size;              // 04
+    std::uint32_t uncompressedSize;  // 08
+    TESForm*      form;              // 10
+    std::uint32_t changeFlags;       // 18
+    std::uint32_t oldChangeFlags;    // 1C
+    std::uint16_t unkFlags;          // 20
+    std::uint8_t  unk22;             // 22
+    std::uint8_t  version;           // 23
+};
+static_assert(sizeof(BGSLoadFormData) == 0x28, "BGSLoadFormData size");
+
+// The part of a save that belongs to one form.
+class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 public:
     std::uint32_t Function637e10();  // callee at 0x637e10; guess: reads an element count
@@ -47,12 +76,12 @@ public:
     void Deallocate();  // callee at 0xce0ed0
 
     // The storage.
-    void* QBuffer() const { return _data; }
+    void* QBuffer() const { return data; }
     // How many elements the storage holds.
-    std::uint32_t QAllocSize() const { return _capacity; }
+    std::uint32_t QAllocSize() const { return capacity; }
 
-    void* _data;              // 00
-    std::uint32_t _capacity;  // 08
+    void* data;              // 00
+    std::uint32_t capacity;  // 08
     std::uint32_t unk0C;      // 0C
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
@@ -60,7 +89,7 @@ static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size
 class BSTArrayBase
 {
 public:
-    std::uint32_t _size;  // 00
+    std::uint32_t size;  // 00
     std::uint32_t unk04;  // 04
 };
 static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
@@ -77,7 +106,7 @@ public:
     {
         T* item = static_cast<T*>(QBuffer());
         if (item) {
-            const std::uint32_t count = _size;
+            const std::uint32_t count = size;
             for (std::uint32_t i = 0; i < count; ++i) {
                 item->~T();
                 ++item;
@@ -85,7 +114,7 @@ public:
             if (abFreeMemory) {
                 Deallocate();
             }
-            _size = 0;
+            size = 0;
         }
     }
 
@@ -95,24 +124,24 @@ public:
         bool result = true;
         if (aiNewSize == 0) {
             Clear(false);
-        } else if (aiNewSize != _size) {
+        } else if (aiNewSize != size) {
             if (aiNewSize > QAllocSize()) {
                 if (QAllocSize() == 0) {
                     result = Allocate(aiNewSize, sizeof(T));
                 } else {
-                    result = Reallocate(aiNewSize, _size, 0, 0, sizeof(T));
+                    result = Reallocate(aiNewSize, size, 0, 0, sizeof(T));
                 }
                 if (result) {
-                    ConstructDefaultItems(_size, aiNewSize - _size);
+                    ConstructDefaultItems(size, aiNewSize - size);
                 }
-            } else if (aiNewSize < _size) {
-                DestructItems(aiNewSize, _size - aiNewSize);
+            } else if (aiNewSize < size) {
+                DestructItems(aiNewSize, size - aiNewSize);
             } else {
-                ConstructDefaultItems(_size, aiNewSize - _size);
+                ConstructDefaultItems(size, aiNewSize - size);
             }
         }
         if (result) {
-            _size = aiNewSize;
+            size = aiNewSize;
         }
         return result;
     }

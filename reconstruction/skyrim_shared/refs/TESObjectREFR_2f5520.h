@@ -4,22 +4,24 @@
 // Adapted bodies: ExtraAnimNoteReceiver's constructor from the cited sibling file (CC0-1.0); the array constructor from the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h and the handle constructor from bsscript/GameFunctions_35cfa0.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:5169
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_o2.cpp:775 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, ExtraDataType, kAnimNoteReceiver, NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CreateAnimNoteReceiver, ExtraAnimNoteReceiver, BSExtraData, GetType, next, BaseExtraList, ExtraDataList::_extraData, BaseExtraList::data, presence, ExtraDataList, _lock, GetByType, Add, a_type, kRefCountMask, a_maxSize, a_growBy, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pReceiver: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimReceiverType, BSAnimNote, _data, _capacity, _freeIdx, _size, _growthSize: CRASHLOGGER_PDB(59818@2026.10.24)
-// native, g_invalidHandle219e55c, CreateRefHandle17e640, ObjectRefHandle, refCount: GUESS(low); the names of the merged unit bsscript/GameFunctions_35cfa0.h
+// native, g_invalidHandle219e55c, CreateRefHandle17e640, ObjectRefHandle: GUESS(low); the names of the merged unit bsscript/GameFunctions_35cfa0.h
 // Function2212d0, owner, receivers, a_note: GUESS(low); the names of the merged unit gamebryo/nianimation/BSAnimNoteReceiver_2212d0.h
 // NiAllocRaw, a_bytes: GUESS(low); the names of the merged unit skyrim_shared/forms/TESImagespaceManager_14ed370.h
 // a_out, a_ref, a_extra, a_receiver, unk*: GUESS(low)
-// TESForm, formFlags, formID, inGameFormFlags, formType, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, formFlags, formID, inGameFormFlags, formType, BSHandleRefObject, DeleteThis, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // Get3D2, GetFireNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // vslot3B..vslot99: GUESS(low)
 // BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
 // BaseFormComponent: EXE_RTTI; partial view, the base of a form
+// NiRefObject: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -181,18 +183,22 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// The count of a reference and the flags in its low bits. Its base NiRefObject is written out here, as in the merged
-// skyrim_shared/refs/BSPointerHandleLookup.h.
-class BSHandleRefObject
+// The base of the counted objects.
+class NiRefObject
 {
 public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
 
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+// The count of a reference and the flags in its low bits.
+class BSHandleRefObject : public NiRefObject
+{
+public:
     static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
@@ -332,7 +338,7 @@ static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraL
 
 inline ObjectRefHandle::ObjectRefHandle(TESObjectREFR* a_ref)
 {
-    if (a_ref && (a_ref->refCount & TESObjectREFR::kRefCountMask) == 0) {
+    if (a_ref && (a_ref->_refCount & TESObjectREFR::kRefCountMask) == 0) {
         native = g_invalidHandle219e55c;
     } else {
         CreateRefHandle17e640(*this, a_ref);

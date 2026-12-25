@@ -7,23 +7,26 @@
 // FinishLoadGame, a_buf, GetFormID, Get3D2, GetFireNode, GetGravity, GetCollisionShape, ShouldUseDesiredTarget, NiAVObject, NiNode, shooter, desiredTarget, impacts, Projectile::flags, Projectile::Flags, Projectile::Flags::kInited, desiredTargetLoc, negativeVelocity, collidee, colObj, material, damageRootNodeType, collidedLayer, damageRootNode, impactResult, unk48, unk49: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a projectile are 8 bytes further on in this build
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
-// BSFadeNode, CountRigidBodies, GetRigidBodyAtIndex, bhkRigidBody, AddReference, LogLoadGameError: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSFadeNode, CountRigidBodies, GetRigidBodyAtIndex, LogLoadGameError: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the classes between it and the counted base are left out. That GetRigidBodyAtIndex gives one is a guess from the count function called on it, which is that of Havok objects; merged BSFadeNode_223e90.h writes bhkRigidBody, the wrapper, as the result
 // RefPtr17ebe0: GUESS(low); the name of the merged unit skyrim/ai/ActorProcess_720580.h
 // sTargetWorldObjectCount, sTargetWorldObjectIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); two members the community header leaves unnamed
 // GetHead, Function7f7ab0, g_projectileManager21a36d0, g_worldObjectCountChanged1943120, RestoreWorldObject, a_reference, a_projectile, a_format, a_index, vslot3B..vslotC0, unk*: GUESS(low)
-// TESForm, BGSLoadFormBuffer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: declared and labelled in the included headers
+// TESForm, BGSLoadFormBuffer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject, hkReferencedObject, AddReference: declared and labelled in the included headers
+// NiRefObject, NiObject, NiObjectNET: EXE_RTTI STANDIN; partial views
+// DeleteThis, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkReferencedObject_aa26b0.h"
 #include "skyrim_shared/forms/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
-class bhkRigidBody
+// A rigid body of the Havok world. Partial view: only its counted base.
+class hkpRigidBody : public hkReferencedObject
 {
-public:
-    void AddReference();  // callee at 0xaa26b0
 };
 
 class TESBoundObject;
@@ -32,8 +35,27 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 class bhkShape;
 
-// Partial views of the 3D objects: only the two callees are declared; the bases of NiAVObject are left out.
-class NiAVObject
+// The base of the counted objects.
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
+
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+// Partial views of the 3D objects: their slots and members are left out, only the two callees are declared.
+class NiObject : public NiRefObject
+{
+};
+
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
 {
 };
 
@@ -45,7 +67,7 @@ class BSFadeNode : public NiNode
 {
 public:
     std::uint32_t CountRigidBodies();                            // callee at 0x223e00
-    bhkRigidBody* GetRigidBodyAtIndex(std::uint32_t a_index);  // callee at 0x223e90
+    hkpRigidBody* GetRigidBodyAtIndex(std::uint32_t a_index);  // callee at 0x223e90
 };
 
 struct BSAnimationGraphEvent;
@@ -229,7 +251,7 @@ struct ImpactData
     float           desiredTargetLoc[3];  // 00
     float           negativeVelocity[3];  // 0C
     ObjectRefHandle collidee;             // 18
-    bhkRigidBody*   colObj;               // 20
+    hkpRigidBody*   colObj;               // 20
     void*           material;             // 28
     std::int32_t    damageRootNodeType;   // 30
     std::int32_t    collidedLayer;        // 34
@@ -245,7 +267,7 @@ static_assert(sizeof(ImpactData) == 0x50, "ImpactData size");
 class Projectile : public TESObjectREFR
 {
 public:
-    // Keeps the projectiles that are in the world.
+    // Keeps the projectiles that are in the world. Partial view: its bases and its members are left out.
     class Manager
     {
     public:

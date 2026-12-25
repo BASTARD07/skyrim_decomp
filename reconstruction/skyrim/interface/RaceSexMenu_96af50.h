@@ -136,6 +136,7 @@ public:
 };
 static_assert(sizeof(FxResponseArgs<0>) == 0x28, "FxResponseArgs size");
 
+// Partial view: only the callee; its base and its members are left out.
 class FxDelegate
 {
 public:
@@ -146,6 +147,7 @@ public:
 extern const char g_methodName197f0d0[];  // rva: 0x197f0d0
 extern const char g_methodName197f0e0[];  // rva: 0x197f0e0
 
+// A menu. Partial view: its base and the slots after the destructor are left out.
 class IMenu
 {
 public:

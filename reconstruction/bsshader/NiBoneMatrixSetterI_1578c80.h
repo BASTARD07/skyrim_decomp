@@ -22,7 +22,8 @@
 class NiAVObject;
 class NiTransform;
 
-class NiSkinPartition
+// Partial view: the array of the partitions is left out.
+class NiSkinPartition : public NiObject
 {
 public:
     struct Partition

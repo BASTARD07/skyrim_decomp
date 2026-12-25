@@ -1,5 +1,6 @@
-// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources).
+// Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources, the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// Adapted bodies: NiPointer::~NiPointer and NiRefObject::DecRefCount from the merged unit gamebryo/nimain/NiPointer.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e78710.cpp:117
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/middlehighprocess.cpp:3399
@@ -16,8 +17,16 @@
 // g_hideLimbDelay20a6c78, g_hideLimbDelayKillCam20a6c90, VATS::unk000, MiddleHighProcessData::unk000: GUESS(low); two game settings, guess: how long a limb may wait to be hidden
 // NiRefObject, NiRefObject::~NiRefObject, DeleteThis, DecRefCount, _refCount, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// count: GUESS(low); as in the merged gamebryo/nimain/NiPointer.h, whose form DecRefCount and ~NiPointer follow
+// count: GUESS(low); as in the merged gamebryo/nimain/NiPointer.h
 // Setting450e00: declared in the included header
+// NiObject, NiObjectNET, NiAVObject: EXE_RTTI STANDIN; partial views, only the bases
+// BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
+// postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject, TESObjectREFR: EXE_RTTI; partial views
+// TESForm: from the included header, labelled there
+// unk70, unk9C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -25,6 +34,12 @@
 #include <intrin.h>
 
 #include "bsmain/Setting450e00.h"
+#include "skyrim_shared/forms/TESForm.h"
+
+class TESBoundObject;
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+class SpellDispelData;
 
 // A counted scene object; the last holder deletes it.
 class NiRefObject
@@ -71,13 +86,117 @@ public:
     T* _ptr;  // 00
 };
 
-// A scene node; only its reference count is used here, and the classes between the two are left out.
-class NiNode : public NiRefObject
+// Partial views of the scene object classes: their slots and members are left out, only the reference count is used here.
+class NiObject : public NiRefObject
 {
 };
 
-// An actor. Partial view: only these two callees; the bases and the members are left out.
-class Actor
+class NiObjectNET : public NiObject
+{
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class NiNode : public NiAVObject
+{
+};
+
+// The count of a reference and the flags in its low bits.
+class BSHandleRefObject : public NiRefObject
+{
+};
+
+struct BSAnimationGraphEvent;
+
+// Hears events of one kind. Partial view: the slot after the destructor is left out.
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();  // 00
+};
+
+// Holds the animation graphs of an object. Partial view: the slots after the destructor are left out.
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+};
+
+// Partial view of a placed reference: the slots the class adds are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
+{
+public:
+    TESBoundObject*  objectReference;  // 40
+    float            angle[3];         // 48
+    float            location[3];      // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    std::uint64_t    unk70[5];         // 70
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
+};
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+// The effects of magic on an object. Partial view: the slots after the destructor are left out.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
+};
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+// Partial view: the slots after the destructor are left out.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();  // 00
+};
+
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();  // 00
+};
+
+class IMovementState : public IMovementInterface
+{
+};
+
+// What an actor is doing, in two words of bits.
+class ActorState : public IMovementState
+{
+public:
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+class BSTransformDeltaEvent;
+class bhkCharacterMoveFinishEvent;
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// An actor. Partial view: only these two callees; its members are left out.
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     void Function697450(NiNode* a_node, bool a_flag);  // 0x697450

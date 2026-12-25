@@ -13,7 +13,7 @@ void TESQuest::Function3da5f0()
 {
     if (!StartsEnabled()) {
         const auto visitor = [](TESTopic* a_topic) {
-            a_topic->Function3ee170();
+            a_topic->DeleteInfos3ee170();
             return BSContainer::ForEachResult::kContinue;
         };
         const ForEachTopicFunctor<decltype(visitor)> functor = { visitor };

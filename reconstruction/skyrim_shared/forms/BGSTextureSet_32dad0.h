@@ -18,9 +18,18 @@
 // QueuedFile::BeginProcessing: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESBoundObject, TESBoundObject::boundData, textures, textureName, decalData, BGSTextureSet::flags, textureFileIDs, DecalData, BSFixedString, BSFixedString::_data, kDiffuse, kEnvironment, kUsedTotal, BSResource, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0xfd6850, which queues one texture by its ID
-// BSTask::refCount, BSTask::unk0C, BSTask::unk10, BSTask::unk13, priority, threadDepthMarker, dependency, children, QueuedFile::state, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, pendingCount, needNotifyFlag, unk55, queue, _capacity, _local, _size: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTask::refCount, threadDepthMarker, dependency, children, QueuedFile::state, PostFlushNotify, PostFlushNotify::state, PostFlushNotify::next, pendingCount, needNotifyFlag, unk55, queue, _capacity, _local, _size: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_tls_0x5d4: GUESS(low); as in the merged bssystem/QueuedAnimationObject_194a20.h
-// QueuedEntryArray32dad0, heap, inside, BSTextureSet::unk08, unk2C, a_id, a_arg2, a_environment, a_level, a_arg5, a_size, a_value, remaining, old: GUESS(low)
+// QueuedEntryArray32dad0, heap, inside, unk2C, a_id, a_arg2, a_environment, a_level, a_arg5, a_size, a_value, remaining, old: GUESS(low)
+// IOTask::eState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with the count in the base BSTask here, as in the unit SimpleAnimationGraphManagerHolder_556360
+// taskData: GUESS(low); as in the merged bssystem/QueuedFile_fc7900.h
+// BSQueuedResourceCollection, BSResource::EntryDB, DBTraits: EXE_RTTI; the template between the collection and its base, partial view
+// Database, Traits, Count: GUESS(low)
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// TESObject: EXE_RTTI; partial view
+// NiObject: from the included header, labelled there
+// the constructor of BSTextureDB::QueuedHandles has the CrashLogger name of BGSQueuedGrassModelHandles; the run-time type information has BSTextureDB::QueuedHandles
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:178 (IOTask::eState; the name only)
 #pragma once
 
 #include <cstddef>
@@ -28,6 +37,7 @@
 #include <intrin.h>
 
 #include "bscore/MemoryManager.h"
+#include "declarations/NiObject.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 struct DecalData;
@@ -41,11 +51,9 @@ class BSTask
 public:
     virtual ~BSTask();  // 00
 
-    long          refCount;   // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint8_t  unk10[2];   // 10
-    std::uint8_t  priority;   // 12
-    std::uint8_t  unk13[5];   // 13
+    long          refCount;  // 08
+    std::uint32_t eState;    // 0C
+    std::uint64_t taskData;  // 10
 };
 static_assert(sizeof(BSTask) == 0x18, "BSTask size");
 
@@ -111,9 +119,16 @@ struct QueuedEntryArray32dad0
 };
 static_assert(sizeof(QueuedEntryArray32dad0) == 0x30, "QueuedEntryArray32dad0 size");
 
+// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
+// unit CombatPathT_8e8f40.h.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
 // Holds one use of a counted object.
 template <class T>
-class BSTSmartPointer
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     // Points at nothing.
@@ -168,10 +183,25 @@ public:
 };
 static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");
 
+namespace BSResource
+{
+    // The database that queued entries of one kind come from; only its name is used here.
+    template <class Traits>
+    class EntryDB;
+}
+
+// A collection of queued entries of one database. Partial view: the entries are declared in the class below it.
+template <class Database, std::uint32_t Count>
+class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
+{
+};
+
 namespace BSTextureDB
 {
-// The textures one task brings in together. The template between this class and its base is left out.
-class QueuedHandles : public BSQueuedResourceCollectionBase
+struct DBTraits;
+
+// The textures one task brings in together.
+class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
 {
 public:
     QueuedHandles(std::uint32_t aePriority, QueuedFile* apParent);  // callee at 0xfd6790
@@ -223,7 +253,12 @@ public:
     const char* _data;  // 00
 };
 
-class TESBoundObject : public TESForm
+// Partial view: the slots the class adds are left out.
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
 {
 public:
     std::int16_t  boundData[6];  // 20
@@ -231,10 +266,10 @@ public:
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
-class BSTextureSet
+class BSTextureSet : public NiObject
 {
 public:
-    virtual ~BSTextureSet();  // 00
+    ~BSTextureSet() override;  // 00
 
     // What a texture of the set is for.
     enum Texture : std::uint32_t
@@ -243,8 +278,6 @@ public:
         kEnvironment = 5,
         kUsedTotal = 8
     };
-
-    std::uint64_t unk08;  // 08
 };
 
 class TESTexture : public BaseFormComponent

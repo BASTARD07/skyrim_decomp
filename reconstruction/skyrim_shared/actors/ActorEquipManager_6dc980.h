@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm: from skyrim_shared/forms/TESForm.h, labelled there
@@ -9,6 +9,7 @@
 // InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, ExtraDataList, TESBoundObject, boundData, Actor, BGSEquipSlot, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryEntryData::Function228e80, a_leftHand, unk14, unk2C: GUESS(low); the callee returns countDelta
+// TESObject: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -21,7 +22,12 @@ class BGSEquipSlot;
 template <class T>
 class BSSimpleList;
 
-class TESBoundObject : public TESForm
+// Partial view: the slots the class adds are left out.
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
 {
 public:
     std::int16_t  boundData[6];  // 20
@@ -42,7 +48,7 @@ public:
 };
 static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
 
-// Partial view: the table of the default objects is left out.
+// Partial view: the empty singleton base and the table of the default objects are left out.
 class BGSDefaultObjectManager : public TESForm
 {
 public:

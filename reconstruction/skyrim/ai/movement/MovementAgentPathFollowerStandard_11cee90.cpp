@@ -13,7 +13,8 @@
 #include <cmath>
 
 // Adds up the way from the current place on the path to its last node and, when the whole path is there, the gap between
-// that node and the place asked for. A height difference below the allowed one does not count.
+// that node and one place of the request. A height difference below the allowed one does not count. The sibling calls that
+// place StartLocation; its use here fits the goal better, so the member name is doubtful.
 bool MovementAgentPathFollowerStandard::Function11cee90(float& arfRetDistance)
 {
     BSReadLockGuard guard(lock);

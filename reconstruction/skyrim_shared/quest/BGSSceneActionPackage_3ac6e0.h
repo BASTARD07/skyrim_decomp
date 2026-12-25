@@ -7,12 +7,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_a_o2.cpp:1130
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f0bd00.cpp:100 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f0bd00.cpp:101 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402a0000_d_o2.cpp:783 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_9_o2.cpp:368 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, Actor, TESPackage, StartAction, EndAction, iCurrentPackIndex, PackagesA, CurrentPackage, pPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h; partial views
 // CalculateCurrentScenePackage, CalculateCurrentScenePackageFunctor, iIndex, pActor, apPackage, apParentScene, apActor, BSTArray::ForEach, arFunctor, eResult, it, itEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QualifyAsCurrentPackage, InitializeChosenPackage, SetCurrentPackage, ClearCurrentDataforProcess, SetupNewPackage, StartNewPackage, EndInterruptPackage, RememberPackageStartLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); taken by their place in the sibling body
 // GetProcedureIndexRunning, SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, data, capacity, size, BSContainer, ForEachResult, kStop, kContinue, BOOL_FLAGS, kScenePackage, currentProcess, boolFlags, procedureType, actorID, startPhase, endPhase, flags, BGSSceneAction::unk14, unk15, unk16, index, unk1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_packageProcedures20b7dc0, kLastProcedure, IsAtLastProcedure, a_package, a_process, type, Unk01..Unk13: GUESS(low); the names of the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h
+// AIProcess is the class merged units and CrashLogger also call ActorProcess; RememberPackageStartLocation is Function6a2150 of Character in merged Character_6a2150.h
 // Function672e00: GUESS(low); the name of the merged unit skyrim_shared/actors/Owner672e00.h
 // a_stage, a_arg, unk00, unk000, unk100, unk0C, BSTArray::unk14: GUESS(low)
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
@@ -20,6 +23,7 @@
 // MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
 // postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2, boolBits, updateTargetTimer, criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, BSHandleRefObject: from the included headers, labelled there
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -99,6 +103,8 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
+    void SetCurrentSceneActionComplete(std::uint32_t a_stage);  // callee at 0x2e6ab0
+
     TESBoundObject*  objectReference;  // 40
     float            angle[3];         // 48
     float            location[3];      // 54
@@ -174,7 +180,6 @@ public:
         kScenePackage = 1 << 0,
     };
 
-    void SetCurrentSceneActionComplete(std::uint32_t a_stage);  // callee at 0x2e6ab0
     bool Function672e00() const;                                // callee at 0x672e00
     void EndInterruptPackage(bool a_arg);                        // callee at 0x687080
     void RememberPackageStartLocation();                        // callee at 0x6a2150
@@ -238,15 +243,32 @@ public:
 };
 static_assert(sizeof(BGSSceneAction) == 0x20, "BGSSceneAction size");
 
+// The storage of an array.
+class BSTArrayHeapAllocator
+{
+public:
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
 template <class T>
-class BSTArray
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     // The first element.
-    T* begin() const { return size == 0 ? nullptr : data; }
+    T* begin() const { return size == 0 ? nullptr : static_cast<T*>(data); }
 
     // The place after the last element.
-    T* end() const { return size == 0 ? nullptr : data + size; }
+    T* end() const { return size == 0 ? nullptr : static_cast<T*>(data) + size; }
 
     // Hands each element to the functor until it says to stop.
     template <class F>
@@ -262,12 +284,6 @@ public:
         }
         return eResult;
     }
-
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(BSTArray<TESPackage*>) == 0x18, "BSTArray size");
 

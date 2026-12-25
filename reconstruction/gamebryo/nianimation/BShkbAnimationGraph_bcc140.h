@@ -17,6 +17,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ec0000_a_f4.cpp:375 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_d_o2.cpp:262 resembles BSTArray::ForEach (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_a_o2.cpp:796 resembles NonTransControllerTargetFinder::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_9_f4.cpp:320 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_9_f4.cpp:321 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BShkbAnimationGraph, characterInstance, boneNodes, fadeControllers, rootNode, BSFadeNode, NiPointer, BSTArray, begin, end, a_rhs, capacity, data, size, BSContainer::ForEachResult, kStop, kContinue, hkbCharacter, setup, hkbCharacterSetup, animationSkeleton, hkRefPtr, _ptr, hkArray, a_pos, _data, _size, _capacityAndFlags, hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkaSkeleton, hkaSkeleton::name, parentIndices, floatSlots: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BShkNonTransformController, pSkeleton, pRoot, uiFloatSlots, ConstructionInfo, pName, arName, Params, ParseName, Init, apParams, apRoot, uiSource, spTarget, apController, ForEach, Iterator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -28,6 +30,7 @@
 // sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lockOwner, lockCount: GUESS(low)
 // BSIntrusiveRefCounted: from the included header, labelled there
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -185,8 +188,25 @@ public:
     T* _ptr;  // 00
 };
 
+// The storage of an array.
+class BSTArrayHeapAllocator
+{
+public:
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
 template <class T>
-class BSTArray
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     // A position in the array.
@@ -206,8 +226,8 @@ public:
     };
 
     // The positions of the first element and behind the last one; both empty without elements.
-    Iterator begin() const { return Iterator(size == 0 ? nullptr : data); }
-    Iterator end() const { return Iterator(size == 0 ? nullptr : data + size); }
+    Iterator begin() const { return Iterator(size == 0 ? nullptr : static_cast<T*>(data)); }
+    Iterator end() const { return Iterator(size == 0 ? nullptr : static_cast<T*>(data) + size); }
 
     // Calls a functor with every element until it asks to stop.
     template <class Functor>
@@ -222,12 +242,6 @@ public:
         }
         return result;
     }
-
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling symbol map; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling symbol map; the pinned image listing; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing, except the copy, swap and write sequence, which follows reconstruction/bssystem/BSFile_eaf320.cpp, and MemoryManager::Instance, which follows reconstruction/bscore/MemoryManager.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResourceNiBinaryStream, stream, buffer, streamPos, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// A per-thread heap for short-lived blocks.
+// A per-thread heap for short-lived blocks. Partial view: its base and its members are left out.
 class ScrapHeap
 {
 public:

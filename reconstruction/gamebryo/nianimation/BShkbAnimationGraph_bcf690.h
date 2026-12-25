@@ -19,6 +19,8 @@
 // NiPointer, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSIntrusiveRefCounted: from the included header, labelled there
 // BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, hkbCharacterSetup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
+// hkbGenerator: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
@@ -177,8 +179,12 @@ public:
 };
 static_assert(sizeof(hkbNode) == 0x48, "hkbNode size");
 
-// Partial view: the slots the class adds are left out.
-class hkbBehaviorGraph : public hkbNode
+// Partial views: the slots the classes add are left out.
+class hkbGenerator : public hkbNode
+{
+};
+
+class hkbBehaviorGraph : public hkbGenerator
 {
 public:
     std::uint8_t unk48[0xE4];  // 048
@@ -233,6 +239,7 @@ struct EventTable
 };
 static_assert(sizeof(EventTable) == 0x30, "EventTable size");
 
+// Partial view: the data of a behavior project; its bases are left out.
 struct ProjectDBData
 {
     std::uint8_t unk000[0xA0];    // 000
@@ -242,15 +249,26 @@ struct ProjectDBData
 };
 static_assert(offsetof(ProjectDBData, pCharacterData) == 0x160, "pCharacterData offset");
 
-template <class T>
-class BSTArray
+// The storage of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    T*            data;      // 00
+    void*         data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 };
 
 // Hears events of one kind. Partial view: the slot after the destructor is left out.

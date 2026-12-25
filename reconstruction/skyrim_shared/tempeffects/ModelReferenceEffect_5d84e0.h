@@ -15,11 +15,13 @@
 // NiObject: from the included header, labelled there
 // ModelReferenceEffect::FinishArtReady, ModelReferenceEffect::AttachHitEffectArt, BGSLoadGameSubBuffer::CreateLoadFormData, arBuffer, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ModelReferenceEffect::kArtReady: GUESS(low); after a local variable of the cited CheckArtReady
+// SetAttached, IsAttached, a_attached: GUESS(low)
 // BSFree: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the exception data shows a boundary there, that it is this function is a guess
 // BGSSaveLoadBuffer::Free, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadControllerManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectREFR_LoadControllerManager there
 // SimpleAnimationGraphManagerHolder::Function556500: GUESS(low); named as in the merged unit SimpleAnimationGraphManagerHolder_556500.h
 // IAnimationGraphManagerHolder::Function553160, AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_stream, a_manager, a_time, unkFlags, unk*, BSTempEffect::Slot25 to BSTempEffect::Slot35, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here
+// BSAttachTechniques, AttachTechniqueInput, current3DRoot, attachedArt, attachPoint, Clear, actor, actorRace, physicsWorld, collisionFilter, nodeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two objects are counted pointers in merged AttachTechniqueInput_fe01e0.h
 #pragma once
 
 #include <cstddef>
@@ -163,14 +165,29 @@ public:
 };
 static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
 
+namespace BSAttachTechniques
+{
+    // What two scene objects are attached with.
+    class AttachTechniqueInput
+    {
+    public:
+        virtual ~AttachTechniqueInput();  // 00
+        virtual void Clear();             // 01
+
+        NiNode*       current3DRoot;  // 08
+        NiAVObject*   attachedArt;    // 10
+        std::uint32_t attachPoint;    // 18
+    };
+    static_assert(sizeof(AttachTechniqueInput) == 0x20, "AttachTechniqueInput size");
+}
+
 // The object an effect is attached with.
-class RefAttachTechniqueInput
+class RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
 {
 public:
-    virtual ~RefAttachTechniqueInput();  // 00
-    virtual void Clear();                // 01
+    ~RefAttachTechniqueInput() override;  // 00
+    void Clear() override;                // 01
 
-    std::uint64_t  unk08[3];         // 08
     TESObjectREFR* actor;            // 20
     TESRace*       actorRace;        // 28
     bhkWorld*      physicsWorld;     // 30
@@ -262,6 +279,19 @@ public:
 
     void FinishArtReady();      // compared: 0x5d84e0
     bool AttachHitEffectArt();  // callee at 0x5d78f0
+
+    // Records whether the 3D of the effect is attached.
+    void SetAttached(bool a_attached)
+    {
+        if (a_attached) {
+            flags |= kAttached;
+        } else {
+            flags &= ~kAttached;
+        }
+    }
+
+    // Tells whether the 3D of the effect is attached.
+    bool IsAttached() const { return (flags & kAttached) != 0; }
 
     RefAttachTechniqueInput hitEffectArtData;   // 68
     BGSLoadGameSubBuffer    loadGameSubBuffer;  // B0

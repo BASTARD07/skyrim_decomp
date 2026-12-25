@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol-file names; the executable's run-time type information).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; through the merged units, sibling symbol map; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbcfa30 BShkbAnimationGraph::GetVariableNamesbcfa30
-// Adapted bodies: BSTScatterTable::begin, BSTScatterTable::end, BSScrapArray::Clear, BSScrapArray::SetAllocSize and BSScrapArray::Add (inline, in the header) from the merged units named there
+// Adapted bodies: BSTScatterTable::begin, BSTScatterTable::end and its Iterator, BSScrapArray::Clear, BSScrapArray::SetAllocSize and BSScrapArray::Add (inline, in the header) from the merged units named there
 #include "BShkbAnimationGraph_bcfa30.h"
 
 // Replaces a list of names by the names of all variables of the project.

@@ -14,7 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_f_f4_mbsfixedstring-bstarray.cpp:49 resembles At (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141700000_4_f4_mbstarray.cpp:75
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_f4.cpp:167
-// Adapted bodies: Main::OnIdle_UpdateHighActorsArraySorted, FirstObjectSortingFunctor::operator(), ArraySort with ArrayQuickSortRound, ArrayPartitionRecursive and At from the cited siblings; SwapItems::Swap and Swap from the merged unit named above
+// Adapted bodies: Main::OnIdle_UpdateHighActorsArraySorted, ArraySort from f4blk_140d30000_a_f5.cpp:371; ArrayPartitionRecursive and FirstObjectSortingFunctor::operator() from f4blk_140d40000_3_f2.cpp:51; ArrayQuickSortRound from f4blk_141700000_4_f4_mbstarray.cpp:75 and f4blk_141250000_e_f4.cpp:167; At has the form of the array operator in f4blk_140d40000_3_f2.cpp; SwapItems::Swap and Swap from the merged unit named above
 #pragma once
 
 #include <cstddef>

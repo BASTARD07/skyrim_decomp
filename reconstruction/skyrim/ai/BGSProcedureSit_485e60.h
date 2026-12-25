@@ -22,6 +22,7 @@
 // IMovementState, IMovementInterface: EXE_RTTI; partial views, the bases of ActorState
 // IProcedure, BGSProcedureBase: EXE_RTTI STANDIN; as in the merged skyrim/ai/BGSProcedureBase.h, which has other names for the slots
 // unk28, unk30: GUESS(low); the names of that header
+// AIProcess is the class merged units and CrashLogger also call ActorProcess; Function673b40 is a member of Character in its merged unit
 #pragma once
 
 #include <cstddef>
@@ -382,7 +383,7 @@ public:
 };
 static_assert(sizeof(BGSProcedureBase) == 0x38, "BGSProcedureBase size");
 
-// The package procedure that seats an actor.
+// The package procedure that seats an actor. The template between these two classes is left out.
 class BGSProcedureSit : public BGSProcedureBase
 {
 public:

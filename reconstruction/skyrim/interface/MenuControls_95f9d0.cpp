@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x95f9d0 MenuControls::Function95f9d0
-// Adapted bodies: none
+// Adapted bodies: none in this file; the header names those of its inline helpers
 // kPressed, kJustPressed, pauseEvent: GUESS(low)
 #include "MenuControls_95f9d0.h"
 

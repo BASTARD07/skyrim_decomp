@@ -12,14 +12,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_f_f4.cpp:422 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:779
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:939
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1213 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1214 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESQuest, TESTopic, BGSDialogueBranch, BSTHashMap, BSTArray, QUEST_DATA, DIALOGUE_TYPE, kBranchedTotal, kTotal: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // StartsEnabled, questDelayTime, flags, priority, questType, branchedDialogue, topics, data, capacity, size, begin, end, BSContainer, ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ForEachTopicFunctor, rFunctor, apTopics, iterator, BSTArrayIterator, pEntry, apEntry, aRhs, ForEach, arFunctor, eResult, it, itEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTScatterTable, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage::Key, BSTScatterTableDefaultKVStorage::Value, pNext, EntryType, ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, uiSize, uiFree, uiLastFree, pTerminator, pTable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // table: GUESS(low)
-// Function3da5f0, Function3ee170, pCur, unk*, endIt, kStartsEnabledBit: GUESS(low)
+// Function3da5f0, pCur, unk*, endIt, kStartsEnabledBit: GUESS(low)
 // BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::lastVisitorID, TESFullName, TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases of a quest
 // TESForm, BaseFormComponent: from the included header, labelled there
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
+// DeleteInfos3ee170: GUESS(low); the name of the merged unit skyrim_shared/dialogue/TESTopic_3ecd00.h
 #pragma once
 
 #include <cstddef>
@@ -38,11 +42,21 @@ namespace BSContainer
     };
 }
 
-// Partial view of a dialogue topic: only the callee; the bases and the members are left out.
-class TESTopic
+// Partial view: the slots the class adds are left out.
+class TESFullName : public BaseFormComponent
 {
 public:
-    void Function3ee170();  // callee at 0x3ee170
+    const char* fullName;  // 08
+};
+static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
+
+// Partial view of a dialogue topic: only the callee; the members are left out.
+class TESTopic :
+    public TESForm,     // 00
+    public TESFullName  // 20
+{
+public:
+    void DeleteInfos3ee170();  // callee at 0x3ee170
 };
 
 enum DIALOGUE_TYPE : std::int32_t
@@ -84,17 +98,34 @@ public:
     T* pEntry;  // 00
 };
 
+// The storage of an array.
+class BSTArrayHeapAllocator
+{
+public:
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
 template <class T>
-class BSTArray
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     using iterator = BSTArrayIterator<T>;
 
     // The first element.
-    iterator begin() const { return iterator(size == 0 ? nullptr : data); }
+    iterator begin() const { return iterator(size == 0 ? nullptr : static_cast<T*>(data)); }
 
     // The place after the last element.
-    iterator end() const { return iterator(size == 0 ? nullptr : data + size); }
+    iterator end() const { return iterator(size == 0 ? nullptr : static_cast<T*>(data) + size); }
 
     // Hands each element to the functor until it says to stop.
     template <class F>
@@ -111,12 +142,6 @@ public:
         }
         return eResult;
     }
-
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(BSTArray<TESTopic*>) == 0x18, "BSTArray size");
 
@@ -141,8 +166,6 @@ public:
     {
         // Starts at an entry, with a place to stop at.
         ConstIterator(const EntryType* apCurr, const EntryType* apEnd) : pCurr(apCurr), pEnd(apEnd) {}
-        // Holds nothing that has to be released.
-        ~ConstIterator() {}
 
         bool operator!=(const ConstIterator& arRhs) const { return pCurr != arRhs.pCurr; }
 
@@ -230,14 +253,6 @@ public:
     std::uint32_t lastVisitorID;  // 20
 };
 static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm size");
-
-// Partial view: the slots the class adds are left out.
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* fullName;  // 08
-};
-static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
 // Partial view of a quest.
 class TESQuest :

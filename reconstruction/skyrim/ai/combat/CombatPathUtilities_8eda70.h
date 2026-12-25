@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
+// Code origin: CreateLandingPath was drafted from the pinned image listing before the cited sibling body was read, then given its names; the path classes are adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:720
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:3351
@@ -14,9 +14,11 @@
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // g_defaultRadius19675c0: GUESS(low); named as in the merged unit skyrim/ai/combat/CombatPathT_8e9920.h
 // CombatPath::Function8da190, pathingRequest, Adapted, T, CombatPathDestinationLocation::radius, a_actor, a_location, a_arg, a_size, held, pointer: GUESS(low)
-// CombatObject, CombatPathRequest, CombatPathDestination, CombatPathingRequestAdapter, CombatPathRequestAdapter, PathingRequestFlyLand, BSPathingRequest: EXE_RTTI; their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// CombatObject, CombatPathRequest, CombatPathDestination, CombatPathingRequestAdapter, CombatPathRequestAdapter: EXE_RTTI; their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 // AITimer, aiTimer: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, BSIntrusiveRefCounted: from the included headers, labelled there
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// NiRefObject, BSIntrusiveRefCounted, BSPointerHandle: from the included headers, labelled there
+// BSPathingRequest, PathingRequestFlyLand: EXE_RTTI; partial view of the first, only the name of the second is used
 #pragma once
 
 #include <cstddef>
@@ -26,6 +28,7 @@
 #include "../../../bscore/BSIntrusiveRefCounted.h"
 #include "../../../bscore/MemoryManager.h"
 #include "../../../gamebryo/nimain/NiObject.h"
+#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor;
 class TESForm;
@@ -61,10 +64,16 @@ public:
     virtual ~BSPathingRequest();  // 00
 };
 
-// Holds one reference to a shared object. CombatPathUtilities_8ecf80.h and the merged CombatPathT_8e8f40.h guess an empty
-// base for the counting; with the members of the landing request that base gives a wrong size, so it is left out here.
+// How a smart pointer counts its object. It has no data; as in the merged combat path unit the pointer class
+// derives from it.
 template <class T>
-class BSTSmartPointer
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+// Holds one reference to a shared object.
+template <class T>
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     BSTSmartPointer() : pointer(nullptr) {}
@@ -116,10 +125,10 @@ class CombatPathRequestLanding : public CombatPathRequestAdapter<PathingRequestF
 public:
     CombatPathRequestLanding(TESObjectREFR* apLandingRef, float afHeading, LANDING_TYPE aeLandingType, float afSearchRadius);  // callee at 0x8db080
 
-    std::uint32_t hLandingRef;    // 08
-    float         fHeading;       // 0C
-    LANDING_TYPE  eLandingType;   // 10
-    float         fSearchRadius;  // 14
+    BSPointerHandle<TESObjectREFR> hLandingRef;    // 08
+    float                          fHeading;       // 0C
+    LANDING_TYPE                   eLandingType;   // 10
+    float                          fSearchRadius;  // 14
 };
 static_assert(sizeof(CombatPathRequestLanding) == 0x18, "CombatPathRequestLanding size");
 

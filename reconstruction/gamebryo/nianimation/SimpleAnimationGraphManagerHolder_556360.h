@@ -9,9 +9,14 @@
 // IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder, IAnimationGraphManagerLoadingTask, SimpleAnimationGraphManagerLoadingTask, BSTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, QueuedHandles: EXE_RTTI
 // animationGraphManager, loadingTask, BSTSmartPointer, BSAnimationGraphManager, NiPointer, NiAVObject, BSFixedString, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BeginProcessing, pendingCount, needNotifyFlag, AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY, holder, priority, projectFiles, loadingState, eState, IOTask, DecRefCount, iRefCount, task, BSStaticStringT, buffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY, holder, priority, projectFiles, loadingState, IOTask::eState, IOTask, DecRefCount, task, BSStaticStringT, buffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // text, count, old, a_size, a_path, a_unk, a_object, a_outGraphPath, kMemoryContext3A: GUESS(low)
 // a_unused: GUESS(low); as the merged gamebryo/nimain/NiAVObject_549600.h names it, whose body does not read it
+// threadDepthMarker, dependency, children, QueuedFile::state, PostFlushNotify::state, PostFlushNotify::next: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSQueuedResourceCollection, BSResource::EntryDB, DBTraits: EXE_RTTI; the template between the collections and their base, partial view
+// Database, Traits, Count: GUESS(low)
+// refCount, taskData: GUESS(low); in the base BSTask with the state, as in the merged bssystem/QueuedFile_fc7900.h
+// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 #pragma once
 
 #include <cstddef>
@@ -44,14 +49,20 @@ namespace AnimationSystemUtils
     bool RetrieveBehaviorGraphDataFrom3D(NiAVObject* a_object, std::uintptr_t a_unused, BSFixedString& a_outGraphPath);  // callee at 0x549600
 }
 
-// Partial view: the slots after the destructor are left out.
+// A counted task. Partial view: the slots after the destructor are left out.
 class BSTask
 {
 public:
     virtual ~BSTask();  // 00
-};
 
-// A counted task for the loader threads.
+    // volatile: the interlocked intrinsics take a pointer to volatile long
+    volatile long refCount;  // 08
+    std::uint32_t eState;    // 0C; zero when there is nothing to wait for
+    std::uint64_t taskData;  // 10
+};
+static_assert(sizeof(BSTask) == 0x18, "BSTask size");
+
+// A task for the loader threads.
 class IOTask : public BSTask
 {
 public:
@@ -61,27 +72,23 @@ public:
     void DecRefCount()
     {
         // other threads count references in the same word
-        const long count = _InterlockedDecrement(&iRefCount);
+        const long count = _InterlockedDecrement(&refCount);
         if (count == 0) {
             delete this;
         }
     }
-
-    // volatile: the interlocked intrinsics take a pointer to volatile long
-    volatile long iRefCount;  // 08
-    std::uint32_t eState;     // 0C; zero when there is nothing to wait for
-    std::uint64_t unk10;      // 10
 };
+static_assert(sizeof(IOTask) == 0x18, "IOTask size");
 
 class QueuedFile : public IOTask
 {
 public:
     void BeginProcessing();  // callee at 0xfc7a60
 
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-    std::uint32_t unk30;  // 30
+    std::int32_t threadDepthMarker;  // 18
+    QueuedFile*  dependency;         // 20
+    void*        children;           // 28
+    std::int32_t state;              // 30
 };
 static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 
@@ -91,8 +98,8 @@ class PostFlushNotify
 public:
     virtual ~PostFlushNotify();  // 00
 
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
+    std::uint32_t    state;  // 08
+    PostFlushNotify* next;   // 10
 };
 
 class BSQueuedResourceCollectionBase : public QueuedFile, public PostFlushNotify
@@ -103,10 +110,25 @@ public:
 };
 static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");
 
+namespace BSResource
+{
+    // The database that queued entries of one kind come from; only its name is used here.
+    template <class Traits>
+    class EntryDB;
+}
+
+// A collection of queued entries of one database. Partial view: the entries are declared in the class below it.
+template <class Database, std::uint32_t Count>
+class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
+{
+};
+
 namespace BShkbHkxDB
 {
-    // The template between this class and its base is left out; the members are its own.
-    class QueuedHandles : public BSQueuedResourceCollectionBase
+    struct DBTraits;
+
+    // Partial view: the entries are left as numbers.
+    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
     {
     public:
         std::uint64_t unk58;  // 58
@@ -123,8 +145,9 @@ namespace BShkbHkxDB
 
 // A string that keeps its characters in the object, as long as they fit.
 template <std::uint32_t N>
-struct BSStaticStringT
+class BSStaticStringT
 {
+public:
     char          buffer[N];  // 000
     char*         pString;     // 108
     std::uint16_t sLen;        // 110
@@ -170,7 +193,7 @@ public:
         if (old != task) {
             if (task) {
                 // other threads count references in the same word
-                _InterlockedIncrement(&task->iRefCount);
+                _InterlockedIncrement(&task->refCount);
             }
             _ptr = task;
             if (old) {
@@ -186,8 +209,15 @@ public:
     T* _ptr;  // 00
 };
 
+// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
+// unit CombatPathT_8e8f40.h.
 template <class T>
-class BSTSmartPointer
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T>
+class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
 {
 public:
     T* _ptr;  // 00

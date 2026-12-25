@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf01a70 BSResourceNiBinaryStream::Functionf01a70
-// Adapted bodies: BSResourceNiBinaryStream::Functionf01a70, as said above
+// Adapted bodies: BSResourceNiBinaryStream::Functionf01a70, as said above; MemoryManager::Instance in the header, as said there
 #include "BSResourceNiBinaryStream_f01a70.h"
 
 static constexpr std::size_t kScrapAlignment = 8;

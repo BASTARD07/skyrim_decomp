@@ -4,16 +4,19 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_7_f4.cpp:137
 // CombatUtilities, CombatUtilities::CalculateItemDPS, apAttacker, apSecondaryItem, HealthDamageFunctor, HealthDamageFunctor::pCaster, HealthDamageFunctor::pTarget, HealthDamageFunctor::HealthDamageFunctor, MagicItemTraversalFunctor::Result, MagicItemTraversalFunctor::result, damage, object, caster, target: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItemTraversalFunctor, MagicItemTraversalFunctor::operator(), a_effect, Effect, MagicItem, MagicItem::GetCastingType, MagicItem::GetChargeTime, MagicItem::Traverse, a_visitor, CastingType, kFireAndForget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent, TESForm, formFlags, formID, inGameFormFlags, TESForm::formType, FormType, BSHandleRefObject, DeleteThis, TESObjectREFR, TESObjectREFR::GetCurrentAmmo, TESBoundObject::boundData, Actor, TESAmmo, TESObjectWEAP, WEAPON_TYPE, kBow, kStaff, kCrossbow, TESEnchantableForm::formEnchanting, TESObjectWEAP::animationType, EnchantmentItem, SpellItem, TESWordOfPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BaseFormComponent, TESForm, formFlags, formID, inGameFormFlags, TESForm::formType, FormType, BSHandleRefObject, DeleteThis, NiRefObject::_refCount, TESObjectREFR, TESObjectREFR::GetCurrentAmmo, TESBoundObject::boundData, Actor, TESAmmo, TESObjectWEAP, WEAPON_TYPE, kBow, kStaff, kCrossbow, TESEnchantableForm::formEnchanting, TESObjectWEAP::animationType, EnchantmentItem, SpellItem, TESWordOfPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESShout, TESShout::Variation, TESShout::variations, Variation::word, Variation::spell, Variation::recoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Enchantment, Spell, Scroll, Weapon, Ammo, Shout: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESShout::Function387e20: GUESS(low); named as in the merged unit skyrim_shared/dialogue/TESShout_387e20.h
-// CombatUtilities::Function41ec50, apItem, a_owner, a_weapon, a_ammo, BSHandleRefObject::refCount, unk*, BaseFormComponent::Slot01 to BaseFormComponent::Slot03, TESForm::Slot04 to TESForm::Slot3A, TESBoundObject::Slot3B to TESBoundObject::Slot52, MagicItem::Slot53 to MagicItem::Slot63, TESObjectREFR::Slot3B to TESObjectREFR::Slot9D: GUESS(low); the Slot names are virtual slots that are not used here
+// CombatUtilities::Function41ec50, apItem, a_owner, a_weapon, a_ammo, unk*, BaseFormComponent::Slot01 to BaseFormComponent::Slot03, TESForm::Slot04 to TESForm::Slot3A, TESBoundObject::Slot3B to TESBoundObject::Slot52, MagicItem::Slot53 to MagicItem::Slot63, TESObjectREFR::Slot3B to TESObjectREFR::Slot9D: GUESS(low); the Slot names are virtual slots that are not used here
 // TESFullName, fullName, BGSMenuDisplayObject, menuDispObject, BGSEquipType, equipSlot, TESDescription, fileOffset, descriptionText, TESModel, model, textures, numTextures, TESModelTextureSwap, alternateTextures, numAlternateTextures, TESTexture, textureName, TESIcon, TESEnchantableForm, castingType, amountofEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; partial views, the bases of an actor behind the reference
 // postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: EXE_RTTI; partial view
+// TESObject: EXE_RTTI; partial view, its slots are counted with those of TESBoundObject
+// MagicItem::Traverse is VisitEffects in the merged MagicItem_151d10.h
 #pragma once
 
 #include <cstddef>
@@ -115,8 +118,12 @@ public:
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class TESObject : public TESForm
+{
+};
+
 // Partial view: a form that can be placed in the world or carried.
-class TESBoundObject : public TESForm
+class TESBoundObject : public TESObject
 {
 public:
     virtual void Slot3B();  // 3B
@@ -173,7 +180,7 @@ enum class CastingType : std::uint32_t
     kFireAndForget = 1,
 };
 
-// Partial view.
+// Partial views: the bases behind the first one and the members are left out.
 class MagicItem : public TESBoundObject
 {
 public:
@@ -320,16 +327,20 @@ public:
 };
 static_assert(offsetof(TESShout, variations) == 0x60, "TESShout::variations offset");
 
-// The count of a reference and the flags in its low bits. Its base NiRefObject is written out here, as in the merged
-// skyrim_shared/refs/BSPointerHandleLookup.h.
-class BSHandleRefObject
+// The base of the counted objects.
+class NiRefObject
 {
 public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
 
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+
+// The count of a reference and the flags in its low bits.
+class BSHandleRefObject : public NiRefObject
+{
 };
 
 struct BSAnimationGraphEvent;

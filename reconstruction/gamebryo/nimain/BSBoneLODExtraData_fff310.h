@@ -9,9 +9,11 @@
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, IAllocatorFunctor::~IAllocatorFunctor, NiExtraData::name, BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSBoneLODExtraData::CopyMembers, a_dest: GUESS(low); named after the base routine it calls first
-// BoneLODEntry, key, lodName, a_left, a_right, InsertSlotce0ab0, count, block, room, owner, lods, order, found, total, low, high, middle, entry, grower, opened, slot: GUESS(low)
+// BoneLODEntry, key, lodName, a_left, a_right, InsertSlotce0ab0, owner, lods, order, found, total, low, high, middle, entry, grower, opened, slot: GUESS(low)
 // Compare, GetSortedIndex, InsertSorted, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_item, a_other, a_count, a_elementBytes, a_minimum, a_frontCopy, a_shift, a_backCopy, a_grower, a_block, a_room, a_index, a_target: GUESS(low)
+// BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit named above calls them block, room and count
+// unk0C, unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,8 +43,9 @@ static_assert(sizeof(BoneLODEntry) == 0x10, "BoneLODEntry size");
 class BSTArrayHeapAllocator
 {
 public:
-    void*         block;  // 00
-    std::uint32_t room;   // 08
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
@@ -65,7 +68,8 @@ public:
     bool InsertSlotce0ab0(IAllocatorFunctor& a_grower, void* a_block, std::uint32_t a_room, std::uint32_t a_index,
         std::uint32_t a_elementBytes);  // callee at 0xce0ab0
 
-    std::uint32_t count;  // 00
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
 };
 
 template <class Allocator>
@@ -82,8 +86,8 @@ struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor
     Allocator* owner;  // 08
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     // Orders two entries by key: 1, -1 or 0.
@@ -108,11 +112,11 @@ public:
 
         bool opened;
         {
-            BSTArrayAllocatorFunctor<Allocator> grower(this);
-            opened = InsertSlotce0ab0(grower, this->block, this->room, index, sizeof(T));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> grower(this);
+            opened = InsertSlotce0ab0(grower, this->data, this->capacity, index, sizeof(T));
         }
         if (opened) {
-            T* slot = static_cast<T*>(this->block) + index;
+            T* slot = static_cast<T*>(this->data) + index;
             ::new (slot) T(a_item);
         }
     }
@@ -121,7 +125,7 @@ public:
     std::uint32_t GetSortedIndex(const T& a_item) const
     {
         std::uint32_t found = 0xFFFFFFFFu;
-        std::uint32_t total = this->count;
+        std::uint32_t total = this->size;
         if (total == 0) {
             found = 0;
         } else {
@@ -129,7 +133,7 @@ public:
             std::int32_t high = static_cast<std::int32_t>(total) - 1;
             while (low <= high && found == 0xFFFFFFFFu) {
                 std::uint32_t middle = low + ((high - low) >> 1);
-                const T*      entry = static_cast<const T*>(this->block) + middle;
+                const T*      entry = static_cast<const T*>(this->data) + middle;
                 std::int32_t  order = Compare(a_item, *entry);
                 if (order < 0) {
                     high = middle - 1;
@@ -147,7 +151,7 @@ public:
     }
 
     // The element at an index.
-    const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(this->block)[a_index]; }
+    const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(this->data)[a_index]; }
 };
 
 class NiExtraData : public NiObject

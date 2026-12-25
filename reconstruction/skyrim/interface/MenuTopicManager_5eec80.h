@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; 2013 map names; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MenuTopicManager::ClearTopicList from fnv_decomp menutopic.cpp:404; BSSimpleList::GetItem, GetNext, IsEmpty, RemoveAll, ~BSSimpleList and RemoveHead from fnv_decomp bssimplelist.inl:47;
@@ -23,6 +23,7 @@
 // DeleteAllItems: GUESS(low); after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h
 // BSTEventSink, MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
 // a_list, a_clearGreeting, unk0C, unk16, BSString::data, BSString::size, BSString::capacity: GUESS(low)
+// BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of an array, as in the merged bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -88,14 +89,26 @@ public:
     const char* data;  // 00
 };
 
-template <class T>
-class BSTArray
+// The storage of an array.
+class BSTArrayHeapAllocator
 {
 public:
-    T*            data;      // 00
+    void*         data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
+};
+
+// The element count of an array.
+class BSTArrayBase
+{
+public:
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 };
 
 // A singly linked list whose first element is stored in the head itself: the empty list has neither an item nor a next node.
@@ -194,6 +207,7 @@ public:
 class MenuOpenCloseEvent;
 struct PositionPlayerEvent;
 
+// The empty singleton base is left out.
 class MenuTopicManager :
     public BSTEventSink<MenuOpenCloseEvent>,  // 00
     public BSTEventSink<PositionPlayerEvent>  // 08

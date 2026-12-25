@@ -11,7 +11,7 @@
 // MistMenu::InitLoadScreen3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // ModelEntry, ModelEntry::ctrl, ModelEntry::next, ModelEntry::stream, ModelEntry::data, ModelHandle, ModelHandle::_entry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); short names for the model database's entry and handle types
 // SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the declaration only, as in the unit of the callee, SimpleAnimationGraphManagerHolder_556360.h
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_x, a_y, a_z, a_rhs, a_size, NiColor, NiColor::red, NiColor::green, NiColor::blue, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject, NiAVObject::name, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::unk03C, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::AsNode, NiAVObject::Update, a_data, NiNode, NiNode::AttachChild, NiNode::children, a_child, a_firstAvail, a_arrBufLen, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiTObjectArray, NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_x, a_y, a_z, a_rhs, a_size, NiColor, NiColor::red, NiColor::green, NiColor::blue, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiObject, NiObjectNET, NiObjectNET::name, NiAVObject, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::unk03C, NiAVObject::collisionObject, NiAVObject::local, NiObject::AsNode, NiAVObject::Update, a_data, NiNode, NiNode::AttachChild, NiNode::children, a_child, a_firstAvail, a_arrBufLen, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiTObjectArray, NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::NiNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // Setting, SettingT, INISettingCollection: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/interface/MistMenu_966890.h
 // UI3DSceneManager: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -21,6 +21,7 @@
 // SlotXX: GUESS(low); placeholders that keep the named virtual functions at their recorded slots
 // unk00, unk08, unk0C, unk10, unk18, unk20, unk28, unk7C, unk13A, unk13C: GUESS(low)
 // BSIntrusiveRefCounted: from bscore/BSIntrusiveRefCounted.h, labelled there
+// NiAVObject::Update is UpdateObjectUpwards in the merged NiAVObject.h, the CrashLogger name
 #pragma once
 
 #include <cstddef>
@@ -80,8 +81,8 @@ struct NiUpdateData
     std::uint32_t flags;  // 4
 };
 
-// A scene object. The two classes between it and the counted base are written out here.
-class NiAVObject : public NiRefObject
+// The base of the engine's objects.
+class NiObject : public NiRefObject
 {
 public:
     virtual void Slot02();     // 02
@@ -119,6 +120,22 @@ public:
     virtual void Slot22();  // 22
     virtual void Slot23();  // 23
     virtual void Slot24();  // 24
+};
+
+class NiObjectNET : public NiObject
+{
+public:
+    const char*   name;   // 10
+    void*         unk18;  // 18
+    void*         unk20;  // 20
+    std::uint64_t unk28;  // 28
+};
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
+
+// A scene object.
+class NiAVObject : public NiObjectNET
+{
+public:
     virtual void Slot25();  // 25
     virtual void Slot26();  // 26
     virtual void Slot27();  // 27
@@ -138,10 +155,6 @@ public:
 
     void Update(NiUpdateData& a_data);  // callee at 0xee0930
 
-    const char* name;             // 010
-    void* unk18;                  // 018
-    void* unk20;                  // 020
-    std::uint64_t unk28;          // 028
     NiNode* parent;               // 030
     std::uint32_t parentIndex;    // 038
     std::uint32_t unk03C;         // 03C
@@ -253,6 +266,7 @@ public:
 extern UI3DSceneManager* g_uiSceneManager3230a00;  // rva: 0x3230a00
 extern const char g_emptyString[];                 // rva: 0x1b58020
 
+// A menu. Partial view: its base, the slots after the destructor and the members are left out or named by their place.
 class IMenu
 {
 public:

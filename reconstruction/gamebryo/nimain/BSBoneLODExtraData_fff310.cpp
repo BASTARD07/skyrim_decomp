@@ -12,7 +12,7 @@
 void BSBoneLODExtraData::CopyMembers(BSBoneLODExtraData* a_dest)
 {
     NiExtraData::CopyMembers(a_dest);
-    for (std::uint32_t i = 0; i < lods.count; ++i) {
+    for (std::uint32_t i = 0; i < lods.size; ++i) {
         // NOTE: original: the entry is copied first, and the one that goes in is made from the parts of the copy.
         const BoneLODEntry entry(lods[i]);
         a_dest->lods.InsertSorted({ entry.key, entry.lodName });

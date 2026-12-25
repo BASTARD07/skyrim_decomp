@@ -15,7 +15,8 @@
 // Character: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function6add10: GUESS(low); the name of the merged unit skyrim_shared/actors/Character_6add10.h
 // g_clock324430c: GUESS(low); the name most merged units use for this global
-// Functionedbe70, a_vector: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h, which takes a view of the first two numbers
+// a_vector: GUESS(low)
+// Functionedbe70: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h, which takes a view of the first two numbers
 // NiRefObject::refCount: GUESS(low)
 // Actor, NiPoint3, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, unk00, unk30: from the included headers, labelled there
 #pragma once

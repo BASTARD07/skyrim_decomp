@@ -3,20 +3,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: bhkSphereShape::GetRadius follows bhkConvexShape::GetRadius of the merged unit bshavok/bhkCharacterController.h.
 // bhkSphereShape, bhkConvexShape, bhkSphereRepShape, bhkShape, bhkSerializable, NiObject: EXE_RTTI STANDIN; their order is that of the run-time type information
-// Projectile, TESObjectREFR, TESBoundObject, TESBoundObject::boundData, TESFullName, TESFullName::fullName, TESModel, TESModel::model, TESModel::textures, TESModel::numTextures, BGSPreloadable, BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, BGSProjectile, BGSProjectileData, Setting, bhkRefObject, hkReferencedObject, hkpConvexShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Projectile, TESObjectREFR, TESBoundObject, TESBoundObject::boundData, TESFullName, TESFullName::fullName, TESModel, TESModel::model, TESModel::textures, TESModel::numTextures, BGSPreloadable, BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, BGSProjectile, BGSProjectileData, Setting, bhkRefObject, hkpConvexShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetCollisionShape, GetGravity, ShouldUseDesiredTarget, Get3D2, GetFireNode, NiAVObject, shooter, desiredTarget, Projectile::flags, hkpConvexShape::radius, referencedObject, Setting::data, Setting::name, Setting::Unk_01, BGSProjectile::data, coneSpread, collisionRadius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRadius, hkConvexShapeCinfo, fDefaultRadiusSC: SYMBOLS(tesv-2013-map); as in the merged unit bshavok/bhkCharacterController.h
 // fMostCommonRadius1S, fMostCommonRadius2S, fMostCommonRadius3S, spPreCachedShape1S, spPreCachedShape2S, spPreCachedShape3S, spAtLargeCachedShapeS: SYMBOLS(fo4-pdb); as the comments of the sibling file cited in the .cpp give them
 // GetBaseProjectile, kHavokScale, a_radius, a_arg2, a_size, convex, vslot3B..vslotC0, unk*: GUESS(low)
-// NiRefObject, NiPointer, TESForm, BaseFormComponent: declared and labelled in the included headers
+// NiRefObject, NiPointer, TESForm, BaseFormComponent, hkReferencedObject: declared and labelled in the included headers
 // BSHandleRefObject: EXE_RTTI; the base of a reference at 0x20
 // BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: EXE_RTTI; partial views, the bases of a reference at 0x30 and 0x38
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, LOADED_REF_DATA, refScale, modelState, preDestroyed, TESBoundObject, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
+// TESObject: EXE_RTTI; partial view
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkReferencedObject_aa26b0.h"
 #include "gamebryo/nimain/NiPointer.h"
 #include "skyrim_shared/forms/TESForm.h"
 
@@ -33,15 +35,7 @@ struct hkConvexShapeCinfo
     static float fDefaultRadiusSC;  // data at 0x33378e4
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();  // 00
-
-    std::uint64_t unk08;  // 08
-};
-
-// Partial view of a Havok shape with a rounded surface.
+// Partial view of a Havok shape with a rounded surface: the shape classes between these two are left out.
 class hkpConvexShape : public hkReferencedObject
 {
 public:
@@ -130,8 +124,13 @@ struct BGSProjectileData
 };
 static_assert(offsetof(BGSProjectileData, collisionRadius) == 0x6C, "BGSProjectileData::collisionRadius offset");
 
+// Partial view: the slots the class adds are left out.
+class TESObject : public TESForm
+{
+};
+
 // The parts of a kind of projectile that stand in front of its settings. Partial views.
-class TESBoundObject : public TESForm
+class TESBoundObject : public TESObject
 {
 public:
     std::int16_t  boundData[6];  // 20
