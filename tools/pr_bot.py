@@ -5277,21 +5277,37 @@ class Bot:
         """Squash-merge, unless main's newest finished check failed: then wait (not an error) until it is green.
 
         `judged` is the changed files the PR was checked with (`refuse_unreviewed`)."""
-        self.check_head(number, head, 'merge')
-        self.refuse_repeats_from_main(number, head)
-        self.refuse_unreviewed(number, head, judged)
-        red = self.main_watch.red_sha()
-        if red:
-            raise Waiting(f'main red at {red}; holding merges')
         argv = merge_command(number, head, subject, body)
-        try:
-            result = self.run(argv, check=check, pr_number=number, timeout=MERGE_TIMEOUT)
-        except GhFailure:
-            if not self.merged_at(number, head):
-                raise
-        else:
-            if not result.returncode or not self.merged_at(number, head):
+        # Main can move between our checks and the squash. Give GitHub a moment to
+        # recompute mergeability, keeping the pin and repeating every pre-merge check.
+        for delay in (0, 1, 2):
+            if delay:
+                time.sleep(delay)
+            self.check_head(number, head, 'merge')
+            self.refuse_repeats_from_main(number, head)
+            self.refuse_unreviewed(number, head, judged)
+            red = self.main_watch.red_sha()
+            if red:
+                raise Waiting(f'main red at {red}; holding merges')
+            try:
+                result = self.run(argv, check=check, pr_number=number, timeout=MERGE_TIMEOUT)
+            except GhFailure:
+                if not self.merged_at(number, head):
+                    raise
+                break
+            if not result.returncode:
                 return result
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,mergeable,state')
+            if live.get('headRefOid') != head:
+                return result
+            if live.get('state') == 'MERGED':
+                break
+            if live.get('state') != 'OPEN' or live.get('mergeable') != 'UNKNOWN':
+                return result
+            if classify_gh_failure(result.stderr.decode(errors='replace')) != 'other':
+                raise self.gh_failure(result, getattr(self, 'github_env', None))
+        else:
+            raise Waiting('GitHub is still computing mergeability')
         # GitHub finished the merge although the call did not: report success so the caller records it.
         print(f'{stamp()} pr {number}: the merge call failed but GitHub merged {head[:8]}; recording it',
               file=sys.stderr, flush=True)
@@ -10261,6 +10277,8 @@ class Bot:
             raise Stop('merge refused (the head moved); starting over on the next tick')
         if now.get('mergeable') == 'CONFLICTING':
             return self.conflicting(pr, state)
+        if now.get('mergeable') == 'UNKNOWN':
+            raise Waiting('GitHub is still computing mergeability')
         raise Stop(f'merge refused with the head unchanged (mergeable={now.get("mergeable")}, '
                    f'state={now.get("state")}); results kept, retrying next tick')
 
@@ -10937,6 +10955,7 @@ LISTING_FRESH = 20
 # Keep a queue for at most one normal rest. Never sleep past a full poll for a refill.
 REFILL_WINDOW = 60
 REFILL_TICK = 2
+PEER_RECHECK = 300  # seconds before probing a still-assigned PR for a lapsed claim
 # A head held for its self-review is looked at again only when GitHub says the PR changed (a comment, a push, a
 # label), or after this long in case a change does not move the PR's update time (a deleted comment).
 RECHECK_MAX_AGE = 600
@@ -11823,6 +11842,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     maint = None  # the running housekeeping pass, if any
     last_turn = {}  # (number, head) -> the turn it last started, with `at_once`
     last_heads = {}  # number -> the head it last started, with `at_once`
+    peer_recheck = {}  # PR number -> when to retry a take refused by a live claim
     said_faults = {}
     issue_retry = {}  # number -> when a failed `announce_fault` may be tried again
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
@@ -12123,6 +12143,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
                             for who in pr.get('assignees') or []
                         )
+                        # A release in the next listing goes straight through. A lapse need not
+                        # change the listing, so periodically try the full live take anyway.
+                        if other_assignee and not holds_claim(bot, pr) and now_fn() < peer_recheck.get(number, 0):
+                            continue
                         if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
                                 and bot.adopt_peer_sticky(pr, state)):
                             continue
@@ -12148,6 +12172,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         waiting_for_claim.append(number)
                         continue
                     except pr_claims.ClaimError as exc:
+                        if isinstance(exc, pr_claims.ClaimHeld):
+                            peer_recheck[number] = now_fn() + PEER_RECHECK
                         print(f'{stamp()} poll: {exc}', flush=True)
                         continue
                     except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:

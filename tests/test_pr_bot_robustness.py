@@ -1929,6 +1929,24 @@ class PoolTests(WorkDir):
                     bot.process(PR)
                 self.assertFalse(pr_bot.State(self.work / 'state', PR['number'], head).get('merged'))
 
+    def test_unknown_mergeability_does_not_retry_a_github_outage(self):
+        head = PR['headRefOid']
+        bot = self.merge_bot('exit', dict(state='OPEN', headRefOid=head, mergeable='UNKNOWN'))
+        with self.assertRaises(pr_bot.GhFailure) as failure:
+            bot.merge_pr(PR['number'], head, 'title', 'body', judged=None)
+        self.assertEqual(failure.exception.kind, 'server')
+        self.assertEqual(len(bot.merge_calls), 1)
+
+    def test_a_push_during_the_merge_wait_prevents_a_second_attempt(self):
+        bot = FakeBot(self.work)
+        bot.merge_ok = False
+        head = PR['headRefOid']
+        bot.gh_json = mock.Mock(return_value=dict(state='OPEN', headRefOid=head, mergeable='UNKNOWN'))
+        bot.check_head = mock.Mock(side_effect=[None, pr_bot.HeadMoved('new head')])
+        with mock.patch.object(pr_bot.time, 'sleep'), self.assertRaises(pr_bot.HeadMoved):
+            bot.merge_pr(PR['number'], head, 'title', 'body', judged=None)
+        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 1)
+
     def test_a_third_pr_waits_for_a_free_slot_and_a_running_pr_is_not_queued_twice(self):
         release, started, calls = threading.Event(), threading.Event(), []
 
