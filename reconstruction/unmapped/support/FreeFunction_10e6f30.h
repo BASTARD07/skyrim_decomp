@@ -10,7 +10,12 @@
 
 struct Context10e6f30
 {
-	std::uint8_t unk00[0x110];
+	float value00;
+	std::uint8_t unk04[0xC4];
+	std::uint32_t fieldC8;
+	std::uint8_t unkCC[0x2C];
+	void* nodeF8;
+	std::uint8_t unk100[0x10];
 };
 
 extern std::uint8_t g_table10e6f30;

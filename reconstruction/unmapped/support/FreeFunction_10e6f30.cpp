@@ -6,7 +6,7 @@
 // Function10e6f30, Context10e6f30, g_table10e6f30, Function10eb6e0, Function10e7000, Function10e79d0, Function10e70c0, Function10e7a90, Function10e7b00, Function10ab5f0: GUESS(low) STANDIN
 #include "FreeFunction_10e6f30.h"
 
-// Builds and registers an entry using a temporary context and returns it.
+// guess: initializes a temporary context, builds and registers an entry, tears down the context, and returns the entry.
 void* Function10e6f30(void* a_owner, float a_value, std::uint32_t a_flag)
 {
 	Context10e6f30 ctx;
