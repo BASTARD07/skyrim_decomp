@@ -18,7 +18,7 @@
 #include "skyrim/camera/TESCamera_8f9fd0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
-// Partial view: the third person view and the animated view share this class.
+// The third person view and the animated view share this class. Partial view: its second base, the input handler, and its members are left out.
 class ThirdPersonState : public TESCameraState
 {
 public:

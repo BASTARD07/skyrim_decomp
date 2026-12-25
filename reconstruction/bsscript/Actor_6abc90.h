@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_5_f4.cpp:361
 // Adapted bodies: none in this file; the shared headers name those of their helpers
-// Function78cf30, a_interaction, ownHorse, reference, kInteractionContext: GUESS(low)
+// Function78cf30, a_interaction, reference, kInteractionContext: GUESS(low)
 // From the included headers, labelled there: TESForm, ExtraDataList, TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); RefrInteraction, MountInteraction (skyrim_shared/refs/RefrInteraction_73cb60.h)
 #pragma once
 

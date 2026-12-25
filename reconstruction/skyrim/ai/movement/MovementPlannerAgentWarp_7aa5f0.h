@@ -8,9 +8,9 @@
 // MovementPlannerAgentWarp, MovementPlannerAgentWarp::ResetStateToIdle, MovementPlannerAgentWarp::spBackwardPathQueue, MovementPlannerAgentWarp::spForwardPathQueue, MovementPlannerAgentWarp::eState, MovementPlannerAgentWarp::uiPathFailureCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSActorPathingMessageQueue, MessagesA, MessagesALock, BSActorPathingMessage, msgType, spRequest, PATHING_MESSAGE_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); which of the sibling's message members Skyrim has is a guess, the image shows only that one message takes 10 bytes
 // InitializedSpinLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MovementPlannerAgentWarp::STATE, kIdle, kWarping, a_size, unk00, unkA8: GUESS(low)
+// MovementPlannerAgentWarp::STATE, kIdle, kWarping, a_size, unk28, unkA8: GUESS(low)
 // Adapted bodies: BSActorPathingMessageQueue::operator new (operatornew in the origin check) and InitializedSpinLock's constructor follow f4blk_140f30000_d_f4_mbstarray.cpp:148 and f4blk_140f30000_c_f4.cpp:55
-// From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSTSmartPointer, BSIntrusiveRefCounted (bscore/BSTSmartPointer_73cb60.h)
+// From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); BSTSmartPointer, BSIntrusiveRefCounted (bscore/BSTSmartPointer_73cb60.h); MovementPlannerAgent (skyrim/ai/movement/MovementPlannerAgent_1226cb0.h); IMovementSetWarp (skyrim/ai/movement/IMovementSetWarp_7aa830.h)
 // BSPathingRequest: EXE_RTTI
 #pragma once
 
@@ -22,6 +22,8 @@
 #include "bscore/BSTArray_3c39c0.h"
 #include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim/ai/movement/IMovementSetWarp_7aa830.h"
+#include "skyrim/ai/movement/MovementPlannerAgent_1226cb0.h"
 
 class BSPathingRequest;
 
@@ -66,8 +68,10 @@ public:
 static_assert(offsetof(BSActorPathingMessageQueue, MessagesA) == 0x08, "BSActorPathingMessageQueue::MessagesA offset");
 static_assert(sizeof(BSActorPathingMessageQueue) == 0x30, "BSActorPathingMessageQueue size");
 
-// Partial view: the agent that warps an actor over a gap in its path.
-class MovementPlannerAgentWarp
+// The agent that warps an actor over a gap in its path. Partial view: the slots it overrides are left out.
+class MovementPlannerAgentWarp :
+    public MovementPlannerAgent,  // 00
+    public IMovementSetWarp       // 20
 {
 public:
     // The values of eState this unit uses.
@@ -79,7 +83,7 @@ public:
 
     void ResetStateToIdle();  // compared: 0x7aa5f0
 
-    std::uint8_t                                unk00[0x98];          // 00
+    std::uint64_t                               unk28[14];            // 28
     BSTSmartPointer<BSActorPathingMessageQueue> spBackwardPathQueue;  // 98
     BSTSmartPointer<BSActorPathingMessageQueue> spForwardPathQueue;   // A0
     std::uint64_t                               unkA8;                // A8

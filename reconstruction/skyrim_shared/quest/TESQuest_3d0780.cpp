@@ -20,7 +20,8 @@ void TESQuest::CheckForRepeatConditions()
                 repeats = !alias->conditions->Compare(seen[j]);
             }
             if (!repeats) {
-                seen.Add(alias->conditions);
+                TESCondition* const conditions = alias->conditions;
+                seen.Add(conditions);
                 ++seenCount;
             }
         }

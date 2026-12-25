@@ -2,7 +2,6 @@
 // Code origin: adapted from the cited sibling body; offsets, sizes and order come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c800.cpp:65
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_b_f4.cpp:48
 // RemoveMessagesOfType, aspMessagesA, auiMessageType, arWarpMessages: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: none in this file; bscore/BSTArray_3c39c0.h names those of the array
 // From the included headers, labelled there: BSTArray, BSTArrayHeapAllocator (bscore/BSTArray_3c39c0.h); BSPathingLocation, MovementMessage, NiPoint3 (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h); MovementMessageWarpToLocation, OptWarpToMessage (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h)

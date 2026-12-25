@@ -10,22 +10,22 @@
 // Replaces the stored form IDs of the parent and the previous sibling by the nodes, initialises both, and puts this node behind its sibling into the parent's list of children.
 void BGSStoryManagerNodeBase::InitItemImpl()
 {
-    if (TestBit(formFlags, kInitializedBit)) {
+    if (IsInitialized()) {
         return;
     }
 
     conditions.InitItem(this);
-    SetFormInitialized(this, true);
+    SetInitialized(true);
 
     std::uint32_t parentID = parent.formID;
     std::uint32_t siblingID = previousSibling.formID;
     if (parentID != 0) {
-        AddCompileIndex(parentID, GetFile(this, -1));
-        parent.node = dynamic_cast<BGSStoryManagerBranchNode*>(LookupFormByID(parentID));
+        AddCompileIndex(parentID, GetFile(-1));
+        parent.node = dynamic_cast<BGSStoryManagerBranchNode*>(LookupByID(parentID));
     }
     if (siblingID != 0) {
-        AddCompileIndex(siblingID, GetFile(this, -1));
-        previousSibling.node = dynamic_cast<BGSStoryManagerNodeBase*>(LookupFormByID(siblingID));
+        AddCompileIndex(siblingID, GetFile(-1));
+        previousSibling.node = dynamic_cast<BGSStoryManagerNodeBase*>(LookupByID(siblingID));
     }
 
     if (parent.node) {
@@ -37,26 +37,26 @@ void BGSStoryManagerNodeBase::InitItemImpl()
 
     BGSStoryManagerBranchNode* const parentNode = parent.node;
     if (parentNode) {
-        if (formType != kEventNodeType) {
-            std::int32_t index = BGSStoryManagerBranchNode::kLast;
+        if (formType != FormType::StoryManagerEventNode) {
+            constexpr std::int32_t kNoPlace = -1;
+            std::int32_t index = kNoPlace;
             if (previousSibling.node) {
-                for (std::uint32_t i = 0; index == BGSStoryManagerBranchNode::kLast && i < parentNode->children._size; ++i) {
+                for (std::uint32_t i = 0; index == kNoPlace && i < parentNode->children._size; ++i) {
                     if (previousSibling.node == parentNode->children[i]) {
                         index = i + 1;
                     }
                 }
             } else if (siblingID == 0) {
-                index = BGSStoryManagerBranchNode::kFirst;
+                index = 0;
             }
-            // NOTE: original keeps two calls, one for a node without a known place and one for an index, as the cited sibling body does
-            if (index == BGSStoryManagerBranchNode::kLast) {
-                parentNode->Append(this);
+            if (index != kNoPlace) {
+                parentNode->InsertAt(this, index);
             } else {
-                parentNode->Function535660(this, index, false);
+                parentNode->Append(this);
             }
         }
     } else if (parentID == 0) {
         // NOTE: original asks here for a node without a parent, but ignores the answer.
-        IsDefaultForm(this);
+        IsDefaultForm();
     }
 }

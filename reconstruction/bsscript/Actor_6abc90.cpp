@@ -15,8 +15,7 @@ void Actor::FindHorsetoRideOnLoad()
     }
 
     Actor* horse = nullptr;
-    ObjectRefHandlePtr ownHorse(extraList.GetHorse());
-    NiPointer<TESObjectREFR>& reference = ownHorse;
+    ObjectRefHandlePtr reference(extraList.GetHorse());
     if (!reference) {
         reference = Function6b5f30(false);
     }

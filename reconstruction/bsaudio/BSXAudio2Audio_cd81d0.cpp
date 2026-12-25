@@ -12,8 +12,9 @@ BSAudioMonitor::Receiver BSXAudio2Audio::GetReceiver(std::uint32_t a_monitor)
 {
     BSSpinLockGuard guard(g_monitorLock3273af8);
 
-    if (a_monitor < g_monitorSlots20cc7e0._size && g_monitorSlots20cc7e0[a_monitor].monitorAPO && g_monitorSlots20cc7e0[a_monitor].submixVoice) {
-        return g_monitorSlots20cc7e0[a_monitor].monitorAPO->amplitude;
+    const BSTSmallArray<XAudio2Monitor, 8>& slots = g_monitorSlots20cc7e0;
+    if (a_monitor < slots._size && slots[a_monitor].monitorAPO && slots[a_monitor].submixVoice) {
+        return slots[a_monitor].monitorAPO->amplitude;
     }
     return g_silentReceiver20cc310;
 }

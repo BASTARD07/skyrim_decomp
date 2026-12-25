@@ -13,6 +13,7 @@
 // BGSHeadPart::GetMustHeadPartBeUnique: SYMBOLS(tesv-2013-map)
 // TESRace::Function3e6620: GUESS(low); the name the merged TESRace_3e6620.h gives it
 // TESNPC::Function3c2940, TESNPC::Function3ca2e0, BGSHeadPart::Function3ca230, HeadPartVisitor3ca230, TESActorBase::fullNameForm, a_root, a_sex, a_visitor, a_functor, a_headParts, unk030, unk0E8, unk150, unk160, unk020, unk068, unk088, unk00, unk134: GUESS(low)
+// BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/BaseFormComponent.h, labelled there
 // TESForm, TESBoundAnimObject: from skyrim_shared/refs/TESObjectREFR_6b2000.h; BSTArray, BSScrapArray: from bscore/BSTArray_3c39c0.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 // a_ref, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

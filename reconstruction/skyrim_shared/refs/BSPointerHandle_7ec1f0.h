@@ -173,6 +173,8 @@ template <class Manager>
 class BSPointerHandleSmartPointer : public NiPointer<typename Manager::value_type>
 {
 public:
+    using NiPointer<typename Manager::value_type>::operator=;
+
     explicit BSPointerHandleSmartPointer(const BSPointerHandle<typename Manager::value_type>& a_handle)
     {
         Manager::GetSmartPointer(a_handle, *this);

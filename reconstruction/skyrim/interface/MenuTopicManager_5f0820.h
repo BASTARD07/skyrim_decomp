@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MenuTopicManager::SkipText, MenuTopicManager::AdvanceCurrentResponse: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -6,6 +6,8 @@
 // TESTopicInfo, TESTopicInfo::data, TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, TOPIC_INFO_DATA::timeUntilReset, kEndRunningScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraSayToTopicInfo, ExtraSayToTopicInfo::topic, ExtraSayToTopicInfo::voicePaused, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuTopicManager::Function5f04b0, Function98e4e0, Function98e5a0, a_skipRest, a_show, TESTopicInfo::EndsRunningScene, unk*: GUESS(low)
+// MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; event types only
+// BSTEventSink: from bscore/BSTEventSink.h, labelled there
 // FormType, TESForm, ExtraDataList, TESObjectREFR, Character: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
@@ -14,7 +16,9 @@
 
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
+class MenuOpenCloseEvent;
 class TESTopic;
+struct PositionPlayerEvent;
 
 struct TOPIC_INFO_DATA
 {
@@ -51,8 +55,10 @@ static_assert(offsetof(ExtraSayToTopicInfo, voicePaused) == 0x18, "ExtraSayToTop
 void Function98e4e0(bool a_show);  // callee at 0x98e4e0
 void Function98e5a0();             // callee at 0x98e5a0
 
-// Partial view: runs the talk between the player and a speaker.
-class MenuTopicManager
+// Runs the talk between the player and a speaker. Partial view: the empty singleton base after the sinks is left out.
+class MenuTopicManager :
+    public BSTEventSink<MenuOpenCloseEvent>,  // 00
+    public BSTEventSink<PositionPlayerEvent>  // 08
 {
 public:
     // Partial view: one topic the player can pick, with its responses.
@@ -68,7 +74,7 @@ public:
     void AdvanceCurrentResponse(bool a_skipRest);  // callee at 0x5efdf0
     void Function5f04b0();                         // callee at 0x5f04b0
 
-    std::uint64_t                  unk00[6];              // 00
+    std::uint64_t                  unk10[4];              // 10
     TESTopicInfo*                  rootTopicInfo;         // 30
     Dialogue*                      lastSelectedDialogue;  // 38
     std::uint64_t                  unk40[5];              // 40

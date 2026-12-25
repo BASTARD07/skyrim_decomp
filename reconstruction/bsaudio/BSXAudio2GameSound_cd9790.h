@@ -12,12 +12,12 @@
 // X3DAUDIO_DISTANCE_CURVE, pPoints, PointCount, X3DAUDIO_DSP_SETTINGS, pMatrixCoefficients, pDelayTimes, SrcChannelCount, DstChannelCount, LPFDirectCoefficient, LPFReverbCoefficient, ReverbLevel, DopplerFactor, EmitterToListenerAngle, EmitterToListenerDistance, EmitterVelocityComponent, ListenerVelocityComponent, X3DAUDIO_CONE, InnerAngle, OuterAngle, InnerVolume, OuterVolume, InnerLPF, OuterLPF, InnerReverb, OuterReverb: CRASHLOGGER_PDB(59818@2026.10.24)
 // X3DAUDIO_EMITTER, pCone, OrientFront, OrientTop, Position, Velocity, InnerRadius, InnerRadiusAngle, ChannelCount, ChannelRadius, pChannelAzimuths, pVolumeCurve, pLFECurve, pLPFDirectCurve, pLPFReverbCurve, pReverbCurve, CurveDistanceScalar, DopplerScalar: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGameSound::Prepare, BSGameSound::requests, BSGameSound::soundMessageList, SoundMessageList, head, tail, BSSoundMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// MonitorRequests, MonitorRequests::capacity, heap, local, MonitorRequests::size, Slot02 to Slot0A: GUESS(low); the layout of RequestListcd56b0 in the merged bsaudio/BSGameSound_cd56b0.h
+// BSGameSound::Slot02 to BSGameSound::Slot0A: GUESS(low)
 // BSXAudio2GameSound::Prepare, BSGameSound::OutputModelChangedImpl, BSXAudio2DataSrc::GetStreamPacket, IsStreaming, OnVoiceProcessingPassStart: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // StreamPacket::unk00008: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSXAudio2DataSrc::GetSampleCount, BSXAudio2DataSrc::Functioncdc240, BSXAudio2DataSrc::GetDurationMilliseconds, BSXAudio2GameSound::Functioncd53d0, kSoundContext, kMusicBit, kPreparedFlags, kStreamPacketCount, g_xAudio2Audio3273b28: GUESS(low)
 // operator new[], a_size, a_samples, a_opened, a_bytesRequired, ready, BSXAudio2DataSrc::refCount, unk names, slot names: GUESS(low)
-// From the included headers, labelled there: NiPoint3 (gamebryo/nimain/NiPoint3_7fe600.h); BSXAudio2Audio, tWAVEFORMATEX (bsaudio/BSAudio_cd7470.h)
+// From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); NiPoint3 (gamebryo/nimain/NiPoint3_7fe600.h); BSXAudio2Audio, tWAVEFORMATEX (bsaudio/BSAudio_cd7470.h)
 // BSGameSound: EXE_RTTI
 #pragma once
 
@@ -26,6 +26,7 @@
 
 #include "bsaudio/BSAudio_cd7470.h"
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSTArray_3c39c0.h"
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPoint3_7fe600.h"
 
@@ -169,21 +170,6 @@ static_assert(offsetof(BSXAudio2DataSrc, format) == 0x20, "BSXAudio2DataSrc::for
 static_assert(offsetof(BSXAudio2DataSrc, decodedPacketCumulativeBytes) == 0xA8, "BSXAudio2DataSrc::decodedPacketCumulativeBytes offset");
 static_assert(sizeof(BSXAudio2DataSrc) == 0xC0, "BSXAudio2DataSrc size");
 
-// The monitors a sound asks to play into; two of them fit inside.
-struct MonitorRequests
-{
-    std::int32_t  capacity;  // 00; negative while the requests are kept inside
-    std::uint32_t unk04;     // 04
-    union
-    {
-        std::uint32_t* heap;
-        std::uint32_t  local[2];
-    };                       // 08
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
-static_assert(sizeof(MonitorRequests) == 0x18, "MonitorRequests size");
-
 struct BSSoundMessage;
 
 struct SoundMessageList
@@ -209,7 +195,9 @@ public:
     virtual void Slot0A();                  // 0A
     virtual bool Prepare();                 // 0B
 
-    MonitorRequests      requests;              // 08
+    // The monitors the sound asks to play into; RequestListcd56b0 of the merged BSGameSound_cd56b0.h has the same size and layout.
+    BSTSmallArray<std::uint32_t, 2> requests;  // 08
+
     NiPoint3             beamEnd;               // 20
     std::uint32_t        unk2C;                 // 2C
     SoundMessageList     soundMessageList;      // 30

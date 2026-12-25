@@ -17,10 +17,11 @@
 // NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive, NiAVObject::FindCollisionObjectRecursive, NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObjectNET::maxSize, NiAVObject::GetCollisionObject, bhkCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged gamebryo/nimain/NiAVObject.h
-// NiObject::Slot04 to NiObject::Slot24, NiAVObject::Slot25 to NiAVObject::Slot34, NiNode::kNoParentIndex, NiNode::Slot35 to NiNode::Slot3D, NiCollisionObject::Slot26 to NiCollisionObject::Slot29, NiAVObject::SetCollisionObject, a_collision, a_target, a_index, NiObjectNET::unk2C, NiAVObject::unk3C, NiTArray::GetArrayCount, NiTArray::GetEffectiveCount, a_type, a_unk2, a_unk3, a_root: GUESS(low)
+// NiObject::Slot04 to NiObject::Slot24, NiAVObject::Slot25 to NiAVObject::Slot34, NiNode::kNoParentIndex, NiNode::Slot35 to NiNode::Slot3D, NiCollisionObject::Slot26 to NiCollisionObject::Slot29, NiAVObject::SetCollisionObject, a_collision, a_target, a_index, NiObjectNET::unk2C, NiAVObject::unk3C, NiTArray::GetArrayCount, NiTArray::GetEffectiveCount, a_type, a_sync, a_forced, a_root: GUESS(low)
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h; BSFixedString: from bscore/BSFixedString.h; NiPoint3, NiTransform, NiBound: from gamebryo/nimain/NiPoint3_7fe600.h; labelled there
 // NiAVObject::unk108, a_object, a_flag, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTimeController, bhkBlendCollisionObject: EXE_RTTI
+// NiTimeController, bhkBlendCollisionObject, bhkNiCollisionObject, BSMasterParticleSystem: EXE_RTTI; used through pointers only
+// NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>
@@ -123,7 +124,7 @@ public:
         }
     }
 
-    static void MarkCollisionObjectsSyncOnUpdateRecursive(NiAVObject* a_object, bool a_unk2, bool a_unk3);  // callee at 0x104ca70
+    static bool MarkCollisionObjectsSyncOnUpdateRecursive(NiAVObject* a_object, bool a_sync, bool a_forced);  // callee at 0x104ca70
     static bhkNiCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_root);                          // callee at 0x1052030
     static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);
 

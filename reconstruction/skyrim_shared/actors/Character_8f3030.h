@@ -7,10 +7,11 @@
 // fCombatRangedDistance, fCombatAcquireObjectRangedDistanceMin, fCombatAcquireObjectRangedDistanceMax, fCombatAcquireObjectCloseDistanceMin, fCombatAcquireObjectCloseDistanceMax, fCombatAcquireObjectUnarmedDistanceMin, fCombatAcquireObjectUnarmedDistanceMax, fCombatAcquireObjectDisarmedDistanceMin, fCombatAcquireObjectDisarmedDistanceMax, fCombatAcquireObjectDisarmedTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatController, blackboard, state, inventory, AITimeStamp, timeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CombatBlackboardKeyBase, CombatBlackboardKey: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// arfMinimum, arfMaximum, Function86b240, FindValue, AITimeStamp::Never, a_value, a_controller, a_blackboard, g_clock324430c, kInvalidFloat_f63410, g_disarmedTimeKey20b9d48, g_unreachableDistanceKey20b9ff0, unk00: GUESS(low)
+// arfMinimum, arfMaximum, Function86b240, FindValue, AITimeStamp::Never, AITimeStamp::kNoTime, a_value, a_controller, a_blackboard, g_clock324430c, g_disarmedTimeKey20b9d48, g_unreachableDistanceKey20b9ff0, unk00: GUESS(low)
 // From the included headers, labelled there: Setting (skyrim_shared/forms/Setting_692eb0.h); Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); CRC32Calculator (bscore/CRC32Calculator_8f3030.h)
 #pragma once
 
+#include <cfloat>
 #include <cstddef>
 #include <cstdint>
 
@@ -19,8 +20,7 @@
 #include "skyrim_shared/forms/Setting_692eb0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
-extern float       g_clock324430c;        // rva: 0x324430c
-extern const float kInvalidFloat_f63410;  // rva: 0x17f4248; the lowest float
+extern float g_clock324430c;  // rva: 0x324430c
 
 // The game settings the ranges come from.
 extern Setting fCombatRangedDistance;                  // rva: 0x20a1f40
@@ -37,8 +37,10 @@ extern Setting fCombatAcquireObjectDisarmedTime;       // rva: 0x20a3fc8
 // A point on the game's AI clock.
 struct AITimeStamp
 {
+    static constexpr float kNoTime = -FLT_MAX;
+
     // The time of something that never happened.
-    static AITimeStamp Never() { return AITimeStamp{ kInvalidFloat_f63410 }; }
+    static AITimeStamp Never() { return AITimeStamp{ kNoTime }; }
 
     // The time that has passed since the stamp.
     float GetAge() const { return g_clock324430c - timeStamp; }
@@ -90,8 +92,7 @@ T GetValue(const CombatBlackboard& a_blackboard, const CombatBlackboardKey<T>& a
 template <>
 inline AITimeStamp GetValue<AITimeStamp>(const CombatBlackboard& a_blackboard, const CombatBlackboardKey<AITimeStamp>& arKey)
 {
-    // NOTE: original clears the stamp before the lookup, also when the blackboard has one
-    AITimeStamp        fallback{};
+    AITimeStamp        fallback{};  // NOTE: original starts it cleared, before the lookup
     const AITimeStamp* value;
     if (!FindValue(a_blackboard, arKey, value)) {
         fallback = AITimeStamp::Never();

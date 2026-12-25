@@ -10,7 +10,7 @@
 // BSAudioListener, BSFixedString, BSIReverbType, BSResource::ID, IXAudio2, IXAudio2MasteringVoice: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // IXAudio2Voice, DestroyVoice, WAVEFORMATEXTENSIBLE, WAVEFORMATEXTENSIBLE::format, tWAVEFORMATEX, wFormatTag, nChannels, nSamplesPerSec, nAvgBytesPerSec, nBlockAlign, wBitsPerSample, cbSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // IXAudio2SourceVoice, IXAudio2VoiceCallback: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSXAudio2Audio::Functioncd7630, MonitorRequests, a_format, a_requests, a_callback, a_music, g_monitorSlots20cc7e0, validBitsPerSample, channelMask, subFormat, unk40, EffectSlot00 to EffectSlot0D, VoiceSlot00 to VoiceSlot11: GUESS(low)
+// BSXAudio2Audio::Functioncd7630, a_format, a_requests, a_callback, a_music, g_monitorSlots20cc7e0, validBitsPerSample, channelMask, subFormat, unk40, EffectSlot00 to EffectSlot0D, VoiceSlot00 to VoiceSlot11: GUESS(low)
 // BSTSmallArray: from bscore/BSTArray_3c39c0.h, labelled there
 // BSGameSound: EXE_RTTI
 #pragma once
@@ -28,7 +28,6 @@ class IXAudio2;
 class IXAudio2MasteringVoice;
 class IXAudio2SourceVoice;
 struct IXAudio2VoiceCallback;
-struct MonitorRequests;
 
 namespace BSResource
 {
@@ -162,7 +161,7 @@ public:
     BSAudioMonitor::Receiver GetReceiver(std::uint32_t a_monitor) override;                           // 0A; compared: 0xcd81d0
 
     // Gives out a voice for the format that plays into the monitors; null when there is none.
-    IXAudio2SourceVoice* Functioncd7630(const tWAVEFORMATEX* a_format, const MonitorRequests* a_requests, IXAudio2VoiceCallback* a_callback, bool a_music);  // callee at 0xcd7630
+    IXAudio2SourceVoice* Functioncd7630(const tWAVEFORMATEX* a_format, const BSTSmallArray<std::uint32_t, 2>* a_requests, IXAudio2VoiceCallback* a_callback, bool a_music);  // callee at 0xcd7630
 
     WAVEFORMATEXTENSIBLE    outputFormat;       // 18
     std::uint32_t           unk40;              // 40

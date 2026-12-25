@@ -62,7 +62,11 @@ public:
     bool Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
 
     // The characters, or an empty text when there are none.
-    const char* c_str() const { return pString ? pString : ""; }
+    const char* c_str() const
+    {
+        // literal: OBSERVED; empty string
+        return pString ? pString : "";
+    }
 
     // The number of characters; counted when it is not recorded.
     std::uint32_t GetLength() const { return sLen == kUnknownLength ? static_cast<std::uint32_t>(std::strlen(pString)) : sLen; }

@@ -11,7 +11,7 @@
 SyncQueueObj::SYNC_STATUS MountInteraction::BeginInteractionImpl(TESActionData& arActionData, bool abInstant)
 {
     SYNC_STATUS status = SYNC_STATUS::kFailed;
-    ActorPointer18ff80 rider(targetRefr);
+    ActorPointer18ff80 rider(handle14);
     NiPointer<Actor> mount;
     if (rider && GetTargetAsActor(mount)) {
         if (arActionData.Process()) {

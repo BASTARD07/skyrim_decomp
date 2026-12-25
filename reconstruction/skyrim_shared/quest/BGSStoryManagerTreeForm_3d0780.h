@@ -6,12 +6,12 @@
 // TESCondition::InitItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESCondition::Compare: SIBLING(fo4-private@1b765c70, author-permission); as the merged skyrim_shared/conditions/TESCondition_4a6ba0.h names it
 // BGSStoryManagerTreeForm::unk24, a_owner, a_list: GUESS(low)
-// TESForm: from skyrim_shared/forms/TESForm.h, labelled there
+// TESForm: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
 #include <cstdint>
 
-#include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
 class BGSStoryManagerTreeVisitor
 {

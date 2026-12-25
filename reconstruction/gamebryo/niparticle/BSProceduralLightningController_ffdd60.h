@@ -10,16 +10,19 @@
 // Functionffdd60, LightningShape, counts, shape, lightning, value0, value1, value2, value3, unk*, a_group, a_task, a_data, a_unk3, a_counts, a_shape, a_tasklet, a_size: GUESS(low)
 // NiObject, NiObjectNET: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
 // BSTaskletGroup: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSProceduralGeomEvent, BSDynamicTriShape, NiInterpolator: EXE_RTTI; used through pointers or as an event type only
+// BSTEventSource: from bscore/BSTEventSource_6afd40.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTEventSource_6afd40.h"
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiAVObject_fd90b0.h"
-#include "generated/crashlogger_pdb/types/BSTEventSource_RE__BSProceduralGeomEvent_281d9705.h"
 
 class BSDynamicTriShape;
+class BSProceduralGeomEvent;
 class NiInterpolator;
 class BSTaskletGroupData;
 
@@ -174,7 +177,7 @@ class NiInterpController : public NiTimeController
 {
 };
 
-class BSProceduralLightningController : public NiInterpController, public BSTEventSource_RE__BSProceduralGeomEvent_281d9705
+class BSProceduralLightningController : public NiInterpController, public BSTEventSource<BSProceduralGeomEvent>
 {
 public:
     void Functionffdd60();
