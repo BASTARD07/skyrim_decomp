@@ -57,6 +57,15 @@ class NiPointer
 {
 public:
     NiPointer() : ptr(nullptr) {}
+
+    // Holds an object that the caller has as a plain pointer.
+    explicit NiPointer(T* a_rhs) : ptr(a_rhs)
+    {
+        if (a_rhs) {
+            a_rhs->IncRefCount();
+        }
+    }
+
     ~NiPointer()
     {
         if (ptr) {

@@ -82,16 +82,8 @@ bool Function49dca0(const TESForm* a_form, PACKAGE_OBJECT_TYPE a_type)
                 const int            type = weapon->animationType;
                 if (type >= -1 && type <= kTwoHandAxe && a_type == POTYPE_WEAP_MELEE) {
                     matches = true;
-                } else {
-                    switch (weapon->animationType) {
-                    case kBow:
-                    case kStaff:
-                    case kCrossbow:
-                        if (a_type == POTYPE_WEAP_RANGED) {
-                            matches = true;
-                        }
-                        break;
-                    }
+                } else if (weapon->IsRangedKind() && a_type == POTYPE_WEAP_RANGED) {
+                    matches = true;
                 }
                 break;
             }

@@ -1,19 +1,15 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; the Fallout 3 and New Vegas siblings, named by the origin check only; the merged headers skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/BSHandleRefObject_194050.h and gamebryo/nimain/NiPointer.h; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; the Fallout 3 and New Vegas siblings, named by the origin check only; declarations of skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: declarations as labelled below; the handle lookup is the one of BSPointerHandleLookup.h, and four small bodies are adapted from the sibling decompilation.
+// Code origin: declarations as labelled below; the handle lookup and its pointers come with skyrim_shared/refs/BSPointerHandleLookup.h, and four small bodies are adapted from the sibling decompilation.
 // Adapted bodies: PackageLocation::GetLocRefHandle, PackageLocation::GetRadius, TESObjectCELL::IsInteriorCell, TESObjectCELL::GetWorldSpace, from the three files named first below of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_8_o2.cpp:251
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_7_f4_mnipoint3copy.cpp:258
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_a_f4.cpp:60
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402f0000_8_f4.cpp:504 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:2390 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:86 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_4_o2.cpp:1231 resembles TESObjectCELL::GetWorldSpace (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, TESWorldSpace, TESObjectREFR, Actor, TESObjectCELL, BGSLocation, BGSBaseAlias, TESQuest, IAIWorldLocationHandle, PackageLocation, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the members that this family of units uses
 // AIWorldLocationContext, BGSKeyword, BSString, IAIWorldLocation, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -23,13 +19,13 @@
 // Flag, kIsInteriorCell, TESObjectCELL::IsInteriorCell, cellFlags, worldSpace, worldLocMarker, aliasName, TESQuest::CreateRefHandleByAliasID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAIWorldLocationHandle::AllocateLocation, IAIWorldLocationHandle::GetAsPackageLocation, IAIWorldLocationHandle::IsRefAtLocation, a_context, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Type, kNone, kNearReference, kInCell, kNearPackageStartLocation, kNearEditorLocation, kObjectID, kObjectType, kNearLinkedReference, kAtPackagelocation, kAlias_Reference, kAlias_Location, kNearSelf, locType, rad, object, refHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleManagerInterface::value_type, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/refs/BSPointerHandleLookup.h
-// HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandle::handle, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out, kIndexMask, kAgeMask, kInUseBit, kIndexShift, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, HandleManager17ebe0::value_type, BSPointerHandleSmartPointer, Manager: STANDIN GUESS(low); as in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer, handle, get: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // PackageLocation::IsAtLocation, PackageLocation::GetDescription, PackageLocation::GetLocRefHandle, PackageLocation::GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // TESQuest::FindAliasData: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetDistanceBetweenSquared, ActorProcess::GetPackageThatIsRunning, TESQuest::GetAlias: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TargetType, kTarget, kTargetLocation: GUESS(low); after PACK_LOC_TARGET and PACK_LOC_TARGET_LOCATION of the sibling
+// PackageLocation::FindAnchorReference, PackageLocation::FindAnchorPoint, PackageLocation::FindAliasReference, PackageLocation::FindQuestReference, a_context, a_out, a_position, a_cell, a_world, a_quest: GUESS(low)
 // kNullHandle: GUESS(low); the name that the merged units give to the empty handle
 // PackageLocation::Function4a4c30, PackageLocation::Function4a3480, PackageLocation::Function4a3550, PackageLocation::Function4a35f0, PackageLocation::Function4a3690, keyword, aliasID, targetIndex, packageDataID, a_actor, a_radius, a_description, a_parent: GUESS(low)
 // TESObjectREFR::Function303b00, TESObjectREFR::Function303b30, TESObjectREFR::Function303b60, TESObjectREFR::IsNearPoint449a30, TESObjectREFR::DistanceSquaredTo, a_unk2, a_unk3, a_inCell, a_inWorldSpace: GUESS(low); named as in the merged units that hold them
@@ -37,15 +33,12 @@
 // g_pointOrigin331c458, a_point, RefPtr17ebe0, ObjectRefHandlePtr: GUESS(low)
 // TESForm::Slot01 to Slot3A, TESObjectREFR::Slot3B to Slot52, unk20, unk30, unk42, unk68: GUESS(low); the slot or the offset
 // age, entry, index, ref: GUESS(low) STANDIN; placeholder names
-// refCount, BSHandleRefObject: from unmapped/support/BSHandleRefObject_194050.h, labelled there
-// NiPointer, get: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "BSHandleRefObject_194050.h"
-#include "gamebryo/nimain/NiPointer.h"
+#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 struct AIWorldLocationContext;
 class BGSKeyword;
@@ -54,94 +47,6 @@ class IAIWorldLocation;
 class PackageLocation;
 class TESObjectCELL;
 class TESPackage;
-
-// One place of the handle table.
-struct HandleEntry
-{
-    std::uint32_t      flags;  // 00
-    std::uint32_t      unk04;  // 04
-    BSHandleRefObject* ptr;    // 08
-};
-static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
-
-extern HandleEntry g_handleTable[];
-
-// Names a reference by its place in the handle table and the age of that place.
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
-
-// Points the output at the object the handle names, or at nothing when the handle is empty or stale.
-class BSPointerHandleLookup
-{
-public:
-    // Points the output at the object the handle names, or at nothing when the handle is empty or stale.
-    template <class T>
-    static bool Lookup(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        constexpr std::uint32_t kIndexMask = 0xFFFFF;
-        constexpr std::uint32_t kAgeMask = 0x3F00000;
-        constexpr std::uint32_t kInUseBit = 1 << 26;
-        constexpr std::uint32_t kIndexShift = 11;
-
-        const std::uint32_t handle = a_handle.handle;
-        if (handle) {
-            const std::uint32_t index = handle & kIndexMask;
-            const std::uint32_t age = handle & kAgeMask;
-            const HandleEntry&  entry = g_handleTable[index];
-            a_out = static_cast<T*>(entry.ptr);
-            if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
-                (static_cast<std::uint32_t>(a_out->refCount) >> kIndexShift) != index) {
-                a_out = nullptr;
-            }
-        } else {
-            a_out = nullptr;
-        }
-        return static_cast<bool>(a_out);
-    }
-};
-
-// Looks a handle up; most of the engine uses this one.
-template <class T>
-class BSPointerHandleManagerInterface
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x17ed00; the image calls it out of line from every function that uses this header
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
-
-// Looks a handle up in the same way; some handles have this copy for themselves.
-template <class T>
-class HandleManager17ebe0
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
-
-// Holds the object a handle names for as long as it lives.
-template <class Manager>
-class BSPointerHandleSmartPointer : public NiPointer<typename Manager::value_type>
-{
-public:
-    explicit BSPointerHandleSmartPointer(const BSPointerHandle<typename Manager::value_type>& a_handle)
-    {
-        Manager::GetSmartPointer(a_handle, *this);
-    }
-};
 
 // A point in the world.
 class NiPoint3
@@ -488,6 +393,18 @@ public:
             return rad;
         }
     }
+
+    // Points the output at the reference that a location relative to a reference is measured from.
+    inline void FindAnchorReference(AIWorldLocationContext* a_context, NiPointer<TESObjectREFR>& a_out);
+
+    // Gives the point, cell and worldspace of a location near a start or editor location.
+    inline void FindAnchorPoint(AIWorldLocationContext* a_context, NiPoint3& a_position, TESObjectCELL*& a_cell, TESWorldSpace*& a_world);
+
+    // Points the output at the reference of a quest alias: the marker of a location alias, or the reference of a reference alias.
+    inline void FindAliasReference(TESQuest* a_quest, NiPointer<TESObjectREFR>& a_out);
+
+    // The same for a caller that holds only the location.
+    inline void FindQuestReference(TESQuest* a_quest, NiPointer<TESObjectREFR>& a_out);
 
     std::int8_t   locType;  // 08
     std::uint32_t rad;      // 0C

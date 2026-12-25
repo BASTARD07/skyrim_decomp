@@ -1,5 +1,5 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the declarations of PackageTarget_4a5930.h; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; the declarations of PackageTarget_4a5930.h; community declarations; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; names as labelled in the header.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x4a5930 PackageTarget::PackageTarget
@@ -17,7 +17,7 @@ PackageTarget::PackageTarget(PACK_TARG_FILE_ALT* a_file)
     case PTT_REFERENCE:
     case PTT_OBJECT:
     case PTT_LINKEDREF:
-        target.object = reinterpret_cast<TESForm*>(static_cast<std::uintptr_t>(a_file->iFormID));
+        target.formID = a_file->iFormID;
         break;
     case PTT_TYPE:
     case PTT_REF_ALIAS:

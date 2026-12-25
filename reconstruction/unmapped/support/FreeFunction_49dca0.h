@@ -9,6 +9,7 @@
 // IsSpellOrScrollForm, TESFurniture::CanSleep, TESFurniture::CanSit: STANDIN GUESS(low); as in skyrim_shared/forms/TESBoundObject.h and TESFurniture.h
 // Function49dca0, HasDeliveryOfKind, a_form, a_type, a_item: GUESS(low)
 // MagicItem::Slot3B to Slot5C, unk20: GUESS(low); the slot or the offset
+// TESObjectWEAP::IsRangedKind: GUESS(low)
 // matches, type, weapon: GUESS(low) STANDIN; placeholder names
 // AlchemyItem, ConstructibleObject, Book, Shout, Apparatus, KeyMaster, Tree, Door, Ammo, NPC, Furniture, Activator, Weapon, Light, Ingredient, Container, Misc, Armor, Flora, TESForm, GetFormType, FormType: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 #pragma once
@@ -130,6 +131,19 @@ public:
 class TESObjectWEAP : public TESForm
 {
 public:
+    // Tells whether the animation is one that shoots: bow, staff or crossbow.
+    bool IsRangedKind() const
+    {
+        switch (animationType) {
+        case kBow:
+        case kStaff:
+        case kCrossbow:
+            return true;
+        default:
+            return false;
+        }
+    }
+
     std::uint8_t unk20[0x17D];   // 20
     WEAPON_TYPE  animationType;  // 19D
 };

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h and the merged header bsscript/Actor_6abc00.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below; one small body is adapted from the sibling decompilation.
 // Adapted bodies: TESPackage::GetPackageSecondLocation, from src/f4staging/f4blk_140710000_7_o2.cpp (0x140717ee0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
@@ -6,9 +6,9 @@
 // TESPackageData, TESPackage, DialoguePackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PACKAGE_PROCEDURE_TYPE, kFollow, kEscort, kEat, kUseItemAt, kAmbush, kDialogue, kUseWeapon, kInGameDialogue, data, packLoc, ownerQuest, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // packFlags, packType: GUESS(low); PACKAGE_DATA::packFlags and PACKAGE_DATA::packType of the community header, written flat here
-// TESPackageDataLocation, TESPackageDataSecondLocation, TESPackageDataTwoLocations: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESFollowPackageData, TESEscortPackageData, TESEatPackageData, TESUseItemPackageData, TESAmbushPackageData, TESUseWeaponPackageData, TESDialoguePackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class names of the RTTI list include/RE/Offsets_RTTI.h
 // TESPackage::GetLocationWorld, TESPackage::GetLocationCoord, TESPackage::GetLocationReference, TESPackage::GetSecondLocationCoord, TESPackage::GetPackageSecondLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESPackage::Function499f50, TESPackage::GetCustomPackageData, TESPackageDataLocation::location, TESPackageDataSecondLocation::location, TESPackageDataTwoLocations::location2: GUESS(low)
+// TESPackage::Function499f50, TESPackage::GetCustomPackageData, TESFollowPackageData::location, TESEscortPackageData::location, TESEatPackageData::location, TESUseItemPackageData::location, TESAmbushPackageData::location, TESUseWeaponPackageData::location, TESDialoguePackageData::location2: GUESS(low)
 // unk08, unk10, unk25, unk40, unk78, unkE0, unkE4: GUESS(low); the offset
 // g_player3230778: GUESS(low); named as in the merged unit bsscript/Actor_6abc00.h
 // location, world: GUESS(low) STANDIN; placeholder names
@@ -27,32 +27,64 @@ public:
     virtual ~TESPackageData();  // 00
 };
 
-// Settings that begin with a location.
-class TESPackageDataLocation : public TESPackageData
+// The settings of a package that follows somebody.
+class TESFollowPackageData : public TESPackageData
 {
 public:
     PackageLocation* location;  // 08
 };
-static_assert(offsetof(TESPackageDataLocation, location) == 0x08, "TESPackageDataLocation::location offset");
+static_assert(offsetof(TESFollowPackageData, location) == 0x08, "TESFollowPackageData::location offset");
 
-// Settings that hold a location after one other value.
-class TESPackageDataSecondLocation : public TESPackageData
+// The settings of a package that escorts somebody.
+class TESEscortPackageData : public TESPackageData
+{
+public:
+    PackageLocation* location;  // 08
+};
+static_assert(offsetof(TESEscortPackageData, location) == 0x08, "TESEscortPackageData::location offset");
+
+// The settings of a package for a meal.
+class TESEatPackageData : public TESPackageData
+{
+public:
+    PackageLocation* location;  // 08
+};
+static_assert(offsetof(TESEatPackageData, location) == 0x08, "TESEatPackageData::location offset");
+
+// The settings of a package that uses an item at a place.
+class TESUseItemPackageData : public TESPackageData
+{
+public:
+    PackageLocation* location;  // 08
+};
+static_assert(offsetof(TESUseItemPackageData, location) == 0x08, "TESUseItemPackageData::location offset");
+
+// The settings of a package that waits in ambush.
+class TESAmbushPackageData : public TESPackageData
+{
+public:
+    PackageLocation* location;  // 08
+};
+static_assert(offsetof(TESAmbushPackageData, location) == 0x08, "TESAmbushPackageData::location offset");
+
+// The settings of a package that uses a weapon.
+class TESUseWeaponPackageData : public TESPackageData
 {
 public:
     std::uint64_t    unk08;     // 08
     PackageLocation* location;  // 10
 };
-static_assert(offsetof(TESPackageDataSecondLocation, location) == 0x10, "TESPackageDataSecondLocation::location offset");
+static_assert(offsetof(TESUseWeaponPackageData, location) == 0x10, "TESUseWeaponPackageData::location offset");
 
-// Settings that hold a location after two other values.
-class TESPackageDataTwoLocations : public TESPackageData
+// The settings of a conversation, which has a place for each of the two speakers.
+class TESDialoguePackageData : public TESPackageData
 {
 public:
     std::uint64_t    unk08;      // 08
     std::uint64_t    unk10;      // 10
     PackageLocation* location2;  // 18
 };
-static_assert(offsetof(TESPackageDataTwoLocations, location2) == 0x18, "TESPackageDataTwoLocations::location2 offset");
+static_assert(offsetof(TESDialoguePackageData, location2) == 0x18, "TESDialoguePackageData::location2 offset");
 
 // A behaviour that an actor runs.
 class TESPackage : public TESForm
@@ -80,26 +112,28 @@ public:
     // Returns the second location of the package, or nothing when its kind has none.
     PackageLocation* GetPackageSecondLocation() const
     {
-        if (data && (packType == kDialogue || packType == kInGameDialogue)) {
-            return static_cast<TESPackageDataTwoLocations*>(data)->location2;
-        }
-        if (data && packType == kEat) {
-            return static_cast<TESPackageDataLocation*>(data)->location;
-        }
-        if (data && packType == kEscort) {
-            return static_cast<TESPackageDataLocation*>(data)->location;
-        }
-        if (data && packType == kAmbush) {
-            return static_cast<TESPackageDataLocation*>(data)->location;
-        }
-        if (data && packType == kUseItemAt) {
-            return static_cast<TESPackageDataLocation*>(data)->location;
-        }
-        if (data && packType == kFollow) {
-            return static_cast<TESPackageDataLocation*>(data)->location;
-        }
-        if (data && packType == kUseWeapon) {
-            return static_cast<TESPackageDataSecondLocation*>(data)->location;
+        if (data) {
+            if (packType == kDialogue || packType == kInGameDialogue) {
+                return static_cast<TESDialoguePackageData*>(data)->location2;
+            }
+            if (packType == kEat) {
+                return static_cast<TESEatPackageData*>(data)->location;
+            }
+            if (packType == kEscort) {
+                return static_cast<TESEscortPackageData*>(data)->location;
+            }
+            if (packType == kAmbush) {
+                return static_cast<TESAmbushPackageData*>(data)->location;
+            }
+            if (packType == kUseItemAt) {
+                return static_cast<TESUseItemPackageData*>(data)->location;
+            }
+            if (packType == kFollow) {
+                return static_cast<TESFollowPackageData*>(data)->location;
+            }
+            if (packType == kUseWeapon) {
+                return static_cast<TESUseWeaponPackageData*>(data)->location;
+            }
         }
         return nullptr;
     }

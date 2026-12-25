@@ -7,6 +7,8 @@
 // PackageTarget::PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// PackageTarget::Target, handle, object, objType, aliasID, interruptTarg: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// formID: GUESS(low)
 // BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PACK_TARG_FILE, PACK_TARG_FILE_ALT, eTargType, iFormID, iValue, fPadding: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -65,6 +67,7 @@ public:
         std::uint32_t   objType;
         std::uint32_t   aliasID;
         std::int32_t    interruptTarg;
+        std::uintptr_t  formID;  // the form number as a plugin record gives it
     };
 
     PackageTarget(PACK_TARG_FILE* a_file);
@@ -87,7 +90,7 @@ public:
     // Returns the kind of object that the target is, or zero when it is none.
     std::uint32_t GetTargObjectType() const { return targType == PTT_TYPE ? target.objType : 0; }
 
-    // Changes the kind and clears the target when the kind is a new one.
+    // Changes the kind; for a new kind other than the linked reference it also clears the target.
     void SetTargType(PACK_TARG_TYPE a_type)
     {
         if (targType == a_type) {

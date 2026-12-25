@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h, PackageLocation_4a44f0.h, TESPackage_499cf0.h and the merged headers bscore/BSString.h, bscore/MemoryManager.h, skyrim/interface/Owner127190.h and skyrim/ai/BGSPackageDataRefOLD_44dd90.h; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; PackageLocation_4a4c30.h, PackageLocation_4a44f0.h, TESPackage_499cf0.h and the merged headers bscore/BSString.h, bscore/MemoryManager.h, skyrim/interface/Owner127190.h, skyrim/ai/BGSPackageDataRefOLD_44dd90.h and skyrim/ai/TESCustomPackageData_49f2b0.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below; the string class is that of bscore/BSString.h with visible bodies, three of them adapted from the sibling decompilation.
 // Adapted bodies: BSString::Set, BSString::VPrint, BSString::Function127190, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:36
 // BSString, BSString::BSString, BSString::~BSString, _data, _size, _capacity, BSString::c_str: STANDIN GUESS(low); as in bscore/BSString.h, after the BSStringT of the community header
 // TESCustomPackageData, TESCustomPackageData::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// operator delete[], a_block: GUESS(low); the array delete that the string uses
 // BSString::Set, a_str, a_len, BSString::VPrint, a_fmt, a_args, BSString::Function127190: GUESS(low); named as in the merged headers
 // TESCustomPackageData::GetName, a_data: GUESS(low); named as in skyrim/ai/TESCustomPackageData_49f2b0.h
 // g_packageTargetNames: GUESS(low)
@@ -25,12 +24,6 @@
 #include "TESPackage_499cf0.h"
 #include "bscore/MemoryManager.h"
 
-// The game's array delete: it gives the block back to the process heap.
-inline void operator delete[](void* a_block)
-{
-    MemoryManager::Instance().Deallocate(a_block, false);
-}
-
 // A text the engine can change, in its own heap block.
 class BSString
 {
@@ -41,7 +34,7 @@ public:
     ~BSString()
     {
         if (_data) {
-            delete[] _data;
+            MemoryManager::Instance().Deallocate(_data, false);
             _data = nullptr;
         }
     }
@@ -85,7 +78,7 @@ public:
                 _capacity = 0;
             }
             if (oldData != _data && oldData) {
-                delete[] oldData;
+                MemoryManager::Instance().Deallocate(oldData, false);
             }
         }
         return length != 0;

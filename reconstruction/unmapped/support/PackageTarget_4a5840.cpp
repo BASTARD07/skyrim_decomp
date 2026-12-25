@@ -17,7 +17,7 @@ PackageTarget::PackageTarget(PACK_TARG_FILE* a_file)
     case PTT_REFERENCE:
     case PTT_OBJECT:
     case PTT_LINKEDREF:
-        target.object = reinterpret_cast<TESForm*>(static_cast<std::uintptr_t>(a_file->iFormID));
+        target.formID = a_file->iFormID;
         break;
     case PTT_TYPE:
     case PTT_REF_ALIAS:
