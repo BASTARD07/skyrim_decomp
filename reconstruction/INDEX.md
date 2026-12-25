@@ -72960,6 +72960,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/bhkConvexVerticesShape_10ae460` | `Function10ae700` (GUESS) | `sse-steam-1-7-104` / `0x10ae700` / 228 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x10ae700.json` | matched | full | - |
 | `bshavok/bhkConvexVerticesShape_10ae8c0` | `Function10ae8c0` (GUESS) | `sse-steam-1-7-104` / `0x10ae8c0` / 207 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10ae8c0.json` | matched | full | - |
 | `bshavok/BhkConvexVerticesShape_10ae290` | `Function10af300` (GUESS) | `sse-steam-1-7-104` / `0x10af300` / 141 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x10af300.json` | matched | full | - |
+| `unmapped/support/FreeFunction_10af390` | `BSStream::Function10af390` (GUESS) | `sse-steam-1-7-104` / `0x10af390` / 168 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10af390.json` | matched | full | - |
 | `bshavok/Item16Array_10af5e0` | `Function10af5e0` (GUESS) | `sse-steam-1-7-104` / `0x10af5e0` / 148 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x10af5e0.json` | matched | full | - |
 | `unmapped/support/Obj10af680` | `Function10af680` (GUESS) | `sse-steam-1-7-104` / `0x10af680` / 93 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10af680.json` | matched | full | - |
 | `unmapped/support/BhkConvexVerticesShape_10af6e0` | `Function10af6e0` (GUESS) | `sse-steam-1-7-104` / `0x10af6e0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10af6e0.json` | matched | full | - |
