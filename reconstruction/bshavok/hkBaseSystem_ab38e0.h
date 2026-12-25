@@ -4,7 +4,7 @@
 // hkFileSystem, hkNativeFileSystem, hkError, hkDefaultError: EXE_RTTI
 // hkProductFeatures: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view
 // report, reportArgument: GUESS(medium); the constructor (0xab7f60) stores its arguments there
-// unk20, hkBaseSystem, replaceInstance, initMemoryRouter, initSingletons, Registry, g_isInitialized, g_errorHandler, g_productFeatures, g_registry, a_memoryRouter, a_report, a_reportArgument, a_instance, init, unk01, unk02, unk10, a_new, a_text: GUESS(low); members are named by their offset, which with the size is from the listing
+// unk20, ErrorReport, g_fileSystem, hkBaseSystem, replaceInstance, initMemoryRouter, initSingletons, Registry, g_isInitialized, g_errorHandler, g_productFeatures, g_registry, a_memoryRouter, a_report, a_reportArgument, a_instance, init, unk01, unk02, unk10, a_new, a_text: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
 #include <cstddef>

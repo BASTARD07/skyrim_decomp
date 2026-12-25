@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpSerializedAgentNnEntry: EXE_RTTI
 // sizeOfAllAtoms, numContactPoints, numReservedContactPoints, numUserDatasForBodyA, numUserDatasForBodyB, contactPointPropertiesStriding, maxNumContactPoints, info, flags, index, internalData0, rollingFrictionMultiplier, internalData1, data, bodyA, bodyB, bodyAId, bodyBId, useEntityIds, atom, propertiesStream, contactPoints, cpIdMgr, nnEntryData: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// agentType, trackInfo, sectors, subTracks, endianCheckBuffer, version: OBSERVED; names, offsets and kinds as in the class descriptions in the image
+// type, agentType, trackInfo, sectors, subTracks, endianCheckBuffer, version: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // SimpleContactInfo, TrackInfo, SimpleContactAtom: GUESS(low)
 #pragma once
 

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintInstance: EXE_RTTI
-// hkSmallArray, data, size, capacityAndFlags, kCapacityMask, kNoDealloc, hkpConstraintInstance, ConstraintPriority, kPSI, owner, constraintModifiers, entities, priority, wantRuntime, destructionRemapInfo, listeners, name, userData, internal, uid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// hkSmallArray, data, size, capacityAndFlags, kCapacityMask, kNoDealloc, ConstraintPriority, kPSI, owner, constraintModifiers, entities, priority, wantRuntime, destructionRemapInfo, listeners, name, userData, internal, uid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // modifierAtomSize, childSize, child, pad: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // a_priority, hkpModifierConstraintAtom, isModifierType, fireDeletedCallbacks, kFirstModifier, modifier, freed: GUESS(low)
 #pragma once

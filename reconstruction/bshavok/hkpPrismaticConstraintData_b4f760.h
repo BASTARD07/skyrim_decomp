@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpPrismaticConstraintData: EXE_RTTI
 // Atoms, atoms, transforms, motor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same role in a sibling class there
-// kMotorInitialized, kPreviousTarget, friction, ang, lin0, lin1, linLimit: GUESS(low)
+// RuntimeOffset, kMotorInitialized, kPreviousTarget, friction, ang, lin0, lin1, linLimit: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -11,6 +11,7 @@
 hkaDefaultAnimationControl::hkaDefaultAnimationControl(const hkaAnimationBinding* a_binding, hkBool a_startEasedIn, std::int32_t a_maxCycles) :
     hkaAnimationControl(a_binding)
 {
+    // NOTE: original quirk: the constructor of the base class has already set the binding.
     binding = a_binding;
     masterWeight = 1.0f;
     playbackSpeed = 1.0f;

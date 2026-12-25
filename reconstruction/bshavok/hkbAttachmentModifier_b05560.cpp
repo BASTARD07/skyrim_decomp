@@ -15,8 +15,8 @@ hkbAttachmentModifier::hkbAttachmentModifier(const hkbAttachmentModifier& a_othe
     oldFilterInfo(0),
     attachment(nullptr)
 {
-    // NOTE: the block also holds the counted pointers to the setup and to the two handles. Their references are not counted here,
-    // so both modifiers release the same handles.
+    // NOTE: original quirk: the block also holds counted pointers (the payloads of the events, the setup and the two handles)
+    // and their references are not counted here, so both modifiers release the same objects.
     hkString::memCpy(&sendToAttacherOnAttach, &a_other.sendToAttacherOnAttach, offsetof(hkbAttachmentModifier, attacheeLayer) + sizeof(attacheeLayer) - offsetof(hkbAttachmentModifier, sendToAttacherOnAttach));
     if (a_other.attachmentSetup._ptr) {
         attachmentSetup.adopt(new hkbAttachmentSetup(*a_other.attachmentSetup._ptr));

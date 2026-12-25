@@ -4,7 +4,7 @@
 // hkpStorageMeshShape: EXE_RTTI
 // hkpMeshShape: EXE_RTTI
 // vertexBase, vertexStriding, numVertices, indexBase, stridingType, materialIndexStridingType, indexStriding, flipAlternateTriangles, numTriangles, materialIndexBase, materialIndexStriding, materialBase, materialStriding, numMaterials, triangleOffset, scaling, numBitsForSubpartIndex, subparts, weldingInfo, weldingType, radius, pad, storage: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// a_other, addSubpart, a_numBitsForSubpartIndex, a_part, a_radius: GUESS(low)
+// Subpart, a_other, addSubpart, a_numBitsForSubpartIndex, a_part, a_radius: GUESS(low)
 #pragma once
 
 #include <cstddef>

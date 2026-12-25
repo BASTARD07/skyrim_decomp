@@ -80,5 +80,6 @@ hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape()
     for (int i = 0; i < shapestorage._size; ++i) {
         shapestorage[i]->removeReference();
     }
+    // NOTE: original quirk: the pointer is set although the shape goes away and nothing reads it here.
     materialClass = &g_class3271810;
 }

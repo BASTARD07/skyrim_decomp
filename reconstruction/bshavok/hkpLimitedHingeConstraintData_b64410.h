@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpLimitedHingeConstraintData: EXE_RTTI
 // Atoms, atoms, transforms, setupStabilization, angMotor, angFriction, angLimit, twoDAng, ballSocket: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the block of this class as the community header has it
-// kLimitResult, kMotorInitialized, kPreviousTargetAngle: GUESS(low)
+// RuntimeOffset, kLimitResult, kMotorInitialized, kPreviousTargetAngle: GUESS(low)
 #pragma once
 
 #include <cstddef>

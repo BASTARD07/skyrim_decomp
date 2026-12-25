@@ -4,7 +4,7 @@
 // hkpRagdollConstraintData: EXE_RTTI
 // Atoms, atoms, transforms, setupStabilization, ragdollMotors, angFriction, twistLimit, coneLimit, planesLimit, ballSocket: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the block of this class as the community header has it
 // setConeLimitStabilization: CRASHLOGGER_PDB(59818@2026.10.24); its name for the same function of hkpRagdollLimitsData
-// kMotorsInitialized, kPreviousTargetAngles, a_enable: GUESS(low)
+// RuntimeOffset, kMotorsInitialized, kPreviousTargetAngles, a_enable: GUESS(low)
 #pragma once
 
 #include <cstddef>
