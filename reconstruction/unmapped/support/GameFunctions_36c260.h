@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; names and structure of the sibling decompilation; the pinned image listing; skyrim/interface/ConsoleLog_90f1b0.h, labelled there; skyrim_shared/forms/TESForm_1e5c60.h, labelled there; skyrim_shared/forms/TESLeveledList_1e9fc0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from the sibling decompilation; adapted bodies: GameFunctions::AddFormToLeveledList.
+// Code origin: adapted from the sibling decompilation (CC0-1.0), with CommonLibSSE-NG (MIT) declarations; adapted bodies: GameFunctions::AddFormToLeveledList.
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::AddFormToLeveledList: CRASHLOGGER_PDB(59818@2026.10.24)
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script, Script::ParseParameters, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bsscript/GameFunctions_35ece0.h

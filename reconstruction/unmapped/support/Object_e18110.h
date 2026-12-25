@@ -53,6 +53,8 @@ struct Hash_e18110
                 }
             }
             GMemory::Free(table);
+            // NOTE: original clears the pointer although the owner is being destroyed, as the destructor of
+            // Scaleform's hash table does (thirdparty/scaleform/GHashSetBase.h).
             table = nullptr;
         }
     }

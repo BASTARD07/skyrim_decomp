@@ -36,7 +36,7 @@ struct hkbCompiledExpressionSet_b210e0
         std::int8_t m_type;  // 04
     };
 
-    // Adds the variable of every variable token to the map.
+    // Adds the data of every token of type 3 (guess: a variable) to the map.
     void getVariables(hkPointerMap_b210e0& variables) const;
 
     std::uint64_t unk00[2];   // 00

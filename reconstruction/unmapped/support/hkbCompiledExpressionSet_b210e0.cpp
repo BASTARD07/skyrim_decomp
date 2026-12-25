@@ -8,7 +8,7 @@
 // Adapted bodies: hkbCompiledExpressionSet_b210e0::getVariables, from src/f4staging/f4blk_141a60000_4_o2.cpp (0x141a64ea0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "hkbCompiledExpressionSet_b210e0.h"
 
-// Adds the variable of every variable token to the map.
+// Adds the data of every token of type 3 (guess: a variable) to the map.
 void hkbCompiledExpressionSet_b210e0::getVariables(hkPointerMap_b210e0& variables) const
 {
     const int numTokens = m_rpnSize;

@@ -15,6 +15,7 @@ Object_e18110::~Object_e18110()
     const bool hasBuffer = pointer20 != nullptr;
     if (hasBuffer) {
         GMemory::Free(pointer20);
+        // NOTE: original clears the pointer after freeing it although the object is being destroyed.
         pointer20 = nullptr;
     }
 }

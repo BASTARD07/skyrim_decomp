@@ -8,7 +8,8 @@
 // Adapted bodies: memCpyBackwards_aaa8b0, from src/f4staging/f4blk_1417c0000_6_o2.cpp (0x1417c6080) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_aaa8b0.h"
 
-// Copies nbytes from src to dst from the end backwards, in the widest units that size and alignment allow.
+// Copies nbytes from src to dst from the end backwards, in the widest of the 64, 32 and 16 bit unsigned types whose
+// size divides both nbytes and the two addresses, otherwise char by char.
 void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
 {
     const char* sp = (const char*)src;
@@ -18,12 +19,9 @@ void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
         const std::uint64_t* s = (const std::uint64_t*)sp;
         std::int64_t n = nbytes;
         int idx = (int)((std::uint64_t)n >> 3) - 1;
-        if ((std::uint32_t)nbytes >= 8u) {
-            std::uint64_t c = (std::uint32_t)nbytes >> 3;
-            do {
-                d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
-                --idx;
-            } while (--c);
+        for (std::uint32_t left = nbytes; left >= 8; left -= 8) {
+            d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
+            --idx;
         }
         dp += (n & ~7LL);
         sp += (n & ~7LL);
@@ -34,12 +32,9 @@ void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
         const std::uint32_t* s = (const std::uint32_t*)sp;
         std::int64_t n = nbytes;
         int idx = (int)((std::uint64_t)n >> 2) - 1;
-        if ((std::uint32_t)nbytes >= 4u) {
-            std::uint64_t c = (std::uint32_t)nbytes >> 2;
-            do {
-                d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
-                --idx;
-            } while (--c);
+        for (std::uint32_t left = nbytes; left >= 4; left -= 4) {
+            d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
+            --idx;
         }
         dp += (n & ~3LL);
         sp += (n & ~3LL);
@@ -50,12 +45,9 @@ void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
         const std::uint16_t* s = (const std::uint16_t*)sp;
         std::int64_t n = nbytes;
         int idx = (int)((std::uint64_t)n >> 1) - 1;
-        if ((std::uint32_t)nbytes >= 2u) {
-            std::uint64_t c = (std::uint32_t)nbytes >> 1;
-            do {
-                d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
-                --idx;
-            } while (--c);
+        for (std::uint32_t left = nbytes; left >= 2; left -= 2) {
+            d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
+            --idx;
         }
         dp += (n & ~1LL);
         sp += (n & ~1LL);
@@ -64,11 +56,8 @@ void memCpyBackwards_aaa8b0(void* dst, const void* src, int nbytes)
     char* d = dp;
     const char* s = sp;
     int idx = nbytes - 1;
-    if ((std::uint32_t)nbytes >= 1u) {
-        std::uint64_t c = (std::uint32_t)nbytes;
-        do {
-            d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
-            --idx;
-        } while (--c);
+    for (std::uint32_t left = nbytes; left >= 1; --left) {
+        d[(std::uint32_t)idx] = s[(std::uint32_t)idx];
+        --idx;
     }
 }

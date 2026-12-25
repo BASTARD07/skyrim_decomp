@@ -6,10 +6,10 @@
 // BSShapeConstructor_1591d30: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // size, heap, data, capacity: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // BSTArrayBase_1591d30: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): as the sibling has it
-// ScrapHeap_1591d30: STANDIN GUESS(low); partial view of ScrapHeap (leaves/ScopedScrapDtor.h): as the sibling has it
+// ScrapHeap_1591d30: STANDIN GUESS(low); forward-declared only, for ScrapHeap (leaves/ScopedScrapDtor.h): as the sibling has it
 // BSScrapArrayAllocator_1591d30: STANDIN GUESS(low); partial view of BSScrapArrayAllocator (bscore/BSScrapArrayAllocator.h): as the sibling has it
 // NiPoint3_1591d30: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): as the sibling has it
-// NiColorA_1591d30: STANDIN GUESS(low); partial view of NiColorA (bsmain/TES_1a4170.h): as the sibling has it
+// NiColorA_1591d30: STANDIN GUESS(low); forward-declared only, for NiColorA (bsmain/TES_1a4170.h): as the sibling has it
 // BSTArray_1591d30: STANDIN GUESS(low); partial view of BSTArray (bscore/BSTArray.h): as the sibling has it
 // BSScrapArray_1591d30: STANDIN GUESS(low); partial view of BSScrapArray (bscore/BSTArray.h): as the sibling has it
 // BSCapsuleConstructor_1591d30: STANDIN GUESS(low); partial view of BSCapsuleConstructor (gamebryo/nimain/BSCapsuleConstructor_1573e90.h): as the sibling has it

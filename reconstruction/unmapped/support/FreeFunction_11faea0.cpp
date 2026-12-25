@@ -21,6 +21,7 @@ void Function11faea0(const NavPoint2_11faea0& a, const NavPoint2_11faea0& b, con
     delta -= c;
     intersection += delta * fraction;
     if (sideA * sideB > 0.0f) {
+        // NOTE: original tests "not at least as long", which also takes this branch when a length is NaN.
         if (!((intersection - a).lengthSquared() >= (intersection - b).lengthSquared())) {
             result = a;
         } else {

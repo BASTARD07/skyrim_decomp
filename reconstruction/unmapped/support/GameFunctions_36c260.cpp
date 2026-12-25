@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; names and structure of the sibling decompilation; the pinned image listing; skyrim/interface/ConsoleLog_90f1b0.h, labelled there; skyrim_shared/forms/TESForm_1e5c60.h, labelled there; skyrim_shared/forms/TESLeveledList_1e9fc0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from the sibling decompilation; adapted bodies: GameFunctions::AddFormToLeveledList.
+// Code origin: adapted from the sibling decompilation (CC0-1.0), with CommonLibSSE-NG (MIT) declarations; adapted bodies: GameFunctions::AddFormToLeveledList.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x36c260 GameFunctions::AddFormToLeveledList
 // CI hash: 0x36c260 ?AddFormToLeveledList@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
@@ -28,7 +28,7 @@ bool GameFunctions::AddFormToLeveledList(const SCRIPT_PARAMETER* a_paramInfo, Sc
             TESLeveledList::Function1e9fc0(reinterpret_cast<TESLeveledList*>(listForm)));
         if (list) {
             if (list->CanHoldFormType(form->formType)) {
-                // NOTE: original passes only the low 16 bits of the count, zero extended.
+                // NOTE: original passes on only the low 16 bits of both the level and the count, so larger values wrap around.
                 list->Function1ea230(listForm, static_cast<std::uint16_t>(level), static_cast<std::uint16_t>(count), form);
                 if (Script_tls_0x600) {
                     g_31dfb70->Function90f1b0(g_format183f130);
