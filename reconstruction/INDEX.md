@@ -62933,6 +62933,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/Leafcdb140` | `Leafcdb140::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xcdb140` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb140.json` | matched | family | open |
 | `unmapped/leaves/Leafcdb150` | `Leafcdb150::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xcdb150` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb150.json` | matched | family | open |
 | `unmapped/leaves/Leafcdb160` | `Leafcdb160::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xcdb160` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb160.json` | matched | family | open |
+| `bsaudio/BSXAudio2GameSound_cdb170` | `BSXAudio2GameSound::Functioncdb170` (GUESS) | `sse-steam-1-7-104` / `0xcdb170` / 174 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb170.json` | matched | full | - |
 | `unmapped/leaves/Leafcdb230` | `Leafcdb230::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xcdb230` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb230.json` | matched | family | open |
 | `unmapped/leaves/Leafcdb240` | `Leafcdb240::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xcdb240` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb240.json` | matched | family | open |
 | `unmapped/support/Objcdb250` | `Functioncdb250` (GUESS) | `sse-steam-1-7-104` / `0xcdb250` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdb250.json` | matched | full | - |
