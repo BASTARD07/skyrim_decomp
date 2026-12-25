@@ -4,6 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:660
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:67388
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_o2.cpp:346 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:150 resembles Actor::GetCharController (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Resembles powerof3/CommonLibSSE@654e55f src/RE/A/Actor.cpp:380 (Actor::GetCharController); found by the origin check after drafting, not opened, nothing was adapted from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, BSExtraData, BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::formType, FormType, FormType::ActorCharacter, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESBoundObject, TESObjectCELL, BGSScene, PackageTarget, CombatController, TESDataHandler, Calendar: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this unit needs
@@ -19,6 +21,7 @@
 // TESForm::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/forms/TESForm.h
 // TESPackage::UnlocksDoorsAtEnd, Actor::Function67f5b0, Actor::Function68cb60, PlayerCharacter::Function7517d0, Function1ba6c0, g_actor31df300, g_player3230778, g_dataHandler219ded8, g_calendar21a05d0, g_nullHandle219e55c: GUESS(low); the names the merged units for these addresses use
 // ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandlePtr: GUESS(low)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: declared in the included merged header skyrim_shared/refs/BSPointerHandleLookup.h
 // ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -258,6 +261,9 @@ public:
 
     // The level the process runs at; an actor without a process has none.
     PROCESS_TYPE GetProcessLevel() const { return currentProcess ? currentProcess->processLevel : PROCESS_TYPE::kNone; }
+
+    // The controller that moves the actor, or nothing without a process.
+    bhkCharacterController* GetCharController() const { return currentProcess ? currentProcess->GetCharController() : nullptr; }
 
     // guess: ends the process's current action; out of line at 0x68cb60, where a merged unit has it
     void Function68cb60(std::int32_t a_arg1, void* a_arg2)

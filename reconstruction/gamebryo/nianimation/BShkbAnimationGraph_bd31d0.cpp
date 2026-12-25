@@ -8,6 +8,7 @@
 #include "BShkbAnimationGraph_bd31d0.h"
 
 // Stores an integer in the named graph variable; returns false when the variable is not found.
+// CrashLogger gives this name to two addresses, 0xbd31d0 here and 0xbd6aa0; both have the same body.
 bool BShkbAnimationGraph::SetGraphVariableInt(const BSFixedString& a_variableName, std::int32_t a_in)
 {
     bool found = false;

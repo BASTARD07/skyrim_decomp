@@ -21,6 +21,8 @@ void ActorProcess::Function6f6240(const Obj243ed0* a_lipAnimation, Actor* a_acto
         while (count > 0) {
             --count;
             const float         value = a_lipAnimation ? a_lipAnimation->GetValue(frame, count) : 0.0f;
+            // NOTE: original: a race of the common face system without phoneme names has an empty array here, and 16 entries of it
+            // are read all the same.
             const BSFixedString name(race->phonemeTargets[count]);
             a_actor->graphHolder.SetGraphVariableFloat(name, value);
         }

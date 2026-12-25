@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: drafted from the pinned image listing and the merged unit bsscript/EffectSetting_14acf0 before the cited f4_decomp body was read; the list helpers are adapted
-// Adapted bodies: BSSimpleList::RemoveAll, its destructor and BSSimpleList::AddHead from the cited fnv_decomp file (lines 62, 75, 81) as in the merged unit; EffectSetting::SetCounterEffects follows EffectSetting::Copy there and the cited f4_decomp body
+// Code origin: adapted: SetCounterEffects from the merged unit bsscript/EffectSetting_14acf0 and the pinned image listing before the cited f4_decomp body, which has the same logic, was read; its name is from there; the list helpers come from fnv_decomp
+// Adapted bodies: BSSimpleList::RemoveAll, its destructor and BSSimpleList::AddHead from the cited fnv_decomp file (lines 62, 75, 81) as in the merged unit; EffectSetting::SetCounterEffects from the end of EffectSetting::Copy in the merged unit
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_f_o2.cpp:391
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
@@ -40,7 +40,7 @@ public:
     using Deleter = void (*)(BSSimpleList*, void*);
 
     // Takes a node from the game heap.
-    static void* operator new(std::size_t a_size) throw()
+    static void* operator new(std::size_t a_size)
     {
         if (g_memoryManagerState369ac98 != 2) {
             g_memoryManager369a810.EnsureInit(&g_memoryManagerState369ac98);

@@ -23,7 +23,7 @@
 // a_object, a_mount, a_actor, waterHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the local is named after the member
 // GetCCWantState: GUESS(low); the name the first cited file gives in a comment to the callee at the same step
 // BGSFootIkRaycastInterfaceDB::Function54a560, bhkCharacterController::Function1066290, bhkCharacterController::GetSceneObject, bhkCharacterController::GetFilter, bhkWorldObject::GetCollisionFilter, bhkWorldObject::GetCollidable, bhkSerializable::unk18, bhkWorld::lockCount, Function1048140, AIProcess::Function701e60, GetWorldOf, TESRace::IsImmobile, Actor::IsImmobile, kMoveModeSwimming, kImmobileBit, kSitSleepBits, kHavokScale, kNegativeHalf, a_race, a_ref: GUESS(low)
-// unk00 to unk200, a_world, a_filter, a_functor, a_position, a_flag, a_angle, world, flag, controller, ragdoll, sitSleepBits, cell, oldWorld, worldChanged, group, sineCosine, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, object3D, objectWorld, lockCount, relock, removeFunctor, mount, mountGroup, Unk_NN slots, a_argN parameters: GUESS(low)
+// unk00 to unk200, a_world, a_filter, a_functor, a_position, a_flag, a_angle, world, flag, controller, ragdoll, sitSleepBits, cell, oldWorld, worldChanged, group, halfAngle, sineCosine, sine, cosine, sceneObject, rotation, havokObject, worldObject, filter, setWorldFunctor, moveBodies, object3D, objectWorld, lockCount, relock, removeFunctor, mount, Unk_NN slots, a_argN parameters: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -494,5 +494,5 @@ inline hkpCharacterStateType GetCCWantState(const Actor& a_actor)
     return hkpCharacterStateType::kOnGround;
 }
 
-// guess: the sine of an angle in the first lane and its cosine in the second
-__m128 Function15a8050(float a_angle);  // callee at 0x15a8050
+// guess: the sine of an angle in the first lane and its cosine in the second; the angle comes in the first lane too
+extern "C" __m128 __vectorcall Function15a8050(__m128 a_angle);  // callee at 0x15a8050

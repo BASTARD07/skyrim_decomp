@@ -7,7 +7,7 @@
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/refs/TESObjectREFR_22b2c0.cpp
 // TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ConsoleFunctions_379f60.h
 // InventoryChanges::GetInventoryItemAt: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function941130, a_changes: GUESS(low); as in the merged unit skyrim_shared/actors/PlayerCharacter_941130.h, which gives it to the player character
+// PlayerCharacter::Function941130, a_changes: GUESS(low); as in the merged unit skyrim_shared/actors/PlayerCharacter_941130.h
 // g_player3230778, g_invalidHandle219e55c: GUESS(low); as in the merged units bsscript/Actor_a02de0.h and skyrim/magic/CommandEffect_5c48a0.h
 // InventoryMenu::Function9457b0, ItemList::Function904f70, ItemList::Function904df0, Function940d00, Function940e50, InventoryChanges::GetOwnerHandle, TESObjectREFR::AsActor, ReferencePtr, a_entryIndex, a_entry, a_ownerHandle, a_object: GUESS(low)
 // unk00, unk08, unk14, unk1B: GUESS(low); regions no code here reads
@@ -58,8 +58,6 @@ public:
 
 class Actor : public TESObjectREFR
 {
-public:
-    void Function941130(InventoryChanges* a_changes);  // compared callee: 0x941130
 };
 
 inline Actor* TESObjectREFR::AsActor()
@@ -69,6 +67,8 @@ inline Actor* TESObjectREFR::AsActor()
 
 class PlayerCharacter : public Actor
 {
+public:
+    void Function941130(InventoryChanges* a_changes);  // compared callee: 0x941130
 };
 
 extern PlayerCharacter*    g_player3230778;          // data at 0x3230778

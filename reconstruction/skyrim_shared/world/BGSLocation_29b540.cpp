@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_1_o2.cpp:643
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_c_o2.cpp:72 (BSTTuple::operator=)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:142 (Iterator::operator++)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074fd80.cpp:370 (BSTHashMap::GetAt for an iterator, read after the match)
 // 0x29b540 BGSLocation::SaveGameStaticData
 // Adapted bodies: none in this file; SaveGameStaticData has the same logic as the first half of the cited sibling body; in the header, BSTTuple follows the cited sibling and the table iteration the merged bscore/BSTScatterTable436e90.h
 #include "BGSLocation_29b540.h"
@@ -17,7 +18,7 @@ void BGSLocation::SaveGameStaticData(BGSSaveGameBuffer* apSaveGameBuffer)
     for (BSTScatterTable29b540::Iterator it = g_table207b720.begin(); it != g_table207b720.end(); ++it) {
         std::uint32_t    formID;
         SavedValue29b540 value;
-        it.Read(formID, value);
+        g_table207b720.GetAt(it, formID, value);
         apSaveGameBuffer->SaveFormID(formID, 0);
         apSaveGameBuffer->SaveDataEndian(&value, sizeof(value), BGSSaveGameBuffer::kValueSwapSize, 0);
     }

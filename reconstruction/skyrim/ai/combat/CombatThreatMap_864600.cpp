@@ -19,7 +19,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
         const BGSExplosion* const  explosion = base->data.explosionType;
         if (base->HasExplosion() && explosion) {
             damage += explosion->damage;
-            if (base->HasAltTrigger() && apProjectile->explosionTimer != FLT_MAX) {
+            if (base->HasAltTrigger() && apProjectile->HasExplosionTimer()) {
                 delay = apProjectile->explosionTimer;
             }
         }

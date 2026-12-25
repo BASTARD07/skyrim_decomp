@@ -8,7 +8,7 @@
 // BSSimpleList, BSSimpleList::AddTail, apAllocateFn, apArg, m_item, m_pkNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // NoOpPreviousValueFunctor, SetAtImpl: SYMBOLS(fo4-pdb) STANDIN; as in the merged bscore/BSTScatterTable.h
-// TESTopicInfo::Function3f2f20, TESTopicInfo::Function3f4a40, InfoList, InfoListTable, InfoListTable::Entry, InfoListTable::SetAt, g_infoLists209df40, previous: GUESS(low)
+// TESTopicInfo::Function3f2f20, TESTopicInfo::Function3f4a40, InfoList, InfoListTable, InfoListTable::Entry, InfoListTable::SetAt, InfoListMap, InfoListMap::table, g_infoLists209df38, previous: GUESS(low)
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // key, value, capacity, freeCount, lastFree, sentinel, entries, a_key, a_value, a_previous, a_size, a_info, list, tail, unk*: GUESS(low)
 #pragma once
@@ -91,7 +91,15 @@ public:
 };
 static_assert(offsetof(InfoListTable, entries) == 0x20, "InfoListTable::entries offset");
 
-extern InfoListTable g_infoLists209df40;  // rva: 0x209df40
+// The map around the table, as in the unit for 0x3f31b0.
+struct InfoListMap
+{
+    std::uint64_t unk00;  // 00
+    InfoListTable table;  // 08
+};
+static_assert(offsetof(InfoListMap, table) == 0x8, "InfoListMap::table offset");
+
+extern InfoListMap g_infoLists209df38;  // rva: 0x209df38
 
 class TESTopicInfo
 {

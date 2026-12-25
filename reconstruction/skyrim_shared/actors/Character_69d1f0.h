@@ -67,7 +67,8 @@ public:
         capacity = INT32_MIN;
     }
 
-    // The entries, wherever they are kept.
+    // The entries, wherever they are kept. The top bit is read as the one-bit field the cited sibling declares; the destructor of
+    // the list asks the same question with a sign test, as the merged unit bsscript/GameFunctions_3659e0.h does.
     const T* GetData() const { return (static_cast<std::uint32_t>(this->capacity) >> kLocalBit) != 0 ? storage : heap; }
 
     union
@@ -83,7 +84,7 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<T, N>
 public:
     BSTSmallArray() {}
 
-    // Gives the storage back, then the size word goes.
+    // Gives the storage back, then the size word goes. A negative capacity is the same top bit that GetData reads.
     ~BSTSmallArray()
     {
         if (this->capacity < 0 || this->heap) {

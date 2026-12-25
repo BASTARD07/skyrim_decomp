@@ -16,14 +16,7 @@ void ProcessLists::InitActorLeveledItems()
     ActorHandleArray* pArray = nullptr;
     int               i = PROCESS_TYPE_MIDDLE_LOW;
     while (i < PROCESS_TYPE_COUNT) {
-        switch (i) {
-        case PROCESS_TYPE_MIDDLE_LOW:
-            pArray = &middleLowActorHandles;
-            break;
-        case PROCESS_TYPE_LOW:
-            pArray = &lowActorHandles;
-            break;
-        }
+        SelectActorHandles(i, pArray);
         ++i;
         if (pArray) {
             for (std::uint32_t index = 0; index < pArray->size(); ++index) {

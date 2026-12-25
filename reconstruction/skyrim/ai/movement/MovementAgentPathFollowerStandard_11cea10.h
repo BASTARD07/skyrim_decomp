@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (opened after the draft; the accessor follows CommonLibSSE-NG; CC0-1.0)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI; partial views, bases at the offsets RTTI gives
 // MovementAgent::refCount, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header MovementAgent.h
-// turn, turnSpeed, acceleration, limit, result, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings follow the merged unit MovementAgentPathFollowerStandard_11d0080.h
+// turn, turnSpeed, acceleration, limit, result, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings are those of the unit for 0x11d0080 in the open pull request 4803, which is not merged yet
 // Function11cea10: GUESS(low); the cited sibling has no name for it either; its slot is not known
 // IMovementState::DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/I/IMovementState.h, slot 5
 // IMovementState::Unk_01, Unk_02, Unk_03, Unk_04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -125,6 +125,7 @@ class IMovementQueryPathFollowing
 {
 public:
     virtual ~IMovementQueryPathFollowing();  // 00
+    // The slot is not known: this position in the class is no evidence for it.
     virtual bool Function11cea10(float turn, float turnSpeed, float acceleration, float limit, float* result) const = 0;
 };
 

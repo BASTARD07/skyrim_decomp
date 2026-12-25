@@ -17,7 +17,7 @@
 // IMovementState::Unk_01, Unk_02, Unk_03, Unk_04, Unk_07, DoGetMovementSpeed, DoGetRotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/I/IMovementState.h
 // IMovementState::DoGetCurrentMaxSpeeds, arSpeeds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); slot 8 from the listing
 // Movement, SPEED_DIRECTIONS, kLeft, kRight, kForward, kBack, kRotations, kTotal, Movement::MaxSpeeds, kWalk, kRun, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/Movement.h
-// g_strafeAngle20d4920, kPi, kTwoPi, kDegToRad, kMinimumSpeed, direction, speed, turn, unk00, unk0C: GUESS(low)
+// g_strafeAngle20d4920, kPi, kMinAngle, kTwoPi, kDegToRad, kMinimumSpeed, direction, speed, turn, unk00, unk0C: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -25,13 +25,14 @@
 #include <cstdint>
 
 constexpr float kPi = 3.1415927f;
+constexpr float kMinAngle = -3.1415927f;
 constexpr float kTwoPi = 6.2831855f;
 constexpr float kDegToRad = 0.017453292f;
 
 // The angle brought back between -pi and pi.
 inline float BSAngleWrap(float aAngle)
 {
-    return aAngle > kPi ? std::fmod(aAngle - -kPi, kTwoPi) - kPi : aAngle < -kPi ? std::fmod(aAngle - -kPi, kTwoPi) + kPi : aAngle;
+    return aAngle > kPi ? std::fmod(aAngle - kMinAngle, kTwoPi) - kPi : aAngle < kMinAngle ? std::fmod(aAngle - kMinAngle, kTwoPi) + kPi : aAngle;
 }
 
 namespace Movement

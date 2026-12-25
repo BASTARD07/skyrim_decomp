@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (opened after the draft; the accessor follows CommonLibSSE-NG; CC0-1.0)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI; partial views, bases at the offsets RTTI gives
 // IMovementState, MovementAgent::refCount, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header MovementAgent.h
-// IterateOverNextNodes, INodeVisitor, INodeVisitor::operator(), arVisitor, pNode, fParameter, fDistance, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE, ComputeDistanceBetweenParameters, fFromParameter, fToParameter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings follow the merged unit MovementAgentPathFollowerStandard_11d0080.h; the slot of IterateOverNextNodes is not known
+// IterateOverNextNodes, INodeVisitor, INodeVisitor::operator(), arVisitor, pNode, fParameter, fDistance, MovementAgentPathFollowerStandard::fLastParameter (currentParameter here), eState, MovementAgentPathFollowerStandard::spPath (solution here), PATH_FOLLOWER_STATE, ComputeDistanceBetweenParameters, fFromParameter, fToParameter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member spellings are those of the unit for 0x11d0080 in the open pull request 4803, which is not merged yet; the slot of IterateOverNextNodes is not known
 // HasValidPath, PATH_FOLLOWER_STATE::PATH_START (kPathStart here), PATH_FOLLOWER_STATE::PLAYING_START_IDLE (kPlayingStartIdle here), PATH_FOLLOWER_STATE::ROTATE_BEFORE_MOVING (kRotateBeforeMoving here), PATH_FOLLOWER_STATE::FOLLOWING_PATH_FIRST_HALF (kFollowingPathFirstHalf here), PATH_FOLLOWER_STATE::UNUSED_WAS_PICK_END_IDLE (kUnusedWasPickEndIdle here), PATH_FOLLOWER_STATE::PLAYING_END_IDLE (kPlayingEndIdle here), PATH_FOLLOWER_STATE::ROTATE_AFTER_MOVING (kRotateAfterMoving here), PATH_FOLLOWER_STATE::WAITING_FOR_FULL_STOP (kWaitingForFullStop here), PATH_FOLLOWER_STATE::FOLLOWING_PATH_SECOND_HALF (kFollowingPathSecondHalf here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the state names in this project's spelling; which states count follows the listing
 // BSPathingSolution, currentPathingNodes, BSPathingNode, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, actionAtNode, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingNode.h
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -116,7 +116,8 @@ public:
         virtual int operator()(const BSPathingNode* pNode, float fParameter, float fDistance) = 0;  // 01
     };
 
-    virtual ~IMovementQueryPathFollowing();                              // 00
+    virtual ~IMovementQueryPathFollowing();  // 00
+    // The slot is not known: this position in the class is no evidence for it.
     virtual bool IterateOverNextNodes(INodeVisitor& arVisitor) const = 0;
 };
 

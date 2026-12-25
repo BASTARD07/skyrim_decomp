@@ -40,10 +40,10 @@ void Actor::MoveHavok(bool a_forceRec)
         const float waterHeight = cell ? cell->GetExteriorWaterHeight() : 0.0f;
         controller->waterHeight = waterHeight * kHavokScale;
 
-        // The angle goes to the helper through a vector, as in the merged unit skyrim/camera/Exit_998970.cpp.
+        // The helper takes the angle in the first number of a vector.
         const __m128 halfAngle = _mm_set_ss(data.angle.z * kNegativeHalf);
         // Both results come back in one vector.
-        const __m128 sineCosine = Function15a8050(_mm_cvtss_f32(halfAngle));
+        const __m128 sineCosine = Function15a8050(halfAngle);
         // The sine is the first number of it.
         const float  sine = _mm_cvtss_f32(sineCosine);
         // The cosine is the second number of it.

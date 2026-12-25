@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00640000_od.cpp:3812
 // Adapted bodies: none written from them; CombatFormulas::CheckKnockdown has the same logic as the two cited sibling bodies (CC0-1.0)
 // CombatFormulas, CombatFormulas::CheckKnockdown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_owner, a_damage: GUESS(low)
+// a_owner, a_damage, kPercent, kAgility, kRollScale, kRollRange: GUESS(low)
 // fKnockdownBaseHealthThreshold, fKnockdownCurrentHealthThreshold, fKnockdownDamageMult, fKnockdownDamageBase, fKnockdownAgilMult, fKnockdownAgilBase, fKnockdownChance: GUESS(low); called after the settings that f4_decomp defines in src/f4staging/f4blk_142a20000_0_f5.cpp, matched by their part in the formula
 // ActorValueOwner, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValue, ActorValue::kHealth, a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StaticSingleton, Single_1ea850: GUESS(low) STANDIN; from the included merged header

@@ -8,6 +8,7 @@
 #include "BShkbAnimationGraph_bd3350.h"
 
 // Reads the named graph variable into a_out as a bool (any non-zero word is true); returns false when it is not found.
+// CrashLogger gives this name to two addresses, 0xbd3350 here and 0xbd5830; both have the same body.
 bool BShkbAnimationGraph::GetGraphVariableBool(const BSFixedString& a_variableName, bool& a_out) const
 {
     bool found = false;

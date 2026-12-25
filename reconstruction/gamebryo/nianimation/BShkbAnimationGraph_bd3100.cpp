@@ -8,6 +8,7 @@
 #include "BShkbAnimationGraph_bd3100.h"
 
 // Stores a float in the named graph variable; returns false when the variable is not found.
+// CrashLogger gives this name to two addresses, 0xbd3100 here and 0xbd6b60; both have the same body.
 bool BShkbAnimationGraph::SetGraphVariableFloat(const BSFixedString& a_variableName, float a_in)
 {
     bool found = false;

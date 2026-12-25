@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_1_o2.cpp:643
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141110000_c_o2.cpp:72 (BSTTuple::operator=)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:142 (Iterator::operator++)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074fd80.cpp:370 (BSTHashMap::GetAt for an iterator, read after the match)
 // BGSLocation: EXE_RTTI
 // BGSLocation::SaveGameStaticData, apSaveGameBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSaveGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,7 +19,8 @@
 // BSTScatterTable29b540, Entry, FirstUsedEntry, begin, end, pSentinel, pEntries, uiSize, uiFree, uiLastFree: GUESS(low) STANDIN; as in the merged bscore/BSTScatterTable436e90.h
 // g_lock31a5738: GUESS(low); as in the merged bscore/BSReadWriteLock_ef20.h
 // g_table207b720: GUESS(low); as in the merged bsscript/BSTScatterTableBase_197a0.h, here with the fields of key and value
-// SavedValue29b540, Count, Read, unk00, unk18, a_entry, a_end, a_key, a_position, kValueSwapSize: GUESS(low)
+// BSTHashMap::GetAt (GetAt of the table here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the test of the entry belongs to it there too
+// SavedValue29b540, Count, unk00, unk18, a_entry, a_end, a_iter, a_key, a_position, kValueSwapSize: GUESS(low)
 // Adapted bodies: Iterator, begin, end and FirstUsedEntry follow the merged bscore/BSTScatterTable436e90.h; BSTTuple::operator= follows the cited sibling (CC0-1.0)
 #pragma once
 
@@ -77,16 +79,6 @@ public:
 
         bool operator!=(const Entry* a_position) const { return pEntry != a_position; }
 
-        // Copies out the key and the value of the entry.
-        // NOTE: original: without an entry nothing is written, and the caller does not learn it
-        void Read(std::uint32_t& a_key, SavedValue29b540& a_value) const
-        {
-            if (pEntry) {
-                a_key = pEntry->first;
-                a_value = pEntry->second;
-            }
-        }
-
         Entry* pEntry;  // 00
         Entry* pEnd;    // 08
     };
@@ -106,6 +98,16 @@ public:
 
     // The place behind the last entry.
     Entry* end() const { return pEntries ? pEntries + uiSize : nullptr; }
+
+    // Copies out the key and the value an iterator stands at.
+    // NOTE: original: without an entry nothing is written, and the caller does not learn it
+    void GetAt(const Iterator& a_iter, std::uint32_t& a_key, SavedValue29b540& a_value) const
+    {
+        if (a_iter.pEntry) {
+            a_key = a_iter.pEntry->first;
+            a_value = a_iter.pEntry->second;
+        }
+    }
 
     // How many entries are used.
     std::uint32_t Count() const { return uiSize - uiFree; }

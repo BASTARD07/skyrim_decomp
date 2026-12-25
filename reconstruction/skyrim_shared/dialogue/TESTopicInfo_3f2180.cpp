@@ -24,6 +24,7 @@ void TESTopicInfo::InitializeData()
     parentTopic = nullptr;
     dataInfo = nullptr;
     formType = kFormTypeInfo;
+    // Both cited sibling bodies pass an empty text to this setter too.
     SetPrompt("");
     Function3f5a10(0);
     Function3f5b80(0);

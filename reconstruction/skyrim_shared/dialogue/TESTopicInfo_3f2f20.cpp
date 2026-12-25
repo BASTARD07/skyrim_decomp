@@ -17,7 +17,7 @@ void TESTopicInfo::Function3f2f20(TESTopicInfo* a_info)
     InfoList* list = Function3f4a40();
     if (!list) {
         list = new InfoList;
-        g_infoLists209df40.SetAt(this, list);
+        g_infoLists209df38.table.SetAt(this, list);
     }
     list->AddTail(a_info, nullptr, nullptr);
 }

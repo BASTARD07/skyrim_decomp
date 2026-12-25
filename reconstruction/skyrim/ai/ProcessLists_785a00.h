@@ -9,6 +9,7 @@
 // ProcessLists, ProcessLists::lowActorHandles, ProcessLists::middleLowActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, offsets as in RE/P/ProcessLists.h
 // ProcessLists::InitActorLeveledItems, PROCESS_TYPE, PROCESS_TYPE_MIDDLE_LOW, PROCESS_TYPE_LOW, PROCESS_TYPE_COUNT, ActorHandleArray, pArray, spactor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ProcessLists::unk00, ProcessLists::unk60: GUESS(low)
+// ProcessLists::SelectActorHandles, a_type, a_out: GUESS(low); a name for the choice of a list, which the cited sibling body writes out in the loop
 // BSTArray, BSTArray::data, BSTArray::operator[], BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase, BSTArrayBase::size, BSTArrayBase::_size, a_pos: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same shape as the merged unit skyrim/ai/ProcessLists_7861a0.h
 // BSTArrayHeapAllocator::unk0C: GUESS(low)
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -260,6 +261,19 @@ public:
     void InitActorLeveledItems();
 
 private:
+    // Points a_out at the actor list of a process type; for any type but these two it leaves a_out as it was.
+    void SelectActorHandles(int a_type, ActorHandleArray*& a_out)
+    {
+        switch (a_type) {
+        case PROCESS_TYPE_MIDDLE_LOW:
+            a_out = &middleLowActorHandles;
+            break;
+        case PROCESS_TYPE_LOW:
+            a_out = &lowActorHandles;
+            break;
+        }
+    }
+
     std::uint8_t     unk00[0x48];            // 00
     ActorHandleArray lowActorHandles;        // 48
     std::uint8_t     unk60[0x18];            // 60

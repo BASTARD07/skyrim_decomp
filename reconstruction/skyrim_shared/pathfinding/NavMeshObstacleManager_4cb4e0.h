@@ -3,6 +3,7 @@
 // Adapted bodies: NavMeshObstacleManager::ProcessAllObstacles, the hash map members and iterator, NiRefObject::DecRefCount and the NiPointer members from the cited sibling; BSTArray::operator[], treated as adapted: it has the same shape as CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (operator[]), MIT
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:831
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:800 (BSTHashMap::GetAt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -181,7 +182,8 @@ public:
         return iterator(last, last);
     }
 
-    // Copies the value an iterator stands at.
+    // Copies the value an iterator stands at. The test of the entry belongs to GetAt, as in the cited sibling; without an entry
+    // nothing is copied.
     void GetAt(const iterator& a_iter, V& a_value) const
     {
         if (a_iter.entry) {

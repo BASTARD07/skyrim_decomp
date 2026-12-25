@@ -152,7 +152,7 @@ public:
     // Leaves only a_state set in the group of object states.
     void SetObjectState(ObjectState a_state)
     {
-        uiFlags &= ~(kObjectStateMask & ~a_state);
+        uiFlags &= ~kObjectStateMask;
         uiFlags |= a_state;
     }
 

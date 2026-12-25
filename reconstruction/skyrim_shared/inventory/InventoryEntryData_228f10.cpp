@@ -24,6 +24,7 @@ BSExtraData* InventoryEntryData::RemoveLeveledItemExtra()
             if (extraList->IsEmpty()) {
                 extraLists->Remove(extraList);
             }
+            // NOTE: original: the walk goes back to the head and steps on at once, so the head is not looked at again.
             node = extraLists;
         }
         node = node->m_pkNext;

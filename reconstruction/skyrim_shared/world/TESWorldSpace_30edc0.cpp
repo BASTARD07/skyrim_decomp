@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; sibling sources; symbol files through the included headers; the pinned image listing).
-// Code origin: drafted from the pinned image listing and the merged 0x4b61a0 (bscore/ScatterTable_4b61a0) before the cited sibling bodies were read; names from them are labelled.
+// Code origin: first drafted from the pinned image listing and the merged 0x4b61a0 (bscore/ScatterTable_4b61a0); KillTable and HashMapDeleter were then adapted from the cited sibling file; names from the siblings are labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x30edc0 TESWorldSpace::ClearCellMap
-// Adapted bodies: ClearCellMap, KillTable and HashMapDeleter::operator(), from the cited sibling files (CC0-1.0).
+// Adapted bodies: KillTable and HashMapDeleter::operator() from the third cited sibling line (CC0-1.0), KillTable also from Clear in the merged 0x4b61a0. ClearCellMap was drafted before the two sibling bodies of that name were read; it has the same steps and takes its name from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_4_f4.cpp:28
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1814
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_9_o2.cpp:718

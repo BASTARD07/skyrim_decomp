@@ -7,6 +7,7 @@
 // CombatThreatMap: CRASHLOGGER_PDB(59818@2026.10.24); no data members, partial view
 // CombatThreatMap::AddThreat, apProjectile, HealthDamageFunctor, pCaster, pTarget, Result, kResult, fValue, pObject, HasAltTrigger, GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); GetProjectileBase is only declared there
 // HasExplosion: GUESS(low); a name for the flag test the sibling writes out
+// HasExplosionTimer: GUESS(low); a name for the test of the timer against FLT_MAX
 // MagicItemTraversalFunctor, MagicItemTraversalFunctor::~MagicItemTraversalFunctor, MagicItemTraversalFunctor::operator(), ForEachResult, kStop, kContinue, Effect, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MagicItemTraversalFunctor.h
 // MagicItem, MagicItem::Traverse, a_visitor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Projectile, Projectile::spell, Projectile::weaponDamage, Projectile::explosionTimer, Projectile::flags, kUnk0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/P/Projectile.h, the members sit 8 bytes further on in this build
@@ -161,6 +162,8 @@ public:
 
     // The base object, which for a projectile is always of this type.
     BGSProjectile* GetProjectileBase() const { return static_cast<BGSProjectile*>(objectReference); }
+    // guess: whether a timer is set; FLT_MAX means no timer set.
+    bool HasExplosionTimer() const { return explosionTimer != FLT_MAX; }
 
     std::uint8_t    unk000[0x40];     // 000
     TESBoundObject* objectReference;  // 040

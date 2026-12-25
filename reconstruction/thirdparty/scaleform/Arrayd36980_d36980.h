@@ -40,7 +40,8 @@ struct Elementd36980
     std::uint32_t unk20;        // 20
     std::uint32_t unk24;        // 24
     std::uint32_t unk28;        // 28
-    float         unk2C[0x1C];  // 2C, guess: floats
+    // 0x70 bytes that are only copied as one block; the copy shows no separate fields. guess: floats
+    float         unk2C[0x1C];  // 2C
 };
 static_assert(sizeof(Elementd36980) == 0x9C, "element size");
 

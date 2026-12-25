@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; one name was taken from it, labelled in the header
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; the names labelled in the header were taken from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412a0000_a_o2.cpp:465
 // MenuControls: EXE_RTTI

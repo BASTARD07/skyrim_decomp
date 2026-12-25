@@ -109,7 +109,7 @@ public:
     ActiveEffect* FindEffect(MagicItem* a_spell, Effect* a_effect);
 };
 
-// Partial view of a placed object; the slots of its form base are declared here too.
+// The base of every form; only the slot numbers of its unused virtual functions are known here.
 class TESForm
 {
 public:
@@ -172,6 +172,41 @@ public:
     virtual void Unk38();                    // 38
     virtual void Unk39();                    // 39
     virtual void Unk3A();                    // 3A
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESBoundObject;
+class TESObjectCELL;
+
+// A position or a set of angles.
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// What a placed object is, and where it stands.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// A placed object, a partial view.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
     virtual void Unk3B();                    // 3B
     virtual void Unk3C();                    // 3C
     virtual void Unk3D();                    // 3D
@@ -208,39 +243,6 @@ public:
     virtual void Unk5C();                    // 5C
     virtual MagicTarget* GetMagicTarget();  // 5D
 
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESBoundObject;
-class TESObjectCELL;
-
-// A position or a set of angles.
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-// What a placed object is, and where it stands.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
-static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
     std::uint64_t  unk30;       // 30
     std::uint64_t  unk38;       // 38
     OBJ_REFR       data;        // 40

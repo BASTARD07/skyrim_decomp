@@ -3,6 +3,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:660
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:67388
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_o2.cpp:346 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:150 resembles Actor::GetCharController (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Resembles powerof3/CommonLibSSE@654e55f src/RE/A/Actor.cpp:380 (Actor::GetCharController); found by the origin check after drafting, not opened, nothing was adapted from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x67f7b0 Actor::EvaluatePackage
@@ -81,7 +83,7 @@ void Actor::EvaluatePackage(bool a_immediate, bool a_resetAI)
                     break;
                 default:
                     {
-                        bhkCharacterController* const controller = currentProcess ? currentProcess->GetCharController() : nullptr;
+                        bhkCharacterController* const controller = GetCharController();
                         if (controller) {
                             controller->flags &= ~static_cast<std::uint32_t>(CHARACTER_FLAGS::kChaseBip);
                         }
