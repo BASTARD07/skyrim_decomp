@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26946f6aec83c8b5d34f8729df209626d1ce6d15779d67f3d9d40bf85b9bd503.json",
+  "versions": [
+    {
+      "sha256": "26946f6aec83c8b5d34f8729df209626d1ce6d15779d67f3d9d40bf85b9bd503",
+      "base": null,
+      "added": [
+        "?Function1dddd0@TESActorBaseData@@QEBAXI@Z",
+        "?Function1de0a0@@YAXPEAX@Z",
+        "?Function1de060@@YAXPEAX@Z",
+        "?Function1de080@@YAXPEAX@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA"
+      ]
+    }
+  ]
+}
