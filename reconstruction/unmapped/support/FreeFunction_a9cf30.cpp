@@ -6,6 +6,10 @@
 // CI hash: 0xa9cf30 ?gen_codes@@YAXPEAUct_data_s@@HPEAG@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:175
 // Adapted bodies: gen_codes.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp (CC0-1.0; resemblance: bi_reverse, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: bi_reverse, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp (CC0-1.0; resemblance: gen_codes, the same zlib function; nothing was adapted from that file)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: gen_codes, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9cf30.h"
 
 // Reverses the low bits of a code.

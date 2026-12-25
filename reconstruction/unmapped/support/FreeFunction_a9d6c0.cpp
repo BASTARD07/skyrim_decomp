@@ -6,6 +6,7 @@
 // CI hash: 0xa9d6c0 ?send_tree@@YAXPEAUinternal_state@@PEAUct_data_s@@H@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_b_o2.cpp:7920
 // Adapted bodies: send_tree.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp (CC0-1.0; resemblance: send_tree, the same zlib function; nothing was adapted from that file)
 #include "FreeFunction_a9d6c0.h"
 
 #define put_short(s, w) { put_byte(s, (uch)((w) & 0xff)); put_byte(s, (uch)((ush)(w) >> 8)); }
