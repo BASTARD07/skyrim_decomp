@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorExpression.h and CombatBehaviorSavedData.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorExpression.h and CombatBehaviorSavedData.h, labelled there, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeNodeObject, CombatBehaviorTreeNodeObject1, CombatBehaviorTreeCreateContextNode, CombatBehaviorTreeValueNode, CombatBehaviorTreeValueNodeT, CombatBehaviorTreeConditionalNode: EXE_RTTI STANDIN; views of the node classes of CombatBehaviorTreeNodeObject_55f3e0.h, CombatBehaviorTreeNodeObjectBase_879640.h, CombatBehaviorTreeConditionalNode_55f290.h and CombatBehaviorTreeValueNodeT_87d4f0.h, whose common base declares no constructor
@@ -181,8 +181,7 @@ public:
 
     // Makes a node whose behavior takes one argument.
     template <class T, class ARG0>
-    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
-    static __forceinline CombatBehaviorTreeNode* CreateNode(const ARG0& a_arg0)
+    static CombatBehaviorTreeNode* CreateNode(const ARG0& a_arg0)
     {
         return new CombatBehaviorTreeNodeObject1<T, typename CombatBehaviorOperand<ARG0>::Type>(a_arg0);
     }
@@ -196,8 +195,7 @@ public:
 
     // Names a node and wraps it in the node that holds its value.
     template <class T = std::uint32_t, class VALUE>
-    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
-    static __forceinline TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
+    static TreeBuilder ValueNode(const char* a_name, const VALUE& a_value, CombatBehaviorTreeNode* a_node)
     {
         CombatBehaviorTreeNode* const valueNode = new CombatBehaviorTreeValueNodeT<T, typename CombatBehaviorOperand<VALUE>::Type>(a_node, a_value);
         reinterpret_cast<BSFixedString&>(a_node->name) = BSFixedString(a_name);
@@ -208,8 +206,7 @@ public:
 
     // Names a node and puts it under a node that enters it only when the condition holds.
     template <class E>
-    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
-    static __forceinline TreeBuilder ConditionalNode(const char* a_name, const CombatBehaviorExpression<E>& a_condition, CombatBehaviorTreeNode* a_node, bool a_failOtherwise = true, const char* a_format = kConditionalNodeFormat_19582a8)
+    static TreeBuilder ConditionalNode(const char* a_name, const CombatBehaviorExpression<E>& a_condition, CombatBehaviorTreeNode* a_node, bool a_failOtherwise = true, const char* a_format = kConditionalNodeFormat_19582a8)
     {
         CombatBehaviorTreeHeapNode* const conditionalNode = new CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<E>>(a_condition, a_failOtherwise);
         char text[0x104];

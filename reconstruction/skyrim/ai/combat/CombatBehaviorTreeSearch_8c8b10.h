@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h and CombatBehaviorSearch.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations, sibling decompilation code and community declarations).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h and CombatBehaviorSearch.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeSearch, CombatBehaviorForceFail, CombatBehaviorSearchCenter, CombatBehaviorSearchWander: EXE_RTTI
@@ -81,8 +81,7 @@ class CombatBehaviorTreeSearch : public CombatBehaviorTree_8c4bd0
 public:
     // Makes a node that calls the given function at each update.
     template <class EXPRESSION>
-    // __forceinline: a thin layer over the node classes; a tree is one long expression, and naming or wrapping a node should not cost a call of its own
-    static __forceinline CombatBehaviorTreeNode* CreateUpdateNode(EXPRESSION a_expression)
+    static CombatBehaviorTreeNode* CreateUpdateNode(EXPRESSION a_expression)
     {
         return new CombatBehaviorTreeNodeUpdateFunction<EXPRESSION>(a_expression);
     }

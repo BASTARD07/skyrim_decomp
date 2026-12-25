@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations, sibling decompilation code and community declarations).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeRangedMovement, CombatBehaviorContextRangedMovement, CombatBehaviorStrafe, ConditionalChildSelector, CombatBehaviorChildSelector: EXE_RTTI
@@ -46,13 +46,17 @@ public:
     bool Function11d69f0() const;  // callee at 0x11d69f0
 };
 
-// These instances stand elsewhere in the game; they are declared only.
+// These instances have their own bodies in the game; they are declared only.
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorCircle>();  // callee at 0x8c58f0
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorStrafe>();  // callee at 0x8c5980
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorChildSelector<ConditionalChildSelector>>();  // callee at 0x8c5860
+// noinline: the target calls this instance out of line
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>();  // callee at 0x8879b0
 
