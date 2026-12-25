@@ -10,7 +10,7 @@
 
 struct Entry589200;
 
-// The part of an array that is used here.
+// An array of entries.
 struct EntryArray589200
 {
     std::shared_ptr<Entry589200>* data;      // 00

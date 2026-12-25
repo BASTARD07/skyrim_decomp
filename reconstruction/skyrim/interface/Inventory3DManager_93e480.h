@@ -12,7 +12,7 @@
 // The scene node of a model.
 struct ModelNode
 {
-    // A scale is never below zero, whoever sets it.
+    // Sets the scale without its sign.
     void SetScale(float a_scale) { scale = std::fabs(a_scale); }
 
     std::uint8_t unk00[0x78];  // 00
@@ -30,7 +30,9 @@ struct LoadedModel
 // An array that keeps up to seven models in itself.
 struct SmallModelArray
 {
+    // Gives the models, wherever they are kept.
     LoadedModel* GetData() { return isLocal ? data.localData : data.heap; }
+    // Gives the last model; there has to be one.
     LoadedModel& GetLast() { return GetData()[size - 1]; }
 
     std::uint32_t capacity : 31;  // 00
