@@ -20445,6 +20445,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_240f90` | `Function240f90` (GUESS) | `sse-steam-1-7-104` / `0x240f90` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x240f90.json` | matched | full | - |
 | `unmapped/leaves/ReturnLeaf2410b0` | `ReturnLeaf2410b0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2410b0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2410b0.json` | matched | family | open |
 | `skyrim_shared/extradata/ExtraDataList_2410c0` | `ExtraDataList::Function2410c0` (GUESS) | `sse-steam-1-7-104` / `0x2410c0` / 95 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2410c0.json` | matched | full | - |
+| `skyrim_shared/forms/TESObjectWEAP_241120` | `TESObjectWEAP::Function241120` (GUESS) | `sse-steam-1-7-104` / `0x241120` / 27 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x241120.json` | matched | full | - |
 | `unmapped/support/Obj241140` | `Function241140` (GUESS) | `sse-steam-1-7-104` / `0x241140` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x241140.json` | matched | full | - |
 | `unmapped/support/Obj241170` | `Function241170` (GUESS) | `sse-steam-1-7-104` / `0x241170` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x241170.json` | matched | full | - |
 | `unmapped/leaves/Leaf241190` | `Leaf241190::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x241190` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x241190.json` | matched | family | open |
