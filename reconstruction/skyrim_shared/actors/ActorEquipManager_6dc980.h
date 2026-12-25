@@ -1,50 +1,20 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm: from skyrim_shared/forms/TESForm.h, labelled there
 // ActorEquipManager, ActorEquipManager::UnequipObject, a_actor, a_object, a_extraData, a_count, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotToReplace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorEquipManager::Function6dc980, a_entry: GUESS(low); unequips what an inventory entry has in the hands
-// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject, boundData, Actor, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryEntryData::GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryEntryData::Function228e80, a_leftHand, unk14, unk2C: GUESS(low); the callee returns countDelta
-// TESObject: EXE_RTTI; partial view
-// Actor, BGSDefaultObjectManager, ExtraDataList, FormType, TESForm: from the included headers, labelled there
+// Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, InventoryEntryData, TESBoundObject: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/forms/BGSDefaultObjectManager_6812a0.h"
-#include "skyrim_shared/forms/TESForm.h"
+#include "../forms/BGSDefaultObjectManager_6812a0.h"
+#include "../forms/TESBoundObject_262530.h"
+#include "../inventory/InventoryEntryData_22ad60.h"
 
-template <class T>
-class BSSimpleList;
-
-// Partial view: the slots the class adds are left out.
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-    std::int16_t  boundData[6];  // 20
-    std::uint32_t unk2C;         // 2C
-};
-static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
-
-class InventoryEntryData
-{
-public:
-    ExtraDataList* GetWornExtraDataList(bool a_leftHand) const;  // callee at 0x228e10
-    std::int32_t Function228e80();                               // callee at 0x228e80
-
-    TESBoundObject* object;                    // 00
-    BSSimpleList<ExtraDataList*>* extraLists;  // 08
-    std::int32_t countDelta;                   // 10
-    std::uint32_t unk14;                       // 14
-};
-static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
+class Actor;
 
 class ActorEquipManager
 {

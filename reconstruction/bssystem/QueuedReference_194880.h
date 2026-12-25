@@ -2,13 +2,12 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_3_f4.cpp:343
-// AutoMemContext, BSIntrusiveRefCounted, BSQueuedResourceCollection, BSStaticStringT, BSTSmartPointer, IAnimationGraphManagerLoadingTask, IO_TASK_PRIORITY, NiAVObject, NiPointer, TESForm, TESObjectREFR: from the included headers, labelled there
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedReference::CreateAnimationGraph, aspHolder, ProjectToLoadA, LoadBipedAnimationGraphs, aspReference, apProjects, auiProjectCount, aePriority, spReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AnimationSystemUtils, QueuedReferenceAnimationTask, IAnimationGraphManagerLoadingTask, BSModelDB::QueuedHandles, TESModelDB::TESQueuedHandles, QueuedModel, BShkbHkxDB::QueuedHandles: EXE_RTTI; the bases as in the run-time type information of the image
+// AnimationSystemUtils, QueuedReferenceAnimationTask, TESModelDB::TESQueuedHandles, QueuedModel: EXE_RTTI; the bases as in the run-time type information of the image
 // BipedAnim, root, objects, bufferedObjects, actorRef, BIPOBJECT, item, addon, part, skinTexture, partClone, weaponManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
-// kPartCount, kMemoryContext, kProjectCount, kPriority, unk*: GUESS(low)
-// DBTraits: EXE_RTTI; the template between the collections and their base, partial view
+// kPartCount, unk*: GUESS(low)
+// AutoMemContext, BSIntrusiveRefCounted, BSStaticStringT, IAnimationGraphManagerLoadingTask, NiPointer, TESForm, TESObjectREFR, TESQueuedHandles: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -16,13 +15,11 @@
 #include <cstring>
 #include <intrin.h>
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bscore/BSTSmartPointer_194880.h"
-#include "gamebryo/nianimation/IAnimationGraphManagerLoadingTask_194880.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
-#include "skyrim_shared/refs/TESObjectREFR_194880.h"
+#include "../bscore/AutoMemContext.h"
+#include "../bscore/BSIntrusiveRefCounted.h"
+#include "../bscore/BSTSmartPointer_194880.h"
+#include "../gamebryo/nianimation/IAnimationGraphManagerLoadingTask_194880.h"
+#include "../skyrim_shared/refs/TESObjectREFR_194880.h"
 
 class BGSTextureSet;
 class TESModel;
@@ -79,31 +76,6 @@ namespace AnimationSystemUtils
         NiPointer<TESObjectREFR> spReference;  // 2D0
     };
     static_assert(sizeof(QueuedReferenceAnimationTask) == 0x2D8, "QueuedReferenceAnimationTask size");
-}
-
-namespace BSModelDB
-{
-    struct DBTraits;
-
-    // Partial view: the entries are left as numbers.
-    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
-    {
-    public:
-        std::uint64_t unk58;  // 58
-        std::uint64_t unk60;  // 60
-        std::uint64_t unk68;  // 68
-        std::uint64_t unk70;  // 70
-        std::uint64_t unk78;  // 78
-        std::uint64_t unk80;  // 80
-    };
-}
-
-namespace TESModelDB
-{
-    class TESQueuedHandles : public BSModelDB::QueuedHandles
-    {
-    };
-    static_assert(sizeof(TESQueuedHandles) == 0x88, "TESQueuedHandles size");
 }
 
 class QueuedModel : public TESModelDB::TESQueuedHandles

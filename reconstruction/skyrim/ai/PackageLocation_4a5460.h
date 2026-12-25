@@ -5,82 +5,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_6_o2.cpp:366
 // PackageLocation::LoadGame, apLoadGameBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // PackageLocation, PackageLocation::~PackageLocation, AllocateLocation, GetAsPackageLocation, IsRefAtLocation, a_context, a_ref, PackageLocation::Type, kNearReference, kInCell, kNearPackageStartLocation, kNearEditorLocation, kObjectID, kObjectType, kAlias_Reference, kAlias_Location, locType, rad, PackageLocation::data, PackageLocation::Data, object, refHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAIWorldLocationHandle: EXE_RTTI; the base of the location
-// IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of a reference as the run-time type information of the image has them
-// IAIWorldLocation, AIWorldLocationContext, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// IAIWorldLocation, AIWorldLocationContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // eObjType, uiAliasID, uiPackDataUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the union of the class there
-// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one handle word
-// BGSLoadGameBuffer, LoadDataEndian, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
-// CreateRefHandle17e640, a_out: GUESS(low); the name of the merged unit bsscript/GameFunctions_35cfa0
-// g_invalidHandle219e55c: GUESS(low); the name most merged units give it
-// MakeRefHandle, kLiveCountMask: GUESS(low); after the merged unit skyrim/ai/PackageLocation_4a36b0
-// LoadValue, a_formID, a_value, a_swapSize, Unk10, Unk11, unk09, unk0A, handle: GUESS(low)
-// BSHandleRefObject, IAnimationGraphManagerHolder, refCount, TESForm: from the included headers, labelled there
+// Unk10, Unk11, unk09, unk0A: GUESS(low)
+// BGSLoadGameBuffer, IAIWorldLocationHandle, ObjectRefHandle, TESForm, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSTEventSink.h"
-#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
-#include "skyrim_shared/forms/TESForm_2e1810.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class IAIWorldLocation;
-class AIWorldLocationContext;
-
-// A save game being read; no data member is used here.
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize);  // callee at 0x637e70
-    bool ReadFormID(std::uint32_t& a_formID);                                            // callee at 0x637ab0
-
-    // Reads one plain value written in the save's byte order.
-    template <class T>
-    void LoadValue(T& a_value)
-    {
-        LoadDataEndian(&a_value, sizeof(T), sizeof(T));
-    }
-};
-
-// Partial view: the bases only.
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
-{
-public:
-    // The part of the count word that says how many hold the reference.
-    static constexpr std::uint32_t kLiveCountMask = 0x3FF;
-};
-
-using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
-
-void CreateRefHandle17e640(ObjectRefHandle& a_out, TESObjectREFR* a_ref);  // callee at 0x17e640
-
-// The handle of a reference; a reference nobody holds gets the empty one.
-inline ObjectRefHandle MakeRefHandle(TESObjectREFR* a_ref)
-{
-    ObjectRefHandle handle;
-    if (a_ref && (a_ref->refCount & TESObjectREFR::kLiveCountMask) == 0) {
-        handle.handle = g_invalidHandle219e55c;
-    } else {
-        CreateRefHandle17e640(handle, a_ref);
-    }
-    return handle;
-}
-
-class PackageLocation;
-
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();                                                                 // 00
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;     // 01
-    virtual PackageLocation* GetAsPackageLocation();                                                   // 02
-    virtual bool IsRefAtLocation(AIWorldLocationContext& a_context, TESObjectREFR* a_ref) const = 0;  // 03
-};
+#include "../../skyrim_shared/refs/TESObjectREFR_194880.h"
+#include "../../skyrim_shared/saveload/BGSLoadFormBuffer_5d84e0.h"
+#include "IAITarget_485e60.h"
 
 // A place a package runs at: how it is named, how far it reaches, and the reference, form or number that names it.
 class PackageLocation : public IAIWorldLocationHandle

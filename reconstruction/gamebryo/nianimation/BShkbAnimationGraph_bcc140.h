@@ -12,16 +12,16 @@
 // BShkNonTransformController, pSkeleton, pRoot, uiFloatSlots, ConstructionInfo, pName, arName, Params, ParseName, Init, apParams, apRoot, uiSource, spTarget, apController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NonTransControllerTargetFinder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the constructor is not there and comes from the listing
 // a_skeleton, a_root: GUESS(low)
-// BShkbAnimationGraph, hkRefPtr: from the included headers, labelled there
 // cinfo: GUESS(low)
+// BSIntrusiveRefCounted, ForEachResult, hkRefPtr: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bshavok/hkReferencedObject_aa26b0.h"
-#include "gamebryo/nianimation/BShkbAnimationGraph_7dd8c0.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../bshavok/hkReferencedObject_aa26b0.h"
+#include "BShkbAnimationGraph_7dd8c0.h"
 
 struct hkStringPtr
 {

@@ -6,13 +6,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195 (PickPathStartIdle and the stored idle; names only)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IPipelineStageInterface, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, IMovementControllerRegisterInterface: EXE_RTTI; the bases lie at the offsets of the run-time type information, which also has the compared function in slot 06 of the query interface
 // MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); the counted base from there too
-// pRegisterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the unit MovementAgentPathFollowerStandard_11d0d60 has it
-// BSPathingSolution: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
+// pRegisterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSPathingSolution: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only its name is used
 // fLastParameter, eState, spRequest, spPath, IsUsingDetailedPath, arfRetDistance, MovementAgentPathFollowerStandard::PickPathStartIdle, spStoredIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementQueryPathFollowing::Function11cee90, MovementAgentPathFollowerStandard::Function11cee90, lock, kLastPathState, kPathState13, unk*, Slot*: GUESS(low)
-// PathIdleData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing
-// MovementSelectIdleUtils::PickPathStartIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee, which takes fewer parameters, is this function
-// BSIntrusiveRefCounted, BSReadWriteLock, BSTSmartPointer, IMovementState, IMovementInterface: from the included headers, labelled there
+// PathIdleData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only its name is used
+// BSIntrusiveRefCounted, BSReadWriteLock, BSTSmartPointer, IMovementInterface, IMovementState: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

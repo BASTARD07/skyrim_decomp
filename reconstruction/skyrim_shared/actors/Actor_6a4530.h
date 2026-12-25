@@ -2,8 +2,8 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_c_f4.cpp:400
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cd7c0.cpp:529 (the same destructor of BGSActionData, with an empty body)
 // Adapted bodies: BGSActionData and TESActionData follow the merged Actor_6a5040.h and PlayerCharacter_5c2bf0.h
-// TESForm: from skyrim_shared/forms/TESForm.h; BSFixedString: from bscore/BSFixedString.h; BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // ActorMediator::DoAction, actionData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingRequestFly, PathingRequestFly::flightIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); size and members as the merged pathfinding/PathingRequestFly_4f50b0.h and PathingRequestFly_4f5290.h have them
 // unk100, unk104, unk110, unk114, unk118, unk11C, unk120: GUESS(low)
@@ -13,25 +13,23 @@
 // ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionOutput::ActionOutput, ActorMediator, ActorMover, ActorMover::Function792040, PathingRequest, g_3230a38, outRequest: GUESS(low); named as the merged units Actor_6a5040.h, ActorMediator_6dfe80.h and Character_69fb20.h name them
 // PathingRequestFlyTakeOff: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathingRequestFlyTakeOff::FromRequest, a_request, PathingRequestFlyTakeOff::Function4f7960, kActionPriority, a_unk20, a_source, a_action, a_target: GUESS(low)
+// PathingRequestFlyTakeOff::FromRequest, a_request, PathingRequestFlyTakeOff::Function4f7960, a_unk20, a_source, a_action, a_target: GUESS(low)
 // TESIdleForm::unk20, unk14, unk24, unk2C, unk5C: GUESS(low)
-// BSPathingRequest, BGSKeyword: EXE_RTTI; partial views
-// Actor, ActorState, BGSDefaultObjectManager, BSPathingRequest, BSTSmartPointer, DEFAULT_OBJECTS, FLY_STATE, NiPoint3, TESForm, TESObjectREFR: from the included headers, labelled there
+// BGSKeyword: EXE_RTTI; partial views
+// ActorState, BSFixedString, BSIntrusiveRefCounted, BSPathingRequest, BSTSmartPointer, TESForm, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/BSFixedString.h"
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bscore/BSTSmartPointer_194880.h"
-#include "gamebryo/nimain/NiTransform_73c5c0.h"
-#include "skyrim_shared/actors/Actor_73c5c0.h"
-#include "skyrim_shared/forms/BGSDefaultObjectManager_6812a0.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/pathfinding/BSPathingRequest_46d520.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../gamebryo/nimain/NiTransform_73c5c0.h"
+#include "../forms/BGSDefaultObjectManager_6812a0.h"
+#include "../pathfinding/BSPathingRequest_46d520.h"
+#include "Actor_73c5c0.h"
 
 class BGSAnimationSequencer;
 
@@ -94,9 +92,8 @@ public:
         flags(0)
     {
     }
-    // Nothing of its own to release; the community header declares it as well.
+    // Has nothing of its own to release.
     ~BGSActionData() override {}  // 00
-
     std::uint32_t flags;  // 58
     std::uint32_t unk5C;  // 5C
 };

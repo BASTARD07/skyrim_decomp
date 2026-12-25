@@ -4,27 +4,23 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_a_o2.cpp:616
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
-// BGSProcedureFlightGrab, BGSProcedureFlightGrabExecState, IProcedureTreeExecState: EXE_RTTI; the bases as in the run-time type information of the image
+// BGSProcedureFlightGrab, BGSProcedureFlightGrabExecState: EXE_RTTI; the bases as in the run-time type information of the image
 // BGSProcedureOrbit::InitActorLocation, arContext, BGSProcedureOrbit::arVisitor, UpdateExecState, hTarget, spRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); InitActorLocation as the orbit procedure there has it, StartFlight as the unit skyrim_shared/actors/Actor_6a4530 has it
 // a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // IsTaskPoolRequired, TaskQueueInterface, Function668bd0, g_taskQueue3242650: GUESS(low); the names of the merged units PlayerCharacter_7dd840, GameFunctions_364650, TaskQueueInterface and Character_67c0d0
-// RefPtr17ebe0: STANDIN GUESS(low); a local name for the shared smart pointer
-// Actor, BGSProcedureBase, BGSProcessContext, BGSVisitProceduresInitActorLocation, BSPathingRequest, BSPointerHandleSmartPointer, BSTSmartPointer, FLY_STATE, HandleManager17ebe0, IProcedureTreeExecState, NiPoint3, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
-// a_ref, a_heading, a_flag, kHeightAboveTarget: GUESS(low)
-// BGSProcedureBase: EXE_RTTI STANDIN; as in the merged skyrim/ai/BGSProcedureBase.h, which has other names for the slots
+// a_ref, a_heading, a_flag: GUESS(low)
+// BGSProcedureBase, BGSProcessContext, BGSVisitProceduresInitActorLocation, BSPathingRequest, BSTSmartPointer, IProcedureTreeExecState, NiPoint3, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/BSTSmartPointer_194880.h"
-#include "gamebryo/nimain/NiTransform_73c5c0.h"
-#include "skyrim/ai/BGSProcedureBase_485e60.h"
-#include "skyrim_shared/actors/Actor_73c5c0.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/pathfinding/BSPathingRequest_46d520.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../gamebryo/nimain/NiTransform_73c5c0.h"
+#include "../../skyrim_shared/actors/Actor_73c5c0.h"
+#include "../../skyrim_shared/pathfinding/BSPathingRequest_46d520.h"
+#include "BGSProcedureBase_485e60.h"
 
 // Tells whether changes to the scene have to go through the task queue now.
 bool IsTaskPoolRequired();  // 0x6e49e0

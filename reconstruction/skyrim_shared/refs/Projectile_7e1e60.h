@@ -5,8 +5,8 @@
 // Projectile, Projectile::Manager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view with all slots and the full size, the members are 8 bytes further on in this build
 // ImpactData, bhkShape, impacts, shooter, desiredTarget, Projectile::flags, Projectile::Flags, kInited, GetGravity, GetCollisionShape, ShouldUseDesiredTarget, FinishLoadGame, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Projectile::GetRotation, arRotation, apFireNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetDesiredTarget, Function7fbfa0, Function7f7ab0, a_projectile, Slot*, unk0B0, unk130, unk1D0, unk1D8: GUESS(low)
-// TESObjectREFR, ObjectRefHandle, BSSimpleList, NiMatrix3: from the included headers, labelled there
+// GetBaseProjectile, GetDesiredTarget, Function7fbfa0, Function7f7ab0, a_projectile, Slot*, unk0B0, unk130, unk1D0, unk1D8: GUESS(low)
+// BSSimpleList, NiMatrix3, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -15,6 +15,7 @@
 #include "../../bscore/BSSimpleList_183090.h"
 #include "TESObjectREFR_194880.h"
 
+class BGSProjectile;
 class bhkShape;
 struct ImpactData;
 
@@ -63,7 +64,7 @@ public:
     virtual void SlotB9();  // B9
     virtual void SlotBA();  // BA
     virtual void SlotBB();  // BB
-    virtual bhkShape* GetCollisionShape();  // BC
+    virtual bhkShape* GetCollisionShape();  // BC, compared: 0x7ff6a0
     virtual void SlotBD();  // BD
     virtual void SlotBE();  // BE
     virtual void SlotBF();  // BF
@@ -74,6 +75,9 @@ public:
     ObjectRefHandle GetDesiredTarget() const { return desiredTarget; }
 
     void  GetRotation(NiMatrix3& arRotation, NiAVObject* apFireNode);  // compared: 0x8018c0
+    // The kind of projectile this one is.
+    BGSProjectile* GetBaseProjectile() const;
+
     float Function7fbfa0();                                            // callee at 0x7fbfa0
 
     BSSimpleList<ImpactData*> impacts;        // 0A0

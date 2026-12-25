@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_o2.cpp:197
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_e_f5.cpp:8
 // 0x4539e0 BGSPackageDataRef::AllocateLocation
-// Adapted bodies: BGSPackageDataRef::AllocateLocation (f4_decomp src/f4staging/f4blk_1406b0000_1_o2.cpp:197); the smart pointers follow the merged unit ObjectListItem_450e00.h.
+// Adapted bodies: BGSPackageDataRef::AllocateLocation (f4_decomp src/f4staging/f4blk_1406b0000_1_o2.cpp:197)
 #include "BGSPackageDataRef_4539e0.h"
 
 namespace
@@ -20,12 +20,12 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
     AutoMemContext memoryContext(kLocationMemoryContext);
 
     // Both references are held while the location is built.
-    CountedRef450e00<Refr450e00> user(&a_context.rUser);
+    const NiPointer<TESObjectREFR> user(&a_context.rUser);
     const AITargetContext        targetContext(a_context.rUser, a_context.pQuest);
-    HandleRef450e00              refr(target->GetRef(targetContext));
+    const ObjectRefHandlePtr     refr(target->GetRef(targetContext));
 
     // The smallest radius, widened by the size of an actor.
-    float radius = g_minLocationRadius.value.f;
+    float radius = g_minLocationRadius.settingValue.f;
     if (refr && refr->AsActor()) {
         radius += refr->GetRadius();
     }

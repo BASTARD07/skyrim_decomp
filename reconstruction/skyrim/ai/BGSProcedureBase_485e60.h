@@ -9,7 +9,7 @@
 // BGSProcessParams, GetDataList, rParams, rExecState, pQuest, pDataList, ParameterArray, GetParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit BGSProcedureFollow_46ee20 has them
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Function4964f0, a_target: GUESS(low); named after their addresses, as the merged units of these addresses do
-// bStop, bResult: GUESS(low); as the units BGSPackageDataRef_4539e0 and BGSProcedureFlightGrab_46d520 name them
+// bStop, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_index, a_list, unk08, unk18: GUESS(low)
 // ParameterArray::parameters, ParameterArray::unk08, ParameterArray::resolved: GUESS(low); the layout of the same array in the merged unit unmapped/support/FreeFunction_45c350.h
 // IProcedure, BGSProcedureBase: EXE_RTTI STANDIN; as in the merged skyrim/ai/BGSProcedureBase.h, which has other names for the slots

@@ -6,27 +6,27 @@
 // BGSSaveLoadManager, BGSSaveLoadManager::Thread, BGSSaveLoadManager::Thread::isRunnning, BGSSaveLoadManager::Thread::isBusy, BGSSaveLoadManager::Thread::haveTask, BGSSaveLoadManager::Thread::asyncSaveLoadOperationQueue, BGSSaveLoadManager::thread, BGSSaveLoadManager::unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSThread, BSThread::lock, BSThread::thread, ownerThread, threadID, ownerThreadID, initialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSSaveDataEvent, NameChangedEvent, BSSystemEvent, BGSSaveLoadManagerEvent: EXE_RTTI; partial views, the bases of the manager
-// RTL_CRITICAL_SECTION and its members: GUESS(low)
-// Request, Request::~Request, Request::unk0C, Request::unk10, BSIntrusiveRefCounted, BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has the count as a volatile unsigned word
+// Request, Request::~Request, Request::unk0C, Request::unk10, BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has the count as a volatile unsigned word
 // IUIMessageData, IUIMessageData::~IUIMessageData, IUIMessageData::unk08, BSUIMessageData, BSUIMessageData::~BSUIMessageData, BSUIMessageData::Data, BSUIMessageData::str, BSUIMessageData::fixedStr, BSUIMessageData::data, b, u, f, p, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::Thread::sub_14058C2E0: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::Function6259e0: GUESS(low); named as in the merged unit BGSSaveLoadManager_6259e0.h
 // Request_62b950, Request_62b950::payload, Request_62b950::id, Request_62b950::active, Request_62b950::urgent, source: GUESS(low); named as in the merged unit FreeFunction_62b950.h
 // ShownProgress20baf10, ShownProgress20baf10::level, ShownProgress20baf10::experience, ShownProgress20baf10::nextExperience, g_shownProgress20baf10: GUESS(low); named as in BGSSaveLoadManager_625850.h
-// g_saveLoadManager3223e60, g_ui219e5c0, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0: GUESS(low); named as in other merged units
+// g_saveLoadManager3223e60: GUESS(low); named as in other merged units
 // Function62e6a0, Function9a77c0, a_name, a_request, a_size, Request::operator new, unk52, unk54, unk68, LoadGameMissingContentCallBack::payload, LoadGameMissingContentCallBack::id: GUESS(low)
-// BSTEventSource, BSTSmartPointer, InterfaceStrings, UI, UI_MESSAGE_TYPE, UIMessageQueue: from the included headers, labelled there
+// BSCriticalSection, BSFixedString, BSIntrusiveRefCounted, BSTEventSink, BSTEventSource, BSTSmartPointer, MemoryManager: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../bscore/BSCriticalSection_5eec80.h"
 #include "../../bscore/BSFixedString.h"
-#include "../../bscore/MemoryManager.h"
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../bscore/BSTEventSource_2e1810.h"
 #include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../skyrim/interface/UI_62cd70.h"
 
 class BSString;
@@ -71,24 +71,13 @@ public:
 };
 static_assert(sizeof(Request_62b950) == 0x28, "Request_62b950 size");
 
-struct RTL_CRITICAL_SECTION
-{
-    void*          debugInfo;       // 00
-    std::int32_t   lockCount;       // 08
-    std::int32_t   recursionCount;  // 0C
-    void*          owningThread;    // 10
-    void*          lockSemaphore;   // 18
-    std::uintptr_t spinCount;       // 20
-};
-static_assert(sizeof(RTL_CRITICAL_SECTION) == 0x28, "RTL_CRITICAL_SECTION size");
-
 // Partial view: the slots after the destructor are left out.
 class BSThread
 {
 public:
     virtual ~BSThread();  // 00
 
-    RTL_CRITICAL_SECTION lock;           // 08
+    BSCriticalSection    lock;           // 08
     void*                thread;         // 30
     void*                ownerThread;    // 38
     std::uint32_t        threadID;       // 40
@@ -187,9 +176,6 @@ public:
 static_assert(sizeof(BSUIMessageData) == 0x28, "BSUIMessageData size");
 
 extern BGSSaveLoadManager*  g_saveLoadManager3223e60;   // data at 0x3223e60
-extern UI*                  g_ui219e5c0;                // data at 0x219e5c0
-extern InterfaceStrings*    g_interfaceStrings21a05c8;  // data at 0x21a05c8
-extern UIMessageQueue*      g_uiMessageQueue21a05c0;    // data at 0x21a05c0
 extern ShownProgress20baf10 g_shownProgress20baf10;     // rva: 0x20baf10
 
 // guess: makes the message data registered under this name.

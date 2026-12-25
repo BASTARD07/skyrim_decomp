@@ -9,7 +9,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8eda70 CombatPathUtilities::CreateLandingPath
 // destination, landRequest, path: GUESS(low)
-// Adapted bodies: CombatPathDestinationLocation in the header, from the cited sibling bodies (CC0-1.0)
+// Adapted bodies: none in this file; the header names the one of CombatPathDestinationLocation
 #include "CombatPathUtilities_8eda70.h"
 
 // Makes a path that lands a flying actor at a place, facing the given way, and starts it.

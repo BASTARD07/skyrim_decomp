@@ -3,22 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ExtraActivateRef::GetData and CountSimpleListItems, from the cited CC0 sibling
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_f4_mbsuntypedpointerhandle.cpp:172
-// BSExtraData: from BSExtraData.h; TESForm: from skyrim_shared/forms/TESForm.h; the handle lookup and its smart pointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // ExtraActivateRef, ExtraActivateRef::IsNotEqual, ExtraActivateRef::parents, ExtraActivateRef::activateFlags, a_rhs, REF_ACTIVATE_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The CrashLogger names call this address ExtraActivateRef::IsEqual; the function returns true when the data differ, so the community name is used
 // ExtraActivateRef::GetData, apRef, REF_ACTIVATE_DATA::hActivateRef, REF_ACTIVATE_DATA::fActivateDelay, CountSimpleListItems, arList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk21, unk22, unk24: GUESS(low)
-// BSExtraData, BSSimpleList, TESObjectREFR: from the included headers, labelled there
+// BSExtraData, BSPointerHandle, BSSimpleList, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSSimpleList_183090.h"
-#include "skyrim_shared/extradata/BSExtraData.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
-#include "skyrim_shared/refs/TESObjectREFR_194880.h"
+#include "../../bscore/BSSimpleList_183090.h"
+#include "../refs/TESObjectREFR_194880.h"
 
 struct REF_ACTIVATE_DATA
 {

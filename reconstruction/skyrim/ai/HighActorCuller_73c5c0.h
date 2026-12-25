@@ -7,117 +7,49 @@
 // HighActorCuller, HighActorCuller::~HighActorCuller, HighActorCuller::Operate, a_actor, culler, multiBoundNode, multiBound, multiBoundSphere: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // MobIterOperator, MobIterOperator::~MobIterOperator, MobIterOperator::Operate, MobIterOperator::processType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSFadeNodeCuller: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the culling process with no members of its own
-// NiObjectNET, NiAVObject, NiCamera, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts without their own virtual functions, none is called here
-// name, controllers, extra, extraDataSize, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject::HasFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiAVObject::Flag, kNotVisible: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// BSFadeNode, unk128, unk12C, currentFade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// NiTObjectArray, NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize, NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCamera, BSMultiBoundShape, GetType, GetLength, GetWithinPoint, SetCenter, a_pos, a_center: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots of the shape are those of the merged gamebryo/nimain/BSMultiBoundShape.h
+// Unk_27 to Unk_2B, Unk_2E, unk10, unk14: GUESS(low)
 // NiCullingProcess, GetRTTI, GetAsNiNode, GetAsNiSwitchNode, GetAsBSFadeNode, GetAsBSMultiBoundNode, GetAsBSGeometry, GetAsNiTriStrips, GetAsBSTriShape, GetAsBSSegmentedTriShape, GetAsBSSubIndexTriShape, GetAsBSDynamicTriShape, GetAsNiGeometry, GetAsNiTriBasedGeom, GetAsNiTriShape, GetAsNiParticles, GetAsBSLines, GetAsBhkNiCollisionObject, GetAsBhkBlendCollisionObject, GetAsBhkAttachmentCollisionObject, GetAsBhkRigidBody, GetAsBhkLimitedHingeConstraint, Process1, a_object, a_arg2, useVirtualAppend, visibleSet, camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots 00 to 16 agree with the image's own table of the class and with the merged gamebryo/nimain/BSFadeNodeCuller.h
 // BSMultiBoundSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); center and radius named after the merged unit HighActorCuller_73c350
-// Actor, NiBound, NiPoint3, NiPointer, NiTransform, TESObjectREFR: from the included headers, labelled there
 // BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low); as in the merged HighActorCuller_73c350.h
 // Function1514ce0: GUESS(low); at 0x1514ce0, guess: tells whether the bound can be seen from the point
-// NiCullingProcess::unk020, unk10C, a_flag, a_point, a_process, a_bound: GUESS(low)
+// NiCullingProcess::unk020, a_point, a_process, a_bound: GUESS(low)
+// Actor, BSFadeNode, NiAVObject, NiNode, NiObject, NiPoint3, NiPointer, NiRTTI: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSFixedString.h"
-#include "gamebryo/nimain/BSMultiBoundShape.h"
-#include "gamebryo/nimain/NiTransform_73c5c0.h"
-#include "skyrim_shared/actors/Actor_73c5c0.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nimain/NiAVObject_150ed00.h"
+#include "../../skyrim_shared/actors/Actor_73c5c0.h"
 
 class BSMultiBound;
 class NiCamera;
-class NiExtraData;
-class NiTimeController;
 class NiVisibleArray;
-
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString     name;           // 10
-    NiTimeController* controllers;    // 18
-    NiExtraData**     extra;          // 20
-    std::uint16_t     extraDataSize;  // 28
-};
-static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    enum Flag : std::uint32_t
-    {
-        kNotVisible = 1 << 20
-    };
-
-    // Tells whether the flag is set.
-    bool HasFlag(Flag a_flag) const { return (flags & a_flag) != 0; }
-
-    NiNode*       parent;                   // 030
-    std::uint32_t parentIndex;              // 038
-    std::uint32_t unk03C;                   // 03C
-    void*         collisionObject;          // 040
-    NiTransform   local;                    // 048
-    NiTransform   world;                    // 07C
-    NiTransform   previousWorld;            // 0B0
-    NiBound       worldBound;               // 0E4
-    std::uint32_t flags;                    // 0F4
-    TESObjectREFR* userData;                // 0F8
-    float         fadeAmount;               // 100
-    std::uint32_t lastUpdatedFrameCounter;  // 104
-    std::uint8_t  unk108;                   // 108
-    std::uint8_t  flags02;                  // 109
-    std::uint16_t unk10A;                   // 10A
-    std::uint32_t unk10C;                   // 10C
-};
-static_assert(offsetof(NiAVObject, worldBound) == 0xE4, "NiAVObject::worldBound offset");
-static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
-
-// An array of objects.
-template <class T>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();  // 00
-
-    T*            _data;        // 08
-    std::uint16_t _capacity;    // 10
-    std::uint16_t _freeIdx;     // 12
-    std::uint16_t _size;        // 14
-    std::uint16_t _growthSize;  // 16
-};
-
-// An array that holds counted objects.
-template <class T>
-class NiTObjectArray : public NiTArray<T>
-{
-};
-static_assert(sizeof(NiTObjectArray<void*>) == 0x18, "NiTObjectArray size");
-
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
-};
-static_assert(sizeof(NiNode) == 0x128, "NiNode size");
-
-class BSFadeNode : public NiNode
-{
-public:
-    float unk128;       // 128
-    float unk12C;       // 12C
-    float currentFade;  // 130
-};
-static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode::currentFade offset");
 
 class NiCamera : public NiAVObject
 {
 };
+
+// A shape that limits what is drawn; its own slots as in the merged gamebryo/nimain/BSMultiBoundShape.h.
+class BSMultiBoundShape : public NiObject
+{
+public:
+    virtual std::uint32_t GetType() = 0;  // 25
+    virtual float GetLength() = 0;  // 26
+    virtual bool Unk_27() = 0;  // 27
+    virtual void Unk_28() = 0;  // 28
+    virtual bool Unk_29() = 0;  // 29
+    virtual void Unk_2A() = 0;  // 2A
+    virtual void Unk_2B() = 0;  // 2B
+    virtual bool GetWithinPoint(const NiPoint3& a_pos);  // 2C
+    virtual void SetCenter(const NiPoint3& a_center);  // 2D
+    virtual void Unk_2E();  // 2E
+
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+};
+static_assert(sizeof(BSMultiBoundShape) == 0x18, "BSMultiBoundShape size");
 
 class BSMultiBoundSphere : public BSMultiBoundShape
 {

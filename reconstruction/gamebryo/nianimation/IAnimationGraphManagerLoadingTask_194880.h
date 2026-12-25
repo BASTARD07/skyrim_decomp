@@ -6,10 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:178 (the members of the loading task; names only)
 // BSStaticStringT, QLength, AttemptForceProcess, IO_TASK_PRIORITY, pString, sLen, sMaxLen, priority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAnimationGraphManagerLoadingTask, BShkbHkxDB::QueuedHandles: EXE_RTTI; the bases as in the run-time type information of the image
-// projectFiles, loadingState, BSStaticStringT::buffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the unit SimpleAnimationGraphManagerHolder_556360
+// projectFiles, loadingState, BSStaticStringT::buffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kUnknownLength, unk*, a_path: GUESS(low)
 // DBTraits: EXE_RTTI
-// BSQueuedResourceCollection, BSResource::EntryDB: from the included header, labelled there
+// BSQueuedResourceCollection: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -47,12 +47,6 @@ namespace BShkbHkxDB
     class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
     {
     public:
-        std::uint64_t unk58;  // 58
-        std::uint64_t unk60;  // 60
-        std::uint64_t unk68;  // 68
-        std::uint64_t unk70;  // 70
-        std::uint64_t unk78;  // 78
-        std::uint64_t unk80;  // 80
         std::uint64_t unk88;  // 88
         std::uint64_t unk90;  // 90
     };

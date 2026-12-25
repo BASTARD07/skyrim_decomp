@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:4840 resembles hkRefPtr::hkRefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141730000_8_o2.cpp:97 resembles hkRefPtr::~hkRefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_1_f4.cpp:140 (NotifyAnimationGraph and the project data; names only)
-// BShkbAnimationGraph, characterInstance, boneNodes, fadeControllers, rootNode, BSFadeNode, NiPointer, hkbCharacter, setup, hkbCharacterSetup, hkRefPtr, _ptr, Actor, hkbGeneratorOutput, hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BShkbAnimationGraph, characterInstance, boneNodes, fadeControllers, rootNode, BSFadeNode, hkbCharacter, setup, hkbCharacterSetup, hkRefPtr, _ptr, Actor, hkbGeneratorOutput, hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BShkNonTransformController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // UpdateControllerTargetsbcc140, a_other, targetsDirty, nearbyCharactersSize, nearbyCharactersCapacity, unk24, unk9E, kMemoryContext3A, GetVariableNamesbcfa30, variableIndices, a_names, GetSharedNamebd2ff0: GUESS(low)
 // hkbCharacter::nearbyCharacters, hkbCharacter::currentLOD, hkbCharacter::numTracksInLOD, hkbCharacter::name, hkbCharacter::ragdollDriver, hkbCharacter::characterControllerDriver, hkbCharacter::footIkDriver, hkbCharacter::handIkDriver, hkbCharacter::setup, hkbCharacter::behaviorGraph, hkbCharacter::projectData, hkbCharacter::animationBindingSet, hkbCharacter::raycastInterface, hkbCharacter::world, hkbCharacter::eventQueue, hkbCharacter::worldFromModel, hkbCharacter::poseLocal, hkbCharacter::numPoseLocal, hkbCharacter::deleteWorldFromModel, hkbCharacter::deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
@@ -15,7 +15,7 @@
 // NotifyAnimationGraph, ProjectDBData: CRASHLOGGER_PDB(59818@2026.10.24)
 // arRequest, EventIDMap, pCharacterData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk0D0, unk240: GUESS(low)
-// BSFixedString, BSIntrusiveRefCounted, BSTArray, BSTEventSource, BSTHashMap, hkReferencedObject: from the included headers, labelled there
+// BSFixedString, BSIntrusiveRefCounted, BSTArray, BSTEventSource, BSTHashMap, hkReferencedObject, NiPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -26,6 +26,7 @@
 #include "../../bscore/BSTEventSource_2e1810.h"
 #include "../../bscore/BSTScatterTable_3d5c70.h"
 #include "../../bshavok/hkReferencedObject_aa26b0.h"
+#include "../nimain/NiPointer_194880.h"
 
 class Actor;
 class BSFadeNode;
@@ -39,16 +40,6 @@ struct hkbGeneratorOutput;
 
 template <class T>
 class BSScrapArray;
-
-// Holds one reference to a scene object. Partial view.
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return _ptr; }
-
-    T* _ptr;  // 00
-};
 
 // Holds one reference to a Havok object.
 template <class T>

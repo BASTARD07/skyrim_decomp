@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406ca460.cpp:306 (a caller of that counterpart, with the same process level test)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6812a0 Actor::InitiateWaitForDialoguePackage
-// Adapted bodies: none in this file; the header names those of its inline helpers
+// Adapted bodies: none in this file; the included headers name those of Actor::GetCurrentTarget and TESPackage::SetPackFlag
 #include "Actor_6812a0.h"
 
 // guess: the memory context that package starts run under.
@@ -18,7 +18,7 @@ constexpr std::uint32_t kWaitForDialogueProcedure = 33;
 void Actor::InitiateWaitForDialoguePackage()
 {
     AutoMemContext context(kInitiatePackageContext);
-    AIProcess* process = currentProcess;
+    ActorProcess* process = currentProcess;
     if (process && process->processLevel <= PROCESS_TYPE::kMiddleHigh) {
         TESForm* waitPackage = BGSDefaultObjectManager::GetSingleton()->GetObject(DEFAULT_OBJECTS::kWaitForDialoguePackage);
         TESPackage* package = TESPackage::CreatePackage(PACKAGE_PROCEDURE_TYPE::kPackage);

@@ -11,7 +11,7 @@
 void BGSHazard::QueueModelsImpl(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>& arQueued, std::uint32_t aePriority, QueuedFile* apParent)
 {
     if (model.HasValue()) {
-        arQueued.GetCollection().ptr->AddRequest(this, BSModelDB::DBTraits::ArgsType(TES::GetLODMult(this)));
+        arQueued->AddRequest(this, BSModelDB::DBTraits::ArgsType(TES::GetLODMult(this)));
     }
 
     if (data.impactDataSet) {

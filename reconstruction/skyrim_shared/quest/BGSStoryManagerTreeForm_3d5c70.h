@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing; sibling sources; the executable's run-time type information).
 // Code origin: declarations only; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESQuest, BGSStoryManagerTreeForm, lastVisitorID, TESFullName, fullName, QUEST_DATA, questDelayTime, flags, priority, questType, TESTopic, BGSDialogueBranch, DIALOGUE_TYPE, kBranchedTotal, kTotal, StartsEnabled, branchedDialogue, topics, refAliasMap, aliasAccessLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the first two bases of the quest
+// TESQuest, BGSStoryManagerTreeForm, lastVisitorID, QUEST_DATA, questDelayTime, flags, priority, questType, TESTopic, BGSDialogueBranch, DIALOGUE_TYPE, kBranchedTotal, kTotal, StartsEnabled, branchedDialogue, topics, refAliasMap, aliasAccessLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the first two bases of the quest
 // kStartsEnabledBit, Function3d5c70, Function3da5f0, a_refID, unk038, unk0A0, unk0E0: GUESS(low)
-// TESForm, BaseFormComponent, ObjectRefHandle, BSTArray, BSTHashMap, BSReadWriteLock: from the included headers, labelled there
+// BSReadWriteLock, BSTArray, BSTHashMap, ObjectRefHandle, TESForm, TESFullName: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -12,6 +12,7 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTArray_3ac6e0.h"
 #include "../../bscore/BSTScatterTable_3d5c70.h"
+#include "../forms/TESBoundObject_262530.h"
 #include "../refs/TESObjectREFR_194880.h"
 
 class BGSDialogueBranch;
@@ -41,14 +42,6 @@ public:
     std::uint32_t lastVisitorID;  // 20
 };
 static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm size");
-
-// Partial view: the slots the class adds are left out.
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* fullName;  // 08
-};
-static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
 // A quest.
 class TESQuest :

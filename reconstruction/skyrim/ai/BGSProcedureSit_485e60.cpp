@@ -25,8 +25,7 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext& arContext, BGSVisitPr
     Actor* actor = arContext.rParams.pActor;
     if (actor->Function673b40()) {
         const AITargetContext      targetContext(*actor, arContext.rParams.pQuest);
-        ObjectRefHandle            occupiedHandle;
-        const ObjectRefHandlePtr occupied(actor->currentProcess->Function725300(occupiedHandle));
+        const ObjectRefHandlePtr occupied(actor->currentProcess->Function725300());
         if (!occupied || !target->IsAtTarget(targetContext, occupied.get())) {
             const ObjectRefHandle    handle = target->GetTargetHandle(targetContext);
             const RefPtr17ebe0 furniture(handle);

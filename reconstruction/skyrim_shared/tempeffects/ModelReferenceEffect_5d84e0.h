@@ -4,87 +4,40 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_5_f5.cpp:356
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d077f0.cpp:37
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/magicmodelhiteffect.cpp:849
-// ModelReferenceEffect, ReferenceEffect, SimpleAnimationGraphManagerHolder, RefAttachTechniqueInput, BGSLoadGameSubBuffer, BGSArtObject, BGSArtObjectCloneTask, TESRace, bhkWorld, TESObjectCELL, ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ModelReferenceEffect, ReferenceEffect, RefAttachTechniqueInput, BGSLoadGameSubBuffer, BGSArtObject, BGSArtObjectCloneTask, TESRace, bhkWorld, ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ModelReferenceEffect::hitEffectArtData, ModelReferenceEffect::loadGameSubBuffer, ModelReferenceEffect::artObject, ModelReferenceEffect::cloneTask, ModelReferenceEffect::artObject3D, ModelReferenceEffect::flags, kAttached, ReferenceEffect::UpdatePosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, BSTempEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadGameBuffer, BGSLoadGameBuffer::buffer, BGSLoadGameBuffer::unk10, BGSLoadGameBuffer::unk18, BGSLoadGameBuffer::unk1C, BGSLoadGameBuffer::unk20, BGSLoadGameBuffer::bufferPosition, BGSLoadGameBuffer::GetVersion, BGSLoadFormBuffer, BGSLoadFormData, formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, version, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// size, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadBuffer, BGSSaveLoadBuffer::buffer, BGSLoadGameSubBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTimeController, NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// AnimationStreamLoadGame, IAnimationStreamRead: EXE_RTTI
-// NiAVObject, NiNode, NiObject, SimpleAnimationGraphManagerHolder, TESObjectREFR: from the included headers, labelled there
+// NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ModelReferenceEffect::FinishArtReady, ModelReferenceEffect::AttachHitEffectArt, BGSLoadGameSubBuffer::CreateLoadFormData, arBuffer, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ModelReferenceEffect::kArtReady: GUESS(low); after a local variable of the cited CheckArtReady
 // SetAttached, IsAttached, a_attached: GUESS(low)
 // BSFree: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the exception data shows a boundary there, that it is this function is a guess
 // BGSSaveLoadBuffer::Free, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadControllerManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectREFR_LoadControllerManager there
-// AnimationStreamLoadGame::AnimationStreamLoadGame, AnimationStreamLoadGame::loadBuffer, a_loadBuffer, a_manager, a_time, unkFlags, unk*, BSTempEffect::Slot25 to BSTempEffect::Slot35, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here
+// a_loadBuffer, a_manager, a_time, unk*, ReferenceEffect::Slot36 to ReferenceEffect::Slot3E: GUESS(low); the Slot names are virtual slots that are not used here
 // BSAttachTechniques, AttachTechniqueInput, current3DRoot, attachedArt, attachPoint, Clear, actor, actorRace, physicsWorld, collisionFilter, nodeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two objects are counted pointers in merged AttachTechniqueInput_fe01e0.h
+// BGSLoadFormBuffer, BGSLoadGameBuffer, BSTempEffect, BSTEventSink, MemoryManager, NiAVObject, NiNode, SimpleAnimationGraphManagerHolder: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/MemoryManager.h"
 #include "../../bscore/BSTEventSink.h"
+#include "../../bscore/MemoryManager.h"
+#include "../../gamebryo/nianimation/AnimationStreamLoadGame_5d84e0.h"
+#include "../../gamebryo/nianimation/NiTimeController_4af6e0.h"
 #include "../../gamebryo/nianimation/SimpleAnimationGraphManagerHolder_965d00.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
+#include "../saveload/BGSLoadFormBuffer_5d84e0.h"
+#include "BSTempEffect_4af6e0.h"
 
 class BGSArtObject;
 class BGSArtObjectCloneTask;
-class BGSLoadFormBuffer;
 class ReferenceEffectController;
-class TESForm;
-class TESObjectCELL;
 class TESRace;
 class bhkWorld;
-
-// Partial view: only what gives the controller manager of an object.
-class NiTimeController : public NiObject
-{
-};
-
-// A piece of a save file that is being read.
-class BGSLoadGameBuffer
-{
-public:
-    BGSLoadGameBuffer();                   // callee at 0x637820
-    virtual ~BGSLoadGameBuffer();          // 00, callee at 0x637850
-    virtual std::uint8_t GetVersion();     // 01
-
-    void*         buffer;          // 08
-    std::uint64_t unk10;           // 10
-    std::uint32_t unk18;           // 18
-    std::uint32_t unk1C;           // 1C
-    std::uint32_t unk20;           // 20
-    std::uint32_t bufferPosition;  // 24
-};
-static_assert(sizeof(BGSLoadGameBuffer) == 0x28, "BGSLoadGameBuffer size");
-
-// Which form a piece of a save file belongs to.
-class BGSLoadFormData
-{
-public:
-    BGSLoadFormData();  // callee at 0x637370
-
-    std::uint32_t formID;            // 00
-    std::uint32_t size;              // 04
-    std::uint32_t uncompressedSize;  // 08
-    TESForm*      form;              // 10
-    std::uint32_t changeFlags;       // 18
-    std::uint32_t oldChangeFlags;    // 1C
-    std::uint16_t unkFlags;          // 20
-    std::uint8_t  unk22;             // 22
-    std::uint8_t  version;           // 23
-};
-static_assert(sizeof(BGSLoadFormData) == 0x28, "BGSLoadFormData size");
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-public:
-    std::uint8_t GetVersion() override;  // 01
-};
-static_assert(sizeof(BGSLoadFormBuffer) == 0x50, "BGSLoadFormBuffer size");
 
 // Gives a block back to the game heap.
 // noexcept: the target's exception data has a terminate state covering this call
@@ -112,23 +65,6 @@ struct BGSLoadGameSubBuffer
 
     BGSSaveLoadBuffer buffer;  // 00
 };
-
-class IAnimationStreamRead
-{
-public:
-    virtual ~IAnimationStreamRead();  // 00, callee at 0x7d92c0
-};
-
-// Lets the animation system read its state from a save file.
-class AnimationStreamLoadGame : public IAnimationStreamRead
-{
-public:
-    // Reads from this buffer.
-    explicit AnimationStreamLoadGame(BGSLoadGameBuffer* a_loadBuffer) : loadBuffer(a_loadBuffer) {}
-
-    BGSLoadGameBuffer* loadBuffer;  // 08
-};
-static_assert(sizeof(AnimationStreamLoadGame) == 0x10, "AnimationStreamLoadGame size");
 
 namespace BSAttachTechniques
 {
@@ -160,40 +96,6 @@ public:
     const char*    nodeName;         // 40
 };
 static_assert(sizeof(RefAttachTechniqueInput) == 0x48, "RefAttachTechniqueInput size");
-
-// Partial view.
-class BSTempEffect : public NiObject
-{
-public:
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-
-    float          lifetime;     // 10
-    std::uint32_t  unk14;        // 14
-    TESObjectCELL* cell;         // 18
-    float          age;          // 20
-    bool           initialized;  // 24
-    std::uint8_t   unk25;        // 25
-    std::uint16_t  unk26;        // 26
-    std::uint32_t  effectID;     // 28
-    std::uint32_t  unk2C;        // 2C
-};
-static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
 
 // Partial view.
 class ReferenceEffect : public BSTempEffect

@@ -5,17 +5,19 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp:474
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_c_o2.cpp:339 (QualifyAsCurrentPackage and InitializeChosenPackage; names only)
 // TESPackage, PACKAGE_DATA, packFlags, GeneralFlag, kMustComplete, packData, procedureType, PACKAGE_PROCEDURE_TYPE, kPackage, TESCustomPackageData, a_type, a_set: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// SetPackFlag, QualifyAsCurrentPackage, InitializeChosenPackage, apActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the last two are named by their place in the sibling body of BGSSceneActionPackage_3ac6e0.h
+// SetPackFlag, QualifyAsCurrentPackage, InitializeChosenPackage, apActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the last two are named by their place in the sibling body of CalculateCurrentScenePackage
 // CreatePackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/ActorProcess_6f3370.h names it
 // GetCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function49f730, Function49f880, a_flag, kPackFlag1, kPackFlag5, unk024: GUESS(low)
-// TESForm: from the included header, labelled there
+// TESForm: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/forms/TESForm.h"
+#include "../../skyrim_shared/forms/TESForm_2e1810.h"
+
+class Actor;
 
 struct PACKAGE_PROCEDURE_TYPE
 {
@@ -41,8 +43,8 @@ struct PACKAGE_DATA
 class TESCustomPackageData
 {
 public:
-    void Function49f730();  // callee at 0x49f730; guess: one of the two builds the wait-for-dialogue procedure tree,
-    void Function49f880();  // callee at 0x49f880; the other fills in its package data
+    void Function49f730();  // callee at 0x49f730; guess: builds the procedure tree of the wait for dialogue
+    void Function49f880();  // callee at 0x49f880; guess: fills in the data of that package
 };
 
 class TESPackage : public TESForm

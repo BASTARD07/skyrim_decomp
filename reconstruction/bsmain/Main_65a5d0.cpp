@@ -14,7 +14,7 @@ static constexpr float         kNoLimit = 3.402823466e+38f;
 void Main::OnIdle_UpdateHighActorsArraySorted(float fMaxDistance)
 {
     AutoMemContext context(kMemoryContext);
-    g_array32307a0.Clear();
+    g_array32307a0.Clear(true);
     float squaredDistance = fMaxDistance == kNoLimit ? fMaxDistance : fMaxDistance * fMaxDistance;
     ForEach(g_processLists219e570->highActorHandles, HighActorSortLambda{ squaredDistance });
     ArraySort<ActorOrder>(g_array32307a0);

@@ -2,7 +2,7 @@
 // Code origin: declarations only; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSingletonExplicit, ICellAttachDetachEventSource, CellAttachDetachEvent, PositionPlayerEvent, ArchiveStreamOpenedEvent: EXE_RTTI; the first base of TES and the events of its other two
-// BSTEventSource, BSTEventSink: from the included header, labelled there
+// BSTEventSource: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

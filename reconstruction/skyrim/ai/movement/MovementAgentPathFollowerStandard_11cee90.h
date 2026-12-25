@@ -6,18 +6,19 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_a_o2.cpp:921
 // BSPathingSolution, BSPathingNode, VirtualPathingNodes, iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex, CurrentPathingNodes, bIncompletePath, bRequestGoalUnused: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
 // ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter, GetNumNodes, GetLastNode, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSReadLockGuard, MovementAgentPathFollowerStandard, NiPoint3: from the included headers, labelled there
-// PathingNodeArray, PathingNodeArray::GetData, a_index, VirtualPathingNodeArray, data, capacity, size, unk*: GUESS(low)
+// VirtualPathingNodeArray, size, unk*: GUESS(low)
+// BSIntrusiveRefCounted, BSReadWriteLock, BSTArray, MovementAgentPathFollowerStandard, NiPoint3: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bscore/BSReadWriteLock.h"
-#include "gamebryo/nimain/NiTransform_73c5c0.h"
-#include "skyrim/ai/movement/MovementAgent_11cee90.h"
-#include "skyrim_shared/pathfinding/BSPathingRequest_46d520.h"
+#include "../../../bscore/BSIntrusiveRefCounted.h"
+#include "../../../bscore/BSReadWriteLock.h"
+#include "../../../bscore/BSTArray_3ac6e0.h"
+#include "../../../gamebryo/nimain/NiTransform_73c5c0.h"
+#include "../../../skyrim_shared/pathfinding/BSPathingRequest_46d520.h"
+#include "MovementAgent_11cee90.h"
 
 // Partial view: a path runs from the location of one node to that of the next.
 struct BSPathingNode
@@ -26,18 +27,6 @@ struct BSPathingNode
     std::uint32_t unk0C[0xF];  // 0C
 };
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode size");
-
-struct PathingNodeArray
-{
-    const BSPathingNode* GetData() const { return data; }
-    const BSPathingNode& operator[](std::uint32_t a_index) const { return GetData()[a_index]; }
-
-    BSPathingNode* data;      // 00
-    std::uint32_t  capacity;  // 08
-    std::uint32_t  unk0C;     // 0C
-    std::uint32_t  size;      // 10
-    float          unk14;     // 14, the goal radius in the sibling
-};
 
 // Partial view: only the number of its nodes is used here.
 struct VirtualPathingNodeArray
@@ -63,7 +52,7 @@ public:
     VirtualPathingNodeArray VirtualPathingNodes;           // 08
     std::int32_t            iFirstLoadedVirtualNodeIndex;  // 88
     std::int32_t            iLastLoadedVirtualNodeIndex;   // 8C
-    PathingNodeArray        CurrentPathingNodes;           // 90
+    BSTArray<BSPathingNode> CurrentPathingNodes;           // 90; the last word of the array holds the goal radius in the sibling
     bool                    bIncompletePath;               // A8
     bool                    bRequestGoalUnused;            // A9
 };

@@ -3,40 +3,29 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_a_f5.cpp:371
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d40000_3_f2.cpp:51
-// AutoMemContext, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from the included headers, labelled there
 // PositionPlayerEvent, BSGamerProfileEvent: EXE_RTTI; the two event sinks are the bases of Main in the run-time type information of the image
 // Main, ActorHandle, ProcessLists, highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
-// Main::OnIdle_UpdateHighActorsArraySorted, fMaxDistance, HighActorSortLambda, pfSqMaxDist, BSTTuple, first, second, TupleUtils, FirstObjectSortingFunctor, ArraySort, ArrayPartitionRecursive, ArrayQuickSortRecursive, arArray, arFunctor, aiLowIndex, aiHighIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Main::OnIdle_UpdateHighActorsArraySorted, fMaxDistance, HighActorSortLambda, pfSqMaxDist, first, second, TupleUtils, FirstObjectSortingFunctor, ArraySort, ArrayPartitionRecursive, ArrayQuickSortRecursive, arArray, arFunctor, aiLowIndex, aiHighIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayInternal, SwapItems, SwapItems::Swap, Swap: SYMBOLS(tesv-2013-map); as in the merged unit named above
-// ActorHandle::iBits, ArrayQuickSortRound, SwapItems::Size, SwapItems::Swap parameters and locals, ForEach, a_functor, ActorEntry, ActorOrder, g_array32307a0, g_processLists219e570, At, a_array, a_index, a_left, a_right, value, pivot, unk*, k*: GUESS(low)
+// ArrayQuickSortRound, SwapItems::Size, SwapItems::Swap parameters and locals, ForEach, a_functor, ActorEntry, ActorOrder, g_array32307a0, g_processLists219e570, a_array, a_left, a_right, value, pivot, unk*, k*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:673 resembles ArrayPartitionRecursive (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_f_f4_mbsfixedstring-bstarray.cpp:49 resembles At (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141700000_4_f4_mbstarray.cpp:75
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_f4.cpp:167
-// Adapted bodies: Main::OnIdle_UpdateHighActorsArraySorted, ArraySort from f4blk_140d30000_a_f5.cpp:371; ArrayPartitionRecursive and FirstObjectSortingFunctor::operator() from f4blk_140d40000_3_f2.cpp:51; ArrayQuickSortRound from f4blk_141700000_4_f4_mbstarray.cpp:75 and f4blk_141250000_e_f4.cpp:167; At has the form of the array operator in f4blk_140d40000_3_f2.cpp; SwapItems::Swap and Swap from the merged unit named above
+// Adapted bodies: Main::OnIdle_UpdateHighActorsArraySorted, ArraySort from f4blk_140d30000_a_f5.cpp:371; ArrayPartitionRecursive and FirstObjectSortingFunctor::operator() from f4blk_140d40000_3_f2.cpp:51; ArrayQuickSortRound from f4blk_141700000_4_f4_mbstarray.cpp:75 and f4blk_141250000_e_f4.cpp:167; SwapItems::Swap and Swap from the merged unit named above
+// AutoMemContext, BSPointerHandle, BSTArray, BSTEventSink, BSTTuple: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/BSTArray.h"
-#include "bscore/BSTEventSink.h"
+#include "../bscore/AutoMemContext.h"
+#include "../bscore/BSTArray_3ac6e0.h"
+#include "../bscore/BSTEventSink.h"
+#include "../bscore/BSTTuple_65a5d0.h"
+#include "../skyrim_shared/refs/BSPointerHandle_194880.h"
 
 struct BSGamerProfileEvent;
 struct PositionPlayerEvent;
-
-struct ActorHandle
-{
-    std::uint32_t iBits;  // 00
-};
-
-template <class T1, class T2>
-struct BSTTuple
-{
-    T1 first;
-    T2 second;
-};
 
 namespace TupleUtils
 {
@@ -48,16 +37,13 @@ namespace TupleUtils
     };
 }
 
+class Actor;
+
+using ActorHandle = BSPointerHandle<Actor>;
+
 // An actor with its squared distance.
 using ActorEntry = BSTTuple<float, ActorHandle>;
 using ActorOrder = TupleUtils::FirstObjectSortingFunctor<float, ActorHandle>;
-
-// Gives the element at an index.
-template <class T>
-inline T& At(BSTArray<T>& a_array, std::uint32_t a_index)
-{
-    return static_cast<T*>(a_array.data)[a_index];
-}
 
 namespace BSTArrayInternal
 {
@@ -84,7 +70,7 @@ namespace BSTArrayInternal
 template <class T>
 inline void Swap(BSTArray<T>& a_array, std::uint32_t a_left, std::uint32_t a_right)
 {
-    BSTArrayInternal::SwapItems<T, sizeof(T)>::Swap(&At(a_array, a_left), &At(a_array, a_right));
+    BSTArrayInternal::SwapItems<T, sizeof(T)>::Swap(&a_array[a_left], &a_array[a_right]);
 }
 
 // Moves the elements above the first one behind the others and returns the place of the first one between them.
@@ -93,12 +79,12 @@ inline std::uint32_t ArrayPartitionRecursive(BSTArray<T>& arArray, const F& arFu
 {
     std::uint32_t low = aiLowIndex;
     std::uint32_t high = aiHighIndex;
-    const T&      pivot = At(arArray, aiLowIndex);
+    const T&      pivot = arArray[aiLowIndex];
     while (low < high) {
-        while (low < high && arFunctor(At(arArray, high), pivot)) {
+        while (low < high && arFunctor(arArray[high], pivot)) {
             --high;
         }
-        while (low < high && !arFunctor(At(arArray, low), pivot)) {
+        while (low < high && !arFunctor(arArray[low], pivot)) {
             ++low;
         }
         if (low < high) {

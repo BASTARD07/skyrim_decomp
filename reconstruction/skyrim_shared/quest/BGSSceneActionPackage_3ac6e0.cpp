@@ -13,7 +13,7 @@
 inline BSContainer::ForEachResult BGSSceneActionPackage::CalculateCurrentScenePackageFunctor::operator()(TESPackage* apPackage)
 {
     if (apPackage && pActor && pActor->currentProcess && apPackage->QualifyAsCurrentPackage(pActor)) {
-        AIProcess* pProcess = pActor->currentProcess;
+        ActorProcess* pProcess = pActor->currentProcess;
         if (pProcess->CurrentPackage.pPackage != apPackage) {
             pActor->boolFlags |= Actor::kScenePackage;
             if (!pActor->Function672e00()) {

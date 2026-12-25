@@ -12,8 +12,11 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 resembles NiMatrix3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_4_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:21 resembles NiMatrix3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius, a_x, a_y, a_z, a_rhs, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMatrix3::SetEulerAnglesZXY: GUESS(medium); the name of the merged unit gamebryo/nimain/NiMatrix3_ede280.cpp
+// NiQuaternion, NiQuaternion::w, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ToRotation: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through the merged unit gamebryo/nimain/NiQuaternion_2fbdf0
 // NiBound::radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged gamebryo/nimain/NiNode_ee1330.h uses the same name
 #pragma once
 
@@ -76,6 +79,19 @@ public:
     float entry[3][3];  // 00
 };
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
+
+// A rotation as four numbers.
+class NiQuaternion
+{
+public:
+    // Writes the rotation as a matrix.
+    void ToRotation(NiMatrix3& a_rotation) const;  // callee at 0x2fbdf0
+
+    float w;  // 0
+    float x;  // 4
+    float y;  // 8
+    float z;  // C
+};
 
 // Where an object is, how it is turned and how large it is.
 class NiTransform

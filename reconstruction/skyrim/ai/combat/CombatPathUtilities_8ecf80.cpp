@@ -17,8 +17,8 @@ CombatPath* CombatPathUtilities::CreatePath(Actor* apActor, const BSScrapArray<B
 {
     CombatPath* path;
     if (arReferenceArray.size == 1) {
-        ObjectRefHandlePtr ref(ElementAt(arReferenceArray, 0).first);
-        path = CreatePathToRef(apActor, ref.get(), ElementAt(arReferenceArray, 0).second, aParameters);
+        ObjectRefHandlePtr ref(arReferenceArray[0].first);
+        path = CreatePathToRef(apActor, ref.get(), arReferenceArray[0].second, aParameters);
     } else {
         path = new CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationRefs>(apActor, CombatPathDestinationRefs(arReferenceArray));
         path->Function8da190();

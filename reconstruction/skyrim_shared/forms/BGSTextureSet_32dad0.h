@@ -1,117 +1,35 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; sibling sources; community headers; CrashLogger PDB names and layouts; Fallout 4 PDB names through the included headers).
-// Code origin: adapted from the cited sibling body; offsets, the parameters and the loop come from the pinned image listing.
+// Code origin: declarations only, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BGSTextureSet::QueueTextureSet, BSAutoQueuedResourceCollection::operator->, ~BSAutoQueuedResourceCollection, and BSTSmartPointer::Set from src/f4staging/f4blk_1404c0000_3_f4.cpp.
+// Adapted bodies: none in this file; the .cpp names the one it holds
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:678
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:634
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:647
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e2a30.cpp:128 resembles QueuedHandles::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409ce020.cpp:52 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgstextureset.cpp:96
-// BGSTextureSet, BSTextureSet, TESTexture, BSTextureDB::QueuedHandles, BSAutoQueuedResourceCollection: EXE_RTTI
-// BGSTextureSet::QueueTextureSet, aePriority, apParent, abNoSpecular, spCollection, pParent, ePriority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTSmartPointer, BSTSmartPointer::ptr, BSTSmartPointer::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESBoundObject, TESBoundObject::boundData, textures, textureName, decalData, BGSTextureSet::flags, textureFileIDs, DecalData, kDiffuse, kEnvironment, kUsedTotal, BSResource, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSTextureSet, BSTextureSet, BSTextureDB::QueuedHandles: EXE_RTTI
+// BGSTextureSet::QueueTextureSet, aePriority, apParent, abNoSpecular: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// textures, decalData, BGSTextureSet::flags, textureFileIDs, DecalData, kDiffuse, kEnvironment, kUsedTotal, BSResource, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0xfd6850, which queues one texture by its ID
-// queue, _capacity, _local, _size: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_tls_0x5d4: GUESS(low); as in the merged bssystem/QueuedAnimationObject_194a20.h
-// QueuedEntryArray32dad0, heap, inside, unk2C, a_id, a_arg2, a_environment, a_level, a_arg5, a_size, a_value, old: GUESS(low)
-// BSResource::EntryDB, DBTraits: EXE_RTTI; the template between the collection and its base, partial view
-// Traits: GUESS(low)
-// BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the pointer class derives from it is a guess, as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
-// TESObject: EXE_RTTI; partial view
-// BaseFormComponent, BSQueuedResourceCollection, NiObject, QueuedFile, TESForm: from the included headers, labelled there
+// a_id, a_arg2, a_environment, a_level, a_arg5: GUESS(low)
+// BSTextureDB::DBTraits: EXE_RTTI; only its name is used
 // the constructor of BSTextureDB::QueuedHandles has the CrashLogger name of BGSQueuedGrassModelHandles; the run-time type information has BSTextureDB::QueuedHandles
+// BSFixedString, BSQueuedResourceCollection, NiObject, QueuedFile, TESBoundObject, TESTexture: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/BSFixedString.h"
-#include "bscore/MemoryManager.h"
-#include "bssystem/BSQueuedResourceCollection_194880.h"
-#include "declarations/NiObject.h"
-#include "skyrim_shared/forms/TESForm.h"
+#include "../../bscore/BSFixedString.h"
+#include "../../bssystem/BSAutoQueuedResourceCollection_262530.h"
+#include "../../bssystem/BSQueuedResourceCollection_194880.h"
+#include "../../bssystem/ID_bea4f0.h"
+#include "../../gamebryo/nimain/NiObject_150ed00.h"
+#include "TESBoundObject_262530.h"
 
 struct DecalData;
 
 // The level of detail the thread loads textures with.
 extern __declspec(thread) std::uint32_t g_tls_0x5d4;
-
-// The queue entries of a collection: room for 32 bytes in the object, or a heap block when they are not enough.
-struct QueuedEntryArray32dad0
-{
-    std::uint32_t _capacity : 31;  // 00
-    std::uint32_t _local : 1;      // 00
-    union
-    {
-        void*         heap;       // 08
-        std::uint64_t inside[4];  // 08
-    };
-    std::uint32_t _size;  // 28
-};
-static_assert(sizeof(QueuedEntryArray32dad0) == 0x30, "QueuedEntryArray32dad0 size");
-
-// How a smart pointer counts its object. It has no data; the pointer class derives from it, as in the merged combat path
-// unit CombatPathT_8e8f40.h.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-// Holds one use of a counted object.
-template <class T>
-class BSTSmartPointer : public BSTSmartPointerIntrusiveRefCount<T>
-{
-public:
-    // Points at nothing.
-    BSTSmartPointer() : ptr(nullptr) {}
-
-    // Gives the use back.
-    ~BSTSmartPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    // Takes the new object before it drops the old one.
-    void Set(T* a_value)
-    {
-        if (a_value != ptr) {
-            T* old = ptr;
-            if (a_value) {
-                a_value->IncRefCount();
-            }
-            ptr = a_value;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-    }
-
-    T* ptr;  // 00
-};
-
-namespace BSResource
-{
-// Names a file by the hashes of its path.
-struct ID
-{
-    std::uint32_t file;  // 0
-    std::uint32_t ext;   // 4
-    std::uint32_t dir;   // 8
-};
-}
-
-namespace BSResource
-{
-    // The database that queued entries of one kind come from; only its name is used here.
-    template <class Traits>
-    class EntryDB;
-}
 
 namespace BSTextureDB
 {
@@ -124,58 +42,10 @@ public:
     QueuedHandles(std::uint32_t aePriority, QueuedFile* apParent);  // callee at 0xfd6790
     ~QueuedHandles() override;
 
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
     void AddRequest(const BSResource::ID& a_id, bool a_arg2, bool a_environment, std::uint32_t a_level, bool a_arg5);  // callee at 0xfd6850
-
-    QueuedEntryArray32dad0 queue;  // 58
 };
 static_assert(sizeof(QueuedHandles) == 0x88, "QueuedHandles size");
 }
-
-// Makes a collection of queued resources when one is first needed and starts its load at the end of the scope.
-template <class T>
-class BSAutoQueuedResourceCollection
-{
-public:
-    // Starts without a collection.
-    BSAutoQueuedResourceCollection(std::uint32_t aePriority, QueuedFile* apParent) : pParent(apParent), ePriority(aePriority) {}
-
-    // Starts the load.
-    virtual ~BSAutoQueuedResourceCollection()
-    {
-        if (spCollection.ptr) {
-            spCollection.ptr->BeginProcessing();
-        }
-    }
-
-    // The collection, made on the first call.
-    T* operator->()
-    {
-        if (!spCollection.ptr) {
-            spCollection.Set(new T(ePriority, pParent));
-        }
-        return spCollection.ptr;
-    }
-
-    BSTSmartPointer<T> spCollection;  // 08
-    QueuedFile*        pParent;       // 10
-    std::uint32_t      ePriority;     // 18
-};
-static_assert(sizeof(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>) == 0x20, "BSAutoQueuedResourceCollection size");
-
-// Partial view: the slots the class adds are left out.
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-    std::int16_t  boundData[6];  // 20
-    std::uint32_t unk2C;         // 2C
-};
-static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class BSTextureSet : public NiObject
 {
@@ -189,15 +59,6 @@ public:
         kEnvironment = 5,
         kUsedTotal = 8
     };
-};
-
-class TESTexture : public BaseFormComponent
-{
-public:
-    void InitializeDataComponent() override;  // 01
-    void ClearDataComponent() override;       // 02
-
-    BSFixedString textureName;  // 08
 };
 
 class BGSTextureSet : public TESBoundObject, public BSTextureSet

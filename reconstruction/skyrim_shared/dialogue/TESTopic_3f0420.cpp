@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019a8e0.cpp:44 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3f0420 TESTopic::InsertTopicInfosAt
-// Adapted bodies: TESTopic::InsertTopicInfosAt, and the array operator new and operator delete of the header, from the cited CC0 sibling
+// Adapted bodies: TESTopic::InsertTopicInfosAt, from the cited CC0 sibling
 #include "TESTopic_3f0420.h"
 
 // Inserts the given infos into the topic's info list at an index; the list always moves to a new block.

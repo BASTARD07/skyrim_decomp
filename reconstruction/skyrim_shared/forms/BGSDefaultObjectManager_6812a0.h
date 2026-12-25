@@ -6,13 +6,13 @@
 // BGSDefaultObjectManager, GetSingleton, GetObject, IsObjectInitialized, a_idx, objects, objectInit, DEFAULT_OBJECTS, kWaitForDialoguePackage, kActionFlyStart, BGSEquipSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLeftHandEquip, GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged skyrim_shared/world/BGSDefaultObjectManager.h declares them
 // kDefaultObjectCount, unkD34: GUESS(low)
-// TESForm: from the included header, labelled there
+// TESForm: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "TESForm.h"
+#include "TESForm_2e1810.h"
 
 class BGSEquipSlot;
 

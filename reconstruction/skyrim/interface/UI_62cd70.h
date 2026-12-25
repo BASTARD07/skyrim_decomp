@@ -6,7 +6,7 @@
 // InterfaceStrings::unk258: GUESS(low); CommonLibSSE-NG has menuTextureDegradeEvent here, but whether its order still holds at this offset is not known
 // UI::Function1169d20, UI::Function116aa10, g_ui219e5c0, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0: GUESS(low); named as in other merged units
 // unk000, unk050, unk0B0, unk0C8, unk150: GUESS(low)
-// BSFixedString: from the included header, labelled there
+// BSFixedString: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

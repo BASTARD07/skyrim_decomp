@@ -12,29 +12,19 @@
 // TESObjectCELL::IsPersistentCell, TESObjectCELL::SetExteriorWorldSpace, kInterior, value: GUESS(low); names of the merged unit TESObjectCELL_2b9710
 // QContainsKeyImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function here, because the shared table does not declare it
 // a_x, a_y, arTable, arKey, CellMapTraits, unk*: GUESS(low)
-// KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
-// TESFullName, TESFullName::fullName, TESModel, TESModel::model, textures, numTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSSpinLock, TESForm, BaseFormComponent: from the included headers, labelled there
+// AutoMemContext, BSSpinLock, BSTScatterTable, ScatterTableCRCHash, ScatterTableEntry, ScatterTableHeapStorage, TESForm, TESFullName, TESModel: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSReadWriteLock_ef20.h"
 #include "../../bscore/BSSpinLock.h"
 #include "../../bscore/BSTScatterTable.h"
-#include "../forms/TESForm.h"
+#include "../forms/TESBoundObject_262530.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class TESWorldSpace;
-
-// The parts of forms. Partial views: the slots the classes add are left out.
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* fullName;  // 08
-};
-static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
 // Partial view.
 class TESObjectCELL :
@@ -89,16 +79,6 @@ inline bool QContainsKeyImpl(const BSTScatterTable<Traits>& arTable, const typen
     }
     return false;
 }
-
-class TESModel : public BaseFormComponent
-{
-public:
-    const char*   model;        // 08
-    void*         textures;     // 10
-    std::uint64_t unk18;        // 18
-    std::uint16_t numTextures;  // 20
-};
-static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
 // Partial view.
 class TESWorldSpace :

@@ -2,7 +2,6 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_0_f4.cpp:137
-// AutoMemContext, NiObject, NiRefObject, ID3D11DeviceContext, ID3D11Buffer, BSGraphics, BSGraphics::g_rendererContext: from the included headers, labelled there
 // BSShader, NiBoneMatrixSetterI, BSReloadShaderI: EXE_RTTI; the class table of BSShader has the compared function in slot 01 of its second base, where the base itself has none
 // SetBoneMatrices: CRASHLOGGER_PDB(59818@2026.10.24); that record names the interface as the owner, the cited sibling body is BSShader::FlushBoneMatrices
 // NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,14 +9,15 @@
 // FlushConstantGroup, ApplyConstantGroupVS, auiSlot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ConstantPool3331f40, Function10104f0, g_constantPool3331f40, a_buffer, a_skin, a_partition, a_transform, Copy_10c240, a_dst, a_dstSize, a_src, a_count, Function1015800, Slot00, g_lastSkin_tls_0x2a00, unk*, k*: GUESS(low)
 // Adapted bodies: BSShader::SetBoneMatrices, FlushConstantGroup and ApplyConstantGroupVS from the cited sibling
+// AutoMemContext, NiObject, NiRefObject: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
-#include "bsshader/Renderer_10107b0.h"
-#include "declarations/NiObject.h"
+#include "../bscore/AutoMemContext.h"
+#include "../gamebryo/nimain/NiObject_150ed00.h"
+#include "Renderer_10107b0.h"
 
 class NiAVObject;
 class NiTransform;

@@ -8,6 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:249
 #include "SimpleAnimationGraphManagerHolder_556360.h"
 
+static constexpr std::uint32_t kMemoryContext3A = 0x3A;
+
 // Starts loading the graph manager of the behavior project an object names; tells whether a load is under way.
 // a_unk is only handed on to the path lookup, which ignores it.
 bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(std::uintptr_t a_unk, NiAVObject* ar3DForInfo, IO_TASK_PRIORITY aePriority)

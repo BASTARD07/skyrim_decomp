@@ -7,18 +7,16 @@
 // BGSSceneActionPackage, BGSSceneAction, BGSScene, StartAction, EndAction, iCurrentPackIndex, PackagesA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h; partial views
 // CalculateCurrentScenePackage, CalculateCurrentScenePackageFunctor, iIndex, pActor, apPackage, apParentScene, apActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // actorID, startPhase, endPhase, flags, BGSSceneAction::unk14, unk15, unk16, index, unk1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_packageProcedures20b7dc0, kLastProcedure, IsAtLastProcedure, a_package, a_process, type, Unk01..Unk13: GUESS(low); the names of the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h
-// AIProcess is the class merged units and CrashLogger also call ActorProcess; RememberPackageStartLocation is Function6a2150 of Character in merged Character_6a2150.h
-// Actor, AIProcess, BSTArray, TESPackage: from the included headers, labelled there
+// g_packageProcedures20b7dc0, kLastProcedure, IsAtLastProcedure, a_package, a_process, type: GUESS(low); the names of the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h
+// RememberPackageStartLocation is Function6a2150 of Character in merged Character_6a2150.h
+// Actor, ActorProcess, BSTArray, ForEachResult, TESPackage: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim/ai/TESPackage_6812a0.h"
-#include "skyrim_shared/actors/Actor_73c5c0.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim/ai/TESPackage_6812a0.h"
+#include "../actors/Actor_73c5c0.h"
 
 class BGSScene;
 
@@ -29,7 +27,7 @@ extern const std::int32_t* g_packageProcedures20b7dc0[];  // data at 0x20b7dc0
 constexpr std::int32_t kLastProcedure = 0x36;
 
 // Tells whether a process has reached the closing procedure of its package.
-inline bool IsAtLastProcedure(const TESPackage& a_package, const AIProcess& a_process)
+inline bool IsAtLastProcedure(const TESPackage& a_package, const ActorProcess& a_process)
 {
     const std::int32_t type = a_package.procedureType;
     return g_packageProcedures20b7dc0[type][a_process.GetProcedureIndexRunning()] == kLastProcedure;

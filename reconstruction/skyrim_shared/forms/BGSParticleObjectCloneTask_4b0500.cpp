@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // kOwnUses: GUESS(low)
 // 0x4b0500 BGSParticleObjectCloneTask::Process
-// Adapted bodies: none here; NiPointer4b0500 in the header follows the merged NiPointer named there.
+// Adapted bodies: none in this file; the header names those of NiCloningProcess
 #include "BGSParticleObjectCloneTask_4b0500.h"
 
 namespace
@@ -17,14 +17,15 @@ constexpr std::uint32_t kOwnUses = 2;
 // Gets the particle object: a copy the world offers, else the model itself when no one else uses it, else a fresh clone.
 bool BGSParticleObjectCloneTask::Process()
 {
-    NiPointer4b0500<NiAVObject> model(ModelHandle->data.pointer);
-    if (model.pointer) {
-        if (!(uiFlags & kReuseWorldModel) || !g_tes32303b8 || !g_tes32303b8->Function1a9080(model.pointer, spClone)) {
-            if (model.pointer->_refCount <= kOwnUses) {
+    const ModelEntry4b0500* const entry = ModelHandle;
+    NiPointer<NiAVObject>         model(entry->data);
+    if (model) {
+        if (!(uiFlags & kReuseWorldModel) || !g_tes32303b8 || !g_tes32303b8->Function1a9080(model, spClone)) {
+            if (model->_refCount <= kOwnUses) {
                 spClone = model;
             } else if (uiFlags & kCloneSharedModel) {
                 NiCloningProcess cloning;
-                spClone = static_cast<NiAVObject*>(model.pointer->NiObject::Clone(cloning));
+                spClone = static_cast<NiAVObject*>(model->NiObject::Clone(cloning));
             }
         }
     }

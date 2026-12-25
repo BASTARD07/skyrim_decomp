@@ -9,22 +9,23 @@
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, animationGraph, updateLock, dependentManagerLock, activeGraph, generateDepth, BSSpinLockGuard, _lock, a_lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VisitActiveGraph, arFunctorC, AnimationSystemUtils::VisithkbGraphFunctor, pFunctor, auiIndex, uiCapacity, pHeap, uiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_unk326fb50, Obj17b0700: declared in unmapped/support/Obj17b0700.h
-// BShkbAnimationGraph, BSIntrusiveRefCounted, BSTArray, BSTSmartPointer: from the included headers, labelled there
-// VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, currentThread, sleeper, uiCounter, attempts, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
+// currentThread, sleeper, uiCounter: SYMBOLS(fo4-pdb); as in the merged unit bscore/BSSpinLockGuard_199fa0.cpp
+// attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
 // lockCount: GUESS(low)
+// AutoMemContext, BShkbAnimationGraph, BSIntrusiveRefCounted, BSSpinLock, BSTArray, BSTEventSink, BSTSmartPointer, Obj17b0700: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bscore/BSSpinLock.h"
-#include "bscore/BSTEventSource_2e1810.h"
-#include "bscore/BSTSmartPointer_194880.h"
-#include "gamebryo/nianimation/BShkbAnimationGraph_7dd8c0.h"
-#include "unmapped/support/Obj17b0700.h"
+#include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../bscore/BSSpinLock.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../unmapped/support/Obj17b0700.h"
+#include "BShkbAnimationGraph_7dd8c0.h"
 
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;

@@ -16,7 +16,7 @@ BSAnimNoteReceiver* TESObjectREFR::CreateAnimNoteReceiver()
     ExtraAnimNoteReceiver* pextraReceiver = static_cast<ExtraAnimNoteReceiver*>(extraList.GetByType(ExtraDataType::kAnimNoteReceiver));
     if (!pextraReceiver) {
         BSAnimNoteReceiver* const receiver = new BSAnimNoteReceiver();
-        receiver->owner = ObjectRefHandle(this);
+        receiver->owner = MakeRefHandle(this);
         pextraReceiver = new ExtraAnimNoteReceiver(receiver);
         extraList.Add(pextraReceiver);
     }

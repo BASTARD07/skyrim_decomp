@@ -1,11 +1,8 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSAutoLock and BSCriticalSection from the merged unit bscore/BSSmallBlockAllocator_cea540.h
+// Adapted bodies: DeleteAllItems, after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/dialogue/menutopic.cpp:404
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:646 resembles BSCriticalSection::Lock, :647 BSCriticalSection::Unlock (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:372 resembles BSAutoLock::BSAutoLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MenuTopicManager, selectedResponseNode, dialogueList, unk28, rootTopicInfo, lastSelectedDialogue, criticalSection, speaker, lastSpeaker, currentTopicInfo, lastTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuTopicManager::blockingBranches, MenuTopicManager::topLevelBranches, MenuTopicManager::isGreetingPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuTopicManager::menuOpen, forceGoodbye, shutMenu, rumorTopicAdded, waitingToAdvance, advanceRequested, skipHeadResponse: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -13,63 +10,20 @@
 // MenuTopicManager::Dialogue, topicText, unk10, unk11, unk12, unk13, unk14, responses, parentQuest, parentTopicInfo, parentTopic, currentResponse, unk48, neverSaid, unk4A, unk4C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueResponse, DialogueResponse::text, animFaceArchType, percent, voice, speakerIdle, listenIdle, voiceSound, useEmotion, soundLip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString, TESQuest, TESTopic, TESTopicInfo, TESIdleForm, BGSSoundDescriptorForm, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSCriticalSection: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSAutoLock: SYMBOLS(tesv-2013-map); through the merged unit bsscript/SkyrimVM_9da5f0.h
-// RTL_CRITICAL_SECTION and its members, Lock, Unlock, a_lock, lock: GUESS(low); the names of the merged unit bscore/BSSmallBlockAllocator_cea540.h
 // DeleteAllItems: GUESS(low); after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h
 // MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
 // a_list, a_clearGreeting, unk16, unk38, BSString::data, BSString::size, BSString::capacity: GUESS(low)
-// BSSimpleList, BSTArray: from the included headers, labelled there
+// BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSFixedString.h"
-#include "bscore/BSSimpleList_183090.h"
-#include "bscore/BSTArray_3ac6e0.h"
-#include "bscore/BSTEventSink.h"
-
-struct RTL_CRITICAL_SECTION
-{
-    void*          debugInfo;       // 00
-    std::int32_t   lockCount;       // 08
-    std::int32_t   recursionCount;  // 0C
-    void*          owningThread;    // 10
-    void*          lockSemaphore;   // 18
-    std::uintptr_t spinCount;       // 20
-};
-static_assert(sizeof(RTL_CRITICAL_SECTION) == 0x28, "RTL_CRITICAL_SECTION size");
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(RTL_CRITICAL_SECTION* criticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(RTL_CRITICAL_SECTION* criticalSection);
-
-class BSCriticalSection
-{
-public:
-    void Lock() { EnterCriticalSection(&criticalSection); }
-    void Unlock() { LeaveCriticalSection(&criticalSection); }
-
-    RTL_CRITICAL_SECTION criticalSection;  // 00
-};
-static_assert(sizeof(BSCriticalSection) == 0x28, "BSCriticalSection size");
-
-// Holds a lock for the length of a scope.
-template <class T>
-class BSAutoLock
-{
-public:
-    explicit BSAutoLock(T& a_lock) : lock(&a_lock) { lock->Lock(); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-private:
-    T* lock;
-};
+#include "../../bscore/BSCriticalSection_5eec80.h"
+#include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSSimpleList_183090.h"
+#include "../../bscore/BSTArray_3ac6e0.h"
+#include "../../bscore/BSTEventSink.h"
 
 class BSString
 {

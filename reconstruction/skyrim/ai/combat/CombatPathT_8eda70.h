@@ -3,24 +3,33 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the constructors of CombatPathT from the first file below (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:720
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// CombatPath, CombatPath::CombatPath, CombatPath::~CombatPath, CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, CombatPath::sub_14082CCB0, CombatPathT, AITimer, aiTimer: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatPath, CombatPath::CombatPath, CombatPath::~CombatPath, CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, CombatPath::sub_14082CCB0, CombatPathT: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatPathUtilities, CreatePath, CreateLandingPath, CreatePathToRef, apActor, arReferenceArray, aParameters, arDestinationWorldLoc, afHeading, afSearchRadius, aeLandingType, LANDING_TYPE, apRef, afRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSWorldLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Request, Destination, request, destination: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatPath::Function8da190, pathingRequest, T, a_actor, a_arg, a_size, CombatPathRequest::pathingRequest: GUESS(low)
-// CombatObject, CombatPathRequest, CombatPathDestination: EXE_RTTI; their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
-// BSPathingRequest, BSTSmartPointer, MemoryManager, NiRefObject: from the included headers, labelled there
+// Actor, GetObjectType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatPath::Function8da190, pathingRequest, T, a_actor, a_arg, CombatPathRequest::pathingRequest: GUESS(low)
+// CombatPathRequest, CombatPathDestination: EXE_RTTI; their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
+// AITimer, BSTSmartPointer, BSTTuple, CombatObject, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../bscore/BSTSmartPointer_194880.h"
-#include "../../../bscore/MemoryManager.h"
-#include "../../../gamebryo/nimain/NiObject.h"
+#include "../../../bscore/BSTTuple_65a5d0.h"
 #include "../../../skyrim_shared/pathfinding/BSPathingRequest_46d520.h"
+#include "../../../skyrim_shared/refs/TESObjectREFR_194880.h"
+#include "CombatObject_80a0b0.h"
 
 class Actor;
+struct BGSWorldLocation;
+
+template <class T>
+class BSScrapArray;
+
+// How a flying actor lands; which kinds this game has is not known.
+enum class LANDING_TYPE : std::int32_t;
 
 // The part of a path that says how to search for it.
 template <class T>
@@ -35,27 +44,13 @@ class CombatPathDestination
 {
 };
 
-// The base of the combat objects; its slots past the destructor are not declared here.
-class CombatObject : public NiRefObject
-{
-public:
-    // Combat objects are allocated from the game heap.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-};
-static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
-
-struct AITimer
-{
-    float aiTimer;  // 0
-    float timer;    // 4
-};
-
 // The base of the paths that an actor follows in combat.
 class CombatPath : public CombatObject
 {
 public:
     explicit CombatPath(Actor* a_actor);  // callee at 0x8d8ba0
     ~CombatPath() override;               // 00, callee at 0x8d8c20
+    std::uint32_t GetObjectType() override;  // 02
 
     void Function8da190();                   // callee at 0x8da190
     void sub_14082CCB0(std::uint32_t a_arg);  // callee at 0x8d95e0
@@ -80,4 +75,14 @@ public:
     // Copies both parts.
     CombatPathT(Actor* a_actor, const Request& request, const Destination& destination) : CombatPath(a_actor), Request(request), Destination(destination) {}
     ~CombatPathT() override;  // 00
+};
+
+// Makes the paths of actors in combat.
+class CombatPathUtilities
+{
+public:
+    static CombatPath* CreatePath(Actor* apActor, const BSScrapArray<BSTTuple<ObjectRefHandle, float>>& arReferenceArray, std::uint32_t aParameters);  // compared: 0x8ecf80
+    static CombatPath* CreateLandingPath(Actor* apActor, const BGSWorldLocation& arDestinationWorldLoc, float afHeading, float afSearchRadius,
+                                         LANDING_TYPE aeLandingType, std::uint32_t aParameters);  // compared: 0x8eda70
+    static CombatPath* CreatePathToRef(Actor* apActor, TESObjectREFR* apRef, float afRadius, std::uint32_t aParameters);  // callee at 0x8ecc80
 };

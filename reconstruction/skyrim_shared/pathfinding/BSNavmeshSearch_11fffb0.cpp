@@ -11,7 +11,7 @@
 bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>& a_triangles)
 {
     const std::uint32_t extra = GetNodeMap().Count();
-    const std::uint32_t previous = a_triangles.iSize;
+    const std::uint32_t previous = a_triangles.QSize();
     if (previous + extra > a_triangles.QAllocSize()) {
         a_triangles.SetAllocSize(previous + extra);
     }
@@ -19,7 +19,8 @@ bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>&
         SearchNode* node = nullptr;
         it.GetValue(node);
         // NOTE: original; the node is used without a test.
-        a_triangles.Add(node->handle);
+        const BSFastNavmeshTriHandle triangle = node->handle;
+        a_triangles.Add(triangle);
     }
     return true;
 }

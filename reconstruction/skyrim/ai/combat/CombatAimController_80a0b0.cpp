@@ -19,7 +19,8 @@ namespace
     constexpr float kDegreesToHalfRadians = 0.00872664619f;
 
     // The difference of two directions, brought back towards half a turn on either side.
-    // NOTE: original quirk: above half a turn the sign is lost, the result is the length of the way back.
+    // NOTE: original quirk: above half a turn the sign is lost, the result is the length of the way back. The function has its own
+    // body in the image at 0x4728f0, test for zero included; the sibling GetAngleDelta also gives the side, which stays zero then.
     inline float AngleDifference(float a_from, float a_to)
     {
         float difference = a_to - a_from;
@@ -45,7 +46,7 @@ bool CombatAimController::CheckAim(float a_maxAngle)
     }
     CombatActorLock attacker(GetAttacker());
     const float heading = static_cast<Character*>(attacker.actor)->Function6add10();
-    const NiPoint3 direction = P - attacker.actor->position;
+    const NiPoint3 direction = P - attacker.actor->data.location;
     const float difference = AngleDifference(Functionedbe70(direction), heading);
     return std::fabs(difference) < a_maxAngle * kDegreesToHalfRadians;
 }

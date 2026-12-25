@@ -5,7 +5,8 @@
 // NiBinaryStream, BufferInfo, ReadFn, WriteFn, a_this, good, seek, tell, get_info, set_endian_swap, a_numBytes, a_buf, a_doSwap, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base and the slots as in the run-time type information and class table of the image
 // BSResource, BSResource::Stream, BufferType, MemoryManager, MemoryManager::Allocate, GetThreadScrapHeap, a_size, a_alignment, a_alignmentRequired, ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate, a_mem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the image passes GetThreadScrapHeap a zero argument the community header does not have
 // MemoryManager::Instance: SYMBOLS(fo4-pdb)
-// BSResourceNiBinaryStream::Functionf01a70, Functionf018a0, Functioneae2e0, Function121210, Copy_10c240, SetUpOnce, a_state, a_reserved, a_dst, a_dstSize, a_src, a_count, a_data, a_block, g_memoryManager369a810, g_memoryManagerState369ac98, kScrapAlignment, unk0C: GUESS(low)
+// The merged bscore/MemoryManager.h has no access to the scrap heaps, so the class is declared here with it; the names of its two globals carry their address
+// BSResourceNiBinaryStream::Functionf01a70, Functionf018a0, Functioneae2e0, Function121210, Copy_10c240, SetUpOnce, a_state, a_reserved, a_dst, a_dstSize, a_src, a_count, a_data, a_block, g_memoryManager369a810, g_memoryManagerState369ac98, unk0C: GUESS(low)
 // Adapted bodies: BSResourceNiBinaryStream::Functionf01a70 (its copy, swap and write sequence) and MemoryManager::Instance from the units named above
 #pragma once
 

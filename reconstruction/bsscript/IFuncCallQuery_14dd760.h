@@ -1,93 +1,28 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing; CrashLogger PDB names).
-// Code origin: adapted from the cited sibling body and corrected to the pinned image listing; the array destructor follows reconstruction/bscore/BSScrapArray_9c5200.h, BSFixedStringCS follows reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed7b0.h; names as labelled below
+// Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_4_f4.cpp:215
 // BSScript, BSScript::Internal, IFuncCallQuery, CallType, kMember, kStatic, kGetter, kSetter, GetFunctionCallInfo, a_callType, a_arg2, a_arg3, a_arg4, a_arg5: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Variable, Variable::Cleanup, varType, value, TypeInfo, TypeInfo::RawType, kNone, ObjectTypeInfo, ObjectTypeInfo::name, BSFixedString, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
+// Variable, Variable::Cleanup, varType, value, TypeInfo, TypeInfo::RawType, kNone, ObjectTypeInfo, ObjectTypeInfo::name, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // IVMSaveLoadInterface, SaveGame, LoadGame, MarkSaveInvalid, GetSaveGameVersion, CleanupSave, Unk_06, DropAllRunningData, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, GetStackByID, GetWritableStringTable, GetWritableStringTable2, WritableStringTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot signatures reduced
-// IFuncCallQuery::PreSave, Variable::PreSave, AddToStringTable, BSFixedStringCS, BSFixedStringCS::BSFixedStringCS, saveLoad, string, rawType, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// parentTypeInfo, docString, ObjectTypeInfo::data, BSScrapArrayAllocator::data, a_rhs, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// QClassType, allocator, unk0C, unk20, unk24, unk28, a_index, item, count, i, callType, objectType, self, args, table, known: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_5_f4_mbsscraparray-bstarray.cpp:94 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// IFuncCallQuery::PreSave, Variable::PreSave, AddToStringTable, saveLoad, string, rawType, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// parentTypeInfo, docString, ObjectTypeInfo::data, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk0C, unk20, unk24, unk28: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141317920.cpp:19 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: the TypeInfo members from the cited sibling; BSScrapArray::~BSScrapArray from reconstruction/bscore/BSScrapArray_9c5200.h. Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0; found by the origin check, nothing was adapted from it)
-// BSIntrusiveRefCounted, BSTSmartPointer: from the included headers, labelled there
 // Variable::PreSave is CollectSaveStrings in the CrashLogger names
+// BSFixedString, BSFixedStringCS, BSIntrusiveRefCounted, BSScrapArray, BSTSmartPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bscore/BSTSmartPointer_194880.h"
-
-class BSFixedString
-{
-public:
-    static const BSFixedString& QClassType();  // callee at 0x17eed0; gives the empty string
-
-    BSFixedString(const BSFixedString& a_rhs);  // callee at 0xeb1040
-    ~BSFixedString();                           // callee at 0xeb1100
-
-    const char* value;  // 00
-};
-
-// A pooled string of its own type over the same storage. Starts empty; its implicit destructor is at 0x1c69f0.
-class BSFixedStringCS : public BSFixedString
-{
-public:
-    BSFixedStringCS() : BSFixedString(QClassType()) {}
-};
-
-// The storage of a scratch array, which keeps the heap it came from.
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : allocator(nullptr), data(nullptr), capacity(0) {}
-
-    void Deallocate();  // callee at 0xce11f0
-
-    void*         allocator;  // 00
-    void*         data;       // 08
-    std::uint32_t capacity;   // 10
-};
-
-// The element count of an engine array.
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // callee at 0xce0ca0
-
-    std::uint32_t size;  // 00
-};
-
-// A scratch array whose elements have destructors.
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    // Destroys the elements in order, then gives the storage back.
-    ~BSScrapArray()
-    {
-        if (data) {
-            const std::uint32_t count = size;
-            T*                  item = static_cast<T*>(data);
-            for (std::uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
-            Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
-};
+#include "../bscore/BSFixedStringCS_14dd760.h"
+#include "../bscore/BSIntrusiveRefCounted.h"
+#include "../bscore/BSScrapArray_bea4f0.h"
+#include "../bscore/BSTSmartPointer_194880.h"
 
 namespace BSScript
 {

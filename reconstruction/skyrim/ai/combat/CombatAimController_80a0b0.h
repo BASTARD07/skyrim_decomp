@@ -5,26 +5,25 @@
 // Adapted bodies: CombatController::GetAttackerRef and CombatActorLock::CombatActorLock from skyrim/ai/combat/CombatActorRef.h; CombatAimController::GetAttacker from f4_decomp src/f4staging/f4blk_140fe0000_f_f5.cpp:378
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f5.cpp:378
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_7_f2.cpp:12
-// CombatAimController, CombatAimControllerBase, CombatObject, NiRefObject: EXE_RTTI; the class table of the image has the compared function in slot 07
-// NiRefObject::DeleteThis, GetObjectType, SaveGame, LoadGame, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AITimer, AITimer::aiTimer, AITimer::timer: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatAimController, CombatAimControllerBase: EXE_RTTI; the class table of the image has the compared function in slot 07
 // CombatAimController::CheckAim, CombatAimController::Update, CombatAimController::GetAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger calls the compared function IsFacingTarget
 // mcaster, P, field_24, combat_control, target, priority1, priority2: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController, attackerHandle, targetHandle, handleCount, cachedAttacker, cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatController::GetAttackerRef: GUESS(low); the names of CombatActorRef.h
-// Slot05, Slot06, Slot09, Slot0A, aimFlags, AITimer::GetStartTime, a_handle, a_actor, a_other, a_maxAngle: GUESS(low)
+// Slot05, Slot06, Slot09, Slot0A, aimFlags, a_handle, a_actor, a_other, a_maxAngle: GUESS(low)
 // Character: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function6add10: GUESS(low); the name of the merged unit skyrim_shared/actors/Character_6add10.h
 // g_clock324430c: GUESS(low); the name most merged units use for this global
 // a_vector: GUESS(low)
 // Functionedbe70: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h, which takes a view of the first two numbers
-// Actor, BSPointerHandle, BSPointerHandleManagerInterface, NiPoint3, NiPointer, unk30: from the included headers, labelled there
+// Actor, ActorHandle, AITimer, BSPointerHandleManagerInterface, CombatObject, NiPoint3, NiPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/refs/HeldReference.h"
+#include "../../../skyrim_shared/actors/Actor_73c5c0.h"
+#include "CombatObject_80a0b0.h"
 
 class MagicCaster;
 
@@ -32,8 +31,6 @@ class MagicCaster;
 float Functionedbe70(const NiPoint3& a_vector);  // callee at 0xedbe70
 
 extern float g_clock324430c;  // data at 0x324430c
-
-using ActorHandle = BSPointerHandle<Actor>;
 
 class Character : public Actor
 {
@@ -91,33 +88,6 @@ public:
 };
 static_assert(offsetof(CombatController, handleCount) == 0xC8, "CombatController::handleCount offset");
 static_assert(offsetof(CombatController, cachedAttacker) == 0xD0, "CombatController::cachedAttacker offset");
-
-struct AITimer
-{
-    // The time the timer was set at.
-    float GetStartTime() const { return aiTimer; }
-
-    float aiTimer;  // 0
-    float timer;    // 4
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-};
-
-class CombatObject : public NiRefObject
-{
-public:
-    virtual std::uint32_t GetObjectType() = 0;           // 02
-    virtual void SaveGame(BGSSaveGameBuffer* a_buf);  // 03
-    virtual void LoadGame(BGSLoadGameBuffer* a_buf);  // 04
-};
-static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
 
 class CombatAimControllerBase : public CombatObject
 {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMenu, IMenu::uiMovie, GFxMovieView, MenuEventHandler, MenuEventHandler::CanProcess, MenuEventHandler::ProcessButton, InputEvent, ButtonEvent, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views. NG lists ProcessButton at slot 05, CrashLogger PDB 59818@2026.10.24 at slot 07
 // IMenu::unk08, IMenu::unk18, MenuEventHandler::unk0C, Slot02 to Slot06: GUESS(low)
-// BSIntrusiveRefCounted: from the included header, labelled there
+// BSIntrusiveRefCounted: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

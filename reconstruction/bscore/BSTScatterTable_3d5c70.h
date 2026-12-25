@@ -8,26 +8,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:939
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_1_f4.cpp:140
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162
-// CRC32Calculator, SizeOf64, a_key, hash, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SizeOf64, a_key, hash, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Find: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Count, out, a_crc, a_data: GUESS(low)
+// Count, out: GUESS(low)
 // const_iterator::GetValue, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of the iterator there, which returns the value
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSTScatterTable, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage::Key, BSTScatterTableDefaultKVStorage::Value, pNext, EntryType, ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, uiSize, uiFree, uiLastFree, pTerminator, pTable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // table, pCur, unk*, endIt: GUESS(low)
+// CRC32Calculator: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class CRC32Calculator
-{
-public:
-    static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
-};
+#include "CRC32Calculator_1e5d60.h"
 
-// The iteration over the chained hash tables. The members that store are in the merged bscore/BSTScatterTable.h,
-// whose class of this name takes a traits type.
 // One slot of a scatter table; an unused slot has no next.
 template <class K, class V>
 struct BSTScatterTableEntry

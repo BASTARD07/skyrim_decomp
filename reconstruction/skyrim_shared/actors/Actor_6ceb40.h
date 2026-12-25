@@ -2,24 +2,22 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_7_f4.cpp:329
-// TESForm: from skyrim_shared/forms/TESForm.h; BSHandleRefObject, NiPointer and the handle lookup: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // HitData, HitData::hitPosition, HitData::hitDirection, HitData::aggressor, HitData::target, HitData::sourceRef, HitData::attackData, HitData::weapon, HitData::criticalEffect, HitData::attackDataSpell, HitData::VATSCommand, HitData::totalDamage, HitData::physicalDamage, HitData::targetedLimbDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); attackData is kept as a bare pointer
 // HitData::percentBlocked, HitData::resistedPhysicalDamage, HitData::resistedTypedDamage, HitData::stagger, HitData::sneakAttackBonus, HitData::bonusHealthDamageMult, HitData::pushBack, HitData::reflectedDamage, HitData::criticalDamageMult, HitData::flags, HitData::equipIndex, HitData::skill, HitData::damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSAttackData, TESObjectWEAP, SpellItem, VATSCommand: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // HitData::GetHitPosition, HitData::GetHitDirection: GUESS(low); both return by value
-// ActorPtr, ObjectRefHandlePtr, kFullForceScale, unk24: GUESS(low)
-// Actor, NiPoint3, Projectile, TESObjectREFR: from the included headers, labelled there
+// ActorPtr, unk24: GUESS(low)
+// Actor, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPoint3, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "gamebryo/nimain/NiTransform_73c5c0.h"
-#include "skyrim_shared/actors/Actor_73c5c0.h"
-#include "skyrim_shared/forms/TESForm.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nimain/NiTransform_73c5c0.h"
+#include "Actor_73c5c0.h"
 
 class BGSAttackData;
+class MagicItem;
 class SpellItem;
 class TESObjectWEAP;
 class VATSCommand;

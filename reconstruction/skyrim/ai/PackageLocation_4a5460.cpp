@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/packagelocation.cpp:875
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_6_o2.cpp:366
 // 0x4a5460 PackageLocation::LoadGame
-// Adapted bodies: PackageLocation::LoadGame (fnv_decomp); MakeRefHandle (merged unit PackageLocation_4a36b0).
+// Adapted bodies: PackageLocation::LoadGame (fnv_decomp)
 #include "PackageLocation_4a5460.h"
 
 // Reads the kind of place and the radius back, then what names the place, in the form that kind keeps it in.

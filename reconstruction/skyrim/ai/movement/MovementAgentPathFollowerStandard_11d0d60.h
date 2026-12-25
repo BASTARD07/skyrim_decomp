@@ -10,16 +10,16 @@
 // GetInterface is in slot 03: CrashLogger PDB 59818@2026.10.24 has two functions of that name there, in slots 02 and 03
 // MovementSelectIdleUtils::PickPathStartIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee, which takes fewer parameters, is this function
 // g_selectIdleName3350a30, g_stateName3350a10, a_name, a_state, a_selectIdle, a_query, a_idle, a_correction, a_other, a_size, movementValues, parameters, times, unk*, Slot*: GUESS(low)
-// BSFixedString, IMovementInterface, IMovementQueryPathFollowing, IMovementState, MemoryManager, MovementAgentPathFollowerStandard: from the included headers, labelled there
+// BSFixedString, BSIntrusiveRefCounted, IMovementInterface, IMovementQueryPathFollowing, IMovementState, MemoryManager: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSFixedString.h"
-#include "bscore/BSIntrusiveRefCounted.h"
-#include "bscore/MemoryManager.h"
-#include "skyrim/ai/movement/MovementAgent_11cee90.h"
+#include "../../../bscore/BSFixedString.h"
+#include "../../../bscore/BSIntrusiveRefCounted.h"
+#include "../../../bscore/MemoryManager.h"
+#include "MovementAgent_11cee90.h"
 
 class IMovementSelectIdle;
 

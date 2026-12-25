@@ -6,8 +6,6 @@
 // Adapted bodies: none
 #include "ActorEquipManager_6dc980.h"
 
-// The form type of ammunition, which is unequipped as a whole stack.
-constexpr FormType kAmmoFormType = static_cast<FormType>(0x2A);
 
 // Unequips an inventory entry from the hand of the given slot, or from both hands when no slot is given.
 void ActorEquipManager::Function6dc980(Actor* a_actor, InventoryEntryData* a_entry, const BGSEquipSlot* a_slot)
@@ -16,7 +14,7 @@ void ActorEquipManager::Function6dc980(Actor* a_actor, InventoryEntryData* a_ent
         TESBoundObject* object = a_entry->object;
         ExtraDataList* leftList = a_entry->GetWornExtraDataList(true);
         ExtraDataList* rightList = a_entry->GetWornExtraDataList(false);
-        const std::uint32_t count = object->formType == kAmmoFormType ? a_entry->Function228e80() : 1;
+        const std::uint32_t count = object->formType == FormType::Ammo ? a_entry->Function228e80() : 1;
 
         if (leftList && rightList) {
             if (!a_slot) {
