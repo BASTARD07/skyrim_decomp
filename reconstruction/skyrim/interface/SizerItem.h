@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sizing::mpSizer, Sizing::mpBoxSizer: EXE_RTTI
-// SizerItem, Flag, kFlag_All, kFlag_Left, kFlag_Top, kFlag_Bottom, kFlag_Right, kFlag_Skipped, kFlag_Hidden, a_width, a_height, a_proportion, a_flags, a_border, a_sizer, element, sizer, proportion, flags, border, bounds, IsSkipped, Height, Width, kSizerKind, Reset, HitTest, SetBounds, AddSpace, Add, a_element, InsertSpace, a_index, Insert, Unknown12, Unknown13, Unknown14, Unknown15, Layout, Unknown17, Unknown18, Unknown19, Unknown1A, Unknown1B, ItemAt, items, Direction, kDirection_Row, Draw, fixedSize, unk74, direction: GUESS(low)
+// SizerItem, Flag, kFlag_All, kFlag_Left, kFlag_Top, kFlag_Bottom, kFlag_Right, kFlag_Skipped, kFlag_Hidden, a_width, a_height, a_proportion, a_flags, a_border, a_sizer, element, sizer, proportion, flags, border, bounds, IsSkipped, Height, Width, kSizerKind, Reset, HitTest, SetBounds, AddSpace, Add, a_element, InsertSpace, a_index, Insert, Unknown12, Unknown13, Unknown14, Unknown15, Layout, Unknown17, Unknown18, Unknown19, Unknown1A, Unknown1B, ItemAt, items, Direction, kDirection_Row, Draw, fixedSize, unk74, direction, a_direction: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -105,6 +105,10 @@ namespace Sizing
             kDirection_Row = 1
         };
 
+        mpBoxSizer(UI_element* a_parent, std::uint32_t a_id, UIRect a_bounds, Direction a_direction) :
+            mpSizer(a_parent, a_id, a_bounds), direction(a_direction)
+        {
+        }
         virtual ~mpBoxSizer();    // 00
         virtual void  Draw();     // 02
         virtual float Width();    // 0B
