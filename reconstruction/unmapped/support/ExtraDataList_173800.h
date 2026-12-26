@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bsmain/AddCellGrassTask_19edb0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: ExtraDataList::Function173800.
-// ExtraDataList, Function173800, BSTSmartPointer, ptr, AddCellGrassTask, refCount: from bsmain/AddCellGrassTask_19edb0.h, labelled there
+// ExtraDataList, Function173800, BSTSmartPointer, ptr, AddCellGrassTask, refCount, Function17e840: from bsmain/AddCellGrassTask_19edb0.h, labelled there
 // old: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // ExtraTask173800, TaskRef173800, AssignTask, kTaskExtraType, unk00, task, a_out, a_task, a_dst, a_src, record, remaining: GUESS(low)
 #pragma once

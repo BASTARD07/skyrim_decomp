@@ -6,7 +6,7 @@
 // refraction: GUESS(low); the body is adapted from the file named in the .cpp
 // kMaxRefraction, kChameleonValue: GUESS(low)
 // g_player3230778, g_31dfb70, g_flag_tls_0x600, g_text183e8a0: GUESS(low); the first two are named as bsscript/Actor_6abc00.h and bsscript/ConsoleFunctions_3663b0.h name them
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters, TESObjectREFR, Actor, PlayerCharacter, ActorValueOwner, GetReferenceName, actorValueOwner, currentProcess: from bsscript/GameFunctions_355770.h, labelled there
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters, TESObjectREFR, Actor, PlayerCharacter, ActorValueOwner, GetReferenceName, actorValueOwner, currentProcess, Unk_01, Unk_E1: from bsscript/GameFunctions_355770.h, labelled there
 // ActorProcess, Function727110: from skyrim/ai/ActorProcess.h, labelled there
 // StaticDataReaders, ReadStatic1535c0, ReadStatic1535d0: from unmapped/leaves/StaticDataReaders.h, labelled there
 // ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there

@@ -9,6 +9,7 @@
 // interiorCell, currentGridX, currentGridY, currentQueuedX, currentQueuedY, TES::worldSpace: from bsmain/TES.h, labelled there
 // GetCoordinates, TESObjectCELL, TESWorldSpace, cellFlags, TESObjectCELL::worldSpace: from skyrim_shared/world/TESObjectCELL.h, labelled there
 // TES_1a2100::IsCellInLoadedArea: GUESS(low); name chosen here, the body is adapted from the file named in the .cpp
+// INIPrefSettingCollection: from bsscript/ConsoleFunctions_372510.h, labelled there
 #pragma once
 
 #include "../../bsmain/SettingT.h"

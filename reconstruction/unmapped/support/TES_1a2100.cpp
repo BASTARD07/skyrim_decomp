@@ -15,11 +15,8 @@ static inline bool IsInGrid_1a2100(int aiX, int aiY, int aiCenterX, int aiCenter
 {
     const int minX = aiCenterX - (int)(g_uGridsToLoad_2079ea8.data.u >> 1);
     const int minY = aiCenterY - (int)(g_uGridsToLoad_2079ea8.data.u >> 1);
-    if (aiX >= minX && aiX < minX + (int)g_uGridsToLoad_2079ea8.data.u && aiY >= minY &&
-        aiY < minY + (int)g_uGridsToLoad_2079ea8.data.u) {
-        return true;
-    }
-    return false;
+    return aiX >= minX && aiX < minX + (int)g_uGridsToLoad_2079ea8.data.u && aiY >= minY &&
+           aiY < minY + (int)g_uGridsToLoad_2079ea8.data.u;
 }
 
 // Says whether a cell is loaded: it is the current interior cell, or an exterior cell of the current world space inside the grid.
@@ -29,7 +26,7 @@ bool TES_1a2100::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
         return false;
     }
     if (interiorCell) {
-        return apCell == interiorCell ? true : false;
+        return apCell == interiorCell;
     }
     TESWorldSpace* cellWorldSpace;
     if (apCell->cellFlags & 1) {

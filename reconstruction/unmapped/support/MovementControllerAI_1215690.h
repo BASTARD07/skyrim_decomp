@@ -31,8 +31,7 @@ static_assert(sizeof(BSTArrayBase_1215690) == 0x4, "BSTArrayBase_1215690 size");
 // Partial view of BSIntrusiveRefCounted: uiRefCount.
 struct BSIntrusiveRefCounted_1215690
 {
-    // volatile: changed with interlocked operations, which take a pointer to a volatile long
-    volatile long uiRefCount;  // 00
+    long uiRefCount;  // 00
 };
 static_assert(sizeof(BSIntrusiveRefCounted_1215690) == 0x4, "BSIntrusiveRefCounted_1215690 size");
 

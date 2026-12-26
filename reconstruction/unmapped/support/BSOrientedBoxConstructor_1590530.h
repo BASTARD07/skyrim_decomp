@@ -9,6 +9,8 @@
 // BSShapeConstructor, Array_1593c70, BSTArrayScrap, ArrayAlloc_ce1010, ArrayRealloc_ce10a0, ResizeArray_1593c70: declared and labelled in the included merged headers
 // CornerPoints_1590530, EdgeFlags_1590530, Resize, Unk_01, kPointCount, corner, ok, a_newSize: GUESS(low)
 // BSShapeConstructor, Array_1593c70, ResizeArray_1593c70: from the 2 headers of main that the exposure line names, labelled there
+// QBuffer: from bscore/BSTArray_4f8890.h, labelled there
+// capacity: from unmapped/support/FreeFunction_1593c70.h, labelled there
 #pragma once
 
 #include <cmath>
