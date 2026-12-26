@@ -1,16 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsmain/Main.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsshader/BSShaderManager_14ec290.h, bsmain/Main.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142800000_e_f4_mbstarray-nipoint3copy.cpp:174 (similar body: BSFogProperty::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // 0x655a10 Main::Function655a10
 // Adapted bodies: none
-// SceneGraph, ShadowSceneNode, BSClearZNode, BSParticleSystemManager: EXE_RTTI STANDIN; no merged header that fits beside NiNode_ee1330.h derives them from its NiNode, and AttachChild, SetAt2 and the reference count are needed here
-// BSFogProperty: EXE_RTTI STANDIN; no merged header that fits beside NiNode_ee1330.h derives it from its NiObjectNET, and the reference count is needed here
-// BSShaderManager, BSShaderManager::Initialize: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; bsshader/BSShaderManager_14ea2d0.h has a BSShaderAccumulator, NiObject and NiPointer of its own
+// SceneGraph: EXE_RTTI STANDIN; gamebryo/nimain/SceneGraph.h and SceneGraph_665640.h derive it from a BSSceneGraph of their own, not from NiNode, and the second declares the constructor without the three arguments passed here
+// ShadowSceneNode: EXE_RTTI STANDIN; no merged header declares its constructor, and bsshader/ShadowSceneNode.h declares NiRefObject again
+// BSClearZNode: EXE_RTTI STANDIN; unmapped/support/BSClearZNode_1563b90.h declares the constructor on a BSClearZNodeBase, not on NiNode, so AttachChild and SetName are out of reach there
+// BSParticleSystemManager: EXE_RTTI STANDIN; unmapped/support/BSParticleSystemManager_fef480.h declares the constructor on a NiNode_fef480 of its own, not on NiNode
+// BSFogProperty: EXE_RTTI STANDIN; gamebryo/nimain/BSFogProperty_155c300.h declares the constructor but includes NiObjectNET.h, which declares NiRefObject again, and BSFogProperty_155c410.h has no base and so no reference count
 // SceneGraph::SceneGraph, ShadowSceneNode::ShadowSceneNode, BSFogProperty::BSFogProperty, BSClearZNode::BSClearZNode, BSParticleSystemManager::BSParticleSystemManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // SceneGraph::camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SceneGraph::customNearDistance, ::customFarDistance, ::useCustomNear, ::useCustomFar: CRASHLOGGER_PDB(59818@2026.10.24); as in gamebryo/nimain/SceneGraph.h
+// BSClearZNode::flag128, ::flag129, ::pad12A, ::value12C, ::value130: GUESS(low); named as in unmapped/support/BSClearZNode_1563b90.h
+// BSParticleSystemManager::member128, ::entry140: GUESS(low); named as in unmapped/support/BSParticleSystemManager_fef480.h
 // BSFogProperty::SetNearFarFromScale: GUESS(low); named as in gamebryo/nimain/BSFogProperty_155c410.h
-// BSFogProperty::operator new, ::fogFlags, SceneGraph::unk130, ShadowSceneNode::unk128, ::unk218, ::unk219, BSFogProperty::unk32, BSClearZNode::unk128, BSParticleSystemManager::unk128, g_lodRootNode3230498, g_waterLODRoot3230510, g_objectLODRoot3230508, g_defaultPort20d6868, g_shadowSceneNode20d68b8, g_value20d6848, g_value20b5e78, g_flag32303b1, g_setting20d0360, g_grassManagerStorage32314c0, Function14ec020, GetChildAt, a_node, a_index, a_name, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_scale, a_arg, a_fog, a_size, kText_1914400, kText_19060c0, kText_182af30, kText_17f0de4, kText_19144dc, kText_1914408, kText_1914410, kText_1914418, kText_1914428, kText_1914438, kText_1914448, kSceneMemoryContext, kGrassMemoryContext, kDrawAll, context, grassContext, shadowNode, landLODNode, distantRefLODNode, treesNode, particles, updateData: GUESS(low)
+// BSFogProperty::operator new, ::fogFlags, SceneGraph::unk130, ShadowSceneNode::unk128, ::unk218, ::unk219, BSFogProperty::unk32, g_lodRootNode3230498, g_waterLODRoot3230510, g_objectLODRoot3230508, g_defaultPort20d6868, g_shadowSceneNode20d68b8, g_value20d6848, g_value20b5e78, g_flag32303b1, g_setting20d0360, g_grassManagerStorage32314c0, Function14ec020, GetChildAt, a_node, a_index, a_name, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_scale, a_arg, a_fog, a_size, kText_1914400, kText_19060c0, kText_182af30, kText_17f0de4, kText_19144dc, kText_1914408, kText_1914410, kText_1914418, kText_1914428, kText_1914438, kText_1914448, kSceneMemoryContext, kGrassMemoryContext, kDrawAll, context, grassContext, shadowNode, landLODNode, distantRefLODNode, treesNode, particles, updateData: GUESS(low)
 // g_worldSceneGraph, g_menuSceneGraph, g_menu3DSceneGraph, g_skyNode, g_weatherNode, g_worldFogProperty, g_waterLODNode, g_treeLODNode, g_particleSystemManager, g_grassManager21a05f8, g_object33d3e68, g_object3436228, g_object3436230, g_object3436238, g_object3436240, g_object3436248, g_object3436250, g_object3436258, unknownLocationConstant1b5be28: GUESS(low); named as in the merged units that release or use them
 #pragma once
 
@@ -20,10 +25,12 @@
 // Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there
 // GrassManager: from unmapped/support/GrassManager_208c20.h, labelled there
 // Main: from bsmain/Main.h, labelled there
+// BSShaderManager, Initialize: from bsshader/BSShaderManager_14ec290.h, labelled there
 #include <cstddef>
 #include <cstdint>
 
 #include "../bscore/AutoMemContext.h"
+#include "../bsshader/BSShaderManager_14ec290.h"
 #include "../contrib_bsshaderaccumulator/BSShaderAccumulator.h"
 #include "../gamebryo/nimain/HighActorCuller_73c350.h"
 #include "../unmapped/leaves/Unk14ec000_14ec000.h"
@@ -37,7 +44,11 @@ public:
     SceneGraph(const char* a_name, bool a_arg1, bool a_arg2);  // callee at 0x665640, declared only
 
     NiPointer<NiCamera> camera;        // 128
-    std::uint8_t        unk130[0x20];  // 130
+    std::uint8_t        unk130[0x10];        // 130
+    float               customNearDistance;  // 140
+    float               customFarDistance;   // 144
+    bool                useCustomNear;       // 148
+    bool                useCustomFar;        // 149
 };
 static_assert(offsetof(SceneGraph, camera) == 0x128, "SceneGraph::camera offset");
 static_assert(sizeof(SceneGraph) == 0x150, "SceneGraph size");
@@ -80,7 +91,11 @@ class BSClearZNode : public NiNode
 public:
     BSClearZNode();  // callee at 0x1563b90, declared only
 
-    std::uint8_t unk128[0x10];  // 128
+    bool          flag128;   // 128
+    bool          flag129;   // 129
+    std::uint16_t pad12A;    // 12A
+    float         value12C;  // 12C
+    float         value130;  // 130
 };
 static_assert(sizeof(BSClearZNode) == 0x138, "BSClearZNode size");
 
@@ -90,16 +105,10 @@ class BSParticleSystemManager : public NiNode
 public:
     BSParticleSystemManager();  // callee at 0xfef480, declared only
 
-    std::uint8_t unk128[0x20];  // 128
+    std::uint8_t member128[0x18];  // 128, an object of its own that no code here touches
+    void*        entry140;         // 140
 };
 static_assert(sizeof(BSParticleSystemManager) == 0x148, "BSParticleSystemManager size");
-
-// Shared state of the shaders.
-class BSShaderManager
-{
-public:
-    static void Initialize();  // callee at 0x14ea2d0, declared only
-};
 
 void Function14ec020(std::int32_t a_arg, BSFogProperty* a_fog);  // callee at 0x14ec020, declared only
 
@@ -158,6 +167,7 @@ constexpr std::uint32_t kGrassMemoryContext = 0x22;
 constexpr std::uint32_t kDrawAll = 1;
 
 // The child with the given index, or null when the node has no such child.
+// NOTE: original writes through the result without a null test.
 inline NiAVObject* GetChildAt(const NiNode* a_node, std::uint32_t a_index)
 {
     if (a_node->children._freeIdx <= a_index) {

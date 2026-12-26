@@ -5,9 +5,9 @@
 // 0x2bd4b0 TESObjectCELL::GetOrCreateCell3D
 // Adapted bodies: none
 // TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSMultiBoundNode: EXE_RTTI STANDIN; gamebryo/nimain/HighActorCuller_73c350.h, which has it with the same members, declares BSNiNode, BSMultiBound and NiCullingProcess of its own and cannot stand beside BSMultiBoundAABB_fce760.h
+// BSMultiBoundNode: EXE_RTTI STANDIN; main has its constructor in gamebryo/nimain/BSMultiBoundNode_ff2c90.h, which declares NiRefObject again, and its members in gamebryo/nimain/HighActorCuller_73c350.h, which declares BSMultiBoundShape again; neither compiles beside BSMultiBoundAABB_fce760.h
 // BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPortalGraph: EXE_RTTI STANDIN; the merged headers with this class that fit beside NiNode_ee1330.h have neither its constructor nor portalSharedNode
+// BSPortalGraph: EXE_RTTI STANDIN; gamebryo/nimain/BSPortalGraph_fda2d0.h and BSPortalGraph_fdadd0.h and unmapped/support/ShadowSceneNode_150e500.h have no NiRefObject base, constructor or portalSharedNode; bsshader/ShadowSceneNode.h and bsscript/TESWorldSpace_30b630.h declare NiRefObject or MemoryManager again
 // BSPortalGraph::portalSharedNode, ::cellID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, portalGraph, sharedNode: GUESS(low)
 // g_unk31def28, g_identityMatrix20ced98, g_saveLoadGame3223e18, gFlags_tls_0x670: GUESS(low); named as in the merged units that use them
@@ -122,6 +122,7 @@ inline BSPortalGraph* TESObjectCELL::GetPortalGraph()
             loadedData->portalGraph->cellID = GetFormID();
         } else {
             worldSpace->Function30f620();
+            // NOTE: original stores null here into the graph pointer, which the test above found null.
             loadedData->portalGraph = nullptr;
         }
     }
