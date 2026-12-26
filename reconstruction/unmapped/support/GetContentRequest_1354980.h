@@ -20,6 +20,7 @@
 // first part fails to construct.
 struct ContentHead_1354980
 {
+    // noexcept: the exception data of 0x1354980 has no clean-up state for the value while this constructor runs.
     ContentHead_1354980() noexcept;  // callee at 0x1353c00
     ~ContentHead_1354980();          // callee at 0x1354440
 

@@ -14,8 +14,8 @@
 // Writes the hash of a 64-bit key to a_hashOut.
 void HashKeyce25f0(std::uint32_t* a_hashOut, const void* a_key);  // callee at 0xce25f0
 
-// A map that the script machine holds at 0x70. guess: that the key is an address and the value a pointer; only the size
-// of the two and the hash function of the key are known.
+// A map at 0x70 of the object that the callers at 0x9c3eda and 0x9c3fd4 work on. guess: that the object is the script machine, that the
+// key is an address and that the value is a pointer; only the size of the two and the hash function of the key are known.
 using BSTMapBase9c6150 = BSTMapBase_3154f0<const void*, void*>;
 
 // Keys of this size have a hash function of their own.

@@ -22,6 +22,7 @@ FinishedResponse GetItemRequest_1443a50::Read(ServiceReply& a_reply)
         return Fail(kMissingError);
     }
     ObjectOwner<StoreItem_1443a50> value = MakeOwned<StoreItem_1443a50>(&Function1442e60);
+    // NOTE: the state starts without a value, as in the merged 0x135b8c0; the converter has to write it.
     JsonFieldExtractors1JsonErrorState state;
     JsonMessage message;
     ConvertItem_1454ec0(json, value.data, &state, message.Get(), unk23040);
