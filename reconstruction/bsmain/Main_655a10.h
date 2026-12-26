@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsmain/Main.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x655a10 Main::Function655a10
 // Adapted bodies: none
@@ -15,7 +15,7 @@
 
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSShaderAccumulator, activeShadowSceneNode: from contrib_bsshaderaccumulator/BSShaderAccumulator.h, labelled there
-// NiCamera, NiRect, port, BSMultiBoundNode, cullingMode, NiNode, NiAVObject, NiObjectNET, NiPointer, NiPoint3, NiUpdateData, BSFixedString, MemoryManager, Instance, Allocate, SetSize, _freeIdx, _data, SetName, SetFixedBound, SetAlwaysDraw, UpdateObjectUpwards, local: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
+// NiCamera, NiRect, port, BSMultiBoundNode, cullingMode, NiNode, NiAVObject, NiObjectNET, NiPointer, NiPoint3, NiUpdateData, BSFixedString, MemoryManager, Instance, Allocate, SetSize, _freeIdx, _data, SetName, SetFixedBound, SetAlwaysDraw, UpdateObjectUpwards, AttachChild, SetAt2, local: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
 // Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there
 // GrassManager: from unmapped/support/GrassManager_208c20.h, labelled there
 // Main: from bsmain/Main.h, labelled there

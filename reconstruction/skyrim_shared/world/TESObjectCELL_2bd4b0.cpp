@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2bd4b0 TESObjectCELL::GetOrCreateCell3D
 // CI hash: 0x2bd4b0 ?GetOrCreateCell3D@TESObjectCELL@@QEAAPEAVNiNode@@XZ
 // Adapted bodies: none
-// TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // Labels: TESObjectCELL_2bd4b0.h.
 #include "TESObjectCELL_2bd4b0.h"
 
