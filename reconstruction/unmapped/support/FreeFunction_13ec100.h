@@ -9,7 +9,7 @@
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Obj134f4e0, text: from unmapped/support/Obj134d980_134d980.h, labelled there
 // Adapted bodies: Function13ec100 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
-// doc, name, errState, errBuf, code: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
+// doc, name, errState, errBuf, code, JsonFieldExtractors1JsonErrorBuf::text: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
 // Size, end, capacityEnd: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
@@ -30,7 +30,8 @@ static_assert(sizeof(Record13ec100) == 0x5768, "Record13ec100 size");
 
 struct Records13ec100;
 
-// Throws the length error of a vector and so never returns: the asked record count cannot be held.
+// Throws the length error of a vector, as the pinned image shows of the function called here, and so never returns: the
+// asked record count cannot be held.
 [[noreturn]] void LengthError_1404340();
 
 // Moves the records into a block with room for a_count of them.

@@ -6,6 +6,7 @@
 // 0x13eb270 Function13eb270
 // CI hash: 0x13eb270 ?Function13eb270@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAURecord13eb270@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords13eb270@@_N8@Z
 // Adapted bodies: Function13eb270 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
+// 34, 0x1000000010002, 0x1000000010001: OBSERVED; the result of the reader that a_quietType leaves unreported, and the codes stored in the error state after that result and after any other failure
 #include "FreeFunction_13eb270.h"
 
 // Converts each item of the array named a_key into a new record of a_out and returns false after a failed read or conversion, where the quiet flags leave a failed read unreported.

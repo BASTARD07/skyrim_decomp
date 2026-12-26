@@ -11,7 +11,7 @@
 #include <cmath>
 
 // Sends the name, the level, the progress to the next level and the race of the player to the movie, then for magicka,
-// health and stamina the value, its limit and the colour of its meter.
+// health and stamina the value, the value without the damage it has taken and the colour of its meter.
 void StatsMenu::Function97da30()
 {
     if (uiMovie) {

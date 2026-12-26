@@ -28,7 +28,7 @@ struct Fields144e260
     // Sets the fields of a new record.
     Fields144e260();  // callee at 0x1443200, declared only
 
-    std::uint64_t unk0000[0x4] = {};  // 0000
+    std::uint64_t unk0000[0x4];  // 0000
     std::uint8_t unk0020[0x710];  // 0020
     HookedText<0x50> unk0730;  // 0730
     HookedText<0x40> unk07A0;  // 07A0
@@ -37,21 +37,21 @@ struct Fields144e260
     HookedText<0x48> unk08C8;  // 08C8
     HookedText<0x190> unk0930;  // 0930
     HookedText<0x28> unk0AE0;  // 0AE0
-    std::uint64_t unk0B28[0x4] = {};  // 0B28
+    std::uint64_t unk0B28[0x4];  // 0B28
     std::uint8_t unk0B48[0x60];  // 0B48
     HookedText<0xC8> unk0BA8;  // 0BA8
-    std::uint64_t unk0C90[0x4] = {};  // 0C90
+    std::uint64_t unk0C90[0x4];  // 0C90
     std::uint8_t unk0CB0[0x298];  // 0CB0
-    std::uint64_t unk0F48[0x7] = {};  // 0F48
+    std::uint64_t unk0F48[0x7];  // 0F48
     std::uint8_t unk0F80[0x5E8];  // 0F80
-    std::uint64_t unk1568 = 0;  // 1568
-    std::uint32_t unk1570 = 0;  // 1570
+    std::uint64_t unk1568;  // 1568
+    std::uint32_t unk1570;  // 1570
     std::uint8_t unk1574[0xC];  // 1574
-    std::uint8_t unk1580 = 0;  // 1580
+    std::uint8_t unk1580;  // 1580
     std::uint8_t unk1581[0xB];  // 1581
-    std::uint8_t unk158C = 0;  // 158C
+    std::uint8_t unk158C;  // 158C
     std::uint8_t unk158D[0x3];  // 158D
-    std::uint16_t unk1590 = 0;  // 1590
+    std::uint16_t unk1590;  // 1590
     std::uint8_t unk1592[0x6];  // 1592
 };
 
@@ -64,7 +64,8 @@ static_assert(sizeof(Record144e260) == 0x1598, "Record144e260 size");
 
 struct Records144e260;
 
-// Throws the length error of a vector and so never returns: the asked record count cannot be held.
+// Throws the length error of a vector, as the pinned image shows of the function called here, and so never returns: the
+// asked record count cannot be held.
 [[noreturn]] void LengthError_1456520();
 
 // Moves the records into a block with room for a_count of them.

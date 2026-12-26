@@ -97,7 +97,8 @@ static_assert(sizeof(Record13ebb50) == 0x59A8, "Record13ebb50 size");
 
 struct Records13ebb50;
 
-// Throws the length error of a vector and so never returns: the asked record count cannot be held.
+// Throws the length error of a vector, as the pinned image shows of the function called here, and so never returns: the
+// asked record count cannot be held.
 [[noreturn]] void LengthError_1404300();
 
 // Moves the records into a block with room for a_count of them.

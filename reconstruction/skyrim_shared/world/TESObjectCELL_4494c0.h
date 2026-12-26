@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESObjectCELL, TESObjectCELL::Function4494c0, TESObjectCELL::~TESObjectCELL, TESObjectCELL::ClearData, TESObjectCELL::Load, TESObjectCELL::CreateDuplicateForm, TESObjectCELL::FindInFileFast, TESObjectCELL::SaveGame, TESObjectCELL::LoadGame, TESObjectCELL::Revert, TESObjectCELL::InitItemImpl, TESObjectCELL::GetFormDetailedString, TESObjectCELL::SetAltered, TESObjectCELL::BelongsInGroup, TESObjectCELL::CreateGroupData, TESObjectCELL::GetFormEditorID, TESObjectCELL::SetFormEditorID, TESObjectCELL::IsParentForm, TESObjectCELL::IsFormTypeChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: GUESS(low); the CrashLogger PDB tables (59818@2026.10.24) hold none of these names
+// CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: GUESS(low); the CrashLogger PDB tables (59818@2026.10.24, reconstruction/generated/crashlogger_pdb) hold none of these names
 // BGSAIWorldLocationInteriorCell: EXE_RTTI; the image's name of CellInfoNode
 // CellInfoNode::owner, CellInfoNode::info, CellInfoSeed::x, CellInfoSeed::y, CellInfoSeed::z: GUESS(low); offsets and the twelve-byte seed are read from the listing
 // g_interiorCellCreator_31e7780: GUESS(low); unmapped/support/FreeFunction_454a40.cpp registers the maker of interior cell locations there
@@ -28,7 +28,7 @@ struct CellInfoSeed
 };
 static_assert(sizeof(CellInfoSeed) == 0xC, "seed size");
 
-// The package location of an interior cell.
+// The package location of an interior cell. Its base IAIWorldLocation holds only the pointer to the virtual functions.
 struct CellInfoNode : public IAIWorldLocation
 {
 public:

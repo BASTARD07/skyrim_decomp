@@ -8,7 +8,7 @@
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, FixedText, HeapBlock, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Adapted bodies: Function13ea450 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
-// doc, name, errState, errBuf, code: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
+// doc, name, errState, errBuf, code, JsonFieldExtractors1JsonErrorBuf::text: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
 // Size, end, capacityEnd: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
@@ -29,7 +29,8 @@ static_assert(sizeof(Record13ea450) == 0x70, "Record13ea450 size");
 
 struct Records13ea450;
 
-// Throws the length error of a vector and so never returns: the asked record count cannot be held.
+// Throws the length error of a vector, as the pinned image shows of the function called here, and so never returns: the
+// asked record count cannot be held.
 [[noreturn]] void LengthError_1404200();
 
 // Moves the records into a block with room for a_count of them.

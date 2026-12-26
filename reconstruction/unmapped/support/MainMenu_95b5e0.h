@@ -28,12 +28,13 @@ extern Target_a68ac0* g_target21a36f8;
 // A setting that is passed on as it is.
 extern bool g_setting20bb360;
 
-// Matches every file name.
+// Guess from its use: the pattern for the names of the saved games, put between their folder and g_saveSuffix.
 extern const char kText_17f5d58[];
 // The movie function that takes these values.
 extern const char kText_197ba60[];
 
-// Guess from its name: the menu that the game starts with.
+// The class name and uiMovie come from the community headers. What the menu is for is a guess from that name: the menu
+// that the game starts with.
 class MainMenu
 {
 public:

@@ -13,7 +13,7 @@
 // a_key, a_value, a_view, a_furniture, a_menuName, a_title, a_defaultObject, a_category, a_buffer, a_index, a_size, a_format, category, i, keyword, manager, replaced: GUESS(low)
 // Function1c8530, GetObject, objectInit, objects, Owner1c8530: from bsinput/Owner1c8530.h, labelled there
 // GFxValue, GetMember, Invoke, IsArray, IsObject, SetElement, SetMember: from bsscaleform/GFxValue.h, labelled there
-// Function293160, Function_293160: from unmapped/support/Function_293160.h, labelled there
+// Function293160, Function_293160, Entry293160, capacity, freeCount, lastFree, sentinel, entries: from unmapped/support/Function_293160.h, labelled there; g_sentinel207b65c: GUESS(low)
 // SettingT, data, s: from bsmain/SettingT.h, labelled there
 #pragma once
 
@@ -60,6 +60,19 @@ class TESFurniture : public TESForm
 
 // Prints into a buffer of the given size.
 int FormatString(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
+
+// Marks the end of a chain of entries.
+extern Function_293160::Entry293160 g_sentinel207b65c[];
+
+// Starts without any storage. The compared constructor 0x9194a0 makes its category map with it.
+inline Function_293160::Function_293160()
+{
+    capacity = 0;
+    freeCount = 0;
+    lastFree = 0;
+    sentinel = g_sentinel207b65c;
+    entries = nullptr;
+}
 
 // Keeps the category of each keyword, keyed by the keyword's form number.
 class CategoryMap

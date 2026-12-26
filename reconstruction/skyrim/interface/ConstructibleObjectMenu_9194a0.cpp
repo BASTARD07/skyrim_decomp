@@ -75,7 +75,8 @@ CraftingSubMenus::ConstructibleObjectMenu::ConstructibleObjectMenu(GFxMovieView*
     GFxValue fadeIn(true);
     craftingMenu.Invoke(kText_1973af0, nullptr, &fadeIn, 1);
 
-    // The place of the keyword among the default objects, then the category: an index into categoryNames below.
+    // The first number is the slot of a default object, which AddCategory looks up at run time to find the keyword; the
+    // second is the category, an index into categoryNames below.
     AddCategory(0x10E, 15);
     AddCategory(0x10F, 2);
     AddCategory(0x110, 2);

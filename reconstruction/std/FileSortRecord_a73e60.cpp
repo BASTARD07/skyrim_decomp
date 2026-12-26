@@ -17,5 +17,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FileSortRecord_a73e60.h"
 
-// The standard sort of an array of records; the other functions of this unit are its steps.
+// The standard sort of an array of records. The other three functions of this unit have no text of their own here: two are
+// steps of the library's sort, and 0xa74320 is the copy constructor that FileSortRecord leaves implicit.
 template void std::_Sort_unchecked<FileSortRecord*, SortByFile_a73e60>(FileSortRecord*, FileSortRecord*, std::ptrdiff_t, SortByFile_a73e60);

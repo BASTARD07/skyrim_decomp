@@ -1,9 +1,8 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: adapted from this project's reconstruction of 0x3f6640 (skyrim_shared/audio/BGSAcousticSpaceListener_3f6640), names replaced by placeholders; the constructor is original, from the pinned image listing of 0x9194a0, which holds it inline.
-// Adapted bodies: Function_293160::Function293160 from 0x3f6640.
+// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of 0x3f6640 (skyrim_shared/audio/BGSAcousticSpaceListener_3f6640): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
-// Function_293160, BSCRC32, Entry293160, SetEntry, GetNewEntry, Grow, Function293160, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries, g_sentinel207b65c: GUESS(low)
+// Function_293160, BSCRC32, Entry293160, SetEntry, GetNewEntry, Grow, Function293160, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -11,7 +10,7 @@
 class Function_293160
 {
 public:
-    // Starts without any storage.
+    // Starts without any storage; defined in skyrim/interface/ConstructibleObjectMenu_9194a0.h, whose menu holds such a table.
     Function_293160();
     ~Function_293160();  // callee at 0x293b10
 
@@ -67,17 +66,5 @@ public:
     std::uint64_t unk18;       // 18
     Entry293160* entries;      // 20
 };
-
-// Marks the end of a chain of entries.
-extern Function_293160::Entry293160 g_sentinel207b65c[];
-
-inline Function_293160::Function_293160()
-{
-    capacity = 0;
-    freeCount = 0;
-    lastFree = 0;
-    sentinel = g_sentinel207b65c;
-    entries = nullptr;
-}
 
 static_assert(offsetof(Function_293160, entries) == 0x20, "entries offset");

@@ -224,7 +224,7 @@ public:
         table.pSentinel = reinterpret_cast<LocationCreatorTable_456560::EntryType*>(Sentinel_20b0f08);
         table.pTable = nullptr;
     }
-    ~BGSAIWorldLocationFactory();  // declared only
+    ~BGSAIWorldLocationFactory();  // declared only; it runs when the program ends
 
     std::uint64_t unk00;        // 0000
     LocationCreatorTable_456560 table;  // 0008
@@ -256,7 +256,7 @@ public:
         table.pSentinel = reinterpret_cast<TreeItemCreatorTable_4568c0::EntryType*>(Sentinel_20b10ac);
         table.pTable = nullptr;
     }
-    ~BSTCreateFactoryManager();  // declared only
+    ~BSTCreateFactoryManager();  // declared only; it runs when the program ends
 
     std::uint64_t unk00;        // 0000
     TreeItemCreatorTable_4568c0 table;  // 0008
@@ -288,7 +288,7 @@ public:
         table.pSentinel = reinterpret_cast<ExecStateCreatorTable_456710::EntryType*>(Sentinel_20b10a8);
         table.pTable = nullptr;
     }
-    ~BGSProcedureTreeExecStateFactory();  // declared only
+    ~BGSProcedureTreeExecStateFactory();  // declared only; it runs when the program ends
 
     std::uint64_t unk00;        // 0000
     ExecStateCreatorTable_456710 table;  // 0008
