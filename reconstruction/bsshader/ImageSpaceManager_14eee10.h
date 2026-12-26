@@ -16,17 +16,15 @@
 // SetUpMemoryManager, GetMemoryManager, operator new: GUESS(low); small helpers of this unit: the accessor of the allocator in two steps and the allocation that uses it, forms that no header of main has
 // ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, ImageBasedLensFlarePass, SeparableBlurPass, LightEffectCompositePass, CopySubRegionPass, DebugSnowPass, ExpPass, LightingCompositePass, PerlinNoisePass: GUESS(low)
 // ReflectionsRayTracingPass, AmbientOcclusionPass, AmbientOcclusionComputePass, IndirectLightingPass, SimpleColorPass, SnowSubsurfacePass, TemporalAntiAliasingPass, UpsampleDynamicResolutionPass, WaterBlendPass, UnderwaterMaskPass: GUESS(low)
-// SetRadius, SetBrightPass, SetHDR, unk90, unk94, unk95, unk98, unkA0, unkA4, unkA8, unkAC, entries, texture, g_volumetricLightingEnabled, context, blur, i, kCopyScaleBiasClassName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low)
+// SetRadius, SetBrightPass, SetHDR, unk90, unk94, unk95, unk98, unkA0, unkA4, unkA8, unkAC, entries, texture, g_volumetricLightingEnabled, context, blur, i, kCopyScaleBiasClassName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low); the members of the effects have the types and offsets of reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h, reconstruction/bsshader/ImageSpaceEffectFullScreenBlur_1583e00.h, reconstruction/bsshader/ImageSpaceEffectWaterDisplacement_155c090.h
 // a_size, a_effect, a_object, a_applyReflections, a_applyVolumetricLighting, a_basicCopy, a_blur, a_brightPass, a_compositeLensFlare, a_compositeLensFlareVolumetricLighting, a_compositeVolumetricLighting, a_copySubRegionCS, a_debugSnow, a_depthOfFieldBlurHCS, a_depthOfFieldBlurVCS, a_displayDepth, a_downsample, a_downsampleCS, a_downsampleIgnoreBrightest, a_downsampleIgnoreBrightestCS, a_exp, a_hdr, a_iblensFlares: GUESS(low)
 // a_lightingComposite, a_lightingCompositeMenu, a_lightingCompositeNoDirectionalLight, a_minify, a_minifyContrast, a_parallaxMaskBlurHCS, a_parallaxMaskBlurVCS, a_perlinNoise2DCS, a_perlinNoiseCS, a_radius, a_reflectionBlurHCS, a_reflectionBlurVCS, a_reflectionsDebugSpecMask, a_reflectionsRayTracing, a_saoBlurH, a_saoBlurHCS, a_saoBlurV, a_saoBlurVCS, a_saoCameraZ, a_saoCameraZAndMipsCS: GUESS(low)
 // a_saoCompositeFog, a_saoCompositeSAO, a_saoCompositeSAOFog, a_saoRawAO, a_saoRawAOCS, a_saoRawAONoTemporal, a_silComposite, a_silRawInd, a_simpleColor, a_snowSSS, a_temporalAA, a_temporalAA_UI, a_temporalAA_Water, a_underwaterMask, a_upsampleDynamicResolution, a_volumetricLightingBlurHCS, a_volumetricLightingBlurVCS, a_waterBlend: GUESS(low)
-// ShaderPass, shader, unk08, unk09, unk0C, unk10, unk11, unk14, unk18, unk20, unk24, unk28, unk2C, unk30, unk34, unk35, unk36, unk38, unk40, unk54, unk58, unk60, unk68, items, active, counters, values, threshold, scale, enableSAO, enabled, x, y, scaleX, scaleY, count, mask, offsets, mode: GUESS(low)
+// ShaderPass, shader, unk08, unk09, unk0C, unk10, unk11, unk14, unk18, unk20, unk24, unk28, unk2C, unk30, unk34, unk35, unk36, unk38, unk40, unk54, unk58, unk60, unk68, items, active, counters, values, threshold, scale, enableSAO, enabled, x, y, scaleX, scaleY, count, mask, offsets, mode: GUESS(low); the members of the passes have the types and offsets of the units for the same constructors: reconstruction/unmapped/support/Obj1540d80.h, reconstruction/unmapped/support/Owner1541850_1541850.h, reconstruction/bsshader/ImageSpaceManager_1541e20.h, reconstruction/unmapped/support/Obj15434c0.h, reconstruction/leaves/ItemQueries.h, reconstruction/unmapped/support/State1544a80.h, reconstruction/unmapped/support/FreeFunction_1544d30.h, reconstruction/unmapped/support/Obj15466c0.h
 // applyReflections, applyVolumetricLighting, basicCopy, blur, downsample, downsampleIgnoreBrightest, downsampleCS, downsampleIgnoreBrightestCS, iblensFlares, volumetricLightingBlurHCS, volumetricLightingBlurVCS, reflectionBlurHCS, reflectionBlurVCS, parallaxMaskBlurHCS, parallaxMaskBlurVCS, depthOfFieldBlurHCS, depthOfFieldBlurVCS, compositeVolumetricLighting, compositeLensFlare, compositeLensFlareVolumetricLighting: GUESS(low)
 // copySubRegionCS, debugSnow, exp, lightingComposite, lightingCompositeNoDirectionalLight, lightingCompositeMenu, perlinNoiseCS, perlinNoise2DCS, reflectionsRayTracing, reflectionsDebugSpecMask, saoBlurH, saoBlurV, saoCameraZ, saoCompositeSAO, saoCompositeFog, saoCompositeSAOFog, minify, minifyContrast, saoRawAO, saoRawAONoTemporal, saoBlurHCS, saoBlurVCS, saoCameraZAndMipsCS, saoRawAOCS: GUESS(low)
 // silComposite, silRawInd, simpleColor, displayDepth, snowSSS, temporalAA, temporalAA_UI, temporalAA_Water, upsampleDynamicResolution, waterBlend, underwaterMask: GUESS(low)
-// ImageSpaceTexture: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, labelled there
-// ImageSpaceManager, ImageSpaceEffectEnum, InitEffects, GetShader, effects: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// NiRefObject, BSTArray, BSImagespaceShader, ImageSpaceEffect, SetAt, SetSize, Add, CreateShaders, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// ImageSpaceTexture, BSImagespaceShaderCopyCustomViewport, BSImagespaceShaderCopyDynamicFetchDisabled, BSImagespaceShaderGreyScale, BSImagespaceShaderTextureMask, ImageSpaceManager, ImageSpaceEffectEnum, InitEffects, GetShader, effects, NiRefObject, BSTArray, BSImagespaceShader, ImageSpaceEffect, SetAt, SetSize, Add, CreateShaders, kImageTexture: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, reconstruction/bsshader/BSImagespaceShaderCopyCustomViewport_150b7c0.h, reconstruction/bsshader/BSImagespaceShaderCopyDynamicFetchDisabled.h, reconstruction/bsshader/BSImagespaceShaderGreyScale.h, reconstruction/bsshader/BSImagespaceShaderTextureMask.h, reconstruction/bsshader/ImageSpaceManager.h, reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -97,7 +95,6 @@ public:
     ImageSpaceEffectRefraction();  // callee at 0x15654b0, declared only
     ~ImageSpaceEffectRefraction() override;  // declared only
 
-    // Member as in reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h.
     ImageSpaceTexture unk90;  // 90
 };
 static_assert(sizeof(ImageSpaceEffectRefraction) == 0xB0, "ImageSpaceEffectRefraction size");
@@ -108,7 +105,6 @@ public:
     ImageSpaceEffectFullScreenBlur();  // callee at 0x1583e00, declared only
     ~ImageSpaceEffectFullScreenBlur() override;  // declared only
 
-    // Three texture slots, as in reconstruction/bsshader/ImageSpaceEffectFullScreenBlur_1583e00.h.
     ImageSpaceTexture entries[3];  // 90
 };
 static_assert(sizeof(ImageSpaceEffectFullScreenBlur) == 0xF0, "ImageSpaceEffectFullScreenBlur size");
@@ -143,7 +139,7 @@ public:
     ImageSpaceEffectWaterDisplacement();  // callee at 0x155af40, declared only
     ~ImageSpaceEffectWaterDisplacement() override;  // declared only
 
-    // texture as in reconstruction/bsshader/ImageSpaceEffectWaterDisplacement_155c090.h; its constructor empties it again and releases what it held.
+    // The constructor empties this pointer once more and releases what it held.
     NiRefObject* texture;  // 90
     void* unk98;           // 98
     float unkA0;           // A0
@@ -265,7 +261,6 @@ public:
 };
 static_assert(sizeof(SeparableBlurPass) == 0x48, "SeparableBlurPass size");
 
-// Layout as in reconstruction/unmapped/support/Obj1540ac0.h.
 class LightEffectCompositePass
 {
 public:
@@ -278,7 +273,6 @@ public:
 };
 static_assert(sizeof(LightEffectCompositePass) == 0x20, "LightEffectCompositePass size");
 
-// Members up to 38 as in reconstruction/unmapped/support/Obj1540d80.h.
 class CopySubRegionPass
 {
 public:
@@ -315,7 +309,6 @@ public:
 };
 static_assert(sizeof(ExpPass) == 0x18, "ExpPass size");
 
-// Layout as in reconstruction/bsshader/BSImagespaceShader_1541210.h.
 class LightingCompositePass
 {
 public:
@@ -339,7 +332,6 @@ public:
 };
 static_assert(sizeof(PerlinNoisePass) == 0x18, "PerlinNoisePass size");
 
-// Members as in reconstruction/unmapped/support/Owner1541850_1541850.h.
 class ReflectionsRayTracingPass
 {
 public:
@@ -355,7 +347,6 @@ public:
 };
 static_assert(sizeof(ReflectionsRayTracingPass) == 0x38, "ReflectionsRayTracingPass size");
 
-// Members as in reconstruction/bsshader/ImageSpaceManager_1541e20.h.
 class AmbientOcclusionPass
 {
 public:
@@ -377,7 +368,6 @@ public:
 };
 static_assert(sizeof(AmbientOcclusionPass) == 0x70, "AmbientOcclusionPass size");
 
-// Members as in reconstruction/unmapped/support/Obj15434c0.h.
 class AmbientOcclusionComputePass
 {
 public:
@@ -410,7 +400,6 @@ public:
 };
 static_assert(sizeof(IndirectLightingPass) == 0x18, "IndirectLightingPass size");
 
-// Members from 10 on as in reconstruction/leaves/ItemQueries.h.
 class SimpleColorPass
 {
 public:
@@ -426,7 +415,6 @@ public:
 };
 static_assert(sizeof(SimpleColorPass) == 0x40, "SimpleColorPass size");
 
-// Members as in reconstruction/unmapped/support/State1544a80.h.
 class SnowSubsurfacePass
 {
 public:
@@ -438,7 +426,6 @@ public:
 };
 static_assert(sizeof(SnowSubsurfacePass) == 0x30, "SnowSubsurfacePass size");
 
-// Members as in reconstruction/unmapped/support/FreeFunction_1544d30.h.
 class TemporalAntiAliasingPass
 {
 public:
@@ -466,7 +453,6 @@ public:
 };
 static_assert(sizeof(UpsampleDynamicResolutionPass) == 0x10, "UpsampleDynamicResolutionPass size");
 
-// Members as in reconstruction/unmapped/support/Obj15466c0.h.
 class WaterBlendPass
 {
 public:

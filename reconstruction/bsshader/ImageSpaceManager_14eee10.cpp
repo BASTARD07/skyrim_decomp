@@ -32,7 +32,7 @@ inline void* operator new(std::size_t a_size)
     return GetMemoryManager().Allocate(a_size, 0, false);
 }
 
-// Puts an effect or a shader under its number in the list: matched at 0x14edaa0, compared in its own unit (unmapped/support/FreeFunction_14edaa0.cpp), not here.
+// Puts an effect or a shader under its number in the list: matched at 0x14edaa0 and compared in its own unit, not here.
 void ImageSpaceManager::RegisterEffect(std::uint32_t a_effect, ImageSpaceEffect* a_object)
 {
     effects.SetAt(a_effect, a_object);
