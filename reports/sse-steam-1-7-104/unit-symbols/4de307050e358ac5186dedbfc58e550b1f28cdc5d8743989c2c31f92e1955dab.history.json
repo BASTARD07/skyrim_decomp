@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4de307050e358ac5186dedbfc58e550b1f28cdc5d8743989c2c31f92e1955dab.json",
+  "versions": [
+    {
+      "sha256": "4de307050e358ac5186dedbfc58e550b1f28cdc5d8743989c2c31f92e1955dab",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "?ClosestPoint_b3bea0@@YAXAEBUhkVector4@@00AEAU1@@Z"
+      ]
+    }
+  ]
+}

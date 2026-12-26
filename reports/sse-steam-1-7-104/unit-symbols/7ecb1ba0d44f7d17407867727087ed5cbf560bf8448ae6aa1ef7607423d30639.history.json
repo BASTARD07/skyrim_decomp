@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ecb1ba0d44f7d17407867727087ed5cbf560bf8448ae6aa1ef7607423d30639.json",
+  "versions": [
+    {
+      "sha256": "7ecb1ba0d44f7d17407867727087ed5cbf560bf8448ae6aa1ef7607423d30639",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function214220@@YAXPEAUSelf_214220@@PEBQEAXI_N@Z",
+        "?g_list_214220@@3UListNode_214220@@A",
+        "?RemoveAll@ListNode_214220@@QEAAXP6AXPEAU1@PEAX@Z1@Z",
+        "??3@YAXPEAX_K@Z",
+        "?g_mode_214220@@3IA",
+        "?Reset@Self_214220@@QEAAXXZ",
+        "?ProcessItem@Self_214220@@QEAAXPEAX000@Z",
+        "?GetManager_214220@@YAPEAUManager_214220@@XZ",
+        "?Flush@Manager_214220@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/15b12e845c55697f42db47ef92af703607024e9a1e2b0ee1303420f82980aea8.json",
+  "versions": [
+    {
+      "sha256": "15b12e845c55697f42db47ef92af703607024e9a1e2b0ee1303420f82980aea8",
+      "base": null,
+      "added": [
+        "?SupportPoint_1154050@@YAXAEBUSupportSet_1154050@@AEBUhkVector4@@AEAU2@@Z"
+      ]
+    }
+  ]
+}
