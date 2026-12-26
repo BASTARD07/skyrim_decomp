@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function98dd00@@YAX_N0M0M@Z": {
+      "rva": 10018048,
+      "size": 188
+    },
+    "?g_interfaceStrings21a05c8@@3PEBVInterfaceStrings@@EB": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?Create@MessageDataFactoryManager@@SAPEAVIUIMessageData@@AEBVBSFixedString@@@Z": {
+      "rva": 6481568,
+      "size": null
+    },
+    "?sub_1408D7790@FaderData@@QEAAXXZ": {
+      "rva": 10022400,
+      "size": null
+    },
+    "??1ScopedCtx_147420@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "?g_tlsMemCtx@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function98dd00@@YAX_N0M0M@Z",
+        "rva": "0x98dd00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interfaceStrings21a05c8@@3PEBVInterfaceStrings@@EB",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Create@MessageDataFactoryManager@@SAPEAVIUIMessageData@@AEBVBSFixedString@@@Z",
+        "rva": "0x62e6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sub_1408D7790@FaderData@@QEAAXXZ",
+        "rva": "0x98ee00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScopedCtx_147420@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tlsMemCtx@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

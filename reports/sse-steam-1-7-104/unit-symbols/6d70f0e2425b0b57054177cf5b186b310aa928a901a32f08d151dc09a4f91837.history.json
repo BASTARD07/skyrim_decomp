@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6d70f0e2425b0b57054177cf5b186b310aa928a901a32f08d151dc09a4f91837.json",
+  "versions": [
+    {
+      "sha256": "6d70f0e2425b0b57054177cf5b186b310aa928a901a32f08d151dc09a4f91837",
+      "base": null,
+      "added": [
+        "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_ac1ed0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_ac1ed0@@H@Z",
+        "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_b2f500@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_b2f500@@H@Z",
+        "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bab040@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bab040@@H@Z",
+        "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bac6a0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bac6a0@@H@Z",
+        "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_c07560@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_c07560@@H@Z",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?MoveMemory_ac1ed0@@YAXPEAXPEBXH@Z",
+        "?SpliceInto@?$SpliceArray_ac1ed0@G@@QEAAXAEAVhkMemoryAllocator@@HHPEBGH@Z",
+        "?SpliceInto@?$SpliceArray_ac1ed0@I@@QEAAXAEAVhkMemoryAllocator@@HHPEBIH@Z"
+      ]
+    }
+  ]
+}

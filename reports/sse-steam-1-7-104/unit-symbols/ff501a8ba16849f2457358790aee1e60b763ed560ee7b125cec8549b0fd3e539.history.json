@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ff501a8ba16849f2457358790aee1e60b763ed560ee7b125cec8549b0fd3e539.json",
+  "versions": [
+    {
+      "sha256": "ff501a8ba16849f2457358790aee1e60b763ed560ee7b125cec8549b0fd3e539",
+      "base": null,
+      "added": [
+        "?ConvertChain@hkpConstraintDataUtil@@SAHPEAUConstraintLink@@PEAX1@Z",
+        "?ConvertLink@@YAHPEAUConstraintLink@@PEAX1@Z"
+      ]
+    }
+  ]
+}

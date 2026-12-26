@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96902fdc7bce272ae3297958b293a07877df54f4b359d37c77a7635420eb5439.json",
+  "versions": [
+    {
+      "sha256": "96902fdc7bce272ae3297958b293a07877df54f4b359d37c77a7635420eb5439",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function784fb0@ProcessLists@@QEAAXM@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?RemoveIf@BSTempEffectArray@@QEAAXAEBVUpdateEffectPredicate@@@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

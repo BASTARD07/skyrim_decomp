@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?HasOverlap@hkgpMesh@@QEBA_NPEBVhkpShapeView@@M_N@Z": {
+      "rva": 18116992,
+      "size": 105
+    },
+    "??_7CollideShapeTriangle@@6B@": {
+      "rva": 27889600,
+      "size": null
+    },
+    "?Query@hkgpMeshTree@@QEBAXAEBUhkAabb@@PEAX@Z": {
+      "rva": 18071344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?HasOverlap@hkgpMesh@@QEBA_NPEBVhkpShapeView@@M_N@Z",
+        "rva": "0x1147180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CollideShapeTriangle@@6B@",
+        "rva": "0x1a98fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Query@hkgpMeshTree@@QEBAXAEBUhkAabb@@PEAX@Z",
+        "rva": "0x113bf30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
