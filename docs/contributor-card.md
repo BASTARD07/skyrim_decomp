@@ -56,8 +56,8 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Claims lapse 24 hours after your last activity, but not while an open PR of yours links them; an open PR holds its
-functions until it is merged or closed. When
+Claims lapse 24 hours after your last activity, but not while an open PR of yours that is not a draft links them; such
+a PR holds its functions until it is merged or closed (a draft idle for 24 hours holds nothing). When
 the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" line), do what it asks within 24 hours
 (push a fix, or post the self-review or claim link it names) or the bot closes the PR and frees its functions.
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".

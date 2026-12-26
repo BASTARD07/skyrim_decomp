@@ -1494,6 +1494,8 @@ def claim_state(items, me, now=None):
     now = now or datetime.now(timezone.utc)
     mine, fresh, stale = [], [], []
     for it in items:
+        if it.get('pull_request') and not batch_claims.live(it, now):
+            continue  # an idle draft holds nothing, not even for its own author
         if me and me in (it.get('assignees') or [it.get('author')]):
             mine.append(it)
             continue
