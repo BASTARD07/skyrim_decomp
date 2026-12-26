@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names and body, through bscore/BSTArray_ce0a20.h; community declarations; the pinned image listing).
+// Source exposure: mixed (sibling game-code names and body, and sibling symbol map names, through bscore/BSTArray_ce0a20.h; community declarations; the pinned image listing).
 // Code origin: adapted from bscore/BSTArray_ce0a20.h and bscore/CountedReference.h; the small source array and free function are written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SharedObject_148c050, SharedReference_148c050, SmallRefArray_148c050, ScrapAllocator_148c050, ScrapRefArray_148c050, ReleaseObject_630200, Function148c050, Items, QItems, uiRefCount, pObject, count, inlineItem, heapItems, pHeap, pBuffer, iAllocSize, iSize: GUESS(low) STANDIN

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names and body, through bscore/BSTArray_ce0a20.h; community declarations; the pinned image listing).
+// Source exposure: mixed (sibling game-code names and body, and sibling symbol map names, through bscore/BSTArray_ce0a20.h; community declarations; the pinned image listing).
 // Code origin: adapted from bscore/BSTArray_ce0a20.h and bscore/CountedReference.h; the free function is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
