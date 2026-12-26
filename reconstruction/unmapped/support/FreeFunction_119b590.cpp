@@ -14,8 +14,7 @@
 const static int png_gamma_shift[] =
    {0x10, 0x21, 0x42, 0x84, 0x110, 0x248, 0x550, 0xff0, 0x00};
 /* Builds the tables that apply the gamma correction, for 8-bit and for 16-bit rows. */
-void /* PRIVATE */
-png_build_gamma_table(png_structp png_ptr)
+void /* PRIVATE */ png_build_gamma_table(png_structp png_ptr)
 {
   if (png_ptr->bit_depth <= 8)
   {
