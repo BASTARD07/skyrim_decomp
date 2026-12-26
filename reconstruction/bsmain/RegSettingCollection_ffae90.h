@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // RegSettingCollection_ffae90::ReadSetting, Setting_ffae90, DataSize, DataType, SetStringValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// Type, kBool, kString, Unk01, Unk02, Unk03, Unk04, OpenHandle, CloseHandle, subKey, handle, unk118, value, name, data, storedType, size, kRegSz, kRegBinary, kRegDword, kMaxName, kMaxText, a_setting, a_write, a_value, a_name: GUESS(low); members, parameters and constants
+// Type, kBool, kString, Unk01, Unk02, Unk03, OpenHandle, CloseHandle, subKey, handle, unk118, value, name, data, storedType, size, kRegSz, kRegBinary, kRegDword, kMaxName, kMaxText, a_setting, a_write, a_value, a_name: GUESS(low); members, parameters and constants
 // strcpy_s: LIBRARY(C runtime); the checked copy
 // RegQueryValueExA, a_dest, a_destSize, a_src, a_key, a_valueName, a_reserved, a_data, a_dataSize: Windows API name with own parameter names
 // textName, text, ok, wasClosed: GUESS(low); locals
@@ -56,10 +56,9 @@ public:
     virtual void Unk01();                       // 01
     virtual void Unk02();                       // 02
     virtual void Unk03();                       // 03
-    virtual void Unk04();                       // 04
+    virtual bool ReadSetting(Setting_ffae90& a_setting);  // 04, compared: 0xffae90
     virtual bool OpenHandle(bool a_write);      // 05
     virtual bool CloseHandle();                 // 06
-    virtual bool ReadSetting(Setting_ffae90& a_setting);  // compared: 0xffae90
 
     char          subKey[kMaxText];  // 008 the path of the key, as long as a Windows path
     void*         handle;         // 110
