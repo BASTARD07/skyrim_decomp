@@ -6,9 +6,11 @@
 // bhkAabbPhantomCinfo, bhkAabbPhantomCinfo::aabb: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // hkpAabbPhantom::aabb: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkAabbPhantom::Unk_2B: GUESS(low); frees the stored settings record
-// operator delete: GUESS(low); of the settings record, inferred from the exception table of Unk_2B
+// operator delete: GUESS(low); that the settings record has one of its own, and the heap it uses, are guesses
+// MemoryManager, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
 
+#include "../bscore/MemoryManager.h"
 #include "bhkPhantomCinfo.h"
 
 struct bhkAabbPhantomCinfo : bhkPhantomCinfo
@@ -23,10 +25,9 @@ struct bhkAabbPhantomCinfo : bhkPhantomCinfo
     // Storage the caller has already taken from a heap. The image tests it for null before this record is built, which
     // the standard placement form does not do; other settings records lack the test and have no operator of their own.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
-    // Its partner, for a constructor that throws.
+    // The partner of the operator new above: the new expression calls it when the constructor throws.
     static void operator delete(void*, void*) {}
-    // No known function calls this one. It is inferred from the exception table of Unk_2B (0x10837a0), which keeps the
-    // empty state that the explicit destructor call leaves when the record has this operator. The heap is a guess.
+    // The record's own release of heap storage. No compared function calls it; the heap it names is a guess.
     static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, true); }
 
     hkAabb aabb;  // 30

@@ -12,6 +12,9 @@
 #include "bhkAabbPhantom_10837a0.h"
 
 #include "../bscore/AutoMemContext.h"
+#include "../bscore/MemoryManager.h"
+#include "CinfoTransform.h"
+#include "bhkRigidBody_10568d0.h"
 
 // Destroys the stored construction data and gives it back to the thread's scrap heap when a_free is set.
 void bhkAabbPhantom::Unk_2B(bool a_free)

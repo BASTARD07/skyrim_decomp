@@ -25,8 +25,6 @@
 // Adapted bodies: none
 #include "Owner9b5c20_9b40a0.h"
 
-#include "../../bscore/MemoryManager.h"
-
 // The allocation context for the new entries.
 constexpr std::uint32_t kEntryContext = 0x18;
 
