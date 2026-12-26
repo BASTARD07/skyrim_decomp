@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x5da420 PeakValueModifierEffect::FindListPosition
 // Adapted bodies: none.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_f2.cpp:131 resembles FindListPosition (found by the self-review after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "PeakValueModifierEffect_5da420.h"
 
 #include <cmath>
