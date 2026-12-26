@@ -11,6 +11,7 @@
 // Points the output at the reference of a quest alias, asking the location for its kind.
 inline void PackageLocation::FindQuestReference(TESQuest* a_quest, NiPointer<TESObjectREFR>& a_out)
 {
+    // NOTE: original asks for the kind of the place once for each of the two tests.
     if (Function4a3480() == kAlias_Location) {
         BGSLocation* aliasLocation = a_quest->FindAliasData(aliasID);
         if (aliasLocation) {
