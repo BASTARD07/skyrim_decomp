@@ -12,13 +12,13 @@
 NiNode* TESObjectCELL::GetOrCreateCell3D()
 {
     AutoMemContext context(kCell3DMemoryContext);
-    NiNode* cell3D = GetCell3D();
-    if (!cell3D) {
+    NiNode* sceneRoot = GetCell3D();
+    if (!sceneRoot) {
         cellState = kCellStateBuilding3D;
         unk046 = 0;
 
         BSMultiBoundNode* root = new BSMultiBoundNode;
-        cell3D = root;
+        sceneRoot = root;
         root->local.translate = NiPoint3::ZERO;
         root->local.rotate = g_identityMatrix20ced98;
 
@@ -161,5 +161,5 @@ NiNode* TESObjectCELL::GetOrCreateCell3D()
         sharedNode->SetAlwaysDraw();
         graph->portalSharedNode = sharedNode;
     }
-    return cell3D;
+    return sceneRoot;
 }

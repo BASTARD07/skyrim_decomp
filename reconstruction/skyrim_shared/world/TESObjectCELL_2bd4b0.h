@@ -9,7 +9,7 @@
 // BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPortalGraph: EXE_RTTI STANDIN; gamebryo/nimain/BSPortalGraph_fda2d0.h and BSPortalGraph_fdadd0.h and unmapped/support/ShadowSceneNode_150e500.h have no NiRefObject base, constructor or portalSharedNode; bsshader/ShadowSceneNode.h and bsscript/TESWorldSpace_30b630.h declare NiRefObject or MemoryManager again
 // BSPortalGraph::portalSharedNode, ::cellID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, i, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, graph, sharedNode: GUESS(low)
+// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, sceneRoot, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, i, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, graph, sharedNode: GUESS(low)
 // TESObjectCELL, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views. Main has them in skyrim_shared/world/TESObjectCELL.h, whose LOADED_CELL_DATA lacks the first members; their NiPointer type needs gamebryo/nimain/NiPointer.h, and including that there defines NiRefObject a second time in the accepted unit BSLimbIKModifierUtility_5527d0
 // TESObjectCELL::formID, ::GetFormID, ::cellFlags, ::cellState, ::cellData, ::worldSpace, ::loadedData, ::IsInteriorCell, TESObjectCELL::CellData, exterior, interior, EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetExteriorData, ::GetWorldCoordinates, ::GetCell3D, ::GetPortalGraph, ::Function2cbf50, ::Function2dac90, ::Function2c7d20, TESWorldSpace::Function30f620, TESObjectCELL::unk000, ::unk018, ::unk042, ::unk045, ::unk046, ::unk047, ::unk070, LOADED_CELL_DATA::unk10, ::unk18, EXTERIOR_DATA::unk00: GUESS(low)
@@ -63,6 +63,7 @@ public:
         INTERIOR_DATA* interior;
     };
 
+    // The form id, at the place where TESForm keeps it.
     std::uint32_t  GetFormID() const { return formID; }
     bool           IsInteriorCell() const;
     EXTERIOR_DATA* GetExteriorData() const;
