@@ -38,13 +38,14 @@ struct List1b3470
 };
 static_assert(offsetof(List1b3470, size) == 0x18, "List1b3470::size offset");
 
-// Two filters that hand items on to different places.
+// Takes the items of the first filter.
 class Next1b3470
 {
 public:
     std::uint32_t Add(Item1b3470* const& a_item);  // callee at 0x1b3c70, declared only
 };
 
+// Two filters that hand items on to different places.
 class Filter1b3470
 {
 public:
@@ -54,6 +55,7 @@ public:
     Next1b3470*       next;  // 08
 };
 
+// Takes the items of the second filter.
 class Next1b3510
 {
 public:

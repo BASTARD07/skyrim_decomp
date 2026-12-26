@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Object5c7720, Target5c7720, State5c7720: GUESS(low) STANDIN
-// Function5c7720, Function5e63e0, Callee153890, Callee5c79c0, Callee5e69c0, g_unk31df300, g_unk3230778, g_unk20b48e8, g_unk20b49e8, unk40, unk08, unk000, unk8D0, target, waits, GetTarget, a_object, a_result: GUESS(low)
+// Function5c7720, Function5e63e0, Callee153890, Callee5c79c0, Callee5e69c0, g_unk31df300, g_unk3230778, g_unk20b48e8, g_unk20b49e8, unk40, unk08, unk000, unk8D0, target, waits, GetTarget, a_function, a_object, a_result: GUESS(low)
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B: GUESS(low); slots that nothing here calls
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// What an object belongs to.
+// What GetTarget returns; only its address is used.
 class Target5c7720;
 
 class Object5c7720

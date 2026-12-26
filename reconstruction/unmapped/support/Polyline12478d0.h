@@ -21,6 +21,7 @@ class PointList12478d0
 public:
     // The points are in place while the capacity is negative.
     const Point12478d0* Data() const { return capacity < 0 ? local : heap; }
+    // Returns one point; the index is not checked.
     const Point12478d0& operator[](std::uint32_t a_index) const { return Data()[a_index]; }
 
     std::int32_t capacity;  // 00

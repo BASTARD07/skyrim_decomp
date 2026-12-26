@@ -9,7 +9,7 @@
 #include "Polyline12478d0.h"
 
 // Handles each line between two neighbouring points.
-// BUG: original does not stop when there are no points, because the limit is then the highest number.
+// BUG: original does not test for a list without points; the limit is then the highest unsigned number.
 void Polyline12478d0::Draw(void* a_target, void* a_argument) const
 {
     for (std::uint32_t i = 0; i < points.size - 1; i++) {
@@ -18,7 +18,7 @@ void Polyline12478d0::Draw(void* a_target, void* a_argument) const
 }
 
 // Handles each line between two neighbouring points.
-// BUG: original does not stop when there are no points, because the limit is then the highest number.
+// BUG: original does not test for a list without points; the limit is then the highest unsigned number.
 void Polyline1247fa0::Draw(void* a_target, void* a_argument) const
 {
     for (std::uint32_t i = 0; i < points.size - 1; i++) {
