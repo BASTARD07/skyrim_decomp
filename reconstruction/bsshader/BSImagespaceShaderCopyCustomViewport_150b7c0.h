@@ -4,7 +4,8 @@
 // BSImagespaceShaderCopyCustomViewport::Function150b7c0: GUESS(low); the name comes from the inventory
 // ViewportRect, ViewportState, ViewportState::Function101cd00, g_viewportState: STANDIN GUESS(low); names made up for the callee and the global
 // x, y, z, w, kDefaultViewport: GUESS(low); the values are not read from the listing
-// kCopyCustomViewportClassName, kISCopyCustomViewportShaderName, kISCopyShaderName: GUESS(low)
+// kCopyCustomViewportClassName, kISCopyCustomViewportShaderName: GUESS(low)
+// kISCopyShaderName: from reconstruction/bsshader/BSImagespaceShaderCopy.h, labelled there
 // BSImagespaceShader, Function1564d90, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
@@ -12,6 +13,7 @@
 #include <cstddef>
 
 #include "BSImagespaceShader_14f43e0.h"
+#include "BSImagespaceShaderCopy.h"
 
 struct ViewportRect
 {
@@ -30,7 +32,6 @@ extern ViewportState g_viewportState;
 
 extern const char kCopyCustomViewportClassName[];  // data at 0x1b34e80
 extern const char kISCopyCustomViewportShaderName[];  // data at 0x1b34e68
-extern const char kISCopyShaderName[];  // data at 0x1b347f8
 
 class BSImagespaceShaderCopyCustomViewport : public BSImagespaceShader
 {

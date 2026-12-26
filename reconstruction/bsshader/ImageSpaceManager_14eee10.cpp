@@ -26,19 +26,19 @@ inline MemoryManager& GetMemoryManager()
     return g_memoryManager;
 }
 
-// Objects made here come from the game's heap.
+// Objects made in this unit are allocated with the allocator above.
 inline void* operator new(std::size_t a_size)
 {
     return GetMemoryManager().Allocate(a_size, 0, false);
 }
 
-// Puts an effect or a shader under its number in the list. The same code is accepted on main as 0x14edaa0.
+// Puts an effect or a shader under its number in the list: matched at 0x14edaa0, compared in its own unit (unmapped/support/FreeFunction_14edaa0.cpp), not here.
 void ImageSpaceManager::RegisterEffect(std::uint32_t a_effect, ImageSpaceEffect* a_object)
 {
     effects.SetAt(a_effect, a_object);
 }
 
-// Makes every image space effect and shader of the game once and registers it under its number.
+// Makes the image space effects and shaders and registers each under its number.
 void ImageSpaceManager::InitEffects()
 {
     AutoMemContext context(0x21);

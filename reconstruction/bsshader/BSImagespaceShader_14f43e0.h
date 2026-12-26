@@ -15,7 +15,9 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, ImageSpaceEffect, ImageSpaceTexture, BSImagespaceShader: EXE_RTTI
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; declared in the form of reconstruction/bscore/BSTArray_3aa130.h
+// BSTArray::Add(const T&), the changed signature: GUESS(low); the element comes by reference, as ConstructItems takes it
+// NiTPrimitiveArray: declared as in reconstruction/bsshader/ImageSpaceManager.h, which now includes this header for it
 // Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTPrimitiveArray, effectTextures, Unk_00, unk09, unk88, unk130, unk1A0, a_shape, a_param, a_manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -225,11 +227,11 @@ static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 
 class ImageSpaceTexture;
 
-// One full-screen step with its input textures.
 class BSTriShape;
 class ImageSpaceEffectParam;
 class ImageSpaceManager;
 
+// One full-screen step with its input textures.
 class ImageSpaceEffect
 {
 public:

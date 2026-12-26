@@ -2,16 +2,17 @@
 // Code origin: original implementations from the pinned slot bodies.
 // BSImagespaceShaderISUpsampleDynamicResolution: EXE_RTTI
 // Unk_0D: GUESS(low)
-// kISUpsampleDynamicResolutionClassName, kISUpsampleDynamicResolutionShaderName, kUpsampleParametersConstant, kSourceLowerCaseTexture: GUESS(low)
+// kISUpsampleDynamicResolutionClassName, kISUpsampleDynamicResolutionShaderName, kUpsampleParametersConstant: GUESS(low)
+// kSourceLowerCaseTexture: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
+#include "BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h"
 
 extern const char kISUpsampleDynamicResolutionClassName[];  // data at 0x1b3d198
 extern const char kISUpsampleDynamicResolutionShaderName[];  // data at 0x1b3d178
 extern const char kUpsampleParametersConstant[];  // data at 0x1b3d1c8
-extern const char kSourceLowerCaseTexture[];  // data at 0x1af7cf8
 
 class BSImagespaceShaderISUpsampleDynamicResolution : public BSImagespaceShader
 {

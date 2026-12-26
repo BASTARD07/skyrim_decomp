@@ -8,6 +8,7 @@
 // One preprocessor definition handed to the shader compiler; a list ends with an all-null entry.
 struct ShaderMacro
 {
+    // Fills both fields of one definition.
     void Set(const char* a_name, const char* a_definition)
     {
         symbol = a_name;

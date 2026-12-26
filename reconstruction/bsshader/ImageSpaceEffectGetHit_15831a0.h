@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // ImageSpaceEffectGetHit: EXE_RTTI
 // ImageSpaceEffectGetHit::Function15831a0, GetHitState, GetHitState::pad00, GetHitState::strength12c, g_getHitState: GUESS(low)
-// unk90: GUESS(low)
+// unk90, entries: GUESS(low)
+// ImageSpaceTexture: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, labelled there
 // ImageSpaceEffect: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include <cstdint>
 
 #include "BSImagespaceShader_14f43e0.h"
+#include "BSImagespaceShaderLensFlare_152e670.h"
 
 struct GetHitState
 {
@@ -26,6 +28,8 @@ public:
     ~ImageSpaceEffectGetHit() override;  // declared only
     bool Function15831a0();  // compared: 0x15831a0
 
-    std::uint8_t unk90[0x68];  // 90
+    std::uint8_t unk90[8];  // 90
+    // Three texture slots, as in reconstruction/bsshader/ImageSpaceEffectGetHit_1582a10.h.
+    ImageSpaceTexture entries[3];  // 98
 };
 static_assert(sizeof(ImageSpaceEffectGetHit) == 0xF8, "ImageSpaceEffectGetHit size");

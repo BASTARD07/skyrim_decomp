@@ -2,17 +2,18 @@
 // Code origin: original implementation from the pinned slot body.
 // BSImagespaceShaderISSAOBlurV: EXE_RTTI
 // Unk_0D: GUESS(low)
-// kISSAOBlurVClassName, kISSAOBlurShaderName, kISSAOBlurVShaderName, kScreenInfosConstant, kSourceLowerCaseTexture: GUESS(low)
+// kISSAOBlurVClassName, kISSAOBlurShaderName, kISSAOBlurVShaderName, kScreenInfosConstant: GUESS(low)
+// kSourceLowerCaseTexture: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
+#include "BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h"
 
 extern const char kISSAOBlurVClassName[];  // data at 0x1b3b3b0
 extern const char kISSAOBlurShaderName[];  // data at 0x1b3b278
 extern const char kISSAOBlurVShaderName[];  // data at 0x1b3b3a0
 extern const char kScreenInfosConstant[];  // data at 0x1b3b288
-extern const char kSourceLowerCaseTexture[];  // data at 0x1af7cf8
 
 class BSImagespaceShaderISSAOBlurV : public BSImagespaceShader
 {

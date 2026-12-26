@@ -2,14 +2,15 @@
 // Code origin: original implementations from the pinned slot bodies.
 // BSImagespaceShaderGreyScale: EXE_RTTI
 // Unk_0D: GUESS(low)
-// kGreyScaleClassName, kISCopyShaderName, kISCopyGreyScaleShaderName, kColorSelectConstant: GUESS(low)
+// kGreyScaleClassName, kISCopyGreyScaleShaderName, kColorSelectConstant: GUESS(low)
+// kISCopyShaderName: from reconstruction/bsshader/BSImagespaceShaderCopy.h, labelled there
 // BSImagespaceShader, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
+#include "BSImagespaceShaderCopy.h"
 
 extern const char kGreyScaleClassName[];  // data at 0x1b34d28
-extern const char kISCopyShaderName[];  // data at 0x1b347f8
 extern const char kISCopyGreyScaleShaderName[];  // data at 0x1b34d18
 extern const char kColorSelectConstant[];  // data at 0x1b34d48
 

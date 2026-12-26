@@ -2,15 +2,16 @@
 // Code origin: original implementations from the pinned slot bodies.
 // BSImagespaceShaderISBasicCopy: EXE_RTTI
 // Unk_0D: GUESS(low)
-// kISBasicCopyClassName, kISBasicCopyShaderName, kSourceLowerCaseTexture: GUESS(low)
+// kISBasicCopyClassName, kISBasicCopyShaderName: GUESS(low)
+// kSourceLowerCaseTexture: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
+#include "BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h"
 
 extern const char kISBasicCopyClassName[];  // data at 0x1b38990
 extern const char kISBasicCopyShaderName[];  // data at 0x1b38980
-extern const char kSourceLowerCaseTexture[];  // data at 0x1af7cf8
 
 class BSImagespaceShaderISBasicCopy : public BSImagespaceShader
 {

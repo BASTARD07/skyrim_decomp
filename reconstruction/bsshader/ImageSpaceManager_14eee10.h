@@ -12,16 +12,21 @@
 // ImageSpaceEffectVolumetricLighting: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectVolumetricLighting_1550420.h defines ImageSpaceEffect a second time; the class in unmapped/support/ImageSpaceEffectVolumetricLighting_154fbc0.h has an array of its own at 0x30, inside the base class
 // ImageSpaceEffectBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectBlur_15832e0.h and _1584af0.h define ImageSpaceEffect a second time, _1583400.h NiTPrimitiveArray
 // BSImagespaceShaderCopyScaleBias: STANDIN EXE_RTTI; main's BSImagespaceShaderCopyScaleBias.h cannot be used here: its class has a member of its own at 0xD8, inside the base class, and the accepted source names it
-// RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24); its code is the accepted 0x14edaa0, which main only declares in a header; the original expands that code in place at most of the calls here, so the member has its body in this unit
-// SetUpMemoryManager, GetMemoryManager: GUESS(low); small helpers of this unit: the accessor of the allocator in two steps, a form that no header of main has
+// RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24); compared as 0x14edaa0 in reconstruction/unmapped/support/FreeFunction_14edaa0.cpp
+// SetUpMemoryManager, GetMemoryManager, operator new: GUESS(low); small helpers of this unit: the accessor of the allocator in two steps and the allocation that uses it, forms that no header of main has
 // ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, ImageBasedLensFlarePass, SeparableBlurPass, LightEffectCompositePass, CopySubRegionPass, DebugSnowPass, ExpPass, LightingCompositePass, PerlinNoisePass: GUESS(low)
 // ReflectionsRayTracingPass, AmbientOcclusionPass, AmbientOcclusionComputePass, IndirectLightingPass, SimpleColorPass, SnowSubsurfacePass, TemporalAntiAliasingPass, UpsampleDynamicResolutionPass, WaterBlendPass, UnderwaterMaskPass: GUESS(low)
-// SetRadius, SetBrightPass, SetHDR, unk00, unk90, unk94, unk95, g_volumetricLightingEnabled, context, blur, i, kCopyScaleBiasClassName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low)
+// SetRadius, SetBrightPass, SetHDR, unk90, unk94, unk95, unk98, unkA0, unkA4, unkA8, unkAC, entries, texture, g_volumetricLightingEnabled, context, blur, i, kCopyScaleBiasClassName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low)
 // a_size, a_effect, a_object, a_applyReflections, a_applyVolumetricLighting, a_basicCopy, a_blur, a_brightPass, a_compositeLensFlare, a_compositeLensFlareVolumetricLighting, a_compositeVolumetricLighting, a_copySubRegionCS, a_debugSnow, a_depthOfFieldBlurHCS, a_depthOfFieldBlurVCS, a_displayDepth, a_downsample, a_downsampleCS, a_downsampleIgnoreBrightest, a_downsampleIgnoreBrightestCS, a_exp, a_hdr, a_iblensFlares: GUESS(low)
 // a_lightingComposite, a_lightingCompositeMenu, a_lightingCompositeNoDirectionalLight, a_minify, a_minifyContrast, a_parallaxMaskBlurHCS, a_parallaxMaskBlurVCS, a_perlinNoise2DCS, a_perlinNoiseCS, a_radius, a_reflectionBlurHCS, a_reflectionBlurVCS, a_reflectionsDebugSpecMask, a_reflectionsRayTracing, a_saoBlurH, a_saoBlurHCS, a_saoBlurV, a_saoBlurVCS, a_saoCameraZ, a_saoCameraZAndMipsCS: GUESS(low)
 // a_saoCompositeFog, a_saoCompositeSAO, a_saoCompositeSAOFog, a_saoRawAO, a_saoRawAOCS, a_saoRawAONoTemporal, a_silComposite, a_silRawInd, a_simpleColor, a_snowSSS, a_temporalAA, a_temporalAA_UI, a_temporalAA_Water, a_underwaterMask, a_upsampleDynamicResolution, a_volumetricLightingBlurHCS, a_volumetricLightingBlurVCS, a_waterBlend: GUESS(low)
+// ShaderPass, shader, unk08, unk09, unk0C, unk10, unk11, unk14, unk18, unk20, unk24, unk28, unk2C, unk30, unk34, unk35, unk36, unk38, unk40, unk54, unk58, unk60, unk68, items, active, counters, values, threshold, scale, enableSAO, enabled, x, y, scaleX, scaleY, count, mask, offsets, mode: GUESS(low)
+// applyReflections, applyVolumetricLighting, basicCopy, blur, downsample, downsampleIgnoreBrightest, downsampleCS, downsampleIgnoreBrightestCS, iblensFlares, volumetricLightingBlurHCS, volumetricLightingBlurVCS, reflectionBlurHCS, reflectionBlurVCS, parallaxMaskBlurHCS, parallaxMaskBlurVCS, depthOfFieldBlurHCS, depthOfFieldBlurVCS, compositeVolumetricLighting, compositeLensFlare, compositeLensFlareVolumetricLighting: GUESS(low)
+// copySubRegionCS, debugSnow, exp, lightingComposite, lightingCompositeNoDirectionalLight, lightingCompositeMenu, perlinNoiseCS, perlinNoise2DCS, reflectionsRayTracing, reflectionsDebugSpecMask, saoBlurH, saoBlurV, saoCameraZ, saoCompositeSAO, saoCompositeFog, saoCompositeSAOFog, minify, minifyContrast, saoRawAO, saoRawAONoTemporal, saoBlurHCS, saoBlurVCS, saoCameraZAndMipsCS, saoRawAOCS: GUESS(low)
+// silComposite, silRawInd, simpleColor, displayDepth, snowSSS, temporalAA, temporalAA_UI, temporalAA_Water, upsampleDynamicResolution, waterBlend, underwaterMask: GUESS(low)
+// ImageSpaceTexture: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, labelled there
 // ImageSpaceManager, ImageSpaceEffectEnum, InitEffects, GetShader, effects: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// BSImagespaceShader, ImageSpaceEffect, SetAt, SetSize, Add, CreateShaders, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// NiRefObject, BSTArray, BSImagespaceShader, ImageSpaceEffect, SetAt, SetSize, Add, CreateShaders, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -92,7 +97,8 @@ public:
     ImageSpaceEffectRefraction();  // callee at 0x15654b0, declared only
     ~ImageSpaceEffectRefraction() override;  // declared only
 
-    std::uint8_t unk90[0x20];  // 90
+    // Member as in reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h.
+    ImageSpaceTexture unk90;  // 90
 };
 static_assert(sizeof(ImageSpaceEffectRefraction) == 0xB0, "ImageSpaceEffectRefraction size");
 
@@ -102,7 +108,8 @@ public:
     ImageSpaceEffectFullScreenBlur();  // callee at 0x1583e00, declared only
     ~ImageSpaceEffectFullScreenBlur() override;  // declared only
 
-    std::uint8_t unk90[0x60];  // 90
+    // Three texture slots, as in reconstruction/bsshader/ImageSpaceEffectFullScreenBlur_1583e00.h.
+    ImageSpaceTexture entries[3];  // 90
 };
 static_assert(sizeof(ImageSpaceEffectFullScreenBlur) == 0xF0, "ImageSpaceEffectFullScreenBlur size");
 
@@ -136,7 +143,13 @@ public:
     ImageSpaceEffectWaterDisplacement();  // callee at 0x155af40, declared only
     ~ImageSpaceEffectWaterDisplacement() override;  // declared only
 
-    std::uint8_t unk90[0x20];  // 90
+    // texture as in reconstruction/bsshader/ImageSpaceEffectWaterDisplacement_155c090.h; its constructor empties it again and releases what it held.
+    NiRefObject* texture;  // 90
+    void* unk98;           // 98
+    float unkA0;           // A0
+    float unkA4;           // A4
+    float unkA8;           // A8
+    float unkAC;           // AC
 };
 static_assert(sizeof(ImageSpaceEffectWaterDisplacement) == 0xB0, "ImageSpaceEffectWaterDisplacement size");
 
@@ -181,173 +194,298 @@ public:
 };
 
 // Each of these objects is made with some of the late shaders. That it runs them, and so every class name here, is a guess from the names of the shaders.
-class ApplyReflectionsPass
+
+// The members that several of the passes start with: the one shader and a flag.
+class ShaderPass
+{
+public:
+    BSImagespaceShader* shader;  // 00
+    bool unk08;                  // 08
+};
+static_assert(sizeof(ShaderPass) == 0x10, "ShaderPass size");
+
+class ApplyReflectionsPass : public ShaderPass
 {
 public:
     ApplyReflectionsPass(BSImagespaceShader* a_applyReflections);  // callee at 0x153dd30, declared only; accepted on main under another name
-
-    std::uint8_t unk00[0x10];  // 00
 };
+static_assert(sizeof(ApplyReflectionsPass) == 0x10, "ApplyReflectionsPass size");
 
 class ApplyVolumetricLightingPass
 {
 public:
     ApplyVolumetricLightingPass(BSImagespaceShader* a_applyVolumetricLighting);  // callee at 0x153df40, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x10];  // 00
+    BSImagespaceShader* applyVolumetricLighting;
+    bool unk08;
+    bool unk09;
 };
+static_assert(sizeof(ApplyVolumetricLightingPass) == 0x10, "ApplyVolumetricLightingPass size");
 
-class BasicCopyPass
+class BasicCopyPass : public ShaderPass
 {
 public:
     BasicCopyPass(BSImagespaceShader* a_basicCopy);  // callee at 0x153e420, declared only; accepted on main under another name
-
-    std::uint8_t unk00[0x10];  // 00
 };
+static_assert(sizeof(BasicCopyPass) == 0x10, "BasicCopyPass size");
 
 class ImageBasedLensFlarePass
 {
 public:
     ImageBasedLensFlarePass(BSImagespaceShader* a_blur, BSImagespaceShader* a_downsample, BSImagespaceShader* a_downsampleIgnoreBrightest, BSImagespaceShader* a_downsampleCS, BSImagespaceShader* a_downsampleIgnoreBrightestCS, BSImagespaceShader* a_iblensFlares);  // callee at 0x153e4a0, declared only
 
-    std::uint8_t unk00[0x88];  // 00
+    BSImagespaceShader* blur;
+    BSImagespaceShader* downsample;
+    BSImagespaceShader* downsampleIgnoreBrightest;
+    BSImagespaceShader* downsampleCS;
+    BSImagespaceShader* downsampleIgnoreBrightestCS;
+    BSImagespaceShader* iblensFlares;
+    bool unk30;
+    void* unk38;
+    ImageSpaceTexture unk40;
+    void* unk60;
+    ImageSpaceTexture unk68;
 };
+static_assert(sizeof(ImageBasedLensFlarePass) == 0x88, "ImageBasedLensFlarePass size");
 
 class SeparableBlurPass
 {
 public:
     SeparableBlurPass(BSImagespaceShader* a_volumetricLightingBlurHCS, BSImagespaceShader* a_volumetricLightingBlurVCS, BSImagespaceShader* a_reflectionBlurHCS, BSImagespaceShader* a_reflectionBlurVCS, BSImagespaceShader* a_parallaxMaskBlurHCS, BSImagespaceShader* a_parallaxMaskBlurVCS, BSImagespaceShader* a_depthOfFieldBlurHCS, BSImagespaceShader* a_depthOfFieldBlurVCS);  // callee at 0x1540300, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x48];  // 00
+    BSImagespaceShader* volumetricLightingBlurHCS;
+    BSImagespaceShader* volumetricLightingBlurVCS;
+    BSImagespaceShader* reflectionBlurHCS;
+    BSImagespaceShader* reflectionBlurVCS;
+    BSImagespaceShader* parallaxMaskBlurHCS;
+    BSImagespaceShader* parallaxMaskBlurVCS;
+    BSImagespaceShader* depthOfFieldBlurHCS;
+    BSImagespaceShader* depthOfFieldBlurVCS;
+    bool unk40;
 };
+static_assert(sizeof(SeparableBlurPass) == 0x48, "SeparableBlurPass size");
 
+// Layout as in reconstruction/unmapped/support/Obj1540ac0.h.
 class LightEffectCompositePass
 {
 public:
     LightEffectCompositePass(BSImagespaceShader* a_compositeVolumetricLighting, BSImagespaceShader* a_compositeLensFlare, BSImagespaceShader* a_compositeLensFlareVolumetricLighting);  // callee at 0x1540ac0, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x20];  // 00
+    BSImagespaceShader* compositeVolumetricLighting;
+    BSImagespaceShader* compositeLensFlare;
+    BSImagespaceShader* compositeLensFlareVolumetricLighting;
+    bool unk18;
 };
+static_assert(sizeof(LightEffectCompositePass) == 0x20, "LightEffectCompositePass size");
 
+// Members up to 38 as in reconstruction/unmapped/support/Obj1540d80.h.
 class CopySubRegionPass
 {
 public:
     CopySubRegionPass(BSImagespaceShader* a_copySubRegionCS);  // callee at 0x1540d80, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x68];  // 00
+    BSImagespaceShader* copySubRegionCS;
+    std::uint64_t unk08;
+    std::uint64_t unk10;
+    std::uint64_t unk18;
+    std::uint64_t unk20;
+    std::uint64_t unk28;
+    std::uint64_t unk30;
+    std::uint64_t unk38;
+    std::uint8_t unk40[0x28];
 };
+static_assert(sizeof(CopySubRegionPass) == 0x68, "CopySubRegionPass size");
 
-class DebugSnowPass
+class DebugSnowPass : public ShaderPass
 {
 public:
     DebugSnowPass(BSImagespaceShader* a_debugSnow);  // callee at 0x1540fa0, declared only; accepted on main under another name
-
-    std::uint8_t unk00[0x10];  // 00
 };
+static_assert(sizeof(DebugSnowPass) == 0x10, "DebugSnowPass size");
 
 class ExpPass
 {
 public:
     ExpPass(BSImagespaceShader* a_exp);  // callee at 0x15410e0, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x18];  // 00
+    BSImagespaceShader* exp;
+    bool unk08;
+    std::int32_t unk0C;
+    std::int32_t unk10;
 };
+static_assert(sizeof(ExpPass) == 0x18, "ExpPass size");
 
+// Layout as in reconstruction/bsshader/BSImagespaceShader_1541210.h.
 class LightingCompositePass
 {
 public:
     LightingCompositePass(BSImagespaceShader* a_lightingComposite, BSImagespaceShader* a_lightingCompositeNoDirectionalLight, BSImagespaceShader* a_lightingCompositeMenu);  // callee at 0x1541210, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x20];  // 00
+    BSImagespaceShader* lightingComposite;
+    BSImagespaceShader* lightingCompositeNoDirectionalLight;
+    BSImagespaceShader* lightingCompositeMenu;
+    std::uint32_t unk18;
 };
+static_assert(sizeof(LightingCompositePass) == 0x20, "LightingCompositePass size");
 
 class PerlinNoisePass
 {
 public:
     PerlinNoisePass(BSImagespaceShader* a_perlinNoiseCS, BSImagespaceShader* a_perlinNoise2DCS);  // callee at 0x1541630, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x18];  // 00
+    BSImagespaceShader* perlinNoiseCS;
+    BSImagespaceShader* perlinNoise2DCS;
+    bool unk10;
 };
+static_assert(sizeof(PerlinNoisePass) == 0x18, "PerlinNoisePass size");
 
+// Members as in reconstruction/unmapped/support/Owner1541850_1541850.h.
 class ReflectionsRayTracingPass
 {
 public:
     ReflectionsRayTracingPass(BSImagespaceShader* a_reflectionsRayTracing, BSImagespaceShader* a_reflectionsDebugSpecMask);  // callee at 0x1541850, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x38];  // 00
+    BSImagespaceShader* reflectionsRayTracing;
+    BSImagespaceShader* reflectionsDebugSpecMask;
+    bool unk10;
+    bool unk11;
+    BSTArray<void*> items;  // only the size of an element is known
+    bool unk30;
+    std::uint32_t unk34;
 };
+static_assert(sizeof(ReflectionsRayTracingPass) == 0x38, "ReflectionsRayTracingPass size");
 
+// Members as in reconstruction/bsshader/ImageSpaceManager_1541e20.h.
 class AmbientOcclusionPass
 {
 public:
     AmbientOcclusionPass(BSImagespaceShader* a_saoBlurH, BSImagespaceShader* a_saoBlurV, BSImagespaceShader* a_saoCameraZ, BSImagespaceShader* a_saoCompositeSAO, BSImagespaceShader* a_saoCompositeFog, BSImagespaceShader* a_saoCompositeSAOFog, BSImagespaceShader* a_minify, BSImagespaceShader* a_minifyContrast, BSImagespaceShader* a_saoRawAO, BSImagespaceShader* a_saoRawAONoTemporal);  // callee at 0x1541e20, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x70];  // 00
+    BSImagespaceShader* saoBlurH;
+    BSImagespaceShader* saoBlurV;
+    BSImagespaceShader* saoCameraZ;
+    BSImagespaceShader* saoCompositeSAO;
+    BSImagespaceShader* saoCompositeFog;
+    BSImagespaceShader* saoCompositeSAOFog;
+    BSImagespaceShader* minify;
+    BSImagespaceShader* minifyContrast;
+    BSImagespaceShader* saoRawAO;
+    BSImagespaceShader* saoRawAONoTemporal;
+    bool enableSAO;
+    std::uint32_t unk54;
+    std::uint64_t unk58[3];
 };
+static_assert(sizeof(AmbientOcclusionPass) == 0x70, "AmbientOcclusionPass size");
 
+// Members as in reconstruction/unmapped/support/Obj15434c0.h.
 class AmbientOcclusionComputePass
 {
 public:
     AmbientOcclusionComputePass(BSImagespaceShader* a_saoBlurHCS, BSImagespaceShader* a_saoBlurVCS, BSImagespaceShader* a_saoCameraZAndMipsCS, BSImagespaceShader* a_saoRawAOCS);  // callee at 0x15434c0, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x38];  // 00
+    BSImagespaceShader* saoBlurHCS;
+    BSImagespaceShader* saoBlurVCS;
+    BSImagespaceShader* saoCameraZAndMipsCS;
+    BSImagespaceShader* saoRawAOCS;
+    bool unk20;
+    std::uint32_t unk24;
+    bool unk28;
+    std::uint32_t unk2C;
+    std::uint32_t unk30;
+    bool unk34;
+    bool unk35;
+    bool unk36;
 };
+static_assert(sizeof(AmbientOcclusionComputePass) == 0x38, "AmbientOcclusionComputePass size");
 
 class IndirectLightingPass
 {
 public:
     IndirectLightingPass(BSImagespaceShader* a_silComposite, BSImagespaceShader* a_silRawInd);  // callee at 0x1543d00, declared only
 
-    std::uint8_t unk00[0x18];  // 00
+    BSImagespaceShader* silComposite;
+    BSImagespaceShader* silRawInd;
+    bool unk10;
+    std::uint32_t unk14;
 };
+static_assert(sizeof(IndirectLightingPass) == 0x18, "IndirectLightingPass size");
 
+// Members from 10 on as in reconstruction/leaves/ItemQueries.h.
 class SimpleColorPass
 {
 public:
     SimpleColorPass(BSImagespaceShader* a_simpleColor, BSImagespaceShader* a_displayDepth);  // callee at 0x1544640, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x40];  // 00
+    BSImagespaceShader* simpleColor;
+    BSImagespaceShader* displayDepth;
+    bool active;
+    std::uint8_t unk11[0x13];
+    float values[4];
+    float threshold;
+    float scale;
 };
+static_assert(sizeof(SimpleColorPass) == 0x40, "SimpleColorPass size");
 
+// Members as in reconstruction/unmapped/support/State1544a80.h.
 class SnowSubsurfacePass
 {
 public:
     SnowSubsurfacePass(BSImagespaceShader* a_snowSSS);  // callee at 0x1544a80, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x30];  // 00
+    BSImagespaceShader* snowSSS;
+    bool active;
+    std::uint32_t counters[9];
 };
+static_assert(sizeof(SnowSubsurfacePass) == 0x30, "SnowSubsurfacePass size");
 
+// Members as in reconstruction/unmapped/support/FreeFunction_1544d30.h.
 class TemporalAntiAliasingPass
 {
 public:
     TemporalAntiAliasingPass(BSImagespaceShader* a_temporalAA, BSImagespaceShader* a_temporalAA_UI, BSImagespaceShader* a_temporalAA_Water);  // callee at 0x1544d30, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x40];  // 00
+    BSImagespaceShader* temporalAA;
+    BSImagespaceShader* temporalAA_UI;
+    BSImagespaceShader* temporalAA_Water;
+    bool enabled;
+    float x;
+    float y;
+    float scaleX;
+    float scaleY;
+    std::uint32_t count;
+    std::uint32_t mask;
+    float offsets[2];
+    std::uint8_t mode;
 };
+static_assert(sizeof(TemporalAntiAliasingPass) == 0x40, "TemporalAntiAliasingPass size");
 
-class UpsampleDynamicResolutionPass
+class UpsampleDynamicResolutionPass : public ShaderPass
 {
 public:
     UpsampleDynamicResolutionPass(BSImagespaceShader* a_upsampleDynamicResolution);  // callee at 0x1546490, declared only; accepted on main under another name
-
-    std::uint8_t unk00[0x10];  // 00
 };
+static_assert(sizeof(UpsampleDynamicResolutionPass) == 0x10, "UpsampleDynamicResolutionPass size");
 
+// Members as in reconstruction/unmapped/support/Obj15466c0.h.
 class WaterBlendPass
 {
 public:
     WaterBlendPass(BSImagespaceShader* a_waterBlend);  // callee at 0x15466c0, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x10];  // 00
+    BSImagespaceShader* waterBlend;
+    bool unk08;
+    std::uint32_t unk0C;
 };
+static_assert(sizeof(WaterBlendPass) == 0x10, "WaterBlendPass size");
 
-class UnderwaterMaskPass
+class UnderwaterMaskPass : public ShaderPass
 {
 public:
     UnderwaterMaskPass(BSImagespaceShader* a_underwaterMask);  // callee at 0x1546e60, declared only; accepted on main under another name
 
-    std::uint8_t unk00[0x18];  // 00
+    void* unk10;
 };
+static_assert(sizeof(UnderwaterMaskPass) == 0x18, "UnderwaterMaskPass size");
 
 // The value inside the setting object that switches volumetric lighting on; the meaning is read from the effect it guards.
 extern bool g_volumetricLightingEnabled;  // data at 0x20d8ec0
