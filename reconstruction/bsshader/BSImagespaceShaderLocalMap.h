@@ -3,7 +3,7 @@
 // BSImagespaceShaderLocalMap: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kLocalMapClassName, kISLocalMapShaderName: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, kImageTexture, kTexelSizeConstant, name, originalShaderName, psConstantNames, samplerNames, unk130: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader, kImageTexture, kTexelSizeConstant: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"

@@ -3,7 +3,7 @@
 // BSImagespaceShaderGreyScale: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kGreyScaleClassName, kISCopyShaderName, kISCopyGreyScaleShaderName, kColorSelectConstant: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, SetSize, effectTextures, kImageTexture, name, originalShaderName, psConstantNames, samplerNames, unk130: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"

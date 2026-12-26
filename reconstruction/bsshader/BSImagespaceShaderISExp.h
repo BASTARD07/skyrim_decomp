@@ -3,7 +3,7 @@
 // BSImagespaceShaderISExp: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kISExpClassName, kISExpShaderName, kOriginalTexture: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, isComputeShader, kParamsConstant, name, originalShaderName, psConstantNames, samplerNames, unk1A0: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader, kParamsConstant: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"

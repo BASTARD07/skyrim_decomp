@@ -3,7 +3,7 @@
 // BSImagespaceShaderISBasicCopy: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kISBasicCopyClassName, kISBasicCopyShaderName, kSourceLowerCaseTexture: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, isComputeShader, name, originalShaderName, psConstantNames, samplerNames, unk1A0: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
@@ -21,7 +21,8 @@ public:
         effectTextures.SetSize(2);
         name = kISBasicCopyClassName;
         originalShaderName = kISBasicCopyShaderName;
-        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize() + 0));
+        // NOTE: original quirk: this shader adds no constant name, and the call that reserves room for them is made all the same.
+        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize()));
         samplerNames.Add(kSourceLowerCaseTexture);
         unk1A0 = true;
         isComputeShader = false;

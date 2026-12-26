@@ -3,7 +3,7 @@
 // BSImagespaceShaderISPerlinNoise2DCS: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kISPerlinNoise2DCSClassName, kISPerlinNoiseCSShaderName, kISPerlinNoise2DCSShaderName, kTex3DSizeConstant, kOutDensityTextureTexture: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, isComputeShader, name, originalShaderName, psConstantNames, uavNames, unk1A0: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"

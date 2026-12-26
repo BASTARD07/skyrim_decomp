@@ -28,7 +28,7 @@
 // imageBasedLensFlarePass, separableBlurPass, lightEffectCompositePass, copySubRegionPass, debugSnowPass, expPass, lightingCompositePass, perlinNoisePass: GUESS(low)
 // reflectionsRayTracingPass, ambientOcclusionPass, ambientOcclusionComputePass, indirectLightingPass, simpleColorPass, snowSubsurfacePass, temporalAntiAliasingPass, upsampleDynamicResolutionPass: GUESS(low)
 // waterBlendPass, underwaterMaskPass, a_effect, a_object, InitEffects, GetShader, unk00, unk38: GUESS(low)
-// modData, unk160: GUESS(low)
+// modData, unk160: GUESS(low); guess: CommonLibSSE-NG has the modifier values inside a data member of the manager at this offset
 // ImageSpaceModData, data: from reconstruction/skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4720.h, labelled there
 // BSImagespaceShader, ImageSpaceEffect, NiTPrimitiveArray: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
@@ -209,7 +209,7 @@ public:
 
     void SetupEffects();  // compared: 0x14edb20
     void InitEffects();   // compared: 0x14eee10
-    void RegisterEffect(std::uint32_t a_effect, ImageSpaceEffect* a_object);  // matched: 0x14edaa0
+    void RegisterEffect(std::uint32_t a_effect, ImageSpaceEffect* a_object);  // the code of the accepted 0x14edaa0
 
     // The shader registered under a number.
     BSImagespaceShader* GetShader(std::uint32_t a_effect) { return static_cast<BSImagespaceShader*>(effects.data[a_effect]); }

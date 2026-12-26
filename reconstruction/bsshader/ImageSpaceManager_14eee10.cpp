@@ -1,17 +1,15 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers, names of the FO4 and FNV sibling sources and of a sibling symbol map by way of the included headers; the array and shader classes of reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; the executable's run-time type information; community names by way of the included ImageSpaceManager.h; the origin check reports one short helper as similar to a FO4 sibling source; the classes, functions and globals of the included headers, labelled there).
+// Code origin: original reconstruction from the pinned image listing; the constructor body in the header follows the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled in this unit's header
+// SPDX-License-Identifier: CC0-1.0
 // Labels: ImageSpaceManager_14eee10.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check)
-// Adapted bodies: ImageSpaceManager::RegisterEffect does what the matched 0x14edaa0 (reconstruction/unmapped/support/FreeFunction_14edaa0.cpp) does, written over the array method of the matched 0x150b880
+// Adapted bodies: none
 // 0x14eee10 ImageSpaceManager::InitEffects
+// CI hash: 0x14eee10 ?InitEffects@ImageSpaceManager@@QEAAXXZ
 #include "ImageSpaceManager_14eee10.h"
 
 #include <cstddef>
 #include <cstdint>
-
-// The value inside the setting object that switches volumetric lighting on; the meaning is read from the effect it guards.
-extern bool g_volumetricLightingEnabled;  // data at 0x20d8ec0
 
 // Runs the allocator's one-time setup while it is still open.
 inline void SetUpMemoryManager()
@@ -34,7 +32,7 @@ inline void* operator new(std::size_t a_size)
     return GetMemoryManager().Allocate(a_size, 0, false);
 }
 
-// Puts an effect or a shader under its number in the list.
+// Puts an effect or a shader under its number in the list. The same code is accepted on main as 0x14edaa0.
 void ImageSpaceManager::RegisterEffect(std::uint32_t a_effect, ImageSpaceEffect* a_object)
 {
     effects.SetAt(a_effect, a_object);
@@ -60,7 +58,7 @@ void ImageSpaceManager::InitEffects()
         RegisterEffect(VolumetricLighting, new ImageSpaceEffectVolumetricLighting());
     }
 
-    // Seven radii of blur, each in three kinds: plain, bright parts only, and for targets without high range.
+    // Seven sizes of blur, each in three kinds; the names of their numbers call the second and third bright pass and non-HDR.
     for (int i = 0; i < 7; ++i) {
         ImageSpaceEffectBlur* blur = new ImageSpaceEffectBlur();
         blur->SetRadius(i + 1);
@@ -198,7 +196,7 @@ void ImageSpaceManager::InitEffects()
     RegisterEffect(ISWaterBlend, new BSImagespaceShaderISWaterBlend());
     RegisterEffect(ISUnderwaterMask, new BSImagespaceShaderISUnderwaterMask());
 
-    // The late shaders are handed to the objects that run them.
+    // Each of these objects gets the late shaders it is made with; what the objects do is a guess.
     applyReflectionsPass = new ApplyReflectionsPass(GetShader(ISApplyReflections));
     applyVolumetricLightingPass = new ApplyVolumetricLightingPass(GetShader(ISApplyVolumetricLighting));
     basicCopyPass = new BasicCopyPass(GetShader(ISBasicCopy));

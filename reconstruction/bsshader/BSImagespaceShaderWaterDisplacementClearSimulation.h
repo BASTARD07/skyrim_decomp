@@ -3,7 +3,7 @@
 // BSImagespaceShaderWaterDisplacementClearSimulation: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kWaterDisplacementClearSimulationClassName, kISWaterDisplacementClearSimulationShaderName: GUESS(low)
-// BSImagespaceShader, CreateShaders, SetSize, effectTextures, kISWaterDisplacementShaderName, name, originalShaderName, unk88: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader, kISWaterDisplacementShaderName: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
