@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling, named by the origin check only; gamebryo/nimain/BSVisitControl.h, labelled there).
 // Code origin: original reconstruction written from the pinned image listing; the walk follows TraverseScenegraphObjects of gamebryo/nimain/FreeFunction_6b8be0.h; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ae0000_b_o2.cpp:494 resembles TraverseScenegraphNodes (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
@@ -7,7 +7,8 @@
 // BSVisitControl, kContinue, kStop: from gamebryo/nimain/BSVisitControl.h, labelled there
 // BeamEventSink, BeamEventSource, BeamGeomExtraData, g_proceduralGeomExtraName, AddEventSink, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk120, unk08, data: GUESS(low)
 // TraverseScenegraphNodes, Visitor: GUESS(low); after main's TraverseScenegraphObjects, for nodes only
-// RegisterProceduralGeomSinksVisitor: GUESS(low); after the CrashLogger PDB name of 0x7e0970, BeamProjectile::RegisterProceduralGeomSinks
+// BeamProjectile::RegisterProceduralGeomSinks: CRASHLOGGER_PDB(59818@2026.10.24)
+// RegisterProceduralGeomSinksVisitor: GUESS(low); after that name of 0x7e0970
 // a_name, a_object, a_sink, a_visitor, a_node, child, count, extra, i, node, result, sink: GUESS(low) STANDIN; placeholder names
 // sink1E0: GUESS(low) STANDIN; placeholder names
 // Adapted bodies: TraverseScenegraphNodes, whose walk follows TraverseScenegraphObjects of reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h

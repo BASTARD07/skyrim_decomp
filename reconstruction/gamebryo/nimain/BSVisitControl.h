@@ -1,4 +1,4 @@
-// Source exposure: community declarations (CommonLibSSE-NG).
+// Source exposure: community-headers (CommonLibSSE-NG).
 // Code origin: declaration as CommonLibSSE-NG has it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSVisitControl, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
