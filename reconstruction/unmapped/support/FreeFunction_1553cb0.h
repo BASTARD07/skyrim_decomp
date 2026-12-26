@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function1553cb0, PtrArray_1553cb0::SetAt.
 // owner, node, count, i, link, first: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// base, maxSize, size, esize, object, arg, index, element, nodes, objects, links, indices, children: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// SetAt: GUESS(low); members, locals and parameters spelled as in the f4_decomp body
-// Function1553cb0, Owner_1553cb0, Node_1553cb0, PtrArray_1553cb0, ChildLink_1553cb0: GUESS(low); the body and the type spellings follow the f4_decomp file
+// base, maxSize, size, esize, object, arg, index, element, nodes, objects, links, indices, children: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
+// SetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
+// Function1553cb0: GUESS(low); the name is our own, the body is adapted from the file named in the .cpp
+// Owner_1553cb0, Node_1553cb0, PtrArray_1553cb0, ChildLink_1553cb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
 // Function1555120: GUESS(low); declared in bscore/Unlock1555120.h
 // unk00, unk16, unk28, unk70: GUESS(low)
 // Unlock1555120: from bscore/Unlock1555120.h, labelled there

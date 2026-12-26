@@ -10,7 +10,7 @@
 // Resemblance: the origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT); that file was not opened while drafting and nothing was adapted from it.
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of NiPoint3, with the names that gamebryo/nimain/NiPoint3.h labels so
 // squared, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// Dot: GUESS(low); as in the momusdigital/f4_decomp code that NiPSysSphericalCollider_fba5f0.cpp names
+// Dot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file that NiPSysSphericalCollider_fba5f0.cpp names
 // scale: GUESS(low); own name, by its use
 #pragma once
 

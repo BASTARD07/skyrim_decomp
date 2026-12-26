@@ -7,7 +7,7 @@
 // TESForm: from declarations/TESForm.h, labelled there
 // BaseFormComponent: from declarations/BaseFormComponent.h, labelled there
 // EffectSetting, TESFullName, GetFullNameLength, GetFullName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IsInList, CompareNames: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// IsInList, CompareNames: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // Owner14cd50, Function14cd50, List14cd50, g_effects2076650, unk08, a_excluded, a_sortByName, a_list, a_item, a_left, a_right, node, item, result, added, current, previous, inserted, left, right: GUESS(low)
 #pragma once
 

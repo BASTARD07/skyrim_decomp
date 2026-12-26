@@ -11,6 +11,7 @@
 // Reports whether the object's type is the wanted one or derives from it.
 static inline bool IsOfType_1d4880(const NiAVObject* a_object, const TypeRecord_1d4880* a_wanted)
 {
+    // The original reads the base record's address at 08 of every record it meets; the merged NiRTTI declares only the name before it.
     for (const TypeRecord_1d4880* type = static_cast<const TypeRecord_1d4880*>(a_object->GetRTTI()); type; type = type->baseRecord) {
         if (type == a_wanted) {
             return true;

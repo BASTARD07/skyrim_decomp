@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function34b9f0.
 // data, input, length, written, token, function, arguments: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// questScript, lineNumber, line, size, offset, output, outputSize, scriptError, text, reference, kind, opcode, variable, form, referenceFunction, paramCount, parameters, compile: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// questScript, lineNumber, line, size, offset, output, outputSize, scriptError, text, reference, kind, opcode, variable, form, referenceFunction, paramCount, parameters, compile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // Function34b9f0: GUESS(low); the name is our own, the body is adapted from the f4_decomp file
-// ScriptLine_34b9f0, ScriptToken_34b9f0, CompileFunction_34b9f0: GUESS(low); the words are those of the f4_decomp file named in the .cpp, not known as names of the engine
-// ScriptCompiler_34b9f0, ScriptCompileData_34b9f0, ScriptFunction_34b9f0, ScriptParameter_34b9f0: GUESS(low); the words are those of the f4_decomp file named in the .cpp, not known as names of the engine
+// ScriptLine_34b9f0, ScriptToken_34b9f0, CompileFunction_34b9f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
+// ScriptCompiler_34b9f0, ScriptCompileData_34b9f0, ScriptFunction_34b9f0, ScriptParameter_34b9f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
 // Function34bfd0, Function34a130, Function347400, g_table_208d130, g_table1_34b9f0, unk00, unk48, unk410, unk30, unk40, c, g_text1_34b9f0, g_text2_34b9f0, g_text3_34b9f0: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // isalpha: OBSERVED; C runtime import
 #pragma once

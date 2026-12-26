@@ -6,9 +6,9 @@
 // NiPoint3, NiBound, NiBound::Merge, NiAVObject, NiNode: from gamebryo/nimain/NiNode_ee24d0.h, labelled there
 // NiPSysBoundUpdateModifier, m_sUpdateSkip, FuncFa8f20: GUESS(low); named as in gamebryo/niparticle/NiPSysBoundUpdateModifier_fa7db0.h
 // g_pointOrigin331c458: GUESS(low); named as in gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h
-// MeshParticleData_fa8580: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// MeshParticleData_fa8580: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
 // updateIndex, bounds, data, requested, stride, bound, index, radius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// capacity, active, radii, sizes, node: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// capacity, active, radii, sizes, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // Functionfa8580, MinInt, MaxInt, needed, a_left, a_right, a_value, unk00, unk10, unk14, unk18, unk34, unk50, unk78, unk7E, unk80: GUESS(low)
 // _data, center, children, worldBound: from gamebryo/nimain/NiNode_ee24d0.h, labelled there
 #pragma once

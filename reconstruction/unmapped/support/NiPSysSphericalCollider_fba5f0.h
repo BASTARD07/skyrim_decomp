@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPSysSphericalCollider_fba5f0::Resolve.
 // velocity, hit, delta, radiusSquared, radialDifference, inside, travelTime, speedSquared, nearest, missSquared, next: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiPSysSphericalCollider_fba5f0::Resolve, m_fRadiusSq, m_kPosition, m_kCollisionPoint, m_fCollisionTime, m_pkParticleInfo, m_kVelocity, fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiPSysSphericalCollider_fba5f0::Resolve, m_fRadiusSq, m_kPosition, m_kCollisionPoint, m_fCollisionTime, m_pkParticleInfo, m_kVelocity, fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // NiPSysSphericalCollider_fba5f0: STANDIN GUESS(low); partial view of NiPSysSphericalCollider (gamebryo/niparticle/NiPSysSphericalCollider_fba260.h): what the code uses
 // NiPSysCollider_fba5f0: STANDIN GUESS(low); partial view of NiPSysCollider (gamebryo/niparticle/NiPSysCollider.h): what the code uses
 // NiRefObject_fba5f0: STANDIN GUESS(low); partial view of NiRefObject (declarations/NiRefObject.h): what the code uses

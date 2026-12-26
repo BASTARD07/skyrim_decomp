@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation.
 // tri, vertices, det, invDet, dx1, dx2, dy1, dy2, dx0, dy0, w0, w1, w2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BSNavmesh_11e3a50::ComputeTriangleZForLocation, data, Location, ausTriangleIndex, arLocation, arfRetZCoord: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSNavmesh_11e3a50::ComputeTriangleZForLocation, data, Location, ausTriangleIndex, arLocation, arfRetZCoord: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // BSNavmesh_11e3a50: STANDIN GUESS(low); partial view of BSNavmesh (skyrim_shared/pathfinding/BSNavmesh.h): what the code uses
 // BSIntrusiveRefCounted_11e3a50: STANDIN GUESS(low); partial view of BSIntrusiveRefCounted (bscore/BSTArray_585690.h): what the code uses
 // NiPoint3, x, y, z: from unmapped/support/NiPoint3_11ec460.h, labelled there
