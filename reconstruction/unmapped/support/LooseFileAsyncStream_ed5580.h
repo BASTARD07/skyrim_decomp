@@ -51,7 +51,8 @@ namespace BSResource
 
         FunctorType   functor;     // 00
         std::uint64_t unk08[0x7];  // 08
-        volatile long openCount;   // 40; volatile: DoOpen increments it with an interlocked operation
+        // volatile: DoOpen increments it with an interlocked operation
+        volatile long openCount;   // 40
         std::uint32_t unk44;       // 44
     };
     static_assert(sizeof(LooseFileAsyncBase) == 0x48, "LooseFileAsyncBase size");

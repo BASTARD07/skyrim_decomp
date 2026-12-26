@@ -24,8 +24,8 @@ namespace BSResource
 {
     enum class SeekMode;
 
-    // Callee at 0xed44c0, a method of the location; its name and signature are a guess, that it opens an asynchronous stream is
-    // read from the image. The merged LooseFileLocation does not declare it.
+    // Callee at 0xed44c0, declared only. It gets the location as its first argument; whether it is a method of that class is not
+    // established. The name and the other parameters are guesses.
     ErrorCode Functioned44c0(LooseFileLocation* a_location, const char* a_prefix, const char* a_name, BSTSmartPointer<AsyncStream>& a_stream,
         Location*& a_usedLocation, bool a_writable);
 
