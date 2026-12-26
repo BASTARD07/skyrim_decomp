@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through thirdparty/scaleform/GFxMovieRoot.h, community headers labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: twins of the matched 0xe1eb70 (unmapped/support/Ownere1eb70_e1eb70) with the members 0x18 bytes earlier: one template written from that source.
-// Adapted bodies: none.
+// Adapted bodies: Remove follows the matched Ownere1eb70::Functione1eb70 in unmapped/support/Ownere1eb70_e1eb70.cpp.
 // GArrayBase, GArrayDataBase::data, GArrayDataBase::size, GArrayBase::data, GetSize, RemoveAt, operator[], gGlobalHeap, GMemoryHeap, Free: from thirdparty/scaleform/GFxMovieRoot.h, labelled there
 // ItemOwner, ItemOwnerList, Remove, a_block, a_item, unk00, isList, value, single, list, last, i, Held_11a4a70, Held_11a4b90: GUESS(low) STANDIN; only what the code uses is declared
 #pragma once
@@ -44,3 +44,8 @@ public:
         ItemOwnerList<Item>* list;
     } value;  // 30
 };
+
+// Stands for the owners of either item type in the layout checks.
+struct ItemOwnerProbe;
+static_assert(offsetof(ItemOwner<ItemOwnerProbe>, isList) == 0x28, "isList offset");
+static_assert(offsetof(ItemOwner<ItemOwnerProbe>, value) == 0x30, "value offset");
