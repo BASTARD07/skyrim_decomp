@@ -7,7 +7,7 @@
 // Object_f10460, Plane_f10460, Pair_f10460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // Object_f10460::plane, Object_f10460::children: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // camera, culler: GUESS(low)
-// GetWorldDirection: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); chosen here, and the sibling has the same name
+// GetWorldDirection: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
 // unk00, unk110, unk120: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // NiCamera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its base and size, the lens is left as bytes
 // Cull, NiAVObject, NiCullingProcess, NiPoint3, x, y, z, world, rotate, translate, GetCol: from gamebryo/nimain/NiNode_ee1560.h, labelled there

@@ -134,6 +134,7 @@ public:
 class AsyncFunctor_eda0f0
 {
 public:
+    // Starts a read at the current position and waits until it is done; a source opened for writing refuses.
     BSResource::ErrorCode Read(void* a_buffer, std::uint64_t a_bytes, std::uint64_t& a_read) const
     {
         BSResource::ErrorCode result = source.ptr->flags & kWriteMode_eda0f0 ? kUnsupported_eda0f0 : source.ptr->DoStartRead(a_buffer, a_bytes, position);
