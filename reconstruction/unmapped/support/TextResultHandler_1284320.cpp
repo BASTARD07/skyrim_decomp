@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x1284320 TextResultHandler_1284320::OnFinished
-#include "TextRequest_1284320.h"
+#include "TextResultHandler_1284320.h"
 
 // Moves the result out of the caller's object and handles it.
 void TextResultHandler_1284320::OnFinished(TextResult_1284320&& a_result)

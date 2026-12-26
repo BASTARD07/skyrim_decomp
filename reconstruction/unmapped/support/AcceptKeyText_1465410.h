@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // AcceptKeyText_1465410, Digest_1465410: GUESS(low) STANDIN
-// a_text, AppendText, Append, a_count, static_assert, Update, a_data, a_size, Finish, state, digest, unk1B4, text, offsetof, g_protocolText1b1ab28, CountCharacters_128eb90, EncodeBase64_14078b0, MakeAcceptKey_1465410, a_key: GUESS(low)
+// a_text, AppendText, Append, a_count, Update, a_data, a_size, Finish, state, digest, unk1B4, text, g_protocolText1b1ab28, EncodeBase64_14078b0, MakeAcceptKey_1465410, a_key: GUESS(low)
+// StrLen_128eb90, a_str: GUESS(low); as in the merged FreeFunction_12a2130.h
 // GrowingText, data, size: from the included headers, labelled there
 #pragma once
 
@@ -42,7 +43,7 @@ static_assert(sizeof(Digest_1465410) == 0x220, "Digest_1465410 size");
 
 extern "C" const char g_protocolText1b1ab28[];  // data at 0x1b1ab28; the fixed text that the WebSocket standard adds to a key
 
-std::size_t CountCharacters_128eb90(const char* a_text);                                           // callee at 0x128eb90
+std::size_t StrLen_128eb90(const char* a_str);                                            // callee at 0x128eb90
 bool        EncodeBase64_14078b0(const void* a_data, std::size_t a_size, AcceptKeyText_1465410& a_text);  // callee at 0x14078b0
 
 // The answer to the key of a client that opens a WebSocket connection.

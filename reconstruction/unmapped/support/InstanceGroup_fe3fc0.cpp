@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0xfe2ae0; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; this project's unit for 0xfe2ae0; the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xfe3fc0 InstanceGroup_fe3fc0::InstanceGroup_fe3fc0

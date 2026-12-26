@@ -1,6 +1,6 @@
-// Source exposure: mixed (this project's unit for 0x665080; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers; the pinned image listing and its run-time type information).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xed5b40 LooseFileStream_ed5b40::DoClone

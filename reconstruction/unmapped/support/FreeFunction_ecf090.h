@@ -1,8 +1,8 @@
-// Source exposure: mixed (this project's unit for 0x4f13f0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PathId_ecf090, ExtensionIndex_ecf090, ExtensionTable_ecf090, ArchiveSearch_ecf090: GUESS(low) STANDIN
-// a_path, file, extension, folder, g_extensionTable331b540, FindIndex_ed2250, a_table, a_extension, a_index, LookUp_ecd6d0, a_id, a_entry, Find, unk00, static_assert, t_lastIndex, t_lastExtension, FindFile_ecf090, GetIndex, found, id, index, search: GUESS(low)
+// a_path, file, extension, folder, g_extensionTable331b540, FindIndex_ed2250, a_table, a_extension, a_index, LookUp_ecd6d0, a_id, a_entry, Find, unk00, t_lastIndex, t_lastExtension, FindFile_ecf090, GetIndex, found, id, index, search: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // TextEntry_1284320, TextEntries_1284320, TextResponse_1284320, TextResult_1284320, StoredText_1284320, TextKeeper_1284320, TextResultCallback_1284320, TextResultHandler_1284320: GUESS(low) STANDIN
-// GetText, textCapacityEnd, textBegin, textRoom, unk0000, textEnd, textLength, InRoom, blockBegin, blockEnd, Data, room, blockCapacityEnd, count, unk000, entries, static_assert, offsetof, a_other, requestId, holder, result, info, service, Set, a_text, a_maxLength, c_str, data, size, capacity, unk00, text, TextCallback_1284320, a_result, response, target, keeper, base, request, dynamic_cast, code, inRoom, OnFinished, move: GUESS(low)
+// GetText, textCapacityEnd, textBegin, textRoom, unk0000, textEnd, textLength, InRoom, blockBegin, blockEnd, Data, room, blockCapacityEnd, count, unk000, entries, a_other, requestId, holder, result, info, service, Set, a_text, a_maxLength, c_str, data, size, capacity, unk00, text, TextCallback_1284320, a_result, response, target, keeper, base, request, code, inRoom, OnFinished: GUESS(low)
 // HeldObject_133a5f0, object, bnet, HttpResponseInfo, g_emptyText1b58020, BSPlatform, BNetResult, BSAsyncRequest, BSAsyncRequestBase, LogResponse_12b1ec0, FindRequest_12b2b60, LookupCode_12b4840, RemoveRequest_12b2ef0, callback: from the included headers, labelled there
 #pragma once
 

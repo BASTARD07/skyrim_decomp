@@ -1,8 +1,8 @@
-// Source exposure: mixed (this project's unit for 0x1272850; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SharedItem_125e360, ItemPlace_125e360, ItemArray_125e360, ItemList_125e360: GUESS(low) STANDIN
-// unk00, order, shared_ptr, a_at, at, a_other, begin, count, items, end, capacity, unk0C, FindLast, unk000, last, place: GUESS(low)
+// unk00, order, a_at, at, a_other, begin, count, items, end, capacity, unk0C, FindLast, unk000, last, place: GUESS(low)
 #pragma once
 
 #include <cstdint>

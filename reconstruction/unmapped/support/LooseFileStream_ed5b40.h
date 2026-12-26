@@ -1,8 +1,10 @@
-// Source exposure: mixed (this project's unit for 0x665080; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
-// LooseFileStreamBase_ed5b40, StreamPart_ed5b40, StreamPointer_ed5b40, LooseFileStream_ed5b40: GUESS(low) STANDIN
-// a_other, directory, folder, name, file, static_assert, a_stream, stream, kKeptFlags, size, flags, Slot01, Slot02, Slot03, Slot04, DoClone, a_copy, unk14, unk48, unk50, unk58, a_size, Instance, Allocate, a_memory, kStreamContext, context: GUESS(low)
+// Source exposure: mixed (community headers; the pinned image listing and its run-time type information).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// LooseFileStream_ed5b40, LooseFileStreamBase_ed5b40, StreamPart_ed5b40: EXE_RTTI STANDIN; views of LooseFileStream, LooseFileStreamBase and BSResource::StreamBase
+// DoClone, prefix, dirName, fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StreamPointer_ed5b40: GUESS(low) STANDIN
+// a_other, file, a_stream, stream, kKeptFlags, size, flags, Slot01, Slot02, Slot03, Slot04, a_copy, unk14, unk48, unk50, unk58, a_size, Instance, Allocate, a_memory, kStreamContext, context: GUESS(low)
 // AutoMemContext, BSFixedString, MemoryManager, BSSystemFile_ed5cd0: from the included headers, labelled there
 #pragma once
 
@@ -20,18 +22,18 @@ class LooseFileStreamBase_ed5b40
 public:
     // A copy has the same path and a file of its own, which is not open yet.
     LooseFileStreamBase_ed5b40(const LooseFileStreamBase_ed5b40& a_other) :
-        directory(a_other.directory),
-        folder(a_other.folder),
-        name(a_other.name)
+        prefix(a_other.prefix),
+        dirName(a_other.dirName),
+        fileName(a_other.fileName)
     {
     }
 
     virtual ~LooseFileStreamBase_ed5b40();  // 00
 
-    BSFixedString       directory;  // 08
-    BSFixedString       folder;     // 10
-    BSFixedString       name;       // 18
-    BSSystemFile_ed5cd0 file;       // 20
+    BSFixedString       prefix;    // 08
+    BSFixedString       dirName;   // 10
+    BSFixedString       fileName;  // 18
+    BSSystemFile_ed5cd0 file;      // 20
 };
 static_assert(sizeof(LooseFileStreamBase_ed5b40) == 0x30, "LooseFileStreamBase_ed5b40 size");
 

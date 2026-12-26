@@ -1,8 +1,8 @@
-// Source exposure: mixed (this project's unit for 0x262530; the pinned image listing).
+// Source exposure: mixed (community headers; this project's unit for 0x262530; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: QueueModelsImpl follows BGSHazard::QueueModelsImpl of the merged skyrim_shared/forms/BGSHazard_262530.cpp, which follows a CC0-1.0 sibling.
 // 0x28d7f0 TESObjectWEAP_28d7f0::QueueModelsImpl
 #include "TESObjectWEAP_28d7f0.h"
 

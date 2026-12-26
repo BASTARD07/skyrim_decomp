@@ -1,8 +1,13 @@
-// Source exposure: mixed (this project's unit for 0xfe2ae0; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; this project's unit for 0xfe2ae0; the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing; the form follows that unit.
-// SPDX-License-Identifier: CC0-1.0
-// VertexBuffer, BSMultiBoundAABB_fe3fc0, StreamRenderer_fe3fc0, InstanceGroup_fe3fc0: GUESS(low) STANDIN
-// a_center, a_size, center, size, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, unk18, unk28, unk38, static_assert, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, CreateStream, a_data, a_unused, g_streamRenderer331d7c0, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance, bound, vertexBuffer, triCount, instanceCount, isVisible: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSMultiBoundAABB_fe3fc0: EXE_RTTI STANDIN; a view of BSMultiBoundAABB
+// InstanceGroup_fe3fc0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a view of BSMultiStreamInstanceTriShape::InstanceGroup
+// vertexBuffer, triCount, instanceCount, isVisible: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_center, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance: as in the merged BSMultiStreamInstanceTriShape_fe2ae0.h, labelled there
+// center, size, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StreamRenderer_fe3fc0, VertexBuffer: GUESS(low) STANDIN
+// a_size, unk18, unk28, unk38, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, CreateStream, a_data, a_unused, g_streamRenderer331d7c0, bound: GUESS(low)
 // BSMultiBoundShape, NiPoint3: from the included headers, labelled there
 #pragma once
 
@@ -11,7 +16,7 @@
 
 #include <cstdint>
 
-struct VertexBuffer;
+class VertexBuffer;
 
 // The bounds of a group. The merged views of this class lack the constructor from a centre and a size.
 class BSMultiBoundAABB_fe3fc0 : public BSMultiBoundShape

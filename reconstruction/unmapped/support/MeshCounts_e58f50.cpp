@@ -2,9 +2,9 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: MultiplySizes repeats GRenderVertexCounts::MultiplySizes of the merged thirdparty/scaleform/GRenderVertexCounts_e58af0.cpp.
 // 0xe58f50 MeshCounts_e58f50::Multiply
-#include "GRenderVertexCounts_e58f50.h"
+#include "MeshCounts_e58f50.h"
 
 // Makes every size of every group larger by the same factor. The merged MultiplySizes has the same body.
 static inline void MultiplySizes(GRenderVertexCounts& a_counts, std::uint32_t a_factor)

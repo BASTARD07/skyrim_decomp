@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: none
+// Adapted bodies: RenderEffect_14ee2b0 repeats the inline function RenderEffect_14ee060 of the merged unmapped/support/FreeFunction_14ee060.cpp and adds a check for null.
 // 0x14ee2b0 RenderEffect_14ee2b0
 #include "FreeFunction_14ee2b0.h"
 

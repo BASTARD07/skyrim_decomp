@@ -1,8 +1,10 @@
-// Source exposure: mixed (this project's unit for 0x1291880; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FixedText_12531b0, SessionText_12531b0, TargetText_12531b0, PlatformResult_12531b0, BSBethesdaPlatform_12531b0: GUESS(low) STANDIN
-// data, length, capacity, c_str, buffer, static_assert, GetText, a_text, unk00, Format, a_format, Set, a_maxLength, size, kDone, kNotConnected, kNotStarted, g_identifierFormat1acd550, GetSessionId, unk08, started, connected, unk0B, session, offsetof, result, text: GUESS(low)
+// BSBethesdaPlatform_12531b0: EXE_RTTI STANDIN; a partial view of BSPlatform::BSBethesdaPlatform
+// FixedText_12531b0, SessionText_12531b0, TargetText_12531b0, PlatformResult_12531b0: GUESS(low) STANDIN
+// data, length, capacity, c_str, buffer, GetText, a_text, unk00, Format, a_format, Set, a_maxLength, size, kDone, kPlatformOff, kNotEnabled, g_identifierFormat1acd550, GetSessionId, unk08, unk0B, session, result, text: GUESS(low)
+// enabled, bEnablePlatform: as in the merged BSBethesdaPlatform_1253010.h and BSBethesdaPlatform_12543a0.h, labelled there
 // g_emptyText1b58020: from the included headers, labelled there
 #pragma once
 
@@ -61,8 +63,8 @@ struct TargetText_12531b0
 enum class PlatformResult_12531b0
 {
     kDone = 0,
-    kNotConnected = 3,
-    kNotStarted = 4
+    kPlatformOff = 3,
+    kNotEnabled = 4
 };
 
 extern const char g_identifierFormat1acd550[];  // data at 0x1acd550
@@ -75,10 +77,10 @@ public:
 
     PlatformResult_12531b0 GetSessionId(TargetText_12531b0& a_text);  // compared: 0x12531b0
 
-    std::uint8_t        unk08;  // 08
-    bool                started;    // 09; guess
-    bool                connected;  // 0A; guess
-    std::uint8_t        unk0B[77];  // 0B
-    SessionText_12531b0 session;    // 58
+    std::uint8_t        unk08;            // 08
+    bool                enabled;          // 09
+    bool                bEnablePlatform;  // 0A
+    std::uint8_t        unk0B[77];        // 0B
+    SessionText_12531b0 session;          // 58
 };
 static_assert(offsetof(BSBethesdaPlatform_12531b0, session) == 0x58, "session offset");

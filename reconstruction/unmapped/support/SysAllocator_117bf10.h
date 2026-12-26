@@ -1,8 +1,8 @@
-// Source exposure: mixed (this project's unit for 0x11931e0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SourceInfo_117bf10, MemorySource_117bf10, PieceSource_117bf10, SysAllocator_117bf10: GUESS(low) STANDIN
-// minAlign, unk08, granularity, unk18, Slot00, Slot01, Slot02, GetInfo, a_info, Start, a_source, static_assert, pieces, source, current, unk160, info: GUESS(low)
+// minAlign, unk08, granularity, unk18, Slot00, Slot01, Slot02, GetInfo, a_info, Start, a_source, pieces, source, current, unk160, info: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -10,10 +10,10 @@
 // What a source of memory tells about itself.
 struct SourceInfo_117bf10
 {
-    std::uint64_t minAlign;  // 00
-    std::uint64_t unk08;     // 08
-    std::uint64_t granularity;    // 10; zero when the source takes any size
-    std::uint64_t unk18[3];  // 18
+    std::uint64_t minAlign;     // 00
+    std::uint64_t unk08;        // 08
+    std::uint64_t granularity;  // 10; zero when the source takes any size
+    std::uint64_t unk18[3];     // 18
 };
 
 // A source of memory.
@@ -45,8 +45,8 @@ public:
     explicit SysAllocator_117bf10(MemorySource_117bf10* a_source);  // compared: 0x117bf10
     virtual ~SysAllocator_117bf10();  // 00
 
-    PieceSource_117bf10   pieces;  // 008
-    MemorySource_117bf10* source;  // 140
+    PieceSource_117bf10   pieces;       // 008
+    MemorySource_117bf10* source;       // 140
     MemorySource_117bf10* current;      // 148; the source, or the pieces when the source has a granularity
     std::uint64_t         granularity;  // 150
     std::uint64_t         minAlign;     // 158

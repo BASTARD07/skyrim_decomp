@@ -7,5 +7,5 @@
 
 #include "Paragraph_e3bc70.h"
 
-// Moves a character position one step on.
-void Advance_e3bba0(Scaleform::Render::Text::Paragraph_e3bc70::CharactersIterator& a_position);  // compared: 0xe3bba0
+// Moves a character position one step on. The compared function 0xe3bba0 is the operator that this calls.
+void Advance_e3bba0(Scaleform::Render::Text::Paragraph_e3bc70::CharactersIterator& a_position);

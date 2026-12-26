@@ -4,13 +4,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: none
 // 0x1465410 MakeAcceptKey_1465410
-#include "AcceptKey_1465410.h"
+#include "AcceptKeyText_1465410.h"
 
 // Hashes the key together with the fixed text and writes the hash in base64.
 AcceptKeyText_1465410 MakeAcceptKey_1465410(const char* a_key)
 {
     AcceptKeyText_1465410 text(a_key);
-    text.Append(g_protocolText1b1ab28, CountCharacters_128eb90(g_protocolText1b1ab28));
+    text.Append(g_protocolText1b1ab28, StrLen_128eb90(g_protocolText1b1ab28));
     Digest_1465410 digest;
     digest.Update(text.data(), text.size());
     digest.Finish();

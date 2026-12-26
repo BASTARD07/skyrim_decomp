@@ -1,8 +1,8 @@
-// Source exposure: mixed (this project's unit for 0x9a1c0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LibraryObject_11795a0, Text_11795a0, Resource_11795a0, Record_11795a0, RecordList_11795a0: GUESS(low) STANDIN
-// Release, Set, a_text, a_maxLength, capacity, name, unk00, texture, unk28, object, static_assert, resource, unk08, Clear, records, i, items: GUESS(low)
+// Release, Set, a_text, a_maxLength, capacity, name, unk00, texture, unk28, object, resource, unk08, Clear, records, i, items: GUESS(low)
 // NiPointer, NiRefObject, BSTArray, size, data: from the included headers, labelled there
 #pragma once
 

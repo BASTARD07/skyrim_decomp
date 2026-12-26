@@ -1,5 +1,5 @@
-// Source exposure: mixed (this project's unit for 0x1a7320; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadingItem_96acb0, LoadingArray_96acb0: GUESS(low) STANDIN
 // kStateMask, kWaiting, kLoading, unk00, unk08, flags, IsReady, i, size, item, data, state, capacity, unk0C, unk14, g_loading32584a0, g_loading32584b8, g_loading32584d0, AreItemsReady_96acb0: GUESS(low)

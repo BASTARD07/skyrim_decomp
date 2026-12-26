@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // IntegerValued85c70, MovieClipLoaderd85c70: GUESS(low) STANDIN
-// kInteger, a_number, type, number, unk01, unk0C, unk10, static_assert, NotifyLoadComplete, a_environment, a_target, a_status, g_eventName1a2e7f8, PopTwo, a_stack, left: GUESS(low)
+// kInteger, a_number, type, number, unk01, unk0C, unk10, NotifyLoadComplete, a_environment, a_target, a_status, g_eventName1a2e7f8, PopTwo, a_stack, left: GUESS(low)
 // GASObject, GASObjectInterface, Environmentd85f20, Characterd0bc90, PagedStackcf69d0, GASValuecf69d0, Stringd85f20, stack, current, pageStart, Push, Pop, TopIndex, CreateString, GASAsBroadcaster, BroadcastMessage: from the included headers, labelled there
 #pragma once
 

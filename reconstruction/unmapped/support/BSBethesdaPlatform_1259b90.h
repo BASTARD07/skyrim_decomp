@@ -1,8 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SystemLock_1259b90, LockOwner_1259b90, Text_1259b90, OnlineState_1259b90, ContentState_1259b90, PlainPointer_1259b90, Singleton_1259b90, BSBethesdaPlatform_1259b90: GUESS(low) STANDIN
-// unk00, DeleteCriticalSection, a_lock, lock, data, size, capacity, static_assert, object, instance, BSPlatform, Shutdown, unk08, firstText, secondText, unk38, onlineState, unk50, unk80, unk88, contentState, unkC8, thirdText, callback: GUESS(low)
+// BSBethesdaPlatform_1259b90: EXE_RTTI STANDIN; a partial view of BSPlatform::BSBethesdaPlatform
+// BSPlatform: EXE_RTTI
+// DeleteCriticalSection: OBSERVED; an import of the image
+// SystemLock_1259b90, LockOwner_1259b90, Text_1259b90, OnlineState_1259b90, ContentState_1259b90, PlainPointer_1259b90, Singleton_1259b90: GUESS(low) STANDIN
+// unk00, a_lock, lock, data, size, capacity, object, instance, Shutdown, unk08, firstText, secondText, unk38, onlineState, unk50, unk80, unk88, contentState, unkC8, thirdText, callback: GUESS(low)
 #pragma once
 
 #include <cstdint>

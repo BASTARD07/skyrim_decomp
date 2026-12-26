@@ -2,9 +2,9 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: Construct and SetSize repeat the functions of the merged unmapped/support/KeyArray_17ffd0.cpp.
 // 0x8dc7e0 SavedState_8dc7e0::LoadGame
-#include "SavedKeys_8dc7e0.h"
+#include "SavedState_8dc7e0.h"
 
 #include <new>
 
@@ -53,7 +53,7 @@ static inline bool SetSize(KeyArray_17ffd0<1>& a_array, std::uint32_t a_size)
 // Reads the state from a saved game.
 void SavedState_8dc7e0::LoadGame(BGSLoadGameBuffer_8dc7e0* a_buffer)
 {
-    LoadReferenceHandle_17a940(a_buffer, &handle);
+    LoadReferenceHandle17a940(a_buffer, &handle);
     place.LoadGame(a_buffer);
     a_buffer->LoadDataEndian(&unk20, sizeof(unk20), sizeof(unk20));
     time.LoadGame(a_buffer);
@@ -61,7 +61,7 @@ void SavedState_8dc7e0::LoadGame(BGSLoadGameBuffer_8dc7e0* a_buffer)
     SetSize(others, count);
     for (std::uint32_t i = 0; i < count; ++i) {
         ArrayKey_17ffd0& entry = others.keys[i];
-        LoadReferenceHandle_17a940(a_buffer, &entry.key);
+        LoadReferenceHandle17a940(a_buffer, &entry.key);
         a_buffer->LoadDataEndian(&entry.unk04, sizeof(entry.unk04), sizeof(entry.unk04));
     }
 }

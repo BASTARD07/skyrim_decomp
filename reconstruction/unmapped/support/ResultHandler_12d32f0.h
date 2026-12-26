@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Response_12d32f0, Requester_12d32f0, ResultCallback_12d32f0, ResultHandler_12d32f0: GUESS(low) STANDIN
-// OnResponse, shared_ptr, a_response, unk00, context, GetError_12b4840, a_error, ReportError_12d3900, a_context, a_requester, a_result, requester, move, OnFinished, callback, Function, Argument, Invoke, a_function, a_argument, forward: GUESS(low)
+// OnResponse, a_response, unk00, context, LookupCode_12b4840, a_error, ReportError_12d3900, a_context, a_requester, a_result, requester, OnFinished, callback, Function, Argument, Invoke, a_function, a_argument: GUESS(low)
 // Result_12d1760, response, error: from the included headers, labelled there
 #pragma once
 
@@ -25,8 +25,8 @@ public:
     void*         context;   // 18
 };
 
-std::int32_t GetError_12b4840(const void* a_error);                                                // callee at 0x12b4840
-void         ReportError_12d3900(void* a_context, std::int32_t a_error, Requester_12d32f0* a_requester);  // callee at 0x12d3900
+std::uint32_t LookupCode_12b4840(const void* a_result);                                                      // callee at 0x12b4840
+void          ReportError_12d3900(void* a_context, std::uint32_t a_error, Requester_12d32f0* a_requester);  // callee at 0x12d3900
 
 // guess: a small function object that passes a result on to the object that asked for it.
 struct ResultCallback_12d32f0
@@ -34,7 +34,7 @@ struct ResultCallback_12d32f0
     // Takes over the result, so that it is released as soon as the object is done with it.
     void operator()(Result_12d1760 a_result) const
     {
-        if (const std::int32_t error = GetError_12b4840(a_result.error)) {
+        if (const std::uint32_t error = LookupCode_12b4840(a_result.error)) {
             ReportError_12d3900(requester->context, error, requester);
             return;
         }

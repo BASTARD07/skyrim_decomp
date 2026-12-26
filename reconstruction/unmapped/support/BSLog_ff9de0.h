@@ -1,8 +1,10 @@
-// Source exposure: mixed (this project's unit for 0x5628c0; the pinned image listing).
+// Source exposure: mixed (sibling names; this project's unit for 0x5628c0; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// BSLog_ff9de0, LogArray_ff9de0, LogWriter_ff9de0, BSSystemFile_ff9de0: GUESS(low) STANDIN
-// RemoveAt, a_index, unk00, lock, unk5C, logs, static_assert, offsetof, GetLogWriter_ffaba0, WriteEntry, a_text, a_timeStamp, FreeBuffer, a_buffer, name, folder, unk10, buffer, unk28, used, written, unk40, file, g_logClosed1a71608, writer, guard, index: GUESS(low)
+// WriteEntry, a_timeStamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged AliasDumpFunctor_a213a0.h
+// BSLog_ff9de0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a view of BSLog, as in the same header
+// LogArray_ff9de0, LogWriter_ff9de0, BSSystemFile_ff9de0: GUESS(low) STANDIN
+// RemoveAt, a_index, unk00, lock, unk5C, logs, GetLogWriter_ffaba0, a_text, FreeBuffer, a_buffer, name, folder, unk10, buffer, unk28, used, written, unk40, file, g_logClosed1a71608, writer, guard, index: GUESS(low)
 // BSSpinLock, BSFixedString, MemoryManager, Array_5628c0, LockGuard_5628c0, Find, notFound, MoveItems, data, size, value, Instance, Deallocate: from the included headers, labelled there
 #pragma once
 
@@ -64,15 +66,15 @@ public:
     // noexcept: the exception data of 0xff9de0 has a terminate state of its own that covers this release.
     static void FreeBuffer(void* a_buffer) noexcept { MemoryManager::Instance().Deallocate(a_buffer, false); }
 
-    BSFixedString name;      // 00
-    BSFixedString folder;    // 08
-    std::uint64_t unk10[2];  // 10
-    void*         buffer;    // 20
-    std::uint64_t unk28;     // 28
-    std::uint64_t used;      // 30; guess
-    std::uint64_t written;   // 38; guess
-    std::uint64_t unk40;       // 40
-    BSSystemFile_ff9de0 file;  // 48
+    BSFixedString       name;      // 00
+    BSFixedString       folder;    // 08
+    std::uint64_t       unk10[2];  // 10
+    void*               buffer;    // 20
+    std::uint64_t       unk28;     // 28
+    std::uint64_t       used;      // 30; guess
+    std::uint64_t       written;   // 38; guess
+    std::uint64_t       unk40;     // 40
+    BSSystemFile_ff9de0 file;      // 48
 };
 static_assert(sizeof(BSLog_ff9de0) == 0x58, "BSLog_ff9de0 size");
 

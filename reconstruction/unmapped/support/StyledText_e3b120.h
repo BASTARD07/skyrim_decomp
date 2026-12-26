@@ -1,5 +1,5 @@
-// Source exposure: mixed (this project's unit for 0xe6c1a0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ParagraphFormat_e3b120, CharacterFormat_e3b120, FormatAllocator_e3b120, FormatPointer_e3b120, StyledText_e3b120: GUESS(low) STANDIN
 // refCount, unk08, unk10, unk18, Release, unk04, AddRef, MakeParagraphFormat, a_source, MakeCharacterFormat, unk00, unk0C, defaultFormat, format, Take, a_format, a_allocator, allocator, unk20, unk28, paragraphFormat, characterFormat, flags: GUESS(low)
@@ -66,10 +66,10 @@ public:
 
     std::uint64_t unk00;  // 00
     // volatile: the function loads and stores the count in two steps, as for a volatile member; the counted classes of the library declare it so.
-    volatile std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;              // 0C
-    std::uint64_t unk10[5];           // 10
-    std::uint64_t defaultFormat[4];   // 38
+    volatile std::uint32_t refCount;          // 08
+    std::uint32_t          unk0C;             // 0C
+    std::uint64_t          unk10[5];          // 10
+    std::uint64_t          defaultFormat[4];  // 38
 };
 
 // A pointer that takes over the reference of a new format.

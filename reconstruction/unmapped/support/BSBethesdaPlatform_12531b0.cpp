@@ -1,5 +1,5 @@
-// Source exposure: mixed (this project's unit for 0x1291880; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
@@ -11,16 +11,16 @@ PlatformResult_12531b0 BSBethesdaPlatform_12531b0::GetSessionId(TargetText_12531
 {
     a_text.Format(g_identifierFormat1acd550, 0, 0, 0, 0, 0, 0);
     PlatformResult_12531b0 result = PlatformResult_12531b0::kDone;
-    if (started) {
-        if (connected) {
+    if (enabled) {
+        if (bEnablePlatform) {
             FixedText_12531b0 text;
             session.GetText(text);
             a_text.Set(text.c_str(), 0);
         } else {
-            result = PlatformResult_12531b0::kNotConnected;
+            result = PlatformResult_12531b0::kPlatformOff;
         }
     } else {
-        result = PlatformResult_12531b0::kNotStarted;
+        result = PlatformResult_12531b0::kNotEnabled;
     }
     return result;
 }
