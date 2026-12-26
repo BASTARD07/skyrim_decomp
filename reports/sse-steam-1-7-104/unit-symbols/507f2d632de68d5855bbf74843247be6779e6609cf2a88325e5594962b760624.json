@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function9265a0@@YAXPEAUMenu_9265a0@@PEAUItem_9265a0@@@Z": {
+      "rva": 9594272,
+      "size": 371
+    },
+    "?g_previewMgr_9265a0@@3PEAUPreviewMgr_9265a0@@EA": {
+      "rva": 52627960,
+      "size": null
+    },
+    "?UnloadPreview_9265a0@@YAXPEAUPreviewMgr_9265a0@@@Z": {
+      "rva": 9691584,
+      "size": null
+    },
+    "?UpdateSlot_9265a0@@YAXPEAUSlot_9265a0@@PEAUItem_9265a0@@@Z": {
+      "rva": 9553648,
+      "size": null
+    },
+    "??1Entry_9265a0@@QEAA@XZ": {
+      "rva": 2261264,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?g_memMgrInit_9265a0@@3HA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memMgr_9265a0@@3UMemMgr_9265a0@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?InitSingleton_9265a0@@YAXPEAUMemMgr_9265a0@@PEAH@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemMgr_9265a0@@QEAAPEAX_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0Entry_9265a0@@QEAA@PEAUItem_9265a0@@H@Z": {
+      "rva": 2260720,
+      "size": null
+    },
+    "?LoadPreview_9265a0@@YAXPEAUPreviewMgr_9265a0@@PEAUEntry_9265a0@@@Z": {
+      "rva": 9690576,
+      "size": null
+    },
+    "?RefreshPreview_9265a0@@YAXPEAUMenu_9265a0@@PEAUEntry_9265a0@@@Z": {
+      "rva": 9532624,
+      "size": null
+    },
+    "?ClearPreview_9265a0@@YAXPEAUMenu_9265a0@@I@Z": {
+      "rva": 9595360,
+      "size": null
+    },
+    "?g_memberName_9265a0@@3QBDB": {
+      "rva": 26688680,
+      "size": null
+    },
+    "?SetMember@ObjectInterface_9265a0@@QEAA_NPEAXPEBDAEBUValue_9265a0@@_N@Z": {
+      "rva": 13599568,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface_9265a0@@QEAAXPEAUValue_9265a0@@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??1Value_9265a0@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9265a0@@YAXPEAUMenu_9265a0@@PEAUItem_9265a0@@@Z",
+        "rva": "0x9265a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_previewMgr_9265a0@@3PEAUPreviewMgr_9265a0@@EA",
+        "rva": "0x32309f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnloadPreview_9265a0@@YAXPEAUPreviewMgr_9265a0@@@Z",
+        "rva": "0x93e1c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSlot_9265a0@@YAXPEAUSlot_9265a0@@PEAUItem_9265a0@@@Z",
+        "rva": "0x91c6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Entry_9265a0@@QEAA@XZ",
+        "rva": "0x228110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgrInit_9265a0@@3HA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgr_9265a0@@3UMemMgr_9265a0@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitSingleton_9265a0@@YAXPEAUMemMgr_9265a0@@PEAH@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemMgr_9265a0@@QEAAPEAX_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Entry_9265a0@@QEAA@PEAUItem_9265a0@@H@Z",
+        "rva": "0x227ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadPreview_9265a0@@YAXPEAUPreviewMgr_9265a0@@PEAUEntry_9265a0@@@Z",
+        "rva": "0x93ddd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RefreshPreview_9265a0@@YAXPEAUMenu_9265a0@@PEAUEntry_9265a0@@@Z",
+        "rva": "0x9174d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearPreview_9265a0@@YAXPEAUMenu_9265a0@@I@Z",
+        "rva": "0x9269e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memberName_9265a0@@3QBDB",
+        "rva": "0x1973ca8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMember@ObjectInterface_9265a0@@QEAA_NPEAXPEBDAEBUValue_9265a0@@_N@Z",
+        "rva": "0xcf8350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface_9265a0@@QEAAXPEAUValue_9265a0@@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Value_9265a0@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

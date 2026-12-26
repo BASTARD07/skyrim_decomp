@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48e47a9ba76dbef3a0989609ea4a3d36c0dc7ae907e57e66a5f7da703c5557e5.json",
+  "versions": [
+    {
+      "sha256": "48e47a9ba76dbef3a0989609ea4a3d36c0dc7ae907e57e66a5f7da703c5557e5",
+      "base": null,
+      "added": [
+        "??1FunctorType@LooseFileAsyncBase@@UEAA@XZ",
+        "??_7FunctorType@LooseFileAsyncBase@@6B@",
+        "??1BSSystemFileAsyncFunctor@@UEAA@XZ"
+      ]
+    }
+  ]
+}
