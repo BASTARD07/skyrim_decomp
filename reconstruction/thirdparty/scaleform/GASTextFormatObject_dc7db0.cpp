@@ -5,7 +5,7 @@
 // 0xdc7db0 GASTextFormatObject::GASTextFormatObject
 // CI hash: 0xdc7db0 ??0GASTextFormatObject@@QEAA@PEAVGASEnvironment@@@Z
 // GASTextFormatObject: CRASHLOGGER_PDB(59818@2026.10.24); declared in thirdparty/scaleform/GFxEditTextCharacter_d89370.h
-// kTextFormatPrototype, kDontDelete: GUESS(low)
+// kTextFormatPrototype: GUESS(low)
 // Adapted bodies: none.
 #include "GASTextFormatObject_dc7db0.h"
 
