@@ -21,7 +21,7 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(const BSTSmartPointer<BSP
 
     // BUG: without a request there are no parameters, and they are read below all the same.
     Movement::MaxSpeeds maxSpeeds;
-    movementState->GetMaxSpeeds(maxSpeeds);
+    movementState->DoGetCurrentMaxSpeeds(maxSpeeds);
 
     const float speed = MovementUtils::DenormalizeSpeed(parameters->GetDefaultSpeed(), maxSpeeds);
     const float acceleration = MovementUtils::DenormalizeAcceleration(parameters->GetAcceleration(), maxSpeeds);

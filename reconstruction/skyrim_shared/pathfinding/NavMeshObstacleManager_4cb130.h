@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NavMeshObstacleManager: EXE_RTTI
 // lock, entry, next, BSTHashMap, Entry, bhkNiCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetAt, _entries, _capacity, _sentinel, ProcessActivatedObstacles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SpinLockScope4cb130, a_lock, a_key, a_value, hash, key, unk08, _free, _good, unk20, obstaclesToUpdate, objectsToAdd, unkA0, obstaclesByObject, g_lock31ecc88: GUESS(low)
+// GetAt, _entries, _capacity, _sentinel, ProcessActivatedObstacles, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ColObjToObstacleMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SpinLockScope4cb130, a_lock, a_key, a_value, hash, key, unk08, _free, _good, unk20, unkA0, g_lock31ecc88: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
@@ -79,11 +79,11 @@ public:
     void ProcessActivatedObstacles();  // compared: 0x4cb130
 
 private:
-    std::uint8_t                                              unk00[0x70];        // 00
-    BSTArray<NiPointer<NiRefObject>, BSTArrayHeapAllocator>   obstaclesToUpdate;  // 70
-    BSTArray<bhkNiCollisionObject*, BSTArrayHeapAllocator>    objectsToAdd;       // 88
-    std::uint8_t                                              unkA0[0x18];        // A0
-    BSTHashMap<bhkNiCollisionObject*, NiPointer<NiRefObject>> obstaclesByObject;  // B8
+    std::uint8_t                                              unk00[0x70];              // 00
+    BSTArray<NiPointer<NiRefObject>, BSTArrayHeapAllocator>   ObstaclesUpdateA;         // 70
+    BSTArray<bhkNiCollisionObject*, BSTArrayHeapAllocator>    ObstaclesToAddToUpdateA;  // 88
+    std::uint8_t                                              unkA0[0x18];              // A0
+    BSTHashMap<bhkNiCollisionObject*, NiPointer<NiRefObject>> ColObjToObstacleMap;      // B8
 };
 
 extern SpinLock6437f0 g_lock31ecc88;

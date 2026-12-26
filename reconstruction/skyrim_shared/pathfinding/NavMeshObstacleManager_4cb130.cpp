@@ -14,12 +14,12 @@ void NavMeshObstacleManager::ProcessActivatedObstacles()
 {
     SpinLockScope4cb130 scope(g_lock31ecc88);
 
-    const std::uint32_t count = objectsToAdd.QSize();
+    const std::uint32_t count = ObstaclesToAddToUpdateA.QSize();
     for (std::uint32_t i = 0; i < count; ++i) {
         NiPointer<NiRefObject> obstacle;
-        if (obstaclesByObject.GetAt(objectsToAdd[i], obstacle)) {
-            obstaclesToUpdate.AddUnique(obstacle);
+        if (ColObjToObstacleMap.GetAt(ObstaclesToAddToUpdateA[i], obstacle)) {
+            ObstaclesUpdateA.AddUnique(obstacle);
         }
     }
-    objectsToAdd.Clear();
+    ObstaclesToAddToUpdateA.Clear();
 }

@@ -81,7 +81,7 @@ public:
         std::uint16_t m_flags;                   // 42
     };
 
-    std::int32_t getStateIndex(std::int32_t a_stateId) const;  // callee at 0xaf4a30
+    std::int32_t getStateIndex(std::int32_t a_stateId) const;  // callee at 0xaf4a30, compared as findStateIndex
 };
 
 class hkbBehaviorGraph : public hkbNode
@@ -107,7 +107,7 @@ public:
     };
 
     const GlobalTransitionData* getGlobalTransitionData() const;           // callee at 0xace8d0
-    const hkbNode*              getNodeTemplate(const hkbNode* a_node) const;  // callee at 0xace660
+    const hkbNode*              getNodeTemplate(const hkbNode* a_node) const;  // callee at 0xace660; GetNodeClone in the merged hkbNode_ae7260.h
 };
 
 bool GetMachineAndIDFromTransitionInfo(hkbStateMachine& a_stateMachine, const hkbBehaviorGraph& a_graph, const hkbStateMachine::TransitionInfo& a_transition,

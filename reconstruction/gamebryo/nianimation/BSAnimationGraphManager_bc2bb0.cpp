@@ -28,7 +28,7 @@ inline std::uint32_t BSAnimationGraphManager::FindDependentManager(BSTArray<Depe
 template <class Allocator>
 bool BSAnimationGraphManager::RemoveDependentManagerHelper(const ManagerPtr& a_manager, const BSTArray<ChannelPtr, Allocator>& a_channels)
 {
-    BSSpinLockGuard guard(dependentManagersLock);
+    BSSpinLockGuard guard(dependentManagerLock);
 
     const std::uint32_t index = FindDependentManager(dependentManagers, a_manager);
     bool                removed = false;
@@ -36,7 +36,7 @@ bool BSAnimationGraphManager::RemoveDependentManagerHelper(const ManagerPtr& a_m
         const bool sharesChannels = dependentManagers[index].SharesChannels();
         RemoveItems_bc40b0(dependentManagers, index, 1);
         if (sharesChannels) {
-            BSSpinLockGuard channelGuard(a_manager->channelLock);
+            BSSpinLockGuard channelGuard(a_manager->updateLock);
 
             OwningArray5b6ed0<ChannelPtr, BSScrapArrayAllocator> removedChannels(a_channels.QSize());
             a_manager->UnregisterChannels(a_channels, removedChannels);

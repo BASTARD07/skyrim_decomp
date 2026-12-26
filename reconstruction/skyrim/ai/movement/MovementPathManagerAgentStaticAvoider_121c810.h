@@ -7,7 +7,7 @@
 // IMovementParameters, BSPathingRequest, BSPathingSolution, MovementAgent, IMovementPathManagerAgent, MovementPathManagerAgent, IMovementQueryStaticAvoider, IMovementSetStaticAvoider, MovementPathManagerAgentStaticAvoider: EXE_RTTI
 // IMovementState, DoGetMovementSpeed, DoGetRotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // movementState: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementUtils, DenormalizeSpeed, DenormalizeAcceleration, GetDefaultSpeed, GetAcceleration, GetDeceleration, movementParameters, BSTSmartPointer, object, GetMaxSpeeds, GetScale, SetNewPath, UpdateAvoidance, request, errorDistanceThreshold, errorTimeThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// MovementUtils, DenormalizeSpeed, DenormalizeAcceleration, GetDefaultSpeed, GetAcceleration, GetDeceleration, movementParameters, BSTSmartPointer, object, DoGetCurrentMaxSpeeds, GetScale, SetNewPath, UpdateAvoidance, request, errorDistanceThreshold, errorTimeThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_speed, a_maxSpeeds, a_acceleration, IncRef, DecRef, unk10, a_rhs, old, _ptr, Unk01, Unk02, Unk03, Unk04, Unk07, a_speeds, unk08, a_request, a_solution, unk30, unkB8, g_minErrorDistance20d4458, g_minErrorTime20d4428: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
@@ -103,7 +103,9 @@ struct IMovementState
     virtual float DoGetMovementSpeed() const = 0;                               // 05
     virtual float DoGetRotationSpeed() const = 0;                              // 06
     virtual void  Unk07() const = 0;                                           // 07
-    virtual bool  GetMaxSpeeds(Movement::MaxSpeeds& a_speeds) const = 0;       // 08
+    virtual bool  DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& a_speeds) const = 0;  // 08
+    // The community header has DoGetMovementRotation(NiPoint3&) here. 0x121c810 passes nothing and multiplies a distance by the
+    // float that comes back, in the place where the sibling body asks for the scale.
     virtual float GetScale() const = 0;                                        // 09
 };
 

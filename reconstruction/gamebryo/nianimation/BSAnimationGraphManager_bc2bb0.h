@@ -2,8 +2,8 @@
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 (similar body: BSTSmartPointer::~BSTSmartPointer, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
-// BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, BSTSmartPointer, BSAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, Get, ChannelPtr, ManagerPtr, GetManager, taggedManager, Allocator, RemoveDependentManagerHelper, UnregisterChannels, dependentManagers, channelLock, dependentManagersLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, BSTSmartPointer, BSAnimationGraphManager, updateLock, dependentManagerLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// refCount, Get, ChannelPtr, ManagerPtr, GetManager, taggedManager, Allocator, RemoveDependentManagerHelper, UnregisterChannels, dependentManagers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_unk, DecRef, held, ptr, DependentManager, kSharesChannels, SharesChannels, a_manager, a_channels, FindDependentManager, a_managers, a_removed, unk08, unk70, RemoveItems_bc40b0, a_items, a_first, a_count: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
@@ -60,7 +60,9 @@ public:
     using ChannelPtr = BSTSmartPointer<BSAnimationGraphChannel>;
     using ManagerPtr = BSTSmartPointer<BSAnimationGraphManager>;
 
-    // A manager that depends on this one. The lowest bit of the address tells that the two share their channels.
+    // A manager that depends on this one. The lowest bit of the address tells that the two share their channels:
+    // 0xbc2bb0 masks and tests it. The merged BSAnimationGraphManager_7dd8c0.h and AnimationStreamLoadGame_553230.h have this list as
+    // counted pointers under the community name subManagers; their functions never read an entry.
     class DependentManager
     {
     public:
@@ -91,8 +93,8 @@ private:
     std::uint8_t                                      unk08[0x50];            // 08
     BSTArray<DependentManager, BSTArrayHeapAllocator> dependentManagers;      // 58
     std::uint8_t                                      unk70[0x30];            // 70
-    BSSpinLock                                        channelLock;            // A0
-    BSSpinLock                                        dependentManagersLock;  // A8
+    BSSpinLock                                        updateLock;            // A0
+    BSSpinLock                                        dependentManagerLock;   // A8
 };
 
 // Removes elements and closes the gap.
