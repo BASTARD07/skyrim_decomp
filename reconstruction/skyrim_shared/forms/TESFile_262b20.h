@@ -2,8 +2,8 @@
 // Code origin: declarations; the byte swap of a read value is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::isBigEndian, TESFile::formVersion, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
-// kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::unk29A, ::unk2A4, TESFile::GetChunkSize, TESFile::ReadValue, SwapEndian, a_value, bits: GUESS(low)
+// TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
+// kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2A4, TESFile::GetChunkSize, TESFile::ReadValue, SwapEndian, a_value, bits: GUESS(low)
 #pragma once
 
 #include <cstddef>
