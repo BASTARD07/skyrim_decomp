@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ad73d6a621b8c39672cd697bbc9d5dfc0a8db0d9018ea0fd0ccd086a687a2d3e",
+        "object_sha256": "683b8fa4bc4ccde3281417e7838be43d084b1a4b4b47e28b75ec628470e04016",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GFxValue.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51941327158,
+    "run_id": 51998314989,
     "rva": "0x117b1b0",
     "schema": 2,
-    "source_sha256": "532917ee0c2df23c803a00e0f4294672f37f6480d730d696f0d3c5cfb79a50b5",
+    "source_sha256": "c45b6fdde0bb3f36d1686c5b27936eebfd93dc59ff8a36a764158670fea878dd",
     "status": "pass",
     "symbols": [
       "??1ScriptValueHolder_117b1b0@@QEAA@XZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "8cd849be8403ad25d172f891b9f297c22d708a59b8a8c15b75b3188fa80b8b88",
           "code_sections": 1,
-          "object_sha256": "ad73d6a621b8c39672cd697bbc9d5dfc0a8db0d9018ea0fd0ccd086a687a2d3e"
+          "object_sha256": "683b8fa4bc4ccde3281417e7838be43d084b1a4b4b47e28b75ec628470e04016"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscaleform/ScriptValueHolder_117b1b0.cpp",
-          "source_revision": "532917ee0c2df23c803a00e0f4294672f37f6480d730d696f0d3c5cfb79a50b5"
+          "source_revision": "c45b6fdde0bb3f36d1686c5b27936eebfd93dc59ff8a36a764158670fea878dd"
         },
         "symbol_map_sha256": "f0cbd8c94080853472e4b592917872bb3a596b4e37f1ebb27311afb723a2eb37",
         "target": {
@@ -193,7 +193,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscaleform/ScriptValueHolder_117b1b0.cpp",
-    "digest": "532917ee0c2df23c803a00e0f4294672f37f6480d730d696f0d3c5cfb79a50b5",
+    "digest": "c45b6fdde0bb3f36d1686c5b27936eebfd93dc59ff8a36a764158670fea878dd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GFxValue.h",

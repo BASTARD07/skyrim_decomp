@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0508fbda4738e5c05dfa3ba0c7bbb47c1a4b113efebe986a475cec35b4674cc7",
+        "object_sha256": "42a8f89f33bc9ebb5d1bc9970706ef5d7f6a8abfa78c94ad095640833733d5e6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsinput/BSWin32GamerProfile_d02b10.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51941327158,
+    "run_id": 51998314989,
     "rva": "0x95b5e0",
     "schema": 2,
-    "source_sha256": "55e1466ef18fb917d9645b17a499c3d341776c364b2d1c8efd79900105bbf859",
+    "source_sha256": "8e8d244f46f1fce1316f2cf4252232ca35c2bcb4ab3e0330bdb55eb65275b575",
     "status": "pass",
     "symbols": [
       "?Function95b5e0@MainMenu@@QEAAXXZ"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "1a9303dfbec4fad92f90d18f8f66e8ef8ef4038840ded22243392e0229841e4d",
           "code_sections": 18,
-          "object_sha256": "0508fbda4738e5c05dfa3ba0c7bbb47c1a4b113efebe986a475cec35b4674cc7"
+          "object_sha256": "42a8f89f33bc9ebb5d1bc9970706ef5d7f6a8abfa78c94ad095640833733d5e6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -260,7 +260,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/MainMenu_95b5e0.cpp",
-          "source_revision": "55e1466ef18fb917d9645b17a499c3d341776c364b2d1c8efd79900105bbf859"
+          "source_revision": "8e8d244f46f1fce1316f2cf4252232ca35c2bcb4ab3e0330bdb55eb65275b575"
         },
         "symbol_map_sha256": "ed51d45b143b7f5e592af5f5b9abe4b3ba970078d14a63049fa13fa73beae3cd",
         "target": {
@@ -273,7 +273,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/MainMenu_95b5e0.cpp",
-    "digest": "55e1466ef18fb917d9645b17a499c3d341776c364b2d1c8efd79900105bbf859",
+    "digest": "8e8d244f46f1fce1316f2cf4252232ca35c2bcb4ab3e0330bdb55eb65275b575",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsinput/BSWin32GamerProfile_d02b10.h",

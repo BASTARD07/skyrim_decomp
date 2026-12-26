@@ -26,11 +26,17 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fd61866930577f25a316b8c6e64091382e97acaebbb632ace77515cd4d3da188",
+        "object_sha256": "f87b714dd19f3722dc846b11258b9100d8df6d19ac9703f4025423cba97ad04a",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/FreeFunction_b4de90.h",
           "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkArrayUtil.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkHeapArray_b96a60.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkMemoryRouter_c467a0.h",
+          "reconstruction/bshavok/hkMemorySystem_abfb00.h",
           "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpAabbPhantom_b4e380.cpp",
@@ -43,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a5c6c3abb6b9d8521c66cc844cbe93720517e680",
+    "base_sha": "2467d61326bb788c2e343602b1fe36b897e15cbb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -54,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e8731f7c2d821942816cddf8dea79e7f959da945",
+    "head_sha": "51abebaa83c2f8fdb95f82f4303f9c4bdc6faf04",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +73,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51970617961,
+    "run_id": 51996858626,
     "rva": "0xb4e380",
     "schema": 2,
-    "source_sha256": "2bd2d204f1b5300414e28d72cc06161a0ce5df97635602f5d39cd76feeefddd4",
+    "source_sha256": "448497d82a37a15b048b7fdbfc3145311dd5624f2b3233d69ec56a2eea035111",
     "status": "pass",
     "symbols": [
       "??0hkpAabbPhantom@@QEAA@AEBVhkAabb@@I@Z"
@@ -106,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "6106545c7b10ac596291980d400b017b904de48df9a60c0f13c089c77032b332",
           "code_sections": 1,
-          "object_sha256": "fd61866930577f25a316b8c6e64091382e97acaebbb632ace77515cd4d3da188"
+          "object_sha256": "f87b714dd19f3722dc846b11258b9100d8df6d19ac9703f4025423cba97ad04a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpAabbPhantom_b4e380.cpp",
-          "source_revision": "2bd2d204f1b5300414e28d72cc06161a0ce5df97635602f5d39cd76feeefddd4"
+          "source_revision": "448497d82a37a15b048b7fdbfc3145311dd5624f2b3233d69ec56a2eea035111"
         },
         "symbol_map_sha256": "ed3831a024d7b7cd9874ddb0db6d1bd0ee8ebff1b14f82dd9b0523e21d32535f",
         "target": {
@@ -182,11 +188,17 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpAabbPhantom_b4e380.cpp",
-    "digest": "2bd2d204f1b5300414e28d72cc06161a0ce5df97635602f5d39cd76feeefddd4",
+    "digest": "448497d82a37a15b048b7fdbfc3145311dd5624f2b3233d69ec56a2eea035111",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/FreeFunction_b4de90.h",
       "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkArrayUtil.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkHeapArray_b96a60.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkMemoryRouter_c467a0.h",
+      "reconstruction/bshavok/hkMemorySystem_abfb00.h",
       "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpAabbPhantom_b4e380.cpp",

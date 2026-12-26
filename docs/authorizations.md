@@ -415,6 +415,23 @@ not legal advice; a maintainer may amend or revoke it.
   `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
   function and no other.
 
+### c2scope and MSVC decompilations (#5490, 2026-12-26)
+
+Maintainer decision by Staff-Member, 2026-12-26, for
+[#5490](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5490), recorded here by an agent. It is a project rule,
+not legal advice.
+
+- Contributors may run [c2scope](https://github.com/NoahBPeterson/c2scope) (MIT, at `c4b305bb` on 2026-12-26)
+  locally, patched copy included, as their own licence decision. The project neither endorses nor forbids it and
+  cannot give permission on Microsoft's behalf.
+- Patch only a separate copy, never the compiler used for `compare`, and set `C2TRACE_REMOTE=0`. No traces, symbols,
+  compiler files or tool code go into commits, PRs, issues or CI. A forced build is never a match; only the official
+  compare with the unmodified compiler counts.
+- Its published notes and `neartriage.py` may be used. Lessons may go in cookbook notes in one's own words if ordinary
+  compiles confirm them. This does not cover its lifters or the repositories it links.
+- Do not use MSVC6-decomp or the MSVC-2005/2012 decompilations for work here.
+- If the tracer or its notes shaped a draft, say so in one line in the PR description, not in unit headers.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as
@@ -537,3 +554,8 @@ r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may 
 - Reason: the issue's comparisons. A February 2010 `xapobase.lib` of build 50727 (read by the reporter and the maintainer's agent from an Internet Archive copy of the DirectX SDK; used only to identify the compiler) equals most of the range, and this compiler with `/O1` reproduces 0x1684 and 0x1968 (compared by the agent's own script, relocations masked; the project comparator passed both afterwards, on drafts that were not submitted). That the range was built with a VS 2005 compiler is an inference. `/GL` is not used: the two test functions came out equal with and without it.
 - The terms can only be read from the image itself; no web page of Microsoft's with them was found. The note does not settle how they apply to running this compiler under Wine (clause 6 is about the platform created programs run on).
 - No Microsoft SDK library, header or sample becomes a source (`PROVENANCE.md`). No exposure scope changes: nothing game-derived is published.
+
+**A PR bot installs the second compilers itself (maintainer decision by Staff-Member, 2026-12-26, given in an agent session and recorded here by an agent).**
+- The maintainer answered, on who accepts the compiler's licence when a bot installs it: "the owner accepts the terms of the bot they're running it". So running the PR bot is its owner's acceptance of the licence terms of a second compiler the bot installs, and the bot passes `--accept-license` to the installer (`tools/compiler_install.py`).
+- Scope: a polling PR bot, and the three compilers above with a pinned installer (`cl` 19.00.23918 and 19.00.23506 under the Visual Studio 2015 Community licence, `cl` 14.00.50727 under the Windows SDK Update for Windows Vista terms). `SR_BOT_NO_COMPILER_INSTALL=1` turns it off; `docs/pr-bot-service.md` and a log line say so.
+- Not covered: the default compiler and its Build Tools licence, any other compiler or software, and `./sr setup` or any run by hand, where a person still passes the licence flag themselves.

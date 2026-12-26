@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "22266e348a134a671346bf0fab4e38e5b03dcc674ab221afc2e3af20ad7a0189",
+        "object_sha256": "38b2baa52dda5924b8bf773797aa71d93588d8c663d588b6afd17a5016400ceb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GFxValue.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51941327158,
+    "run_id": 51998314989,
     "rva": "0x97da30",
     "schema": 2,
-    "source_sha256": "dd399b162eab1f83aa6bf9786d0e8712535c83a9ba8cc3e886a633155ed40fd7",
+    "source_sha256": "63501e652a6b52dd7de42f1e81d6994e5c8b68c301907047d1dd10e227b3896b",
     "status": "pass",
     "symbols": [
       "?Function97da30@StatsMenu@@QEAAXXZ"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "f813badba2e925f73d8b5527c62975b565a6755e65a334890bb9e437a88de0fc",
           "code_sections": 14,
-          "object_sha256": "22266e348a134a671346bf0fab4e38e5b03dcc674ab221afc2e3af20ad7a0189"
+          "object_sha256": "38b2baa52dda5924b8bf773797aa71d93588d8c663d588b6afd17a5016400ceb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -237,7 +237,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/StatsMenu_97da30.cpp",
-          "source_revision": "dd399b162eab1f83aa6bf9786d0e8712535c83a9ba8cc3e886a633155ed40fd7"
+          "source_revision": "63501e652a6b52dd7de42f1e81d6994e5c8b68c301907047d1dd10e227b3896b"
         },
         "symbol_map_sha256": "9daf80cd0492183ee474e2dbebd699e50b1398bbe326325179b77522fce1607c",
         "target": {
@@ -250,7 +250,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/StatsMenu_97da30.cpp",
-    "digest": "dd399b162eab1f83aa6bf9786d0e8712535c83a9ba8cc3e886a633155ed40fd7",
+    "digest": "63501e652a6b52dd7de42f1e81d6994e5c8b68c301907047d1dd10e227b3896b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GFxValue.h",
