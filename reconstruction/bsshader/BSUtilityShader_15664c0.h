@@ -1,0 +1,21 @@
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSUtilityShader: EXE_RTTI
+// currentTechnique, currentTechniqueMask: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_BSUtilityShaderInstance: GUESS(low)
+#pragma once
+
+#include "BSShader_15224a0.h"
+
+class BSUtilityShader : public BSShader
+{
+public:
+    virtual ~BSUtilityShader();
+
+    std::uint32_t currentTechnique;      // 90
+    std::uint32_t currentTechniqueMask;  // 94
+};
+static_assert(sizeof(BSUtilityShader) == 0x98, "the size its deleting destructor passes to the delete");
+
+extern BSUtilityShader* g_BSUtilityShaderInstance;  // the one object of this class
