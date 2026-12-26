@@ -10,12 +10,12 @@
 // guess: makes the menu, loads its movie and starts to listen for its events.
 TrainingMenu::TrainingMenu()
 {
-    g_scaleform369b060->Function116fda0(this, view, "TrainingMenu", 2, 0.0F);
+    g_scaleform369b060->Function116fda0(this, view, g_movieName19811b8, 2, 0.0F);
     menuFlags = kPausesGame | kModal | kDisablePauseMenu;
     if (!g_input3204b30->Functioncf97b0()) {
         menuFlags |= kUsesCursor;
     }
     depthPriority = 3;
-    Function935090("BarterMode");
+    Function935090(g_menuMode19811c8);
     g_menuEvents219e5c0->source.Function3ccde0(this);
 }

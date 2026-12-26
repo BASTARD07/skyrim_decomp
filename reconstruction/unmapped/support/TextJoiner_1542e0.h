@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSString1542e0, TextItem148b40, TextJoiner_1542e0: GUESS(low) STANDIN
-// FreeText, a_text, data, size, capacity, text, Length, c_str, Function1497e0, Function148b40, a_unk2, a_unk3, Visit, a_item, unk00, unk18, unk20, hasText, itemText: GUESS(low)
+// FreeText, a_text, data, size, capacity, text, Length, c_str, Function1497e0, Function148b40, a_unk2, a_unk3, Visit, a_item, unk00, unk18, unk20, hasText, itemText, g_itemSeparator1b584c4: GUESS(low)
 #pragma once
 
 #include "bscore/MemoryManager.h"
@@ -54,6 +54,8 @@ class TextItem148b40
 public:
     void Function148b40(BSString1542e0* a_text, void* a_unk2, void* a_unk3);
 };
+
+extern const char g_itemSeparator1b584c4[];  // data at 0x1b584c4
 
 // guess: joins the texts of the items it is shown.
 class TextJoiner_1542e0

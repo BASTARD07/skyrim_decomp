@@ -14,7 +14,7 @@ std::uint32_t TextJoiner_1542e0::Visit(TextItem148b40* a_item)
     a_item->Function148b40(&itemText, unk18, unk20);
     if (itemText.Length() != 0) {
         if (hasText) {
-            text->Function1497e0(" ");
+            text->Function1497e0(g_itemSeparator1b584c4);
         }
         text->Function1497e0(itemText.c_str());
         hasText = true;

@@ -13,6 +13,6 @@ bool ModManagerMenu_5b1170::ProcessThumbstick(ThumbstickEvent5b1170* a_event)
     GFxValue arguments[2];
     SetNumber(arguments[0], a_event->x);
     SetNumber(arguments[1], a_event->y);
-    view->Invoke("onRightStickInput", nullptr, arguments, 2);
+    view->Invoke(g_rightStickMethod18f4c38, nullptr, arguments, 2);
     return true;
 }

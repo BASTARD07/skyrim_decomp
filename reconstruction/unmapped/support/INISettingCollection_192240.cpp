@@ -16,7 +16,7 @@ void INISettingCollection_192240::AddSetting(Setting192240* a_setting)
     if (!settings.IsEmpty()) {
         for (const SettingNode192240* node = &settings; node; node = node->next) {
             if (_stricmp(node->setting->GetName(), a_setting->GetName()) == 0) {
-                Functionfc22c0("DEFAULT: Setting key '%s' already used in list.\nSetting keys must be unique.\n", a_setting->GetName());
+                Functionfc22c0(g_duplicateSettingFormat17ed910, a_setting->GetName());
                 return;
             }
         }

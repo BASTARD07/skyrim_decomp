@@ -2,13 +2,15 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieView5b1170, ThumbstickEvent5b1170, IMenu5b1170, MenuEventHandler_5b1170, ModManagerMenu_5b1170: GUESS(low) STANDIN
-// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Invoke, a_method, a_result, a_arguments, a_count, unk00, x, y, unk08, view, unk18, a_event, SetNumber, a_value, a_number, arguments: GUESS(low)
+// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Invoke, a_method, a_result, a_arguments, a_count, unk00, x, y, unk08, view, unk18, a_event, SetNumber, a_value, a_number, arguments, g_rightStickMethod18f4c38: GUESS(low)
 // ProcessThumbstick: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "bsscaleform/GFxValue.h"
 
 #include <cstdint>
+
+extern const char g_rightStickMethod18f4c38[];  // data at 0x18f4c38, the name of the script method
 
 class GFxMovieView5b1170
 {

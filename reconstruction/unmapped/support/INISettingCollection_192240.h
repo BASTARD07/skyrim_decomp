@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Setting192240, SettingNode192240, INISettingCollection_192240: GUESS(low) STANDIN
-// GetName, name, unk08, a_setting, setting, next, a_size, a_memory, IsEmpty, PushFront, node, Functionfc22c0, a_format, AddSetting, unk008, settings, context: GUESS(low)
+// GetName, name, unk08, a_setting, setting, next, a_size, a_memory, IsEmpty, PushFront, node, Functionfc22c0, a_format, AddSetting, unk008, settings, context, g_duplicateSettingFormat17ed910: GUESS(low)
 #pragma once
 
 #include "bscore/AutoMemContext.h"
@@ -52,6 +52,8 @@ struct SettingNode192240
 };
 
 void Functionfc22c0(const char* a_format, ...);
+
+extern const char g_duplicateSettingFormat17ed910[];  // data at 0x17ed910; guess: the message for a name that is already in the list
 
 class INISettingCollection_192240
 {
