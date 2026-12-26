@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/515255112f8e4009ebeecd6303eb6f9c34cea77040967fb88ff8129c93d00725.json",
+  "versions": [
+    {
+      "sha256": "515255112f8e4009ebeecd6303eb6f9c34cea77040967fb88ff8129c93d00725",
+      "base": null,
+      "added": [
+        "?SetState@hkbBehaviorGraph@@QEAAXPEAXPEAVhkbNode@@HAEAUStateChangeContext@@_N33@Z",
+        "?GetStateMachine@hkbBehaviorGraph@@QEAAPEAVhkbStateMachine@@PEAVhkbNode@@@Z",
+        "?Functionaf4600@hkbStateMachine@@QEAAXHAEAUStateChangeContext@@_N11@Z",
+        "?UpdateActiveNodes@hkbBehaviorGraph@@QEAAXAEAUStateChangeContext@@PEAX@Z"
+      ]
+    }
+  ]
+}

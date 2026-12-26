@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ffb3d1769cf4849ea2a4562e4670c6acf0df9a39dcb4d9f2d481182462e317bc.json",
+  "versions": [
+    {
+      "sha256": "ffb3d1769cf4849ea2a4562e4670c6acf0df9a39dcb4d9f2d481182462e317bc",
+      "base": null,
+      "added": [
+        "?Function138dd50@@YAXPEAV?$vector@DU?$ByteAllocator_138dd50@D@@@std@@PEBD1@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "memmove",
+        "?_Xlength@?$vector@DU?$ByteAllocator_138dd50@D@@@std@@CAXXZ"
+      ]
+    }
+  ]
+}

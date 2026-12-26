@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2bfddd93e4698b1b9d4a932f8cccce0bb6473137e29dad00dacf7c36d629a482.json",
+  "versions": [
+    {
+      "sha256": "2bfddd93e4698b1b9d4a932f8cccce0bb6473137e29dad00dacf7c36d629a482",
+      "base": null,
+      "added": [
+        "?ArenaIsEmpty@GMemoryHeapPT@@UEAA_N_K@Z",
+        "?DestroyArena@GMemoryHeapPT@@UEAAX_K@Z",
+        "?g_heapRoot333fdf0@@3PEAVHeapRoot@HeapPT@Scaleform@@EA",
+        "?ArenaIsEmpty@HeapRoot@HeapPT@Scaleform@@QEAA_N_K@Z",
+        "?DestroyArena@HeapRoot@HeapPT@Scaleform@@QEAAH_K@Z"
+      ]
+    }
+  ]
+}

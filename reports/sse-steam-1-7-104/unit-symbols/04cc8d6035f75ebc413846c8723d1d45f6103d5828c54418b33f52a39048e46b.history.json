@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04cc8d6035f75ebc413846c8723d1d45f6103d5828c54418b33f52a39048e46b.json",
+  "versions": [
+    {
+      "sha256": "04cc8d6035f75ebc413846c8723d1d45f6103d5828c54418b33f52a39048e46b",
+      "base": null,
+      "added": [
+        "local-ugg32ok6-q2olvkry-4eq5jvkd-nphwijpr-xieb4rfs-45iw2zta-gaiq",
+        "?GetKey1_8cf9c0@@YAIXZ",
+        "??_7AutoRegFactory1_b0120@@6B@",
+        "?g_factory_b0120@@3VDerived_b0120@@A",
+        "?GetManager1_89e370@@YAPEAUManager1_b0120@@XZ",
+        "?Insert@Table1_b0120@@QEAA_NAEBIAEBQEBXPEA_N@Z",
+        "??_7AutoReg1_b0120@@6B@",
+        "??_7AutoRegFactory2_b0120@@6B@",
+        "?GetManager2_4fa1b0@@YAPEAUManager2_b0120@@XZ",
+        "?Insert@Table2_b0120@@QEAA_NAEBIAEBQEBXPEA_N@Z",
+        "?GetKey2_8cf810@@YAIXZ",
+        "??_7AutoRegFactory3_b0120@@6B@",
+        "?GetManager3_80dc90@@YAPEAUManager3_b0120@@XZ",
+        "?Insert@Table3_b0120@@QEAA_NAEBIAEBQEBXPEA_N@Z",
+        "??_7Derived_b0120@@6BAutoReg1_b0120@@@",
+        "??_7Derived_b0120@@6BAutoRegFactory2_b0120@@@",
+        "??_7Derived_b0120@@6BAutoReg3_b0120@@@",
+        "local-zpfqavly-2uauiuwc-ccwqrf2l-2lyhqzvn-wpkyfugg-7lt7lvtn-cx3q",
+        "atexit",
+        "??1AutoReg1_b0120@@UEAA@XZ",
+        "??1AutoRegFactory2_b0120@@UEAA@XZ",
+        "??1Creator1_b0120@@UEAA@XZ",
+        "??1Creator2_b0120@@UEAA@XZ",
+        "??1Creator3_b0120@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

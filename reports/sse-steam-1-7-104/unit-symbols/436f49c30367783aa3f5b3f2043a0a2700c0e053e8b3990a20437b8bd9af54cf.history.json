@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/436f49c30367783aa3f5b3f2043a0a2700c0e053e8b3990a20437b8bd9af54cf.json",
+  "versions": [
+    {
+      "sha256": "436f49c30367783aa3f5b3f2043a0a2700c0e053e8b3990a20437b8bd9af54cf",
+      "base": null,
+      "added": [
+        "?DebugToggleAI_a1f9a0@@YAXXZ",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?Function77edb0@ProcessLists@@QEAAXXZ"
+      ]
+    }
+  ]
+}

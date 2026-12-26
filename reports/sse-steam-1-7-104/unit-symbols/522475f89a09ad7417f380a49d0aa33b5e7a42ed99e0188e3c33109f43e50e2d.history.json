@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/522475f89a09ad7417f380a49d0aa33b5e7a42ed99e0188e3c33109f43e50e2d.json",
+  "versions": [
+    {
+      "sha256": "522475f89a09ad7417f380a49d0aa33b5e7a42ed99e0188e3c33109f43e50e2d",
+      "base": null,
+      "added": [
+        "?ResizeBuffer_aa3820@@YAXAEAVhkMemoryAllocator@@PEAXH1H@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

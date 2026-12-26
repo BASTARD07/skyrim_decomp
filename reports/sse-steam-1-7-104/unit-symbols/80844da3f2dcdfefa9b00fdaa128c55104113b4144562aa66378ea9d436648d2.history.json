@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/80844da3f2dcdfefa9b00fdaa128c55104113b4144562aa66378ea9d436648d2.json",
+  "versions": [
+    {
+      "sha256": "80844da3f2dcdfefa9b00fdaa128c55104113b4144562aa66378ea9d436648d2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Owner_1335960@@QEAA@V?$function@$$A6AXXZ@std@@AEBVDetails_1335960@@IPEBD@Z",
+        "??0FixedString_1335960@@QEAA@PEBD@Z",
+        "??0Settings_1335960@@QEAA@AEBV0@@Z",
+        "??0Part360_1335960@@QEAA@AEBV0@@Z",
+        "??0Part3A8Base_1335960@@QEAA@AEBV0@@Z",
+        "?CopyExtra_1337080@@YAXPEAVPart3A8_1335960@@AEBV1@@Z",
+        "??0ArrayAlloc_1335960@@QEAA@XZ",
+        "??0ArrayBase_1335960@@QEAA@XZ",
+        "?GetMut_133a0c0@OptionalU64_1335960@@QEAAPEA_KXZ",
+        "??1?$function@$$A6AXXZ@std@@QEAA@XZ",
+        "??1FixedString_1335960@@QEAA@XZ",
+        "??1Details_1335960@@QEAA@XZ",
+        "??1Array_1335960@@QEAA@XZ",
+        "??1?$_Func_class@X$$V@std@@QEAA@XZ",
+        "??1DetailsBase_1335960@@QEAA@XZ",
+        "??1Part360_1335960@@QEAA@XZ",
+        "??1OptionalBool_1335960@@QEAA@XZ",
+        "??1Settings_1335960@@QEAA@XZ",
+        "??1Part3A8Base_1335960@@QEAA@XZ",
+        "??1ArrayAlloc_1335960@@QEAA@XZ"
+      ]
+    }
+  ]
+}
