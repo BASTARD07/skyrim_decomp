@@ -48,7 +48,7 @@ struct Vector4_3f6c90
 {
     Vector4_3f6c90()
     {
-        // The four numbers are one SSE value, as in the physics library.
+        // vector unit: the four numbers are set as one value, as in the physics library
         _mm_storeu_ps(values, _mm_setzero_ps());
     }
 

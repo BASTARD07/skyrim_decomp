@@ -70,6 +70,5 @@ public:
     std::uint64_t  unk108[5]; // 108
 };
 static_assert(offsetof(TextResources_e25800, pagesC8) == 0xC8, "TextResources_e25800::pagesC8 offset");
-// The size is a constant in the image: the deleting destructor has a second path, for objects that the global delete frees, and
-// that path is given the size. The compiler writes both paths.
+// The size is the one that the deleting destructor gives to the global delete.
 static_assert(sizeof(TextResources_e25800) == 0x130, "TextResources_e25800 size");

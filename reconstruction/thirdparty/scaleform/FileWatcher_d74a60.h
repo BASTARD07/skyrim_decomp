@@ -18,7 +18,7 @@ struct Source_d74a60
     bool Remove(Callback a_callback, FileWatcher_d74a60* a_listener);  // callee at 0xd76530
 };
 
-// The first base; it shares a lock with other objects.
+// The first base. guess: it shares a lock with other objects.
 class FileBase_d74a60
 {
 public:

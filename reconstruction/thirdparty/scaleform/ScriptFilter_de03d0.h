@@ -1,40 +1,26 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and community declarations, through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// ScriptFilter_de03d0, FilterObject_de03d0, GASEnvironment_de03d0, ScriptObject_de03d0, ScriptInterface_de03d0, Slot00, unk08: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// GASObject, GASStringContext: from the included header, labelled there
+// ScriptFilter_de03d0, FilterObject_de03d0, a_context, a_first, a_second: GUESS(low)
 #pragma once
 
-#include <cstddef>
+#include "GASPrototypeBase.h"
+
 #include <cstdint>
 
-struct GASEnvironment_de03d0;
-
-// The two bases of every script object.
-class ScriptObject_de03d0
+// guess: a script object with two settings.
+class FilterObject_de03d0 : public GASObject
 {
 public:
-    virtual void Slot00();
-    virtual ~ScriptObject_de03d0();
-
-    std::uint64_t unk08[3];  // 08
-};
-class ScriptInterface_de03d0
-{
-public:
-    virtual ~ScriptInterface_de03d0();
-};
-
-class FilterObject_de03d0 : public ScriptObject_de03d0, public ScriptInterface_de03d0
-{
-public:
-    FilterObject_de03d0(GASEnvironment_de03d0* a_environment, std::int32_t a_first, std::int32_t a_second);  // callee at 0xddd540
+    FilterObject_de03d0(GASStringContext* a_context, std::int32_t a_first, std::int32_t a_second);  // callee at 0xddd540
     ~FilterObject_de03d0() override;
 };
 
-// A script object with two settings that its base takes.
+// The object with both settings at 2.
 class ScriptFilter_de03d0 : public FilterObject_de03d0
 {
 public:
-    explicit ScriptFilter_de03d0(GASEnvironment_de03d0* a_environment);  // compared: 0xde03d0
+    explicit ScriptFilter_de03d0(GASStringContext* a_context);  // compared: 0xde03d0
     ~ScriptFilter_de03d0() override;
 };

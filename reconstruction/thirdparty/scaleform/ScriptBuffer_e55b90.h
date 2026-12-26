@@ -45,6 +45,5 @@ public:
     void*         data;   // 18
     std::uint64_t unk20;  // 20
 };
-// The size is a constant in the image: the deleting destructor has a second path, for objects that the global delete frees, and
-// that path is given the size. The compiler writes both paths.
+// The size is the one that the deleting destructor gives to the global delete.
 static_assert(sizeof(ScriptBuffer_e55b90) == 0x28, "ScriptBuffer_e55b90 size");

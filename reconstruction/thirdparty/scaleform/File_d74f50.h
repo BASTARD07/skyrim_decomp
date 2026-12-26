@@ -12,7 +12,7 @@
 
 struct Shared_d74f50;
 
-// The first base; it shares a lock with other objects.
+// The first base. guess: it shares a lock with other objects.
 class FileBase_d74f50
 {
 public:
@@ -55,6 +55,5 @@ public:
     Thread_d74f50 thread;   // 28
     Queue_d74f50  queue;    // 50
 };
-// The size is a constant in the image: the deleting destructor has a second path, for objects that the global delete frees, and
-// that path is given the size. The compiler writes both paths.
+// The size is the one that the deleting destructor gives to the global delete.
 static_assert(sizeof(File_d74f50) == 0x58, "File_d74f50 size");
