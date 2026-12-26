@@ -3,7 +3,6 @@
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: StbImageB::stbi__zexpand, StbImageB::stbi__do_zlib, StbImageB::stbi__compute_transparency, StbImageB::stbi__expand_png_palette, StbImageB::stbi__do_png
-// Labels: v2
 // q, cur, limit, s, i, pixel_count, temp_out, orig, result: COMMUNITY(nothings/stb@21866938, MIT)
 // ResizeBlock_eafb80: from bscore/NiStandardAllocator_eafb80.h, labelled there
 // 0x15d92f0 StbImageB::stbi__zexpand
@@ -53,7 +52,7 @@ int stbi__do_zlib(stbi__zbuf *a, char *obuf, int olen, int, int parse_header)
 }
 
 // Makes the pixels of one colour transparent; every alpha value is 255 before.
-// __restrict: upstream's one caller, stbi__parse_png_file, passes its own local array, so tc never overlaps the picture.
+// __restrict: upstream's declaration has none; its one caller, stbi__parse_png_file, passes its local array tc[3], so tc never overlaps the picture.
 int stbi__compute_transparency(stbi__png *z, stbi_uc *__restrict tc, int out_n)
 {
    stbi__context *s = z->s;
@@ -79,7 +78,7 @@ int stbi__compute_transparency(stbi__png *z, stbi_uc *__restrict tc, int out_n)
 }
 
 // Replaces the palette numbers of a picture by the colours they stand for. The third parameter, the length of the palette, is not used.
-// __restrict: upstream's one caller, stbi__parse_png_file, passes its own local array, so palette never overlaps the picture.
+// __restrict: upstream's declaration has none; its one caller, stbi__parse_png_file, passes its local array palette[1024], so palette never overlaps the picture.
 int stbi__expand_png_palette(stbi__png *a, stbi_uc *__restrict palette, int, int pal_img_n)
 {
    stbi__uint32 i, pixel_count = a->s->img_x * a->s->img_y;
@@ -116,7 +115,7 @@ int stbi__expand_png_palette(stbi__png *a, stbi_uc *__restrict palette, int, int
 
 // Loads a PNG picture and returns its pixels, or a null pointer when that fails.
 // Upstream's conversion to a wished number of channels is not part of the game's copy.
-// __restrict: upstream's one caller, stbi__png_load, keeps the decoder p in a local, so x, y and comp never point into it.
+// __restrict: upstream's declaration has none; its one caller, stbi__png_load, passes its own local p, so x, y and comp never point into it.
 unsigned char *stbi__do_png(stbi__png *__restrict p, int *x, int *y, int *comp)
 {
    unsigned char *result=NULL;

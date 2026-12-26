@@ -3,7 +3,6 @@
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: StbImageB::stbi__create_png_image
-// Labels: v2
 // final, p, xorig, yorig, xspc, yspc, i, j, img_len: COMMUNITY(nothings/stb@21866938, MIT)
 // 0x15d6f60 StbImageB::stbi__create_png_image
 // CI hash: 0x15d6f60 ?stbi__create_png_image@StbImageB@@YAHPEIAUstbi__png@@PEAEIHHHH@Z
@@ -12,7 +11,7 @@
 namespace StbImageB
 {
 // Builds the picture from its unpacked rows; an interlaced one is put together from its seven passes.
-// __restrict: upstream keeps the decoder a in a local of the function that starts the reading, so no buffer of the picture overlaps it.
+// __restrict: upstream's declaration has none; its decoder a is the local p of stbi__png_load, so no buffer of the picture overlaps it.
 int stbi__create_png_image(stbi__png *__restrict a, stbi_uc *image_data, stbi__uint32 image_data_len, int out_n, int depth, int color, int interlaced)
 {
    stbi_uc *final;
