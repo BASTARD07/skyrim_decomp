@@ -81,7 +81,7 @@
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // ImageSpaceEffectGetHit: EXE_RTTI
 // ImageSpaceEffectNoise: GUESS(low)
-// ImageSpaceEffectHDR: GUESS(low) STANDIN
+// ImageSpaceEffectHDR: GUESS(low)
 #pragma once
 
 #include <cstddef>
