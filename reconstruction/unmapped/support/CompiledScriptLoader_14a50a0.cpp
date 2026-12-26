@@ -26,9 +26,8 @@ bool CompiledScriptLoader_14a50a0::ReadUserFlags(ScriptObject_14a50a0* a_object)
             ok = false;
         }
         if (ok) {
-            std::uint8_t rawFlag;
-            if (scriptStore->ReadValue(rawFlag) == BSStorageDefs::ErrorCode::kNone) {
-                const bool               flagValue = *reinterpret_cast<const bool*>(&rawFlag);
+            bool flagValue;
+            if (scriptStore->ReadValue(flagValue) == BSStorageDefs::ErrorCode::kNone) {
                 NoOpPreviousValueFunctor noOp;
                 a_object->userFlags.SetAtImpl(name, flagValue, noOp);
             } else {

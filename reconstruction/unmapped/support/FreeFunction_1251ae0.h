@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1251ae0, Vec3_1251ae0, FrameRecord_1251ae0, FrameArray_1251ae0, Stream_1251ae0, ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50, ReadVec3_1251ae0, a_stream, a_array, a_value, a_vec, a_newSize, a_start, a_count, a_cap, a_elemSize, a_newCap, a_oldSize, a_extra1, a_extra2, predictedLocation, actualLocation, predictedDisplacement, actualDisplacement, frameDelta, data, capacity, size, count, i, frame, ok: GUESS(low) STANDIN
+// Function1251ae0, Vec3_1251ae0, FrameRecord_1251ae0, FrameArray_1251ae0, Stream_1251ae0, ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50, ReadVec3_1251ae0, a_stream, a_array, a_value, a_vec, a_newSize, a_start, a_count, a_cap, a_elemSize, a_newCap, a_oldSize, a_extra1, a_extra2, predictedLocation, actualLocation, predictedDisplacement, actualDisplacement, frameDelta, data, capacity, unk0C, size, count, i, frame, ok: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -65,9 +65,10 @@ struct FrameArray_1251ae0
         return ok;
     }
 
-    FrameRecord_1251ae0*     data;      // 00
-    std::uint32_t            capacity;  // 08
-    alignas(8) std::uint32_t size;      // 10
+    FrameRecord_1251ae0* data;      // 00
+    std::uint32_t        capacity;  // 08
+    std::uint32_t        unk0C;     // 0C
+    std::uint32_t        size;      // 10
 };
 static_assert(offsetof(FrameArray_1251ae0, capacity) == 0x08, "FrameArray_1251ae0::capacity offset");
 static_assert(offsetof(FrameArray_1251ae0, size) == 0x10, "FrameArray_1251ae0::size offset");

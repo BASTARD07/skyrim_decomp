@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1574930, Vec3_1574930, Color4_1574930, UpdateData_1574930, Node_1574930, Curve_1574930, DrawOptions_1574930, ShapeBuilder_1574930, g_defaultOptions_20ced98, x, y, z, r, g, b, a, time, flags, points, unk08, pointCount, unk00, unk08_b, unk10, unk18, unk20, first00, first08, first10, first18, first20, second00, second08, second10, second18, second20, owner, a_curve, a_node, a_controlRadius, a_sampleCount, a_sampleRadius, a_t, a_data, a_radius, a_center, a_color, a_options, a_detail, a_enabled, builder, i, color, pos, updateData: GUESS(low) STANDIN
+// Function1574930, Vec3_1574930, Color4_1574930, UpdateData_1574930, Node_1574930, Curve_1574930, DrawOptions_1574930, ShapeBuilder_1574930, g_defaultOptions_20ced98, x, y, z, r, g, b, a, time, flags, points, unk08, pointCount, unk00, unk10, unk18, unk20, first00, first08, first10, first18, first20, second00, second08, second10, second18, second20, owner, a_curve, a_node, a_controlRadius, a_sampleCount, a_sampleRadius, a_t, a_data, a_radius, a_center, a_color, a_options, a_detail, a_enabled, builder, i, color, pos, updateData: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
