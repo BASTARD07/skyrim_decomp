@@ -16,6 +16,13 @@
 // Function14ec020, GetChildAt, a_node, a_index, a_name, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_scale, a_arg, a_fog, a_size: GUESS(low)
 // kText_1914400, kText_19060c0, kText_182af30, kText_17f0de4, kText_19144dc, kText_1914408, kText_1914410, kText_1914418, kText_1914428, kText_1914438, kText_1914448: GUESS(low)
 // kSceneMemoryContext, kGrassMemoryContext, kDrawAll, context, grassContext, shadowNode, landLODNode, distantRefLODNode, treesNode, particles, updateData: GUESS(low)
+// NiCamera, activeShadowSceneNode: from contrib_bsshaderaccumulator/BSShaderAccumulator.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// NiRect, port: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
+// GrassManager: from unmapped/support/GrassManager_208c20.h, labelled there
+// NiAVObject, _freeIdx, _data, SetSize, SetFixedBound, SetName, BSFixedString, SetAlwaysDraw, local, NiPoint3, NiUpdateData, UpdateObjectUpwards: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there
 #pragma once
 
 #include <cstddef>

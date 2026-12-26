@@ -12,6 +12,12 @@
 // kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask: GUESS(low)
 // a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, childNode5, childNode6, childNode7, childNode8: GUESS(low)
 // childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, portalGraph, sharedNode: GUESS(low)
+// NiPointer, NiNode, IsInteriorCell, EXTERIOR_DATA, GetExteriorData, GetWorldCoordinates, worldX, worldY, GetCell3D, GetPortalGraph, GetFormID, Function30f620, unk46, Function2cbf50, Function2dac90, Function2c7d20: from skyrim_shared/world/TESObjectCELL.h, labelled there
+// BSCPCullingType, NiPoint3, NiUpdateData: from gamebryo/nimain/BSMultiBound_fcdb70.h, labelled there
+// NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// BSMultiBoundAABB, SetCenter, size, unk18: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
+// Function615af0: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
 #pragma once
 
 #include <cstddef>
