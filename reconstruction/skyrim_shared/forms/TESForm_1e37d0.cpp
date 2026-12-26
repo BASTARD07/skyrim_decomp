@@ -189,8 +189,8 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
     TESHealthForm* const healthForm = dynamic_cast<TESHealthForm*>(this);
     TESWeightForm* const weightForm = dynamic_cast<TESWeightForm*>(this);
     TESAttackDamageForm* const damageForm = dynamic_cast<TESAttackDamageForm*>(this);
-    // In files of an older version the values after the data of ammunition start four bytes earlier.
-    // guess: the data had no damage then.
+    // NOTE: original quirk: in files of an older version the values after the data of ammunition start four bytes earlier,
+    // at the bytes that were read above as its damage, and the damage keeps what was read there.
     if (a_file->formVersion < kSeparateHealthVersion && FormTypeNumber(*this) == kAmmoForm) {
         offset -= sizeof(float);
     }
