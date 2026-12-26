@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through JsonFieldExtractors2.h and the headers of the text classes, labelled there: InlineText12702c0.h, InlineText12718b0.h, InlineText128f7c0.h, InlineText13a91c0.h, InlineText13d4d20.h, InlineText142e690.h, InlineText142e8a0.h, InlineText1453400.h, InlineText1453610.h, InlineText1453820.h; the open pull request #3979 through JsonTextDecoder.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through JsonFieldExtractors2.h and the headers of the text classes, labelled there: InlineText12702c0.h, InlineText12718b0.h, InlineText128f7c0.h, InlineText13a91c0.h, InlineText13d4d20.h, InlineText142e690.h, InlineText142e8a0.h, InlineText1453400.h, InlineText1453610.h, InlineText1453820.h; this project's reconstruction of 0x13710a0 through JsonTextDecoder.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; the decoding steps are in JsonTextDecoder.h.
 // 0x13c3890 JsonDecode_13c3890

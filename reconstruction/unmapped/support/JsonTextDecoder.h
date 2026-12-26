@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the open pull request #3979, read while drafting; unmapped/support/Obj128edf0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; this project's unmapped/buffers/UnescapedText13710a0.h; unmapped/support/Obj128edf0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; the walking pointer hex in AppendUnescaped is our own spelling, found by compiling variants; no code of #3979 is in this text.
+// Code origin: the steps for the Unicode escape are adapted from this project's reconstruction of 0x13710a0 (unmapped/buffers/UnescapedText13710a0.h, from pull request 3979 by Ben Corbin, merged); the rest is an original reconstruction written from the pinned image listing; the walking pointer hex in AppendUnescaped is our own spelling, found by compiling variants.
 // Obj128edf0, Function128edf0: from unmapped/support/Obj128edf0.h, labelled there
 // JsonTextDecoder, AppendCode, AppendUnescaped, UnescapedLetter, DecodeCharacter, kBackslash, kSlash, kUnicodeEscapeSize, Text, a_code, a_text, a_size, a_out, a_letter, a_position, a_escaped, hex: GUESS(low)
-// Adapted bodies: none.
+// Adapted bodies: AppendCode, AppendUnescaped.
 #pragma once
 
 #include <cstddef>
@@ -12,7 +12,7 @@
 #include "Obj128edf0.h"
 
 // The steps with which the JsonDecode functions turn the raw text of a JSON string into plain UTF-8 text.
-// Every JsonDecode function has the same code for its own type of text object, so the steps form a template over that type.
+// Every JsonDecode function does the same for its own type of text object, so the steps form a template over that type.
 template <class Text>
 struct JsonTextDecoder
 {
@@ -22,7 +22,7 @@ struct JsonTextDecoder
     // A complete Unicode escape: the backslash, the letter u and four hexadecimal digits.
     static constexpr std::size_t kUnicodeEscapeSize = 6;
 
-    // inline: expanded in AppendUnescaped.
+    // inline: helper of AppendUnescaped.
     // Appends one 16-bit code as UTF-8.
     // NOTE: original leaves out the codes 0xD800 to 0xDFFF; it does not join the two halves of a surrogate pair.
     static void AppendCode(std::uint16_t a_code, Text& a_out)
@@ -40,7 +40,7 @@ struct JsonTextDecoder
         }
     }
 
-    // inline: expanded in DecodeCharacter.
+    // inline: helper of DecodeCharacter.
     // Appends the a_size characters at a_text, with every complete Unicode escape among them replaced by its character. Returns a_size.
     static std::size_t AppendUnescaped(const char* a_text, std::size_t a_size, Text& a_out)
     {
@@ -58,7 +58,7 @@ struct JsonTextDecoder
         return a_size;
     }
 
-    // inline: expanded in DecodeCharacter.
+    // inline: helper of DecodeCharacter.
     // Returns the character that a one-letter escape stands for.
     // NOTE: original gives a space for every other letter, also for the JSON escapes b and f.
     static char UnescapedLetter(char a_letter)
@@ -87,7 +87,7 @@ struct JsonTextDecoder
         return character;
     }
 
-    // inline: expanded in every JsonDecode function.
+    // inline: shared by the JsonDecode functions.
     // Handles the character at a_position: appends it, starts an escape, or ends one and appends what it stands for.
     // a_escaped tells that the character before it was the backslash of an escape.
     // NOTE: original does not check that the four digits of a Unicode escape lie before the end of the text.
