@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; unmapped/support/FreeFunction_13e9750.h, unmapped/support/ReaderRecords139e130.h, unmapped/wrappers/JsonFieldExtractors1.h, std/StdVector1412d20.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
