@@ -15,10 +15,11 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/BSGeometry_efc9f0.h"
 #include "gamebryo/nimain/NiObject.h"
 #include "gamebryo/nimain/NiPointer_ef9cc0.h"
 
-class CloneBase1552f50 : public NiObject
+class CloneBase1552f50 : public BSShaderProperty
 {
 public:
     CloneBase1552f50();

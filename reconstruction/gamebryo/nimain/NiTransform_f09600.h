@@ -24,6 +24,7 @@ public:
     static const NiPoint3 ZERO;
 
     NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
+    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
 
     static void* operator new[](std::size_t a_size)
     {

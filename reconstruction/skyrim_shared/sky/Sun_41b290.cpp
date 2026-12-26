@@ -1,0 +1,174 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none.
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// Sun: EXE_RTTI STANDIN; the Sun of bsmain/Main_65c0f0.h stands on a node class without flags, scale or constructor
+// SkyObject: EXE_RTTI STANDIN; the SkyObject of bsmain/Main_65c0f0.h has only its destructor and the root node
+// SkyObject::GetRoot, SkyObject::Init, SkyObject::Update, SkyObject::root, a_root, a_sky, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sun::Init, Sun::Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sun::sunBaseNode, Sun::sunGlareNode, Sun::sunBase, Sun::sunQuery, Sun::sunGlare, Sun::light, Sun::cloudLight: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sun::sunBase, Sun::sunQuery and Sun::sunGlare are BSTriShape in the PDB; declared with its base BSGeometry, which has the members used here
+// CreateTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged FreeFunction_152f520.h
+// fSunBaseSize, fSunGlareSize: OBSERVED; the names in the settings themselves
+// defaultMaterialColor, g_zeroPoint331c458: GUESS(low); as in the merged ConcreteFormFactory_321f10.h and NiPoint3_331c458.h
+// kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
+// a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
+// NiNode, NiBillboardNode, NiDirectionalLight, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColor, NiColorA, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790: from the included headers, labelled there
+// 0x41b290 Sun::Init
+// CI hash: 0x41b290 ?Init@Sun@@UEAAXPEAVNiNode@@@Z
+#include "Sun_41b290.h"
+
+#include <cmath>
+
+namespace
+{
+constexpr std::uint32_t kVertexAlignment = 4;
+constexpr std::uint32_t kQuadVertices = 4;
+constexpr std::uint32_t kQuadTriangles = 2;
+constexpr std::uint32_t kQuadIndices = 6;
+
+// Bits of NiAVObject::flags.
+constexpr std::uint32_t kHidden = 1 << 0;
+constexpr std::uint32_t kSelectiveUpdate = 1 << 1;
+
+// What the sky shader draws.
+constexpr std::uint32_t kSunBody = 0;
+constexpr std::uint32_t kSunGlare = 1;
+
+constexpr std::uint16_t kFaceMode = 4;
+constexpr float         kQueryScale = 0.04f;
+
+// Sets the size of an object relative to its parent; the sign is dropped.
+void SetScale(NiAVObject* a_object, float a_scale)
+{
+    a_object->local.scale = std::fabs(a_scale);
+}
+}
+
+// Builds the quads, nodes, lights and shaders of the sun below the given node.
+void Sun::Init(NiNode* a_root)
+{
+    SkyObject::Init(a_root);
+
+    NiGeometryData::TPtrAllocation<NiPoint3> baseVertices;
+    NiGeometryData::TPtrAllocation<NiPoint3> baseNormals;
+    NiGeometryData::TPtrAllocation<NiPoint3> glareVertices;
+    NiGeometryData::TPtrAllocation<NiPoint3> glareNormals;
+    NiGeometryData::TPtrAllocation<NiColorA> baseColors;
+    NiGeometryData::TPtrAllocation<NiColorA> glareColors;
+    NiGeometryData::TPtrAllocation<NiPoint2> baseTexCoords;
+    NiGeometryData::TPtrAllocation<NiPoint2> glareTexCoords;
+
+    baseVertices = NiGeometryData::AllocateVertices(kQuadVertices, kVertexAlignment, true);
+    baseVertices[0] = NiPoint3(fSunBaseSize.data.f * -1.0f, fSunBaseSize.data.f, 0.0f);
+    baseVertices[1] = NiPoint3(fSunBaseSize.data.f * -1.0f, fSunBaseSize.data.f * -1.0f, 0.0f);
+    baseVertices[2] = NiPoint3(fSunBaseSize.data.f, fSunBaseSize.data.f, 0.0f);
+    baseVertices[3] = NiPoint3(fSunBaseSize.data.f, -fSunBaseSize.data.f, 0.0f);
+    baseNormals = NiGeometryData::AllocateNormals(kQuadVertices, kVertexAlignment, true);
+    baseNormals[0] = g_zeroPoint331c458;
+    baseNormals[1] = g_zeroPoint331c458;
+    baseNormals[2] = g_zeroPoint331c458;
+    baseNormals[3] = g_zeroPoint331c458;
+    glareVertices = NiGeometryData::AllocateVertices(kQuadVertices, kVertexAlignment, true);
+    glareVertices[0] = NiPoint3(fSunGlareSize.data.f * -1.0f, fSunGlareSize.data.f, 0.0f);
+    glareVertices[1] = NiPoint3(fSunGlareSize.data.f * -1.0f, fSunGlareSize.data.f * -1.0f, 0.0f);
+    glareVertices[2] = NiPoint3(fSunGlareSize.data.f, fSunGlareSize.data.f, 0.0f);
+    glareVertices[3] = NiPoint3(fSunGlareSize.data.f, -fSunGlareSize.data.f, 0.0f);
+    glareNormals = NiGeometryData::AllocateNormals(kQuadVertices, kVertexAlignment, true);
+    glareNormals[0] = g_zeroPoint331c458;
+    glareNormals[1] = g_zeroPoint331c458;
+    glareNormals[2] = g_zeroPoint331c458;
+    glareNormals[3] = g_zeroPoint331c458;
+
+    const NiColorA red = { 1.0f, 0.0f, 0.0f, 1.0f };
+    baseColors = NiGeometryData::AllocateColors(kQuadVertices, kVertexAlignment, true);
+    baseColors[0] = red;
+    baseColors[1] = red;
+    baseColors[2] = red;
+    baseColors[3] = red;
+    glareColors = NiGeometryData::AllocateColors(kQuadVertices, kVertexAlignment, true);
+    glareColors[0] = red;
+    glareColors[1] = red;
+    glareColors[2] = red;
+    glareColors[3] = red;
+
+    baseTexCoords = NiGeometryData::AllocateTextures(kQuadVertices, kVertexAlignment, true);
+    baseTexCoords[0] = NiPoint2{ 0.0f, 0.0f };
+    baseTexCoords[1] = NiPoint2{ 0.0f, 1.0f };
+    baseTexCoords[2] = NiPoint2{ 1.0f, 0.0f };
+    baseTexCoords[3] = NiPoint2{ 1.0f, 1.0f };
+    glareTexCoords = NiGeometryData::AllocateTextures(kQuadVertices, kVertexAlignment, true);
+    glareTexCoords[0] = NiPoint2{ 0.0f, 0.0f };
+    glareTexCoords[1] = NiPoint2{ 0.0f, 1.0f };
+    glareTexCoords[2] = NiPoint2{ 1.0f, 0.0f };
+    glareTexCoords[3] = NiPoint2{ 1.0f, 1.0f };
+
+    std::uint16_t* const baseIndices = static_cast<std::uint16_t*>(Unlockeac790::Functioneac790(kQuadIndices * sizeof(std::uint16_t)));
+    baseIndices[0] = 0;
+    baseIndices[1] = 1;
+    baseIndices[2] = 2;
+    baseIndices[3] = 2;
+    baseIndices[4] = 1;
+    baseIndices[5] = 3;
+    std::uint16_t* const glareIndices = static_cast<std::uint16_t*>(Unlockeac790::Functioneac790(kQuadIndices * sizeof(std::uint16_t)));
+    glareIndices[0] = 0;
+    glareIndices[1] = 1;
+    glareIndices[2] = 2;
+    glareIndices[3] = 2;
+    glareIndices[4] = 1;
+    glareIndices[5] = 3;
+
+    sunBase = CreateTriShape(kQuadTriangles, baseIndices, kQuadVertices, baseVertices, baseTexCoords, nullptr, baseNormals, nullptr, nullptr,
+        baseColors, nullptr, nullptr, nullptr, nullptr, nullptr);
+    sunBase->flags |= kSelectiveUpdate;
+    sunBaseNode = new NiBillboardNode();
+    sunBaseNode->flags |= kSelectiveUpdate;
+    sunBaseNode->SetFaceMode(kFaceMode);
+    sunBaseNode->AttachChild(sunBase, true);
+
+    // A hidden and much smaller copy of the body, for the test whether the sun is covered.
+    sunQuery = static_cast<BSGeometry*>(sunBase->Clone());
+    sunQuery->flags |= kHidden;
+    SetScale(sunQuery, kQueryScale);
+    sunQuery->flags |= kSelectiveUpdate;
+    sunBaseNode->AttachChild(sunQuery, true);
+
+    sunGlare = CreateTriShape(kQuadTriangles, glareIndices, kQuadVertices, glareVertices, glareTexCoords, nullptr, glareNormals, nullptr, nullptr,
+        glareColors, nullptr, nullptr, nullptr, nullptr, nullptr);
+    sunGlare->flags |= kSelectiveUpdate;
+    sunGlareNode = new NiBillboardNode();
+    sunGlareNode->flags |= kSelectiveUpdate;
+    sunGlareNode->SetFaceMode(kFaceMode);
+    SetScale(sunGlareNode, glareScale);
+    sunGlareNode->AttachChild(sunGlare, true);
+
+    root->AttachChild(sunBaseNode, true);
+
+    light = new NiDirectionalLight();
+    light->fade = 1.0f;
+    light->ambient = defaultMaterialColor;
+    light->diffuse = defaultMaterialColor;
+    root->AttachChild(light, true);
+    cloudLight = new NiDirectionalLight();
+    cloudLight->fade = 1.0f;
+    cloudLight->ambient = defaultMaterialColor;
+    cloudLight->diffuse = defaultMaterialColor;
+    root->AttachChild(cloudLight, true);
+
+    BSSkyShaderProperty* const baseShader = new BSSkyShaderProperty();
+    baseShader->unkC0 = kSunBody;
+    BSGeometry* const baseGeometry = sunBase;
+    baseShader->SetupGeometry(baseGeometry);
+    baseGeometry->shaderProperty = baseShader;
+    BSSkyShaderProperty* const queryShader = new BSSkyShaderProperty();
+    queryShader->unkC0 = kSunBody;
+    BSGeometry* const queryGeometry = sunQuery;
+    queryShader->SetupGeometry(queryGeometry);
+    queryGeometry->shaderProperty = queryShader;
+    BSSkyShaderProperty* const glareShader = new BSSkyShaderProperty();
+    glareShader->unkC0 = kSunGlare;
+    BSGeometry* const glareGeometry = sunGlare;
+    glareShader->SetupGeometry(glareGeometry);
+    glareGeometry->shaderProperty = glareShader;
+}

@@ -4,8 +4,10 @@
 // NiBillboardNode, NiNode: EXE_RTTI
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// SetFaceMode, a_mode: GUESS(low)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
-// NiNode::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
+// NiNode::AttachChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiNode::unk110, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
 // NiBillboardNode::unk128, a_childCount: GUESS(low); the base gets a child count of zero, and the offset placeholder names the 16-bit word after it, which starts at one
 #pragma once
 
@@ -13,14 +15,16 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "gamebryo/nimain/NiAVObject_f09600.h"
 
-class NiNode : public NiObject
+class NiNode : public NiAVObject
 {
 public:
     explicit NiNode(std::uint32_t a_childCount);
 
-    std::uint8_t unk10[0x118];  // 10
+    virtual void AttachChild(NiAVObject* a_child, bool a_firstAvail);  // 35
+
+    std::uint8_t unk110[0x18];  // 110
 };
 
 class NiBillboardNode : public NiNode
@@ -43,6 +47,13 @@ public:
     // Build an empty object for the stream loader.
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
+
+    // The two low bits are cleared, not all of an old mode.
+    void SetFaceMode(std::uint16_t a_mode)
+    {
+        unk128 &= ~3;
+        unk128 |= a_mode;
+    }
 
     std::uint16_t unk128;  // 128
 };

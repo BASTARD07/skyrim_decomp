@@ -1,22 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142800000_e_f4_mbstarray-nipoint3copy.cpp:141 (similar body: NiDirectionalLight::operator new, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // NiDirectionalLight, NiDirectionalLight::NiDirectionalLight, worldDir, effectColor: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiLight, NiPoint3, NiColor, x, y, z, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08: GUESS(low)
+// NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade, NiColor, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject, NiPoint3, MemoryManager: from the included headers, labelled there
+// unk138, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
+#include "bscore/MemoryManager.h"
+#include "gamebryo/nimain/NiAVObject_f09600.h"
 
 class NiColor
 {
@@ -33,19 +29,29 @@ public:
 };
 static_assert(sizeof(NiColor) == 0x0C, "NiColor size");
 
-class NiLight
+class NiLight : public NiAVObject
 {
 public:
     NiLight();
-    virtual ~NiLight();
+    ~NiLight() override;  // 00
 
-    std::uint8_t unk08[0x138];  // 08
+    NiColor      ambient;       // 110
+    NiColor      diffuse;       // 11C
+    NiColor      radius;        // 128
+    float        fade;          // 134
+    std::uint8_t unk138[0x8];   // 138
 };
+static_assert(offsetof(NiLight, fade) == 0x134, "NiLight::fade offset");
 static_assert(sizeof(NiLight) == 0x140, "NiLight size");
 
 class NiDirectionalLight : public NiLight
 {
 public:
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
     NiDirectionalLight();  // compared: 0xf04570
 
     NiPoint3 worldDir;     // 140
