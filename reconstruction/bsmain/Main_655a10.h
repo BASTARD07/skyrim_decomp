@@ -9,20 +9,9 @@
 // SceneGraph::SceneGraph, ShadowSceneNode::ShadowSceneNode, BSFogProperty::BSFogProperty, BSClearZNode::BSClearZNode, BSParticleSystemManager::BSParticleSystemManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // SceneGraph::camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFogProperty::SetNearFarFromScale: GUESS(low); named as in gamebryo/nimain/BSFogProperty_155c410.h
-// BSFogProperty::operator new, ::fogFlags, SceneGraph::unk130, ShadowSceneNode::unk128, ::unk218, ::unk219, BSFogProperty::unk32, BSClearZNode::unk128, BSParticleSystemManager::unk128: GUESS(low)
-// g_worldSceneGraph, g_menuSceneGraph, g_menu3DSceneGraph, g_skyNode, g_weatherNode, g_worldFogProperty, g_waterLODNode, g_treeLODNode, g_particleSystemManager, g_grassManager21a05f8: GUESS(low); named as in the merged units that release or use them
-// g_object33d3e68, g_object3436228, g_object3436230, g_object3436238, g_object3436240, g_object3436248, g_object3436250, g_object3436258, unknownLocationConstant1b5be28: GUESS(low); named as in the merged units that use them
-// g_lodRootNode3230498, g_waterLODRoot3230510, g_objectLODRoot3230508, g_defaultPort20d6868, g_shadowSceneNode20d68b8, g_value20d6848, g_value20b5e78, g_flag32303b1, g_setting20d0360, g_grassManagerStorage32314c0: GUESS(low)
-// Function14ec020, GetChildAt, a_node, a_index, a_name, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_scale, a_arg, a_fog, a_size: GUESS(low)
-// kText_1914400, kText_19060c0, kText_182af30, kText_17f0de4, kText_19144dc, kText_1914408, kText_1914410, kText_1914418, kText_1914428, kText_1914438, kText_1914448: GUESS(low)
-// kSceneMemoryContext, kGrassMemoryContext, kDrawAll, context, grassContext, shadowNode, landLODNode, distantRefLODNode, treesNode, particles, updateData: GUESS(low)
-// NiCamera, activeShadowSceneNode: from contrib_bsshaderaccumulator/BSShaderAccumulator.h, labelled there
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// NiRect, port: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
-// GrassManager: from unmapped/support/GrassManager_208c20.h, labelled there
-// NiAVObject, _freeIdx, _data, SetSize, SetFixedBound, SetName, BSFixedString, SetAlwaysDraw, local, NiPoint3, NiUpdateData, UpdateObjectUpwards: from gamebryo/nimain/NiNode_ee1330.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there
+// BSFogProperty::operator new, ::fogFlags, SceneGraph::unk130, ShadowSceneNode::unk128, ::unk218, ::unk219, BSFogProperty::unk32, BSClearZNode::unk128, BSParticleSystemManager::unk128, g_lodRootNode3230498, g_waterLODRoot3230510, g_objectLODRoot3230508, g_defaultPort20d6868, g_shadowSceneNode20d68b8, g_value20d6848, g_value20b5e78, g_flag32303b1, g_setting20d0360, g_grassManagerStorage32314c0, Function14ec020, GetChildAt, a_node, a_index, a_name, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_scale, a_arg, a_fog, a_size, kText_1914400, kText_19060c0, kText_182af30, kText_17f0de4, kText_19144dc, kText_1914408, kText_1914410, kText_1914418, kText_1914428, kText_1914438, kText_1914448, kSceneMemoryContext, kGrassMemoryContext, kDrawAll, context, grassContext, shadowNode, landLODNode, distantRefLODNode, treesNode, particles, updateData: GUESS(low)
+// g_worldSceneGraph, g_menuSceneGraph, g_menu3DSceneGraph, g_skyNode, g_weatherNode, g_worldFogProperty, g_waterLODNode, g_treeLODNode, g_particleSystemManager, g_grassManager21a05f8, g_object33d3e68, g_object3436228, g_object3436230, g_object3436238, g_object3436240, g_object3436248, g_object3436250, g_object3436258, unknownLocationConstant1b5be28: GUESS(low); named as in the merged units that release or use them
+// NiCamera, activeShadowSceneNode: from contrib_bsshaderaccumulator/BSShaderAccumulator.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; NiRect, port: from gamebryo/nimain/HighActorCuller_73c350.h; GrassManager: from unmapped/support/GrassManager_208c20.h; NiAVObject, _freeIdx, _data, SetSize, SetFixedBound, SetName, BSFixedString, SetAlwaysDraw, local, NiPoint3, NiUpdateData, UpdateObjectUpwards: from gamebryo/nimain/NiNode_ee1330.h; AutoMemContext: from bscore/AutoMemContext.h; Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there
 #pragma once
 
 #include <cstddef>
