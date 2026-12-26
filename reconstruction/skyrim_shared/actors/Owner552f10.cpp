@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; Character_6a6cb0.h and Obj549350.h as cited).
+// Source exposure: mixed (community headers; the pinned image listing; BSTEventSource.h, AutoMemContext.h, BSSpinLock.h, Character_6a6cb0.h and Obj549350.h as cited).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x6a6cb0 (reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0x6a6cb0 (reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp).
