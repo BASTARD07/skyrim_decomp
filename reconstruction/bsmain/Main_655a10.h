@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsshader/BSShaderManager_14ec290.h, bsmain/Main.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsshader/BSShaderManager_14ec290.h, bsmain/Main.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142800000_e_f4_mbstarray-nipoint3copy.cpp:174 (similar body: BSFogProperty::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
@@ -21,7 +21,10 @@
 
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSShaderAccumulator, activeShadowSceneNode: from contrib_bsshaderaccumulator/BSShaderAccumulator.h, labelled there
-// NiCamera, NiRect, port, BSMultiBoundNode, cullingMode, NiNode, NiAVObject, NiObjectNET, NiPointer, NiPoint3, NiUpdateData, BSFixedString, MemoryManager, Instance, Allocate, SetSize, _freeIdx, _data, SetName, SetFixedBound, SetAlwaysDraw, UpdateObjectUpwards, AttachChild, SetAt2, local: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
+// NiCamera, NiRect, port, BSMultiBoundNode, cullingMode: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
+// NiNode, NiAVObject, NiObjectNET, NiPoint3, NiUpdateData, BSFixedString, SetSize, _freeIdx, _data, SetName, SetFixedBound, SetAlwaysDraw, UpdateObjectUpwards, AttachChild, SetAt2, local: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there
 // GrassManager: from unmapped/support/GrassManager_208c20.h, labelled there
 // Main: from bsmain/Main.h, labelled there

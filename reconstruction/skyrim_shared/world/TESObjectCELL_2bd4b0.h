@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/LOADED_CELL_DATA.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/LOADED_CELL_DATA.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 (similar body: TESObjectCELL::IsInteriorCell, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
@@ -9,14 +9,18 @@
 // BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPortalGraph: EXE_RTTI STANDIN; gamebryo/nimain/BSPortalGraph_fda2d0.h and BSPortalGraph_fdadd0.h and unmapped/support/ShadowSceneNode_150e500.h have no NiRefObject base, constructor or portalSharedNode; bsshader/ShadowSceneNode.h and bsscript/TESWorldSpace_30b630.h declare NiRefObject or MemoryManager again
 // BSPortalGraph::portalSharedNode, ::cellID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, portalGraph, sharedNode: GUESS(low)
+// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, graph, sharedNode: GUESS(low)
 // g_unk31def28, g_identityMatrix20ced98, g_saveLoadGame3223e18, gFlags_tls_0x670: GUESS(low); named as in the merged units that use them
 #pragma once
 
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// BSMultiBoundAABB, SetCenter, size, NiPoint3, NiMatrix3, NiNode, NiUpdateData, BSNiNode, BSMultiBound, BSCPCullingType, TestBit, BSFixedString, MemoryManager, Allocate, AttachChild, SetAlwaysDraw, SetAppCulled, SetFixedBound, SetMaterialsApplied, SetName, SetSize, UpdateObjectUpwards: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
+// BSMultiBoundAABB, SetCenter, size: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
+// BSNiNode, BSMultiBound, BSCPCullingType: from gamebryo/nimain/BSMultiBound_fcdb70.h, labelled there
+// NiPoint3, NiMatrix3, NiNode, NiUpdateData, TestBit, BSFixedString, AttachChild, SetAlwaysDraw, SetAppCulled, SetFixedBound, SetMaterialsApplied, SetName, SetSize, UpdateObjectUpwards: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// MemoryManager, Allocate: from bscore/MemoryManager.h, labelled there
 // BGSSaveLoadGame, Function615af0, flags340: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
-// portalGraph, unk10, unk18, NiPointer, NiRefObject: from skyrim_shared/world/LOADED_CELL_DATA.h, labelled there
+// portalGraph, unk10, unk18: from skyrim_shared/world/LOADED_CELL_DATA.h, labelled there
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 // TESObjectCELL, EXTERIOR_DATA, exterior, worldX, worldY, loadedData, IsInteriorCell, GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, GetFormID, Function30f620, Function2cbf50, Function2dac90, Function2c7d20, unk46: from skyrim_shared/world/TESObjectCELL.h, labelled there
 #include <cstddef>
 #include <cstdint>

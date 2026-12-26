@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/LOADED_CELL_DATA.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/LOADED_CELL_DATA.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -154,12 +154,12 @@ NiNode* TESObjectCELL::GetOrCreateCell3D()
         cellState = kCellStateHas3D;
     }
 
-    BSPortalGraph* portalGraph = GetPortalGraph();
-    if (portalGraph && !portalGraph->portalSharedNode) {
+    BSPortalGraph* graph = GetPortalGraph();
+    if (graph && !graph->portalSharedNode) {
         NiNode* sharedNode = new NiNode(0);
         sharedNode->SetName(BSFixedString(kText_17f4130));
         sharedNode->SetAlwaysDraw();
-        portalGraph->portalSharedNode = sharedNode;
+        graph->portalSharedNode = sharedNode;
     }
     return cell3D;
 }
