@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
 // ReaderRecords139e130, heap, size, Capacity: GUESS(low)
-// ConfigNode: from unmapped/support/FixedVector_139e5c0.h, labelled there
+// ConfigNode: GUESS(low) STANDIN; the node type that the merged Function139e5c0 takes, declared only
 // Items13e9750, ReportFailedArray13e9750: from FreeFunction_13e9750.h, labelled there
 // JsonReadArray_139e5c0, a_doc, a_items: GUESS(low); merged as Function139e5c0 in FreeFunction_139e5c0.h, whose vector type gives its memory back in another way than the image does here
 // Adapted bodies: none.

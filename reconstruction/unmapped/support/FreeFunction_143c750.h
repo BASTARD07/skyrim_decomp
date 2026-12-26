@@ -1,19 +1,25 @@
-// Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; unmapped/support/FreeFunction_13e9750.h, unmapped/support/ReaderRecords139e130.h, unmapped/wrappers/JsonFieldExtractors1.h, std/StdVector143ecb0.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function143c750, Records143c750, Convert143c750, a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType: GUESS(low)
+// Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
+// Function143c750, Records143c750, Convert143c750, a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType, a_item, a_state, a_message, items, item, result: GUESS(low)
 // Append_143ea50, a_records: GUESS(low); merged as emplace_back of FixedVector<Element143ccb0, 1> (Element143ccb0), for another element type
 // Back_143ea00: GUESS(low); merged as Obj143ea00::Function143ea00, for another element type
 // StdVector143ecb0: from std/StdVector143ecb0.h, labelled there; the element type under which the vector's reserve is merged
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, doc, errState, errBuf, code: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// ReaderRecords139e130, heap, size, Capacity, ConfigNode, JsonReadArray_139e5c0: from unmapped/support/ReaderRecords139e130.h, labelled there
+// Items13e9750, ReportFailedArray13e9750: from FreeFunction_13e9750.h, labelled there
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_1449100.cpp (this project, CC0-1.0)
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
 #include <vector>
 
 #include "../../std/StdVector143ecb0.h"
+#include "FreeFunction_13e9750.h"
 #include "ReaderRecords139e130.h"
+#include "../wrappers/JsonFieldExtractors1.h"
 
 // noinline: the merged std/StdVector143ecb0.cpp holds this instantiation, the body at 0x143ecb0
 extern template void std::vector<StdVector143ecb0>::reserve(std::size_t);

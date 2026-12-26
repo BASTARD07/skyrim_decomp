@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_1449100.cpp (this project, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Labels: FreeFunction_144d6c0.h.

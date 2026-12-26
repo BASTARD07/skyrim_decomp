@@ -1,12 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; unmapped/support/ReaderRecords139e130.h, unmapped/support/ServiceRequest.h, std/StdElement1405fa0.h, std/StdElement1457650.h, std/StdElement1457710.h, std/StdVector13f7be0.h, std/StdVector14576b0.h, unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: adapted from the merged twin 0x13e8b80 (unmapped/support/FreeFunction_13e8b80) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the merged twin 0x13e8b80 (unmapped/support/FreeFunction_13e8b80) and written from the pinned image listing.
 // Function13e8e70, Function13e9160, Function144cdf0, Function144d0e0, Function144d3d0: GUESS(low)
 // JsonItems13e8e70, heap, size, local, Spilled, Clear, begin, end: GUESS(low); like Items13e8b80 of FreeFunction_13e8b80.h, with a chosen in-place count
-// Records13e8e70, Convert13e8e70, Records13e9160, Convert13e9160, Records144cdf0, Convert144cdf0, Records144d0e0, Convert144d0e0, Records144d3d0, Convert144d3d0: GUESS(low)
-// ReaderRecords139e130: from ReaderRecords139e130.h, labelled there
-// ConfigNode: from unmapped/support/FixedVector_139e5c0.h, labelled there
+// Records13e8e70, Convert13e8e70, Records13e9160, Convert13e9160, Records144cdf0, Convert144cdf0, Records144d0e0, Convert144d0e0, Records144d3d0, Convert144d3d0, a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType, a_item, a_state, a_message, items, item, result: GUESS(low)
+// ReaderRecords139e130, ConfigNode: from unmapped/support/ReaderRecords139e130.h, labelled there
 // JsonReadArray_13f1ca0, a_doc, a_items: GUESS(low); merged as Function13f1ca0 in FreeFunction_13f1ca0.h, whose vector type gives its memory back in another way than the image does here
 // JsonReadArray_13f14f0: GUESS(low); merged as Function13f14f0 in FreeFunction_13f14f0.h, whose vector type gives its memory back in another way than the image does here
 // Append_14056e0, Back_1404450, a_records: GUESS(low); merged as InlineVector127af60<Element1405470, 12>::AddNew (buffers/Element1405470) and Obj1404450::Function1404450, both for other element types
@@ -16,7 +15,9 @@
 // Back_14565b0: GUESS(low); merged as Function14565b0 in FreeFunction_14565b0.h, for another element type
 // Back_1456580, Append_1456ca0: GUESS(low); no merged unit compiles them
 // StdVector13f7be0, StdElement1405fa0, StdElement1457650, StdVector14576b0, Vector14576b0, StdElement1457710: from std/, labelled there; the element types under which each vector's reserve is merged
-// JsonFieldExtractors1 types, log functions and texts, HeapBlock: GUESS(low) STANDIN; declared in the included headers
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, doc, name, errState, errBuf, code, text, JsonFormatErr_13a06d0: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// LogFilter_128c360, gLogChannel_20d5040, LogConsoleEn_128c380, LogVerbosity_128c340, LogConsole_12d7c70, LogSinkEn_128c1a0, LogSink_12d7cb0, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// HeapBlock: from unmapped/support/ServiceRequest.h, labelled there
 // Adapted bodies: the function bodies, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
 #pragma once
 
@@ -32,8 +33,6 @@
 #include "../../std/StdVector13f7be0.h"
 #include "../../std/StdVector14576b0.h"
 #include "../wrappers/JsonFieldExtractors1.h"
-
-struct ConfigNode;
 
 // The items of a JSON array: up to N in place, more in the heap block.
 template <std::size_t N>
@@ -54,7 +53,9 @@ struct JsonItems13e8e70
     // Forgets the items; the heap block gives its memory back afterwards.
     ~JsonItems13e8e70() { Clear(); }
 
+    // The first item, in the heap block when there is one.
     std::uint64_t* begin() { return Spilled() ? heap.begin : local; }
+    // The end of the items, on the same side as begin.
     std::uint64_t* end() { return Spilled() ? heap.begin + size : local + size; }
 
     HeapBlock<std::uint64_t> heap;      // 00
