@@ -8,7 +8,7 @@
 // Adapted bodies: Argument_14a2730::ReleaseBitStream, from src/f4staging/f4blk_142780000_9_o2.cpp (0x1427894b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "Argument_14a2730.h"
 
-// Reads a three-bit argument type and moves the reader past the argument; a string's handle is rebuilt and destroyed, and a null or unknown type leaves only the type read.
+// Reads a three-bit argument type and moves the reader past the argument; a string's handle is rebuilt and destroyed, and a null type leaves only the type read.
 void Argument_14a2730::ReleaseBitStream(BitReader14a3ab0& arStream, std::uint32_t auiLocalVarBits, std::uint32_t auiMemberVarBits)
 {
     switch ((Type)ReadInline<3>(arStream)) {
