@@ -6,7 +6,7 @@
 // LinkedModifier_fa5670, LinkedModifier_fac190, LinkedModifier_fad100, LinkedModifier_fb0a90, LinkedModifier_fb7e10, LinkedModifier_fbb920, LinkedModifier_fbc6a0, LinkedModifier_fc11c0: STANDIN GUESS(low); the classes are not identified
 // ProcessClone (on the LinkedModifier classes), GetAt: as in NiPSysGravityModifier_f9d470.h; NiAVObject and NiPSysSpawnModifier as member types: GUESS(low)
 // linked30, linked38, linked70, unk30, a_cloning, cloned, clone: GUESS(low)
-// Adapted bodies: ProcessClone, after the merged twin gamebryo/niparticle/NiPSysGravityModifier_f9d470.cpp
+// Adapted bodies: each follows the body of the merged twin in gamebryo/niparticle/NiPSysGravityModifier_f9d470.cpp
 #pragma once
 
 #include "NiPSysGravityModifier_f9d470.h"
