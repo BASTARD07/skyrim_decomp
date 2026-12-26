@@ -1,4 +1,4 @@
-// Source exposure: mixed (FO3 sibling; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (FO3 sibling; FO4 sibling; CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the AutoMemContext scope guard adapted from the sibling below by way of the merged unit reconstruction/bsscript/ObjectBindPolicy.cpp; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
