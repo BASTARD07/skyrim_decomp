@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:268
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_b_o2.cpp:669
-// Adapted bodies: BSNavmeshRaycast::Cast, BSFastNavmeshTriHandle (copy constructor and BSFastNavmeshTriHandle::operator=), FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor and BSNavmesh::GetCenter from the first sibling source; CheckNavmeshLineOfSightFilter and CheckPathingLineOfSightFilter from the second (CC0-1.0).
+// Adapted bodies: BSNavmeshRaycast::Cast, BSFastNavmeshTriHandle (copy constructor, and BSFastNavmeshTriHandle::operator= with the helper Set it goes through), FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor and BSNavmesh::GetCenter from the first sibling source; CheckNavmeshLineOfSightFilter and CheckPathingLineOfSightFilter from the second (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:6952 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -22,7 +22,7 @@
 // The origin check also reports NiPoint3::operator+= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 (MIT); that file was not opened while drafting.
 // BSNavmeshRaycast, Cast, matchEdge, canTraverse, result, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, navmesh, triangle, edge, FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor, CombatNavmeshUtilities, CheckNavmeshLineOfSightFilter, CheckPathingLineOfSightFilter, GetCenter, FindExitEdge, ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, x, y, z, BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, kLedgeUp, kLedgeDown, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetEdgeExtraInfo, fEpsilonSC, MoveToward, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter: GUESS(low)
+// GetEdgeExtraInfo, fEpsilonSC, MoveToward, Set, a_navmesh, a_triangle, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter: GUESS(low)
 // NavmeshArray: GUESS(low) STANDIN
 // Function11df7f0, Function11e0100, Function11fb290, Point_11fb290, NavmeshCursor, NavmeshEdgeOut: GUESS(low) STANDIN; the names of the units that define them
 #pragma once
@@ -208,9 +208,14 @@ struct BSFastNavmeshTriHandle
     // Assigns the navmesh and the triangle.
     BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& other)
     {
-        navmesh = other.navmesh;
-        triangle = other.triangle;
+        Set(other.navmesh, other.triangle);
         return *this;
+    }
+    // Sets the handle to a triangle of a navmesh.
+    void Set(BSNavmesh* a_navmesh, std::uint16_t a_triangle)
+    {
+        navmesh = a_navmesh;
+        triangle = a_triangle;
     }
 
     BSNavmesh* navmesh;  // 00
