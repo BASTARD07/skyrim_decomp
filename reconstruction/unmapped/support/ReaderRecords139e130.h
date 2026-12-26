@@ -16,7 +16,8 @@
 
 struct ConfigNode;
 
-// The converted records: up to N fit before the list takes a heap block.
+// The converted records. Up to N of them fit in place before the list takes a heap block. That place follows the two members;
+// only the callees that add a record reach it, so it is not declared here.
 template <class Vector, std::size_t N = 1>
 struct ReaderRecords139e130
 {

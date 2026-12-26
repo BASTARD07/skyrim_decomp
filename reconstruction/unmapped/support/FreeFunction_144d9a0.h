@@ -20,6 +20,7 @@
 #include "ReaderRecords139e130.h"
 #include "../wrappers/JsonFieldExtractors1.h"
 
+// std/StdVector1457830.h itself declares the reserve of this vector as compiled elsewhere.
 using Records144d9a0 = ReaderRecords139e130<Vector1457830>;
 static_assert(offsetof(Records144d9a0, size) == 0x18, "Records144d9a0::size offset");
 using Convert144d9a0 = void (*)(std::uint64_t a_item, StdVector1457830* a_out, JsonFieldExtractors1JsonErrorState* a_state, JsonFieldExtractors1JsonErrorBuf* a_message);

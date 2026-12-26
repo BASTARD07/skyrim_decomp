@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; unmapped/support/ReaderRecords139e130.h, unmapped/support/ServiceRequest.h, std/StdElement1405fa0.h, std/StdElement1457650.h, std/StdElement1457710.h, std/StdVector13f7be0.h, std/StdVector14576b0.h, unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; unmapped/support/ReaderRecords139e130.h, unmapped/support/ServiceRequest.h, std/StdElement1405fa0.h, std/StdElement1457650.h, std/StdElement1457710.h, std/StdVector12dba20.h, std/StdVector13f7be0.h, std/StdVector14576b0.h, unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x13e8b80 (unmapped/support/FreeFunction_13e8b80) and written from the pinned image listing.
@@ -14,7 +14,7 @@
 // Append_1456a60: GUESS(low); merged as InlineVector1456a60<Element1456a60, 8>::AddNew (buffers/InlineVector1456a60), for another element type
 // Back_14565b0: GUESS(low); merged as Function14565b0 in FreeFunction_14565b0.h, for another element type
 // Back_1456580, Append_1456ca0: GUESS(low); no merged unit compiles them
-// StdVector13f7be0, StdElement1405fa0, StdElement1457650, StdVector14576b0, Vector14576b0, StdElement1457710: from std/, labelled there; the element types under which each vector's reserve is merged
+// StdAllocator12dba20, StdVector13f7be0, StdElement1405fa0, StdElement1457650, StdVector14576b0, Vector14576b0, StdElement1457710: from std/, labelled there; the element types under which each vector's reserve is merged, and the allocator of the first
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, doc, name, errState, errBuf, code, text, JsonFormatErr_13a06d0, LogFilter_128c360, gLogChannel_20d5040, LogConsoleEn_128c380, LogVerbosity_128c340, LogConsole_12d7c70, LogSinkEn_128c1a0, LogSink_12d7cb0, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // HeapBlock: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
@@ -28,6 +28,7 @@
 #include "../../std/StdElement1405fa0.h"
 #include "../../std/StdElement1457650.h"
 #include "../../std/StdElement1457710.h"
+#include "../../std/StdVector12dba20.h"
 #include "../../std/StdVector13f7be0.h"
 #include "../../std/StdVector14576b0.h"
 #include "../wrappers/JsonFieldExtractors1.h"
@@ -62,13 +63,13 @@ struct JsonItems13e8e70
 };
 static_assert(offsetof(JsonItems13e8e70<12>, local) == 0x20, "JsonItems13e8e70 local");
 
-// noinline: the merged std/StdVector13f7be0.cpp holds this instantiation, the body at 0x1405f40
+// noinline: the game has this member of the standard library out of line at 0x1405f40, compiled in std/StdVector13f7be0.cpp, and Function13e8e70 calls it there.
 extern template void std::vector<StdVector13f7be0, StdAllocator12dba20<StdVector13f7be0>>::reserve(std::size_t);
-// noinline: the merged std/StdElement1405fa0.cpp holds this instantiation, the body at 0x1405fa0
+// noinline: the game has this member of the standard library out of line at 0x1405fa0, compiled in std/StdElement1405fa0.cpp, and Function13e9160 calls it there.
 extern template void std::vector<StdElement1405fa0>::reserve(std::size_t);
-// noinline: the merged std/StdElement1457650.cpp holds this instantiation, the body at 0x1457650
+// noinline: the game has this member of the standard library out of line at 0x1457650, compiled in std/StdElement1457650.cpp, and Function144cdf0 calls it there.
 extern template void std::vector<StdElement1457650>::reserve(std::size_t);
-// noinline: the merged std/StdElement1457710.cpp holds this instantiation, the body at 0x1457710
+// noinline: the game has this member of the standard library out of line at 0x1457710, compiled in std/StdElement1457710.cpp, and Function144d3d0 calls it there.
 extern template void std::vector<StdElement1457710>::reserve(std::size_t);
 
 using Records13e8e70 = ReaderRecords139e130<std::vector<StdVector13f7be0, StdAllocator12dba20<StdVector13f7be0>>, 12>;
@@ -83,6 +84,7 @@ using Records144cdf0 = ReaderRecords139e130<std::vector<StdElement1457650>, 8>;
 static_assert(offsetof(Records144cdf0, size) == 0x18, "Records144cdf0 size");
 using Convert144cdf0 = void (*)(std::uint64_t a_item, StdElement1457650* a_out, JsonFieldExtractors1JsonErrorState* a_state, JsonFieldExtractors1JsonErrorBuf* a_message);
 
+// std/StdVector14576b0.h itself declares the reserve of this vector as compiled elsewhere.
 using Records144d0e0 = ReaderRecords139e130<Vector14576b0, 8>;
 static_assert(offsetof(Records144d0e0, size) == 0x18, "Records144d0e0 size");
 using Convert144d0e0 = void (*)(std::uint64_t a_item, StdVector14576b0* a_out, JsonFieldExtractors1JsonErrorState* a_state, JsonFieldExtractors1JsonErrorBuf* a_message);

@@ -20,7 +20,7 @@
 #include "ReaderRecords139e130.h"
 #include "../wrappers/JsonFieldExtractors1.h"
 
-// noinline: the merged std/StdVector13a0750.cpp holds this instantiation, the body at 0x13a0750
+// noinline: the game has this member of the standard library out of line at 0x13a0750, compiled in std/StdVector13a0750.cpp, and Function139e130 calls it there.
 extern template void std::vector<StdVector13a0750>::reserve(std::size_t);
 
 using Records139e130 = ReaderRecords139e130<std::vector<StdVector13a0750>>;
