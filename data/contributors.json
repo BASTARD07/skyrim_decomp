@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 143,
-      "matched_bytes": 16148
+      "verified_matches": 144,
+      "matched_bytes": 16341
     },
     "staff-member": {
       "handle": "staff-member",
@@ -441,6 +441,15 @@
       "label": null,
       "verified_matches": 7330,
       "matched_bytes": 979990
+    },
+    "yn1046": {
+      "handle": "yn1046",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 53
     }
   }
 }
