@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63bf34afbd2a3f5b923873a91d6dacbb1c8246fc85b9366e0f3e3b81f9f66f64.json",
+  "versions": [
+    {
+      "sha256": "63bf34afbd2a3f5b923873a91d6dacbb1c8246fc85b9366e0f3e3b81f9f66f64",
+      "base": null,
+      "added": [
+        "__real@3c8efa35",
+        "?sub_1402E5170@TESLoadScreen@@QEAAXPEAUVec3_3415c0@@@Z",
+        "?kZeroVec3415c0@@3UVec3_3415c0@@B"
+      ]
+    }
+  ]
+}
