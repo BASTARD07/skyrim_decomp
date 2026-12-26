@@ -11,14 +11,12 @@
 // unk01: GUESS(low); the PDB treats these bytes as padding
 // hkHeapArray, ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h, labelled there
 // a_object, a_size: GUESS(low)
-// hkMemoryRouter, TlsGetValue, g_hkMemoryRouterTlsSlot: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/hkHeapArray_b96a60.h"
-#include "bshavok/hkReferencedObjectInlineView.h"
 
 class hkpBodyOperation;
 class hkpEntity;
@@ -63,10 +61,7 @@ public:
     ~hkpWorldOperationQueue();  // compared: 0xb7f410
 
     // Gives the block back to the router of the calling thread.
-    static void operator delete(void* a_object, std::size_t a_size)
-    {
-        static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->allocator58->BlockFree(a_object, static_cast<std::int32_t>(a_size));
-    }
+    static void operator delete(void* a_object, std::size_t a_size);
 
     OwningArray_b7f410<hkWorldOperation::BiggestOperation> pending;                // 00
     hkpWorld*                                              world;                  // 10

@@ -1,10 +1,13 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; CrashLogger PDB names; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; CrashLogger PDB names; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h and unmapped/support/hkpWorld_b597b0.h, labelled there; a momusdigital/f4_decomp body that the origin check reports as similar, not opened).
 // Code origin: original reconstruction from the pinned image listing; member and class names from CommonLibSSE-NG; no Havok SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld: EXE_RTTI STANDIN; main's declarations (bshavok/hkpWorld_b59d80.h, bshavok/bhkWorld_109ae50.h, bshavok/bhkWorld.h and others) are partial views without most members torn down here, and their base destructor is a call, while this destructor runs the base destructor in place
+// hkpWorld: EXE_RTTI STANDIN; main's declarations (bshavok/hkpWorld_b59d80.h, bshavok/bhkWorld_109ae50.h, bshavok/bhkWorld.h and others) are partial views without most members torn down here
 // hkpWorld::~hkpWorld: EXE_RTTI
 // activeSimulationIslands, inactiveSimulationIslands, dirtySimulationIslands, simulation, fixedIsland, fixedRigidBody, maintenanceMgr, memoryWatchDog, broadPhase, kdTreeManager, broadPhaseDispatcher, phantomBroadPhaseListener, entityEntityBroadPhaseListener, broadPhaseBorderListener, multithreadedSimulationJobData, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, pendingOperations, modifyConstraintCriticalSection, islandDirtyListCriticalSection, propertyMasterLock, phantoms, actionListeners, entityListeners, phantomListeners, constraintListeners, worldDeletionListeners, islandActivationListeners, worldPostSimulationListeners, worldPostIntegrateListeners, worldPostCollideListeners, islandPostIntegrateListeners, islandPostCollideListeners, contactListeners, contactImpulseLimitBreachedListeners, worldExtensions, violatedConstraintArray, broadPhaseBorder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of hkpWorld there
 // hkpActionListener, hkpConstraintListener, hkpContactImpulseLimitBreachedListener, hkpContactListener, hkpEntityListener, hkpIslandActivationListener, hkpIslandPostCollideListener, hkpIslandPostIntegrateListener, hkpPhantom, hkpPhantomListener, hkpSimulationIsland, hkpWorldDeletionListener, hkpWorldPostCollideListener, hkpWorldPostIntegrateListener, hkpWorldPostSimulationListener, hkpTypedBroadPhaseDispatcher, hkpMtThreadStructure, hkpViolatedConstraintArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the destructor does with them
+// ~hkCriticalSection, DeleteCriticalSection, a_section: GUESS(low); hkpWorld::~hkpWorld runs this destructor and frees the block for each of its three locks
+// hkpSimulation, hkpRigidBody, hkpBroadPhase, hkpTreeWorldManager, hkpProcessCollisionInput, hkWorldMemoryAvailableWatchDog, hkpCollisionFilter, hkpCollisionDispatcher, hkpConvexListFilter, hkpBroadPhaseBorder: from bshavok/hkpSimulation_b514a0.h, bshavok/BhkNiCollisionObject.h, bshavok/hkpBroadPhase_c0cfe0.h, bshavok/hkpWorld_b59d80.h, bshavok/hkpWorldCinfo_2d0920.h, bshavok/hkpCollisionFilter.h, bshavok/hkpCollisionDispatcher_b62590.h, bshavok/hkpBroadPhaseBorder_b7ca40.h, labelled there
+// hkpPhantomBroadPhaseListener, hkpEntityEntityBroadPhaseListener, hkpBroadPhaseBorderListener: from bshavok/CountedObject_b2a9b0.h, labelled there
 // Referencedb5b5e0, Deletableb5b5e0: GUESS(low) STANDIN; any object whose reference is given up, and any that is deleted through its virtual destructor
 // CollisionInputb5b5e0: GUESS(low) STANDIN; hkpProcessCollisionInput, whose views in main do not name the members freed here
 // hkCriticalSection: CRASHLOGGER_PDB(59818@2026.10.24); declared in hkReferencedObjectLock_aa2d00.h
@@ -14,7 +17,8 @@
 // hkpWorldOperationQueue: from hkpWorldOperationQueue_b7f410.h, labelled there
 // hkpWorldExtension: from unmapped/support/hkpWorld_b597b0.h, labelled there
 // OwningArray_b005c0, OwningRef_b005c0, object: from hkbBehaviorGraphData_b005c0.h, labelled there
-// Adapted bodies: none.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414b0000_a_f4_mhkdisablemathconstructors.cpp:207 resembles hkCriticalSection::~hkCriticalSection (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports hkCriticalSection::~hkCriticalSection as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414b0000_a_f4_mhkdisablemathconstructors.cpp:207 (CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -50,6 +54,23 @@ struct Deletableb5b5e0
     virtual ~Deletableb5b5e0();
 };
 
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* a_section);
+
+// Ends the critical section of the operating system.
+inline hkCriticalSection::~hkCriticalSection() { DeleteCriticalSection(&section); }
+
+// Gives the block back to the router of the calling thread.
+inline void hkCriticalSection::operator delete(void* a_object, std::size_t a_size)
+{
+    Routerb5b5e0().allocator58->BlockFree(a_object, static_cast<std::int32_t>(a_size));
+}
+
+// Gives the block back to the router of the calling thread.
+inline void hkpWorldOperationQueue::operator delete(void* a_object, std::size_t a_size)
+{
+    Routerb5b5e0().allocator58->BlockFree(a_object, static_cast<std::int32_t>(a_size));
+}
+
 // Owns a buffer.
 struct hkpMtThreadStructure : RouterAllocatedb5b5e0
 {
@@ -69,6 +90,7 @@ struct hkpMtThreadStructure : RouterAllocatedb5b5e0
 };
 static_assert(sizeof(hkpMtThreadStructure) == 0x170, "hkpMtThreadStructure size");
 
+// A block of sixteen bytes.
 struct Ownedb5b5e0 : RouterAllocatedb5b5e0
 {
     std::uint8_t data[0x10];  // 00
@@ -93,6 +115,7 @@ struct CollisionInputb5b5e0 : RouterAllocatedb5b5e0
 };
 static_assert(sizeof(CollisionInputb5b5e0) == 0xA0, "CollisionInputb5b5e0 size");
 
+// Destroyed and freed with the world.
 class hkpTypedBroadPhaseDispatcher : public RouterAllocatedb5b5e0
 {
 public:
@@ -101,6 +124,7 @@ public:
     std::uint8_t data[0x218];  // 00
 };
 
+// Freed with the world.
 class hkpViolatedConstraintArray : public RouterAllocatedb5b5e0
 {
 public:
@@ -127,9 +151,6 @@ class hkpWorldPostSimulationListener;
 // What taking an entity out of the world reports.
 struct Resultb5b5e0
 {
-    // Leaves the value unset.
-    Resultb5b5e0() {}
-
     std::int32_t data;  // 00
 };
 
@@ -144,34 +165,34 @@ public:
     void          Functionb61f30(Deletableb5b5e0* a_entity);       // callee at 0xb61f30
     void          Functionb6c290();                                // callee at 0xb6c290
 
-    Referencedb5b5e0*                                                 simulation;  // 010, a hkpSimulation
+    Referencedb5b5e0*                                                 simulation;  // 010, released here; a hkpSimulation (bshavok/hkpSimulation_b514a0.h)
     std::uint8_t                                                      unk18[0x18];  // 018
-    Deletableb5b5e0*                                                  fixedIsland;  // 030, a hkpSimulationIsland
-    Deletableb5b5e0*                                                  fixedRigidBody;  // 038, a hkpRigidBody
+    Deletableb5b5e0*                                                  fixedIsland;  // 030, deleted here; a hkpSimulationIsland
+    Deletableb5b5e0*                                                  fixedRigidBody;  // 038, taken out of the world here; a hkpRigidBody (bshavok/BhkNiCollisionObject.h)
     OwningArray_b005c0<hkpSimulationIsland*>                          activeSimulationIslands;  // 040
     OwningArray_b005c0<hkpSimulationIsland*>                          inactiveSimulationIslands;  // 050
     OwningArray_b005c0<hkpSimulationIsland*>                          dirtySimulationIslands;  // 060
-    Referencedb5b5e0*                                                 maintenanceMgr;  // 070, a hkpWorldMaintenanceMgr
-    OwningRef_b005c0<Referencedb5b5e0>                                memoryWatchDog;  // 078, a hkWorldMemoryAvailableWatchDog
+    Referencedb5b5e0*                                                 maintenanceMgr;  // 070, released here
+    OwningRef_b005c0<Referencedb5b5e0>                                memoryWatchDog;  // 078, released here; a hkWorldMemoryAvailableWatchDog (bshavok/hkpWorldCinfo_2d0920.h)
     std::uint8_t                                                      unk80[0x8];  // 080
-    Referencedb5b5e0*                                                 broadPhase;  // 088, a hkpBroadPhase
-    Referencedb5b5e0*                                                 kdTreeManager;  // 090, a hkpTreeWorldManager
+    Referencedb5b5e0*                                                 broadPhase;  // 088, released here; a hkpBroadPhase (bshavok/hkpBroadPhase_c0cfe0.h)
+    Referencedb5b5e0*                                                 kdTreeManager;  // 090, released here; a hkpTreeWorldManager (bshavok/hkpWorld_b59d80.h)
     std::uint8_t                                                      unk98[0x8];  // 098
-    hkpTypedBroadPhaseDispatcher*                                     broadPhaseDispatcher;  // 0A0
-    Deletableb5b5e0*                                                  phantomBroadPhaseListener;  // 0A8, a hkpPhantomBroadPhaseListener
-    Deletableb5b5e0*                                                  entityEntityBroadPhaseListener;  // 0B0, a hkpEntityEntityBroadPhaseListener
-    Deletableb5b5e0*                                                  broadPhaseBorderListener;  // 0B8, a hkpBroadPhaseBorderListener
-    hkpMtThreadStructure*                                             multithreadedSimulationJobData;  // 0C0
-    CollisionInputb5b5e0*                                             collisionInput;  // 0C8, a hkpProcessCollisionInput
-    Referencedb5b5e0*                                                 collisionFilter;  // 0D0, a hkpCollisionFilter
-    Referencedb5b5e0*                                                 collisionDispatcher;  // 0D8, a hkpCollisionDispatcher
-    Referencedb5b5e0*                                                 convexListFilter;  // 0E0, a hkpConvexListFilter
-    hkpWorldOperationQueue*                                           pendingOperations;  // 0E8
+    hkpTypedBroadPhaseDispatcher*                                     broadPhaseDispatcher;  // 0A0, deleted here
+    Deletableb5b5e0*                                                  phantomBroadPhaseListener;  // 0A8, deleted here; a hkpPhantomBroadPhaseListener (bshavok/CountedObject_b2a9b0.h)
+    Deletableb5b5e0*                                                  entityEntityBroadPhaseListener;  // 0B0, deleted here; a hkpEntityEntityBroadPhaseListener (bshavok/CountedObject_b2a9b0.h)
+    Deletableb5b5e0*                                                  broadPhaseBorderListener;  // 0B8, deleted here; a hkpBroadPhaseBorderListener (bshavok/CountedObject_b2a9b0.h)
+    hkpMtThreadStructure*                                             multithreadedSimulationJobData;  // 0C0, deleted here
+    CollisionInputb5b5e0*                                             collisionInput;  // 0C8, deleted here; a hkpProcessCollisionInput (bshavok/hkpWorld_b59d80.h)
+    Referencedb5b5e0*                                                 collisionFilter;  // 0D0, released here; a hkpCollisionFilter (bshavok/hkpCollisionFilter.h)
+    Referencedb5b5e0*                                                 collisionDispatcher;  // 0D8, released here; a hkpCollisionDispatcher (bshavok/hkpCollisionDispatcher_b62590.h)
+    Referencedb5b5e0*                                                 convexListFilter;  // 0E0, released here; a hkpConvexListFilter (bshavok/hkpWorldCinfo_2d0920.h)
+    hkpWorldOperationQueue*                                           pendingOperations;  // 0E8, deleted here
     std::uint8_t                                                      unkF0[0x38];  // 0F0
-    hkCriticalSection*                                                modifyConstraintCriticalSection;  // 128, a hkCriticalSection
+    hkCriticalSection*                                                modifyConstraintCriticalSection;  // 128, deleted here
     std::uint8_t                                                      unk130[0x8];  // 130
-    hkCriticalSection*                                                islandDirtyListCriticalSection;  // 138
-    hkCriticalSection*                                                propertyMasterLock;  // 140
+    hkCriticalSection*                                                islandDirtyListCriticalSection;  // 138, deleted here
+    hkCriticalSection*                                                propertyMasterLock;  // 140, deleted here
     std::uint8_t                                                      unk148[0x50];  // 148
     OwningArray_b005c0<hkpPhantom*>                                   phantoms;  // 198
     OwningArray_b005c0<hkpActionListener*>                            actionListeners;  // 1A8
@@ -188,8 +209,8 @@ public:
     OwningArray_b005c0<hkpContactListener*>                           contactListeners;  // 258
     OwningArray_b005c0<hkpContactImpulseLimitBreachedListener*>       contactImpulseLimitBreachedListeners;  // 268
     OwningArray_b005c0<hkpWorldExtension*>                            worldExtensions;  // 278
-    hkpViolatedConstraintArray*                                       violatedConstraintArray;  // 288
-    Referencedb5b5e0*                                                 broadPhaseBorder;  // 290, a hkpBroadPhaseBorder
+    hkpViolatedConstraintArray*                                       violatedConstraintArray;  // 288, deleted here
+    Referencedb5b5e0*                                                 broadPhaseBorder;  // 290, released here; a hkpBroadPhaseBorder (bshavok/hkpBroadPhaseBorder_b7ca40.h)
 };
 static_assert(offsetof(hkpWorld, simulation) == 0x10, "hkpWorld::simulation offset");
 static_assert(offsetof(hkpWorld, activeSimulationIslands) == 0x40, "hkpWorld::activeSimulationIslands offset");

@@ -6,7 +6,7 @@
 // ArrayView_c6f280, ElemHandle_c6f280, AsInt, AsInt64, AsReal, AsObject, AsReals, GetCount: from bshavok/XmlRealArrayReader_c6f280.h, labelled there
 // TaggedEntrycbdb30, AddMarked, AddPlain: GUESS(low) STANDIN; from bshavok/TaggedEntrycbdb30.h, labelled there
 // Functionaa5f90, Owneraa5f90: GUESS(low) STANDIN; from bshavok/Owneraa5f90.h, labelled there
-// hkContainerHeapAllocator, getAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bshavok/hkContainerHeapAllocator.h, labelled there
+// hkContainerHeapAllocator, getAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there
 // hkHalf: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkHalf.h, labelled there
 // GetThreadHeapc467a0: GUESS(low); from bshavok/hkMemoryRouter_c467a0.h
 #pragma once
@@ -42,6 +42,7 @@ static_assert(offsetof(LoadTracker_cbb230, allocations) == 0x10, "allocations of
 // The columns of a matrix, a rotation or a scaled transform.
 struct Matrix3_cbb230
 {
+    // Copies the columns.
     Matrix3_cbb230& operator=(const Matrix3_cbb230& a_other)
     {
         col0 = a_other.col0;
@@ -59,6 +60,7 @@ static_assert(sizeof(Matrix3_cbb230) == 0x30, "Matrix3_cbb230 size");
 // The columns of a matrix of four or of a transform.
 struct Matrix4_cbb230
 {
+    // Copies the columns.
     Matrix4_cbb230& operator=(const Matrix4_cbb230& a_other)
     {
         col0 = a_other.col0;

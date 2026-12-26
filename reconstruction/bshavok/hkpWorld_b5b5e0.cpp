@@ -7,7 +7,7 @@
 // CI hash: 0xb5b5e0 ??1hkpWorld@@UEAA@XZ
 // Labels: hkpWorld_b5b5e0.h.
 // extension, count, i: GUESS(low)
-// Adapted bodies: none.
+// Adapted bodies: none known. The origin check reports hkCriticalSection::~hkCriticalSection as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414b0000_a_f4_mhkdisablemathconstructors.cpp:207 (CC0-1.0)
 #include "hkpWorld_b5b5e0.h"
 
 // Deletes the objects the world owns and gives up its references, takes the two entities and every extension out, then lets the members be destroyed.
@@ -59,7 +59,7 @@ hkpWorld::~hkpWorld()
     delete broadPhaseBorderListener;
     collisionFilter->RemoveReference();
     convexListFilter->RemoveReference();
-    // NOTE: original tests this pointer and the last one below; delete of a class without a destructor passes a null pointer on to its operator delete.
+    // NOTE: original tests this pointer and violatedConstraintArray below before it deletes them, although delete accepts a null pointer.
     if (collisionInput->owned) {
         delete collisionInput->owned;
     }

@@ -27,7 +27,7 @@ public:
     virtual void Unk_04(void* a_world);  // 04
     void         RemoveReference();      // callee at 0xaa2770, declared only
 
-    std::uint64_t unk10;  // 10, the world; cleared when it is destroyed
+    std::uint64_t unk10;  // 10, set to zero when hkpWorld::~hkpWorld detaches the extension
     std::int32_t  id;     // 18
     std::uint32_t unk1C;  // 1C, only keeps the offset
 };

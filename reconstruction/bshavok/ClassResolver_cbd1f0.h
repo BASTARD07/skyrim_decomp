@@ -5,6 +5,7 @@
 // GetObjectSize, MemberType, kVoid, kBool, kChar, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kInt64, kUint64, kReal, kVector4, kQuaternion, kMatrix3, kRotation, kQsTransform, kMatrix4, kTransform, kPointer, kArray, kStruct, kVariant, kCString, kUlong, kHalf, kStringPtr: GUESS(low); the type names follow the table of member types in the game
 // kNotOwned, m_type, m_subtype, m_flags, LoadArray, LoadStruct, LoadValue, ownsMemory: GUESS(low)
 // unk00, unk08, unk10, unk1A: unknown fields, named by offset
+// hkArrayUtil: SYMBOLS(tesv-2013-map); reached through TaggedEntrycbdb30.h, declared and labelled in hkArrayUtil.h
 // Handlec5adb0: from TaggedEntrycbdb30.h, labelled there; ArrayView_c6f280, ElemHandle_c6f280: from XmlRealArrayReader_c6f280.h, labelled there; LoadTracker_cbb230: from ClassResolver_cbd1f0_cbb230.h, labelled there
 #pragma once
 

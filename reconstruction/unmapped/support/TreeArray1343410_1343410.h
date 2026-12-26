@@ -2,15 +2,11 @@
 // Code origin: original reconstruction written from the pinned image listing; all names are inferred guesses.
 // SPDX-License-Identifier: CC0-1.0
 // HeapHandle1343410, HeapHandle1343410::heap, TextSpan1343410, TextSpan1343410::Compare, TextSpan1343410::text, TextSpan1343410::length, TreeElement1343410::kind, TreeElement1343410::name, TreeElement1343410::value, TreeElement1343410::heap, a_other: GUESS(low)
-// CompareBytes_1473b20: from FreeFunction_1473b20.h, labelled there
 // Heap1343410, Heap1343410::Slot00, Heap1343410::Free, TreeElement1343410, TreeElement1343410::children, TreeArray1343410, TreeArray1343410::DestroyElement, TreeArray1343410::heap, TreeArray1343410::count, TreeArray1343410::data, a_ptr, a_elem: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <utility>
-
-#include "FreeFunction_1473b20.h"
 
 class Heap1343410
 {
@@ -22,6 +18,7 @@ public:
 // Says from which heap an owner takes its memory.
 struct HeapHandle1343410
 {
+    // Reaches the heap behind the handle.
     Heap1343410* operator->() const { return heap; }
 
     Heap1343410* heap;  // 00
@@ -31,22 +28,12 @@ struct HeapHandle1343410
 class TextSpan1343410
 {
 public:
-    TextSpan1343410(const TextSpan1343410& a_other) : text(a_other.text), length(a_other.length) {}
-
-    TextSpan1343410& operator=(const TextSpan1343410& a_other)
-    {
-        text = a_other.text;
-        length = a_other.length;
-        return *this;
-    }
-
+    // Copies the pointer and the length, not the characters.
+    TextSpan1343410(const TextSpan1343410& a_other);
+    // Copies the pointer and the length, not the characters.
+    TextSpan1343410& operator=(const TextSpan1343410& a_other);
     // Below, equal to or above zero, as this text comes before a_other, equals it or comes after it.
-    int Compare(const TextSpan1343410& a_other) const
-    {
-        const std::size_t shorter = a_other.length < length ? a_other.length : length;
-        const int order = CompareBytes_1473b20(text, a_other.text, shorter);
-        return (order == 0 && length != a_other.length) ? (length > a_other.length ? 1 : -1) : order;
-    }
+    int Compare(const TextSpan1343410& a_other) const;
 
     const char* text;    // 00
     std::size_t length;  // 08
@@ -58,22 +45,9 @@ class TreeArray1343410
 {
 public:
     // Takes over the elements of a_other, which is empty afterwards.
-    TreeArray1343410(TreeArray1343410&& a_other) : heap(std::move(a_other.heap)), count(a_other.count), data(a_other.data)
-    {
-        a_other.count = 0;
-        a_other.data = nullptr;
-    }
-
+    TreeArray1343410(TreeArray1343410&& a_other);
     // Takes over the elements of a_other. The elements this array had are not destroyed.
-    TreeArray1343410& operator=(TreeArray1343410&& a_other)
-    {
-        heap = std::move(a_other.heap);
-        count = a_other.count;
-        data = a_other.data;
-        a_other.count = 0;
-        a_other.data = nullptr;
-        return *this;
-    }
+    TreeArray1343410& operator=(TreeArray1343410&& a_other);
 
     // Destroys every child array recursively, frees the backing buffer, and clears count and pointer.
     ~TreeArray1343410();  // compared: 0x1343410
