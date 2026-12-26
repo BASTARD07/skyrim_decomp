@@ -651,7 +651,7 @@ GHIDRA_FAULTS = (
     ('Requested project program file(s) not found', 'the program is not in the project'),
     ('VersionException', 'the project or program needs another Ghidra version'),
     ('UnsupportedClassVersionError', 'the Java version does not suit this Ghidra'),
-    ('OutOfMemoryError', 'Java ran out of memory (see maxmem in the config)'),
+    ('java.lang.OutOfMemoryError', 'Java ran out of memory (see maxmem in the config)'),
 )
 
 
