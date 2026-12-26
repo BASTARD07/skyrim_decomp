@@ -132,7 +132,7 @@ extern const char kScaleBiasConstant[];  // data at 0x1b34aa8
 extern const char kCopyCustomViewportClassName[];  // data at 0x1b34e80
 extern const char kISCopyCustomViewportShaderName[];  // data at 0x1b34e68
 
-// Main has these effects in headers whose own ImageSpaceEffect cannot be read together with the one used here.
+// Main's headers for these effects define ImageSpaceEffect, the array or the allocator class a second time, or declare the effect without its base class and constructor.
 class ImageSpaceEffectRefraction : public ImageSpaceEffect
 {
 public:
@@ -248,7 +248,7 @@ public:
 };
 static_assert(sizeof(ImageSpaceEffectBlur) == 0x98, "ImageSpaceEffectBlur size");
 
-// Main has these shaders only in BSImagespaceShader_14fc9a0.h, whose own BSImagespaceShader cannot be read together with the one used here.
+// Main's small headers for these shaders each define a ShaderMacro of their own, so they cannot be read together; BSImagespaceShader_14fc9a0.h defines a second BSImagespaceShader.
 class BSImagespaceShaderISVolumetricLightingBlurHCS : public BSImagespaceShader
 {
 public:
