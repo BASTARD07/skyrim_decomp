@@ -11,8 +11,8 @@
 // BSTArrayAllocatorFunctor::Allocate, BSTArrayAllocatorFunctor::Reallocate, BSTArrayAllocatorFunctor::Deallocate: GUESS(low); named after the slots they fill
 // a_count, a_minimum, a_frontCount, a_shiftCount, a_backCount, a_itemSize, a_owner, owner, Allocator, Storage, index, a_value, kNoIndex: GUESS(low)
 // g_unk192f2f8: GUESS(low); the four zero bytes that entries without a buffer point to
-// SetupBuffer79db30, TypeEntry79db30, TypeEntryLists79db30, TypeNames79db30, Obj79db30, Obj79de50, Obj7a0090: STANDIN GUESS(low); the image does not name these classes
-// bytes, type, name, data, dataSize, a_type, a_name, interfaceEntries, agentEntries, typeNameBuffer, typeNames, Write, a_stream, stream, nameCount, i: GUESS(low)
+// SetupBuffer79db30, SetupBytes79db30, TypeEntry79db30, TypeEntryLists79db30, TypeNameList79db30, TypeNames79db30, Obj79db30, Obj79de50, Obj7a0090: STANDIN GUESS(low); the image does not name these classes
+// Size, a_value, Count, bytes, type, name, data, dataSize, a_type, a_name, interfaceEntries, agentEntries, typeNameBuffer, typeNames, Write, a_stream, stream, nameCount, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -124,11 +124,19 @@ inline std::uint32_t BSTSmallArray<T, Count>::push_back(const T& a_value)
     return index;
 }
 
-// The set-up data of an entry that has a buffer.
-struct SetupBuffer79db30
+// The set-up data of an entry that has a buffer of its own, of the size given.
+template <std::size_t Size>
+struct SetupBytes79db30
 {
-    std::uint8_t bytes[0x100];  // 000
+    // Writes a single number to the start of the data.
+    void Write(std::uint32_t a_value)
+    {
+        BSPathingStreamSimpleBufferWrite(bytes, sizeof(bytes)).Slot04(a_value);
+    }
+
+    std::uint8_t bytes[Size];  // 000
 };
+using SetupBuffer79db30 = SetupBytes79db30<0x100>;
 
 // A movement type, its name and the set-up data for it.
 struct TypeEntry79db30
@@ -143,7 +151,8 @@ struct TypeEntry79db30
     }
 
     // Takes the shared default name and a buffer as the set-up data.
-    TypeEntry79db30(const BSFixedString& a_type, const SetupBuffer79db30& a_buffer) :
+    template <std::size_t Size>
+    TypeEntry79db30(const BSFixedString& a_type, const SetupBytes79db30<Size>& a_buffer) :
         type(a_type),
         name(Obj17b63c0::g_unk3350a10),
         data(a_buffer.bytes),
@@ -171,13 +180,14 @@ static_assert(offsetof(TypeEntryLists79db30, agentEntries) == 0x110, "TypeEntryL
 static_assert(sizeof(TypeEntryLists79db30) == 0x520, "TypeEntryLists79db30 size");
 
 // A short list of type names that can be written into a set-up buffer.
-class TypeNames79db30 : public BSTSmallArray<BSFixedString, 1>
+template <std::size_t Count>
+class TypeNameList79db30 : public BSTSmallArray<BSFixedString, Count>
 {
 public:
     // Writes the number of names and then the names.
-    void Write(BSPathingStreamWrite& a_stream) const
+    void Write(BSPathingStreamWrite&& a_stream) const
     {
-        const std::uint32_t nameCount = size;
+        const std::uint32_t nameCount = this->size;
         a_stream.Slot04(nameCount);
         for (std::uint32_t i = 0; i < nameCount; ++i) {
             a_stream.WriteText((*this)[i]);
@@ -185,12 +195,13 @@ public:
     }
 
     // Writes the list to the start of the buffer.
-    void Write(SetupBuffer79db30& a_buffer) const
+    template <std::size_t Size>
+    void Write(SetupBytes79db30<Size>& a_buffer) const
     {
-        BSPathingStreamSimpleBufferWrite stream(a_buffer.bytes, sizeof(a_buffer.bytes));
-        Write(stream);
+        Write(BSPathingStreamSimpleBufferWrite(a_buffer.bytes, sizeof(a_buffer.bytes)));
     }
 };
+using TypeNames79db30 = TypeNameList79db30<1>;
 static_assert(sizeof(TypeNames79db30) == 0x18, "TypeNames79db30 size");
 
 class Obj79db30 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj79db30>
