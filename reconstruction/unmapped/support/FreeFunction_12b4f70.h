@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image; what is labelled there in the included unmapped/support/FreeFunction_12b6070.h and, through it, bscore/ModelLoader_196d50.h and bscore/BSTScatterTable.h).
+// Source exposure: mixed (the listing of the pinned image; what is labelled there in the included unmapped/support/FreeFunction_12b6070.h and, through it, bscore/ModelLoader_196d50.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // ResultCode_12b6070, CodeNameMap_12b6070, Get, SetAt, table, g_emptyText1b58020, kSentinel_20d5dc4 and every kText name not listed below: from unmapped/support/FreeFunction_12b6070.h, labelled there; HashKey: from bscore/ModelLoader_196d50.h, labelled there
