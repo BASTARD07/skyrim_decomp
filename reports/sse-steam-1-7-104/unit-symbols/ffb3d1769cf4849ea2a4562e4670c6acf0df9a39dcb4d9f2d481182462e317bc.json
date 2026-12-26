@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function138dd50@@YAXPEAV?$vector@DU?$ByteAllocator_138dd50@D@@@std@@PEBD1@Z": {
+      "rva": 20503888,
+      "size": 386
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "memmove": {
+      "rva": 22714354,
+      "size": null
+    },
+    "?_Xlength@?$vector@DU?$ByteAllocator_138dd50@D@@@std@@CAXXZ": {
+      "rva": 19861056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function138dd50@@YAXPEAV?$vector@DU?$ByteAllocator_138dd50@D@@@std@@PEBD1@Z",
+        "rva": "0x138dd50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memmove",
+        "rva": "0x15a97f2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@DU?$ByteAllocator_138dd50@D@@@std@@CAXXZ",
+        "rva": "0x12f0e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

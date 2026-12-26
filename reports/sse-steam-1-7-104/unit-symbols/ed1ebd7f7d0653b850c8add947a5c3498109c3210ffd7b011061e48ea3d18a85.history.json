@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed1ebd7f7d0653b850c8add947a5c3498109c3210ffd7b011061e48ea3d18a85.json",
+  "versions": [
+    {
+      "sha256": "ed1ebd7f7d0653b850c8add947a5c3498109c3210ffd7b011061e48ea3d18a85",
+      "base": null,
+      "added": [
+        "local-7arjvj2m-qcdibdez-5x5ulcac-vzgpocmq-h3tefx4l-gjnryapo-bw4a",
+        "?GetType1_89d640@@YAIXZ",
+        "??_7AutoReg1_af2a0@@6B@",
+        "local-d64cgxtr-bzwvwgj6-lkrjpsaw-glfh32yk-3wutbedi-tra2rfw3-qtkq",
+        "?GetMgr1_89e370@@YAPEAUMgr1_af2a0@@XZ",
+        "?Insert@?$Table_af2a0@UCreator1_af2a0@@@@QEAA_NAEBIAEBQEBUCreator1_af2a0@@PEA_N@Z",
+        "??_7Mid1_af2a0@@6B@",
+        "??_7AutoReg2_af2a0@@6B@",
+        "?GetMgr2_4fa1b0@@YAPEAUMgr2_af2a0@@XZ",
+        "?Insert@?$Table_af2a0@UCreator2_af2a0@@@@QEAA_NAEBIAEBQEBUCreator2_af2a0@@PEA_N@Z",
+        "?GetType3_89d400@@YAIXZ",
+        "??_7AutoReg3_af2a0@@6B@",
+        "?GetMgr3_80dc90@@YAPEAUMgr3_af2a0@@XZ",
+        "?Insert@?$Table_af2a0@UCreator3_af2a0@@@@QEAA_NAEBIAEBQEBUCreator3_af2a0@@PEA_N@Z",
+        "??_7Combined_af2a0@@6BMid1_af2a0@@@",
+        "??_7Combined_af2a0@@6BAutoReg2_af2a0@@@",
+        "??_7Combined_af2a0@@6BMid3_af2a0@@@",
+        "local-ifxcio2r-ny34fpxp-6ajxetgn-z3rb47lm-oq4iz2s3-fepxxeg7-4qoq",
+        "atexit",
+        "??1Mid1_af2a0@@UEAA@XZ",
+        "??1AutoReg2_af2a0@@UEAA@XZ",
+        "??1Creator1_af2a0@@UEAA@XZ",
+        "??1Creator2_af2a0@@UEAA@XZ",
+        "??1Creator3_af2a0@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
