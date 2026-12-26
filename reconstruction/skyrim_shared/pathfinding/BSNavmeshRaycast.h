@@ -239,7 +239,8 @@ static_assert(sizeof(BSFastNavmeshEdgeLocation) == 0x28, "BSFastNavmeshEdgeLocat
 class FindMatchingEdgeFunctorUseHandles
 {
 public:
-    // Gives the matching edge and tells whether there is one.
+    // Gives the matching edge and tells whether there is one. The unit that has 0x11e0100 names its two records NavmeshCursor
+    // and NavmeshEdgeOut; they are handed the handles, which hold the navmesh, the triangle and the edge at the same places.
     bool operator()(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge) const
     {
         return BSNavmesh::Function11e0100(reinterpret_cast<const NavmeshCursor*>(&edge), reinterpret_cast<NavmeshEdgeOut*>(&matchingEdge));
@@ -356,6 +357,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTr
                             success = next.navmesh->Function11df7f0(next.triangle, next.edge, edgeStart, edgeEnd);
                             if (success) {
                                 float t = 0.5f;
+                                // The callee's own header takes points of x and y only, the first two members of NiPoint3.
                                 Function11fb290(reinterpret_cast<const Point_11fb290&>(edgeStart), reinterpret_cast<const Point_11fb290&>(edgeEnd), reinterpret_cast<const Point_11fb290&>(position), reinterpret_cast<const Point_11fb290&>(target), t);
                                 if (t > 1.0f) {
                                     t = 1.0f;
