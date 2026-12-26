@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// kActorValueCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the value of ActorValue::kTotal
+// kActorValueCount: GUESS(low); the value is that of kTotal of ActorValue in CharmedBaryon/CommonLibSSE-NG@b93280e
 // ActorValueList, ActorValueInfo, ClampValue, Clamp, Is, a_bit, a_highest, a_index, a_lowest, a_value, flags, g_list219dec8, info, infos, lowest, value, kSmallFromOne, kSmall, kPercent, unk00: GUESS(low)
 #pragma once
 
