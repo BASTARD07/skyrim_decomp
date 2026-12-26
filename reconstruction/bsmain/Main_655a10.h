@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsshader/BSShaderManager_14ec290.h, bsmain/Main.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142800000_e_f4_mbstarray-nipoint3copy.cpp:174 (similar body: BSFogProperty::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // 0x655a10 Main::Function655a10
 // Adapted bodies: none
@@ -36,6 +36,7 @@
 #include "../bsshader/BSShaderManager_14ec290.h"
 #include "../contrib_bsshaderaccumulator/BSShaderAccumulator.h"
 #include "../gamebryo/nimain/HighActorCuller_73c350.h"
+#include "../gamebryo/nimain/NiPointer.h"
 #include "../unmapped/leaves/Unk14ec000_14ec000.h"
 #include "../unmapped/support/GrassManager_208c20.h"
 #include "Main.h"
