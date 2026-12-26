@@ -10,12 +10,12 @@
   "review_date": "2026-12-26",
   "review_kind": "full",
   "review_record_schema": 3,
-  "review_sha256": "78b91fc7e71f6467c75bab8a3c3e48ba99c4aad5d2c0be5aac141106a841be10",
-  "review_task_id": "pr-bot-4730-c1a4f13b",
-  "reviewer_model": "gpt-6.1-terra",
+  "review_sha256": "1cf00d6d779fa7d4908910847a63a422d66e1275f4c53f1a9e96808ae94a25aa",
+  "review_task_id": "pr-bot-5152-50fde3b2",
+  "reviewer_model": "claude-sonnet-5-6",
   "rva": 17345920,
   "size": 328,
-  "source_digest": "ac394298a140f8b103e3b88933e27463063f44a107ba4a2ee2df1757c074fd9c",
+  "source_digest": "8aea4d7a463f84233afd57462dcacbda64cbc7d5359e8da1b951401c01f13e96",
   "source_digest_method": "tu-sha256-v2",
   "verdict": "approve"
 }
