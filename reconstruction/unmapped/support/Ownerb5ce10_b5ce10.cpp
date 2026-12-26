@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; names from the included bshavok/hkArray.h, bshavok/hkArrayUtil.h and bshavok/hkMemoryAllocator_aaa830.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; names from the included bshavok/hkArray.h, bshavok/hkArrayUtil.h and bshavok/hkMemoryAllocator_aaa830.h, labelled there; names from the 2013 linker map).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
