@@ -22,13 +22,13 @@
 // Function623930, Function624650, Function624b40, Function6236e0, Function625850, Function6259e0, Function625a10, Function6273f0, lastFile, unk74: GUESS(low)
 #pragma once
 
-#include "bscore/BSFixedString.h"
-#include "bscore/BSSpinLock.h"
-#include "bscore/BSScrapArray.h"
-#include "bscore/BSTEventSink.h"
-#include "bscore/BSTHashMap_1200650.h"
-#include "bscore/BSThread.h"
-#include "bscore/MemoryManager.h"
+#include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSSpinLock.h"
+#include "../../bscore/BSScrapArray.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../bscore/BSTHashMap_1200650.h"
+#include "../../bscore/BSThread.h"
+#include "../../bscore/MemoryManager.h"
 
 struct BGSSaveLoadManagerEvent;
 struct BSSaveDataEvent;

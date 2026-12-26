@@ -6,7 +6,7 @@
 #pragma once
 
 #include "BGSSaveLoadManager.h"
-#include "bscore/AutoMemContext.h"
+#include "../../bscore/AutoMemContext.h"
 
 // guess: the allocation context of the save manager
 static constexpr std::uint32_t kSaveMemContext = 0x5B;
