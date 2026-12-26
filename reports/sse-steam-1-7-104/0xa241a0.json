@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "22cdb9aed48472269de3a3c2a07cdd75b3dffe8ebafa1027099882f6b5d278ca",
+        "object_sha256": "cc92323b6562e0dbfb63cc997aa24cfa13141af814278b69b9ad35a307ac00bc",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/papyrus/Game_a241a0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a73394e707976f5dc9d1a47375c449059292d016",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "443324cdf680707db253cc723be4c9be15478d5b",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51653675149,
+    "run_id": 51858399867,
     "rva": "0xa241a0",
     "schema": 2,
-    "source_sha256": "dfcdbbd4a2f2d104e667d1216a42fb23806683968279e36dd99263c5e8ea95e1",
+    "source_sha256": "688b548e70c8acf832ffe8012e276097cf352b7c18d1937e22e13cee14d1ea4d",
     "status": "pass",
     "symbols": [
       "?Functiona241a0@Game@@SAPEAVTESObjectREFR@@PEAVIVirtualMachine@@IPEAXPEAVTESForm@@MMMM@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "ad331b10f952c482925f39a82554a8f57dcefd0be635b0fa96aeb7a072f5cdf6",
           "code_sections": 3,
-          "object_sha256": "22cdb9aed48472269de3a3c2a07cdd75b3dffe8ebafa1027099882f6b5d278ca"
+          "object_sha256": "cc92323b6562e0dbfb63cc997aa24cfa13141af814278b69b9ad35a307ac00bc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/Game_a241a0.cpp",
-          "source_revision": "dfcdbbd4a2f2d104e667d1216a42fb23806683968279e36dd99263c5e8ea95e1"
+          "source_revision": "688b548e70c8acf832ffe8012e276097cf352b7c18d1937e22e13cee14d1ea4d"
         },
         "symbol_map_sha256": "576197e26b376832c1e24c4eb3cba8b9fef9c0457623bfb80557a5a6f60e9686",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/Game_a241a0.cpp",
-    "digest": "dfcdbbd4a2f2d104e667d1216a42fb23806683968279e36dd99263c5e8ea95e1",
+    "digest": "688b548e70c8acf832ffe8012e276097cf352b7c18d1937e22e13cee14d1ea4d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/papyrus/Game_a241a0.cpp",
