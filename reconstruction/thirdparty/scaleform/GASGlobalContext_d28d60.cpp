@@ -40,7 +40,7 @@ namespace
     // A class name with the entry that goes into the table for it.
     using ClassReference = ClassTable::Container::ValueType::NodeRef;
 
-    // Lets scripts name a class of a package. Maker makes the class when a script first uses it.
+    // A guess at the purpose: lets scripts name a class of a package, which Maker makes when a script first uses it.
     template <ClassMaker Maker>
     inline void AddClass(ClassTable& a_classes, GASStringContext* a_context, GASObject* a_package, const GASString& a_name)
     {
@@ -51,8 +51,8 @@ namespace
     }
 }
 
-// Gives the global object everything that scripts find without an import: the classes that others build on, the global
-// functions, and the names of the classes that are made on first use.
+// Fills the global object: the constructors of the classes that others build on, the global functions, and the names of
+// the other classes, which by a guess are made on first use.
 void GASGlobalContext::PopulateGlobals(GFxMovieRoot* a_movieRoot)
 {
     movieRoot = a_movieRoot;
@@ -63,7 +63,7 @@ void GASGlobalContext::PopulateGlobals(GFxMovieRoot* a_movieRoot)
         globalObject = new (heap) GASGlobalObject(this);
     }
 
-    // The object class and the function class need each other, so their prototypes are linked afterwards.
+    // The prototype of each of these two constructors is set once the function prototype exists.
     FunctionRef objectConstructor(new (heap) GASObjectCtorFunction(&context));
     FunctionRef functionConstructor(new (heap) GASFunctionCtorFunction(&context));
     ScriptPtr<GASObject> objectPrototype(new (heap) GASObjectProto(&context, objectConstructor));
@@ -139,8 +139,7 @@ void GASGlobalContext::PopulateGlobals(GFxMovieRoot* a_movieRoot)
 
     Functiond35bc0();
 
-    // The flag 4 is copied from the image; its meaning is not known.
-
+    // NOTE: original passes 4 as the flags of the visit. That it lets the visitor see hidden members too is a guess.
     MemberHiderd28d60 hider(globalObject, &context);
     globalObject->VisitMembers(&context, &hider, 4);
 }

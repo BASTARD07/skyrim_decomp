@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included headers).
 // Code origin: written from the pinned image listing on top of the merged thirdparty/scaleform/ScriptClassSetup.h and GASPrototypeBase.h. No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxMovieRoot, GFxMovieRoot::heap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, because GFxMovieRoot_d53180.h declares a GMemoryHeap of its own beside it
-// GASGlobalObject, GASGlobalObject::globalContext: STANDIN GUESS(low); declared again because GASGlobalObject_d1c3d0.h builds it on a GASObject of its own
-// GASObjectProto: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because GASObjectProto_d11220.h brings a GASGlobalContext of its own
-// GASObjectCtorFunction: STANDIN GUESS(low); declared again because GASObjectCtorFunction_d111a0.h builds it on a GASCFunctionObject of its own
-// GASKeyProto: STANDIN GUESS(low); declared again because GASPrototype_db89d0.h brings a GASGlobalContext of its own
-// MemberVisitor, MemberVisitor::Visit, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the one in GASFnCall_d0c840.h takes the string class and the value class of that header
+// GFxMovieRoot, GFxMovieRoot::heap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GFxMovieRoot_d53180.h has the class with the heap but defines GMemoryHeap again; generated/crashlogger_pdb/types/GFxMovieRoot.h makes it a struct, which changes the name that GASGlobalContext_d1c340.h asks for
+// GASGlobalObject, GASGlobalObject::globalContext: STANDIN GUESS(low); GASGlobalObject_d1c3d0.h has the class but defines GASObjectInterface again, and generated/crashlogger_pdb/types/GASGlobalObject.h gives it no members
+// GASObjectProto: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); GASObjectProto_d0f5e0.h and GASObjectProto_d11220.h have the class but define GMemoryHeap again, GASObjectProto_d11370.h defines GASObjectInterface again
+// GASObjectCtorFunction: STANDIN GUESS(low); GASObjectCtorFunction_d111a0.h has the class but includes GASCFunctionObject.h, which defines GASObjectInterface again
+// GASKeyProto: STANDIN GUESS(low); GASPrototype_db89d0.h has the class but defines GASStringNode again
+// MemberVisitor, MemberVisitor::Visit, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GASFnCall_d0c840.h has the class but defines GMemoryHeap again, and its Visit takes that header's string and value classes
 // GASFunctionCtorFunction, GASFunctionProto, GASMovieClipCtorFunction, GASKeyCtorFunction, GASKeyCtorFunction::Recorddbe490, records, GASKeyCtorFunction::movieRoot, unk00, unk04, unk08, unk70, MemberHiderd28d60, MemberHiderd28d60::object, MemberHiderd28d60::context: STANDIN GUESS(low)
 // Functiond62970, g_functions20cceb0, Functiond199d0, Functiond19af0, Functiond1a800, Functiond1a140, Functiond26240, AddPackaged1dc00, RegisterLoadVarsd884e0, RegisterMousedc1600, RegisterTextFieldd989c0, RegisterTextFormatdc92d0, RegisterTransformdab1b0, RegisterPointdaf5c0, RegisterRectangleda9250, RegisterColorTransformda58b0: STANDIN GUESS(low)
 // g_text1a28bd0, g_text1a28be0, g_text1a28c00, g_text1a28c18, g_text1a291d8, g_text1a291e8, g_text1a291f4, g_text1a29200, g_text1a29210, g_text1a29220: STANDIN GUESS(low); texts of the image, declared by address
@@ -86,7 +86,7 @@ public:
 };
 static_assert(sizeof(GASFunctionProto) == 0xA8, "GASFunctionProto size");
 
-void Functiond62970();  // callee at 0xd62970, run when a script constructs a movie clip
+void Functiond62970();  // callee at 0xd62970; a guess: run when a script constructs a movie clip
 
 // The constructor function of the movie clip class.
 class GASMovieClipCtorFunction : public GASCFunctionObject
@@ -100,14 +100,14 @@ public:
 };
 static_assert(sizeof(GASMovieClipCtorFunction) == 0x70, "GASMovieClipCtorFunction size");
 
-// The constructor function of the key class. It knows the movie.
+// The constructor function of the key class. It keeps the movie.
 class GASKeyCtorFunction : public GASCFunctionObject
 {
 public:
     GASKeyCtorFunction(GASStringContext* a_context, GFxMovieRoot* a_movieRoot);  // callee at 0xdbe490
     ~GASKeyCtorFunction() override;
 
-    // One of sixteen equal records.
+    // One of sixteen records of one layout. What they hold is not known; that they belong to keys is a guess.
     struct Recorddbe490
     {
         std::uint32_t unk00;  // 00
@@ -130,7 +130,7 @@ public:
 };
 static_assert(sizeof(GASKeyProto) == 0xA8, "GASKeyProto size");
 
-// Hides every member it is given from the loops of a script.
+// By its use here a guess: hides every member it is given from the loops of a script.
 class MemberHiderd28d60 : public MemberVisitor
 {
 public:
@@ -161,7 +161,7 @@ extern const char g_text1a28c00[17];
 extern const char g_text1a28c18[25];
 extern const char g_text1a291d8[14];
 
-// The dotted names of the packages.
+// A guess from their use: the dotted names of the packages.
 extern const char g_text1a291e8[];
 extern const char g_text1a291f4[];
 extern const char g_text1a29200[];
@@ -169,10 +169,10 @@ extern const char g_text1a29210[];
 extern const char g_text1a29220[];
 
 
-// Makes the objects of a dotted package name below a_object and returns the last one.
+// A guess from its use: makes the objects of a dotted package name below a_object and returns the last one.
 GASObject* AddPackaged1dc00(GASStringContext* a_context, GASObject* a_object, GASObject* a_prototype, const char* a_name);  // callee at 0xd1dc00
 
-// Each makes one built-in class and puts its prototype into the global context.
+// A guess from their use: each makes one built-in class and puts its prototype into the global context.
 FunctionRef RegisterLoadVarsd884e0(GASGlobalContext* a_globalContext);  // callee at 0xd884e0
 FunctionRef RegisterMousedc1600(GASGlobalContext* a_globalContext);  // callee at 0xdc1600
 FunctionRef RegisterTextFieldd989c0(GASGlobalContext* a_globalContext);  // callee at 0xd989c0

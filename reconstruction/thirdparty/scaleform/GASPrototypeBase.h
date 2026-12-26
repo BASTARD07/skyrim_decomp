@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations labelled below).
-// Code origin: original reconstruction from the pinned image listing; SDBMHash is adapted from CommonLibSSE-NG (GFixedSizeHash::SDBM_Hash). No Scaleform SDK source was used.
+// Code origin: written from the pinned image listing; SDBMHash is adapted from CommonLibSSE-NG (GFixedSizeHash::SDBM_Hash). No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASPrototypeBase, GASStringNode, GASStringNode::ReleaseNode, GASStringManager, GASValue, GASValue::~GASValue, GASCFunctionObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // GASString, GASObject, GASObjectInterface, GASObjectInterface::Set__proto__, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASGlobalContext, GASGlobalContext::heap, GASGlobalContext::globalObject, GASGlobalContext::stringManager, GASGlobalContext::unk508, GASObjectInterface::unk08, GASObject::unk38, GASObject::unk50, GASObject::unk58, GASObject::unk60, GASEnvironment, GFxMovieRoot, SDBMHash (SDBM_Hash there): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -206,6 +206,7 @@ struct FunctionRef
         if ((flags & kWeakFrame) == 0 && localFrame) {
             localFrame->DropReference();
         }
+        // NOTE: original stores null into both pointers, although the reference ends here.
         localFrame = nullptr;
     }
 
@@ -294,6 +295,7 @@ public:
     virtual void InterfaceSlot05();
     virtual void InterfaceSlot06();
     virtual void InterfaceSlot07();
+    // What the flags of a visit select is a guess: they are passed on and nothing compared here reads them.
     virtual void VisitMembers(GASStringContext* a_context, MemberVisitor* a_visitor, std::uint32_t a_flags = 0, const GASObject* a_instance = nullptr);  // 08
     virtual void InterfaceSlot09();
     virtual bool SetMember0A(GASStringContext* a_context, const GASString& a_name, const GASValue& a_value, const MemberFlags& a_flags = MemberFlags(MemberFlags::kNone));  // 0A

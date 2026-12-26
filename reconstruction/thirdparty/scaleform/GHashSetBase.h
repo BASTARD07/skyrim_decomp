@@ -472,6 +472,7 @@ public:
             return -1;
         }
 
+        // NOTE: original tests the cached hash of the first entry a second time here.
         while (entry->GetCachedHash(hash.table->sizeMask) != naturalIndex || !(entry->value.first == a_key)) {
             index = entry->nextInChain;
             if (index == kEndOfChain) {
