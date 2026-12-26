@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4315,
-      "matched_bytes": 1227037
+      "verified_matches": 4317,
+      "matched_bytes": 1233997
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 157,
-      "matched_bytes": 18119
+      "verified_matches": 158,
+      "matched_bytes": 18247
     },
     "staff-member": {
       "handle": "staff-member",
