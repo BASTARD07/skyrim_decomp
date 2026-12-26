@@ -19,13 +19,14 @@
 // BSLight, BSShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
 // a_pass, a_technique, a_alpha, a_flags: GUESS(low)
-// a_clearAll, a_flag: GUESS(low); the merged definitions BSBatchRenderer_15608d0.h and RenderTargetManager_1015670.h read no such argument and leave it out, but callers pass one, as in the merged BSImagespaceShader_1565090.h and BSCubeMapCamera_1559ea0.h
+// a_clearAll, a_readOnly: GUESS(low); as in the merged BSImagespaceShader_1565090.h and BSCubeMapCamera_1559ea0.h: their callers pass them, while the merged definitions BSBatchRenderer_15608d0.h and RenderTargetManager_1015670.h need neither and leave them out; the target is signed, because -1 stands for none
 // ImageSpaceShaderParam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // useClearColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the community header calls the byte here SLIMode, the listing only shows that it decides about the clear colour
 // clearColor: GUESS(low); the sister class has four floats here, the community header two unnamed words
 // SetRenderTarget: GUESS(low); the name of the merged skyrim_shared/forms/TESImagespaceManager_14edbf0.h
 // Function15550b0, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
-// g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderTargetManager3335600, g_imageSpaceManager33d40a0, g_shadowState20cfc00: GUESS(low)
+// g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderTargetManager3335600, g_shadowState20cfc00: GUESS(low)
+// g_imageSpaceManager33d40a0: GUESS(low); as in the merged skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4820.h; the merged console commands call it g_global333d40a0, with a placeholder type
 // target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk04, unk24, a_target, a_other: GUESS(low)
 // ImageSpaceShaderParam::unk08, ImageSpaceManager::unk00, ImageSpaceEffect::unk09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mode, a_slice: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -97,7 +98,7 @@ namespace BSGraphics
     {
     public:
         void SetRenderTarget(std::int32_t a_target, std::uint32_t a_mode, bool a_other);  // callee at 0x1015730
-        void SetDepthStencilRenderTarget(std::int32_t a_target, std::uint32_t a_mode, std::uint32_t a_slice, bool a_flag);  // callee at 0x1015670
+        void SetDepthStencilRenderTarget(std::int32_t a_target, std::uint32_t a_mode, std::uint32_t a_slice, bool a_readOnly);  // callee at 0x1015670
     };
 
     // Partial view of the state that waits to be sent to the graphics device.

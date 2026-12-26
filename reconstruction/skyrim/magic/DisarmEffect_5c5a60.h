@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_b_o2.cpp:137 (the unnamed Fallout 4 counterpart; opened after the draft, nothing was taken from it)
 // DisarmEffect, StaggerEffect, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, DisarmEffect::Update, a_delta, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_target, a_caster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QueueActorDisarm takes non-const handles there
+// a_target, a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::Dispel: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActiveEffect::GetMagicTarget, ActiveEffect::GetCasterHandle, unk08, unk38, unk58: GUESS(low)
+// ActiveEffect::GetMagicTarget, ActiveEffect::GetCasterHandle, unk08, unk38, unk58, actor: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

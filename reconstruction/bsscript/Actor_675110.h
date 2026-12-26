@@ -11,7 +11,7 @@
 // BGSActionData::Slot04, a_source, a_action, a_target, unk14, unk2C, unk5C, kObjectCount, jumper, actionData: GUESS(low)
 // a_priority: GUESS(low); spelled as in the same merged header
 // a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_actor31df300, g_playerControls31a5698: GUESS(low)
+// g_playerControls31a5698: GUESS(low)
 // BGSKeyword: STANDIN EXE_RTTI; partial views
 // BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSTSingletonImplicit: EXE_RTTI
@@ -109,7 +109,6 @@ public:
     bool Process() override;  // 05, callee at 0x78db80
 };
 
-extern Actor*           g_actor31df300;  // the player
 extern PlayerControls*  g_playerControls31a5698;
 extern Setting          g_setting20b6890;        // guess: switched on while jumps are not started here
 extern Setting          g_setting20a8958;        // guess: the height of a jump at normal size

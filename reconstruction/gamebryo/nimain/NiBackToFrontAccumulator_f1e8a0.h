@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing; the sibling body named in this unit has the same steps; names as labelled below
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -31,8 +31,8 @@ public:
 template <class T>
 struct NiTListItem
 {
-    // The engine heap; an item is only set up when there is memory for it.
-    static void* operator new(std::size_t a_size) throw()
+    // The engine heap; the list tests the allocation before it sets the item up.
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }

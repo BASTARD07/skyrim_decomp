@@ -19,28 +19,28 @@ bool TESEyes::Load(TESFile* a_mod)
     PrepareLoad(*a_mod);
     for (std::int32_t chunk = a_mod->GetCurrentSubRecordType(); chunk != 0; chunk = a_mod->GetCurrentSubRecordType()) {
         switch (chunk) {
-        case kEditorID:
+        case CHUNK_EDID:
         {
-            AutoMemContext context(kFormLoadContext);
-            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
+            AutoMemContext context(kFormTextContext);
+            AutoScrapBuffer buffer(a_mod->actualChunkSize, kScratchAlignment);
             char* editorID = static_cast<char*>(buffer.QPtr());
             a_mod->ReadData(editorID, kEditorIDReadLimit);  // NOTE: original; the limit is not the size of the buffer
             SetFormEditorID(editorID);
             break;
         }
-        case kBounds:
+        case CHUNK_OBND:
             LoadObjectBound(a_mod);
             break;
-        case kScripts:
+        case CHUNK_VMAD:
             LoadScriptData(a_mod);
             break;
-        case kFullName:
+        case CHUNK_FULL:
             TESFullName::LoadFullNameChunk(this, a_mod);
             break;
-        case kIcon:
+        case CHUNK_ICON:
             TESTexture::ReadTextureData(this, a_mod);
             break;
-        case kFlags:
+        case CHUNK_DATA:
             a_mod->ReadData(&flags, sizeof(flags));
             break;
         }

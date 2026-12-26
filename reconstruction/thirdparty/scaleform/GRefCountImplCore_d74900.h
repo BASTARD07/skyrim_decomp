@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap, GMemoryHeap::Alloc, GLock, GLock::GLock, GLock::cs, a_spinCount, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; that the lock member is a GLock is a guess from its size and argument
 // RefCountImplBase0, a_flag: GUESS(low); the name the merged GRefCountImplCore_d747d0.h gives this class and its constructor; the CrashLogger names call the address GRefCountImplCore::sub_140F6D590
-// GRefCountImplCore is the base here because the run-time type information of the image gives that name to the virtual table the constructor sets up first; the merged header uses it for a class above this one
+// GRefCountImplCore: STANDIN EXE_RTTI; the image gives this name to the first virtual table of the object. The merged GRefCountNTSImpl.h declares the class without the constructor that sets the count, and GRefCountImplCore_d747d0.h uses the name for a class above this one
+// GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRefCountImplCore::GRefCountImplCore, GRefCountImplCore::unk0C: GUESS(low)
 // RefCountImplBase0::RefCountImplBase0, RefCountImplBase0::~RefCountImplBase0, shared, SharedBlockd74900, SharedBlockd74900::SharedBlockd74900, SharedBlockd74900::refCount, SharedBlockd74900::lock, g_globalHeap3275ae0: GUESS(low)
 // a_info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low); as in the solved unit LoadTaskData_d82850
@@ -14,7 +16,19 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "GRefCountImplCore_117f070.h"
+// The counted head of the movie library's shared objects.
+class GRefCountImplCore
+{
+public:
+    // Starts with one reference.
+    GRefCountImplCore() : _refCount(1) {}
+    virtual ~GRefCountImplCore();  // 00
+
+    // volatile: CommonLibSSE-NG declares it so
+    volatile std::uint32_t _refCount;  // 08
+    std::uint32_t          unk0C;      // 0C
+};
+static_assert(sizeof(GRefCountImplCore) == 0x10, "GRefCountImplCore size");
 
 class GMemoryHeap
 {
@@ -68,8 +82,8 @@ struct SharedBlockd74900
         refCount = 1;
     }
 
-    // noexcept: the image tests the block before it constructs it, as for an allocation that answers null instead of throwing.
-    static void* operator new(std::size_t a_size) noexcept { return g_globalHeap3275ae0->Alloc(a_size, nullptr); }
+    // The movie library's heap; RefCountImplBase0 tests the allocation before the block is built.
+    static void* operator new(std::size_t a_size) { return g_globalHeap3275ae0->Alloc(a_size, nullptr); }
 
     std::int32_t  refCount;  // 00
     std::uint64_t unk08;     // 08

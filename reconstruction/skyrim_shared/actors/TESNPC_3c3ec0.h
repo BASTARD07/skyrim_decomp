@@ -4,7 +4,7 @@
 // Adapted bodies: ReferenceTable::Find, after FindOverlays in the solved unit skyrim_shared/actors/TESNPC.cpp.
 // CRC32Calculator, CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
 // next: GUESS(low); the name CommonLibSSE-NG gives the link in its hash table entries
-// ReferenceTable, ReferenceTable::TableEntry, ReferenceTable::Find, key, value, capacity, sentinel, entries, g_references209c958, a_key, a_value, a_out, a_crc, a_data, unk*: GUESS(low)
+// ReferenceTable, ReferenceTable::TableEntry, ReferenceTable::Find, key, value, capacity, sentinel, entries, g_references209c958, a_key, a_value, a_out, a_crc, a_data: GUESS(low)
 // entry, hash, ReferenceTable::unk00, ::unk08, ::unk10, ::unk20: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once

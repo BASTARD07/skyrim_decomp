@@ -16,7 +16,7 @@
 // PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // MenuOpenCloseEvent, MenuModeChangeEvent, TESFurnitureEvent, PlayerControls::ProcessEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls::DoAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/controls/AttackBlockHandler_7b41f0.h
-// a_action, a_priority: GUESS(low)
+// a_action, a_priority, release, it: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_6_f2.cpp:55
 // UpdateInterpolation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TweenMenuCameraState, intialRotation, initialFOV, currentAddedRot, targetAddedRot, currentAddedFOV, targetAddedFOV, endingState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// cameraRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// cameraRoot, newRotation, newMatrix, update: GUESS(low)
 // g_setting20ba748, g_setting20ba730, g_setting20ba778, g_unk327560c: GUESS(low); guess: two turning speeds, the zoom speed and the seconds since the last frame
 // delta, step, rate: GUESS(low)
 // Every other name comes from an included header and is labelled there.

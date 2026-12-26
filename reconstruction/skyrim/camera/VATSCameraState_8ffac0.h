@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_6_f5_mnipoint3copy-nipoint3ops-nipoint3.cpp:436
 // VATSCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk20, unk28, unk30: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// cameraRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// cameraRoot, translation, newRotation, newMatrix, update: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

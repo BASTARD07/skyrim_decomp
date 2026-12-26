@@ -6,7 +6,7 @@
 // BGSLensFlare, BGSLensFlare::Load, BSLensFlareRenderData, BSLensFlareRenderData::fadeDistRadiusScale, BSLensFlareRenderData::colorInfluence, BSLensFlareRenderData::sprites, BSLensFlareSpriteRenderData, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLensFlareSprite: EXE_RTTI
 // BGSLensFlareSprite::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0x2633f0
-// context, buffer, text, chunkId, spriteCount, sprite, item, count, i, a_array, kTextContext, kScratchAlignment, kMaxEditorIDSize, ClearArray: GUESS(low)
+// context, buffer, text, chunkId, spriteCount, sprite, item, count, i, a_array, ClearArray: GUESS(low)
 // BGSLensFlareSprite::unk10, BGSLensFlareSprite::unk28, BGSLensFlareSprite::unk2C, BGSLensFlareSprite::unk30, BGSLensFlareSprite::unk38, BGSLensFlareSprite::unk40, BGSLensFlareSprite::unk48, BGSLensFlareSprite::unk50: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -22,13 +22,6 @@
 #include "gamebryo/nimain/NiRefObject_786350.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
-
-// The allocation context set while form text is read; its meaning is unknown.
-constexpr std::uint32_t kTextContext = 0x65;
-
-// The alignment of scratch blocks, and the most bytes read for an editor ID.
-constexpr std::uint32_t kScratchAlignment = 8;
-constexpr std::uint32_t kMaxEditorIDSize = 0x200;
 
 class BSLensFlareSpriteRenderData : public NiRefObject
 {

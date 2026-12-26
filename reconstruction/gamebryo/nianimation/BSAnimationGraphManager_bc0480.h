@@ -2,6 +2,7 @@
 // Code origin: the shared declarations of the units that work on the graph manager; the function compared in this unit is written from the listing; the base lists are those of the image's run-time type information; the small bodies follow the sources named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArrayIterator, from f4blk_141600000_9_o2.cpp:358, cited below, without its const base class; the accessors of BSTSmallArray, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT), shortened, without assertions
+// NiAVObject: EXE_RTTI
 // BSAnimationGraphManager: STANDIN EXE_RTTI; partial views with their full base lists
 // BSAnimationGraphChannel, BShkbAnimationGraph: STANDIN EXE_RTTI; partial views, of BShkbAnimationGraph without its bases
 // BSAnimationGraphEvent, boundChannels, bumpedChannels, graphs, updateLock, BSAnimationGraphChannel::~BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, channelName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

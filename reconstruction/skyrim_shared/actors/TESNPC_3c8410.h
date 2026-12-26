@@ -4,20 +4,20 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesnpc.cpp:1679
 // TESActorBase::Revert, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuOpenCloseEvent, BGSLoadGameBuffer, BGSLoadFormData, BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases, order and sizes only
-// ACTOR_BASE_DATA, actorBaseFlags, kFemale, actorData, IsFemale, race, headRelatedData, originalRace, height, weight, faceData, HeadRelatedData, hairColor, faceDetails, FaceData, morphs, parts, BGSColorForm, BGSTextureSet, TESNPC::ChangeFlags, kFace, kGender, kRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ACTOR_BASE_DATA, actorBaseFlags, kFemale, actorData, IsFemale, race, headRelatedData, originalRace, height, weight, faceData, HeadRelatedData, hairColor, faceDetails, FaceData, morphs, parts, BGSColorForm, BGSTextureSet, TESNPC::ChangeFlags, ChangeFlag, kFace, kGender, kRace, ACTOR_BASE_DATA::Flag, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // buffer, bufferPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::unk10, BGSLoadGameBuffer::unk18, BGSLoadGameBuffer::unk1C, BGSLoadGameBuffer::unk20, PerkRankData, perks, perkCount, BGSListForm, spectatorOverRidePackList, observeCorpseOverRidePackList, guardWarnOverRidePackList, enterCombatOverRidePackList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // attackDataMap, BGSAttackDataMap, TESActorBaseData::SetActorBaseFlag: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetChangeFlags, GetOldChangeFlags: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); here they return whether a flag is set
-// BGSAttackDataForm::SetAttackData, TESNPC::Function3c5850: GUESS(low); named as in the solved units BGSAttackDataForm_1d1d50.h and TESNPC_3c5850.h; the first calls the argument type AttackData, a guess, where CrashLogger types the member it is stored in BGSAttackDataMap
+// BGSAttackDataForm::SetAttackData, TESNPC::Function3c5850: GUESS(low); named as in the solved units BGSAttackDataForm_1d1d50.h and TESNPC_3c5850.h; the first guesses the name AttackData for the argument type, which the merged units that share the member call BGSAttackDataMap, as CrashLogger does
 // TESNPC::Function3c8e10, TESNPC::Function3c14a0, TESActorBase::Function3b06b0, g_defaultFaceData209c9d0, ResetFlag, kResetHead, kResetAll, a_mask, a_set, a_flags, a_data, a_unk1, a_unk2, a_unk3: GUESS(low)
-// unk*: GUESS(low)
 // TESNPC, TESActorBase, TESActorBaseData, TESSpellList, BGSSkinForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection, TESRace, BGSBipedObjectForm: STANDIN EXE_RTTI; partial views with their full base lists
 // TESNPC::Function3c3ec0: GUESS(low)
+// NiRefObject: EXE_RTTI
 // TESAIForm: STANDIN EXE_RTTI; partial view
 // aiData, aiPackages: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the sizes only
-// a_out, ACTOR_BASE_DATA::unk04, BGSLoadFormData::unk0C, TESActorBaseData::unk20, TESAIForm::unk14, TESSpellList::unk08, BGSSkinForm::unk08, BGSBipedObjectForm::unk08, BGSPerkRankArray::unk14, TESNPC::unk190, ::unk1D0, ::unk1F0, ::unk200, ::unk260: GUESS(low)
+// a_out, ACTOR_BASE_DATA::unk04, BGSLoadFormData::unk0C, TESActorBaseData::unk20, TESAIForm::unk14, TESSpellList::unk08, BGSSkinForm::unk08, BGSBipedObjectForm::unk08, BGSPerkRankArray::unk14, TESRace::unk098, resetFlags, TESNPC::unk190, ::unk1D0, ::unk1F0, ::unk200, ::unk260: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -32,7 +32,6 @@
 template <class T>
 class NiPointer;
 class NiRefObject;
-class TESForm;
 class BGSColorForm;
 class BGSTextureSet;
 class BGSAttackDataMap;
@@ -181,7 +180,7 @@ public:
     std::uint64_t unk08;  // 08
 };
 
-// Partial view: the members after the bases are not declared.
+// Partial view: the members after the bases are not named.
 class TESRace :
     public TESForm,             // 00
     public TESFullName,         // 20
@@ -192,8 +191,10 @@ class TESRace :
     public BGSKeywordForm,      // 70
     public BGSAttackDataForm    // 88
 {
+public:
+    std::uint64_t unk098[0x84];  // 098
 };
-static_assert(sizeof(TESRace) == 0x98, "TESRace base size");
+static_assert(sizeof(TESRace) == 0x4B8, "TESRace size");
 
 class TESRaceForm : public BaseFormComponent
 {

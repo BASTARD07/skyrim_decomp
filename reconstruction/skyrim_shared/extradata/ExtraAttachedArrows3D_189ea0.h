@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:295
 // DataItem, arrow3D, timeStamp, source, data, nextStorage, oldestStorage, BGSProjectile, GetType, IsNotEqual, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and callees as in bscore/BSTArray.h
-// DataItem::Reset, kMemoryContext, context, unk*: GUESS(low)
+// DataItem::Reset, kMemoryContext, context: GUESS(low)
 // ExtraAttachedArrows3D: STANDIN EXE_RTTI; partial views with their full base lists
 // ExtraAttachedArrows3D::unk2C: GUESS(low)
 // Every other name comes from an included header and is labelled there.
@@ -40,7 +40,7 @@ public:
             AutoMemContext context(kMemoryContext);
             if (arrow3D._ptr && arrow3D._ptr->parent) {
                 if (IsTaskPoolRequired()) {
-                    g_taskQueue3242650->QueueNodeDetach(arrow3D._ptr);
+                    TaskQueueInterface::GetSingleton()->QueueNodeDetach(arrow3D._ptr);
                 } else {
                     arrow3D._ptr->parent->DetachChild2(arrow3D._ptr);
                 }

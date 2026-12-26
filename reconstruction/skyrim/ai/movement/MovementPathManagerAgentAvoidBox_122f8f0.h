@@ -4,7 +4,7 @@
 // Adapted bodies: MovementAvoidBoxResultSignal::TakeResult from unmapped/support/Obj1230670.cpp; BSWriteLockGuard, through bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:333
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:254
-// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI; the bases as in the merged unit MovementPathManagerAgentAvoidBox_122fac0.h; ClearPath stands in slot 6 of the interface in the table of the image. That unit calls the slot LoadPathManagerState and gives it a stream; the image shows no such argument: this body reads none, and the load function there only leaves its own argument where it received it
+// MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI; the bases as in the merged unit MovementPathManagerAgentAvoidBox_122fac0.h; ClearPath stands in slot 6 of the interface in the table of the image. That unit calls the slot LoadPathManagerState and gives it a stream; this body needs none
 // MovementAgent::LoadGame, MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
 // AvoidBoxData, AvoidBoxData::unk0C, data, avoidState, avoidRadius, stream: GUESS(low); the names of the merged units MovementPathManagerAgentAvoidBox_122f5f0.h and _122fac0.h
 // AvoidBoxResult, AvoidBoxResult::value, AvoidBoxResult::object, MovementAvoidBoxResultSignal::result, MovementAvoidBoxResultSignal::state, kStateEmpty, kStateReady, kStateTaken, a_out: GUESS(low); after the merged unit unmapped/support/Obj1230670.h
@@ -12,7 +12,7 @@
 // MovementPathManagerAgentAvoidBox::ClearPath, IMovementPathManagerAgent::ClearPath, MovementAvoidBoxResultSignal, MovementAvoidBoxResultSignal::TakeResult, RemoveOperation, agentId, resultSignal, pathLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit MovementPathManagerAgentAvoidBox_122f5f0.h calls the field at 0x20 sourceVersion
 // a_agentId, unk0C, unk24, unk38, Slot01 to Slot0B, kStateIdle, kStatePending: GUESS(low)
 // g_setting20d49c0: GUESS(low)
-// ready: GUESS(low)
+// ready, guard, dropped: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

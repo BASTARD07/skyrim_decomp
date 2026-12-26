@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; Fallout 4 PDB names through the merged unit named below; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; Fallout 4 PDB names through the merged unit named below; sibling symbol map through that unit; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
 // Code origin: original, written from the listing, except the lock body and the lock guard, which follow the sources named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLock::Lock, from the merged bscore/BSSpinLockGuard_199fa0.cpp, which adapts CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); the lock guard, from the merged AnimationFileManagerSingleton_be7920.h
@@ -7,7 +7,7 @@
 // operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_pauseAttempts, attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // currentThread, uiCounter: SYMBOLS(fo4-pdb); as in the merged unit
-// acquired, kFastSpinThreshold, Sleep, a_milliseconds: GUESS(low); as in the merged unit; Sleep is the system import
+// acquired, sleeper, kFastSpinThreshold, Sleep, a_milliseconds: GUESS(low); as in the merged unit; Sleep is the system import
 // BSAutoLock, held, a_lock, guard: GUESS(low); the guard follows reconstruction/gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h
 // RequestListbe79c0, requests, a_list, i, unk00: GUESS(low)
 // Every other name comes from an included header and is labelled there.

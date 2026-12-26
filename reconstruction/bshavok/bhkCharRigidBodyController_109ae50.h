@@ -5,7 +5,7 @@
 // Adapted bodies: bhkCharRigidBodyController::operator delete follows the merged bshavok/BhkCharProxyController_1099420.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_b_f4.cpp:127
 // bhkCharRigidBodyController::charRigidBody, a_pos, a_applyCenterOffset: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial views
-// bhkCharRigidBodyController::GetPositionImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the offset from the pinned image listing; the community header calls this member direction
+// bhkCharRigidBodyController::GetPositionImpl: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // bhkCharacterRigidBody::GetRigidBody, hkpCharacterRigidBody::Functionb98910, g_vector19ba670, turnedOffset, transform, body, worldLock: GUESS(low)
 // bhkCharacterRigidBody, bhkCharRigidBodyController, hkpCharacterRigidBody, hkpCharacterRigidBodyListener, hkpEntityListener, hkpWorldPostSimulationListener: STANDIN EXE_RTTI; partial views with their full base lists
 // GetCharacterBody: GUESS(low)
@@ -191,5 +191,5 @@ public:
 static_assert(offsetof(bhkCharRigidBodyController, charRigidBody) == 0x340, "charRigidBody offset");
 static_assert(sizeof(bhkCharRigidBodyController) == 0x5B0, "bhkCharRigidBodyController size");
 
-extern Setting                     g_setting20d24e0;  // rva: 0x20d24e0; guess: whether the position is worked out for the present time
-extern const TransformData::Vector g_vector19ba670;   // rva: 0x19ba670; the zero vector
+extern Setting         g_setting20d24e0;  // rva: 0x20d24e0; guess: whether the position is worked out for the present time
+extern const hkVector4 g_vector19ba670;  // rva: 0x19ba670; the zero vector

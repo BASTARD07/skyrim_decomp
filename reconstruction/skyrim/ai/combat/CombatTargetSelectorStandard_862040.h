@@ -4,9 +4,8 @@
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410a0000_2_f4.cpp:569
 // CombatTargetSelectorStandard, CombatTargetSelector: EXE_RTTI
-// CombatGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // target, unk1C, unk20, unk28: GUESS(low); the names of the merged unit CombatTargetSelectorStandard_862200.h
-// controller, g_clock324430c, Function81cce0: GUESS(low)
+// controller, actor, picked, interval, Function81cce0: GUESS(low)
 // a_actor, a_group, Slot05: GUESS(low)
 // CombatTargetSelector::SelectTarget, CombatTargetSelectorStandard::SelectTarget, CombatTargetSelectorStandard::FindBestTarget, fCombatTargetSelectorSwitchedUpdateTime, fCombatTargetSelectorUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Every other name comes from an included header and is labelled there.
@@ -17,14 +16,10 @@
 
 #include "bsmain/Setting_675110.h"
 #include "skyrim/ai/combat/CombatController_80ee90.h"
-#include "skyrim_shared/saveload/HandleManager18ff80_442be0.h"
-
-extern float g_clock324430c;
+#include "skyrim_shared/refs/HandleManager18ff80_786350.h"
 
 extern Setting fCombatTargetSelectorSwitchedUpdateTime;  // rva: 0x20a16e8
 extern Setting fCombatTargetSelectorUpdateTime;  // rva: 0x20a16d0
-
-class CombatGroup;
 
 bool Function81cce0(CombatGroup* a_group, Actor* a_actor);  // callee: 0x81cce0
 

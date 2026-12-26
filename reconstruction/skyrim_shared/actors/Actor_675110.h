@@ -9,12 +9,13 @@
 // OBJ_REFR, objectReference, angle, location, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, Get3D2, IsDead, GetScale, GetParentCell, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
 // SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, boolBits, updateTargetTimer, criticalStage, currentProcess, boolFlags, AIProcess, ActorHandle, DetectionState, a_target, a_priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorState2, ActorState2::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState2, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kProcessMe, kInTempChangeList, kPlayerTeammate, kIsCommandedActor, kDoNotShowOnStealthMeter, IsPlayerTeammate, IsCommandedActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetTargetAsActor: CRASHLOGGER_PDB(59818@2026.10.24); the merged skyrim_shared/magic/MagicTarget_5d26e0.h calls it GetOwnerActor
 // Actor::GetHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matched to its callee by behaviour
 // Actor::Jump, DETECTION_PRIORITY, kDetectionPriorityHighest, Actor::RequestDetectionState, Actor::GetCommandingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::GetControllingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); other merged units call this callee GetMount, a name CrashLogger gives to 0x6d32c0
+// g_actor31df300: GUESS(low)
 // kGettingOnOffMountBit: GUESS(low); after the enumerator kGettingOnOffMount of CommonLibSSE-NG (MIT)
 // TestBit, a_flags, a_bit, IsInTempChangeList, IsProcessed, IsHiddenFromStealthMeter, Slot04 to Slot98: GUESS(low)
 // TESObjectREFR::unk90, TESObjectREFR::unk9C, MagicTarget::unk11, MagicTarget::unk12, MagicTarget::unk14, Actor::unk0F4, Actor::unk100: GUESS(low)
@@ -264,3 +265,5 @@ class Character : public Actor
 class PlayerCharacter : public Character
 {
 };
+
+extern Actor* g_actor31df300;  // rva: 0x31df300; the player

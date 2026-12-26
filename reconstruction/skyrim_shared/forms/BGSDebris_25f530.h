@@ -7,7 +7,7 @@
 // BGSDebris::ClearData, BGSDebris::Load, a_mod, BGSDebris::data, BGSDebrisData, percentage, flags, fileName, textureIDs, addons, BSResource, BSResource::ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDebris::AddDebrisData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // modelName, lastData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kDefaultPercentage, kEditorContext, kEditorIDSize, kChunkEDID, kChunkOBND, kChunkVMAD, kChunkDATA, kChunkMODT, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_addons, a_file, a_percentage, a_flags, unk02, unk04, kFormTypeDebris: GUESS(low)
+// BGSDebrisData::Function25ea10, BGSDebris::Function25fae0, Function1eaf40, kDefaultPercentage, context, scrap, buffer, size, position, end, debris, chunk, a_name, a_debris, a_textureIDs, a_addons, a_file, a_percentage, a_flags, unk02, unk04, kFormTypeDebris: GUESS(low)
 // BGSDebris, BGSPreloadable: STANDIN EXE_RTTI; partial views with their full base lists
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -25,19 +25,6 @@
 #include "skyrim_shared/forms/TESForm_262b20.h"
 
 constexpr FormType kFormTypeDebris = static_cast<FormType>(0x58);
-
-// guess: the allocation context of editor text.
-constexpr std::uint32_t kEditorContext = 0x65;
-
-// The most bytes of an editor ID that are read.
-constexpr std::uint32_t kEditorIDSize = 0x200;
-
-// Chunk tags, as the file stores them.
-constexpr std::int32_t kChunkDATA = 0x41544144;
-constexpr std::int32_t kChunkVMAD = 0x44414D56;
-constexpr std::int32_t kChunkEDID = 0x44494445;
-constexpr std::int32_t kChunkOBND = 0x444E424F;
-constexpr std::int32_t kChunkMODT = 0x54444F4D;
 
 namespace BSResource
 {

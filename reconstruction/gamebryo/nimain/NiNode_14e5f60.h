@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: declarations only; the base classes are those of the image's run-time type information
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiNode: EXE_RTTI

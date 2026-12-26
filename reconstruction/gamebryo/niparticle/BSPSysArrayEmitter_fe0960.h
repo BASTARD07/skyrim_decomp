@@ -11,8 +11,7 @@
 // speed, speedVariance, declination, declinationVariance, planarAngle, planarAngleVariance, initialColor, initialRadius, radiusVariance, lifeSpan, lifeSpanVariance: GUESS(low); as in the merged gamebryo/niparticle/NiPSysEmitter_fa0290.h
 // linkedObject: GUESS(low); as in the merged gamebryo/niparticle/NiPSysVolumeEmitter.h
 // NiPSysModifier::unk1C, NiPSysModifier::unk29, NiPSysModifier::unk2A, NiPSysModifier::unk2C, NiPSysEmitter::unk30, NiPSysEmitter::unk6C: GUESS(low)
-// emitterObjects, unk78, unk7C, a_size, a_dest, index: GUESS(low)
-// a_cloning: GUESS(low)
+// emitterObjects, unk78, unk7C, a_size, a_dest, index, clone: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -75,7 +74,7 @@ class BSPSysArrayEmitter : public NiPSysVolumeEmitter
 {
 public:
     // The engine heap; CreateClone tests the allocation before constructing.
-    static void* operator new(std::size_t a_size) throw()
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }

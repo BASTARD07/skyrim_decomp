@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPick, Results, Record, NiTScrapArray, object, intersect, normal, distance, resultsCount: CRASHLOGGER_PDB(59818@2026.10.24); NiPick is a partial view, partial views
+// NiPick, Results, Record, NiTScrapArray, object, intersect, normal, distance, resultsCount: CRASHLOGGER_PDB(59818@2026.10.24); NiPick is a partial view
 // Function156ad00, a_memory, a_index, i: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nipick.cpp:70 (opened after the draft matched; the destructor there has the same shape; nothing was adapted from it; CC0-1.0)
 // NiTScrapHeapInterface: EXE_RTTI

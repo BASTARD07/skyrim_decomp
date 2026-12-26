@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
 // Code origin: declarations; the text accessor is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:736 resembles GFxValue::GetString (found by the origin check after drafting; not opened; nothing was copied from it; MIT)

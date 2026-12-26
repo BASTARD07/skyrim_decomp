@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_4_o2.cpp:109 resembles NiBound::SetCenterAndRadius (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428d0000_9_f5_mnipoint3a-nipoint3copy-nipoint3ops-nipoint3-nirefobject.cpp:101 resembles NiAVObject::SetTranslate (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiNode: EXE_RTTI
 // NiObject, NiObjectNET, NiAVObject: STANDIN EXE_RTTI; the slot counts are those of the classes' virtual tables in the image
 // CreateClone, a_cloning, NiCloningProcess, name, controllers, extra, extraDataSize, maxSize, NiExtraData, NiTimeController, NiCullingProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parent, parentIndex, collisionObject, NiCollisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, TESObjectREFR, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones

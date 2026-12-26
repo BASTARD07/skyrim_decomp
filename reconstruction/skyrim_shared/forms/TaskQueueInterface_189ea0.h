@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; sibling sources; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations; sibling sources; the image's run-time type information; the pinned image listing).
 // Code origin: declarations; the one-line accessor is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_o2.cpp:15 (the name QueueRemoveDecal; nothing was adapted from it; CC0-1.0)
@@ -6,7 +6,8 @@
 // IsTaskPoolRequired, TaskQueueInterface::QueueActorDisarm, TaskQueueInterface::QueueNodeDetach: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_effectID, a_permanent, g_taskQueue3242650: GUESS(low)
 // TaskQueueInterface::QueueRemoveDecal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_caster, TaskQueueInterface::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_target, a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QueueActorDisarm takes non-const handles there
+// TaskQueueInterface::GetSingleton, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TaskQueueInterface: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, NiAVObject: EXE_RTTI
 #pragma once

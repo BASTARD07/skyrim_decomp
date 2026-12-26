@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_b_f5.cpp:281
 // CombatAreaReference, CombatAreaRadius, CombatArea: EXE_RTTI
-// location, radius, controller, areaForm, unk20, unk28, unk2D, reference, unk54, g_clock324430c, kUpdateInterval: GUESS(low); the names of the merged units CombatAreaReference_80ee00.h and _80ef80.h, but for controller
+// location, radius, controller, areaForm, unk20, unk28, unk2D, reference, unk54, kUpdateInterval, refr, current: GUESS(low); the names of the merged units CombatAreaReference_80ee00.h and _80ef80.h, but for controller
 // RefrPointer17ebe0: GUESS(low); the name of the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h
 // Slot05 to Slot0A: GUESS(low)
 // CombatArea::Update: GUESS(low); the name of its override below
@@ -17,8 +17,6 @@
 
 #include "skyrim/ai/combat/CombatController_80ee90.h"
 #include "skyrim_shared/actors/Actor_675110.h"
-
-extern float g_clock324430c;
 
 // Holds the reference a handle names for as long as it lives.
 using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;

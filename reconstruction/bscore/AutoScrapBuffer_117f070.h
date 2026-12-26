@@ -4,11 +4,14 @@
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb)
 // ptr_, a_alignment: GUESS(low); as in the merged skyrim_shared/audio/BGSMaterialObject_320fc0.h
-// a_size: GUESS(low)
+// a_size, kScratchAlignment: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// The alignment its users ask for.
+constexpr std::uint32_t kScratchAlignment = 8;
 
 // A scratch block that is given back at the end of its scope.
 class AutoScrapBuffer

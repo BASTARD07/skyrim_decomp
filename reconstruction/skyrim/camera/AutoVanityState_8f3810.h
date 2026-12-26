@@ -4,7 +4,7 @@
 // Adapted bodies: AutoVanityState::Update from the cited CC0 sibling
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_1_f5_mnipoint3copy.cpp:242
 // AutoVanityState, AutoVanityState::GetTranslation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the overload that takes a matrix
-// cameraRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// cameraRoot, newPosition, newRotation, newMatrix, update: GUESS(low)
 // autoVanityRot: CRASHLOGGER_PDB(59818@2026.10.24)
 // kFullTurn, g_setting20ba018: GUESS(low)
 // Every other name comes from an included header and is labelled there.

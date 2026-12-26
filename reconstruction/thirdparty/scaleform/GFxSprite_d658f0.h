@@ -1,23 +1,23 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling decompilations, only as names and places the origin check reports; merged units; the pinned image listing).
-// Code origin: the shared declarations of the units that work on display characters; the function compared in this unit is written from the pinned image listing; no bodies here except the small bodies named under Adapted bodies; the bases are those of the merged GFxASCharacter.h
+// Code origin: the shared declarations of the units that work on display characters; the function compared in this unit is written from the pinned image listing; the small bodies follow the sources named under Adapted bodies, and EnsureCharacterHandle is written from the listing; the bases are those of the merged GFxASCharacter.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the GFxResourceID copy constructor and GetIDIndex, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResourceID.cpp (MIT); the GMatrix2D constructors and SetMatrix, from its include/RE/G/GMatrix2D.h (MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_d_o2.cpp:829 resembles Sprite::Restart (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxSprite, GFxASCharacter, GFxCharacter, GASObjectInterface, GFxMovieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; GFxASCharacter derives from GFxCharacter at 0x00 and GASObjectInterface at 0x98 there
 // GFxCharacter::~GFxCharacter, resourceID, createdFrame, parentClip, colorTransform, GFxCharacter::matrix, GFxCharacter::unk70, GFxCharacter::unk78, GFxCharacter::unk80, GFxCharacter::unk88, GFxCharacter::unk8C, GFxCharacter::unk90, GFxCharacter::unk94, GFxCharacter::unk96, GFxASCharacter::movieDef, GFxMovieDef, GFxLogBase, GFxLogBase::~GFxLogBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResourceID, GFxResourceID::GFxResourceID, GetIDIndex, kIndexMask, GFxResourceID::id, a_rhs, GRefCountWeakSupportImpl, GWeakPtrProxy, weakProxy, Cxform, Cxform::matrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMatrix2D, GMatrix2D::GMatrix2D, GMatrix2D::SetIdentity, GMatrix2D::SetMatrix, GMatrix2D::data, a_matrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, __proto__, GASObjectInterface::GASObjectInterface_01 to GASObjectInterface::GASObjectInterface_04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, __proto__, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_03, GASObjectInterface::GASObjectInterface_04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxSprite::GetEnvironment, GFxSprite::unk120, GFxSprite::unk148, GFxSprite::currentFrame, GFxSprite::movieRoot, GFxMovieRoot::timeline, GFxMovieRoot::flags, GFxSprite::unk150: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
 // GFxCharacterHandle, GFxASCharacter::GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24); GetCharacterHandle is a member of DisplayObjectBase there
 // IsValid: GUESS(low); after IsValid in the sibling source that ObjectInterface_cf7f70.h cites
 // GFxCharacter::unk24, GFxCharacter::unk2C, GFxASCharacter::handle, GFxASCharacter::unkB0, GFxASCharacter::unkD8, GFxASCharacter::unkF0, GFxASCharacter::unkF1, GFxASCharacter::unkF2, GFxASCharacter::unkF8, EnsureCharacterHandle, GetGeometryd33ab0, StoreGeometryd375c0, a_geometry: GUESS(low)
 // GFxLogBase::Functiond63420, a_format, GetRotationd038e0, GetXd03900, GetXScaled03910, GetYd03930, GetYScaled03940: GUESS(low)
 // GASObjectInterface::GetObjectType, a_environment, a_name, a_out: GUESS(low)
-// GFxSprite::Functiond651f0, GFxSprite::Functiond652c0, GFxSprite::Functiond658f0, GFxSprite::Functiond5dff0, GFxSprite::unk110, GFxSprite::children, a_record, a_character, a_extra, a_arg, DisplayRecordd651f0, Slot01 to Slot1B: GUESS(low)
+// GFxSprite::Functiond651f0, GFxSprite::Functiond652c0, GFxSprite::Functiond658f0, GFxSprite::Functiond5dff0, GFxSprite::unk110, GFxSprite::children, a_record, a_character, a_extra, a_arg, DisplayRecordd651f0, bit348_0, bit348_1, bits348_2, Slot01 to Slot1B: GUESS(low)
 // GFxDisplayList: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxDisplayList::MarkCharactersCreatedAfter, GFxDisplayList::entries, GFxDisplayList::size, GFxDisplayList::capacity, a_frame: GUESS(low); as in the merged thirdparty/scaleform/GFxDisplayList_d3aec0.h
 // GFxDisplayList::Functiond3bd30, GFxDisplayList::pending: GUESS(low); as in the merged unmapped/support/FreeFunction_d3bd30.h, which works on the same list
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142260000_d_o2.cpp:829 resembles Sprite::Restart (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxMovieRoot::unk0000, GFxMovieRoot::unk0060: GUESS(low)
 // GASEnvironment, GASString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASValue: GUESS(low)
@@ -113,7 +113,7 @@ public:
 };
 static_assert(sizeof(GMatrix2D) == 0x18, "GMatrix2D size");
 
-// The part of a display character that comes before its object part. createdFrame is a 64-bit member in the community header; the code here writes its low half only.
+// The part of a display character that comes before its object part. createdFrame is a 64-bit member in the community header and a 32-bit number here.
 class GFxCharacter : public GRefCountWeakSupportImpl, public GFxLogBase
 {
 public:

@@ -12,7 +12,7 @@
 // kActiveBit, kManagerControlledBit, kComputeScaledTimeBit, kForceUpdateBit: GUESS(low); after the flags of the CommonLibSSE-NG class
 // a_time, a_interpTarget, a_value, a_beginKeyTime, a_endKeyTime, a_startTime, a_endTime, a_palette, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetBit, GetActive, GetComputeScaledTime, GetForceUpdate, g_invalidTime, g_unsetTranslate20cf250, g_identityRotation331dde8, g_unsetScale1a53380, unk12, unk14, unk34, a_bit, computed: GUESS(low)
-// interpolator, a_data: GUESS(low)
+// interpolator, object, transform: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_9_f2.cpp:33 resembles NiQuatTransform::IsTranslateValid (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_9_f2.cpp:34 resembles NiQuatTransform::IsRotateValid (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_9_f2.cpp:35 resembles NiQuatTransform::IsScaleValid (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,7 +31,7 @@
 #include "gamebryo/nimain/NiQuaternion_8ffac0.h"
 
 class NiAVObjectPalette;
-class NiColorA;
+struct NiColorA;
 
 extern const float        g_invalidTime;              // rva: 0x1a53190
 extern const float        g_unsetScale1a53380;        // rva: 0x1a53380

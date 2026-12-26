@@ -6,9 +6,9 @@
 // Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Script, parentQuest, TESQuest, SetCommand, a_command: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; the merged bsscript/Script_3435e0.h calls SetCommand AssignText, a guess
-// HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, a_out: STANDIN GUESS(low); as in the merged header BSPointerHandleLookup.h, which cannot be included here because its NiPointer has no copy constructor
+// HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, a_out: STANDIN GUESS(low); as in the merged header BSPointerHandleLookup.h, whose NiPointer does not count a copy; the script task takes a counted copy, so the pointer, the forms and the handles come from skyrim/ai/combat/CombatGroup_81f390.h, where TESForm is a stand-in without members
 // EventSource992740, GetSingleton: GUESS(low); the names of the merged bscore/RefHolder2ef5f0.h
-// ScriptTask909e00, Function9927c0, a_target, a_unk, a_task, a_size, unk10, unk20, unk60, g_unk3255e38, g_quest3255e40, g_handle325606c: GUESS(low)
+// ScriptTask909e00, Function9927c0, a_script, a_target, task, taskArgument, a_unk, a_task, a_size, unk10, unk20, unk60, g_unk3255e38, g_quest3255e40, g_handle325606c: GUESS(low)
 // ScriptTask909e00::script, ScriptTask909e00::target: GUESS(low); what the constructor stores, as in the merged unmapped/support/FreeFunction_992640.cpp
 // Console: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without its bases
 // Script::MakeTemporary: CRASHLOGGER_PDB(59818@2026.10.24); there a member of TESForm, which the included header declares without it; the merged skyrim_shared/forms/TESForm_1e6260.h calls it SetTemporary, a guess

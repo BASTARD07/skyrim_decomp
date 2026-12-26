@@ -15,27 +15,27 @@ bool BGSLensFlare::Load(TESFile* a_mod)
     SetInitialized(false);
     while (const std::int32_t chunkId = a_mod->GetCurrentSubRecordType()) {
         switch (chunkId) {
-        case 'DNBO':  // the record tags are stored with their first letter in the low byte
+        case CHUNK_OBND:
             LoadObjectBound(a_mod);
             break;
-        case 'DIDE': {
-            AutoMemContext context(kTextContext);
+        case CHUNK_EDID: {
+            AutoMemContext context(kFormTextContext);
             AutoScrapBuffer buffer(a_mod->actualChunkSize, kScratchAlignment);
             char* text = static_cast<char*>(buffer.QPtr());
-            a_mod->ReadData(text, kMaxEditorIDSize);
+            a_mod->ReadData(text, kEditorIDReadLimit);
             SetFormEditorID(text);
             break;
         }
-        case 'DAMV':
+        case CHUNK_VMAD:
             LoadScriptData(a_mod);
             break;
-        case 'MANC':
+        case CHUNK_CNAM:
             a_mod->ReadValue(colorInfluence);
             break;
-        case 'MAND':
+        case CHUNK_DNAM:
             a_mod->ReadValue(fadeDistRadiusScale);
             break;
-        case 'PSFL': {
+        case CHUNK_LFSP: {
             std::uint32_t spriteCount = 0;
             a_mod->ReadValue(spriteCount);
             a_mod->SeekNextSubrecord();
@@ -43,7 +43,7 @@ bool BGSLensFlare::Load(TESFile* a_mod)
             for (std::uint32_t i = 0; i < spriteCount; ++i) {
                 BGSLensFlareSprite* sprite = new BGSLensFlareSprite;
                 sprite->Load(a_mod);
-                sprites.Add<BSLensFlareSpriteRenderData*>(sprite);
+                sprites.Add(sprite);
             }
             return true;
         }

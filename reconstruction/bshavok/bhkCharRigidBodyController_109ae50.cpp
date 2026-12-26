@@ -13,7 +13,7 @@
 void bhkCharRigidBodyController::GetPositionImpl(TransformData::Vector& a_pos, bool a_applyCenterOffset) const
 {
     if (charRigidBody.GetRigidBody()) {
-        TransformData::Vector turnedOffset = g_vector19ba670;
+        TransformData::Vector turnedOffset = _mm_load_ps(g_vector19ba670.quad);  // starts as the zero vector
         TransformData::Frame  transform;
         {
             WorldLock worldLock(GetWorld(), WorldLockMode::kRead);
@@ -29,6 +29,6 @@ void bhkCharRigidBodyController::GetPositionImpl(TransformData::Vector& a_pos, b
             a_pos = TransformData::Difference(transform.origin, turnedOffset);
         }
     } else {
-        a_pos = g_vector19ba670;
+        a_pos = _mm_load_ps(g_vector19ba670.quad);  // the zero vector
     }
 }

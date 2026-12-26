@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling sources; the image's run-time type information; the pinned image listing).
 // Code origin: original, written from the listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none; the array, bound and point helpers come from the included headers
@@ -8,7 +8,10 @@
 // operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function1533780, bound, other, found, object, i, kExtraRadius: GUESS(low)
 // BSDynamicTriShape, BSParticleShaderGeometry, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderProperty, BSParticleShaderEmitter: STANDIN EXE_RTTI; partial views with their full base lists
-// BSShaderProperty::unk30, BSParticleShaderProperty::unk88: GUESS(low)
+// RenderPassArray, RenderPassArray::head, RenderPassArray::unk08, alpha, lastRenderPassState, flags, renderPassList, debugRenderPassList, fadeNode, effectData, lightData, BSShaderProperty::material, BSRenderPass, BSShaderMaterial: CRASHLOGGER_PDB(59818@2026.10.24); effectData and lightData without their types
+// BSFadeNode: EXE_RTTI
+// BSShaderProperty::unk80: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSParticleShaderProperty::unk88: GUESS(low)
 // Function1532e80: GUESS(low); neither CrashLogger nor a merged unit names its owner, which is a guess from the functions around it
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -18,6 +21,10 @@
 
 #include "bscore/BSTArray_675110.h"
 #include "gamebryo/nimain/BSGeometry_1533780.h"
+
+class BSFadeNode;
+class BSShaderMaterial;
+struct BSRenderPass;
 
 class BSDynamicTriShape : public BSTriShape
 {
@@ -46,7 +53,23 @@ class NiShadeProperty : public NiProperty
 class BSShaderProperty : public NiShadeProperty
 {
 public:
-    std::uint64_t unk30[11];  // 30
+    // Two words of the list of render passes; the first is its head.
+    struct RenderPassArray
+    {
+        BSRenderPass* head;   // 0
+        std::uint64_t unk08;  // 8
+    };
+
+    float             alpha;                 // 30
+    std::int32_t      lastRenderPassState;   // 34
+    std::uint64_t     flags;                 // 38
+    RenderPassArray   renderPassList;        // 40
+    RenderPassArray   debugRenderPassList;   // 50
+    BSFadeNode*       fadeNode;              // 60
+    void*             effectData;            // 68
+    void*             lightData;             // 70
+    BSShaderMaterial* material;              // 78
+    std::uint64_t     unk80;                 // 80
 };
 static_assert(sizeof(BSShaderProperty) == 0x88, "BSShaderProperty size");
 

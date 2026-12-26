@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling sources; the pinned image listing).
-// Code origin: original, written from the listing; names are labelled in the header
+// Code origin: original, written from the listing, except the small bodies of the header, which follow the sources named there; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbc0480 BSAnimationGraphManager::Functionbc0480

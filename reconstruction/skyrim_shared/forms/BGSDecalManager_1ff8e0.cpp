@@ -12,7 +12,7 @@
 bool BGSDecalManager::RemoveDecal(std::uint32_t a_effectID, bool a_permanent)
 {
     if (IsTaskPoolRequired()) {
-        g_taskQueue3242650->QueueRemoveDecal(a_effectID, a_permanent);
+        TaskQueueInterface::GetSingleton()->QueueRemoveDecal(a_effectID, a_permanent);
     } else {
         NiPointer<BSTempEffect> effect;
         const bool found = a_permanent ? BSTempEffect::Function4a9c90(&effect, a_effectID) : BSTempEffect::Function4a9be0(&effect, a_effectID);

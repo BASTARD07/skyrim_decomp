@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ShaderReferenceEffect, ReferenceEffect, ReferenceEffect::SetInterfaceEffect, ReferenceEffect::GetStackable, ReferenceEffect::GetStackableMatch, ReferenceEffect::Push, ReferenceEffect::Pop, ReferenceEffect::Init, ReferenceEffect::Suspend, ReferenceEffect::Resume, ReferenceEffect::ClearTarget, ReferenceEffect::UpdateParentCell, ReferenceEffect::UpdatePosition, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached, ReferenceEffect::DetachImpl, a_set, a_effect, a_object: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares slots 31 to 35 on BSTempEffect
+// ShaderReferenceEffect, ReferenceEffect, ReferenceEffect::Init, ReferenceEffect::Suspend, ReferenceEffect::Resume, ReferenceEffect::ClearTarget, ReferenceEffect::UpdateParentCell, ReferenceEffect::UpdatePosition, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached, ReferenceEffect::DetachImpl, a_object: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShaderReferenceEffect::Resume, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, ShaderReferenceEffect::wornObject, ShaderReferenceEffect::effectData, ShaderReferenceEffect::effectShaderData, ShaderReferenceEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffectController, TESEffectShader, BSEffectShaderData, RecordFlags, kDeleted, kInitiallyDisabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffect::GetTargetHandle, ReferenceEffect::unk42, ReferenceEffect::unk44, ShaderReferenceEffect::unk048, ShaderReferenceEffect::unk118, ShaderReferenceEffect::unk134, ShaderReferenceEffect::kPendingBit, ShaderReferenceEffect::IsPending, ShaderReferenceEffect::ClearPending, Function26c600, a_shader, a_root, a_shaderData, a_arg4, targetRef, TargetPointer: GUESS(low)
@@ -10,8 +10,9 @@
 #pragma once
 
 #include <cstdint>
+
 #include "skyrim_shared/actors/Actor_675110.h"
-#include "skyrim_shared/tempeffects/BSTempEffect.h"
+#include "skyrim_shared/tempeffects/BSTempEffect_1ff8e0.h"
 
 class ReferenceEffectController;
 class TESEffectShader;
@@ -31,16 +32,10 @@ using TargetPointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterfac
 // guess: puts the shader effect on the object tree. Callee at 0x26c600, declared only.
 void Function26c600(TESEffectShader* a_shader, NiAVObject* a_root, BSEffectShaderData* a_shaderData, void* a_arg4);
 
-// Partial view: overrides that keep the slot order of the base are left out.
+// An effect on a reference. Its overrides of the base are not declared.
 class ReferenceEffect : public BSTempEffect
 {
 public:
-    // Slots 31 to 35 belong to the temporary effect; its shared header stops at slot 30.
-    virtual void SetInterfaceEffect(bool a_set);                   // 31
-    virtual bool GetStackable() const;                             // 32
-    virtual bool GetStackableMatch(BSTempEffect* a_effect) const;  // 33
-    virtual void Push();                                           // 34
-    virtual void Pop();                                            // 35
     virtual void Init();                                           // 36
     virtual void Suspend();                                        // 37
     virtual void Resume();                                         // 38

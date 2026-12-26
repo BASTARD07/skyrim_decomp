@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142200000_8_f4.cpp:1077 resembles DisplayObjContainer::CreateAndReplaceDisplayObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxMovieDef, GFxCharacterDef, GFxCharacterDef::CreateCharacter, GPtr, GPtr::~GPtr, GPtr::get, GPtr::operator->, a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxMovieDefImpl, GFxCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// CharacterSource, CharacterSource::definition, CharacterSource::binding, GFxMovieDef::GetCharacterSourced7f720, DisplayRecordd651f0, DisplayRecordd651f0::characterId, GFxCharacterHandle::name, GASString, GASString::node, GASString::c_str, GASStringNode, GASStringNode::text, a_parent, a_binding, GPtr::GPtr, GPtr::pObject, a_object, g_format1a2c3f0: GUESS(low)
+// CharacterSource, CharacterSource::definition, CharacterSource::binding, GFxMovieDef::GetCharacterSourced7f720, DisplayRecordd651f0, DisplayRecordd651f0::characterId, GFxCharacterHandle::name, GASString::node, GASString::c_str, GASStringNode, GASStringNode::text, a_parent, a_binding, GPtr::GPtr, GPtr::pObject, a_object, g_format1a2c3f0: GUESS(low)
 // GFxCharacterDef::Slot00 to GFxCharacterDef::Slot08, unk00: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once

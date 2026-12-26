@@ -8,7 +8,7 @@
 // UpdateFadeAmount, FadeUpdateData, GetWorldLocation, GetLODAdjust: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ComputeFadeAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, distanceScale, GetFadeKind, kAlwaysShownKind, g_fadeEnabled20d663c, g_fadeDistanceOverride33d3c54, g_fadeFrame20d6690, g_frameSeconds20d68d4: GUESS(low); as in BSFadeNode_14e7120.h and BSFadeNode_14e6440.h
-// g_fadeNodes20d663d, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, kFadeSettledBit, kAlwaysDrawnBit, a_position, a_distanceScale, a_viewpoint, a_distance, a_maxAlpha, unk20, unk110: GUESS(low)
+// g_fadeNodes20d663d, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, kFadeSettledBit, kAlwaysDrawnBit, a_position, a_distanceScale, a_viewpoint, a_distance, a_maxAlpha, maxAlpha, distance, step, fade, unk20, unk110: GUESS(low)
 // lodAdjust, unk128, unk12C, unk134, unk140, unk154, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_alphaGroupIndex: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiCullingProcess::unk00: GUESS(low)
@@ -41,8 +41,6 @@ public:
     bool            cameraRelatedUpdates;  // 11C
 };
 static_assert(offsetof(NiCullingProcess, cameraRelatedUpdates) == 0x11C, "NiCullingProcess::cameraRelatedUpdates offset");
-
-// Takes an array's storage from the heap with new; only the name is used here.
 
 extern bool         g_fadeNodes20d663d;
 extern bool         g_fadeEnabled20d663c;

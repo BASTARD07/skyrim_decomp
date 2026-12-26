@@ -4,8 +4,9 @@
 // ActorHandle, AITimer::aiTimer, AITimer::timer, CombatObject::GetObjectType, CombatObject::LoadGame, CombatObject::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatObject: EXE_RTTI
-// a_buffer, a_now, a_seconds, AITimer::Start, GetAttackerHandle, GetCombatGroup, unk08: GUESS(low)
-// CombatController, CombatController::attackerHandle, CombatController::combatGroup, CombatGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_buffer, a_now, a_seconds, AITimer::Start, GetAttackerHandle, GetCombatGroup, unk08, g_clock324430c: GUESS(low)
+// CombatController, CombatController::attackerHandle, CombatController::combatGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: EXE_RTTI
 #pragma once
 
@@ -46,6 +47,8 @@ public:
     ActorHandle  attackerHandle;  // 28
 };
 static_assert(offsetof(CombatController, attackerHandle) == 0x28, "CombatController::attackerHandle offset");
+
+extern float g_clock324430c;  // rva: 0x324430c; guess: the time that combat timers are measured in
 
 class CombatObject : public NiRefObject
 {

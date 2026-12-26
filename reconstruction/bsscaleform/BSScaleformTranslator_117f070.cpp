@@ -9,8 +9,7 @@
 
 namespace
 {
-    constexpr wchar_t       kMarker = L'$';
-    constexpr std::uint32_t kScratchAlignment = 8;
+    constexpr wchar_t kMarker = L'$';
 }
 
 // Looks up a key that starts with the marker and hands back its translation. A key the table does not know is

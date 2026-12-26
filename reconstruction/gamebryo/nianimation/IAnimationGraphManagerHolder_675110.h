@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:139
 // IAnimationGraphManagerHolder: EXE_RTTI
-// a_animGraph, a_animGraphMgr, a_arg2, a_eventName, a_in, a_nodes, a_out, BSAnimationUpdateData, BSFixedString, BSScrapArray, ConstructAnimationGraph, CreateAnimationChannels, GetAnimationGraphManagerImpl, NotifyAnimationGraph, PopulateGraphNodesToTarget, PostChangeAnimationManager, PostCreateAnimationGraphManager, SetAnimationGraphManagerImpl, SetupAnimEventSinks, Unk_06, Unk_07, Unk_09, Unk_0C, Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_animGraph, a_animGraphMgr, a_arg1, a_arg2, a_eventName, a_in, a_nodes, a_out, BSAnimationUpdateData, BSFixedString, BSScrapArray, ConstructAnimationGraph, CreateAnimationChannels, GetAnimationGraphManagerImpl, NotifyAnimationGraph, PopulateGraphNodesToTarget, PostChangeAnimationManager, PostCreateAnimationGraphManager, SetAnimationGraphManagerImpl, SetupAnimEventSinks, Unk_06, Unk_07, Unk_09, Unk_0C, Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_channels, a_data, a_deltaTime, Function553bc0: GUESS(low)
 // UpdateAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

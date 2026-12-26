@@ -5,7 +5,7 @@
 // entryList, menuName, batchSize, CharacterKey::characterID, CharacterKey::isModded, BGSSaveLoadManager::sub_140588740: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::CharacterKey, a_key, BSWin32SaveDataSystemUtility::Function159aca0, Function116ec00, menu, payload, messageKind: GUESS(low); named as in the solved units BGSSaveLoadManager_6245d0.h, BSWin32SaveDataSystemUtility_159aca0.h and UISaveLoadManager_98f110.h
 // BSWin32SaveDataSystemUtility::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsinput/BSWin32SaveDataSystemUtility_159a8d0.h
-// UISaveLoadManager::Function9911b0, callbackOwner, callArgs, g_uiSaveLoadManager31e0140, g_saveLoadManager3223e60, unk00: GUESS(low)
+// UISaveLoadManager::Function9911b0, callbackOwner, callArgs, g_uiSaveLoadManager31e0140, g_saveLoadManager3223e60, key, batch, manager, unk00: GUESS(low)
 // UISaveLoadManager, BGSSaveLoadManager, BSWin32SaveDataSystemUtility: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views without their bases
 // Every other name comes from an included header and is labelled there.
 #pragma once
