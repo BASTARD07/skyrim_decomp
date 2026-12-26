@@ -177,8 +177,9 @@ The recipes are `msvc-19.00.23918-o2` (no include root), `-o2-reconstruction` an
 headers by reconstruction path, like their 19.16 twins), plus the same shapes as the existing variants: `-o2-noeh*`
 (no `/EHsc`, tried automatically after a failed compare when the target has no exception frame), `-o2-fpfast*`
 (`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. `-o2-gs-c*` compiles a
-unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). A different flag set needs its own
-recipe file and manifest entry.
+unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). `msvc-19.16.27054-o2-gs-noeh*` is
+`-o2-gs*` without `/EHsc`, for a function with a stack cookie check and no exception states; no retry tries it, so the
+unit names it on its `Recipe:` line. A different flag set needs its own recipe file and manifest entry.
 
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for two kinds of code (`docs/authorizations.md`):
 
@@ -201,7 +202,8 @@ and the CI confirm workflow install it when a unit's recipe names it.
 
 x64 Visual Studio 2005 (`cl` 14.00.50727.762) is admitted for the functions of the XAPOBase range 0x1000 to 0x7870,
 and for no other (`docs/authorizations.md`; that the range was built with VS 2005 is an inference). Its recipes are
-`msvc-14.00.50727-o1-gs*`, which optimize for size (`/O1`). Use `vs2005` in place of `havok` below, with
+`msvc-14.00.50727-o1-gs*`, which optimize for size (`/O1`), and `msvc-14.00.50727-o2-gs*`, which optimize for speed
+(`/O2`); `start` writes `-o1-gs`, so change the unit's `Recipe:` line yourself for `/O2`. Use `vs2005` in place of `havok` below, with
 `--accept-vs2005-license`: the licence is `License/License.htm` of Microsoft's Windows SDK Update for Windows Vista
 image, which `setup` names. It reads about 11 MB of that image and needs `cabextract` on macOS/Linux. This compiler is
 C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
