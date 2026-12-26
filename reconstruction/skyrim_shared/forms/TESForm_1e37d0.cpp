@@ -1,15 +1,18 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and sibling sources through the included bscore/ByteOrder.h, skyrim/ai/combat/TESAttackDamageForm_1df080.h, skyrim_shared/forms/BGSHazardData.h, skyrim_shared/forms/ConcreteFormFactory_264e60.h, skyrim_shared/forms/ConcreteFormFactory_27f1d0.h, skyrim_shared/forms/EffectShaderData_26ad90.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_2636c0.h, skyrim_shared/forms/TESHealthForm.h, unmapped/support/ChunkReader_1462a0.h, labelled there; the pinned image listing).
-// Code origin: original, from the pinned image listing; the copy helper follows the one of skyrim_shared/extradata/ExtraActivateRef_182e10.h
+// Source exposure: mixed (community declarations, CrashLogger PDB names and sibling sources through the included bscore/ByteOrder.h, skyrim/ai/combat/TESAttackDamageForm_1df080.h, skyrim_shared/forms/BGSHazardData.h, skyrim_shared/forms/ConcreteFormFactory_264e60.h, skyrim_shared/forms/ConcreteFormFactory_27f1d0.h, skyrim_shared/forms/EffectShaderData_26ad90.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_2636c0.h, skyrim_shared/forms/TESHealthForm.h, unmapped/support/ChunkReader.h, labelled there; through those the declarations of skyrim_shared/forms/ConcreteFormFactory_268480.h and skyrim_shared/forms/ConcreteFormFactory_2734d0.h; skyrim_shared/extradata/ExtraActivateRef_182e10.h, whose copy helper is declared again; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original, from the pinned image listing; the copy helper is of the same kind as CopyBytes of skyrim_shared/extradata/ExtraActivateRef_182e10.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1e37d0 TESForm::LoadData
 // CI hash: 0x1e37d0 ?LoadData@TESForm@@QEAAXPEAVTESFile@@PEAXG@Z
 // Adapted bodies: none
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00aa0000_od_ob1_variant.cpp:8368 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:48139 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Labels: TESForm_1e37d0.h. The names LoadData, of its parameters and of the locals are guesses.
 #include "TESForm_1e37d0.h"
 
-// Reads the current part of a file: first the data of the record, value by value for the five kinds of forms whose data holds pointers to other forms and
-// as one block for all others, then what is left for the form's components: value, health, weight and attack damage.
+// Reads the current part of a file: first the data of the record, value by value for five kinds of forms and as one block for all others, then what is left
+// for the form's components: value, health, weight and attack damage.
+// guess: the five kinds are read apart because their data holds other forms.
 void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
 {
     const std::uint16_t chunkSize = static_cast<std::uint16_t>(a_file->GetChunkSize());
@@ -21,6 +24,7 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
         EffectShaderData* const data = static_cast<EffectShaderData*>(a_data);
         offset = kEffectShaderFileSize;
         ChunkReader reader(buffer, chunkSize < offset ? chunkSize : offset);
+        // The shared struct has four bytes here, of which the file gives only the first.
         reader.ReadByte(reinterpret_cast<std::uint8_t&>(data->unk00));
         reader.SkipByte();
         reader.SkipByte();
@@ -61,7 +65,9 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
         reader.Read(data->particleShaderParticleLifetimeVariance);
         reader.Read(data->particleShaderInitialSpeedAlongNormal);
         reader.Read(data->particleShaderAccelerationAlongNormal);
+        // The shared struct has three separate numbers where the reader takes them as one point.
         reader.ReadPoint(reinterpret_cast<NiPoint3&>(data->particleShaderInitialVelocity1));
+        // The same holds for the three numbers of the acceleration.
         reader.ReadPoint(reinterpret_cast<NiPoint3&>(data->particleShaderAcceleration1));
         reader.Read(data->particleShaderScaleKey1);
         reader.Read(data->particleShaderScaleKey2);
@@ -116,6 +122,7 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
         reader.Read(data->fillTextureEffectTextureScaleU);
         reader.Read(data->fillTextureEffectTextureScaleV);
         reader.Read(data->sceneGraphEmitDepthLimit);
+        // NOTE: original leaves out two bytes at the end, after which nothing more is read.
         reader.SkipByte();
         reader.SkipByte();
         break;
@@ -197,7 +204,8 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
     TESHealthForm* const healthForm = dynamic_cast<TESHealthForm*>(this);
     TESWeightForm* const weightForm = dynamic_cast<TESWeightForm*>(this);
     TESAttackDamageForm* const damageForm = dynamic_cast<TESAttackDamageForm*>(this);
-    // The damage of older ammunition belongs to its attack damage component.
+    // In files of an older version the values after the data of ammunition start four bytes earlier.
+    // guess: the data had no damage then.
     if (a_file->formVersion < kSeparateHealthVersion && FormTypeNumber(*this) == kAmmoForm) {
         offset -= sizeof(float);
     }
@@ -207,7 +215,7 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
         number = *reinterpret_cast<const std::uint32_t*>(buffer + offset);
         offset += sizeof(number);
         OrderValue(*a_file, number);
-        valueForm->Function1f3610(number);
+        valueForm->sub_1401A1590(number);
     }
     if (offset < chunkSize) {
         if (healthForm) {
@@ -218,7 +226,7 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
         }
         else if (a_file->formVersion < kSeparateHealthVersion &&
                  (FormTypeNumber(*this) == kWeaponForm || FormTypeNumber(*this) == kArmorForm)) {
-            offset += sizeof(number);  // the health that older weapons and armor had
+            offset += sizeof(number);  // guess: older weapons and armor had their health here
         }
     }
     if (weightForm && offset < chunkSize) {

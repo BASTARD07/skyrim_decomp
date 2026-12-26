@@ -12,7 +12,7 @@ class BGSSoundDescriptorForm;
 class MagicItem;
 class TESObjectLIGH;
 
-// The data of a hazard record.
+// What a hazard does. The four references hold form IDs until the form is initialized.
 struct BGSHazardData
 {
     std::uint32_t           limit;             // 00

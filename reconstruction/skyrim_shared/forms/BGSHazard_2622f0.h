@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, found by the origin check after drafting; the body was not opened; TestBit comes from the merged 0x315bf0)
 // BGSPreloadable: EXE_RTTI
 // BGSHazard::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSHazardData, limit, radius, lifetime, imageSpaceRadius, targetInterval, flags, spell, light, impactDataSet, sound: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSHazardData: from skyrim_shared/forms/BGSHazardData.h, labelled there
 // MagicItem, TESObjectLIGH, BGSImpactDataSet, TESFullName, TESModel, TESImageSpaceModifiableForm, BGSHazard: STANDIN EXE_RTTI
 // ResolveImageSpaceModifier, unknown08, BGSHazard::data: GUESS(low)
 #pragma once
@@ -65,8 +65,6 @@ public:
 static_assert(sizeof(TESImageSpaceModifiableForm) == 0x10, "TESImageSpaceModifiableForm size");
 
 // What a hazard does. The four references hold form IDs until the form is initialized.
-// BGSHazardData: from skyrim_shared/forms/BGSHazardData.h
-
 class BGSHazard :
     public TESBoundObject,
     public TESFullName,
