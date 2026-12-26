@@ -1,10 +1,9 @@
 // Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, through FreeFunction_15dc300.h and as adapted in FreeFunction_5a01a0.cpp; the pinned image listing).
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
-// Code origin: adapted from stb_image.h, as this project's FreeFunction_5a01a0.cpp has it; the second copy of the library in the image.
+// Code origin: adapted from stb_image.h, as this project's FreeFunction_5a01a0.cpp has it; the second copy of the library in the image. The local n, for the number of codes of one length, is an addition to the library's text.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: StbImageB::stbi__build_huffman, stb_image.h at 21866938, MIT
-// stbi__build_huffman, h, count, i, j, k, code, s, n: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__huffman, FAST_BITS: from the included header, labelled there
+// Labels: FreeFunction_15ddb70.h.
 // 0x15ddb70 StbImageB::stbi__build_huffman
 // CI hash: 0x15ddb70 ?stbi__build_huffman@StbImageB@@YAHPEAUstbi__huffman@@PEAH@Z
 #include "FreeFunction_15ddb70.h"
@@ -12,14 +11,12 @@
 namespace StbImageB
 {
 
-// 0x15ddb70
 // Builds the decoding tables of a JPEG Huffman code from the number of codes of each length.
 int stbi__build_huffman(stbi__huffman *h, int *count)
 {
    int i,j,k=0,code;
    for (i=0; i < 16; ++i) {
-      // NOTE: the original reads each count once, before it writes the sizes
-      const int n = count[i];
+      const int n = count[i];  // the number of codes that are i + 1 bits long
       for (j=0; j < n; ++j)
          h->size[k++] = (stbi_uc) (i+1);
    }

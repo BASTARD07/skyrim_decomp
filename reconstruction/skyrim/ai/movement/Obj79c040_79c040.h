@@ -8,7 +8,7 @@
 // QClassType, QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission); named as in the merged units of these accessors
 // size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the array in the included header
 // the other names: from the included header, labelled there
-// Append, BSPathingStreamSimpleBufferWrite, BSPathingStreamWrite, BSTSingletonExplicit, ClassTypeLeaf11d34e0, ClassTypeLeaf121b970, ClassTypeLeaf1223840, ClassTypeLeaf1224a00, ClassTypeLeaf1230c40, SetupBuffer79db30, SetupValue79e930, BSTSmallArray, Slot04, Slot0A, TypeEntry79db30, TypeEntryLists79db30, WriteText, bytes, push_back: from skyrim/ai/movement/Obj79d610_79d610.h, labelled there
+// interfaceEntries, agentEntries, BSFixedString, Append, BSPathingStreamSimpleBufferWrite, BSPathingStreamWrite, BSTSingletonExplicit, ClassTypeLeaf11d34e0, ClassTypeLeaf121b970, ClassTypeLeaf1223840, ClassTypeLeaf1224a00, ClassTypeLeaf1230c40, SetupBuffer79db30, SetupValue79e930, BSTSmallArray, Slot04, Slot0A, TypeEntry79db30, TypeEntryLists79db30, WriteText, bytes, push_back: from skyrim/ai/movement/Obj79d610_79d610.h, labelled there
 // typeNames: GUESS(low)
 #pragma once
 

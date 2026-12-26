@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+// Not the merged PtrArray_440ba0: there the pointer to the items comes first, here it stands at 0x08.
 struct PtrArray_6ef850
 {
     std::uint64_t unk00;  // 00

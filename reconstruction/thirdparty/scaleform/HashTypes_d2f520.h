@@ -4,9 +4,11 @@
 // HashTypes_d2f520, HashF, Table: STANDIN GUESS(low); the game's own names for these types are not known
 // AutoHashAllocator, Clear, GHashSetBase, GHashsetEntry, SetRawCapacity: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // ScriptCallbackd1c7f0, name, node: from thirdparty/scaleform/ScriptCallbackd1c7f0_d1c7f0.h, labelled there
+// flagsAndHash: from thirdparty/scaleform/ASConstString_d36040.h, labelled there
 // a_callback: GUESS(low)
 #pragma once
 
+#include "ASConstString_d36040.h"
 #include "GHashSetBase.h"
 #include "ScriptCallbackd1c7f0_d1c7f0.h"
 
