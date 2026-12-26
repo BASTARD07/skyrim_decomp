@@ -3,7 +3,7 @@
 // Code origin: adapted from this project's reconstruction of 0x335e40 (bsscript/Script_335e40.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0x335e40 (bsscript/Script_335e40.cpp).
 // Script::IsWeaponMagicOutConditionFunction: SYMBOLS(tesv-2013-map)
-// a_thisObj, a_result, character, value: GUESS(low)
+// a_thisObj, a_result, actor, value: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x334930 Script::IsWeaponMagicOutConditionFunction
 // CI hash: 0x334930 ?IsWeaponMagicOutConditionFunction@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
@@ -13,16 +13,12 @@
 bool Script::IsWeaponMagicOutConditionFunction(TESObjectREFR* a_thisObj, void*, void*, double& a_result)
 {
     a_result = 0.0;
-    const Character* character = a_thisObj ? (a_thisObj->formType == kFormTypeActor ? static_cast<const Character*>(a_thisObj) : nullptr) : nullptr;
+    const Actor* actor = a_thisObj ? a_thisObj->AsActor() : nullptr;
     double value = 0.0;
-    if (character)
+    if (actor && (actor->IsWeaponDrawn() || actor->IsWeaponDrawing()))
     {
-        if (character->GetWeaponState() >= WEAPON_STATE::kDrawn ||
-            character->GetWeaponState() == WEAPON_STATE::kDrawing)
-        {
-            value = 1.0;
-            a_result = value;
-        }
+        value = 1.0;
+        a_result = value;
     }
     if (Script_tls_0x600)
     {

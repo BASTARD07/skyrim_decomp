@@ -8,7 +8,10 @@
 // Actor::IsTrespassing: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kIsTrespassing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsTrespassing adapted from NG src/RE/A/Actor.cpp:935 (MIT), the all-bits test on boolFlags
 // ActorState::Unk_15, Actor::GetHandle, ActorHandle, BSPointerHandle, _handle, cameraTarget, isWeapSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, ActorState::GetWeaponState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, ActorState::GetWeaponState, ActorState::IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::IsWeaponDrawing: GUESS(low); the state between wanting to draw and drawn
+// TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
+// TESForm, kFormTypeActor: from skyrim_shared/forms/TESForm_2e3c90.h, labelled there
 // ActorState::Slot01 to ActorState::Slot14, stateWord, weaponStateWord, drawn, other: STANDIN GUESS(low)
 // The bool parameter and result of Unk_15 are a guess that follows the merged ActorState_6c2cc0 unit
 // g_playerCamera31a5478, PlayerCharacter::sheathAimValue, PlayerCamera::unk000, PlayerCamera::unk40, PlayerCamera::unk163, TESObjectREFR::unk1B, ::unk1C, ::unk20, ::unk70, Actor::unkD0, ::unkEC, ::unk100, ::unk200, ::unk208, PlayerCharacter::unk2B0: GUESS(low)
@@ -18,6 +21,8 @@
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
+
+#include "../forms/TESForm_2e3c90.h"
 
 class Actor;
 
@@ -57,8 +62,7 @@ static_assert(offsetof(PlayerCamera, isWeapSheathed) == 0x162, "sheathed flag of
 extern PlayerCamera* g_playerCamera31a5478;
 
 // How far a drawn weapon or readied magic has come.
-// Signed: Script::IsWeaponMagicOutConditionFunction (0x334930) compares it as signed.
-enum class WEAPON_STATE : std::int32_t
+enum class WEAPON_STATE
 {
     kSheathed = 0,
     kWantToDraw = 1,
@@ -97,6 +101,12 @@ public:
     // Reads bits 5 to 7 of the second state word.
     WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>((weaponStateWord >> 5) & 7); }
 
+    // Whether the weapon is out, one being put away included.
+    bool IsWeaponDrawn() const { return GetWeaponState() >= WEAPON_STATE::kDrawn; }
+
+    // Whether the weapon is on its way out.
+    bool IsWeaponDrawing() const { return GetWeaponState() == WEAPON_STATE::kDrawing; }
+
     // 08
     std::uint32_t stateWord;
     // 0C
@@ -112,6 +122,9 @@ class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
+
+    // This reference as an actor, or null when it is something else.
+    Actor* AsActor();
 
     // 08
     void* sourceFiles;
@@ -173,6 +186,11 @@ public:
     std::uint8_t unk208[0xA8];
 };
 static_assert(sizeof(Actor) == 0x2B0, "the actor part in front of the player's members");
+
+inline Actor* TESObjectREFR::AsActor()
+{
+    return formType == TESForm::kFormTypeActor ? static_cast<Actor*>(this) : nullptr;
+}
 
 class Character : public Actor
 {

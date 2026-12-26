@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's unit unmapped/support/FreeFunction_13e9ed0; the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; declarations from reconstruction/unmapped/support/FreeFunction_14261c0.h, reconstruction/unmapped/support/ServiceRequest.h, reconstruction/unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: the body adapted from 0x13e9ed0 (this project's unit unmapped/support/FreeFunction_13e9ed0); changed: placeholder names and a record of 0xED0 bytes with a uint8_t member. The error reporting is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written; the rest is written from the pinned image listing.
-// Adapted bodies: the body, from unmapped/support/FreeFunction_13e9ed0.cpp, and the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (both this project, CC0-1.0)
+// Code origin: the body adapted from 0x13e9ed0 (this project's unit unmapped/support/FreeFunction_13e9ed0); changed: placeholder names and a record of 0xED0 bytes with a uint8_t member. The error reporting is this project's own, first written for 0x13e8e70; the rest is written from the pinned image listing.
+// Adapted bodies: the body, from unmapped/support/FreeFunction_13e9ed0.cpp, and the error reporting, first written for 0x13e8e70 (both this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13ebe20, Records13ebe20, Items13ebe20, HookAllocator13ebe20, Convert13ebe20, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13ebe20, Fields13ebe20, Block13ebe20, fields: GUESS(low) STANDIN; the members are those that the constructor at 0x134d980 sets, which is declared only
@@ -105,7 +105,8 @@ static_assert(sizeof(Record13ebe20) == 0xED0, "Record13ebe20 size");
 
 struct Records13ebe20;
 
-// Stops with an error when the asked record count cannot be held.
+// Stops with an error when the asked record count cannot be held. It does not come back: another unit of
+// this project declares the same callee as the length error of the standard vector.
 [[noreturn]] void LengthError_1404320();
 
 // Moves the records into a block with room for a_count of them.

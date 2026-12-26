@@ -4,8 +4,7 @@
 // Script_tls_0x600, g_31dfb70, g_fmt1837748: GUESS(low)
 // TESObjectREFR: from bsscript/Script_34cf30.h, labelled there
 // ConsoleLog, Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// Character, formType, GetWeaponState, WEAPON_STATE, kDrawing, kDrawn: from skyrim_shared/actors/PlayerCharacter_760e00.h, labelled there
-// kFormTypeActor: GUESS(low)
+// Actor, AsActor, IsWeaponDrawn, IsWeaponDrawing: from skyrim_shared/actors/PlayerCharacter_760e00.h, labelled there
 #pragma once
 
 #include "Script_34cf30.h"
@@ -15,5 +14,3 @@
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog* g_31dfb70;
 extern const char g_fmt1837748[];
-
-constexpr std::uint8_t kFormTypeActor = 0x3E;  // the form type of an actor reference

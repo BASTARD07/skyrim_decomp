@@ -4,7 +4,7 @@
 // bnet::Telemetry::EventResponse: STANDIN EXE_RTTI; the reply type of the callback class that 0x12ba6e0 builds and 0x132a7c0 hands on to this function
 // Function1327fe0, EventCallback1327fe0, text, a_callback, kFailure1327fe0: GUESS(low) STANDIN
 // InlineText12f5ae0: from unmapped/buffers/InlineText12f5ae0.h, labelled there
-// AsyncOperationProxy, Callback, FailRequest, HttpResponseInfo, UniquePtr, bnet: from unmapped/support/FreeFunction_12e1aa0.h, labelled there
+// AsyncOperationProxy, Callback, FailRequest, HttpResponseInfo, UniquePtr, bnet, result: from unmapped/support/FreeFunction_12e1aa0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -16,7 +16,8 @@
 namespace bnet {
 namespace Telemetry {
 
-// The answer to a telemetry event: one text.
+// The answer to a telemetry event: one text. It stands beside the views for 0x12ba6e0 and 0x128ac00, which hold the
+// text in types of their own; this function writes it through InlineText12f5ae0.
 class EventResponse
 {
 public:
