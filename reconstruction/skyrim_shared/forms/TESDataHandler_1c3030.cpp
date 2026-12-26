@@ -9,6 +9,7 @@
 // guard: GUESS(low)
 #include "TESDataHandler_1c3030.h"
 
+// Closes the flagged archives and takes every entry out of the table.
 void TESDataHandler::CloseAllRegisteredArchives()
 {
     SpinLockGuard guard(g_archiveLock);

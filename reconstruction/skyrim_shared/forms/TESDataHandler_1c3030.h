@@ -4,8 +4,8 @@
 // TESDataHandler, TESDataHandler::CloseAllRegisteredArchives, BSNonReentrantSpinLock, Lock, Unlock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSResource, StreamBase, Stream, DoOpen, DoClose, IncRef, DecRef, Close, QFlags, AndUserFlags, uiTotalSize, uiFlags, auiMask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmartPointer, pPtr, arRhs, BSTScatterTableEntry, Key, Value, pNext, QKey, QValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTScatterTable, HashToIndex, ConstIterator, Iterator, pCurr, pEnd, Begin, End, RemoveAt, uiSize, uiFree, uiLastFree, pTerminator, pTable, aWhere, GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kUserFlag8, kUserFlags, kOneReference, kReferences, FirstInUse, bFound, pEntry, pFirst, pLast, pEntries, GenerateCRC64, SpinLockGuard, rLock, pRequested, unk<offset>, g_archiveLock, g_registeredArchives: GUESS(low); names chosen here
+// BSTScatterTable, HashToIndex, Iterator, pCurr, pEnd, Begin, End, RemoveAt, uiSize, uiFree, uiLastFree, pTerminator, pTable, aWhere, GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kUserFlag8, kUserFlags, kOneReference, kReferences, FirstInUse, bFound, pEntry, pFirst, pLast, pEntries, GenerateCRC64, SpinLockGuard, rLock, unk<offset>, uiLock, pCleared, g_archiveLock, g_registeredArchives: GUESS(low); names chosen here
 // Sleep: GUESS(low); platform function, known from the imports of the image
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e503b0.cpp:456 holds the same helper as BSTSmartPointer::operator= (found by the origin check; CC0-1.0)
@@ -244,8 +244,9 @@ public:
         EntryType* pEntry = aWhere.pCurr;
         Iterator next(pEntry, aWhere.pEnd);
         if (pEntry) {
-            EntryType* pNext = pEntry->pNext;
+            EntryType* const pNext = pEntry->pNext;
             if (pNext) {
+                EntryType* pCleared = pNext;
                 if (pNext == pTerminator) {
                     EntryType* pPrev = &pTable[HashToIndex(pEntry->QKey())];
                     if (pPrev != pEntry) {
@@ -254,7 +255,7 @@ public:
                         }
                         pPrev->pNext = pTerminator;
                     }
-                    pNext = pEntry;
+                    pCleared = pEntry;
                     ++next.pCurr;
                 } else {
                     *pEntry = *pNext;
@@ -262,7 +263,7 @@ public:
                         ++next.pCurr;
                     }
                 }
-                pNext->~EntryType();
+                pCleared->~EntryType();
                 ++uiFree;
             }
             next.pCurr = FirstInUse(next.pCurr, next.pEnd);

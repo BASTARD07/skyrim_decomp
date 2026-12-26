@@ -18,6 +18,7 @@ namespace
     void* const kInvalidHandle = reinterpret_cast<void*>(-1);
 }
 
+// Lists the files that a search name finds, each with the folder of the base name in front.
 std::uint32_t FileFinder::PlatformBuildFileList(const char* apSearchName, const char* apBaseFilename, BSSimpleList<const char*>* apFileList)
 {
     std::uint32_t fileCount = 0;

@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatInventory, FindCurrentMaximumRangeItem, aeCategory, pCombatController, InventoryArray, CombatInventoryItem, CATEGORY, GetMaxRange, CheckShouldEquip, GetResource, apController, arResource: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatInventoryResourceManager, ActorValueEntry, GetActorValueEntry, CheckResource, ActorValueArray, pOwner, pInventory, fRequiredMult, fRegenTime, fAvailable, fMaximum, CombatItemResource, GetAmount, fAmount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CombatHandlePtr, spActor, pActor, CombatCachedActor, pCached, hHandle, CombatController, hAttacker, spCachedAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatHandlePtr, spActor, pActor, CombatCachedActor, pCached, hHandle, CombatController, hAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESForm, iFormFlags, iFormID, sInGameFormFlags, cFormType, Actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTTuple, First, Second, TupleUtils, FirstObjectSortingFunctor, FindFirstGreaterEqualSorted, SortedInsert, arFunctor, arbFoundExact: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTArrayBase, InsertUninitialized, BSTSmallArrayHeapAllocatorCore, Deallocate, QBuffer, QAllocSize, BSTSmallArrayHeapAllocator, BSTSmallArray, BSTArray, Insert, Clear, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, Allocate, Reallocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IAllocatorFunctor, InventoryItems, kCore, cBytes, cLocal, bLocal, bCachedAttacker, iActorValue, kNoActorValue, kNoIndex, QItems, GetAttacker, hResult, g_fRequiredMult, g_fRegenTime, Slot<number>, unk<offset>: GUESS(low); names chosen here
+// BSTArrayBase, InsertUninitialized, BSTSmallArrayHeapAllocatorCore, Deallocate, QBuffer, QAllocSize, BSTSmallArrayHeapAllocator, BSTSmallArray, BSTArrayHeapAllocator, BSTArray, Insert, Clear, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, Allocate, Reallocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IAllocatorFunctor, InventoryItems, kCore, cBytes, cLocal, bLocal, bCachedAttacker, pCachedAttacker, iActorValue, kNoActorValue, kNoIndex, QItems, GetAttacker, hResult, g_fRequiredMult, g_fRegenTime, Slot<number>, unk<offset>: GUESS(low); names chosen here
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, for BSTArray::~BSTArray (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 // Setting: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -56,7 +57,7 @@ public:
     std::uint32_t iSize;  // 00
 };
 
-// Forwards the calls of the shared work to one storage.
+// Forwards the calls of the shared work to one storage. Its three calls are reached only through its virtual table.
 template <class A>
 class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
@@ -123,6 +124,19 @@ public:
     void* pHeap;                // 00
     void* pBuffer;              // 08
     std::uint32_t uiAllocSize;  // 10
+};
+
+// The storage of an array on the heap.
+class BSTArrayHeapAllocator
+{
+public:
+    BSTArrayHeapAllocator() : pBuffer(nullptr), uiAllocSize(0) {}
+
+    void* QBuffer() { return pBuffer; }
+    const void* QBuffer() const { return pBuffer; }
+
+    void* pBuffer;              // 00
+    std::uint32_t uiAllocSize;  // 08
 };
 
 // An array of T in the storage A.
@@ -198,7 +212,7 @@ static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
 
 // Finds the place of a value in a sorted array: the index of an equal element, or the place where the value goes.
 template <class T, class A, class TOrder>
-std::uint32_t FindFirstGreaterEqualSorted(const BSTArray<T, A>& arArray, const T& arValue, const TOrder& arFunctor, bool& arbFoundExact)
+inline std::uint32_t FindFirstGreaterEqualSorted(const BSTArray<T, A>& arArray, const T& arValue, const TOrder& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     std::uint32_t uiIndex = kNoIndex;
@@ -228,7 +242,7 @@ std::uint32_t FindFirstGreaterEqualSorted(const BSTArray<T, A>& arArray, const T
 
 // Puts a value into a sorted array and returns its index.
 template <class T, class A, class TOrder>
-std::uint32_t SortedInsert(BSTArray<T, A>& arArray, const T& arValue, const TOrder& arFunctor)
+inline std::uint32_t SortedInsert(BSTArray<T, A>& arArray, const T& arValue, const TOrder& arFunctor)
 {
     bool bFoundExact;
     const std::uint32_t uiIndex = FindFirstGreaterEqualSorted(arArray, arValue, arFunctor, bFoundExact);
@@ -244,7 +258,12 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint64_t unk08[3];  // 08
+    void* unk08;                     // 08
+    std::uint32_t iFormFlags;        // 10
+    std::uint32_t iFormID;           // 14
+    std::uint16_t sInGameFormFlags;  // 18
+    std::uint8_t cFormType;          // 1A
+    std::uint8_t unk1B[5];           // 1B
 };
 
 class Actor : public TESForm, public BSHandleRefObject
@@ -356,18 +375,7 @@ public:
 class CombatInventory
 {
 public:
-    struct InventoryItems
-    {
-        CombatInventoryItem** pBuffer;  // 00
-        std::uint32_t uiAllocSize;      // 08
-        std::uint32_t unk0C;            // 0C
-        std::uint32_t iSize;            // 10
-        std::uint32_t unk14;            // 14
-
-        std::uint32_t QSize() const { return iSize; }
-        CombatInventoryItem** QItems() const { return pBuffer; }
-        CombatInventoryItem* const& operator[](std::uint32_t auiIndex) const { return QItems()[auiIndex]; }
-    };
+    using InventoryItems = BSTArray<CombatInventoryItem*, BSTArrayHeapAllocator>;
 
     // The item of the category that reaches furthest among those that can be used now.
     CombatInventoryItem* FindCurrentMaximumRangeItem(CombatInventoryItem::CATEGORY aeCategory) const;  // compared: 0x824bb0

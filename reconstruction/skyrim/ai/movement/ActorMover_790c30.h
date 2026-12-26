@@ -4,7 +4,7 @@
 // ActorMover, ActorMover::RequestRotateActor, afTargetAngle, afAngleTolerance, pActor, TESForm, TESObjectREFR, Actor, GetHeading, QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE and its values, eType, Point, fAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, NiPoint3, INFINITY_POINT3, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IMovementInterface, MovementControllerNPC, GetInterface, IMovementSetGoal, SetGoal, TypeString, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IMovementInterface, MovementControllerNPC, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, TypeString, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Slot<number>, unk<offset>, fAngleTolerance, fDefaultAngleTolerance, kDegToRad, g_pathing31df208, abUnknown: GUESS(low); names chosen here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there

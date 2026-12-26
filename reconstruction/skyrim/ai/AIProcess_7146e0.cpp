@@ -1,12 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: AIProcess::ProcessDialogueActivate_High and the inline helpers of the header.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7146e0 AIProcess::ProcessDialogueActivate_High
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_a_f5_mbstarrayheap-bstarray-bsuntypedpointerhandle-nipoint3copy-nipoint3ops.cpp:1068
 // Adapted bodies: AIProcess::ProcessDialogueActivate_High, TESForm::IsActor, BSPathingLocation::SetClientByteMasked and BSPathingGoal::SetRadiusType, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // pPackage, sptarget, pCurrentPackage, pDialoguePackage, sptargettalker, spstartedconversation, fDialogueDistance, fTalkerZ, bTooFar, delta, spRequest, targetLoc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// pTalker, kHeightReach, kMaxGoalDistanceSq, kDefaultRotateSpeed: GUESS(low)
+// pTalker, kHeightReach, kMaxGoalDistanceSq, kDefaultAngleTolerance: GUESS(low)
 #include "AIProcess_7146e0.h"
 
 #include <cmath>
@@ -17,10 +17,11 @@ namespace
     constexpr float kHeightReach = 20.0f;
     // A path that ends further from the partner than 100 units is not good enough.
     constexpr float kMaxGoalDistanceSq = 10000.0f;
-    // Leaves the speed of the turn to the actor.
-    constexpr float kDefaultRotateSpeed = -1.0f;
+    // Asks for the usual tolerance of a turn.
+    constexpr float kDefaultAngleTolerance = -1.0f;
 }
 
+// Brings the speakers of a dialogue together: walk to the partner, turn, then let the talk go on.
 bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
 {
     TESPackage* pPackage = GetPackageThatIsRunning();
@@ -90,10 +91,10 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
                         // NOTE: original tests both speakers here, after it has already used them.
                         if (sptargettalker && spstartedconversation) {
                             if (sptargettalker->GetSitSleepState() == SIT_SLEEP_NORMAL && sptargettalker.get() != apActor) {
-                                sptargettalker->RequestRotate(spstartedconversation->Location, kDefaultRotateSpeed);
+                                sptargettalker->RequestRotate(spstartedconversation->Location, kDefaultAngleTolerance);
                             }
                             if (spstartedconversation->GetSitSleepState() == SIT_SLEEP_NORMAL && spstartedconversation.get() != sptargettalker.get()) {
-                                spstartedconversation->RequestRotate(sptargettalker->Location, kDefaultRotateSpeed);
+                                spstartedconversation->RequestRotate(sptargettalker->Location, kDefaultAngleTolerance);
                             }
                             if (apActor->GetCurrentScene()) {
                                 apActor->GetCurrentScene()->bShowAllText = false;

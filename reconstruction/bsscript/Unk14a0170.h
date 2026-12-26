@@ -6,9 +6,9 @@
 // ObjectTypeInfo, QName, sName, QString, Internal, IFuncCallQuery, CallType and its values, GetFunctionCallInfo, BSTSmartPointer, Acquire, Release, pPtr, GetPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase, BSScrapArrayAllocator, BSScrapArray, Deallocate, Clear, pHeap, pBuffer, uiAllocSize, iSize, QSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PostError, BSsprintf, g_selfFormat1b24de0, g_unknownSelf1b24de8, g_nameSeparator17f5da0, g_unknownObject1b24b18, g_requestedCall1b24e00, g_paramFormat1b24e18, uiAddress, kObjectFlag, apMessage, unk<offset>: GUESS(low); names chosen here
-// IObjectHandlePolicy, VMHandle, VMTypeID: from bsscript/IObjectHandlePolicy.h, labelled there
+// IObjectHandlePolicy, VMHandle: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// BSFixedStringCS, QClassType: from bscore/BSFixedStringCS_14dd760.h, labelled there
+// BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140242360.cpp:108 holds the same helper as BSScrapArray::~BSScrapArray (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)

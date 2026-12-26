@@ -14,6 +14,7 @@ namespace
     constexpr std::uint32_t kUserDataKey = 1000;
 }
 
+// Tells the second actor that the first one ran into it.
 void CharacterCollisionHandler::HandleCharacterCollision(bhkCharacterController& arFirstController, bhkCharacterController& arSecondController)
 {
     if (!bSendMessages) {

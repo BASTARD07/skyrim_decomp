@@ -17,6 +17,7 @@ namespace
     constexpr float kUseDefaultTolerance = -1.0f;
 }
 
+// Asks the movement system for a turn on the spot when the actor looks too far away from the angle.
 bool ActorMover::RequestRotateActor(float afTargetAngle, float afAngleTolerance)
 {
     if (afAngleTolerance == kUseDefaultTolerance) {

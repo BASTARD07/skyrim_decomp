@@ -8,6 +8,10 @@
 // MEM_CONTEXT, MC_FILE_MODELDB, AutoMemContext, Enter, Leave, the parameters with the prefixes ap, ar, au, ae, a and ab: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSShaderResourceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessModel, g_pShaderResourceManager, g_pModelProcessor, g_uiLoadLevel_tls_0x9e0, g_eMemContext_tls_0x768, eOldMemContext, ObjectRefMap, ObjectRefTable, kRefCountStep, kRefCountMask, Slot<number>, unk<offset>: GUESS(low); names chosen here
+// NiObjectNET, name, controllers, extra, extraDataSize, NiPoint3, NiMatrix3, entry, NiTransform, rotate, translate, scale, NiBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// lodMode, flags02: CRASHLOGGER_PDB(59818@2026.10.24)
+// maxExtraData, children, childrenSize: GUESS(low); layout and names as in the merged gamebryo/nimain/NiAVObject.h
 // _absoluteCurrentPos, _readFn, _writeFn, stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -23,9 +27,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 holds the same helper as NiPointer::Acquire (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 holds the same helper as NiPointer::Release (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_c_o2.cpp:256 holds the same helper as NiRefObject::DecRefCount (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bscore/memoryusagetracker.cpp:6 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/modelloader.cpp:3532 resembles BSStream::~BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesobjectcell_ob1_variant.cpp:130 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryusagetracker.cpp:7 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/modelloader.cpp:3773 resembles BSStream::~BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -130,8 +134,50 @@ public:
     virtual void Slot24();
 };
 
+class NiTimeController;
+class NiExtraData;
+class NiCollisionObject;
+class TESObjectREFR;
+
+// An object with a name.
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString name;             // 10
+    NiTimeController* controllers;  // 18
+    NiExtraData** extra;            // 20
+    std::uint16_t extraDataSize;    // 28
+    std::uint16_t maxExtraData;     // 2A
+    std::uint32_t unk2C;            // 2C
+};
+
+struct NiPoint3
+{
+    float x;  // 0
+    float y;  // 4
+    float z;  // 8
+};
+
+struct NiMatrix3
+{
+    float entry[3][3];  // 00
+};
+
+struct NiTransform
+{
+    NiMatrix3 rotate;    // 00
+    NiPoint3 translate;  // 24
+    float scale;         // 30
+};
+
+struct NiBound
+{
+    NiPoint3 center;  // 0
+    float radius;     // C
+};
+
 // Something with a place in a scene.
-class NiAVObject : public NiObject
+class NiAVObject : public NiObjectNET
 {
 public:
     virtual void Slot25();
@@ -153,8 +199,23 @@ public:
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    std::uint64_t unk10[0x20];  // 010
+    NiNode* parent;                         // 030
+    std::uint32_t parentIndex;              // 038
+    std::uint32_t unk3C;                    // 03C
+    NiCollisionObject* collisionObject;     // 040
+    NiTransform local;                      // 048
+    NiTransform world;                      // 07C
+    NiTransform previousWorld;              // 0B0
+    NiBound worldBound;                     // 0E4
+    std::uint32_t flags;                    // 0F4
+    TESObjectREFR* userData;                // 0F8
+    float fadeAmount;                       // 100
+    std::uint32_t lastUpdatedFrameCounter;  // 104
+    std::uint8_t lodMode;                   // 108
+    std::uint8_t flags02;                   // 109
+    std::uint16_t unk10A;                   // 10A
 };
+static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 class NiNode : public NiAVObject
 {
@@ -170,7 +231,10 @@ public:
     virtual void Slot3B();
     virtual void SetAt(std::uint32_t auiIndex, NiAVObject* apChild);  // 3C
 
-    std::uint64_t unk110[3];  // 110
+    std::uint64_t unk110;        // 110
+    NiAVObject** children;       // 118
+    std::uint16_t unk120;        // 120
+    std::uint16_t childrenSize;  // 122
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 

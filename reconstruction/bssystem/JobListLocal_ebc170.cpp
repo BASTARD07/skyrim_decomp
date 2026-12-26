@@ -15,6 +15,7 @@ namespace
     constexpr std::uint32_t kReleased = 0x80000000;
 }
 
+// Runs jobs of the list on this thread until the list is done, or one turn of them when only a single job is wanted.
 int BSJobs::JobListLocal::RunJobsInternal(std::uint32_t auiThreadNum, ThreadJobListState& arState, bool abSingleJob)
 {
     if (arState.Version != static_cast<std::int32_t>(lVersion.Get())) {

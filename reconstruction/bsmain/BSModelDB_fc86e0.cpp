@@ -8,6 +8,7 @@
 // memContext, nibinaryStream, kstream, uiOldLoadLevel, bLoaded, sperrorStream, errorNiBinaryStream, pTopObject, pNode, uiChild, pObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "BSModelDB_fc86e0.h"
 
+// Reads a model from its stream into one node, or the error model when the file holds nothing.
 void BSModelDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& arpStream, const char* apNameText, const ArgsType& aArgs, NiPointer<NiNode>& arpNode, std::uint32_t& aruiFlags)
 {
     AutoMemContext memContext(MC_FILE_MODELDB);

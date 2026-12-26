@@ -18,6 +18,7 @@ namespace
     constexpr std::uint32_t kValueSize = 994;
 }
 
+// Writes the calls of the stack and the call it asks for, with its arguments, to the log.
 void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQuery>& akCallQuery, ErrorLogger& arkErrorLogger) const
 {
     DumpBaseDebugInfo(arkErrorLogger);

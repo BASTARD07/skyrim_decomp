@@ -15,6 +15,7 @@ namespace
     constexpr std::uint32_t kSortedItems = 128;
 }
 
+// Sorts the items of a category by range and returns the furthest one that the actor can use and afford.
 CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(CombatInventoryItem::CATEGORY aeCategory) const
 {
     CombatInventoryItem* pResult = nullptr;

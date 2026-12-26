@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CharacterCollisionHandler, bhkCharacterCollisionHandler, HandleCharacterCollision, bSendMessages, bhkCharacterController, arFirstController, arSecondController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, IsActor, cFormType, Actor, GetDesiredProcessLevel, ShouldAIProcessActor, QMovementControllerNPC, GetActorHandle, PROCESS_TYPE, PROCESS_TYPE_HIGH: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IMovementInterface, IMovementControllerRegisterInterface, RegisterInterface, GetInterface, UnregisterInterface, MovementControllerNPC, IMovementMessageInterface, PostWarpToMessage, PostMessageA, SendMessageA, QClassType, TypeString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IMovementInterface, RegisterInterface, GetInterface, UnregisterInterface, MovementControllerNPC, IMovementMessageInterface, PostWarpToMessage, PostMessageA, SendMessageA, QClassType, TypeString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementMessage, MovementMessageActorCollision, GetMessageType, GetType, hOtherActor, ahOtherActor, BSIntrusiveRefCounted, IncRef, DecRef, uiRefCount, BSTSmartPointer, pPtr, GetPtr, Acquire, Release, BSPointerHandle, iBits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Slot<number>, GetCollisionObject, GetFormOfObject, kUserDataKey, kActorType, kProcessMe, kBit9, kFormBit21, uiBoolBits, uiFormFlags, pProcess, IsSet, unk<offset>, kRefCount: GUESS(low); names chosen here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
