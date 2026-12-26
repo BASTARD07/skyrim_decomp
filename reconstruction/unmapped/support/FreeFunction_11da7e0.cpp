@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation and project headers; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function11da7e0.
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -6,8 +6,6 @@
 // CI hash: 0x11da7e0 ?Function11da7e0@@YAXPEBUCurvePath_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z3M43@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_0_f2.cpp:27
 // Adapted bodies: Function11da7e0, from src/f4staging/f4blk_1424a0000_0_f2.cpp (0x1424a0c20) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "FreeFunction_11da7e0.h"
 
 // Searches the path from a starting parameter for the best parameter and point that the test accepts.

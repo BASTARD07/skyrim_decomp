@@ -68,7 +68,7 @@ class NarrowText12e6e40
 {
 public:
     // kInlineCapacity: GUESS(low)
-    static constexpr std::size_t kInlineCapacity = 0xfcf;
+    static constexpr std::size_t kInlineCapacity = 4047;
 
     // Makes a text holding a_count characters of a_text.
     NarrowText12e6e40(const char* a_text, std::size_t a_count)
@@ -112,7 +112,7 @@ class WideText12e6e40
 {
 public:
     // kInlineCapacity: GUESS(low)
-    static constexpr std::size_t kInlineCapacity = 0xfcf;
+    static constexpr std::size_t kInlineCapacity = 4047;
 
     // Replaces the text with a_count bytes of multibyte text. Text that does not convert is logged.
     void AssignMultibyte(const char* a_text, std::size_t a_count);

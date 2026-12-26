@@ -17,6 +17,7 @@ bool BSNavmeshMath_11fc300::DoCircleAndSegmentIntersect(const NiPoint3_11fc300& 
     float fT = Dot_11fc300(aCircleCenter - aSegmentStart, kSegment);
     if (fT > 0.0f) {
         float fLengthSq = Dot_11fc300(kSegment, kSegment);
+        // NOTE: original asks "not greater": a result that is not a number gives the segment end.
         if (!(fLengthSq > fT)) {
             kClosest = aSegmentEnd;
         } else {

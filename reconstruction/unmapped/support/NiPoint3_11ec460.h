@@ -1,0 +1,50 @@
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from the sibling decompilation; adapted bodies: NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_0_f2.cpp:49
+// Adapted bodies: NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared, from src/f4staging/f4blk_142510000_0_f2.cpp (0x142510820) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Resemblance: the origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT); that file was not opened while drafting and nothing was adapted from it.
+// NiPoint3: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): what the units that include this use
+// squared, x, y, z, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
+#pragma once
+
+// Partial view of NiPoint3: x, y and z.
+struct NiPoint3
+{
+    // Makes the point at the origin.
+    inline NiPoint3() : x(0.f), y(0.f), z(0.f)
+    {}
+    // Makes a point from three coordinates.
+    inline NiPoint3(float x, float y, float z) : x(x), y(y), z(z)
+    {}
+    // Makes a copy of another point.
+    inline NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z)
+    {}
+    // Takes the coordinates of another point.
+    inline NiPoint3& operator=(const NiPoint3& p)
+    {
+        x = p.x;
+        y = p.y;
+        z = p.z;
+        return *this;
+    }
+    // Gives the vector from another point to this one.
+    inline NiPoint3 operator-(const NiPoint3& p) const
+    {
+        return NiPoint3(x - p.x, y - p.y, z - p.z);
+    }
+    // Gives the squared length of the vector.
+    inline float squared() const
+    {
+        return x * x + y * y + z * z;
+    }
+
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");

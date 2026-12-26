@@ -14,7 +14,7 @@
 #include <cstdint>
 #include <cstring>
 
-// Tells whether a character is a letter. The C runtime's function; the runtime's own header declares it as imported, too.
+// Tells whether a character is a letter. The C runtime's function, declared here as imported.
 extern "C" __declspec(dllimport) int isalpha(int c);
 
 struct ScriptCompiler_34b9f0;

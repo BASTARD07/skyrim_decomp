@@ -14,6 +14,7 @@ void Function156b3f0(const float* pfArray, std::uint32_t uiCount, float* pfMin, 
     *pfMin = FLT_MAX;
     *pfMax = -FLT_MAX;
     for (std::uint32_t i = 0; i < uiCount; ++i) {
+        // NOTE: original asks "not at least": a value that is not a number is stored as the smallest, unlike in the test for the largest.
         if (!(pfArray[i] >= *pfMin)) {
             *pfMin = pfArray[i];
         }

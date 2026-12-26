@@ -11,7 +11,7 @@
 // Builds a rotation from the three angle keys interpolated at a time.
 void NiEulerRotKey_f6e150::Interpolate(float fTime, const NiAnimationKey_f6e150* pkKey0, const NiAnimationKey_f6e150* pkKey1, void* pkResult)
 {
-    NiEulerRotKey_f6e150* euler = (NiEulerRotKey_f6e150*)pkKey0;
+    NiEulerRotKey_f6e150* euler = static_cast<NiEulerRotKey_f6e150*>(const_cast<NiAnimationKey_f6e150*>(pkKey0));
     float angles[3];
     for (std::uint32_t dimension = 0; dimension < 3; dimension++) {
         if (euler->m_uiNumKeys[dimension] == 0) {

@@ -21,7 +21,7 @@ struct PtrArray_1553cb0
     inline void SetAt(std::uint32_t index, void* element)
     {
         if (index >= size) {
-            size = (std::uint16_t)(index + 1);
+            size = static_cast<std::uint16_t>(index + 1);
             if (element != 0) {
                 ++esize;
             }

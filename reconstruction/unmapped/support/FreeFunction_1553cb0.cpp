@@ -11,13 +11,13 @@
 // Fills the children of one node from the object list and hands each new child its argument.
 void Function1553cb0(Owner_1553cb0* owner, std::uint32_t index)
 {
-    Node_1553cb0* node = (Node_1553cb0*)owner->nodes.base[index];
-    ChildLink_1553cb0* links = (ChildLink_1553cb0*)owner->links.base[index];
+    Node_1553cb0* node = static_cast<Node_1553cb0*>(owner->nodes.base[index]);
+    ChildLink_1553cb0* links = static_cast<ChildLink_1553cb0*>(owner->links.base[index]);
     const std::uint32_t first = owner->indices[index];
     const std::uint32_t count = node->children.maxSize;
-    for (std::int32_t i = 1; i < (std::int32_t)count; ++i) {
+    for (std::int32_t i = 1; i < static_cast<std::int32_t>(count); ++i) {
         const ChildLink_1553cb0& link = links[i - 1];
-        if ((std::int32_t)link.object >= 0) {
+        if (static_cast<std::int32_t>(link.object) >= 0) {
             const std::uint32_t arg = link.arg;
             void* object = owner->objects.base[link.object];
             node->children.SetAt(i, object);
