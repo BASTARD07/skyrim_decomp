@@ -35,3 +35,6 @@ void BSSimpleList<ObjectRefHandle>::Remove(const ObjectRefHandle& a_item, void (
         }
     }
 }
+
+// The other units call this version through the declaration in ExtraDataListRefs.h; this line gives them the function.
+template void BSSimpleList<ObjectRefHandle>::Remove(const ObjectRefHandle&, void (*)(BSSimpleList*, void*), void*);
