@@ -15,10 +15,8 @@
 // Back_14565b0: GUESS(low); merged as Function14565b0 in FreeFunction_14565b0.h, for another element type
 // Back_1456580, Append_1456ca0: GUESS(low); no merged unit compiles them
 // StdVector13f7be0, StdElement1405fa0, StdElement1457650, StdVector14576b0, Vector14576b0, StdElement1457710: from std/, labelled there; the element types under which each vector's reserve is merged
-// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, doc, name, errState, errBuf, code, text, JsonFormatErr_13a06d0: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
-// LogFilter_128c360, gLogChannel_20d5040, LogConsoleEn_128c380, LogVerbosity_128c340, LogConsole_12d7c70, LogSinkEn_128c1a0, LogSink_12d7cb0, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, doc, name, errState, errBuf, code, text, JsonFormatErr_13a06d0, LogFilter_128c360, gLogChannel_20d5040, LogConsoleEn_128c380, LogVerbosity_128c340, LogConsole_12d7c70, LogSinkEn_128c1a0, LogSink_12d7cb0, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // HeapBlock: from unmapped/support/ServiceRequest.h, labelled there
-// Adapted bodies: the function bodies, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
 #pragma once
 
 #include <cstddef>

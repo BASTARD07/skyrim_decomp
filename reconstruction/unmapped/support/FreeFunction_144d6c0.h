@@ -9,7 +9,6 @@
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, doc, errState, errBuf, code: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // ReaderRecords139e130, heap, size, Capacity, ConfigNode, JsonReadArray_139e5c0: from unmapped/support/ReaderRecords139e130.h, labelled there
 // Items13e9750, ReportFailedArray13e9750: from FreeFunction_13e9750.h, labelled there
-// Adapted bodies: the function body, from unmapped/support/FreeFunction_1449100.cpp (this project, CC0-1.0)
 #pragma once
 
 #include <cstddef>

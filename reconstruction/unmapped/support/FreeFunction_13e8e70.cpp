@@ -2,7 +2,7 @@
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x13e8b80 (unmapped/support/FreeFunction_13e8b80) and written from the pinned image listing.
-// Adapted bodies: the function bodies, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
+// Adapted bodies: the function bodies and the item container, from unmapped/support/FreeFunction_13e8b80 (this project, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Labels: FreeFunction_13e8e70.h.
 // 0x13e8e70 Function13e8e70
