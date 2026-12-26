@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5863dbf52ae33b4a9099723723d675f839549d1f585a5e8a24de767724a8d820.json",
+  "versions": [
+    {
+      "sha256": "5863dbf52ae33b4a9099723723d675f839549d1f585a5e8a24de767724a8d820",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?GetSoulLevelName@TESSoulGem@@SAPEBDW4SOUL_LEVEL@@@Z",
+        "?noneName@TESSoulGem@@2PEBDEB",
+        "?pettyName@TESSoulGem@@2PEBDEB",
+        "?lesserName@TESSoulGem@@2PEBDEB",
+        "?commonName@TESSoulGem@@2PEBDEB",
+        "?greaterName@TESSoulGem@@2PEBDEB",
+        "?grandName@TESSoulGem@@2PEBDEB"
+      ]
+    }
+  ]
+}

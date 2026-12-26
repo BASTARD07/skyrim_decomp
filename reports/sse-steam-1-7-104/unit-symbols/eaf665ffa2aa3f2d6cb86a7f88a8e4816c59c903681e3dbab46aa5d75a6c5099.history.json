@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eaf665ffa2aa3f2d6cb86a7f88a8e4816c59c903681e3dbab46aa5d75a6c5099.json",
+  "versions": [
+    {
+      "sha256": "eaf665ffa2aa3f2d6cb86a7f88a8e4816c59c903681e3dbab46aa5d75a6c5099",
+      "base": null,
+      "added": [
+        "?DetectFormat@hkSerializeUtil@@SA?AV?$hkEnum@W4FileFormat@@H@@PEAX@Z",
+        "??0hkStringPtr@@QEAA@XZ",
+        "?DetectFormat@hkSerializeUtil@@SAXPEAXAEAUFormatDetails@@@Z",
+        "??1hkStringPtr@@QEAA@XZ"
+      ]
+    }
+  ]
+}

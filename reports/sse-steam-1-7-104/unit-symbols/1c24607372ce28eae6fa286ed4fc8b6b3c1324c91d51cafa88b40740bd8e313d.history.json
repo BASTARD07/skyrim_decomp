@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c24607372ce28eae6fa286ed4fc8b6b3c1324c91d51cafa88b40740bd8e313d.json",
+  "versions": [
+    {
+      "sha256": "1c24607372ce28eae6fa286ed4fc8b6b3c1324c91d51cafa88b40740bd8e313d",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?AddIsland@hkpWorldTaskQueue@@QEAAXPEAUDirtyIsland@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z"
+      ]
+    }
+  ]
+}
