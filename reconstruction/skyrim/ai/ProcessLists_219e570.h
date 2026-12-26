@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_4_f4.cpp:368 resembles LowListIndex::~LowListIndex (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 (same original double-store NiPointer copy shape as ActorPtr; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 (Attach helper shape for ActorPtr, matching bscore/CountedReference.h and skyrim_shared/refs/BSPointerHandle_2e7400.h; CC0-1.0)
+// Adapted bodies: ActorPtr::ActorPtr and ActorPtr::Attach follow bscore/CountedReference.h and skyrim_shared/refs/BSPointerHandle_2e7400.h (same shape as momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 and src/f4staging/f4blk_1400e0000_1_f4.cpp:19, CC0-1.0).
 // SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // SyncQueueObj::Slot01: GUESS(low); named by address or slot, purpose unknown
 // SyncQueueArray, ObjectRefHandleArray, DetachTempEffect789510, g_garbageCollector219e5d0, kProcessListsMemory, PushActorHandle78bb20, g_movedActors3246580, g_freeActors324a590, g_calendar21a05d0, g_operationsMeter31e7768, kActorJobList, g_jobName192d548, g_jobName192d578, g_jobName192d5a8, g_tickScale20ccad4, IsDueForUpdate, g_actorJobs3245528, g_activeHalf3245504, g_closeActorCounts3245508, MuzzleFlashList, g_modelLoader219e5e8, g_object3223e18, g_tempChangeLock3245558, g_actor324ea20, g_processLists219e570, g_taskQueue3242650, g_object21a3df8, g_nextEffectID20b2ea0, SaveTempEffectList78bf40, ReadHandle, ~BSScrapArrayAllocator, ForEachActor: GUESS(low)
@@ -84,7 +85,7 @@
 // RefrInteraction::Slot01, RefrInteraction::Function78c890, RefrInteraction::Function78d610, RefrInteraction::Function78d720, RefrInteraction::Function78ca60, RefrInteraction::Function78cce0: GUESS(low); named by address or slot, purpose unknown
 // RefrInteraction::GetActor, RefrInteraction::GetTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140e70000_4_f4.cpp:692 and src/f4staging/f4blk_1400c0000_e_o2.cpp:198
 // RefrInteraction::IsReadyFor, RefrInteraction::target: GUESS(low)
-// ActorPtr, ActorPtr::get, ActorPtr::pointer, ActorPtr::operator=, ActorPtr::Attach: GUESS(low)
+// ActorPtr, ActorPtr::get, ActorPtr::pointer, ActorPtr::Attach: GUESS(low)
 // ActorPtrArray, ActorPtrArray::Functor, ActorPtrArray::operator=, ActorPtrArray::QItems, ActorPtrArray::Free, ActorPtrArray::ForEach, ActorPtrArray::Find, ActorPtrArray::Add: GUESS(low)
 // CollectShownActors, CollectShownActors::operator(), CollectShownActors::actors, CollectShownActors::flaggedActors: GUESS(low)
 // SplitActors, SplitActors::operator(), SplitActors::others, SplitActors::matching: GUESS(low)
@@ -862,18 +863,6 @@ public:
         if (pointer) {
             pointer->DecRefCount();
         }
-    }
-
-    ActorPtr& operator=(Actor* a_actor)
-    {
-        if (pointer != a_actor) {
-            Actor* const old = pointer;
-            Attach(a_actor);
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
     }
 
     Actor* get() const { return pointer; }

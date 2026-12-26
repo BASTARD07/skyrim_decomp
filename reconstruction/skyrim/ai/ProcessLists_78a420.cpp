@@ -4,6 +4,7 @@
 // 0x78a420 ForEachActor<SplitActors>
 // CI hash: 0x78a420 ??$ForEachActor@VSplitActors@@@@YA?AW4ForEachResult@@AEBV?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@AEBVSplitActors@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 (same original double-store NiPointer copy shape as ActorPtr in ProcessLists_219e570.h; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 (Attach helper shape for ActorPtr in ProcessLists_219e570.h; CC0-1.0)
 // Adapted bodies: none in this file; ActorPtr::ActorPtr and Attach in ProcessLists_219e570.h follow bscore/CountedReference.h and skyrim_shared/refs/BSPointerHandle_2e7400.h (same shape as momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 and src/f4staging/f4blk_1400e0000_1_f4.cpp:19, CC0-1.0).
 #include "ProcessLists_78a420.h"
 
