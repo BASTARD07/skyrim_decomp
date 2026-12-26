@@ -4,8 +4,12 @@
 // Unk_0D: GUESS(low)
 #pragma once
 
-class BSImagespaceShaderISLightingCompositeNoDirectionalLight
+#include "BSImagespaceShader_14f43e0.h"
+
+class BSImagespaceShaderISLightingCompositeNoDirectionalLight : public BSImagespaceShader
 {
 public:
+    BSImagespaceShaderISLightingCompositeNoDirectionalLight();  // compared: 0x14fe5f0
+
     const void** Unk_0D(const void** bindings);
 };

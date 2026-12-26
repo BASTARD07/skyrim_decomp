@@ -4,8 +4,12 @@
 // Unk_0D: GUESS(low)
 #pragma once
 
-class BSImagespaceShaderISLightingComposite
+#include "BSImagespaceShader_14f43e0.h"
+
+class BSImagespaceShaderISLightingComposite : public BSImagespaceShader
 {
 public:
+    BSImagespaceShaderISLightingComposite();  // compared: 0x14fdfb0
+
     const void** Unk_0D(const void** bindings);
 };
