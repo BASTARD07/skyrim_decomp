@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpliceArray_ac1ed0, SpliceInto, Reserve, Capacity, a_allocator, a_index, a_removed, a_items, a_added, MoveMemory_ac1ed0: GUESS(low)
-// Element_ab32c0, values: GUESS(low) STANDIN; three eight-byte words copied as they are, the fields are not known
 // Item_ac1ed0, Item_b2f500, Item_bab040, Item_bac6a0, Item_c07560: GUESS(low) STANDIN; the classes that the pointers in the five arrays lead to are not known
 #pragma once
 
@@ -38,10 +37,3 @@ struct Item_b2f500;
 struct Item_bab040;
 struct Item_bac6a0;
 struct Item_c07560;
-
-// An element of three eight-byte words.
-struct Element_ab32c0
-{
-    std::uint64_t values[3];  // 00
-};
-static_assert(sizeof(Element_ab32c0) == 0x18, "Element_ab32c0 size");

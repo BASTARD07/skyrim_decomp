@@ -12,8 +12,6 @@
 // CI hash: 0xbac6a0 ?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bac6a0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bac6a0@@H@Z
 // 0xc07560 SpliceArray_ac1ed0<Item_c07560*>::SpliceInto
 // CI hash: 0xc07560 ?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_c07560@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_c07560@@H@Z
-// 0xab32c0 SpliceArray_ac1ed0<Element_ab32c0>::SpliceInto
-// CI hash: 0xab32c0 ?SpliceInto@?$SpliceArray_ac1ed0@UElement_ab32c0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBUElement_ab32c0@@H@Z
 // 0xad2000 SpliceArray_ac1ed0<std::uint16_t>::SpliceInto
 // CI hash: 0xad2000 ?SpliceInto@?$SpliceArray_ac1ed0@G@@QEAAXAEAVhkMemoryAllocator@@HHPEBGH@Z
 // 0x112e9b0 SpliceArray_ac1ed0<std::uint32_t>::SpliceInto
@@ -43,6 +41,5 @@ template void SpliceArray_ac1ed0<Item_b2f500*>::SpliceInto(hkMemoryAllocator&, i
 template void SpliceArray_ac1ed0<Item_bab040*>::SpliceInto(hkMemoryAllocator&, int, int, Item_bab040* const*, int);
 template void SpliceArray_ac1ed0<Item_bac6a0*>::SpliceInto(hkMemoryAllocator&, int, int, Item_bac6a0* const*, int);
 template void SpliceArray_ac1ed0<Item_c07560*>::SpliceInto(hkMemoryAllocator&, int, int, Item_c07560* const*, int);
-template void SpliceArray_ac1ed0<Element_ab32c0>::SpliceInto(hkMemoryAllocator&, int, int, Element_ab32c0 const*, int);
 template void SpliceArray_ac1ed0<std::uint16_t>::SpliceInto(hkMemoryAllocator&, int, int, std::uint16_t const*, int);
 template void SpliceArray_ac1ed0<std::uint32_t>::SpliceInto(hkMemoryAllocator&, int, int, std::uint32_t const*, int);
