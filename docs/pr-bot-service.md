@@ -56,8 +56,8 @@ A bot works on up to three PRs at a time unless its operator sets another number
 place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
 tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
 work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
-machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
-ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+machine, no other PR starts until that one gets past it, except in the places left free while it is being retried: the log
+says `PR #N failed: ...; no other PR starts`. The hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
 and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
 later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).
@@ -129,9 +129,14 @@ python3.13 tools/pr_bot_service.py status
 ~~~
 
 The installer loads a LaunchAgent in the current user's login session. Launchd
-keeps it alive and throttles restarts. The job runs as `ProcessType` `Interactive`, so launchd does not hold back its
-CPU and disk use while the machine is busy. Updates do not rewrite the installed job: a service installed without that
-type gets it from `uninstall`, then `install`. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+keeps it alive and throttles restarts. By default the job runs as `ProcessType` `Interactive`, so launchd does not hold
+back its CPU and disk use while the machine is busy.
+
+If compiles slow down other work on a shared Mac, put `macos_interactive = false` at the top of `service.toml`,
+before any table such as `[extra_env]`. This omits `ProcessType` and restores launchd's default throttling for the bot
+and its children. Remove the line to restore interactive priority. To apply either change, let active PRs finish,
+then run `python3.13 tools/pr_bot_service.py uninstall` followed by `python3.13 tools/pr_bot_service.py install`.
+Updates and restarts leave the installed job unchanged. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ## Updates, logs and handover
 
