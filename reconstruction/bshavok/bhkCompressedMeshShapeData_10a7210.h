@@ -5,8 +5,9 @@
 // bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece, NiStream, bhkCompressedMeshShapeData, data, size, hkArray, hkVector4, NiBinaryStream, SaveCString, WriteValue, _absoluteCurrentPos, _writeFn, oStr, translation, rotation, hkStringPtr, Text: from bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there
 // filterInfo, name: OBSERVED STANDIN; the label bshavok/hkpStorageExtendedMeshShape_c2a550.h gives them, names from the image's reflection data
 // materialID, a, b, c, material, weldingInfo, transformIndex, offset, vertices, indices, stripLengths, materialInfo, reference, faceVertices, faceOffsets: CRASHLOGGER_PDB(59818@2026.10.24)
-// ArraySize, WriteValues, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, a_values, a_count, a_output, a_stream, a_array, a_vectors, T, i: GUESS(low)
-// Adapted bodies: WriteValues, the run-of-values form of WriteValue in hkPointToPathConstraintCinfo_1103930.h
+// ArraySize, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, a_values, a_count, a_output, a_stream, a_array, a_vectors, T, i: GUESS(low)
+// WriteValues: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted, name not taken from it
+// Adapted bodies: WriteValues, from the sibling body cited here (CC0-1.0), which writes one value; this one writes a run of them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through hkPointToPathConstraintCinfo_1103930.h)
 // The elements of the arrays that bhkCompressedMeshShapeData saves, and the helpers that write whole arrays.
 #pragma once
@@ -95,9 +96,9 @@ inline void SaveArray(NiStream& a_stream, const hkArray<T>& a_array)
     }
 }
 
-// SaveShortArray writes materials16, the vertices, indices, stripLengths and weldingInfo of each chunk, and the
-// vertices and faceOffsets of each convex piece. SaveByteArray writes materials8.
+// SaveBinary hands SaveShortArray the materials16, the vertices, indices, stripLengths and weldingInfo of each chunk, and
+// the vertices and faceOffsets of each convex piece; it hands SaveByteArray the materials8.
 std::uint32_t SaveShortArray(NiStream& a_stream, const hkArray<std::uint16_t>& a_array);  // callee at 0x10aadd0
 std::uint32_t SaveByteArray(NiStream& a_stream, const hkArray<std::uint8_t>& a_array);    // callee at 0x10aad30
-// Writes bigVertices.
+// SaveBinary hands it the bigVertices.
 void SaveVectors(NiStream& a_stream, const hkArray<hkVector4>& a_vectors);  // callee at 0x10944a0

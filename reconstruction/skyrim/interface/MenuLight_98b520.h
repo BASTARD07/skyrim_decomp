@@ -79,8 +79,8 @@ inline void ResizeLightTable(BSTArray<MenuLight*, BSTArrayHeapAllocator>& a_tabl
 }
 
 // The settings the lights are made from.
-// The bits that say which lights of the player scene cast a shadow.
-extern Setting iLoadingMenuShadowLightFlags;  // at 0x20bbdd0, the shadow bits of the lights
+// One bit for each of the three lights made from the fUIPlayerSceneLight settings: does it cast a shadow?
+extern Setting iLoadingMenuShadowLightFlags;  // at 0x20bbdd0
 extern Setting fInventoryMenuLightX;
 extern Setting fInventoryMenuLightY;
 extern Setting fInventoryMenuLightZ;

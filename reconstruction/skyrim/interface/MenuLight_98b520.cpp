@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "MenuLight_98b520.h"
 
-// Builds the eight entries of the light table: a chain of lights for each menu that has a scene of its own.
+// Fills the eight entries of the light table: five of them get the first light of a chain, the other three stay null.
 void UI3DSceneManager_98ad10::CreateMenuLights()
 {
     AutoMemContext context(kMenuLightMemoryContext);
@@ -47,6 +47,7 @@ void UI3DSceneManager_98ad10::CreateMenuLights()
         NiPoint3(SettingFloat(fUIPlayerSceneLight3X), SettingFloat(fUIPlayerSceneLight3Y), SettingFloat(fUIPlayerSceneLight3Z)),
         SettingFloat(fUIPlayerSceneLight3Radius), SettingFloat(fUIPlayerSceneLight3DimmerValue), (shadowFlags & (1 << lightIndex++)) != 0);
     scene->AddLight(sceneFill);
+    // NOTE: original adds the third light to the second one, so the first light's `last` stays on the second.
     sceneFill->AddLight(sceneBack);
     static_cast<MenuLight**>(menuLights.QBuffer())[4] = scene;
 

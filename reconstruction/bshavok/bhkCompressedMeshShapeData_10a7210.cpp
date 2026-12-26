@@ -4,7 +4,7 @@
 // 0x10a7210 bhkCompressedMeshShapeData::SaveBinary
 // CI hash: 0x10a7210 ?SaveBinary@bhkCompressedMeshShapeData@@UEAAXAEAVNiStream@@@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through hkPointToPathConstraintCinfo_1103930.h)
-// Adapted bodies: WriteValues, the run-of-values form of WriteValue in hkPointToPathConstraintCinfo_1103930.h
+// Adapted bodies: WriteValues, from the sibling body cited here (CC0-1.0), which writes one value; this one writes a run of them.
 #include "bhkCompressedMeshShapeData_10a7210.h"
 
 // Writes the settings and the bounds, then every array as its length followed by its elements.
