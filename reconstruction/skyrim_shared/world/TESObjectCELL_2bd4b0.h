@@ -1,17 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2bd4b0 TESObjectCELL::GetOrCreateCell3D
 // Adapted bodies: none
+// TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundNode: EXE_RTTI STANDIN; gamebryo/nimain/HighActorCuller_73c350.h, which has it with the same members, declares BSNiNode, BSMultiBound and NiCullingProcess of its own and cannot stand beside BSMultiBoundAABB_fce760.h
 // BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPortalGraph: EXE_RTTI STANDIN; the merged headers with this class that fit beside NiNode_ee1330.h have neither its constructor nor portalSharedNode
 // BSPortalGraph::portalSharedNode, ::cellID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, portalGraph, sharedNode: GUESS(low)
+// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, portalGraph, sharedNode: GUESS(low)
 // g_unk31def28, g_identityMatrix20ced98, g_saveLoadGame3223e18, gFlags_tls_0x670: GUESS(low); named as in the merged units that use them
-// NiPointer, NiNode, IsInteriorCell, EXTERIOR_DATA, GetExteriorData, GetWorldCoordinates, worldX, worldY, GetCell3D, GetPortalGraph, GetFormID, Function30f620, unk46, Function2cbf50, Function2dac90, Function2c7d20: from skyrim_shared/world/TESObjectCELL.h; BSCPCullingType, NiPoint3, NiUpdateData: from gamebryo/nimain/BSMultiBound_fcdb70.h; NiRefObject: from gamebryo/nimain/NiPointer.h; AutoMemContext: from bscore/AutoMemContext.h; BSMultiBoundAABB, SetCenter, size, unk18: from gamebryo/nimain/BSMultiBoundAABB_fce760.h; Function615af0: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
 #pragma once
 
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// BSMultiBoundAABB, SetCenter, size, NiPoint3, NiMatrix3, NiNode, NiUpdateData, BSNiNode, BSMultiBound, BSCPCullingType, TestBit, BSFixedString, MemoryManager: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
+// BGSSaveLoadGame, Function615af0, flags340: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
+// TESObjectCELL, EXTERIOR_DATA, exterior, worldX, worldY, loadedData, IsInteriorCell, GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, GetFormID, Function30f620, Function2cbf50, Function2dac90, Function2c7d20, unk10, unk18, unk46, NiPointer, NiRefObject: from skyrim_shared/world/TESObjectCELL.h, labelled there
 #include <cstddef>
 #include <cstdint>
 
