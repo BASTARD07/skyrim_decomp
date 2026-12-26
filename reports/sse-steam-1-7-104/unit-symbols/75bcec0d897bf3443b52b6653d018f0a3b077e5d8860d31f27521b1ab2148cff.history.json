@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/75bcec0d897bf3443b52b6653d018f0a3b077e5d8860d31f27521b1ab2148cff.json",
+  "versions": [
+    {
+      "sha256": "75bcec0d897bf3443b52b6653d018f0a3b077e5d8860d31f27521b1ab2148cff",
+      "base": null,
+      "added": [
+        "?CheckGlobalTransitions@HkbBehaviorGraph_acfe90@@QEAAXPEAUContext_acfe90@@PEAUEvent_acfe90@@@Z",
+        "?PtrMapGet_acfe90@@YA_JPEBX_J1@Z",
+        "?CloneNode@HkbBehaviorGraph_acfe90@@QEAAPEAXPEAX@Z",
+        "?TriggerTransition@HkbBehaviorGraph_acfe90@@QEAAXPEAUContext_acfe90@@PEAUTransitionEntry_acfe90@@H@Z"
+      ]
+    }
+  ]
+}

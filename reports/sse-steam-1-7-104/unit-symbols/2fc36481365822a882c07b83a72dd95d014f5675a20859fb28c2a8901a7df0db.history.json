@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2fc36481365822a882c07b83a72dd95d014f5675a20859fb28c2a8901a7df0db.json",
+  "versions": [
+    {
+      "sha256": "2fc36481365822a882c07b83a72dd95d014f5675a20859fb28c2a8901a7df0db",
+      "base": null,
+      "added": [
+        "?RemoveConstraintNow@hkpWorld@@QEAAXPEAVhkpConstraintInstance@@H@Z",
+        "?FireConstraintRemoved@@YAXPEAVhkpWorld@@PEAVhkpConstraintInstance@@@Z",
+        "?FireConstraintRemoved@@YAXPEAVhkpConstraintInstance@@@Z",
+        "?RemoveConstraintFromIsland@@YAXPEAVhkpConstraintInstance@@@Z",
+        "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ",
+        "?ExecutePendingOperations@hkpWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}

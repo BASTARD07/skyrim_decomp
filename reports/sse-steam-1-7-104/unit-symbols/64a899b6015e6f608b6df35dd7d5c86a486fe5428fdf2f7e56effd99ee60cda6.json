@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?StepOperations@AhkpWorld_b7c320@@QEAAXXZ": {
+      "rva": 12043040,
+      "size": 377
+    },
+    "?MarkForWrite@AhkpWorld_b7c320@@QEAAXXZ": {
+      "rva": 11897680,
+      "size": null
+    },
+    "?GetNextOp@AhkpWorld_b7c320@@QEAAXPEAUOpState_b7c320@@@Z": {
+      "rva": 11894912,
+      "size": null
+    },
+    "?GetOpManager_b7c320@@YAPEAUOpManager_b7c320@@XZ": {
+      "rva": 11270992,
+      "size": null
+    },
+    "?SplitIsland@AhkpWorld_b7c320@@QEAAXPEAUIsland_b7c320@@@Z": {
+      "rva": 11929792,
+      "size": null
+    },
+    "?CanProcess@Island_b7c320@@QEAA_NXZ": {
+      "rva": 12040560,
+      "size": null
+    },
+    "?GetDispatcher@AhkpWorld_b7c320@@QEAAPEAUOpDispatcher_b7c320@@XZ": {
+      "rva": 11897600,
+      "size": null
+    },
+    "?UnmarkForWrite@AhkpWorld_b7c320@@QEAAXXZ": {
+      "rva": 11897728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?StepOperations@AhkpWorld_b7c320@@QEAAXXZ",
+        "rva": "0xb7c320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkForWrite@AhkpWorld_b7c320@@QEAAXXZ",
+        "rva": "0xb58b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNextOp@AhkpWorld_b7c320@@QEAAXPEAUOpState_b7c320@@@Z",
+        "rva": "0xb58080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOpManager_b7c320@@YAPEAUOpManager_b7c320@@XZ",
+        "rva": "0xabfb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SplitIsland@AhkpWorld_b7c320@@QEAAXPEAUIsland_b7c320@@@Z",
+        "rva": "0xb608c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanProcess@Island_b7c320@@QEAA_NXZ",
+        "rva": "0xb7b970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDispatcher@AhkpWorld_b7c320@@QEAAPEAUOpDispatcher_b7c320@@XZ",
+        "rva": "0xb58b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnmarkForWrite@AhkpWorld_b7c320@@QEAAXXZ",
+        "rva": "0xb58b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

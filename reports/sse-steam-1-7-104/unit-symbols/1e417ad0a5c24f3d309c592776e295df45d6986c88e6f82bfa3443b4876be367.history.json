@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e417ad0a5c24f3d309c592776e295df45d6986c88e6f82bfa3443b4876be367.json",
+  "versions": [
+    {
+      "sha256": "1e417ad0a5c24f3d309c592776e295df45d6986c88e6f82bfa3443b4876be367",
+      "base": null,
+      "added": [
+        "??0hkpFirstPersonGun@@QEAA@XZ",
+        "??_7hkpFirstPersonGun@@6B@",
+        "??_C@_00CNPNBAHC@?$AA@",
+        "??0hkStringPtr@@QEAA@PEBD@Z"
+      ]
+    }
+  ]
+}

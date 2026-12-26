@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae4a48601626549f765cf37e36228588c1ca6c8126aafad5a6103054ce09fee1.json",
+  "versions": [
+    {
+      "sha256": "ae4a48601626549f765cf37e36228588c1ca6c8126aafad5a6103054ce09fee1",
+      "base": null,
+      "added": [
+        "??0hkpEaseConstraintsAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@_K@Z",
+        "??0hkpArrayAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@_K@Z",
+        "??_7hkpEaseConstraintsAction@@6B@",
+        "??_7CollectSupportedConstraints@@6B@",
+        "?CollectConstraints@@YAXAEBU?$hkArray@PEAVhkpEntity@@@@AEAU?$hkArray@PEAVhkpConstraintInstance@@@@AEAVConstraintFilter@@@Z",
+        "?SaveOriginalValues@@YAXAEAU?$hkArray@M@@AEBU?$hkArray@PEAVhkpConstraintInstance@@@@@Z"
+      ]
+    }
+  ]
+}

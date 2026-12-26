@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d7df92d6f4ceb765b866e5a80096c2b3dd3065f37437d710617b7d0e21060db.json",
+  "versions": [
+    {
+      "sha256": "9d7df92d6f4ceb765b866e5a80096c2b3dd3065f37437d710617b7d0e21060db",
+      "base": null,
+      "added": [
+        "?Functionb7ea80@hkpReportContactMgr@@QEAAXAEAUToiEvent@@M@Z",
+        "?FireWorldContactPoint@@YAXPEAVhkpWorld@@AEAUhkpContactPointEvent@@@Z",
+        "?FireContactPoint@@YAXPEAVhkpRigidBody@@AEAUhkpContactPointEvent@@@Z"
+      ]
+    }
+  ]
+}

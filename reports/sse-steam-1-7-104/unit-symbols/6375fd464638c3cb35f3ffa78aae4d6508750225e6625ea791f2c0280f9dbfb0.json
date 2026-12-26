@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function179260@@YAXPEAUExtraList_179260@@PEAULoadBuf_179260@@@Z": {
+      "rva": 1544800,
+      "size": 365
+    },
+    "?ResolveForm_179260@@YAPEAUForm_179260@@PEAX@Z": {
+      "rva": 6517968,
+      "size": null
+    },
+    "?g_flag71_179260@@3IB": {
+      "rva": 34041716,
+      "size": null
+    },
+    "?GetByType@ExtraList_179260@@QEAAPEAUExtraBase_179260@@I@Z": {
+      "rva": 1566784,
+      "size": null
+    },
+    "?GetTopic_179260@@YAPEAXPEAUExtraSay_179260@@@Z": {
+      "rva": 1601424,
+      "size": null
+    },
+    "?NotifyTopic_179260@@YAXI_N@Z": {
+      "rva": 6954352,
+      "size": null
+    },
+    "?g_flag32_179260@@3IB": {
+      "rva": 34041464,
+      "size": null
+    },
+    "?LoadExtra32_179260@@YAXPEAULoadBuf_179260@@PEAX@Z": {
+      "rva": 6014800,
+      "size": null
+    },
+    "?g_flagA9_179260@@3IB": {
+      "rva": 34041940,
+      "size": null
+    },
+    "?HandleA9_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z": {
+      "rva": 1622816,
+      "size": null
+    },
+    "?g_flagAE_179260@@3IB": {
+      "rva": 34041960,
+      "size": null
+    },
+    "?HandleAE_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z": {
+      "rva": 1624144,
+      "size": null
+    },
+    "?g_flagAF_179260@@3IB": {
+      "rva": 34041964,
+      "size": null
+    },
+    "?HandleAF_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z": {
+      "rva": 1626000,
+      "size": null
+    },
+    "?g_flag88_179260@@3IB": {
+      "rva": 34041808,
+      "size": null
+    },
+    "?Handle88_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z": {
+      "rva": 1606816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function179260@@YAXPEAUExtraList_179260@@PEAULoadBuf_179260@@@Z",
+        "rva": "0x179260",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveForm_179260@@YAPEAUForm_179260@@PEAX@Z",
+        "rva": "0x6374d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag71_179260@@3IB",
+        "rva": "0x2076f74",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetByType@ExtraList_179260@@QEAAPEAUExtraBase_179260@@I@Z",
+        "rva": "0x17e840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTopic_179260@@YAPEAXPEAUExtraSay_179260@@@Z",
+        "rva": "0x186f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyTopic_179260@@YAXI_N@Z",
+        "rva": "0x6a1d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag32_179260@@3IB",
+        "rva": "0x2076e78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadExtra32_179260@@YAXPEAULoadBuf_179260@@PEAX@Z",
+        "rva": "0x5bc750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flagA9_179260@@3IB",
+        "rva": "0x2077054",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleA9_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z",
+        "rva": "0x18c320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flagAE_179260@@3IB",
+        "rva": "0x2077068",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleAE_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z",
+        "rva": "0x18c850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flagAF_179260@@3IB",
+        "rva": "0x207706c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleAF_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z",
+        "rva": "0x18cf90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag88_179260@@3IB",
+        "rva": "0x2076fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handle88_179260@@YAXPEAUExtraBase_179260@@PEAUForm_179260@@@Z",
+        "rva": "0x1884a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
