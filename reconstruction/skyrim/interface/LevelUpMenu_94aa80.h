@@ -2,8 +2,10 @@
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_addHealthName19789b8, g_addMagickaName19789c8, g_addStaminaName19789d8, g_playSoundName184ce08: GUESS(low) STANDIN; named after the texts
-// LevelUpMenu, CallbackProcessor, MessageBoxMenu: from the included headers, labelled there
-// Adapted bodies: none.
+// LevelUpMenu, LevelUpMenu::Accept, LevelUpMenu::AddHealth, LevelUpMenu::AddMagicka, LevelUpMenu::AddStamina, a_processor: from LevelUpMenu_94a920.h, labelled there
+// CallbackProcessor, CallbackProcessor::Process: from CallbackProcessor.h, labelled there
+// MessageBoxMenu, MessageBoxMenu::PlayMenuSound: from MessageBoxMenu_991e00.h, labelled there
+// Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
 #include "CallbackProcessor.h"

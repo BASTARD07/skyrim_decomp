@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; the merged unit Console_909ad0; the Fallout 4 sibling decompilation, named by the origin check only; community headers; CrashLogger names through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; the merged unit Console_909ad0; community headers; CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SleepWaitMenu, FavoritesMenu, MessageBoxMenu: EXE_RTTI; partial views with only what the functions here use, their own members are left out

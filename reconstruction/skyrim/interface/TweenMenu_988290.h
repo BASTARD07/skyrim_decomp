@@ -2,8 +2,9 @@
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_openHighlightedMenuName1981920, g_highlightMenuName1981938, g_startCloseMenuName1981948, g_closeMenuName196f4b0, g_openAnimFinishedName1981958: GUESS(low) STANDIN; named after the texts
-// TweenMenu, CallbackProcessor: from the included headers, labelled there
-// Adapted bodies: none.
+// TweenMenu, TweenMenu::Accept, TweenMenu::OpenHighlightedMenu, TweenMenu::HighlightMenu, TweenMenu::StartCloseMenu, TweenMenu::CloseMenu, TweenMenu::OpenAnimFinished, a_processor: from TweenMenu_988710.h, labelled there
+// CallbackProcessor, CallbackProcessor::Process: from CallbackProcessor.h, labelled there
+// Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
 #include "CallbackProcessor.h"

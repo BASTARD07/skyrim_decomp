@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through GArrayDataBase_e5f480.h, more of them, labelled there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through GArrayDataBase_e5f480.h, more of them, labelled there; the public Fallout 4 sibling decompilation, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; the string and the processor stood in Console_909ad0.h and, a second time, in SleepWaitMenu_975190.h before.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_methodName, a_method, capacity, refCount, Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MethodName, MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc: GUESS(low) STANDIN; Scaleform's string by its layout
+// MethodName, MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc: GUESS(low) STANDIN; Scaleform's string by its layout; GString in bsscaleform/FreeFunction_1178880.h has that layout too and no constructor from a text
 // SharedCounter, SharedCounter::ExchangeAdd, a_counter, a_change, bits, typed, raw, a_text, a_params, Callback: GUESS(low)
 // Adapted bodies: none known. The origin check reports DataDesc::Release as similar to the sibling body below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420d05e0.cpp:48 resembles DataDesc::Release (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
@@ -13,18 +13,21 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include <type_traits>
 
-// Atomic steps on a counter that several threads share. The counter may be of any four-byte type.
+// One atomic step for every counter that threads share and that is four bytes wide: counts, words of flags, enumerations.
 template <class T>
 struct SharedCounter
 {
     static_assert(sizeof(T) == sizeof(long), "the interlocked intrinsic works on a long");
+    static_assert(std::is_trivially_copyable<T>::value, "the value is carried over to the intrinsic as it is");
 
     // Adds to the counter and gives back what it held before.
     // volatile: changed only through the interlocked intrinsic
-    static T ExchangeAdd(volatile T* a_counter, T a_change)
+    static inline T ExchangeAdd(volatile T* a_counter, T a_change)
     {
-        // The union carries the bits of T over to the long of the intrinsic and back, without a change of value.
+        // The intrinsic takes a long. The union carries a T over to it and back without a conversion,
+        // which a flag word or an enumeration would otherwise need in both directions.
         union
         {
             T    typed;
