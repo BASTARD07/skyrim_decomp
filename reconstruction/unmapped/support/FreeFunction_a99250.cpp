@@ -5,6 +5,7 @@
 // 0xa99250 deflateEnd
 // CI hash: 0xa99250 ?deflateEnd@@YAHPEAUz_stream@@@Z
 // Adapted bodies: deflateEnd, from deflate.c at madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp holds the same library text as deflateEnd; the text here is from zlib 1.2.7.
 #include "FreeFunction_a99250.h"
 
 // Frees the compression state and buffers of a stream.

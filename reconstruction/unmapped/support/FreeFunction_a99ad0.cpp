@@ -5,6 +5,7 @@
 // 0xa99ad0 deflateResetKeep
 // CI hash: 0xa99ad0 ?deflateResetKeep@@YAHPEAUz_stream@@@Z
 // Adapted bodies: deflateResetKeep, from deflate.c at madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp holds the same library text as deflateResetKeep; the text here is from zlib 1.2.7.
 #include "FreeFunction_a99ad0.h"
 
 // Resets stream state while keeping the current dictionary.

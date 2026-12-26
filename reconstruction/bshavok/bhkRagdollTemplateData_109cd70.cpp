@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; sibling decompilation code, names from a sibling symbol file through AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; body matches the uncompared destructor in bhkRagdollTemplateData_109e720.cpp.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x109cd70 bhkRagdollTemplateData::~bhkRagdollTemplateData
 // CI hash: 0x109cd70 ??1bhkRagdollTemplateData@@UEAA@XZ

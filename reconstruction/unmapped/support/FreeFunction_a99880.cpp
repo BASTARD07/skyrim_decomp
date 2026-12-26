@@ -5,6 +5,7 @@
 // 0xa99880 deflatePrime
 // CI hash: 0xa99880 ?deflatePrime@@YAHPEAUz_stream@@HH@Z
 // Adapted bodies: deflatePrime, from deflate.c at madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp holds the same library text as deflatePrime; the text here is from zlib 1.2.7.
 #include "FreeFunction_a99880.h"
 
 // Inserts raw bits into the deflate output stream.
