@@ -130,13 +130,19 @@ def followed_fields(code, rva, tls_size, cases):
     base is added to it next, #5327; an image-relative field once that `add` is seen), or the set of immediate fields its value may come from. Where paths meet, the sets
     are joined, a register known on one path only stays known, and of two different kinds the first one found
     stays. So a register may be taken for a block on a path where it is none. The image base and the plain RVA are
-    stricter: each has to be in the register on every path. Values kept on the stack are not followed.
+    stricter: each has to be in the register on every path.
+
+    Of the values kept on the stack only the block is followed (#5613): an eight-byte store of it to `[rsp/rbp + d]`
+    makes that slot hold the block until a write overlaps it, its base register changes, or, for the callee's
+    32 bytes at rsp, a call. A write through another pointer to the slot is not seen.
     """
-    from iced_x86 import FlowControl, InstructionInfoFactory, Mnemonic, OpAccess, OpKind, Register, RegisterExt
+    from iced_x86 import (FlowControl, InstructionInfoFactory, MemorySizeExt, Mnemonic, OpAccess, OpKind, Register,
+                          RegisterExt)
     full, width = RegisterExt.full_register, RegisterExt.size
     volatile = (Register.RAX, Register.RCX, Register.RDX, Register.R8, Register.R9, Register.R10, Register.R11)
     writes = {OpAccess.WRITE, OpAccess.COND_WRITE, OpAccess.READ_WRITE, OpAccess.READ_COND_WRITE}
     calls = (FlowControl.CALL, FlowControl.INDIRECT_CALL)
+    stack = (Register.RSP, Register.RBP)
     info = InstructionInfoFactory()
     found, entry, by_ip = set(), {}, {ins.ip: (ins, fields) for ins, fields in code}
     later = {}  # field offset: RVA, of an address the image base is added to after it was loaded
@@ -198,13 +204,37 @@ def followed_fields(code, rva, tls_size, cases):
                 and LOWEST_PLAIN_RVA <= ins.memory_displacement < 1 << 31
                 and 'image' not in (state.get(base), state.get(index))):
             new = (offset + fields.displacement_offset, ins.memory_displacement)
+        slot = None  # (base, displacement) of an eight-byte operand on the stack
+        if (plain and base in stack and index == Register.NONE and base not in state
+                and MemorySizeExt.size(ins.memory_size) == 8):
+            slot = (base, ins.memory_displacement)
+        if ins.mnemonic == Mnemonic.MOV and size == 8 and slot in state:
+            new = state[slot]
         out = dict(state)
-        for used in info.info(ins).used_registers():
+        used_info = info.info(ins)
+        call = ins.flow_control in calls
+        for used in used_info.used_registers():
             if used.access in writes:
-                out.pop(full(used.register), None)
-        if ins.flow_control in calls:  # a callee keeps the non-volatile registers
+                reg = full(used.register)
+                out.pop(reg, None)
+                if reg in stack and not call:  # a call leaves rsp where it was
+                    for key in [key for key in out if type(key) is tuple and key[0] == reg]:
+                        del out[key]
+        slots = [key for key in out if type(key) is tuple]
+        for used in used_info.used_memory() if slots else ():
+            if used.access in writes and used.index == Register.NONE:
+                length = MemorySizeExt.size(used.memory_size) or 1
+                for key in slots:  # displacements are modulo 2**64
+                    if (key in out and full(used.base) == key[0] and ((used.displacement - key[1]) % (1 << 64) < 8
+                            or (key[1] - used.displacement) % (1 << 64) < length)):
+                        del out[key]
+        if call:  # a callee keeps the non-volatile registers, and may write its home space
             for reg in volatile:
                 out.pop(reg, None)
+            for key in [key for key in out if type(key) is tuple and key[0] == Register.RSP and key[1] < 32]:
+                del out[key]
+        if slot and ins.mnemonic == Mnemonic.MOV and ins.op0_kind == OpKind.MEMORY and state.get(source) == 'block':
+            out[slot] = 'block'
         if new:
             out[dest] = new
         return out
