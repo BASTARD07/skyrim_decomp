@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // ServiceSession: GUESS(low) STANDIN; forward declared in unmapped/support/ServiceQueue_13485b0.h
+// Owner1305590: from unmapped/support/FreeFunction_1305590.h, labelled there
 #pragma once
 #include "FreeFunction_1305590.h"
 #include "ServiceQueue_13485b0.h"

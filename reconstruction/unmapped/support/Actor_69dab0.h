@@ -6,7 +6,7 @@
 // Actor_69dab0, Actor_69dab0::CalculateCrimeGold, CRIME_WEREWOLF: GUESS(low)
 // eCrimeType, fGold, fMult, pCrimeFaction, pFaction, uiValue, usGold, values: GUESS(low) STANDIN; placeholder names
 // CrimeValues, Character, TESFaction, GetCrimeFaction_1405DA660: from bsscript/GameFunctions_367d40.h, labelled there
-// FACTION_CRIME_DATA_VALUES: from unmapped/support/FACTION_CRIME_DATA_VALUES_69dab0.h, labelled there
+// FACTION_CRIME_DATA_VALUES, fStealCrimeGoldMult, usPickpocketCrimeGold, usAssaultCrimeGold, usMurderCrimeGold, usTrespassCrimeGold, usEscapeCrimeGold, usWerewolfCrimeGold: from unmapped/support/FACTION_CRIME_DATA_VALUES_69dab0.h, labelled there
 #pragma once
 
 #include "../../bsscript/GameFunctions_367d40.h"

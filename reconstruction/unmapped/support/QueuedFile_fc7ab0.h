@@ -117,6 +117,7 @@ struct QueuedChildren_fc7ab0
 class QueuedFile_fc7ab0 : public IOTask_fc7ab0
 {
   public:
+    // The number of children, 0 without a list.
     std::uint32_t GetChildCount() const
     {
         return pChildren ? pChildren->uiCount : 0;

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // CreateForSession12e3900: GUESS(low) STANDIN
+// ServiceHolder, ResponseFactory, Create, data, sessionId: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 #include <cstdint>
 #include "ServiceQueue_13485b0.h"
