@@ -4,6 +4,50 @@
 // Adapted bodies: ImageSpaceManager::RegisterEffect does what the matched 0x14edaa0 (reconstruction/unmapped/support/FreeFunction_14edaa0.cpp) does, written over the array method of the matched 0x150b880
 // 0x14eee10 ImageSpaceManager::InitEffects
 // SetUpMemoryManager, GetMemoryManager, g_volumetricLightingEnabled, blur: GUESS(low)
+// g_memoryManagerState, g_memoryManager, SetUpOnce, MemoryManager, Allocate: from reconstruction/bscore/MemoryManager.h, labelled there
+// a_effect, a_object, effects, Refraction, ImageSpaceEffectRefraction, GetHit, ImageSpaceEffectGetHit, ISFXAA, HDR, ImageSpaceEffectHDR: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
+// DepthOfField, ImageSpaceEffectDepthOfField, FullScreenBlur, ImageSpaceEffectFullScreenBlur, RadialBlur, ImageSpaceEffectRadialBlur, Map, ImageSpaceEffectMap, WorldMa: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
+// ImageSpaceEffect, SetAt, BSImagespaceShaderRefraction, BSImagespaceShaderDoubleVision, BSImagespaceShaderWorldMap, BSImagespaceShaderWorldMapNoSkyBlur, BSImagespaceShaderRadialBlur, BSImagespaceShaderRadialBlurMedium, BSImagespaceShaderRadialBlurHigh, BSImagespaceShaderWaterBlendHeightmaps: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImages: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// AutoMemContext: from reconstruction/bscore/AutoMemContext.h, labelled there
+// BSImagespaceShaderFXAA: from reconstruction/bsshader/BSImagespaceShaderFXAA_14f9440.h, labelled there
+// BSImagespaceShaderCopy: from reconstruction/bsshader/BSImagespaceShaderCopy.h, labelled there
+// BSImagespaceShaderCopyDynamicFetchDisabled: from reconstruction/bsshader/BSImagespaceShaderCopyDynamicFetchDisabled.h, labelled there
+// BSImagespaceShaderTextureMask: from reconstruction/bsshader/BSImagespaceShaderTextureMask.h, labelled there
+// BSImagespaceShaderDepthOfField, BSImagespaceShaderDistantBlur, BSImagespaceShaderHDRTonemapBlendCinematic, BSImagespaceShaderHDRTonemapBlendCinematicFade, BSImagespaceShaderHDRDownSample16, BSImagespaceShaderHDRDownSample4, BSImagespaceShaderHDRDownSample16Lum, BSImagespaceShaderHDRDownSample4RGB2Lu: from reconstruction/bsshader/BSImagespaceShaderDepthOfField_14f7f20.h, labelled there
+// BSImagespaceShaderMap: from reconstruction/bsshader/BSImagespaceShaderMap.h, labelled there
+// BSImagespaceShaderGreyScale: from reconstruction/bsshader/BSImagespaceShaderGreyScale.h, labelled there
+// BSImagespaceShaderBlur3, BSImagespaceShaderBlur5, BSImagespaceShaderBlur7, BSImagespaceShaderBlur9, BSImagespaceShaderBlur11, BSImagespaceShaderBlur13, BSImagespaceShaderBlur15, BSImagespaceShaderNonHDRBlur3, BSImagespaceShaderNonHDRBlur5, BSImagespaceShaderNonHDRBlur7: from reconstruction/bsshader/BSImagespaceShaderBlur11_14f4d70.h, labelled there
+// BSImagespaceShaderNonHDRBlur9: from reconstruction/bsshader/BSImagespaceShaderBlur11_14f4d70.h, labelled there
+// BSImagespaceShaderWaterDisplacementClearSimulation: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementClearSimulation.h, labelled there
+// BSImagespaceShaderWaterDisplacementTexOffset: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementTexOffset.h, labelled there
+// BSImagespaceShaderWaterDisplacementWadingRipple: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementWadingRipple.h, labelled there
+// BSImagespaceShaderWaterDisplacementRainRipple: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementRainRipple.h, labelled there
+// BSImagespaceShaderWaterWadingHeightmap: from reconstruction/bsshader/BSImagespaceShaderWaterWadingHeightmap.h, labelled there
+// BSImagespaceShaderWaterRainHeightmap: from reconstruction/bsshader/BSImagespaceShaderWaterRainHeightmap.h, labelled there
+// BSImagespaceShaderWaterSmoothHeightmap: from reconstruction/bsshader/BSImagespaceShaderWaterSmoothHeightmap.h, labelled there
+// BSImagespaceShaderWaterDisplacementNormals: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementNormals.h, labelled there
+// BSImagespaceShaderNoiseScrollAndBlend: from reconstruction/bsshader/BSImagespaceShaderNoiseScrollAndBlend.h, labelled there
+// BSImagespaceShaderNoiseNormalmap: from reconstruction/bsshader/BSImagespaceShaderNoiseNormalmap.h, labelled there
+// BSImagespaceShaderLocalMap: from reconstruction/bsshader/BSImagespaceShaderLocalMap.h, labelled there
+// BSImagespaceShaderISApplyVolumetricLighting, BSImagespaceShaderISBlur, BSImagespaceShaderISCompositeLensFlareVolumetricLighting, BSImagespaceShaderISCopySubRegionCS, BSImagespaceShaderISDownsample, BSImagespaceShaderISDownsampleIgnoreBrightest, BSImagespaceShaderISDownsampleCS, BSImagespaceShaderISD: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
+// BSImagespaceShaderISBasicCopy: from reconstruction/bsshader/BSImagespaceShaderISBasicCopy.h, labelled there
+// BSImagespaceShaderISCompositeVolumetricLighting: from reconstruction/bsshader/BSImagespaceShaderISCompositeVolumetricLighting.h, labelled there
+// BSImagespaceShaderISCompositeLensFlare: from reconstruction/bsshader/BSImagespaceShaderISCompositeLensFlare.h, labelled there
+// BSImagespaceShaderISDebugSnow: from reconstruction/bsshader/BSImagespaceShaderISDebugSnow.h, labelled there
+// BSImagespaceShaderISExp: from reconstruction/bsshader/BSImagespaceShaderISExp.h, labelled there
+// BSImagespaceShaderISLightingComposite: from reconstruction/bsshader/BSImagespaceShaderISLightingComposite.h, labelled there
+// BSImagespaceShaderISLightingCompositeNoDirectionalLight: from reconstruction/bsshader/BSImagespaceShaderISLightingCompositeNoDirectionalLight.h, labelled there
+// BSImagespaceShaderISLightingCompositeMenu: from reconstruction/bsshader/BSImagespaceShaderISLightingCompositeMenu.h, labelled there
+// BSImagespaceShaderISPerlinNoiseCS: from reconstruction/bsshader/BSImagespaceShaderISPerlinNoiseCS.h, labelled there
+// BSImagespaceShaderISPerlinNoise2DCS: from reconstruction/bsshader/BSImagespaceShaderISPerlinNoise2DCS.h, labelled there
+// BSImagespaceShaderISSAOBlurH: from reconstruction/bsshader/BSImagespaceShaderISSAOBlurH.h, labelled there
+// BSImagespaceShaderISSAOBlurV: from reconstruction/bsshader/BSImagespaceShaderISSAOBlurV.h, labelled there
+// BSImagespaceShaderISSILComposite: from reconstruction/bsshader/BSImagespaceShaderISSILComposite.h, labelled there
+// BSImagespaceShaderISDisplayDepth: from reconstruction/bsshader/BSImagespaceShaderISDisplayDepth.h, labelled there
+// BSImagespaceShaderISUpsampleDynamicResolution: from reconstruction/bsshader/BSImagespaceShaderISUpsampleDynamicResolution.h, labelled there
+// BSImagespaceShaderISUnderwaterMask: from reconstruction/bsshader/BSImagespaceShaderISUnderwaterMask.h, labelled there
+// BSImagespaceShaderLensFlare, BSImagespaceShaderLensFlareVisibility: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, labelled there
 #include "ImageSpaceManager.h"
 
 #include <cstddef>
