@@ -8,7 +8,7 @@
 
 #include "BSPathingLOSGridMap_12002f0.h"
 
-// Moves the map to a location and makes grids for the navmeshes connected to it within the radius.
+// guess: moves the map to a location and makes grids for the navmeshes connected to it within the radius.
 // Same body as in BSPathingLOSGridMap_12002f0.cpp.
 inline void BSPathingLOSGridMap::Function12002f0(const BSPathingLocation& a_location, float a_radius)
 {

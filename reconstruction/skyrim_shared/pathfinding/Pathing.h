@@ -25,7 +25,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_a_f5_mbsintrusiverefcounted-nipoint3a-nipoint3copy.cpp:581 (ComputeTeleportDoorPathLength: 0x4d9a50)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_c_f5_mbstarray.cpp:249 (AnySpace)
 // AnySpace: GUESS(low); the name the last of these gives the value 0
-// a_edge, a_maxHeightBelow, a_maxHeightAbove, a_sightFilter, a_centerFilter, a_sideFilter, a_edgeIndex, a_sphere, a_arc, a_intersectionOut, a_segmentEdges, a_triangles, a_edges, a_restriction, a_maxDistance, a_lockData, a_lockDisposition, a_heading: GUESS(low); after the parameters of those functions, in the spelling of this file
+// a_edge, a_maxHeightBelow, a_maxHeightAbove, a_sightFilter, a_centerFilter, a_sideFilter, a_edgeIndex, a_sphere, a_arc, a_intersectionOut, a_segmentEdges, a_triangles, a_edges, a_restriction, a_maxDistance, a_lockData, a_lockDisposition: GUESS(low); after the parameters of those functions, in the spelling of this file
 // Function4df3e0, a_items: GUESS(low); called without an object, whose member it is, if anyone's, is not known
 // kPathingMemContext, kMemContext4E: GUESS(low)
 // a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_navMeshes, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_path, a_rayCast, a_splitter, a_arg2, a_arg3: GUESS(low)
@@ -148,5 +148,3 @@ public:
 // guess: tells whether two navmeshes are linked through their neighbours; the list is scratch space.
 bool Function4df3e0(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second, BSScrapArray<const BSNavmeshInfo*>& a_items);  // callee at 0x4df3e0
 
-// guess: that the global holds a Pathing. The solved units BSPathingLocation_11b66b0.h and
-// unmapped/support/BSPathBuilder_12054a0.h declare the same global under other names and with stand-in types.

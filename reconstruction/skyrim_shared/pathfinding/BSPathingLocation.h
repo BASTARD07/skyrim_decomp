@@ -45,7 +45,7 @@
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_cellOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
-// SetLocation, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_index, a_size: GUESS(low)
+// SetLocation, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
 // BSPathingLocation::GetPathingCell: GUESS(low); as in the solved unit BSPathingLocation_11b81e0.h
 // BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b70b0: GUESS(low)

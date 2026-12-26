@@ -14,6 +14,7 @@ bool BSPathingLOSGridMap::Function1200650(const BSTSmartPointer<BSPathingLOSMap>
     BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes(grids.size());
     BSTHashMap<std::uint32_t, BSPathingLOSGrid*>::Iterator it = grids.begin();
     while (it != grids.end()) {
+        // NOTE: original: the grid is used without a null check
         BSPathingLOSGrid* grid = it.GetValue();
         BSTSmartPointer<BSNavmesh> navMesh;
         if (grid->navMeshInfo && grid->navMeshInfo->GetNavMesh(navMesh)) {
@@ -25,6 +26,7 @@ bool BSPathingLOSGridMap::Function1200650(const BSTSmartPointer<BSPathingLOSMap>
 
     it = grids.begin();
     while (it != grids.end()) {
+        // NOTE: original: the grid is used without a null check
         BSPathingLOSGrid* grid = it.GetValue();
         BSTSmartPointer<BSNavmesh> navMesh;
         if (grid->navMeshInfo && grid->navMeshInfo->GetNavMesh(navMesh)) {

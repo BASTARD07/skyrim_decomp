@@ -7,7 +7,7 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "BSPathingLOSGridMap_1200530.h"
 
-// Builds the map again for the location and radius it already has.
+// guess: builds the map again for the location and radius it already has.
 void BSPathingLOSGridMap::Function1200530()
 {
     unk38 = 0.0f;
