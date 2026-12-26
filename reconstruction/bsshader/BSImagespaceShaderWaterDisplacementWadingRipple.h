@@ -3,8 +3,7 @@
 // BSImagespaceShaderWaterDisplacementWadingRipple: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kWaterDisplacementWadingRippleClassName, kISWaterDisplacementWadingRippleShaderName, kTranslationMatrix0Constant, kTranslationMatrix1Constant: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, kISWaterDisplacementShaderName: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// name, originalShaderName, unk88, vsConstantNames: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, kISWaterDisplacementShaderName, name, originalShaderName, unk88, vsConstantNames: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"

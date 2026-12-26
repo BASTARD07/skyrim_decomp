@@ -18,72 +18,66 @@
 // a_volumetricLightingBlurVCS, a_waterBlend, SetRadius, SetBrightPass, SetHDR, unk00, unk90, unk94: GUESS(low)
 // unk95, viewportLeft, viewportRight, viewportTop, viewportBottom, SetUpMemoryManager, GetMemoryManager, g_volumetricLightingEnabled: GUESS(low)
 // context, blur, kCopyScaleBiasClassName, kISCopyShaderName, kISCopyScaleBiasShaderName, kScaleBiasConstant, kCopyCustomViewportClassName, kISCopyCustomViewportShaderName: GUESS(low)
-// AutoMemContext: from reconstruction/bscore/AutoMemContext.h, labelled there
-// Allocate, MemoryManager, SetUpOnce, g_memoryManager, g_memoryManagerState: from reconstruction/bscore/MemoryManager.h, labelled there
-// BSImagespaceShaderBlur11, BSImagespaceShaderBlur13, BSImagespaceShaderBlur15, BSImagespaceShaderBlur3, BSImagespaceShaderBlur5, BSImagespaceShaderBlur7, BSImagespaceShaderBlur9, BSImagespaceShaderBrightPassBlur11, BSImagespaceShaderBrightPassBlur13, BSImagespaceShaderBrightPassBlur15: from reconstruction/bsshader/BSImagespaceShaderBlur11_14f4d70.h, labelled there
-// BSImagespaceShaderBrightPassBlur3, BSImagespaceShaderBrightPassBlur5, BSImagespaceShaderBrightPassBlur7, BSImagespaceShaderBrightPassBlur9, BSImagespaceShaderNonHDRBlur11, BSImagespaceShaderNonHDRBlur13, BSImagespaceShaderNonHDRBlur15, BSImagespaceShaderNonHDRBlur3, BSImagespaceShaderNonHDRBlur5, BSImagespaceShaderNonHDRBlur7: from reconstruction/bsshader/BSImagespaceShaderBlur11_14f4d70.h, labelled there
-// BSImagespaceShaderNonHDRBlur9: from reconstruction/bsshader/BSImagespaceShaderBlur11_14f4d70.h, labelled there
-// BSImagespaceShaderCopy: from reconstruction/bsshader/BSImagespaceShaderCopy.h, labelled there
-// BSImagespaceShaderCopyDynamicFetchDisabled: from reconstruction/bsshader/BSImagespaceShaderCopyDynamicFetchDisabled.h, labelled there
-// BSImagespaceShaderDepthOfField, BSImagespaceShaderDepthOfFieldFogged, BSImagespaceShaderDepthOfFieldMaskedFogged, BSImagespaceShaderDistantBlur, BSImagespaceShaderDistantBlurFogged, BSImagespaceShaderDistantBlurMaskedFogged, BSImagespaceShaderHDRDownSample16, BSImagespaceShaderHDRDownSample16LightAdapt, BSImagespaceShaderHDRDownSample16Lum, BSImagespaceShaderHDRDownSample16LumClamp: from reconstruction/bsshader/BSImagespaceShaderDepthOfField_14f7f20.h, labelled there
-// BSImagespaceShaderHDRDownSample4, BSImagespaceShaderHDRDownSample4LightAdapt, BSImagespaceShaderHDRDownSample4LumClamp, BSImagespaceShaderHDRDownSample4RGB2Lum, BSImagespaceShaderHDRTonemapBlendCinematic, BSImagespaceShaderHDRTonemapBlendCinematicFade: from reconstruction/bsshader/BSImagespaceShaderDepthOfField_14f7f20.h, labelled there
-// BSImagespaceShaderFXAA: from reconstruction/bsshader/BSImagespaceShaderFXAA_14f9440.h, labelled there
-// BSImagespaceShaderGreyScale: from reconstruction/bsshader/BSImagespaceShaderGreyScale.h, labelled there
-// BSImagespaceShaderISApplyVolumetricLighting, BSImagespaceShaderISBlur, BSImagespaceShaderISCompositeLensFlareVolumetricLighting, BSImagespaceShaderISCopySubRegionCS, BSImagespaceShaderISDownsample, BSImagespaceShaderISDownsampleCS, BSImagespaceShaderISDownsampleIgnoreBrightest, BSImagespaceShaderISDownsampleIgnoreBrightestCS, BSImagespaceShaderISIBLensFlares, BSImagespaceShaderISMinify: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
-// BSImagespaceShaderISMinifyContrast, BSImagespaceShaderISSAOBlurHCS, BSImagespaceShaderISSAOBlurVCS, BSImagespaceShaderISSAOCameraZ, BSImagespaceShaderISSAOCameraZAndMipsCS, BSImagespaceShaderISSAOCompositeFog, BSImagespaceShaderISSAOCompositeSAO, BSImagespaceShaderISSAOCompositeSAOFog, BSImagespaceShaderISSAORawAO, BSImagespaceShaderISSAORawAOCS: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
-// BSImagespaceShaderISSAORawAONoTemporal, BSImagespaceShaderISSILRawInd, BSImagespaceShaderISSimpleColor, BSImagespaceShaderISSnowSSS, BSImagespaceShaderISTemporalAA, BSImagespaceShaderISTemporalAA_UI, BSImagespaceShaderISTemporalAA_Water, BSImagespaceShaderISWaterBlend: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
-// BSImagespaceShaderISBasicCopy: from reconstruction/bsshader/BSImagespaceShaderISBasicCopy.h, labelled there
-// BSImagespaceShaderISCompositeLensFlare: from reconstruction/bsshader/BSImagespaceShaderISCompositeLensFlare.h, labelled there
-// BSImagespaceShaderISCompositeVolumetricLighting: from reconstruction/bsshader/BSImagespaceShaderISCompositeVolumetricLighting.h, labelled there
-// BSImagespaceShaderISDebugSnow: from reconstruction/bsshader/BSImagespaceShaderISDebugSnow.h, labelled there
-// BSImagespaceShaderISDisplayDepth: from reconstruction/bsshader/BSImagespaceShaderISDisplayDepth.h, labelled there
-// BSImagespaceShaderISExp: from reconstruction/bsshader/BSImagespaceShaderISExp.h, labelled there
-// BSImagespaceShaderISLightingComposite: from reconstruction/bsshader/BSImagespaceShaderISLightingComposite.h, labelled there
-// BSImagespaceShaderISLightingCompositeMenu: from reconstruction/bsshader/BSImagespaceShaderISLightingCompositeMenu.h, labelled there
-// BSImagespaceShaderISLightingCompositeNoDirectionalLight: from reconstruction/bsshader/BSImagespaceShaderISLightingCompositeNoDirectionalLight.h, labelled there
-// BSImagespaceShaderISPerlinNoise2DCS: from reconstruction/bsshader/BSImagespaceShaderISPerlinNoise2DCS.h, labelled there
-// BSImagespaceShaderISPerlinNoiseCS: from reconstruction/bsshader/BSImagespaceShaderISPerlinNoiseCS.h, labelled there
-// BSImagespaceShaderISSAOBlurH: from reconstruction/bsshader/BSImagespaceShaderISSAOBlurH.h, labelled there
-// BSImagespaceShaderISSAOBlurV: from reconstruction/bsshader/BSImagespaceShaderISSAOBlurV.h, labelled there
-// BSImagespaceShaderISSILComposite: from reconstruction/bsshader/BSImagespaceShaderISSILComposite.h, labelled there
-// BSImagespaceShaderISUnderwaterMask: from reconstruction/bsshader/BSImagespaceShaderISUnderwaterMask.h, labelled there
-// BSImagespaceShaderISUpsampleDynamicResolution: from reconstruction/bsshader/BSImagespaceShaderISUpsampleDynamicResolution.h, labelled there
-// BSImagespaceShaderLensFlare, BSImagespaceShaderLensFlareVisibility: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, labelled there
-// BSImagespaceShaderLocalMap: from reconstruction/bsshader/BSImagespaceShaderLocalMap.h, labelled there
-// BSImagespaceShaderMap: from reconstruction/bsshader/BSImagespaceShaderMap.h, labelled there
-// BSImagespaceShaderNoiseNormalmap: from reconstruction/bsshader/BSImagespaceShaderNoiseNormalmap.h, labelled there
-// BSImagespaceShaderNoiseScrollAndBlend: from reconstruction/bsshader/BSImagespaceShaderNoiseScrollAndBlend.h, labelled there
-// BSImagespaceShaderTextureMask: from reconstruction/bsshader/BSImagespaceShaderTextureMask.h, labelled there
-// BSImagespaceShaderWaterDisplacementClearSimulation: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementClearSimulation.h, labelled there
-// BSImagespaceShaderWaterDisplacementNormals: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementNormals.h, labelled there
-// BSImagespaceShaderWaterDisplacementRainRipple: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementRainRipple.h, labelled there
-// BSImagespaceShaderWaterDisplacementTexOffset: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementTexOffset.h, labelled there
-// BSImagespaceShaderWaterDisplacementWadingRipple: from reconstruction/bsshader/BSImagespaceShaderWaterDisplacementWadingRipple.h, labelled there
-// BSImagespaceShaderWaterRainHeightmap: from reconstruction/bsshader/BSImagespaceShaderWaterRainHeightmap.h, labelled there
-// BSImagespaceShaderWaterSmoothHeightmap: from reconstruction/bsshader/BSImagespaceShaderWaterSmoothHeightmap.h, labelled there
-// BSImagespaceShaderWaterWadingHeightmap: from reconstruction/bsshader/BSImagespaceShaderWaterWadingHeightmap.h, labelled there
-// Add, BSImagespaceShader, BSImagespaceShaderAlphaBlend, BSImagespaceShaderApplyReflections, BSImagespaceShaderDoubleVision, BSImagespaceShaderRadialBlur, BSImagespaceShaderRadialBlurHigh, BSImagespaceShaderRadialBlurMedium, BSImagespaceShaderReflectionsDebugSpecMask, BSImagespaceShaderReflectionsRayTracing: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// BSImagespaceShaderRefraction, BSImagespaceShaderVolumetricLighting, BSImagespaceShaderWaterBlendHeightmaps, BSImagespaceShaderWaterFlow, BSImagespaceShaderWorldMap, BSImagespaceShaderWorldMapNoSkyBlur, CreateShaders, ImageSpaceEffect, ImageSpaceManager, SetAt: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// SetSize, effectTextures, kImageTexture, name, originalShaderName, samplerNames, unk130, vsConstantNames: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// AmbientOcclusionComputePass, AmbientOcclusionPass, ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, Blur3, BlurBrightPass3, BlurNonHDR3, CopySubRegionPass, DebugSnowPass: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// DepthOfField, ExpPass, FullScreenBlur, GetHit, GetShader, HDR, ISAlphaBlend, ISApplyReflections, ISApplyVolumetricLighting, ISBasicCopy: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISBlur, ISBlur11, ISBlur13, ISBlur15, ISBlur3, ISBlur5, ISBlur7, ISBlur9, ISBrightPassBlur11, ISBrightPassBlur13: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISBrightPassBlur15, ISBrightPassBlur3, ISBrightPassBlur5, ISBrightPassBlur7, ISBrightPassBlur9, ISCompositeLensFlare, ISCompositeLensFlareVolumetricLighting, ISCompositeVolumetricLighting, ISCopy, ISCopyCustomViewport: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISCopyDynamicFetchDisabled, ISCopyGrayScale, ISCopyScaleBias, ISCopySubRegionCS, ISCopyTextureMask, ISDebugSnow, ISDepthOfField, ISDepthOfFieldBlurHCS, ISDepthOfFieldBlurVCS, ISDepthOfFieldFogged: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISDepthOfFieldMaskedFogged, ISDisplayDepth, ISDistantBlur, ISDistantBlurFogged, ISDistantBlurMaskedFogged, ISDoubleVision, ISDownsample, ISDownsampleCS, ISDownsampleIgnoreBrightest, ISDownsampleIgnoreBrightestCS: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISExp, ISFXAA, ISHDRDownSample16, ISHDRDownSample16LightAdapt, ISHDRDownSample16Lum, ISHDRDownSample16LumClamp, ISHDRDownSample4, ISHDRDownSample4LightAdapt, ISHDRDownSample4LumClamp, ISHDRDownSample4RGB2Lum: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISHDRTonemapBlendCinematic, ISHDRTonemapBlendCinematicFade, ISIBLensFlares, ISLensFlare, ISLensFlareVisibility, ISLightingComposite, ISLightingCompositeMenu, ISLightingCompositeNoDirectionalLight, ISLocalMap, ISMap: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISMinify, ISMinifyContrast, ISNoiseNormalmap, ISNoiseScrollAndBlend, ISNonHDRBlur11, ISNonHDRBlur13, ISNonHDRBlur15, ISNonHDRBlur3, ISNonHDRBlur5, ISNonHDRBlur7: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISNonHDRBlur9, ISParallaxMaskBlurHCS, ISParallaxMaskBlurVCS, ISPerlinNoise2DCS, ISPerlinNoiseCS, ISRadialBlur, ISRadialBlurHigh, ISRadialBlurMedium, ISReflectionBlurHCS, ISReflectionBlurVCS: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISReflectionsDebugSpecMask, ISReflectionsRayTracing, ISRefraction, ISSAOBlurH, ISSAOBlurHCS, ISSAOBlurV, ISSAOBlurVCS, ISSAOCameraZ, ISSAOCameraZAndMipsCS, ISSAOCompositeFog: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISSAOCompositeSAO, ISSAOCompositeSAOFog, ISSAORawAO, ISSAORawAOCS, ISSAORawAONoTemporal, ISSILComposite, ISSILRawInd, ISSimpleColor, ISSnowSSS, ISTemporalAA: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISTemporalAA_UI, ISTemporalAA_Water, ISUnderwaterMask, ISUpsampleDynamicResolution, ISVolumetricLighting, ISVolumetricLightingBlurHCS, ISVolumetricLightingBlurVCS, ISWaterBlend, ISWaterBlendHeightmaps, ISWaterDisplacementClearSimulation: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ISWaterDisplacementNormals, ISWaterDisplacementRainRipple, ISWaterDisplacementTexOffset, ISWaterDisplacementWadingRipple, ISWaterFlow, ISWaterRainHeightmap, ISWaterSmoothHeightmap, ISWaterWadingHeightmap, ISWorldMap, ISWorldMapNoSkyBlur: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// ImageBasedLensFlarePass, IndirectLightingPass, InitEffects, LightEffectCompositePass, LightingCompositePass, Map, Noise, PerlinNoisePass, RadialBlur, ReflectionsRayTracingPass: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// Refraction, RegisterEffect, SeparableBlurPass, SimpleColorPass, SnowSubsurfacePass, TemporalAntiAliasingPass, UnderwaterMaskPass, UpsampleDynamicResolutionPass, VolumetricLighting, WaterBlendPass: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// WaterDisplacement, WorldMap, a_effect, a_object, ambientOcclusionComputePass, ambientOcclusionPass, applyReflectionsPass, applyVolumetricLightingPass, basicCopyPass, copySubRegionPass: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// debugSnowPass, effects, expPass, imageBasedLensFlarePass, indirectLightingPass, lightEffectCompositePass, lightingCompositePass, perlinNoisePass, reflectionsRayTracingPass, separableBlurPass: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
-// simpleColorPass, snowSubsurfacePass, temporalAntiAliasingPass, underwaterMaskPass, upsampleDynamicResolutionPass, waterBlendPass: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
+// effectTextures, unk130, Blur3, BlurBrightPass3, BlurNonHDR3, DepthOfField: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FullScreenBlur, GetHit, HDR, ISAlphaBlend, ISApplyReflections, ISApplyVolumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISBasicCopy, ISBlur, ISBlur11, ISBlur13, ISBlur15, ISBlur3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISBlur5, ISBlur7, ISBlur9, ISBrightPassBlur11, ISBrightPassBlur13, ISBrightPassBlur15: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISBrightPassBlur3, ISBrightPassBlur5, ISBrightPassBlur7, ISBrightPassBlur9, ISCompositeLensFlare, ISCompositeLensFlareVolumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISCompositeVolumetricLighting, ISCopy, ISCopyCustomViewport, ISCopyDynamicFetchDisabled, ISCopyGrayScale, ISCopyScaleBias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISCopySubRegionCS, ISCopyTextureMask, ISDebugSnow, ISDepthOfField, ISDepthOfFieldBlurHCS, ISDepthOfFieldBlurVCS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISDepthOfFieldFogged, ISDepthOfFieldMaskedFogged, ISDisplayDepth, ISDistantBlur, ISDistantBlurFogged, ISDistantBlurMaskedFogged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISDoubleVision, ISDownsample, ISDownsampleCS, ISDownsampleIgnoreBrightest, ISDownsampleIgnoreBrightestCS, ISExp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISFXAA, ISHDRDownSample16, ISHDRDownSample16LightAdapt, ISHDRDownSample16Lum, ISHDRDownSample16LumClamp, ISHDRDownSample4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISHDRDownSample4LightAdapt, ISHDRDownSample4LumClamp, ISHDRDownSample4RGB2Lum, ISHDRTonemapBlendCinematic, ISHDRTonemapBlendCinematicFade, ISIBLensFlares: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISLensFlare, ISLensFlareVisibility, ISLightingComposite, ISLightingCompositeMenu, ISLightingCompositeNoDirectionalLight, ISLocalMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISMap, ISMinify, ISMinifyContrast, ISNoiseNormalmap, ISNoiseScrollAndBlend, ISNonHDRBlur11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISNonHDRBlur13, ISNonHDRBlur15, ISNonHDRBlur3, ISNonHDRBlur5, ISNonHDRBlur7, ISNonHDRBlur9: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISParallaxMaskBlurHCS, ISParallaxMaskBlurVCS, ISPerlinNoise2DCS, ISPerlinNoiseCS, ISRadialBlur, ISRadialBlurHigh: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISRadialBlurMedium, ISReflectionBlurHCS, ISReflectionBlurVCS, ISReflectionsDebugSpecMask, ISReflectionsRayTracing, ISRefraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISSAOBlurH, ISSAOBlurHCS, ISSAOBlurV, ISSAOBlurVCS, ISSAOCameraZ, ISSAOCameraZAndMipsCS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISSAOCompositeFog, ISSAOCompositeSAO, ISSAOCompositeSAOFog, ISSAORawAO, ISSAORawAOCS, ISSAORawAONoTemporal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISSILComposite, ISSILRawInd, ISSimpleColor, ISSnowSSS, ISTemporalAA, ISTemporalAA_UI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISTemporalAA_Water, ISUnderwaterMask, ISUpsampleDynamicResolution, ISVolumetricLighting, ISVolumetricLightingBlurHCS, ISVolumetricLightingBlurVCS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISWaterBlend, ISWaterBlendHeightmaps, ISWaterDisplacementClearSimulation, ISWaterDisplacementNormals, ISWaterDisplacementRainRipple, ISWaterDisplacementTexOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISWaterDisplacementWadingRipple, ISWaterFlow, ISWaterRainHeightmap, ISWaterSmoothHeightmap, ISWaterWadingHeightmap, ISWorldMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ISWorldMapNoSkyBlur, Map, Noise, RadialBlur, Refraction, VolumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WaterDisplacement, WorldMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Allocate, MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// ImageSpaceManager, name, originalShaderName, samplerNames, vsConstantNames, RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24)
+// effects: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSImagespaceShaderBlur11, BSImagespaceShaderBlur13, BSImagespaceShaderBlur15, BSImagespaceShaderBlur3, BSImagespaceShaderBlur5, BSImagespaceShaderBlur7: EXE_RTTI
+// BSImagespaceShaderBlur9, BSImagespaceShaderBrightPassBlur11, BSImagespaceShaderBrightPassBlur13, BSImagespaceShaderBrightPassBlur15, BSImagespaceShaderBrightPassBlur3, BSImagespaceShaderBrightPassBlur5: EXE_RTTI
+// BSImagespaceShaderBrightPassBlur7, BSImagespaceShaderBrightPassBlur9, BSImagespaceShaderNonHDRBlur11, BSImagespaceShaderNonHDRBlur13, BSImagespaceShaderNonHDRBlur15, BSImagespaceShaderNonHDRBlur3: EXE_RTTI
+// BSImagespaceShaderNonHDRBlur5, BSImagespaceShaderNonHDRBlur7, BSImagespaceShaderNonHDRBlur9, BSImagespaceShaderCopy, BSImagespaceShaderCopyDynamicFetchDisabled, BSImagespaceShaderDepthOfField: EXE_RTTI
+// BSImagespaceShaderDepthOfFieldFogged, BSImagespaceShaderDepthOfFieldMaskedFogged, BSImagespaceShaderDistantBlur, BSImagespaceShaderDistantBlurFogged, BSImagespaceShaderDistantBlurMaskedFogged, BSImagespaceShaderHDRDownSample16: EXE_RTTI
+// BSImagespaceShaderHDRDownSample16LightAdapt, BSImagespaceShaderHDRDownSample16Lum, BSImagespaceShaderHDRDownSample16LumClamp, BSImagespaceShaderHDRDownSample4, BSImagespaceShaderHDRDownSample4LightAdapt, BSImagespaceShaderHDRDownSample4LumClamp: EXE_RTTI
+// BSImagespaceShaderHDRDownSample4RGB2Lum, BSImagespaceShaderHDRTonemapBlendCinematic, BSImagespaceShaderHDRTonemapBlendCinematicFade, BSImagespaceShaderFXAA, BSImagespaceShaderGreyScale, BSImagespaceShaderISApplyVolumetricLighting: EXE_RTTI
+// BSImagespaceShaderISBlur, BSImagespaceShaderISCompositeLensFlareVolumetricLighting, BSImagespaceShaderISCopySubRegionCS, BSImagespaceShaderISDownsample, BSImagespaceShaderISDownsampleCS, BSImagespaceShaderISDownsampleIgnoreBrightest: EXE_RTTI
+// BSImagespaceShaderISDownsampleIgnoreBrightestCS, BSImagespaceShaderISIBLensFlares, BSImagespaceShaderISMinify, BSImagespaceShaderISMinifyContrast, BSImagespaceShaderISSAOBlurHCS, BSImagespaceShaderISSAOBlurVCS: EXE_RTTI
+// BSImagespaceShaderISSAOCameraZ, BSImagespaceShaderISSAOCameraZAndMipsCS, BSImagespaceShaderISSAOCompositeFog, BSImagespaceShaderISSAOCompositeSAO, BSImagespaceShaderISSAOCompositeSAOFog, BSImagespaceShaderISSAORawAO: EXE_RTTI
+// BSImagespaceShaderISSAORawAOCS, BSImagespaceShaderISSAORawAONoTemporal, BSImagespaceShaderISSILRawInd, BSImagespaceShaderISSimpleColor, BSImagespaceShaderISSnowSSS, BSImagespaceShaderISTemporalAA: EXE_RTTI
+// BSImagespaceShaderISTemporalAA_UI, BSImagespaceShaderISTemporalAA_Water, BSImagespaceShaderISWaterBlend, BSImagespaceShaderISBasicCopy, BSImagespaceShaderISCompositeLensFlare, BSImagespaceShaderISCompositeVolumetricLighting: EXE_RTTI
+// BSImagespaceShaderISDebugSnow, BSImagespaceShaderISDisplayDepth, BSImagespaceShaderISExp, BSImagespaceShaderISLightingComposite, BSImagespaceShaderISLightingCompositeNoDirectionalLight, BSImagespaceShaderISPerlinNoise2DCS: EXE_RTTI
+// BSImagespaceShaderISPerlinNoiseCS, BSImagespaceShaderISSAOBlurH, BSImagespaceShaderISSAOBlurV, BSImagespaceShaderISSILComposite, BSImagespaceShaderISUnderwaterMask, BSImagespaceShaderISUpsampleDynamicResolution: EXE_RTTI
+// BSImagespaceShaderLensFlare, BSImagespaceShaderLensFlareVisibility, BSImagespaceShaderLocalMap, BSImagespaceShaderMap, BSImagespaceShaderNoiseNormalmap, BSImagespaceShaderNoiseScrollAndBlend: EXE_RTTI
+// BSImagespaceShaderTextureMask, BSImagespaceShaderWaterDisplacementClearSimulation, BSImagespaceShaderWaterDisplacementNormals, BSImagespaceShaderWaterDisplacementRainRipple, BSImagespaceShaderWaterDisplacementTexOffset, BSImagespaceShaderWaterDisplacementWadingRipple: EXE_RTTI
+// BSImagespaceShaderWaterRainHeightmap, BSImagespaceShaderWaterSmoothHeightmap, BSImagespaceShaderWaterWadingHeightmap, BSImagespaceShader, BSImagespaceShaderAlphaBlend, BSImagespaceShaderApplyReflections: EXE_RTTI
+// BSImagespaceShaderDoubleVision, BSImagespaceShaderRadialBlur, BSImagespaceShaderRadialBlurHigh, BSImagespaceShaderRadialBlurMedium, BSImagespaceShaderReflectionsDebugSpecMask, BSImagespaceShaderReflectionsRayTracing: EXE_RTTI
+// BSImagespaceShaderRefraction, BSImagespaceShaderVolumetricLighting, BSImagespaceShaderWaterBlendHeightmaps, BSImagespaceShaderWaterFlow, BSImagespaceShaderWorldMap, BSImagespaceShaderWorldMapNoSkyBlur: EXE_RTTI
+// ImageSpaceEffect: EXE_RTTI
+// SetUpOnce, g_memoryManager, g_memoryManagerState, BSImagespaceShaderISLightingCompositeMenu, CreateShaders, SetAt: GUESS(low)
+// AmbientOcclusionComputePass, AmbientOcclusionPass, ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, CopySubRegionPass: GUESS(low)
+// DebugSnowPass, ExpPass, GetShader, ImageBasedLensFlarePass, IndirectLightingPass, InitEffects: GUESS(low)
+// LightEffectCompositePass, LightingCompositePass, PerlinNoisePass, ReflectionsRayTracingPass, SeparableBlurPass, SimpleColorPass: GUESS(low)
+// SnowSubsurfacePass, TemporalAntiAliasingPass, UnderwaterMaskPass, UpsampleDynamicResolutionPass, WaterBlendPass, a_effect: GUESS(low)
+// a_object, ambientOcclusionComputePass, ambientOcclusionPass, applyReflectionsPass, applyVolumetricLightingPass, basicCopyPass: GUESS(low)
+// copySubRegionPass, debugSnowPass, expPass, imageBasedLensFlarePass, indirectLightingPass, lightEffectCompositePass: GUESS(low)
+// lightingCompositePass, perlinNoisePass, reflectionsRayTracingPass, separableBlurPass, simpleColorPass, snowSubsurfacePass: GUESS(low)
+// temporalAntiAliasingPass, underwaterMaskPass, upsampleDynamicResolutionPass, waterBlendPass: GUESS(low)
+// kImageTexture: GUESS(low) STANDIN
+// Add: SIBLING(fo4-private@1b765c70, author-permission)
+// SetSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// AutoMemContext: SYMBOLS(fo4-pdb)
 #pragma once
 
 #include <cstddef>

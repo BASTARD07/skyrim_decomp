@@ -3,8 +3,7 @@
 // BSImagespaceShaderMap: EXE_RTTI
 // Unk_0D, Unk_0B, Unk_0A: GUESS(low)
 // kMapClassName, kISMapShaderName, kCameraPosConstant: GUESS(low)
-// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, kSrc0Texture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// name, originalShaderName, psConstantNames, samplerNames: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// Add, BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, kSrc0Texture, name, originalShaderName, psConstantNames, samplerNames: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
