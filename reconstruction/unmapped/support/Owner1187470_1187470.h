@@ -4,7 +4,7 @@
 // Adapted bodies: ~Owner1187470 from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:26 to 30 (GArrayDataBase::~GArrayDataBase, MIT), DestructArray from include/RE/G/GConstructorMov.h:54 to 60 (GConstructorMov::DestructArray, MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_8_o2.cpp:1460 resembles DestructArray (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Owner1187470, Element1187470, Element1187470::Release: GUESS(low) STANDIN; a Scaleform array of counted pointers, of which only the destructor is compared
-// DestructArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
+// DestructArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and the body, as the Adapted bodies line says
 // a_ptr, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there data and size are members of GArrayDataBase, and capacity is one of its policy, GArrayDefaultPolicy
 // ElementPtr1187470, T, i: GUESS(low)
