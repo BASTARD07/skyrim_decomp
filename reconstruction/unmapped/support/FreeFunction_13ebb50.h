@@ -14,6 +14,7 @@
 // unk0478, unk04D8, unk05F8, unk0658, unk0660, unk06A8, unk0738, unk0739, unk0788, unk0789, unk0790, unk0798, unk07A0, unk07A8, unk07A9, unk07B8, unk07B9, unk07C0, unk07C8, unk07CC, unk07D0, unk07F0: GUESS(low)
 // unk0910, unk0930, unk0BB0, unk0BD0, unk0D50, unk0D70, unk0DB8, unk1360, unk1368, unk1370, unk1410, unk1430, unk5430, unk5740, unk5748, unk5750, unk5758, unk5760, unk59A0: GUESS(low)
 // Adapted bodies: Function13ebb50 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
+// Size, capacityEnd, text: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

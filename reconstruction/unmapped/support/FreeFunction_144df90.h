@@ -10,6 +10,7 @@
 // Fields144df90: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
 // unk0000, unk0020, unk0720, unk0728, unk0798, unk07A0, unk0810, unk0870, unk08C8, unk0A18, unk0B00, unk0B48, unk0BA8, unk0BA9, unk0BB0, unk0BD0, unk0CB8, unk0CF0, unk0DD8, unk0E10, unk5610: GUESS(low)
 // Adapted bodies: Function144df90 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
+// Size, capacityEnd, text: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

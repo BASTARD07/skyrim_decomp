@@ -7,8 +7,9 @@
 // fields, list, Reallocate_1403c00, Grow_13f6620, LengthError_1404340: GUESS(low)
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
-// Obj134f4e0: from unmapped/support/Obj134d980_134d980.h, labelled there
+// Obj134f4e0, text: from unmapped/support/Obj134d980_134d980.h, labelled there
 // Adapted bodies: Function13ec100 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
+// Size, capacityEnd: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

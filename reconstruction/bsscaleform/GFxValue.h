@@ -11,7 +11,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::kManagedBit: GUESS(low); the index of the bit that the community header gives as a mask
-// GFxValue::unk0C, GFxValue::IsManaged, GFxValue::~GFxValue, a_string, a_data, a_name, a_value, a_object, a_isDObj: GUESS(low)
+// GFxValue::unk0C, a_string, a_data, a_name, a_value, a_object, a_isDObj: GUESS(low)
+// GFxValue::IsManaged: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
+// GFxValue::~GFxValue: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // GFxValue::GFxValue, GFxValue::number, GFxValue::string, GFxValue::kNumber, GFxValue::kString, GFxValue::kDisplayObject, GFxValue::kTypeMask, GFxValue::IsDisplayObject, GFxValue::SetMember, GFxValue::ObjectInterface::SetMember: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::value: GUESS(low)
 // GFxValue::ObjectInterface::ObjectAddRef, GFxValue::ObjectInterface::GetElement, GFxValue::GetElement, GFxValue::IsArray, GFxValue::SetNumber, GFxValue::operator=, GFxValue::SetString, GFxValue::kBoolean, GFxValue::kArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
