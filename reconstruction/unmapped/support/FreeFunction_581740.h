@@ -13,6 +13,7 @@ void PlaySound(const char* a_name);  // callee at 0x9920a0
 // The characters of a string, or an empty text when it has none.
 inline const char* TextOf581740(const Part10d6a0& a_text)
 {
+    // literal: OBSERVED; empty string
     return a_text.unk00 ? a_text.unk00 : "";
 }
 
