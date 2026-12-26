@@ -55,7 +55,7 @@ void Actor::Predestroy()
             StopCombat();
         }
         DeleteCastPowers();
-        TESObjectREFR::Set3D(nullptr, false);
+        Set3D17fcd0(this, nullptr, false);
     }
     DestroyActorMover();
 
