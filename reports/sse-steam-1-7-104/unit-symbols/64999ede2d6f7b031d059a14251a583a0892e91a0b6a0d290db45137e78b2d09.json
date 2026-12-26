@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CloneRecursive@BehaviorClone_b2c600@@SAPEAUGraphObj_b2c600@@PEAX0PEAUCloner_b2c600@@PEAUPtrMap_b2c600@@@Z": {
+      "rva": 11716096,
+      "size": 397
+    },
+    "?FindKey@PtrMap_b2c600@@QEBAPEAXPEAX@Z": {
+      "rva": 11229008,
+      "size": null
+    },
+    "?IsValid@PtrMap_b2c600@@QEBAXPEAEPEAX@Z": {
+      "rva": 11230432,
+      "size": null
+    },
+    "?g_classInfo_b2c600@@3_KA": {
+      "rva": 52804720,
+      "size": null
+    },
+    "?Insert@PtrMap_b2c600@@QEAAXPEAXPEAUGraphObj_b2c600@@@Z": {
+      "rva": 11229968,
+      "size": null
+    },
+    "?g_collector_b2c600@@3_KA": {
+      "rva": 52808640,
+      "size": null
+    },
+    "?CollectChildren_b2c600@@YAXPEAX0HHPEAUChildArray_b2c600@@@Z": {
+      "rva": 11467664,
+      "size": null
+    },
+    "?SetChildTarget_b2c600@@YAXPEAUChildObj_b2c600@@PEAUGraphObj_b2c600@@@Z": {
+      "rva": 11432768,
+      "size": null
+    },
+    "?RemoveReference@GraphObj_b2c600@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?g_heapAlloc_b2c600@@3UMemoryAllocator_b2c600@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?GetWithDefault@PtrMap_b2c600@@QEBAPEAUGraphObj_b2c600@@PEAXPEAU2@@Z": {
+      "rva": 11229872,
+      "size": null
+    },
+    "?AddReference@GraphObj_b2c600@@QEAAXXZ": {
+      "rva": 11151024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CloneRecursive@BehaviorClone_b2c600@@SAPEAUGraphObj_b2c600@@PEAX0PEAUCloner_b2c600@@PEAUPtrMap_b2c600@@@Z",
+        "rva": "0xb2c600",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindKey@PtrMap_b2c600@@QEBAPEAXPEAX@Z",
+        "rva": "0xab5750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@PtrMap_b2c600@@QEBAXPEAEPEAX@Z",
+        "rva": "0xab5ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_classInfo_b2c600@@3_KA",
+        "rva": "0x325bc70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@PtrMap_b2c600@@QEAAXPEAXPEAUGraphObj_b2c600@@@Z",
+        "rva": "0xab5b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_collector_b2c600@@3_KA",
+        "rva": "0x325cbc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectChildren_b2c600@@YAXPEAX0HHPEAUChildArray_b2c600@@@Z",
+        "rva": "0xaefb90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetChildTarget_b2c600@@YAXPEAUChildObj_b2c600@@PEAUGraphObj_b2c600@@@Z",
+        "rva": "0xae7340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@GraphObj_b2c600@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAlloc_b2c600@@3UMemoryAllocator_b2c600@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWithDefault@PtrMap_b2c600@@QEBAPEAUGraphObj_b2c600@@PEAXPEAU2@@Z",
+        "rva": "0xab5ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@GraphObj_b2c600@@QEAAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

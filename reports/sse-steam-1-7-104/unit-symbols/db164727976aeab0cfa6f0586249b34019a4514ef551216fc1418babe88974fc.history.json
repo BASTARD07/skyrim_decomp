@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db164727976aeab0cfa6f0586249b34019a4514ef551216fc1418babe88974fc.json",
+  "versions": [
+    {
+      "sha256": "db164727976aeab0cfa6f0586249b34019a4514ef551216fc1418babe88974fc",
+      "base": null,
+      "added": [
+        "??1hkCpuJobThreadPool@@UEAA@XZ",
+        "??_7hkCpuJobThreadPool@@6B@",
+        "?WaitForCompletion@hkCpuJobThreadPool@@QEAAXXZ",
+        "?Release@hkSemaphore@@QEAAXH@Z",
+        "?Acquire@hkSemaphore@@QEAAXXZ",
+        "?Functionaa2ab0@@YAXH@Z",
+        "??1hkSemaphore@@QEAA@XZ",
+        "??1hkThread@@QEAA@XZ",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?SyncNodes@GraphSync_adb4d0@@QEAAXXZ": {
+      "rva": 11384016,
+      "size": 361
+    },
+    "?CalcMapBytes_adb4d0@@YAHH@Z": {
+      "rva": 11168048,
+      "size": null
+    },
+    "?g_tlsSlot_adb4d0@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?SlowAlloc@LifoAllocator_adb4d0@@QEAAPEAXH@Z": {
+      "rva": 11153824,
+      "size": null
+    },
+    "?InitExternal@PointerMap_adb4d0@@QEAAXPEAXH@Z": {
+      "rva": 11168240,
+      "size": null
+    },
+    "?g_allocator_adb4d0@@3UAllocator_adb4d0@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?Insert@PointerMap_adb4d0@@QEAAXAEAUAllocator_adb4d0@@PEBX1@Z": {
+      "rva": 11168352,
+      "size": null
+    },
+    "?Remap@RemapTarget_adb4d0@@QEAAXPEAUPointerMap_adb4d0@@@Z": {
+      "rva": 11526000,
+      "size": null
+    },
+    "?ClearAndDeallocate@PointerMap_adb4d0@@QEAAXAEAUAllocator_adb4d0@@@Z": {
+      "rva": 11167408,
+      "size": null
+    },
+    "?SlowFree@LifoAllocator_adb4d0@@QEAAXPEAXH@Z": {
+      "rva": 11154480,
+      "size": null
+    },
+    "?DestroyMap@PointerMap_adb4d0@@QEAAXXZ": {
+      "rva": 11166992,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SyncNodes@GraphSync_adb4d0@@QEAAXXZ",
+        "rva": "0xadb4d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcMapBytes_adb4d0@@YAHH@Z",
+        "rva": "0xaa6930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tlsSlot_adb4d0@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SlowAlloc@LifoAllocator_adb4d0@@QEAAPEAXH@Z",
+        "rva": "0xaa31a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitExternal@PointerMap_adb4d0@@QEAAXPEAXH@Z",
+        "rva": "0xaa69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_adb4d0@@3UAllocator_adb4d0@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@PointerMap_adb4d0@@QEAAXAEAUAllocator_adb4d0@@PEBX1@Z",
+        "rva": "0xaa6a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remap@RemapTarget_adb4d0@@QEAAXPEAUPointerMap_adb4d0@@@Z",
+        "rva": "0xafdf70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearAndDeallocate@PointerMap_adb4d0@@QEAAXAEAUAllocator_adb4d0@@@Z",
+        "rva": "0xaa66b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SlowFree@LifoAllocator_adb4d0@@QEAAXPEAXH@Z",
+        "rva": "0xaa3430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyMap@PointerMap_adb4d0@@QEAAXXZ",
+        "rva": "0xaa6510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

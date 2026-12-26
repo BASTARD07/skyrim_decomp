@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/79b9700bdcc7e1d2d8f9a0346fc919cc865fe5c5a2fc57ae922e692050e5c161.json",
+  "versions": [
+    {
+      "sha256": "79b9700bdcc7e1d2d8f9a0346fc919cc865fe5c5a2fc57ae922e692050e5c161",
+      "base": null,
+      "added": [
+        "?ProcessContact@ContactMgr_b7d9f0@@QEAAHPEAX00PEAUContactPointInfo_b7d9f0@@M00PEAM0@Z",
+        "?FillContactProperties_b7e370@@YAPEAUContactBody_b7d9f0@@PEAVContactMgr_b7d9f0@@PEAX1H1@Z",
+        "?DispatchWorldContact_b6c830@@YAXPEAXPEAUContactEvent_b7d9f0@@@Z",
+        "?DispatchEntityContact_b68ab0@@YAXPEAUContactBody_b7d9f0@@PEAUContactEvent_b7d9f0@@@Z"
+      ]
+    }
+  ]
+}

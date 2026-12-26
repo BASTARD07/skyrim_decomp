@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RegisterAllAgents@hkpAgentRegisterUtil@@SAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 12772752,
+      "size": 144
+    },
+    "?Functionb3c790@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 11782032,
+      "size": null
+    },
+    "?Functionc7a440@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 13083712,
+      "size": null
+    },
+    "?Functionc8e840@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 13166656,
+      "size": null
+    },
+    "?Functionc2e630@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 12772912,
+      "size": null
+    },
+    "?Functionb349c0@@YAXPEAVhkpCollisionDispatcher@@_N@Z": {
+      "rva": 11749824,
+      "size": null
+    },
+    "?Functionc8d540@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 13161792,
+      "size": null
+    },
+    "?Functionc2e720@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 12773152,
+      "size": null
+    },
+    "?Functionc89ce0@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 13147360,
+      "size": null
+    },
+    "?Functionc80ec0@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 13110976,
+      "size": null
+    },
+    "?Functionc2e680@@YAXPEAVhkpCollisionDispatcher@@@Z": {
+      "rva": 12772992,
+      "size": null
+    },
+    "?g_registerExtraAgents1@@3P6AXPEAVhkpCollisionDispatcher@@@ZEA": {
+      "rva": 52832856,
+      "size": null
+    },
+    "?g_registerExtraAgents2@@3P6AXPEAVhkpCollisionDispatcher@@@ZEA": {
+      "rva": 52832864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RegisterAllAgents@hkpAgentRegisterUtil@@SAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc2e590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb3c790@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xb3c790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc7a440@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc7a440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc8e840@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc8e840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc2e630@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc2e630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb349c0@@YAXPEAVhkpCollisionDispatcher@@_N@Z",
+        "rva": "0xb349c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc8d540@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc8d540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc2e720@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc2e720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc89ce0@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc89ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc80ec0@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc80ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc2e680@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "rva": "0xc2e680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_registerExtraAgents1@@3P6AXPEAVhkpCollisionDispatcher@@@ZEA",
+        "rva": "0x3262a58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_registerExtraAgents2@@3P6AXPEAVhkpCollisionDispatcher@@@ZEA",
+        "rva": "0x3262a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
