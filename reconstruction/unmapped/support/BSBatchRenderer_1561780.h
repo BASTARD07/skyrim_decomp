@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (FO3 sibling; CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the AutoMemContext scope guard adapted from the sibling below by way of the merged unit reconstruction/bsscript/ObjectBindPolicy.cpp; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSBatchRenderer: EXE_RTTI
@@ -8,6 +8,7 @@
 // BSBatchRenderer::Function1561780, AutoMemContext::previous, g_memoryContext_tls_0x768, unknown00: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
@@ -35,3 +36,4 @@ public:
     std::uint8_t  unknown00[104];        // 00
     std::uint32_t groupingAlphasCount;   // 68
 };
+static_assert(offsetof(BSBatchRenderer, groupingAlphasCount) == 0x68, "groupingAlphasCount offset");
