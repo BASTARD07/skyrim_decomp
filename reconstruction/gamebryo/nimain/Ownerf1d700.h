@@ -1,16 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing); bscore/AutoMemContext.h, bscore/MemoryManager.h, labelled there.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing); bscore/AutoMemContext.h, bscore/MemoryManager.h, gamebryo/nimain/NiAVObject.h, labelled there.
 // Code origin: original reconstruction from pinned-image observations, in the form of the matched unit gamebryo/nimain/BSSubIndexTriShape_ff5d10, with the member copy as a function of its own as in gamebryo/nimain/BSMultiIndexTriShape_1574e40.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiCloningProcess, CreateClone, a_size, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CreateClone, a_size, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Ownerf1d700: STANDIN GUESS(low); a view of BSSegmentedTriShape
 // NiTriShape: EXE_RTTI
-// name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, userData, fadeAmount, lastUpdatedFrameCounter, propertyState, effectState, skinInstance, modelData: GUESS(low); as gamebryo/nimain/NiTriBasedGeom.h names them
-// objectFlags, unk2C, unk3C, unk108, unk10C, unk130: GUESS(low)
+// propertyState, effectState, skinInstance, modelData: GUESS(low); as gamebryo/nimain/NiTriBasedGeom.h names them
+// unk130: GUESS(low)
 // SegmentData, index, unkTriCount, unkFlags, numTris, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, kCloneContext: GUESS(low)
 // a_ptr, a_dest, context, clone, i: GUESS(low)
-// unknown08, unknown09, unknown11: GUESS(low)
+// unknown09, unknown11: GUESS(low)
 // segmentData, numSegments, unk144, unk148, unk149, unk14A: GUESS(low)
+// NiAVObject, NiObject, NiCloningProcess: from gamebryo/nimain/NiAVObject.h and the header it includes, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
@@ -19,8 +20,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
-
-class NiCloningProcess;
+#include "gamebryo/nimain/NiAVObject.h"
 
 // One entry of the shape's table of segments.
 struct SegmentData
@@ -47,51 +47,19 @@ struct SegmentData
 };
 static_assert(sizeof(SegmentData) == 0x14, "SegmentData size");
 
-// The base of engine objects that can be cloned.
-class NiObject
+// A triangle shape; declared here only as far as the clone needs it.
+class NiTriShape : public NiAVObject
 {
 public:
-    virtual ~NiObject();
-    virtual NiObject* CreateClone(NiCloningProcess& a_cloning);
+    NiTriShape();  // declared only
 
-    std::uint8_t unknown08[0x08];  // 008
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
+    void CopyMembers(NiTriShape* a_dest, NiCloningProcess& a_cloning);  // declared only
 
-// A triangle shape, of which only the size and the member copy are used here.
-class NiTriShape : public NiObject
-{
-public:
-    NiTriShape();
-    ~NiTriShape() override;
-
-    void CopyMembers(NiTriShape* a_dest, NiCloningProcess& a_cloning);
-
-    const char*   name;                     // 010
-    void*         controllers;              // 018
-    void**        extra;                    // 020
-    std::uint16_t extraDataSize;            // 028
-    std::uint16_t maxSize;                  // 02A
-    std::uint32_t unk2C;                    // 02C
-    void*         parent;                   // 030
-    std::uint32_t parentIndex;              // 038
-    std::uint32_t unk3C;                    // 03C
-    void*         collisionObject;          // 040
-    float         local[13];                // 048, rotation, position and scale
-    float         world[13];                // 07C, the same three
-    float         previousWorld[13];        // 0B0, the same three
-    float         worldBound[4];            // 0E4, center and radius
-    std::uint32_t objectFlags;              // 0F4
-    void*         userData;                 // 0F8
-    float         fadeAmount;               // 100
-    std::uint32_t lastUpdatedFrameCounter;  // 104
-    std::uint32_t unk108;                   // 108
-    std::uint32_t unk10C;                   // 10C
-    void*         propertyState;            // 110
-    void*         effectState;              // 118
-    void*         skinInstance;             // 120
-    void*         modelData;                // 128
-    std::uint64_t unk130;                   // 130
+    void*         propertyState;  // 110
+    void*         effectState;    // 118
+    void*         skinInstance;   // 120
+    void*         modelData;      // 128
+    std::uint64_t unk130;         // 130
 };
 static_assert(sizeof(NiTriShape) == 0x138, "NiTriShape size");
 

@@ -8,7 +8,7 @@
 // Adapted bodies: Function14ca20, from src/f4staging/f4blk_140070000_2_o2.cpp (0x140072120) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_14ca20.h"
 
-// Returns a new list of the records that pass the filter (all when there is none), sorted by name when asked.
+// Returns a new list of the records that pass the filter (all when there is none), sorted by the text of their name component when asked.
 RecordList_14ca20* Function14ca20(const EffectFilter_14ca20* filter, bool matchAny, std::uint32_t requiredFlags, bool sortByName)
 {
     RecordList_14ca20* result = new RecordList_14ca20(0);

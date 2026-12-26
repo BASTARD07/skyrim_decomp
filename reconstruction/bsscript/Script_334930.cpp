@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, 2013 map and CommonLibSSE-NG declarations through Script_334930.h).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x335e40 (bsscript/Script_335e40.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0x335e40 (bsscript/Script_335e40.cpp).
 // Script::IsWeaponMagicOutConditionFunction: SYMBOLS(tesv-2013-map)

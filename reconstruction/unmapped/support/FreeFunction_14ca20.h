@@ -17,7 +17,7 @@
 
 struct EffectFilter_14ca20;
 
-// The name component of a record: its sixth slot gives the display name.
+// guess: the name component of a record. Only its sixth slot is used, whose text the records are sorted by.
 class FullNameComponent_14ca20
 {
 public:
@@ -28,14 +28,14 @@ public:
     virtual void Unk_04();  // 04
     virtual const char* Unk_05() const;  // 05, guess: the display name
 
-    // Returns the display name.
+    // guess: returns the display name.
     const char* name() const
     {
         return Unk_05();
     }
 };
 
-// A record with a display name; the unknown members only keep the places.
+// A record of the list; guess: one with a display name. The unknown member only keeps the place.
 struct EffectSetting_14ca20
 {
     std::uint64_t unk00[4];                // 00
@@ -49,5 +49,5 @@ extern RecordList_14ca20 g_object2076650;
 // Not reconstructed here; guess: true when the record passes the filter.
 bool Function14b390(EffectSetting_14ca20*, const EffectFilter_14ca20*, bool, std::uint32_t);
 
-// Returns a new list of the records that pass the filter (all when there is none), sorted by name when asked.
+// Returns a new list of the records that pass the filter (all when there is none), sorted by the text of their name component when asked.
 RecordList_14ca20* Function14ca20(const EffectFilter_14ca20* filter, bool matchAny, std::uint32_t requiredFlags, bool sortByName);

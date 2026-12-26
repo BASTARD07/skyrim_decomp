@@ -18,12 +18,12 @@
 struct Path_11d7cd0
 {
     // Node at an index.
-    const Obj_1203bc0& operator[](std::uint32_t i) const
+    Obj_1203bc0& operator[](std::uint32_t i)
     {
-        return static_cast<const Obj_1203bc0*>(const_cast<BSTSmallArray<Obj_1203bc0, 2>&>(points).GetData())[i];
+        return static_cast<Obj_1203bc0*>(points.GetData())[i];
     }
     // Distance between two nodes.
-    float segmentLength(std::uint32_t i, std::uint32_t next) const
+    float segmentLength(std::uint32_t i, std::uint32_t next)
     {
         const Obj_1203bc0& a = (*this)[i];
         const Obj_1203bc0& b = (*this)[next];
@@ -35,4 +35,4 @@ struct Path_11d7cd0
 };
 
 // Length of the path between two fractional node positions.
-float Function11d7cd0(const Path_11d7cd0& path, float start, float end);
+float Function11d7cd0(Path_11d7cd0& path, float start, float end);
