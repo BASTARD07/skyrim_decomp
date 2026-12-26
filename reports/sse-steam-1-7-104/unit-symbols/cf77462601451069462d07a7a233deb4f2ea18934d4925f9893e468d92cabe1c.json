@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?CreateConstraint@ConstraintFactory_b74de0@@SAPEAUConstraintInstance_b74de0@@PEBUSourceData_b74de0@@PEBURigPair_b74de0@@PEAURigidBody_b74de0@@_N@Z": {
+      "rva": 12013024,
+      "size": 382
+    },
+    "?g_memoryRouterTls_b74de0@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0ConstraintDataA_b74de0@@QEAA@XZ": {
+      "rva": 11939056,
+      "size": null
+    },
+    "?TransformDir_b74de0@@YAXPEAUVec4_b74de0@@PEBUTransform_b74de0@@PEBU1@@Z": {
+      "rva": 11170240,
+      "size": null
+    },
+    "?TransformPos_b74de0@@YAXPEAUVec4_b74de0@@PEBUTransform_b74de0@@PEBU1@@Z": {
+      "rva": 11170176,
+      "size": null
+    },
+    "?InitDataA_b74de0@@YAXPEAUConstraintDataA_b74de0@@PEBUTransform_b74de0@@1PEBUVec4_b74de0@@2@Z": {
+      "rva": 11940016,
+      "size": null
+    },
+    "??0ConstraintDataB_b74de0@@QEAA@XZ": {
+      "rva": 11944976,
+      "size": null
+    },
+    "?InitDataB_b74de0@@YAXPEAUConstraintDataB_b74de0@@PEBUTransform_b74de0@@1PEBUVec4_b74de0@@2@Z": {
+      "rva": 11945840,
+      "size": null
+    },
+    "??0ConstraintInstance_b74de0@@QEAA@PEAURigidBody_b74de0@@0PEAUReferencedObj_b74de0@@H@Z": {
+      "rva": 11941504,
+      "size": null
+    },
+    "?RemoveReference@ReferencedObj_b74de0@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateConstraint@ConstraintFactory_b74de0@@SAPEAUConstraintInstance_b74de0@@PEBUSourceData_b74de0@@PEBURigPair_b74de0@@PEAURigidBody_b74de0@@_N@Z",
+        "rva": "0xb74de0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTls_b74de0@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ConstraintDataA_b74de0@@QEAA@XZ",
+        "rva": "0xb62cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformDir_b74de0@@YAXPEAUVec4_b74de0@@PEBUTransform_b74de0@@PEBU1@@Z",
+        "rva": "0xaa71c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformPos_b74de0@@YAXPEAUVec4_b74de0@@PEBUTransform_b74de0@@PEBU1@@Z",
+        "rva": "0xaa7180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitDataA_b74de0@@YAXPEAUConstraintDataA_b74de0@@PEBUTransform_b74de0@@1PEBUVec4_b74de0@@2@Z",
+        "rva": "0xb630b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ConstraintDataB_b74de0@@QEAA@XZ",
+        "rva": "0xb64410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitDataB_b74de0@@YAXPEAUConstraintDataB_b74de0@@PEBUTransform_b74de0@@1PEBUVec4_b74de0@@2@Z",
+        "rva": "0xb64770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ConstraintInstance_b74de0@@QEAA@PEAURigidBody_b74de0@@0PEAUReferencedObj_b74de0@@H@Z",
+        "rva": "0xb63680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@ReferencedObj_b74de0@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

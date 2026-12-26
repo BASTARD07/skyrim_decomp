@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c1bc7a9d7decbbb5a15dba36fcb0cf49e9803e3e28a2f62ed7e31471c1a9ed7.json",
+  "versions": [
+    {
+      "sha256": "0c1bc7a9d7decbbb5a15dba36fcb0cf49e9803e3e28a2f62ed7e31471c1a9ed7",
+      "base": null,
+      "added": [
+        "??0BGSAttackDataMap@@QEAA@XZ",
+        "??_7NiRefObject@@6B@",
+        "?g_refObjectCount331c620@@3JA",
+        "??_7BGSAttackDataMap@@6B@",
+        "?g_mapEnd20b0f0c@@3EA"
+      ]
+    }
+  ]
+}

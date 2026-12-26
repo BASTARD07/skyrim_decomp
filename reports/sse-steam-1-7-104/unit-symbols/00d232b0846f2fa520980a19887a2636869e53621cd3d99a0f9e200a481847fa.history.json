@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00d232b0846f2fa520980a19887a2636869e53621cd3d99a0f9e200a481847fa.json",
+  "versions": [
+    {
+      "sha256": "00d232b0846f2fa520980a19887a2636869e53621cd3d99a0f9e200a481847fa",
+      "base": null,
+      "added": [
+        "?Function1576830@BSLight@@QEAAXPEAVNiObject@@@Z",
+        "?ApplyNode@BSLight@@QEAAXPEAVNiNode@@@Z"
+      ]
+    }
+  ]
+}

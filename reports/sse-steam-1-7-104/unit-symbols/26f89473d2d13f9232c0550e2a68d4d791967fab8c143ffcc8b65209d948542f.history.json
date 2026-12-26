@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26f89473d2d13f9232c0550e2a68d4d791967fab8c143ffcc8b65209d948542f.json",
+  "versions": [
+    {
+      "sha256": "26f89473d2d13f9232c0550e2a68d4d791967fab8c143ffcc8b65209d948542f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetLinearVelocityImpl@bhkCharRigidBodyController@@QEAAXAEBUhkVector4@@@Z",
+        "?GetRigidBody@hkpCharacterRigidBody@@QEBAPEAVhkpRigidBody@@XZ",
+        "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "?SetLinearVelocity@hkpCharacterRigidBody@@QEAAXAEBUhkVector4@@M@Z",
+        "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "??1WorldWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

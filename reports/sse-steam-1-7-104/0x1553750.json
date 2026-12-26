@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "f446b847fbae2e4e857b18a9e88a189552055cc8c541be2cb9c8ced9ff8e70ea",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsshader/BSShaderProperty.h",
+          "reconstruction/bsshader/BSSkyShaderProperty.cpp",
+          "reconstruction/bsshader/BSSkyShaderProperty.h",
+          "reconstruction/gamebryo/nimain/NiObject.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "e9127e33c7f15c50c24cb718ce66d2727249de79",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "e350e297a130edd293adc663c3edd9b1cebc96d4837a3b6682340aedacefa474",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b386f35e45584bd7353f5b000f4e4cf1d7f349601070f6aad9c44c0615414ebd",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52001446926,
+    "rva": "0x1553750",
+    "schema": 2,
+    "source_sha256": "d9953ca8ddc7025775b1b5aa7c3df5321cdda291e05fe44a81b4e5dccefa330a",
+    "status": "pass",
+    "symbols": [
+      "?ForEachTexture@BSSkyShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "e350e297a130edd293adc663c3edd9b1cebc96d4837a3b6682340aedacefa474",
+      "normalized_sha256": "b386f35e45584bd7353f5b000f4e4cf1d7f349601070f6aad9c44c0615414ebd",
+      "rva": 22361936,
+      "size": 77
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/BSSkyShaderProperty.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "GPT-6",
+  "function_id": "sse-steam-1-7-104-0x1553750",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d4eb197b4709ad065ba55937972e2fcd8a8e602091b3fff635d2ef7ff2b2da5c",
+          "code_sections": 1,
+          "object_sha256": "f446b847fbae2e4e857b18a9e88a189552055cc8c541be2cb9c8ced9ff8e70ea"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 0,
+          "code_bytes_exact": 77,
+          "code_bytes_total": 77,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {},
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22361936,
+          "size": 77,
+          "symbol": "?ForEachTexture@BSSkyShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/BSSkyShaderProperty.cpp",
+          "source_revision": "d9953ca8ddc7025775b1b5aa7c3df5321cdda291e05fe44a81b4e5dccefa330a"
+        },
+        "symbol_map_sha256": "21a5c5ed4a03b52a346b79b2206180cd68f8cdf116c76f229d1b9f9262bc790d",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1553750"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/BSSkyShaderProperty.cpp",
+    "digest": "d9953ca8ddc7025775b1b5aa7c3df5321cdda291e05fe44a81b4e5dccefa330a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsshader/BSShaderProperty.h",
+      "reconstruction/bsshader/BSSkyShaderProperty.cpp",
+      "reconstruction/bsshader/BSSkyShaderProperty.h",
+      "reconstruction/gamebryo/nimain/NiObject.h"
+    ]
+  },
+  "submitter": "awarebayes",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/21a5c5ed4a03b52a346b79b2206180cd68f8cdf116c76f229d1b9f9262bc790d.json",
+    "sha256": "21a5c5ed4a03b52a346b79b2206180cd68f8cdf116c76f229d1b9f9262bc790d"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Populate@HkSingletonInitNode_ab3b40@@SAXXZ": {
+      "rva": 11221824,
+      "size": 381
+    },
+    "?g_singletonList_ab3b40@@3PEAUHkSingletonInitNode_ab3b40@@EA": {
+      "rva": 52803584,
+      "size": null
+    },
+    "?g_tempAlloc_ab3b40@@3UMemoryAllocator_ab3b40@@A": {
+      "rva": 34328064,
+      "size": null
+    },
+    "?ReserveOneMore_ab3b40@@YAXPEAUMemoryAllocator_ab3b40@@PEAUNodeArray_ab3b40@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Populate@HkSingletonInitNode_ab3b40@@SAXXZ",
+        "rva": "0xab3b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_singletonList_ab3b40@@3PEAUHkSingletonInitNode_ab3b40@@EA",
+        "rva": "0x325b800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tempAlloc_ab3b40@@3UMemoryAllocator_ab3b40@@A",
+        "rva": "0x20bce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveOneMore_ab3b40@@YAXPEAUMemoryAllocator_ab3b40@@PEAUNodeArray_ab3b40@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

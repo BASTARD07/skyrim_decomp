@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61e8c5bd3923ca1f1c3de7cd0e7cdb0f461df3c571272a43d3adda1eb70624e7.json",
+  "versions": [
+    {
+      "sha256": "61e8c5bd3923ca1f1c3de7cd0e7cdb0f461df3c571272a43d3adda1eb70624e7",
+      "base": null,
+      "added": [
+        "??0hkpReorientAction@@QEAA@XZ",
+        "??0hkpUnaryAction@@QEAA@PEAX0@Z",
+        "??_7hkpReorientAction@@6B@"
+      ]
+    }
+  ]
+}
