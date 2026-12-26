@@ -3,22 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Sun: EXE_RTTI STANDIN; the Sun of bsmain/Main_65c0f0.h stands on a node class without flags, scale or constructor
-// SkyObject: EXE_RTTI STANDIN; the SkyObject of bsmain/Main_65c0f0.h has only its destructor and the root node
-// NiDirectionalLight, NiDirectionalLight::NiDirectionalLight, NiDirectionalLight::worldDir, NiDirectionalLight::effectColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the one of gamebryo/nimain/NiDirectionalLight_f04570.h stands on a light without node members, and its accepted constructor needs a NiPoint3 without a constructor
-// NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade, NiColor, NiColor::red, NiColor::green, NiColor::blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk138, a_size: GUESS(low)
-// SkyObject::GetRoot, SkyObject::Init, SkyObject::Update, SkyObject::root, a_root, a_sky, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sun::Init, Sun::Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sun::sunBaseNode, Sun::sunGlareNode, Sun::sunBase, Sun::sunQuery, Sun::sunGlare, Sun::light, Sun::cloudLight: CRASHLOGGER_PDB(59818@2026.10.24)
-// Sun::sunBase, Sun::sunQuery and Sun::sunGlare are BSTriShape in the PDB; declared with its base BSGeometry, which has the members used here
-// CreateTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged FreeFunction_152f520.h
-// fSunBaseSize, fSunGlareSize: OBSERVED; the names in the settings themselves
-// defaultMaterialColor, g_zeroPoint331c458: GUESS(low); as in the merged ConcreteFormFactory_321f10.h and NiPoint3_331c458.h
-// SetScale, a_object, a_scale: GUESS(low)
-// kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
-// a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
-// NiNode, NiBillboardNode, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColorA, MemoryManager, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790: from the included headers, labelled there
+// Labels: Sun_41b290.h.
 // 0x41b290 Sun::Init
 // CI hash: 0x41b290 ?Init@Sun@@UEAAXPEAVNiNode@@@Z
 #include "Sun_41b290.h"

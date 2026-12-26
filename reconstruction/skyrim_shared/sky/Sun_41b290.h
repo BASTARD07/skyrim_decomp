@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/MemoryManager.h, bscore/Unlockeac790.h, bsmain/Setting_69bc90.h, bsshader/BSSkyShaderProperty_1552f50.h, gamebryo/nimain/BSGeometry_efc9f0.h, gamebryo/nimain/NiBillboardNode_f02e10.h, gamebryo/nimain/NiColor_ef2e80.h and gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
@@ -7,7 +7,7 @@
 // SkyObject: EXE_RTTI STANDIN; the SkyObject of skyrim_shared/sky/SkyObject_41a180.h and SkyObject_41a320.h comes with a second NiRefObject, the one of bsmain/Main_65c0f0.h with its own memory manager
 // NiDirectionalLight, NiDirectionalLight::NiDirectionalLight, NiDirectionalLight::worldDir, NiDirectionalLight::effectColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the one of gamebryo/nimain/NiDirectionalLight_f04570.h stands on a light without node members, and its accepted constructor needs a NiPoint3 without a constructor
 // NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiLight of gamebryo/nimain/NiDirectionalLight_f042e0.h stands on NiObject, without flags or node members
-// unk138, a_size: GUESS(low)
+// unk138, a_size, baseVertices, baseNormals, glareVertices, glareNormals, baseColors, glareColors, baseTexCoords, glareTexCoords, red, baseIndices, glareIndices, baseShader, queryShader, glareShader, baseGeometry, queryGeometry, glareGeometry: GUESS(low)
 // SkyObject::GetRoot, SkyObject::Init, SkyObject::Update, SkyObject::root, a_root, a_sky, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::Init, Sun::Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::sunBaseNode, Sun::sunGlareNode, Sun::sunBase, Sun::sunQuery, Sun::sunGlare, Sun::light, Sun::cloudLight: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -18,7 +18,14 @@
 // SetScale, a_object, a_scale: GUESS(low)
 // kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
 // a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
-// NiNode, NiBillboardNode, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColorA, MemoryManager, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790, NiColor: from the included headers, labelled there
+// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
+// Unlockeac790, Functioneac790: from bscore/Unlockeac790.h, labelled there
+// Setting, data, f: from bsmain/Setting_69bc90.h, labelled there
+// BSSkyShaderProperty, unkC0: from bsshader/BSSkyShaderProperty_1552f50.h, labelled there
+// BSGeometry, SetupGeometry, shaderProperty: from gamebryo/nimain/BSGeometry_efc9f0.h, labelled there
+// NiNode, NiBillboardNode, AttachChild, SetFaceMode: from gamebryo/nimain/NiBillboardNode_f02e10.h, labelled there
+// NiColor: from gamebryo/nimain/NiColor_ef2e80.h, labelled there
+// NiGeometryData, TPtrAllocation, AllocateVertices, AllocateNormals, AllocateColors, AllocateTextures, NiPoint2, NiPoint3, NiColorA, NiPointer: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
 #pragma once
 
 #include <cstddef>
