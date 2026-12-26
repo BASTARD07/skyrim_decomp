@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; declarations of unmapped/support/TreeArray1343410_1343410.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; an explicit instantiation of the compiler's standard header template.
 // TreeElementOrder1473c20, a_left, a_right: GUESS(low) STANDIN; the type of the comparison does not show in the compared code
-// TreeElement1343410, Compare: from unmapped/support/TreeArray1343410_1343410.h, labelled there
+// TreeElement1343410, Compare, name: from unmapped/support/TreeArray1343410_1343410.h, labelled there
 #pragma once
 
 #include <algorithm>

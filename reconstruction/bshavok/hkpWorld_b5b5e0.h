@@ -1,16 +1,16 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; member and class names from CommonLibSSE-NG; no Havok SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld: EXE_RTTI STANDIN; main's declarations (bshavok/hkpWorld_b59d80.h, bshavok/bhkWorld_109ae50.h, bshavok/bhkWorld.h and others) are partial views without most members torn down here, and their base destructor is a call, while this destructor runs the base destructor in place
 // hkpWorld::~hkpWorld: EXE_RTTI
 // activeSimulationIslands, inactiveSimulationIslands, dirtySimulationIslands, simulation, fixedIsland, fixedRigidBody, maintenanceMgr, memoryWatchDog, broadPhase, kdTreeManager, broadPhaseDispatcher, phantomBroadPhaseListener, entityEntityBroadPhaseListener, broadPhaseBorderListener, multithreadedSimulationJobData, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, pendingOperations, modifyConstraintCriticalSection, islandDirtyListCriticalSection, propertyMasterLock, phantoms, actionListeners, entityListeners, phantomListeners, constraintListeners, worldDeletionListeners, islandActivationListeners, worldPostSimulationListeners, worldPostIntegrateListeners, worldPostCollideListeners, islandPostIntegrateListeners, islandPostCollideListeners, contactListeners, contactImpulseLimitBreachedListeners, worldExtensions, violatedConstraintArray, broadPhaseBorder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of hkpWorld there
-// hkpActionListener, hkpConstraintListener, hkpContactImpulseLimitBreachedListener, hkpContactListener, hkpEntityListener, hkpIslandActivationListener, hkpIslandPostCollideListener, hkpIslandPostIntegrateListener, hkpPhantom, hkpPhantomListener, hkpSimulationIsland, hkpWorldDeletionListener, hkpWorldPostCollideListener, hkpWorldPostIntegrateListener, hkpWorldPostSimulationListener, hkpWorldExtension, hkpTypedBroadPhaseDispatcher, hkpMtThreadStructure, hkpViolatedConstraintArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the destructor does with them
+// hkpActionListener, hkpConstraintListener, hkpContactImpulseLimitBreachedListener, hkpContactListener, hkpEntityListener, hkpIslandActivationListener, hkpIslandPostCollideListener, hkpIslandPostIntegrateListener, hkpPhantom, hkpPhantomListener, hkpSimulationIsland, hkpWorldDeletionListener, hkpWorldPostCollideListener, hkpWorldPostIntegrateListener, hkpWorldPostSimulationListener, hkpTypedBroadPhaseDispatcher, hkpMtThreadStructure, hkpViolatedConstraintArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the destructor does with them
 // Referencedb5b5e0, Deletableb5b5e0: GUESS(low) STANDIN; any object whose reference is given up, and any that is deleted through its virtual destructor
 // CollisionInputb5b5e0: GUESS(low) STANDIN; hkpProcessCollisionInput, whose views in main do not name the members freed here
 // hkCriticalSection: CRASHLOGGER_PDB(59818@2026.10.24); declared in hkReferencedObjectLock_aa2d00.h
 // Ownedb5b5e0: GUESS(low) STANDIN; the block of sixteen bytes that the collision input owns
 // Resultb5b5e0: GUESS(low) STANDIN; what taking an entity out reports
-// RouterAllocatedb5b5e0, Routerb5b5e0, RemoveReference, RemovePhantomsb5be80, RemoveEntity_b54d10, Functionb61f30, Functionb6c290,  data, block, owned, a_object, a_size, a_entity: GUESS(low)
+// RouterAllocatedb5b5e0, Routerb5b5e0, RemoveReference, RemovePhantomsb5be80, RemoveEntity_b54d10, Functionb61f30, Functionb6c290,  data, block, owned, kBufferSize, unk00, unk130, unk80, unk98, unk18, unkF0, unk148, a_object, a_size, a_entity: GUESS(low)
 // hkpWorldOperationQueue: from hkpWorldOperationQueue_b7f410.h, labelled there
 // hkpWorldExtension: from unmapped/support/hkpWorld_b597b0.h, labelled there
 // OwningArray_b005c0, OwningRef_b005c0, object: from hkbBehaviorGraphData_b005c0.h, labelled there
@@ -49,7 +49,7 @@ struct Deletableb5b5e0
     virtual ~Deletableb5b5e0();
 };
 
-// Owns a buffer of 0x200 bytes.
+// Owns a buffer.
 struct hkpMtThreadStructure : RouterAllocatedb5b5e0
 {
     static constexpr std::int32_t kBufferSize = 0x200;
@@ -72,7 +72,7 @@ struct Ownedb5b5e0 : RouterAllocatedb5b5e0
     std::uint8_t data[0x10];  // 00
 };
 
-// Owns a buffer of 0x200 bytes and a small block.
+// Owns a buffer and a small block.
 struct CollisionInputb5b5e0 : RouterAllocatedb5b5e0
 {
     ~CollisionInputb5b5e0()
@@ -132,7 +132,7 @@ struct Resultb5b5e0
 class hkpWorld : public hkReferencedObjectInlineView
 {
 public:
-    // Lets go of everything the world owns, then destroys the arrays, last one first.
+    // Deletes the objects the world owns and gives up its references, takes the two entities and every extension out, then lets the members be destroyed.
     ~hkpWorld() override;  // compared: 0xb5b5e0
 
     void          RemovePhantomsb5be80();                          // callee at 0xb5be80

@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; declarations of bshavok/ClassResolver_cbd1f0.h, bshavok/XmlRealArrayReader_c6f280.h and bshavok/TaggedEntrycbdb30.h; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing; declarations of bshavok/ClassResolver_cbd1f0.h, bshavok/XmlRealArrayReader_c6f280.h, bshavok/TaggedEntrycbdb30.h, bshavok/Owneraa5f90.h, bshavok/hkContainerHeapAllocator.h, bshavok/hkHalf.h and bshavok/hkMemoryRouter_c467a0.h; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xcbb230 ClassResolver_cbd1f0::LoadArray
+// CI hash: 0xcbb230 ?LoadArray@ClassResolver_cbd1f0@@QEAAHAEAU?$hkArray@X@@AEBUMemberInfo_cbd1f0@@AEBUArrayView_c6f280@@AEAULoadTracker_cbb230@@@Z
+// Labels: ClassResolver_cbd1f0_cbb230.h.
 // Adapted bodies: none.
 #include "ClassResolver_cbd1f0_cbb230.h"
 
