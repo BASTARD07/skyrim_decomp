@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/750b2d13249ccd3d660674a6319adae27e26dd80c34dbb47c4409717a77e73c4.json",
+  "versions": [
+    {
+      "sha256": "750b2d13249ccd3d660674a6319adae27e26dd80c34dbb47c4409717a77e73c4",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000000000000ffffffff",
+        "__CxxFrameHandler3",
+        "?RenderEffect_14ee2b0@@YAXPEAUEffectManager_14ee060@@PEAUImageSpaceEffect_14ee060@@IIPEAURenderParam_14ee060@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Init_1554f40@ImageSpaceTexture_14ee060@@QEAAXI@Z",
+        "?SetTexture_1554640@ImageSpaceEffect_14ee060@@QEAAXIPEAUImageSpaceTexture_14ee060@@I@Z",
+        "??1ImageSpaceTexture_14ee060@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0ac97b6e8592717f5cb06e2a2480fa980220352ffdf36396d50a71c99c9d6237.json",
+  "versions": [
+    {
+      "sha256": "0ac97b6e8592717f5cb06e2a2480fa980220352ffdf36396d50a71c99c9d6237",
+      "base": null,
+      "added": [
+        "??0hkpCollidableMediator@@QEAA@AEBU?$hkArray@PEAUWorldCollidable@@@@PEAVhkpWorld@@@Z",
+        "??_7hkpCollidableMediator@@6B@",
+        "?CollideEntities@@YAXPEBUhkpCollisionInput@@PEAPEAVhkpEntity@@H@Z",
+        "?SetAabb@hkpPhantom@@QEAAXAEBUhkAabb@@@Z"
+      ]
+    }
+  ]
+}

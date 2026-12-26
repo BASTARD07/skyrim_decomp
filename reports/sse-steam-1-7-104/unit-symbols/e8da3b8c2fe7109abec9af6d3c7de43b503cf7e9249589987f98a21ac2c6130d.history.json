@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8da3b8c2fe7109abec9af6d3c7de43b503cf7e9249589987f98a21ac2c6130d.json",
+  "versions": [
+    {
+      "sha256": "e8da3b8c2fe7109abec9af6d3c7de43b503cf7e9249589987f98a21ac2c6130d",
+      "base": null,
+      "added": [
+        "??0hkTempDetectAllocator@@QEAA@XZ",
+        "??_7hkTempDetectAllocator@@6B@",
+        "??0hkCriticalSection@@QEAA@H@Z",
+        "?g_detectBuffer@@3PAEA",
+        "??0hkFixedMemoryAllocator@@QEAA@PEAXH@Z",
+        "?g_detectSmallBuffer@@3PAEA",
+        "??0SmallAllocator@@QEAA@PEAXH@Z"
+      ]
+    }
+  ]
+}
