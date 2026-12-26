@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld, hkpWorld::calcContentStatistics, its members, hkCriticalSection, hkpSimulation, hkpSimulationIsland, hkpRigidBody, hkpWorldMaintenanceMgr, hkpBroadPhase, hkpTreeWorldManager, hkpTypedBroadPhaseDispatcher, hkpPhantomBroadPhaseListener, hkpEntityEntityBroadPhaseListener, hkpBroadPhaseBorderListener, hkpMtThreadStructure, hkpProcessCollisionInput, hkpCollisionFilter, hkpCollisionDispatcher, hkpConvexListFilter, hkpWorldOperationQueue, hkpDebugInfoOnPendingOperationQueues, hkpBroadPhaseBorder, hkpPhantom, hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostSimulationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener, hkpContactListener: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorld, hkpWorld::CalcContentStatistics, its members, hkCriticalSection, hkpSimulation, hkpSimulationIsland, hkpRigidBody, hkpWorldMaintenanceMgr, hkpBroadPhase, hkpTreeWorldManager, hkpTypedBroadPhaseDispatcher, hkpPhantomBroadPhaseListener, hkpEntityEntityBroadPhaseListener, hkpBroadPhaseBorderListener, hkpMtThreadStructure, hkpProcessCollisionInput, hkpCollisionFilter, hkpCollisionDispatcher, hkpConvexListFilter, hkpWorldOperationQueue, hkpDebugInfoOnPendingOperationQueues, hkpBroadPhaseBorder, hkpPhantom, hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostSimulationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener, hkpContactListener: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// STANDIN hkpWorld, hkpProcessCollisionInput, hkpWorldOperationQueue: main has no shared declaration of them; hkpWorldCallbackUtil_b69d40.h declares only the listener arrays of hkpWorld and hkpWorld_b5a190.h only broadPhase to collisionFilter, and hkpWorld_b59d80.h declares hkpProcessCollisionInput without members
 // hkpPendingOperation_b58150, hkpBodyOperation_b58150, storage, m_pending, m_next, m_bodyOperations, m_islandMerges, m_config, a_collector, a_class: GUESS(low) STANDIN
 // hkStatisticsCollector: from hkStatisticsCollector.h, labelled there; hkArray: from hkArray.h
 // AddClassObject, a_name, a_object, a_size, a_flags: from hkbStateMachine_af4e40.h, labelled there
@@ -56,7 +57,6 @@ extern const char g_pstIntLisPtrName[];  // data at 0x19f5368
 extern const char g_pstColLisPtrName[];  // data at 0x19f5378
 extern const char g_collLisPtrName[];  // data at 0x19f5388
 
-class hkClass;
 class hkCriticalSection;
 class hkpMtThreadStructure;
 class hkpSimulationIsland;
@@ -122,7 +122,7 @@ class hkpWorld : public hkReferencedObject
 {
 public:
     // Reports the memory of the world and of what it owns.
-    virtual void calcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;
+    void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
 
     hkpSimulation*                         simulation;                      // 010
     std::uint8_t                           unk018[0x18];                    // 018

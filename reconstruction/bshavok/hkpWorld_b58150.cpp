@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xb58150 hkpWorld::calcContentStatistics
+// 0xb58150 hkpWorld::CalcContentStatistics
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Adapted bodies: none
 #include "hkpWorld_b58150.h"
 
 // Reports the memory of the world and of what it owns.
-void hkpWorld::calcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
+void hkpWorld::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
     a_collector->m_clientData = collisionInput;
 
