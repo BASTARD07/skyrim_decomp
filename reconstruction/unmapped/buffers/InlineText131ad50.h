@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // InlineText131ad50, Append, AppendText, a_text, a_count, heapBegin, heapEnd, heapCapacityEnd, length, inlineText: GUESS(low)
 // Adapted bodies: adapted from this project's reconstruction of 0x1270740 (unmapped/buffers/InlineText1270740).
-// LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, Text_1acd328, Text_1acd380, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
-// GuardedLogEmitters2, Wrap131b190: from unmapped/wrappers/GuardedLogEmitters2.h, labelled there
-// CheckedCopy131b3e0, Copy: from unmapped/buffers/CheckedCopy131b3e0.h, labelled there
-// InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/buffers/InlineTextShared.h, labelled there
+// LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, Text_1acd328, Text_1acd380, gLogChannel_20d5024, GuardedLogEmitters2, Wrap131b190, CheckedCopy131b3e0, Copy, InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/wrappers/NullCheckedLogForwarders.h, unmapped/wrappers/GuardedLogEmitters2.h, unmapped/buffers/CheckedCopy131b3e0.h and unmapped/buffers/InlineTextShared.h, labelled there
 // kInlineCapacity, heapSize, oldLength, newLength, used, capacity, room: GUESS(low)
 // a_message: GUESS(low)
 #pragma once
