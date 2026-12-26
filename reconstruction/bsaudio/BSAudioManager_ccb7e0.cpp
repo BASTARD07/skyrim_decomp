@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (the pinned image listing; through the included headers BSAudioManager_ccb540.h and NiQuatTransform.h, CrashLogger PDB names and community declarations).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
