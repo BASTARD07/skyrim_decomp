@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3a35abc580c0b01123e5d3efff3b60b2c9e19fb381d0f6967660e4b8bb026ae.json",
+  "versions": [
+    {
+      "sha256": "e3a35abc580c0b01123e5d3efff3b60b2c9e19fb381d0f6967660e4b8bb026ae",
+      "base": null,
+      "added": [
+        "??0BSGetTimeStepModifier@@QEAA@XZ",
+        "??_7hkbNode@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??_7BSGetTimeStepModifier@@6B@"
+      ]
+    }
+  ]
+}
