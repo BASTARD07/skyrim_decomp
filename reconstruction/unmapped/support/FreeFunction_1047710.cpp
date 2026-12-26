@@ -10,7 +10,7 @@
 namespace
 {
 // Widens one channel of uPrec bits to eight by repeating its top bits.
-std::uint8_t UnquantizeChannel_1047710(std::uint8_t comp, std::size_t uPrec)
+inline std::uint8_t UnquantizeChannel_1047710(std::uint8_t comp, std::size_t uPrec)
 {
     comp = comp << (8 - uPrec);
     return comp | (comp >> uPrec);
