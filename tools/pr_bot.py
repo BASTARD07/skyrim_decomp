@@ -1458,6 +1458,7 @@ MAIN_CHECK_WORKFLOW = 'check.yml'  # "Infrastructure checks"
 MAIN_RED_TTL = 120  # seconds one lookup of main's newest finished run is reused
 # Commits that a newer one overtook are listed as finished too (cancelled), so a failure can be well down the list.
 MAIN_CHECK_RUNS = 100
+RECORD_GRACE = 30 * 60  # seconds a merged PR may wait for its record commit before a red main counts (`awaits_records`)
 
 
 class MainWatch:
@@ -1481,13 +1482,43 @@ class MainWatch:
             return self.red
 
 
-def red_run(runs):
-    """The head sha of the newest finished run if it failed. Cancelled and skipped runs say nothing about main."""
+def red_run(runs, unsettled=lambda sha: False):
+    """The head sha of the newest finished run if it failed. Cancelled and skipped runs say nothing about main.
+
+    Nor does a failure of a commit that `unsettled` names (`awaits_records`): an older run decides then."""
     for run in runs:
         if run.get('conclusion') in ('cancelled', 'skipped', 'neutral', None):
             continue
-        return run.get('head_sha') if run['conclusion'] in ('failure', 'timed_out', 'startup_failure') else None
+        if run['conclusion'] not in ('failure', 'timed_out', 'startup_failure'):
+            return None
+        if not unsettled(run.get('head_sha')):
+            return run.get('head_sha')
     return None
+
+
+SQUASH_SUBJECT = re.compile(r'Reconstruct \d+ functions? \((0x[0-9a-f]+(?:, 0x[0-9a-f]+)*)\) \(#\d+\)')  # squash_message
+
+
+def awaits_records(log):
+    """Whether the newest commit of `log` was pushed while an earlier GitHub squash still had no record commit.
+
+    `log` holds main's first parents, newest first, one `<commit time>\\t<committer email>\\t<subject>` a line. The
+    records of such a squash follow in a commit of their own, and until then every commit on top of it fails the check
+    for stale records. A squash the bot pushed itself already holds its records, so only GitHub's count. Past
+    RECORD_GRACE the record is not just on its way: main is broken and the failure stands.
+    """
+    recorded, newest = set(), None
+    for line in log.splitlines():
+        when, committer, subject = line.split('\t', 2)
+        newest = int(when) if newest is None else newest
+        if newest - int(when) > RECORD_GRACE:
+            return False
+        if subject.startswith('Record 0x'):
+            recorded.update(re.findall(r'0x[0-9a-f]+', subject))
+        squash = SQUASH_SUBJECT.fullmatch(subject)
+        if squash and committer == 'noreply@github.com' and recorded.isdisjoint(squash[1].split(', ')):
+            return True
+    return False
 
 
 # Order matters: the secondary limit's text also says "rate limit".
@@ -5186,7 +5217,17 @@ class Bot:
     def fetch_main_red(self):
         out = self.run(['gh', 'api', f'repos/{REPOSITORY}/actions/workflows/{MAIN_CHECK_WORKFLOW}/runs'
                         f'?branch=main&event=push&status=completed&per_page={MAIN_CHECK_RUNS}']).stdout
-        return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [])
+        return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [], self.awaits_records)
+
+    def awaits_records(self, sha):
+        """`awaits_records` for main at `sha`. A commit that cannot be read counts as settled, so its failure holds."""
+        if not re.fullmatch(r'[0-9a-f]{40}', sha or ''):
+            return False
+        with self.root_lock:
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.root, check=False)
+            log = self.run(['git', 'log', '--first-parent', '-n', '200', '--format=%ct%x09%ce%x09%s', sha], cwd=self.root,
+                           check=False)
+        return log.returncode == 0 and awaits_records(log.stdout.decode('utf-8', 'replace'))
 
     def refuse_unreviewed(self, number, head, judged, main=None):
         """Refuse a head whose merge would now change a unit file that is not in `judged`, the changed files it was
