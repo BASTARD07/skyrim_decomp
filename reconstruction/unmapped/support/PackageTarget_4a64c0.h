@@ -5,7 +5,8 @@
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, a_data, a_size, BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_outFormID, a_swapSize, CreateRefHandle17e640: GUESS(low); named as in the merged units
-// GetRefHandle, BGSLoadGameBuffer::ReadRefHandle, BGSLoadGameBuffer::ReadForm, a_out, a_ref: GUESS(low)
+// BGSLoadGameBuffer::ReadRefHandle, BGSLoadGameBuffer::ReadForm, a_out, a_ref: GUESS(low)
+// GetRefHandle: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
