@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4494c0 TESObjectCELL::Function4494c0
+// CI hash: 0x4494c0 ?Function4494c0@TESObjectCELL@@QEAAPEAVBGSAIWorldLocationInteriorCell@@XZ
 // Adapted bodies: none
 #include "TESObjectCELL_4494c0.h"
 
