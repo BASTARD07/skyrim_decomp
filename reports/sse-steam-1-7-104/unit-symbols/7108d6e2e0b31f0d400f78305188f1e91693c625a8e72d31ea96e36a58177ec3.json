@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetMotion@hkaDefaultAnimationControl_bf6670@@QEBAXMAEAUhkQsTransformf_bfd850@@@Z": {
+      "rva": 12543600,
+      "size": 125
+    },
+    "?getExtractedMotionDeltaReferenceFrameInternal@hkaAnimationControl_bfd850@@QEBAXMAEAUhkQsTransformf_bfd850@@MM@Z": {
+      "rva": 12572752,
+      "size": null
+    },
+    "?Apply@MotionMapper_bf6670@@QEBAXAEBUhkQsTransformf_bfd850@@AEAU2@@Z": {
+      "rva": 12509120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetMotion@hkaDefaultAnimationControl_bf6670@@QEBAXMAEAUhkQsTransformf_bfd850@@@Z",
+        "rva": "0xbf6670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getExtractedMotionDeltaReferenceFrameInternal@hkaAnimationControl_bfd850@@QEBAXMAEAUhkQsTransformf_bfd850@@MM@Z",
+        "rva": "0xbfd850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply@MotionMapper_bf6670@@QEBAXAEBUhkQsTransformf_bfd850@@AEAU2@@Z",
+        "rva": "0xbedfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

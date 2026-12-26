@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62dfe11af8eca31fa9a01f4b8ce36cab8a7a90e1b4a69f4587c116e6f6b8f2c4.json",
+  "versions": [
+    {
+      "sha256": "62dfe11af8eca31fa9a01f4b8ce36cab8a7a90e1b4a69f4587c116e6f6b8f2c4",
+      "base": null,
+      "added": [
+        "__imp_strtoul",
+        "?Functiona670e0@@YAXPEAUHandler_a670e0@@PEAUEvent_a670e0@@@Z",
+        "?LookupForm_1e5860@@YAPEAUForm_a670e0@@I@Z",
+        "?g_main_a670e0@@3PEAUMainState_a670e0@@EA",
+        "?g_ui_a670e0@@3PEAUUiState_a670e0@@EA",
+        "?g_player_a670e0@@3PEAUPlayer_a670e0@@EA",
+        "?GetState_6d9250@Player_a670e0@@QEAAHXZ",
+        "?GetMaxLevel_387df0@Form_a670e0@@QEAAHXZ",
+        "?GetEquipped_6d7070@Player_a670e0@@QEAAPEAXXZ",
+        "?GetFallback_6d7090@Player_a670e0@@QEAAPEAXXZ",
+        "?g_equipMgr_a670e0@@3PEAUEquipMgr_a670e0@@EA",
+        "?EquipShout_6dc5d0@EquipMgr_a670e0@@QEAAXPEAUPlayer_a670e0@@PEAUForm_a670e0@@@Z",
+        "?CastShout_6d8df0@Player_a670e0@@QEAAXPEAUForm_a670e0@@HH@Z",
+        "?Complete_98e7b0@Event_a670e0@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}
