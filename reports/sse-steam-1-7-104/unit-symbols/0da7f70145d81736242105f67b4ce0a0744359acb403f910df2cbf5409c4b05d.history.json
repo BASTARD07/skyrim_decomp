@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0da7f70145d81736242105f67b4ce0a0744359acb403f910df2cbf5409c4b05d.json",
+  "versions": [
+    {
+      "sha256": "0da7f70145d81736242105f67b4ce0a0744359acb403f910df2cbf5409c4b05d",
+      "base": null,
+      "added": [
+        "__xmm@0000000000000000000000003f800000",
+        "??0hkbComputeRotationFromAxisAngleModifier@@QEAA@XZ",
+        "??_7hkbNode@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??_7hkbComputeRotationFromAxisAngleModifier@@6B@",
+        "?g_vector19ba810@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

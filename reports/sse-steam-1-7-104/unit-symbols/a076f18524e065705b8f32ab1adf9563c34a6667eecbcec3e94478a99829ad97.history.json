@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a076f18524e065705b8f32ab1adf9563c34a6667eecbcec3e94478a99829ad97.json",
+  "versions": [
+    {
+      "sha256": "a076f18524e065705b8f32ab1adf9563c34a6667eecbcec3e94478a99829ad97",
+      "base": null,
+      "added": [
+        "??0hkbGetWorldFromModelModifier@@QEAA@XZ",
+        "??_7hkbNode@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??_7hkbGetWorldFromModelModifier@@6B@",
+        "?g_vector19ba670@@3UhkVector4@@B",
+        "?g_vector19ba810@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

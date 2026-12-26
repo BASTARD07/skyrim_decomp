@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CheckGlobalTransitions@HkbBehaviorGraph_acfe90@@QEAAXPEAUContext_acfe90@@PEAUEvent_acfe90@@@Z": {
+      "rva": 11337360,
+      "size": 382
+    },
+    "?PtrMapGet_acfe90@@YA_JPEBX_J1@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?CloneNode@HkbBehaviorGraph_acfe90@@QEAAPEAXPEAX@Z": {
+      "rva": 11330544,
+      "size": null
+    },
+    "?TriggerTransition@HkbBehaviorGraph_acfe90@@QEAAXPEAUContext_acfe90@@PEAUTransitionEntry_acfe90@@H@Z": {
+      "rva": 11338160,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CheckGlobalTransitions@HkbBehaviorGraph_acfe90@@QEAAXPEAUContext_acfe90@@PEAUEvent_acfe90@@@Z",
+        "rva": "0xacfe90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PtrMapGet_acfe90@@YA_JPEBX_J1@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneNode@HkbBehaviorGraph_acfe90@@QEAAPEAXPEAX@Z",
+        "rva": "0xace3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TriggerTransition@HkbBehaviorGraph_acfe90@@QEAAXPEAUContext_acfe90@@PEAUTransitionEntry_acfe90@@H@Z",
+        "rva": "0xad01b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
