@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "20ba84fcc4536cdf8febb081ffcb590fa7ce742a1e0c6e9879a1612aad10cf3c",
+        "object_sha256": "b000c29c59cd74d65379667f275b801499e20820a6942aa6243b09982d8e09e6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GFxValue.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51941327158,
+    "run_id": 51998314989,
     "rva": "0x1790ec0",
     "schema": 2,
-    "source_sha256": "7fc48f7adf0ac85bcab433750731ed1e26302ae0bd88d31b7aeffb069a49e1e8",
+    "source_sha256": "b12c932401454a273061c90d5ee2231ce9f0df130d6528353bac8969cd83ad65",
     "status": "pass",
     "symbols": [
       "??__Fg_value3204d38@@YAXXZ"
@@ -106,9 +106,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "b4330c039599b398b9634a7b5b15b65ddca0ae8011ea934fe86242f8930223eb",
+          "code_section_sha256": "8804b83cbde56c8d0cfdf3a6be32cd966ac1cffd13816f8e55d16cb43ea95093",
           "code_sections": 1,
-          "object_sha256": "20ba84fcc4536cdf8febb081ffcb590fa7ce742a1e0c6e9879a1612aad10cf3c"
+          "object_sha256": "b000c29c59cd74d65379667f275b801499e20820a6942aa6243b09982d8e09e6"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -166,13 +166,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-gzyaojwq-abjfgf2z-ymew6qrm-4wpznafy-cbdryo5j-peggh4l2-bcqq",
-            "object_sha256": "20ba84fcc4536cdf8febb081ffcb590fa7ce742a1e0c6e9879a1612aad10cf3c",
+            "map_key": "local-4lh464qt-ksbc3ldo-exvhelyq-jpminfl2-rcepp3qa-kvubg7wn-okxq",
+            "object_sha256": "b000c29c59cd74d65379667f275b801499e20820a6942aa6243b09982d8e09e6",
             "section_name": ".text$yd",
             "section_number": 14,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/bsscaleform/GFxValue_1790e70.cpp",
-            "source_revision": "7fc48f7adf0ac85bcab433750731ed1e26302ae0bd88d31b7aeffb069a49e1e8",
+            "source_revision": "b12c932401454a273061c90d5ee2231ce9f0df130d6528353bac8969cd83ad65",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -201,9 +201,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscaleform/GFxValue_1790e70.cpp",
-          "source_revision": "7fc48f7adf0ac85bcab433750731ed1e26302ae0bd88d31b7aeffb069a49e1e8"
+          "source_revision": "b12c932401454a273061c90d5ee2231ce9f0df130d6528353bac8969cd83ad65"
         },
-        "symbol_map_sha256": "f6e903d83ee1976c1e238fbeda1524f2df1ed24e675686ca368d05dd91374ca2",
+        "symbol_map_sha256": "2763a76d1dbc538f97b34dab588a6a7a6d964e94cd7419fe0cc59912dfd11473",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -214,7 +214,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscaleform/GFxValue_1790e70.cpp",
-    "digest": "7fc48f7adf0ac85bcab433750731ed1e26302ae0bd88d31b7aeffb069a49e1e8",
+    "digest": "b12c932401454a273061c90d5ee2231ce9f0df130d6528353bac8969cd83ad65",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GFxValue.h",
@@ -224,8 +224,8 @@
   },
   "submitter": "schmuck176",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/f6e903d83ee1976c1e238fbeda1524f2df1ed24e675686ca368d05dd91374ca2.json",
-    "sha256": "f6e903d83ee1976c1e238fbeda1524f2df1ed24e675686ca368d05dd91374ca2"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2763a76d1dbc538f97b34dab588a6a7a6d964e94cd7419fe0cc59912dfd11473.json",
+    "sha256": "2763a76d1dbc538f97b34dab588a6a7a6d964e94cd7419fe0cc59912dfd11473"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
