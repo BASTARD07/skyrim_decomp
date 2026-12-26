@@ -10,8 +10,9 @@
 // IDecalRefFunctor, UpdateAllDecalsRefFunctor: CRASHLOGGER_PDB(59818@2026.10.24); destructor names at 0x2d3990 and 0x2dc9d0
 // Function2da2e0, ForEachDecalRef: GUESS(low)
 // TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D, TESObjectCELL::cellState, ::autoWaterLoaded, ::IsInteriorCell, TESForm::GetFormID, BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D, TESObjectCELL::cellState, ::autoWaterLoaded, ::IsInteriorCell, TESForm::GetFormID, BSPortalGraph, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, TESWorldSpace::Function30f620, TESObjectCELL::Function2cbf50, ::Function2dac90, ::Function2c7d20: GUESS(low)
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // LOADED_CELL_DATA::unk10, ::unk18, TESObjectCELL::unk46, ::unk47: GUESS(low)
 #pragma once
 
