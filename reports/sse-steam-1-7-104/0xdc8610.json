@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,31 +27,33 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9ad1af6ade358fe4072b203a94c357e37c1d6b06bbc5cb01eca0cc8caf291187",
+        "object_sha256": "63286e7f8e1a00795219debd711c2b217341a9cc98e4117b4e446391cee00fe5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
           "reconstruction/thirdparty/scaleform/GASTextFormatProto_dc8610.cpp",
           "reconstruction/thirdparty/scaleform/GASTextFormatProto_dc8610.h",
+          "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
           "reconstruction/thirdparty/scaleform/GFxPlaceObjectUnpackedData_dde680.h",
+          "reconstruction/thirdparty/scaleform/GHashSetBase.h",
           "reconstruction/unmapped/support/StringDHcfcc30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
+    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +66,10 @@
     "recipe_sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51998314989,
+    "run_id": 52005098994,
     "rva": "0xdc8610",
     "schema": 2,
-    "source_sha256": "9a2c31044e8ffbb86d7e821c2229aba4f108ec5dd51560f351a098359bbf4b08",
+    "source_sha256": "520f927b995404e51409f39f2a9ed7dd53841f2ebfc8ca5b7fcfea1b5e2c5f5a",
     "status": "pass",
     "symbols": [
       "??0GASTextFormatProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z"
@@ -96,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d1df52e7917c08a1735054b0f4cad1ecab6647d0adab20ce836c719e83a534c3",
           "code_sections": 1,
-          "object_sha256": "9ad1af6ade358fe4072b203a94c357e37c1d6b06bbc5cb01eca0cc8caf291187"
+          "object_sha256": "63286e7f8e1a00795219debd711c2b217341a9cc98e4117b4e446391cee00fe5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASTextFormatProto_dc8610.cpp",
-          "source_revision": "9a2c31044e8ffbb86d7e821c2229aba4f108ec5dd51560f351a098359bbf4b08"
+          "source_revision": "520f927b995404e51409f39f2a9ed7dd53841f2ebfc8ca5b7fcfea1b5e2c5f5a"
         },
         "symbol_map_sha256": "519610204a2eb67ef237f730d43c2bdd283ee12379047c0ba65303f8b7b62913",
         "target": {
@@ -180,13 +182,15 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASTextFormatProto_dc8610.cpp",
-    "digest": "9a2c31044e8ffbb86d7e821c2229aba4f108ec5dd51560f351a098359bbf4b08",
+    "digest": "520f927b995404e51409f39f2a9ed7dd53841f2ebfc8ca5b7fcfea1b5e2c5f5a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
       "reconstruction/thirdparty/scaleform/GASTextFormatProto_dc8610.cpp",
       "reconstruction/thirdparty/scaleform/GASTextFormatProto_dc8610.h",
+      "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
       "reconstruction/thirdparty/scaleform/GFxPlaceObjectUnpackedData_dde680.h",
+      "reconstruction/thirdparty/scaleform/GHashSetBase.h",
       "reconstruction/unmapped/support/StringDHcfcc30.h"
     ]
   },
