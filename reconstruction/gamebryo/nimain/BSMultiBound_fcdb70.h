@@ -374,6 +374,12 @@ static_assert(sizeof(BSNiNode) == 0x128, "BSNiNode size");
 class BSMultiBound : public NiObject
 {
 public:
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    BSMultiBound();  // callee at 0xfcd890, declared only
     ~BSMultiBound() override;  // 00
     virtual bool QWithinPoint(const NiPoint3& a_pos);  // 25
     virtual void Unk_26();                             // 26

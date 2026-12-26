@@ -9,11 +9,17 @@
 // BaseFormComponent, TESForm, BGSEncounterZone, BGSLocation, bhkWorld, TESWorldSpace, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, ExtraDataList, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IDecalRefFunctor, UpdateAllDecalsRefFunctor: CRASHLOGGER_PDB(59818@2026.10.24); destructor names at 0x2d3990 and 0x2dc9d0
 // Function2da2e0, ForEachDecalRef: GUESS(low)
+// TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
+// EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D, TESObjectCELL::cellState, ::autoWaterLoaded, ::IsInteriorCell, TESForm::GetFormID, BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, TESWorldSpace::Function30f620, TESObjectCELL::Function2cbf50, ::Function2dac90, ::Function2c7d20: GUESS(low)
+// LOADED_CELL_DATA::unk10, ::unk18, TESObjectCELL::unk46, ::unk47: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../gamebryo/nimain/NiPointer.h"
 
 // LODRecord: GUESS(low); record whose value member sits at 0x144.
 struct LODRecord {
@@ -53,6 +59,8 @@ extern std::uint32_t gCellLODThreshold;
 
 class BGSLocation;
 class BGSLoadFormBuffer;
+class BSPortalGraph;
+class NiNode;
 class TESFile;
 class TESObjectREFR;
 class bhkWorld;
@@ -175,6 +183,7 @@ public:
     static void      AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);
     TESFile*         GetFile(std::int32_t a_idx = -1) const;
     static TESForm*  LookupByID(std::uint32_t a_formID);
+    std::uint32_t    GetFormID() const { return formID; }
 
     void*         sourceFiles;       // 08
     std::uint32_t formFlags;         // 10
@@ -224,7 +233,9 @@ struct EXTERIOR_DATA {
 
     std::int32_t cellX;  // 00
     std::int32_t cellY;  // 04
-    std::uint8_t unk08[0x18];  // 08
+    std::uint8_t unk08[0x10];  // 08
+    float        worldX;       // 18
+    float        worldY;       // 1C
 };
 
 // INTERIOR_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); XCLL data of an interior cell.
@@ -244,16 +255,17 @@ class TESWorldSpace {
 public:
     // GetLocation: GUESS(low); RVA 0x30e3b0, the location a world space maps to.
     BGSLocation* GetLocation();
+    void         Function30f620();  // callee at 0x30f620, declared only
 
     std::uint8_t      unk00[0x220];     // 00
     BGSEncounterZone* encounterZone;    // 220
 };
 
-// TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value. The image tests
+// TestFormBit: GUESS(low); a flag-word bit test by bit index, taking the word by value. The image tests
 // form flags as a load, a shift by the bit index and a test of the low bit, which this recipe keeps
 // only when the shift count reaches the test through an inlined call; a mask test of the member
 // folds to a test of memory.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+inline bool TestFormBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
@@ -264,7 +276,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 template <class T>
 inline T* ResolveFormRef(const TESForm* a_owner, T* a_raw)
 {
-    if (!TestBit(a_owner->formFlags, 3)) {
+    if (!TestFormBit(a_owner->formFlags, 3)) {
         std::uint32_t id = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(a_raw));
         if (id != 0) {
             TESForm::AddCompileIndex(id, a_owner->GetFile(-1));
@@ -276,7 +288,11 @@ inline T* ResolveFormRef(const TESForm* a_owner, T* a_raw)
 
 // LOADED_CELL_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct LOADED_CELL_DATA {
-    std::uint8_t      unk00[0x160];    // 00
+    NiPointer<BSPortalGraph> portalGraph;  // 00
+    NiPointer<NiNode> cell3D;          // 08
+    NiPointer<NiNode> unk10;           // 10
+    NiPointer<NiNode> unk18;           // 18
+    std::uint8_t      unk20[0x140];    // 20
     BGSEncounterZone* encounterZone;   // 160
     std::uint8_t      unk168[0x10];    // 168
     std::uint32_t     lodValue;        // 178
@@ -317,11 +333,23 @@ public:
     static bool        Function224a90(TESForm* a_form, TESForm*& a_outA, TESForm*& a_outB);
     void               Function2bf580(bool a_set);
     void               Function2bf5c0(bool a_set);
+    bool               IsInteriorCell() const;
+    EXTERIOR_DATA*     GetExteriorData() const;
+    void               GetWorldCoordinates(float& a_x, float& a_y) const;
+    NiNode*            GetCell3D() const;
+    BSPortalGraph*     GetPortalGraph();
+    NiNode*            GetOrCreateCell3D();
+    void               Function2cbf50();  // callee at 0x2cbf50, declared only
+    void               Function2dac90();  // callee at 0x2dac90, declared only
+    void               Function2c7d20();  // callee at 0x2c7d20, declared only
 
     std::uint8_t       unk20[0x20];        // 20 - TESFullName base
     std::uint16_t      cellFlags;          // 40
     std::uint16_t      cellGameFlags;      // 42
-    std::uint8_t       unk44[4];           // 44
+    std::uint8_t       cellState;          // 44
+    bool               autoWaterLoaded;    // 45
+    std::uint8_t       unk46;              // 46
+    std::uint8_t       unk47;              // 47
     ExtraDataList      extraList;          // 48
     std::uint8_t       unk60[8];           // 60
     CellData           cellData;           // 68

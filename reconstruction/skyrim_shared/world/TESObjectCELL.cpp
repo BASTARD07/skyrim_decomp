@@ -126,11 +126,11 @@ void TESObjectCELL::Function2bb150(bool a_set)
 bool TESObjectCELL::Function2bf600() const
 {
     std::uint16_t flags = cellFlags;
-    if (TestBit(flags, 5)) {
+    if (TestFormBit(flags, 5)) {
         return true;
     }
 
-    if (TestBit(flags, 6)) {
+    if (TestFormBit(flags, 6)) {
         return true;
     }
 
