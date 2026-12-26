@@ -6,6 +6,7 @@
 // 0xa9d340 scan_tree
 // CI hash: 0xa9d340 ?scan_tree@@YAXPEAUinternal_state@@PEAUct_data_s@@H@Z
 // Adapted bodies: scan_tree.
+// scan_tree: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) holds a similar body, as does momusdigital/f3_decomp; nothing here was adapted from either
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp resembles scan_tree (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp resembles scan_tree (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "FreeFunction_a9d340.h"
