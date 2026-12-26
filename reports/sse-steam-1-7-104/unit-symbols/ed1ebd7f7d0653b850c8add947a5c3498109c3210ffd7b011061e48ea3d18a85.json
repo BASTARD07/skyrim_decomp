@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-7arjvj2m-qcdibdez-5x5ulcac-vzgpocmq-h3tefx4l-gjnryapo-bw4a": {
+      "rva": 717472,
+      "size": 293
+    },
+    "?GetType1_89d640@@YAIXZ": {
+      "rva": 9033280,
+      "size": null
+    },
+    "??_7AutoReg1_af2a0@@6B@": {
+      "rva": 26592448,
+      "size": null
+    },
+    "local-d64cgxtr-bzwvwgj6-lkrjpsaw-glfh32yk-3wutbedi-tra2rfw3-qtkq": {
+      "rva": 52777200,
+      "size": null
+    },
+    "?GetMgr1_89e370@@YAPEAUMgr1_af2a0@@XZ": {
+      "rva": 9036656,
+      "size": null
+    },
+    "?Insert@?$Table_af2a0@UCreator1_af2a0@@@@QEAA_NAEBIAEBQEBUCreator1_af2a0@@PEA_N@Z": {
+      "rva": 5125024,
+      "size": null
+    },
+    "??_7Mid1_af2a0@@6B@": {
+      "rva": 26592512,
+      "size": null
+    },
+    "??_7AutoReg2_af2a0@@6B@": {
+      "rva": 26592544,
+      "size": null
+    },
+    "?GetMgr2_4fa1b0@@YAPEAUMgr2_af2a0@@XZ": {
+      "rva": 5218736,
+      "size": null
+    },
+    "?Insert@?$Table_af2a0@UCreator2_af2a0@@@@QEAA_NAEBIAEBQEBUCreator2_af2a0@@PEA_N@Z": {
+      "rva": 5190816,
+      "size": null
+    },
+    "?GetType3_89d400@@YAIXZ": {
+      "rva": 9032704,
+      "size": null
+    },
+    "??_7AutoReg3_af2a0@@6B@": {
+      "rva": 26592600,
+      "size": null
+    },
+    "?GetMgr3_80dc90@@YAPEAUMgr3_af2a0@@XZ": {
+      "rva": 8445072,
+      "size": null
+    },
+    "?Insert@?$Table_af2a0@UCreator3_af2a0@@@@QEAA_NAEBIAEBQEBUCreator3_af2a0@@PEA_N@Z": {
+      "rva": 8443632,
+      "size": null
+    },
+    "??_7Combined_af2a0@@6BMid1_af2a0@@@": {
+      "rva": 26592696,
+      "size": null
+    },
+    "??_7Combined_af2a0@@6BAutoReg2_af2a0@@@": {
+      "rva": 26592728,
+      "size": null
+    },
+    "??_7Combined_af2a0@@6BMid3_af2a0@@@": {
+      "rva": 26592752,
+      "size": null
+    },
+    "local-ifxcio2r-ny34fpxp-6ajxetgn-z3rb47lm-oq4iz2s3-fepxxeg7-4qoq": {
+      "rva": 24781376,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1Mid1_af2a0@@UEAA@XZ": {
+      "rva": 9029168,
+      "size": null
+    },
+    "??1AutoReg2_af2a0@@UEAA@XZ": {
+      "rva": 9029136,
+      "size": null
+    },
+    "??1Creator1_af2a0@@UEAA@XZ": {
+      "rva": 9029248,
+      "size": null
+    },
+    "??1Creator2_af2a0@@UEAA@XZ": {
+      "rva": 5191760,
+      "size": null
+    },
+    "??1Creator3_af2a0@@UEAA@XZ": {
+      "rva": 9029216,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-7arjvj2m-qcdibdez-5x5ulcac-vzgpocmq-h3tefx4l-gjnryapo-bw4a",
+        "rva": "0xaf2a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetType1_89d640@@YAIXZ",
+        "rva": "0x89d640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7AutoReg1_af2a0@@6B@",
+        "rva": "0x195c4c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-d64cgxtr-bzwvwgj6-lkrjpsaw-glfh32yk-3wutbedi-tra2rfw3-qtkq",
+        "rva": "0x32550f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMgr1_89e370@@YAPEAUMgr1_af2a0@@XZ",
+        "rva": "0x89e370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@?$Table_af2a0@UCreator1_af2a0@@@@QEAA_NAEBIAEBQEBUCreator1_af2a0@@PEA_N@Z",
+        "rva": "0x4e33a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Mid1_af2a0@@6B@",
+        "rva": "0x195c500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7AutoReg2_af2a0@@6B@",
+        "rva": "0x195c520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMgr2_4fa1b0@@YAPEAUMgr2_af2a0@@XZ",
+        "rva": "0x4fa1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@?$Table_af2a0@UCreator2_af2a0@@@@QEAA_NAEBIAEBQEBUCreator2_af2a0@@PEA_N@Z",
+        "rva": "0x4f34a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetType3_89d400@@YAIXZ",
+        "rva": "0x89d400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7AutoReg3_af2a0@@6B@",
+        "rva": "0x195c558",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMgr3_80dc90@@YAPEAUMgr3_af2a0@@XZ",
+        "rva": "0x80dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@?$Table_af2a0@UCreator3_af2a0@@@@QEAA_NAEBIAEBQEBUCreator3_af2a0@@PEA_N@Z",
+        "rva": "0x80d6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Combined_af2a0@@6BMid1_af2a0@@@",
+        "rva": "0x195c5b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Combined_af2a0@@6BAutoReg2_af2a0@@@",
+        "rva": "0x195c5d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Combined_af2a0@@6BMid3_af2a0@@@",
+        "rva": "0x195c5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-ifxcio2r-ny34fpxp-6ajxetgn-z3rb47lm-oq4iz2s3-fepxxeg7-4qoq",
+        "rva": "0x17a2240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Mid1_af2a0@@UEAA@XZ",
+        "rva": "0x89c630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoReg2_af2a0@@UEAA@XZ",
+        "rva": "0x89c610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Creator1_af2a0@@UEAA@XZ",
+        "rva": "0x89c680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Creator2_af2a0@@UEAA@XZ",
+        "rva": "0x4f3850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Creator3_af2a0@@UEAA@XZ",
+        "rva": "0x89c660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -3143,8 +3143,10 @@ class PoolTests(WorkDir):
             seen['public'] = public
             return [9], [10]
         with mock.patch('claims.git_json', return_value={'functions': []}) as read, \
-                mock.patch('claims.sweep', side_effect=fake_sweep):
+                mock.patch('claims.sweep', side_effect=fake_sweep), \
+                mock.patch('claims.close_idle_drafts', return_value=[]) as drafts:
             self.assertEqual(bot.close_done_claims(), ([9], [10]))
+        drafts.assert_called_once()
         read.assert_called_once_with(bot.tree, 'origin/main')
         self.assertEqual(seen['public'], {'functions': []})
         self.assertEqual(bot.calls[-1][:4], ['git', 'fetch', '--quiet', 'origin'])

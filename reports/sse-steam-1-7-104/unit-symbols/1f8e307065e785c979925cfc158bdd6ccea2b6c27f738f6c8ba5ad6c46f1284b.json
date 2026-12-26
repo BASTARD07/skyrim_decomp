@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3fe0000000000000": {
+      "rva": 26701472,
+      "size": null
+    },
+    "__real@4034000000000000": {
+      "rva": 26680288,
+      "size": null
+    },
+    "?Functiondc06b0@@YAXPEAUFnCall_dc06b0@@@Z": {
+      "rva": 14419632,
+      "size": 361
+    },
+    "?DropRefs@Value_dc06b0@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?GetMovieRoot@Env_dc06b0@@QEAAPEAVMovieRoot_dc06b0@@XZ": {
+      "rva": 13794672,
+      "size": null
+    },
+    "?Arg@FnCall_dc06b0@@QEAAPEAUValue_dc06b0@@H@Z": {
+      "rva": 13682672,
+      "size": null
+    },
+    "?ToNumber@Value_dc06b0@@QEBANPEAUEnv_dc06b0@@@Z": {
+      "rva": 13688976,
+      "size": null
+    },
+    "??0PointObj_dc06b0@@QEAA@PEAUEnv_dc06b0@@@Z": {
+      "rva": 14346512,
+      "size": null
+    },
+    "floor": {
+      "rva": 22714990,
+      "size": null
+    },
+    "?SetNumbers@PointObj_dc06b0@@QEAAXPEAUEnv_dc06b0@@PEBUPointPair_dc06b0@@@Z": {
+      "rva": 14350688,
+      "size": null
+    },
+    "?SetAsObject@Value_dc06b0@@QEAAXPEAUPointObj_dc06b0@@@Z": {
+      "rva": 13686480,
+      "size": null
+    },
+    "?ReleaseInternal@PointObj_dc06b0@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3fe0000000000000",
+        "rva": "0x1976ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@4034000000000000",
+        "rva": "0x1971be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondc06b0@@YAXPEAUFnCall_dc06b0@@@Z",
+        "rva": "0xdc06b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs@Value_dc06b0@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMovieRoot@Env_dc06b0@@QEAAPEAVMovieRoot_dc06b0@@XZ",
+        "rva": "0xd27d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Arg@FnCall_dc06b0@@QEAAPEAUValue_dc06b0@@H@Z",
+        "rva": "0xd0c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToNumber@Value_dc06b0@@QEBANPEAUEnv_dc06b0@@@Z",
+        "rva": "0xd0e090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0PointObj_dc06b0@@QEAA@PEAUEnv_dc06b0@@@Z",
+        "rva": "0xdae910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "floor",
+        "rva": "0x15a9a6e",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetNumbers@PointObj_dc06b0@@QEAAXPEAUEnv_dc06b0@@PEBUPointPair_dc06b0@@@Z",
+        "rva": "0xdaf960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAsObject@Value_dc06b0@@QEAAXPEAUPointObj_dc06b0@@@Z",
+        "rva": "0xd0d6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseInternal@PointObj_dc06b0@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

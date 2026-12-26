@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5faa4cb3c8ba00659428afd0e5f5ac07efe4db671d327c60da8f859e7318f353.json",
+  "versions": [
+    {
+      "sha256": "5faa4cb3c8ba00659428afd0e5f5ac07efe4db671d327c60da8f859e7318f353",
+      "base": null,
+      "added": [
+        "?Function4aa630@@YAXPEAUSelf_4aa630@@PEAUForm_4aa630@@@Z",
+        "?g_rtti_4aa630@@3URtti_4aa630@@B",
+        "?GetWorld@Cell_4aa630@@QEAAPEAUWorld_4aa630@@XZ",
+        "?GetCollisionFilterInfo@Actor_4aa630@@QEAAPEAUFilterInfo_4aa630@@PEAU2@@Z",
+        "?ApplyFilter@Node_4aa630@@QEAAXG_N0@Z"
+      ]
+    }
+  ]
+}
