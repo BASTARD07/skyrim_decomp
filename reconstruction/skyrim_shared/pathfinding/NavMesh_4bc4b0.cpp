@@ -15,7 +15,7 @@ void NavMesh::Function4bc4b0(Transform4bc4b0* transform)
         auto* end = vertices + count;
         while (current != end) {
             Point4bc4b0 scaled = {current->x * transform->scale, current->y * transform->scale, current->z * transform->scale};
-            transform->Apply(&transform->translation, true, &scaled, current);
+            Transform4bc4b0::Apply(*transform, transform->translation, 1, &scaled, current);
             ++current;
         }
     }
