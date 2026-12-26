@@ -6,7 +6,7 @@
 // g_MovementHandlerAgentPlayerControlsRegistration: GUESS(low); the name the merged unit of its teardown (0x179dab0) uses
 // 0xa84f0 g_MovementHandlerAgentPlayerControlsRegistration (initialiser)
 // CI hash: 0xa84f0 ??__Eg_MovementHandlerAgentPlayerControlsRegistration@@YAXXZ
-#include "AutoRegisterMovementAgentCreator_a84f0.h"
+#include "FreeFunction_a84f0.h"
 
 // Registers a creator of MovementHandlerAgentPlayerControls objects with the agent manager and registers its type number.
 static AutoRegisterMovementAgentCreator_a83b0<MovementHandlerAgentPlayerControls> g_MovementHandlerAgentPlayerControlsRegistration(
