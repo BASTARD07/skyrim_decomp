@@ -16,6 +16,8 @@
 // InitializeDataComponent, ClearDataComponent, CopyComponent, InitializeData, ClearData, GetFullNameLength, GetFullName, GetModel, SetModel, GetAsModelTextureSwap, HasKeyword, GetDefaultKeyword, HandleOpen, HandleClose, a_rhs, a_model, a_keyword, a_target, a_activator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, data, keywords, numKeywords, boundData, boundMin, boundMax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles and textures are kept as bare pointers
 // fileOffset, descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::LoadData, a_file, a_data, a_size: GUESS(low)
+// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared here
 // SetFormFlag: GUESS(low); the TESForm helper at 0x1e60b0, named as in most merged units
 // a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -48,6 +50,7 @@
 #include "ConcreteFormFactory.h"
 
 class BGSKeyword;
+class TESFile;
 class TESObjectREFR;
 struct DestructibleObjectData;
 struct TESConditionItem;
@@ -116,6 +119,9 @@ public:
 
     // Sets or clears the record flag of an initialised form.
     void SetFormFlag(bool a_set);  // callee at 0x1e60b0
+
+    // Reads the data of a record and the values of the form's components from the current part of a file.
+    void LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size);  // compared: 0x1e37d0
 
     void* sourceFiles;              // 08
     std::uint32_t formFlags;        // 10

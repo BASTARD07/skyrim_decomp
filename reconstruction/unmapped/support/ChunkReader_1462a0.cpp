@@ -47,6 +47,8 @@
 // Adapted bodies: none.
 #include "ChunkReader_1462a0.h"
 
+#include "gamebryo/nimain/NiQuatTransform.h"
+
 // The functions the image keeps out of line; the body is in the template. They are grouped by shape, not by a known original file.
 template void ChunkReader::Read<Value1462a0>(Value1462a0&);
 template void ChunkReader::Read<Value1462d0>(Value1462d0&);

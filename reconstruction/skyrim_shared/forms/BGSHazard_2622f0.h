@@ -13,6 +13,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/audio/BGSAcousticSpace_315bf0.h"
+#include "skyrim_shared/forms/BGSHazardData.h"
 
 class MagicItem : public TESForm
 {
@@ -64,20 +65,7 @@ public:
 static_assert(sizeof(TESImageSpaceModifiableForm) == 0x10, "TESImageSpaceModifiableForm size");
 
 // What a hazard does. The four references hold form IDs until the form is initialized.
-struct BGSHazardData
-{
-    std::uint32_t           limit;             // 00
-    float                   radius;            // 04
-    float                   lifetime;          // 08
-    float                   imageSpaceRadius;  // 0C
-    float                   targetInterval;    // 10
-    std::uint32_t           flags;             // 14
-    MagicItem*              spell;             // 18
-    TESObjectLIGH*          light;             // 20
-    BGSImpactDataSet*       impactDataSet;     // 28
-    BGSSoundDescriptorForm* sound;             // 30
-};
-static_assert(sizeof(BGSHazardData) == 0x38, "BGSHazardData size");
+// BGSHazardData: from skyrim_shared/forms/BGSHazardData.h
 
 class BGSHazard :
     public TESBoundObject,
