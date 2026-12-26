@@ -17,21 +17,8 @@
 // g_healthSetPct3256718, g_magickaSetPct3256720, g_staminaSetPct3256728, g_shoutSetPct3256730, g_shoutSetBlinking3256738, g_magickaSetBlinking3256740, g_staminaSetBlinking3256748, g_staminaFadeOut3256750: GUESS(low); named after the members they fill
 // kInterfaceContext, kPartCount, kScaleMode, kDepthPriority: GUESS(low)
 // a_view, a_value, a_event, a_sender, experience, nextExperience, context, messageContext, notifications, marker, data: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// BSTArray, push_back: from bscore/BSTArray_73c7e0.h, labelled there
-// BSTEventSink, BSEventNotifyControl: from bscore/BSTEventSink.h, labelled there
-// BSTEventSource, AddEventSink: from bscore/BSTEventSource_771060.h, labelled there
-// BSInputDeviceManager, remoteGamepadSource: from bsinput/BSInputDeviceManager_cf9840.h, labelled there
-// BSScaleformManager, LoadMovie: from bsscaleform/BSScaleformManager_1170310.h, labelled there
-// GFxMovieView, GPtr, GFxValue, Invoke: from bsscaleform/GFxMovieView_907130.h, labelled there
-// IOManager, Functionfc7090, Functionfc70d0, TESObjectREFR: from bsscript/GameFunctions_35e390.h, labelled there
-// ControlMap, userEventSource: from skyrim/controls/ControlMap_cf1770.h, labelled there
+// AutoMemContext, BSTArray, push_back, BSTEventSink, BSEventNotifyControl, BSTEventSource, AddEventSink, BSInputDeviceManager, remoteGamepadSource, BSScaleformManager, LoadMovie, GFxMovieView, GPtr, GFxValue, Invoke, IOManager, Functionfc7090, Functionfc70d0, TESObjectREFR, ControlMap, userEventSource, IMenu, uiMovie, menuFlags, depthPriority, PlayerCharacter, GetSkills, Function78dc60, g_player3230778, HUDData, HUD_MESSAGE_TYPE, kUnk31, type, UIMessageQueue, AddMessage, InterfaceStrings, RefHandle, ActorValue, kHealth, kMagicka, kStamina: from bscore/AutoMemContext.h, bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h, skyrim/interface/UIMessageQueue.h, skyrim_shared/refs/RefHandleCreator_17e640.h, skyrim_shared/actors/Character_6c6380.h, labelled there
 // HUDObject, ClearRoot, HUDObject::view, HUDObject::root, HUDMeter, BSFixedString, setPctName, setBlinkingName, fadeOutName: from skyrim/interface/HUDMeter_937ba0.h, labelled there (names from CrashLogger PDB among them)
-// IMenu, uiMovie, menuFlags, depthPriority: from skyrim/interface/IMenu_99bbf0.h, labelled there
-// PlayerCharacter, GetSkills, Function78dc60, g_player3230778, HUDData, HUD_MESSAGE_TYPE, kUnk31, type: from skyrim/interface/SendHUDMessage_934f90.h, labelled there
-// UIMessageQueue, AddMessage, InterfaceStrings: from skyrim/interface/UIMessageQueue.h, labelled there
-// RefHandle: from skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there
-// ActorValue, kHealth, kMagicka, kStamina: from skyrim_shared/actors/Character_6c6380.h, labelled there
 #pragma once
 
 #include <cstddef>

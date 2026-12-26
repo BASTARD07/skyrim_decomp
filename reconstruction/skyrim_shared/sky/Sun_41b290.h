@@ -18,16 +18,7 @@
 // SetScale, a_object, a_scale: GUESS(low)
 // kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
 // a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
-// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
-// Unlockeac790, Functioneac790: from bscore/Unlockeac790.h, labelled there
-// Setting, data, f: from bsmain/Setting_69bc90.h, labelled there
-// BSSkyShaderProperty, unkC0: from bsshader/BSSkyShaderProperty_1552f50.h, labelled there
-// BSGeometry, SetupGeometry, shaderProperty: from gamebryo/nimain/BSGeometry_efc9f0.h, labelled there
-// NiNode, NiBillboardNode, AttachChild, SetFaceMode: from gamebryo/nimain/NiBillboardNode_f02e10.h, labelled there
-// NiColor: from gamebryo/nimain/NiColor_ef2e80.h, labelled there
-// NiGeometryData, TPtrAllocation, AllocateVertices, AllocateNormals, AllocateColors, AllocateTextures, NiPoint2, NiColorA: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
-// NiPoint3: from gamebryo/nimain/NiTransform_f09600.h, labelled there
-// NiPointer: from gamebryo/nimain/NiPointer_ef9cc0.h, labelled there
+// MemoryManager, Allocate, Instance, Unlockeac790, Functioneac790, Setting, data, f, BSSkyShaderProperty, unkC0, BSGeometry, SetupGeometry, shaderProperty, NiNode, NiBillboardNode, AttachChild, SetFaceMode, NiColor, NiGeometryData, TPtrAllocation, AllocateVertices, AllocateNormals, AllocateColors, AllocateTextures, NiPoint2, NiColorA, NiPoint3, NiPointer: from bscore/MemoryManager.h, bscore/Unlockeac790.h, bsmain/Setting_69bc90.h, bsshader/BSSkyShaderProperty_1552f50.h, gamebryo/nimain/BSGeometry_efc9f0.h, gamebryo/nimain/NiBillboardNode_f02e10.h, gamebryo/nimain/NiColor_ef2e80.h, gamebryo/nimain/NiGeometryData_ef9cc0.h, gamebryo/nimain/NiTransform_f09600.h, gamebryo/nimain/NiPointer_ef9cc0.h, labelled there
 #pragma once
 
 #include <cstddef>
