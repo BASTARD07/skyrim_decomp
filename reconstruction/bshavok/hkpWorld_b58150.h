@@ -8,6 +8,7 @@
 // hkpPendingOperation_b58150, hkpBodyOperation_b58150, storage, m_pending, m_next, m_bodyOperations, m_islandMerges, m_config, a_collector, a_class: GUESS(low) STANDIN
 // hkStatisticsCollector, PopDir, PushDir, addChildObject, m_clientData: from hkStatisticsCollector.h, labelled there
 // g_*Name: GUESS(low); texts of the game, referred to by address
+// kCriticalSectionSize, kSimulationJobDataSize, kPendingQueuesInfoSize, kOperationQueueSize, kBroadPhaseDispatcherSize, kEntityListenerSize, kPhantomListenerSize, kBorderListenerSize, kCollisionInputSize, kAgentConfigSize: GUESS(low)
 // unk00, unk08, queue, pending, i: GUESS(low)
 // Adapted bodies: none
 #pragma once
@@ -58,6 +59,18 @@ extern const char g_pstSimLisPtrName[];  // data at 0x19f5358
 extern const char g_pstIntLisPtrName[];  // data at 0x19f5368
 extern const char g_pstColLisPtrName[];  // data at 0x19f5378
 extern const char g_collLisPtrName[];  // data at 0x19f5388
+
+// Bytes that the statistics report for each object counted on its own.
+constexpr int kCriticalSectionSize = 0x28;
+constexpr int kSimulationJobDataSize = 0x170;
+constexpr int kPendingQueuesInfoSize = 0x20;
+constexpr int kOperationQueueSize = 0x38;
+constexpr int kBroadPhaseDispatcherSize = 0x218;
+constexpr int kEntityListenerSize = 0x20;
+constexpr int kPhantomListenerSize = 0x18;
+constexpr int kBorderListenerSize = 0x18;
+constexpr int kCollisionInputSize = 0xA0;
+constexpr int kAgentConfigSize = 0x10;
 
 // The size is what the statistics add up per queued operation.
 struct hkpPendingOperation_b58150

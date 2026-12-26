@@ -34,11 +34,11 @@ void hkbStateMachine::initTransitionIntervals(const TransitionInfoArray* a_trans
         const std::uint16_t entryFlags = a_transitions->transitions._data[i].flags;
         const TransitionInfo& entry = a_transitions->transitions._data[i];
         std::uint8_t marks = 0;
-        if (entryFlags & 2) {
-            InitIntervalMark(entry.initiateInterval, 2, marks);
+        if (entryFlags & kInitiateInterval) {
+            InitIntervalMark(entry.initiateInterval, kInitiateInterval, marks);
         }
-        if (entryFlags & 1) {
-            InitIntervalMark(entry.triggerInterval, 1, marks);
+        if (entryFlags & kTriggerInterval) {
+            InitIntervalMark(entry.triggerInterval, kTriggerInterval, marks);
         }
         a_flags._data[i] = marks;
     }

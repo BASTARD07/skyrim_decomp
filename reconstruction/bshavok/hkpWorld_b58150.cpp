@@ -10,6 +10,7 @@
 // Reports the memory of the world and of what it owns.
 void hkpWorld::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
+    // The collision input is the client data of the collector while the parts are reported.
     a_collector->m_clientData = collisionInput;
 
     a_collector->AddArray(g_activeIslandsName, activeSimulationIslands);
@@ -27,17 +28,17 @@ void hkpWorld::CalcContentStatistics(hkStatisticsCollector* a_collector, const h
     }
 
     if (modifyConstraintCriticalSection) {
-        AddClassObject(a_collector, g_modifyConstraintCriticalSectionName, modifyConstraintCriticalSection, 0x28, 0);
+        AddClassObject(a_collector, g_modifyConstraintCriticalSectionName, modifyConstraintCriticalSection, kCriticalSectionSize, 0);
     }
-    AddClassObject(a_collector, g_islandDirtyListCriticalSectionName, islandDirtyListCriticalSection, 0x28, 0);
+    AddClassObject(a_collector, g_islandDirtyListCriticalSectionName, islandDirtyListCriticalSection, kCriticalSectionSize, 0);
     if (propertyMasterLock) {
-        AddClassObject(a_collector, g_propertyMasterLockName, propertyMasterLock, 0x28, 0);
+        AddClassObject(a_collector, g_propertyMasterLockName, propertyMasterLock, kCriticalSectionSize, 0);
     }
-    AddClassObject(a_collector, g_multithreadedSimulationJobDataName, multithreadedSimulationJobData, 0x170, 0);
+    AddClassObject(a_collector, g_multithreadedSimulationJobDataName, multithreadedSimulationJobData, kSimulationJobDataSize, 0);
 
     for (const hkpDebugInfoOnPendingOperationQueues* queue = pendingOperationQueues; queue; queue = queue->m_next) {
         // NOTE: original counts the first queue of the list on every pass, not the one the loop has reached.
-        AddClassObject(a_collector, g_pendingOperationQueuesName, pendingOperationQueues, 0x20, 0);
+        AddClassObject(a_collector, g_pendingOperationQueuesName, pendingOperationQueues, kPendingQueuesInfoSize, 0);
         const hkArray<hkpPendingOperation_b58150>* pending = pendingOperationQueues->m_pending;
         if (pending) {
             a_collector->AddArray(g_pendingOperationQueuesArrayName, *pending);
@@ -48,7 +49,7 @@ void hkpWorld::CalcContentStatistics(hkStatisticsCollector* a_collector, const h
     a_collector->addChildObject(g_simulationName, simulation, nullptr);
     a_collector->AddArray(g_dirtyIslPtrName, dirtySimulationIslands);
     a_collector->addChildObject(g_maintnceMgrName, maintenanceMgr, nullptr);
-    AddClassObject(a_collector, g_opQueueName, pendingOperations, 0x38, 0);
+    AddClassObject(a_collector, g_opQueueName, pendingOperations, kOperationQueueSize, 0);
     a_collector->PushDir(g_opQueueName);
     a_collector->AddArray(g_islandMergesName, pendingOperations->m_islandMerges);
     a_collector->AddArray(g_bodyOperationsName, pendingOperations->m_bodyOperations);
@@ -56,13 +57,13 @@ void hkpWorld::CalcContentStatistics(hkStatisticsCollector* a_collector, const h
     a_collector->addChildObject(g_broadPhaseBorderName, broadPhaseBorder, nullptr);
     a_collector->PushDir(g_collideName);
     a_collector->addChildObject(g_broadphaseName, broadPhase, nullptr);
-    AddClassObject(a_collector, g_bpDispatchName, broadPhaseDispatcher, 0x218, 0);
-    AddClassObject(a_collector, g_bpDispatchName, entityEntityBroadPhaseListener, 0x20, 0);
-    AddClassObject(a_collector, g_bpDispatchName, phantomBroadPhaseListener, 0x18, 0);
-    AddClassObject(a_collector, g_bpDispatchName, broadPhaseBorderListener, 0x18, 0);
-    AddClassObject(a_collector, g_collInputName, collisionInput, 0xA0, 0);
+    AddClassObject(a_collector, g_bpDispatchName, broadPhaseDispatcher, kBroadPhaseDispatcherSize, 0);
+    AddClassObject(a_collector, g_bpDispatchName, entityEntityBroadPhaseListener, kEntityListenerSize, 0);
+    AddClassObject(a_collector, g_bpDispatchName, phantomBroadPhaseListener, kPhantomListenerSize, 0);
+    AddClassObject(a_collector, g_bpDispatchName, broadPhaseBorderListener, kBorderListenerSize, 0);
+    AddClassObject(a_collector, g_collInputName, collisionInput, kCollisionInputSize, 0);
     if (collisionInput) {
-        AddClassObject(a_collector, g_collisionAgentConfigName, collisionInput->m_config, 0x10, 0);
+        AddClassObject(a_collector, g_collisionAgentConfigName, collisionInput->m_config, kAgentConfigSize, 0);
     }
     a_collector->addChildObject(g_filterName, collisionFilter, nullptr);
     a_collector->addChildObject(g_convexListFilterName, convexListFilter, nullptr);

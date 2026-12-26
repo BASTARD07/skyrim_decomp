@@ -14,7 +14,7 @@ bool TESObjectCELL::Function2c4400(const NiPoint3& start, const NiPoint3& end)
 {
     int cellX;
     int cellY;
-    if (!(cellFlags & 1) && cellData.exterior) {
+    if (!(cellFlags & kInteriorFlag) && cellData.exterior) {
         cellX = cellData.exterior->cellX;
         cellY = cellData.exterior->cellY;
     } else {
@@ -29,10 +29,10 @@ bool TESObjectCELL::Function2c4400(const NiPoint3& start, const NiPoint3& end)
     }
     NiPoint3 hit(0.0f, 0.0f, 0.0f);
     GridRect rect;
-    rect.left = cellX << 12;
-    rect.bottom = cellY << 12;
-    rect.right = rect.left + 0x1000;
-    rect.top = rect.bottom + 0x1000;
+    rect.left = cellX << kCellShift;
+    rect.bottom = cellY << kCellShift;
+    rect.right = rect.left + kCellSize;
+    rect.top = rect.bottom + kCellSize;
     if (!FunctionFccc30(&rect, const_cast<NiPoint3*>(&start), const_cast<NiPoint3*>(&end), &hit.x)) {
         return false;
     }

@@ -42,8 +42,8 @@ struct CellLoadManager_34fb00
 extern CellLoadManager_34fb00* g_219e5e8;    // data at 0x219e5e8
 extern TES_34fb00*             g_tes32303b8;  // data at 0x32303b8
 
-// Puts a reference back: an actor to the reference given as target, where it has a process; anything else to the target's
-// position or to none, loading or unloading what the cell it is in asks for.
+// Puts a reference back. With a target, an actor that has a process is sent there; anything else is handed the target's
+// position, or a call without one when no target was given, and more calls follow from what TES says about its cell.
 bool Cmd_ResetReference_Execute_34fb00(const SCRIPT_PARAMETER* paramInfo, ScriptData* scriptData, TESObjectREFR* thisObj,
                                        TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result,
                                        std::uint32_t& opcodeOffset);

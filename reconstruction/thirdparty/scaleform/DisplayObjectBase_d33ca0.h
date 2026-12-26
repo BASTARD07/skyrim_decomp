@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // DisplayObjectBase: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GMatrix2D: STANDIN GUESS(low)
-// DisplayObjectBase::GetRootRelativeMatrix, DisplayObjectBase::parent, DisplayObjectBase::matrix, GMatrix2D::Prepend, GMatrix2D::SetIdentity, GMatrix2D::data, GMatrix2D::EncloseTransform, DisplayObjectBase::Slot01 to Slot3C, DisplayObjectBase::GetBounds, GRect, out, other, result, source, unk10, unk38: GUESS(low)
+// DisplayObjectBase::GetRootRelativeMatrix, DisplayObjectBase::parent, DisplayObjectBase::matrix, GMatrix2D::Prepend, GMatrix2D::SetIdentity, GMatrix2D::data, GMatrix2D::EncloseTransform, DisplayObjectBase::Slot01 to Slot3C, DisplayObjectBase::GetBounds, out, other, result, source, unk10, unk38: GUESS(low)
 // GRefCountNTSImpl: from GRefCountNTSImpl.h, labelled there
+// GRect: from GFxShapeBase_e24930.h, labelled there
 // Adapted bodies: none
 #pragma once
 #include <cstddef>
@@ -37,7 +38,7 @@ struct GMatrix2D {
 };
 static_assert(sizeof(GMatrix2D) == 0x18, "GMatrix2D size is 0x18");
 
-// A counted object; the virtual functions before GetBounds are not identified.
+// A counted object; slot 00 is the inherited destructor, the other virtual functions before GetBounds are not identified.
 class DisplayObjectBase : public GRefCountNTSImpl {
 public:
     virtual void Slot01();
