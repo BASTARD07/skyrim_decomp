@@ -43235,6 +43235,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/ProcessLists_780ec0` | `ProcessLists::SetSystemTimeClock` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x780ec0` / 87 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x780ec0.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_780f20` | `ProcessLists::Function780f20` (GUESS) | `sse-steam-1-7-104` / `0x780f20` / 156 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x780f20.json` | matched | full | - |
 | `skyrim_shared/actors/ProcessLists_780fd0` | `ProcessLists::Function780fd0` (GUESS) | `sse-steam-1-7-104` / `0x780fd0` / 176 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x780fd0.json` | matched | full | - |
+| `skyrim/ai/ProcessLists_781090` | `Function781090` (GUESS) | `sse-steam-1-7-104` / `0x781090` / 305 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x781090.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_7811d0` | `Function7811d0` (GUESS) | `sse-steam-1-7-104` / `0x7811d0` / 258 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7811d0.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_7812e0` | `Function7812e0` (GUESS) | `sse-steam-1-7-104` / `0x7812e0` / 369 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7812e0.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_781460` | `Function781460` (GUESS) | `sse-steam-1-7-104` / `0x781460` / 323 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x781460.json` | matched | full | - |
@@ -43284,6 +43285,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/ProcessLists_786930` | `Function786930` (GUESS) | `sse-steam-1-7-104` / `0x786930` / 263 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x786930.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_786a40` | `Function786a40` (GUESS) | `sse-steam-1-7-104` / `0x786a40` / 494 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x786a40.json` | matched | full | - |
 | `unmapped/leaves/LeafForward786c40` | `LeafForward786c40::Forward` (GUESS) | `sse-steam-1-7-104` / `0x786c40` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x786c40.json` | matched | family | open |
+| `skyrim/ai/ProcessLists_786c50` | `Function786c50` (GUESS) | `sse-steam-1-7-104` / `0x786c50` / 286 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x786c50.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_786d80` | `Function786d80` (GUESS) | `sse-steam-1-7-104` / `0x786d80` / 499 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x786d80.json` | matched | full | - |
 | `unmapped/support/FreeFunction_787b00` | `Function787b00` (GUESS) | `sse-steam-1-7-104` / `0x787b00` / 117 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x787b00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_787b80` | `Function787b80` (GUESS) | `sse-steam-1-7-104` / `0x787b80` / 190 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x787b80.json` | matched | full | - |
@@ -43318,6 +43320,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/ProcessLists_78a070` | `Function78a070` (GUESS) | `sse-steam-1-7-104` / `0x78a070` / 410 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78a070.json` | matched | full | - |
 | `unmapped/support/FreeFunction_78a210` | `Function78a210` (GUESS) | `sse-steam-1-7-104` / `0x78a210` / 87 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78a210.json` | matched | full | - |
 | `unmapped/support/Obj78a270` | `Function78a270` (GUESS) | `sse-steam-1-7-104` / `0x78a270` / 88 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78a270.json` | matched | full | - |
+| `skyrim/ai/ProcessLists_78a2d0` | `Function78a2d0` (GUESS) | `sse-steam-1-7-104` / `0x78a2d0` / 333 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78a2d0.json` | matched | full | - |
+| `skyrim/ai/ProcessLists_78a420` | `Function78a420` (GUESS) | `sse-steam-1-7-104` / `0x78a420` / 353 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78a420.json` | matched | full | - |
 | `skyrim/ai/ProcessLists_78a780` | `Function78a780` (GUESS) | `sse-steam-1-7-104` / `0x78a780` / 213 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78a780.json` | matched | full | - |
 | `unmapped/support/Value144bd0` | `Function78b400` (GUESS) | `sse-steam-1-7-104` / `0x78b400` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b400.json` | matched | full | - |
 | `unmapped/support/Obj78b410` | `Function78b410` (GUESS) | `sse-steam-1-7-104` / `0x78b410` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b410.json` | matched | full | - |
@@ -44319,6 +44323,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/AlarmPackage_7b8300` | `Function7b8300` (GUESS) | `sse-steam-1-7-104` / `0x7b8300` / 216 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7b8300.json` | matched | full | - |
 | `unmapped/leaves/LeafForward7b8530` | `LeafForward7b8530::Forward` (GUESS) | `sse-steam-1-7-104` / `0x7b8530` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b8530.json` | matched | family | open |
 | `skyrim_shared/quest/BGSStoryEventManager_36cbd0` | `Function7b8540` (GUESS) | `sse-steam-1-7-104` / `0x7b8540` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b8540.json` | matched | full | - |
+| `skyrim/ai/ProcessLists_7b8550` | `Function7b8550` (GUESS) | `sse-steam-1-7-104` / `0x7b8550` / 494 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b8550.json` | matched | full | - |
 | `unmapped/support/AlarmPackage_7b8740` | `Function7b8740` (GUESS) | `sse-steam-1-7-104` / `0x7b8740` / 198 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b8740.json` | matched | full | - |
 | `skyrim/ai/CustomActorPackageData_7b8810` | `Function7b8810` (GUESS) | `sse-steam-1-7-104` / `0x7b8810` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b8810.json` | matched | full | - |
 | `skyrim/ai/CustomActorPackageData_7b8cb0` | `Function7b8890` (GUESS) | `sse-steam-1-7-104` / `0x7b8890` / 138 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7b8890.json` | matched | full | - |
