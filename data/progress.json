@@ -35204,7 +35204,7 @@
 {"id":"sse-steam-1-7-104-0x209020","build_id":"sse-steam-1-7-104","rva":2134048,"size":2912,"status":"mapped","name":"TESGrassManager::GenerateLayerInstances","name_origin":"GUESS","name_source":"@fa040a78","owner":"eclepso","evidence":"findings/grass-retail-constants.md"},
 {"id":"sse-steam-1-7-104-0x2afb20","build_id":"sse-steam-1-7-104","rva":2816800,"size":2131,"status":"mapped","name":"TESGrassManager::BuildLayerRecords","name_origin":"GUESS","name_source":"@84dae648","owner":"eclepso","evidence":"findings/grass-retail-constants.md"},
 {"id":"sse-steam-1-7-104-0x208f60","build_id":"sse-steam-1-7-104","rva":2133856,"size":175,"status":"mapped","name":"TESGrassManager::SetShaderFadeStart","name_origin":"GUESS","name_source":"@67016a41","owner":"eclepso","evidence":"findings/grass-retail-constants.md"},
-{"id":"sse-steam-1-7-104-0x1523440","build_id":"sse-steam-1-7-104","rva":22164544,"size":322,"status":"mapped","name":"BSGrassShader::UploadInstanceFade","name_origin":"GUESS","name_source":"@7bb53c7d","owner":"eclepso","evidence":"findings/grass-retail-constants.md"},
+{"id":"sse-steam-1-7-104-0x1523440","build_id":"sse-steam-1-7-104","rva":22164544,"size":322,"status":"matched","name":"BSGrassShader::UploadInstanceFade","name_origin":"GUESS","name_source":"@7bb53c7d","owner":"eclepso","evidence":"reports/sse-steam-1-7-104/0x1523440.json","report":"reports/sse-steam-1-7-104/0x1523440.json"},
 {"id":"sse-steam-1-7-104-0x7a6760","build_id":"sse-steam-1-7-104","rva":8021856,"size":61,"status":"matched","name":"MovementHandlerAgentStairsHelper::Activate","name_origin":"CRASHLOGGER_PDB","name_source":"@44064980","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x7a6760.json","report":"reports/sse-steam-1-7-104/0x7a6760.json"},
 {"id":"sse-steam-1-7-104-0x12c380","build_id":"sse-steam-1-7-104","rva":1229696,"size":52,"status":"matched","name":"F004Recovered12c380::~F004Recovered12c380","name_origin":"GUESS","name_source":"@825909e6","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x12c380.json","report":"reports/sse-steam-1-7-104/0x12c380.json"},
 {"id":"sse-steam-1-7-104-0x138680","build_id":"sse-steam-1-7-104","rva":1279616,"size":52,"status":"matched","name":"F004Recovered138680::~F004Recovered138680","name_origin":"GUESS","name_source":"@159b0156","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x138680.json","report":"reports/sse-steam-1-7-104/0x138680.json"},
@@ -36055,7 +36055,7 @@
 {"id":"sse-steam-1-7-104-0x153b3d0","build_id":"sse-steam-1-7-104","rva":22262736,"size":226,"status":"matched","name":"BSShaderTextureSet::SetTexture","name_origin":"CRASHLOGGER_PDB","name_source":"@18c11e8f","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x153b3d0.json","report":"reports/sse-steam-1-7-104/0x153b3d0.json"},
 {"id":"sse-steam-1-7-104-0x14ec0a0","build_id":"sse-steam-1-7-104","rva":21938336,"size":476,"status":"matched","name":"BSShaderManager::GetTexture","name_origin":"CRASHLOGGER_PDB","name_source":"@18c11e8f","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x14ec0a0.json","report":"reports/sse-steam-1-7-104/0x14ec0a0.json"},
 {"id":"sse-steam-1-7-104-0x519dd0","build_id":"sse-steam-1-7-104","rva":5348816,"size":28,"status":"matched","name":"BGSTerrainNode::Function519dd0","name_origin":"GUESS","name_source":"@a2e8399a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x519dd0.json","report":"reports/sse-steam-1-7-104/0x519dd0.json"},
-{"id":"sse-steam-1-7-104-0x51a9b0","build_id":"sse-steam-1-7-104","rva":5351856,"size":265,"status":"mapped","name":"BGSQueuedTerrainUpgrade::Function51a9b0","name_origin":"GUESS","name_source":"@a2e8399a","owner":"awarebayes","evidence":"findings/lod-mapping-selection.md"},
+{"id":"sse-steam-1-7-104-0x51a9b0","build_id":"sse-steam-1-7-104","rva":5351856,"size":265,"status":"matched","name":"BGSQueuedTerrainUpgrade::Function51a9b0","name_origin":"GUESS","name_source":"@a2e8399a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x51a9b0.json","report":"reports/sse-steam-1-7-104/0x51a9b0.json"},
 {"id":"sse-steam-1-7-104-0x51b040","build_id":"sse-steam-1-7-104","rva":5353536,"size":305,"status":"mapped","name":"BGSQueuedObjectUpgrade::Function51b040","name_origin":"GUESS","name_source":"@a2e8399a","owner":"awarebayes","evidence":"findings/lod-mapping-selection.md"},
 {"id":"sse-steam-1-7-104-0x5117b0","build_id":"sse-steam-1-7-104","rva":5314480,"size":33,"status":"matched","name":"BGSTerrainBlock::Function5117b0","name_origin":"GUESS","name_source":"@a2e8399a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x5117b0.json","report":"reports/sse-steam-1-7-104/0x5117b0.json"},
 {"id":"sse-steam-1-7-104-0x5117e0","build_id":"sse-steam-1-7-104","rva":5314528,"size":33,"status":"matched","name":"BGSTerrainBlock::Function5117e0","name_origin":"GUESS","name_source":"@a2e8399a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x5117e0.json","report":"reports/sse-steam-1-7-104/0x5117e0.json"},
@@ -110033,7 +110033,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-26T01:31:22Z",
+  "updated_at": "2026-12-26T01:31:55Z",
   "work_items": [
     {
       "id": "pin-target",
