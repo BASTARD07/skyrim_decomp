@@ -1,12 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; declarations of unmapped/support/BSUserContent.h and bscore/BSTArray.h, labelled there).
 // Code origin: adapted from the merged twin 0x132b230 (unmapped/support/Function_132b230) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSUserContent, BSUserContentCollection: from unmapped/support/BSUserContent.h, labelled there
+// BSUserContent, BSUserContentCollection, BNetResult, BSPlatform: from unmapped/support/BSUserContent.h, labelled there
 // BSTArray, data, size, Free: from bscore/BSTArray.h, labelled there
-// BNetResult: from unmapped/support/BSUserContent.h, labelled there
 // kSuccess_132b830, ContentRequests_132b830, Request_132b830, Request_132bbd0, Request_132df90, Send_132b830, Send_132bbd0, Send_132df90, Unk00, Unk01, Unk02, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C: GUESS(low) STANDIN; the class is not identified
 // ContentService_132b830, Request_132b830Handle, CopyContent_12c1b50, EmptyContent_132b830, Check, Wait, a_list, a_source, a_destination, service, a_out, a_cb, a_status, a_response, result: GUESS(low) STANDIN
-// BSPlatform: from unmapped/support/BSUserContent.h, labelled there
 // cur, count: GUESS(low)
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x132b230 (unmapped/support/Function_132b230).
 #pragma once
