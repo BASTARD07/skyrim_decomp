@@ -12,7 +12,7 @@
 CombatPath* CombatPathUtilities::CreateLandingPath(Actor* apActor, const TESObjectREFR* apLandingRef, LANDING_TYPE aeLandingType, std::uint32_t a_speed)
 {
     using LandingPath = CombatPathT<CombatPathRequestLanding, CombatPathDestinationLocation>;
-    const CombatPathDestinationLocation destination(apLandingRef->GetWorldLocation(), g_float19675c0);
+    const CombatPathDestinationLocation destination(apLandingRef->GetWorldLocation(), g_defaultRadius19675c0);
     const CombatPathRequestLanding      request(apLandingRef, apLandingRef->data.angle.z, aeLandingType, 0.0f);
     CombatPath*                         path = new LandingPath(apActor, request, destination);
     path->Function8da190();

@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NavMeshObstacleManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessDeactivatedObstacles, UpdateObstacle, BSNavmeshObstacleData, bhkNPCollisionObject, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, spObstacle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RemoveFirstEqualFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// RemoveFirstEqualFast, arArray, arItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SpinLock6437f0: declared and labelled in the included header
 // g_obstacleUpdateLock31ecc90, a_obstacle, unk00, unkB8: GUESS(low)
 // HashKey, arCRC, arKey: GUESS(low); one more form of the function of the merged bscore/BSTScatterTable.h

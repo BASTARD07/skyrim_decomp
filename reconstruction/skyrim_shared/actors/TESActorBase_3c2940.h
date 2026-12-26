@@ -11,12 +11,12 @@
 // TESActorBaseData, TESContainer, TESContainer::containerObjects, TESContainer::numContainerObjects, TESSpellList, TESSpellList::actorEffects, TESAIForm, TESAIForm::aiPackages, BGSSkinForm, BGSSkinForm::skin, BGSKeywordForm, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSAttackDataForm, BGSAttackDataForm::attackDataMap, BGSPerkRankArray, BGSPerkRankArray::perks, BGSPerkRankArray::perkCount, TESRaceForm, TESRaceForm::race, BGSOverridePackCollection, MenuOpenCloseEvent, a_event, a_eventSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BGSLocalizedString, BGSLocalizedString::SetString, apString: SIBLING(fo4-private@1b765c70, author-permission); the names through the merged skyrim_shared/forms/BGSQuestObjective_39afb0.h. The community header types the name as BSFixedString, the base of this class
 // TESNPC::IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESNPC::GetHeadPart, TESNPC::GenerateFlattenedHeadPartArray, TESNPCHelper, MergeHeadPartsFunctor, BSContainer, ForEachResult, Stop, Continue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESNPC::GetHeadPart, TESNPC::GenerateFlattenedHeadPartArray, TESNPCHelper, MergeHeadPartsFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSHeadPart::GetMustHeadPartBeUnique: SYMBOLS(tesv-2013-map)
 // TESRace::Function3e6620: GUESS(low); the name the merged TESRace_3e6620.h gives it
 // TESNPC::Function3c2940, TESNPC::Function3ca2e0, BGSHeadPart::Function3ca230, HeadPartVisitor3ca230, a_root, a_sex, a_visitor, a_functor, a_headParts, unk08, unk190, unk020, unk068, unk088, unk00, unk134: GUESS(low)
 // BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/BaseFormComponent.h, labelled there
-// TESForm, TESBoundAnimObject, ActorValueOwner, BSTEventSink: from skyrim_shared/refs/TESObjectREFR_6b2000.h; BGSDestructibleObjectForm: from skyrim_shared/forms/BGSDestructibleObjectForm_1d5820.h; BSTArray, BSScrapArray: from bscore/BSTArray_3c39c0.h; BSFixedString: from bscore/BSFixedString.h; labelled there
+// TESForm, TESBoundAnimObject, ActorValueOwner, BSTEventSink: from skyrim_shared/refs/TESObjectREFR_6b2000.h; BGSDestructibleObjectForm: from skyrim_shared/forms/BGSDestructibleObjectForm_1d5820.h; BSTArray, BSScrapArray, BSContainer: from bscore/BSTArray_3c39c0.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 // a_ref, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -31,15 +31,6 @@
 class MenuOpenCloseEvent;
 class TESRace;
 struct HeadPartVisitor3ca230;
-
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
-}
 
 namespace TESNPCHelper
 {

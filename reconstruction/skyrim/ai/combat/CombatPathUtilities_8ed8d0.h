@@ -10,7 +10,7 @@
 // CombatPath::CombatPath, CombatPath::actorhandle, CombatPath::last_state, CombatPath::PathRetryTimer, CombatPath::speedcontroller, AITimer, AITimer::aiTimer, AITimer::timer, STATE: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatPath::pathState, CombatPath::pathSpeed, CombatPath::pathTimer, CombatPath::Function8da190, CombatPath::Function8d95e0, CombatPathDestinationLocation::location, CombatPathDestinationLocation::radius: GUESS(low)
 // The members of BGSWorldLocation have the names that the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h guesses for them.
-// a_actor, a_speed, a_location, a_radius, a_request, a_destination, a_size, g_float19675c0: GUESS(low)
+// a_actor, a_speed, a_location, a_radius, a_request, a_destination, a_size, g_defaultRadius19675c0: GUESS(low); the last one as in the merged CombatPathT_8e9920.h
 // From the included headers, labelled there: TESForm, TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSPathingRequest, PathingRequest (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h)
 #pragma once
 
@@ -116,7 +116,7 @@ public:
 };
 static_assert(sizeof(CombatPathT<CombatPathRequestLanding, CombatPathDestinationLocation>) == 0x70, "landing path size");
 
-extern const float g_float19675c0;  // data at 0x19675c0, holds minus one
+extern const float g_defaultRadius19675c0;  // data at 0x19675c0, holds minus one
 
 class CombatPathUtilities
 {

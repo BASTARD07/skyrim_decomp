@@ -6,6 +6,9 @@
 // Adapted bodies: none
 #include "BSImagespaceShaderWaterFlow_15866b0.h"
 
+// guess: the place of the flow texture among the textures of the effect.
+static constexpr std::uint32_t kFlowTexture = 1;
+
 // The constant buffer that changes with each drawn geometry.
 static constexpr std::uint32_t kGeometryGroup = 2;
 
@@ -40,7 +43,7 @@ static inline void WriteConstant(BSGraphics::PixelShader* a_shader, FlowConstant
 // Sets how the flow texture is read and hands the flow numbers to the pixel shader.
 void BSImagespaceShaderWaterFlow::SetupGeometry(BSRenderPass*, std::uint32_t)
 {
-    ImageSpaceTexture* const texture = effectTextures._data[1];
+    ImageSpaceTexture* const texture = effectTextures._data[kFlowTexture];
     if (texture) {
         texture->Function1555140(0);
         texture->SetFilterMode(0);

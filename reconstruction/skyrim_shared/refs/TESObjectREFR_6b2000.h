@@ -59,8 +59,8 @@
 // TESForm::IsPersistent, TESObjectREFR::GetReferenceName, TESObjectREFR::GetInventoryChanges, Actor::GetClass: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorState::Function11d6ac0: GUESS(low); the name in the merged skyrim_shared/actors/ActorState_11d6ac0.h
 // AIProcess::GetTarget, AIProcess::SetMovementSpeed, AIProcess::Function721780, AIProcess::Function723430, AIProcess::Function7235e0, FilterInfo690be0, FilterInfo690be0::value, FilterInfo690be0::GetGroup, FilterInfo690be0::kGroupShift, Actor::Function6a5bc0, Actor::Function6af250, Actor::Function6b5f30, Actor::Function6cba10, Actor::Function6d3720, Character::Function6754b0, Character::Function6c7e50, PlayerCharacter::Function7517d0, PlayerCharacter::Function755640: GUESS(low); the callees as other merged units name them
-// ExtraDataList::Function165790, ExtraDataList::Function165910, ExtraDataList::Function167c20, ExtraDataList::Function1680a0, ExtraDataList::Function1692e0, TESBoundObject::Function19ce40, TESObjectREFR::Function2e4920, TESObjectREFR::Function2e4d50, TESObjectREFR::Function345aa0, TESObjectREFR::Function345c50, TESObjectREFR::GetEnableStateChildren, TESObjectREFR::AsActor, TESForm::kPersistentBit, TESForm::kDisabledBit, ActorState::IsSittingDownOrUp: GUESS(low)
-// SlotNN, HolderSlotNN, unkNN, ObjectRefHandlePtr, ActorRefPtr, ObjectRefHandlePtr17ebe0, g_actor31df300, g_player3230778, a_flagOn, a_reference, a_parent, a_functor, a_follower, a_level, a_extra, a_delete, a_bit, a_unattended, a_ignoreOwnership, a_horse, a_queueValue, a_part, a_wanted, a_entry, a_fromLeftHand, a_victim, a_hitSpell, a_perkUser, a_weaponForm, a_speedIdx, a_flag, a_done, a_newPackage, a_value: GUESS(low)
+// ExtraDataList::Function165790, ExtraDataList::Function165910, ExtraDataList::Function167c20, ExtraDataList::Function1680a0, ExtraDataList::Function1692e0, TESBoundObject::Function19ce40, TESObjectREFR::Function2e4920, TESObjectREFR::Function2e4d50, TESObjectREFR::Function345aa0, TESObjectREFR::Function345c50, TESObjectREFR::GetEnableStateChildren, TESObjectREFR::AsActor, TESForm::kPersistentBit, TESForm::kDisabledBit, TESObjectREFR::kRadiusOverrideBit, ActorState::IsSittingDownOrUp: GUESS(low)
+// SlotNN, HolderSlotNN, unkNN, ObjectRefHandlePtr, ActorRefPtr, ObjectRefHandlePtr17ebe0, g_actor31df300, g_player3230778, a_flagOn, a_reference, a_parent, a_functor, a_follower, a_level, a_extra, a_delete, a_bit, a_unattended, a_ignoreOwnership, a_horse, a_queueValue, a_part, a_wanted, a_entry, a_fromLeftHand, a_victim, a_hitSpell, a_perkUser, a_weaponForm, a_speedIdx, a_flag, a_done, a_newPackage, a_value, a_response: GUESS(low)
 // TESObjectREFR::RemoveAddonNodes::a_node: GUESS(low)
 // TESObjectREFR::GetWorldLocation: the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h guesses GetReferencePositionInSpace for this function.
 // ActorState::IsFlying, ActorState::IsWeaponDrawn, a_ref, a_angle, a_dispatcher, a_target, a_size, a_object3D, a_actor, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -403,6 +403,8 @@ public:
     virtual void Slot99(); virtual void Slot9A(); virtual void Slot9B(); virtual void Slot9C(); virtual void Slot9D(); virtual void Slot9E(); virtual void Slot9F();
     virtual void SlotA0(); virtual void SlotA1();
 
+    static constexpr std::uint32_t kRadiusOverrideBit = 13;
+
     // Members that units of this project compare.
     void        Function2e4d50();                                                                                                // compared: 0x2e4d50
     static bool RemoveAddonNodes(NiNode* a_node);                                                                                // compared: 0x2e5fe0
@@ -426,7 +428,7 @@ public:
     InventoryChanges*              GetInventoryChanges() const;
 
     // guess: the flag that marks a reference with a radius of its own.
-    bool HasRadiusOverride() const { return ((formFlags >> 13) & 1) != 0; }
+    bool HasRadiusOverride() const { return HasFormFlag(kRadiusOverrideBit); }
 
     // The cached radius, or the one its base form and extra data give, which is then cached.
     float GetRadius();

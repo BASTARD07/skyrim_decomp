@@ -5,7 +5,7 @@
 // Adapted bodies: BGSTerrainManager::UnloadAll
 // BSResource, BSResource::IEntryDB, BSResource::EntryDB, BGSBtrDB, BGSBtoDB, BGSBttDB, DBTraits: EXE_RTTI; as in the merged unit bssystem/EntryDB_246390.h
 // BSResource::IEntryDB::Reset: GUESS(low); the sibling body calls such a method of its block caches at the same place
-// ReleaseEntries, a_all, g_queuedTaskManager31fd0e8, g_queuedTaskManager31eeb80, g_subsystemC31f4e38, kEverythingButMapData, kEverything: GUESS(low); the globals as other merged units name them
+// ReleaseEntries, a_all, g_queuedTaskManager31fd0e8, g_queuedTaskManager31eeb80, g_subsystemC31f4e38, kEverythingButMapData, kEverything, kTerrainMemoryContext: GUESS(low); the globals as other merged units name them
 // From the included headers, labelled there: NiNode (gamebryo/nimain/NiAVObject_fd90b0.h); BGSTerrainManager, BGSTerrainChunk, BGSDistantTreeBlock, BGSTerrainUpdateManager (skyrim_shared/world/BGSTerrainManager_9976d0.h)
 #pragma once
 

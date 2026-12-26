@@ -4,9 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_d_o2.cpp:234 (the merge step)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESNPCHelper, MergeHeadPartsFunctor, MergeHeadPartsFunctor::headParts, usedFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ForEach, a_functor, a_part, used, repeatable, mergeHeadParts, defaults, part, last: GUESS(low)
-// a_headParts, a_usedFlags, a_array: GUESS(low)
-// From the included headers, labelled there: BSTArray, BSScrapArray (bscore/BSTArray_3c39c0.h); TESNPC, TESRace, BGSHeadPart, BSContainer (skyrim_shared/actors/TESActorBase_3c2940.h)
+// a_part, used, repeatable, mergeHeadParts, defaults, part, last: GUESS(low)
+// a_headParts, a_usedFlags: GUESS(low)
+// From the included headers, labelled there: BSTArray, BSScrapArray, BSContainer (bscore/BSTArray_3c39c0.h); TESNPC, TESRace, BGSHeadPart (skyrim_shared/actors/TESActorBase_3c2940.h)
 #pragma once
 
 #include <cstddef>
@@ -17,10 +17,6 @@
 
 namespace TESNPCHelper
 {
-// Hands every element of an array to a functor until that asks to stop; a member of the array in the sister game.
-template <class T, class Functor>
-BSContainer::ForEachResult ForEach(const BSTArray<T>& a_array, const Functor& a_functor);
-
 // Collects head parts and their extra parts in one list; a type that must be unique is taken once.
 struct MergeHeadPartsFunctor
 {
@@ -41,7 +37,7 @@ struct MergeHeadPartsFunctor
                 }
                 usedFlags |= 1 << static_cast<std::uint32_t>(a_part->type);
                 // NOTE: original, as the cited merge step: the extra parts get a collector of their own, for the same list and flags
-                ForEach(a_part->extraParts, MergeHeadPartsFunctor(headParts, usedFlags));
+                a_part->extraParts.ForEach(MergeHeadPartsFunctor(headParts, usedFlags));
             }
         }
         return BSContainer::Continue;

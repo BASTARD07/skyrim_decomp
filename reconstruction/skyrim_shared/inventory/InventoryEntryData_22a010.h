@@ -19,7 +19,7 @@ public:
     ~TESObjectMISC() override;  // 00
 };
 
-// Partial view: the bases between the form and the soul gem's own members are not declared.
+// Partial view: the bases after the first one stand among the unnamed members.
 class TESSoulGem : public TESObjectMISC
 {
 public:

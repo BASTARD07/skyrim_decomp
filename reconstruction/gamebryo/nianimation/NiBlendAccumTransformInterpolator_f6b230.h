@@ -10,7 +10,7 @@
 // flags, arraySize, interpCount, singleIdx, highPriority, nextHighPriority, interpArray, singleInterp, weightThreshold, singleTime, highWeightSum, nextHighWeightSum, highEaseSpinner: GUESS(low); as in the merged NiBlendInterpolator_f5cba0.h
 // InterpArrayItem: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NiBlendInterpolator_f5cba0.h
 // translate, rotate, scale: GUESS(low); as in the merged NiQuatTransform_f60100.h
-// g_identityRotation20ced98, Invalidate, kInvalid, g_noIndex1a52960, unk24, unk44, unk71: GUESS(low)
+// g_identityRotation20ced98, Invalidate, kInvalid, g_noIndex1a52960, unk24, unk44: GUESS(low)
 // Adapted bodies: AddInterpInfo, IsTranslateValid, IsRotateValid, IsScaleValid and IsTransformInvalid from the cited sibling
 // NiObject, NiPoint3, NiMatrix3: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
 #pragma once
@@ -142,6 +142,5 @@ public:
     NiQuatTransform m_kAccumulatedTransformValue;  // 48
     AccumArrayItem* m_pkAccumArray;                // 68
     bool            m_bReset;                      // 70
-    std::uint8_t    unk71[7];                      // 71
 };
 static_assert(sizeof(NiBlendAccumTransformInterpolator) == 0x78, "NiBlendAccumTransformInterpolator size");

@@ -19,7 +19,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_b_f4.cpp:48
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_8_f4_mbsscraparray-bstarrayheap-bstarray-nipoint3copy.cpp:262
 // MovementMessageWarpToLocation::GetClassType: GUESS(low); a comment in f4blk_140dd0000_f_o2.cpp:827 of the same sister game gives the callee this name
-// BSVirtualPathingNode::action, BSPathingNode::Function1204030, BSPathingGoal::Function11cb430, Pathing::Function11be520, Pathing::Function11be5f0, Pathing::Function11be7d0, MovementMessage::Slot02 to MovementMessage::Slot04, a_action, a_other, a_location, a_closest, a_position, a_point, a_tolerance, a_arg2, a_arg3, a_request, a_solution, unk0C, unk2C, unk34, unk44, unk98, unkB4, unkB8, unkAA: GUESS(low)
+// BSVirtualPathingNode::action, BSPathingNode::Function1204030, BSPathingGoal::Function11cb430, Pathing::Function11be520, Pathing::Function11be5f0, Pathing::Function11be7d0, MovementMessage::Slot02 to MovementMessage::Slot04, a_action, a_other, a_location, a_closest, a_position, a_point, a_tolerance, a_arg2, a_arg3, a_request, a_solution, unk0C, unk2C, unk34, unk44, unk98, unkB4, unkB8: GUESS(low)
 // NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; BSTArray, BSTSmallArray: from bscore/BSTArray_3c39c0.h; BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h; labelled there
 // BSPathingRequest: EXE_RTTI
 // CrashLogger calls the first form of Pathing::MakePathingLocation Pathing::BuildFollowPath.
@@ -121,7 +121,6 @@ public:
     BSTArray<BSPathingNode>                currentPathingNodes;          // 90
     bool                                   bIncompletePath;              // A8
     bool                                   bRequestGoalUnused;           // A9
-    std::uint8_t                           unkAA[6];                     // AA
 };
 static_assert(offsetof(BSPathingSolution, firstLoadedVirtualNodeIndex) == 0x88, "BSPathingSolution::firstLoadedVirtualNodeIndex offset");
 static_assert(offsetof(BSPathingSolution, currentPathingNodes) == 0x90, "BSPathingSolution::currentPathingNodes offset");

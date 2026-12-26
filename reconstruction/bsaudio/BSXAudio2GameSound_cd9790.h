@@ -15,7 +15,7 @@
 // BSGameSound::Slot02 to BSGameSound::Slot0A: GUESS(low)
 // BSXAudio2GameSound::Prepare, BSGameSound::OutputModelChangedImpl, BSXAudio2DataSrc::GetStreamPacket, IsStreaming, OnVoiceProcessingPassStart: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // StreamPacket::unk00008: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSXAudio2DataSrc::GetSampleCount, BSXAudio2DataSrc::Functioncdc240, BSXAudio2DataSrc::GetDurationMilliseconds, BSXAudio2GameSound::Functioncd53d0, kSoundContext, kMusicBit, kPreparedFlags, kStreamPacketCount, g_xAudio2Audio3273b28: GUESS(low)
+// BSXAudio2DataSrc::GetSampleCount, BSXAudio2DataSrc::Functioncdc240, BSXAudio2DataSrc::GetDurationMilliseconds, BSXAudio2GameSound::Functioncd53d0, kSoundContext, kStreamingBit, kMusicBit, kPreparedFlags, kStreamPacketCount, g_xAudio2Audio3273b28: GUESS(low)
 // operator new[], a_size, a_samples, a_opened, a_bytesRequired, ready, BSXAudio2DataSrc::refCount, unk names, slot names: GUESS(low)
 // From the included headers, labelled there: BSTSmallArray (bscore/BSTArray_3c39c0.h); NiPoint3 (gamebryo/nimain/NiPoint3_7fe600.h); BSXAudio2Audio, tWAVEFORMATEX (bsaudio/BSAudio_cd7470.h)
 // BSGameSound: EXE_RTTI
@@ -100,7 +100,7 @@ struct X3DAUDIO_EMITTER
 };
 static_assert(sizeof(X3DAUDIO_EMITTER) == 0x80, "X3DAUDIO_EMITTER size");
 
-// One stretch of a streamed sound. The bytes to play lie inside data; unk10128 points to their start.
+// One stretch of a streamed sound.
 struct StreamPacket
 {
     std::uint32_t size;           // 00000
@@ -131,8 +131,10 @@ public:
     // How long the whole sound plays.
     std::uint32_t GetDurationMilliseconds() const { return Functioncdc240(GetSampleCount()); }
 
+    static constexpr std::uint32_t kStreamingBit = 25;
+
     // Whether the sound is read piece by piece while it plays.
-    bool IsStreaming() const { return (flags >> 25) & 1; }
+    bool IsStreaming() const { return (flags >> kStreamingBit) & 1; }
 
     std::uint32_t  refCount;                      // 08
     std::uint32_t  flags;                         // 0C

@@ -10,7 +10,7 @@
 // pData, RowPitch, DepthPitch, g_rendererContext, UnknownSlot*: GUESS(low) STANDIN; as in the merged bsshader/Renderer_100f4e0.h and bsshader/Renderer_100c560.h
 // g_currentPixelShader: GUESS(low); as in the merged unmapped/support/FreeFunction_154be50.h
 // FlowPair, first, second: GUESS(low); as in the merged bsshader/BSImagespaceShaderWaterFlow_1586860.h
-// Function1555140, kGeometryGroup, FlowConstant, kFlow0 to kFlow8, WriteConstant, g_flow*, a_constant, a_pair, a_value, a_mode, a_subresource, a_mapped, unk*: GUESS(low)
+// Function1555140, kFlowTexture, kGeometryGroup, FlowConstant, kFlow0 to kFlow8, WriteConstant, g_flow*, a_constant, a_pair, a_value, a_mode, a_subresource, a_mapped, unk*: GUESS(low)
 // Adapted bodies: none
 // NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once

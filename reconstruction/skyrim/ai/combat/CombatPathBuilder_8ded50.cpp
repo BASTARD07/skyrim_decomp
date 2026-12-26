@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_3_o2.cpp:640
-// Adapted bodies: CombatPathBuilder::BuildPath from the cited sibling (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_4_f2.cpp:65
+// Adapted bodies: CombatPathBuilder::BuildPath from f4blk_1411e0000_3_o2.cpp:640 and CombatPathBuilder::FinishPath from f4blk_1411e0000_4_f2.cpp:65 (CC0-1.0); the steps of the latter follow the listing
 // 0x8ded50 CombatPathBuilder::BuildPath
 #include "CombatPathBuilder_8ded50.h"
 

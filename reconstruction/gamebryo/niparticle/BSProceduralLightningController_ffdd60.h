@@ -79,7 +79,7 @@ static_assert(sizeof(LightningDataffe000) == 0x58, "LightningDataffe000 size");
 class BSTaskletData
 {
 public:
-    // Starts without a group.
+    // Starts with its flag cleared.
     BSTaskletData() : unk08(false) {}
     virtual ~BSTaskletData();  // 00
 
@@ -89,7 +89,7 @@ public:
 class BSWin32TaskletData : public BSTaskletData
 {
 public:
-    // Starts idle.
+    // Starts marked as active; guess: unk10 is the group, which the work does not have yet.
     BSWin32TaskletData() : unk10(nullptr), active(true), unk1C(0) {}
 
     void*         unk10;   // 10

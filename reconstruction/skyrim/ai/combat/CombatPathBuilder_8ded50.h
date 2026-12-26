@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_3_o2.cpp:640
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_4_f2.cpp:65
-// Adapted bodies: CombatPathBuilder::FinishPath from f4blk_1411e0000_4_f2.cpp:65 (CC0-1.0); its steps follow the listing
+// Adapted bodies: none in this header
 // CombatPathBuilder, IPathBuilder, CombatPathingRequest: EXE_RTTI
 // IPathBuilder::BuildPath, CombatPathBuilder::BuildPath, CombatPathBuilder::Advance, CombatPathBuilder::FinishPath, spRequest, spSolution, eState, uiStage, Flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetLastLoadedVirtualNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name was found there after the draft, its body was not opened
@@ -74,6 +74,7 @@ public:
 
     void FinishPath();  // what is left to do on a path that was found
 
+    // Both are plain pointers here, as in the cited f4blk_1411e0000_4_f2.cpp; who owns the objects is left out.
     CombatPathingRequest* spRequest;    // 08
     BSPathingSolution*    spSolution;   // 10
     std::uint8_t          unk18[0x30];  // 18

@@ -2,7 +2,7 @@
 // Code origin: declarations follow the community classes; the bodies named under Adapted bodies follow the cited siblings and were checked against the pinned image listings of the including units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The engine arrays of the units that also add, take out or look for elements; the merged bscore/BSTArray.h only frees them.
-// Adapted bodies: BSTArray::begin and end (f4blk_1405c0000_d_o2.cpp:222), GetItemIndex (f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48), Add (BSTArray.h:332, through the merged bscore/BSTArray_3aa130.h, and f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37), DestructItems and Clear (f4g_140148c40.cpp:136), Remove (f4g_1404bc550.cpp:22, and NiPointerArray of the merged bscore/NiPointerArray_202aa0.h), reserve (the merged bscore/BSTArray_930d0.h), SetAllocSize and CopyTo (f4blk_140790000_4_o2_mbstarrayheap.cpp:45); the reserving constructor of BSScrapArray, which sets the count itself (f4blk_140780000_d_f5.cpp:88); BSTSmallArray::data, begin and end (f4blk_141af0000_1_f4.cpp:469)
+// Adapted bodies: BSTArray::begin and end (f4blk_1405c0000_d_o2.cpp:222), GetItemIndex (f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48), Add (BSTArray.h:332, through the merged bscore/BSTArray_3aa130.h, and f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37), DestructItems and Clear (f4g_140148c40.cpp:136), Remove (f4g_1404bc550.cpp:22, and NiPointerArray of the merged bscore/NiPointerArray_202aa0.h), reserve (the merged bscore/BSTArray_930d0.h), SetAllocSize and CopyTo (f4blk_140790000_4_o2_mbstarrayheap.cpp:45); the constructor with a size, InitialSetup and ConstructDefaultItems (f4blk_142700000_5_f4_mbstarray.cpp:98, 133 and 158); BSTSmallArray::data, begin and end (f4blk_141af0000_1_f4.cpp:469)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_d_o2.cpp:222
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48
@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404bc550.cpp:22
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_1_f4.cpp:469
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_4_o2_mbstarrayheap.cpp:45
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_d_f5.cpp:88
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142700000_5_f4_mbstarray.cpp:98
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_4_f2_mbsscraparray-bstarray.cpp:39 resembles BSScrapArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -42,14 +42,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:249 resembles BSTArray::SetAllocSize (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f4.cpp:527 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_9_o2_mbstarrayheap-nipoint3.cpp:61 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_b_o2_mbstarrayheap-bstarray-nipoint3copy-nirefobject.cpp:135 (BSTArray::BSTArray, the same body)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140270000_0_o2.cpp:534 resembles BSTArray::ConstructDefaultItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:351 (an array class with such a ForEach; for the declaration only)
 // BSTArrayBase, BSTArrayBase::IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArrayBase::_size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSScrapArrayAllocator, BSScrapArrayAllocator::_allocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity, BSTArray, BSTArray::begin, BSTArray::end, BSScrapArray, BSTSmallArray, BSTSmallArrayHeapAllocator, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayBase::AddUninitialized, BSTArray::Add, BSTArray::QBuffer, BSTArray::QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_3aa130.h
-// BSTArrayBase::MoveItems, BSTArray::GetItemIndex, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Remove, BSTArray::reserve, BSTArray::CopyTo, BSTArray::SetSize, BSTArray::SetAllocSize, BSTSmallArray::data, BSTSmallArray::begin, BSTSmallArray::end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTArrayBase::MoveItems, BSTArray::GetItemIndex, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Remove, BSTArray::reserve, BSTArray::CopyTo, BSTArray::SetSize, BSTArray::SetAllocSize, BSTArray::InitialSetup, BSTArray::ConstructDefaultItems, BSContainer, ForEachResult, Stop, Continue, BSTSmallArray::data, BSTSmallArray::begin, BSTSmallArray::end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase::SetAllocSize: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray2d3e00.h
 // a_newSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_dest: GUESS(low)
+// BSTArray::ForEach, a_dest, a_reserveSize, a_initialSize: GUESS(low)
 // BSTArrayAllocatorFunctor: EXE_RTTI; as in the merged bscore/BSTArray_3aa130.h
 // CrashLogger calls the function of BSTArrayBase::MoveItems BSTArray::RemoveElements.
 // BSTArrayIterator, BSTArrayIterator::pCurrent, a_current: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the merged bsshader/ShadowSceneNode.h
@@ -62,6 +65,16 @@
 #include <new>
 
 class ScrapHeap;
+
+namespace BSContainer
+{
+    // What a functor answers after an element: whether to go on.
+    enum ForEachResult
+    {
+        Stop,
+        Continue
+    };
+}
 
 // The element count of an engine array and the steps of its growth that do not depend on the storage.
 class BSTArrayBase
@@ -170,6 +183,9 @@ public:
     // Starts empty with room for a number of elements.
     explicit BSTArray(std::uint32_t a_capacity) { reserve(a_capacity); }
 
+    // Starts with a number of new elements and room for more.
+    BSTArray(std::uint32_t a_reserveSize, std::uint32_t a_initialSize) { InitialSetup(a_reserveSize, a_initialSize); }
+
     // Destroys the elements and gives the storage back, when there is any.
     ~BSTArray() { Clear(true); }
 
@@ -183,11 +199,32 @@ public:
     T* begin() const { return _size == 0 ? nullptr : QBuffer(); }
     T* end() const { return _size == 0 ? nullptr : QBuffer() + _size; }
 
-    // Makes room for a number of elements in an array without storage.
-    void reserve(std::uint32_t a_capacity)
+    // Makes room for a number of elements in an array without storage; false when there is no memory.
+    bool reserve(std::uint32_t a_capacity)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
-        InitialReserve(functor, a_capacity, sizeof(T));
+        return InitialReserve(functor, a_capacity, sizeof(T));
+    }
+
+    // Makes new elements in a run of empty places.
+    void ConstructDefaultItems(std::uint32_t a_start, std::uint32_t a_count)
+    {
+        T* const items = QBuffer() + a_start;
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            new (items + i) T;
+        }
+    }
+
+    // Gives an array without storage its first elements and its room; it stays empty when there is no memory.
+    bool InitialSetup(std::uint32_t a_reserveSize, std::uint32_t a_initialSize)
+    {
+        _size = 0;
+        const bool result = reserve(a_reserveSize > a_initialSize ? a_reserveSize : a_initialSize);
+        if (result && a_initialSize) {
+            ConstructDefaultItems(0, a_initialSize);
+            _size = a_initialSize;
+        }
+        return result;
     }
 
     // The index of the first element equal to a_item, or kNotFound.
@@ -256,6 +293,10 @@ public:
     // Changes the number of elements. One body per element type; each unit names the callee it uses.
     bool SetSize(std::uint32_t a_newSize);
 
+    // Hands every element to a functor until that asks to stop. One body per functor; the unit that uses it names the callee.
+    template <class Functor>
+    BSContainer::ForEachResult ForEach(const Functor& a_functor) const;
+
     // Makes another array equal to this one; false when it cannot get the room.
     bool CopyTo(BSTArray& a_dest) const
     {
@@ -281,14 +322,6 @@ public:
         }
         return result;
     }
-
-protected:
-    // Sets the number of elements and makes room for more. The reserving scratch array starts this way, with none, as in the cited f4blk_140780000_d_f5.cpp.
-    BSTArray(std::uint32_t a_count, std::uint32_t a_capacity)
-    {
-        _size = a_count;
-        reserve(a_capacity);
-    }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -300,8 +333,8 @@ public:
     // Starts empty.
     BSScrapArray() {}
 
-    // Starts empty with room for a number of elements.
-    explicit BSScrapArray(std::uint32_t a_capacity) : BSTArray<T, BSScrapArrayAllocator>(0, a_capacity) {}
+    // Starts with a number of new elements and room for more.
+    BSScrapArray(std::uint32_t a_reserveSize, std::uint32_t a_initialSize) : BSTArray<T, BSScrapArrayAllocator>(a_reserveSize, a_initialSize) {}
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 

@@ -42,13 +42,13 @@ public:
     // Counts a holder in; tasks are shared between threads.
     void IncRefCount()
     {
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // atomic, the task is shared
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // atomic, the task is shared; volatile: the interlocked intrinsics take a volatile long pointer
     }
 
     // Counts a holder out; the last one deletes the task.
     void DecRefCount()
     {
-        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {  // atomic, the task is shared
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {  // atomic, the task is shared; volatile: the interlocked intrinsics take a volatile long pointer
             delete this;
         }
     }
