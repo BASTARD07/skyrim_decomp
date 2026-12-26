@@ -24,7 +24,7 @@ struct GFxEditTextCharacter::SpanArray
 {
     void Resize(std::size_t wanted);
 
-    // Drops one entry; the last one goes through a full resize.
+    // Drops one entry; when it is the only one, the array is resized to nothing.
     void RemoveAt(std::size_t at)
     {
         if (count == 1) {

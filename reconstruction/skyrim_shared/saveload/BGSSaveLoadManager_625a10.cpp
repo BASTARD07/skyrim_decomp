@@ -9,7 +9,7 @@
 using bgs::saveload::LoadEntryRequest;
 using bgs::saveload::Request;
 
-// guess: keeps a copy of the entry as the pending one, then queues a request for the entry.
+// guess: unless a flag is set, makes a new pending entry for the same file; then queues a request for the given entry.
 void BGSSaveLoadManager::Function625a10(BGSSaveLoadFileEntry* a_entry)
 {
     if (!unk2B2) {

@@ -8,7 +8,7 @@
 #include "Pathing_11bc210.h"
 
 // guess: gives a point for the navmesh triangle a location stands on; false when it is not on one.
-bool Pathing::Function11bc210(const BSPathingLocation& a_location, NiPoint3& a_pointOut)
+bool Pathing::Function11bc210(BSPathingLocation& a_location, NiPoint3& a_pointOut)
 {
     bool found = false;
     if (a_location.Function11b70b0()) {

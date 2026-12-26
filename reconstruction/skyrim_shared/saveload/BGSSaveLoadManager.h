@@ -2,9 +2,9 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The save manager and the classes it holds, for the units that work on it. Offsets are those of the CrashLogger layout where the listings use them.
-// Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor, destructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT)
+// Adapted bodies: BGSSaveLoadManager::Function6259e0 follows BGSSaveLoadManager_6259e0.cpp (MIT); the operator new bodies have the body of DualCastForm::operator new in skyrim_shared/forms/ConcreteFormFactory_BGSDualCastData_129__146a80.h (CC0-1.0); the FixedString260 constructor and c_str follow bshavok/bhkRigidBody_10572a0.h (MIT), and its destructor too, but without the test there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_f4.cpp:35 resembles BGSSaveLoadFileEntry::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
-// BGSSaveLoadManager, playerIDNameMap, saveGameList, thread, unk0A0, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0C0, unk0C8, unk0E0, unk118, unk120, unk130, unk250, unk258, unk260, unk2B2, unk2C0, unk2D8, unk2F0, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk0E0 is the first of two words there, and unk370 keeps the offset that is written beside it there
+// BGSSaveLoadManager, playerIDNameMap, saveGameList, thread, unk0A0, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0C0, unk0C8, unk0E0, unk118, unk120, unk130, unk250, unk258, unk260, unk2B0, unk2B2, unk2C0, unk2D8, unk2F0, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk0E0 is the first of two words there, and unk370 keeps the offset that is written beside it there
 // BSSaveDataEvent, BSSystemEvent, BGSSaveLoadManagerEvent, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // currentCharacterID, currentCharacterModded, displayCharacterID, displayCharacterModded, SaveEntry, loadedEntries, saveCount, tickCount, pendingSaveEntry, sub_140588F20: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::Thread, isRunnning, isBusy, haveTask, asyncSaveLoadOperationQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled as there
@@ -48,12 +48,10 @@ struct FixedString260
     // Starts without a text.
     FixedString260() : text(nullptr), length(0), capacity(0) {}
 
-    // Forgets the text; the buffer goes with the object. The image also has this body on its own, at 0x19aa10.
+    // Forgets the text; the buffer goes with the object.
     ~FixedString260()
     {
-        if (text) {
-            text = nullptr;
-        }
+        text = nullptr;
     }
 
     int  Format(const char* a_format, ...);                    // callee at 0x1c9390
@@ -86,7 +84,8 @@ public:
 class BGSSaveLoadFileEntry
 {
 public:
-    // Entries are allocated from the game heap.
+    // Entries are allocated from the game heap. The class has no delete of its own: the image gives an entry back through
+    // the global one, which bscore/MemoryManager_10ba70.cpp solves and which frees on the same heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     BGSSaveLoadFileEntry(const char* a_name, std::int32_t a_arg2);  // callee at 0x614490

@@ -12,7 +12,7 @@
 std::uint32_t Pathing::Function11b94c0(BSPathingLocation& a_location, std::uint32_t a_arg2, void* a_arg3)
 {
     AutoMemContext context(kPathingMemContext);
-    // NOTE: original: the result of this call is not used
+    // NOTE: original: the result of this call is not used; the test below asks the location again
     a_location.Function11b70b0();
     if (a_location.HasNavMeshData()) {
         return 1;

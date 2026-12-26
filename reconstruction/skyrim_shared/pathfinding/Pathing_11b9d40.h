@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose function cited in Pathing.h counts as read; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; a type and parameter names from a sibling decompilation).
+// Code origin: drafted from the pinned image listing, except the type and the parameter names of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // SortIntersectingEdgesFunctor: EXE_RTTI; as in SortIntersectingEdgesFunctor_11c4c80.h
-// kReservedItems, kReservedResults, a_results, unk08, results, location, radiusSquared: GUESS(low)
+// visitor, kReservedItems, kReservedResults, a_results, unk08, results, location, radiusSquared: GUESS(low)
 // BSFastNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size agrees with the listing
 // BSFastNavmeshEdgeLocation::edge, BSFastNavmeshEdgeLocation::location, maxHeightBelow, maxHeightAbove, a_maxHeightBelow, a_maxHeightAbove: GUESS(low); after the parameters of the sibling function, in the spelling of this file
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_o2.cpp:595 (the type and those parameters)

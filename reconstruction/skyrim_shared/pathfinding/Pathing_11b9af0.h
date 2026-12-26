@@ -1,15 +1,16 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose function cited in Pathing.h counts as read; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
 // Code origin: drafted from the pinned image listing, except the types of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: BSFastNavmeshTriHandle::operator= is that of the sibling source below; the included headers name their own
 // FindClosestOpenEdgeFunctor, FindClosestOpenEdgeFunctor::FindClosestOpenEdgeFunctor: EXE_RTTI; in an unnamed namespace in the image
-// BSFastNavmeshTriHandle, BSFastNavmeshTriHandle::operator=, BSFastNavmeshEdgeHandle, BSNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFastNavmeshTriHandle, BSFastNavmeshTriHandle::operator=, BSNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFastNavmeshEdgeHandle: EXE_RTTI; the name only, its layout is that of the sibling source below
 // navMesh, triangle, edge, BSNavmeshEdgeLocation::location, bestEdge: GUESS(low); after the sibling's names, in the spelling of this file
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4_mnipoint3copy.cpp:35 (these types and the member names of the functor)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:213 resembles BSFastNavmeshTriHandle::operator= (found by the origin check; not opened for this file; CC0-1.0)
 // TriangleFilter11be740, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
-// a_rhs, Function11c43f0, Function11c4560, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
+// visitor, found, a_rhs, Function11c43f0, Function11c4560, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
 #pragma once
 
 #include <cfloat>

@@ -28,7 +28,7 @@ inline bool Pathing::Function4dac70(const BSNavmeshInfo* a_first, const BSNavmes
 }
 
 // guess: tells whether two pathing locations are on the same navmesh or on navmeshes that are linked to each other.
-bool Pathing::Function4dab30(const BSPathingLocation& a_first, const BSPathingLocation& a_second)
+bool Pathing::Function4dab30(BSPathingLocation& a_first, BSPathingLocation& a_second)
 {
     if (a_first.Function11b70b0() && a_second.Function11b70b0()) {
         // NOTE: original: neither info pointer is checked for null before its fields are read

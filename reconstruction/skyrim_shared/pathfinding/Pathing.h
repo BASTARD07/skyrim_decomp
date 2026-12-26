@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none; BSPathingLocation.h names its own
 // Pathing: STANDIN EXE_RTTI; partial view
-// BSPathing, BSPathing::EdgeFoundVisitor, BSPathing::CheckLineOfSightFilter, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle: EXE_RTTI
+// BSPathing, BSPathing::EdgeFoundVisitor, BSPathing::CheckLineOfSightFilter, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle: EXE_RTTI; the last two as names only, inside the type information of a search over them
 // GetPathingCell, a_location, a_radius, a_cell, a_worldSpace, a_cellOut, a_pointOut: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); BSPathingCellManager has them there
 // GetPotentialNavMeshInfoForLocation: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); it returns the array by value and takes a PathingCell there. The solved units BSPathingLocation_11b6810 and BSPathingLocation_11b81e0 take a pointer to an array from this slot and pass a BSPathingCell, as here
 // GetAllLoadedNavmeshes1, GetAllLoadedNavmeshes2, GetAllLoadedNavmeshes3, GetAllLoadedNavmeshes4, GetAllLoadedNavmeshes5, GetSelectedDebugRef, a_retNavMeshes, BSTScrapHashMap: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -28,7 +28,7 @@
 // AnySpace: GUESS(low); the name the last of these gives the value 0
 // a_edge, a_maxHeightBelow, a_maxHeightAbove, a_sightFilter, a_centerFilter, a_sideFilter, a_edgeIndex, a_sphere, a_arc, a_intersectionOut, a_segmentEdges, a_triangles, a_edges, a_restriction, a_maxDistance, a_lockData, a_lockDisposition, a_heading: GUESS(low); after the parameters of those functions, in the spelling of this file
 // g_instance31ec8d8, kPathingMemContext, kMemContext4E: GUESS(low)
-// a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_path, a_rayCast, a_splitter, a_arg2, a_arg3: GUESS(low)
+// a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_navMeshes, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_path, a_rayCast, a_splitter, a_arg2, a_arg3: GUESS(low)
 #pragma once
 
 #include "BSPathingLocation.h"
@@ -119,7 +119,7 @@ public:
     bool Function4d98d0(const BSPathingLocation& a_from, const BSPathingLocation& a_to, TeleportPath& a_path, TELEPORT_DOOR_PATH_RESTRICTION a_restriction, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition);
     float Function4d9a50(const BSPathingLocation& a_from, const BSPathingLocation& a_to, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition);
     bool Function4da580(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float& a_heightOut);
-    bool Function4dab30(const BSPathingLocation& a_first, const BSPathingLocation& a_second);
+    bool Function4dab30(BSPathingLocation& a_first, BSPathingLocation& a_second);
     bool Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second);
 
     std::uint32_t Function11b94c0(BSPathingLocation& a_location, std::uint32_t a_arg2, void* a_arg3);
@@ -132,10 +132,10 @@ public:
     bool Function11bb0d0(BSPathingLocation& a_from, const NiPoint3& a_to, BSNavmesh* a_navMesh, std::uint16_t a_triangle, BSPathingLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter);
     bool Function11bb220(BSPathingLocation& a_from, BSPathingLocation& a_to, float a_radius, BSPathingLocation& a_locationOut, CheckLineOfSightFilter* a_centerFilter, CheckLineOfSightFilter* a_sideFilter);
     bool Function11bb5b0(BSPathingLocation& a_from, BSPathingLocation& a_to, float a_radius, CheckLineOfSightFilter* a_centerFilter, CheckLineOfSightFilter* a_sideFilter);
-    bool Function11bc210(const BSPathingLocation& a_location, NiPoint3& a_pointOut);
+    bool Function11bc210(BSPathingLocation& a_location, NiPoint3& a_pointOut);
     bool Function11bc7f0(const BSTSmartPointer<BSNavmesh>& a_navMesh, std::uint16_t a_triangle, std::int32_t a_edgeIndex, Sphere& a_sphere, const AngleSinCosArc& a_arc, BSFastNavmeshEdgeLocation* a_intersectionOut, BSFastNavmeshTriLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter);
     bool Function11bc8b0(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edgeIndex, Sphere& a_sphere, const AngleSinCosArc& a_arc, BSFastNavmeshEdgeLocation* a_intersectionOut, BSFastNavmeshTriLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter);
-    bool Function11bcfb0(const BSPathingLocation& a_location, float& a_heightOut);
+    bool Function11bcfb0(BSPathingLocation& a_location, float& a_heightOut);
     NiPoint3 Function11bd0e0(float a_heading, const BSPathingLocation& a_from, const BSPathingLocation& a_to, float a_radius);
 
     bool Function11be3c0(const BSTSmartPointer<BSPathingSolution>& a_solution, BSTSmartPointer<BSPathingRequest>& a_requestOut);

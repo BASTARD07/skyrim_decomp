@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // Request4d7d70: STANDIN GUESS(low); a pathing request going by the place of its start location, which class of request is not known
-// RandomGenerator, Next, GetRandomGenerator, kRandomRange, kRandomScale, kFullTurn, RandomFloatInRange, a_min, a_max, a_range, minRadius, maxRadius, unk100, angle, radius, offset, cell, height: GUESS(low)
+// RandomGenerator, Next, GetRandomGenerator, kRandomRange, kRandomScale, kFullTurn, RandomFloatInRange, a_min, a_max, a_range, minRadius, maxRadius, unk100, angle, radius, raw, offset, cell, height: GUESS(low)
 #pragma once
 
 #include <cmath>

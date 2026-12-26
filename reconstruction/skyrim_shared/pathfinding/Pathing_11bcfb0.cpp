@@ -18,7 +18,7 @@ namespace
 }
 
 // Gives the height of the navmesh at a location. Without one close enough it gives the location's own height and false.
-bool Pathing::Function11bcfb0(const BSPathingLocation& a_location, float& a_heightOut)
+bool Pathing::Function11bcfb0(BSPathingLocation& a_location, float& a_heightOut)
 {
     AutoMemContext context(kPathingMemContext);
     bool found = false;

@@ -7,7 +7,7 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "BSPathingLOSGridMap_1200fc0.h"
 
-// Writes the map to a stream: the number of grids, each navmesh ID with its grid, then the location and the three numbers.
+// Writes the map to a stream: the number of grids, each navmesh ID with its grid, then one number, the location and two more numbers.
 void BSPathingLOSGridMap::Function1200fc0(BSPathingStreamWrite* a_stream)
 {
     a_stream->WriteUInt32(grids.size());

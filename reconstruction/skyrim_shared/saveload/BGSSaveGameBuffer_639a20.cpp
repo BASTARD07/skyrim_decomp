@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
+// Source exposure: mixed (the pinned image listing; a body treated as adapted from a sibling decompilation, through a solved unit; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
 // Code origin: drafted from the pinned image listing, except WriteRaw and the branch shape, which follow a solved unit; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x639a20 BGSSaveGameBuffer::Function639a20
 // Adapted bodies: WriteRaw, and the two branches of Function639a20, follow BGSSaveGameBuffer_639990.cpp (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197 is cited by that unit for WriteRaw
-// WriteRaw, a_data, elemSize, written: GUESS(low)
+// WriteRaw: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the body, by way of that unit, the name is a guess
+// a_data, elemSize, written: GUESS(low)
 #include "BGSSaveGameBuffer_639a20.h"
 
 namespace

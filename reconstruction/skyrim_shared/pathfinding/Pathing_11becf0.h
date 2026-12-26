@@ -1,13 +1,14 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose function cited in Pathing.h counts as read; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing, with the types and slot names of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // IPathSmootherRayCast, PathSmootherRayCastUsePreferredTris, ITrianglePathSplitter, TrianglePathWaterAndLedgeSplitter, ISmoothingRayValidator, IPathingNodeGenerator: EXE_RTTI; the bases and the slots are those of the type information
-// TrianglePathSegment, TrianglePathSplitData, GenerateNodeForArcParameters, arcSettings, ShouldSplit, GetRayValidatorAndNodeGeneratorForSegment, request, actorRadius, arcParameters, rayValidators, nodeGenerators: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TrianglePathSegment, TrianglePathSplitData, GenerateNodeForArcParameters, ShouldSplit, GetRayValidatorAndNodeGeneratorForSegment, request, actorRadius, arcParameters, rayValidators, nodeGenerators: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_current, a_edge, a_next, a_split, a_segment, a_nodes, a_validator, a_generator: GUESS(low); after the sibling's parameters, in the spelling of this file
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_2_f4.cpp:139 (these names; the sizes and offsets agree with the listing)
-// arcSettings is set at 0x1241940, the solved unit unmapped/support/Obj1241940.cpp, which has a placeholder class for it
+// minThresholdAngle, minThresholdRadius, maxThresholdAngle, stepAngle: GUESS(low); after the names of the sibling source below, in the spelling of this file. 0x1241940 sets them to 20 degrees, 50, 120 and 60 degrees in that order, in the solved unit unmapped/support/Obj1241940.cpp, which has a placeholder class for them
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_9_o2.cpp:139 (GenerateNodeForArcParameters, its members)
 // PathRequestSettings, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the solved unit PathingRequest_11cbea0.h
 // PathRequestSettings::preferredCostFactor: GUESS(low); named after the request field at B0, from which ReadSettings copies it. That unit calls both of them requestID
 // IPathSmootherRayCast::Slot01, unk08, a_src, settings, rayCast, segmentEdges, splitter: GUESS(low)
@@ -48,12 +49,15 @@ struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast
 };
 static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x10, "PathSmootherRayCastUsePreferredTris size");
 
-// How the nodes of an arc are made. What the four values mean is not known.
+// How the nodes of an arc are made. The angles are in radians.
 struct GenerateNodeForArcParameters
 {
     GenerateNodeForArcParameters();  // callee at 0x1241940
 
-    float arcSettings[4];  // 00
+    float minThresholdAngle;   // 00
+    float minThresholdRadius;  // 04
+    float maxThresholdAngle;   // 08
+    float stepAngle;           // 0C
 };
 static_assert(sizeof(GenerateNodeForArcParameters) == 0x10, "GenerateNodeForArcParameters size");
 
