@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2055e9d896540a725943ac8b64a337c956129b399bd5cafe346115ae1915070e.json",
+  "versions": [
+    {
+      "sha256": "2055e9d896540a725943ac8b64a337c956129b399bd5cafe346115ae1915070e",
+      "base": null,
+      "added": [
+        "?GetActiveEffectList@Actor_6d85b0@@UEAAPEAUTargetEffectNode@@XZ",
+        "?Function723310@@YAPEAUTargetEffectNode@@PEAVActorProcess@@@Z"
+      ]
+    }
+  ]
+}

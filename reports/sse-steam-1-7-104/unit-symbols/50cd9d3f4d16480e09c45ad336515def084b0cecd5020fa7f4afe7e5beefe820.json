@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?VisitWorn5d5b30@TESObjectREFR@@QEAAXXZ": {
+      "rva": 6118192,
+      "size": 54
+    },
+    "??_7UnloadWornItemEnchantsVisitor@?A0x61d5dcdf@@6B@": {
+      "rva": 26186208,
+      "size": null
+    },
+    "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "?VisitWornItems@InventoryChanges@@QEAAXAEAVIItemChangeVisitor@1@@Z": {
+      "rva": 2323200,
+      "size": null
+    },
+    "??1UnloadWornItemEnchantsVisitor@?A0x61d5dcdf@@UEAA@XZ": {
+      "rva": 6119104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitWorn5d5b30@TESObjectREFR@@QEAAXXZ",
+        "rva": "0x5d5b30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7UnloadWornItemEnchantsVisitor@?A0x61d5dcdf@@6B@",
+        "rva": "0x18f91e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitWornItems@InventoryChanges@@QEAAXAEAVIItemChangeVisitor@1@@Z",
+        "rva": "0x237300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1UnloadWornItemEnchantsVisitor@?A0x61d5dcdf@@UEAA@XZ",
+        "rva": "0x5d5ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

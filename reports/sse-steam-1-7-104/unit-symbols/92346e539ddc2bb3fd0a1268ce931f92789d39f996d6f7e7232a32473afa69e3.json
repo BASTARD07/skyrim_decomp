@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Function693940@Actor@@QEAAX_N@Z": {
+      "rva": 6895936,
+      "size": 142
+    },
+    "?SetCurrentSceneActionComplete@Actor@@QEAAX_N@Z": {
+      "rva": 3041968,
+      "size": null
+    },
+    "?SetLifeState@Actor@@QEAAXW4ACTOR_LIFE_STATE@@@Z": {
+      "rva": 6894080,
+      "size": null
+    },
+    "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?IsClearingData@TESDataHandler@@QEAA_NXZ": {
+      "rva": 1843840,
+      "size": null
+    },
+    "?GetActorValueModifier@Actor@@QEAAMW4ACTOR_VALUE_MODIFIER@@H@Z": {
+      "rva": 7099456,
+      "size": null
+    },
+    "?RestoreActorValue@Actor@@QEAAXHM@Z": {
+      "rva": 7096304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function693940@Actor@@QEAAX_N@Z",
+        "rva": "0x693940",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCurrentSceneActionComplete@Actor@@QEAAX_N@Z",
+        "rva": "0x2e6ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLifeState@Actor@@QEAAXW4ACTOR_LIFE_STATE@@@Z",
+        "rva": "0x693200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsClearingData@TESDataHandler@@QEAA_NXZ",
+        "rva": "0x1c2280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorValueModifier@Actor@@QEAAMW4ACTOR_VALUE_MODIFIER@@H@Z",
+        "rva": "0x6c5440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RestoreActorValue@Actor@@QEAAXHM@Z",
+        "rva": "0x6c47f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

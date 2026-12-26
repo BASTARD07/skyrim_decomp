@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6e1cb9290dc91c0c9ac3616384ed43a4ffa31ad6e1d32961848706b1b776646c.json",
+  "versions": [
+    {
+      "sha256": "6e1cb9290dc91c0c9ac3616384ed43a4ffa31ad6e1d32961848706b1b776646c",
+      "base": null,
+      "added": [
+        "?Function6d84d0@Actor_6d84d0@@QEBA?AW4WardState@MagicSystem@@XZ",
+        "?Function727f80@@YA?AW4WardState@MagicSystem@@PEAVActorProcess@@@Z"
+      ]
+    }
+  ]
+}

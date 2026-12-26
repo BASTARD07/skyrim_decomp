@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc401572b1bad9f47c08c824f81025c6ed2c0b5ea343820c2bced032f92d9590.json",
+  "versions": [
+    {
+      "sha256": "bc401572b1bad9f47c08c824f81025c6ed2c0b5ea343820c2bced032f92d9590",
+      "base": null,
+      "added": [
+        "?StopLast@hkMonitorThreadPool@@QEAAXXZ",
+        "?Release@Semaphore@@QEAAXH@Z",
+        "?Acquire@Semaphore@@QEAAXXZ",
+        "?Join@WorkerThread@@QEAAXXZ"
+      ]
+    }
+  ]
+}

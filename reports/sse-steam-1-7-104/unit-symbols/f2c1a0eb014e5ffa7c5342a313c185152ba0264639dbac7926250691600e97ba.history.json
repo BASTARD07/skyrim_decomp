@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f2c1a0eb014e5ffa7c5342a313c185152ba0264639dbac7926250691600e97ba.json",
+  "versions": [
+    {
+      "sha256": "f2c1a0eb014e5ffa7c5342a313c185152ba0264639dbac7926250691600e97ba",
+      "base": null,
+      "added": [
+        "?SetLimit@hkpRagdollConstraintData@@QEAAXHMPEBQEAUConstraintEntry@@H@Z",
+        "?SetMemory@@YAXPEAXHH@Z"
+      ]
+    }
+  ]
+}
