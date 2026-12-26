@@ -19015,6 +19015,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | - | `Function1b6a70` (GUESS) | `sse-steam-1-7-104` / `0x1b6a70` / 1065 | - | - | mapped | - | - |
 | `unmapped/support/FreeFunction_1b7170` | `Function1b7170` (GUESS) | `sse-steam-1-7-104` / `0x1b7170` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1b7170.json` | matched | full | - |
 | `skyrim/controls/TESDataHandler_1b7260` | `Function1b7260` (GUESS) | `sse-steam-1-7-104` / `0x1b7260` / 108 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1b7260.json` | matched | full | - |
+| `unmapped/support/TESDataHandler_1b72e0` | `Function1b72e0` (GUESS) | `sse-steam-1-7-104` / `0x1b72e0` / 13096 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1b72e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1ba610` | `Function1ba610` (GUESS) | `sse-steam-1-7-104` / `0x1ba610` / 162 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ba610.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1ba6c0` | `Function1ba6c0` (GUESS) | `sse-steam-1-7-104` / `0x1ba6c0` / 127 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1ba6c0.json` | matched | full | - |
 | `skyrim/controls/TESDataHandler_1ba750` | `Function1ba750` (GUESS) | `sse-steam-1-7-104` / `0x1ba750` / 219 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1ba750.json` | matched | full | - |
