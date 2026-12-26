@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Ownerb5ce10: GUESS(low) STANDIN; a Havok array with the methods that add elements, which bshavok/hkArray.h does not declare
-// T, GetCapacity, Reserve, CopyElements, Append, a_allocator, a_count, a_destination, a_source, capacity, doubled, i, newSize: GUESS(low)
-// hkpEntity: EXE_RTTI STANDIN; declared only; that it is the element type is GUESS(low), nothing proves it
+// T, GetCapacity, Reserve, CopyElements, Append, a_allocator, a_count, a_destination, a_source, capacity, doubled, i, newSize: GUESS(low); nothing proves that the element type T is hkpEntity*
+// hkpEntity: EXE_RTTI STANDIN; declared only
 // hkArray, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
 // hkArrayUtil, hkArrayUtil::_reserve: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h, labelled there
 // hkArrayUtil::kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
