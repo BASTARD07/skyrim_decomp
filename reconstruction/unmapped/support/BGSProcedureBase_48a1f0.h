@@ -119,6 +119,6 @@ BGSProcedureBase* LoadProcedure_48a1f0(TESFile48a1f0* a_file);
 
 namespace
 {
-    // guess: the chunk type that has the name of a procedure: ANAM in the file, whose first character is the lowest byte.
-    constexpr std::uint32_t kProcedureNameChunk = 'MANA';
+    // guess: the type of the chunk that has the name of a procedure.
+    constexpr std::uint32_t kProcedureNameChunk = 0x4D414E41;
 }
