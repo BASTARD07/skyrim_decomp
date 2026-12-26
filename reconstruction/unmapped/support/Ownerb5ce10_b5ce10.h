@@ -3,9 +3,10 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // Ownerb5ce10: GUESS(low) STANDIN; a Havok array with the methods that add elements, which bshavok/hkArray.h does not declare
 // T, GetCapacity, Reserve, CopyElements, Append, a_allocator, a_count, a_destination, a_source, capacity, doubled, i, newSize: GUESS(low)
-// hkpEntity: EXE_RTTI STANDIN; declared only
+// hkpEntity: EXE_RTTI STANDIN; declared only. The element type hkpEntity*: GUESS(low), a stand-in for a pointer
 // hkArray, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
-// hkArrayUtil, hkArrayUtil::_reserve, hkArrayUtil::kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
+// hkArrayUtil, hkArrayUtil::_reserve: SYMBOLS(tesv-2013-map); from bshavok/hkArrayUtil.h, labelled there
+// hkArrayUtil::kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
 // hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h, labelled there
 #pragma once
 

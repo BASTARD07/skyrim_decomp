@@ -6,5 +6,5 @@
 // Adapted bodies: none.
 #include "Obj1402a90.h"
 
-// Destroys the elements from the first up to, not including, the last.
+// Destroys the elements from the first up to, not including, the last. The null test is that of destroy in StdAllocator.h.
 template void Vector1402a90::_Destroy(Obj1402a90*, Obj1402a90*);

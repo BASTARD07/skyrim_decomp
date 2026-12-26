@@ -45,5 +45,5 @@ static_assert(sizeof(Obj1402a90) == 0x5768, "Obj1402a90 size");
 // guess: a vector of the network library, which gives its containers an allocator of its own.
 using Vector1402a90 = std::vector<Obj1402a90, bnet::impl::StdAllocator<Obj1402a90>>;
 
-// Destroys the elements from the first up to, not including, the last. The allocator's destroy is what lets null through.
+// Destroys the elements from the first up to, not including, the last. The null test is that of destroy in StdAllocator.h.
 extern template void Vector1402a90::_Destroy(Obj1402a90*, Obj1402a90*);  // compared: 0x1402a90
