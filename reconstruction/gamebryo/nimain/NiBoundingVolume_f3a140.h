@@ -70,6 +70,11 @@ public:
     virtual NiBoundingVolume* Create() const;                                                        // 07
     virtual void              Copy(const NiBoundingVolume& a_source);                                // 08
     virtual bool              operator==(const NiBoundingVolume& a_other) const;                     // 09
+
+    // Whether two moving volumes of any kind touch within the time span; fills in the contact when they do.
+    static bool FindIntersect(float a_time, const NiBoundingVolume& a_volume0, const NiPoint3& a_velocity0, const NiBoundingVolume& a_volume1,
+        const NiPoint3& a_velocity1, float& a_intersectTime, NiPoint3& a_intersectPoint, bool a_calcNormals, NiPoint3& a_normal0,
+        NiPoint3& a_normal1);  // callee at 0xf25c60, declared only
 };
 
 class NiBoxBV : public NiBoundingVolume

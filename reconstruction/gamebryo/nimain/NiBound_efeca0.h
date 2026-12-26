@@ -26,6 +26,11 @@ public:
     static bool TestIntersect(float a_time, const NiBound& a_bound0, const NiPoint3& a_velocity0, const NiBound& a_bound1,
         const NiPoint3& a_velocity1);
 
+    // Whether two moving spheres touch within the time span; fills in the contact when they do.
+    static bool FindIntersect(float a_time, const NiBound& a_bound0, const NiPoint3& a_velocity0, const NiBound& a_bound1,
+        const NiPoint3& a_velocity1, float& a_intersectTime, NiPoint3& a_intersectPoint, bool a_calcNormals, NiPoint3& a_normal0,
+        NiPoint3& a_normal1);  // callee at 0xefefc0, declared only
+
     NiPoint3 m_kCenter;  // 00
     float    m_fRadius;  // 0C
 };
