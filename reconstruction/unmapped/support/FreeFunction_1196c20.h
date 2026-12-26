@@ -4,9 +4,7 @@
 // Adapted bodies: png_info_init_3, from pnggroup/libpng@413ed282 png.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted
 // Resemblance: the origin check reports png_info_init_3 (src/vs2010/f4c_142459170.c:663) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was not opened while drafting and nothing was adapted from it.
 // png_create_info_struct, png_free_data, png_info_destroy, png_info_init_3, png_create_struct, png_zfree, png_ptr, info_ptr, mask, num, ptr_ptr, png_info_struct_size, type, ptr, png_infop, png_structp, png_uint_32, voidpf, png_voidp, png_infopp, png_size_t, png_info, PNG_STRUCT_INFO: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// memset: from unmapped/support/FreeFunction_1196af0.h, labelled there
-// png_destroy_struct: from unmapped/support/FreeFunction_1196a30.h, labelled there
-// allocate11972c0: from unmapped/support/FreeFunction_11972c0.h, labelled there
+// memset, png_destroy_struct, allocate11972c0: from the 3 headers that the exposure line names, labelled there
 #pragma once
 
 #include "FreeFunction_11972c0.h"
@@ -17,7 +15,7 @@ void png_free_data(png_structp png_ptr, png_infop info_ptr, png_uint_32 mask, in
 void png_info_destroy(png_structp png_ptr, png_infop info_ptr);
 
 /* function to free memory for zlib */
-void png_zfree(voidpf png_ptr, voidpf ptr);  // callee at 0x11974c0, which LeafForward11974c0 has without parameters
+void png_zfree(voidpf png_ptr, voidpf ptr);  // callee at 0x11974c0, declared only
 
 // Adapter: upstream's name and types for a function that the repository declares under its own.
 inline png_voidp png_create_struct(int type)

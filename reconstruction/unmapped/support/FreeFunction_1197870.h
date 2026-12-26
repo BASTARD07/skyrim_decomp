@@ -10,9 +10,9 @@
 
 void png_read_destroy(png_structp png_ptr, png_infop info_ptr, png_infop end_info_ptr);
 
-// Adapter: upstream's name and types for a function that the repository declares under its own. FreeFunction_a9b460.h has
-// the same adapter for the units of zlib, but it cannot be included beside FreeFunction_1196af0.h: both define zlib's
-// return codes.
+// Adapter: upstream's name and types for a function that the repository declares under its own. The
+// units of zlib have the same adapter in a header that cannot be included beside the shared one of libpng, because both
+// define zlib's return codes.
 inline int inflateEnd(z_stream* strm)
 {
     return Functiona96fb0(reinterpret_cast<ContextA96fb0*>(strm));
