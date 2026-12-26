@@ -68,8 +68,7 @@ public:
     using Release = void (*)(void*);
 
     // Stores a pointer and release callback for scoped cleanup.
-    // noexcept: 0x139ae70 constructs the cleanup holder inside its non-throwing teardown region.
-    BaseHolder139ae70(void* a_data, Release a_release) noexcept :
+    BaseHolder139ae70(void* a_data, Release a_release) :
         data(a_data),
         release(a_release)
     {

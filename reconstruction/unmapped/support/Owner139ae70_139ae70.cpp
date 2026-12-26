@@ -24,5 +24,8 @@ void Owner139ae70::Function139ae70()
             context->Stop_139afd0();
         }
     }
+    // NOTE: matches the merged holder teardown idiom (see CallableOwner14252e0::ReleaseHeld in MovedCallback14252e0.h):
+    // DetachAndRelease() releases the held pointer and clears the fields, and cleanup's destructor invokes the
+    // returned release callback a second time with nullptr.
     BaseHolder139ae70 cleanup(nullptr, holder08.DetachAndRelease());
 }

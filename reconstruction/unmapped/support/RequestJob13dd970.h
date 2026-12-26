@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // ScopeGuard13dd970, ResponseSink13dd970, RequestJob13dd970, OnResponseData, Slot0A, Slot0B, unk150, data180, size188, expectedSize190, unk198, scopeWord1A0, kLogFmt_1b0c798, kErrorLevel13dd970, kResponseTooLarge13dd970, Obj12f8170, Obj12f81e0, gLogChannel_20d5020: GUESS(low) STANDIN
-// BufferedComposite130a390, Node130a390: EXE_RTTI; base classes via Object130a390.h
+// BufferedComposite130a390, Node130a390: GUESS(low) STANDIN; base classes via Object130a390.h
+// bnet::impl::AsyncOperation, bnet::BaseCallback: EXE_RTTI; declared via Object130a390.h
 // LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0: CRASHLOGGER_PDB(59818@2026.10.24); boundary source via NullCheckedLogForwarders.h
 #pragma once
 

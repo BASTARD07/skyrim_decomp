@@ -37,7 +37,8 @@ void Manager11773d0::Function11773d0(Entry11773d0* a_entry, std::uint32_t a_whic
 
         lock5C = 0;
 
-        // Atomic compare-exchange retries retirement if the entry was not found in the table.
+        // NOTE: lock5C has been released and state0C is volatile, so a concurrent update may have restored 0x40000000;
+        // atomic compare-exchange retries retirement if the entry was not found in the table.
         if (status == 0 || (status == 3 && _InterlockedCompareExchange(&a_entry->state0C, 0x70000000, 0x40000000) == 0x40000000)) {
             a_entry->record28.Clear();
             delete a_entry;

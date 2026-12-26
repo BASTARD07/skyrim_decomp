@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // Allocator3356368, g_allocator3356368, Mutex12ed460: GUESS(low) STANDIN; declared in the included headers
-// Function145f570, SharedTarget145f570, BasePrimary145f570, BaseMid145f570, Composite145f570, Mid145f570, SubBase145f570, Flag145f570, SubMid145f570, MutexHolderBase145f570, MutexHolder145f570, Derived145f570: GUESS(low) STANDIN
-// Slot00, MidSlot00, CreateMutexHolder, refCount, mutex, mutexHolder, flag, value, shared, unk08, a_shared, mem: GUESS(low)
+// Function145f570, SharedTarget145f570, BasePrimary145f570, BaseMid145f570, Composite145f570, Mid145f570, SubBase145f570, SubMid145f570, MutexHolderBase145f570, MutexHolder145f570, Derived145f570: GUESS(low) STANDIN
+// Slot00, MidSlot00, CreateMutexHolder, refCount, mutex, mutexHolder, flag, shared, unk08, a_shared, mem: GUESS(low)
 #pragma once
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -92,12 +93,6 @@ public:
 };
 static_assert(sizeof(SubBase145f570) == 0x08, "SubBase145f570 size");
 
-// One-byte status flag value-initialized to false.
-struct Flag145f570
-{
-    bool value;  // 00
-};
-
 // Third base sub-object at offset 0x178 that allocates a MutexHolder145f570.
 class SubMid145f570 : public SubBase145f570
 {
@@ -116,7 +111,7 @@ public:
 
     std::uint64_t       unk08;        // 08
     MutexHolder145f570* mutexHolder;  // 10
-    Flag145f570         flag;         // 18
+    std::atomic<bool>   flag;         // 18
 };
 static_assert(offsetof(SubMid145f570, unk08) == 0x08, "SubMid145f570::unk08 offset");
 static_assert(offsetof(SubMid145f570, mutexHolder) == 0x10, "SubMid145f570::mutexHolder offset");
