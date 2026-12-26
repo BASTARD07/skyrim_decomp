@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image).
 // Code origin: original implementation from the pinned slot body.
 // BSImagespaceShaderISPerlinNoise2DCS: EXE_RTTI
-// Unk_0D: GUESS(low)
+// Unk_0D, kConstantNameCount: GUESS(low)
 // kISPerlinNoise2DCSClassName, kISPerlinNoiseCSShaderName, kISPerlinNoise2DCSShaderName, kTex3DSizeConstant, kOutDensityTextureTexture: GUESS(low)
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
@@ -17,13 +17,16 @@ extern const char kOutDensityTextureTexture[];  // data at 0x1b3acd8
 class BSImagespaceShaderISPerlinNoise2DCS : public BSImagespaceShader
 {
 public:
+    // How many names of constants the constructor adds.
+    static constexpr std::uint32_t kConstantNameCount = 1;
+
     // Names the shader, its file, its constants and its textures, then loads it.
     BSImagespaceShaderISPerlinNoise2DCS() : BSImagespaceShader(kISPerlinNoise2DCSShaderName)
     {
         effectTextures.SetSize(1);
         name = kISPerlinNoise2DCSClassName;
         originalShaderName = kISPerlinNoiseCSShaderName;
-        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize() + 1));
+        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize() + kConstantNameCount));
         psConstantNames.Add(kTex3DSizeConstant);
         uavNames.Add(kOutDensityTextureTexture);
         unk1A0 = true;

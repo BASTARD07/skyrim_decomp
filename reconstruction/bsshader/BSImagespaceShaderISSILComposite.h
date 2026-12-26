@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image).
 // Code origin: original implementations from the pinned slot bodies.
 // BSImagespaceShaderISSILComposite: EXE_RTTI
-// Unk_0D: GUESS(low)
+// Unk_0D, kConstantNameCount: GUESS(low)
 // kISSILCompositeClassName, kISSILCompositeShaderName, kIndLightingTexture: GUESS(low)
 // kSourceLowerCaseTexture: from reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
@@ -17,14 +17,16 @@ extern const char kIndLightingTexture[];  // data at 0x1b3c620
 class BSImagespaceShaderISSILComposite : public BSImagespaceShader
 {
 public:
+    // How many names of constants the constructor adds: this shader has none.
+    static constexpr std::uint32_t kConstantNameCount = 0;
+
     // Names the shader, its file, its constants and its textures, then loads it.
     BSImagespaceShaderISSILComposite() : BSImagespaceShader(kISSILCompositeShaderName)
     {
         effectTextures.SetSize(3);
         name = kISSILCompositeClassName;
         originalShaderName = kISSILCompositeShaderName;
-        // NOTE: original quirk: this shader adds no constant name, and the call that reserves room for them is made all the same.
-        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize()));
+        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize() + kConstantNameCount));
         samplerNames.Add(kSourceLowerCaseTexture);
         samplerNames.Add(kIndLightingTexture);
         unk1A0 = true;

@@ -23,7 +23,7 @@ public:
         name = kCopyDynamicFetchDisabledClassName;
         originalShaderName = kISCopyShaderName;
         samplerNames.Add(kImageTexture);
-        unk130 = 2;
+        unk130 = kUnk130Copy;
         CreateShaders();
     }
     ~BSImagespaceShaderCopyDynamicFetchDisabled() override;  // declared only

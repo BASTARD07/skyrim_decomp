@@ -10,7 +10,7 @@
 #include "BSImagespaceShader_14f43e0.h"
 #include "ShaderMacro.h"
 
-// Macro names and values of this shader, named by role and image position.
+// Names and values of this shader's macros; each is called after its address.
 extern const char kMacroName1b38e98[];
 extern const char kMacroValue1b38e90[];
 extern const char kMacroName1b32de0[];

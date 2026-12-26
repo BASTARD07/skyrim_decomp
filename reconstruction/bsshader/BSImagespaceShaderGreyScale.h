@@ -25,7 +25,7 @@ public:
         originalShaderName = kISCopyShaderName;
         samplerNames.Add(kImageTexture);
         psConstantNames.Add(kColorSelectConstant);
-        unk130 = 2;
+        unk130 = kUnk130Copy;
         CreateShaders();
     }
     ~BSImagespaceShaderGreyScale() override;  // declared only

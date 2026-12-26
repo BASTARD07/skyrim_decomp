@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image).
 // Code origin: original implementation from the pinned slot body.
 // BSImagespaceShaderWaterDisplacementWadingRipple: EXE_RTTI
-// Unk_0D: GUESS(low)
+// Unk_0D, kConstantNameCount: GUESS(low)
 // kWaterDisplacementWadingRippleClassName, kISWaterDisplacementWadingRippleShaderName, kTranslationMatrix0Constant, kTranslationMatrix1Constant: GUESS(low)
 // BSImagespaceShader, kISWaterDisplacementShaderName: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
@@ -16,13 +16,16 @@ extern const char kTranslationMatrix1Constant[];  // data at 0x1b378b8
 class BSImagespaceShaderWaterDisplacementWadingRipple : public BSImagespaceShader
 {
 public:
+    // How many names of constants the constructor adds.
+    static constexpr std::uint32_t kConstantNameCount = 2;
+
     // Names the shader, its file, its constants and its textures, then loads it.
     BSImagespaceShaderWaterDisplacementWadingRipple() : BSImagespaceShader(kISWaterDisplacementWadingRippleShaderName)
     {
         effectTextures.SetSize(1);
         name = kWaterDisplacementWadingRippleClassName;
         originalShaderName = kISWaterDisplacementShaderName;
-        vsConstantNames.Reserve(Larger(vsConstantNames.QAllocSize(), vsConstantNames.QSize() + 2));
+        vsConstantNames.Reserve(Larger(vsConstantNames.QAllocSize(), vsConstantNames.QSize() + kConstantNameCount));
         vsConstantNames.Add(kTranslationMatrix0Constant);
         vsConstantNames.Add(kTranslationMatrix1Constant);
         unk88 = false;

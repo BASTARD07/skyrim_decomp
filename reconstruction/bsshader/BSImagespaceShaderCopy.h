@@ -21,7 +21,7 @@ public:
         name = kCopyClassName;
         originalShaderName = kISCopyShaderName;
         samplerNames.Add(kImageTexture);
-        unk130 = 2;
+        unk130 = kUnk130Copy;
         CreateShaders();
     }
     ~BSImagespaceShaderCopy() override;  // declared only

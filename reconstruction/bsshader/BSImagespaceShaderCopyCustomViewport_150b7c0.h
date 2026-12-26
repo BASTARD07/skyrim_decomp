@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSImagespaceShaderCopyCustomViewport::Function150b7c0: GUESS(low); the name comes from the inventory
 // ViewportRect, ViewportState, ViewportState::Function101cd00, g_viewportState: STANDIN GUESS(low); names made up for the callee and the global
-// x, y, z, w, kDefaultViewport: GUESS(low); the values are not read from the listing
+// x, y, z, w: GUESS(low)
+// kDefaultViewport, in the .cpp of this unit: GUESS(low); its values are not read from the listing
 // kCopyCustomViewportClassName, kISCopyCustomViewportShaderName: GUESS(low)
 // kISCopyShaderName: from reconstruction/bsshader/BSImagespaceShaderCopy.h, labelled there
 // BSImagespaceShader, Function1564d90, kImageTexture: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
@@ -43,7 +44,7 @@ public:
         name = kCopyCustomViewportClassName;
         originalShaderName = kISCopyShaderName;
         samplerNames.Add(kImageTexture);
-        unk130 = 2;
+        unk130 = kUnk130Copy;
         viewport.x = 0.0f;
         viewport.y = 1.0f;
         viewport.z = 1.0f;

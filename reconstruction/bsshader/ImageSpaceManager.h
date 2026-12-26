@@ -209,7 +209,8 @@ public:
 
     void SetupEffects();  // compared: 0x14edb20
     void InitEffects();   // compared: 0x14eee10
-    void RegisterEffect(std::uint32_t a_effect, ImageSpaceEffect* a_object);  // the code of the accepted 0x14edaa0
+    template <class T>
+    void RegisterEffect(std::uint32_t a_effect, T* a_object);  // the instance for ImageSpaceEffect is compared as 0x14edaa0 in unmapped/support/FreeFunction_14edaa0.cpp
 
     // The shader registered under a number.
     BSImagespaceShader* GetShader(std::uint32_t a_effect) { return static_cast<BSImagespaceShader*>(effects.data[a_effect]); }

@@ -16,9 +16,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, ImageSpaceEffect, ImageSpaceTexture, BSImagespaceShader: EXE_RTTI
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; declared in the form of reconstruction/bscore/BSTArray_3aa130.h
-// BSTArray::Add(const T&), the changed signature: GUESS(low); the element comes by reference, as ConstructItems takes it
-// NiTPrimitiveArray: declared as in reconstruction/bsshader/ImageSpaceManager.h, which now includes this header for it
-// Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// Add, Reserve, Larger: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); Add follows fo4-private@1b765c70 as well (see Adapted bodies), and that it takes its element by reference is a guess
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTPrimitiveArray, effectTextures, Unk_00, unk09, unk88, unk130, unk1A0, a_shape, a_param, a_manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same step of NiTArray there
@@ -26,7 +25,7 @@
 // ConstructItems: SYMBOLS(tesv-2013-map)
 // Render, Setup, ShutDown, BorrowTextures, ReturnTextures, IsActive, UpdateParams, SetRenderStates, RestoreRenderStates, BSTriShape, ImageSpaceEffectParam, ImageSpaceManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetAt, GetAt, GetSize, QItems, capacity, size, numElements, growthSize, a_element, a_start, a_count, a_item: GUESS(low)
-// data, pBuffer, iAllocSize, iSize, pAllocator, QSize, Reserve, Larger, kNotFound, CreateShaders, SetInput, Function1564d90, a_value: GUESS(low)
+// data, pBuffer, iAllocSize, iSize, pAllocator, QSize, kNotFound, CreateShaders, SetInput, Function1564d90, kUnk130Copy, kUnk130LocalMap, a_value: GUESS(low)
 // unk08, unk20, unk58, unk134: GUESS(low)
 // BSImagespaceShaderAlphaBlend, BSImagespaceShaderApplyReflections, BSImagespaceShaderDoubleVision, BSImagespaceShaderRadialBlur, BSImagespaceShaderRadialBlurHigh, BSImagespaceShaderRadialBlurMedium, BSImagespaceShaderReflectionsDebugSpecMask, BSImagespaceShaderReflectionsRayTracing: EXE_RTTI
 // BSImagespaceShaderRefraction, BSImagespaceShaderVolumetricLighting, BSImagespaceShaderWaterBlendHeightmaps, BSImagespaceShaderWaterFlow, BSImagespaceShaderWorldMap, BSImagespaceShaderWorldMapNoSkyBlur: EXE_RTTI
@@ -236,15 +235,15 @@ class ImageSpaceEffect
 {
 public:
     virtual ~ImageSpaceEffect();
-    virtual void Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param);
-    virtual void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param);
-    virtual void ShutDown();
-    virtual void BorrowTextures(ImageSpaceEffectParam* a_param);
-    virtual void ReturnTextures();
-    virtual bool IsActive();
-    virtual bool UpdateParams(ImageSpaceEffectParam* a_param);
-    virtual bool SetRenderStates(ImageSpaceEffectParam* a_param);
-    virtual bool RestoreRenderStates(ImageSpaceEffectParam* a_param);
+    virtual void Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param);  // slot 1
+    virtual void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param);  // slot 2
+    virtual void ShutDown();  // slot 3
+    virtual void BorrowTextures(ImageSpaceEffectParam* a_param);  // slot 4
+    virtual void ReturnTextures();  // slot 5
+    virtual bool IsActive();  // slot 6
+    virtual bool UpdateParams(ImageSpaceEffectParam* a_param);  // slot 7
+    virtual bool SetRenderStates(ImageSpaceEffectParam* a_param);  // slot 8
+    virtual bool RestoreRenderStates(ImageSpaceEffectParam* a_param);  // slot 9
 
     // Uses a texture as one of the inputs of the pass.
     void SetInput(std::uint32_t a_index, ImageSpaceTexture* a_texture, std::uint32_t a_filterMode);  // callee at 0x1554640
@@ -256,6 +255,10 @@ public:
     bool unk88;                                // 88
 };
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
+
+// The numbers that the copying shaders and the local map put into unk130; what they select is not known.
+constexpr std::uint32_t kUnk130Copy = 2;
+constexpr std::uint32_t kUnk130LocalMap = 3;
 
 // A shader that draws or computes one full-screen step.
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect

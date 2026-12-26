@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image).
 // Code origin: original implementations from the pinned slot bodies.
 // BSImagespaceShaderISDebugSnow: EXE_RTTI
-// Unk_0D: GUESS(low)
+// Unk_0D, kConstantNameCount: GUESS(low)
 // kISDebugSnowClassName, kISDebugSnowShaderName, kSnowAlphaSpecTexture, kSceneTexture: GUESS(low)
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
@@ -16,14 +16,16 @@ extern const char kSceneTexture[];  // data at 0x1b39d78
 class BSImagespaceShaderISDebugSnow : public BSImagespaceShader
 {
 public:
+    // How many names of constants the constructor adds: this shader has none.
+    static constexpr std::uint32_t kConstantNameCount = 0;
+
     // Names the shader, its file, its constants and its textures, then loads it.
     BSImagespaceShaderISDebugSnow() : BSImagespaceShader(kISDebugSnowShaderName)
     {
         effectTextures.SetSize(3);
         name = kISDebugSnowClassName;
         originalShaderName = kISDebugSnowShaderName;
-        // NOTE: original quirk: this shader adds no constant name, and the call that reserves room for them is made all the same.
-        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize()));
+        psConstantNames.Reserve(Larger(psConstantNames.QAllocSize(), psConstantNames.QSize() + kConstantNameCount));
         samplerNames.Add(kSnowAlphaSpecTexture);
         samplerNames.Add(kSceneTexture);
         unk1A0 = true;

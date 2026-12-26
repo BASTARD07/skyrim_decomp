@@ -25,7 +25,7 @@ public:
         originalShaderName = kISCopyShaderName;
         samplerNames.Add(kImageTexture);
         vsConstantNames.Add(kRotationMatrixConstant);
-        unk130 = 2;
+        unk130 = kUnk130Copy;
         CreateShaders();
     }
     ~BSImagespaceShaderTextureMask() override;  // declared only

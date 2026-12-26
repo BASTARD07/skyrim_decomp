@@ -2,8 +2,8 @@
 // Code origin: adapted from the matched twin 0x15831a0 (reconstruction/bsshader/ImageSpaceEffectGetHit_15831a0.cpp); offsets and types from this function's own listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function15512d0: GUESS(low); guess: the active check of the depth of field effect, whose functions lie around it
-// ImageSpaceManager_15512d0: GUESS(low); the accepted source's name for ImageSpaceManager
-// g_imageSpaceManager33d40a0: GUESS(low); the global has the name that skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4820.h gives it
+// ImageSpaceManager_15512d0: GUESS(low); the name that FreeFunction_15512d0.cpp has for ImageSpaceManager
+// g_imageSpaceManager33d40a0: GUESS(low); declared in this header
 // ImageSpaceManager: from reconstruction/bsshader/ImageSpaceManager.h, labelled there
 #pragma once
 

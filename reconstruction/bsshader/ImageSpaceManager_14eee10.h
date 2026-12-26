@@ -12,7 +12,7 @@
 // ImageSpaceEffectVolumetricLighting: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectVolumetricLighting_1550420.h defines ImageSpaceEffect a second time; the class in unmapped/support/ImageSpaceEffectVolumetricLighting_154fbc0.h has an array of its own at 0x30, inside the base class
 // ImageSpaceEffectBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectBlur_15832e0.h and _1584af0.h define ImageSpaceEffect a second time, _1583400.h NiTPrimitiveArray
 // BSImagespaceShaderCopyScaleBias: STANDIN EXE_RTTI; main's BSImagespaceShaderCopyScaleBias.h cannot be used here: its class has a member of its own at 0xD8, inside the base class, and the accepted source names it
-// RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24); compared as 0x14edaa0 in reconstruction/unmapped/support/FreeFunction_14edaa0.cpp
+// RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24); that it is a template is a guess; its instance is compared as 0x14edaa0 in reconstruction/unmapped/support/FreeFunction_14edaa0.cpp
 // SetUpMemoryManager, GetMemoryManager, operator new: GUESS(low); small helpers of this unit: the accessor of the allocator in two steps and the allocation that uses it, forms that no header of main has
 // ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, ImageBasedLensFlarePass, SeparableBlurPass, LightEffectCompositePass, CopySubRegionPass, DebugSnowPass, ExpPass, LightingCompositePass, PerlinNoisePass: GUESS(low)
 // ReflectionsRayTracingPass, AmbientOcclusionPass, AmbientOcclusionComputePass, IndirectLightingPass, SimpleColorPass, SnowSubsurfacePass, TemporalAntiAliasingPass, UpsampleDynamicResolutionPass, WaterBlendPass, UnderwaterMaskPass: GUESS(low)
@@ -139,7 +139,6 @@ public:
     ImageSpaceEffectWaterDisplacement();  // callee at 0x155af40, declared only
     ~ImageSpaceEffectWaterDisplacement() override;  // declared only
 
-    // The constructor empties this pointer once more and releases what it held.
     NiRefObject* texture;  // 90
     void* unk98;           // 98
     float unkA0;           // A0
@@ -183,7 +182,7 @@ public:
         originalShaderName = kISCopyShaderName;
         samplerNames.Add(kImageTexture);
         vsConstantNames.Add(kScaleBiasConstant);
-        unk130 = 2;
+        unk130 = kUnk130Copy;
         CreateShaders();
     }
     ~BSImagespaceShaderCopyScaleBias() override;  // declared only
