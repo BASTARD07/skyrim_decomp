@@ -24,7 +24,7 @@
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size, begin, end, BSContainer, ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units. The merged headers of the array each have a part of it: no iteration, no resize or other member names
 // QSize, BSTArrayIterator, iterator, pEntry, apEntry, aRhs, ForEach, arFunctor, eResult, it, itEnd, SetSize, Clear, ConstructDefaultItems, DestructItems, aiNewSize, abFreeMemory, aiStartIndex, aiCount, QBuffer, QAllocSize, Allocate, Reallocate, Deallocate, Compare, GetSortedIndex, InsertSorted, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AddUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit bscore/BSTArrayAppendBase.cpp calls the function AppendIndex, on a stand-in class
-// a_functor, a_capacity, a_itemSize, a_num, a_elemSize, a_oldSize, a_frontCount, a_shiftCount, a_pos, a_left, a_right, a_item, a_grower, a_block, a_room, a_index, a_elementBytes, item, count, result, opened, grower, slot, found, total, low, high, middle, entry, order, InsertSlotce0ab0, unk04, unk0C: GUESS(low)
+// a_functor, a_capacity, a_itemSize, a_num, a_elemSize, a_oldSize, a_frontCount, a_shiftCount, a_pos, a_left, a_right, a_item, a_grower, a_block, a_room, a_index, a_elementBytes, item, count, result, slot, found, total, low, high, middle, entry, order, InsertSlotce0ab0, unk04, unk0C: GUESS(low)
 // The body behind BSTArrayHeapAllocator::Deallocate is shared by several classes in the image; main compares it as BGSTypedKeywordValueArray::Clear
 // array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // BSTArrayAllocatorFunctor, BSTArrayReserve, IAllocatorFunctor: from the included headers, labelled there
@@ -97,7 +97,7 @@ public:
     // Makes room for one more element and counts it; gives its place, or 0xFFFFFFFF when there is no memory.
     std::uint32_t AddUninitialized(const array_reserve::IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_itemSize);  // callee at 0xce0a20
     // Opens one gap at an index, growing through the functor; false when it cannot grow.
-    bool InsertSlotce0ab0(array_reserve::IAllocatorFunctor& a_grower, void* a_block, std::uint32_t a_room, std::uint32_t a_index, std::uint32_t a_elementBytes);  // callee at 0xce0ab0
+    bool InsertSlotce0ab0(const array_reserve::IAllocatorFunctor& a_grower, void* a_block, std::uint32_t a_room, std::uint32_t a_index, std::uint32_t a_elementBytes);  // callee at 0xce0ab0
 
     // The number of elements.
     std::uint32_t QSize() const { return size; }
@@ -182,16 +182,12 @@ public:
     void InsertSorted(const T& a_item)
     {
         std::uint32_t index = GetSortedIndex(a_item);
+        // NOTE: original: GetSortedIndex always gives a place, so this test never holds.
         if (index == 0xFFFFFFFFu) {
             return;
         }
 
-        bool opened;
-        {
-            array_reserve::BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> grower(*this);
-            opened = InsertSlotce0ab0(grower, this->data, this->capacity, index, sizeof(T));
-        }
-        if (opened) {
+        if (InsertSlotce0ab0(array_reserve::BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(*this), this->data, this->capacity, index, sizeof(T))) {
             T* slot = static_cast<T*>(this->data) + index;
             new (slot) T(a_item);
         }

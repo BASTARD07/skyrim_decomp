@@ -12,7 +12,7 @@
 // TESObjectCELL::IsPersistentCell, TESObjectCELL::SetExteriorWorldSpace, kInterior, value: GUESS(low); names of the merged unit TESObjectCELL_2b9710
 // QContainsKeyImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function here, because the shared table does not declare it
 // a_x, a_y, arTable, arKey: GUESS(low)
-// AutoMemContext, BSSpinLock, BSTScatterTable, ScatterTableCRCHash, ScatterTableEntry, ScatterTableHeapStorage, TESForm, TESFullName, TESModel: from the included headers, labelled there
+// AutoMemContext, BSSpinLock, BSTHashMap, BSTScatterTable, BSWriteLockGuard, NoOpPreviousValueFunctor, TESForm, TESFullName, TESModel: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"

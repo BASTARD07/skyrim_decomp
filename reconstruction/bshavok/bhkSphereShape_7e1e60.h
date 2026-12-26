@@ -73,7 +73,7 @@ class bhkSerializable : public bhkRefObject
 public:
     bhkSerializable() : cinfo(nullptr) {}
 
-    static void* operator new(std::size_t a_size);  // own body at 0x10b9f0; defined in skyrim_shared/refs/ConeProjectile_7e1e60.h
+    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0 for 0x7ff6a0; ConeProjectile_7e1e60.h has the body, because 0x7e1e60 asks the memory manager itself
 
     virtual hkpWorld* GetWorld1();  // 27
     virtual ahkpWorld* GetWorld2() const;  // 28

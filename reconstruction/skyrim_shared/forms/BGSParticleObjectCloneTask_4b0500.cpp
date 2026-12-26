@@ -21,11 +21,11 @@ bool BGSParticleObjectCloneTask::Process()
     NiPointer<NiAVObject>         model(entry->data);
     if (model) {
         if (!(uiFlags & kReuseWorldModel) || !g_tes32303b8 || !g_tes32303b8->Function1a9080(model, spClone)) {
-            if (model->_refCount <= kOwnUses) {
+            if (model->GetRefCount() <= kOwnUses) {
                 spClone = model;
             } else if (uiFlags & kCloneSharedModel) {
                 NiCloningProcess cloning;
-                spClone = static_cast<NiAVObject*>(model->NiObject::Clone(cloning));
+                spClone = static_cast<NiAVObject*>(model->Clone(cloning));
             }
         }
     }

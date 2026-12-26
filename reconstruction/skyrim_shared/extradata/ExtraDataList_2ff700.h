@@ -5,12 +5,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14047c410.cpp:40
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:414
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ExtraDataType, kUsedMarkers, kAnimNoteReceiver, kReservedMarkers, BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, a_type, ExtraDataList::Add, a_size, DoorTeleportData, REFR_LOCK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataType, kUsedMarkers, kAnimNoteReceiver, kReservedMarkers, BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, a_type, ExtraDataList::Add, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
 // GetExtraDataUnsafe, ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsExtraDefaultforContainer, BaseExtraList_ItemsInList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// GetLockData, GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/extradata/ExtraDataList_163940.h
-// RemoveLock, RemoveCount, Function1573b0, a_wornIgnore, a_extra, locker, guard: GUESS(low); the names of the merged units of these callees
+// RemoveCount, Function1573b0, a_wornIgnore, a_extra, locker, guard: GUESS(low); the names of the merged units of these callees
 // BSReadLockGuard, BSReadWriteLock, MemoryManager: from the included headers, labelled there
 #pragma once
 
@@ -20,8 +19,6 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"
 
-class REFR_LOCK;
-struct DoorTeleportData;
 struct PresenceBitfield;
 
 // The kinds of extra data that are used here.
@@ -69,9 +66,6 @@ public:
     BSExtraData*      GetByType(ExtraDataType a_type) const;           // callee at 0x17e840
     BSExtraData*      GetExtraDataUnsafe(ExtraDataType a_type) const;  // callee at 0x1571c0
     BSExtraData*      Add(BSExtraData* a_extra);                       // callee at 0x17e0e0
-    REFR_LOCK*        GetLockData();                                   // callee at 0x164480
-    DoorTeleportData* GetTeleportData();                               // callee at 0x1644b0
-    void              RemoveLock();                                    // callee at 0x16e7d0
     std::int16_t      GetCount() const;                                // callee at 0x1648f0
     void              RemoveCount();                                   // callee at 0x16e870
     std::uint32_t     Function1573b0() const;                          // callee at 0x1573b0

@@ -2,7 +2,7 @@
 // Code origin: declarations only; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource: EXE_RTTI STANDIN
-// sinks, pendingRegisters, pendingUnregisters, lock, notifying, SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock, BSTArray, BSTEventSink: from the included headers, labelled there
 #pragma once
 
@@ -12,13 +12,11 @@
 #include "BSTArray_3ac6e0.h"
 #include "BSTEventSink.h"
 
-// Sends events of one kind to those who asked for them.
+// Sends events of one kind to those who asked for them. Partial view: only the members.
 template <class Event>
 class BSTEventSource
 {
 public:
-    void SendEvent(const Event* a_event);  // callee at 0x2fb290 for TESLockChangedEvent
-
     BSTArray<BSTEventSink<Event>*> sinks;               // 00
     BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
     BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30

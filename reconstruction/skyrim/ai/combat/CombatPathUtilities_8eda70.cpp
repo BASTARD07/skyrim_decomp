@@ -20,6 +20,6 @@ CombatPath* CombatPathUtilities::CreateLandingPath(Actor* apActor, const BGSWorl
     CombatPathRequestLanding landRequest(nullptr, afHeading, aeLandingType, afSearchRadius);
     CombatPath* path = new CombatPathT<CombatPathRequestLanding, CombatPathDestinationLocation>(apActor, landRequest, destination);
     path->Function8da190();
-    path->sub_14082CCB0(aParameters);
+    path->Function8d95e0(aParameters);
     return path;
 }

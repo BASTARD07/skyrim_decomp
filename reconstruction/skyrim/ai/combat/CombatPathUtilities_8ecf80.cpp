@@ -22,7 +22,7 @@ CombatPath* CombatPathUtilities::CreatePath(Actor* apActor, const BSScrapArray<B
     } else {
         path = new CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationRefs>(apActor, CombatPathDestinationRefs(arReferenceArray));
         path->Function8da190();
-        path->sub_14082CCB0(aParameters);
+        path->Function8d95e0(aParameters);
     }
     return path;
 }

@@ -99,6 +99,7 @@ template <class T, class F>
 void ArrayQuickSortRecursive(BSTArray<T>& arArray, const F& arFunctor, std::uint32_t aiLowIndex, std::uint32_t aiHighIndex);  // callee at 0x65fcb0
 
 // One round of the sort between two places, both included: splits the elements there and sorts both sides.
+// guess: these are the steps of ArrayQuickSortRecursive itself, which sorts each side the same way.
 template <class T, class F>
 inline void ArrayQuickSortRound(BSTArray<T>& arArray, const F& arFunctor, std::uint32_t aiLowIndex, std::uint32_t aiHighIndex)
 {

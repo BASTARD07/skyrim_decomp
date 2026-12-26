@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; community headers; the pinned image listing).
 // Code origin: adapted from the cited sibling header; names of the member and the accessors from the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer, all constructors, both assignments, the destructor, Acquire and Release, from the cited file (CC0-1.0)
+// Adapted bodies: NiPointer, all constructors, both assignments, the destructor, Acquire and Release, from the cited file (CC0-1.0); the copy constructor there sets the pointer once more
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,9 +31,8 @@ public:
             a_object->IncRefCount();
         }
     }
-    // Shares the object another pointer holds. The cited class (include/NiPointer.h:19) also sets the pointer first and once more
-    // from Acquire.
-    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr) { _ptr = Acquire(a_rhs._ptr); }
+    // Shares the object another pointer holds.
+    NiPointer(const NiPointer& a_rhs) : _ptr(Acquire(a_rhs._ptr)) {}
     // Gives the reference back.
     ~NiPointer() { Release(_ptr); }
 

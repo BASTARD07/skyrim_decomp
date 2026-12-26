@@ -22,19 +22,18 @@
 // queue: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSModelDB::QueuedHandles, TESModelDB::TESQueuedHandles: EXE_RTTI
 // AddRequest, apModel, arArgs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::capacity, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedResourceEntryArray, isLocal, a_priority, a_parent, a_LODmult, a_size, Database, Traits, Count, N: GUESS(low)
+// QueuedResourceEntryArray, a_priority, a_parent, a_LODmult, a_size, Database, Traits, Count: GUESS(low)
 // BSQueuedResourceCollection, BSResource::EntryDB: EXE_RTTI; the template between the collections and their base, one view for all collections
 // BSResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot02, unk55, count: GUESS(low)
-// BSTArrayBase, MemoryManager: from the included headers, labelled there
+// BSTArrayBase, BSTSmallArrayHeapAllocator, MemoryManager: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "../bscore/BSTArray_3ac6e0.h"
+#include "../bscore/BSTSmallArray_7dd8c0.h"
 #include "../bscore/MemoryManager.h"
 
 // A task for the task threads.
@@ -133,23 +132,6 @@ namespace BSResource
     template <class Traits>
     class EntryDB;
 }
-
-// The storage of a small array: room for N bytes in the object, or a heap block when they are not enough.
-template <std::uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    // Starts with the room in the object.
-    BSTSmallArrayHeapAllocator() : capacity(0), isLocal(1) {}
-
-    std::uint32_t capacity : 31;  // 00
-    std::uint32_t isLocal : 1;    // 00
-    union
-    {
-        void* heap;      // 08
-        char  local[N];  // 08
-    };
-};
 
 // The entries of a collection.
 class QueuedResourceEntryArray : public BSTSmallArrayHeapAllocator<32>, public BSTArrayBase

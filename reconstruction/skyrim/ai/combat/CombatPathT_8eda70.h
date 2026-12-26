@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the constructors of CombatPathT from the first file below (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_f_o2.cpp:720
-// CombatPath, CombatPath::CombatPath, CombatPath::~CombatPath, CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, CombatPath::sub_14082CCB0, CombatPathT: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatPath, CombatPath::CombatPath, CombatPath::~CombatPath, CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller, CombatPathT: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatPathUtilities, CreatePath, CreateLandingPath, CreatePathToRef, apActor, arReferenceArray, aParameters, arDestinationWorldLoc, afHeading, afSearchRadius, aeLandingType, LANDING_TYPE, apRef, afRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSWorldLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Request, Destination, request, destination: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, GetObjectType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatPath::Function8da190, pathingRequest, T, a_actor, a_arg, CombatPathRequest::pathingRequest: GUESS(low)
+// CombatPath::Function8da190, CombatPath::Function8d95e0, pathingRequest, T, a_actor, a_arg, CombatPathRequest::pathingRequest: GUESS(low)
 // CombatPathRequest, CombatPathDestination: EXE_RTTI; their order and offsets as in the merged unit skyrim/ai/combat/CombatPathT_8e8f40.h
 // AITimer, BSTSmartPointer, BSTTuple, CombatObject, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
@@ -52,8 +52,8 @@ public:
     ~CombatPath() override;               // 00, callee at 0x8d8c20
     std::uint32_t GetObjectType() override;  // 02
 
-    void Function8da190();                   // callee at 0x8da190
-    void sub_14082CCB0(std::uint32_t a_arg);  // callee at 0x8d95e0
+    void Function8da190();                     // callee at 0x8da190
+    void Function8d95e0(std::uint32_t a_arg);  // callee at 0x8d95e0
 
     std::uint32_t actorhandle;      // 10
     std::uint32_t state;            // 14

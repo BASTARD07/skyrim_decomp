@@ -12,7 +12,7 @@ void BSAnimationGraphManager::VisitActiveGraph(const AnimationSystemUtils::Visit
 {
     AutoMemContext  context(kMemoryContext3A);
     BSSpinLockGuard lock(updateLock);
-    if (activeGraph < graphs.size()) {
+    if (activeGraph < graphs.QSize()) {
         const BSTSmartPointer<BShkbAnimationGraph>& graph = graphs[activeGraph];
         if (graph) {
             if (graph->GetSharedNamebd2ff0().value == Obj17b0700::g_unk326fb50.value) {

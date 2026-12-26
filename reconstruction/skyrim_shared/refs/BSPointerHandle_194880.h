@@ -59,7 +59,7 @@ struct HandleEntry
 };
 static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
 
-extern HandleEntry g_handleTable[];
+extern HandleEntry g_handleTable[];  // data at 0x21a4280
 
 // Points the output at the object a handle names, or at nothing when the handle is empty or stale.
 // Not compared: the body follows that of the merged header.

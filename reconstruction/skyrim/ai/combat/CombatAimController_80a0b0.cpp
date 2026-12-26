@@ -19,8 +19,8 @@ namespace
     constexpr float kDegreesToHalfRadians = 0.00872664619f;
 
     // The difference of two directions, brought back towards half a turn on either side.
-    // NOTE: original quirk: above half a turn the sign is lost, the result is the length of the way back. The function has its own
-    // body in the image at 0x4728f0, test for zero included; the sibling GetAngleDelta also gives the side, which stays zero then.
+    // NOTE: original quirk: above half a turn the sign is lost, the result is the length of the way back. The test for zero
+    // changes nothing here: the same difference in the sibling GetAngleDelta also gives the side, which stays zero without a turn.
     inline float AngleDifference(float a_from, float a_to)
     {
         float difference = a_to - a_from;

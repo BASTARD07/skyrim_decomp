@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
-// Code origin: declarations as labelled below; MakeRefHandle follows the merged unit skyrim/ai/PackageLocation_4a36b0, GetFormID and RemoveLock come from the pinned image listing.
+// Code origin: declarations as labelled below; MakeRefHandle follows the merged unit skyrim/ai/PackageLocation_4a36b0, GetFormID comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MakeRefHandle, from that merged unit
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_0_f4_mhkmasktocmpfdat142c87890.cpp:237 (SaveHavokData, Get3D; names only)
@@ -8,7 +8,7 @@
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units of references, with all bases, slots and the full size, the bases as the run-time type information of the image has them
 // TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last members lie 8 bytes further on in this build
 // Get3D1, Get3D2, GetBiped2, BipedAnim, GetFireNode, GetCurrent3D, AsProjectile, Projectile, NiAVObject, BSTSmartPointer, a_firstPerson, ObjectRefHandle, TESObjectREFR::FinishLoadGame, a_buf, CreateAnimNoteReceiver, GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddChange, GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos, ChangeFlags, kLockExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, MoveRefToNewSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/actors/SceneActor.cpp calls the function UpdateScene, on a view of its own
 // SaveHavokData, apSaveGameBuffer, Get3D, GetRadius, apActorC, abIgnoreReservations, BGSHavokSaveData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -18,8 +18,7 @@
 // ObjectRefHandlePtr, RefPtr17ebe0: GUESS(low); the names of the merged refs/BSPointerHandleSmartPointer.h and skyrim/ai/ActorProcess_720580.h
 // g_invalidHandle219e55c: GUESS(low); the name most merged units give it
 // CollisionVisitorData: GUESS(low); the name of the merged unit gamebryo/nimain/NiAVObject_104d720.h
-// RemoveLock: GUESS(low); the name of the merged unit skyrim_shared/extradata/BSExtraDataList.h
-// Function2ff700, Function3011f0, Function3020c0, AsActor, MakeRefHandle, a_newCell, a_newSpace, a_stage, a_saveData, a_worldObject, a_visitorData, a_ref, unk90, unk9C, Slot*: GUESS(low)
+// Function2ff700, Function3020c0, AsActor, MakeRefHandle, a_newCell, a_newSpace, a_stage, a_saveData, a_worldObject, a_visitorData, a_ref, unk90, unk9C, Slot*: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSTEventSink, ExtraDataList, FormID, HandleManager17ebe0, IAnimationGraphManagerHolder, NiPoint3, OBJ_REFR, TESForm: from the included headers, labelled there
 #pragma once
 
@@ -57,11 +56,6 @@ using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectRE
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {
 public:
-    enum ChangeFlags : std::uint32_t
-    {
-        kLockExtra = 1 << 12,
-    };
-
     void FinishLoadGame(BGSLoadFormBuffer* a_buf) override;  // 11, callee at 0x2e1180; its merged unit has a buffer class of its own, FinishLoadBuffer
 
     // add
@@ -171,7 +165,6 @@ public:
 
     void          SaveHavokData(BGSSaveFormBuffer* apSaveGameBuffer);                        // compared: 0x2e1810
     std::uint32_t Function2ff700(const Actor* apActorC, bool abIgnoreReservations);          // compared: 0x2ff700
-    void          Function3011f0();                                                          // compared: 0x3011f0
     void          Function3020c0();                                                          // compared: 0x3020c0
 
     // The number that names the form.
@@ -180,13 +173,6 @@ public:
     Actor* AsActor();
     // The 3D of the reference, which is the new clone while the thread makes one.
     NiAVObject* Get3D() const;
-
-    // Takes the lock away and marks the reference as changed.
-    void RemoveLock()
-    {
-        extraList.RemoveLock();
-        AddChange(kLockExtra);
-    }
 
     // Writes one body of the 3D into a save.
     static void SaveHavokDataForCollisionObject(bhkWorldObject* a_worldObject, CollisionVisitorData* a_visitorData);  // at 0x2e2230

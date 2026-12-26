@@ -29,7 +29,7 @@ enum DIALOGUE_TYPE : std::int32_t
     kTotal = 8,
 };
 
-// The bit of the quest flags that says so.
+// The bit of the quest flags that marks a quest which starts enabled, that is, which runs from the start of a game.
 constexpr std::uint32_t kStartsEnabledBit = 4;
 
 struct QUEST_DATA

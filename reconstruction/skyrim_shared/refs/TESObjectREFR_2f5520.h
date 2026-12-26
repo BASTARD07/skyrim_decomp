@@ -6,7 +6,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:5169
 // ExtraAnimNoteReceiver, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pReceiver: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSAnimNoteReceiver, IBSAnimNoteReceiver, BSAnimReceiverType, BSAnimNote: CRASHLOGGER_PDB(59818@2026.10.24)
+// IBSAnimNoteReceiver, BSAnimNote: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSAnimNoteReceiver, BSAnimNoteReceiver::BSAnimNoteReceiverType: EXE_RTTI; the type of the array names both
 // Function2212d0, owner, receivers, a_note: GUESS(low); the names of the merged unit gamebryo/nianimation/BSAnimNoteReceiver_2212d0.h
 // a_receiver, a_size: GUESS(low)
 // BSExtraData, ExtraDataType, MemoryManager, NiTPrimitiveArray, ObjectRefHandle: from the included headers, labelled there
@@ -19,7 +20,6 @@
 #include "../../gamebryo/nimain/NiTArray_150ed00.h"
 #include "TESObjectREFR_194880.h"
 
-struct BSAnimReceiverType;
 class BSAnimNote;
 
 class IBSAnimNoteReceiver
@@ -33,13 +33,16 @@ public:
 class BSAnimNoteReceiver : public IBSAnimNoteReceiver
 {
 public:
+    // One who asked for notes; only its name is used here.
+    struct BSAnimNoteReceiverType;
+
     // Receivers live on the game heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     void Function2212d0(BSAnimNote* a_note) override;  // 01
 
-    ObjectRefHandle                        owner;      // 08
-    NiTPrimitiveArray<BSAnimReceiverType*> receivers;  // 10
+    ObjectRefHandle                            owner;      // 08
+    NiTPrimitiveArray<BSAnimNoteReceiverType*> receivers;  // 10
 };
 static_assert(offsetof(BSAnimNoteReceiver, receivers) == 0x10, "BSAnimNoteReceiver::receivers offset");
 static_assert(sizeof(BSAnimNoteReceiver) == 0x28, "BSAnimNoteReceiver size");

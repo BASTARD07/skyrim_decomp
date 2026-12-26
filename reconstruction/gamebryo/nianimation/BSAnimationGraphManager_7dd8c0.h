@@ -1,19 +1,17 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; through bscore/AutoMemContext.h, sibling symbol-file names; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the BSTSmallArray accessors from the sibling file below (CC0-1.0); BSSpinLock::Lock from the merged bscore/BSSpinLockGuard_199fa0.cpp; BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), as in the merged PlayerCharacter_75b510.h.
+// Adapted bodies: BSSpinLock::Lock from the merged bscore/BSSpinLockGuard_199fa0.cpp; BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), as in the merged PlayerCharacter_75b510.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_6_f4.cpp:186
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f90000_6_f4.cpp:132 (BSTSmallArray::data)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bd6ed0.cpp:246 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSAnimationGraphManager, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAnimationGraphManager, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // boundChannels, bumpedChannels, graphs, subManagers, variableCache, animationGraph, updateLock, dependentManagerLock, activeGraph, generateDepth, BSSpinLockGuard, _lock, a_lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VisitActiveGraph, arFunctorC, AnimationSystemUtils::VisithkbGraphFunctor, pFunctor, auiIndex, uiCapacity, pHeap, uiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// VisitActiveGraph, arFunctorC, AnimationSystemUtils::VisithkbGraphFunctor, pFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_unk326fb50, Obj17b0700: declared in unmapped/support/Obj17b0700.h
 // currentThread, sleeper, uiCounter: SYMBOLS(fo4-pdb); as in the merged unit bscore/BSSpinLockGuard_199fa0.cpp
 // attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// size, VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
+// VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
 // Sleep, _mm_lfence, _mm_pause, _mm_sfence: OBSERVED; an import of the image, and the fences and the pause of its lock
-// AutoMemContext, BShkbAnimationGraph, BSIntrusiveRefCounted, BSSpinLock, BSTArray, BSTEventSink, BSTSmartPointer, Obj17b0700: from the included headers, labelled there
+// AutoMemContext, BShkbAnimationGraph, BSIntrusiveRefCounted, BSSpinLock, BSTArray, BSTEventSink, BSTSmallArray, BSTSmartPointer, Obj17b0700: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,6 +21,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../bscore/BSSpinLock.h"
+#include "../../bscore/BSTSmallArray_7dd8c0.h"
 #include "../../bscore/BSTSmartPointer_194880.h"
 #include "../../unmapped/support/Obj17b0700.h"
 #include "BShkbAnimationGraph_7dd8c0.h"
@@ -84,21 +83,6 @@ public:
 private:
     BSSpinLock& _lock;  // 00
 };
-
-// An array with room for one element of its own; the sign bit of the capacity tells that it is used.
-template <class T>
-class BSTSmallArray
-{
-public:
-    std::uint32_t size() const { return uiSize; }
-    const T*      data() const { return uiCapacity < 0 ? reinterpret_cast<const T*>(&pHeap) : pHeap; }
-    const T&      operator[](std::uint32_t auiIndex) const { return data()[auiIndex]; }
-
-    std::int32_t  uiCapacity;  // 00
-    T*            pHeap;       // 08; or the element itself
-    std::uint32_t uiSize;      // 10
-};
-static_assert(sizeof(BSTSmallArray<void*>) == 0x18, "BSTSmallArray size");
 
 struct BSAnimationGraphVariableCache
 {

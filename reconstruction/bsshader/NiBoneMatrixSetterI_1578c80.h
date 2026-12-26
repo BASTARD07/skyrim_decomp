@@ -7,7 +7,7 @@
 // NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinInstance, skinData, skinPartition, rootParent, bones, boneWorldTransforms, frameID, numMatrices, numRegisters, allocatedSize, boneMatrices, prevBoneMatrices, NiSkinData, NiSkinData::skinPartition, boneData, NiSkinData::bones, NiSkinPartition, NiSkinPartition::Partition, vertexDesc, weights, vertexMap, bonePalette, triList, stripLengths, vertices, triangles, numBones, strips, bonesPerVertex, buffData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // FlushConstantGroup, ApplyConstantGroupVS, auiSlot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ConstantPool3331f40, Function10104f0, g_constantPool3331f40, a_buffer, a_skin, a_partition, a_transform, Function1015800, Slot00, g_lastSkin_tls_0x2a00, unk*, k*: GUESS(low)
+// ConstantPool3331f40, Function10104f0, slotSize, outBuffer, slot, g_constantPool3331f40, a_buffer, a_skin, a_partition, a_transform, Function1015800, Slot00, g_lastSkin_tls_0x2a00, unk*, k*: GUESS(low)
 // Adapted bodies: FlushConstantGroup and ApplyConstantGroupVS from the cited sibling
 // AutoMemContext, Copy_10c240, NiObject, NiRefObject: from the included headers, labelled there
 #pragma once

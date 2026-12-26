@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: PathIdleData::operator new, written as merged units write it for objects on the game heap, for example skyrim/ai/combat/CombatBehaviorThread.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195
-// IMovementControllerRegisterInterface, IMovementSelectIdle: EXE_RTTI; partial views, the bases as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
+// IMovementSelectIdle: EXE_RTTI; only its name is used
+// IMovementControllerRegisterInterface: EXE_RTTI; partial view, as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
 // RegisterInterface, UnregisterInterface, a_key, a_handler: GUESS(low); the names and slots of that unit
 // IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IdleResultMovementData, DynamicAnimationFilename, MovementCorrection, eCorrectionType, PathIdleData, Correction, IdleData, MovementSelectIdleUtils: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing
