@@ -9,7 +9,7 @@
 // Adapted bodies: BGSTerrainNode::Function5196a0, from src/f4staging/f4blk_1407c0000_6_o2.cpp (0x1407c6c60) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BGSTerrainNode_5196a0.h"
 
-// At each of the two levels fills an empty map entry that was not requested yet, from the loaded or previous one
+// At each of the two levels fills an empty map entry that was not requested yet, from the matching entry the node already has
 // or by a request, then repeats for the four children above the manager's minimum level.
 void BGSTerrainNode::Function5196a0()
 {

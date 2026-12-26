@@ -14,7 +14,7 @@ void hkbCompiledExpressionSet_b210e0::getVariables(hkPointerMap_b210e0& variable
     const int numTokens = m_rpnSize;
     for (int i = 0; i < numTokens; i++) {
         if (m_rpn[i].m_type == 3) {
-            variables.insert((int)m_rpn[i].m_data, true);
+            variables.insert(static_cast<int>(m_rpn[i].m_data), true);
         }
     }
 }

@@ -20,7 +20,7 @@ struct hkPointerMap_b210e0
     // Adds the key with the value, on the array heap.
     void insert(int key, bool val)
     {
-        m_map.Insert(g_containerHeapAllocator, (std::uint64_t)key, (std::uint64_t)val);
+        m_map.Insert(g_containerHeapAllocator, static_cast<std::uint64_t>(key), static_cast<std::uint64_t>(val));
     }
 
     hkPointerMapStorage m_map;  // 00

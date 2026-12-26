@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/FreeFunction_ca3710.h, labelled there; bshavok/Owneraa5f70.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: hkxVertexBuffer_ca3b70::copy.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 // 0xca3b70 hkxVertexBuffer_ca3b70::copy
 // CI hash: 0xca3b70 ?copy@hkxVertexBuffer_ca3b70@@QEAAXAEBV1@_N@Z

@@ -63,6 +63,7 @@ bool BSCapsuleConstructor_1591d30::CreateTriangleData(BSScrapArray_1591d30<NiPoi
         arIndicesArray[index++] = vertexCount - 1;
     }
     for (std::uint16_t ring = 0; ring < 3; ++ring) {
+        // NOTE: original keeps the first index of a ring in a signed 16-bit value, so it is sign-extended.
         const std::int16_t start = ring * slices;
         std::uint16_t last = start + slices - 1;
         arIndicesArray[index++] = last;

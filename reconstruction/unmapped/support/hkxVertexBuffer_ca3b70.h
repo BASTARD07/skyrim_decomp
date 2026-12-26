@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/FreeFunction_ca3710.h, labelled there; bshavok/Owneraa5f70.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: hkxVertexBuffer_ca3b70::copy.
 // hkxVertexBuffer_ca3b70: GUESS(low); a name of our own, with an address added
 // copy, setNumVertices, copyVertex, other, resize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file the .cpp names
 // VertexData: GUESS(low)

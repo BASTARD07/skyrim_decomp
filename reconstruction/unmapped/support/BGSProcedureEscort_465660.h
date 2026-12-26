@@ -8,7 +8,7 @@
 // BGSProcessContext_465660: STANDIN GUESS(low); partial view of BGSProcessContext (skyrim/ai/BGSProcedureAcquire.h): what the code uses
 // Function45c380, Function6acc10, Function6abc90, unk08, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // a_bit: GUESS(low) STANDIN; placeholder names
-// Flag: GUESS(low)
+// Flag, flags: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -31,10 +31,10 @@ struct BGSProcessContext_465660
 struct EscortParamEntry_465660
 {
     std::uint64_t         unk00;          // 00
-    std::uint16_t unk08;  // 08, the flags
+    std::uint16_t flags;  // 08
 
     // Returns whether the given bit of the flags is set.
-    bool Flag(std::uint32_t a_bit) const { return (unk08 >> a_bit) & 1; }
+    bool Flag(std::uint32_t a_bit) const { return (flags >> a_bit) & 1; }
 };
 
 // Partial view of BGSProcedureEscort: Parameters.
