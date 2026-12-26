@@ -55,6 +55,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* a_actor)
             break;
         case PackageLocation::kAlias_Reference:
         case PackageLocation::kAlias_Location: {
+            // NOTE: original uses a_actor here without the test that the other kinds make.
             NiPointer<TESObjectREFR> target(GetLocationReference(a_actor));
             world = target ? target->GetWorldSpace() : a_actor->GetWorldSpace();
         } break;

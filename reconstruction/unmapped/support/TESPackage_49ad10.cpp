@@ -23,6 +23,7 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* a_actor)
         case PackageLocation::kInCell: {
             TESObjectCELL* cell = static_cast<TESObjectCELL*>(location->Function4a35f0());
             if (cell) {
+                // guess: the form is an object in the cell, as its place is read next.
                 TESObjectREFR* first = static_cast<TESObjectREFR*>(cell->GetCellForm());
                 if (first) {
                     result = first->data.location;

@@ -8,7 +8,7 @@
 // packFlags, packType: GUESS(low); PACKAGE_DATA::packFlags and PACKAGE_DATA::packType of the community header, written flat here
 // TESFollowPackageData, TESEscortPackageData, TESEatPackageData, TESUseItemPackageData, TESAmbushPackageData, TESUseWeaponPackageData, TESDialoguePackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class names of the RTTI list include/RE/Offsets_RTTI.h
 // TESPackage::GetLocationWorld, TESPackage::GetLocationCoord, TESPackage::GetLocationReference, TESPackage::GetSecondLocationCoord, TESPackage::GetPackageSecondLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESPackage::Function499f50, TESPackage::GetCustomPackageData, location, TESDialoguePackageData::location2: GUESS(low)
+// TESPackage::Function499f50, TESPackage::GetCustomPackageData, location, TESDialoguePackageData::location2, target: GUESS(low)
 // unk08, unk10, unk25, unk40, unk78, unkE0, unkE4: GUESS(low); the offset
 // g_player3230778: GUESS(low); named as in the merged unit bsscript/Actor_6abc00.h
 // world: GUESS(low) STANDIN; placeholder names
@@ -109,7 +109,7 @@ public:
     const NiPoint3 GetSecondLocationCoord(Actor* a_actor);
     TESPackageData* GetCustomPackageData() const;
 
-    // Returns the second location of the package, or nothing when its kind has none.
+    // Returns the second location of the package, or nothing when its kind has none. GetSecondLocationCoord (0x49ad10) calls it.
     PackageLocation* GetPackageSecondLocation() const
     {
         if (data) {

@@ -4,7 +4,7 @@
 // Setting, Setting::Data, Setting::Data::f, Setting::data, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // g_fAIDistanceRadiusMinLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the setting that the adapted body reads at these places
 // PackageLocation::IsAtLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in PackageLocation_4a4c30.h
-// a_actor, a_radius, actorCell, atLocation, cell, form, radius, world: GUESS(low) STANDIN; placeholder names
+// a_actor, a_radius, actorCell, atLocation, cell, form, radius, world, angle, target: GUESS(low) STANDIN; placeholder names
 // NiPoint3, Cell, TESForm, GetFormType, parentCell, GetLinkedRef, GetDistanceBetweenSquared, Function303b30, GetWorldSpace, GetEditorLocation2, Function303b60, DistanceSquaredTo, Function303b00, IsInteriorCell, TESObjectCELL, g_pointOrigin331c458, ObjectRefHandlePtr, FormType, TESWorldSpace, TESObjectREFR, Actor: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 #pragma once
 

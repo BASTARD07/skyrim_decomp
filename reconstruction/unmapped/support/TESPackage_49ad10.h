@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the declarations are in TESPackage_499cf0.h.
 // TESPackage::GetSecondLocationCoord: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in TESPackage_499cf0.h
-// a_actor, cell, first, location: GUESS(low) STANDIN; placeholder names
+// a_actor, cell, first, location, result, target: GUESS(low) STANDIN; placeholder names
 // data, g_player3230778, DialoguePackage: from unmapped/support/TESPackage_499cf0.h, labelled there
 #pragma once
 

@@ -52,6 +52,7 @@ TESObjectCELL* TESPackage::Function499f50(Actor* a_actor)
             break;
         case PackageLocation::kAlias_Reference:
         case PackageLocation::kAlias_Location: {
+            // NOTE: original uses a_actor here without the test that the other kinds make.
             NiPointer<TESObjectREFR> target(GetLocationReference(a_actor));
             cell = target ? target->parentCell : a_actor->parentCell;
         } break;

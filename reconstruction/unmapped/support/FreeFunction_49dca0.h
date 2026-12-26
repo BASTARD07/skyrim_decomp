@@ -53,7 +53,7 @@ enum PACKAGE_OBJECT_TYPE
     POTYPE_SHOUT = 28
 };
 
-// The kinds of weapon.
+// The kinds of weapon; only those that the code names are listed.
 enum WEAPON_TYPE : std::int8_t
 {
     kTwoHandAxe = 6,

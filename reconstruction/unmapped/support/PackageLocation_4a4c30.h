@@ -37,7 +37,7 @@
 // ActorProcess::Function6ea950, ActorProcess::Function6ea9c0, Actor::Function6767c0, Actor::GetEditorInteriorCell, Actor::Function6a2150, TESObjectCELL::GetCellForm, TESObjectCELL::GetWorldCoordinates, a_x, a_y: GUESS(low); named as in the merged units that hold them
 // g_pointOrigin331c458, a_point, RefPtr17ebe0, ObjectRefHandlePtr: GUESS(low)
 // TESForm::Slot01 to Slot3A, TESObjectREFR::Slot3B to Slot52, unk20, unk30, unk42, unk68: GUESS(low); the slot or the offset
-// ref: GUESS(low) STANDIN; placeholder names
+// ref, target: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -58,7 +58,6 @@ class NiPoint3
 {
 public:
     // Builds a point at the origin.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
     // Takes the three coordinates of another point.
     NiPoint3(const NiPoint3& a_point) : x(a_point.x), y(a_point.y), z(a_point.z) {}
 
@@ -404,6 +403,8 @@ public:
             return rad;
         }
     }
+
+    // The next four are defined in PackageLocation_4a44f0.cpp and TESPackage_49a590.cpp, whose functions call them.
 
     // Points the output at the reference that a location relative to a reference is measured from.
     inline void FindAnchorReference(AIWorldLocationContext* a_context, NiPointer<TESObjectREFR>& a_out);
