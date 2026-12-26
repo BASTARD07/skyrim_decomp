@@ -201,11 +201,6 @@ struct BSTSmallArrayHeapAllocator_1215690 : public BSTSmallArrayHeapAllocatorCor
     // The elements, inline or in a heap block; the array ends their lifetime itself.
     union ElementStorage
     {
-        // Leaves the elements unconstructed.
-        ElementStorage() {}
-        // Leaves the elements to the array.
-        ~ElementStorage() {}
-
         void* pHeap;
         ActiveSmartPtr_1215690 aLocal[2];
     } kData;  // 08
@@ -248,11 +243,6 @@ struct BSTSmallArrayHeapAllocatorSecond_1215690 : public BSTSmallArrayHeapAlloca
     // The elements, inline or in a heap block; the array ends their lifetime itself.
     union ElementStorage
     {
-        // Leaves the elements unconstructed.
-        ElementStorage() {}
-        // Leaves the elements to the array.
-        ~ElementStorage() {}
-
         void* pHeap;
         ActiveSmartPtrSecond_1215690 aLocal[1];
     } kData;  // 08

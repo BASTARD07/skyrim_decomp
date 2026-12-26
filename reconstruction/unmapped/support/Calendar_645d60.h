@@ -6,7 +6,7 @@
 // GetEventSource: GUESS(low); as in bssystem/FreeFunction_285e20.h
 // days, midnight, DaysInMonth: GUESS(low)
 // unknown00: GUESS(low)
-// Event_646e80: from leaves/EventSourceSend_01.h, labelled there
+// Event_646e80: GUESS(low) STANDIN; leaves/EventSourceSend_01.h has the name without a body, the body is declared here
 // Function223420: from unmapped/support/FreeFunction_223420.h, labelled there
 // hour, day, month, year, daysInMonth: GUESS(low); names chosen here
 // BSTEventSource, SendEvent: from leaves/BSTEventSource.h, labelled there

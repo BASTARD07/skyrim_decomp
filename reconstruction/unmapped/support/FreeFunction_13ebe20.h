@@ -4,7 +4,8 @@
 // Adapted bodies: the body, from unmapped/support/FreeFunction_13e9ed0.cpp, and the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (both this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13ebe20, Records13ebe20, Items13ebe20, HookAllocator13ebe20, Convert13ebe20, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
-// Record13ebe20, Fields13ebe20, Block13ebe20, fields: GUESS(low) STANDIN; the members are those the constructor sets
+// Record13ebe20, Fields13ebe20, Block13ebe20, fields: GUESS(low) STANDIN; the members are those that the constructor at 0x134d980 sets, which is declared only
+// kFieldMissing13ebe20, kFieldInvalid13ebe20: GUESS(low); named as in unmapped/support/FreeFunction_13e9750.h
 // unk00, unk000, unk028, unk050, unk058, unk059, unk08, unk10, unk158, unk18, unk180, unk1B8, unk1E0, unk20, unk2D8, unk300, unk3F8, unk420, unk518, unk520, unk524, unk526, unk527, unk528, unk550, unk570, unk598, unk5D0, unk5F8, unk660, unk661, unk6B0, unk6B1, unk6B8, unk6C0, unk6C8, unk6D0, unk6D1, unk6E0, unk6E1, unk6E8, unk6F0, unk6F8, unk700, unk708, unk888, unk890, unk898, unk8A0, unk8A8, unkE98, unkEA0, unkEA8, unkEB0, unkEB8, unkEC0, unkEC8: GUESS(low)
 // JsonReadArray_13f1f30, Reallocate_1403b40, Grow_13f6410, LengthError_1404320: GUESS(low)
 // HeapBlock, gGlobalAllocFn, gGlobalFreeFn, Size, capacityEnd, end, text, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from the 3 headers that the exposure line names, labelled there
@@ -30,7 +31,11 @@ struct Block13ebe20
     std::uint8_t  unk20;  // 20
 };
 
-// The fields of one record: the members that their constructor sets; what they hold is not known.
+// What the reader reports when a field is missing and when it cannot be read.
+constexpr std::uint64_t kFieldMissing13ebe20 = 0x1000000010001;
+constexpr std::uint64_t kFieldInvalid13ebe20 = 0x1000000010002;
+
+// The fields of one record: the members that the constructor at 0x134d980 sets; what they hold is not known.
 struct Fields13ebe20
 {
     // Sets the fields of a new record.

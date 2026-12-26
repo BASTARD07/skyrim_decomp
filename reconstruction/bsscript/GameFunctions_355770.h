@@ -13,7 +13,7 @@
 // a_faction, a_rank: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Actor::AddToFaction (RE/A/Actor.h)
 // TESForm::unk08, faction, rank, actor: GUESS(low)
 // GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); used with the author's permission as reported by the maintainer; as skyrim_shared/refs/TESObjectREFR.h names it
-// currentProcess, ActorValueOwner, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names Actor and its bases use there
+// currentProcess, ActorValueOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names Actor and its bases use there
 // actorValueOwner, unknown20, unknownC0, Unk_01 to Unk_E1, enable, refraction, alpha, value: GUESS(low)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -40,7 +40,7 @@ public:
     const char* GetReferenceName() const;  // callee at 0x2f0b30
 };
 
-// The actor value owner inside an actor: only the slot the code calls.
+// The actor value owner inside an actor: its table up to the slot that is called.
 class ActorValueOwner
 {
 public:
@@ -287,10 +287,6 @@ public:
     ActorProcess*   currentProcess;    // F8
 };
 static_assert(sizeof(Actor) == 0x100, "Actor size");
-
-class PlayerCharacter : public Actor
-{
-};
 
 class Script
 {

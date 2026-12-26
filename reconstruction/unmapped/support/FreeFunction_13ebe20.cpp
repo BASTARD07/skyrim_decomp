@@ -28,7 +28,7 @@ bool Function13ebe20(JsonFieldExtractors1JsonReader* a_reader, const char* a_key
     if (result == 34) {
         if (!a_quietType) {
             JsonFormatErr_13a06d0(a_reader->errBuf, Text_1b01720, a_reader->name, a_key);
-            a_reader->errState->code = 0x1000000010002ull;
+            a_reader->errState->code = kFieldInvalid13ebe20;
             if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {
                 if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= 1) {
                     LogConsole_12d7c70(1, Text_1b01740, a_reader->errBuf->text);
@@ -40,7 +40,7 @@ bool Function13ebe20(JsonFieldExtractors1JsonReader* a_reader, const char* a_key
         }
     } else if (!a_quietMissing) {
         JsonFormatErr_13a06d0(a_reader->errBuf, Text_1b01760, a_reader->name, a_key);
-        a_reader->errState->code = 0x1000000010001ull;
+        a_reader->errState->code = kFieldMissing13ebe20;
         if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {
             if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= 1) {
                 LogConsole_12d7c70(1, Text_1b01780, a_reader->name, a_key);

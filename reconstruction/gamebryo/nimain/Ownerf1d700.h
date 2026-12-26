@@ -64,7 +64,7 @@ public:
 };
 static_assert(sizeof(NiTriShape) == 0x138, "NiTriShape size");
 
-// A triangle shape divided into segments; its RTTI name is BSSegmentedTriShape.
+// A triangle shape divided into segments.
 class Ownerf1d700 : public NiTriShape
 {
 public:

@@ -14,7 +14,10 @@ namespace
     constexpr std::int32_t kChameleonValue = 54;
 }
 
-// Reads a refraction value limited to 0 through 10, applies it to the actor (the player when no reference is given), prints it when the console flag is set, and returns false only when the parameters cannot be read.
+// Reads a refraction value and limits it to 0 through 10. Only when the reference, or the player if none is given, is an
+// actor that has a process: gives the value to the process, sets the actor's refraction from it (for the player with a
+// chameleon value above 0 from that value instead), and prints the value if the console flag is set. Any other reference
+// is left alone. Returns false only when the parameters cannot be read.
 bool Cmd_SetActorRefraction_Execute_35f470(const SCRIPT_PARAMETER* paramInfo, ScriptData* scriptData, TESObjectREFR* thisObj,
                                            TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result,
                                            std::uint32_t& opcodeOffset)
@@ -45,7 +48,7 @@ bool Cmd_SetActorRefraction_Execute_35f470(const SCRIPT_PARAMETER* paramInfo, Sc
             actor->Unk_C3(false, 0.0f);
             actor->Unk_E0();
         }
-        if (g_flag_tls_0x600) {
+        if (Script_tls_0x600) {
             ConsoleLog* log = g_31dfb70;
             log->Function90f1b0(g_text183e8a0, thisObj->GetReferenceName(), refraction);
         }
