@@ -1,0 +1,14 @@
+// Source exposure: mixed (the pinned image listing; through BSPointerHandleManagerInterface_17ed00.h, the sources named there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the merged twin 0x17ed00 (bscore/BSPointerHandleManagerInterface_17ed00.cpp) and written from the pinned image listing.
+// Projectile_5d0510: GUESS(low); the type of the handles of the one known caller unit (0x804430)
+// TESForm, BSHandleRefObject, BSPointerHandleManagerInterface_17ed00: from bscore/BSPointerHandleManagerInterface_17ed00.h and the headers it includes, labelled there
+// Adapted bodies: GetSmartPointer, the template body of the merged unit 0x17ed00 (bscore/BSPointerHandleManagerInterface_17ed00.cpp), instantiated for another object type
+#pragma once
+
+#include "../../bscore/BSPointerHandleManagerInterface_17ed00.h"
+
+// An object that handles name, as far as the lookup needs it.
+class Projectile_5d0510 : public TESForm, public BSHandleRefObject
+{
+};
