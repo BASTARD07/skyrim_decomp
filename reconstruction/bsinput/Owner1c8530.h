@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the exemplar saw CrashLogger PDB names, none used here).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Stamped as a twin of matched 0x1598ef0 (bsinput/BSWin32SystemUtility_1598ef0): source copied, names replaced by placeholders.
+// Code origin: adapted from this project's reconstruction of 0x1598ef0 (bsinput/BSWin32SystemUtility_1598ef0), names replaced by placeholders; the table of objects and GetObject are original, from the pinned image listing.
+// Adapted bodies: Owner1c8530::Function1c8530 from 0x1598ef0.
 // SPDX-License-Identifier: CC0-1.0
 // Function1c8530, Owner1c8530: GUESS(low) STANDIN
 // unk08, kObjectCount, objects, objectInit, GetObject: GUESS(low) STANDIN
