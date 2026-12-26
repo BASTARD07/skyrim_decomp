@@ -6,8 +6,8 @@
 // CI hash: 0x1202f50 ?GetUnseenNavMeshAndTriangle@BSPathingLOSMap_1202e40@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh_1202e40@@@@AEAG@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_f_o2.cpp:750
 // Adapted bodies: BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle, from src/f4staging/f4blk_142510000_f_o2.cpp (0x14251fc60) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Labels: BSPathingLOSMap_1202e40.h.
-#include "BSPathingLOSMap_1202e40.h"
+// Labels: BSPathingLOSMap_1202f50.h.
+#include "BSPathingLOSMap_1202f50.h"
 
 // Gives the first triangle that is not marked as seen; false when there is none.
 bool BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh_1202e40>& spNavmesh,
