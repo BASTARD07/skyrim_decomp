@@ -6,7 +6,7 @@
 // 0x12d32f0 ResultHandler_12d32f0::OnFinished
 #include "ResultHandler_12d32f0.h"
 
-// Moves the result out of the caller's object and handles it.
+// Moves the result out of the caller's object and handles it. guess: the call goes through the standard library, as in std::function.
 void ResultHandler_12d32f0::OnFinished(Result_12d1760&& a_result)
 {
     std::invoke(callback, std::move(a_result));

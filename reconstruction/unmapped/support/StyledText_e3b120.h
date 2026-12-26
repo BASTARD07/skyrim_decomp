@@ -85,7 +85,7 @@ public:
     T* format;  // 00
 };
 
-// A text with formats, Scaleform::Render::Text::StyledText. The merged GFxEditTextCharacter_d9d270.h declares its constructor at this address, and the
+// A text with formats. The merged GFxEditTextCharacter_d9d270.h, which the name is from, declares its constructor at this address, and the
 // merged TextDoc_e3dac0 is the same class with the constructor in the class body; neither has the members and a constructor of its own together.
 class StyledText_e3b120 : public GRefCountNTSImpl
 {

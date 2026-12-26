@@ -35,7 +35,7 @@ public:
 };
 
 // guess: gets large pieces from another source and hands them out in pages. The merged Stream_1192f60 is the same class with another constructor;
-// the names of the members follow it.
+// the names of the members follow it. The merged BGSProcedureGuardExecState_1193050 has the constructor under the name of a class that does not fit here.
 class PieceSource_117bf10 : public SysAllocPaged_117bf10
 {
 public:

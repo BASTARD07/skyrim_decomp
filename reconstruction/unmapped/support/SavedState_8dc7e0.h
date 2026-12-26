@@ -4,7 +4,7 @@
 // LoadReferenceHandle17a940: GUESS(low); the name that the merged FleePackage_7bb4b0.h gives it
 // SavedState_8dc7e0: GUESS(low) STANDIN
 // LoadVariable637e10, a_buffer, a_handle, reference, unk04, place, unk20, unk2C, others, entry: GUESS(low)
-// BGSLoadGameBuffer, ObjectRefHandle, LoadGame, BGSWorldLocation, AITimer, timer, KeyArray_17ffd0, LoadDataEndian, count, SetSize, i, ArrayKey_17ffd0, keys, key: from the included headers, labelled there
+// BGSLoadGameBuffer, ObjectRefHandle, LoadGame, BGSWorldLocation, AITimer, timer, KeyArray_17ffd0, LoadValue, count, SetSize, i, ArrayKey_17ffd0, keys, key: from the included headers, labelled there
 #pragma once
 
 #include "KeyArray_17ffd0.h"

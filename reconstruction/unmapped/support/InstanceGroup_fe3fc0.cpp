@@ -13,5 +13,5 @@ InstanceGroup_fe3fc0::InstanceGroup_fe3fc0(const NiPoint3& a_center, const NiPoi
     instanceCount(a_instanceCount),
     isVisible(a_visible)
 {
-    vertexBuffer = g_streamRenderer331d7c0->CreateStream(a_instanceCount * a_floatsPerInstance * 2, a_instanceData, 0);
+    vertexBuffer = g_streamRenderer331d7c0->CreateVertexBuffer(a_instanceCount * a_floatsPerInstance * 2, a_instanceData, 0);
 }

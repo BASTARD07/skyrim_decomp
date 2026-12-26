@@ -18,7 +18,8 @@
 
 class BSLog_ff9de0;
 
-// The logs that are open, in the order in which they were opened.
+// The logs that are open, in the order in which they were opened. It uses the array of the merged FreeFunction_5628c0.h, whose Find has the form that this
+// function needs.
 struct LogArray_ff9de0 : Array_5628c0
 {
     // Takes one element out and moves the later ones up. The steps are those of BSTArray::Remove and Clear in the merged bscore/BSTArray_ce0a20.h.

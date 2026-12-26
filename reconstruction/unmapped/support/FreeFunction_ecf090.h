@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-// guess: looks files with one extension up.
+// guess: looks files with one extension up. The merged FreeFunction_ed2250.h has the table and its search as Tableed2250 and Functioned2250.
 struct ExtensionIndex_ecf090;
 
 struct ExtensionTable_ecf090;

@@ -7,5 +7,6 @@
 
 #include "Paragraph_e3bc70.h"
 
-// Moves a character position one step on. guess: in the game this may be operator++ itself, as a function of its own.
+// Moves a character position one step on.
+// guess: in the game this may be operator++ itself, as a function of its own; the merged FreeFunction_e3baa0.h declares the address as a member.
 void Advance_e3bba0(Scaleform::Render::Text::Paragraph_e3bc70::CharactersIterator& a_position);  // compared: 0xe3bba0

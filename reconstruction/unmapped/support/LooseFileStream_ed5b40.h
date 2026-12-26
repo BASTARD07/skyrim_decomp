@@ -17,7 +17,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// What all streams over loose files share: the three parts of the path and the file. The merged LooseFileStreamBase_ed5cd0 has the same size.
+// What all streams over loose files share: the three parts of the path and the file. The merged LooseFileStreamBase_ed5cd0 has filler
+// for the names and no copy constructor.
 class LooseFileStreamBase_ed5b40
 {
 public:
@@ -55,7 +56,8 @@ public:
     StreamPart_ed5b40* stream;  // 00
 };
 
-// A synchronous stream together with what it has from the base of all streams. The merged Stream_ed5d20 has the same slots, but not the copying.
+// A synchronous stream together with what it has from the base of all streams. The merged Stream_ed5d20 has the slots up to 0B, but not the
+// copying; this view stops at slot 05.
 class StreamPart_ed5b40
 {
 public:

@@ -7,7 +7,7 @@
 // a_center, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance: as in the merged BSMultiStreamInstanceTriShape_fe2ae0.h, labelled there
 // center, size, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamRenderer_fe3fc0, VertexBuffer: GUESS(low) STANDIN
-// a_size, unk18, unk28, unk38, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, CreateStream, a_data, a_unused, g_streamRenderer331d7c0, bound: GUESS(low)
+// a_size, unk18, unk28, unk38, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, CreateVertexBuffer, a_data, a_vertexDesc, g_streamRenderer331d7c0, bound: GUESS(low)
 // BSMultiBoundShape, NiPoint3: from the included headers, labelled there
 #pragma once
 
@@ -44,8 +44,8 @@ public:
 };
 static_assert(sizeof(BSMultiBoundAABB_fe3fc0) == 0x40, "BSMultiBoundAABB_fe3fc0 size");
 
-// The object that makes vertex buffers. The slots before the called one are not known here. The merged GeometryRenderer331d7c0 in
-// BSMultiStreamInstanceTriShape_fe37a0.h is the same object up to the slot after this one; its run-time type is IRendererResourceManager.
+// The object that makes vertex buffers. The merged gamebryo/nimain/NiSkinPartition_f06bd0.h declares it as IRendererResourceManager, with names for more
+// of its slots. That header is not used, because it brings an NiObject of its own beside the one of BSMultiBoundShape.h.
 class StreamRenderer_fe3fc0
 {
 public:
@@ -79,12 +79,13 @@ public:
     virtual void Slot1B();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual VertexBuffer* CreateStream(std::uint32_t a_size, const void* a_data, std::uint32_t a_unused);  // 1E; guess: the last argument is not known
+    virtual VertexBuffer* CreateVertexBuffer(std::uint32_t a_size, const void* a_data, std::uint64_t a_vertexDesc);  // 1E
 };
 
 extern StreamRenderer_fe3fc0* g_streamRenderer331d7c0;  // rva: 0x331d7c0
 
-// One batch of instances with its own vertex buffer. The merged InstanceGroup_fe2ae0 declares this constructor.
+// One batch of instances with its own vertex buffer. The merged InstanceGroup_fe2ae0 declares this constructor, but has
+// the two counts and the flag as unknown bytes.
 class InstanceGroup_fe3fc0
 {
 public:

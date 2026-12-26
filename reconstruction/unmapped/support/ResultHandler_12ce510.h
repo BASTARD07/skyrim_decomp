@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's unit for 0x12af820; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// EntryText_12ce510, Entry_12ce510, Response_12ce510, Result_12ce510, NameList_12ce510, Requester_12ce510, ResultCallback_12ce510, ResultHandler_12ce510: GUESS(low) STANDIN
+// Entry_12ce510, Response_12ce510, Result_12ce510, NameList_12ce510, Requester_12ce510, ResultCallback_12ce510, ResultHandler_12ce510: GUESS(low) STANDIN
 // unk00, Size, begin, Begin, End, a_other, unk448, Finish, FinishReading, state, error, unk24, names, AddName_12cdfa0, a_text, a_names, a_result, requester, entry, OnFinished: GUESS(low)
 // text, end, requestId, HeldObject_133a5f0, held, result, bnet, HttpResponseInfo, info, Node_12ccb50, head, lookupArg, LogResponse_12b1ec0, LookupCode_12b4840, response, object, last, callback: from the included headers, labelled there
 #pragma once
@@ -14,17 +14,11 @@
 #include <cstdint>
 #include <utility>
 
-// guess: a text of an entry; what its members are is not known here.
-struct EntryText_12ce510
-{
-    std::uint64_t unk00[12];  // 00
-};
-
 // One entry of a response.
 struct Entry_12ce510
 {
-    std::uint64_t     unk00[2];  // 00
-    EntryText_12ce510 text;      // 10
+    std::uint64_t unk00[2];    // 00
+    char          text[0x60];  // 10
 };
 static_assert(sizeof(Entry_12ce510) == 0x70, "the distance between two entries");
 
@@ -33,6 +27,7 @@ struct Response_12ce510
 {
     std::size_t            Size() const { return static_cast<std::size_t>(end - begin); }
     const Entry_12ce510*   Begin() const { return begin; }
+    // The list is walked by its size, as a range of a pointer and a count.
     const Entry_12ce510*   End() const { return begin + Size(); }
 
     Entry_12ce510* begin;  // 00
@@ -61,7 +56,8 @@ struct NameList_12ce510
     void*         lookupArg;  // 08
 };
 
-// The object that waits for the response. A partial view, as the merged Obj12ccc80 and Context_12ccb50 are.
+// The object that waits for the response. A partial view. The merged Obj12ccc80, Owner12cc2c0, State_12ccf90 and Context_12ccb50
+// are views of it as well; none of them has the state, the error and both members of the list.
 class Requester_12ce510
 {
 public:
@@ -81,7 +77,7 @@ public:
     NameList_12ce510 names;     // 28
 };
 
-void AddName_12cdfa0(const EntryText_12ce510& a_text, NameList_12ce510& a_names);  // callee at 0x12cdfa0
+void AddName_12cdfa0(const char* a_text, NameList_12ce510& a_names);  // callee at 0x12cdfa0; the merged Owner12cc2c0.h declares it as Function12cdfa0
 
 // guess: a small function object that passes a result on to the object that asked for it.
 struct ResultCallback_12ce510

@@ -24,7 +24,7 @@ public:
 static_assert(sizeof(AcceptKeyText_1465410) == 0x600, "AcceptKeyText_1465410 size");
 
 // Computes a SHA-1 hash. The merged Sha1TextDigest_13db390.h has the types of the state and of the text, unk1B8, which this function does not touch.
-// It is not included: with it the unit no longer matches.
+// It is not included, because it lacks the destructor and the two steps, and brings StrLen_128eb90 with C linkage.
 class Digest_1465410
 {
 public:

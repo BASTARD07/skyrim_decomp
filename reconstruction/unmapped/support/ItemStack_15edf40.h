@@ -5,6 +5,7 @@
 // RemoveLast, unk00, items, size, last: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 
@@ -15,7 +16,8 @@ public:
     virtual ~StackItem_15edf40();  // 00
 };
 
-// An object that owns a stack of such items. A partial view. guess: the merged Host15edf00 is the same object; it has a vector at the same place.
+// An object that owns a stack of such items. A partial view. guess: the merged Host15edf00 is the same object; it has a vector at the same place,
+// but of pointers without a type, which cannot be deleted.
 class ItemStack_15edf40
 {
 public:
@@ -24,3 +26,4 @@ public:
     std::uint64_t                   unk00[18];  // 00
     std::vector<StackItem_15edf40*> items;      // 90
 };
+static_assert(offsetof(ItemStack_15edf40, items) == 0x90, "items offset");

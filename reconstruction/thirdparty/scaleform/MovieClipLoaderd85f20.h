@@ -4,7 +4,7 @@
 // MovieClipLoaderd85f20, NotifyLoadInit, NotifyLoadStart, NotifyLoadComplete, Unk_0C, Unk_0D, a_environment, a_target: GUESS(low) STANDIN; script objects that tell their listeners how a load goes
 // DataLoaderd883f0, NotifyLoad, DataLoadere56100, a_success, BroadcastEvent, a_object, a_eventName, a_argumentIndex, a_argumentCount: GUESS(low) STANDIN; the same for loads of data
 // g_text1a2d928, g_text1a2d8f8, g_text1a2d870, g_text1a2ed38, g_eventName1a2e7f8: GUESS(low); event names
-// IntegerValued85c70, kInteger, PopTwo, a_stack: GUESS(low) STANDIN
+// IntegerValued85c70, kInteger, unk0C, PopTwo, a_stack: GUESS(low) STANDIN
 // NumberValued882f0, kNumber, type, unk01, number, unk10, a_number, NotifyHttpStatus, a_status: GUESS(low) STANDIN
 // GASObject, GASObjectInterface: declared in GASObject.h; Environmentd85f20, Characterd0bc90: declared through Environmentd85f20.h
 #pragma once

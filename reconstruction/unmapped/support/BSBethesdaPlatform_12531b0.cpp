@@ -7,20 +7,20 @@
 #include "BSBethesdaPlatform_12531b0.h"
 
 // guess: gives the identifier of the session, or one of zeros while there is none.
-PlatformResult_12531b0 BSBethesdaPlatform_12531b0::GetSessionId(TargetText_12531b0& a_text)
+QueryResult BSBethesdaPlatform_12531b0::GetSessionId(BSString& a_text)
 {
     a_text.Format(g_identifierFormat1acd550, 0, 0, 0, 0, 0, 0);
-    PlatformResult_12531b0 result = PlatformResult_12531b0::kDone;
+    QueryResult result = QueryResult::kFound;
     if (enabled) {
         if (bEnablePlatform) {
             FixedText_12531b0 text;
             session.GetText(text);
             a_text.Set(text.c_str(), 0);
         } else {
-            result = PlatformResult_12531b0::kPlatformOff;
+            result = QueryResult::kUnk3;
         }
     } else {
-        result = PlatformResult_12531b0::kNotEnabled;
+        result = QueryResult::kUnk4;
     }
     return result;
 }

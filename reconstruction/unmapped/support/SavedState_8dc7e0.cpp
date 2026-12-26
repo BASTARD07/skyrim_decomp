@@ -11,13 +11,13 @@ void SavedState_8dc7e0::LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     LoadReferenceHandle17a940(a_buffer, &reference);
     place.LoadGame(a_buffer);
-    a_buffer->LoadDataEndian(&unk20, sizeof(unk20), sizeof(unk20));
+    a_buffer->LoadValue(unk20);
     timer.LoadGame(a_buffer);
     const std::uint32_t count = LoadVariable637e10(a_buffer);
     others.SetSize(count);
     for (std::uint32_t i = 0; i < count; ++i) {
         ArrayKey_17ffd0& entry = others.keys[i];
         LoadReferenceHandle17a940(a_buffer, reinterpret_cast<ObjectRefHandle*>(&entry.key));
-        a_buffer->LoadDataEndian(&entry.unk04, sizeof(entry.unk04), sizeof(entry.unk04));
+        a_buffer->LoadValue(entry.unk04);
     }
 }

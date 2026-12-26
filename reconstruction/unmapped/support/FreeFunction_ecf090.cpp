@@ -7,6 +7,7 @@
 #include "FreeFunction_ecf090.h"
 
 // The index for an extension; each thread keeps the last one.
+// NOTE: the original does not test whether the new index was found; the thread then keeps the one of the extension before.
 static inline ExtensionIndex_ecf090* GetIndex(std::uint32_t a_extension)
 {
     if (t_lastExtension != a_extension) {
