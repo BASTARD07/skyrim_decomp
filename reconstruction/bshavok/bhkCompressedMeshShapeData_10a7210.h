@@ -1,8 +1,11 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names and the pinned image listing, some of them through the included shared headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through the included shared headers).
+// Code origin: adapted (WriteValues, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpNamedMeshMaterial, bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece: CRASHLOGGER_PDB(59818@2026.10.24)
-// WriteValues, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, filterInfo, materialID, a, b, c, material, weldingInfo, transformIndex, offset, vertices, indices, stripLengths, materialInfo, reference, faceVertices, faceOffsets: GUESS(low)
+// hkpNamedMeshMaterial: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of the class in bshavok/hkpStorageExtendedMeshShape_c2a550.h, which brings bshavok/hkArray.h: its struct hkArray cannot stand beside the class hkArray of bhkCompressedMeshShapeData_10a7c20.h
+// bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece: from bshavok/bhkCompressedMeshShapeData_10a7c20.h, labelled there
+// filterInfo, name: from bshavok/hkpStorageExtendedMeshShape_c2a550.h, labelled there
+// materialID, a, b, c, material, weldingInfo, transformIndex, offset, vertices, indices, stripLengths, materialInfo, reference, faceVertices, faceOffsets: CRASHLOGGER_PDB(59818@2026.10.24)
+// WriteValues, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, a_values, a_count, a_output, a_stream, a_array, a_vectors: GUESS(low)
 // Adapted bodies: WriteValues, the run-of-values form of WriteValue in hkPointToPathConstraintCinfo_1103930.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through hkPointToPathConstraintCinfo_1103930.h)
 // The elements of the arrays that bhkCompressedMeshShapeData saves, and the helpers that write whole arrays.
@@ -16,8 +19,7 @@
 #include "hkQsTransform.h"
 #include "hkStringPtr_aa7850.h"
 
-// A named material. The declaration of this class in hkpStorageExtendedMeshShape_c2a550.h comes with hkArray.h, whose
-// hkArray clashes with the one in bhkCompressedMeshShapeData_10a7c20.h, so its two members are declared here.
+// A material that has a name; the two members that are saved.
 struct hkpNamedMeshMaterial
 {
     std::uint32_t filterInfo;  // 00
@@ -86,6 +88,8 @@ inline void SaveArray(NiStream& a_stream, const hkArray<T>& a_array)
     }
 }
 
+// The functions the image calls for arrays of two-byte and of one-byte elements. Unlike SaveArray they return the
+// number of bytes written, which the caller here does not use.
 std::uint32_t SaveShortArray(NiStream& a_stream, const hkArray<std::uint16_t>& a_array);  // callee at 0x10aadd0
 std::uint32_t SaveByteArray(NiStream& a_stream, const hkArray<std::uint8_t>& a_array);    // callee at 0x10aad30
 void SaveVectors(NiStream& a_stream, const hkArray<hkVector4>& a_vectors);       // callee at 0x10944a0

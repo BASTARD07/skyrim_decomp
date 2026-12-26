@@ -1,8 +1,10 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing, some of them through the included shared headers).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, sibling sources and the pinned image listing, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the MenuLight layout is that of the CrashLogger PDB declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MenuLight, color, translate, radius, fade, castsShadows, light, last: CRASHLOGGER_PDB(59818@2026.10.24)
-// AddLight, CreateMenuLights, BSLight: GUESS(low)
+// BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// kMenuLightMemoryContext: OBSERVED; the number the function stores as the thread's allocation context
+// AddLight, a_light, a_color, a_translate, a_radius, a_fade, a_castsShadows, a_size: GUESS(low)
 // A light of the menu scene and the manager's table of them.
 #pragma once
 
@@ -18,6 +20,9 @@
 
 class BSLight;
 
+// The memory context in force while the table is built.
+constexpr std::uint32_t kMenuLightMemoryContext = 0x46;
+
 class MenuLight
 {
 public:
@@ -28,7 +33,9 @@ public:
     {
     }
 
-    // Puts a_light at the end of the chain that starts here.
+    // Hands a_light on down the chain that hangs on last, then hangs it on this link too.
+    // The image also has this body on its own at 0x98c2c0 (matched as Function98c2c0 in
+    // unmapped/support/FreeFunction_98c2c0.h, on a stand-in node); it is a member here because its test is expanded in place.
     void AddLight(MenuLight* a_light)
     {
         if (last) {

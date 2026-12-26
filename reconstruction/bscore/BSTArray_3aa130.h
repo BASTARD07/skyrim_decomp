@@ -6,6 +6,7 @@
 // pBuffer, iAllocSize, iSize, pAllocator: GUESS(low); the names are those of reconstruction/bsshader/ShadowSceneNode.h
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Element3aa130, Element4322e0, Object4322e0, value, object, a_value, a_object, a_arg: STANDIN GUESS(low); only the element sizes are known
+// SetSize, a_newSize, ready, a_index: GUESS(low)
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
 // QBuffer, QAllocSize and the forwarding bodies of BSTArrayAllocatorFunctor follow the matched reconstruction/bsshader/ShadowSceneNode.h.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -95,6 +96,7 @@ public:
     }
 
     // Changes the element count, growing the block first when it is too small; new elements are left as they are.
+    // NOTE: original writes the count also when it does not change.
     void SetSize(std::uint32_t a_newSize)
     {
         bool ready = true;

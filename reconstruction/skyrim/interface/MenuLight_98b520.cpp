@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing, some of them through the included shared headers).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, sibling sources and the pinned image listing, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the setting names are those the image gives them.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x98b520 UI3DSceneManager_98ad10::CreateMenuLights
@@ -91,7 +91,7 @@ extern Setting fLockpickLightDimmerValue;
 // Builds the eight entries of the light table: a chain of lights for each menu that has a scene of its own.
 void UI3DSceneManager_98ad10::CreateMenuLights()
 {
-    AutoMemContext context(0x46);
+    AutoMemContext context(kMenuLightMemoryContext);
 
     menuLights.SetSize(8);
     for (std::uint32_t i = 0; i < 8; ++i) {
@@ -117,6 +117,7 @@ void UI3DSceneManager_98ad10::CreateMenuLights()
     menuLights[3] = book;
 
     const std::uint32_t shadowFlags = iLoadingMenuShadowLightFlags.settingValue.i;
+    // One bit of the setting for each of the three lights, counted as they are made: does it cast a shadow?
     std::uint32_t lightIndex = 0;
     MenuLight* scene = new MenuLight(NiColor(fUIPlayerSceneLightDiffuseColorR.GetFloat(), fUIPlayerSceneLightDiffuseColorG.GetFloat(), fUIPlayerSceneLightDiffuseColorB.GetFloat()),
         NiPoint3(fUIPlayerSceneLightX.GetFloat(), fUIPlayerSceneLightY.GetFloat(), fUIPlayerSceneLightZ.GetFloat()),
@@ -144,5 +145,4 @@ void UI3DSceneManager_98ad10::CreateMenuLights()
         NiPoint3(fLockpickLightX.GetFloat(), fLockpickLightY.GetFloat(), fLockpickLightZ.GetFloat()),
         fLockpickLightRadius.GetFloat(), fLockpickLightDimmerValue.GetFloat(), false);
     menuLights[7] = lockpick;
-
 }
