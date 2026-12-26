@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names labelled below).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: twins of the matched 0xe1eb70 (unmapped/support/Ownere1eb70_e1eb70) with the members 0x18 bytes earlier: one template written from that source.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
@@ -7,6 +7,7 @@
 // 0x11a4b90 ItemOwner<Held_11a4b90>::Remove
 // CI hash: 0x11a4b90 ?Remove@?$ItemOwner@UHeld_11a4b90@@@@QEAAXPEAUHeld_11a4b90@@@Z
 // Adapted bodies: none.
+// BSEffectShaderProperty: CRASHLOGGER_PDB(59818@2026.10.24); named only in the note on the addresses
 // GArrayBase, GArrayDataBase::data, GArrayDataBase::size, GArrayBase::data, GetSize, RemoveAt, operator[], gGlobalHeap, GMemoryHeap, Free: from thirdparty/scaleform/GFxMovieRoot.h, labelled there
 // ItemOwner, ItemOwnerList, Remove, a_block, a_item, unk00, isList, value, single, list, last, i, Held_11a4a70, Held_11a4b90: GUESS(low) STANDIN; only what the code uses is declared
 #include "ItemOwner_11a4a70.h"
