@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; sibling symbol map; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; sibling symbol map; the pinned image listing).
 // Code origin: the bodies follow the merged unit bscore/BSSmallBlockAllocator_cea540.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: BSCriticalSection and BSAutoLock, from that merged unit

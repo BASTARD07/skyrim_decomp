@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; the executable's run-time type information; sibling symbol map).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; the executable's run-time type information; sibling symbol map).
 // Code origin: declarations as labelled below; IsTemporary, a test of one bit of the record flags, comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:590 (IsTemporary; names only)
