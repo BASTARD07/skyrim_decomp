@@ -3,24 +3,24 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/dialogue/menutopic.cpp:444 (read before drafting: the step from a chosen topic to the next list; another structure, nothing was adapted from it; CC0-1.0)
 // MenuTopicManager, MenuTopicManager::selectedResponseNode, MenuTopicManager::dialogueList, MenuTopicManager::unk28, MenuTopicManager::rootTopicInfo, MenuTopicManager::lastSelectedDialogue, MenuTopicManager::criticalSection, MenuTopicManager::speaker, MenuTopicManager::lastSpeaker, MenuTopicManager::currentTopicInfo, MenuTopicManager::lastTopicInfo, MenuTopicManager::isGreetingPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Dialogue, Dialogue::topicText, Dialogue::unk10, Dialogue::unk11, Dialogue::unk12, Dialogue::unk13, Dialogue::unk14, Dialogue::responses, Dialogue::parentQuest, Dialogue::parentTopicInfo, Dialogue::parentTopic, Dialogue::currentResponse, Dialogue::unk48, Dialogue::neverSaid, Dialogue::unk4A, Dialogue::unk4C, Dialogue::unk50, DialogueResponse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Dialogue, Dialogue::topicText, Dialogue::unk10, Dialogue::unk11, Dialogue::unk12, Dialogue::unk13, Dialogue::unk14, Dialogue::responses, Dialogue::parentQuest, Dialogue::parentTopicInfo, Dialogue::currentResponse, Dialogue::unk48, Dialogue::neverSaid, Dialogue::unk4A, Dialogue::unk4C, DialogueResponse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDialogueBranch, BGSDialogueBranch::flags, BGSDialogueBranch::quest, BGSDialogueBranch::startingTopic, TESQuest, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopicInfo, TESTopicInfo::parentTopic, TESTopicInfo::dataInfo, TESTopicInfo::objConditions, TESTopicInfo::infoIndex, TESTopicInfo::saidOnce, TESTopicInfo::favorLevel, TESTopicInfo::data, TESTopicInfo::fileOffset, TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, TOPIC_INFO_DATA::timeUntilReset, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuTopicManager::StartGreeting: CRASHLOGGER_PDB(59818@2026.10.24); the function adds one topic to the list
 // MenuTopicManager::Function5f04b0, MenuTopicManager::Function5eec80, MenuTopicManager::Function5eee10, MenuTopicManager::EnterAnswer, TESTopicInfo::Function3f4a40, TESTopicInfo::GetMappedTopic, TESTopicInfo::IsFlag100Set, kFlag100Bit, g_topicMap209df08, g_buildingTopics3211af8, SpeakerPointer: GUESS(low)
 // TopicMap209df08, Entry, key, topicForm, _data, _size, _capacity, TopicMap209df08::unk00, TopicMap209df08::unk08, TopicMap209df08::capacity, TopicMap209df08::freeCount, TopicMap209df08::unk14, TopicMap209df08::sentinel, TopicMap209df08::unk20, TopicMap209df08::entries, TopicMap209df08::Find, TopicMap209df08::Lookup: GUESS(low); the layout and the member names of the merged bscore/BSTHashMap4b6800.h
-// a_list, a_dialogue, a_unkFlag, a_topic, a_parentTopic, a_unk08, a_unk10, a_crc, a_data, a_key, a_value, hash, entry, topic, selected, previousTopic, nextTopics, node, speakerRef, mapped, flagged, added, MenuTopicManager::unk10, MenuTopicManager::unk80, Dialogue::unk4B: GUESS(low)
+// a_list, a_dialogue, a_unkFlag, a_topic, a_parentTopic, a_unk08, a_unk10, a_key, a_value, hash, entry, topic, selected, previousTopic, nextTopics, node, speakerRef, mapped, flagged, added, MenuTopicManager::unk10, MenuTopicManager::unk80, Dialogue::unk4B, Dialogue::unk38, Dialogue::parentTopic: GUESS(low)
 // BGSDialogueBranch::unk24, TESTopicInfo::unk44, BSString::unk0C: GUESS(low); filler words, called pad there in the community headers
 // Adapted bodies: none
 // TESObjectREFR, TESForm, BSTEventSink, BSTSingletonSDM: from bsscript/Actor_6c5220.h; BSSimpleList: from skyrim_shared/inventory/InventoryEntryData_2284d0.h; labelled there
-// BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer: declared and labelled in the included headers
-// CRC32Calculator, CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CRC32Calculator with SizeOf64, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTScatterTable.h"
 #include "bsscript/Actor_6c5220.h"
 #include "skyrim_shared/inventory/InventoryEntryData_2284d0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -41,12 +41,6 @@ struct BSString
     std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
-
-class CRC32Calculator
-{
-public:
-    static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
-};
 
 struct TOPIC_INFO_DATA
 {
@@ -174,14 +168,14 @@ public:
         BSSimpleList<DialogueResponse*>        responses;        // 18
         TESQuest*                              parentQuest;      // 28
         TESTopicInfo*                          parentTopicInfo;  // 30
-        TESTopic*                              parentTopic;      // 38
+        TESTopic*                              unk38;            // 38; the same topic, parentTopic in CommonLibSSE-NG
         BSSimpleList<DialogueResponse*>*       currentResponse;  // 40
         bool                                   unk48;            // 48
         bool                                   neverSaid;        // 49
         bool                                   unk4A;            // 4A; set for the topic the table has for an answer with flag 0x100
         std::uint8_t                           unk4B;            // 4B
         std::uint32_t                          unk4C;            // 4C
-        TESTopic*                              unk50;            // 50
+        TESTopic*                              parentTopic;      // 50; named as in the merged MenuTopicManager_5ee620.h and MenuTopicManager_5f0ec0.h
     };
     static_assert(sizeof(Dialogue) == 0x58, "Dialogue size");
 

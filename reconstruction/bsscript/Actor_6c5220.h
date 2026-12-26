@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; community headers; CrashLogger PDB names; sibling sources; meh321's address library).
 // Code origin: declarations follow the community headers, merged units and the cited siblings; offsets and slots come from the pinned image listings and class tables
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// The other units of this folder and of skyrim/ that need a form, a reference or an actor include this header, so that each class is declared once.
+// Other units that need a form, a reference or an actor include this header, so that each class is declared once.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:33 (declares IsSkyMarker, StopFlight)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14040d170.cpp:41 (declares IsSkyCell)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_7_o2.cpp:236 (declares GetElapsedTime)
@@ -46,18 +46,18 @@
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
 // GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_ref, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
-// FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, PopulateGraphProjectsToLoad, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// ForceChange, TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// AddLargeRefOwnerCell, CreateAnimationGraphManager, BSStaticStringT, AttachAmmo, GetActorBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetWorldCoordinates, GetAliasInstanceArray, Function15ad80, Function164eb0, Function2e4800, Function2eeaa0, Function2ef4e0, Function300ee0, Function552eb0, Function553030, Function553bc0, Function6a2350, Function672750, Function6ae5c0: GUESS(low); named as the merged units of these addresses name them, or by their addresses
-// Function2efc00, Function2fcff0, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle, kMemoryContext3A, DetectionListener, IAnimationStreamWrite: GUESS(low)
-// a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_projectFiles, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower: GUESS(low)
+// AddLargeRefOwnerCell, AttachAmmo, GetActorBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetWorldCoordinates, GetAliasInstanceArray, Function15ad80, Function164eb0, Function2e4800, Function300ee0, Function553030, Function6a2350, Function672750, Function6ae5c0: GUESS(low); named as the merged units of these addresses name them, or by their addresses
+// Function2efc00, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle: GUESS(low)
+// a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower: GUESS(low)
 // BSTSmartPointerIntrusiveRefCount, RefManager, NiPoint3::operator+, NiPoint3::operator+=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two operators as in the merged gamebryo/nimain/NiPoint3_f23b90.h
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, IncRef, DecRef, BSTSmartPointer, BSTSmartPointer::_ptr, BSTSmartPointer::get, BSTSmartPointer::reset, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointerIntrusiveRefCount, RefManager, Acquire, Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_x, a_y, a_z, Unitize, addedSpells, a_source, a_type, GetCurrent3D, a_id, a_changeFlags, a_count, a_node, a_idle, a_effect, a_caster, a_priority, a_biped, a_rotation, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_x, a_y, a_z, Unitize, addedSpells, a_source, a_type, GetCurrent3D, a_id, a_changeFlags, a_count, a_idle, a_effect, a_caster, a_priority, a_biped, a_rotation, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsSkyCell, AITimeStamp::GetElapsedTime, SetFlyState, SaveAnimation, AdjustArrowsInQuiver, GetMinUseDoor, AsActor, BSTSmartPointerGamebryoRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetSelectedPower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a method of Actor, the base
 // IsStillLoading: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); there a method of TESForm
@@ -90,6 +90,7 @@
 // TESIdleForm, conditions, TESIdleForm::data, childIdles, parentIdle, prevIdle, animFileName, animEventName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESModel, GetModel, SetModel, a_model, GetAsModelTextureSwap, TESModelTextureSwap, BSResource::ID, TESModel::model, TESModel::textures, addons, numTextures, numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSTSingletonImplicit, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: STANDIN EXE_RTTI
+// DetectionListener, IAnimationStreamWrite: EXE_RTTI
 // BSTSingletonImplicit::QInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -152,9 +153,6 @@ class TESWorldSpace;
 
 template <class T>
 class BSScrapArray;
-
-template <std::uint32_t N>
-class BSStaticStringT;
 
 using FormID = std::uint32_t;
 using ActorHandle = BSPointerHandle<Actor>;
@@ -488,7 +486,6 @@ public:
     virtual const char* GetObjectTypeName() const;  // 39
     virtual bool QAvailableInGame() const;  // 3A
 
-    void ForceChange(std::uint32_t a_changeFlags);  // callee at 0x1e5680
     const char*     GetFullName() const;  // callee at 0x1e8460
 
     TESFileContainer sourceFiles;      // 08
@@ -672,13 +669,7 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();  // 00
 
-    // The memory context of the allocations made for the graphs.
-    static constexpr std::uint32_t kMemoryContext3A = 0x3A;
-
-    bool Function552eb0();  // callee at 0x552eb0
     bool Function553030(IAnimationStreamWrite* a_stream, bool a_flag);  // callee at 0x553030
-    bool CreateAnimationGraphManager(const BSScrapArray<BSStaticStringT<260>>& a_projectFiles);  // callee at 0x5537e0
-    void Function553bc0();  // callee at 0x553bc0
 };
 
 // The base object of a reference, its angle and its place.
@@ -713,13 +704,9 @@ public:
     virtual void Slot68(); virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C();
     virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F();
     virtual NiAVObject* Get3D2() const;  // 70
-    virtual void Slot71();
-    virtual bool PopulateGraphProjectsToLoad(NiNode* a_node, BSScrapArray<BSStaticStringT<260>>& a_projectFiles) const;  // 72
-    virtual void Slot73();
+    virtual void Slot71(); virtual void Slot72(); virtual void Slot73();
     virtual NiPoint3 GetBoundMax() const;  // 74
-    virtual void Slot75(); virtual void Slot76(); virtual void Slot77();
-    virtual bool Slot78(NiNode* a_node);  // 78
-    virtual void Slot79();
+    virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78(); virtual void Slot79();
     virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C(); virtual void Slot7D();
     virtual const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const;  // 7E
     virtual const BSTSmartPointer<BipedAnim>& GetBiped2() const;  // 7F
@@ -736,7 +723,6 @@ public:
     void Function2efc00(bool a_leftHand);  // compared: 0x2efc00
     void AttachAmmo(TESAmmo* a_ammo);  // compared: 0x2efe20
     bool SaveAnimation(BGSSaveFormBuffer* a_buffer);  // compared: 0x2fc3e0
-    void Function2fcff0();  // compared: 0x2fcff0
     bool Function3b94e0(const TESIdleForm& a_idle, NiPoint3& a_endPoint, NiPoint3& a_endRotation, float& a_endTime, NiPoint3& a_startVelocity,
         NiPoint3& a_endVelocity, NiPoint3& a_startRotationSpeed, NiPoint3& a_endRotationSpeed, std::uint32_t a_mode);  // compared: 0x3b94e0
     bool Function3b96d0(const BSScrapArray<const TESIdleForm*>& a_idles, const TESIdleForm& a_lastIdle, NiPoint3& a_endPoint, NiPoint3& a_endRotation,
@@ -746,9 +732,7 @@ public:
     InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0
     bool Function2e4800() const;  // callee at 0x2e4800
     float GetScale() const;  // callee at 0x2e6f30
-    bool Function2eeaa0();  // callee at 0x2eeaa0
     float Function2eeba0();  // callee at 0x2eeba0
-    bool Function2ef4e0();  // callee at 0x2ef4e0
     void SetPosition(const NiPoint3& a_pos);  // callee at 0x2f0ef0
     TESWorldSpace* GetWorldSpace() const;  // callee at 0x2f3e00
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0

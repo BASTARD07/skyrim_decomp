@@ -8,7 +8,8 @@
 // BSAudioManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the same text as in bsaudio/BSXAudio2DataSrc_cdbb60.h, whose smart pointers do not go together with gamebryo/nimain/NiPointer.h
 // BSSoundMessage, SOUND_MSG, frontQueue, messageQueues, flags, message, id, iData, pData, spData, next, prev: CRASHLOGGER_PDB(59818@2026.10.24); as in bsaudio/BSAudioManager_ccb540.h
 // BSSoundMessage::SetSPData, vector3, curve: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SoundMessageList, AddTail, NewMessage, IsRunning, kFlagRunning, g_audioLock3273958, g_audioManager3273930: GUESS(low); as in bsaudio/BSAudioManager_ccb540.h
+// SoundMessageList, AddTail: CRASHLOGGER_PDB(59818@2026.10.24); as in bsaudio/BSAudioManager_ccb540.h, the compared bsaudio unit SoundMessageList_cd4e30 has a stand-in message
+// NewMessage, IsRunning, kFlagRunning, g_audioLock3273958, g_audioManager3273930: GUESS(low); as in bsaudio/BSAudioManager_ccb540.h
 // BSSpinLockGuard, _lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared alike in bsaudio/BSAudioManager_ccc3d0.h and skyrim_shared/facegen/BSFaceGenAnimationData_4246c0.h, whose other headers each bring their own NiObject and cannot be included together
 // NiAVObject, NiPoint3, NiPointer: declared in gamebryo/nimain/NiAVObject_f23b90.h and the headers it includes
 // SpinLock6437f0: declared in skyrim_shared/world/SpinLock6437f0.h

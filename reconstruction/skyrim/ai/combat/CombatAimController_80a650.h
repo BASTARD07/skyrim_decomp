@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_0_o2.cpp:132
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f2.cpp:515
 // CombatAimController, CombatAimControllerBase, DetectionState: EXE_RTTI
-// CombatAimController::GetTargetLastVisibleLocation, CombatAimController::GetTarget, CombatAimController::GetAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the second cited body, GetTargetLastSeenLocation, has the same logic on another location, so which of the two names fits is a guess
+// CombatAimController::GetTargetLastVisibleLocation, CombatAimController::GetTarget, CombatAimController::GetAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); f4blk_140fe0000_f_f2.cpp:515, GetTargetLastSeenLocation, has the same logic on another location, so which of the two names fits is a guess
 // CombatAimController::magicCaster, CombatAimController::position, CombatAimController::unk24, CombatAimController::combatController, CombatAimController::target, CombatAimController::priority1, CombatAimController::priority2, CombatAimController::flags, CombatAimController::timer, MagicCaster: CRASHLOGGER_PDB(59818@2026.10.24); the layout of the merged unit skyrim/ai/combat/CombatAimController_80a970.h
 // DetectionState::level, DetectionState::hasLOS, DetectionState::unk15, DetectionState::unk16, DetectionState::unk18, DetectionState::unk1C, DetectionState::unk28, DetectionState::unk2C, DetectionState::unk38, DetectionState::unk3C: CRASHLOGGER_PDB(59818@2026.10.24)
 // AITimer, AITimer::aiTimer, AITimer::timer, DETECTION_PRIORITY, DETECTION_PRIORITY::kNormal, a_target, a_priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

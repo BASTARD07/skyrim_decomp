@@ -113,7 +113,7 @@ class BGSSaveLoadManager :
     public BSTEventSource<BGSSaveLoadManagerEvent>            // 018
 {
 public:
-    void Function629600(const Owner159af30* a_save, BGSSaveLoadFileEntry* a_entry);
+    void Function629600(const Owner159af30* a_save, BGSSaveLoadFileEntry* a_entry);  // compared: 0x629600
 
     std::uint64_t unk070[7];                    // 070
     EditorIdLocationTable EditorIdLocationMap;  // 0A8

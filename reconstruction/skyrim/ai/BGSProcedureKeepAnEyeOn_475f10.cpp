@@ -21,11 +21,10 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext& a_context) const
         const IAITarget* const target = static_cast<const IAITarget*>(Parameters.GetParam(kTargetParam, a_context.rParams.GetDataList()));
         AITargetContext        targetContext(*watcher, a_context.rParams.pQuest);
         if (target) {
-            const ObjectListIterInterface* const items = target->GetIterInterface();
+            ObjectListIterInterface* const items = target->GetIterInterface();
             if (items) {
-                ObjectListIterInterface::Iterator item;
-                item = items->Begin();
-                const ObjectListIterInterface::Iterator end = items->End();
+                ObjectListIterInterface::ConstIterator       item = items->Begin();
+                const ObjectListIterInterface::ConstIterator end = items->End();
                 while (item != end) {
                     // NOTE: original - the step comes first, so the first entry is passed over and the place after the last one is read.
                     ++item;

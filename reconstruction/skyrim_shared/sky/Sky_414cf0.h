@@ -46,7 +46,7 @@ public:
 
     struct Data
     {
-        // The channels are read as unsigned bytes here.
+        // Unsigned, as they are read here; the merged skyrim_shared/forms/TESWeather_309230.h has them signed.
         struct Color3
         {
             std::uint8_t red;    // 0
@@ -101,7 +101,7 @@ public:
 
     virtual ~Sky();  // 00
 
-    void SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash) const;
+    void SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash) const;  // compared: 0x414cf0
 
     BSMultiBoundNode*    root;                     // 008
     NiNode*              moonsRoot;                // 010

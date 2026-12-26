@@ -7,7 +7,7 @@
 // Adapted bodies: TESPackage::GetPackageRadiusActorToRefTarget (momusdigital/f4_decomp, CC0-1.0)
 #include "TESPackage_49e410.h"
 
-// How near the actor has to come to its current target: a fixed distance for furniture and markers, else the value of the
+// guess: how near the actor has to come to its current target: a fixed distance for furniture and markers, else the value of the
 // package's target, else the size of the target plus the actor's reach. Without a target, or with no distance found, the
 // default radius.
 float TESPackage::GetPackageRadiusActorToRefTarget(Actor* a_actor, bool) const

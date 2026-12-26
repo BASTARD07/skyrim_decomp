@@ -10,6 +10,7 @@
 // kNewRaceParts, TESRace::IsSpecialRace3e8a20: GUESS(low); the second is the name its merged unit uses
 // unkNN: GUESS(low)
 // PlayerCharacter, BSTEventSource, sinks, SendEvent, a_event, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying, PreTransformationData, storedSelectedSpells, storedRace, storedSelectedPower, storedLastOneHandItems, sleepSeconds, resistArrestCrime, complexion, charGenRace, race2, preTransformationData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the bases as the image's run-time type information gives them
+// BSTEventSource stands here because the merged leaves/BSTEventSource.h brings the body of SendEvent, which the image calls out of line for quests
 // Function75b960: GUESS(low)
 // IsSleepingorResting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function756950, Function75d1d0, Function75d0a0, Function75d370, IsTransformed, SinkArray, SinkArray::data, SinkArray::capacity, SinkArray::size, g_player3230778, a_seconds: GUESS(low)

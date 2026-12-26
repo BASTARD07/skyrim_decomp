@@ -2,10 +2,10 @@
 // Code origin: declarations follow the community headers and merged units; offsets and prototypes come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// The other units of this set that need a path request include this header.
+// Other units that need a path request include this header.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406a6f80.cpp:43
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_5_f4.cpp:147
-// Adapted bodies: FindEntry follows the first cited lookup (CC0-1.0).
+// Adapted bodies: FindEntry follows the lookup in f4g_1406a6f80.cpp:43 (CC0-1.0).
 // BSPathingRequest, PathingRequest, ActorMover: STANDIN EXE_RTTI; partial views, only the first slots of a request are declared
 // BSPathingRequest::GetType, BSPathingRequest::start: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingRequest::CopyTo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

@@ -11,7 +11,7 @@
 // DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathingDoor::QDoor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/Actor_6a81d0.h
 // MemoryManager: declared in the merged header; TESObjectREFR, BSTSmartPointer: from bsscript/Actor_6c5220.h; labelled there
-// The other units of this set that need a pathing door include this header.
+// Other units that need a pathing door include this header.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e503b0.cpp:519 resembles BSPathingLocation::SetFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathingCell::GetType, BSPathingCell::Unk_02 to BSPathingCell::Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLocation::SetFlag, BSPathingLocation::kFlag2: GUESS(low); as in the merged PathingDoor_4e0bf0.h, the meaning of the flag is not known

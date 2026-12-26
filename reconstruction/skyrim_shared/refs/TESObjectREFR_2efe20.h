@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names through the included header; the executable's run-time type information; sibling sources; the pinned image listing).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names from the sibling are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// The other units of this set that need the body parts of an actor include this header.
+// Other units that need the body parts of an actor include this header.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_9_f4.cpp:539 (TESObjectREFR::AttachAmmo)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14042fde0.cpp:147 (names of the loop over the body slots)
 // Adapted bodies: none

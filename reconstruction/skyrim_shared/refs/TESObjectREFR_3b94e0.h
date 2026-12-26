@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; CrashLogger PDB names; sibling symbol map; community headers).
 // Code origin: drafted from the pinned image listing; the scrap array follows the merged header named under Adapted bodies, and names from the cited sibling are labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// The other units of this set that need animation clips or a scrap array whose elements have a destructor include this header.
+// Other units that need animation clips or a scrap array whose elements have a destructor include this header.
 // Adapted bodies: BSScrapArray, from the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019cf10.cpp:518 (GetAnimationEndpoint)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:212 resembles BSScrapArray::BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -11,7 +11,7 @@
 // pClipData, pAnimData, fPlaybackSpeed, fMotionWeight, fCurrentTime: SYMBOLS(fo4-pdb); as in the merged unmapped/support/FreeFunction_547760.h
 // GetAnimationEndpoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the order of its arguments fits the call, the first one is the reference here
 // Function3bb0e0, Function547910, Function547cf0, BSScrapArray::Reserve, BSScrapArray::Add, a_count, a_item, a_ref, a_idles, a_events, a_mode, a_clipData, a_time, a_translation, a_rotation, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed: GUESS(low); the merged unmapped/support/FreeFunction_547910.h has the second function with stand-in types
-// BSTArrayBase, BSScrapArrayAllocator, BSTArrayAllocatorFunctor: from bssystem/QueuedPromoteQuestTask_3e0a50.h; TESObjectREFR, TESForm, TESIdleForm, BSFixedString, NiPoint3: from bsscript/Actor_6c5220.h; labelled there
+// BSTArrayBase, BSScrapArrayAllocator with Deallocate, BSTArrayAllocatorFunctor: from bssystem/QueuedPromoteQuestTask_3e0a50.h; TESObjectREFR, TESForm, TESIdleForm, BSFixedString, NiPoint3: from bsscript/Actor_6c5220.h; labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_8_f4.cpp:167 resembles BSScrapArray::~BSScrapArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_f_f4_mbsfixedstring-bsscraparray-bstarray.cpp:69 resembles BSScrapArray::Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424ce600.cpp:33 resembles BSScrapArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)

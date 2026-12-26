@@ -43,7 +43,7 @@ void SummonCreatureEffect::DoSummon()
                 g_garbageCollector219e5d0->Add(actor, true);
             } else {
                 unkB8 = true;
-                unkB9 = false;
+                unkB9 = false;  // NOTE: original; the function has already returned if it was set
             }
 
             g_dynamicPersistence219e5b8->PromoteReference(actor, owner);

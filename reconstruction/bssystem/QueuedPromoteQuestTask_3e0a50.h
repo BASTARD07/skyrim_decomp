@@ -14,7 +14,7 @@
 // QueuedPromoteQuestTask::Run, QueuedPromoteReferencesTask::Run, BGSLocation::LoadPersistentRefChunk: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged bssystem/IOTask.h names the slot Run too
 // RefDataArray, PromotedRefsArray, pOwner, pQuest, LocationReferencesArray, BGSLocationReferenceIDArray, pLocation, ReferenceIDArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); offsets from the listing
 // UnloadedRefData, iRefID, iParentSpaceID, uiCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, BSTArray: EXE_RTTI; the declarations of the merged bscore/BSTArray_ce0a20.h with the constructors and the release that header leaves out; the other array units of this set include them from here
+// BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, BSTArray: EXE_RTTI; the declarations of the merged bscore/BSTArray_ce0a20.h with the constructors and the release that header leaves out; other units that need these arrays include them from here
 // Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // QSize, BSTArrayIterator, Begin, End, BSTArray::Clear: SYMBOLS(tesv-2013-map)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,6 +29,11 @@
 // TESForm, TESFullName, BGSKeywordForm, BSFixedString, AutoMemContext, IOTask: declared in the included headers
 // CreateRefHandleByAliasID, a_aliasID, a_count, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::Find, BSTArray::ConstructItems: GUESS(low); as in the merged bscore/BSTArray_ce0a20.h
+// BSTArray::RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_o2.cpp:471 (BSTArray::RemoveAt, with its clear written out)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_b_f4_mbsscraparray-bstarrayheap-bstarray.cpp:66 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4.cpp:359 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_d_f5_mbsintrusiverefcounted-bsuntypedpointerhandle-nipoint3ops-nipoint3-nirefobjectdecref.cpp:265 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402139a0.cpp:168 resembles BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402139a0.cpp:169 resembles BSTArrayIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -165,7 +170,7 @@ public:
     T* pItem;  // 00
 };
 
-// The engine's dynamic array, for elements that need no destructor of their own.
+// The engine's dynamic array. Clear does not destroy the elements: the arrays emptied here hold plain values and pointers.
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
@@ -221,6 +226,19 @@ public:
             }
         }
         return found;
+    }
+
+    // Takes one element out and closes the gap; the block stays.
+    void RemoveAt(std::uint32_t a_index)
+    {
+        if (this->QSize() == 1) {
+            if (this->QBuffer()) {
+                this->iSize = 0;
+            }
+        } else {
+            this->MoveItems(this->QBuffer(), a_index, a_index + 1, this->QSize() - a_index - 1, sizeof(T));
+            --this->iSize;
+        }
     }
 
     // Removes all elements and gives the storage back.

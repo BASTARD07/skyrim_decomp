@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_7_f4_mbstarray.cpp:86
 // 0x3e0a50 QueuedPromoteQuestTask::Run
-// Adapted bodies: BSTArray::Add (header) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the merged bscore/BSTArray_ce0a20.h; the release of an array (header) follows the merged bscore/BSTArray.h.
+// Adapted bodies: BSTArray::Add (header) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the merged bscore/BSTArray_ce0a20.h; the release of an array (header) follows the merged bscore/BSTArray.h; BSTArray::RemoveAt (header) from src/f4staging/f4blk_1405d0000_9_o2.cpp:471 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "QueuedPromoteQuestTask_3e0a50.h"
 
 namespace

@@ -7,9 +7,8 @@
 // SimpleAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view
 // BookMenu::GetIMGTagFilename, BSstristr, BSResource, BSResource::RemapTable, RemapTable::RemapChar, RemapTable::TableA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BookMenu::texturesUnk08, BookMenu::texturesUnk0C, BookMenu::texturesSize, BookMenu::texturesUnk14, g_imagePrefix196ffa4, kImagePrefixLength, kNameOffset, a_bookText, a_strLength, a_tagOffset, a_filename: GUESS(low)
-// a_dest, a_destSize, a_src, a_count, a_character, a_char, a_string1, a_string2, a_length2, length1, nameStart, nameEnd, scan, count, i, j: GUESS(low)
+// a_char, a_string1, a_string2, a_length2, length1, nameStart, nameEnd, scan, count, i, j: GUESS(low)
 // SimpleAnimationGraphManagerHolder::unk08, SimpleAnimationGraphManagerHolder::unk10: GUESS(low)
-// tolower, strncpy_s: OBSERVED; imports of the C runtime
 // IMenu, GPtr, GFxMovieView, BSTEventSink, IAnimationGraphManagerHolder, BSTSingletonImplicit: declared and labelled in the included headers
 // BookMenu::unk7C, BookMenu::unk97: GUESS(low); filler words, called pad there in the community headers
 // Adapted bodies: BSstristr, from f4blk_140120000_7_o2.cpp:155; RemapTable::RemapChar and the names of GetIMGTagFilename, from f4blk_141250000_9_o2.cpp:52.
@@ -17,13 +16,11 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cctype>
 #include <cstring>
 
 #include "bsscript/Actor_6c5220.h"
 #include "skyrim/interface/IMenu.h"
-
-extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* a_dest, std::size_t a_destSize, const char* a_src, std::size_t a_count);  // import at 0x17c91e0
-extern "C" __declspec(dllimport) int __cdecl tolower(int a_character);                                                               // import at 0x17c91f8
 
 extern const char g_imagePrefix196ffa4[];  // rva: 0x196ffa4
 

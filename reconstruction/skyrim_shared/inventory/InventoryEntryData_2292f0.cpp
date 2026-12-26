@@ -28,7 +28,7 @@ bool InventoryEntryData::Function2292f0(const TESObjectREFR* a_ref) const
                         const BGSRefAliasInstanceData* const instance = aliases->aliases.QItems()[i];
                         if (instance && instance->alias && instance->alias->IsQuestObject() && quests.Find(instance->quest) != BSTArrayBase::kNoIndex) {
                             result = true;
-                            break;
+                            break;  // NOTE: original; the other stacks are still looked at
                         }
                     }
                 }

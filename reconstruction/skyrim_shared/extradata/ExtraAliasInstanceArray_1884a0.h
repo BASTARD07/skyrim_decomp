@@ -13,7 +13,7 @@
 // a_bytes: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, ExtraDataType, BSFixedString, BSReadWriteLock and the handle: from bsscript/Actor_6c5220.h; BSTArray, TESQuest: from bssystem/QueuedPromoteQuestTask_3e0a50.h; labelled there
-// The other units of this set that need extra data or the aliases of a quest include this header.
+// Other units that need extra data or the aliases of a quest include this header.
 // unk22, unk24: GUESS(low); unknown members, named by their offsets
 #pragma once
 

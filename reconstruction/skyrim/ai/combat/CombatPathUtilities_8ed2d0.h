@@ -156,7 +156,7 @@ class CombatPathUtilities
 {
 public:
     static CombatPath* CreatePath(Actor* apActor, const BSScrapArray<BSTTuple<ObjectRefHandle, float>>& arReferenceArray,
-        const BSScrapArray<float>& arCostArray, std::uint32_t aSpeed);
+        const BSScrapArray<float>& arCostArray, std::uint32_t aSpeed);  // compared: 0x8ed2d0
 
     static CombatPath* Function8ecc80(Actor* a_actor, TESObjectREFR* a_reference, float a_radius, std::uint32_t a_speed);  // callee at 0x8ecc80
 };

@@ -6,6 +6,7 @@
 // BGSCreatedObjectManager::DecrementRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSCreatedObjectManager::unk00, BGSCreatedObjectManager::unk98, CreatedItemMap, CreatedItemMap::unk00, CreatedItemMap::kernel, CreatedItemKernel, CreatedItemKernel::Data, CreatedItemKernel::Entry, a_item: GUESS(low)
 // CreatedItemKernel::GetAt, CreatedItemKernel::SetAt, CreatedItemKernel::RemoveAt, CreatedItemKernel::DestructEntry, a_entry, a_key, a_value: GUESS(low); the two before the parameters as in bscore/BSTHashMap4b6800.h
+// ScatterTable_640b30::SetAtImpl: from unmapped/support/ScatterTable_640b30.h, labelled there
 // AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // The table and its entries come from unmapped/support/ScatterTable_640b30.h, the guard from bscore/BSSpinLockGuard_199fa0.h; both labelled there
 // MagicItem: from skyrim/magic/ActiveEffect_5bd8f0.h; TESBoundObject: from bsscript/Actor_6c5220.h; GarbageCollector: from bsscript/Actor_6ad970.h; labelled there

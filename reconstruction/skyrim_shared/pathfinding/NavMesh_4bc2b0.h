@@ -17,7 +17,8 @@
 // QNavmeshID, extraEdgeInfo, doorPortals, closedDoors, coverArray, meshGrid, obstacles, triangleToObstacleMap, BSNavmesh::unk0F0, parentCell, BSNavmesh::unk110, _refCount, BSNavmeshObstacleData, BSNavmeshObstacleUndoData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, IncRefCount, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/NiRefObject.h has no count, and gamebryo/nimain/NiPointer.h does not go together with bsscript/Actor_6c5220.h
 // GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::begin, BSTHashMap::end, BSTHashMap::GetAt, BSTHashMap::SetAt, table: GUESS(low)
+// HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::SetAt, table: GUESS(low)
+// BSTHashMap::begin, BSTHashMap::end, BSTHashMap::GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTHashMap::unk00, BSNavmeshObstacleData::unk10 to unkB8, flag98, flag99, rigidBody, BSNavmeshObstacleUndoData::unk10 to unkA8, a_copy, a_other, a_to, a_position, a_key, a_value: GUESS(low)
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObstacleDataPointer, ObstacleUndoDataPointer: GUESS(low); CommonLibSSE-NG holds both kinds in a NiPointer, which counts the same way
@@ -25,7 +26,7 @@
 // FindTriangleForLocationFilter: EXE_RTTI STANDIN
 // BSNavmesh::kNoTriangle, Function11e2ed0, a_center, a_radius, a_result, a_point, a_filter, a_distance: GUESS(low); the second as in the merged unit BSNavmesh_11e2ed0
 // BSTArray, BSTScatterTable and its parts: from the merged headers; TESForm, NiPoint3, BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; BSPathingCell, BSPathingDoor: from PathingDoor_4e1950.h; labelled there
-// The other units of this set that need a navigation mesh include this header.
+// Other units that need a navigation mesh include this header.
 // unk00C, unk0A, unk0C, unk24, unk7: GUESS(low); unknown members, named by their offsets
 // DecRefCount::count: GUESS(low); as in the merged gamebryo/nimain/NiPointer.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -220,7 +221,7 @@ public:
     using EntryType = typename Traits::EntryType;
     using Iterator = BSTScatterTableIterator<EntryType>;
 
-    // The first entry in use, or the end.
+    // The first entry in use, or the end; the search is written as in the merged skyrim_shared/pathfinding/NavMeshInfoMapView_4c5510.h.
     Iterator begin() const
     {
         EntryType* first = nullptr;
@@ -246,7 +247,7 @@ public:
         return Iterator(last, last);
     }
 
-    // Copies the key and the value at a place.
+    // Copies the key and the value at a place, if there is one; the test is that of the cited table.
     void GetAt(const Iterator& a_position, K& a_key, V& a_value) const
     {
         if (a_position.entry) {

@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_8_o2.cpp:225
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_a_o2.cpp:59 (the constructor of QueuedMagicItem)
-// PreloadCountVisitor, PreloadModelsVisitor, QueuedMagicItem, TESModelAndAnimationHandles, BSAutoQueuedResourceCollection, BSQueuedResourceCollectionBase, PostFlushNotify, BGSProjectile, BSTask, IOTask, QueuedFile: EXE_RTTI STANDIN; partial views, the slots of the tasks come from their class tables
+// PreloadCountVisitor, PreloadModelsVisitor, QueuedMagicItem, TESModelAndAnimationHandles, BSAutoQueuedResourceCollection, BSQueuedResourceCollectionBase, PostFlushNotify, BGSProjectile, BSTask, IOTask, QueuedFile: EXE_RTTI STANDIN; partial views, the slots of the tasks come from their class tables; BSTask and IOTask stand here because the merged bssystem/IOTask.h keeps the reference count and the priority as unnamed words
 // LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTask::Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, DoOnQueueMe, DoOnChildrenFinished, DoOnTaskFinished, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority, BSTask::refCount, QueuedFile::parent: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as the merged bssystem/IOTask.h and QueuedFile_fc7a60.h have them
 // QueuedFile::BeginProcessing, PostFlushNotify::state, PostFlushNotify::next, pendingCount, needNotifyFlag: CRASHLOGGER_PDB(59818@2026.10.24)

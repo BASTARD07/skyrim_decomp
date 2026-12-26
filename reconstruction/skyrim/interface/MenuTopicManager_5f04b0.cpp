@@ -20,7 +20,7 @@ void MenuTopicManager::Function5f04b0()
         selected = lastSelectedDialogue;
     }
     if (selected) {
-        previousTopic = selected->unk50;
+        previousTopic = selected->parentTopic;
         if (!selected->unk48) {
             nextTopics = EnterAnswer(selected);
         }

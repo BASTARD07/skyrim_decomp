@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body and the merged headers named below, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:1003
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561 (through the merged leaves/SimpleListDeletingDtor.h)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561 (RemoveAll, taken over from the merged unit SimpleListDeletingDtor)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14048f420.cpp:54 resembles BSSimpleList::AddTail (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:24464 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,7 +14,7 @@
 // a_item, a_create, a_data, a_delete, tail, second, following, headNext, current, previous, a_size: GUESS(low)
 // InventoryEntryData::Function2284d0, InventoryEntryData::Function2292f0, InventoryEntryData::Function940d00, InventoryEntryData::Function940e50, a_ref, a_movieObject: GUESS(low)
 // MemoryManager: declared in the included header; ExtraDataList, TESBoundObject: from bsscript/Actor_6c5220.h, labelled there
-// The other units of this set that need an inventory entry or the list include this header.
+// Other units that need an inventory entry or the list include this header.
 // unk14: GUESS(low); unknown members, named by their offsets
 // InventoryChanges, entryList, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function2394c0, GetOwnerHandle, a_changed, a_entries: GUESS(low)

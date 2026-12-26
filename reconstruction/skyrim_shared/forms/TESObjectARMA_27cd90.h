@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_e_o2.cpp:666
-// TESObjectARMA, TESModelTextureSwap, BSTextureSet, BGSTextureSet, BGSListForm: EXE_RTTI STANDIN; partial views, their own virtual slots are left out; BSTextureSet stands on another merged NiObject than in bsshader/BSLightingShaderProperty_1518970.h
+// TESObjectARMA, TESModelTextureSwap, BSTextureSet, BGSTextureSet, BGSListForm: EXE_RTTI STANDIN; partial views, their own virtual slots are left out; BSTextureSet has the same text as in bsshader/BSLightingShaderProperty_1518970.h, which needs another NiObject than this header
 // TESObjectARMA::AddToBiped: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SEXES, SEX, kMale, kFemale, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a signed value here
 // OBJ_ARMA, priorities, modelRange, unused, detectionSoundValue, weaponAdjust, TESObjectARMA::data, bipedModels, bipedModel1stPersons, skinTextures, skinTextureSwapLists, additionalRaces, footstepSet, artObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,7 +14,7 @@
 // NiObject: declared in the merged header; TESObject, TESModel, TESObjectREFR: from bsscript/Actor_6c5220.h; TESRaceForm, BGSBipedObjectForm, PlayerCharacter: from bsscript/Actor_6ad970.h; BipedAnim: from refs/TESObjectREFR_2efe20.h; BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; labelled there
 // unk04C, unk07, unk34, unk44: GUESS(low); unknown members, named by their offsets
 // TESModelTextureSwap, GetAsModelTextureSwap, AlternateTexture, textureSet, index3D, name3D, alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// The other units of this set that need a model include this header.
+// Other units that need a model include this header.
 // InitializeDataComponent, ClearDataComponent, CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

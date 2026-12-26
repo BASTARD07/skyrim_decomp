@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142920000_c_o2.cpp:840
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142920000_c_o2.cpp:947
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystemutilities/bssystemutility.cpp:12
-// Adapted bodies: BSSystemUtility::Destroy follows the unnamed function at the second cited line of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: BSSystemUtility::Destroy follows the unnamed function at f4blk_142920000_c_o2.cpp:947 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // BSSysInfoSystemUtility, BSDiscBootSystemUtility, BSSystemUtilitiesStrings, BSGameDataSystemUtility, BSCacheDriveSystemUtility, BSSystemUtility, BSGamepadEvent, BSSystemEvent, BSSaveDataEvent: EXE_RTTI STANDIN; partial views, only what the calls need
 // BSSaveDataSystemUtility, BSWin32SaveDataSystemUtility, BSSaveDataSystemUtility::Unk_03, BSSaveDataSystemUtility::Unk_04, BSWin32SaveDataSystemUtility::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSysInfoSystemUtility::Destroy, BSCacheDriveSystemUtility::Initialize: CRASHLOGGER_PDB(59818@2026.10.24)

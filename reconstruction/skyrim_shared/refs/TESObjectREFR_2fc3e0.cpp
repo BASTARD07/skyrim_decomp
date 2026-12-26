@@ -15,6 +15,7 @@ bool TESObjectREFR::SaveAnimation(BGSSaveFormBuffer* a_buffer)
         AnimationStreamSaveGame saveStream(a_buffer);
         if (!Function553030(&saveStream, gBGSSaveLoadGame->IsSaving())) {
             NiControllerManager* manager = nullptr;
+            // NOTE: original, the version of the reference class is called whatever the object is
             const NiAVObject* const root = TESObjectREFR::Get3D2();
             if (root && root->controllers) {
                 manager = static_cast<NiControllerManager*>(DynamicCast2163f0(&g_rtti331dd58, root->controllers));

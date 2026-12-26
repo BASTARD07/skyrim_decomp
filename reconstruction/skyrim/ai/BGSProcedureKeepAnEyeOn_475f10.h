@@ -6,14 +6,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:254 (GetDataList)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407207b0.cpp:349 (IAITarget)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_e_f5.cpp:8 (ObjectListItem)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b19c80.cpp:163 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_7_o2.cpp:578 (the list begins with a changeable place and ends with one for reading)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:56 resembles ConstIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b19c80.cpp:163 resembles ConstIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSProcedureKeepAnEyeOn, ObjectListItem: EXE_RTTI STANDIN; class names and bases from the image
 // kProcedureKeepAnEyeOnParamTypes: EXE_RTTI
 // BGSProcedureKeepAnEyeOn::ProcessHigh, ConsiderPursuingActor: SYMBOLS(fo4-pdb); that the functions here are these two is a guess
 // hRef, pObject, iAmount, uiAcquireType, fSortDist, fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/ObjectListItem_450e00.h has them
-// Iterator, Begin, End, pItem, a_rhs, ObjectListIterInterface::unk00: GUESS(low)
+// Iterator, ConstIterator, pItem, a_rhs, a_other, ObjectListIterInterface::unk00: GUESS(low)
 // IPackageData, IPackageDataAIWorldLocationHandle, IAITarget, IProcedure, BGSProcedureBase, BGSProcedureTyped, BGSProcedureParamInfo: EXE_RTTI STANDIN; class names and bases from the image
-// AITargetContext, rUser, pQuest, GetRefOrContainer, GetObjectA, GetAcquireType, IsValidTarget, GetHasFurtherTargets, AdvanceToNextTarget, GetCount, GetIterInterface, ObjectListIterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AITargetContext, rUser, pQuest, GetRefOrContainer, GetObjectA, GetAcquireType, IsValidTarget, GetHasFurtherTargets, AdvanceToNextTarget, GetCount, GetIterInterface, ObjectListIterInterface, ObjectListIterInterface::Begin, ObjectListIterInterface::End: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcessContext, BGSProcessParams, rParams, rExecState, pActor, BGSProcessParams::pQuest, pDataList, GetDataList, IProcedureTreeExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/BGSProcedureFollow_46ee20.h has them
 // eProcessLevel, bNodeDone, bNodeSucceeded, bSuccessCompletesPackage, SetNodeFailed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ParameterArray, GetParam, Parameters, ParametersA, bPointerMode, uiFlags, pFlagOverrides, BGSPackageFlagOverrides, BGSPackageDataList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -101,23 +103,33 @@ static_assert(sizeof(ObjectListItem) == 0x30, "ObjectListItem size");
 class ObjectListIterInterface
 {
 public:
-    // A place in the list.
+    // A place in the list whose entry may be changed.
     class Iterator
     {
     public:
-        Iterator& operator++()
+        ObjectListItem* pItem;  // 00
+    };
+
+    // A place in the list for reading.
+    class ConstIterator
+    {
+    public:
+        // A changeable place can also be read from.
+        ConstIterator(const Iterator& a_other) : pItem(a_other.pItem) {}
+
+        ConstIterator& operator++()
         {
             ++pItem;
             return *this;
         }
         const ObjectListItem* operator->() const { return pItem; }
-        bool                  operator!=(const Iterator& a_rhs) const { return pItem != a_rhs.pItem; }
+        bool                  operator!=(const ConstIterator& a_rhs) const { return pItem != a_rhs.pItem; }
 
         const ObjectListItem* pItem;  // 00
     };
 
-    Iterator Begin() const;  // callee at 0x451650
-    Iterator End() const;    // callee at 0x451680
+    Iterator      Begin();      // callee at 0x451650
+    ConstIterator End() const;  // callee at 0x451680
 
     void* unk00;  // 00
 };

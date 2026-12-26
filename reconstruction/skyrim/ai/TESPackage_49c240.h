@@ -10,7 +10,7 @@
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::IsTargetAtSecondLocation, TESPackage::GetPackageRadiusActorToRefTarget, TESPackage::GetLocationWorld, TESPackage::GetLocationCell, TESPackage::GetSecondLocationCoord, TESPackage::GetSecondLocationReference, PackageTarget::GetTargValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_radius: GUESS(low)
-// IsSameSpace, a_cell, a_world, a_otherCell, a_otherWorld: GUESS(low); the steps of the second cited body in a function of their own
+// IsSameSpace, a_cell, a_world, a_otherCell, a_otherWorld: GUESS(low); the steps of f4blk_140710000_c_f5.cpp:198 in a function of their own
 // TESPackageData: EXE_RTTI STANDIN
 // PrimaryData, PrimaryData::primary, DialogueData, DialogueData::first, DialogueData::second, WeaponData, WeaponData::value: STANDIN GUESS(low); from the merged unit skyrim/ai/TESPackage_4972b0.cpp
 // PACKAGE_PROCEDURE_TYPE::kFollow, PACKAGE_PROCEDURE_TYPE::kEat, PACKAGE_PROCEDURE_TYPE::kUseItemAt, PACKAGE_PROCEDURE_TYPE::kAmbush, PACKAGE_PROCEDURE_TYPE::kDialogue, PACKAGE_PROCEDURE_TYPE::kUseWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

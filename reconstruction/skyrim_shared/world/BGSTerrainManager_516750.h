@@ -60,7 +60,7 @@ extern const float g_halfCellLength18215d8;  // rva: 0x18215d8
 class BGSTerrainManager
 {
 public:
-    void Function516750(TESObjectCELL* a_cell);
+    void Function516750(TESObjectCELL* a_cell);  // compared: 0x516750
 
     // The node of a level that holds a point, or null while no nodes are made.
     BGSTerrainNode* FindNode(const NiPoint3& a_point, std::uint32_t a_level) const

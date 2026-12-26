@@ -39,6 +39,7 @@ void TESObjectREFR::Function2efc00(bool a_leftHand)
         AIProcess* const process = actor->currentProcess;
         if (process) {
             process->Function6f6c10(1);
+            // NOTE: original, the version of the reference class is called whatever the object is
             actor->Function672750(TESObjectREFR::Get3D2());
             const InventoryEntryData* const left = process->Function7206c0(true);
             if (left) {

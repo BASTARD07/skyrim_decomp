@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_5_f4.cpp:706 (read after the match; StreamBase::SetFlags has the same loop there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c40000_d_o2.cpp:828 (read after the match; ForEach has the same loop there)
 // Adapted bodies: Malloc, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/M/MemoryManager.h:98 (MIT), without its null check.
-// StreamBase::SetFlags follows the loop in the cited DoStartAsyncOpen (CC0-1.0).
+// StreamBase::SetFlags follows the loop in the cited DoStartAsyncOpen (CC0-1.0), StreamBase::DecRef CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp:37 (MIT).
 // BSXAudio2DataSrc, BSAudioDataSrc: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // BSXAudio2DataSrc::DoStartAsyncOpen, AsyncStreamFinder, ErrCode, rName, rspStream, uiFoundExt, AsyncBuffer, PacketAlignedBuffer, uiStart, uiBufferSize, pBuffer, uiRead, pCurrent, spAsyncStream, DoStartPacketAlignedBufferedRead, FileID, uiFile, uiExt, uiDir, BSContainer, ForEachResult, kContinue, kStop, ForEach, SetFlags, GetAsyncStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit unmapped/support/FreeFunction_eceda0.h calls GetAsyncStream Functioneceda0
 // BSResource::ID: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,10 +14,11 @@
 // StreamBase, AsyncStream, StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, totalSize, StreamBase::flags, minPacketSize, AsyncStream::Unk_05, AsyncStream::Unk_06, AsyncStream::Unk_08, AsyncStream::Unk_09, AsyncStream::Unk_0A, StreamBase::kWritable, ErrorCode, ErrorCode::kNone, ErrorCode::kNotExist, ErrorCode::kUnsupported, Info, a_info: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bssystem/AsyncArchiveStream_eca6c0.h
 // BSTSmallArray: from the merged bscore/BSTSmallArray_19aa30.h; BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; labelled there
 // frontQueue, messageQueues, BSAudioManager::flags, BSSoundMessage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsaudio/BSAudioManager_ccb540.h
-// SoundMessageList, NewMessage, IsRunning, kFlagRunning: GUESS(low); as there
+// SoundMessageList: CRASHLOGGER_PDB(59818@2026.10.24); as there
+// NewMessage, IsRunning, kFlagRunning: GUESS(low); as there
 // Functioncca610, g_soundExtensions_20cc938, g_soundExtension_3273b58, g_soundExtension_3273b68: GUESS(low); the names the merged units bsscript/GameFunctions_351e70.h and bssystem/SoundExtension_e3de0.h use
-// StreamBase::Open, StreamBase::DecRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/VirtualMachine_9ce6d0.h
-// IsWritable, kRefCountBeg, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StreamBase::Open: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/VirtualMachine_9ce6d0.h
+// StreamBase::DecRef, IsWritable, kRefCountBeg, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functionccc3d0, kMaxCurveValue, kUnk1BBit, IsUnk1BSet, kStreamedMask, IsStreamed, kOpenBits, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, a_array, Malloc, uiStreamingThreshold, kAudioFlag, a_file, a_extension, a_folder, a_id, a_stream, a_functor, a_fileID, a_buffer, a_size, a_offset, a_flags, unkNN: GUESS(low)
 // AsyncStream::StartPacketAlignedBufferedRead, id: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:44 resembles StreamBase::IsWritable (not opened while drafting; nothing was adapted from it; CC0-1.0)

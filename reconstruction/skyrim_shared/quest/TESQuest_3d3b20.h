@@ -4,14 +4,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_a_o2.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_o2.cpp:496
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_7_o2.cpp:509
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4.cpp:359 resembles RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSScene: EXE_RTTI STANDIN; partial view
 // ScriptEventSourceHolder, BGSEventProcessedEvent, TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent, TESCellReadyToApplyDecalsEvent, TESCombatEvent, TESContainerChangedEvent, TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFastTravelEndEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent, TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESPlayerBowShotEvent, TESQuestInitEvent, TESQuestStageEvent, TESQuestStageItemDoneEvent, TESQuestStartStopEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneActionEvent, TESSceneEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESSwitchRaceCompleteEvent, TESTopicInfoEvent, TESTrapHitEvent, TESTriggerEnterEvent, TESTriggerEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESWaitStartEvent, TESWaitStopEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the order of the bases as in RE/S/ScriptEventSourceHolder.h
-// SendQuestStartStop, RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SendQuestStartStop: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetSingleton, TESQuestStartStopEvent, TESQuestStartStopEvent::formID, started, unk05, BGSQuestInstanceText, id, stringData, valueData, journalStage, journalStageItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor of the texts is merged as Obj398e80 in unmapped/support/Obj398e80.h
-// TESObjectREFR_Events, Function3a8060, a_start, a_flag, a_questID, a_array, a_index, unkNN: GUESS(low)
+// TESObjectREFR_Events, Function3a8060, a_start, a_flag, a_questID, unkNN: GUESS(low)
 // TESQuest and its methods 0x3d3b20, StopAllScenes and FreeCurrentInstanceData, BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; TESForm: from bsscript/Actor_6c5220.h; BSTEventSource: from bsscript/Actor_6ad970.h; labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_d_f5_mbsintrusiverefcounted-bsuntypedpointerhandle-nipoint3ops-nipoint3-nirefobjectdecref.cpp:265 resembles RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ScriptEventSourceHolder::Function6c2af0, a_actor, a_baseObject, a_uniqueID, a_originalRefr, a_equipped: GUESS(low); the call as in skyrim_shared/actors/Actor_6d4260.h
 #pragma once
 
@@ -194,23 +192,9 @@ public:
 };
 static_assert(sizeof(BGSQuestInstanceText) == 0x40, "BGSQuestInstanceText size");
 
-// Takes one element out of an array and closes the gap; the block stays.
-template <class T>
-inline void RemoveAt(BSTArray<T>& a_array, std::uint32_t a_index)
-{
-    if (a_array.QSize() == 1) {
-        if (a_array.QItems()) {
-            a_array.iSize = 0;
-        }
-    } else {
-        a_array.MoveItems(a_array.QItems(), a_index, a_index + 1, a_array.QSize() - a_index - 1, sizeof(T));
-        --a_array.iSize;
-    }
-}
-
 inline void TESQuest::StopAllScenes()
 {
-    for (BGSScene* const& scene : scenes) {
+    for (const auto& scene : scenes) {
         if (scene) {
             scene->Function3a8060(false);
         }
@@ -224,7 +208,8 @@ inline void TESQuest::FreeCurrentInstanceData()
         BGSQuestInstanceText* const instance = instances[i];
         if (instance && instance->id == currentInstanceID) {
             delete instance;
-            RemoveAt(instances, i);
+            instances.RemoveAt(i);
+            // NOTE: original; the counter ends the loop, as in the cited body
             i = instances.QSize();
         }
     }
