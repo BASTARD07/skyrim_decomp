@@ -1,10 +1,13 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sun: EXE_RTTI STANDIN; the Sun of bsmain/Main_65c0f0.h stands on a node class without flags, scale or constructor
 // SkyObject: EXE_RTTI STANDIN; the SkyObject of bsmain/Main_65c0f0.h has only its destructor and the root node
+// NiDirectionalLight, NiDirectionalLight::NiDirectionalLight, NiDirectionalLight::worldDir, NiDirectionalLight::effectColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the one of gamebryo/nimain/NiDirectionalLight_f04570.h stands on a light without node members, and its accepted constructor needs a NiPoint3 without a constructor
+// NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade, NiColor, NiColor::red, NiColor::green, NiColor::blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk138, a_size: GUESS(low)
 // SkyObject::GetRoot, SkyObject::Init, SkyObject::Update, SkyObject::root, a_root, a_sky, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::Init, Sun::Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::sunBaseNode, Sun::sunGlareNode, Sun::sunBase, Sun::sunQuery, Sun::sunGlare, Sun::light, Sun::cloudLight: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -15,22 +18,67 @@
 // SetScale, a_object, a_scale: GUESS(low)
 // kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
 // a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
-// NiNode, NiBillboardNode, NiDirectionalLight, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColor, NiColorA, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790: from the included headers, labelled there
+// NiNode, NiBillboardNode, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColorA, MemoryManager, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/MemoryManager.h"
 #include "bscore/Unlockeac790.h"
 #include "bsmain/Setting_69bc90.h"
 #include "bsshader/BSSkyShaderProperty_1552f50.h"
 #include "gamebryo/nimain/BSGeometry_efc9f0.h"
 #include "gamebryo/nimain/NiBillboardNode_f02e10.h"
-#include "gamebryo/nimain/NiDirectionalLight_f04570.h"
 #include "gamebryo/nimain/NiGeometryData_ef9cc0.h"
 
 class BSShaderAccumulator;
 class Sky;
+
+class NiColor
+{
+public:
+    NiColor() :
+        red(0.0f),
+        green(0.0f),
+        blue(0.0f)
+    {}
+
+    float red;    // 00
+    float green;  // 04
+    float blue;   // 08
+};
+static_assert(sizeof(NiColor) == 0x0C, "NiColor size");
+
+class NiLight : public NiAVObject
+{
+public:
+    NiLight();
+    ~NiLight() override;  // 00
+
+    NiColor      ambient;      // 110
+    NiColor      diffuse;      // 11C
+    NiColor      radius;       // 128
+    float        fade;         // 134
+    std::uint8_t unk138[0x8];  // 138
+};
+static_assert(offsetof(NiLight, fade) == 0x134, "NiLight::fade offset");
+
+class NiDirectionalLight : public NiLight
+{
+public:
+    // The engine heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    NiDirectionalLight();  // callee at 0xf04570
+
+    NiPoint3 worldDir;     // 140
+    NiColor  effectColor;  // 14C
+};
+static_assert(sizeof(NiDirectionalLight) == 0x158, "NiDirectionalLight size");
 
 // Something in the sky that has a node of its own.
 class SkyObject

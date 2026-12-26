@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB layouts).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB layouts; community headers).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HUDMeter, HUDObject: EXE_RTTI
 // HUDMeter::ctor, HUDMeter::setPctName, HUDMeter::setBlinkingName, HUDMeter::fadeOutName, HUDMeter::fillPct: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class and was not used
 // HUDObject::view, HUDObject::root: CRASHLOGGER_PDB(59818@2026.10.24)
