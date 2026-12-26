@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling bodies named in the header; names and prototypes as labelled there
 // 0x223770 GetHighestPriority
 // CI hash: 0x223770 ?GetHighestPriority@@YAHPEAVNiAVObject@@0@Z
-// Adapted bodies: GetHighestPriority, from the sibling file cited on the next line (author-permission)
+// Adapted bodies: GetHighestPriority, from the sibling file cited on the next line (author-permission), restructured to call GetIndex
 // Sibling source: fo4-private@1b765c70 src/Shared/Misc/GlobalFunc.cpp:21
 #include "NiInterpController_223770.h"
 

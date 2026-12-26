@@ -82,11 +82,11 @@ class BSSystemUtility
     , public BSTEventSource<BSSystemEvent>
 {
 public:
-    // Initializes the bases, empties the 0x80-character string and sets the initial state fields.
+    // Initializes the bases, clears the 0x80-byte member and sets the initial state fields.
     BSSystemUtility();  // compared: 0x1599550
     ~BSSystemUtility() override;
 
-    // A string of at most 0x7F characters, cleared here.
+    // A guess: a string of at most 0x7F characters. It is only cleared here.
     char          initString[0x80];  // 60
     std::uint64_t unkE0;        // E0
     std::uint64_t unkE8;        // E8

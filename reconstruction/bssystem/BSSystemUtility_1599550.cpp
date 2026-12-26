@@ -8,7 +8,7 @@
 
 #include <cstring>
 
-// Initializes the bases, empties the 0x80-character string and sets the initial state fields.
+// Initializes the bases, clears the 0x80-byte member and sets the initial state fields.
 BSSystemUtility::BSSystemUtility()
     : unkE0(0)
     , unkE8(0)

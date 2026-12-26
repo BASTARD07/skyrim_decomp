@@ -31,8 +31,8 @@ extern void* Sentinel_207e584[];
 extern void* Sentinel_20d45e0[];
 extern void* Sentinel_20d45e4[];
 
-// Scatter table whose entry buffer is part of the object. Every insert helper of these tables hashes a
-// key of the width given here and every lookup walks entries of key, value pointer and next pointer.
+// Scatter table whose entry buffer is part of the object. A guess: the insert helpers of these tables hash a
+// key of the width given here and the lookups walk entries of key, value and next pointer; no helper here shows it.
 template <class K, std::uint32_t N>
 struct StaticScatterMap {
     typedef BSTScatterTableTraits<K, void*, BSTScatterTableDefaultKVStorage,
@@ -46,6 +46,7 @@ struct StaticScatterMap {
 
     // Starts without entries; apSentinel is the address that ends every chain.
     explicit StaticScatterMap(const void* apSentinel) {
+        // NOTE: original clears the whole object with memset and then sets some of its members to zero once more
         std::memset(this, 0, sizeof(*this));
         kernel.uiSize = 0u;
         kernel.uiFree = 0u;

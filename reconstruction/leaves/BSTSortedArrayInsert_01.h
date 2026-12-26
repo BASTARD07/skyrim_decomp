@@ -51,7 +51,7 @@ struct Ref8 { std::uint64_t pad0; volatile long refCount; };
 // Holds one reference to an intrusively counted object.
 struct Ref8Ptr {
     Ref8* ptr;
-    // NOTE: original stores the pointer twice: the member initialiser copies it and Attach stores it again
+    // NOTE: original sets ptr twice, in the member initialiser and again in Attach
     Ref8Ptr(const Ref8Ptr& rhs) : ptr(rhs.ptr) { Attach(rhs.ptr); }
     // Takes a reference to the object, then holds it.
     void Attach(Ref8* object) {

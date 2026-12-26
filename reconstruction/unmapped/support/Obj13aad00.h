@@ -43,7 +43,7 @@ public:
     // noexcept: the exception data of Function13aad00 has a terminate state that covers both calls of this.
     Holder13aad00& operator=(Holder13aad00&& a_other) noexcept;  // declared only; a callee
 
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
     // with nullptr.
     // noexcept: the exception data of Function13aad00 has an inner terminate state that covers the release calls.
     void Reset() noexcept

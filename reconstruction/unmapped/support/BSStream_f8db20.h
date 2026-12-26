@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSStream, BSStream::sub_140CF7DB0: CRASHLOGGER_PDB(59818@2026.10.24)
 // count, size, ptr, i, items: GUESS(low)
-// NiBezFloatKey, m_fInTan, m_fOutTan: SYMBOLS(fo4-pdb); as in gamebryo/nianimation/NiAnimationKey.h, chosen for the 0x10 stride and the constructor that clears only the value
+// NiBezFloatKey, m_fInTan, m_fOutTan: SYMBOLS(fo4-pdb); as in gamebryo/nianimation/NiAnimationKey.h, chosen as a float key with tangents whose default constructor sets only the value
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // NiFloatKey, LoadBinary: from gamebryo/nianimation/NiFloatKey_f6eb80.h, labelled there; it brings NiStreamValue and its Read
 // iStr, NiStream: from bssystem/NiStream_19e930.h, labelled there

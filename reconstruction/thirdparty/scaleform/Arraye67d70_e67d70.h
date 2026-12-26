@@ -5,7 +5,7 @@
 // GArrayDataBase::Reserve, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy, GArrayDataBase::a_heapAddr, GArrayDataBase::a_newCapacity, gran, newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG names, used here for the same method, members and parameters of Arraye67d70
 // Arraye67d70: STANDIN GUESS(low)
 // Elemente67d70::unk00, Elemente67d70::unk04, Elemente67d70::unk08, Elemente67d70::unk0C, Elemente67d70::unk10, Elemente67d70::unk14, Elemente67d70::unk18, Elemente67d70::unk20, Elemente67d70::unk28, Elemente67d70::unk30, Elemente67d70::unk38, kStatId: GUESS(low)
-// Elemente67d70: STANDIN GUESS(low); the type has a placeholder name, its fields are those the array code touches
+// Elemente67d70: STANDIN GUESS(low); the type has a placeholder name, its fields are a guess at what the code at 0xe680f0 and 0xe65440 handles
 // UPInt, GMemory::AllocAutoHeap, GMemory::Realloc, GMemory, GArrayDefaultPolicy, GArrayDefaultPolicy::NeverShrinking, GArrayDefaultPolicy::GetCapacity, AllocInfo, Free, GetGranularity, GetMinCapacity, SetCapacity: from thirdparty/scaleform/Arrayd36de0_d36de0.h, labelled there
 #pragma once
 

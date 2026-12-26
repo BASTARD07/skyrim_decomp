@@ -82,7 +82,9 @@ extern const std::uint32_t g_passTargetTable[];
 extern std::uint32_t g_renderStateValue;
 extern std::uint32_t g_renderDirtyFlags;
 
-// Gives back one hold of the owning thread; the last one frees the lock.
+// Gives back one hold of the owning thread; the last one frees the lock. Inline, as the other half of the
+// scoped guard above.
+// volatile: the interlocked intrinsics take volatile long*, and other threads spin on lockCount.
 inline void BSSpinLock::Unlock()
 {
     _mm_lfence();  // ordering: serialise earlier loads before reading the owner
@@ -102,6 +104,7 @@ inline void BSSpinLock::Unlock()
 }
 
 // Takes the lock without pause attempts: a thread that already owns it only counts, any other waits.
+// Inline: it is the entry half of the scoped guard.
 inline RenderContextGuard::RenderContextGuard(BSSpinLock* a_lock) : lock(a_lock)
 {
     const std::uint32_t pauseAttempts = 0;

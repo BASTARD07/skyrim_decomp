@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BGSLensFlareSpriteData, BGSLensFlareSpriteData::LoadFrom: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLensFlareSpriteDataReader, unknown00, cursor, reader, BGSLensFlareSpriteDataReadField, field, octet: GUESS(low)
-// unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20: GUESS(low); the types follow the values the constructor of a sprite stores
+// unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20: GUESS(low); the types are guesses, no code of this unit shows them
 // bytes: GUESS(low) STANDIN; placeholder names
 #pragma once
 
