@@ -27270,6 +27270,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/perks/BGSPerk_397470` | `BGSPerk::Function397470` (GUESS) | `sse-steam-1-7-104` / `0x397470` / 68 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x397470.json` | matched | full | - |
 | `unmapped/support/Obj397550` | `BGSPerk::Function397550` (GUESS) | `sse-steam-1-7-104` / `0x397550` / 157 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x397550.json` | matched | full | - |
 | `skyrim_shared/perks/BGSPerk_397600` | `BGSPerk::Function397600` (GUESS) | `sse-steam-1-7-104` / `0x397600` / 45 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x397600.json` | matched | full | - |
+| `skyrim_shared/perks/BGSPerk_397640` | `BGSPerk::Function397640` (GUESS) | `sse-steam-1-7-104` / `0x397640` / 181 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x397640.json` | matched | full | - |
 | `skyrim_shared/perks/BGSPerk_397810` | `BGSPerk::Function397810` (GUESS) | `sse-steam-1-7-104` / `0x397810` / 81 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x397810.json` | matched | full | - |
 | `unmapped/support/Obj397a00` | `Function397a00` (GUESS) | `sse-steam-1-7-104` / `0x397a00` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x397a00.json` | matched | full | - |
 | `unmapped/support/ApplyPerksVisitor_397ab0` | `Function397ab0` (GUESS) | `sse-steam-1-7-104` / `0x397ab0` / 54 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x397ab0.json` | matched | full | - |
