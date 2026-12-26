@@ -1,6 +1,6 @@
 // Source exposure: mixed (community class name and pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPerk, BGSPerk::Function397640: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PerkEntry, PerkRankEvent, entries, entryCount, rank, GetPerkEventSource, DispatchPerkRankEvent: GUESS(low)
 #pragma once
