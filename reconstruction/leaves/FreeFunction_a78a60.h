@@ -6,3 +6,10 @@
 #pragma once
 
 #include <ostream>
+
+namespace std
+{
+    // operator<<: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the standard header's own declaration of the instantiated function.
+    template <class _Traits>
+    basic_ostream<char, _Traits>& operator<<(basic_ostream<char, _Traits>& _Ostr, char _Ch);
+}
