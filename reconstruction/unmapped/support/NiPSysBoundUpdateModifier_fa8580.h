@@ -53,7 +53,7 @@ public:
 static_assert(offsetof(NiPSysBoundUpdateModifier, bounds) == 0x38, "NiPSysBoundUpdateModifier::bounds offset");
 
 // A shared point that is copied into the bounds; not yet defined in this repository.
-// Declared here too: this unit works with the NiPoint3 of gamebryo/nimain/NiNode_ee24d0.h, and Bounds_11ec460.h, which declares the same object for its units, brings a NiPoint3 of its own.
+// Declared here too: this unit works with the NiPoint3 of the scene node header it includes. The other declaration of the same object, used by the unit of 0x11ec460, stands beside another NiPoint3.
 extern const NiPoint3 g_pointOrigin331c458;  // 0x331c458
 
 // Gives the smaller of two numbers.
