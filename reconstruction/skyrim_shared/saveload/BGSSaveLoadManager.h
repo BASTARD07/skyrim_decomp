@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the executable's run-time type information; the pinned image listing; the sources of the included headers; sibling decompilations, only as names and places the origin check reports).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the executable's run-time type information; the pinned image listing; the sources of the included headers; sibling decompilations, only as the names and places cited below).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The save manager and the classes it holds, for the units that work on it. Offsets are those of the CrashLogger layout where the listings use them.

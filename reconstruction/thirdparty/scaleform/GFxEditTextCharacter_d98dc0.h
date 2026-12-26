@@ -22,7 +22,7 @@ static_assert(sizeof(GFxEditTextCharacter::Span) == 0x18, "Span size");
 // A growable array of spans.
 struct GFxEditTextCharacter::SpanArray
 {
-    void Resize(std::size_t wanted);
+    void Resize(std::size_t wanted);  // callee at 0xd99230
 
     // Drops one entry; when it is the only one, the array is resized to nothing.
     void RemoveAt(std::size_t at)

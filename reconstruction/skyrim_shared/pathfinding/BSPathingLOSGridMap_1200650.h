@@ -15,7 +15,7 @@
 class BSPathingLOSMap : public BSIntrusiveRefCounted
 {
 public:
-    // Gives each navmesh of the list its own range of bytes. Always returns true.
+    // Gives each navmesh of the list its own range of bytes. Always returns true, as its solved unit Owner1202cb0_1202cb0.cpp shows.
     bool Function1202cb0(BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navMeshes);  // callee at 0x1202cb0
 
     std::uint32_t                                                         unk04;    // 04

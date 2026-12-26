@@ -11,7 +11,7 @@
 // GetPathingDoorFromCollision, a_retDoor: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the first parameter is an NiAVObject there, but the listing hands it on as a collidable
 // hkpCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function4dae30, Function4daf00, Function4db240, Function4db5d0, Function4d71a0, Function4d7300, Function4d7410, Function4d74c0, Function4d75a0, Function4d7630, Function4d7d70, Function4d7ec0, Function4d98d0, Function4d9a50, Function4da580, Function4dab30, Function4dac70: GUESS(low); that these methods belong to Pathing is a guess too, as for the next group
-// Function11b94c0, Function11b9630, Function11b9af0, Function11b9c10, Function11b9d40, Function11bae60, Function11bb0d0, Function11bb220, Function11bb5b0, Function11bc210, Function11bc7f0, Function11bc8b0, Function11bcfb0, Function11bd0e0, Function11be3c0, Function11be520, Function11be7d0, Function11becf0, Function11bee50, Function11bef90, Function11bf0c0: GUESS(low)
+// Function11b94c0, Function11b9630, Function11b9af0, Function11b9c10, Function11b9d40, Function11bae60, Function11bb0d0, Function11bb220, Function11bb5b0, Function11bc210, Function11bc7f0, Function11bc8b0, Function11bcfb0, Function11be3c0, Function11be7d0, Function11becf0, Function11bee50, Function11bef90, Function11bf0c0: GUESS(low)
 // EdgeFoundVisitor::operator(), BSNavmeshEdgeLocation, BSFastNavmeshEdgeLocation, Sphere, AngleSinCosArc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TELEPORT_DOOR_PATH_RESTRICTION, DOOR_LOCK_DISPOSITION: GUESS(low); the names are the sibling's, from the file of BuildTeleportDoorPath below (CC0-1.0); that they belong to BSPathing is a guess
 // Each function below has the parameters of the sibling function named beside it, as far as the listing agrees; that it is the same function is a guess. The parameters and types were read off in those files, so the bodies there count as read; this header took only declarations, and a unit that follows a body or was compared with one says so
@@ -20,14 +20,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_e_f4.cpp:85 (CheckLineOfSight: 0x11bae60 and 0x11bb0d0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_e_f2.cpp:79 (CheckLineOfSightRadius: 0x11bb220 and 0x11bb5b0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_f_f5_mnipoint3.cpp:178 (CheckArc: 0x11bc7f0 and 0x11bc8b0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_1_f2_mbstarrayheap-nipoint3copy-nipoint3ops-nipoint3.cpp:80 (AdjustPathStartTangent: 0x11be520; it calls ComputeInitialTangentForActor where 0x11be520 calls 0x11bd0e0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_2_f4.cpp:190 (PiecewiseSmoothPath: 0x11becf0, 0x11bee50, 0x11bef90 and 0x11bf0c0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_a_f4.cpp:82 (BuildTeleportDoorPath: 0x4d98d0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_a_f5_mbsintrusiverefcounted-nipoint3a-nipoint3copy.cpp:581 (ComputeTeleportDoorPathLength: 0x4d9a50)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_c_f5_mbstarray.cpp:249 (AnySpace)
 // AnySpace: GUESS(low); the name the last of these gives the value 0
 // a_edge, a_maxHeightBelow, a_maxHeightAbove, a_sightFilter, a_centerFilter, a_sideFilter, a_edgeIndex, a_sphere, a_arc, a_intersectionOut, a_segmentEdges, a_triangles, a_edges, a_restriction, a_maxDistance, a_lockData, a_lockDisposition, a_heading: GUESS(low); after the parameters of those functions, in the spelling of this file
-// g_instance31ec8d8, kPathingMemContext, kMemContext4E: GUESS(low)
+// Function4df3e0, a_items: GUESS(low); called without an object, whose member it is, if anyone's, is not known
+// kPathingMemContext, kMemContext4E: GUESS(low)
 // a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_navMeshes, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_path, a_rayCast, a_splitter, a_arg2, a_arg3: GUESS(low)
 #pragma once
 
@@ -136,10 +136,8 @@ public:
     bool Function11bc7f0(const BSTSmartPointer<BSNavmesh>& a_navMesh, std::uint16_t a_triangle, std::int32_t a_edgeIndex, Sphere& a_sphere, const AngleSinCosArc& a_arc, BSFastNavmeshEdgeLocation* a_intersectionOut, BSFastNavmeshTriLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter);
     bool Function11bc8b0(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edgeIndex, Sphere& a_sphere, const AngleSinCosArc& a_arc, BSFastNavmeshEdgeLocation* a_intersectionOut, BSFastNavmeshTriLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter);
     bool Function11bcfb0(BSPathingLocation& a_location, float& a_heightOut);
-    NiPoint3 Function11bd0e0(float a_heading, const BSPathingLocation& a_from, const BSPathingLocation& a_to, float a_radius);
 
     bool Function11be3c0(const BSTSmartPointer<BSPathingSolution>& a_solution, BSTSmartPointer<BSPathingRequest>& a_requestOut);
-    void Function11be520(const BSPathingRequest& a_request, BSPathingSolution& a_solution);
     void Function11be7d0(BSPathingSolution& a_solution, float a_radius);
     bool Function11becf0(const PathingRequest& a_request, BSPathingSolution& a_solution, const NiPoint3& a_from, const NiPoint3& a_to, const BSScrapArray<BSFastNavmeshTriLocation>& a_triangles, const BSScrapArray<BSFastNavmeshEdgeHandle>& a_edges);
     bool Function11bee50(const BSPathingRequest& a_request, BSPathingSolution& a_solution, IPathSmootherRayCast& a_rayCast, const NiPoint3& a_from, const NiPoint3& a_to, const BSScrapArray<BSFastNavmeshTriLocation>& a_triangles, const BSScrapArray<BSFastNavmeshEdgeHandle>& a_edges);
@@ -147,6 +145,8 @@ public:
     bool Function11bf0c0(const BSPathingRequest& a_request, BSPathingSolution& a_solution, IPathSmootherRayCast& a_rayCast, TrianglePathWaterAndLedgeSplitter& a_splitter, const NiPoint3& a_from, const NiPoint3& a_to, BSScrapArray<BSFastNavmeshEdgeHandle>& a_segmentEdges, const BSScrapArray<BSFastNavmeshTriLocation>& a_triangles, const BSScrapArray<BSFastNavmeshEdgeHandle>& a_edges);
 };
 
+// guess: tells whether two navmeshes are linked through their neighbours; the list is scratch space.
+bool Function4df3e0(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second, BSScrapArray<const BSNavmeshInfo*>& a_items);  // callee at 0x4df3e0
+
 // guess: that the global holds a Pathing. The solved units BSPathingLocation_11b66b0.h and
 // unmapped/support/BSPathBuilder_12054a0.h declare the same global under other names and with stand-in types.
-extern Pathing* g_instance31ec8d8;  // rva: 0x31ec8d8

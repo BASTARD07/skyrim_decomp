@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling symbol map, for one name; one name from the sibling fo4-private, through a solved unit; the pinned image listing; the sources of the included headers; sibling decompilations, only as names and places the origin check reports).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling symbol map, for one name; one name from the sibling fo4-private, through a solved unit; the pinned image listing; the sources of the included headers; sibling decompilations, only as the names and places cited below).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESFullName, TESFullName::fullName, TESModel, model, TESObject, TESBoundObject, TESWorldSpace, TESObjectCELL, TESObjectREFR, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the virtual functions are left out
 // IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Actor, MagicTarget, postUpdateDispelList, ActorValueOwner, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the bases of the image's type information
+// Actor, MagicTarget, SpellDispelData, postUpdateDispelList, ActorValueOwner, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the bases of the image's type information
 // ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN EXE_RTTI; partial views
 // boolBits, updateTargetTimer, criticalStage, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the solved unit skyrim_shared/actors/Actor_674b70.h

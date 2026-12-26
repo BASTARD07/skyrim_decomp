@@ -16,10 +16,10 @@ class RandomGenerator
 {
 public:
     // guess: gives a random number for the range.
-    std::uint32_t Next(std::uint32_t a_range);
+    std::uint32_t Next(std::uint32_t a_range);  // callee at 0xce44e0
 };
 
-RandomGenerator* GetRandomGenerator();
+RandomGenerator* GetRandomGenerator();  // callee at 0x1ea850
 
 // guess: a request for a point at some distance from its start.
 class Request4d7d70 : public PathingRequest

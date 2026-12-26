@@ -20,6 +20,7 @@ public:
     // Replaces the goals by the ones in a stream, which holds their count first.
     void ReadGoals(BSPathingStreamRead* a_stream)
     {
+        // NOTE: original: the count has no start value, and whether it was read is not checked
         std::uint32_t count;
         a_stream->ReadUInt32(count);
         goals.Resize(count);

@@ -7,7 +7,8 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4daf00.h"
 
-// Gets the pathing cell for a game cell: by world space and packed coordinates outdoors, by the cell's form id indoors.
+// Gets the pathing cell for a game cell: by world space and packed coordinates, or by the cell's form id when it is an interior
+// or has no world space.
 bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathingCell>& a_cellOut)
 {
     AutoMemContext context(kPathingMemContext);

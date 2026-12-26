@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing, except sub_140588F20, which follows its own solved unit; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: sub_140588F20 follows unmapped/support/BGSSaveLoadManager_624d70.cpp (CC0-1.0), with the global of bscore/AutoMemContext.h
-// kSaveMemContext, savedContext, kNoId, key, name: GUESS(low); unmapped/support/BGSSaveLoadManager_624d70.h calls the context a thread tag
+// kSaveMemContext, savedContext, kNoCharacterID, kNoSaveValue, key, name: GUESS(low); unmapped/support/BGSSaveLoadManager_624d70.h calls the context a thread tag
 #pragma once
 
 #include "BGSSaveLoadManager.h"

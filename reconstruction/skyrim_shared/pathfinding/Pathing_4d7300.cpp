@@ -7,7 +7,8 @@
 // Adapted bodies: Pathing::Function4daf00 is the body of the unit skyrim_shared/pathfinding/Pathing_4daf00.cpp; the shape of Function4d7300 follows the unit Pathing_4d74c0; the headers name their own
 #include "Pathing_4d7300.h"
 
-// Gets the pathing cell for a game cell: by world space and packed coordinates outdoors, by the cell's form id indoors.
+// Gets the pathing cell for a game cell: by world space and packed coordinates, or by the cell's form id when it is an interior
+// or has no world space.
 // Same body as in Pathing_4daf00.cpp.
 inline bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathingCell>& a_cellOut)
 {
