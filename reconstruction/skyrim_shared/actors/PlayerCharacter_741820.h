@@ -5,8 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_7_f4.cpp:509 (resembles BipedAnim::DecRef; not opened while drafting; CC0-1.0)
 // Adapted bodies: none; BipedAnim::IncRef and BipedAnim::DecRef resemble the cited sibling lines (not opened while drafting).
 // BipedAnim, BIPOBJECT, PlayerCharacter, Actor, GetBiped, objects, item, partClone, a_firstPerson: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::Function741820, Actor::Function2e5ba0: community placeholder names; the destructor is the callee the community calls BipedAnim::Function217d30
-// BipedItem_741820, BipedPart_741820, ShowBipedPart, BipedPointer_741820, Release, refCount, formType, flags, unknown00, unknown08, unknown18, unknown28: GUESS(low) STANDIN
+// PlayerCharacter::Function741820: community placeholder name; the destructor is the callee the community calls BipedAnim::Function217d30
+// Actor::GetShieldObjectSlot: CRASHLOGGER_PDB(59818@2026.10.24)
+// BipedItem_741820, BipedPart_741820, ShowBipedPart, BipedPointer_741820, Release, refCount, formType, flags, unknown00, unknown08, unknown28: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -226,7 +227,7 @@ public:
     virtual void unk7D();
     virtual const BipedPointer_741820& GetBiped(bool a_firstPerson);  // 7E
 
-    std::int32_t Function2e5ba0();  // compared callee: 0x2e5ba0
+    std::uint32_t GetShieldObjectSlot();  // compared callee: 0x2e5ba0
 };
 
 class PlayerCharacter : public Actor
