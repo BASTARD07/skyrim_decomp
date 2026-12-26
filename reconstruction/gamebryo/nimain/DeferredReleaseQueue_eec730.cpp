@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the origin check only; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the origin check only; community declarations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 resembles FreeBlock (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
@@ -13,6 +13,7 @@
 // A linked list whose first node is part of the list; an empty list has a first node without an item.
 struct BlockNode_eb3930
 {
+    // NOTE: a quirk of the original, the item is cleared although the node ends here.
     ~BlockNode_eb3930() { item = nullptr; }
 
     bool IsEmpty() const { return !next && !item; }

@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community headers; the public Fallout 4 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; community headers; the public Fallout 4 sibling decompilation through the origin check only; CrashLogger PDB names, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403df920.cpp:592 resembles HasBit (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // hkaRagdollInstance, rigidBodies, boneToRigidBodyMap, skeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RagdollOwner_1060370, ragdoll, unk00, boneCount, GetBody, ClearFilterBit14, kFilterBit14, HasBit, SkeletonView_1060370: GUESS(low)
+// RagdollOwner_1060370, ragdoll, unk00, GetBoneCount, GetBody, ClearFilterBit14, kFilterBit14, HasBit: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -12,22 +12,14 @@
 #include <cstddef>
 #include <cstdint>
 
-// A partial view of the skeleton of a ragdoll.
-struct SkeletonView_1060370
-{
-    std::uint8_t unk00[0x30];  // 00
-    int          boneCount;    // 30
-};
-static_assert(offsetof(SkeletonView_1060370, boneCount) == 0x30, "SkeletonView_1060370 boneCount offset");
-
 // The object that owns a ragdoll.
 class RagdollOwner_1060370
 {
 public:
     void ClearFilterBit14();  // compared: 0x1060370
 
-    // The skeleton, seen as the view with the number of bones.
-    int GetBoneCount() const { return reinterpret_cast<const SkeletonView_1060370*>(ragdoll->skeleton)->boneCount; }
+    // The number of bones of the skeleton.
+    int GetBoneCount() const { return ragdoll->skeleton->bones._size; }
 
     // The body of a bone, or null for a bone without one.
     bhkRigidBody* GetBody(int a_bone) const

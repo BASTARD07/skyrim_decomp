@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; the sibling decompilations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfce6e0 PointerListFce6e0::Clear

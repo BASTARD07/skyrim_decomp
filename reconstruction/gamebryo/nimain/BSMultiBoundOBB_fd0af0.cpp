@@ -22,7 +22,7 @@ inline bool IsUnit(float a_value)
 // Whether the axes of the box follow those of the world; it tests only the sums of the columns of the rotation.
 bool BSMultiBoundOBB::IsAxisAligned() const
 {
-    return IsUnit(rotation.entry[1][0] + rotation.entry[0][0] + rotation.entry[2][0]) &&
-           IsUnit(rotation.entry[1][1] + rotation.entry[0][1] + rotation.entry[2][1]) &&
-           IsUnit(rotation.entry[1][2] + rotation.entry[0][2] + rotation.entry[2][2]);
+    return IsUnit(rotation.entry[0][0] + rotation.entry[1][0] + rotation.entry[2][0]) &&
+           IsUnit(rotation.entry[0][1] + rotation.entry[1][1] + rotation.entry[2][1]) &&
+           IsUnit(rotation.entry[0][2] + rotation.entry[1][2] + rotation.entry[2][2]);
 }

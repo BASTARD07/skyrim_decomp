@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; the sibling decompilations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MenuCursor, cursorPosX, cursorPosY, safeZoneX, safeZoneY, screenWidthX, screenWidthY, cursorSensitivity, unk20, unk24, defaultMouseSpeed, showCursorCount, InterfaceStrings, cursorMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

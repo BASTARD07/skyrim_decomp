@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations, the sibling decompilations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Count_9b5ed0, RecordCache_9b5ed0, RecordTable_9b5ed0, RecordMap_9b5ed0, Record_9b5ed0, RecordPtr_9b5ed0, NoPreviousValue_9b5ed0: GUESS(low) STANDIN
-// value, GetOrCreate, Reset, Set, Lookup, SetAt, Release, record, refCount, unk00, unk04, unk08, unk10, unk18, kMemoryContext, a_key, a_value, a_out, a_record, a_other, a_previous, noPrevious, map, table, Entry, capacity, freeCount, lastFree, sentinel, entries: GUESS(low)
+// CountedBase_9b5ed0, RecordCache_9b5ed0, RecordTable_9b5ed0, RecordMap_9b5ed0, Record_9b5ed0, RecordPtr_9b5ed0, NoPreviousValue_9b5ed0: GUESS(low) STANDIN
+// GetOrCreate, Reset, Set, Lookup, SetAt, Release, record, refCount, unk00, unk04, unk08, unk10, unk18, kMemoryContext, a_key, a_value, a_out, a_record, a_other, a_previous, noPrevious, map, table, Entry, capacity, freeCount, lastFree, sentinel, entries: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -13,28 +13,29 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 
-// The number of holders of a record.
-struct Count_9b5ed0
+// The number of holders of a record; a new record has none.
+struct CountedBase_9b5ed0
 {
-    long          value = 0;  // 00
-    std::uint32_t unk04;      // 04
+    CountedBase_9b5ed0() : refCount(0) {}
+
+    long          refCount;  // 00
+    std::uint32_t unk04;     // 04
 };
+static_assert(sizeof(CountedBase_9b5ed0) == 0x8, "CountedBase_9b5ed0 size");
 
 // A counted record; what it describes is unknown.
-struct Record_9b5ed0
+struct Record_9b5ed0 : CountedBase_9b5ed0
 {
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Drops one reference; accepts null.
-    // noexcept: it frees the record and has nothing to throw. The spelling of the specification is a guess.
+    // noexcept: it only gives a counted record back; the exception data of the caller 0x9b5ed0 has no state for the temporary holder that is alive
+    // at the call.
     static void Release(Record_9b5ed0* a_record) noexcept;  // callee at 0x9b9000
 
-    Record_9b5ed0() : refCount(), unk08(0), unk10(0), unk18(0) {}
-
-    Count_9b5ed0  refCount;  // 00
-    std::uint64_t unk08;     // 08
-    std::uint64_t unk10;     // 10
-    std::uint64_t unk18;     // 18
+    std::uint64_t unk08 = 0;  // 08
+    std::uint64_t unk10 = 0;  // 10
+    std::uint64_t unk18 = 0;  // 18
 };
 static_assert(sizeof(Record_9b5ed0) == 0x20, "Record_9b5ed0 size");
 
@@ -45,7 +46,7 @@ public:
     explicit RecordPtr_9b5ed0(Record_9b5ed0* a_record) : record(a_record)
     {
         if (record) {
-            _InterlockedIncrement(&record->refCount.value);  // records are shared between threads
+            _InterlockedIncrement(&record->refCount);  // records are shared between threads
         }
     }
 
@@ -56,7 +57,7 @@ public:
         if (a_other.record != record) {
             Record_9b5ed0* const previous = record;
             if (a_other.record) {
-                _InterlockedIncrement(&a_other.record->refCount.value);  // records are shared between threads
+                _InterlockedIncrement(&a_other.record->refCount);  // records are shared between threads
             }
             record = a_other.record;
             Record_9b5ed0::Release(previous);

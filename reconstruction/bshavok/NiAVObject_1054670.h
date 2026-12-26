@@ -1,19 +1,24 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names, the sibling decompilations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScaleMassVisitor, factor, GetBodyMass, SetBodyMass: GUESS(low)
+// ScaleMassVisitor, factor, FindStoredMotion, GetBodyMass, SetBodyMass: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include "NiAVObject_1054aa0.h"
 
+// The motion a keyframed body had before, or null when it has none or there is no Havok body.
+inline hkpMotion* FindStoredMotion(const bhkRigidBody* a_body)
+{
+    hkpRigidBody* const havokBody = a_body->GetHavokBody();
+    return havokBody ? havokBody->GetStoredMotion() : nullptr;
+}
+
 // The mass of a body, from its stored motion when it has one; zero without a Havok body.
 inline float GetBodyMass(const bhkRigidBody* a_body)
 {
-    if (hkpRigidBody* havokBody = a_body->GetHavokBody()) {
-        if (hkpMotion* stored = havokBody->GetStoredMotion()) {
-            return stored->GetMass();
-        }
+    if (hkpMotion* stored = FindStoredMotion(a_body)) {
+        return stored->GetMass();
     }
     if (hkpRigidBody* havokBody = a_body->GetHavokBody()) {
         return havokBody->GetRigidMotion()->GetMass();
@@ -24,11 +29,9 @@ inline float GetBodyMass(const bhkRigidBody* a_body)
 // Changes the mass of a body, in its stored motion when it has one.
 inline void SetBodyMass(const bhkRigidBody* a_body, float a_mass)
 {
-    if (hkpRigidBody* havokBody = a_body->GetHavokBody()) {
-        if (hkpMotion* stored = havokBody->GetStoredMotion()) {
-            stored->SetMass(a_mass);
-            return;
-        }
+    if (hkpMotion* stored = FindStoredMotion(a_body)) {
+        stored->SetMass(a_mass);
+        return;
     }
     if (hkpRigidBody* havokBody = a_body->GetHavokBody()) {
         havokBody->SetMass(a_mass);

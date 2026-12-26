@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the origin check only; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_7_f4.cpp:16 resembles TryLock (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
-// ReleaseDeferredObjects, DeferredReleaseQueue_eec730, g_deferredReleaseLock331c630, g_releasingDeferred331c628, g_deferredReleases20cee08, TryLock, SetEmpty, a_lock, a_tryOnly, threadID, locked, i, vtable, base, maxSize, size, filledSize, growBy: GUESS(low)
+// ReleaseDeferredObjects, DeferredReleaseQueue_eec730, g_deferredReleaseLock331c630, g_releasingDeferred331c628, g_deferredReleases20cee08, TryLock, SetEmpty, a_lock, a_tryOnly, threadID, locked, i, base, maxSize, size, filledSize, growBy: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -16,6 +16,8 @@
 class DeferredReleaseQueue_eec730
 {
 public:
+    virtual ~DeferredReleaseQueue_eec730();  // 00
+
     // Drops every reference and keeps the storage.
     void SetEmpty()
     {
@@ -26,7 +28,6 @@ public:
         filledSize = 0;
     }
 
-    void*                   vtable;      // 00
     NiPointer<NiRefObject>* base;        // 08
     std::uint16_t           maxSize;     // 10
     std::uint16_t           size;        // 12

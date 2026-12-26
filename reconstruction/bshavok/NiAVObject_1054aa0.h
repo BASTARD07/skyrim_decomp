@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; the public Fallout 4 sibling decompilation through the origin check only; the public Fallout 3 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the public Fallout 4 sibling decompilation through the origin check only; the public Fallout 3 sibling decompilation through the origin check only; symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:4166 resembles NiNode::GetAt (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
@@ -6,7 +6,11 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // NiAVObject, NiNode, NiCollisionObject, bhkNiCollisionObject, bhkNiCollisionObject::flags, bhkNiCollisionObject::body, bhkCollisionObject, bhkCollisionObject::GetRigidBody, AsNode, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSVisitControl, kContinue, kStop, TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRTTILink, NiAVObject::unk10, NiAVObject::unk48, NiNode::unk110, NiNode::unk120, NiNode::childrenSize, NiRTTILink::parent, bhkNiCollisionObject::unk1A, bhkNiCollisionObject::unk1C: GUESS(low) STANDIN
+// NiAVObject::name, NiAVObject::controllers, NiAVObject::extra, NiAVObject::extraDataSize, NiAVObject::maxSize, NiAVObject::parent, NiAVObject::parentIndex: CRASHLOGGER_PDB(59818@2026.10.24)
+// ConvertTriShapesToBSTriShape: CRASHLOGGER_PDB(59818@2026.10.24); a member function of NiNode there
+// PooledName_1054aa0: GUESS(low) STANDIN; a view of the engine's pooled strings
+// GetLength, StartsWith, own, start, CollectEmitterMeshes: GUESS(low)
+// NiRTTILink, NiAVObject::unk3C, NiAVObject::unk48, NiNode::unk110, NiNode::unk120, NiNode::childrenSize, NiRTTILink::parent, bhkNiCollisionObject::unk1A, bhkNiCollisionObject::unk1C: GUESS(low) STANDIN
 // NiRTTI_bhkCollisionObject, IsKindOf, CastToCollisionObject, WithLayer, SetCollisionLayerVisitor, SetCollisionLayerVisitor::layer: GUESS(low)
 // SlotNN: GUESS(low) STANDIN; the unnamed slots of the tables
 // NiAVObject::collisionObject, NiNode::children, NiCollisionObject::sceneObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,10 +21,15 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 class NiAVObject;
+class NiDefaultAVObjectPalette;
+class NiExtraData;
+class NiTimeController;
+struct EmitterMeshPair;
 
-// A run-time type record with the link to the record of its base class.
+// A run-time type record with the link to the record of its base class; the merged NiRTTI declares only the name.
 struct NiRTTILink
 {
     const char*       name;    // 00
@@ -59,20 +68,55 @@ public:
     bhkRigidBody* GetRigidBody() const;  // callee at 0x2fa190
 };
 
-// A partial view; only the members the walks use are named.
+// The name of a scene object, a pooled string.
+class PooledName_1054aa0
+{
+public:
+    std::uint32_t GetLength() const;  // callee at 0xeb1380
+
+    // Whether this text begins with another.
+    bool StartsWith(const PooledName_1054aa0& a_prefix) const
+    {
+        if (a_prefix.GetLength() > GetLength()) {
+            return false;
+        }
+        const char* own = text;
+        const char* start = a_prefix.text;
+        return std::strncmp(start, own, a_prefix.GetLength()) == 0;
+    }
+
+    const char* text;  // 00
+};
+static_assert(sizeof(PooledName_1054aa0) == 0x8, "PooledName_1054aa0 size");
+
+// An object of the scene, with the members of its named base. The transforms, the bound and the flags are left out.
 class NiAVObject : public NiObject
 {
 public:
-    std::uint8_t       unk10[0x30];      // 010
+    // Writes the emitter meshes under this object into a list. The merged gamebryo/nimain/NiAVObject_101a9e0.h compares it.
+    void CollectEmitterMeshes(EmitterMeshPair* a_pairs, std::uint32_t* a_pairCount);  // callee at 0x101a9e0
+
+    PooledName_1054aa0 name;             // 010
+    NiTimeController*  controllers;      // 018
+    NiExtraData**      extra;            // 020
+    std::uint16_t      extraDataSize;    // 028
+    std::uint16_t      maxSize;          // 02A
+    NiNode*            parent;           // 030
+    std::uint32_t      parentIndex;      // 038
+    std::uint32_t      unk3C;            // 03C
     NiCollisionObject* collisionObject;  // 040
     std::uint8_t       unk48[0xC8];      // 048
 };
+static_assert(offsetof(NiAVObject, controllers) == 0x18, "NiAVObject controllers offset");
+static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject parent offset");
 static_assert(offsetof(NiAVObject, collisionObject) == 0x40, "NiAVObject collisionObject offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 class NiNode : public NiAVObject
 {
 public:
+    void ConvertTriShapesToBSTriShape(const EmitterMeshPair* a_pairs, std::uint32_t a_pairCount, NiDefaultAVObjectPalette* a_palette, bool a_flag);  // callee at 0x101b9e0
+
     NiAVObject* GetAt(std::uint32_t a_index) const { return children[a_index]; }
 
     std::uint64_t unk110;        // 110

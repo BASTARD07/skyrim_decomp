@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the public Fallout 3 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the sibling decompilations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:33842 resembles NiTimeController::IsKindOf (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // 0x10194e0 ConvertTriShapes
 // Adapted bodies: none
 #include "NiAVObject_10194e0.h"
@@ -26,12 +25,12 @@ void ConvertTriShapes(NiAVObject* a_object, bool a_flag)
     if (a_object->AsFadeNode()) {
         // A fade node keeps its manager in front.
         NiTimeController* const controller = a_object->controllers;
-        if (controller && controller->IsKindOf(g_rttiNiControllerManager331dd58)) {
+        if (controller && IsKindOf(controller, &g_rttiNiControllerManager331dd58)) {
             palette = static_cast<NiControllerManager*>(controller)->objectPalette;
         }
     } else {
         for (NiTimeController* controller = a_object->controllers; controller; controller = controller->next) {
-            if (controller->IsKindOf(g_rttiNiControllerManager331dd58)) {
+            if (IsKindOf(controller, &g_rttiNiControllerManager331dd58)) {
                 palette = static_cast<NiControllerManager*>(controller)->objectPalette;
                 break;
             }

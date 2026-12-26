@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type names; community declarations, the sibling decompilations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -17,8 +17,8 @@ inline void SaveValue(NiStream& a_stream, const T& a_value)
 void hkConstraintCinfo::SaveMotor(hkpConstraintMotor* a_motor, NiStream& a_stream)
 {
     if (a_motor) {
-        SaveValue(a_stream, GetMotorType(*a_motor));
-        switch (GetMotorType(*a_motor)) {
+        SaveValue(a_stream, a_motor->type);
+        switch (a_motor->type) {
         case kPosition:
             SavePositionMotor(a_motor, a_stream);
             break;
@@ -30,7 +30,7 @@ void hkConstraintCinfo::SaveMotor(hkpConstraintMotor* a_motor, NiStream& a_strea
             break;
         }
     } else {
-        const std::int8_t type = kNone;
+        const MotorType_1091460 type = kNone;
         SaveValue(a_stream, type);
     }
 }

@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names, the sibling decompilations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaRagdollInstance, rigidBodies, constraints, boneToRigidBodyMap, skeleton, hkaSkeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkaSkeleton::name, parentIndices, bones, lockTranslation: OBSERVED; as in the merged bshavok/hkaRagdollInstance_bf34e0.h
+// Bone: GUESS(low); as there
 // RagdollOwnershipVisitor, ragdoll, onlyRagdollBodies, IndexOf, GetBoneOfRigidBody: GUESS(low)
 // Adapted bodies: none
 #pragma once
@@ -10,7 +12,22 @@
 
 #include <cstddef>
 
-class hkaSkeleton;
+// The bones of a character, as the merged hkaRagdollInstance_bf34e0.h declares them; the members after the bones are left out.
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    // Its name, and whether its translation stays the same in animations.
+    struct Bone
+    {
+        hkStringPtr name;             // 00
+        bool        lockTranslation;  // 08
+    };
+
+    hkStringPtr           name;           // 10
+    hkArray<std::int16_t> parentIndices;  // 18
+    hkArray<Bone>         bones;          // 28
+};
+static_assert(offsetof(hkaSkeleton, bones) == 0x28, "hkaSkeleton bones offset");
 
 // The position of an element in a Havok array, or -1.
 template <class T>

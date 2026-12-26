@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, the sibling decompilations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ThreadRouters_10508e0, ThreadRouter_10508e0, SectionGuard_10508e0: GUESS(low) STANDIN

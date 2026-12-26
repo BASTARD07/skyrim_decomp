@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the 2013 map's symbol names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the 2013 map's symbol names; the sibling decompilations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Setting, INISettingCollection, RemoveSetting, InsertSetting, Setting::data, Setting::name, a_setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

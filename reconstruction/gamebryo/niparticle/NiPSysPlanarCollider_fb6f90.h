@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; run-time type names; through NiPoint3_f23b90.h, the other sibling decompilations and community headers; the public Fallout 4 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; community headers; run-time type names; through NiPoint3_f23b90.h, the other sibling decompilations and community headers; the public Fallout 4 sibling decompilation through the origin check only; CrashLogger PDB names and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c70000_5_f4.cpp:283 resembles CreateObject (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)

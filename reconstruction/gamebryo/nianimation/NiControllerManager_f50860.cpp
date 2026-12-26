@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xf50860 NiControllerManager::DeactivateSequence
+// 0xf50860 NiControllerManagerView_f50860::DeactivateSequence
 // Adapted bodies: DeactivateSequence: the removal follows the merged NiControllerManager_f52940.cpp
 #include "NiControllerManager_f50860.h"
 
@@ -9,7 +9,8 @@
 template <class T>
 inline void RemoveAt(NiTPrimitiveSet<T>& a_set, std::uint32_t a_index)
 {
-    a_set._data[a_index] = a_set._data[--a_set._size];
+    --a_set._size;
+    a_set._data[a_index] = a_set._data[a_set._size];
 }
 
 // Stops a sequence at once and takes it out of the active set; tells whether it was in the set.

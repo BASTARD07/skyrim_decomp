@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; run-time type names).
+// Source exposure: mixed (the pinned image listing; community headers; run-time type names; CrashLogger PDB names, the sibling decompilations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Slot32, Slot33, CopyMembers, OwnerOf: GUESS(low)

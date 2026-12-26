@@ -1,6 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type names; the public Fallout 3 sibling decompilation through the origin check only; community declarations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2_2.cpp:1707 resembles hkpAllCdPointCollector::hkpAllCdPointCollector (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2_2.cpp:1708 resembles hkpAllCdPointCollector::Reset (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // hkpAllCdPointCollector: EXE_RTTI
 // AddCdPoint, Reset, hits, earlyOutDistance, hkpCdPoint, hkpCollidable, contact, position, separatingNormal, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB: CRASHLOGGER_PDB(59818@2026.10.24)
 // Contact_105dbf0, RootContact_105dbf0, InplaceArray_105dbf0, hkpCdPointCollector_105dbf0: CRASHLOGGER_PDB(59818@2026.10.24); views of hkContactPoint, hkpRootCdPoint, hkInplaceArray and hkpCdPointCollector
@@ -51,7 +53,8 @@ class hkpCdPointCollector_105dbf0
 public:
     virtual ~hkpCdPointCollector_105dbf0() {}                // 00
     virtual void AddCdPoint(const hkpCdPoint& a_point) = 0;  // 01
-    virtual void Reset();                                    // 02
+    // Forgets the distance to stop at.
+    virtual void Reset() { earlyOutDistance = kMaxDistance; }  // 02, compared in unmapped/support/Obj3fff10.cpp
 
     static constexpr float kMaxDistance = 3.40282e+38f;
 
@@ -63,15 +66,17 @@ public:
 class hkpAllCdPointCollector : public hkpCdPointCollector_105dbf0
 {
 public:
-    // Starts in the state Reset leaves: without contacts and without a distance to stop at.
-    hkpAllCdPointCollector()
-    {
-        hits._size = 0;
-        earlyOutDistance = kMaxDistance;
-    }
+    // Starts in the state Reset leaves.
+    hkpAllCdPointCollector() { hkpAllCdPointCollector::Reset(); }
     ~hkpAllCdPointCollector() override;                   // 00, callee at 0x3ffbe0
     void AddCdPoint(const hkpCdPoint& a_point) override;  // 01, body at 0xb3a140
-    void Reset() override;                                // 02, body at 0x3fff00
+
+    // Drops the contacts and the distance to stop at.
+    void Reset() override  // 02, compared in unmapped/support/Obj3fff00.cpp
+    {
+        hits._size = 0;
+        hkpCdPointCollector_105dbf0::Reset();
+    }
 
     InplaceArray_105dbf0<RootContact_105dbf0, 8> hits;  // 10
 };

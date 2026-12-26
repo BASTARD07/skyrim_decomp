@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community headers; run-time type names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; run-time type names; the sibling decompilations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkRigidBodyT, bhkShape: EXE_RTTI
 // IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddReference: GUESS(low); a member of hkReferencedObject in the image
+// rotation, translation: CRASHLOGGER_PDB(59818@2026.10.24)
 // objectCount, a_source, GetShapeWrapper, body, wrapper: GUESS(low)
 // Adapted bodies: bhkShape::IncRefCount and bhkShape::DecRefCount, after bhkConstraint in the merged bshavok/bhkRigidBody.h
 #pragma once
@@ -40,5 +41,9 @@ public:
     explicit bhkRigidBodyT(bhkRigidBody* a_source);  // compared: 0x1080e60
 
     static std::uint32_t objectCount;  // rva: 0x33377f0
+
+    hkQuaternion rotation;     // 40
+    hkVector4    translation;  // 50
 };
-static_assert(sizeof(bhkRigidBodyT) == 0x40, "bhkRigidBodyT size");
+static_assert(offsetof(bhkRigidBodyT, rotation) == 0x40, "bhkRigidBodyT rotation offset");
+static_assert(sizeof(bhkRigidBodyT) == 0x60, "bhkRigidBodyT size");

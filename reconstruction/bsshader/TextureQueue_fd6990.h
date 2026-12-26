@@ -19,7 +19,7 @@ public:
     TextureEntryHolder_fd6990() : entry(nullptr) {}
     ~TextureEntryHolder_fd6990() { Release(entry); }
 
-    // noexcept: it only gives a counted entry back. The spelling is a guess.
+    // noexcept: it only gives a counted entry back; the exception data of the caller 0xfd6990 has no terminate state around the call.
     static void Release(void* a_entry) noexcept;  // callee at 0x24dc20, which accepts a null pointer
 
     TextureEntry_fd6990* entry;  // 00

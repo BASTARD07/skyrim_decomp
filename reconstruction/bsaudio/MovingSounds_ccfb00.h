@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the 2013 map's symbol names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the 2013 map's symbol names; community declarations and the sibling decompilations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // QueueNiRefObjectForDeferredRelease, capacity, movingSounds (named in comments): CRASHLOGGER_PDB(59818@2026.10.24)

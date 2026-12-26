@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time type names).
+// Source exposure: mixed (the pinned image listing; run-time type names; community declarations, CrashLogger PDB names, the sibling decompilations and symbol names of sibling builds through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiPSysSphericalCollider: EXE_RTTI

@@ -1,42 +1,12 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names, the sibling decompilations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NamedTriangleVisitor, NamedTriangleVisitor::shape, NamedTriangleVisitor::material, NamedTriangleVisitor::found, NamedTriangleVisitor::prefix, NiRTTI_NiTriShape, NiRTTI_NiTriStrips, AddTriangles108b3e0, StartsWith, CastToTriangleOwner, own, start: GUESS(low)
-// PooledName108b900, TriangleOwner108b900, NamedObject108b900, geometryData: GUESS(low) STANDIN
+// NamedTriangleVisitor, NamedTriangleVisitor::shape, NamedTriangleVisitor::material, NamedTriangleVisitor::found, NamedTriangleVisitor::prefix, NiRTTI_NiTriShape, NiRTTI_NiTriStrips, AddTriangles108b3e0, CastToTriangleOwner: GUESS(low)
+// TriangleOwner108b900, geometryData: GUESS(low) STANDIN
 // Adapted bodies: none
 #pragma once
 
 #include "NiAVObject_1054aa0.h"
-
-#include <cstring>
-
-// The name of a scene object, a pooled string.
-class PooledName108b900
-{
-public:
-    std::uint32_t GetLength() const;  // callee at 0xeb1380
-
-    // Whether this text begins with another.
-    bool StartsWith(const PooledName108b900& a_prefix) const
-    {
-        if (a_prefix.GetLength() > GetLength()) {
-            return false;
-        }
-        const char* own = text;
-        const char* start = a_prefix.text;
-        return std::strncmp(start, own, a_prefix.GetLength()) == 0;
-    }
-
-    const char* text;  // 00
-};
-static_assert(sizeof(PooledName108b900) == 0x8, "PooledName108b900 size");
-
-// The named start of a scene object.
-class NamedObject108b900 : public NiObject
-{
-public:
-    PooledName108b900 name;  // 10
-};
 
 // A geometry object; the data at 0x120 is what the callee adds.
 class TriangleOwner108b900 : public NiAVObject
@@ -64,7 +34,7 @@ struct NamedTriangleVisitor
     // Handles one object; the walk always goes on.
     BSVisitControl operator()(NiAVObject* a_object)
     {
-        if (reinterpret_cast<NamedObject108b900*>(a_object)->name.StartsWith(prefix)) {
+        if (a_object->name.StartsWith(prefix)) {
             // NOTE: a triangle shape only counts as found; its triangles are not added. Only strips are.
             if (CastToTriangleOwner(a_object, NiRTTI_NiTriShape)) {
                 found = true;
@@ -76,8 +46,8 @@ struct NamedTriangleVisitor
         return BSVisitControl::kContinue;
     }
 
-    void*             shape;     // 00
-    std::uint32_t     material;  // 08
-    bool              found;     // 0C
-    PooledName108b900 prefix;    // 10
+    void*              shape;     // 00
+    std::uint32_t      material;  // 08
+    bool               found;     // 0C
+    PooledName_1054aa0 prefix;    // 10
 };

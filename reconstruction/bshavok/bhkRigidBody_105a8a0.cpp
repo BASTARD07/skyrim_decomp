@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names, the sibling decompilations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -13,8 +13,7 @@ void bhkRigidBody_105a8a0::CopyBodyCinfo(bhkRigidBodyCinfo& a_cinfo)
     if (GetHavokBody()) {
         GetHavokBody()->GetCinfo(a_cinfo.rigidBody);
         // A keyframed body keeps the motion it had before; its mass belongs in the settings.
-        // NOTE: a quirk of the original, the body is tested again although it was just found.
-        hkpMotion* const motion = GetHavokBody() ? GetHavokBody()->GetStoredMotion() : nullptr;
+        hkpMotion* const motion = FindStoredMotion();
         if (motion) {
             a_cinfo.rigidBody.mass = motion->GetMass();
             CopyVector(a_cinfo.rigidBody.centerOfMass, motion->motionState.centerOfMassLocal);

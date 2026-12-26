@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation through the origin check only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation through the origin check only; community declarations, symbol names of sibling builds and run-time type names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_c_f4.cpp:38 resembles bhkThreadMemoryRouter::operator new (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
@@ -31,7 +31,8 @@ static_assert(sizeof(MemoryRouter10a1030) == 0x78, "MemoryRouter10a1030 size");
 // The one-word set of start-up options, handed over by value.
 struct RouterFlags10a1030
 {
-    // Copies the option word.
+    // Copies the option word. A type with a copy constructor of its own is handed over through a temporary copy in memory;
+    // the caller here does that, and the merged bhkThreadMemoryRouter_10a1140.h has the same shape.
     RouterFlags10a1030(const RouterFlags10a1030& a_other) : bits(a_other.bits) {}
 
     // Whether the thread gets a block allocator of its own.
