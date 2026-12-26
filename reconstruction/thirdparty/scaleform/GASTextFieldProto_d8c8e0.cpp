@@ -1,15 +1,15 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers: unmapped/support/FreeFunction_db9790.h, unmapped/support/FreeFunction_e51d40.h thirdparty/scaleform/GASMovieClipProto_d59f20.h and thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.h).
 // Code origin: written from the pinned image listing after thirdparty/scaleform/GASButtonProto_dd63a0 (merged, CC0-1.0) and thirdparty/scaleform/GASMovieClipProto_d59f20.h (MIT for its CommonLibSSE-NG declarations); no Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xd8c8e0 GASTextFieldProto::GASTextFieldProto
 // CI hash: 0xd8c8e0 ??0GASTextFieldProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z
-// Adapted bodies: the constructor of the prototype object follows GASButtonProto::GASButtonProto of thirdparty/scaleform/GASButtonProto_dd63a0.cpp (merged, CC0-1.0); TextFieldObjectd8c8e0 follows ButtonObjectdd63a0 of the header beside it
+// Adapted bodies: the constructor of the prototype object follows GASButtonProto::GASButtonProto of thirdparty/scaleform/GASButtonProto_dd63a0.cpp (merged, CC0-1.0)
 #include "GASTextFieldProto_d8c8e0.h"
 
 // Makes the prototype object of the text field class, links the constructor function to it, adds constant members and two tables of functions, thirty members without a value of their own and a default text format.
 GASTextFieldProto::GASTextFieldProto(GASStringContext* a_context, GASObject* a_prototype, const FunctionRef& a_constructor) :
-    ScriptPrototype<TextFieldObjectd8c8e0>(a_context, a_prototype, a_constructor)
+    ScriptPrototype<TextFieldObject>(a_context, a_prototype, a_constructor)
 {
     // NOTE: the merged header of Functiondb9790 declares it with a stand-in class of its own, Target_db9790, for the object it adds a table of functions to. The object passed is the script
     // interface of this prototype object.

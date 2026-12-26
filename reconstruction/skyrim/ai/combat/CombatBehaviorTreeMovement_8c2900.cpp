@@ -1,6 +1,6 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h and Setting.h, listed there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h, Setting.h and CombatBehaviorTreeNodeObject2_8d4770.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original; the class names and template arguments are from the image's run-time type information, the body from the pinned image listing
+// Code origin: follows the merged unit CombatBehaviorTreeFlight_8ad1c0 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
 // 0x8c2900 CombatBehaviorTreeMovement::BuildTree
 // CI hash: 0x8c2900 ?BuildTree@CombatBehaviorTreeMovement@@UEAAXXZ
 // Adapted bodies: none
