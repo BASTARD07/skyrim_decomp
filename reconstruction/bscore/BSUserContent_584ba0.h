@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; type information of the image, through a matched unit; through the included headers: sibling game-code names and bodies, 2013 map names, CrashLogger PDB names, community headers).
-// Code origin: the classes and their members are those of the merged unmapped/support/BSUserContent.h, written with the string and the array of this folder; TextPairKey and TextPairEntry are original, from the pinned image listing.
+// Code origin: the classes and their members are those of the merged unmapped/support/BSUserContent.h, written with the string and the array of this folder; TextPairKey, TextPairEntry, UserContentTail and the two classes that are only named are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPlatform::BSUserContent: EXE_RTTI; that its copy constructor is the callee at 0x584ba0 comes from unmapped/support/BSUserContent.h
-// BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, number, text, first, second, unk00, unk04, unk28, unk30, a_other: GUESS(low)
-// BSUserContent members: GUESS(low) STANDIN; types and offsets come from its copy constructor and destructor, the meanings are unknown
+// BSPlatform::BSUserContent: EXE_RTTI; that its copy constructor is the function at 0x584ba0 comes from unmapped/support/BSUserContent.h
+// BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, BSPlatform::UserContentTail, BSPlatform::ContentObject1B0, BSPlatform::ContentObject228, number, text, first, second, unk00, unk01, unk04, unk08, unk18, unk28, unk30, unk38, unk40, unk48, a_other: GUESS(low)
+// BSUserContent members: GUESS(low) STANDIN; types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
 #pragma once
 
 #include "BSString_10d710.h"
@@ -20,6 +20,8 @@ namespace BSPlatform
     // A number and a text.
     struct NumberedText
     {
+        NumberedText(const NumberedText& a_other);  // callee at 0xce7ac0, declared only
+
         std::uint32_t number;  // 00
         BSString text;         // 08
     };
@@ -53,11 +55,31 @@ namespace BSPlatform
     };
     static_assert(sizeof(TextPairEntry) == 0x40, "TextPairEntry size");
 
+    // The last part of a piece of user content, which is copied as one member: two flags, two texts, a flag and four values.
+    struct UserContentTail
+    {
+        bool unk00;           // 00
+        bool unk01;           // 01
+        BSString unk08;       // 08
+        BSString unk18;       // 18
+        bool unk28;           // 28
+        std::uint64_t unk30;  // 30
+        std::uint64_t unk38;  // 38
+        std::uint64_t unk40;  // 40
+        std::uint64_t unk48;  // 48
+    };
+    static_assert(sizeof(UserContentTail) == 0x50, "UserContentTail size");
+
+    // What the two arrays of shared pointers in a piece of user content point to. Only the pointers are copied, so both are just named here.
+    // They are two classes: the copy assignment at 0x125f640 copies the two arrays with two functions (0x1262160 and 0x1262410).
+    class ContentObject1B0;
+    class ContentObject228;
+
     // One piece of user content, such as a mod.
     class BSUserContent
     {
     public:
-        BSUserContent(const BSUserContent& a_other);  // callee at 0x584ba0, declared only
+        BSUserContent(const BSUserContent& a_other);  // compared: 0x584ba0
         virtual ~BSUserContent();                     // declared only
         BSUserContent& operator=(const BSUserContent& a_other);  // callee at 0x125f640, declared only
 
@@ -74,7 +96,7 @@ namespace BSPlatform
         BSString unkB0;                                                 // 0B0
         std::uint64_t unkC0;                                            // 0C0
         std::uint64_t unkC8;                                            // 0C8
-        TextPair unkD0;                                                 // 0D0
+        TextPairKey unkD0;                                              // 0D0
         std::uint64_t unkF8;                                            // 0F8
         bool unk100;                                                    // 100
         bool unk101;                                                    // 101
@@ -113,22 +135,14 @@ namespace BSPlatform
         std::uint64_t unk188;                                           // 188
         std::shared_ptr<void> unk190;                                   // 190
         std::shared_ptr<void> unk1A0;                                   // 1A0
-        BSTArray<std::shared_ptr<void>, BSTArrayHeapAllocator> unk1B0;  // 1B0
-        BSTArray<std::uint32_t, BSTArrayHeapAllocator> unk1C8;          // 1C8
+        BSTArray<std::shared_ptr<ContentObject1B0>, BSTArrayHeapAllocator> unk1B0;  // 1B0
+        BSTArray<float, BSTArrayHeapAllocator> unk1C8;                  // 1C8; not the type of unk210: 0x125f640 copies them with two functions (0x12626c0 and 0x1262870)
         BSTArray<BSString, BSTArrayHeapAllocator> unk1E0;               // 1E0
         BSTArray<TextPair, BSTArrayHeapAllocator> unk1F8;               // 1F8
-        BSTArray<std::uint32_t, BSTArrayHeapAllocator> unk210;          // 210
-        BSTArray<std::shared_ptr<void>, BSTArrayHeapAllocator> unk228;  // 228
+        BSTArray<std::uint32_t, BSTArrayHeapAllocator> unk210;          // 210; guess: that this array has the whole numbers and unk1C8 the floats
+        BSTArray<std::shared_ptr<ContentObject228>, BSTArrayHeapAllocator> unk228;  // 228
         BSTArray<TextPair, BSTArrayHeapAllocator> unk240;               // 240
-        bool unk258;                                                    // 258
-        bool unk259;                                                    // 259
-        BSString unk260;                                                // 260
-        BSString unk270;                                                // 270
-        bool unk280;                                                    // 280
-        std::uint64_t unk288;                                           // 288
-        std::uint64_t unk290;                                           // 290
-        std::uint64_t unk298;                                           // 298
-        std::uint64_t unk2A0;                                           // 2A0
+        UserContentTail unk258;                                         // 258
     };
     static_assert(sizeof(BSUserContent) == 0x2A8, "BSUserContent size");
     static_assert(offsetof(BSUserContent, unk98) == 0x98, "BSUserContent::unk98 offset");
@@ -137,6 +151,5 @@ namespace BSPlatform
     static_assert(offsetof(BSUserContent, unk120) == 0x120, "BSUserContent::unk120 offset");
     static_assert(offsetof(BSUserContent, unk190) == 0x190, "BSUserContent::unk190 offset");
     static_assert(offsetof(BSUserContent, unk1B0) == 0x1B0, "BSUserContent::unk1B0 offset");
-    static_assert(offsetof(BSUserContent, unk260) == 0x260, "BSUserContent::unk260 offset");
-    static_assert(offsetof(BSUserContent, unk2A0) == 0x2A0, "BSUserContent::unk2A0 offset");
+    static_assert(offsetof(BSUserContent, unk258) == 0x258, "BSUserContent::unk258 offset");
 }  // namespace BSPlatform
