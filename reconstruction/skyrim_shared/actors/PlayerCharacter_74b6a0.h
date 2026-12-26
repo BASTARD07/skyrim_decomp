@@ -7,7 +7,7 @@
 // BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT) and powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // a_lock: GUESS(low) STANDIN; placeholder names
-// guard, unk100, unk08, unk3F0: GUESS(low) STANDIN; placeholder names
+// guard, unk100, unk3F0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
