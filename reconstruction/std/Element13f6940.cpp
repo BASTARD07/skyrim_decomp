@@ -12,7 +12,7 @@
 // Adapted bodies: the form of the element classes and of the instantiation follows the merged std/StdVector144a7e0.h (this project, CC0-1.0).
 #include "Element13f6940.h"
 
-// Compared is the way these vectors move to a larger block when an element is added without arguments and they are full.
+// Moves a full vector to a larger block when an element is added without arguments.
 template class std::vector<Element13f6940, StdAllocator12dba20<Element13f6940>>;
 template Element13f6940* std::vector<Element13f6940, StdAllocator12dba20<Element13f6940>>::_Emplace_reallocate<>(Element13f6940* const);
 template class std::vector<Element140f910, StdAllocator12dba20<Element140f910>>;

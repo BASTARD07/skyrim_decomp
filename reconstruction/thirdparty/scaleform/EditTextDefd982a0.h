@@ -6,8 +6,12 @@
 // LoadProcessd982a0, LoadDatad982a0: STANDIN GUESS(low); LoadProcess_df8650.h of main holds these places of LoadProcess and LoadData in unnamed blocks and ends before the second stream pointer
 // ReadUInt, PopulateBuffer, ReadU16, ReadS16, ReadRect, ReadColor, ReadString, LogParse, GetFontResource, Read, ToCStr, SetFlag, Flag: GUESS(low)
 // fontRef, fontId, textRect, textHeight, color, maxLength, leftMargin, rightMargin, indent, leading, defaultText, variableName, flags, alignment, loadData, stream, altStream, header, text: GUESS(low)
-// unknown00, unknown30, unknown72, kFlagWordWrap, kFlagMultiline, kFlagPassword, kFlagReadOnly, kFlagAutoSize, kFlagSelectable, kFlagBorder, kFlagHtml, kFlagUseDeviceFont, kFlagHasLayout: GUESS(low)
+// unknown00, unknown40, unknownB0, kFlagWordWrap, kFlagMultiline, kFlagPassword, kFlagReadOnly, kFlagAutoSize, kFlagSelectable, kFlagBorder, kFlagHtml, kFlagUseDeviceFont, kFlagHasLayout: GUESS(low)
 // bit, bitCount, byteCount, font, format, hasColor, hasFont, hasLayout, hasMaxLength, hasText, id, in, kFlagBits, kHeaderSize, mask, out, process, rect, value: GUESS(low)
+// GFxStream, unusedBits, dataSize, pos, buffer, ReadU8: from GFxStream_d4a1f0.h, labelled there
+// ResourceReference: from ResourceReference.h, labelled there
+// Colord79300: from StreamReaderd79300.h, labelled there
+// Rect_d79150, left00, top04, right08, bottom0C: from ../../unmapped/support/FreeFunction_d79150.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -24,7 +28,7 @@ struct TextStringd982a0
     static constexpr std::uintptr_t kFlagBits = 3;
     static constexpr std::uintptr_t kHeaderSize = 12;
     // The characters.
-    const char* ToCStr() const { return reinterpret_cast<const char*>((header & ~kFlagBits) + kHeaderSize); }
+    inline const char* ToCStr() const { return reinterpret_cast<const char*>((header & ~kFlagBits) + kHeaderSize); }
     std::uintptr_t header;  // 00
 };
 
@@ -40,7 +44,7 @@ public:
     void LogParse(const char* format, ...);            // callee at 0xd634c0, declared only
 
     // Two bytes, low byte first.
-    std::uint16_t ReadU16()
+    inline std::uint16_t ReadU16()
     {
         unusedBits = 0;
         if (static_cast<std::int32_t>(dataSize - pos) < 2) {
@@ -52,7 +56,7 @@ public:
     }
 
     // Two bytes as a signed number.
-    std::int16_t ReadS16() { return static_cast<std::int16_t>(ReadU16()); }
+    inline std::int16_t ReadS16() { return static_cast<std::int16_t>(ReadU16()); }
 };
 
 class LoadDatad982a0
@@ -65,9 +69,9 @@ struct LoadProcessd982a0
 {
     std::uint8_t unknown00[0x38];  // 000
     LoadDatad982a0* loadData;      // 038
-    std::uint8_t unknown30[0x08];  // 040
+    std::uint8_t unknown40[0x08];  // 040
     GFxStreamd982a0 stream;        // 048
-    std::uint8_t unknown72[0x338];  // 0B0
+    std::uint8_t unknownB0[0x338];  // 0B0
     GFxStreamd982a0* altStream;    // 3E8
 };
 static_assert(offsetof(LoadProcessd982a0, stream) == 0x48, "stream offset");
@@ -91,7 +95,7 @@ public:
     void Read(LoadProcessd982a0* process);  // compared: 0xd982a0
 
     // Sets or clears the flags of the mask.
-    void SetFlag(std::uint16_t mask, bool value)
+    inline void SetFlag(std::uint16_t mask, bool value)
     {
         if (value) {
             flags |= mask;
@@ -101,7 +105,7 @@ public:
     }
 
     // The flag under the mask as 0 or 1, for the parse log.
-    std::uint8_t Flag(std::uint16_t mask, int bit) const { return static_cast<std::uint8_t>((flags & mask) >> bit); }
+    inline std::uint8_t Flag(std::uint16_t mask, int bit) const { return static_cast<std::uint8_t>((flags & mask) >> bit); }
 
     std::uint8_t unknown00[0x20];     // 00
     ResourceReference fontRef;        // 20
