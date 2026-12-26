@@ -12,8 +12,8 @@ struct NiColor
 {
     // Leaves the parts unset.
     NiColor() = default;
-    // Takes the three parts of the color.
-    NiColor(float a_r, float a_g, float a_b) : r(a_r), g(a_g), b(a_b) {}
+    // Takes the three parts of the color; the unit that uses it defines it inline.
+    NiColor(float a_r, float a_g, float a_b);
 
     void Clamp();  // compared: 0xef2e80
 

@@ -26,6 +26,9 @@ class BSLight;
 // The memory context in force while the table is built.
 constexpr std::uint32_t kMenuLightMemoryContext = 0x46;
 
+// Takes the three parts of the color of a light.
+inline NiColor::NiColor(float a_r, float a_g, float a_b) : r(a_r), g(a_g), b(a_b) {}
+
 // The number a setting holds, for the settings of the lights.
 inline float SettingFloat(const Setting& a_setting) { return a_setting.settingValue.f; }
 
