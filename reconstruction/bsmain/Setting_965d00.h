@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Setting, SettingT, INISettingCollection: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/interface/MistMenu_966890.h
 // settingValue, settingName, SettingValue: GUESS(low); as merged units name them
-// GetFloat, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -20,8 +20,6 @@ public:
         float f;
         std::int32_t i;
     };
-
-    float GetFloat() const { return settingValue.f; }
 
     SettingValue settingValue;  // 08
     const char* settingName;    // 10

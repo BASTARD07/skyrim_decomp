@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there).
+// Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h, bshavok/hkStringPtr_aa7850.h and bshavok/hkpStorageExtendedMeshShape_c2a550.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted (WriteValues, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
 // 0x10a7210 bhkCompressedMeshShapeData::SaveBinary
@@ -23,28 +23,28 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream& a_stream)
     SaveShortArray(a_stream, materials16);
     SaveByteArray(a_stream, materials8);
 
-    WriteValue(a_stream.oStr, meshMaterials.getSize());
-    for (std::int32_t i = 0; i < meshMaterials.getSize(); ++i) {
+    WriteValue(a_stream.oStr, ArraySize(meshMaterials));
+    for (std::int32_t i = 0; i < ArraySize(meshMaterials); ++i) {
         WriteValue(a_stream.oStr, meshMaterials.data[i].materialID);
         WriteValue(a_stream.oStr, meshMaterials.data[i].filterInfo);
     }
 
-    WriteValue(a_stream.oStr, namedMaterials.getSize());
-    for (std::int32_t i = 0; i < namedMaterials.getSize(); ++i) {
+    WriteValue(a_stream.oStr, ArraySize(namedMaterials));
+    for (std::int32_t i = 0; i < ArraySize(namedMaterials); ++i) {
         a_stream.SaveCString(namedMaterials.data[i].name.Text());
         WriteValue(a_stream.oStr, namedMaterials.data[i].filterInfo);
     }
 
-    WriteValue(a_stream.oStr, transforms.getSize());
-    for (std::int32_t i = 0; i < transforms.getSize(); ++i) {
+    WriteValue(a_stream.oStr, ArraySize(transforms));
+    for (std::int32_t i = 0; i < ArraySize(transforms); ++i) {
         WriteValue(a_stream.oStr, transforms.data[i].translation);
         WriteValue(a_stream.oStr, transforms.data[i].rotation);
     }
 
     SaveVectors(a_stream, bigVertices);
 
-    WriteValue(a_stream.oStr, bigTriangles.getSize());
-    for (std::int32_t i = 0; i < bigTriangles.getSize(); ++i) {
+    WriteValue(a_stream.oStr, ArraySize(bigTriangles));
+    for (std::int32_t i = 0; i < ArraySize(bigTriangles); ++i) {
         WriteValue(a_stream.oStr, bigTriangles.data[i].a);
         WriteValue(a_stream.oStr, bigTriangles.data[i].b);
         WriteValue(a_stream.oStr, bigTriangles.data[i].c);
@@ -52,8 +52,8 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream& a_stream)
         WriteValue(a_stream.oStr, bigTriangles.data[i].weldingInfo);
     }
 
-    WriteValue(a_stream.oStr, chunks.getSize());
-    for (std::int32_t i = 0; i < chunks.getSize(); ++i) {
+    WriteValue(a_stream.oStr, ArraySize(chunks));
+    for (std::int32_t i = 0; i < ArraySize(chunks); ++i) {
         WriteValue(a_stream.oStr, chunks.data[i].offset);
         WriteValue(a_stream.oStr, chunks.data[i].materialInfo);
         WriteValue(a_stream.oStr, chunks.data[i].reference);
@@ -64,8 +64,8 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream& a_stream)
         SaveShortArray(a_stream, chunks.data[i].weldingInfo);
     }
 
-    WriteValue(a_stream.oStr, convexPieces.getSize());
-    for (std::int32_t i = 0; i < convexPieces.getSize(); ++i) {
+    WriteValue(a_stream.oStr, ArraySize(convexPieces));
+    for (std::int32_t i = 0; i < ArraySize(convexPieces); ++i) {
         WriteValue(a_stream.oStr, convexPieces.data[i].offset);
         WriteValue(a_stream.oStr, convexPieces.data[i].reference);
         WriteValue(a_stream.oStr, convexPieces.data[i].transformIndex);

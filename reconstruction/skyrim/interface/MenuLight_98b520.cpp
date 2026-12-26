@@ -11,56 +11,56 @@ void UI3DSceneManager_98ad10::CreateMenuLights()
 {
     AutoMemContext context(kMenuLightMemoryContext);
 
-    menuLights.SetSize(8);
+    ResizeLightTable(menuLights, 8);
     for (std::uint32_t i = 0; i < 8; ++i) {
-        menuLights[i] = nullptr;
+        static_cast<MenuLight**>(menuLights.QBuffer())[i] = nullptr;
     }
 
-    MenuLight* inventory = new MenuLight(NiColor(fInventoryLightDiffuseColorR.GetFloat(), fInventoryLightDiffuseColorG.GetFloat(), fInventoryLightDiffuseColorB.GetFloat()),
-        NiPoint3(fInventoryMenuLightX.GetFloat(), fInventoryMenuLightY.GetFloat(), fInventoryMenuLightZ.GetFloat()),
-        fInventoryLightRadius.GetFloat(), fInventoryLightDimmerValue.GetFloat(), false);
-    MenuLight* inventoryFill = new MenuLight(NiColor(fInventoryLight2DiffuseColorR.GetFloat(), fInventoryLight2DiffuseColorG.GetFloat(), fInventoryLight2DiffuseColorB.GetFloat()),
-        NiPoint3(fInventoryMenuLight2X.GetFloat(), fInventoryMenuLight2Y.GetFloat(), fInventoryMenuLight2Z.GetFloat()),
-        fInventoryLight2Radius.GetFloat(), fInventoryLight2DimmerValue.GetFloat(), false);
+    MenuLight* inventory = new MenuLight(NiColor(SettingFloat(fInventoryLightDiffuseColorR), SettingFloat(fInventoryLightDiffuseColorG), SettingFloat(fInventoryLightDiffuseColorB)),
+        NiPoint3(SettingFloat(fInventoryMenuLightX), SettingFloat(fInventoryMenuLightY), SettingFloat(fInventoryMenuLightZ)),
+        SettingFloat(fInventoryLightRadius), SettingFloat(fInventoryLightDimmerValue), false);
+    MenuLight* inventoryFill = new MenuLight(NiColor(SettingFloat(fInventoryLight2DiffuseColorR), SettingFloat(fInventoryLight2DiffuseColorG), SettingFloat(fInventoryLight2DiffuseColorB)),
+        NiPoint3(SettingFloat(fInventoryMenuLight2X), SettingFloat(fInventoryMenuLight2Y), SettingFloat(fInventoryMenuLight2Z)),
+        SettingFloat(fInventoryLight2Radius), SettingFloat(fInventoryLight2DimmerValue), false);
     inventory->AddLight(inventoryFill);
-    menuLights[1] = inventory;
+    static_cast<MenuLight**>(menuLights.QBuffer())[1] = inventory;
 
-    MenuLight* book = new MenuLight(NiColor(fBookLightDiffuseColorR.GetFloat(), fBookLightDiffuseColorG.GetFloat(), fBookLightDiffuseColorB.GetFloat()),
-        NiPoint3(fBookLightX.GetFloat(), fBookLightY.GetFloat(), fBookLightZ.GetFloat()),
-        fBookLightRadius.GetFloat(), fBookLightDimmerValue.GetFloat(), false);
-    MenuLight* bookFill = new MenuLight(NiColor(fBookLight2DiffuseColorR.GetFloat(), fBookLight2DiffuseColorG.GetFloat(), fBookLight2DiffuseColorB.GetFloat()),
-        NiPoint3(fBookLight2X.GetFloat(), fBookLight2Y.GetFloat(), fBookLight2Z.GetFloat()),
-        fBookLight2Radius.GetFloat(), fBookLight2DimmerValue.GetFloat(), false);
+    MenuLight* book = new MenuLight(NiColor(SettingFloat(fBookLightDiffuseColorR), SettingFloat(fBookLightDiffuseColorG), SettingFloat(fBookLightDiffuseColorB)),
+        NiPoint3(SettingFloat(fBookLightX), SettingFloat(fBookLightY), SettingFloat(fBookLightZ)),
+        SettingFloat(fBookLightRadius), SettingFloat(fBookLightDimmerValue), false);
+    MenuLight* bookFill = new MenuLight(NiColor(SettingFloat(fBookLight2DiffuseColorR), SettingFloat(fBookLight2DiffuseColorG), SettingFloat(fBookLight2DiffuseColorB)),
+        NiPoint3(SettingFloat(fBookLight2X), SettingFloat(fBookLight2Y), SettingFloat(fBookLight2Z)),
+        SettingFloat(fBookLight2Radius), SettingFloat(fBookLight2DimmerValue), false);
     book->AddLight(bookFill);
-    menuLights[3] = book;
+    static_cast<MenuLight**>(menuLights.QBuffer())[3] = book;
 
     const std::uint32_t shadowFlags = iLoadingMenuShadowLightFlags.settingValue.i;
     // One bit of the setting for each of the three lights, counted as they are made: does it cast a shadow?
     std::uint32_t lightIndex = 0;
-    MenuLight* scene = new MenuLight(NiColor(fUIPlayerSceneLightDiffuseColorR.GetFloat(), fUIPlayerSceneLightDiffuseColorG.GetFloat(), fUIPlayerSceneLightDiffuseColorB.GetFloat()),
-        NiPoint3(fUIPlayerSceneLightX.GetFloat(), fUIPlayerSceneLightY.GetFloat(), fUIPlayerSceneLightZ.GetFloat()),
-        fUIPlayerSceneLightRadius.GetFloat(), fUIPlayerSceneLightDimmerValue.GetFloat(), (shadowFlags & (1 << lightIndex++)) != 0);
-    MenuLight* sceneFill = new MenuLight(NiColor(fUIPlayerSceneLight2DiffuseColorR.GetFloat(), fUIPlayerSceneLight2DiffuseColorG.GetFloat(), fUIPlayerSceneLight2DiffuseColorB.GetFloat()),
-        NiPoint3(fUIPlayerSceneLight2X.GetFloat(), fUIPlayerSceneLight2Y.GetFloat(), fUIPlayerSceneLight2Z.GetFloat()),
-        fUIPlayerSceneLight2Radius.GetFloat(), fUIPlayerSceneLight2DimmerValue.GetFloat(), (shadowFlags & (1 << lightIndex++)) != 0);
-    MenuLight* sceneBack = new MenuLight(NiColor(fUIPlayerSceneLight3DiffuseColorR.GetFloat(), fUIPlayerSceneLight3DiffuseColorG.GetFloat(), fUIPlayerSceneLight3DiffuseColorB.GetFloat()),
-        NiPoint3(fUIPlayerSceneLight3X.GetFloat(), fUIPlayerSceneLight3Y.GetFloat(), fUIPlayerSceneLight3Z.GetFloat()),
-        fUIPlayerSceneLight3Radius.GetFloat(), fUIPlayerSceneLight3DimmerValue.GetFloat(), (shadowFlags & (1 << lightIndex++)) != 0);
+    MenuLight* scene = new MenuLight(NiColor(SettingFloat(fUIPlayerSceneLightDiffuseColorR), SettingFloat(fUIPlayerSceneLightDiffuseColorG), SettingFloat(fUIPlayerSceneLightDiffuseColorB)),
+        NiPoint3(SettingFloat(fUIPlayerSceneLightX), SettingFloat(fUIPlayerSceneLightY), SettingFloat(fUIPlayerSceneLightZ)),
+        SettingFloat(fUIPlayerSceneLightRadius), SettingFloat(fUIPlayerSceneLightDimmerValue), (shadowFlags & (1 << lightIndex++)) != 0);
+    MenuLight* sceneFill = new MenuLight(NiColor(SettingFloat(fUIPlayerSceneLight2DiffuseColorR), SettingFloat(fUIPlayerSceneLight2DiffuseColorG), SettingFloat(fUIPlayerSceneLight2DiffuseColorB)),
+        NiPoint3(SettingFloat(fUIPlayerSceneLight2X), SettingFloat(fUIPlayerSceneLight2Y), SettingFloat(fUIPlayerSceneLight2Z)),
+        SettingFloat(fUIPlayerSceneLight2Radius), SettingFloat(fUIPlayerSceneLight2DimmerValue), (shadowFlags & (1 << lightIndex++)) != 0);
+    MenuLight* sceneBack = new MenuLight(NiColor(SettingFloat(fUIPlayerSceneLight3DiffuseColorR), SettingFloat(fUIPlayerSceneLight3DiffuseColorG), SettingFloat(fUIPlayerSceneLight3DiffuseColorB)),
+        NiPoint3(SettingFloat(fUIPlayerSceneLight3X), SettingFloat(fUIPlayerSceneLight3Y), SettingFloat(fUIPlayerSceneLight3Z)),
+        SettingFloat(fUIPlayerSceneLight3Radius), SettingFloat(fUIPlayerSceneLight3DimmerValue), (shadowFlags & (1 << lightIndex++)) != 0);
     scene->AddLight(sceneFill);
     sceneFill->AddLight(sceneBack);
-    menuLights[4] = scene;
+    static_cast<MenuLight**>(menuLights.QBuffer())[4] = scene;
 
-    MenuLight* raceSex = new MenuLight(NiColor(fUIRaceSexLightDiffuseColorR.GetFloat(), fUIRaceSexLightDiffuseColorG.GetFloat(), fUIRaceSexLightDiffuseColorB.GetFloat()),
-        NiPoint3(fUIRaceSexLightX.GetFloat(), fUIRaceSexLightY.GetFloat(), fUIRaceSexLightZ.GetFloat()),
-        fUIRaceSexLightRadius.GetFloat(), fUIRaceSexLightDimmerValue.GetFloat(), false);
-    MenuLight* raceSexFill = new MenuLight(NiColor(fUIRaceSexLight2DiffuseColorR.GetFloat(), fUIRaceSexLight2DiffuseColorG.GetFloat(), fUIRaceSexLight2DiffuseColorB.GetFloat()),
-        NiPoint3(fUIRaceSexLight2X.GetFloat(), fUIRaceSexLight2Y.GetFloat(), fUIRaceSexLight2Z.GetFloat()),
-        fUIRaceSexLight2Radius.GetFloat(), fUIRaceSexLight2DimmerValue.GetFloat(), false);
+    MenuLight* raceSex = new MenuLight(NiColor(SettingFloat(fUIRaceSexLightDiffuseColorR), SettingFloat(fUIRaceSexLightDiffuseColorG), SettingFloat(fUIRaceSexLightDiffuseColorB)),
+        NiPoint3(SettingFloat(fUIRaceSexLightX), SettingFloat(fUIRaceSexLightY), SettingFloat(fUIRaceSexLightZ)),
+        SettingFloat(fUIRaceSexLightRadius), SettingFloat(fUIRaceSexLightDimmerValue), false);
+    MenuLight* raceSexFill = new MenuLight(NiColor(SettingFloat(fUIRaceSexLight2DiffuseColorR), SettingFloat(fUIRaceSexLight2DiffuseColorG), SettingFloat(fUIRaceSexLight2DiffuseColorB)),
+        NiPoint3(SettingFloat(fUIRaceSexLight2X), SettingFloat(fUIRaceSexLight2Y), SettingFloat(fUIRaceSexLight2Z)),
+        SettingFloat(fUIRaceSexLight2Radius), SettingFloat(fUIRaceSexLight2DimmerValue), false);
     raceSex->AddLight(raceSexFill);
-    menuLights[5] = raceSex;
+    static_cast<MenuLight**>(menuLights.QBuffer())[5] = raceSex;
 
-    MenuLight* lockpick = new MenuLight(NiColor(fLockpickLightDiffuseColorR.GetFloat(), fLockpickLightDiffuseColorG.GetFloat(), fLockpickLightDiffuseColorB.GetFloat()),
-        NiPoint3(fLockpickLightX.GetFloat(), fLockpickLightY.GetFloat(), fLockpickLightZ.GetFloat()),
-        fLockpickLightRadius.GetFloat(), fLockpickLightDimmerValue.GetFloat(), false);
-    menuLights[7] = lockpick;
+    MenuLight* lockpick = new MenuLight(NiColor(SettingFloat(fLockpickLightDiffuseColorR), SettingFloat(fLockpickLightDiffuseColorG), SettingFloat(fLockpickLightDiffuseColorB)),
+        NiPoint3(SettingFloat(fLockpickLightX), SettingFloat(fLockpickLightY), SettingFloat(fLockpickLightZ)),
+        SettingFloat(fLockpickLightRadius), SettingFloat(fLockpickLightDimmerValue), false);
+    static_cast<MenuLight**>(menuLights.QBuffer())[7] = lockpick;
 }

@@ -5,8 +5,8 @@
 // BSLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kMenuLightMemoryContext: OBSERVED; the number the function stores as the thread's allocation context
 // iLoadingMenuShadowLightFlags, fInventoryMenuLightX, fInventoryMenuLightY, fInventoryMenuLightZ, fInventoryLightDiffuseColorR, fInventoryLightDiffuseColorG, fInventoryLightDiffuseColorB, fInventoryLightRadius, fInventoryLightDimmerValue, fInventoryMenuLight2X, fInventoryMenuLight2Y, fInventoryMenuLight2Z, fInventoryLight2DiffuseColorR, fInventoryLight2DiffuseColorG, fInventoryLight2DiffuseColorB, fInventoryLight2Radius, fInventoryLight2DimmerValue, fBookLightX, fBookLightY, fBookLightZ, fBookLightDiffuseColorR, fBookLightDiffuseColorG, fBookLightDiffuseColorB, fBookLightRadius, fBookLightDimmerValue, fBookLight2X, fBookLight2Y, fBookLight2Z, fBookLight2DiffuseColorR, fBookLight2DiffuseColorG, fBookLight2DiffuseColorB, fBookLight2Radius, fBookLight2DimmerValue, fUIPlayerSceneLightX, fUIPlayerSceneLightY, fUIPlayerSceneLightZ, fUIPlayerSceneLightDiffuseColorR, fUIPlayerSceneLightDiffuseColorG, fUIPlayerSceneLightDiffuseColorB, fUIPlayerSceneLightRadius, fUIPlayerSceneLightDimmerValue, fUIPlayerSceneLight2X, fUIPlayerSceneLight2Y, fUIPlayerSceneLight2Z, fUIPlayerSceneLight2DiffuseColorR, fUIPlayerSceneLight2DiffuseColorG, fUIPlayerSceneLight2DiffuseColorB, fUIPlayerSceneLight2Radius, fUIPlayerSceneLight2DimmerValue, fUIPlayerSceneLight3X, fUIPlayerSceneLight3Y, fUIPlayerSceneLight3Z, fUIPlayerSceneLight3DiffuseColorR, fUIPlayerSceneLight3DiffuseColorG, fUIPlayerSceneLight3DiffuseColorB, fUIPlayerSceneLight3Radius, fUIPlayerSceneLight3DimmerValue, fUIRaceSexLightX, fUIRaceSexLightY, fUIRaceSexLightZ, fUIRaceSexLightDiffuseColorR, fUIRaceSexLightDiffuseColorG, fUIRaceSexLightDiffuseColorB, fUIRaceSexLightRadius, fUIRaceSexLightDimmerValue, fUIRaceSexLight2X, fUIRaceSexLight2Y, fUIRaceSexLight2Z, fUIRaceSexLight2DiffuseColorR, fUIRaceSexLight2DiffuseColorG, fUIRaceSexLight2DiffuseColorB, fUIRaceSexLight2Radius, fUIRaceSexLight2DimmerValue, fLockpickLightX, fLockpickLightY, fLockpickLightZ, fLockpickLightDiffuseColorR, fLockpickLightDiffuseColorG, fLockpickLightDiffuseColorB, fLockpickLightRadius, fLockpickLightDimmerValue: OBSERVED; the names the image gives these settings
-// SetSize, context, inventory, inventoryFill, book, bookFill, shadowFlags, lightIndex, scene, sceneFill, sceneBack, raceSex, raceSexFill, lockpick: GUESS(low)
-// AutoMemContext, MemoryManager, Instance, Allocate, Setting, settingValue, i, GetFloat, NiColor, NiPoint3, UI3DSceneManager_98ad10, MenuLight: from bscore/AutoMemContext.h, bscore/MemoryManager.h, bsmain/Setting_965d00.h, gamebryo/nimain/NiColor_ef2e80.h, bsinput/SixaxisEvent_7b1380.h and skyrim/interface/UI3DSceneManager_98ad10.h, labelled there
+// SettingFloat, a_setting, ResizeLightTable, a_table, a_newSize, ready, context, inventory, inventoryFill, book, bookFill, shadowFlags, lightIndex, scene, sceneFill, sceneBack, raceSex, raceSexFill, lockpick: GUESS(low)
+// AutoMemContext, MemoryManager, Instance, Allocate, Setting, settingValue, f, i, BSTArray, BSTArrayHeapAllocator, iSize, QBuffer, QAllocSize, Allocate, Reallocate, NiColor, NiPoint3, UI3DSceneManager_98ad10, MenuLight: from bscore/AutoMemContext.h, bscore/MemoryManager.h, bsmain/Setting_965d00.h, gamebryo/nimain/NiColor_ef2e80.h, bsinput/SixaxisEvent_7b1380.h, bscore/BSTArray_3aa130.h and skyrim/interface/UI3DSceneManager_98ad10.h, labelled there
 // AddLight, a_light, a_color, a_translate, a_radius, a_fade, a_castsShadows, a_size: GUESS(low)
 // A light of the menu scene and the manager's table of them.
 #pragma once
@@ -26,19 +26,24 @@ class BSLight;
 // The memory context in force while the table is built.
 constexpr std::uint32_t kMenuLightMemoryContext = 0x46;
 
+// The number a setting holds, for the settings of the lights.
+inline float SettingFloat(const Setting& a_setting) { return a_setting.settingValue.f; }
+
 class MenuLight
 {
 public:
+    // A light lives in the memory manager's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
+    // Fills in the settings of a light that has no scene light and no next light yet.
     MenuLight(const NiColor& a_color, const NiPoint3& a_translate, float a_radius, float a_fade, bool a_castsShadows) :
         color(a_color), translate(a_translate), radius(a_radius), fade(a_fade), castsShadows(a_castsShadows), light(nullptr), last(nullptr)
     {
     }
 
-    // Hands a_light on down the chain that hangs on last, then hangs it on this link too.
-    // The image also has this body on its own at 0x98c2c0, a function this project has matched on a stand-in node
-    // under unmapped/support; it is a member here because its test is expanded in place.
+    // Adds a light at the end of the list of lights.
+    // The game also has it as a function at 0x98c2c0, which this project compares on a stand-in class in unmapped/support/FreeFunction_98c2c0.cpp.
+    // NOTE: original also stores a_light in every link it passes on the way, not only in the last one.
     void AddLight(MenuLight* a_light)
     {
         if (last) {
@@ -56,6 +61,19 @@ public:
     MenuLight* last;          // 30
 };
 static_assert(sizeof(MenuLight) == 0x38, "MenuLight size");
+
+// Gives the light table a new number of entries, growing its block first when it is too small; new entries are left as they are.
+// NOTE: original writes the count also when it does not change.
+inline void ResizeLightTable(BSTArray<MenuLight*, BSTArrayHeapAllocator>& a_table, std::uint32_t a_newSize)
+{
+    bool ready = true;
+    if (a_table.iSize != a_newSize && a_table.QAllocSize() < a_newSize) {
+        ready = a_table.QAllocSize() == 0 ? a_table.Allocate(a_newSize, sizeof(MenuLight*)) : a_table.Reallocate(a_newSize, a_table.iSize, 0, 0, sizeof(MenuLight*));
+    }
+    if (ready) {
+        a_table.iSize = a_newSize;
+    }
+}
 
 // The settings the lights are made from.
 // The bits that say which lights of the player scene cast a shadow.

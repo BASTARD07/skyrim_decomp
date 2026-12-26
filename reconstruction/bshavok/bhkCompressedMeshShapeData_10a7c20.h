@@ -5,7 +5,7 @@
 // bhkCompressedMeshShapeData::ctor, bhkCompressedMeshShapeData::materials, bhkCompressedMeshShapeData::materials16, bhkCompressedMeshShapeData::materials8, bhkCompressedMeshShapeData::namedMaterials, bhkCompressedMeshShapeData::meshMaterials, bhkCompressedMeshShapeData::transforms, bhkCompressedMeshShapeData::bigTriangles, bhkCompressedMeshShapeData::bigVertices, bhkCompressedMeshShapeData::chunks, bhkCompressedMeshShapeData::convexPieces, hkpNamedMeshMaterial, bhkMeshMaterial, hkQsTransform, hkVector4: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkCompressedMeshShapeData::bitsPerIndex, bhkCompressedMeshShapeData::bitsPerWIndex, bhkCompressedMeshShapeData::wIndexMask, bhkCompressedMeshShapeData::indexMask, bhkCompressedMeshShapeData::error, bhkCompressedMeshShapeData::weldingType, bhkCompressedMeshShapeData::materialType: CRASHLOGGER_PDB(59818@2026.10.24)
 // DeleteThis, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, a_cloning, a_stream, BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiCloningProcess, NiGeometry, NiNode, NiParticles, NiRTTI, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody: from gamebryo/nimain/NiObject_eeae90.h, labelled there
-// NiObject::unk08, hkArray::data, hkArray::size, hkArray::capacityAndFlags, hkArray::getSize, BigTriangle, Chunk, ConvexPiece, bhkCompressedMeshShapeData::unk24, bhkCompressedMeshShapeData::boundsMin, bhkCompressedMeshShapeData::boundsMax, bhkCompressedMeshShapeData::unkF2: GUESS(low)
+// NiObject::unk08, hkArray::data, hkArray::size, hkArray::capacityAndFlags, BigTriangle, Chunk, ConvexPiece, bhkCompressedMeshShapeData::unk24, bhkCompressedMeshShapeData::boundsMin, bhkCompressedMeshShapeData::boundsMax, bhkCompressedMeshShapeData::unkF2: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -95,8 +95,6 @@ public:
     T*            data;              // 00
     std::int32_t  size;              // 08
     std::uint32_t capacityAndFlags;  // 0C
-
-    std::int32_t getSize() const { return size; }
 };
 static_assert(sizeof(hkArray<std::uint32_t>) == 0x10, "hkArray size");
 

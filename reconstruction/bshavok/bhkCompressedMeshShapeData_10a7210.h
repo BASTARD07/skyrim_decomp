@@ -1,11 +1,10 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there).
+// Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h, bshavok/hkStringPtr_aa7850.h and bshavok/hkpStorageExtendedMeshShape_c2a550.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted (WriteValues, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
 // hkpNamedMeshMaterial: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of the class in bshavok/hkpStorageExtendedMeshShape_c2a550.h, which brings bshavok/hkArray.h: its struct hkArray cannot stand beside the class hkArray of bhkCompressedMeshShapeData_10a7c20.h
-// bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece, NiStream, bhkCompressedMeshShapeData, data, getSize, hkArray, hkVector4, NiBinaryStream, SaveCString, WriteValue, _absoluteCurrentPos, _writeFn, oStr, translation, rotation, hkStringPtr, Text: from bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there
-// filterInfo, name: OBSERVED; the members and offsets hkpStorageExtendedMeshShape_c2a550.h gives from the reflection data
+// bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece, NiStream, bhkCompressedMeshShapeData, data, size, filterInfo, name, hkArray, hkVector4, NiBinaryStream, SaveCString, WriteValue, _absoluteCurrentPos, _writeFn, oStr, translation, rotation, hkStringPtr, Text: from bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h, bshavok/hkStringPtr_aa7850.h and bshavok/hkpStorageExtendedMeshShape_c2a550.h, labelled there
 // materialID, a, b, c, material, weldingInfo, transformIndex, offset, vertices, indices, stripLengths, materialInfo, reference, faceVertices, faceOffsets: CRASHLOGGER_PDB(59818@2026.10.24)
-// WriteValues, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, a_values, a_count, a_output, a_stream, a_array, a_vectors, size, T, i: GUESS(low)
+// ArraySize, WriteValues, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, a_values, a_count, a_output, a_stream, a_array, a_vectors, T, i: GUESS(low)
 // Adapted bodies: WriteValues, the run-of-values form of WriteValue in hkPointToPathConstraintCinfo_1103930.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through hkPointToPathConstraintCinfo_1103930.h)
 // The elements of the arrays that bhkCompressedMeshShapeData saves, and the helpers that write whole arrays.
@@ -77,19 +76,27 @@ inline void WriteValues(NiBinaryStream* a_output, const T* a_values, std::int32_
     a_output->_absoluteCurrentPos += a_output->_writeFn(a_output, a_values, a_count * sizeof(T), &size, 1);
 }
 
+// The number of elements, for the loops that save an array element by element.
+template <class T>
+inline std::int32_t ArraySize(const hkArray<T>& a_array)
+{
+    return a_array.size;
+}
+
 // Writes the number of elements and then the elements.
 template <class T>
 inline void SaveArray(NiStream& a_stream, const hkArray<T>& a_array)
 {
-    const std::int32_t size = a_array.getSize();
+    const std::int32_t size = a_array.size;
     WriteValue(a_stream.oStr, size);
     if (size > 0) {
         WriteValues(a_stream.oStr, a_array.data, size);
     }
 }
 
-// The functions the image calls for arrays of two-byte and of one-byte elements. Unlike SaveArray they return the
-// number of bytes written, which the caller here does not use.
+// SaveShortArray writes materials16, the vertices, indices, stripLengths and weldingInfo of each chunk, and the
+// vertices and faceOffsets of each convex piece. SaveByteArray writes materials8.
 std::uint32_t SaveShortArray(NiStream& a_stream, const hkArray<std::uint16_t>& a_array);  // callee at 0x10aadd0
 std::uint32_t SaveByteArray(NiStream& a_stream, const hkArray<std::uint8_t>& a_array);    // callee at 0x10aad30
-void SaveVectors(NiStream& a_stream, const hkArray<hkVector4>& a_vectors);       // callee at 0x10944a0
+// Writes bigVertices.
+void SaveVectors(NiStream& a_stream, const hkArray<hkVector4>& a_vectors);  // callee at 0x10944a0

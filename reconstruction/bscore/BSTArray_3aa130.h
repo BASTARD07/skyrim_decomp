@@ -6,14 +6,10 @@
 // pBuffer, iAllocSize, iSize, pAllocator: GUESS(low); the names are those of reconstruction/bsshader/ShadowSceneNode.h
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Element3aa130, Element4322e0, Object4322e0, value, object, a_value, a_object, a_arg: STANDIN GUESS(low); only the element sizes are known
-// SetSize, a_newSize, ready, a_index: GUESS(low)
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
 // QBuffer, QAllocSize and the forwarding bodies of BSTArrayAllocatorFunctor follow the matched reconstruction/bsshader/ShadowSceneNode.h.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 resembles BSTArray::Add (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); none known for BSTArray::operator[], which the origin check reports as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 (CC0-1.0)
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
 #pragma once
 
 #include <cstdint>
@@ -97,21 +93,6 @@ public:
         }
         return index;
     }
-
-    // Changes the element count, growing the block first when it is too small; new elements are left as they are.
-    // NOTE: original writes the count also when it does not change.
-    void SetSize(std::uint32_t a_newSize)
-    {
-        bool ready = true;
-        if (iSize != a_newSize && A::QAllocSize() < a_newSize) {
-            ready = A::QAllocSize() == 0 ? A::Allocate(a_newSize, sizeof(T)) : A::Reallocate(a_newSize, iSize, 0, 0, sizeof(T));
-        }
-        if (ready) {
-            iSize = a_newSize;
-        }
-    }
-
-    T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
 };
 
 // The elements of the two arrays.
