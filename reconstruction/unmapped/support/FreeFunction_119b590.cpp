@@ -2,11 +2,12 @@
 // Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Upstream: pnggroup/libpng@413ed282 png.c
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs-c.json
 // 0x119b590 png_build_gamma_table
-// CI hash: 0x119b590 ?png_build_gamma_table@@YAXPEAUpng_struct_def@@@Z
+// CI hash: 0x119b590 png_build_gamma_table
 // Adapted bodies: png_build_gamma_table and the table png_gamma_shift, from png.c of libpng 1.2.18.
 // Labels: FreeFunction_119b590.h.
+// This unit is compiled as C, like the library.
 #include "FreeFunction_119b590.h"
 
 #include <math.h>
