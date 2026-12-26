@@ -2,12 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Console, LoadingMenu, MessageBoxMenu, StatsMenu, TrainingMenu, TutorialMenu, ContainerMenu, HUDMenu, LockpickingMenu, MistMenu, RaceSexMenu, MapMenu: EXE_RTTI; partial views with only what the functions here use, their own members are left out
-// CallbackProcessor, FxDelegateArgs, MethodName: from CallbackProcessor.h, labelled there
+// CallbackProcessor, FxDelegateArgs, MethodName, IMenu, GMemory, pGlobalHeap, GMemoryHeap::Alloc, GMemoryHeap::Free: from CallbackProcessor.h, skyrim/interface/IMenu.h, thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // Accept, a_processor, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_menu: GUESS(low)
-// IMenu: from skyrim/interface/IMenu.h, labelled there
-// GMemory, pGlobalHeap, GMemoryHeap::Alloc, GMemoryHeap::Free: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // CreateMenu, kMenuMemoryContext, unk30, unk38: GUESS(low)
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
