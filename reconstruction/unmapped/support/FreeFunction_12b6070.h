@@ -1,7 +1,7 @@
 // Source exposure: mixed (the listing of the pinned image; what is labelled there in the included bscore/ModelLoader_196d50.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// kNone, ResultCode_12b6070, CodeNameMap_12b6070, CodeNameMap_12b6070::Entry, CodeNameMap_12b6070::Table, CodeNameMap_12b6070::table, CodeNameMap_12b6070::Table::SetAtImpl, CodeNameMap_12b6070::Table::SetAt, CodeNameMap_12b6070::GetAt, CodeNameMap_12b6070::Get, a_default, CodeNameMap_12b6070::Counts, CodeNameMap_12b6070::Table::~Table, NoOpFunctor_12b6070, unk00, capacity, freeCount, freeCursor, sentinel, storage, entries, key, value, next, kSentinel_20d5dc4, g_emptyText1b58020, a_code, a_key, a_value, a_functor, entry, filled, functor, hash, i, map, names, result: GUESS(low)
+// kNone, ResultCode_12b6070, CodeNameMap_12b6070, CodeNameMap_12b6070::Entry, CodeNameMap_12b6070::Table, CodeNameMap_12b6070::table, CodeNameMap_12b6070::Table::SetAtImpl, CodeNameMap_12b6070::GetAt, CodeNameMap_12b6070::Counts, CodeNameMap_12b6070::Table::~Table, NoOpFunctor_12b6070, unk00, capacity, freeCount, freeCursor, sentinel, storage, entries, key, value, next, kSentinel_20d5dc4, g_emptyText1b58020, a_code, a_key, a_value, a_functor, entry, filled, functor, hash, i, map, names, result: GUESS(low)
 // HashKey: from bscore/ModelLoader_196d50.h, labelled there
 // FreeFunction12b6070, FreeFunction1326980: GUESS(low)
 // kText_18397f8, kText_18eed80, kText_1ad30b8, kText_1ad9510, kText_1ad9530, kText_1ad9550, kText_1ad9570, kText_1ad9598, kText_1ad95b8, kText_1ad95d8, kText_1ad95f8, kText_1ad9618, kText_1ad9648, kText_1ad9668, kText_1ad9690, kText_1ad96b8, kText_1ad96d8, kText_1ad96f0, kText_1ad9718, kText_1ad9740, kText_1ad9768, kText_1ad97a0, kText_1ad9800, kText_1ad9870, kText_1ad9888, kText_1ad98d0, kText_1ad9950, kText_1ad99b0, kText_1ad9a10, kText_1ad9a78, kText_1ad9a90, kText_1ad9b10, kText_1ad9b60, kText_1ad9bb0, kText_1ad9c20, kText_1ad9ca0, kText_1ad9d10, kText_1ad9d78, kText_1ad9da0, kText_1ad9e00, kText_1ad9e70, kText_1ad9f00, kText_1ad9f18, kText_1ad9f28, kText_1ad9f38, kText_1ad9f50, kText_1ad9fb0, kText_1ada000, kText_1ada070, kText_1ada0d0, kText_1ada170, kText_1ada1c0, kText_1ada210, kText_1ada290, kText_1ada310, kText_1ada390, kText_1ada3e0, kText_1ada448, kText_1ada470, kText_1ada4a0, kText_1ada4d0, kText_1ada500, kText_1ada538, kText_1ada570, kText_1ada5b8, kText_1ada5e8, kText_1ada610, kText_1ada650, kText_1ada698, kText_1ada6b0, kText_1ada6f8, kText_1ada728, kText_1ada750, kText_1ada788, kText_1ada7c0, kText_1ada808, kText_1ada820, kText_1ada8d0, kText_1ada920, kText_1adaa10, kText_1adaab0, kText_1adab18, kText_1adab40, kText_1adab70, kText_1adabd0, kText_1adac30, kText_1adacb0, kText_1adacc8, kText_1adacf0, kText_1adadd0, kText_1adadf8, kText_1adae30, kText_1adae98, kText_1adaeb8, kText_1adaee0, kText_1adaf50, kText_1adafe0, kText_1adb060, kText_1adb100, kText_1adb120, kText_1adb170, kText_1adb1d0, kText_1adb2e0, kText_1adb390, kText_1adb430, kText_1adb4a0, kText_1adb4f0, kText_1adb560, kText_1adb5b0, kText_1adb640, kText_1adb700, kText_1adb7a0, kText_1adb810, kText_1adb880, kText_1adb8c0, kText_1adb960, kText_1adb9c0, kText_1adba60, kText_1adbaf0, kText_1adbb70, kText_1adbc10, kText_1adbc70, kText_1adbcd0, kText_1adbd30, kText_1adbd90, kText_1adbdf0, kText_1adbe50, kText_1adbeb0, kText_1adbf20, kText_1adbfa0, kText_1adc000, kText_1adc060, kText_1adc0e0, kText_1adc138, kText_1adc150, kText_1adc1c0, kText_1adc220, kText_1adc280, kText_1adc2d0, kText_1adc320, kText_1adc390, kText_1adc410, kText_1adc490, kText_1adc520, kText_1adc590, kText_1adc600, kText_1adc680, kText_1adc700, kText_1adc790, kText_1adc830, kText_1adc8a0, kText_1adc970, kText_1adca40, kText_1adcb00, kText_1adcc40, kText_1adcc50, kText_1adcc88, kText_1adccc0, kText_1adccf0, kText_1adcd10, kText_1adcd30, kText_1adcd58, kText_1adcd80, kText_1adcdd0, kText_1adcdf8, kText_1adce28, kText_1adce60, kText_1aeb410, kText_1aeb420, kText_1aeb430, kText_1aeb440, kText_1aeb450, kText_1aeb460, kText_1aeb470, kText_1aeb488, kText_1aeb498, kText_1aeb4b0, kText_1aeb4c0, kText_1aeb4d8, kText_1aeb4e8, kText_1aeb4f8, kText_1aeb508, kText_1aeb520, kText_1aeb538, kText_1aeb550, kText_1aeb560, kText_1aeb570, kText_1aeb580, kText_1aeb588, kText_1aeb598, kText_1aeb5a8, kText_1aeb5c0, kText_1aeb5d8, kText_1aeb5f0, kText_1aeb608, kText_1aeb628, kText_1aeb640, kText_1aeb650, kText_1aeb670, kText_1aeb688, kText_1aeb6a8, kText_1aeb6c0, kText_1aeb6d8, kText_1aeb6f8: GUESS(low)
@@ -484,29 +484,6 @@ public:
         return false;
     }
 
-    // Gives the name of a code, or a_default when the map does not hold the code.
-    const char* Get(ResultCode_12b6070 a_key, const char* a_default) const
-    {
-        const char* result = a_default;
-        std::uint32_t hash;
-        HashKey(&hash, static_cast<std::uint32_t>(a_key));
-        if (!table.entries) {
-            return result;
-        }
-        const Entry* entry = &table.entries[hash & (table.capacity - 1)];
-        if (!entry->next) {
-            return result;
-        }
-        do {
-            if (entry->key == a_key) {
-                result = entry->value;
-                break;
-            }
-            entry = entry->next;
-        } while (entry != table.sentinel);
-        return result;
-    }
-
     // The counters at the head of the table.
     struct Counts
     {
@@ -525,13 +502,6 @@ public:
 
         // Puts a name into the map under a code; an earlier name of the code is replaced.
         bool SetAtImpl(const ResultCode_12b6070& a_key, const char* const& a_value, NoOpFunctor_12b6070& a_functor);
-
-        // Puts a name into the map for a caller that has no functor to hand over.
-        bool SetAt(const ResultCode_12b6070& a_key, const char* const& a_value)
-        {
-            NoOpFunctor_12b6070 functor;
-            return SetAtImpl(a_key, a_value, functor);
-        }
 
         // The entries are released by the destructor, which is out of line.
         ~Table();

@@ -8,7 +8,8 @@
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf, JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, HeapBlock, HookedText, Items13e9ed0, JsonReadArray_13f1f30, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780: from unmapped/wrappers/JsonFieldExtractors1.h, unmapped/support/ServiceRequest.h, unmapped/buffers/HookedText_1268750.h, unmapped/support/FreeFunction_13e9ed0.h, labelled there
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Fields13ebb50: GUESS(low) STANDIN; members and start values from its constructor, which is not reconstructed here
-// Obj134f9d0, Size, capacityEnd, text: from unmapped/support/Obj134f9d0.h, unmapped/support/ServiceRequest.h, labelled there
+// doc, name, errState, errBuf, code: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
+// Obj134f9d0, Size, end, capacityEnd, text: from unmapped/support/Obj134f9d0.h, unmapped/support/ServiceRequest.h, labelled there
 // Obj134ddb0: from unmapped/support/Obj134ddb0_134ddb0.h, labelled there
 // unk0000, unk0048, unk0050, unk0058, unk005C, unk0060, unk0080, unk00D0, unk00D8, unk00D9, unk01D8, unk0238, unk0358: GUESS(low)
 // unk0478, unk04D8, unk05F8, unk0658, unk0660, unk06A8, unk0738, unk0739, unk0788, unk0789, unk0790, unk0798, unk07A0, unk07A8, unk07A9, unk07B8, unk07B9, unk07C0, unk07C8, unk07CC, unk07D0, unk07F0: GUESS(low)

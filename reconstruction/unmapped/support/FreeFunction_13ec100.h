@@ -9,7 +9,8 @@
 // a_convert, a_count, a_item, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_records, a_state, a_where, item, items, result: GUESS(low) STANDIN; placeholder names
 // Obj134f4e0, text: from unmapped/support/Obj134d980_134d980.h, labelled there
 // Adapted bodies: Function13ec100 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
-// Size, capacityEnd: from unmapped/support/ServiceRequest.h, labelled there
+// doc, name, errState, errBuf, code: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
+// Size, end, capacityEnd: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

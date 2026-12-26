@@ -10,8 +10,8 @@
 // FxDelegateHandler::unk08, TESForm::unk00, TESForm::unk18, CraftingSubMenu::SetTitle, FormatString: GUESS(low)
 // ConstructibleObjectMenu::unk150, ConstructibleObjectMenu::unk158: GUESS(low); named by offset
 // ConstructibleObjectMenu::unk100, ConstructibleObjectMenu::categories, ConstructibleObjectMenu::unk148, ConstructibleObjectMenu::AddCategory, ConstructibleObjectMenu::PopulateEntryList: GUESS(low)
-// a_key, a_value, a_view, a_furniture, a_menuName, a_title, a_defaultObject, a_category, a_buffer, a_size, a_format, category, i, keyword, replaced: GUESS(low)
-// Function1c8530, GetObject, Owner1c8530: from bsinput/Owner1c8530.h, labelled there
+// a_key, a_value, a_view, a_furniture, a_menuName, a_title, a_defaultObject, a_category, a_buffer, a_index, a_size, a_format, category, i, keyword, manager, replaced: GUESS(low)
+// Function1c8530, GetObject, objectInit, objects, Owner1c8530: from bsinput/Owner1c8530.h, labelled there
 // GFxValue, GetMember, Invoke, IsArray, IsObject, SetElement, SetMember: from bsscaleform/GFxValue.h, labelled there
 // Function293160, Function_293160: from unmapped/support/Function_293160.h, labelled there
 // SettingT, data, s: from bsmain/SettingT.h, labelled there
@@ -44,6 +44,14 @@ public:
     std::uint8_t unk18[0x8];   // 18
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// Gives the default object at a place of the table, or nothing when its place is not marked as set.
+// The compared constructor 0x9194a0 calls it through AddCategory.
+inline TESForm* Owner1c8530::GetObject(std::uint32_t a_index)
+{
+    const Owner1c8530* const manager = Function1c8530();
+    return manager->objectInit[a_index] ? manager->objects[a_index] : nullptr;
+}
 
 // Guess from its name: the piece of furniture a crafting menu belongs to.
 class TESFurniture : public TESForm

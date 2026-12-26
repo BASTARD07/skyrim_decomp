@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; a community declaration; the exemplar saw CrashLogger PDB names, none used here).
-// Code origin: adapted from this project's reconstruction of 0x1598ef0 (bsinput/BSWin32SystemUtility_1598ef0), names replaced by placeholders; the table of objects and GetObject are original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the image's run-time type names; the exemplar saw CrashLogger PDB names, none used here).
+// Code origin: adapted from this project's reconstruction of 0x1598ef0 (bsinput/BSWin32SystemUtility_1598ef0), names replaced by placeholders; the table of objects is original, from the pinned image listing.
 // Adapted bodies: Owner1c8530::Function1c8530 from 0x1598ef0.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SPDX-License-Identifier: CC0-1.0
+// TESForm: EXE_RTTI; the class name as the image's type descriptor gives it
 // Function1c8530, Owner1c8530: GUESS(low) STANDIN
-// unk08, kObjectCount, objects, objectInit, GetObject: GUESS(low) STANDIN
+// unk08, kObjectCount, objects, objectInit, GetObject, a_index: GUESS(low) STANDIN
 // Slot01, Slot02, Slot03, Slot04: GUESS(low) STANDIN; only the fourth is called, by slot
 #pragma once
 #include "BSWin32SystemUtility_1598ef0.h"
@@ -27,12 +27,9 @@ public:
     // Returns a function-local static instance, built on first use.
     static Owner1c8530* Function1c8530();
 
-    // The default object at a place of the table, or nothing when its place is not marked as set.
-    static TESForm* GetObject(std::uint32_t a_index)
-    {
-        const Owner1c8530* const manager = Function1c8530();
-        return manager->objectInit[a_index] ? manager->objects[a_index] : nullptr;
-    }
+    // Gives the default object at a place of the table, or nothing when its place is not marked as set.
+    // The unit that uses it defines it (skyrim/interface/ConstructibleObjectMenu_9194a0.h).
+    static TESForm* GetObject(std::uint32_t a_index);
 
     // 08
     std::uint8_t unk08[0x18];
