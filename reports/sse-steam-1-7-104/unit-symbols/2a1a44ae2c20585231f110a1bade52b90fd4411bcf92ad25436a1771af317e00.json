@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?DisplayTopmostLevels@GFxMovieRoot_d46a20@@QEAAXPEAUGFxDisplayContext_d46a20@@@Z": {
+      "rva": 13920800,
+      "size": 307
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "??0Matrix2D_d46a20@@QEAA@XZ": {
+      "rva": 13646496,
+      "size": null
+    },
+    "?GetWorldMatrix@CharacterParent_d46a20@@QEAAXPEAUMatrix2D_d46a20@@@Z": {
+      "rva": 13850976,
+      "size": null
+    },
+    "??0Cxform_d46a20@@QEAA@XZ": {
+      "rva": 14081264,
+      "size": null
+    },
+    "?GetWorldCxform@CharacterParent_d46a20@@QEAAXPEAUCxform_d46a20@@@Z": {
+      "rva": 13850560,
+      "size": null
+    },
+    "??0Matrix3D_d46a20@@QEAA@XZ": {
+      "rva": 13640528,
+      "size": null
+    },
+    "?GetWorldMatrix3D@CharacterParent_d46a20@@QEAAXPEAUMatrix3D_d46a20@@@Z": {
+      "rva": 13850640,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DisplayTopmostLevels@GFxMovieRoot_d46a20@@QEAAXPEAUGFxDisplayContext_d46a20@@@Z",
+        "rva": "0xd46a20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Matrix2D_d46a20@@QEAA@XZ",
+        "rva": "0xd03aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldMatrix@CharacterParent_d46a20@@QEAAXPEAUMatrix2D_d46a20@@@Z",
+        "rva": "0xd35960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Cxform_d46a20@@QEAA@XZ",
+        "rva": "0xd6dcf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldCxform@CharacterParent_d46a20@@QEAAXPEAUCxform_d46a20@@@Z",
+        "rva": "0xd357c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Matrix3D_d46a20@@QEAA@XZ",
+        "rva": "0xd02350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldMatrix3D@CharacterParent_d46a20@@QEAAXPEAUMatrix3D_d46a20@@@Z",
+        "rva": "0xd35810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

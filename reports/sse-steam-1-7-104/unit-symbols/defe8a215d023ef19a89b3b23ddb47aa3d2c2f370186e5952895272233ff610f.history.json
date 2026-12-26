@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/defe8a215d023ef19a89b3b23ddb47aa3d2c2f370186e5952895272233ff610f.json",
+  "versions": [
+    {
+      "sha256": "defe8a215d023ef19a89b3b23ddb47aa3d2c2f370186e5952895272233ff610f",
+      "base": null,
+      "added": [
+        "?SampleRotation@hkaSplineCompressedAnimation@@QEBAXMEEHAEAPEBEPEAX@Z",
+        "?ReadRotation@@YAXAEAPEBEEMMEHPEAX@Z"
+      ]
+    }
+  ]
+}
