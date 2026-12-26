@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through ModelLoader_196d50.h and Owner9b5c20_9b5c20.h, community headers and sibling symbol-file names).
-// Code origin: written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; through BSFixedString.h, BSSpinLockGuard_14b8dd0.h, MemoryContextScope.h, ModelLoader_196d50.h, ClassTypeLeaf545380.h and Owner9b5c20_9b5c20.h, community headers and sibling symbol-file names).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: written from the pinned image listing.
 // FindShared9b40a0, Node9b40a0, a_table, a_key, a_value, key, value, next, node, hash: GUESS(low)
 // SharedTable9b5c20, SharedPtr9b5c20, table, entries, size, sentinel, ptr: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
 // HashKey: from bscore/ModelLoader_196d50.h, labelled there
 #pragma once
+
+#include <cstdint>
 
 #include "../../bscore/ModelLoader_196d50.h"
 #include "Owner9b5c20_9b5c20.h"

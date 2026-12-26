@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers bhkAabbPhantom_10837a0.h, MemoryManager.h, CinfoTransform.h, bhkRigidBody_10568d0.h and AutoMemContext.h, community declarations, sibling decompilation code and sibling symbol-file names).
-// Code origin: adapted from the merged twin 0x10df370 (bshavok/bhkCharacterRigidBody_10df370) and written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bhkAabbPhantom_1083610.h, bhkSimpleShapePhantom_1087ba0.h, bhkCachingShapePhantom_1096630.h, MemoryManager.h, CinfoTransform.h, bhkRigidBody_10568d0.h and AutoMemContext.h, community declarations, sibling decompilation code and sibling symbol-file names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from the merged twin 0x10df370 (bshavok/bhkCharacterRigidBody_10df370) and written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x10837a0 bhkAabbPhantom::Unk_2B
 // CI hash: 0x10837a0 ?Unk_2B@bhkAabbPhantom@@UEAAX_N@Z

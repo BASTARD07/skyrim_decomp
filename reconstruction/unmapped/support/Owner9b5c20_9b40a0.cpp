@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through BSFixedString.h, BSSpinLockGuard_14b8dd0.h, MemoryContextScope.h, ClassTypeLeaf545380.h and Owner9b5c20_9b5c20.h, community headers and sibling symbol-file names).
-// Code origin: written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; through BSFixedString.h, BSSpinLockGuard_14b8dd0.h, MemoryContextScope.h, ModelLoader_196d50.h, ClassTypeLeaf545380.h and Owner9b5c20_9b5c20.h, community headers and sibling symbol-file names).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: written from the pinned image listing.
 // 0x9b3640 Owner9b5c20::SetStrings9b3640
 // 0x9b37f0 Owner9b5c20::SetStrings9b37f0
 // 0x9b40a0 Owner9b5c20::GetStrings9b40a0
