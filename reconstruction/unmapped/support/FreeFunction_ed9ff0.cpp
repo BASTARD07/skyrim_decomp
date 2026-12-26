@@ -7,7 +7,6 @@
 // CI hash: 0xed9ff0 ?Functioned9ff0@@YAXAEAV?$HeapSortArray@PEAUItemed9ff0@@@@AEBUOrdered9ff0@@II@Z
 #include "FreeFunction_ed9ff0.h"
 
-// guess: recursively sorts a_arr->data[a_lo..a_hi] by their rank using quicksort.
 // guess: sorts a range of items by their rank.
 void Functioned9ff0(HeapSortArray<Itemed9ff0*>& a_array, const Ordered9ff0& a_compare, std::uint32_t a_low, std::uint32_t a_high)
 {

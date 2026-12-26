@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_d_f4.cpp:148
 // Adapted bodies: SpellItem::SpellItem and the constructor of its data, from the cited sibling source (CC0-1.0)
 // SpellItemData, SpellFactory154d60: GUESS(low) STANDIN
-// Function154440, descriptionText, fileOffset, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kSpellFormType, kEitherHandEquipIndex, equipType, Create: GUESS(low)
+// Function154440, descriptionText, fileOffset, a_size, MemoryManager, Instance, Allocate, InitializeData_1500b0, kFormTypeIndex, kSpellFormType, kEitherHandEquipIndex, equipType, Create: GUESS(low)
 // SpellItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSEquipSlot, BGSPerk, BGSEquipType, BGSMenuDisplayObject, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, GetEquipSlot, SetEquipSlot, a_slot, equipSlot, menuDispObject, data, costOverride, flags, spellType, chargeTime, castingType, delivery, castDuration, range, castingPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDescription154d60: GUESS(low) STANDIN; partial view of the type of that name without the address in CharmedBaryon/CommonLibSSE-NG@b93280e
@@ -57,8 +57,7 @@ public:
 // guess: the record data of a spell.
 struct SpellItemData
 {
-    // guess: the first write of the cost comes with the constructors of the members, before the form type is set, so the data
-    // has a constructor of its own. The sibling source has one too (SpellItem::Data::Data), which sets the other values as well.
+    // guess: the data has a constructor of its own, as in the sibling source (SpellItem::Data::Data), which sets the other values as well.
     SpellItemData() : costOverride(-1) {}
 
     std::int32_t  costOverride;  // 00
@@ -85,13 +84,15 @@ public:
     SpellItemData data;  // C0
 };
 
+// Where the form type stands in the part of the form that the shared header leaves unnamed; as in the merged SpellItem_154fe0.cpp.
+constexpr std::size_t kFormTypeIndex = 0x1A - 0x08;
 constexpr std::uint8_t kSpellFormType = 0x16;
 
 constexpr std::int32_t kEitherHandEquipIndex = 0x15;
 // guess: makes a spell with the default record values and the equip slot that either hand can use.
 inline SpellItem::SpellItem()
 {
-    formType = kSpellFormType;
+    unk08[kFormTypeIndex] = kSpellFormType;
     data.costOverride = -1;
     data.flags = 0;
     data.spellType = 0;
