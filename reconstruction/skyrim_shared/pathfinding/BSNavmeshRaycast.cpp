@@ -1,6 +1,6 @@
-// Source exposure: mixed (the public Fallout 4 sibling; CommonLibSSE-NG declarations; other repository units; the pinned image listing).
+// Source exposure: mixed (the public sibling momusdigital/f4_decomp; CommonLibSSE-NG declarations; other repository units; unmapped/support/FreeFunction_11fb290.h, labelled there; the pinned image listing).
 // Code origin: the template and its functors are in BSNavmeshRaycast.h; this file only instantiates them.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x86bbd0 BSNavmeshRaycast::Cast
 // CI hash: 0x86bbd0 ??$Cast@VFindMatchingEdgeFunctorUseHandles@@$$CBVCheckNavmeshLineOfSightFilter@CombatNavmeshUtilities@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEBVCheckNavmeshLineOfSightFilter@CombatNavmeshUtilities@@AEAUBSFastNavmeshEdgeLocation@@@Z
 // 0x86c310 BSNavmeshRaycast::Cast
