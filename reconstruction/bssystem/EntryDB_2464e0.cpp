@@ -23,7 +23,7 @@
 // Adapted bodies: none.
 #include "EntryDB_2464e0.h"
 
-// Release one bucket of unused entries on this database's turn.
+// Forward the request to this database's bucket release routine.
 template <class DBTraits>
 void BSResource::EntryDB<DBTraits>::Slot02()
 {
