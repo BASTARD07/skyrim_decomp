@@ -1,0 +1,69 @@
+// Source exposure: mixed (community declarations; the executable's run-time type information and strings; the pinned image listing).
+// Code origin: written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// 0x901a30 Function901a30
+// 0x911ac0 Function911ac0
+// 0x92fd90 Function92fd90
+// 0x944b60 Function944b60
+#include "FreeFunction_901a30.h"
+
+// Script callback that the function at 0x901060 of the BarterMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
+// when the item model changes its zoom, the movie is told to fade the menu.
+void Function901a30(const FxDelegateArgs& a_callArgs)
+{
+    IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
+    const GFxValue direction(a_callArgs[0].number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom())) {
+        FxResponseArgs<0> responseArgs;
+        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+    }
+}
+
+// Script callback that the function at 0x910e90 of the ContainerMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
+// when the item model changes its zoom, the movie is told to fade the menu.
+void Function911ac0(const FxDelegateArgs& a_callArgs)
+{
+    IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
+    const GFxValue direction(a_callArgs[0].number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom())) {
+        FxResponseArgs<0> responseArgs;
+        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+    }
+}
+
+// Script callback that the function at 0x92f6b0 of the GiftMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
+// when the item model changes its zoom, the movie is told to fade the menu.
+void Function92fd90(const FxDelegateArgs& a_callArgs)
+{
+    IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
+    const GFxValue direction(a_callArgs[0].number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom())) {
+        FxResponseArgs<0> responseArgs;
+        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+    }
+}
+
+// Script callback that the function at 0x943850 of the InventoryMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
+// when the item model changes its zoom, the movie is told to fade the menu.
+void Function944b60(const FxDelegateArgs& a_callArgs)
+{
+    IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
+    const GFxValue direction(a_callArgs[0].number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
+            g_inventory3DManager32309f8->ToggleItemZoom())) {
+        FxResponseArgs<0> responseArgs;
+        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+    }
+}
