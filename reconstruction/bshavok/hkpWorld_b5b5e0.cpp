@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; member and class names from CommonLibSSE-NG; no Havok SDK source was used.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// Recipe reason: Havok is built with the older compiler and without exceptions; the image has no cleanup data for this function.
+// Recipe reason: guess: Havok is built with the older compiler and without exceptions.
 // 0xb5b5e0 hkpWorld::~hkpWorld
 // CI hash: 0xb5b5e0 ??1hkpWorld@@UEAA@XZ
 // Labels: hkpWorld_b5b5e0.h.
@@ -59,7 +59,7 @@ hkpWorld::~hkpWorld()
     delete broadPhaseBorderListener;
     collisionFilter->RemoveReference();
     convexListFilter->RemoveReference();
-    // NOTE: original tests this pointer and violatedConstraintArray below before it deletes them, although delete accepts a null pointer.
+    // NOTE: original tests collisionInput->owned, and violatedConstraintArray below, for null before the delete, which accepts null anyway.
     if (collisionInput->owned) {
         delete collisionInput->owned;
     }

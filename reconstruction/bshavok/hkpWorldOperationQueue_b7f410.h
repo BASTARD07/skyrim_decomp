@@ -61,7 +61,7 @@ public:
     ~hkpWorldOperationQueue();  // compared: 0xb7f410
 
     // Gives the block back to the router of the calling thread.
-    static void operator delete(void* a_object, std::size_t a_size);
+    static inline void operator delete(void* a_object, std::size_t a_size);
 
     OwningArray_b7f410<hkWorldOperation::BiggestOperation> pending;                // 00
     hkpWorld*                                              world;                  // 10

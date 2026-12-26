@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; CrashLogger PDB names; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h and unmapped/support/hkpWorld_b597b0.h, labelled there; a momusdigital/f4_decomp body that the origin check reports as similar, not opened).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; CrashLogger PDB names; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h, bshavok/hkReferencedObjectInlineView.h, bshavok/hkArray.h and unmapped/support/hkpWorld_b597b0.h, labelled there; a momusdigital/f4_decomp body that the origin check reports as similar, not opened).
 // Code origin: original reconstruction from the pinned image listing; member and class names from CommonLibSSE-NG; no Havok SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld: EXE_RTTI STANDIN; main's declarations (bshavok/hkpWorld_b59d80.h, bshavok/bhkWorld_109ae50.h, bshavok/bhkWorld.h and others) are partial views without most members torn down here
@@ -6,7 +6,7 @@
 // activeSimulationIslands, inactiveSimulationIslands, dirtySimulationIslands, simulation, fixedIsland, fixedRigidBody, maintenanceMgr, memoryWatchDog, broadPhase, kdTreeManager, broadPhaseDispatcher, phantomBroadPhaseListener, entityEntityBroadPhaseListener, broadPhaseBorderListener, multithreadedSimulationJobData, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, pendingOperations, modifyConstraintCriticalSection, islandDirtyListCriticalSection, propertyMasterLock, phantoms, actionListeners, entityListeners, phantomListeners, constraintListeners, worldDeletionListeners, islandActivationListeners, worldPostSimulationListeners, worldPostIntegrateListeners, worldPostCollideListeners, islandPostIntegrateListeners, islandPostCollideListeners, contactListeners, contactImpulseLimitBreachedListeners, worldExtensions, violatedConstraintArray, broadPhaseBorder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of hkpWorld there
 // hkpActionListener, hkpConstraintListener, hkpContactImpulseLimitBreachedListener, hkpContactListener, hkpEntityListener, hkpIslandActivationListener, hkpIslandPostCollideListener, hkpIslandPostIntegrateListener, hkpPhantom, hkpPhantomListener, hkpSimulationIsland, hkpWorldDeletionListener, hkpWorldPostCollideListener, hkpWorldPostIntegrateListener, hkpWorldPostSimulationListener, hkpTypedBroadPhaseDispatcher, hkpMtThreadStructure, hkpViolatedConstraintArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the destructor does with them
 // DeleteCriticalSection, a_section: GUESS(low); hkpWorld::~hkpWorld runs this destructor and frees the block for each of its three locks
-// ~hkCriticalSection, hkpWorldOperationQueue, hkpWorldExtension, OwningArray_b005c0, OwningRef_b005c0, object: from bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkpWorldOperationQueue_b7f410.h, unmapped/support/hkpWorld_b597b0.h, bshavok/hkbBehaviorGraphData_b005c0.h, labelled there
+// ~hkCriticalSection, hkpWorldOperationQueue, hkpWorldExtension, OwningArray_b005c0, OwningRef_b005c0, object, hkMemoryRouter, g_hkMemoryRouterTlsSlot, TlsGetValue, allocator58, BlockFree, hkReferencedObjectInlineView, _data, _size, section, Unk_04, unk10: from bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkpWorldOperationQueue_b7f410.h, unmapped/support/hkpWorld_b597b0.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkReferencedObjectInlineView.h, bshavok/hkArray.h, labelled there
 // hkpSimulation, hkpBroadPhase, hkpCollisionFilter, hkpCollisionDispatcher, hkpBroadPhaseBorder, hkpPhantomBroadPhaseListener, hkpEntityEntityBroadPhaseListener, hkpBroadPhaseBorderListener: EXE_RTTI; classes the member comments name, labelled in bshavok/hkpSimulation_b514a0.h, bshavok/hkpBroadPhase_c0cfe0.h, bshavok/hkpCollisionFilter.h, bshavok/hkpCollisionDispatcher_b62590.h, bshavok/hkpBroadPhaseBorder_b7ca40.h, bshavok/CountedObject_b2a9b0.h
 // hkpRigidBody, hkWorldMemoryAvailableWatchDog, hkpConvexListFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); classes the member comments name, labelled in bshavok/BhkNiCollisionObject.h, bshavok/hkpWorldCinfo_2d0920.h
 // hkpTreeWorldManager, hkpProcessCollisionInput: CRASHLOGGER_PDB(59818@2026.10.24); classes the member comments name, labelled in bshavok/hkpWorld_b59d80.h
@@ -24,6 +24,8 @@
 #include <cstdint>
 
 #include "../unmapped/support/hkpWorld_b597b0.h"
+#include "hkArray.h"
+#include "hkReferencedObjectInlineView.h"
 #include "hkReferencedObjectLock_aa2d00.h"
 #include "hkbBehaviorGraphData_b005c0.h"
 #include "hkpWorldOperationQueue_b7f410.h"
@@ -98,7 +100,7 @@ struct Ownedb5b5e0 : RouterAllocatedb5b5e0
 // Owns a buffer and a small block.
 struct CollisionInputb5b5e0 : RouterAllocatedb5b5e0
 {
-    // Gives the buffer back, if there is one.
+    // Gives the buffer back, if there is one; it is freed with the size that hkpMtThreadStructure names for its buffer.
     ~CollisionInputb5b5e0()
     {
         if (block) {

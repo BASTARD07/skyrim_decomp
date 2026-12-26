@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of bshavok/ClassResolver_cbd1f0.h, bshavok/XmlRealArrayReader_c6f280.h, bshavok/TaggedEntrycbdb30.h, bshavok/Owneraa5f90.h, bshavok/hkContainerHeapAllocator.h, bshavok/hkHalf.h and bshavok/hkMemoryRouter_c467a0.h; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing; declarations of bshavok/ClassResolver_cbd1f0.h, bshavok/XmlRealArrayReader_c6f280.h, bshavok/TaggedEntrycbdb30.h, bshavok/Owneraa5f90.h, bshavok/hkContainerHeapAllocator.h, bshavok/hkHalf.h, bshavok/hkMemoryRouter_c467a0.h, bshavok/hkArray.h, bshavok/hkArrayUtil.h and bshavok/hkMemoryAllocator_aaa830.h; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json

@@ -1,18 +1,21 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing; declarations of bshavok/hkArray.h; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BoolVal_cbd1f0, value, TempString_cbd1f0, data, CStr, ClassInfo_cbd1f0, GetName, IsSuperClass, AttrEntry_cbd1f0, GetObjectName, valuePtr, MemberInfo_cbd1f0, GetClass, GetAttribute, Node_cbd1f0, IsNull, GetTypeName, ClassRegistry_cbd1f0, Unk_00, Unk_01, Unk_02, Unk_03, GetClassByName, CompareStrings_cbd1f0, gDataObjectTypeAttr_cbd1f0, ClassResolver_cbd1f0, registry, ResolveClass: GUESS(low)
-// GetObjectSize, MemberType, kVoid, kBool, kChar, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kInt64, kUint64, kReal, kVector4, kQuaternion, kMatrix3, kRotation, kQsTransform, kMatrix4, kTransform, kPointer, kArray, kStruct, kVariant, kCString, kUlong, kHalf, kStringPtr: GUESS(low); the type names follow the table of member types in the game
+// GetObjectSize, MemberType, kVoid, kBool, kChar, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kInt64, kUint64, kReal, kVector4, kQuaternion, kMatrix3, kRotation, kQsTransform, kMatrix4, kTransform, kPointer, kArray, kStruct, kVariant, kCString, kUlong, kHalf, kStringPtr: GUESS(low)
 // kNotOwned, m_type, m_subtype, m_flags, LoadArray, LoadStruct, LoadValue, ownsMemory: GUESS(low)
 // unk00, unk08, unk10, unk1A: unknown fields, named by offset
 // hkArrayUtil: SYMBOLS(tesv-2013-map); reached through TaggedEntrycbdb30.h, declared and labelled in hkArrayUtil.h
 // Handlec5adb0: from TaggedEntrycbdb30.h, labelled there; ArrayView_c6f280, ElemHandle_c6f280: from XmlRealArrayReader_c6f280.h, labelled there; LoadTracker_cbb230: from ClassResolver_cbd1f0_cbb230.h, labelled there
+// hkArray: from bshavok/hkArray.h, labelled there
+// a_member, a_node, a_name, a_lhs, a_rhs, a_other, a_to, a_object, a_type, a_class, a_owned, a_out, a_array, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 #include "TaggedEntrycbdb30.h"
 #include "XmlRealArrayReader_c6f280.h"
+#include "hkArray.h"
 
 struct LoadTracker_cbb230;
 
@@ -140,6 +143,7 @@ struct ClassResolver_cbd1f0
 {
     // Resolves the concrete class for a member from a serialized node.
     ClassInfo_cbd1f0* ResolveClass(const MemberInfo_cbd1f0* a_member, const Node_cbd1f0* a_node);
+    // The same for a member and a node given by reference.
     ClassInfo_cbd1f0* ResolveClass(const MemberInfo_cbd1f0& a_member, const Node_cbd1f0& a_node) { return ResolveClass(&a_member, &a_node); }
 
     // Writes the elements of a data array to new memory in the form the member asks for.
