@@ -68,6 +68,12 @@ class ProjectLocatorTests(unittest.TestCase):
         self.assertIn('(exit 1): the project belongs to another account; see ', said)
         self.assertNotIn('zzsynthetic', said)
 
+    def test_an_option_banner_is_not_out_of_memory(self):
+        banner = 'Picked up JAVA_TOOL_OPTIONS: -XX:+ExitOnOutOfMemoryError\n'
+        self.assertIn('no known cause', self.failure_of(banner))
+        self.assertIn('project is locked', self.failure_of(banner + 'ERROR Unable to lock project\n'))
+        self.assertIn('ran out of memory', self.failure_of(banner + 'java.lang.OutOfMemoryError: Java heap space\n'))
+
     def test_failed_run_never_quotes_the_log(self):
         for text in ('ERROR synthetic fault of zzsynthetic\n', 'zzsynthetic last line\n', ''):
             said = self.failure_of(text)
