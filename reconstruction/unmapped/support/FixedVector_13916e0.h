@@ -15,9 +15,11 @@
 #include "Element139c330.h"
 #include "GrowthAllocator.h"
 
+// noinline: the image calls this vector clear instantiation out of line at 0x1309440.
 template <>
 void std::vector<Element139c330, GrowthAllocator<Element139c330>>::clear() noexcept;  // callee at 0x1309440, declared only
 
+// noinline: the image calls this vector _Destroy instantiation out of line at 0x13093e0.
 template <>
 void std::vector<Element139c330, GrowthAllocator<Element139c330>>::_Destroy(Element139c330* _First, Element139c330* _Last);  // callee at 0x13093e0, declared only
 

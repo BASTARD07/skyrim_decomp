@@ -6,6 +6,8 @@
 // Adapted bodies: none.
 #include "Owner_1399e20.h"
 
+#include <atomic>
+
 // Atomically loads target and forwards the call to it, or reports an error and returns a default AsyncOperationProxy.
 bnet::AsyncOperationProxy Owner_1399e20::Function1399e20(
     void*           a_arg1,

@@ -1,9 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information through Callback.h; CrashLogger PDB function boundaries through GuardedLogEmitters2.h; the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing; ResponseText is declared in Callback.h, and AppendText_12811d0 follows NarrowText::Append in unmapped/support/NarrowText_13341e0.h and FixedText128baf0::Append in unmapped/buffers/FixedText128baf0.cpp (this project, CC0-1.0).
+// Code origin: original reconstruction written from the pinned image listing; ResponseText is declared in Callback.h, and MoveFrom_12811d0 follows NarrowText::Append in unmapped/support/NarrowText_13341e0.h and FixedText128baf0::Append in unmapped/buffers/FixedText128baf0.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // ResponseText, length, text: GUESS(low) STANDIN; declared and labelled in Callback.h
-// GuardedLogEmitters2, CheckedCopy1285e00, InlineTextShared, Owner128c340, Obj12586a0, Obj12586e0, Function128c1a0, Function128c360, Function128c380, AppendText_12811d0, kText1acd380_12811d0, kText1acd328_12811d0: GUESS(low) STANDIN; declared and labelled in the included headers
-// Adapted bodies: AppendText_12811d0 from NarrowText_13341e0.h and FixedText128baf0.cpp (this project, CC0-1.0).
+// GuardedLogEmitters2, CheckedCopy1285e00, InlineTextShared, Owner128c340, Obj12586a0, Obj12586e0, Function128c1a0, Function128c360, Function128c380, MoveFrom_12811d0, kText1acd380_12811d0, kText1acd328_12811d0: GUESS(low) STANDIN; declared and labelled in the included headers
+// Adapted bodies: MoveFrom_12811d0 from NarrowText_13341e0.h and FixedText128baf0.cpp (this project, CC0-1.0).
 #pragma once
 
 #include <cstddef>

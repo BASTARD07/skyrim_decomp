@@ -1,8 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; BSSpinLockGuard from bscore/BSSpinLockGuard_199fa0.h; GPtr and BSScaleformManager pattern from bsscaleform/FreeFunction_1178880.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Viewport_11798b0, Renderer_11798b0, Wrapper_11798b0, Entry_11798b0, Manager_11798b0, GetManager_11784f0, g_width_33363cc, g_height_33363d0, g_scaleformManager_369b060, Function11798b0: GUESS(low) STANDIN
-// BSSpinLockGuard, BSSpinLock, GPtr, GFxDrawTextManager, GRefCountNTSImpl, BSScaleformManager, CopyTextManager, Release: from the included headers, labelled there
+// Viewport_11798b0, Renderer_11798b0, Wrapper_11798b0, Entry_11798b0, Manager_11798b0, GRefCountNTSImpl_11798b0, GPtr_11798b0, GFxDrawTextManager_11798b0, BSScaleformManager_11798b0, BeginDraw_1180d70, EndDraw_1181bb0, CopyTextManager, GetManager_11784f0, g_width_33363cc, g_height_33363d0, g_scaleformManager_369b060, Function11798b0, object: GUESS(low) STANDIN
+// Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GRefCountNTSImpl, BSScaleformManager, GFxDrawTextManager: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLockGuard, BSSpinLock: from the included header ../../bscore/BSSpinLockGuard_199fa0.h, labelled there
 #pragma once
 
 #include <cstddef>

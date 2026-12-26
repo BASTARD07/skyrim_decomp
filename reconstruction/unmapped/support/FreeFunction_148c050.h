@@ -1,7 +1,14 @@
 // Source exposure: mixed (sibling game-code names and body, through bscore/BSTArray_ce0a20.h; community declarations; the pinned image listing).
 // Code origin: adapted from bscore/BSTArray_ce0a20.h and bscore/CountedReference.h; the small source array and free function are written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SharedObject_148c050, SharedReference_148c050, SmallRefArray_148c050, ScrapRefArray_148c050, ReleaseObject_630200, ScrapAlloc_ce1010, ScrapRealloc_ce10a0, Function148c050, uiRefCount, pObject, count, inlineItem, heapItems, pHeap, pBuffer, iAllocSize, iSize: GUESS(low) STANDIN
+// SharedObject_148c050, SharedReference_148c050, SmallRefArray_148c050, ScrapAllocator_148c050, ScrapRefArray_148c050, ReleaseObject_630200, Function148c050, Items, QItems, uiRefCount, pObject, count, inlineItem, heapItems, pHeap, pBuffer, iAllocSize, iSize: GUESS(low) STANDIN
+// Allocate, Reallocate, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// ConstructItems, DestructItems, Clear, SetSize, QSize: SYMBOLS(tesv-2013-map)
+// ScrapRefArray_148c050::SetSize, ConstructItems, DestructItems: SIBLING(fo4-private@1b765c70, author-permission); the steps of the bodies, through bscore/BSTArray_ce0a20.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:425
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 #pragma once
 
 #include <cstdint>

@@ -3,7 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Holder_11fd7a0, ClearSingleton_11fd7a0, Shared11d7300, RefObj28_11fd7a0, SmartPtr28_11fd7a0, NiRefObj_11fd7a0, NiPtr_11fd7a0, g_singleton_11fd7a0: GUESS(low) STANDIN; original owners are unknown
 // BSTSmartPointer, BSIntrusiveRefCounted: declared and labelled in bscore/BSTSmartPointer.h
-// Adapted bodies: NiPtr_11fd7a0::~NiPtr_11fd7a0 and NiRefObj_11fd7a0::DecRefCount from BSCullingProcess_248530.h (this project, CC0-1.0).
+// NiPtr_11fd7a0::~NiPtr_11fd7a0, NiRefObj_11fd7a0::DecRef: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (same null-checked release)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (same null-checked release)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (interlocked decrement)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement)
+// Adapted bodies: NiPtr_11fd7a0::~NiPtr_11fd7a0 and NiRefObj_11fd7a0::DecRef follow BSCullingProcess_248530.h (this project, MIT).
 #pragma once
 
 #include <cstddef>
@@ -16,7 +21,9 @@
 class Shared11d7300 : public BSIntrusiveRefCounted
 {
 public:
+    // noexcept: the exception data of 0x11fd7a0 has a terminate state covering these teardown calls.
     ~Shared11d7300() noexcept;  // callee at 0x11d7300, declared only
+    // noexcept: sized deallocation is non-throwing under the C++ runtime and covered by the terminate state of 0x11fd7a0.
     static void operator delete(void* a_ptr, std::size_t a_size) noexcept;  // sized delete at 0x15a743c, declared only
 
     std::uint8_t unk08[0xA8];  // 08
@@ -58,7 +65,7 @@ public:
     // Decrements the reference count and returns the new value.
     std::uint32_t DecRef()
     {
-        // atomic decrement matches target lock xadd instruction
+        // Thread-safe atomic decrement of the shared reference count.
         return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));
     }
 

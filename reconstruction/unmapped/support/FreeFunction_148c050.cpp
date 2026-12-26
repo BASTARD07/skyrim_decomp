@@ -4,6 +4,10 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x148c050 Function148c050
 // Adapted bodies: ScrapRefArray_148c050::SetSize, ConstructItems, DestructItems from bscore/BSTArray_ce0a20.h; SharedReference_148c050::operator= from bscore/CountedReference.h.
+// ScrapRefArray_148c050::SetSize, ConstructItems, DestructItems: SIBLING(fo4-private@1b765c70, author-permission) SYMBOLS(tesv-2013-map); through bscore/BSTArray_ce0a20.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:425
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 #include "FreeFunction_148c050.h"
 
 // Resizes a_dst to match a_src and copies all counted object references element-wise.

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; declarations from the included FreeFunction_12b4840.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ProxyHandle_127cbd0, AsyncProxy_127cbd0, StubLog_127cbd0, StartOperation_127cbd0, NameRequest_127cbd0, kStr_127cbd0, Function127cbd0, number, handle, unk00, a_self, a_arg2, a_arg3, a_arg4, a_arg5, a_callback: GUESS(low) STANDIN
+// ProxyHandle_127cbd0, AsyncProxy_127cbd0, StubLog_127cbd0, StartOperation_127cbd0, NameRequest_127cbd0, kStr_127cbd0, Function127cbd0, number, handle, peer, lock, unk10, a_self, a_arg2, a_arg3, a_arg4, a_arg5, a_callback: GUESS(low) STANDIN
 // Function12b4840: from FreeFunction_12b4840.h, labelled there
 #pragma once
 
@@ -25,7 +25,9 @@ struct ProxyHandle_127cbd0
     // noexcept: the target's exception data has a terminate state covering handle cleanup.
     ~ProxyHandle_127cbd0() noexcept { Clear(); }
 
-    std::uint8_t unk00[0x18];  // 00
+    void*        peer;         // 00
+    void*        lock;         // 08
+    std::uint8_t unk10[0x08];  // 10
 };
 static_assert(sizeof(ProxyHandle_127cbd0) == 0x18, "ProxyHandle_127cbd0 size");
 

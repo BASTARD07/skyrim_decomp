@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSEffectShaderProperty, PrecacheTextures: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSEffectShaderProperty_11890d0: GUESS(low) STANDIN; named after BSEffectShaderProperty
 // EffectPass_11890d0, EffectConsts_11890d0, g_effectConsts_11890d0, flagC0, ptrE0, slots3D8, pass498, flag4A0, field4A4, ptr4A8, field674: GUESS(low)

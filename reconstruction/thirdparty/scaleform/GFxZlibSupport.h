@@ -1,8 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names through GFxZlibSupport; community headers through included zlib and Scaleform headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GFxZlibSupport: GUESS(low)
-// GFxZlibSupport::Func3: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxZlibSupport, GFxZlibSupport::Func3: CRASHLOGGER_PDB(59818@2026.10.24)
 // StreamBuffer, SetStreamPosition: from FreeFunction_d79cc0.h, labelled there
 // z_stream, z_streamp, uInt, Z_SYNC_FLUSH: from unmapped/support/FreeFunction_a9a030.h, labelled there
 // Z_OK_117e400, Z_STREAM_END_117e400, inflate_117e400, inflateEnd_117e400, InitZlibStream_117e400, ReadStream_117e400, LogZlibError_117e400, kStr_117e400_init, kStr_117e400_inflate, kStr_117e400_end: GUESS(low) STANDIN
