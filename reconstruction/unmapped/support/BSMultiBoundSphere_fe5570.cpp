@@ -5,6 +5,7 @@
 // 0xfe5570 BSMultiBoundSphere_fe5570::CheckBound
 // CI hash: 0xfe5570 ?CheckBound@BSMultiBoundSphere_fe5570@@UEBAIAEBVBSMultiBound@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_7_f2.cpp:87
+// BSMultiBoundSphere_fe5570::CheckBound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 // Adapted bodies: BSMultiBoundSphere_fe5570::CheckBound, from src/f4staging/f4blk_141cc0000_7_f2.cpp (0x141cc7600) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BSMultiBoundSphere_fe5570.h"
 

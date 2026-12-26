@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing, its strings and its RTTI; unmapped/support/FreeFunction_13052c0.h, unmapped/support/FreeFunction_14261c0.h, unmapped/support/ServiceRequest.h, unmapped/support/UniquePtr.h labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SessionResponse, SessionCallback, Slot1, Slot2, Clone, Session, SessionClient, SessionContext, RequestQueue1319d50, GetContext_12fc5f0, Submit_13485b0, Submit_1319670, RequestOptional, RequestSetting, NewRequest, CloneForSession: GUESS(low) STANDIN
-// Function1305590, Function1305850, Reset, FindSession_13050d0, IsReady_12fce70, g_noSession_3358030, a_request, client, queue, first, started, stopped, value, engaged, session, text, unk000, unk078, unk080, unk0000, unk1A53, unk1A55: GUESS(low)
+// SessionResponse, SessionCallback, Slot1, Slot2, Clone, Session, SessionClient, SessionContext, RequestQueue1319d50, GetContext_12fc5f0, Submit_13485b0, Submit_1319670, NewRequest, CloneForSession: GUESS(low) STANDIN
+// Function1305590, Function1305850, FindSession_13050d0, IsReady_12fce70, a_request, client, queue, first, started, stopped, session, text, unk000, unk078, unk080, unk0000, unk1A53, unk1A55: GUESS(low)
 // Obj13052c0: from unmapped/support/FreeFunction_13052c0.h, labelled there
 // Obj1319700, PendingRequest1319d50: only named here; labelled in unmapped/support/Obj1319700.h and unmapped/support/FreeFunction_1319d50.h
 // FixedText, gGlobalAllocFn, ServiceRequest, ServiceRequestBase, bnet::UniquePtr: declared and labelled in the included headers
@@ -51,50 +51,6 @@ public:
     std::uint32_t Function1305850();  // what main has as the free function Function1305850, on a view of its own
 };
 
-// A value that may be absent.
-template <class T>
-class RequestOptional
-{
-public:
-    // An optional with no value.
-    RequestOptional() :
-        engaged(false)
-    {}
-
-    // Copies the value if the other one holds one.
-    RequestOptional(const RequestOptional& a_other) :
-        engaged(false)
-    {
-        if (a_other.engaged) {
-            value = a_other.value;
-            engaged = true;
-        }
-    }
-
-    ~RequestOptional()
-    {
-        Reset();
-    }
-
-    // Destroys the value, when there is one, and marks it as absent.
-    void Reset()
-    {
-        if (engaged) {
-            value.~T();
-            engaged = false;
-        }
-    }
-
-    T    value;    // 00
-    bool engaged;  // after the value
-};
-
-// guess: the type of the setting that the requests leave out.
-struct RequestSetting
-{
-    std::uint8_t value;  // 00
-};
-
 // Where the client keeps its requests.
 struct RequestQueue1319d50
 {
@@ -128,9 +84,6 @@ struct SessionContext
     std::uint8_t unk1A55[0x1B];    // 1A55
     Client*      client;           // 1A70
 };
-
-// guess: what a failed session lookup is compared with.
-extern std::shared_ptr<Session> g_noSession_3358030;
 
 bool IsReady_12fce70();  // callee at 0x12fce70, declared only
 

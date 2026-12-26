@@ -6,7 +6,7 @@
 // Character, NiRefObject, NiPointer, _refCount, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAutoLock, event_source_send: from leaves/BSTEventSource.h, labelled there
 // BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// Character::Function6a6cb0, Holder6a6cb0, Object6a6cb0, Entry6a6cb0, Query6a6cb0, Function548320, holder38, lock, capacity, heap, local, count, index, arg, flag, unk00, unk0C, unk10, unk44, unk54, unkA8, GetEntries: STANDIN GUESS(low)
+// Character::Function6a6cb0, Holder6a6cb0, Holder6a6cb0::Unk_00, Holder6a6cb0::Unk_01, Holder6a6cb0::Unk_02, Object6a6cb0, Entry6a6cb0, Query6a6cb0, Function548320, holder38, lock, capacity, heap, local, count, index, arg, flag, unk00, unk0C, unk10, unk44, unk54, unkA8, GetEntries: STANDIN GUESS(low)
 // data, record: GUESS(low)
 // DataA549320, DataA549350: from unmapped/support/Obj549320.h and unmapped/support/Obj549350.h, labelled there
 #pragma once
