@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4.cpp:57
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/navmeshobstaclemanager.cpp:6046
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:337 (bUpdateAllObstacles and CurrentNavMeshTaskMap)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_b_f4_mbsscraparray-bstarray.cpp:442 (BSTHashMap::empty and BSTHashMap::size, the same bodies as the community ones)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_b_f4_mbsscraparray-bstarray.cpp:442 (BSTHashMap::empty and BSTHashMap::size, read for comparison; the bodies used here are the community ones in bscore/BSTHashMap_4c9920.h)
 // Update: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_frameTime3275608: GUESS(low); as in the merged units that have them
 // AutoMemContext, BSWriteLockGuard: declared in the included headers

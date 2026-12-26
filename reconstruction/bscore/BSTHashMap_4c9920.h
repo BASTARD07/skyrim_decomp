@@ -4,7 +4,7 @@
 // Adapted bodies: BSTHashMap::HasKey, from f4blk_140750000_7_f4_mbstarray.cpp:340 (CC0-1.0); BSTHashMap::size and BSTHashMap::empty, from CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:340
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ca2a40.cpp:17 (BSTAtomicValue)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_b_f4_mbsscraparray-bstarray.cpp:442 resembles BSTHashMap::empty (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_b_f4_mbsscraparray-bstarray.cpp:442 resembles BSTHashMap::empty (read for comparison; nothing was adapted from it; CC0-1.0)
 // BSTHashMap, entry_type::value, entry_type::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTHashMap::size, BSTHashMap::empty, BSTHashMap::_capacity, BSTHashMap::_free, BSTHashMap::_good, BSTHashMap::_sentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of its base BSTScatterTable there
 // entry_type::key, BSTHashMap::unk*, Key, hash, entry, BSTHashMap::entry_type, BSTHashMap::_entries, a_key: GUESS(low)
