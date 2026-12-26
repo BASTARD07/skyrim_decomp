@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,12 +26,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "da9760181b40fd0b72fca3d6bc7c4547b973d44e74efc3e7a657c1e4b421e36e",
+        "object_sha256": "2239ea01c1fb6658d66060b4f1b757873a508d2cc7f64bd67ccaa2c449248b42",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
           "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
           "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.h"
         ]
@@ -39,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51912243225,
     "rva": "0x8fb6c0",
     "schema": 2,
-    "source_sha256": "2bb6200be988e736466f86da3e68073b35a27fea2e41b8f41b7d3408a0c35f63",
+    "source_sha256": "aabf28b9a6878e94041b3e860eb8d081728639fa03b97fd9ed5e59914eb848fe",
     "status": "pass",
     "symbols": [
       "?SetZeroPitchMode@PlayerCamera@@QEAAX_N@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "87aef4943420b4e2ba689ba5bfa16d9a60d4f547ccdd787cef2e86ca5b1f0aaf",
           "code_sections": 2,
-          "object_sha256": "da9760181b40fd0b72fca3d6bc7c4547b973d44e74efc3e7a657c1e4b421e36e"
+          "object_sha256": "2239ea01c1fb6658d66060b4f1b757873a508d2cc7f64bd67ccaa2c449248b42"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
-          "source_revision": "2bb6200be988e736466f86da3e68073b35a27fea2e41b8f41b7d3408a0c35f63"
+          "source_revision": "aabf28b9a6878e94041b3e860eb8d081728639fa03b97fd9ed5e59914eb848fe"
         },
         "symbol_map_sha256": "446b7c47b0d57989e8f36e9b3106833985b3678c14049b16ad4b5a021e394b9c",
         "target": {
@@ -201,12 +202,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
-    "digest": "2bb6200be988e736466f86da3e68073b35a27fea2e41b8f41b7d3408a0c35f63",
+    "digest": "aabf28b9a6878e94041b3e860eb8d081728639fa03b97fd9ed5e59914eb848fe",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
       "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
       "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.h"
     ]
