@@ -131,7 +131,8 @@ static_assert(offsetof(BSFaceGenAnimationData, exprOverride) == 0x21E, "BSFaceGe
 extern BSTArray<BSFaceGenKeyframeMultiple*, BSTArrayHeapAllocator> g_faceGenShared31e1128;
 extern SpinLock6437f0                                              g_faceGenLock31e1140;
 
-// Takes one element out of an array and closes the gap; the block stays.
+// Takes one element out of an array and closes the gap; the block stays. Unlike BSTArray::RemoveAt in
+// bssystem/QueuedPromoteQuestTask_3e0a50.h it does not treat an array of one element on its own.
 template <class T, class Allocator>
 inline void RemoveAt(BSTArray<T, Allocator>& a_array, std::uint32_t a_index)
 {

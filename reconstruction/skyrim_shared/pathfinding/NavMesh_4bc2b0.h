@@ -14,7 +14,7 @@
 // BSTScatterTableIterator, entry, last: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshVertex, BSNavmeshVertex::location, BSNavmeshTriangle, vertices, triangles, triangleFlags, traversalFlags, BSNavmeshTriangleEdgePortal, otherMeshID, triangle, edgeIndex, BSNavmeshEdgeExtraInfo, type, portal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangleDoorPortal, door, owningTriangleIndex, BSNavmeshClosedDoorInfo, triangleIndex, BSNavmeshCoverEdge, data, BSNavmeshGrid, gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QNavmeshID, extraEdgeInfo, doorPortals, closedDoors, coverArray, meshGrid, obstacles, triangleToObstacleMap, BSNavmesh::unk0F0, parentCell, BSNavmesh::unk110, _refCount, BSNavmeshObstacleData, BSNavmeshObstacleUndoData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QNavmeshID, extraEdgeInfo, doorPortals, closedDoors, coverArray, meshGrid, obstacles, triangleToObstacleMap, BSNavmesh::unk0F0, parentCell, BSNavmesh::unk110, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, IncRefCount, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/NiRefObject.h has no count, and gamebryo/nimain/NiPointer.h does not go together with bsscript/Actor_6c5220.h
 // GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::SetAt, table: GUESS(low)
@@ -62,7 +62,7 @@ public:
         }
     }
 
-    // volatile: changed only through the interlocked intrinsics
+    // volatile: declared so in the merged gamebryo/nimain/NiPointer.h; several threads may change the count
     volatile long _refCount;  // 08
     std::uint32_t unk0C;      // 0C
 };

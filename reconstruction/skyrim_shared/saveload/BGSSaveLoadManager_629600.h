@@ -33,11 +33,12 @@ struct RaceSexMenuEvent
 
 TESForm* LookupByEditorID(const char* editorID);  // callee at 0x1e5a30
 
+// The next two are operations of BSFixedString which the shared bscore/BSFixedString.h does not declare.
+// guess: whether a string is empty.
 bool IsEmptyeb1270(const BSFixedString& a_text);  // callee at 0xeb1270
 extern const char g_emptyText1b58020[];           // rva: 0x1b58020
 
-// The move assignment BSFixedString::operator=(BSFixedString&&), which the shared bscore/BSFixedString.h does not declare: the two
-// strings change places.
+// The move assignment BSFixedString::operator=(BSFixedString&&): the two strings change places.
 BSFixedString& MoveAssigneb1250(BSFixedString& a_string, BSFixedString&& a_rhs);  // callee at 0xeb1250
 
 // The text of a string, or the empty text while it has none.

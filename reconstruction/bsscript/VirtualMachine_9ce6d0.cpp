@@ -43,6 +43,7 @@ void Function9ce6d0(BSScript::IVirtualMachine* a_vm)
             if (letter != '\r' && letter != '\n' && length < kMaxPath) {
                 line[length++] = letter;
             } else {
+                // NOTE: original; when the line is full, its last character and the present one are lost
                 line[length > kLastPlace ? kLastPlace : length] = 0;
                 if (line[0] != 0) {
                     Function9cf100(line, a_vm);

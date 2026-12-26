@@ -23,6 +23,7 @@ void BookMenu::GetIMGTagFilename(char* a_bookText, std::uint32_t a_strLength, st
             for (std::uint32_t scan = nameStart + kImagePrefixLength + 1; scan <= nameEnd; ++scan) {
                 a_bookText[scan] = static_cast<char>(BSResource::RemapTable::QInstance().RemapChar(a_bookText[scan]));
             }
+            // NOTE: original; the search covers all the text that follows, so the prefix of a later picture counts as well
             if (BSstristr(a_bookText + nameStart, g_imagePrefix196ffa4, kImagePrefixLength)) {
                 nameStart += kImagePrefixLength;
             }

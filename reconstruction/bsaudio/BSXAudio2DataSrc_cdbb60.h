@@ -17,12 +17,10 @@
 // SoundMessageList: CRASHLOGGER_PDB(59818@2026.10.24); as there
 // NewMessage, IsRunning, kFlagRunning: GUESS(low); as there
 // Functioncca610, g_soundExtensions_20cc938, g_soundExtension_3273b58, g_soundExtension_3273b68: GUESS(low); the names the merged units bsscript/GameFunctions_351e70.h and bssystem/SoundExtension_e3de0.h use
-// StreamBase::Open: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/VirtualMachine_9ce6d0.h
 // StreamBase::DecRef, IsWritable, kRefCountBeg, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functionccc3d0, kMaxCurveValue, kUnk1BBit, IsUnk1BSet, kStreamedMask, IsStreamed, kOpenBits, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, a_array, Malloc, uiStreamingThreshold, kAudioFlag, a_file, a_extension, a_folder, a_id, a_stream, a_functor, a_fileID, a_buffer, a_size, a_offset, a_flags, unkNN: GUESS(low)
+// Functionccc3d0, kMaxCurveValue, kUnk1BBit, IsUnk1BSet, kStreamedMask, IsStreamed, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, a_array, Malloc, uiStreamingThreshold, kFlag8, a_file, a_extension, a_folder, a_id, a_stream, a_functor, a_fileID, a_buffer, a_size, a_offset, a_flags, unkNN: GUESS(low)
 // AsyncStream::StartPacketAlignedBufferedRead, id: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:44 resembles StreamBase::IsWritable (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:73 resembles StreamBase::Open (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSAudioManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the same text as in bsaudio/BSAudioManager_ccc3d0.h, whose NiPointer does not go together with bsscript/Actor_6c5220.h
 #pragma once
@@ -84,14 +82,12 @@ namespace BSResource
     };
     static_assert(sizeof(ID) == 0xC, "BSResource::ID size");
 
-    // Root of the resource streams; the reference count lives in the upper bits of flags. Written alike in
-    // bsscript/VirtualMachine_9ce6d0.h, the one that uses Open.
+    // Root of the resource streams; the reference count lives in the upper bits of flags. bsscript/VirtualMachine_9ce6d0.h
+    // declares it too, with the method that opens a stream at once.
     class StreamBase
     {
     public:
         static constexpr long kWritable = 1 << 0;
-        // The three bits above it say how the stream is open.
-        static constexpr long kOpenBits = 0xE;
         static constexpr long kRefCountBeg = 0x1000;
         static constexpr long kRefCountMask = ~0xFFF;
 
@@ -111,13 +107,6 @@ namespace BSResource
                 previous = flags;
                 // atomic compare-exchange: streams are shared between threads
             } while (_InterlockedCompareExchange(&flags, previous | a_flags, previous) != previous);
-        }
-
-        // Marks the stream as open and opens it.
-        ErrorCode Open()
-        {
-            SetFlags(kOpenBits);
-            return DoOpen();
         }
 
         // Drops one reference and returns the count bits that are left.
@@ -156,7 +145,8 @@ namespace BSResource
             void*         pCurrent;      // 20
         };
 
-        static constexpr long kAudioFlag = 8;
+        // One of the three bits that say how the stream is open.
+        static constexpr long kFlag8 = 1 << 3;
 
         // Starts a read into a buffer unless the stream is one to write to.
         ErrorCode StartPacketAlignedBufferedRead(PacketAlignedBuffer* a_buffer, std::uint64_t a_size, std::uint64_t a_offset)

@@ -28,7 +28,7 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& a_fileID)
     if (finder.ErrCode == BSResource::ErrorCode::kNone && *finder.rspStream)
     {
         BSResource::AsyncStream* const stream = spAsyncStream.get();
-        stream->SetFlags(BSResource::AsyncStream::kAudioFlag);
+        stream->SetFlags(BSResource::AsyncStream::kFlag8);
         if (stream->DoOpen() == BSResource::ErrorCode::kNone)
         {
             std::uint32_t size = spAsyncStream->totalSize;

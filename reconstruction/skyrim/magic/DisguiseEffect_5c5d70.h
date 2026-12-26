@@ -67,7 +67,7 @@ public:
         }
     }
 
-    // volatile: changed only through the interlocked intrinsics
+    // volatile: declared so in the merged gamebryo/nimain/NiPointer.h; several threads may change the count
     volatile long _refCount;  // 08
     std::uint32_t unk0C;      // 0C
 };

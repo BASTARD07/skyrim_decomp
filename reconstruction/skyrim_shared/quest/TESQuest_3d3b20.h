@@ -7,7 +7,8 @@
 // BGSScene: EXE_RTTI STANDIN; partial view
 // ScriptEventSourceHolder, BGSEventProcessedEvent, TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent, TESCellReadyToApplyDecalsEvent, TESCombatEvent, TESContainerChangedEvent, TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFastTravelEndEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent, TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESPlayerBowShotEvent, TESQuestInitEvent, TESQuestStageEvent, TESQuestStageItemDoneEvent, TESQuestStartStopEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneActionEvent, TESSceneEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESSwitchRaceCompleteEvent, TESTopicInfoEvent, TESTrapHitEvent, TESTriggerEnterEvent, TESTriggerEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESWaitStartEvent, TESWaitStopEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the order of the bases as in RE/S/ScriptEventSourceHolder.h
 // SendQuestStartStop: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetSingleton, TESQuestStartStopEvent, TESQuestStartStopEvent::formID, started, unk05, BGSQuestInstanceText, id, stringData, valueData, journalStage, journalStageItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor of the texts is merged as Obj398e80 in unmapped/support/Obj398e80.h
+// GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/ScriptEventSourceHolder_1da8f0.h
+// TESQuestStartStopEvent, TESQuestStartStopEvent::formID, started, unk05, BGSQuestInstanceText, id, stringData, valueData, journalStage, journalStageItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor of the texts is merged as Obj398e80 in unmapped/support/Obj398e80.h
 // TESObjectREFR_Events, Function3a8060, a_start, a_flag, a_questID, unkNN: GUESS(low)
 // TESQuest and its methods 0x3d3b20, StopAllScenes and FreeCurrentInstanceData, BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; TESForm: from bsscript/Actor_6c5220.h; BSTEventSource: from bsscript/Actor_6ad970.h; labelled there
 // ScriptEventSourceHolder::Function6c2af0, a_actor, a_baseObject, a_uniqueID, a_originalRefr, a_equipped: GUESS(low); the call as in skyrim_shared/actors/Actor_6d4260.h
@@ -141,28 +142,23 @@ class ScriptEventSourceHolder :
     public BSTEventSource<TESFastTravelEndEvent>
 {
 public:
-    // The only holder, made on first use; the separate copy of this function is at 0x1da8f0.
-    static ScriptEventSourceHolder* GetSingleton()
-    {
-        static ScriptEventSourceHolder holder;
-        return &holder;
-    }
+    ScriptEventSourceHolder();  // callee at 0x1acfc0
+    ~ScriptEventSourceHolder();
 
     void Function6c2af0(const NiPointer<TESObjectREFR>& a_actor, FormID a_baseObject, std::uint16_t a_uniqueID, FormID a_originalRefr,
                         bool a_equipped);  // callee at 0x6c2af0
-
-private:
-    ScriptEventSourceHolder();   // callee at 0x1acfc0
-    ~ScriptEventSourceHolder();
 };
 static_assert(sizeof(ScriptEventSourceHolder) == 0x1290, "ScriptEventSourceHolder size");
+
+// The only holder, made on first use.
+ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 
 namespace TESObjectREFR_Events
 {
     // Sends the event that a quest starts or stops.
     inline void SendQuestStartStop(std::uint32_t a_questID, bool a_start, bool a_flag)
     {
-        ScriptEventSourceHolder* const holder = ScriptEventSourceHolder::GetSingleton();
+        ScriptEventSourceHolder* const holder = GetScriptEventSourceHolder();
         const TESQuestStartStopEvent   event{ a_questID, a_start, a_flag };
         holder->BSTEventSource<TESQuestStartStopEvent>::SendEvent(&event);
     }

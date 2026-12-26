@@ -6,8 +6,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_o2.cpp:496
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_7_o2.cpp:509
 // 0x3d3b20 TESQuest::ShutDown
-// Adapted bodies: ShutDown, StopAllScenes, FreeCurrentInstanceData and the array from the cited sibling sources (CC0-1.0); GetSingleton from the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp
+// Adapted bodies: ShutDown, StopAllScenes, FreeCurrentInstanceData and the array from the cited sibling sources (CC0-1.0); GetScriptEventSourceHolder from the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp
 #include "TESQuest_3d3b20.h"
+
+// The only holder, made on first use; the body is that of the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp.
+inline ScriptEventSourceHolder* GetScriptEventSourceHolder()
+{
+    static ScriptEventSourceHolder holder;
+    return &holder;
+}
 
 // Ends the quest: its scenes stop, the scripts hear of it, and the data of this run goes unless it is to be kept once more.
 void TESQuest::ShutDown()

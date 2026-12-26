@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_7_o2.cpp:1276 (CombatPathUtilities::CreatePath)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401acc00.cpp:215 resembles ItemAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included bsscript/Actor_6b6a90.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // CombatPath, CombatPathT, CombatPathRequestWeightedMultiGoal, CombatPathDestinationRefs, CombatPathingRequest, CombatPathingRequestMultiGoal: STANDIN EXE_RTTI
 // CombatPathUtilities, CombatPathUtilities::CreatePath, apActor, arReferenceArray, arCostArray, CombatPathRequestMultiGoal, CombatPathDestinationRef, CombatPathRequestWeightedMultiGoal::CostArray, CombatPathDestinationRefs::ReferenceArray, CombatPathDestinationRef::hRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath::CombatPath, CombatPath::actorHandle, CombatPath::state, CombatPath::lastState, CombatPath::speed, CombatPath::pathRetryTimer, CombatPath::timer, CombatPath::speedController: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -333,7 +333,7 @@ public:
     virtual bool           CheckCustomSkillUseConditions() const;                     // 17
     virtual float          GetCustomSkillUseMagnitudeMultiplier(float a_mult) const;  // 18
 
-    // Turns the use of a spell with a custom rule into use of its skill, once.
+    // Turns the use of a spell with a custom rule into use of its skill: once, or for as long as a held spell is cast.
     void DoStandardCustomSkillUsage(float a_secondsElapsed);  // compared: 0x5bd8f0
 
     const EffectSetting* GetBaseObject() const;  // callee at 0x5bb090

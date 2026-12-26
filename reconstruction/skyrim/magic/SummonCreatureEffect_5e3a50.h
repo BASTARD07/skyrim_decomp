@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_5_f4.cpp:193
 // SummonCreatureEffect::DoSummon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SummonCreatureEffect, SummonCreatureEffect::location, SummonCreatureEffect::rotation, SummonCreatureEffect::commandedActor, SummonCreatureEffect::unkAC, SummonCreatureEffect::summonPlacementEffect, SummonCreatureEffect::unkB8, SummonCreatureEffect::unkB9, SummonPlacementEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDataHandler, TESDataHandler::CreateReferenceAtLocation, a_base, a_rotation, a_targetCell, a_selfWorldSpace, a_alreadyCreatedRef, a_primitive, a_forcePersist, a_arg11, BGSPrimitive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the ninth argument is a null pointer here, the community header has a reference to a handle
+// TESDataHandler, TESDataHandler::CreateReferenceAtLocation, a_base, a_rotation, a_targetCell, a_selfWorldSpace, a_alreadyCreatedRef, a_primitive, a_forcePersist, a_arg11, BGSPrimitive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the eighth argument is a null pointer here, the community header has a reference to a handle
 // TESDataHandler::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_dynamicPersistence219e5b8, SOUND_LEVEL, kLevel0, a_reference, a_promoter, a_level, a_unk08, TESDataHandler::singleton: GUESS(low)
 // owner, creature, cell, creatureRef, creatureHandle, ref, actor, deleteCreature, process: GUESS(low)

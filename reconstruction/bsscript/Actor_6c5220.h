@@ -28,7 +28,6 @@
 // TESForm, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsFormTypeChild, TESForm::Activate, TESForm::SetFormID, TESForm::GetObjectTypeName, TESForm::QAvailableInGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mod, a_createEditorID, a_arg2, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_targetRef, a_activatorRef, a_targetCount, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of the methods above
 // TESForm::GetFormID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, FormID, TESFileContainer, TESFileContainer::array, TESFileArray, FORM, FORM_GROUP, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FormType::Activator, FormType::Container, FormType::Static, FormType::StaticCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, boundData, NiNPShortPoint3, NiPoint3, OBJ_REFR, objectReference, angle, location, TESFullName, GetFullNameLength, GetFullName, fullName, BGSKeyword, BGSKeywordForm, keywords, numKeywords, TESDescription, fileOffset, descriptionText, TESTexture, textureName, TESIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them
 // GetCoordinates, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::grassCreateLock, TESObjectCELL::grassTaskLock, kIsInteriorCell, IsInteriorCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // ExtraDataList, TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, MagicTarget, SpellDispelData, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them, slots counted in its class tables
@@ -40,10 +39,10 @@
 // AITimeStamp, timeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ModActorValue, DamageCanBePositive, GetModifiers, AddModifiers, IsDeleted, IsSkyMarker, IsCasting, Repath, SetupGraphTweener: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsBeingRidden, QMountCanEnterCombat, IsInSittingSleepingState, UpdateCombatData, StartFlight, StopFlight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, ExtraDataList::GetPackage, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetActorMover, GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged skyrim_shared/refs/TESObjectREFR_22b2c0.h gives the second a form type that its body ignores and that no caller in the merged units passes
 // Modifiers, Modifiers::GetAllZero, Modifiers::values: from unmapped/support/Modifiers_6e2a10.h, labelled there
-// Function2eeba0, Function2ffa40, Function687450, Function6874a0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
+// Function2eeba0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
 // GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
@@ -404,11 +403,7 @@ static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 enum class FormType : std::uint8_t
 {
     Spell = 0x16,
-    Activator = 0x18,
-    Container = 0x1C,
     Door = 0x1D,
-    Static = 0x22,
-    StaticCollection = 0x23,
     Reference = 0x3D,
     ActorCharacter = 0x3E,
     Shout = 0x77
@@ -539,7 +534,7 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-// Partial view: the virtual functions are left out.
+// Partial view: the virtual functions of its own are left out.
 class BGSKeywordForm : public BaseFormComponent
 {
 public:
@@ -652,7 +647,6 @@ public:
     bool Function15ad80(ExtraDataList* a_other, bool a_flag);  // callee at 0x15ad80, guess: whether the lists differ in something this one has
     void SetCount(std::uint16_t a_count);  // callee at 0x160760
     std::int16_t GetCount() const;  // callee at 0x1648f0
-    TESPackage* GetPackage();  // callee at 0x164cc0
     const char* Function164eb0() const;  // callee at 0x164eb0
     BSExtraData* GetAliasInstanceArray() const;  // callee at 0x1728d0
     BSExtraData* Add(BSExtraData* a_extra);  // callee at 0x17e0e0
@@ -738,7 +732,6 @@ public:
     void SetPosition(const NiPoint3& a_pos);  // callee at 0x2f0ef0
     TESWorldSpace* GetWorldSpace() const;  // callee at 0x2f3e00
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
-    bool Function2ffa40() const;  // callee at 0x2ffa40
     TESForm* GetOwner() const;  // callee at 0x300440
     bool IsAnOwner(const Actor* a_actor, bool a_checkFactions, bool a_checkBase) const;  // callee at 0x300cf0
     float Function300ee0() const;  // callee at 0x300ee0
@@ -942,8 +935,6 @@ public:
     void UpdateCombatData();  // callee at 0x675600
     bool IsInSittingSleepingState(bool a_includeTransitions);  // callee at 0x679460
     ObjectRefHandle GetCurrentTarget();  // callee at 0x67f470
-    float Function687450();  // callee at 0x687450
-    float Function6874a0();  // callee at 0x6874a0
     void UpdateProcessLevel(bool* a_outDelete, bool a_flagB, bool a_flagC);  // callee at 0x688740; tells through a_outDelete whether the actor should go again
     void StartFlight(FLY_STATE a_flyState);  // callee at 0x6a4530
     void StopFlight(bool a_now);  // callee at 0x6a46b0

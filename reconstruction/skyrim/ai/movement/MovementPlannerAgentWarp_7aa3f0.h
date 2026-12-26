@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing; community headers through the included ones).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included bsscript/Actor_6b6a90.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_e_o2.cpp:157
 // MovementPlannerAgentWarp, MovementPlannerAgent, MovementAgent, IMovementPlannerAgent, IPipelineStageInterface, IMovementSetWarp: EXE_RTTI STANDIN; partial views, bases, slot counts and pure slots as in the class tables of the image
 // MovementPlannerAgentWarp::BuildForwardRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

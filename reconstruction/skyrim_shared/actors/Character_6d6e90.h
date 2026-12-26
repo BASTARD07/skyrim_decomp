@@ -6,8 +6,7 @@
 // TESShout::Function388040, TESShout::Function388080: GUESS(low); as in skyrim_shared/dialogue/TESShout_388040.h and TESShout_388080.h
 // BGSEquipType, BGSEquipType::equipSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSEquipSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, Character and its method 0x6d6e90, TESForm, TESFullName, TESDescription: from bsscript/Actor_6c5220.h; MagicItem, BGSMenuDisplayObject: from skyrim/magic/ActiveEffect_5bd8f0.h; ScriptEventSourceHolder: from quest/TESQuest_3d3b20.h; labelled there
+// Actor, Character and its method 0x6d6e90, TESForm, TESFullName, TESDescription: from bsscript/Actor_6c5220.h; MagicItem, BGSMenuDisplayObject: from skyrim/magic/ActiveEffect_5bd8f0.h; ScriptEventSourceHolder, GetScriptEventSourceHolder: from quest/TESQuest_3d3b20.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -37,7 +36,3 @@ public:
     void Function388040();  // callee at 0x388040
     void Function388080();  // callee at 0x388080
 };
-
-// The out-of-line copy of ScriptEventSourceHolder::GetSingleton in quest/TESQuest_3d3b20.h; this function calls it.
-ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
-

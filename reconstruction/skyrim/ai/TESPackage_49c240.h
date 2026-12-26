@@ -1,16 +1,15 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the sibling TESPackage::IsTargetAtLocation (f4blk_140710000_c_f2.cpp:121); its closer counterpart (f4blk_140710000_c_f5.cpp:198) was read after the match, names from it are labelled; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:333 (declares GetTargValue)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_c_f2.cpp:121
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_c_f5.cpp:198
 // TESPackage: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases from the run-time type information, members from the community headers
 // TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, TESPackage::packData, TESPackage::data, TESPackage::packLoc, TESPackage::packTarg, TESPackage::idleCollection, TESPackage::packSched, TESPackage::packConditions, TESPackage::combatStyle, TESPackage::ownerQuest, TESPackage::onBegin, TESPackage::onEnd, TESPackage::onChange, TESPackage::procedureType, TESPackage::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_DATA::interruptOverrideType, PACKAGE_DATA::maxSpeed, PACKAGE_DATA::foBehaviorFlags, PACKAGE_DATA::packageSpecificFlags, PACKAGE_PROCEDURE_TYPE, PACKAGE_PROCEDURE_TYPE::kSpectator, PACKAGE_PROCEDURE_TYPE::kInGameDialogue, PackageTarget, PackageTarget::targType, PackageTarget::target, PackageTarget::value, PACK_SCHED_DATA, PACK_SCHED_DATA::month, PACK_SCHED_DATA::dayOfWeek, PACK_SCHED_DATA::date, PACK_SCHED_DATA::hour, PACK_SCHED_DATA::minute, PACK_SCHED_DATA::duration, PackageSchedule, PackageSchedule::psData, PackageEventAction, PackageEventAction::TopicData, TopicData::type, TopicData::topic, PackageEventAction::idle, PackageEventAction::type, PackageEventAction::topic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_DATA::interruptOverrideType, PACKAGE_DATA::maxSpeed, PACKAGE_DATA::foBehaviorFlags, PACKAGE_DATA::packageSpecificFlags, PACKAGE_PROCEDURE_TYPE, PACKAGE_PROCEDURE_TYPE::kInGameDialogue, PackageTarget, PackageTarget::targType, PackageTarget::target, PackageTarget::value, PACK_SCHED_DATA, PACK_SCHED_DATA::month, PACK_SCHED_DATA::dayOfWeek, PACK_SCHED_DATA::date, PACK_SCHED_DATA::hour, PACK_SCHED_DATA::minute, PACK_SCHED_DATA::duration, PackageSchedule, PackageSchedule::psData, PackageEventAction, PackageEventAction::TopicData, TopicData::type, TopicData::topic, PackageEventAction::idle, PackageEventAction::type, PackageEventAction::topic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESPackage::IsTargetAtSecondLocation, TESPackage::GetPackageRadiusActorToRefTarget, TESPackage::GetLocationWorld, TESPackage::GetLocationCell, TESPackage::GetSecondLocationCoord, TESPackage::GetSecondLocationReference, PackageTarget::GetTargValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESPackage::IsTargetAtSecondLocation, TESPackage::GetLocationWorld, TESPackage::GetLocationCell, TESPackage::GetSecondLocationCoord, TESPackage::GetSecondLocationReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_radius: GUESS(low)
-// IsSameSpace, a_cell, a_world, a_otherCell, a_otherWorld: GUESS(low); the steps of f4blk_140710000_c_f5.cpp:198 in a function of their own
+// IsSameSpace, a_cell, a_world, a_otherCell, a_otherWorld: GUESS(low); f4blk_140710000_c_f5.cpp:198, read after the match, has the same steps written out
 // TESPackageData: EXE_RTTI STANDIN
 // PrimaryData, PrimaryData::primary, DialogueData, DialogueData::first, DialogueData::second, WeaponData, WeaponData::value: STANDIN GUESS(low); from the merged unit skyrim/ai/TESPackage_4972b0.cpp
 // PACKAGE_PROCEDURE_TYPE::kFollow, PACKAGE_PROCEDURE_TYPE::kEat, PACKAGE_PROCEDURE_TYPE::kUseItemAt, PACKAGE_PROCEDURE_TYPE::kAmbush, PACKAGE_PROCEDURE_TYPE::kDialogue, PACKAGE_PROCEDURE_TYPE::kUseWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -73,7 +72,6 @@ enum class PACKAGE_PROCEDURE_TYPE : std::uint8_t
     kAmbush = 9,
     kDialogue = 15,
     kUseWeapon = 16,
-    kSpectator = 24,
     kInGameDialogue = 28
 };
 
@@ -118,8 +116,6 @@ struct WeaponData : TESPackageData
 class PackageTarget
 {
 public:
-    std::int32_t        GetTargValue() const;       // callee at 0x4a5ba0
-
     std::int8_t   targType;  // 00
     std::uint8_t  unk01;     // 01
     std::uint16_t unk02;     // 02
@@ -176,8 +172,7 @@ public:
     virtual bool IsTargetAtLocation(Actor* a_actor, std::int32_t a_arg2);                                        // 3E
     virtual bool IsPackageOwner(Actor* a_actor);                                                                 // 3F
 
-    bool  IsTargetAtSecondLocation(Actor* a_actor, float a_radius);          // compared: 0x49c240
-    float GetPackageRadiusActorToRefTarget(Actor* a_actor, bool a_arg2) const;  // compared: 0x49e410
+    bool IsTargetAtSecondLocation(Actor* a_actor, float a_radius);  // compared: 0x49c240
 
     // The location that the data of this kind of package keeps, or null. The body follows the merged unit
     // skyrim/ai/TESPackage_4972b0.cpp, which compares it.
