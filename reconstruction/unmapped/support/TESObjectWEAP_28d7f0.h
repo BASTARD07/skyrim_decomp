@@ -2,8 +2,8 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectWEAP_28d7f0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of TESObjectWEAP
-// impactDataSet, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kHasScope, unk008, unk0AF, scope, unk0D0: GUESS(low)
+// impactDataSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kHasScope, flags, unk008, unk0AF, scope, unk0D0: GUESS(low)
 // TESModel, BGSPreloadable, QueueModelsImpl, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, BGSImpactDataSet, AddRequest, BSModelDB, DBTraits, ArgsType, arQueued, aePriority, apParent: from the included headers, labelled there
 #pragma once
 
