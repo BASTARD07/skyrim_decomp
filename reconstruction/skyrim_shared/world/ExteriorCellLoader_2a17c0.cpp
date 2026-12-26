@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x2a17c0 ExteriorCellLoader::Initialize
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_c_f4.cpp:528 NiControllerManager::NiControllerManager (another function that makes one object) (CC0-1.0); opened while drafting, nothing adapted
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_c_f4.cpp:764 NiControllerManager::NiControllerManager (another function that makes one object) (CC0-1.0); opened while drafting, nothing adapted
 // Adapted bodies: none
 // The names come from the included header, labelled there.
 #include "ExteriorCellLoader_2a17c0.h"

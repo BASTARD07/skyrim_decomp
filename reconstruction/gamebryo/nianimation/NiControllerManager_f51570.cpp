@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xf51570 NiControllerManager::ClearCumulativeAnimations
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_e_o2.cpp:452 NiControllerManager::ClearCumulativeAnimations (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_e_o2.cpp:607 NiControllerManager::ClearCumulativeAnimations (CC0-1.0)
 // Adapted bodies: NiControllerManager::ClearCumulativeAnimations, NiBlendAccumTransformInterpolator::ClearAccumulatedTransform
 // controller, interpolator, blend: GUESS(low)
 #include "NiControllerManager_f51570.h"

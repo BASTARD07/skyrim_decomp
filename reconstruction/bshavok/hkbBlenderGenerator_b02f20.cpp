@@ -5,7 +5,7 @@
 // 0xb02f20 hkbBlenderGenerator::getInternalState
 // 0xb030b0 hkbBlenderGenerator::setInternalState
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_9_o2.cpp:765 (the function that copies the state out) (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_a_o2.cpp:7 hkbBlenderGenerator::setInternalState (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_a_o2.cpp:44 hkbBlenderGenerator::setInternalState (CC0-1.0)
 // Adapted bodies: hkbBlenderGenerator::getInternalState, hkbBlenderGenerator::setInternalState, HavokArrayCopy::Copy (in HavokArrayCopy.h)
 // state: GUESS(low)
 #include "hkbBlenderGenerator_b02f20.h"

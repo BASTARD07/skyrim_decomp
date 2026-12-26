@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 // 0xaf50e0 hkbStateMachine::isThereNextClosestStateId
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_c_o2.cpp:7 hkbStateMachine::isThereNextClosestStateId (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_c_o2.cpp:30 hkbStateMachine::isThereNextClosestStateId (CC0-1.0)
 // Adapted bodies: hkbStateMachine::isThereNextClosestStateId
 // minStateId, maxStateId, goesDown, candidateId: GUESS(low)
 #include "hkbStateMachine_af50e0.h"

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 // 0xbf61f0 hkaDefaultAnimationControl::getFutureTime
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1418d0000_f_f2.cpp:108 hkaDefaultAnimationControl::getFutureTime (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1418d0000_f_f2.cpp:297 hkaDefaultAnimationControl::getFutureTime (CC0-1.0)
 // Adapted bodies: hkaDefaultAnimationControl::getFutureTime
 // The names come from the included header, labelled there.
 #include "hkaDefaultAnimationControl_bf61f0.h"

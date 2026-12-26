@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 // 0xb1da70 hkbClipGeneratorUtils::blendInFloatSlots
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419a0000_c_f2.cpp:8 hkbClipGeneratorUtils::blendInFloatSlots (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419a0000_c_f2.cpp:23 hkbClipGeneratorUtils::blendInFloatSlots (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/memory/system/hkmemorysystem.cpp:216 (similar body: min2, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00940000_o2.cpp:22316 (similar body: min2, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140250000_4_o2.cpp:1027 (similar body: min2, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: hkbClipGeneratorUtils::blendInFloatSlots
 // kMaxReal, min2, a_left, a_right, identity, slot, numPrevious, previousWeight: GUESS(low)
 #include "hkbClipGeneratorUtils_b1da70.h"

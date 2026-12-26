@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x8dc6a0 CombatPathState8dc6a0::SaveGame
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_6_f4.cpp:130 CombatProblematicTargets::SaveGame (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_6_f4.cpp:273 CombatProblematicTargets::SaveGame (CC0-1.0)
 // Adapted bodies: the part of CombatPathState8dc6a0::SaveGame that writes the problematic targets
 // count, problematic, refr: GUESS(low)
 #include "CombatPathState8dc6a0.h"

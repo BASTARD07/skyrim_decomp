@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x817830 CombatTarget::Merge
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_4_o2.cpp:218 CombatTarget::Merge (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_4_o2.cpp:268 CombatTarget::Merge (CC0-1.0)
 // Adapted bodies: CombatTarget::Merge
 // The names come from the included header, labelled there.
 #include "CombatTarget_817830.h"

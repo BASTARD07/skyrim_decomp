@@ -1,7 +1,7 @@
 // Source exposure: mixed (run-time type information; sibling decompilation code; the pinned image listing).
 // Code origin: adapted in part from the sibling body cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_b_o2.cpp:968 hkAlgorithm::quickSortRecursive (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_b_o2.cpp:1012 hkAlgorithm::quickSortRecursive (CC0-1.0)
 // Adapted bodies: hkAlgorithm::quickSortRecursive
 // hkDefaultMemoryTracker: EXE_RTTI
 // ClassAlloc, typeName, size, flags, hkAlgorithm, quickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

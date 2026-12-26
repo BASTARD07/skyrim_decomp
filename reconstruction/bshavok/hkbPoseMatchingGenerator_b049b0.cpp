@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 // 0xb049b0 hkbPoseMatchingGenerator::isValid
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_c_o2.cpp:318 hkbPoseMatchingGenerator::isValid (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_c_o2.cpp:376 hkbPoseMatchingGenerator::isValid (CC0-1.0)
 // Adapted bodies: hkbPoseMatchingGenerator::isValid
 // g_rootBoneIndexPath19dd2e0, g_otherBoneIndexPath19d0958, g_anotherBoneIndexPath19d0968, g_pelvisIndexPath19d0a38, g_missingBoneIndicesError19e43d0, g_repeatedBoneIndicesError19e4400, bindingSet, hasRootBone, hasOtherBone, hasAnotherBone, hasPelvis: GUESS(low)
 #include "hkbPoseMatchingGenerator_b049b0.h"

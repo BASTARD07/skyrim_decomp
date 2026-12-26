@@ -4,8 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x24bdd0 RagDollData::UpdateBones
 // 0x24bfb0 RagDollData::UpdateNodeFromRagDollData
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:216 RagDollData::UpdateRagDollDataFromNode (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:347 RagDollData::UpdateNodeFromRagDollData (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:305 RagDollData::UpdateRagDollDataFromNode (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:545 RagDollData::UpdateNodeFromRagDollData (CC0-1.0)
 // Adapted bodies: RagDollData::UpdateBones, RagDollData::UpdateNodeFromRagDollData, bhkWorldObject::GetCollisionFilterInfo
 // fits, isSimulated, numChildren, child, childNode, wasSynced, rotation, update: GUESS(low)
 #include "RagDollData_24bdd0.h"

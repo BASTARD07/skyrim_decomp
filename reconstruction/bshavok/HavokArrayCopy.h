@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through hkMemoryAllocator_aaa830.h; the pinned image listing).
 // Code origin: adapted in part from the sibling body cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_a_o2.cpp:7 hkbBlenderGenerator::setInternalState (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_a_o2.cpp:44 hkbBlenderGenerator::setInternalState (CC0-1.0)
 // Adapted bodies: HavokArrayCopy::Copy
 // hkArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HavokArrayCopy, kCapacityMask, Copy, a_to, a_from, allocator, _capacityAndFlags, _size, _data, bytes, from, to, size: GUESS(low)

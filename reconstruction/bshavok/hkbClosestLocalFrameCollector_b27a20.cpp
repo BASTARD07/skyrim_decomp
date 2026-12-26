@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 // 0xb27a20 hkbClosestLocalFrameCollector::addFrame
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419f0000_7_o2.cpp:276 hkbClosestLocalFrameCollector::addFrame (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419f0000_7_o2.cpp:337 hkbClosestLocalFrameCollector::addFrame (CC0-1.0)
 // Adapted bodies: hkbClosestLocalFrameCollector::addFrame
 // wantedLength, difference, nameLength: GUESS(low)
 #include "hkbClosestLocalFrameCollector_b27a20.h"

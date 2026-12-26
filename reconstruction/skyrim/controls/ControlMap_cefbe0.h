@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: adapted in part from the sibling body cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_8_o2.cpp:236 ControlMap::IsEventDefined (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_8_o2.cpp:403 ControlMap::IsEventDefined (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_2_f4.cpp:64 (similar body: BSTArrayReverseIterator::operator*, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_2_f4.cpp:60 (similar body: BSTArrayReverseIterator::operator++, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: ControlMap::FindMapping

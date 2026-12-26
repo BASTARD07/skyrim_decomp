@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through NiAVObject.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: adapted in part from the sibling bodies cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:216 RagDollData::UpdateRagDollDataFromNode (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:347 RagDollData::UpdateNodeFromRagDollData (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:305 RagDollData::UpdateRagDollDataFromNode (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_3_o2.cpp:545 RagDollData::UpdateNodeFromRagDollData (CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkpWorldObject.cpp:8 resembles hkpWorldObject::GetCollidable (found by the origin check after drafting; not opened while drafting, nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_od.cpp:1482 (similar body: hkpWorldObject::GetCollidable, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: bhkWorldObject::GetCollisionFilterInfo
