@@ -1,8 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names, through the included header too; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSSkyShader: EXE_RTTI
-// g_BSSkyShaderInstance: GUESS(low)
+// g_skyShader: GUESS(low)
 #pragma once
 
 #include "BSShader_1578a30.h"
@@ -14,4 +14,4 @@ public:
 };
 static_assert(sizeof(BSSkyShader) == 0x90, "the size its deleting destructor passes to the delete");
 
-extern BSSkyShader* g_BSSkyShaderInstance;  // the one object of this class
+extern BSSkyShader* g_skyShader;  // the one object of this class
