@@ -32242,7 +32242,7 @@
 {"id":"sse-steam-1-7-104-0x77a130","build_id":"sse-steam-1-7-104","rva":7840048,"size":660,"status":"mapped","name":"Function77a130","name_origin":"GUESS","name_source":"@88bb60d5","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x795120","build_id":"sse-steam-1-7-104","rva":7950624,"size":546,"status":"mapped","name":"MovementControllerAI::Unk_06","name_origin":"COMMUNITY","name_source":"@9e780d63","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x7963c0","build_id":"sse-steam-1-7-104","rva":7955392,"size":73,"status":"matched","name":"MovementControllerNPC::Unk_0A","name_origin":"COMMUNITY","name_source":"@f9247e0a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x7963c0.json","report":"reports/sse-steam-1-7-104/0x7963c0.json"},
-{"id":"sse-steam-1-7-104-0x796410","build_id":"sse-steam-1-7-104","rva":7955472,"size":66,"status":"mapped","name":"MovementControllerNPC::Unk_0B","name_origin":"COMMUNITY","name_source":"@0963d0a6","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x796410","build_id":"sse-steam-1-7-104","rva":7955472,"size":66,"status":"matched","name":"MovementControllerNPC::Unk_0B","name_origin":"COMMUNITY","name_source":"@0963d0a6","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x796410.json","report":"reports/sse-steam-1-7-104/0x796410.json"},
 {"id":"sse-steam-1-7-104-0x796940","build_id":"sse-steam-1-7-104","rva":7956800,"size":170,"status":"matched","name":"MovementControllerNPC::Unk_0C","name_origin":"COMMUNITY","name_source":"@20e2fd67","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x796940.json","report":"reports/sse-steam-1-7-104/0x796940.json"},
 {"id":"sse-steam-1-7-104-0x7969f0","build_id":"sse-steam-1-7-104","rva":7956976,"size":170,"status":"matched","name":"MovementControllerNPC::Unk_0D","name_origin":"COMMUNITY","name_source":"@d0be145e","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x7969f0.json","report":"reports/sse-steam-1-7-104/0x7969f0.json"},
 {"id":"sse-steam-1-7-104-0x796aa0","build_id":"sse-steam-1-7-104","rva":7957152,"size":11,"status":"matched","name":"MovementControllerNPC::Unk_0E","name_origin":"COMMUNITY","name_source":"@937fb6f7","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x796aa0.json","report":"reports/sse-steam-1-7-104/0x796aa0.json"},
@@ -113603,7 +113603,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-26T10:04:15Z",
+  "updated_at": "2026-12-26T10:06:03Z",
   "work_items": [
     {
       "id": "pin-target",
