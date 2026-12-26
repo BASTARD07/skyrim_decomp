@@ -1,6 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; BSSpinLock::Unlock adapted from reconstruction/bsshader/BSShaderAccumulator_1520db0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSImagespaceShader, BSImagespaceShader::Unk_01, BSImagespaceShader::Unk_0A, BSImagespaceShader::Unk_0B, BSGeometry, BSSpinLock, BSSpinLock::Unlock, ImageSpaceManager, ImageSpaceManager::unk48: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShader::MakeRenderPass, ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)

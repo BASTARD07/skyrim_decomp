@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the names of the state's members adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGraphics::State: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the merged headers with this struct lack the constructor and the destructor
 // frameCount, dynamicResolutionWidthRatio, dynamicResolutionHeightRatio, dynamicResolutionPreviousWidthRatio, dynamicResolutionPreviousHeightRatio, dynamicResolutionLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetDynamicWidthRatio, GetDynamicHeightRatio, GetDynamicPreviousWidthRatio, GetDynamicPreviousHeightRatio, unk00, unk58, unk66, unk67, unk124: GUESS(low)
