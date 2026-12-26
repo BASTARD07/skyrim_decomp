@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; declarations from reconstruction/gamebryo/nimain/NiAVObject.h and reconstruction/gamebryo/nimain/NiObject.h, labelled there; run-time type names of the pinned image; the pinned image listing; main's scene, BSRangeNode and TESObjectREFR headers).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; declarations from reconstruction/gamebryo/nimain/BSRangeNode_fdd820.h, reconstruction/gamebryo/nimain/NiAVObject.h and reconstruction/gamebryo/nimain/NiObject.h, labelled there; run-time type names of the pinned image; the pinned image listing; main's scene, BSRangeNode and TESObjectREFR headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function1d4880.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

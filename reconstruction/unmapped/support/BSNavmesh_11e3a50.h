@@ -11,7 +11,7 @@
 // BSTArray_11e3a50: STANDIN GUESS(low); partial view of BSTArray (bscore/BSTArray.h): what the code uses
 // BSTArrayBase_11e3a50: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): what the code uses
 // BSNavmeshVertex_11e3a50: STANDIN GUESS(low); partial view of BSNavmeshVertex (skyrim_shared/pathfinding/BSNavmesh_11df2c0.h): what the code uses
-// BSNavmesh_11e3a50::Triangles, BSNavmesh_11e3a50::Vertices, BSNavmeshTriangle_11e3a50::Vertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names of the file named in the .cpp, in classes named here; their places are read from the pinned image
+// Triangles, Vertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names of the file named in the .cpp, in classes named here; their places are read from the pinned image
 // corner0, corner0Y, corner1, corner2, unk00, unk08, unk06, unk04: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

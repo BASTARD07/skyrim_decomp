@@ -37,7 +37,7 @@ struct MeshParticleData_fa8580
 };
 static_assert(offsetof(MeshParticleData_fa8580, node) == 0xA8, "MeshParticleData_fa8580::node offset");
 
-// Partial view of the modifier. The merged headers of this class stop at m_sUpdateSkip and cannot be included together with the node's header.
+// Partial view of the modifier: only what the function uses is declared.
 class NiPSysBoundUpdateModifier
 {
 public:

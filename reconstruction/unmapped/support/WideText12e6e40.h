@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // WideText12e6e40, AssignMultibyte, Append_12ddab0, Text_12ea3f0, NarrowText12e6e40: GUESS(low) STANDIN; the original owners are unknown
 // HeapBlock_126e430, ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from unmapped/support/WideText12fd9f0.h, labelled there
+// Capacity, begin, end: from unmapped/support/WideText12fd9f0.h, members of its HeapBlock_126e430
 // CheckedCopy12ea6b0, Copy, source: from unmapped/buffers/CheckedCopy12ea6b0.h, labelled there
 // LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
 // a_count, a_text, a_length, wideLength: GUESS(low); names chosen here
