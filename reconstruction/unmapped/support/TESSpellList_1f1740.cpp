@@ -7,7 +7,7 @@
 // CI hash: 0x1f1740 ?AddLevSpell@TESSpellList@@QEAA_NPEAVTESLevSpell@@@Z
 // Adapted bodies: TESSpellList::AddLevSpell
 // TESSpellList, TESLevSpell, SpellData, AddLevSpell: from the included header, labelled there
-// operator delete, added, found, newSpells, i, playerBase: GUESS(low)
+// operator delete, added, found, newSpells, i: GUESS(low)
 // ActorBaseHead_1f1740, TESActorBase_1f1740, PlayerCharacter_1f1740, unk00, objectReference, g_player3230778: GUESS(low) STANDIN; only what the compared code reads
 #include "TESSpellList_1f1740.h"
 

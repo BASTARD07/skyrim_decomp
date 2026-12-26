@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140167660.cpp:1
 // TESSpellList, TESLevSpell, SpellData, AddLevSpell: from the included header, labelled there
-// operator delete, added, found, newSpells, i, playerBase: GUESS(low)
+// operator delete, added, found, newSpells, i: GUESS(low)
 // ActorBaseHead_1f1740, TESActorBase_1f1740, PlayerCharacter_1f1740, unk00, objectReference, g_player3230778: GUESS(low) STANDIN; only what the compared code reads
 // levSpells, numlevSpells: from unmapped/support/TESSpellList_1f1ab0.h, labelled there
 // a_memory, a_lev: GUESS(low)

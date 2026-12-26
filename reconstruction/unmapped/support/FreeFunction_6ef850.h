@@ -17,11 +17,13 @@ struct PtrArray_6ef850
     std::uint64_t unk00;  // 00
     void**        data;   // 08
 
+    // The first item of the array.
     void** Buffer()
     {
         return data;
     }
 
+    // The item at an index.
     void*& operator[](std::uint32_t a_index)
     {
         return Buffer()[a_index];

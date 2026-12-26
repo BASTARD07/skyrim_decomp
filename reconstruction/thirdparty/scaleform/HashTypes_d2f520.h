@@ -15,6 +15,7 @@ struct HashTypes_d2f520
 {
     struct HashF
     {
+        // Returns the hash word that the name keeps.
         UPInt operator()(const ScriptCallbackd1c7f0& a_callback) const { return a_callback.name.node->flagsAndHash; }
     };
     using Table = GHashSetBase<ScriptCallbackd1c7f0, HashF, AutoHashAllocator<0x143>,

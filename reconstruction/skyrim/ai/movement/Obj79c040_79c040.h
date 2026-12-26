@@ -7,12 +7,13 @@
 // ClassTypeLeaf1221240, ClassTypeLeaf122af40, ClassTypeLeaf122cac0, ClassTypeLeaf122cf50, ClassTypeLeaf11cd050, ClassTypeLeaf121c660, ClassTypeLeaf121dc80, ClassTypeLeaf122d670, ClassTypeLeaf122f680, ClassTypeLeaf11ca860, ClassTypeLeaf1227650, MovementHandlerAgentStairsHelper, MovementHandlerAgentSprintActionTrigger, MovementPlannerAgentWarp: STANDIN GUESS(low); placeholder owners of the type-name accessors, only the accessor is declared
 // QClassType, QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission); named as in the merged units of these accessors
 // the other names: from the included header, labelled there
-// Append, BSPathingStreamSimpleBufferWrite, BSPathingStreamWrite, BSTSingletonExplicit, ClassTypeLeaf11d34e0, ClassTypeLeaf121b970, ClassTypeLeaf1223840, ClassTypeLeaf1224a00, ClassTypeLeaf1230c40, SetupBuffer79db30, SetupValue79e930: from skyrim/ai/movement/Obj79d610_79d610.h, labelled there
+// Append, BSPathingStreamSimpleBufferWrite, BSPathingStreamWrite, BSTSingletonExplicit, ClassTypeLeaf11d34e0, ClassTypeLeaf121b970, ClassTypeLeaf1223840, ClassTypeLeaf1224a00, ClassTypeLeaf1230c40, SetupBuffer79db30, SetupValue79e930, BSTSmallArray, Slot04, Slot0A, TypeEntry79db30, TypeEntryLists79db30, WriteText, bytes, push_back: from skyrim/ai/movement/Obj79d610_79d610.h, labelled there
 // typeNames: GUESS(low)
-// BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in Obj79d610_79d610.h
 #pragma once
 
 #include "Obj79d610_79d610.h"
+
+#include <cstddef>
 
 class ClassTypeLeaf1221240 { public: static const BSFixedString& QClassType(); };  // callee at 0x1221240
 class ClassTypeLeaf122af40 { public: static const BSFixedString& QClassType(); };  // callee at 0x122af40

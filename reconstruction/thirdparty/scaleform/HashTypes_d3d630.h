@@ -17,6 +17,7 @@ struct HashTypes_d3d630
 {
     struct HashF
     {
+        // Hashes the address of the object.
         UPInt operator()(const GPtr<GRefCountImpl>& a_object) const { return PointerHash<GRefCountImpl>()(a_object._ptr); }
     };
     using Table = GHashSetBase<GPtr<GRefCountImpl>, HashF, GlobalHashAllocator<0x2>,

@@ -15,6 +15,7 @@
 // Function128c380: from unmapped/support/FreeFunction_128c380.h, labelled there
 // Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h, labelled there
 // Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
+// blockSize, copied, heapSize, left, newLength, oldLength: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

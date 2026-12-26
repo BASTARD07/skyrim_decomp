@@ -8,6 +8,7 @@
 // CheckedCopy131b3e0, Copy: from unmapped/buffers/CheckedCopy131b3e0.h, labelled there
 // InlineTextShared, Reserve1268070, text1acd350, text1acfa70: from unmapped/buffers/InlineTextShared.h, labelled there
 // kInlineCapacity, heapSize, oldLength, newLength, used, capacity, room: GUESS(low)
+// a_message: GUESS(low)
 #pragma once
 
 #include "../wrappers/NullCheckedLogForwarders.h"
