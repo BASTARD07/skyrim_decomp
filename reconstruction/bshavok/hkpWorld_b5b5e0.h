@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; CrashLogger PDB names; declarations of bshavok/hkReferencedObjectLock_aa2d00.h, bshavok/hkbBehaviorGraphData_b005c0.h, bshavok/hkpWorldOperationQueue_b7f410.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; member and class names from CommonLibSSE-NG; no Havok SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld: EXE_RTTI STANDIN; main's declarations (bshavok/hkpWorld_b59d80.h, bshavok/bhkWorld_109ae50.h, bshavok/bhkWorld.h and others) are partial views without most members torn down here, and their base destructor is a call, while this destructor runs the base destructor in place
@@ -34,6 +34,7 @@ inline hkMemoryRouter& Routerb5b5e0()
 // A class that gives its memory back to the router of the calling thread.
 struct RouterAllocatedb5b5e0
 {
+    // Gives the block back to the router.
     static void operator delete(void* a_object, std::size_t a_size) { Routerb5b5e0().allocator58->BlockFree(a_object, static_cast<std::int32_t>(a_size)); }
 };
 
@@ -54,6 +55,7 @@ struct hkpMtThreadStructure : RouterAllocatedb5b5e0
 {
     static constexpr std::int32_t kBufferSize = 0x200;
 
+    // Gives the buffer back, if there is one.
     ~hkpMtThreadStructure()
     {
         if (block) {
@@ -75,6 +77,7 @@ struct Ownedb5b5e0 : RouterAllocatedb5b5e0
 // Owns a buffer and a small block.
 struct CollisionInputb5b5e0 : RouterAllocatedb5b5e0
 {
+    // Gives the buffer back, if there is one.
     ~CollisionInputb5b5e0()
     {
         if (block) {
@@ -124,6 +127,7 @@ class hkpWorldPostSimulationListener;
 // What taking an entity out of the world reports.
 struct Resultb5b5e0
 {
+    // Leaves the value unset.
     Resultb5b5e0() {}
 
     std::int32_t data;  // 00

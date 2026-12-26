@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; member and class names from CommonLibSSE-NG; no Havok SDK source was used.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
