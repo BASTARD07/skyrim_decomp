@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RequestCompact@CompactingStore_ce5c10@@QEAA_K_K@Z": {
+      "rva": 13523984,
+      "size": 253
+    },
+    "?MergeBlockList@CompactingStore_ce5c10@@AEAAPEAUBlockHeader@@AEAPEAUFreeBlock@@PEAU2@@Z": {
+      "rva": 13528176,
+      "size": null
+    },
+    "?PushFree@CompactingStore_ce5c10@@AEAA_KAEAPEAUFreeBlock@@_N@Z": {
+      "rva": 13526640,
+      "size": null
+    },
+    "?g_data3275638@@3HA": {
+      "rva": 52909624,
+      "size": null
+    },
+    "?MergeFrom@CompactingStore_ce5c10@@AEAA_KPEAUFreeBlock@@@Z": {
+      "rva": 13526176,
+      "size": null
+    },
+    "?UpdateFree@CompactingStore_ce5c10@@AEAA_KAEAPEAUFreeBlock@@@Z": {
+      "rva": 13527536,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RequestCompact@CompactingStore_ce5c10@@QEAA_K_K@Z",
+        "rva": "0xce5c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MergeBlockList@CompactingStore_ce5c10@@AEAAPEAUBlockHeader@@AEAPEAUFreeBlock@@PEAU2@@Z",
+        "rva": "0xce6c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushFree@CompactingStore_ce5c10@@AEAA_KAEAPEAUFreeBlock@@_N@Z",
+        "rva": "0xce6670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_data3275638@@3HA",
+        "rva": "0x3275638",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MergeFrom@CompactingStore_ce5c10@@AEAA_KPEAUFreeBlock@@@Z",
+        "rva": "0xce64a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateFree@CompactingStore_ce5c10@@AEAA_KAEAPEAUFreeBlock@@@Z",
+        "rva": "0xce69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
