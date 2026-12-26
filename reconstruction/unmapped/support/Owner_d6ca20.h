@@ -31,7 +31,7 @@ public:
     Valued6ca20(const Valued6ca20& a_other);
 
     // guess: takes the memory of a value from the pool.
-    // noexcept: the pool reports a failure by giving null, it does not throw
+    // noexcept: the result is tested for null, which needs an allocation function that cannot throw
     static void* operator new(std::size_t a_size, MemoryPoold6ca20* a_pool) noexcept { return a_pool->Alloc(a_size, 0); }
 
     std::uint8_t  type;   // 00
