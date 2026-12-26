@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <memory>
 
-// A counted text: the merged Function_10d6a0 is its owning pointer, the count follows it.
+// guess: a counted text. The merged Function_10d6a0 is its owning pointer; the function compared here does not read the number after it.
 struct Text_5fcc20 : Function_10d6a0
 {
     std::uint32_t length;  // 08

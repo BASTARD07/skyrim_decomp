@@ -58,7 +58,7 @@ public:
     Buffer13434a0 address;                // 0210
     char          inlineAddress[0xFA0];   // 0230
     Buffer1343500 body;                   // 11D0
-    char          inlineBody[0x1FB8];     // 11F0
+    char          inlineBody[0x1FB8];     // 11F0, up to the end of the object; members behind it are not known
 };
 static_assert(offsetof(Request_13436b0, body) == 0x11D0, "Request_13436b0::body offset");
 static_assert(sizeof(Request_13436b0) == 0x31A8, "the size its deleting destructor passes to the delete");

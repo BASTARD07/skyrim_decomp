@@ -7,4 +7,5 @@
 #include "ConsoleEntry_5fcc20.h"
 
 // The compared function is the deleting destructor; the deleter of a unique pointer makes the compiler write it.
+// The call operator of the deleter, which comes with it, is not compared.
 template struct std::default_delete<ConsoleEntry_5fcc20>;
