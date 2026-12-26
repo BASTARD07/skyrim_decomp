@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its RTTI).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names, through the included header).
 // Code origin: the functions are the compiler's own standard library templates; the instantiation is ours.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1406c0 std::_Call_binder

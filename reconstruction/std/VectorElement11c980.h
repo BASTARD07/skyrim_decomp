@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included skyrim/interface/CreationsString.h and bscore/BSTArray.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names and community declarations from the included skyrim/interface/CreationsString.h and bscore/BSTArray.h, labelled there).
 // Code origin: the functions are the compiler's own standard library templates; the instantiation and the element type are ours.
 // SPDX-License-Identifier: CC0-1.0
 // VectorElement11c980: STANDIN GUESS(low); one collection the Creations menu shows. The copy constructor is the callee at 0x11e180, the destructor the one at 0x15bfad0
