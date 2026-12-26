@@ -131,7 +131,7 @@ public:
 static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 
 // NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// GetRTTI, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, AddExtraData, SetExtraDataSize, DeleteExtraData, name, controllers, extra, extraDataSize, maxSize, pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRTTI, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, AddExtraData, SetExtraDataSize, DeleteExtraData, a_extraDataIndex, name, controllers, extra, extraDataSize, maxSize, pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class NiObjectNET : public NiObject
 {
 public:
