@@ -13,7 +13,7 @@
 
 #include "hkpConvexShape_b419f0.h"
 
-// Below zero until the first cylinder is made.
+// How far past one the search below ends, as a negative number; a value below zero also asks for it to be computed.
 extern float g_truncationOffset20c2ec0;  // data at 0x20c2ec0
 
 // Tries numbers from zero up in small steps and returns the first one that does not become zero as an integer.

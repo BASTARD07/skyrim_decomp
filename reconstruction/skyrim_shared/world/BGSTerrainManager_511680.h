@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BGSTerrainManager_511680, BGSTerrainNode_511680, BGSTerrainNode_511680::manager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; views of the classes that BGSTerrainManager.h declares without these members
 // BGSTerrainChunk_511680: STANDIN GUESS(low); BGSTerrainChunk, with the member used here
-// uiFlags, pData, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names skyrim_shared/world/BGSTerrainNode_518ad0.h uses
+// pData, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names skyrim_shared/world/BGSTerrainNode_518ad0.h uses
 // Entry514e00, Queue514e00, Global31fd0e8, CompareExchangeState, Enqueue, state: declared in unmapped/support/FreeFunction_514e00.h
 // TerrainChunkEntry511680, TerrainChunkHandle511680, TerrainChunkTable511680, TerrainChunkDB511680, ForEachLoaded, IsUsable, ReaderLock511680, lock, LockForRead, UnlockForRead, Release, ChunkCounter511680, manager, count, entry, entries, size, readers, chunks, queue, node, g_removedEntry20b3360, kLastReference, kQueued, BGSTerrainManager_511680::Function511680, unk*, a_entry, a_visitor, a_chunk: GUESS(low) STANDIN
 #pragma once

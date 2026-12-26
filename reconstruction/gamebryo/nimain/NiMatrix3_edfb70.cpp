@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the public New Vegas sibling decompilation, one body seen in the review only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -6,6 +6,7 @@
 // CI hash: 0xedfb70 ?SaveBinary@NiMatrix3@@QEAAXAEAVNiStream@@@Z
 // 0xedfc70 NiMatrix3::Tridiagonalize
 // CI hash: 0xedfc70 ?Tridiagonalize@NiMatrix3@@QEAA_NPEAM0@Z
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/console/nimatrix3.cpp:504 resembles NiMatrix3::Tridiagonal, for 0xedfc70 (found in the review after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #include "NiMatrix3_edfb70.h"
 

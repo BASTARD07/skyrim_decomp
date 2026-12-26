@@ -27,6 +27,7 @@ struct HeaderText147c8f0
         size(a_size)
     {}
 
+    // Written out: 0x147c8f0 copies the two members one by one, unlike a generated copy, so the original type has its own.
     HeaderText147c8f0(const HeaderText147c8f0& a_text) :
         data(a_text.data),
         size(a_text.size)

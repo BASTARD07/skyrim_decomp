@@ -14,10 +14,7 @@ Realc46360 Vectorc46390::Normalize()
     float      first;
     _mm_store_ss(&first, length.value);  // all four components are the same
     if (first > kSmallestLengthc46390) {
-        // One divided by the length, in all four components.
-        __m128 factor = _mm_div_ps(_mm_set1_ps(1.0f), length.value);
-        factor = _mm_shuffle_ps(factor, factor, _MM_SHUFFLE(0, 0, 0, 0));  // repeats the first component
-        Ownerc46150::Functionc46150(*this, factor);
+        Ownerc46150::Functionc46150(*this, Reciprocalc46390(length).value);
     } else {
         // The values are written in groups of four.
         const std::int32_t numGroups = (_size + 3) >> 2;

@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "hkpCylinderShape_b42980.h"
 
-// A cylinder between two points. The first one that is made also sets g_truncationOffset20c2ec0.
+// A cylinder between two points. It also sets g_truncationOffset20c2ec0 while that is below zero.
+// NOTE: original quirk: the small steps add up to a little more than one, so the offset stays below zero and every cylinder computes it again.
 hkpCylinderShape::hkpCylinderShape(const hkVector4& a_unk30, const hkVector4& a_unk40, float a_unk28, float a_convexRadius)
 {
     userData = 0;

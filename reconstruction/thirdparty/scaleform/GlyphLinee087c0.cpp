@@ -8,6 +8,7 @@
 #include "GlyphLinee087c0.h"
 
 // isCompact, count, glyphs: GUESS(low)
+// Returns an iterator at the first glyph of the line; where the glyphs start depends on the size of the header.
 GlyphIteratore087c0 GlyphLinee087c0::Begin()
 {
     const bool isCompact = IsCompact();

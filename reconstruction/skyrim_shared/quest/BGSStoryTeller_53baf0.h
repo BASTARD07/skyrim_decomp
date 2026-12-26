@@ -5,7 +5,7 @@
 // BGSStoryTeller::ProcessEvent, BSEventNotifyControl, a_event, a_quest, TESQuestStageItemDoneEvent, BSTEventSource, a_eventSource, BGSStoryTeller::startUpQuestsInitialized, BGSStoryTeller::questStageWaitMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryTeller::Function53baf0, BGSStoryTeller::Function53bcf0, BGSStoryTeller::EnqueueStoryEvent, BGSStoryTeller::Function539830, BGSStoryTeller::Function53c0c0, a_questID, a_stage, a_item: GUESS(low)
 // BGSStoryTeller::queuedStartQuests, BGSStoryTeller::runningQuests, BGSStoryTeller::queuedStopQuests, BGSStoryTeller::infoClearQuests, BGSStoryTeller::helloTopicQuests, BGSStoryTeller::greetingTopicQuests: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first two hold whole story events here, not quest pointers
-// QuestStageWaitMap53baf0, Function53c880, capacity, freeCount, freeIndex, sentinel, entries, g_storyTeller, g_storyManager, a_freeStorage, a_storyEvent, unk*: GUESS(low) STANDIN
+// QuestStageWaitMap53baf0, Function53c880, capacity, freeCount, freeIndex, sentinel, entries, kStoryMemoryContext, g_storyTeller, g_storyManager, a_freeStorage, a_storyEvent, unk*: GUESS(low) STANDIN
 // BGSStoryEvent: declared in BGSStoryEvent_532790.h
 #pragma once
 
@@ -79,6 +79,9 @@ static_assert(offsetof(BGSStoryTeller, queuedStartQuests) == 0x10, "BGSStoryTell
 static_assert(offsetof(BGSStoryTeller, startUpQuestsInitialized) == 0xA0, "BGSStoryTeller::startUpQuestsInitialized offset");
 static_assert(offsetof(BGSStoryTeller, questStageWaitMap) == 0xA8, "BGSStoryTeller::questStageWaitMap offset");
 static_assert(sizeof(BGSStoryTeller) == 0xD8, "BGSStoryTeller size");
+
+// The memory context that the story classes work in.
+constexpr std::uint32_t kStoryMemoryContext = 0x6F;
 
 extern BGSStoryTeller*  g_storyTeller;   // data at 0x21a36e8
 extern BGSStoryManager* g_storyManager;  // data at 0x21a3700

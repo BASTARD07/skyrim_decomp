@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPlatform::BSMarketplaceImage, BSPlatform::BSBNETImage: EXE_RTTI
-// IsSameImage, HasText, Unk01, Unk02, Unk03, Unk06, unk08, unk10, unk14, shared, firstText, secondText, EqualsNoCase12ebc50, current, a_other, a_string, a_text, other: GUESS(low)
+// IsSameImage, HasText, Unk01, Unk02, Unk03, Unk06, unk08, unk10, unk14, unk18, shared, firstText, secondText, EqualsNoCase12ebc50, current, a_other, a_string, a_text, other: GUESS(low)
 // BSString: declared and labelled in the included header
 #pragma once
 

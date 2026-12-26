@@ -31,7 +31,8 @@ public:
         Value         value;  // 08
     };
 
-    // A place in the table: the number of a slot. The first used one at or after the given number.
+    // A place in the table is the number of a slot. It is kept in 64 bits as an opaque iterator, while the slots are numbered in 32.
+    // The first used place at or after the given number.
     std::int64_t FindUsed(std::int32_t a_index) const
     {
         while (a_index <= hashMod && entries[a_index].key == ~0ull) {

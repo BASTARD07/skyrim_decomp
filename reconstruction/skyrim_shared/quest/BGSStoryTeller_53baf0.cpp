@@ -13,7 +13,7 @@
 // Forgets all waiting events and quests and reverts the story manager.
 void BGSStoryTeller::Function53baf0()
 {
-    AutoMemContext context(0x6F);
+    AutoMemContext context(kStoryMemoryContext);
     queuedStartQuests.Clear();
     runningQuests.Clear();
     queuedStopQuests.Clear();

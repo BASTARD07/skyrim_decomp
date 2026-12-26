@@ -13,7 +13,7 @@
 // Hands all waiting events to the story teller and empties the list, under the lock of the list.
 void BGSStoryEventManager::Function5336e0()
 {
-    AutoMemContext context(0x6F);
+    AutoMemContext context(kStoryMemoryContext);
     if (events.size != 0) {
         eventArrayLock.Lock();
         for (std::uint32_t i = 0; i < events.size; ++i) {

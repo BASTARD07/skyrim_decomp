@@ -27,6 +27,7 @@ public:
     }
 
     // Replaces the entries by those of a_other.
+    // NOTE: original quirk: the copy constructor copies the vector and then calls this, which copies it a second time.
     void Assign(const EntryList_1334e60& a_other)
     {
         clear();

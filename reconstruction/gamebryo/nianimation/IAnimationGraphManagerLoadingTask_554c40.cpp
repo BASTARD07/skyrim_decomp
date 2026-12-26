@@ -6,7 +6,7 @@
 // CI hash: 0x554c40 ??0IAnimationGraphManagerLoadingTask@@QEAA@AEBUProjectPathArray554c40@@I@Z
 // 0x554d30 IAnimationGraphManagerLoadingTask::IAnimationGraphManagerLoadingTask
 // CI hash: 0x554d30 ??0IAnimationGraphManagerLoadingTask@@QEAA@PEBVProjectPath554c40@@II@Z
-// Adapted bodies: none.
+// Adapted bodies: none here; the two of ProjectPath554c40 are named in the header.
 #include "IAnimationGraphManagerLoadingTask_554c40.h"
 
 // Keeps the first paths of the array, as many as there is room for.

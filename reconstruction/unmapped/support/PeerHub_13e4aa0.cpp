@@ -10,6 +10,7 @@
 // Closes the connection and opens it to the same peer again.
 void PeerHub_13e4aa0::Reconnect(std::int32_t, std::int32_t a_which)
 {
+    // The original looks the peer up twice, once for the address and once for the connection.
     const Peer13e4aa0& peer = PeerInUse(a_which);
     Pair_13d2d70&      connection = PeerInUse(a_which).connection;
     Function13d2d70(&connection);

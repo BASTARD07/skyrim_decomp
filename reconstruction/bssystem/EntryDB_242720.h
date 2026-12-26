@@ -101,7 +101,7 @@ namespace BSResource
         std::uint32_t      uiTurn;
     };
 
-    // One item of a pool. Its constructor fills both words with the same filler.
+    // One item of a pool: two words whose meaning is not known.
     class PoolItem
     {
     public:
@@ -134,9 +134,10 @@ namespace BSResource
         REntryCache<Traits>                            cache;          // 040
         EntryQueueRing<Traits, 8>                      loadQueues;     // 060
         EntryQueueRing<Traits, Traits::kReleaseQueues> releaseQueues;  // 128
-        Location*                                      rootLocation;
-        EntryPool<Traits>                              pool;
-        void*                                          unkEnd;
+        // The offsets from here on depend on the number of release queues: the first is for two, the second for sixteen.
+        Location*                                      rootLocation;   // 160, 2B0
+        EntryPool<Traits>                              pool;           // 168, 2B8
+        void*                                          unkEnd;         // 770, 8C0
     };
 
     // A queue of the interface: a lock word, the first entry and the place for the next one.
@@ -203,6 +204,7 @@ namespace BGSTerrainVisibilityDataDB
 }
 
 static_assert(sizeof(BSResource::EntryDB<LipSynchAnimDB::DBTraits>) == 0x848, "EntryDB<LipSynchAnimDB::DBTraits> size");
+static_assert(sizeof(BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>) == 0x998, "EntryDB<BGSTerrainVisibilityDataDB::DBTraits> size");
 
 // The memory the databases are made in.
 extern std::uint64_t g_storage31a4330[sizeof(BSResource::EntryDB<LipSynchAnimDB::DBTraits>) / 8];              // data at 0x31a4330

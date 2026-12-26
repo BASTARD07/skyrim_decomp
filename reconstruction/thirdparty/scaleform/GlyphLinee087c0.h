@@ -91,5 +91,6 @@ public:
     // A compact line has a smaller header.
     bool IsCompact() const { return (flags >> 31) != 0; }
 
-    GlyphIteratore087c0 Begin();
+    // Returns an iterator at the first glyph of the line.
+    GlyphIteratore087c0 Begin();  // compared: 0xe087c0
 };

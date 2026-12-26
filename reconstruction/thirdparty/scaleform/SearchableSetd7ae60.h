@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers through GHashSetBase.h; the pinned image listing).
-// Code origin: adapted (the lookup) from the community header cited below and checked against the pinned image listing; the key types are original.
+// Code origin: adapted (the lookup) from the community header cited below and checked against the pinned image listing; the class around it is original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SearchableSetd7ae60: GUESS(low) STANDIN; the accepted GHashSetBase.h leaves the lookups out; GHash_de9b70.h and StringKeySet_d10d30.h have the same lookup in sets on other bases
 // GHashSetBase::Get, GHashSetBase::FindIndexAlt, GHashSetBase::FindIndexCore: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); they are members of GHashSetBase there
 // SearchableSetd7ae60::kNotFound, Set, EntryType, a_key, a_hashValue: GUESS(low)
-// Adapted bodies: SearchableSetd7ae60::FindIndexAlt and FindIndexCore from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:483 and :493 (GHashSetBase::FindIndexAlt and FindIndexCore, MIT); they stand in SearchableSetd7ae60.h.
+// Adapted bodies: SearchableSetd7ae60::Get, FindIndexAlt and FindIndexCore from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:315, :483 and :493 (GHashSetBase::Get, FindIndexAlt and FindIndexCore, MIT); they stand in SearchableSetd7ae60.h.
 #pragma once
 
 #include "GHashSetBase.h"

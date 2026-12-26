@@ -22,6 +22,7 @@ struct hkSweptTransform
 static_assert(sizeof(hkSweptTransform) == 0x50, "hkSweptTransform size");
 
 // Where a body is and how it moves.
+// RULE-EXCEPTION: R1, the merged views of this class (hkpMotion_b4f3d0.h, hkpWorldObject_b5dc00.h and others) leave out members that the copy here needs.
 class hkMotionState
 {
 public:

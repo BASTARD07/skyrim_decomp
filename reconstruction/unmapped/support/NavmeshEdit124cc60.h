@@ -45,9 +45,10 @@ public:
     // Takes the triangles that an earlier edit added out of the mesh again.
     bool TakeBack(Mesh124cc60* a_mesh, const UndoData124cc60* a_undoData);  // compared: 0x124cc60
 
-    // Whether the centre of the triangle with these three vertices lies in one of the triangles that the undo data lists.
+    // Whether the centre of the triangle with these three vertices passes the test below.
     bool IsCentreInTriangles(const std::uint16_t& a_first, const std::uint16_t& a_second, const std::uint16_t& a_third);  // compared: 0x124f8f0
 
+    // guess: whether the point lies in one of the triangles that the undo data lists.
     bool IsPointInTriangles(const NiPoint3& a_point);  // callee at 0x124fa90
 
     // The place of one vertex of the mesh.

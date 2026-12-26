@@ -6,6 +6,8 @@
 // cBuffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h uses
 // ProjectPath554c40::Set: SYMBOLS(tesv-2013-map); BSStringT::Set there
 // ProjectPath554c40, GetText, ProjectPathArray554c40, allocator, items, capacity, size, Size, kMaxProjects, projectPaths, state, unk*, a_paths, a_count, a_priority, a_text, a_maxLength: GUESS(low) STANDIN
+// Adapted bodies: ProjectPath554c40::~ProjectPath554c40 and GetText from the merged BSStaticStringT of gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h, which is treated as adapted from the source below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b62250.cpp:118 (CC0-1.0); cited there, not opened for this unit
 #pragma once
 
 #include <cstddef>

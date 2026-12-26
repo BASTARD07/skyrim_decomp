@@ -8,6 +8,7 @@
 #include "FreeFunction_e21f10.h"
 
 // reader: GUESS(low)
+// Sends all paths of a shape to a sink, after the sink was reset and got the tolerance and one flag of the shape.
 void AddShapePathse21f10(const ShapeDatae21f10* a_shape, PathSinke21f10* a_sink, float a_tolerance)
 {
     a_sink->Reset();

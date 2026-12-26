@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_e35dc0.h"
 
-// Handles a style value for the kerning flag: "true" sets it and "false" clears it for every item; other values change nothing.
+// guess: for the kerning flag. Handles a style value: one word sets it and one clears it for every item; other values change nothing.
 void Functione35dc0(void*, StyledItemse35bf0* a_items, const StyleTokense35bf0* a_tokens)
 {
     std::uint32_t index = 0;

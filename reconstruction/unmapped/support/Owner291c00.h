@@ -69,4 +69,6 @@ public:
 static_assert(offsetof(Owner291c00, lock) == 0x90, "Owner291c00::lock offset");
 static_assert(offsetof(Owner291c00, cellTimes) == 0xC8, "Owner291c00::cellTimes offset");
 
+// The name and type of skyrim_shared/extradata/ExtraGuardedRefData_1868f0.h; other headers call the same number g_milliseconds3275610 or
+// gCellLODThreshold.
 extern std::uint32_t g_counterValue3275610;  // data at 0x3275610

@@ -15,8 +15,9 @@ void PathBounds1248040::AddLast()
     max.x = last.x > max.x ? last.x : max.x;
     min.y = last.y < min.y ? last.y : min.y;
     max.y = last.y > max.y ? last.y : max.y;
-    min.z = min.z < last.z ? min.z : last.z;
+    min.z = min.z < last.z ? min.z : last.z;  // the original compares the other way round here; it matters only for a NaN
     max.z = last.z > max.z ? last.z : max.z;
+    // NOTE: original quirk: last lies in the array that grows here, so it is invalid if Add moves the points before it copies.
     points.Add(last);
     state = 0;
 }

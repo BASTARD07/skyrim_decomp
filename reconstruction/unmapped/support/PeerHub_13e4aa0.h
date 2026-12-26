@@ -19,7 +19,7 @@
 // One end of a connection.
 struct Peer13e4aa0
 {
-    WideTextPair1384130 address;        // 000; the first text is the host, unk440 the port
+    WideTextPair1384130 address;        // 000; guess: the first text is the host, unk440 the port
     Pair_13d2d70        connection;     // 448; partial view, the callee at 0x13d2de0 also fills what follows
     std::uint8_t        unk458[0x228];  // 458
 };

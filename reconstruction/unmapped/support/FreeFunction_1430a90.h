@@ -18,4 +18,5 @@ struct RequestKind1430a90
 };
 static_assert(offsetof(RequestKind1430a90, kind) == 0x8, "RequestKind1430a90::kind offset");
 
+// bssystem/UpdateLinkRequest13beb60.h declares the same function as MakeUrl1430a90, with other names for the two types.
 UrlText_13e5980 Function1430a90(const char* a_base, const RequestKind1430a90& a_request);  // compared: 0x1430a90
