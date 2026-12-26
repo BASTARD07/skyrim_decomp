@@ -1,13 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkbCompiledExpressionSet::getPrecedence.
-// Labels: bshavok/hkbCompiledExpressionSet_adfcd0.h.
+// Labels: hkbCompiledExpressionSet_b21a40.h.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xb21a40 hkbCompiledExpressionSet::getPrecedence
 // CI hash: 0xb21a40 ?getPrecedence@hkbCompiledExpressionSet@@QEAAHW4Operator@Token@1@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141a60000_5_o2.cpp:448
 // Adapted bodies: hkbCompiledExpressionSet::getPrecedence, from src/f4staging/f4blk_141a60000_5_o2.cpp (0x141a657f0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-#include "../../bshavok/hkbCompiledExpressionSet_adfcd0.h"
+#include "hkbCompiledExpressionSet_b21a40.h"
 
 // The precedence of an operator of a compiled expression.
 int hkbCompiledExpressionSet::getPrecedence(Token::Operator op)

@@ -1,12 +1,13 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; CommonLibSSE-NG declarations; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; CommonLibSSE-NG declarations; the pinned image listing; skyrim_shared/refs/TESObjectREFR.h, labelled there).
 // Code origin: adapted from the sibling decompilation; adapted bodies: Cmd_ResetReference_Execute_34fb00.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Cmd_ResetReference_Execute_34fb00, paramInfo, scriptData, thisObj, containingObj, scriptObj, locals, result, opcodeOffset, target, actor, cell, manager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// TESObjectREFR, Actor, TESObjectCELL, TESWorldSpace, NiPoint3, FormType: from skyrim_shared/refs/TESObjectREFR.h, labelled there
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters: from bsscript/GameFunctions_355770.h, labelled there; Script is declared again because that header has its own TESObjectREFR and Actor
+// TESObjectREFR, Actor, TESObjectCELL, TESWorldSpace, NiPoint3, FormType, As, Function17fcd0, Function2dfbd0, Function2f0ef0, Function2f1e50, Function678a50, Function67f510, Function691a40, Function693200, Get3D2, GetWorldSpace, currentProcess, data, location, parentCell: from skyrim_shared/refs/TESObjectREFR.h, labelled there
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged bsscript/GameFunctions_355770.h, which has them, has its own TESObjectREFR and Actor
 // TES_34fb00: STANDIN GUESS(low); bsmain/TES.h types the argument of Function1a2200 as an unidentified record, not as the cell that is passed here
 // CellLoadManager_34fb00: STANDIN GUESS(low); skyrim_shared/actors/Character_676030.h has it as Manager676030 and declares its own NiPoint3 beside it, which clashes with TESObjectREFR.h
-// Function1a2200, Function1a3b50, Function195c90, g_tes32303b8, g_219e5e8, a_cell, a_first, a_arg, a_ref, a_value, a_flag: GUESS(low); names of the merged headers
+// Function1a2200, Function1a3b50, Function195c90, g_tes32303b8, g_219e5e8, a_cell, a_arg, a_ref, a_value, a_flag: GUESS(low); names of the merged headers
+// a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals: GUESS(low)
 #pragma once
 
 #include <cstdint>

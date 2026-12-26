@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; thirdparty/scaleform/DisplayObjectBase_d33ca0.h, thirdparty/scaleform/GFxShapeBase_e24930.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// DisplayObjectBase, GMatrix2D: from DisplayObjectBase_d33ca0.h, labelled there
-// GRect: from GFxShapeBase_e24930.h, labelled there
+// DisplayObjectBase, GMatrix2D, EncloseTransform, GetBounds, GetRootRelativeMatrix, SetIdentity: from DisplayObjectBase_d33ca0.h, labelled there
+// GRect, bottom, left, right, top: from GFxShapeBase_e24930.h, labelled there
 // DisplayObjectPtr_d3bec0, DisplayObjectPtr_d3bec0::object, DisplayObjectArray_d3bec0, DisplayObjectArray_d3bec0::data, DisplayObjectArray_d3bec0::size: STANDIN GUESS(low)
 // ReadingOrderLess_d3bec0, kRowTolerance, Abs32, value, Swap_d3bec0, QuickSortSliced, Array, Less, array, start, end, less, a, b, other, temp, index: GUESS(low)
+// kThreshold, stack, stackTop, base, limit, length, pivot, i, j, centerXA, centerXB, centerYA, centerYB, matrixA, matrixB, rectA, rectB: GUESS(low)
+// Adapted bodies: none
 #pragma once
 
 #include "DisplayObjectBase_d33ca0.h"
@@ -23,6 +25,7 @@ public:
         }
         object = other.object;
     }
+    // Lets go of the held object.
     ~DisplayObjectPtr_d3bec0()
     {
         if (object) {
@@ -51,6 +54,7 @@ public:
 // An array of counted display objects.
 struct DisplayObjectArray_d3bec0
 {
+    // Returns the entry at the index.
     DisplayObjectPtr_d3bec0& operator[](std::ptrdiff_t index) { return data[index]; }
 
     DisplayObjectPtr_d3bec0* data;  // 00
@@ -68,6 +72,7 @@ struct ReadingOrderLess_d3bec0
 {
     static constexpr float kRowTolerance = 20.0f;
 
+    // True when a comes before b in reading order.
     bool operator()(const DisplayObjectBase* a, const DisplayObjectBase* b) const
     {
         GMatrix2D matrixA;
@@ -114,7 +119,7 @@ void QuickSortSliced(Array& array, std::size_t start, std::size_t end, Less less
     }
 
     std::ptrdiff_t  stack[80];
-    std::ptrdiff_t* top = stack;
+    std::ptrdiff_t* stackTop = stack;
     std::ptrdiff_t  base = static_cast<std::ptrdiff_t>(start);
     std::ptrdiff_t  limit = static_cast<std::ptrdiff_t>(end);
 
@@ -154,15 +159,15 @@ void QuickSortSliced(Array& array, std::size_t start, std::size_t end, Less less
             Swap_d3bec0(array[base], array[j]);
 
             if (j - base > limit - i) {
-                top[0] = base;
-                top[1] = j;
+                stackTop[0] = base;
+                stackTop[1] = j;
                 base = i;
             } else {
-                top[0] = i;
-                top[1] = limit;
+                stackTop[0] = i;
+                stackTop[1] = limit;
                 limit = j;
             }
-            top += 2;
+            stackTop += 2;
         } else {
             std::ptrdiff_t j = base;
             std::ptrdiff_t i = j + 1;
@@ -174,10 +179,10 @@ void QuickSortSliced(Array& array, std::size_t start, std::size_t end, Less less
                     }
                 }
             }
-            if (top > stack) {
-                top -= 2;
-                base = top[0];
-                limit = top[1];
+            if (stackTop > stack) {
+                stackTop -= 2;
+                base = stackTop[0];
+                limit = stackTop[1];
             } else {
                 break;
             }

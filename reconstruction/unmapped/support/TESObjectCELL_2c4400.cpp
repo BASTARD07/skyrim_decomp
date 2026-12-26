@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; main's headers, labelled there).
+// Source exposure: mixed (the sibling decompilation: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; main's headers, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Labels: TESObjectCELL_2c4400.h, skyrim_shared/world/TESObjectCELL.h.

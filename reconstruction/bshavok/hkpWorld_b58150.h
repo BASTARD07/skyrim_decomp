@@ -1,20 +1,21 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; bshavok/bhkUnaryAction_1090df0.h, bshavok/hkStatisticsCollector.h, bshavok/hkbStateMachine_af4e40.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld, the types of its members and their names: from bhkUnaryAction_1090df0.h, labelled there
+// AddClassObject, a_name, a_object, a_size, a_flags: from hkbStateMachine_af4e40.h, labelled there
 // hkpProcessCollisionInput, hkpWorldOperationQueue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged hkpWorld_b59d80.h has the first without members and hkpWorldOperationQueue_b7f410.h has the second with other members
 // hkpDebugInfoOnPendingOperationQueues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpPendingOperation_b58150, hkpBodyOperation_b58150, storage, m_pending, m_next, m_bodyOperations, m_islandMerges, m_config, a_collector, a_class: GUESS(low) STANDIN
-// hkStatisticsCollector: from hkStatisticsCollector.h, labelled there; hkArray: from hkArray.h
-// AddClassObject, a_name, a_object, a_size, a_flags: from hkbStateMachine_af4e40.h, labelled there
+// hkStatisticsCollector, PopDir, PushDir, addChildObject, m_clientData: from hkStatisticsCollector.h, labelled there
 // g_*Name: GUESS(low); texts of the game, referred to by address
+// unk00, unk08, queue, pending, i: GUESS(low)
+// Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bhkUnaryAction_1090df0.h"
-#include "hkArray.h"
 #include "hkStatisticsCollector.h"
 #include "hkbStateMachine_af4e40.h"
 

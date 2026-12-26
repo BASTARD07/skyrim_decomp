@@ -1,10 +1,11 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; main's headers, labelled there).
+// Source exposure: mixed (the sibling decompilation: names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; main's headers, labelled there; bsmain/TES_1a2520.h, gamebryo/nimain/NiPoint3_f23b90.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // ToCellIndex_2c4400, IsBetween_2c4400, cellX, cellY, value, whole, rect, start, end, hit, to, from: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// GridRect, left, top, right, bottom, FunctionFccc30, a_rect, a2, a3, a4: from bsmain/TES_1a2520.h (bsmain/TES_1a2520.cpp declares the function), labelled there
+// GridRect, left, top, right, bottom, FunctionFccc30: from bsmain/TES_1a2520.h (bsmain/TES_1a2520.cpp declares the function), labelled there
 // TESObjectCELL, cellFlags, cellData, exterior, Function2c4400: from skyrim_shared/world/TESObjectCELL.h, labelled there
-// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// NiPoint3, x, y: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// a_rect, a2, a3, a4: GUESS(low)
 #pragma once
 
 #include "../../bsmain/TES_1a2520.h"

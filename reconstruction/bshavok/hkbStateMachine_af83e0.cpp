@@ -6,8 +6,8 @@
 // CI hash: 0xaf83e0 ?initTransitionIntervals@hkbStateMachine@@QEAAXPEBVTransitionInfoArray@1@AEAU?$hkArray@E@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_f_o2.cpp:224
 // Adapted bodies: hkbStateMachine::initTransitionIntervals, from src/f4staging/f4blk_141890000_f_o2.cpp (0x14189f530) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Labels: hkbStateMachine_adf9e0.h.
-#include "hkbStateMachine_adf9e0.h"
+// Labels: hkbStateMachine_af83e0.h.
+#include "hkbStateMachine_af83e0.h"
 
 // Marks for each transition whether its trigger and its initiate interval are already open: without an entering event and either with an
 // exit event or with a start time that is not later than zero.

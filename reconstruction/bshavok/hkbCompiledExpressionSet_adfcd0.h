@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced.
 // hkbCompiledExpressionSet: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // hkbCompiledExpressionSet::FinishLoadedObject: GUESS(low); named for what the body does
-// getPrecedence, Token, Operator, OP_DEG2RAD, OP_SIND, OP_RANDRANGE, OP_FLOOR, OP_FABS, OP_ADD, OP_POW, OP_ATAN2APPROXD, OP_MUL, OP_DIV, OP_RAND01, OP_ACOS, OP_LOGICAL_AND, OP_CEIL, OP_CLERP, OP_LOGICAL_OR, OP_SIN, OP_CLAMP, OP_EQ, OP_GT, OP_ATAN2APPROX, OP_UNARY_PLUS, OP_ASIND, OP_LEQ, OP_ASIN, OP_MAX2, OP_SUB, OP_SQRTINV, OP_COSD, OP_LT, OP_SIGN, OP_RAD2DEG, OP_SQRT, OP_MOD, OP_ACOSD, OP_NEQ, OP_MIN2, OP_LOGICAL_NOT, OP_GEQ, OP_COND, OP_UNARY_MINUS, OP_COS, OP_LERP, OP_NOP, op: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Token, Operator, OP_DEG2RAD, OP_SIND, OP_RANDRANGE, OP_FLOOR, OP_FABS, OP_ADD, OP_POW, OP_ATAN2APPROXD, OP_MUL, OP_DIV, OP_RAND01, OP_ACOS, OP_LOGICAL_AND, OP_CEIL, OP_CLERP, OP_LOGICAL_OR, OP_SIN, OP_CLAMP, OP_EQ, OP_GT, OP_ATAN2APPROX, OP_UNARY_PLUS, OP_ASIND, OP_LEQ, OP_ASIN, OP_MAX2, OP_SUB, OP_SQRTINV, OP_COSD, OP_LT, OP_SIGN, OP_RAD2DEG, OP_SQRT, OP_MOD, OP_ACOSD, OP_NEQ, OP_MIN2, OP_LOGICAL_NOT, OP_GEQ, OP_COND, OP_UNARY_MINUS, OP_COS, OP_LERP, OP_NOP: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstdint>

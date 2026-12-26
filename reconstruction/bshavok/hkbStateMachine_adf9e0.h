@@ -4,8 +4,7 @@
 // hkbStateMachine, hkbStateMachine::TransitionInfoArray, hkbStateMachine::EventPropertyArray: EXE_RTTI STANDIN; the classes of the tables that their constructors store, and the class around them; partial views, only what the code uses is declared
 // FinishLoadedObject: GUESS(low); named for what the bodies do
 // initTransitionIntervals, TimeInterval, TransitionInfo, triggerInterval, initiateInterval, enterEventId, exitEventId, enterTime, exitTime, flags, transitions, a_transitions, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk20, unk44, entryFlags: GUESS(low)
-// count, i, entry, active: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); locals of the body in hkbStateMachine_af83e0.cpp
+// unk20, unk44: GUESS(low)
 // hkArray: from hkArray.h, labelled there
 #pragma once
 

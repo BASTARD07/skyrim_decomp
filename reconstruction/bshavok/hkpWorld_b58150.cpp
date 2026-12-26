@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xb58150 hkpWorld::CalcContentStatistics
+// CI hash: 0xb58150 ?CalcContentStatistics@hkpWorld@@UEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Adapted bodies: none
 #include "hkpWorld_b58150.h"
