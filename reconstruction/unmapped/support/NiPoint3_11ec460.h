@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared; the other bodies are our own text.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_0_f2.cpp:49
 // Adapted bodies: NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared, from src/f4staging/f4blk_142510000_0_f2.cpp (0x142510820) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,6 +10,8 @@
 // Resemblance: the origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT); that file was not opened while drafting and nothing was adapted from it.
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of NiPoint3, with the names that gamebryo/nimain/NiPoint3.h labels so
 // squared, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
+// Dot: GUESS(low); as in the momusdigital/f4_decomp code that NiPSysSphericalCollider_fba5f0.cpp names
+// scale: GUESS(low); own name, by its use
 #pragma once
 
 // Partial view of NiPoint3: x, y and z.
@@ -41,6 +43,45 @@ struct NiPoint3
     inline float squared() const
     {
         return x * x + y * y + z * z;
+    }
+    // Gives the sum of the two vectors.
+    inline NiPoint3 operator+(const NiPoint3& p) const
+    {
+        return NiPoint3(x + p.x, y + p.y, z + p.z);
+    }
+    // Gives the vector scaled by a factor.
+    inline NiPoint3 operator*(float scale) const
+    {
+        return NiPoint3(x * scale, y * scale, z * scale);
+    }
+    // Adds another vector to this one.
+    inline NiPoint3& operator+=(const NiPoint3& p)
+    {
+        x += p.x;
+        y += p.y;
+        z += p.z;
+        return *this;
+    }
+    // Subtracts another vector from this one.
+    inline NiPoint3& operator-=(const NiPoint3& p)
+    {
+        x -= p.x;
+        y -= p.y;
+        z -= p.z;
+        return *this;
+    }
+    // Scales this vector by a factor.
+    inline NiPoint3& operator*=(float scale)
+    {
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return *this;
+    }
+    // Gives the dot product with another vector.
+    inline float Dot(const NiPoint3& p) const
+    {
+        return x * p.x + y * p.y + z * p.z;
     }
 
     float x;  // 00

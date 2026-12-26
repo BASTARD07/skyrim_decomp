@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; declarations of the included merged header; declarations from reconstruction/gamebryo/nimain/NiQuatTransform.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiBlendAccumTransformInterpolator_f6c1c0::Functionf6c1c0.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiBlendAccumTransformInterpolator_f6c1c0::Functionf6c1c0.
 // child, entry, begin, end, first, last, inverse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // invalid, singleIndex, items, accumulated, entries, interpolator, time, current, previous: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiBlendAccumTransformInterpolator_f6c1c0::Functionf6c1c0: GUESS(low); the name is our own
@@ -9,7 +9,7 @@
 // AccumulatedTransform_f6c1c0, Functionf5fe60, Functionf5fce0, GetActiveTimeRange, unk00, unk08, unk18, unk1A, unk1C, unk28, unk44, a_other, a_result, a_begin, a_end, a_time, a_target: GUESS(low)
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17: GUESS(low)
 // Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31: GUESS(low)
-// NiQuatTransform, g_identityRotation331dde8, g_unsetScale1a53380, g_unsetTranslate20cf250, x: from gamebryo/nimain/NiQuatTransform.h, labelled there
+// NiQuatTransform, g_identityRotation331dde8, g_unsetScale1a53380, g_unsetTranslate20cf250, x, rotate, translate: from gamebryo/nimain/NiQuatTransform.h, labelled there
 #pragma once
 
 #include <cfloat>

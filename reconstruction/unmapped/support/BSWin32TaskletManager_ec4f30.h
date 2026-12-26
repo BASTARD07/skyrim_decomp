@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSWin32TaskletManager_ec4f30::BSWin32TaskletManager_ec4f30.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager_ec4f30::BSWin32TaskletManager_ec4f30.
 // ThreadProc, hInitThreadHandle, uiNumThreads, uiNumThreadsCreated, hThreadHandles, dwThreadIDs, bTerminated, QueueLock, pQueueHead, StartSemaphore, uiFlags, uiFlags2, hSignalSemaphore, uiPendingCallbacks, uiRefCount, auiNumThreads: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // dwInitThreadID, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Functionec5980: GUESS(low); the name bsinput/BSWin32TaskletManager_ec5980.h gives this function

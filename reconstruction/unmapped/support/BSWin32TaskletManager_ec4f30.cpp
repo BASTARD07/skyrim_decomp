@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSWin32TaskletManager_ec4f30::BSWin32TaskletManager_ec4f30.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager_ec4f30::BSWin32TaskletManager_ec4f30.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xec4f30 BSWin32TaskletManager_ec4f30::BSWin32TaskletManager_ec4f30
 // CI hash: 0xec4f30 ??0BSWin32TaskletManager_ec4f30@@QEAA@I@Z

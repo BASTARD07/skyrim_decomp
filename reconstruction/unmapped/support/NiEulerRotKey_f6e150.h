@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiEulerRotKey_f6e150::Interpolate.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiEulerRotKey_f6e150::Interpolate.
 // fRadians, fSin, fCos, euler, angles, dimension, sinX, cosX, sinY, cosY, sinZ, cosZ: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // NiEulerRotKey_f6e150: STANDIN GUESS(low); partial view of NiEulerRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
 // NiRotKey_f6e150: STANDIN GUESS(low); partial view of NiRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
@@ -56,7 +56,7 @@ static_assert(sizeof(NiRotKey_f6e150) == 0x14, "NiRotKey_f6e150 size");
 // Partial view of NiEulerRotKey: m_uiNumKeys, m_eType, m_ucSizes and others.
 struct NiEulerRotKey_f6e150 : public NiRotKey_f6e150
 {
-    static void Interpolate(float fTime, const NiAnimationKey_f6e150* pkKey0, const NiAnimationKey_f6e150* pkKey1, void* pkResult);
+    static void Interpolate(float fTime, NiAnimationKey_f6e150* pkKey0, const NiAnimationKey_f6e150* pkKey1, void* pkResult);
 
     std::uint32_t                  m_uiNumKeys[3];  // 14
     NiAnimationKey_f6e150::KeyType m_eType[3];      // 20

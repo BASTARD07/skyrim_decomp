@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; declarations from unmapped/support/FreeFunction_f25ab0.h, unmapped/support/FreeFunction_f25ea0.h, unmapped/support/FreeFunction_f25ec0.h, unmapped/support/FreeFunction_f25ee0.h, unmapped/support/FreeFunction_f3a090.h, unmapped/support/FreeFunction_f3a3c0.h, unmapped/support/FreeFunction_f3bf20.h, unmapped/support/FreeFunction_f3e480.h, unmapped/support/Obj14eb200.h, unmapped/support/Ownerf3dd60_f3dd60.h, unmapped/support/Ownerf3e4c0_f3e4c0.h, bscore/Unlockeac790.h and gamebryo/nimain/Globals_f3dcc0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: InitializeCollisionTypes_f25680.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: InitializeCollisionTypes_f25680.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xf25680 InitializeCollisionTypes_f25680
 // CI hash: 0xf25680 ?InitializeCollisionTypes_f25680@@YAXXZ

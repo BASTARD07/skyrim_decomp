@@ -1,11 +1,11 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation.
 // tri, vertices, det, invDet, dx1, dx2, dy1, dy2, dx0, dy0, w0, w1, w2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BSNavmesh_11e3a50::ComputeTriangleZForLocation, x, y, z, data, Location, ausTriangleIndex, arLocation, arfRetZCoord: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSNavmesh_11e3a50::ComputeTriangleZForLocation, data, Location, ausTriangleIndex, arLocation, arfRetZCoord: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // BSNavmesh_11e3a50: STANDIN GUESS(low); partial view of BSNavmesh (skyrim_shared/pathfinding/BSNavmesh.h): what the code uses
 // BSIntrusiveRefCounted_11e3a50: STANDIN GUESS(low); partial view of BSIntrusiveRefCounted (bscore/BSTArray_585690.h): what the code uses
-// NiPoint3_11e3a50: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): what the code uses
+// NiPoint3, x, y, z: from unmapped/support/NiPoint3_11ec460.h, labelled there
 // BSNavmeshTriangle_11e3a50: STANDIN GUESS(low); partial view of BSNavmeshTriangle (skyrim_shared/pathfinding/BSNavmesh_11df2c0.h): what the code uses
 // BSTArrayHeapAllocator_11e3a50: STANDIN GUESS(low); partial view of BSTArrayHeapAllocator (bscore/BSTArray.h): what the code uses
 // BSTArray_11e3a50: STANDIN GUESS(low); partial view of BSTArray (bscore/BSTArray.h): what the code uses
@@ -18,6 +18,8 @@
 
 #include <cmath>
 #include <cstdint>
+
+#include "NiPoint3_11ec460.h"
 
 // Partial view of BSIntrusiveRefCounted: the unknown members only keep the places.
 struct BSIntrusiveRefCounted_11e3a50
@@ -41,19 +43,10 @@ struct BSTArrayBase_11e3a50
 };
 static_assert(sizeof(BSTArrayBase_11e3a50) == 0x4, "BSTArrayBase_11e3a50 size");
 
-// Partial view of NiPoint3: x, y and z.
-struct NiPoint3_11e3a50
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-static_assert(sizeof(NiPoint3_11e3a50) == 0xC, "NiPoint3_11e3a50 size");
-
 // Partial view of BSNavmeshVertex: Location.
 struct BSNavmeshVertex_11e3a50
 {
-    NiPoint3_11e3a50 Location;  // 00
+    NiPoint3 Location;  // 00
 };
 static_assert(sizeof(BSNavmeshVertex_11e3a50) == 0xC, "BSNavmeshVertex_11e3a50 size");
 
@@ -74,7 +67,7 @@ static_assert(sizeof(BSTArray_11e3a50) == 0x18, "BSTArray_11e3a50 size");
 // Partial view of BSNavmesh: Triangles and Vertices.
 struct BSNavmesh_11e3a50 : public BSIntrusiveRefCounted_11e3a50
 {
-    bool ComputeTriangleZForLocation(std::uint16_t ausTriangleIndex, const NiPoint3_11e3a50& arLocation, float& arfRetZCoord) const;
+    bool ComputeTriangleZForLocation(std::uint16_t ausTriangleIndex, const NiPoint3& arLocation, float& arfRetZCoord) const;
 
     std::uint32_t          unk04;      // 04
     std::uint64_t          unk08;      // 08

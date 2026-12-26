@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Bounds_11ec460::Function11ec460.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Bounds_11ec460::Function11ec460.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x11ec460 Bounds_11ec460::Function11ec460
 // CI hash: 0x11ec460 ?Function11ec460@Bounds_11ec460@@QEBA?AUNiPoint3@@AEBU2@@Z

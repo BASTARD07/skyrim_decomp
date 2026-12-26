@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the project header bscore/Unlock1555120.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function1553cb0, PtrArray_1553cb0::SetAt.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function1553cb0, PtrArray_1553cb0::SetAt.
 // owner, node, count, i, link, first: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // base, maxSize, size, esize, object, arg, index, element, nodes, objects, links, indices, children: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // SetAt: GUESS(low); members, locals and parameters spelled as in the f4_decomp body

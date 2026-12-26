@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; declarations from reconstruction/bscore/Unlock1555120.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function1553cb0, PtrArray_1553cb0::SetAt.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function1553cb0, PtrArray_1553cb0::SetAt.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1553cb0 Function1553cb0
 // CI hash: 0x1553cb0 ?Function1553cb0@@YAXPEAUOwner_1553cb0@@I@Z

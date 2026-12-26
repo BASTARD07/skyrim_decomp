@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Bounds_11ec460::Function11ec460.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Bounds_11ec460::Function11ec460.
 // Bounds_11ec460::Function11ec460: GUESS(low); the name is our own, the body is adapted from the f4_decomp file
 // Triangle, x, y, z, index, nearest, distance, i, tri, corners, dz, height, j, candidate, next, d, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // low, high, triangles, vertices, count, point: GUESS(low); members and parameter of those of the f4_decomp file Bounds, spelled as there

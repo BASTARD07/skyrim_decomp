@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation and project headers; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function11da7e0.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function11da7e0.
 // path, test, query, start, parameter, point, initial, key, local, bestParameter, bestPoint, bestDistance, searching, segment, a, b, fraction, distance, hit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // knots, count, cubic, quadratic, linear, origin, displacement, inversePlanarLengthSquared, position, tangent: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Function11da7e0: GUESS(low); the name is our own

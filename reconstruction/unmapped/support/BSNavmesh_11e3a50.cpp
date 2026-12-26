@@ -1,23 +1,23 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x11e3a50 BSNavmesh_11e3a50::ComputeTriangleZForLocation
-// CI hash: 0x11e3a50 ?ComputeTriangleZForLocation@BSNavmesh_11e3a50@@QEBA_NGAEBUNiPoint3_11e3a50@@AEAM@Z
+// CI hash: 0x11e3a50 ?ComputeTriangleZForLocation@BSNavmesh_11e3a50@@QEBA_NGAEBUNiPoint3@@AEAM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_3_f2.cpp:11
 // Adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation, from src/f4staging/f4blk_1424b0000_3_f2.cpp (0x1424b3360) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BSNavmesh_11e3a50.h"
 
 // Gives the height of the triangle's plane at the location and reports whether the triangle is wide enough to solve.
-bool BSNavmesh_11e3a50::ComputeTriangleZForLocation(std::uint16_t ausTriangleIndex, const NiPoint3_11e3a50& arLocation, float& arfRetZCoord) const
+bool BSNavmesh_11e3a50::ComputeTriangleZForLocation(std::uint16_t ausTriangleIndex, const NiPoint3& arLocation, float& arfRetZCoord) const
 {
     const BSNavmeshTriangle_11e3a50& tri = static_cast<const BSNavmeshTriangle_11e3a50*>(Triangles.data)[ausTriangleIndex];
     const BSNavmeshVertex_11e3a50* vertices = static_cast<const BSNavmeshVertex_11e3a50*>(Vertices.data);
-    const NiPoint3_11e3a50& corner0 = vertices[tri.Vertices[0]].Location;
+    const NiPoint3& corner0 = vertices[tri.Vertices[0]].Location;
     // The first y of the triangle, kept by value for the two places that use it in the determinant and in dy0.
     const float corner0Y = corner0.y;
-    const NiPoint3_11e3a50& corner1 = vertices[tri.Vertices[1]].Location;
-    const NiPoint3_11e3a50& corner2 = vertices[tri.Vertices[2]].Location;
+    const NiPoint3& corner1 = vertices[tri.Vertices[1]].Location;
+    const NiPoint3& corner2 = vertices[tri.Vertices[2]].Location;
     float det = (corner1.x - corner0.x) * (corner2.y - corner0Y) - (corner2.x - corner0.x) * (corner1.y - corner0Y);
     if (fabsf(det) > 0.01f) {
         float invDet = 1.0f / det;

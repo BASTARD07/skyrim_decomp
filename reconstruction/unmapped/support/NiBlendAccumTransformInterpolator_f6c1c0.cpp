@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; declarations of the included merged header; declarations from reconstruction/gamebryo/nimain/NiQuatTransform.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiBlendAccumTransformInterpolator_f6c1c0::Functionf6c1c0.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiBlendAccumTransformInterpolator_f6c1c0::Functionf6c1c0.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf6c1c0 NiBlendAccumTransformInterpolator_f6c1c0::Functionf6c1c0
 // CI hash: 0xf6c1c0 ?Functionf6c1c0@NiBlendAccumTransformInterpolator_f6c1c0@@QEAAXMPEAX@Z

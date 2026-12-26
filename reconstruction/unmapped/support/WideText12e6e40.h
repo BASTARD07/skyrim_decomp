@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // WideText12e6e40, AssignMultibyte, Append_12ddab0, Text_12ea3f0, NarrowText12e6e40, HeapBlock_126e430: GUESS(low) STANDIN; the original owners are unknown
 // ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: GUESS(low)
-// CheckedCopy12ea6b0, Copy: from unmapped/buffers/CheckedCopy12ea6b0.h, labelled there
+// CheckedCopy12ea6b0, Copy, source: from unmapped/buffers/CheckedCopy12ea6b0.h, labelled there
 // LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
 // Function128eb40: from unmapped/support/FreeFunction_128eb40.h, labelled there
 // gGlobalAllocFn, gGlobalFreeFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
 // a_destination, a_capacity, a_source, a_count, a_memory, a_text, a_length, a_heap, a_owner, wideLength: GUESS(low); names chosen here
 // addedSize, kInlineCapacity, oldLength, oldSize, used: GUESS(low); names chosen here
+// Capacity, Clear, Data, HeapCapacity, Release, Resize: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -67,7 +68,7 @@ public:
 class NarrowText12e6e40
 {
 public:
-    // kInlineCapacity: GUESS(low)
+    // How many characters fit in the object itself.
     static constexpr std::size_t kInlineCapacity = 4047;
 
     // Makes a text holding a_count characters of a_text.
@@ -111,7 +112,7 @@ static_assert(sizeof(NarrowText12e6e40) == 0xff0, "NarrowText12e6e40 size");
 class WideText12e6e40
 {
 public:
-    // kInlineCapacity: GUESS(low)
+    // How many characters fit in the object itself.
     static constexpr std::size_t kInlineCapacity = 4047;
 
     // Replaces the text with a_count bytes of multibyte text. Text that does not convert is logged.

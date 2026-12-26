@@ -7,7 +7,7 @@
 // ownerCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // next: GUESS(low) STANDIN
 // kContext: GUESS(low)
-// BSSpinLockGuard, Find, data, g_ownerCellLock219e580, OwnerCellArray: from skyrim_shared/extradata/ExtraLargeRefOwnerCells_17fb50.h, labelled there
+// BSSpinLockGuard, Find, data, size, g_ownerCellLock219e580, OwnerCellArray: from skyrim_shared/extradata/ExtraLargeRefOwnerCells_17fb50.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // index, after, moved: GUESS(low); locals, names chosen here
 // RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the PDB places it on BSTArray

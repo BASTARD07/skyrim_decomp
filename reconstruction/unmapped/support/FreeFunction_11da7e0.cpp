@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation and project headers; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function11da7e0.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function11da7e0.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x11da7e0 Function11da7e0
 // CI hash: 0x11da7e0 ?Function11da7e0@@YAXPEBUCurvePath_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z3M43@Z

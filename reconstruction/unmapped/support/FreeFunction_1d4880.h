@@ -1,7 +1,8 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; declarations from reconstruction/gamebryo/nimain/NiAVObject.h and reconstruction/gamebryo/nimain/NiObject.h, labelled there; the pinned image listing; main's scene, BSRangeNode and TESObjectREFR headers).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; declarations from reconstruction/gamebryo/nimain/NiAVObject.h and reconstruction/gamebryo/nimain/NiObject.h, labelled there; run-time type names of the pinned image; the pinned image listing; main's scene, BSRangeNode and TESObjectREFR headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from the sibling decompilation; adapted bodies: Function1d4880.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function1d4880.
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// TESObjectCELL: EXE_RTTI
 // Function1d4880: GUESS(low); the name is our own, the body is adapted from the file named in the .cpp
 // TypeRecord_1d4880, IsOfType_1d4880, baseRecord, g_rangeNodeType332e190, Function25ed00, unk00, a_context, a_object, a_target, a_index, a_ref, a_mode, a_cell, a_position, a_scale, a_wanted, type, cell, node, i, child: GUESS(low)
 // TESObjectREFR, GetScale, parentCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parts of the class that are used here

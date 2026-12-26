@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/Obj1b5300.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: CExpression_32e240::InfixToPostfix.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: CExpression_32e240::InfixToPostfix.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x32e240 CExpression_32e240::InfixToPostfix
 // CI hash: 0x32e240 ?InfixToPostfix@CExpression_32e240@@QEAAPEADPEADAEAI@Z
@@ -32,9 +32,8 @@ char* CExpression_32e240::InfixToPostfix(char* apInfix, std::uint32_t& auiSize)
         char token[64];
         EXPRESSION_OPERATORS_32e240 eNewOperator = Operand_32e240;
         count = Function32e580(this, &ifptr, token, eNewOperator, false, 0);
-        EXPRESSION_OPERATORS_32e240 current;
+        EXPRESSION_OPERATORS_32e240 current = eNewOperator;
         if (count) {
-            current = eNewOperator;
             if (current < Operand_32e240) {
                 switch (current) {
                 case OpenGroup_32e240:
@@ -68,10 +67,9 @@ char* CExpression_32e240::InfixToPostfix(char* apInfix, std::uint32_t& auiSize)
                     }
                 default:
                     if (!m_charStack.empty()) {
-                        const EXPRESSION_OPERATORS_32e240 incoming = current;
                         while (!m_charStack.empty()) {
                             EXPRESSION_OPERATORS_32e240 popped = m_charStack.pop();
-                            if (g_table_2096120[popped].precedence < g_table_2096120[incoming].precedence) {
+                            if (g_table_2096120[popped].precedence < g_table_2096120[current].precedence) {
                                 m_charStack.push(popped);
                                 break;
                             }
@@ -95,8 +93,6 @@ char* CExpression_32e240::InfixToPostfix(char* apInfix, std::uint32_t& auiSize)
                 std::memcpy(output, token, count);
                 output += count;
             }
-        } else {
-            current = eNewOperator;
         }
         if (current == Operand_32e240) {
             afterOperand = true;

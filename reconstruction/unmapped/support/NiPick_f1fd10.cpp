@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiPick_f1fd10::Results::FindClosest.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPick_f1fd10::Results::FindClosest.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf1fd10 NiPick_f1fd10::Results::FindClosest
 // CI hash: 0xf1fd10 ?FindClosest@Results@NiPick_f1fd10@@QEAAXXZ
