@@ -32,6 +32,7 @@ void hkbClipGeneratorUtils::blendInFloatSlots(std::int32_t a_numFloatTracks, con
             const float value = a_floatSlots[slot];
             // How many values the slot holds so far, which also weighs them.
             const std::int32_t numPrevious = value != kMaxReal ? 1 : 0;
+            // NOTE: original limits the weight to 1, although the count is only ever 0 or 1
             const float previousWeight = min2(static_cast<float>(numPrevious), 1.0f);
             a_floatSlots[slot] = value * previousWeight + a_weight * a_floatTracks[i];
         }

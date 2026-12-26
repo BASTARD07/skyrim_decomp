@@ -54,6 +54,7 @@ public:
     {
         const hkpCollidable*      collidable = GetCollidable();
         CollisionFilterInfo24bdd0 filter{};
+        // NOTE: original tests the body again, although there is no collidable without one
         if (referencedObject && collidable) {
             filter = collidable->collisionFilterInfo;
         }

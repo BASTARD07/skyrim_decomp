@@ -16,6 +16,7 @@ void CombatPathState8dc6a0::SaveGame(BGSSaveGameBuffer* a_buffer)
     timer.SaveGame(a_buffer);
 
     // The number of problematic targets, then the form and the end time of each.
+    // NOTE: original tests the address of the list, although there always is one
     const std::uint32_t count = problematicTargets.GetTargets() ? problematicTargets.GetTargets()->QSize() : 0;
     a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {

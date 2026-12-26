@@ -30,7 +30,7 @@ inline void AllocateRegisters(WideVector_c464c0& a_vector, std::int32_t a_numReg
 }
 
 // The numbers are kept in registers of four. The storage is replaced when the number of registers changes, but
-// storage that belongs to someone else is kept as long as it is large enough.
+// storage that belongs to someone else is kept as long as it is large enough. The second parameter is not used in the image either.
 void WideVector_c464c0::Resize(std::int32_t a_count, std::int32_t)
 {
     const std::int32_t numRegisters = (size + 3) >> 2;

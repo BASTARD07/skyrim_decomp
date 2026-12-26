@@ -15,6 +15,8 @@
 struct BSPathing::EdgeFoundVisitor
 {
     virtual ~EdgeFoundVisitor();  // 00
+    // The merged Pathing.h has this slot as operator() with a bool. Here the result is compared with 1 as a 32-bit number, so it
+    // is an integer as in the sibling, whose name is used too.
     virtual std::int32_t Visit(BSNavmesh* a_navmesh, std::uint16_t a_triangle, std::int32_t a_edge) = 0;  // 01
 };
 

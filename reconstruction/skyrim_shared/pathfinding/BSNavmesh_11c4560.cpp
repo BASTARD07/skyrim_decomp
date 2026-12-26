@@ -27,7 +27,7 @@ bool ForEachEdgeWithinRadius(SelectEdge a_select, const BSTSmartPointer<BSNavmes
     for (std::uint32_t i = 0; i < numTriangles && goOn; ++i) {
         const std::uint16_t      index = triangles.Items()[i];
         const BSNavmeshTriangle* triangle = navmesh->GetTriangle(index);
-        // A triangle that is missing ends the search.
+        // NOTE: original tests the pointer, although it always points into the array
         goOn = triangle != nullptr;
         if (goOn) {
             for (std::int32_t edge = 0; edge < kEdgesPerTriangle && goOn; ++edge) {

@@ -29,8 +29,8 @@ void CombatTarget::Merge(const CombatTarget& a_other)
         lastKnownTimeStamp = a_other.lastKnownTimeStamp;
         lastKnownLoc = a_other.lastKnownLoc;
     }
-    if (a_other.unk94 > unk94) {
-        unk94 = a_other.unk94;
+    if (a_other.lostTime > lostTime) {
+        lostTime = a_other.lostTime;
     }
     if (a_other.unk98 > unk98) {
         unk98 = a_other.unk98;

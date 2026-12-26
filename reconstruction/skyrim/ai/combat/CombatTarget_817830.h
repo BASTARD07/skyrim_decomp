@@ -7,7 +7,7 @@
 // TESForm, NiPoint3, x, y, z, BGSWorldLocation, AITimeStamp, timeStamp, CombatTarget, targetHandle, detectLevel, stealthPoints, lastKnownLoc, searchLoc, lastKnownTimeStamp, attackedMember, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // space: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, Merge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_rhs, unk0C, unk28, unk40, unk70, unk88, unk8C, unk94, unk98, unk9C, a_other: GUESS(low)
+// a_rhs, unk0C, unk28, unk40, unk70, unk88, unk8C, lostTime, unk98, unk9C, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -75,7 +75,7 @@ public:
     AITimeStamp      unk88;               // 88
     AITimeStamp      unk8C;               // 8C
     AITimeStamp      lastKnownTimeStamp;  // 90
-    AITimeStamp      unk94;               // 94
+    AITimeStamp      lostTime;               // 94
     AITimeStamp      unk98;               // 98
     AITimeStamp      unk9C;               // 9C
     std::uint32_t    attackedMember;      // A0

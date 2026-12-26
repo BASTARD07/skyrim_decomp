@@ -33,6 +33,7 @@ enum class FormType : std::uint8_t
     ActorCharacter = 0x3E,
 };
 
+// All virtual slots up to those of an actor stand here, so that the classes below need no second table of placeholders.
 class TESForm
 {
 public:

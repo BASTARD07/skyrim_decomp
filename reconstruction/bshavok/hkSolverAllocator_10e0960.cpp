@@ -59,7 +59,7 @@ void hkSolverAllocator::BufFree(void* a_ptr, int a_numBytes)
     hkCriticalSectionLock lock(&criticalSection);
     --numAllocatedBlocks;
 
-    // The last block: take it back, and every free part that then ends the used memory.
+    // The last block: take it back, and then the free part right before it.
     if (start + a_numBytes == currentEnd) {
         currentEnd -= a_numBytes;
         while (freeElements._size && Back(freeElements).getEnd() == start) {

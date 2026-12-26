@@ -21,6 +21,7 @@ namespace
 // The last limb that still shows carries the worn objects; one that took the same objects hides this one.
 inline void ExtraDismemberedLimbs::HideIfAlreadyShown(DismemberedLimb* a_limb, std::uint32_t a_index)
 {
+    // NOTE: original asks for an earlier limb first, although the walk would end at once without one
     if (a_index > 0) {
         for (std::int32_t i = a_index - 1; i >= 0; --i) {
             DismemberedLimb* other = dismemberedLimbs[i];
@@ -44,6 +45,7 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR* a_reference, std::int32_t a
         const std::uint32_t index = dismemberedLimbs.Add(limb);
         limb->limb = static_cast<std::uint8_t>(a_limb);
         limb->exploded = a_exploded;
+        // NOTE: original sets this again, although the constructor just did
         limb->hidden = false;
         if (a_exploded) {
             // Nothing is left of the limb that could be shown.
