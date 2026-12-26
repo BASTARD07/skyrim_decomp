@@ -49,7 +49,9 @@ namespace Occlusion
     struct Float4
     {
         float x, y, z, w;
+        // Leave the components for the caller to fill.
         Float4() = default;
+        // Pack four values in shader parameter order.
         Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     };
 
@@ -341,8 +343,7 @@ int Function1541f40(OcclusionPasses* passes, int input, int output)
         }
     }
 
-    // The shader uses only populated components. Copy partial rows as bytes
-    // so the unused components are never read as floats.
+    // Copy partially populated rows as bytes to avoid reading unset components as floats.
     if (useAO) {
         if (useFog) {
             passes->combined->SetCombined_158bd80(&params);

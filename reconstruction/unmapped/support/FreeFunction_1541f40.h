@@ -118,6 +118,7 @@ namespace Occlusion
         Target targets[118];
         DepthTarget depths[16];
 
+        // Look up the shader view for a render target.
         void* View(int index) const { return targets[index].shaderView; }
 
         void Apply_100a050(unsigned flags);
