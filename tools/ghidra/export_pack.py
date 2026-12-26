@@ -642,6 +642,28 @@ def project_locator(project_dir):
                 alias.unlink()
 
 
+# Known faults by a fixed part of the log line. The log's own words are never quoted: a PR status can show this
+# message, and Ghidra names accounts and paths in ways no censor is sure to catch.
+GHIDRA_FAULTS = (
+    ('Unable to lock project', 'the project is locked (is another Ghidra using it?)'),
+    ('NotOwnerException', 'the project belongs to another account'),
+    ('Project is owned by', 'the project belongs to another account'),
+    ('Requested project program file(s) not found', 'the program is not in the project'),
+    ('VersionException', 'the project or program needs another Ghidra version'),
+    ('UnsupportedClassVersionError', 'the Java version does not suit this Ghidra'),
+    ('java.lang.OutOfMemoryError', 'Java ran out of memory (see maxmem in the config)'),
+)
+
+
+def ghidra_log_cause(log):
+    """The first known fault the log names, in our own words."""
+    for line in Path(log).read_text(errors='replace').splitlines():
+        for mark, cause in GHIDRA_FAULTS:
+            if mark in line:
+                return cause
+    return 'no known cause, read the log'
+
+
 def run_ghidra(cfg, selector, out_dir, mode, log):
     env = dict(os.environ, JAVA_HOME=cfg['java_home'], GHIDRA_HEADLESS_MAXMEM=cfg.get('maxmem', '8G'))
     t0 = time.monotonic()
@@ -651,7 +673,7 @@ def run_ghidra(cfg, selector, out_dir, mode, log):
                selector, str(out_dir), mode]
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     if rc != 0 or not (Path(out_dir) / 'meta.tsv').is_file():
-        raise SystemExit(f'Ghidra failed (exit {rc}); see {log}')
+        raise SystemExit(f'Ghidra failed (exit {rc}): {ghidra_log_cause(log)}; see {log}')
     return time.monotonic() - t0
 
 
@@ -1786,7 +1808,8 @@ def shared_unit_functions(root=None, *, functions=None, units=None, symbol_maps=
         functions = progress_io.load(root / 'data/progress.json')['functions']
     found = {}
     # Only the record names its unit. Read every report, but retain just the units being exported.
-    for path, text in record_store.read_many(root, {fn['report'] for fn in functions if fn.get('report')}):
+    for path, text in record_store.read_many(root, {fn['report'] for fn in functions if fn.get('report')},
+                                             unit_fields=True):
         record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
