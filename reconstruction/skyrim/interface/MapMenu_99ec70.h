@@ -6,10 +6,10 @@
 // LocalMapCamera::maxExtent, LocalMapCamera::minExtent, LocalMapCamera::defaultState, LocalMapCamera::camera, LocalMapCamera::zRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MapCamera::unk60: CRASHLOGGER_PDB(59818@2026.10.24)
 // MapCamera::unk64, MapCamera::unk68: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MapMenu::playerMarkerPosition, MapMenu::camera, MapMenu::controlsReady, MapMenu::unk30530, MapMenu::unk3058D, MapMenu::unk3058E: CRASHLOGGER_PDB(59818@2026.10.24)
+// MapMenu::playerMarkerPosition, MapMenu::camera, MapMenu::controlsReady, MapMenu::unk30530, MapMenu::unk3058D: CRASHLOGGER_PDB(59818@2026.10.24)
 // Setting, Setting::~Setting, Setting::data, Setting::Data, Setting::Data::b, Setting::Data::f, Setting::Data::i, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MapMenu::Function99ec70, MapMenu::unk00000, MapMenu::localMapCamera, MapMenu::localMapShown, MapMenu::unk3045D, MapMenu::unk30470, MapMenu::unk30368, MapMenu::unk3058F: GUESS(low)
+// MapMenu::Function99ec70, MapMenu::unk00000, MapMenu::localMapCamera, MapMenu::localMapShown, MapMenu::unk3045D, MapMenu::unk30470, MapMenu::unk30368, MapMenu::unk3058E, MapMenu::unk3058F: GUESS(low); the last two are one 16-bit member in the CrashLogger layout, but the function reads the second byte alone
 // LocalMapCamera::Function2480e0, LocalMapCamera::unk00, LocalMapCamera::unk64, MapCamera::Function996a00, MapCamera::Function997010, MapCamera::unk00, MapCamera::unk28, MapCamera::unk30, a_target, a_time, moved, g_mapMoveTimeSetting20bc540: GUESS(low)
 #pragma once
 

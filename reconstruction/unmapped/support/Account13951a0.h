@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included headers took function boundaries from CrashLogger's PDB).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Account13951a0, MakeNamesRequest, session, ServiceSession13951a0, ServiceClient13951a0, ServiceRoot13951a0, GetRoot_12fc5f0, RequestMaker13951a0, MakeRequest141b470, ResponseFactory13951a0, NameList13951a0, RequestContext13951a0, value, root, g_names1afe630, client, requests, names, count, unk0000, a_names, a_session, a_context, a_factory: GUESS(low) STANDIN; partial views, only what this function uses is named. guess: that the request asks about friends, because the first of the eight names is that word
+// Account13951a0, MakeNamesRequest, session, ServiceSession13951a0, ServiceClient13951a0, ServiceRoot13951a0, GetRoot_12fc5f0, RequestMaker13951a0, MakeRequest141b470, ResponseFactory13951a0, NameList13951a0, RequestContext13951a0, value, root, g_names1afe630, client, requests, names, count, unk0000, a_names, a_session, a_context, a_factory: GUESS(low) STANDIN; partial views, only what this function uses is named
 // OwningPointer131b370, ServiceRequestBase: GUESS(low) STANDIN; declared in the included headers
 #pragma once
 

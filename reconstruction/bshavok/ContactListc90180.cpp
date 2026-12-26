@@ -10,7 +10,7 @@
 // Appends a contact point and returns its index, or -1 when there is no room or the list already has a point with the same features.
 int ContactListc90180::Add(const void*, const void*, const ContactPointc90180& a_point)
 {
-    // NOTE: original quirk: this test never changes the result; a full list passes it and is refused after the search.
+    // NOTE: original quirk: the bound is one too high, so a full list passes this guard and is refused only after the search.
     if (count > kMaxPoints) {
         return -1;
     }

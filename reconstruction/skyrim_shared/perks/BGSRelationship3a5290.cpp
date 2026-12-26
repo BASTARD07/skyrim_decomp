@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; through bscore/BSTScatterTable.h and bscore/BSTHashMap_1200650.h, sibling names, sibling symbol names and a sibling iterator).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -13,20 +13,19 @@ BGSRelationship3a5290* BGSRelationship3a5290::GetRelationship(TESNPC3a5290* a_np
     BGSRelationship3a5290* relationship = nullptr;
     if (a_npc1 && a_npc2) {
         const std::uint64_t key = RelationshipKey3a5290(a_npc1->formID, a_npc2->formID);
+        const std::uint32_t hash = RelationshipTable3a5290::Table::HashOf(key);
         bool found = false;
-        std::uint32_t hash;
-        ComputeHash64(&hash, key);
-        if (g_relationshipMap._entries) {
-            const RelationshipTable3a5290::entry_type* entry = &g_relationshipMap._entries[hash & (g_relationshipMap._capacity - 1)];
-            if (entry->next) {
+        if (g_relationshipMap.table.kStorage.pTable) {
+            const RelationshipTable3a5290::EntryType* entry = &g_relationshipMap.table.kStorage.pTable[hash & (g_relationshipMap.table.uiSize - 1)];
+            if (entry->pNext) {
                 do {
-                    if (entry->key == key) {
-                        relationship = entry->value;
+                    if (KeysEqual(entry->GetKey(), key)) {
+                        relationship = entry->Value;
                         found = true;
                     } else {
-                        entry = entry->next;
+                        entry = entry->pNext;
                     }
-                } while (!found && entry != g_relationshipMap._sentinel);
+                } while (!found && entry != g_relationshipMap.table.pSentinel);
             }
         }
     }

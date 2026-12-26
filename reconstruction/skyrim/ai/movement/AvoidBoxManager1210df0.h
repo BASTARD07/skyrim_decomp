@@ -2,7 +2,7 @@
 // Code origin: Notify follows the order of steps of the public Fallout 4 sibling cited below, checked against the pinned image listing; the spin lock, the array storage and the smart pointer come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_0_f4.cpp:83 (adapted: the order of steps of the function that ends every waiting entry and clears the array; CC0-1.0)
-// AvoidBoxManager1210df0, Notify: GUESS(low) STANDIN; the names the merged caller unmapped/support/MovementAvoidBoxEventAdapter_650910.h uses, where the class has no members
+// AvoidBoxManager1210df0, Notify: GUESS(low) STANDIN; the merged caller unmapped/support/MovementAvoidBoxEventAdapter_650910.h calls them MovementManager3230010 and Function1210df0
 // AvoidBoxCheck1210df0, AvoidBoxResult1210df0, AvoidBoxCheckArray1210df0: GUESS(low) STANDIN; named after CheckAvoidBox and ProcessAvoidBoxChecks, the CrashLogger PDB names of the functions at 0x12110c0 and 0x1210f20 that work on the same array
 // kPending, kBusy, kDone, Finish, GetData, Clear, status, object, state, unk00, unk04, unk08, unk0C, unk10, result, lock, checks, a_status, Destroy, a_elements, a_count, i, check, guard: GUESS(low)
 // ManagerLock1210df0, a_pauses: GUESS(low)

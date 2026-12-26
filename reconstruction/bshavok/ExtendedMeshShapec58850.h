@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations, sibling-build symbol names and CrashLogger PDB names through the included headers; 2013 linker map names through the included header).
+// Source exposure: mixed (the pinned image listing; the CrashLogger PDB name of a caller; community declarations, sibling-build symbol names and CrashLogger PDB names through the included headers; 2013 linker map names through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtendedMeshShapec58850, TriangleSubpartc58850, AddTriangleSubpart, embeddedSubpart, triangleSubparts, kOneEmbedded: GUESS(low) STANDIN; after the CrashLogger name hkpExtendedMeshShape of the caller 0xc573e0
+// ExtendedMeshShapec58850: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpExtendedMeshShape, the class name of the caller 0xc573e0
+// TriangleSubpartc58850, AddTriangleSubpart, embeddedSubpart, triangleSubparts, kOneEmbedded: GUESS(low) STANDIN
 // unk00, unk10, unk20, unk28, unk30, unk38, unk40, unk48, unk4C, unk50, unk52, unk53, unk60, unk70, unk80, unk90, unkD0, unkE0, unkF0: GUESS(low); named by offset
 // GrowingArray: from bshavok/GrowingArray_ab8fb0.h, labelled there; hkVector4: from bshavok/hkVector4.h, labelled there
 // AddPart, MeshPartBasec588f0, MeshPartc588f0, HeapArrayc588f0, parts, unk01, unk02, unk08, unk12, unk18: GUESS(low) STANDIN; the caller 0xc57540 passes the same shape
