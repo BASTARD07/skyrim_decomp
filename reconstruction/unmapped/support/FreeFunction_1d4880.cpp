@@ -11,7 +11,7 @@
 // Reports whether the object's type is the wanted one or derives from it.
 static inline bool IsOfType_1d4880(const NiAVObject* a_object, const TypeRecord_1d4880* a_wanted)
 {
-    // Every type record names the record of its base type. The merged NiRTTI declares only the type's name, so the walk takes each record as a TypeRecord_1d4880.
+    // guess: every type record names the record of its base type. The merged NiRTTI declares only the type's name, so the walk takes each record as a TypeRecord_1d4880.
     for (const TypeRecord_1d4880* type = static_cast<const TypeRecord_1d4880*>(a_object->GetRTTI()); type; type = type->baseRecord) {
         if (type == a_wanted) {
             return true;

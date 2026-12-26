@@ -7,16 +7,19 @@
 // Adapted bodies: none.
 #include "WideText12e6e40.h"
 
-// WIDETEXT_LOG_ERROR: GUESS(low)
+// WIDETEXT_LOG_ERROR, kErrorLevel: GUESS(low)
+// The level the lines below are logged with.
+constexpr int kErrorLevel = 4;
+
 // Logs a text as one error line, unless the channel filters it out.
 #define WIDETEXT_LOG_ERROR(a_text)                                                              \
     do {                                                                                        \
-        if (!LogFilter_128c360(gLogChannel_20d5024, 4)) {                                    \
-            if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5024) <= 4) { \
-                LogConsole_12586a0(4, g_textFormat_1ad2778, (a_text).Text_12ea3f0());           \
+        if (!LogFilter_128c360(gLogChannel_20d5024, kErrorLevel)) {                                    \
+            if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5024) <= kErrorLevel) { \
+                LogConsole_12586a0(kErrorLevel, g_textFormat_1ad2778, (a_text).Text_12ea3f0());           \
             }                                                                                   \
-            if (LogSinkEn_128c1a0(4, gLogChannel_20d5024)) {                              \
-                LogSink_12586e0(4, g_textFormat_1ad2778, (a_text).Data());                      \
+            if (LogSinkEn_128c1a0(kErrorLevel, gLogChannel_20d5024)) {                              \
+                LogSink_12586e0(kErrorLevel, g_textFormat_1ad2778, (a_text).Data());                      \
             }                                                                                   \
         }                                                                                       \
     } while (0)

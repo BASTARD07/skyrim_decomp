@@ -8,7 +8,7 @@
 // Adapted bodies: BSNavmesh_11e3a50::ComputeTriangleZForLocation, from src/f4staging/f4blk_1424b0000_3_f2.cpp (0x1424b3360) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BSNavmesh_11e3a50.h"
 
-// Gives the height of the triangle's plane at the location and reports whether the triangle is wide enough to solve.
+// Gives the height of the triangle's plane at the location and reports whether the determinant of its two edges is large enough to solve for it.
 bool BSNavmesh_11e3a50::ComputeTriangleZForLocation(std::uint16_t ausTriangleIndex, const NiPoint3& arLocation, float& arfRetZCoord) const
 {
     const BSNavmeshTriangle_11e3a50& tri = static_cast<const BSNavmeshTriangle_11e3a50*>(Triangles.data)[ausTriangleIndex];

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: CExpression_32e240::InfixToPostfix.
 // appInput, apToken, aeOperator, abEndian, apScriptData, start, input, ifptr, output, afterOperand, count, token, eNewOperator, current, popped, op, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// LogicalOr, LessEqual, Less, GreaterEqual, Greater, Equal, NotEqual, Add, Multiply, Divide, Modulo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
+// LogicalOr, LessEqual, Less, GreaterEqual, Greater, Equal, NotEqual, Add, Multiply, Divide, Modulo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in an enumeration named here
 // CExpression_32e240::InfixToPostfix, pop, empty, full, push, clear, m_ExpressionError, m_Infix, m_Postfix, m_charStack, m_operandStack, items, top, precedence, spelling, apInfix, auiSize, value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the file named in the .cpp, in a class named here
 // CExpression_32e240, ExpressionOperator_32e240, EXPRESSION_ERROR_32e240, EXPRESSION_OPERATORS_32e240, Subtract_32e240, OpenGroup_32e240, Negate_32e240, Operand_32e240, LogicalAnd_32e240, MismatchedGroups_32e240, Success_32e240, StackOverflow_32e240, CloseGroup_32e240: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
 // OperatorStack_32e240, OperandStack_32e240, end: GUESS(low); own names, by their use
