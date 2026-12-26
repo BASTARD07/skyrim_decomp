@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the constructor bodies follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// ImageSpaceEffectRefraction, ImageSpaceEffectGetHit, ImageSpaceEffectHDR, ImageSpaceEffectDepthOfField: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// ImageSpaceEffectRefraction, ImageSpaceEffectHDR, ImageSpaceEffectDepthOfField: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // ImageSpaceEffectFullScreenBlur, ImageSpaceEffectRadialBlur, ImageSpaceEffectMap, ImageSpaceEffectWorldMap: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// ImageSpaceEffectWaterDisplacement, ImageSpaceEffectNoise, ImageSpaceEffectVolumetricLighting, ImageSpaceEffectBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// ImageSpaceEffectWaterDisplacement, ImageSpaceEffectVolumetricLighting, ImageSpaceEffectBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSImagespaceShaderISVolumetricLightingBlurHCS, BSImagespaceShaderISVolumetricLightingBlurVCS, BSImagespaceShaderReflectionBlurHCS, BSImagespaceShaderReflectionBlurVCS: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSImagespaceShaderISParallaxMaskBlurHCS, BSImagespaceShaderISParallaxMaskBlurVCS, BSImagespaceShaderISDepthOfFieldBlurHCS, BSImagespaceShaderISDepthOfFieldBlurVCS: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSImagespaceShaderCopyScaleBias, BSImagespaceShaderCopyCustomViewport: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
@@ -78,6 +78,8 @@
 // Add: SIBLING(fo4-private@1b765c70, author-permission)
 // SetSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // AutoMemContext: SYMBOLS(fo4-pdb)
+// ImageSpaceEffectGetHit: EXE_RTTI
+// ImageSpaceEffectNoise: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -123,6 +125,8 @@
 #include "BSImagespaceShaderWaterSmoothHeightmap.h"
 #include "BSImagespaceShaderWaterWadingHeightmap.h"
 #include "BSImagespaceShader_14f43e0.h"
+#include "ImageSpaceEffectGetHit_15831a0.h"
+#include "ImageSpaceEffectNoise.h"
 #include "ImageSpaceManager.h"
 
 extern const char kCopyScaleBiasClassName[];  // data at 0x1b34a88
@@ -142,16 +146,6 @@ public:
     std::uint8_t unk90[0x20];  // 90
 };
 static_assert(sizeof(ImageSpaceEffectRefraction) == 0xB0, "ImageSpaceEffectRefraction size");
-
-class ImageSpaceEffectGetHit : public ImageSpaceEffect
-{
-public:
-    ImageSpaceEffectGetHit();  // callee at 0x1582a10, declared only
-    ~ImageSpaceEffectGetHit() override;  // declared only
-
-    std::uint8_t unk90[0x68];  // 90
-};
-static_assert(sizeof(ImageSpaceEffectGetHit) == 0xF8, "ImageSpaceEffectGetHit size");
 
 class ImageSpaceEffectHDR : public ImageSpaceEffect
 {
@@ -214,16 +208,6 @@ public:
     std::uint8_t unk90[0x20];  // 90
 };
 static_assert(sizeof(ImageSpaceEffectWaterDisplacement) == 0xB0, "ImageSpaceEffectWaterDisplacement size");
-
-class ImageSpaceEffectNoise : public ImageSpaceEffect
-{
-public:
-    ImageSpaceEffectNoise();  // callee at 0x15851f0, declared only
-    ~ImageSpaceEffectNoise() override;  // declared only
-
-    std::uint8_t unk90[0x2A8];  // 90
-};
-static_assert(sizeof(ImageSpaceEffectNoise) == 0x338, "ImageSpaceEffectNoise size");
 
 class ImageSpaceEffectVolumetricLighting : public ImageSpaceEffect
 {
