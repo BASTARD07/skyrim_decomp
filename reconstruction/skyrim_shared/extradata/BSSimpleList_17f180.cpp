@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community headers and sibling source through ExtraDataListRefs.h and bscore/BSSimpleList.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from 0x5d5070 (reconstruction/bscore/BSSimpleList_4a31a0.h) and checked against the pinned image listing.
+// Code origin: adapted from 0x5d5070 (reconstruction/bscore/BSSimpleList_5d5070.cpp) and checked against the pinned image listing.
 // 0x17f180 BSSimpleList<ObjectRefHandle>::Remove
 // CI hash: 0x17f180 ?Remove@?$BSSimpleList@VObjectRefHandle@@@@QEAAXAEBVObjectRefHandle@@P6AXPEAV1@PEAX@Z2@Z
 // Labels: BSSimpleList_17f180.h.
-// Adapted bodies: BSSimpleList<ObjectRefHandle>::Remove, adapted from 0x5d5070 (reconstruction/bscore/BSSimpleList_4a31a0.h).
+// Adapted bodies: BSSimpleList<ObjectRefHandle>::Remove, adapted from 0x5d5070 (reconstruction/bscore/BSSimpleList_5d5070.cpp).
 #include "BSSimpleList_17f180.h"
 
 // Takes the first node that holds the handle out of the list, then hands it to a_delete, or deletes it
@@ -35,6 +35,3 @@ void BSSimpleList<ObjectRefHandle>::Remove(const ObjectRefHandle& a_item, void (
         }
     }
 }
-
-// The function above, in the object file of this unit.
-template void BSSimpleList<ObjectRefHandle>::Remove(const ObjectRefHandle&, void (*)(BSSimpleList*, void*), void*);

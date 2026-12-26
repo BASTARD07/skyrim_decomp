@@ -103,7 +103,7 @@ public:
     MessageBoxMenu();
     // The menu lives in Scaleform's global heap.
     static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
-    // Gives the menu back to that heap.
+    // Gives the menu back to that heap; the new expression in CreateMenu calls it when the constructor throws.
     static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
     void Accept(CallbackProcessor* a_processor) override;  // 01
 
