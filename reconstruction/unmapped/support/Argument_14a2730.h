@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_14a3ab0.h and bscore/BSFixedString.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Argument_14a2730::ReleaseBitStream.
 // kBool, kInt, kIdentifier, kLocalVar, kMemberVar, kFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Argument_14a2730::ReleaseBitStream, Type, arStream, auiLocalVarBits, auiMemberVarBits, Skip, ReadInline, uiEnd, uiValue, aiBits, iEnd, auiBits: GUESS(low)

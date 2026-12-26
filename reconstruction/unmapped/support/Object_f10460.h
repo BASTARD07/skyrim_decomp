@@ -1,5 +1,6 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing; gamebryo/nimain/NiNode_ee1560.h labelled there).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing; gamebryo/nimain/NiNode_ee1560.h labelled there; the Fallout 3 sibling, named by the origin check only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:105523 resembles NiCamera::GetWorldDirection (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Object_f10460::Functionf10460.
 // Object_f10460::Functionf10460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // Classify, second, first, normal, distance, r, v, p, a, b, d: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here

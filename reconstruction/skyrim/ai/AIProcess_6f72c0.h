@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14020fc00.cpp:550 (CC0-1.0; EmptyHandle)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:220 (CC0-1.0; ItemArray::operator[])
 // 0x6f72c0 AIProcess::SaveGame
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BGSEquipSlot, BGSListForm, MagicItem, TESBoundObject, TESIdleForm, TESPackage, TESShout, TESTopic, TESTopicInfo, TESObjectREFR, Actor, Character, BGSSaveFormBuffer, BGSSaveFormBuffer::sub_14053F170, AITimeStamp, AITimer, CachedValues, ActorPackage, DialogueItem, ActorKnowledge, InventoryEntryData, EquippedObject, EquippedObject::object, EquippedObject::slot, Data208, Data208::unk00, Data208::next, DetectionEvent, QueuedDialogueType, BGSAttackData, MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, MiddleHighProcessData, MiddleHighProcessData::runOncePackage, MiddleHighProcessData::deadDetectList, MiddleHighProcessData::furniturePathPoint: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSEquipSlot, BGSListForm, MagicItem, TESBoundObject, TESIdleForm, TESPackage, TESShout, TESTopic, TESTopicInfo, TESObjectREFR, Actor, Character, BGSSaveFormBuffer, BGSSaveFormBuffer::sub_14053F170, AITimeStamp, AITimer, CachedValues, ActorPackage, DialogueItem, ActorKnowledge, InventoryEntryData, EquippedObject, EquippedObject::object, EquippedObject::slot, Data208, Data208::unk00, Data208::next, DetectionEvent, QueuedDialogueType, BGSAttackData, MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, MiddleHighProcessData, MiddleHighProcessData::runOncePackage, MiddleHighProcessData::deadDetectList, MiddleHighProcessData::furniturePathPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData::lastSeenPosition, MiddleHighProcessData::bleedoutAttacker, MiddleHighProcessData::wardState, MiddleHighProcessData::itemstoEquipUnequip, MiddleHighProcessData::activeEffects, MiddleHighProcessData::unk1F8, MiddleHighProcessData::unk1FA, MiddleHighProcessData::unk200, MiddleHighProcessData::occupiedFurniture, MiddleHighProcessData::unk20C, MiddleHighProcessData::unk210, MiddleHighProcessData::commandingActor, MiddleHighProcessData::furnitureIdle, MiddleHighProcessData::unk230, MiddleHighProcessData::currentPackageSpell, MiddleHighProcessData::unk248, MiddleHighProcessData::bothHands, MiddleHighProcessData::lastIdlePlayed, MiddleHighProcessData::unk290, MiddleHighProcessData::currentFurnitureSubgraphID: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData::unk298, MiddleHighProcessData::unk29C, MiddleHighProcessData::unk2A0, MiddleHighProcessData::unk2A4, MiddleHighProcessData::unk2B0, MiddleHighProcessData::bleedoutRate, MiddleHighProcessData::unk2B8, MiddleHighProcessData::maximumWardPower, MiddleHighProcessData::unk2C0, MiddleHighProcessData::alphaMult, MiddleHighProcessData::scriptRefractPower, MiddleHighProcessData::unk2D0, MiddleHighProcessData::unk2E0, MiddleHighProcessData::reservationSlot, MiddleHighProcessData::currentFurnitureMarkerID, MiddleHighProcessData::unk2EC, MiddleHighProcessData::unk2F8, MiddleHighProcessData::unk2FC, MiddleHighProcessData::unk300, MiddleHighProcessData::unk304, MiddleHighProcessData::unk308, MiddleHighProcessData::unk310: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData::unk312, MiddleHighProcessData::unk314, MiddleHighProcessData::unk316, MiddleHighProcessData::pickPocketed, MiddleHighProcessData::summonedCreature, MiddleHighProcessData::unk31E, MiddleHighProcessData::unk31F, MiddleHighProcessData::unk320, MiddleHighProcessData::unk321, MiddleHighProcessData::beenAttacked, MiddleHighProcessData::doNoDamage, MiddleHighProcessData::soulTrapped, MiddleHighProcessData::unk326, MiddleHighProcessData::unk327, MiddleHighProcessData::unk328, MiddleHighProcessData::preventCombat, MiddleHighProcessData::unk32A, MiddleHighProcessData::isFleeing, MiddleHighProcessData::unk32C, MiddleHighProcessData::hostileGuard, MiddleHighProcessData::unk32E, MiddleHighProcessData::unk32F, MiddleHighProcessData::unk330: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -35,6 +35,7 @@
 // LipSynchAnim, SaveListNode, T, size, a_buffer, a_failed, a_flags, a_formID, a_list, a_text, a_unusedMetaDataArg, actor, animations, array, attackEvent, avoidCount, avoidPlace, bothHandsValue, buffer, deadCount, entry, equippedCount, greeting, greetingCount, guard, handle, hasCachedValues, hasDetectionEvent, hasGreetings, hasRetiredPart, hasGreetTopic, hasLipSynch, i, index, items, knowledgeCount, locationCount, locationPlace, node, place, pointer, queuedCount, queuedPlace, requests, sizePlace, start, stored, stream, text, unknown, unusedRequests: GUESS(low); own names of parameters and locals
 // Adapted bodies: GetArraySize, EmptyHandle and ItemArray::operator[] are treated as adapted; the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0) have bodies of the same shape.
 // TESForm: from declarations/TESForm.h, labelled there
+// NiPoint3, x, y, z: from gamebryo/nimain/NiNode_ee1560.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -45,6 +46,7 @@
 #include "bscore/BSTArray_73c7e0.h"
 #include "bscore/BSTSmartPointer.h"
 #include "declarations/TESForm.h"
+#include "gamebryo/nimain/NiNode_ee1560.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "skyrim_shared/saveload/BGSSaveGameBuffer.h"
 
@@ -53,14 +55,6 @@ class DialogueItem;
 struct LipSynchAnim;
 struct QueuedItem;
 struct SaveListNode;
-
-// A point or a direction in the world.
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 // The name of the event that stands for no attack.
 const BSFixedString& NoAttackEvent545380();  // external: 0x545380
@@ -236,6 +230,7 @@ inline const char* GetText(const BSFixedString& text)
 template <class T>
 inline std::uint32_t GetArraySize(const BSTArray<T>* array, const std::uint32_t& size)
 {
+    // NOTE: original tests the pointer to the array, although each of the three calls passes a member.
     return array ? size : 0;
 }
 

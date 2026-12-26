@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_14a3ab0.h and bscore/BSFixedString.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Argument_14a2730::ReleaseBitStream.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x14a2730 Argument_14a2730::ReleaseBitStream
