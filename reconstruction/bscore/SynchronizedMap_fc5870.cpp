@@ -1,4 +1,4 @@
-// Source exposure: mixed (image RTTI; symbol names of the 2013 map; the pinned image listing; included header bscore/SynchronizedMap_fc5de0.h, which brings CrashLogger PDB names, sibling decompilation code and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; declarations of bscore/SynchronizedMap_fc5de0.h, labelled there).
 // Code origin: original, written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: SynchronizedMap_fc5870.h.
