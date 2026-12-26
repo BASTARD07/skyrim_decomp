@@ -369,6 +369,9 @@ A table that a function fills (#5173): entries that are only references (`extern
 declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
 length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
 table must not be split; reject (hygiene) a longer one as an extracted data table (LEGAL.md).
+A code from the program's own enum (a result or kind number the code computes or tests, not a form ID or other
+identifier taken from the game's data) is an enumerator value, not a code of the game's data; a default-object slot
+number the code looks up at run time is an enumerator value.
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or
@@ -8493,6 +8496,13 @@ class Bot:
                for f in files if f.get('status') != 'added'} if base else {}
         return now, {name: text for name, text in old.items() if text is not None}
 
+    def changed_on_main(self, files, base):
+        """The files main changed between the PR's base and the main under this tree, without the PR's own."""
+        if not base:
+            return set()
+        out = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'], cwd=self.tree).stdout
+        return set(out.decode(errors='replace').split('\0')) - {''} - {f['filename'] for f in files}
+
     def base_text(self, base, name):
         """`name` as the commit `base` has it, or None."""
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
@@ -8531,6 +8541,7 @@ class Bot:
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side, image = {}, [], self.vtable_image()
         sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
+        moved = functools.cache(lambda: self.changed_on_main(files, state.get('base_sha')))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
@@ -8543,6 +8554,10 @@ class Bot:
                     continue
                 facts, _report = self.binding_facts(cpp, digest, evidence.get(rva, {}))
                 mine, theirs = prereview.binding_split(facts)
+                # A compare kept from an earlier try binds the unit as main then was; main has changed it since. That
+                # is an old base, which merging main cures, not a fault of the bot (#5300: it held every other PR).
+                if theirs and set(theirs) <= set(prereview.DIGEST_FACTS) and moved().intersection(closure):
+                    mine, theirs = [prereview.DIGEST_FACTS[1]], []
                 bot_side += [f'0x{rva:x}: {fact}' for fact in theirs]
                 lines = ([] if rva in unchanged else list(unit_lines)) + [
                     f'0x{rva:x}: {prereview.BINDING_ADVICE[fact]}' for fact in mine]
@@ -9858,10 +9873,13 @@ class Bot:
                     checked_main = self.refuse_repeats_from_main(number, head)
                     self.refuse_unreviewed(number, head, state.get('delta'))
                     self.refuse_orphans(state.get('delta'), decision)
-                    if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
-                                              subject, body, checked_main):
+                    landed = self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
+                                                    subject, body, checked_main)
+                    if landed:
                         state.set('merged', True)
                         state.set('recorded', True)
+                    elif landed is None:
+                        refused = True
                     else:
                         self.step(number, head, 'land-merge')
                         merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
@@ -10606,6 +10624,8 @@ class Bot:
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
         """Squash the PR and write its records in one commit on main; return False if this did not land.
 
+        A PR with records to refresh that conflicts with main returns None, for `merge_refused` to answer.
+
         GitHub's own squash can only carry the PR's tree, so a record written afterwards leaves main
         briefly holding units whose accepted records are stale (check.py is red for that window). Here the
         bot builds the same squash locally, applies the records on top of it and pushes one commit, then
@@ -10657,6 +10677,9 @@ class Bot:
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             merged = git('merge-tree', '--write-tree', '--no-messages', main, head, check=False)
+            if merged.returncode == 1 and refresh:  # conflicts with main: the author's to fix, not a bot fault
+                abandon(prepared=True)
+                return None
             if merged.returncode or git('read-tree', '-m', '-u', 'HEAD', merged.stdout.decode().strip(),
                                         check=False).returncode:
                 return abandon()
