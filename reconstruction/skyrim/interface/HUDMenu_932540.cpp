@@ -49,6 +49,8 @@ HUDMenu::HUDMenu() :
 
         HUDNotifications* const notifications = new HUDNotifications(uiMovie);
         objects.push_back(notifications);
+        // The skills give both numbers at once: the points gained and the points the next level needs. The notifications start with the points gained;
+        // the other number has no use here, but the callee writes to it, so it needs a place.
         float experience = 0.0f;
         float nextExperience = 0.0f;
         g_player3230778->GetSkills()->Function78dc60(&experience, &nextExperience);
