@@ -15,12 +15,6 @@
 #include "skyrim_shared/inventory/InventoryEntryData_9457b0.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
 
-// The handle of the reference that owns the items, or the empty handle.
-inline ObjectRefHandle InventoryChanges::GetOwnerHandle() const
-{
-    return owner ? ObjectRefHandle(owner->CreateRefHandle().handle) : ObjectRefHandle();
-}
-
 class ItemList
 {
 public:

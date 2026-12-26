@@ -11,6 +11,7 @@
 // kCharController, kBipedNoCC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject::CopyMembers, pkDest, kCloning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject::GetOrCreateClone: GUESS(low); as in the merged gamebryo/nimain/NiObject_edc970.h
+// TESObjectREFR, bhkCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // NiAVObject::Function104cc30, unk2C, Unk_04 to Unk_3D, a_object, a_arg1: GUESS(low)
 // NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, NiTransform: from gamebryo/nimain/NiPoint3_8fcd50.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 #pragma once

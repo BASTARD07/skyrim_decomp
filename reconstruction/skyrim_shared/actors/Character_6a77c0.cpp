@@ -9,7 +9,7 @@
 #include "Character_6a77c0.h"
 
 // Tells the combat controller that this actor activated something. When that was a mount and this actor is none itself,
-// gets off it if this actor rides it already, else gets on.
+// gets off it if this actor rides it already, else gets on. The player has a function of its own for a mount in the air.
 void Actor::ActivatedReference(TESObjectREFR* reference, TESBoundObject* object, int count, bool crime)
 {
     if (combatController) {

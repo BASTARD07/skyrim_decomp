@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name).
-// Code origin: adapted from the cited sibling body, corrected to the pinned image listing
+// Code origin: declarations; one helper is adapted from the cited sibling body, the others are original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: BSScaleformManager::LoadMovieDef follows the loading step inside LoadMovie at momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0); GetMovieFilename, InitMovieViewport and ClampAlpha are written from the pinned image listing
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxMovieDef.cpp:5 (MemoryParams::MemoryParams, the same three values; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_o2.cpp:72 (the same step as BSScaleformManager::LoadMovieDef, as a method of its own with the same tests of the path; read for comparison; CC0-1.0)
@@ -8,6 +9,7 @@
 // BSScaleformManager, BSScaleformManager::LoadMovie, BSScaleformManager::loader, BSScaleformManager::ScaleModeType, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, IMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResource, GFxResource::AddRef, GFxMovieDef, GFxMovieDef::CreateInstance, a_memParams, a_initFirstFrame, GFxLoader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots agree with the listing
 // HeapDesc, HeapDesc::flags, minAlign, granularity, reserve, threshold, HeapDesc::limit, heapID, arena, MemoryParams, desc, heapLimitMultiplier, maxCollectionRoots, framesBetweenCollections, a_memoryArena: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nested there in GMemoryHeap and GFxMovieDef
+// the 16-byte alignment of HeapDesc: OBSERVED
 // GFxLoader::CreateMovie, BSScaleformFileOpener, BSScaleformFileOpener::ExistsIn, GFxResource::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScaleformManager::GetMovieFilename, BSScaleformManager::InitMovieViewport: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FixedString260: declared in the included merged header bshavok/bhkRigidBody_10572a0.h

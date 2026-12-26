@@ -32,8 +32,8 @@ BGSCameraPath* BGSCameraPathManager::GetCameraPathToPlay(TESObjectREFR* apAction
         } else if (!result->shots.IsEmpty()) {
             arfMaxTime = 0.0f;
             bool valid = true;
-            for (const BSSimpleList<BGSCameraShot*>* node = &result->shots; node && !node->IsEmpty() && valid; node = node->next) {
-                const BGSCameraShot* shot = node->item;
+            for (const BSSimpleList<BGSCameraShot*>* node = &result->shots; node && !node->IsEmpty() && valid; node = node->GetNext()) {
+                const BGSCameraShot* shot = node->GetItem();
                 if (shot) {
                     if (shot->data.minTime != 0.0f || shot->data.maxTime != 0.0f) {
                         arfMaxTime += shot->data.maxTime;

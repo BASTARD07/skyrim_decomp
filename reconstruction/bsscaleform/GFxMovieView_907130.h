@@ -23,6 +23,7 @@ class GPtr
 {
 public:
     GPtr() : object(nullptr) {}
+    GPtr(const GPtr& a_source);  // declared only; a copy has to be counted
     ~GPtr()
     {
         if (object) {

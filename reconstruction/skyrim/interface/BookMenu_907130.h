@@ -7,7 +7,7 @@
 // ImageSpaceManager, ImageSpaceEffectParam, ImageSpaceEffectEnum, ISCopy, RenderTargetManager, RENDER_TARGET, RENDER_TARGET_DEPTHSTENCIL, kBOOK_TEXT_0, kBOOK_TEXT, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_rtManager3335600, g_imageSpaceManager33d40a0: GUESS(low); as in the merged units bsshader/VolumetricLightingDescriptor_15312d0.h and skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4820.h
 // ImageSpaceManager::Function14ee590, g_setPageMethod196ff60, kTargetMode, a_effect, a_source, a_target, a_param, a_slot, a_mode, a_slice, a_viewport, a_arg4, page, unk50, unk70, unk7C: GUESS(low)
-// IMenu: from skyrim/interface/IMenu_99bbf0.h; SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/BSAnimationGraphManager_5567d0.h; BSGraphics::Renderer: from bsshader/Renderer_1578e50.h; GFxMovieView: from bsscaleform/GFxMovieView_907130.h; GFxValue: from bsscaleform/GFxValue.h; labelled there
+// IMenu: from skyrim/interface/IMenu_99bbf0.h; SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/BSAnimationGraphManager_5567d0.h; BSGraphics::Renderer: from bsshader/Renderer_1578e50.h; GPtr, GFxMovieView: from bsscaleform/GFxMovieView_907130.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; GFxValue: from bsscaleform/GFxValue.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,6 +18,7 @@
 #include "bsshader/Renderer_1578e50.h"
 #include "declarations/BSTEventSink.h"
 #include "gamebryo/nianimation/BSAnimationGraphManager_5567d0.h"
+#include "gamebryo/nimain/NiPointer_f54030.h"
 #include "skyrim/interface/IMenu_99bbf0.h"
 
 class NiSourceTexture;
@@ -67,12 +68,12 @@ class BookMenu :
 public:
     void PreDisplay() override;  // 07, compared: 0x907130
 
-    std::uint64_t    unk50[3];          // 50
-    GFxMovieView*    book;              // 68, held by a counted pointer
-    void*            unk70;             // 70
-    std::uint32_t    numRenderTargets;  // 78
-    std::uint32_t    unk7C;             // 7C
-    NiSourceTexture* pageTexture;       // 80, held by a counted pointer
+    std::uint64_t              unk50[3];          // 50
+    GPtr<GFxMovieView>         book;              // 68
+    void*                      unk70;             // 70
+    std::uint32_t              numRenderTargets;  // 78
+    std::uint32_t              unk7C;             // 7C
+    NiPointer<NiSourceTexture> pageTexture;       // 80
 };
 static_assert(offsetof(BookMenu, book) == 0x68, "BookMenu::book offset");
 static_assert(offsetof(BookMenu, numRenderTargets) == 0x78, "BookMenu::numRenderTargets offset");

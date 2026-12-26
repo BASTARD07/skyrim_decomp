@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1814
 // context, guard, deleter, kMemoryContext: GUESS(low)
 // TESWorldSpace, CellID: from skyrim_shared/world/TESWorldSpace_2f3bf0.h; HashMapDeleter: from bscore/BSTHashMap_3dad50.h; labelled there
+// g_lock31df4d0: from bscore/BSReadWriteLock_ef20.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 #pragma once
 
 #include "skyrim_shared/world/TESWorldSpace_2f3bf0.h"

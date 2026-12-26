@@ -24,7 +24,7 @@ class NiBlendInterpolator;
 class NiControllerManager;
 class NiStringPalette;
 
-// Arrays come from the engine's allocator.
+// Arrays come from the engine's allocator. This is the global operator: every unit that includes this header gets its arrays there.
 inline void* operator new[](std::size_t aSize)
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);

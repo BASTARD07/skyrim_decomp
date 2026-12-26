@@ -69,6 +69,7 @@ public:
             ptr->IncRef();
         }
     }
+    BSTSmartPointer(const BSTSmartPointer& a_rhs);  // declared only; a copy has to be counted
     // Gives the reference back.
     ~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount<T>::Release(ptr); }
 

@@ -1,7 +1,9 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources, found by the origin check only; the pinned image listing).
-// Code origin: drafted from the pinned image listing, except the lookup, which follows the merged skyrim_shared/refs/BSPointerHandleLookup.h
-// Adapted bodies: BSHandleRefObject::DecRefCount, BSPointerHandleLookup::Lookup, both GetSmartPointer and the BSPointerHandleSmartPointer constructor follow the merged skyrim_shared/refs/BSPointerHandleLookup.h; BSHandleRefObject::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp (MIT)
+// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing).
+// Code origin: drafted from the pinned image listing, except the lookup, which follows the merged skyrim_shared/refs/BSPointerHandleLookup.h, and the two handle classes, which follow the cited siblings
+// Adapted bodies: BSHandleRefObject::DecRefCount, BSPointerHandleLookup::Lookup, both GetSmartPointer and the BSPointerHandleSmartPointer constructor follow the merged skyrim_shared/refs/BSPointerHandleLookup.h; BSUntypedPointerHandle from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:70 and the BSPointerHandle constructor from an untyped handle from src/f4global/f4g_140118c50.cpp:233 there (CC0-1.0); BSHandleRefObject::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:70
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:233
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:19 resembles BSHandleRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_d_f4.cpp:16 resembles BSHandleRefObject::QRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_9_f4.cpp:149 resembles GetHandle (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -10,8 +12,9 @@
 // The merged BSPointerHandleLookup.h has the handle as a plain number without constructors and BSHandleRefObject without its base class. The functions that include this header build and pass handles, so the constructors are declared here.
 // BSHandleRefObject: EXE_RTTI; its base is that of the type information
 // BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out, BSPointerHandleSmartPointer, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: STANDIN GUESS(low); the names the merged BSPointerHandleLookup.h uses
-// value_type, Manager, g_invalidHandle219e55c, a_object, index, age, entry: GUESS(low); the global as in the merged unit skyrim/magic/CommandEffect_5c48a0.h
+// BSUntypedPointerHandle, BSUntypedPointerHandle::hNull: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSUntypedPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out, BSPointerHandleSmartPointer, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: STANDIN GUESS(low); the names the merged BSPointerHandleLookup.h uses
+// GetHandle, value_type, Manager, a_ref, a_object, index, age, entry: GUESS(low)
 // NiRefObject, NiRefObject::DeleteThis: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
 #pragma once
 
@@ -50,24 +53,30 @@ struct HandleEntry
 };
 static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
 
-extern HandleEntry g_handleTable[];
+extern HandleEntry g_handleTable[];  // rva: 0x21a4280
 
-extern const std::uint32_t g_invalidHandle219e55c;  // rva: 0x219e55c; the value of a handle that names nothing
+// The number in a handle, whatever kind of object it names.
+class BSUntypedPointerHandle
+{
+public:
+    bool operator==(const BSUntypedPointerHandle& a_rhs) const { return handle == a_rhs.handle; }
+    bool operator!=(const BSUntypedPointerHandle& a_rhs) const { return handle != a_rhs.handle; }
+
+    static const BSUntypedPointerHandle hNull;  // rva: 0x219e55c; the handle that names nothing
+
+    std::uint32_t handle;  // 00
+};
 
 // The number that stands for a counted object.
 template <class T>
-class BSPointerHandle
+class BSPointerHandle : public BSUntypedPointerHandle
 {
 public:
     // Names nothing.
-    BSPointerHandle() : handle(g_invalidHandle219e55c) {}
+    BSPointerHandle() : BSUntypedPointerHandle(hNull) {}
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR and 0x17e4b0 for Actor
-    // Holds a number that is known already. The community handle has this constructor too.
-    explicit BSPointerHandle(std::uint32_t a_handle) : handle(a_handle) {}
-
-    bool operator==(const BSPointerHandle& a_rhs) const { return handle == a_rhs.handle; }
-
-    std::uint32_t handle;  // 00
+    // Names what the untyped handle names.
+    BSPointerHandle(const BSUntypedPointerHandle& a_rhs) : BSUntypedPointerHandle(a_rhs) {}
 };
 
 // The handle of an object; an object nothing counts any more gets the handle that names nothing.
@@ -116,7 +125,7 @@ class BSPointerHandleManagerInterface
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that uses this header; kept with its body as in the merged BSPointerHandleLookup.h
+    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the functions here that look a handle up call it there; kept with its body as in the merged BSPointerHandleLookup.h
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
@@ -130,7 +139,7 @@ class HandleManager17ebe0
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager; kept with its body as in the merged BSPointerHandleLookup.h
+    // noinline: own body at 0x17ebe0; the functions here that use this manager call it there; kept with its body as in the merged BSPointerHandleLookup.h
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

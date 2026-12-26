@@ -14,7 +14,7 @@ void InventoryMenu::Function9457b0()
     InventoryChanges* const changes = g_player3230778->GetInventoryChanges();
     ItemList* const         list = itemList;
     if (changes) {
-        const ObjectRefHandle ownerHandle = changes->GetOwnerHandle();
+        const ObjectRefHandle ownerHandle(changes->owner ? changes->owner->CreateRefHandle() : ObjectRefHandle::hNull);
         const ReferencePtr    owner(ownerHandle);
         Actor* const          actor = owner ? owner->AsActor() : nullptr;
         if (actor) {

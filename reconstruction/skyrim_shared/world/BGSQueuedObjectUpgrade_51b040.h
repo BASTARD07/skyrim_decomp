@@ -74,7 +74,7 @@ inline void PushReleased(BtoReleaseQueues& a_queues, BtoEntry* apEntry) { Functi
 
 extern BSResource::EntryDB<BGSBtoDB::DBTraits>* g_entryDB31eeb80;  // rva: 0x31eeb80
 
-// A counted reference to the database entry of an object block.
+// A counted reference to the database entry of an object block. Partial view: the destructor, which gives the entry back, is left out.
 class BtoHandle
 {
 public:

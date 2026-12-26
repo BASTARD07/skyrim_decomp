@@ -1,9 +1,9 @@
 // Source exposure: mixed (sibling sources; community declarations; the pinned image listing; the sources the included header names).
 // Code origin: the list members are adapted from the cited sibling bodies, the tests and accessors are original
-// Adapted bodies: BSSimpleList::RemoveHead from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:161, BSSimpleList::RemoveAll from momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5560, BSSimpleList::AddTail from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_1_f4_mbstarray.cpp:370, BSSimpleList::Remove from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557, BSSimpleList::AddHead from momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62 (all CC0-1.0)
+// Adapted bodies: BSSimpleList::RemoveHead from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:161, BSSimpleList::RemoveAll from momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5560, BSSimpleList::AddTail from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:386, BSSimpleList::Remove from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557, BSSimpleList::AddHead from momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62 (all CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:161
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_1_f4_mbstarray.cpp:370
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:386
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_2_f4.cpp:45
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5560
@@ -14,7 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14048f420.cpp:54 resembles BSSimpleList::AddTail (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_0_f4.cpp:166 resembles BSSimpleList::Remove (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there on the head node of the list
+// BSSimpleList::item, BSSimpleList::next, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there on the head node of the list
 // BSSimpleList, BSSimpleList::RemoveHead, BSSimpleList::AddTail, BSSimpleList::Remove, BSSimpleList::IsEmpty, DeallocateFunction, apDeallocateFn, apAllocateFn, apArg, apNode, apArgument, pSecond, pNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSimpleList::RemoveAll: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // BSSimpleList::AddHead, BSSimpleList::GetItem, BSSimpleList::GetNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -37,6 +37,7 @@ public:
     BSSimpleList() : item(T()), next(nullptr) {}
     // A node that holds one item.
     explicit BSSimpleList(const T& a_item) : item(a_item), next(nullptr) {}
+    BSSimpleList(const BSSimpleList& a_rhs);  // declared only; a copy would own the same nodes
     // Deletes every node after the head.
     ~BSSimpleList() { RemoveAll(nullptr, nullptr); }
 

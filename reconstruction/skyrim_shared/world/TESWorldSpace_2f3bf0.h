@@ -6,7 +6,7 @@
 // cellMap, CellID, CellID::x, CellID::y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::ClearCellMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESWorldSpace::GetLocationFromPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/refs/TESObjectREFR.h
-// TESWorldSpace::IsTemporary, a_pos: GUESS(low)
+// TESWorldSpace::IsTemporary, TESWorldSpace::kTemporaryBit, a_pos: GUESS(low)
 // TESForm, TESFullName, TESModel: from skyrim_shared/forms/TESForm_3f2180.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68f2e0.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; BSTHashMap: from bscore/BSTHashMap_3dad50.h; labelled there
 #pragma once
 
@@ -32,11 +32,13 @@ class TESWorldSpace :
     public TESModel      // 030
 {
 public:
+    static constexpr std::uint32_t kTemporaryBit = 14;
+
     BGSLocation* GetLocationFromPosition(const NiPoint3& a_pos) const;  // callee at 0x310ff0
     void         ClearCellMap();                                        // 0x30edc0
 
     // guess: whether the record flag that marks temporary forms is set.
-    bool IsTemporary() const { return (formFlags >> 14) & 1; }
+    bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
 
     BSTHashMap<CellID, TESObjectCELL*> cellMap;  // 058
 };

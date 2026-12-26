@@ -1,6 +1,6 @@
 // Source exposure: mixed (sibling sources; the pinned image listing; the sources of the included header).
-// Code origin: the iterator and the two ends of the walk are adapted from the cited sibling file; the element access is original
-// Adapted bodies: BSTArrayIterator, begin and end from the cited sibling (CC0-1.0)
+// Code origin: the iterator and the two ends of the walk are adapted from f4blk_140f10000_6_o2.cpp; the element access is original
+// Adapted bodies: BSTArrayIterator, begin and end from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_6_o2.cpp:125 (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_a_f4.cpp:141 resembles ArrayData (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:60 resembles begin, end (found by the origin check; nothing was adapted from it; CC0-1.0)

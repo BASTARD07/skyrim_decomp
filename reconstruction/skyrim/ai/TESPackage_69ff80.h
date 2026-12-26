@@ -1,15 +1,13 @@
 // Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing; the sources the included header names).
-// Code origin: declarations, and one test that follows the cited sibling
-// Adapted bodies: TESPackage::IsInitialized from the cited sibling (CC0-1.0)
+// Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_5_o2.cpp:1188
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_5_o2.cpp:1188 (names only; CC0-1.0)
 // TESPackage: EXE_RTTI; partial view up to the owner, the slot count is that of its virtual table
 // TESPackage::packData, TESPackage::data, TESPackage::packLoc, TESPackage::packTarg, TESPackage::idleCollection, TESPackage::packSched, TESPackage::packConditions, TESPackage::combatStyle, TESPackage::ownerQuest, PACKAGE_DATA, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PackageSchedule, psData, TESCondition, TESCondition::head, TESConditionItem, TESPackageData, PackageLocation, PackageTarget, BGSIdleCollection, TESCombatStyle, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESPackage.h
 // PACK_SCHED_DATA, month, dayOfWeek, date, hour, minute, duration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACKAGE_PROCEDURE_TYPE, kFollow, kAccompany: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::iOwnerQuestID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESPackage::IsInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in TESForm there
-// kInitializedBit, unk07, unk05, unk2C, unk5C, Unk_3B to Unk_3F: GUESS(low)
+// unk07, unk05, unk2C, unk5C, Unk_3B to Unk_3F: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_3f2180.h, labelled there
 #pragma once
 
@@ -72,12 +70,7 @@ public:
 class TESPackage : public TESForm
 {
 public:
-    static constexpr std::uint32_t kInitializedBit = 3;
-
     virtual void Unk_3B(); virtual void Unk_3C(); virtual void Unk_3D(); virtual void Unk_3E(); virtual void Unk_3F();
-
-    // Whether the references of this form are resolved.
-    bool IsInitialized() const { return (formFlags >> kInitializedBit) & 1; }
 
     PACKAGE_DATA       packData;        // 20
     std::uint32_t      unk2C;           // 2C

@@ -20,7 +20,8 @@ public:
     // Takes the model over from the other handle.
     ModelHandle(ModelHandle&& a_other) : entry(a_other.entry) { a_other.entry = nullptr; }
 
-    // Gives the model back. A projectile calls it at 0x19adc0; the function at 0x20c650 does the same work on the entry.
+    // Gives the model back. A projectile calls it at 0x19adc0; the function at 0x20c650 does the same work on the entry,
+    // and the header of the effect that calls it there has the destructor with an inline body.
     ~ModelHandle();  // callee at 0x19adc0
 
     ModelEntry* entry;  // 00

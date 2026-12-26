@@ -74,7 +74,7 @@ void Actor::MoveHavok(bool a_forceRec)
 
     bool              moveBodies = false;
     NiAVObject* const sceneObject = controller->GetSceneObject();
-    // NOTE: original: this asks the reference itself, so the choice the player makes between two bodies is passed over.
+    // NOTE: original: this asks the reference itself. guess: so the choice the player makes between two bodies is passed over.
     NiAVObject* const object3D = TESObjectREFR::Get3D2();
     if (sceneObject != object3D) {
         controller->SetSceneObject(object3D);
@@ -101,7 +101,7 @@ void Actor::MoveHavok(bool a_forceRec)
                 world->Function104df60(false);
             }
 
-            // A living ragdoll loses its attachments while no lock is held; a lock that was held before is taken again.
+            // guess: a living ragdoll loses its attachments while no lock is held; a lock that was held before is taken again.
             const bool releaseAttachments = ragdoll && !IsDead(false);
             if (releaseAttachments) {
                 if (lockCount != 0) {

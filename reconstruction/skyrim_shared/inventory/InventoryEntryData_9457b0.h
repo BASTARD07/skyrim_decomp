@@ -7,8 +7,6 @@
 // InventoryEntryData::RemoveLeveledItemExtra: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // InventoryEntryData::~InventoryEntryData: GUESS(low); as in the merged unit for this address
 // unk14: GUESS(low)
-// BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// InventoryChanges::GetOwnerHandle: GUESS(low)
 // BSSimpleList: from bscore/BSSimpleList_3f31b0.h; ExtraDataList: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; labelled there
 #pragma once
 
@@ -20,8 +18,6 @@
 
 class TESBoundObject;
 class TESObjectREFR;
-template <class T>
-class BSPointerHandle;
 
 // One kind of item in an inventory: how many, and the records of those that differ.
 class InventoryEntryData
@@ -42,7 +38,6 @@ class InventoryChanges
 {
 public:
     InventoryEntryData* GetInventoryItemAt(std::int32_t a_entryIndex);  // callee at 0x238940
-    BSPointerHandle<TESObjectREFR> GetOwnerHandle() const;
 
     BSSimpleList<InventoryEntryData*>* entryList;  // 00
     TESObjectREFR*                     owner;      // 08

@@ -1,7 +1,9 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; the pinned image listing; the sources the included headers name).
-// Code origin: declarations only, except the one-line SpellData::GetSpell; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
-// Adapted bodies: none
+// Code origin: declarations only, except the one-line TESForm::IsInitialized and SpellData::GetSpell; the base classes are those of the image's run-time type information, the slot counts those of the classes' virtual tables
+// Adapted bodies: TESForm::IsInitialized from TESForm::GetInitialized at momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_5_o2.cpp:1137 (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_5_o2.cpp:1137
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_o2.cpp:730 resembles TESForm::IsInitialized (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_3_f4.cpp:153 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_2_f4.cpp:182 resembles SpellData::GetSpell (found by the origin check; nothing was adapted from it; CC0-1.0)
 // The merged skyrim_shared/forms/TESForm.h has the same form class, but next to an extra data list without members and a magic item without its base classes; the units that need those include this header.
@@ -12,8 +14,8 @@
 // NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fullName, model, textures, addons, numTextures, numAddons, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
 // SpellData::GetSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FormID, TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
+// TESForm::IsInitialized, TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormID, TESForm::kInitializedBit, TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 #pragma once
 
@@ -50,6 +52,8 @@ enum class FormType : std::uint8_t
 class TESForm : public BaseFormComponent
 {
 public:
+    static constexpr std::uint32_t kInitializedBit = 3;
+
     ~TESForm() override;  // 00
     void InitializeDataComponent() override;  // 01
     void ClearDataComponent() override;  // 02
@@ -112,6 +116,9 @@ public:
 
     TESFile*     GetFile(std::int32_t a_idx) const;               // callee at 0x1e5ae0
     static void  AddCompileIndex(FormID& a_id, TESFile* a_file);      // callee at 0x1e6d00
+
+    // Whether the references of this form are resolved.
+    bool IsInitialized() const { return (formFlags >> kInitializedBit) & 1; }
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

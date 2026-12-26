@@ -37,7 +37,7 @@ struct SuspendIfReference
 // Suspends every model and shader effect on the reference with the given handle.
 inline void ProcessLists::SuspendReferenceTempEffects(ObjectRefHandle ahReference)
 {
-    if (ahReference.handle != g_invalidHandle219e55c) {
+    if (ahReference != ObjectRefHandle::hNull) {
         BSAutoLock<SpinLock6437f0> lock(magicEffectsLock);
         const SuspendIfReference   functor(ahReference);
         for (BSTempEffect* effect : magicEffects) {

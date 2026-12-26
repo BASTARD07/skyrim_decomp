@@ -7,7 +7,8 @@
 // Adapted bodies: none; the cited FirstPersonState::HandleEvent has the same logic with more steps and was read later for comparison
 #include "FirstPersonState_8f54b0.h"
 
-// Leaves first person when the player zooms out, or when the view button is released after a short hold or stays down for longer.
+// Leaves first person when the player zooms out or when the view button stays down long enough. Releasing the button after a
+// short hold shows another target of the camera (guess: the third person view).
 void FirstPersonState::ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_movementData)
 {
     if (a_event->IsDown() && a_event->QUserEvent() == g_userEvents32048d0->zoomOut) {

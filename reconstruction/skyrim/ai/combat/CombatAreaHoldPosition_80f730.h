@@ -107,7 +107,7 @@ public:
                 const ReferencePtr refr(hRef);
                 if (!refr) {
                     bActive = false;
-                } else if (!(hRef == pCombatController->GetAttackerHandle())) {
+                } else if (hRef != pCombatController->GetAttackerHandle()) {
                     ReferencePositionInSpace current;
                     location = TESObjectREFR::GetReferencePositionInSpace(*refr.get(), current);
                 }
