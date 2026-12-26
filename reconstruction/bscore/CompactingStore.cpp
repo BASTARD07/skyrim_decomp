@@ -1,15 +1,15 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: CompactingStore::RequestCompact.
+// Code origin: adapted from the sibling decompilation; adapted bodies: CompactingStore_ce5c10::RequestCompact.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xce5c10 CompactingStore::RequestCompact
-// CI hash: 0xce5c10 ?RequestCompact@CompactingStore@@QEAA_K_K@Z
+// 0xce5c10 CompactingStore_ce5c10::RequestCompact
+// CI hash: 0xce5c10 ?RequestCompact@CompactingStore_ce5c10@@QEAA_K_K@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_7_o2.cpp:937
-// Adapted bodies: CompactingStore::RequestCompact.
+// Adapted bodies: CompactingStore_ce5c10::RequestCompact.
 #include "CompactingStore.h"
 
 // Moves blocks together until there is a free stretch of the wanted size, and returns that stretch's size, or zero.
-std::uint64_t CompactingStore::RequestCompact(std::uint64_t a_amount)
+std::uint64_t CompactingStore_ce5c10::RequestCompact(std::uint64_t a_amount)
 {
     std::uint64_t amount = 0;
     if (compactions < 1 && numFreeBlocks > 1) {

@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// RegSettingCollection::ReadSetting, Setting, DataSize, DataType, SetStringValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// RegSettingCollection::ReadSetting, Setting_ffae90, DataSize, DataType, SetStringValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // Type, kBool, kString, Unk01, Unk02, Unk03, Unk04, OpenHandle, CloseHandle, subKey, handle, unk118, value, name, data, storedType, size, kRegSz, kRegBinary, kRegDword, kMaxName, kMaxText, a_setting, a_write, a_value, a_name: GUESS(low); members, parameters and constants
 // strcpy_s: LIBRARY(C runtime); the checked copy
 // RegQueryValueExA, a_dest, a_destSize, a_src, a_key, a_valueName, a_reserved, a_data, a_dataSize: Windows API name with own parameter names
@@ -27,7 +27,7 @@ constexpr std::size_t kMaxName = 0x40;
 constexpr std::size_t kMaxText = 0x104;
 
 // A named value; the first letter of the name tells its type.
-class Setting
+class Setting_ffae90
 {
 public:
     enum class Type : std::uint32_t
@@ -36,7 +36,7 @@ public:
         kString = 6
     };
 
-    virtual ~Setting();
+    virtual ~Setting_ffae90();
 
     std::uint32_t DataSize() const;                 // callee at 0xfc2530
     static Type   DataType(const char* a_name);     // callee at 0xfc25d0
@@ -45,7 +45,7 @@ public:
     std::uint64_t value;  // 08
     const char*   name;   // 10
 };
-static_assert(sizeof(Setting) == 0x18, "Setting size");
+static_assert(sizeof(Setting_ffae90) == 0x18, "Setting_ffae90 size");
 
 // The settings that are kept in the registry.
 class RegSettingCollection
@@ -58,9 +58,9 @@ public:
     virtual void Unk04();                       // 04
     virtual bool OpenHandle(bool a_write);      // 05
     virtual bool CloseHandle();                 // 06
-    virtual bool ReadSetting(Setting& a_setting);  // compared: 0xffae90
+    virtual bool ReadSetting(Setting_ffae90& a_setting);  // compared: 0xffae90
 
-    char          subKey[0x104];  // 008
+    char          subKey[kMaxText];  // 008 the path of the key, as long as a Windows path
     void*         handle;         // 110
     std::uint64_t unk118[2];      // 118
 };

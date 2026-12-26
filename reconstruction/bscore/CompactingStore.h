@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// CompactingStore::RequestCompact, IMemoryStoreBase, BlockHeader, FreeBlock, MergeFrom, PushFree, UpdateFree, MergeBlockList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// CompactingStore_ce5c10::RequestCompact, IMemoryStoreBase, BlockHeader, FreeBlock, MergeFrom, PushFree, UpdateFree, MergeBlockList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // kNumSmallLists, unk08, firstBlock, smallBlocks, currentFree, unk250, numFreeBlocks, compactions, g_data3275638, a_amount, a_block, a_flag, a_list, a_previous, merged, block, i, gap, status, amount: GUESS(low); members, parameters and locals
 #pragma once
 
@@ -20,7 +20,7 @@ public:
 };
 
 // A heap that moves its blocks together to win room.
-class CompactingStore : public IMemoryStoreBase
+class CompactingStore_ce5c10 : public IMemoryStoreBase
 {
 public:
     static constexpr std::uint32_t kNumSmallLists = 66;
@@ -41,4 +41,4 @@ private:
     std::uint32_t numFreeBlocks;                // 290
     std::uint32_t compactions;                  // 294
 };
-static_assert(sizeof(CompactingStore) == 0x298, "the members up to the counters");
+static_assert(sizeof(CompactingStore_ce5c10) == 0x298, "the members up to the counters");

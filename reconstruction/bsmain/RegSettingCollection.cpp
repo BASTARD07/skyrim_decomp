@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xffae90 RegSettingCollection::ReadSetting
-// CI hash: 0xffae90 ?ReadSetting@RegSettingCollection@@UEAA_NAEAVSetting@@@Z
+// CI hash: 0xffae90 ?ReadSetting@RegSettingCollection@@UEAA_NAEAVSetting_ffae90@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cf7800.cpp:1
 // Adapted bodies: RegSettingCollection::ReadSetting.
 #include "RegSettingCollection.h"
 
 // Reads a setting's value from the registry. The key is opened for this if it is not open yet, and closed again.
-bool RegSettingCollection::ReadSetting(Setting& a_setting)
+bool RegSettingCollection::ReadSetting(Setting_ffae90& a_setting)
 {
     bool        ok = false;
     const char* name = a_setting.name;
@@ -21,11 +21,11 @@ bool RegSettingCollection::ReadSetting(Setting& a_setting)
         if (handle) {
             std::uint32_t size = a_setting.DataSize();
             std::uint32_t storedType;
-            switch (Setting::DataType(a_setting.name)) {
-            case Setting::Type::kBool:
+            switch (Setting_ffae90::DataType(a_setting.name)) {
+            case Setting_ffae90::Type::kBool:
                 storedType = kRegBinary;
                 break;
-            case Setting::Type::kString:
+            case Setting_ffae90::Type::kString:
                 storedType = kRegSz;
                 break;
             default:
