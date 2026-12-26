@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: ImageSpaceManager_14eee10.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check)
 // Adapted bodies: ImageSpaceManager::RegisterEffect does what the matched 0x14edaa0 (reconstruction/unmapped/support/FreeFunction_14edaa0.cpp) does, written over the array method of the matched 0x150b880
 // 0x14eee10 ImageSpaceManager::InitEffects
 #include "ImageSpaceManager_14eee10.h"

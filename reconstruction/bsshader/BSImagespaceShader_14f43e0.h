@@ -5,6 +5,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 BSTArray::Add (may have been open while drafting, so it is credited as adapted; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14271e4b0.cpp:66 BSTArray::Reserve (may have been open while drafting, so it is credited as adapted; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 Larger (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405e0950.cpp:107 resembles BSTArray::QItems (short helper, reported by the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_e_o2.cpp:524 resembles BSTArray::ConstructItems (reported by the origin check; the body comes from reconstruction/bscore/BSTArray_ce0a20.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b7ac70.cpp:218 resembles BSTArray::Add (short helper, reported by the origin check)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b80000_o2.cpp:3433 resembles NiTPrimitiveArray::GetAt (short helper, reported by the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142860000_c_f4.cpp:15 resembles NiTPrimitiveArray::GetAt (short helper, reported by the origin check)
 // Adapted bodies: BSTArray::Add, from reconstruction/bscore/BSTArray_3aa130.h (author-permission); BSTArray::Add, BSTArray::Reserve and Larger, see the f4_decomp lines above; BSTArray::ConstructItems, from reconstruction/bscore/BSTArray_ce0a20.h (author-permission); NiTPrimitiveArray::SetAt, from reconstruction/bsshader/ImageSpaceManager_150b880.cpp
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niintegersextradata_o2_variant.cpp:205 resembles NiTPrimitiveArray::SetAt (named by the matched 0x150b880, whose body is used here)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)

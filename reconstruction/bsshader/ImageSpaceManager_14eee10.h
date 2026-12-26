@@ -1,8 +1,9 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers, names of the FO4 and FNV sibling sources and of a sibling symbol map by way of the included headers; the array and shader classes of reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the constructor bodies follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check)
 // Adapted bodies: none
-// ImageSpaceEffectRefraction, ImageSpaceEffectHDR, ImageSpaceEffectDepthOfField: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// ImageSpaceEffectRefraction, ImageSpaceEffectDepthOfField: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // ImageSpaceEffectFullScreenBlur, ImageSpaceEffectRadialBlur, ImageSpaceEffectMap, ImageSpaceEffectWorldMap: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // ImageSpaceEffectWaterDisplacement, ImageSpaceEffectVolumetricLighting, ImageSpaceEffectBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSImagespaceShaderISVolumetricLightingBlurHCS, BSImagespaceShaderISVolumetricLightingBlurVCS, BSImagespaceShaderReflectionBlurHCS, BSImagespaceShaderReflectionBlurVCS: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
@@ -80,6 +81,7 @@
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // ImageSpaceEffectGetHit: EXE_RTTI
 // ImageSpaceEffectNoise: GUESS(low)
+// ImageSpaceEffectHDR: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -127,6 +129,7 @@
 #include "BSImagespaceShader_14f43e0.h"
 #include "ImageSpaceEffectGetHit_15831a0.h"
 #include "ImageSpaceEffectNoise.h"
+#include "ImageSpaceEffectHDR_153d830.h"
 #include "ImageSpaceManager.h"
 
 extern const char kCopyScaleBiasClassName[];  // data at 0x1b34a88
@@ -136,7 +139,7 @@ extern const char kScaleBiasConstant[];  // data at 0x1b34aa8
 extern const char kCopyCustomViewportClassName[];  // data at 0x1b34e80
 extern const char kISCopyCustomViewportShaderName[];  // data at 0x1b34e68
 
-// Main's headers for these effects define ImageSpaceEffect, the array or the allocator class a second time, or declare the effect without its base class and constructor.
+// Main's headers for these effects define ImageSpaceEffect, the array or the allocator class a second time, or declare the effect with members of their own in place of that base class.
 class ImageSpaceEffectRefraction : public ImageSpaceEffect
 {
 public:
@@ -146,14 +149,6 @@ public:
     std::uint8_t unk90[0x20];  // 90
 };
 static_assert(sizeof(ImageSpaceEffectRefraction) == 0xB0, "ImageSpaceEffectRefraction size");
-
-class ImageSpaceEffectHDR : public ImageSpaceEffect
-{
-public:
-    ImageSpaceEffectHDR();  // callee at 0x153c9b0, declared only
-    ~ImageSpaceEffectHDR() override;  // declared only
-};
-static_assert(sizeof(ImageSpaceEffectHDR) == 0x90, "ImageSpaceEffectHDR size");
 
 class ImageSpaceEffectDepthOfField : public ImageSpaceEffect
 {
