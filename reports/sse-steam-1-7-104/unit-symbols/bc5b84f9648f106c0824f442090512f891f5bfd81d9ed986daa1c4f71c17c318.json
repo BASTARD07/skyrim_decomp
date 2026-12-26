@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DeactivateGraph@hkbCharacter@@QEAAXXZ": {
+      "rva": 11369232,
+      "size": 187
+    },
+    "??0hkbContext@@QEAA@PEAVhkbCharacter@@PEAX11@Z": {
+      "rva": 11316784,
+      "size": null
+    },
+    "?Reset@hkbFootIkDriver@@QEAAXXZ": {
+      "rva": 11354560,
+      "size": null
+    },
+    "?Functionafac00@hkbHandIkDriver@@QEAAXXZ": {
+      "rva": 11512832,
+      "size": null
+    },
+    "?Reset@hkbRagdollDriver@@QEAAXXZ": {
+      "rva": 11308560,
+      "size": null
+    },
+    "?Functionad80f0@hkbCharacter@@QEAAXXZ": {
+      "rva": 11370736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DeactivateGraph@hkbCharacter@@QEAAXXZ",
+        "rva": "0xad7b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkbContext@@QEAA@PEAVhkbCharacter@@PEAX11@Z",
+        "rva": "0xacae30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@hkbFootIkDriver@@QEAAXXZ",
+        "rva": "0xad41c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionafac00@hkbHandIkDriver@@QEAAXXZ",
+        "rva": "0xafac00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@hkbRagdollDriver@@QEAAXXZ",
+        "rva": "0xac8e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionad80f0@hkbCharacter@@QEAAXXZ",
+        "rva": "0xad80f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

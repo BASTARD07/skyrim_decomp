@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function966d10@@YAXAEAVGFxValue@@@Z": {
+      "rva": 9858320,
+      "size": 2367
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetEquippedWeaponsDamage@PlayerCharacter@@QEAAMXZ": {
+      "rva": 7575520,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?kDamageMember@@3QBDB": {
+      "rva": 26707364,
+      "size": null
+    },
+    "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z": {
+      "rva": 13599568,
+      "size": null
+    },
+    "?Function6c9f00@Actor@@QEAAMXZ": {
+      "rva": 7118592,
+      "size": null
+    },
+    "?kArmorMember@@3QBDB": {
+      "rva": 26707416,
+      "size": null
+    },
+    "?Function9924d0@@YA_NXZ": {
+      "rva": 10036432,
+      "size": null
+    },
+    "?GetWarmthRating@Actor@@QEAAMXZ": {
+      "rva": 4316800,
+      "size": null
+    },
+    "?kWarmthMember@@3QBDB": {
+      "rva": 26707452,
+      "size": null
+    },
+    "?Function742970@Actor@@QEAAXAEAM0@Z": {
+      "rva": 7612784,
+      "size": null
+    },
+    "?kEncumbranceMember@@3QBDB": {
+      "rva": 26730320,
+      "size": null
+    },
+    "?kMaxEncumbranceMember@@3QBDB": {
+      "rva": 26730336,
+      "size": null
+    },
+    "?GetGoldAmount@Actor@@QEAAHXZ": {
+      "rva": 6864464,
+      "size": null
+    },
+    "?kGoldMember@@3QBDB": {
+      "rva": 25849744,
+      "size": null
+    },
+    "?kHealthMember@@3QBDB": {
+      "rva": 26730352,
+      "size": null
+    },
+    "?GetActorValueModifier@Actor@@QEBAMW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@@Z": {
+      "rva": 7099456,
+      "size": null
+    },
+    "?kMaxHealthMember@@3QBDB": {
+      "rva": 26730360,
+      "size": null
+    },
+    "?GetActorValueColor992510@@YAPEBDW4ActorValue@@@Z": {
+      "rva": 10036496,
+      "size": null
+    },
+    "?kHealthColorMember@@3QBDB": {
+      "rva": 26730376,
+      "size": null
+    },
+    "?kMagickaMember@@3QBDB": {
+      "rva": 26730392,
+      "size": null
+    },
+    "?kMaxMagickaMember@@3QBDB": {
+      "rva": 26730400,
+      "size": null
+    },
+    "?kMagickaColorMember@@3QBDB": {
+      "rva": 26730416,
+      "size": null
+    },
+    "?kStaminaMember@@3QBDB": {
+      "rva": 26730432,
+      "size": null
+    },
+    "?kMaxStaminaMember@@3QBDB": {
+      "rva": 26730440,
+      "size": null
+    },
+    "?kStaminaColorMember@@3QBDB": {
+      "rva": 26730456,
+      "size": null
+    },
+    "?kShoutPointsMember@@3QBDB": {
+      "rva": 26730472,
+      "size": null
+    },
+    "?kMaxShoutPointsMember@@3QBDB": {
+      "rva": 26730488,
+      "size": null
+    },
+    "?sSingleDragonSoulCount@@3VSetting@@A": {
+      "rva": 34271280,
+      "size": null
+    },
+    "?sMultipleDragonSoulCount@@3VSetting@@A": {
+      "rva": 34271304,
+      "size": null
+    },
+    "?Function118990@@YAHPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?kDragonSoulTextMember@@3QBDB": {
+      "rva": 26730504,
+      "size": null
+    },
+    "??1GFxValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function966d10@@YAXAEAVGFxValue@@@Z",
+        "rva": "0x966d10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedWeaponsDamage@PlayerCharacter@@QEAAMXZ",
+        "rva": "0x7397e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDamageMember@@3QBDB",
+        "rva": "0x19785a4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "rva": "0xcf8350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6c9f00@Actor@@QEAAMXZ",
+        "rva": "0x6c9f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kArmorMember@@3QBDB",
+        "rva": "0x19785d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9924d0@@YA_NXZ",
+        "rva": "0x9924d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWarmthRating@Actor@@QEAAMXZ",
+        "rva": "0x41de80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kWarmthMember@@3QBDB",
+        "rva": "0x19785fc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function742970@Actor@@QEAAXAEAM0@Z",
+        "rva": "0x742970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kEncumbranceMember@@3QBDB",
+        "rva": "0x197df50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMaxEncumbranceMember@@3QBDB",
+        "rva": "0x197df60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGoldAmount@Actor@@QEAAHXZ",
+        "rva": "0x68be50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGoldMember@@3QBDB",
+        "rva": "0x18a6f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kHealthMember@@3QBDB",
+        "rva": "0x197df70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorValueModifier@Actor@@QEBAMW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@@Z",
+        "rva": "0x6c5440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMaxHealthMember@@3QBDB",
+        "rva": "0x197df78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorValueColor992510@@YAPEBDW4ActorValue@@@Z",
+        "rva": "0x992510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kHealthColorMember@@3QBDB",
+        "rva": "0x197df88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMagickaMember@@3QBDB",
+        "rva": "0x197df98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMaxMagickaMember@@3QBDB",
+        "rva": "0x197dfa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMagickaColorMember@@3QBDB",
+        "rva": "0x197dfb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStaminaMember@@3QBDB",
+        "rva": "0x197dfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMaxStaminaMember@@3QBDB",
+        "rva": "0x197dfc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStaminaColorMember@@3QBDB",
+        "rva": "0x197dfd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kShoutPointsMember@@3QBDB",
+        "rva": "0x197dfe8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMaxShoutPointsMember@@3QBDB",
+        "rva": "0x197dff8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sSingleDragonSoulCount@@3VSetting@@A",
+        "rva": "0x20af030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sMultipleDragonSoulCount@@3VSetting@@A",
+        "rva": "0x20af048",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function118990@@YAHPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDragonSoulTextMember@@3QBDB",
+        "rva": "0x197e008",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

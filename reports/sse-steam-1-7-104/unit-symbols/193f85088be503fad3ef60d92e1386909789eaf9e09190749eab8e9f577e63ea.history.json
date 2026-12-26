@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/193f85088be503fad3ef60d92e1386909789eaf9e09190749eab8e9f577e63ea.json",
+  "versions": [
+    {
+      "sha256": "193f85088be503fad3ef60d92e1386909789eaf9e09190749eab8e9f577e63ea",
+      "base": null,
+      "added": [
+        "?DoCircleAndSegmentIntersect@BSNavmeshMath_11fc000@@SA_NAEBUNiPoint3@@00M@Z"
+      ]
+    }
+  ]
+}

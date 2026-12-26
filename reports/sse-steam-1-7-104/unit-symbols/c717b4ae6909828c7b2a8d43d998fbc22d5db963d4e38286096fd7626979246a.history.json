@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c717b4ae6909828c7b2a8d43d998fbc22d5db963d4e38286096fd7626979246a.json",
+  "versions": [
+    {
+      "sha256": "c717b4ae6909828c7b2a8d43d998fbc22d5db963d4e38286096fd7626979246a",
+      "base": null,
+      "added": [
+        "?FireCollidableAdded@hkpPhantom@@QEAAHPEBVhkpCollidable@@@Z"
+      ]
+    }
+  ]
+}

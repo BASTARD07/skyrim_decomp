@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionda29a0@ListInterfaceda29a0@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14297504,
+      "size": 9
+    },
+    "?Functionda8530@ListInterfaceda8530@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14320944,
+      "size": 9
+    },
+    "?Functiondaeed0@ListInterfacedaeed0@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14347984,
+      "size": 9
+    },
+    "?Functiondb0520@ListInterfacedb0520@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14353696,
+      "size": 9
+    },
+    "?Functiondb7b90@ListInterfacedb7b90@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14384016,
+      "size": 9
+    },
+    "?Functiondb8de0@ListInterfacedb8de0@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14388704,
+      "size": 9
+    },
+    "?Functiondbf170@ListInterfacedbf170@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14414192,
+      "size": 9
+    },
+    "?Functiondc0270@ListInterfacedc0270@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14418544,
+      "size": 9
+    },
+    "?Functiondc29f0@ListInterfacedc29f0@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14428656,
+      "size": 9
+    },
+    "?Functiondc40e0@ListInterfacedc40e0@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14434528,
+      "size": 9
+    },
+    "?Functiondc6c10@ListInterfacedc6c10@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 14445584,
+      "size": 9
+    },
+    "?Functiond11e50@ListOwner_d11e50@@QEAAXPEAVGASStringContext@@HPEAX@Z": {
+      "rva": 13704784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionda29a0@ListInterfaceda29a0@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xda29a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionda8530@ListInterfaceda8530@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xda8530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondaeed0@ListInterfacedaeed0@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdaeed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondb0520@ListInterfacedb0520@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdb0520",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondb7b90@ListInterfacedb7b90@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdb7b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondb8de0@ListInterfacedb8de0@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdb8de0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondbf170@ListInterfacedbf170@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdbf170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondc0270@ListInterfacedc0270@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdc0270",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondc29f0@ListInterfacedc29f0@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdc29f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondc40e0@ListInterfacedc40e0@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdc40e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondc6c10@ListInterfacedc6c10@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xdc6c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond11e50@ListOwner_d11e50@@QEAAXPEAVGASStringContext@@HPEAX@Z",
+        "rva": "0xd11e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
