@@ -12,8 +12,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:918
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1161
 // Adapted bodies: String_cfdd30::AppendString, String_cfdd30::operator=.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422a0000_a_f4.cpp resembles DataDesc::GetSize (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "String_cfdd30.h"
 
 // Appends UTF-8 text; a length of -1 means the text ends at its first zero.
