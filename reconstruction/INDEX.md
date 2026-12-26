@@ -48897,6 +48897,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_876f10` | `Function876f10` (GUESS) | `sse-steam-1-7-104` / `0x876f10` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x876f10.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorAcquireItem_877130` | `Function877130` (GUESS) | `sse-steam-1-7-104` / `0x877130` / 483 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x877130.json` | matched | full | - |
 | `unmapped/support/Obj877930` | `Function877930` (GUESS) | `sse-steam-1-7-104` / `0x877930` / 73 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x877930.json` | matched | full | - |
+| `skyrim/ai/combat/CombatBehaviorTreeAcquireWeapon_877a00` | `Function877a00` (GUESS) | `sse-steam-1-7-104` / `0x877a00` / 2609 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x877a00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_878640` | `Function878640` (GUESS) | `sse-steam-1-7-104` / `0x878640` / 303 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x878640.json` | matched | full | - |
 | `leaves/ZeroInitFactory` | `Function878770` (GUESS) | `sse-steam-1-7-104` / `0x878770` / 134 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x878770.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBlackboard_878800` | `Function878800` (GUESS) | `sse-steam-1-7-104` / `0x878800` / 154 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x878800.json` | matched | full | - |
@@ -48982,6 +48983,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/ForwardLeaf87a3f0` | `ForwardLeaf87a3f0::Forward` (GUESS) | `sse-steam-1-7-104` / `0x87a3f0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87a3f0.json` | matched | full | - |
 | `unmapped/leaves/ForwardLeaf87a400` | `ForwardLeaf87a400::Forward` (GUESS) | `sse-steam-1-7-104` / `0x87a400` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87a400.json` | matched | full | - |
 | `unmapped/leaves/ForwardLeaf87a410` | `ForwardLeaf87a410::Forward` (GUESS) | `sse-steam-1-7-104` / `0x87a410` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87a410.json` | matched | full | - |
+| `skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740` | `Function87a740` (GUESS) | `sse-steam-1-7-104` / `0x87a740` / 5960 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87a740.json` | matched | full | - |
 | `leaves/ZeroInitFactory` | `Function87be90` (GUESS) | `sse-steam-1-7-104` / `0x87be90` / 134 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87be90.json` | matched | full | - |
 | `leaves/ZeroInitFactory` | `Function87bf20` (GUESS) | `sse-steam-1-7-104` / `0x87bf20` / 134 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87bf20.json` | matched | full | - |
 | `unmapped/leaves/DeletingLeaf87bfb0` | `DeletingLeaf87bfb0::~DeletingLeaf87bfb0` (GUESS) | `sse-steam-1-7-104` / `0x87bfb0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87bfb0.json` | matched | full | - |
