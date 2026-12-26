@@ -11,13 +11,14 @@
 // Within its memory context, asks the first holder for its object; when there is one, hands the entry at that object's current index to the query object under the object's lock.
 void Owner552f10::Function552f10(void* a_arg)
 {
-    AutoMemContext context(0x3A);
+    AutoMemContext context(kQueryMemoryContext552f10);
     NiPointer<Object6a6cb0> object;
     Obj549350 query;
     query.unk00 = a_arg;
     if (holder00.Unk_02(object)) {
         Object6a6cb0* target = object._ptr;
-        AutoMemContext inner(0x3A);
+        // NOTE: original opens a second context with the same number inside the first.
+        AutoMemContext inner(kQueryMemoryContext552f10);
         event_source_send::BSAutoLock<BSSpinLock> lock(target->lock);
         if (target->index < target->count) {
             query.Function549350(&target->GetEntries()[target->index].record);
