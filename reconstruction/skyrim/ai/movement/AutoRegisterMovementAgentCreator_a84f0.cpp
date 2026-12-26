@@ -1,0 +1,13 @@
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through the merged ScatterTable_7a3560.h).
+// Code origin: adapted from the merged twin 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp) and written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
+// Adapted bodies: none.
+// g_MovementHandlerAgentPlayerControlsRegistration: GUESS(low); the name the merged unit of its teardown (0x179dab0) uses
+// 0xa84f0 g_MovementHandlerAgentPlayerControlsRegistration (initialiser)
+// CI hash: 0xa84f0 ??__Eg_MovementHandlerAgentPlayerControlsRegistration@@YAXXZ
+#include "AutoRegisterMovementAgentCreator_a84f0.h"
+
+// Registers a creator of MovementHandlerAgentPlayerControls objects with the agent manager and registers its type number.
+static AutoRegisterMovementAgentCreator_a83b0<MovementHandlerAgentPlayerControls> g_MovementHandlerAgentPlayerControlsRegistration(
+    0x81, GetMovementHandlerAgentPlayerControlsName_7a3f10());

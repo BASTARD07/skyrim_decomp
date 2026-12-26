@@ -1,0 +1,16 @@
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through the merged ScatterTable_7a3560.h).
+// Code origin: adapted from the merged twin 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp) and written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
+// Adapted bodies: none.
+// MovementHandlerAgentPlayerControls: EXE_RTTI
+// GetMovementHandlerAgentPlayerControlsName_7a3f10: GUESS(low)
+#pragma once
+
+#include "AutoRegisterMovementAgentCreator_a83b0.h"
+
+class MovementHandlerAgentPlayerControls;
+
+// Returns the type name that the agent is registered under. The merged unit of this function declares its own pooled
+// string, which cannot be included beside bscore/BSFixedString.h.
+const BSFixedString& GetMovementHandlerAgentPlayerControlsName_7a3f10();  // 0x7a3f10, declared only
