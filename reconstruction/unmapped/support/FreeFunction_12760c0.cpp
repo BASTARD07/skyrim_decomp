@@ -1,6 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations labelled below; through FreeFunction_12760c0.h, CommonLibSSE-NG declarations).
 // Code origin: the same steps as the matched unit unmapped/support/FreeFunction_12761d0, on other data.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// IAllocatorFunctor_12760c0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots of IAllocatorFunctor
 // 0x12760c0 Function12760c0
 // CI hash: 0x12760c0 ?Function12760c0@@YAXPEAUOwner_12760c0@@PEAUEntryArray_12760c0@@@Z
 // Adapted bodies: the body follows the merged unit FreeFunction_12761d0.

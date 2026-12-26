@@ -1,6 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations labelled below).
 // Code origin: the same steps as the matched unit unmapped/support/FreeFunction_12761d0, on other data.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// IAllocatorFunctor_12760c0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots of IAllocatorFunctor
 // Function12760c0, EntryHead_12760c0, String_12760c0, Entry_12760c0, IAllocatorFunctor_12760c0, HeapAllocator_12760c0, ArrayBase_12760c0, AllocatorFunctor_12760c0, EntryArray_12760c0, Iterator, Owner_12760c0, Set, Allocate, Reallocate, Deallocate, AppendIndex, Begin, End, Add, unk00, unk08, unk10, unk18, unk20, data, size, capacity, head, field28, text, allocator, ptr, unk138, entries, a_other, a_str, a_maxLen, a_count, a_itemSize, a_minimum, a_frontCount, a_shiftCount, a_backCount, a_functor, a_capacity, a_allocator, a_rhs, a_value, a_self, a_out, it, idx: GUESS(low)
 #pragma once
 

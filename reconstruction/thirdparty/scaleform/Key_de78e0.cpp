@@ -6,7 +6,7 @@
 // CI hash: 0xde78e0 ??R?$GFixedSizeHash@UKey_de78e0@@@@QEBA_KAEBUKey_de78e0@@@Z
 // Adapted bodies: GFixedSizeHash::operator() and SDBM_Hash come from GHashSetBase.h, which names their CommonLibSSE-NG files and lines.
 // GFixedSizeHash, UPInt: from GHashSetBase.h, labelled there
-// Key_de78e0, unk00: STANDIN GUESS(low)
+// Key_de78e0, unk00, unk08: STANDIN GUESS(low)
 #include "Key_de78e0.h"
 
 // The same hash as for the other keys of this size.

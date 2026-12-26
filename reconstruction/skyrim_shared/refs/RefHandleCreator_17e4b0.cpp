@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the pinned image; CrashLogger PDB names; the FO4 sibling; through RefHandleCreator_17e640.h, community headers (CommonLibSSE-NG)).
+// Source exposure: mixed (the pinned image listing; through RefHandleCreator_17e640.h, the sources labelled there; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: the same body as the matched RefHandleCreator<TESObjectREFR>::Create, instantiated for one more object type.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
