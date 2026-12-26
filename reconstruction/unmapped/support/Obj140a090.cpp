@@ -11,6 +11,6 @@
 // Copies the object into memory the caller provides.
 Base140a090* Obj140a090::CopyInto(void* a_memory) const
 {
-    GetSize();  // the image asks for the size and drops the answer; perhaps a check that release builds leave out
+    GetSize();  // guess: the size was compared with the room in a check that release builds leave out
     return new (a_memory) Obj140a090(*this);
 }

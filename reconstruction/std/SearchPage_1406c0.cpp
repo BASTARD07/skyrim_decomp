@@ -10,9 +10,9 @@
 // Adapted bodies: none.
 #include "SearchPage_1406c0.h"
 
-// The three steps that take a bound page action apart and call it on its page. The call operator brings the first with it.
+// The three steps that take a bound page action apart and call it on its page.
 // guess: the last two compile to the same code; they are taken in the order in which one calls the other, which is also
 // the order of the first and of their merged neighbours in the image.
-template bool SearchPageBinder::operator()<>();
+template bool std::_Call_binder(std::_Invoker_ret<std::_Unforced>, std::index_sequence<0>, SearchPageAction&, std::tuple<SearchPage*>&, std::tuple<>&&);
 template bool std::_Invoker_ret<std::_Unforced>::_Call<SearchPageAction&, SearchPage*&>(SearchPageAction&, SearchPage*&);
 template bool std::invoke<SearchPageAction&, SearchPage*&>(SearchPageAction&, SearchPage*&);

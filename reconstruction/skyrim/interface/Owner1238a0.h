@@ -9,7 +9,7 @@
 #include "../../bscore/BSTArray.h"
 #include "CreationInfo.h"
 
-// Every piece of content the Creations menu knows. The merged Element7a30.cpp sets the same array up as g_array_369ade8.
+// guess: every piece of content the Creations menu knows. The merged Element7a30.cpp sets the same array up as g_array_369ade8.
 extern BSTArray<CreationInfo> g_creations369ade8;
 
 // Only the function is known; it does not read the object.

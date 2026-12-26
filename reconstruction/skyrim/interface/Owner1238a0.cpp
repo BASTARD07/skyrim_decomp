@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 #include "Owner1238a0.h"
 
+// Returns the creation with that number. The caller keeps the number inside the list: nothing checks it.
 CreationInfo& Owner1238a0::GetCreation(std::uint32_t a_index)
 {
     return static_cast<CreationInfo*>(g_creations369ade8.data)[a_index];

@@ -6,7 +6,7 @@
 // g_BSWaterShaderInstance: GUESS(low)
 #pragma once
 
-#include "BSShader_15224a0.h"
+#include "BSShader_1578a30.h"
 
 class BSWaterShader : public BSShader
 {
