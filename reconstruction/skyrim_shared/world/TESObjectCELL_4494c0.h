@@ -6,7 +6,7 @@
 // CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: CRASHLOGGER_PDB(59818@2026.10.24); the decorated names are the PDB's
 // CellInfoNode::owner, CellInfoNode::info, CellInfoSeed::x, CellInfoSeed::y, CellInfoSeed::z: GUESS(low); offsets and the twelve-byte seed are read from the listing
 // g_interiorCellCreator_31e7780: GUESS(low); unmapped/support/FreeFunction_454a40.cpp registers the maker of interior cell locations there
-// IBSTCreator: from bssystem/AutoRegisterFactory.h; IAIWorldLocation: from skyrim/ai/IAIWorldLocation.h, labelled there
+// IBSTCreator: from bssystem/AutoRegisterFactory.h, labelled there; IAIWorldLocation: from skyrim/ai/IAIWorldLocation.h, labelled there
 // unknown20: GUESS(low)
 #pragma once
 
