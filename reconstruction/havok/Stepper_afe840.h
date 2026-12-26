@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Stepper_afe840::Step, TlsGetValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // MonitorStream_afe840, Command, ListCommand, Stepper_afe840, Step, GetThreadStream, BeginList, AddTimer, name, time, stepName, start, current, bufferEnd, capacity, GenerateStep_afe840, ApplyStep_afe840, g_monitorStreamSlot_afe840: GUESS(low); a timed step and its timer stream
+// g_timerBeginList_afe840, g_timerBeginStep_afe840, g_timerNextStep_afe840, g_timerEndList_afe840: GUESS(low) STANDIN; text that is not recovered here
 #pragma once
 
 #include <cstddef>
