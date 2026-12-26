@@ -2,7 +2,7 @@
 // Code origin: original; explicit instantiation of the compiler's standard header template with layout from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Template from the compiler's standard headers; the source is our own instantiation.
-// String12886c0, SubObject12886c0, Element12886c0: GUESS(low) STANDIN
+// String12886c0, SubObject12886c0, Element12886c0, first, last, end: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -16,6 +16,7 @@ struct String12886c0
         data(nullptr),
         lengthAndCap(0)
     {
+        // literal: OBSERVED; empty string
         Set(a_other.data ? a_other.data : "", 0);
     }
 
@@ -28,13 +29,15 @@ struct String12886c0
 };
 static_assert(sizeof(String12886c0) == 0x10, "String12886c0 size");
 
-// Nested 24-byte member with out-of-line copy constructor and destructor.
+// Nested 24-byte vector-like member with out-of-line copy constructor and destructor.
 struct SubObject12886c0
 {
     SubObject12886c0(const SubObject12886c0& a_other);  // callee at 0x12888f0
     ~SubObject12886c0();
 
-    std::uint64_t unk00[3];  // 00
+    void* first;  // 00
+    void* last;   // 08
+    void* end;    // 10
 };
 static_assert(sizeof(SubObject12886c0) == 0x18, "SubObject12886c0 size");
 

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Point3_11d8990, Spline_11d8990, DetailedNode_11d8990, PathingSolution_11d8990, Function11d8990: GUESS(low) STANDIN
+// Point3_11d8990, Spline_11d8990, DetailedNode_11d8990, PathingSolution_11d8990, Function11d8990, point00, point0C, point18, point24, point30, length: GUESS(low) STANDIN
 // Adapted bodies: none.
 #pragma once
 
@@ -29,7 +29,12 @@ public:
 
     float ComputeArcLength(float a_start, float a_end, std::int32_t a_steps) const;  // external: 0x11b5560
 
-    std::uint8_t unk00[0x40];  // 00
+    Point3_11d8990 point00;  // 00
+    Point3_11d8990 point0C;  // 0C
+    Point3_11d8990 point18;  // 18
+    Point3_11d8990 point24;  // 24
+    Point3_11d8990 point30;  // 30
+    float          length;   // 3C
 };
 static_assert(sizeof(Spline_11d8990) == 0x40, "Spline_11d8990 size");
 

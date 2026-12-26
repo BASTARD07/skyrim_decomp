@@ -1,14 +1,15 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing; the composite base hierarchy follows reconstruction/unmapped/support/Composite13a4710_13a4710.h and Object130a390.h.
 // SPDX-License-Identifier: CC0-1.0
-// ElemE0_130c810, MemberE0Base_130c810, MemberE0_130c810, CompositeBase_130c810, CompositeMidBase_130c810, CompositeMid_130c810, Composite_130c810, AsyncOpBase_130c810, RefCountBase_130c810, Mutex_130c810, RefMutex_130c810, Node_130c810, CallbackTarget_130c810, CallbackHolder_130c810, Arg1_130c810, Arg2_130c810, CompositeJob_130c810, Init, CreateCallback, SetOpId, BaseSlot00, Slot00, MidSlot00, AsyncSlot00, VFunc0, VFunc1, VFunc2, unk00, unk08, opId, unkE0, elems, refCount, mutex, inner, refMutex, unk20, field78, ptr, unk08Holder, callback, unk158, unk160, unk168, a_id, a_arg1, a_arg2: GUESS(low) STANDIN
-// Allocator3356368, g_allocator3356368: declared and labelled in Allocator3356368.h
+// ElemE0_130c810, MemberE0Base_130c810, MemberE0_130c810, CompositeBase_130c810, CompositeMidBase_130c810, CompositeMid_130c810, Composite_130c810, AsyncOpBase_130c810, RefCountBase_130c810, Mutex_130c810, RefMutex_130c810, Node_130c810, CallbackTarget_130c810, CallbackHolder_130c810, Arg1_130c810, Arg2_130c810, CompositeJob_130c810, Init, CreateCallback, SetOpId, BaseSlot00, Slot00, MidSlot00, AsyncSlot00, VFunc0, VFunc1, VFunc2, first, last, end, section, unk00, unk08, opId, unkE0, elems, refCount, mutex, inner, refMutex, unk20, field78, ptr, unk08Holder, callback, unk158, unk160, unk168, a_id, a_arg1, a_arg2: GUESS(low) STANDIN
+// Allocator3356368, g_allocator3356368, CriticalSection: declared and labelled in included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
+#include "../../bscore/BSThread_ce3fe0.h"
 #include "Allocator3356368.h"
 
 struct ElemE0_130c810
@@ -16,7 +17,9 @@ struct ElemE0_130c810
     ElemE0_130c810();   // callee at 0x1309fe0
     ~ElemE0_130c810();  // callee at 0x130a340
 
-    std::uint64_t unk00[3];  // 00
+    void* first;  // 00
+    void* last;   // 08
+    void* end;    // 10
 };
 static_assert(sizeof(ElemE0_130c810) == 0x18, "ElemE0_130c810 size");
 
@@ -96,7 +99,7 @@ struct Mutex_130c810
 {
     Mutex_130c810();  // callee at 0x12ed460
 
-    std::uint64_t unk00[5];  // 00
+    CriticalSection section;  // 00
 };
 static_assert(sizeof(Mutex_130c810) == 0x28, "Mutex_130c810 size");
 

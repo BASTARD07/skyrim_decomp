@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included header InlineText130c6e0.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner13060a0, Function13060a0, SendRequest, Out13060a0, TextTag13060a0, CleanupGuard13060a0, FixedText13060a0, RequestBase13060a0, Request13060a0, Slot00, State13060a0, Context13060a0, GetContext12fc5f0: GUESS(low)
-// data, len, text, unk00, unk18, unk78, inlineText, unk298, unk2A0, unk2A8, text2B0, text4C0, unk6C8, flag6D0, unk6D1, cleanup, cleanupCtx, cleanupFn, readyB958, busyB959, state1A70, a_owner, a_request, req, state: GUESS(low)
+// Owner13060a0, Function13060a0, SendRequest, Out13060a0, TextTag13060a0, CleanupGuard13060a0, FixedText13060a0, RequestBase13060a0, Request13060a0, Slot00, Unk00, Unk01, Unk02, State13060a0, Context13060a0, GetContext12fc5f0: GUESS(low)
+// len, text, unk00, unk08, unk18, unk20, unk78, inlineText, unk298, unk2A0, unk2A8, text2B0, text4C0, unk6C8, flag6D0, unk6D1, cleanup, cleanupCtx, cleanupFn, peer, lock, readyB958, busyB959, state1A70, a_owner, a_request, req, state: GUESS(low)
 // InlineText130c6e0: from the included header, labelled there
 #pragma once
 
@@ -100,14 +100,23 @@ Context13060a0* GetContext12fc5f0();  // callee at 0x12fc5f0
 
 class Owner13060a0;
 
-struct Out13060a0
+// Handle returned for an async request (same layout as bnet::AsyncOperationProxy in PeerLink1284e80.h).
+class Out13060a0
 {
+public:
     Out13060a0();                                                  // callee at 0x12ed570
     Out13060a0(Owner13060a0* a_owner, Request13060a0* a_request);  // callee at 0x12f6be0
-    ~Out13060a0();
+    virtual void          Unk00();                                 // 00
+    virtual float         Unk01();                                 // 01
+    virtual std::uint64_t Unk02();                                 // 02
+    virtual ~Out13060a0();                                         // 03
 
-    std::uint8_t data[0x10];
+    std::uint64_t unk08;  // 08
+    void*         peer;   // 10
+    void*         lock;   // 18
+    void*         unk20;  // 20
 };
+static_assert(sizeof(Out13060a0) == 0x28, "Out13060a0 size");
 
 class Owner13060a0
 {
