@@ -39,7 +39,7 @@ public:
     using value_type = T;
 
     // Unlike the lookups in BSPointerHandleLookup.h this one also clears a handle that is out of date.
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80, which this function calls
     __declspec(noinline) static bool GetSmartPointer(BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         constexpr std::uint32_t kIndexMask = 0xFFFFF;

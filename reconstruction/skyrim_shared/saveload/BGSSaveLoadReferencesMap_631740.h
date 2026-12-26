@@ -11,7 +11,7 @@
 // BGSCellFormIDArrayMap::unk00, BGSSaveLoadReferencesMap::unk00, BGSSaveLoadReferencesMap::unk08, BGSSaveLoadReferencesMap::unk60: GUESS(low); placeholders, purpose unknown
 // a_position, a_formID, a_index, a_entry, a_value, a_cell, a_referenceID, a_worldspaceID, a_forms: GUESS(low)
 // BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// BGSSaveLoadReferencesMap::RemoveReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
+// BGSSaveLoadReferencesMap::RemoveReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
 // Adapted bodies: the steps of the inlined BGSCellFormIDArrayMap::RemoveReference, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_c_o2.cpp:481 (CC0-1.0)
 #pragma once
 

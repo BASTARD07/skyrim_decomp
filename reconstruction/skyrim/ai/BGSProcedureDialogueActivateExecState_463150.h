@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; sibling bodies that the origin check or an index names, not opened).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:822
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:856
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_7_o2.cpp:1164 resembles TESForm::IsDeleted (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4.cpp:295 resembles TESForm::IsDisabled (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; MIT)
 // TESForm, TESObjectREFR, Actor, PlayerCharacter, BGSStoryEventManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::Slot01 to TESForm::Slot3A, TESForm::unk08, TESForm::unk18, TESObjectREFR::Slot3B to TESObjectREFR::SlotA1, TESObjectREFR::unk30, Actor::SlotA2 to Actor::SlotD9, Actor::unk98, IAIWorldLocation::Slot01 to IAIWorldLocation::Slot05, BGSProcessContext::Function4965e0, BGSProcedureDialogueActivateExecState::unk28: GUESS(low); placeholders, purpose unknown
+// TESForm::Slot01 to TESForm::Slot3A, TESForm::unk08, TESForm::unk18, TESObjectREFR::Slot3B to TESObjectREFR::SlotA1, TESObjectREFR::unk30, Actor::SlotA2 to Actor::SlotD9, Actor::unkA0, IAIWorldLocation::Slot01 to IAIWorldLocation::Slot05, BGSProcessContext::Function4965e0, BGSProcedureDialogueActivateExecState::unk28: GUESS(low); placeholders, purpose unknown
 // TESForm::IsDeleted, TESForm::formFlags, TESForm::formID, TESObjectREFR::GetCurrentLocation, Actor::EndDialogue, Actor::currentProcess, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl, BGSStoryEventManager::AddEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::IsDisabled, Actor::GetProcessLevel, Actor::IsPathingComplete, BGSProcedureDialogueActivateExecState::ProcessHigh, BGSProcedureDialogueActivateExecState::ProcessLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::kDeletedBit, TESForm::kDisabledBit, HandleManager18ff80::GetSmartPointer, BGSActorDialogueEvent, BGSActorDialogueEvent::uiIndex, BGSActorDialogueEvent::location, BGSActorDialogueEvent::firstActor, BGSActorDialogueEvent::secondActor, BGSProcessContext::GetActor, BGSProcedureDialogueActivateExecState::Process, kProcessHigh, kProcessMiddleHigh, kProcessMiddleLow, kProcessLow, ProcessLow: GUESS(low)
@@ -19,8 +19,8 @@
 // g_player3230778, g_pathRadius17e2820: GUESS(low); data named after its use, with its address
 // a_index, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_destination, a_pathRadius, a_extra, a_location, a_firstActor, a_secondActor, a_ref, a_context: GUESS(low)
-// BGSProcedureDialogueActivateExecState::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of ProcessLow, which is inlined here, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:822 (CC0-1.0)
+// BGSProcedureDialogueActivateExecState::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
+// Adapted bodies: the steps of ProcessLow, which is inlined here, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:856 (CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -96,9 +96,9 @@ public:
 
     BGSLocation* GetCurrentLocation() const;  // callee at 0x2f3b70
 
-    std::uint8_t unk30[0x68];  // 30
+    std::uint8_t unk30[0x70];  // 30
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
@@ -123,7 +123,7 @@ public:
     bool         IsPathingComplete();  // callee at 0x6a6940
     void         PathToReference(TESObjectREFR* a_destination, float a_pathRadius, void* a_extra);  // callee at 0x6a58b0
 
-    std::uint8_t unk98[0x60];     // 98
+    std::uint8_t unkA0[0x58];     // A0
     AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
@@ -140,7 +140,7 @@ public:
     using value_type = T;
 
     // Unlike the lookups in BSPointerHandleLookup.h this one also clears a handle that is out of date.
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80, which this function calls
     __declspec(noinline) static bool GetSmartPointer(BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         constexpr std::uint32_t kIndexMask = 0xFFFFF;

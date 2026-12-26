@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x463150 BGSProcedureDialogueActivateExecState::Process
 // CI hash: 0x463150 ?Process@BGSProcedureDialogueActivateExecState@@QEAAXAEAVBGSProcessContext@@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:822
-// Adapted bodies: the steps of ProcessLow, which is inlined here, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:822 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:856
+// Adapted bodies: the steps of ProcessLow, which is inlined here, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_a_f4.cpp:856 (CC0-1.0)
 #include "BGSProcedureDialogueActivateExecState_463150.h"
 
 extern PlayerCharacter* g_player3230778;       // data at 0x3230778
@@ -40,6 +40,7 @@ inline void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext&
     a_context.Function4965e0();
 }
 
+// Runs the full version for an actor near the player and the short version for one far away.
 void BGSProcedureDialogueActivateExecState::Process(BGSProcessContext& a_context)
 {
     switch (a_context.GetActor()->GetProcessLevel()) {

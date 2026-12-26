@@ -17,6 +17,7 @@ bool ObstacleTaskData::ReplaceNavMesh()
     if (sourceMesh && newMesh) {
         BSNavmesh* const replacement = newMesh.get();
         bool replace = replaceAlways;
+        // NOTE: a quirk of the original. The flag is tested before the loop and again in its condition.
         if (!replace) {
             for (std::uint32_t i = 0; i < operations.size() && !replace; ++i) {
                 replace = operations[i].result == kSucceeded;

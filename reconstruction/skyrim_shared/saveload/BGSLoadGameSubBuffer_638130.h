@@ -10,8 +10,8 @@
 // BGSLoadGameSubBuffer::buffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_text190c1b0: GUESS(low); data named after its use, with its address
 // a_buffer, a_form: GUESS(low)
-// BGSLoadGameSubBuffer::LoadAnimation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// BGSLoadGameSubBuffer::LoadHavokData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
+// BGSLoadGameSubBuffer::LoadAnimation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
+// BGSLoadGameSubBuffer::LoadHavokData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
 // Adapted bodies: the steps of LoadCharController, a sister function, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_7_f4.cpp:8 (CC0-1.0)
 #pragma once
 
@@ -25,14 +25,13 @@ public:
     void LoadAnimation(BGSLoadFormBuffer* a_buffer);  // callee at 0x2fc5e0
 };
 
-// A part of a saved form that waits until its form can take it.
 // Points to saved bytes.
 struct BGSSaveLoadBuffer
 {
     std::uint8_t* buffer;  // 00
 };
 
-// A part of a saved form.
+// A part of a saved form that waits until its form can take it.
 class BGSLoadGameSubBuffer
 {
 public:

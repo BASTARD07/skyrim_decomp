@@ -12,7 +12,7 @@
 // BGSSaveLoadGlobalData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
 // g_gameVM21a36e0, g_seekOrigin1a41400, g_text1908ce0: GUESS(low); data named after its use, with its address
 // a_offset, a_origin, a_buffer, a_size, a_file, a_format, a_storage, a_count, a_type: GUESS(low)
-// BGSSaveLoadGlobalData::LoadAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
+// BGSSaveLoadGlobalData::LoadAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
 // Adapted bodies: the steps of LoadGlobalData, which is inlined here, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_5_f4.cpp:46 (CC0-1.0)
 #pragma once
 

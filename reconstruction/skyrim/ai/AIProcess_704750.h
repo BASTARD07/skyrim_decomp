@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; the New Vegas sibling decompilation; names from the symbol files of sibling builds; sibling bodies that the origin check or an index names, not opened; run-time type names).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:125
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:136
 // TESObjectREFR, Actor, BGSIdleCollection, TESPackage, MiddleHighProcessData, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ExtraDataList704750: GUESS(low); the number is an address
 // ExtraDataList704750::GetPackage, Actor::kParalyzedBit, IdleArrayAllocator, IdleArrayAllocator::Deallocate, IdleArrayAllocator::heap, IdleArrayAllocator::buffer, IdleArrayAllocator::capacity, IdleArray::operator[], BGSIdleCollection::PickType::kPickRandom, BGSIdleCollection::PickType::kPickSequential, PackageType, PackageType::kUseIdleMarker, TESPackage::GetBeginIdle, MiddleHighProcessData::packageIdle: GUESS(low)
@@ -16,7 +16,7 @@
 // a_actor, a_target, a_action, a_idle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_capacity, a_index, a_idles, a_done, a_checkConditions, a_skipStop, a_count: GUESS(low)
 // AIProcess::PickPackageIdles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of PickPackageIdles, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:125 (CC0-1.0)
+// Adapted bodies: the steps of PickPackageIdles, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:136 (CC0-1.0)
 #pragma once
 
 #include "../../bscore/BSTArray_ce0a20.h"

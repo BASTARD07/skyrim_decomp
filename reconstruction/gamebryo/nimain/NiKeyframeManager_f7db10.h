@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; names from the symbol files of sibling builds).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_f4.cpp:209
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_f4.cpp:428
 // NiMalloc, NiFree, SetName: GUESS(low)
 // strcpy_s: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
@@ -11,7 +11,7 @@
 // NiKeyframeManager::kSequences: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
 // a_size, a_ptr: GUESS(low)
 // NiKeyframeManager::Add: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of Add, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_f4.cpp:209 (CC0-1.0)
+// Adapted bodies: the steps of Add, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_f4.cpp:428 (CC0-1.0)
 #pragma once
 
 #include <cstddef>

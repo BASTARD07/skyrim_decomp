@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_1_o2.cpp:919
 // RegisterFileNames, ForEachFileName, RegisterFile: GUESS(low)
 // a_names, a_sink, a_path: GUESS(low)
-// RegisterFileNames: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// ForEachFileName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
+// RegisterFileNames: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
+// ForEachFileName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
 // Adapted bodies: the steps of a similar list of names, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_1_o2.cpp:919 (CC0-1.0)
 #pragma once
 

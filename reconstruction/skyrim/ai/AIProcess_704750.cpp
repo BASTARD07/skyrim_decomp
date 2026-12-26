@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x704750 AIProcess::PickPackageIdles
 // CI hash: 0x704750 ?PickPackageIdles@AIProcess@@QEAAXPEAVActor@@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:125
-// Adapted bodies: the steps of PickPackageIdles, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:125 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:136
+// Adapted bodies: the steps of PickPackageIdles, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4b420.cpp:136 (CC0-1.0)
 #include "AIProcess_704750.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();

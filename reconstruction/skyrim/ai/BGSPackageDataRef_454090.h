@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:533
 // BSFixedString, BSFixedString::data, PackageDataFactories::Entry::next, BGSPackageDataList::data, BGSPackageDataList::uids, BGSPackageDataList::dataSize, BGSPackageDataList::nextUID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CRC32Calculator, PackageDataFactories, PackageDataFactories::kTableSize, PackageDataFactories::GetCreator, PackageDataFactories::capacity, PackageDataFactories::freeCount, PackageDataFactories::lastFree, PackageDataFactories::sentinel, PackageDataFactories::entries, BGSPackageDataList::kNextIndex, UnitTestBGSPackageDataRef: GUESS(low)
+// CRC32Calculator, PackageDataFactories, PackageDataFactories::kTableSize, PackageDataFactories::GetCreator, PackageDataFactories::capacity, PackageDataFactories::freeCount, PackageDataFactories::lastFree, PackageDataFactories::sentinel, PackageDataFactories::storage, PackageDataFactories::entries, BGSPackageDataList::kNextIndex, UnitTestBGSPackageDataRef: GUESS(low)
 // CRC32Calculator::SizeOf64: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // IPackageData, PackageDataFactories::Entry, BGSPackageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // IAITarget, PackageDataCreator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
@@ -14,7 +14,7 @@
 // PackageDataFactories::unk00: GUESS(low); placeholders, purpose unknown
 // g_refTypeName31e91d8: GUESS(low); data named after its use, with its address
 // a_crc, a_data, a_name, a_index: GUESS(low)
-// UnitTestBGSPackageDataRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
+// UnitTestBGSPackageDataRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
 // Adapted bodies: the steps of UnitTestBGSPackageDataRef, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:533 (CC0-1.0)
 #pragma once
 

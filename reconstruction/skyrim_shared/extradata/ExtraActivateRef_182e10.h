@@ -35,7 +35,7 @@ public:
     std::uint32_t handle;  // 00
 };
 
-// Copies a block of plain data of the given size. A helper of this kind is also behind the key copies of the engine
+// Copies a block of plain data of the given size. The helper is a guess; a merged unit has one of the same kind
 // (CopyKeyBytes in gamebryo/nianimation/NiRotKey_f8f6e0.h).
 inline void CopyBytes(void* a_target, const void* a_source, std::size_t a_size)
 {
