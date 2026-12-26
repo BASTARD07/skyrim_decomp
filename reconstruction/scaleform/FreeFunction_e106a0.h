@@ -2,7 +2,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7 (the filter and the row resampler, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7
-// Scaleform, Render, ImageFilterLut, PixelFilterRGBA32, ResizeImageRow, CopySrcPixel, Filter, ImageFilterConstants, GetDiameter, GetStart, GetWeightArray, Radius, Diameter, Start, WeightArray, ImgSubpixelShift, ImgSubpixelScale, ImgSubpixelMask, ImgFilterShift, ImgFilterScale, ImgMaxFilterRadius, SourceBytes, TargetBytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Scaleform, Render, ImageFilterLut, PixelFilterRGBA32, ResizeImageRow, CopySrcPixel, Filter, ImageFilterConstants, GetDiameter, GetStart, GetWeightArray, Radius, Diameter, Start, WeightArray, ImgSubpixelShift, ImgSubpixelScale, ImgSubpixelMask, ImgFilterShift, ImgFilterScale, ImgMaxFilterRadius, SourceBytes, TargetBytes, PixelFilter, dstInc, factor, filter, lut, phase, srcCoordX, table, tapCount, total: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FilterWeights, weights: GUESS(low)
 // Adapted bodies: PixelFilterRGBA32::CopySrcPixel and PixelFilterRGBA32::Filter, from src/f4staging/f4blk_142420000_d_gs.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
