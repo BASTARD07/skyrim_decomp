@@ -13,6 +13,9 @@ void FreeStorage(BSTArrayHeapAllocator& a_allocator);           // callee at 0xc
 void FreeStorage(BSScrapArrayAllocator& a_allocator);           // callee at 0xce11f0
 void FreeStorage(BSTSmallArrayHeapAllocatorBase& a_allocator);  // callee at 0xce2900
 
+// The destructor of the storage is empty: the array below gives its block back itself (as in skyrim/ai/ProcessLists_219e570.h).
+inline BSScrapArrayAllocator::~BSScrapArrayAllocator() {}
+
 // An array that destroys its elements and gives its storage back. The BSTArray of BSTArray_ce0a20.h has no destructor.
 template <class T, class A = BSTArrayHeapAllocator>
 class OwningArray5b6ed0 : public BSTArray<T, A>

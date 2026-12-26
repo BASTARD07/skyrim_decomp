@@ -119,6 +119,7 @@ class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : pHeap(nullptr), pBuffer(nullptr), iAllocSize(0) {}
+    ~BSScrapArrayAllocator();  // declared only
 
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce1010, declared only
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_frontCount, std::uint32_t a_shift, std::uint32_t a_backCount, std::uint32_t a_itemSize);  // callee at 0xce10a0, declared only
