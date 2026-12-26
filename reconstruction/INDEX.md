@@ -15275,6 +15275,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_137350` | `Function137350` (GUESS) | `sse-steam-1-7-104` / `0x137350` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x137350.json` | matched | full | - |
 | `unmapped/support/Obj137380` | `Function137380` (GUESS) | `sse-steam-1-7-104` / `0x137380` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x137380.json` | matched | full | - |
 | `std/StdFunction1373a0` | `Function1373a0` (GUESS) | `sse-steam-1-7-104` / `0x1373a0` / 41 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1373a0.json` | matched | full | - |
+| `bscore/BSTArray_1373d0` | `Function1373d0` (GUESS) | `sse-steam-1-7-104` / `0x1373d0` / 93 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1373d0.json` | matched | full | - |
 | `std/VectorItem_10fbd0` | `Function137430` (GUESS) | `sse-steam-1-7-104` / `0x137430` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x137430.json` | matched | full | - |
 | `unmapped/support/Obj137440` | `Function137440` (GUESS) | `sse-steam-1-7-104` / `0x137440` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x137440.json` | matched | full | - |
 | `unmapped/support/Obj137450` | `Function137450` (GUESS) | `sse-steam-1-7-104` / `0x137450` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x137450.json` | matched | full | - |
