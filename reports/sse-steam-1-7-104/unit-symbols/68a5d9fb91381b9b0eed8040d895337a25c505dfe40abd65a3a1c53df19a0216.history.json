@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/68a5d9fb91381b9b0eed8040d895337a25c505dfe40abd65a3a1c53df19a0216.json",
+  "versions": [
+    {
+      "sha256": "68a5d9fb91381b9b0eed8040d895337a25c505dfe40abd65a3a1c53df19a0216",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function603f40@@YAXVRecord_603f40@@VVersion_603f40@@@Z",
+        "??0Version_603f40@@QEAA@I@Z",
+        "?IsLessThan@Version_603f40@@QEBA_NAEBV1@@Z",
+        "??0Version_603f40@@QEAA@AEBV0@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString_603f40@@QEAAXPEBDI@Z",
+        "?g_format_20b4ce8@@3PEBDEB",
+        "?FormatPath_647570@@YAXVRecord_603f40@@VVersion_603f40@@PEBDPEAVBSFixedString_603f40@@@Z",
+        "?g_fileFinder_33016a0@@3PEAVFileFinder_603f40@@EA",
+        "?FindFile@FileFinder_603f40@@QEAAHPEBDPEADII@Z",
+        "?RegisterFile_ec0250@@YAXPEBD@Z",
+        "?Set@Version_603f40@@QEAAXI@Z",
+        "??1BSFixedString_603f40@@QEAA@XZ",
+        "??1Version_603f40@@QEAA@XZ",
+        "??1Record_603f40@@QEAA@XZ",
+        "??1BSString_603f40@@QEAA@XZ"
+      ]
+    }
+  ]
+}
