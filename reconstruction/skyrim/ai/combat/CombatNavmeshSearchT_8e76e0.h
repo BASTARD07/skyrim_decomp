@@ -6,3 +6,6 @@
 #pragma once
 
 #include "CombatPathingGoalPolicyLocation.h"
+
+template <class GoalPolicy, class SearchPolicy>
+class CombatNavmeshSearchT;
