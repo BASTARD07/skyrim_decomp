@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_text1a330bc, g_text1a375a8, g_text1a375b4, g_text1a375bc, g_text18429f4, g_text1a375c4, g_text1a375cc, g_text1a375d4, g_text1a30340, g_text1a375e0, g_text1a375f0, g_text1842b6c, g_text1a37600, g_text1a3760c, g_text1a37618, g_text1a37624, g_text1a37628, g_text1a37630, g_text1a29d1c: GUESS(low); texts of the image
 // a_env, context: GUESS(low)
-// heap: from thirdparty/scaleform/GFxEditTextCharacter_d89370.h, labelled there
+// heap, textFormat, SetConstMember, GASObject: from thirdparty/scaleform/GFxEditTextCharacter_d89370.h, labelled there
 // Adapted bodies: none.
 #pragma once
 

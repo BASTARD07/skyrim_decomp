@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_text1a39798, g_text1a397b0, g_text1a397c8, g_text1a397d8, g_text1a397e8, g_text1a397fc, g_text1a39804, g_text1a39810, g_text1a39820, g_text1a39838, g_text1a39850, g_text1a39868, g_text1a39880, g_text1a39890, g_text1a398a0, g_text1a398b8, g_text1a398c0, g_text1a396a8, g_text1a398d0, g_text1a396c0, g_text1a398e0, g_text1a398e8, g_text1a39900, g_text1a39910, g_text18429f4, g_text1a39920, g_text1a39930, g_text1a2c428, g_text18eeea8, g_text1a39940, g_text1a39958, g_text1a39970, g_text1a39988: GUESS(low); texts of the image
 // a_context: GUESS(low)
+// GASCFunctionObject: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h, labelled there
 // Adapted bodies: none.
 #pragma once
 
