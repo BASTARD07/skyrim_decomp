@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Stream_d782e0::OpenTag, PopulateBuffer, ReadU16, ReadU32, OpenTag, Tell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// LogBase_d782e0, Stream_d782e0, LogParse, pfmt, size, val, unk00, unk19, unk2A, unk58, LogFlags, UnusedBits, TagStack, TagStackEntryCount, Pos, DataSize, FilePos, pBuffer, tagHeader, tagType, tagLength, TagInfo_d782e0, TagType, TagOffset, TagLength, TagDataOffset, tagOffset, pTagInfo: GUESS(low); reads the header of the next tag
+// TagStream_d782e0::OpenTag, PopulateBuffer, ReadU16, ReadU32, OpenTag, Tell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// LogBase_d782e0, TagStream_d782e0, LogParse, pfmt, size, val, unk00, unk19, unk2A, unk58, LogFlags, UnusedBits, TagStack, TagStackEntryCount, Pos, DataSize, FilePos, pBuffer, tagHeader, tagType, tagLength, TagInfo_d782e0, TagType, TagOffset, TagLength, TagDataOffset, tagOffset, pTagInfo: GUESS(low); reads the header of the next tag
 // g_tagFormatd782e0: GUESS(low) STANDIN; text that is not recovered here
 #pragma once
 
@@ -27,7 +27,7 @@ public:
 extern const char g_tagFormatd782e0[];  // data: 0x1a2dad0
 
 // Partial view of Scaleform::GFx::Stream.
-class Stream_d782e0 : public LogBase_d782e0
+class TagStream_d782e0 : public LogBase_d782e0
 {
 public:
     void PopulateBuffer(int size);  // callee at 0xd78540
