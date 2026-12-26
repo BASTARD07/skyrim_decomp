@@ -17,7 +17,7 @@
 // parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
 // NiAVObject::OnVisible, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the second argument is what the image passes
 // NiUpdateData, NiUpdateData::time, ::flags: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in the merged gamebryo/nimain/NiAVObject.h
-// UpdateObjectUpwards, NiAVObject::GetCollisionObject, bhkCollisionObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Merge, SetCenterAndRadius, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged gamebryo/nimain/NiNode_ee24d0.h
 // SetTranslate, SetScale, Has, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -40,7 +40,6 @@ class NiExtraData;
 class NiNode;
 class NiTimeController;
 class TESObjectREFR;
-class bhkCollisionObject;
 
 // The time and the options of one update of the scene.
 class NiUpdateData
@@ -116,7 +115,6 @@ public:
     virtual void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex);  // 34
 
     void                UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930
-    bhkCollisionObject* GetCollisionObject() const;                 // callee at 0x405a50
 
     void SetTranslate(const NiPoint3& a_translate) { local.translate = a_translate; }
     void SetRotate(NiQuaternion a_rotate) { a_rotate.ToRotation(local.rotate); }

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing).
-// Code origin: declarations only, except the one-line flag tests; the base lists are those of the image's run-time type information.
+// Code origin: declarations only, except the one-line flag tests and GetParentCell; the base lists are those of the image's run-time type information.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TestBit from the merged skyrim_shared/refs/TESObjectREFR.h; the flag tests of Actor are single calls of it

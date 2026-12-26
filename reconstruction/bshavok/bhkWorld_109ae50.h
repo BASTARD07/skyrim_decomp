@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map; sibling sources; merged units; the image's run-time type information; the pinned image listing).
-// Code origin: declarations; the lock guard and the filter methods follow the sources named under Adapted bodies; the base classes are those of the image's run-time type information
+// Code origin: declarations and one-line accessors; the lock guard follows the sources named under Adapted bodies; the base classes are those of the image's run-time type information
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: WorldLock and the filter methods of bhkWorldObject and bhkRigidBody, from the merged bshavok/bhkRigidBody.h; the argument of the WorldLock constructor as in the merged bshavok/BhkCharRigidBodyController_109b570.cpp
+// Adapted bodies: WorldLock, from the merged bshavok/bhkRigidBody.h; the argument of the WorldLock constructor as in the merged bshavok/BhkCharRigidBodyController_109b570.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_b_f4.cpp:53 (a guard of the same form)
 // hkpWorld, hkpWorldObject, hkpEntity, hkpRigidBody, hkpMotion, hkpKeyframedRigidMotion, hkpMaxSizeMotion, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, bhkWorld: STANDIN EXE_RTTI; partial views with their full base lists
 // ahkpWorld: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, its base from the image's run-time type information
@@ -9,8 +9,7 @@
 // GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, referencedObject, world, motion, transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpLinkedCollidable, hkpTypedBroadPhaseHandle, broadPhaseHandle, collisionFilterInfo, shape, shapeKey, parent, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, type, objectQualityType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the collidable is shown up to its filter
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
-// CFilter, CFilter::filter, SetCollisionFilter, GetCollisionFilter, GetCollidable, GetCollidableRW, UpdateCollisionFilter, a_filter: GUESS(low); as in the merged bshavok/bhkRigidBody.h
-// WorldLock, WorldLock::world, ::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, a_owner, owner, GetBhkWorld, GetHavokBody, hkpRigidBody::GetWorld, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, a_time, a_out, body: GUESS(low)
+// WorldLock, WorldLock::world, ::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode, a_owner, owner, GetBhkWorld, hkpRigidBody::GetWorld, ahkpWorld::Functionb5b240, hkpMotion::Functionb4f5a0, a_time, a_out, body: GUESS(low)
 // ahkpWorld::unk010, hkpWorldObject::unk018, hkpEntity::unk050, hkpMotion::unk10, bhkSerializable::unk18, bhkWorldObject::unk20, Slot25, Slot26: GUESS(low)
 // collidable, a_world, id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -136,30 +135,9 @@ public:
 };
 static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
 
-// What a body collides with.
-struct CFilter
-{
-    CFilter() : filter(0) {}
-
-    std::uint32_t filter;  // 0
-};
-
 class bhkWorldObject : public bhkSerializable
 {
 public:
-    hkpLinkedCollidable* GetCollidableRW();        // callee at 0x1047b20
-    void                 UpdateCollisionFilter();  // callee at 0x1047ba0
-
-    // Writes the filter to the physics object and lets its world check the collisions again.
-    void SetCollisionFilter(CFilter a_filter)
-    {
-        hkpLinkedCollidable* collidable = GetCollidableRW();
-        if (collidable) {
-            collidable->broadPhaseHandle.collisionFilterInfo = a_filter.filter;
-        }
-        UpdateCollisionFilter();
-    }
-
     std::uint64_t unk20;  // 20
 };
 static_assert(sizeof(bhkWorldObject) == 0x28, "bhkWorldObject size");
@@ -170,27 +148,6 @@ class bhkEntity : public bhkWorldObject
 
 class bhkRigidBody : public bhkEntity
 {
-public:
-    hkpRigidBody* GetHavokBody() const { return static_cast<hkpRigidBody*>(referencedObject); }
-
-    // The body's collision data, or null without a body.
-    const hkpLinkedCollidable* GetCollidable() const
-    {
-        const hkpRigidBody* body = GetHavokBody();
-        return body ? &body->collidable : nullptr;
-    }
-
-    // The filter the body collides with. It stays empty without a physics body. NOTE: original; the collision data are asked for first and the body once
-    // more, though the first already answers it. The merged bshavok/bhkRigidBody.h has the same method, as this whole class follows it.
-    CFilter GetCollisionFilter() const
-    {
-        const hkpLinkedCollidable* collidable = GetCollidable();
-        CFilter                    filter;
-        if (GetHavokBody() && collidable) {
-            filter.filter = collidable->broadPhaseHandle.collisionFilterInfo;
-        }
-        return filter;
-    }
 };
 
 // The engine's physics world.

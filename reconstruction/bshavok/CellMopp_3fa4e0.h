@@ -66,6 +66,7 @@ public:
     {
         BSWin32TaskletManager::GetSingleton()->Functionec3aa0(unk10, true);
         if (IsInWorld()) {
+            // NOTE: original; the walk goes by the number of filled places, not by the places in use
             for (std::uint32_t i = 0; i < rigidBodies._size; ++i) {
                 if (rigidBodies._data[i]) {
                     rigidBodies._data[i]->RemoveFromCurrentWorld();
