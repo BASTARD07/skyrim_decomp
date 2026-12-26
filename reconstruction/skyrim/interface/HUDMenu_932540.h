@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// HUDMenu: EXE_RTTI STANDIN; the HUDMenu of skyrim/interface/HUDMenu_934ca0.h and its neighbours declares no constructor and stands on other bases
+// HUDMenu: EXE_RTTI STANDIN; the HUDMenu of skyrim/interface/Console_909ad0.h stands on the IMenu of IMenu.h, a second IMenu; those of skyrim/interface/HUDMenu_934ca0.h and its neighbours declare no constructor
 // ActorValueMeter, ShoutMeter: EXE_RTTI STANDIN; the headers of skyrim_shared/actors/ActorValueMeter_93bc00.h and skyrim/interface/ShoutMeter_93c1c0.h come with a second BSFixedString
 // EnemyHealth, Compass, StealthMeter, FloatingQuestMarker: EXE_RTTI STANDIN; the headers of these classes (EnemyHealth_93bce0.h, Compass_93bc60.h, StealthMeter_93c220.h, FloatingQuestMarker_93bda0.h in skyrim/interface) each declare a second HUDObject without view and root
 // HUDNotifications, HUDChargeMeter: EXE_RTTI STANDIN; skyrim/interface/HUDNotifications_93c080.h comes with another BSTArray, HUDChargeMeter_938520.h with a second GFxValue
@@ -12,7 +12,7 @@
 // StealthMeter::stealthMeter, StealthMeter::sneakAnim, StealthMeter::sneakTextHolder, StealthMeter::sneakText, StealthMeter::unk88, StealthMeter::unk8C, StealthMeter::unk90, StealthMeter::unk91: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HUDMenu::objects, HUDMenu::health, HUDMenu::stamina, HUDMenu::magicka, HUDMenu::shout, HUDMenu::root, HUDMenu::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UserEventEnabledEvent, BSRemoteGamepadEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared by name only
-// FloatingQuestMarker::Function939b00, unk00, unk28, unk2C, unk30, unk34, unk38, unk4C, unk50, unk68, unk80, unk88, unkA0, unk90, pad4C: GUESS(low)
+// FloatingQuestMarker::Function939b00, unk28, unk2C, unk30, unk34, unk38, unk4C, unk50, unk68, unk80, unk88, unkA0, unk90, pad4C: GUESS(low)
 // g_scaleformManager369b060, g_ioManager331f570, g_controlMap31a5690, g_inputDeviceManager3204b30, g_marker32566c0, kText_1976990, kText_1976998: GUESS(low)
 // g_healthSetPct3256718, g_magickaSetPct3256720, g_staminaSetPct3256728, g_shoutSetPct3256730, g_shoutSetBlinking3256738, g_magickaSetBlinking3256740, g_staminaSetBlinking3256748, g_staminaFadeOut3256750: GUESS(low); named after the members they fill
 // kInterfaceContext, kPartCount, kScaleMode, kDepthPriority: GUESS(low)

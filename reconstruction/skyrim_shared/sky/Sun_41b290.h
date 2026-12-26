@@ -8,8 +8,7 @@
 // NiDirectionalLight, NiDirectionalLight::NiDirectionalLight, NiDirectionalLight::worldDir, NiDirectionalLight::effectColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the one of gamebryo/nimain/NiDirectionalLight_f04570.h stands on a light without node members, and its accepted constructor needs a NiPoint3 without a constructor
 // NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiLight of gamebryo/nimain/NiDirectionalLight_f042e0.h stands on NiObject, without flags or node members
 // unk138, a_size, baseVertices, baseNormals, glareVertices, glareNormals, baseColors, glareColors, baseTexCoords, glareTexCoords, red, baseIndices, glareIndices, baseShader, queryShader, glareShader, baseGeometry, queryGeometry, glareGeometry: GUESS(low)
-// SkyObject::GetRoot, SkyObject::Init, SkyObject::Update, SkyObject::root, a_root, a_sky, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sun::Init, Sun::Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyObject::GetRoot, SkyObject::root, a_root, a_sky, a_arg2, Init, Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::sunBaseNode, Sun::sunGlareNode, Sun::sunBase, Sun::sunQuery, Sun::sunGlare, Sun::light, Sun::cloudLight: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sun::sunBase, Sun::sunQuery and Sun::sunGlare are BSTriShape in the PDB; declared with its base BSGeometry, which has the members used here
 // CreateTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged FreeFunction_152f520.h
