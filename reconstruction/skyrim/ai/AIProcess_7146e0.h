@@ -4,7 +4,7 @@
 // AIProcess, AIProcess::ProcessDialogueActivate_High, AIProcess::GetPackageThatIsRunning, AIProcess::SetTargetForPackage, AIProcess::AddToProcedureIndexRunning, hTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, IsActor, iFormFlags, iFormID, sInGameFormFlags, cFormType, TESObjectREFR, GetCurrentScene, IsDead, GetDistanceSqFromReference, pObjectReference, Angle, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, GetPackageSetAsPcurrent, GetLocationOnActor, IsPathing, DidPathingFail, GetCurrentPathfindingGoal, BuildRequest, SetPathfindingGoal, RequestRotate, InitiateDialogue, EndDialogue, InitiateGetUpPackage, GetSitSleepState, nMoveMode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetClientByte, SetClientByte, pHeld: GUESS(low)
+// GetClientByte, SetClientByte, pHeld, pPtr: GUESS(low)
 // SIT_SLEEP_STATE, SIT_SLEEP_NORMAL, PTYPE, PTYPE_IN_GAME_DIALOGUE, PackageTarget, GetTargValue, PackageLocation, TESPackage, GetPackType, GetPackageTarget, SetNeverRun, iPackFlags, cPackType, pPackTarg: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DialoguePackage, QSceneGenerated, SetSceneGenerated, GetTargetOfConversation, GetActorStartedConversation, bSceneGenerated, BGSScene: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, SetClientByteMasked, uiClientData, BSPathingGoal, GOAL_RADIUS_TYPE, SetRadiusType, BSPathingRequest, SetActorAvoidanceParametersIgnoreOneActor, PathingRequest, Pathing, MakePathingLocation, BSTSmartPointer, Goal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -25,6 +25,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_1_f5.cpp:290 holds the same helper as TESPackage::GetPackType (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resembles powerof3/CommonLibSSE@654e55f include/RE/B/BSTSmartPointer.h:62, for BSTSmartPointer::BSTSmartPointer, and powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:86, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25372 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -527,7 +528,8 @@ public:
     void AddToProcedureIndexRunning(Actor* apActor, std::int32_t aiProcedureIndex);       // external: 0x6e9b70
 
 private:
-    // Walks to the partner of a dialogue, turns to it and starts the talk; false when the scene of the dialogue is over.
+    // Walks to the partner of a dialogue, turns to it and starts the talk; false when the scene of the dialogue is over
+    // or when the partner is dead and the current package was given up. True without a partner.
     bool ProcessDialogueActivate_High(Actor* apActor);  // compared: 0x7146e0
 
     std::uint8_t unk000[0x114];              // 000

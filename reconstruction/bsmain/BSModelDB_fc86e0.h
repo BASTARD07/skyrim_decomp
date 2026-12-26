@@ -7,7 +7,7 @@
 // NiTexture, QLoadLevel, SetLoadLevel, BSResource, ErrorCode, EC_NONE, StreamBase, Stream, Location, DecRef, uiFlags, GetOrCreateStream, BSTSmartPointer, pPtr, QLength, QString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MEM_CONTEXT, MC_FILE_MODELDB, AutoMemContext, Enter, Leave, the parameters with the prefixes ap, ar, au, ae, a and ab: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSShaderResourceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessModel, g_pShaderResourceManager, g_pModelProcessor, g_uiLoadLevel_tls_0x9e0, g_eMemContext_tls_0x768, eOldMemContext, ObjectRefMap, ObjectRefTable, kRefCountStep, kRefCountMask, Slot<number>, unk<offset>: GUESS(low); names chosen here
+// ProcessModel, g_pShaderResourceManager, g_pModelProcessor, g_uiLoadLevel_tls_0x9e0, g_eMemContext_tls_0x768, eOldMemContext, ObjectRefMap, ObjectRefTable, kRefCountStep, kRefCountMask, kTable, pPrevious, Slot<number>, unk<offset>: GUESS(low); names chosen here
 // NiObjectNET, name, controllers, extra, extraDataSize, NiPoint3, NiMatrix3, entry, NiTransform, rotate, translate, scale, NiBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodMode, flags02: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -30,6 +30,9 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryusagetracker.cpp:7 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/modelloader.cpp:3773 resembles BSStream::~BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:17429 resembles BSStream::BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
