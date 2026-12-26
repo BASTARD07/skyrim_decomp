@@ -223,7 +223,7 @@ public:
     };
 
     bool Function6be200();                                                // callee at 0x6be200
-    std::int32_t Function6a2520(void* a_other, std::int32_t a_index);     // callee at 0x6a2520
+    std::int32_t Function6a2520(void* a_other, std::int32_t a_index);     // callee at 0x6a2520, GetDetectionCalculatedValue of Character in the CrashLogger names
 
     // The actor whose command this one follows.
     ObjectRefHandle GetCommandingActor() const

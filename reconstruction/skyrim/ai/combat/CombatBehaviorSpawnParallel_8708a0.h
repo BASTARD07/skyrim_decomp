@@ -28,6 +28,8 @@ public:
 };
 
 // Runs every child of its node several times at once, each in a thread of its own.
+// The merged view in CombatBehaviorTreeNodeObjectBase_879640.h calls the member at 20 child; Enter counts with it how often
+// each child is started, so it is a count here.
 class CombatBehaviorSpawnParallel : public CombatBehavior
 {
 public:

@@ -1,5 +1,5 @@
 // Source exposure: mixed (run-time type information; names from a sibling symbol file; community headers through BSReadWriteLock.h; sibling decompilation code through BSTScatterTableKernel_12b7770.h; the pinned image listing).
-// Code origin: original declarations from the pinned image listing; names as labelled below.
+// Code origin: original declarations and table constructors, written from the pinned image listing; only the names marked so below are those of the merged headers. Nothing else was taken from ExteriorCellLoader_2a1aa0.h, whose table constructor takes the same steps.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CellLoaderTask: EXE_RTTI
 // ExteriorCellLoader, Initialize: SYMBOLS(tesv-2013-map)

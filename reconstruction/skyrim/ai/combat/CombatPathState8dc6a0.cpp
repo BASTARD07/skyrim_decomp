@@ -5,25 +5,23 @@
 // 0x8dc6a0 CombatPathState8dc6a0::SaveGame
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_6_f4.cpp:130 CombatProblematicTargets::SaveGame (CC0-1.0)
 // Adapted bodies: the part of CombatPathState8dc6a0::SaveGame that writes the problematic targets
-// array, problematic, refr: GUESS(low)
+// count, problematic, refr: GUESS(low)
 #include "CombatPathState8dc6a0.h"
 
 void CombatPathState8dc6a0::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
-    a_buffer->SaveReference(ObjectRefHandle(target), 0);
+    a_buffer->SaveReference(GetTarget(), 0);
     location.SaveGame(a_buffer);
     a_buffer->SaveValue(radius);
     timer.SaveGame(a_buffer);
 
     // The number of problematic targets, then the form and the end time of each.
-    const BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>* const array = &problematicTargets.targets;
-    // NOTE: original tests the address of the member, which is never null
-    const std::uint32_t count = array ? problematicTargets.targets.QSize() : 0;
+    const std::uint32_t count = problematicTargets.GetTargets() ? problematicTargets.GetTargets()->QSize() : 0;
     a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {
-        const CombatProblematicTargets::Target& problematic = array->QItems()[i];
+        const CombatProblematicTargets::Target& problematic = problematicTargets.GetTargets()->QItems()[i];
         {
-            RefrPointer17ebe0 refr(ObjectRefHandle(problematic.handle));
+            RefrPointer17ebe0 refr(problematic.GetHandle());
             a_buffer->SaveForm(refr.get(), 0);
         }
         a_buffer->SaveValue(problematic.expireTime);

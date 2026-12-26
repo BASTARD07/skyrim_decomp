@@ -22,33 +22,36 @@ bool Function46c110(TESObjectREFR* a_reference, TESObjectREFR* a_other)
         return false;
     }
 
+    // Goes on only if the door is far from the target, or nearer to a_other than to the target.
     const float limit = g_searchTarget31ec7c0 && g_searchTarget31ec7c0->IsInInteriorOrOutsideWorld() ? kInteriorDistance : kExteriorDistance;
     const float distance = a_reference->GetDistanceBetweenSquared(a_other, false, false);
     const float targetDistance = a_reference->GetDistanceBetweenSquared(g_searchTarget31ec7c0, false, false);
-    if (targetDistance > limit * limit || targetDistance > distance)
+    if (!(targetDistance > limit * limit || targetDistance > distance))
     {
-        const REFR_LOCK* lock = a_reference->GetLock();
-        if (lock && lock->IsLocked() && !a_reference->IsAnOwner(a_other, true, false))
-        {
-            // A locked door is of use only with its key at hand.
-            TESBoundObject* key = lock->key;
-            if (!key || !a_other->Function68be80(key, 0, 1, 0, &status))
-            {
-                return false;
-            }
-        }
+        return false;
+    }
 
-        const BSPathingLocation walkerLocation = g_pathing31df208->BuildFollowPath(a_other);
-        const DoorTeleportData* teleport = a_reference->GetTeleportData();
-        BGSWorldLocation        destination;
-        Function191aa0(*teleport, destination);
-        const BSPathingLocation doorLocation = g_pathing31df208->Function4d7630(destination);
-        if (!g_pathing31df208->CanCreatePath(walkerLocation, doorLocation, nullptr))
+    const REFR_LOCK* lock = a_reference->GetLock();
+    if (lock && lock->IsLocked() && !a_reference->IsAnOwner(a_other, true, false))
+    {
+        // A locked door is of use only with its key at hand.
+        TESBoundObject* key = lock->key;
+        if (!key || !a_other->Function68be80(key, 0, 1, 0, &status))
         {
             return false;
         }
-        g_foundDoor31ec7b0 = a_reference;
-        return true;
     }
-    return false;
+
+    const BSPathingLocation walkerLocation = g_pathing31df208->BuildFollowPath(a_other);
+    const DoorTeleportData* teleport = a_reference->GetTeleportData();
+    BGSWorldLocation        destination;
+    Function191aa0(*teleport, destination);
+    const BSPathingLocation doorLocation = g_pathing31df208->Function4d7630(destination);
+    if (!g_pathing31df208->CanCreatePath(walkerLocation, doorLocation, nullptr))
+    {
+        return false;
+    }
+
+    g_foundDoor31ec7b0 = a_reference;
+    return true;
 }

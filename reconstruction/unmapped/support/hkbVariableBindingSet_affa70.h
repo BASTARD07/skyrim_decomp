@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names through the included headers).
+// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // hkbVariableBindingSet, hkbVariableBindingSet::findBindingByMemberPath: CRASHLOGGER_PDB(59818@2026.10.24)

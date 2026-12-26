@@ -31,7 +31,7 @@ struct FORM_GROUP
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     FORM          groupData;    // 00
-    std::uint32_t groupOffset;  // 18
+    std::uint32_t groupOffset;  // 18, 64 bits wide in CommonLibSSE-NG, which does not fit the size below
 };
 static_assert(sizeof(FORM_GROUP) == 0x1C, "group record size, as 0x1ccb40 allocates it");
 

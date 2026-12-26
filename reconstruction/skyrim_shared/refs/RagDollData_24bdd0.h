@@ -6,9 +6,9 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkpWorldObject.cpp:8 resembles hkpWorldObject::GetCollidable (found by the origin check after drafting; not opened while drafting, nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_od.cpp:1482 (similar body: hkpWorldObject::GetCollidable, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: bhkWorldObject::GetCollisionFilterInfo
-// hkpCollidable, collisionFilterInfo, hkpWorldObject, GetCollidable, collidable, bhkWorldObject, bhkNiCollisionObject, Flag, kReset, kSyncOnUpdate, pad1C, body, RagDollBone, boneID, bonePos, boneRot, RagDollData, boneCount, bones, bip01Rot, flags, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCollidable, collisionFilterInfo, hkpWorldObject, GetCollidable, collidable, bhkWorldObject, bhkNiCollisionObject, Flag, kReset, kSyncOnUpdate, body, RagDollBone, boneID, bonePos, boneRot, RagDollData, boneCount, bones, bip01Rot, flags, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCollisionFilterInfo, object, UpdateNodeFromRagDollData, collision, SetMotionType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CollisionFilterInfo24bdd0, layer, unk07, bodyPart, unk0D, a_motion, unk1A, UpdateBones, a_node, a_boneIndex, a_create, GetBhkCollisionObject, unk00, Unk_2A, Unk_2B, Unk_2C, Unk_2D, a_arg2, a_arg3, Unk_2F, Unk_30, filter: GUESS(low)
+// CollisionFilterInfo24bdd0, layer, unk07, bodyPart, unk0D, a_motion, unk1A, unk1C, UpdateBones, a_node, a_boneIndex, a_create, GetBhkCollisionObject, unk00, Unk_2A, Unk_2B, Unk_2C, Unk_2D, a_arg2, a_arg3, Unk_2F, Unk_30, filter: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -46,14 +46,15 @@ public:
 class bhkWorldObject : public NiObject
 {
 public:
+    // The collidable of the body; null without a body.
+    const hkpCollidable* GetCollidable() const { return referencedObject ? referencedObject->GetCollidable() : nullptr; }
+
     // The filter of the body; zero without a body.
     CollisionFilterInfo24bdd0 GetCollisionFilterInfo() const
     {
-        const hkpWorldObject*     object = referencedObject;
+        const hkpCollidable*      collidable = GetCollidable();
         CollisionFilterInfo24bdd0 filter{};
-        const hkpCollidable*      collidable = object ? object->GetCollidable() : nullptr;
-        // NOTE: original tests both pointers, although a body always has its collidable
-        if (object && collidable) {
+        if (referencedObject && collidable) {
             filter = collidable->collisionFilterInfo;
         }
         return filter;
@@ -81,7 +82,7 @@ public:
 
     std::uint16_t             flags;  // 18
     std::uint16_t             unk1A;  // 1A
-    std::uint32_t             pad1C;  // 1C
+    std::uint32_t             unk1C;  // 1C
     NiPointer<bhkWorldObject> body;   // 20
 };
 static_assert(offsetof(bhkNiCollisionObject, body) == 0x20, "bhkNiCollisionObject::body offset");

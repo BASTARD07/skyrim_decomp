@@ -2,7 +2,7 @@
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceModifierInstance, TES, activeImageSpaceModifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function2a33f0, a_instance, unk000, g_tes32303b8: GUESS(low)
+// Function2a33f0, unk000, g_tes32303b8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,8 +15,8 @@
 class ImageSpaceModifierInstance : public NiRefObject
 {
 public:
-    // Takes a_instance off the list of effects that play now.
-    static void Function2a33f0(ImageSpaceModifierInstance* a_instance);  // compared: 0x2a33f0
+    // Takes this effect off the list of effects that play now.
+    void Function2a33f0();  // compared: 0x2a33f0
 };
 
 // A partial view: only the member used here is declared.

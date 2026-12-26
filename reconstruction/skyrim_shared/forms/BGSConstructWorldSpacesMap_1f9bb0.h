@@ -12,7 +12,7 @@
 // Adapted bodies: BSTScatterTableBase::KillTable, HashMapDeleter::operator()
 // TESForm, BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HashMapDeleter, BSTScatterTableEntry, value, pNext, BSTScatterTableBase, EntryType, KillTable, entry, pTable, left, uiSize, uiFree, uiLastFree, Clear, table, BGSConstructFormsMap, BGSConstructCellsMap, BGSConstructCellSubBlocksMap, functor, BGSConstructCellBlocksMap, pPersistentCell, bExteriors, BGSConstructWorldSpacesMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_formID, a_form, a_map, key, a_functor, a_freeMemory, block, unk00, unk18, ConstructedForm, unk08, ReleaseConstructedForm, iFlags, DeleteMaps, pSentinel, form: GUESS(low)
+// a_formID, a_form, a_map, key, a_functor, a_freeMemory, block, unk00, unk18, ConstructedForm, unk08, ReleaseConstructedForm, ReleaseForms, iFlags, DeleteMaps, pSentinel, form: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -121,7 +121,10 @@ void ReleaseConstructedForm(const std::uint32_t& a_formID, const ConstructedForm
 class BGSConstructFormsMap : public BSTHashMap<std::uint32_t, ConstructedForm>
 {
 public:
-    ~BGSConstructFormsMap() { Clear(ReleaseConstructedForm, false); }
+    ~BGSConstructFormsMap() { ReleaseForms(); }
+
+    // Lets all entries go. The forms belong to the game's data and stay; the block goes with the table.
+    void ReleaseForms() { table.KillTable(ReleaseConstructedForm, false); }
 
     std::uint32_t iFlags;  // 30
 };

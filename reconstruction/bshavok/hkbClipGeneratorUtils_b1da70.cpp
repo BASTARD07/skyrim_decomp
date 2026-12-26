@@ -5,11 +5,19 @@
 // 0xb1da70 hkbClipGeneratorUtils::blendInFloatSlots
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419a0000_c_f2.cpp:8 hkbClipGeneratorUtils::blendInFloatSlots (CC0-1.0)
 // Adapted bodies: hkbClipGeneratorUtils::blendInFloatSlots
-// kMaxReal, identity, slot, previousWeight: GUESS(low)
+// kMaxReal, min2, a_left, a_right, identity, slot, numPrevious, previousWeight: GUESS(low)
 #include "hkbClipGeneratorUtils_b1da70.h"
 
 // Havok's largest float, which marks a slot that holds no value yet.
 const float kMaxReal = 3.40282e+38f;
+
+namespace
+{
+    inline float min2(float a_left, float a_right)
+    {
+        return a_left < a_right ? a_left : a_right;
+    }
+}
 
 void hkbClipGeneratorUtils::blendInFloatSlots(std::int32_t a_numFloatTracks, const float* a_floatTracks, std::int32_t a_numFloatSlots,
     const hkaAnimationBinding& a_binding, float a_weight, float* a_floatSlots)
@@ -19,11 +27,9 @@ void hkbClipGeneratorUtils::blendInFloatSlots(std::int32_t a_numFloatTracks, con
         const std::int32_t slot = identity ? i : a_binding.floatTrackToFloatSlotIndices._data[i];
         if (slot < a_numFloatSlots) {
             const float value = a_floatSlots[slot];
-            float previousWeight = value != kMaxReal ? 1 : 0;
-            // NOTE: original also limits the weight to 1, although it is only ever 0 or 1
-            if (previousWeight > 1.0f) {
-                previousWeight = 1.0f;
-            }
+            // How many values the slot holds so far, which also weighs them.
+            const std::int32_t numPrevious = value != kMaxReal ? 1 : 0;
+            const float previousWeight = min2(static_cast<float>(numPrevious), 1.0f);
             a_floatSlots[slot] = value * previousWeight + a_weight * a_floatTracks[i];
         }
     }

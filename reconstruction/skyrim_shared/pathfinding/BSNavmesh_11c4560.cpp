@@ -27,11 +27,12 @@ bool ForEachEdgeWithinRadius(SelectEdge a_select, const BSTSmartPointer<BSNavmes
     for (std::uint32_t i = 0; i < numTriangles && goOn; ++i) {
         const std::uint16_t      index = triangles.Items()[i];
         const BSNavmeshTriangle* triangle = navmesh->GetTriangle(index);
-        // NOTE: original tests the pointer, which is never null here
+        // A triangle that is missing ends the search.
         goOn = triangle != nullptr;
         if (goOn) {
             for (std::int32_t edge = 0; edge < kEdgesPerTriangle && goOn; ++edge) {
-                // NOTE: original hands the place in the list to a_select, not the index of the triangle
+                // NOTE: original hands over the place in the list, not the index of the triangle. The filter it is called
+                // with (TriangleFilter11be740) does not look at that parameter, so nobody noticed.
                 if (a_select(navmesh, i, edge, *triangle)) {
                     goOn = a_visitor.Visit(navmesh, index, edge) == kContinue;
                 }

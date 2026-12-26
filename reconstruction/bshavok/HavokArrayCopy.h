@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_a_o2.cpp:7 hkbBlenderGenerator::setInternalState (CC0-1.0)
 // Adapted bodies: HavokArrayCopy::Copy
 // hkArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HavokArrayCopy, Copy, a_to, a_from, allocator, _capacityAndFlags, _size, _data, bytes, from, to, size: GUESS(low)
+// HavokArrayCopy, kCapacityMask, Copy, a_to, a_from, allocator, _capacityAndFlags, _size, _data, bytes, from, to, size: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -17,15 +17,18 @@ struct hkArray;
 // Makes one array a copy of another one.
 struct HavokArrayCopy
 {
+    // The bits of _capacityAndFlags that hold the capacity.
+    static constexpr std::int32_t kCapacityMask = 0x3FFFFFFF;
+
     // Storage that is too small is given back and replaced by storage of the other array's size.
     template <class T>
     // forced inline: Havok declares the copy and construction helpers of its arrays so, as the cited sibling has them
     static __forceinline void Copy(hkArray<T>& a_to, const hkArray<T>& a_from)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator::getAllocator();
-        if ((a_to._capacityAndFlags & 0x3FFFFFFF) < a_from._size) {
+        if ((a_to._capacityAndFlags & kCapacityMask) < a_from._size) {
             if (a_to._capacityAndFlags >= 0) {
-                allocator.BufFree(a_to._data, (a_to._capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+                allocator.BufFree(a_to._data, (a_to._capacityAndFlags & kCapacityMask) * static_cast<int>(sizeof(T)));
             }
             int bytes = a_from._size * static_cast<int>(sizeof(T));
             a_to._data = static_cast<T*>(allocator.BufAlloc(bytes));

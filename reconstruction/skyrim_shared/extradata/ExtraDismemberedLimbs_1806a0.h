@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSExtraData, DismemberedLimb, limb, ExtraDismemberedLimbs, limbs, dismemberedLimbs, PlayerCharacter, next, objects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // exploded, hidden, Dismember: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DismemberedObjectArray, Free, Function_18d680, a_lhs, a_reference, a_limb, a_exploded, unk12, g_player3230778, a_rhs, a_size, removed: GUESS(low)
+// DismemberedObjectArray, Free, Function_18d680, a_lhs, a_reference, a_limb, a_exploded, unk12, g_player3230778, a_rhs, a_size, removed, HideIfAlreadyShown, a_index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -63,6 +63,9 @@ class ExtraDismemberedLimbs : public BSExtraData
 public:
     // Records that a_reference lost a limb and what it wore there.
     void Dismember(TESObjectREFR* a_reference, std::int32_t a_limb, bool a_exploded);  // compared: 0x1806a0
+
+    // Hides a limb that took the same objects as the last limb before it that still shows.
+    void HideIfAlreadyShown(DismemberedLimb* a_limb, std::uint32_t a_index);
 
     std::uint16_t                                     limbs;             // 10
     std::uint8_t                                      unk12[0xE];        // 12

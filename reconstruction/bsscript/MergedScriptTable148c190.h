@@ -46,7 +46,7 @@ namespace BSScript
         volatile long refCount;  // 00
     };
 
-    // Holds one reference to a script.
+    // Holds one reference to a script. Its destructor, which gives the reference back, is left out: nothing here destroys one.
     class BoundScriptPtr
     {
     public:

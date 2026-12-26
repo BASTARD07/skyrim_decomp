@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through hkbNode_b06940.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through hkbBlenderGenerator_b02f20.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below, some of them from the sibling body that the .cpp cites.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine, StateInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,10 +10,10 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkbNode_b06940.h"
+#include "hkbBlenderGenerator_b02f20.h"
 
 // Runs one of several generators at a time and changes between them on events.
-class hkbStateMachine : public hkbNode
+class hkbStateMachine : public hkbGenerator
 {
 public:
     class StateInfo : public hkbBindable

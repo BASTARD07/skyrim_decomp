@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1806a0 ExtraDismemberedLimbs::Dismember
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_7_f4.cpp:160 ExtraDismemberedLimbs::Dismember (CC0-1.0)
-// Adapted bodies: ExtraDismemberedLimbs::Dismember
+// Adapted bodies: ExtraDismemberedLimbs::Dismember, ExtraDismemberedLimbs::HideIfAlreadyShown
 // kExtraDataMemContext, kFormType_Actor, context, actor, other: GUESS(low)
 #include "ExtraDismemberedLimbs_1806a0.h"
 
@@ -18,6 +18,23 @@ namespace
     constexpr std::uint8_t kFormType_Actor = 0x3E;
 }
 
+// The last limb that still shows carries the worn objects; one that took the same objects hides this one.
+inline void ExtraDismemberedLimbs::HideIfAlreadyShown(DismemberedLimb* a_limb, std::uint32_t a_index)
+{
+    if (a_index > 0) {
+        for (std::int32_t i = a_index - 1; i >= 0; --i) {
+            DismemberedLimb* other = dismemberedLimbs[i];
+            if (!other->hidden) {
+                if (Function_18d680(other->objects, a_limb->objects)) {
+                    a_limb->hidden = true;
+                    a_limb->objects.Clear();
+                }
+                break;
+            }
+        }
+    }
+}
+
 void ExtraDismemberedLimbs::Dismember(TESObjectREFR* a_reference, std::int32_t a_limb, bool a_exploded)
 {
     ScopedCtx_147420 context(kExtraDataMemContext);
@@ -29,25 +46,13 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR* a_reference, std::int32_t a
         limb->exploded = a_exploded;
         limb->hidden = false;
         if (a_exploded) {
+            // Nothing is left of the limb that could be shown.
             limb->hidden = true;
         } else if (a_reference) {
             Actor* actor = a_reference->formType == kFormType_Actor ? static_cast<Actor*>(a_reference) : nullptr;
             if (actor && a_reference != g_player3230778) {
                 actor->GetActorBase()->Function3c5590(actor, actor->GetBiped2(), limb->objects);
-                // NOTE: original asks for an earlier limb first, although the walk would end at once without one
-                if (index) {
-                    // The last limb that still shows carries the worn objects; one that took the same objects hides this one.
-                    for (std::int32_t i = index - 1; i >= 0; --i) {
-                        DismemberedLimb* other = dismemberedLimbs[i];
-                        if (!other->hidden) {
-                            if (Function_18d680(other->objects, limb->objects)) {
-                                limb->hidden = true;
-                                limb->objects.Clear();
-                            }
-                            break;
-                        }
-                    }
-                }
+                HideIfAlreadyShown(limb, index);
             }
         }
     }
