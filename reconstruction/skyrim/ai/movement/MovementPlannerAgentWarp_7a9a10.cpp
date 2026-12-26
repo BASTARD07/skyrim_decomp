@@ -12,12 +12,19 @@ extern bool          g_warpingEnabled20b81e8;    // data at 0x20b81e8
 extern float         g_sameFailureDistance20b8260;  // data at 0x20b8260
 extern std::uint32_t g_failuresBeforeWarp20b8200;  // data at 0x20b8200
 
+// Whether the actor that asked for the path may be moved without walking.
+inline bool IsWarpAllowed(const BSPathingRequest& a_request)
+{
+    constexpr std::uint32_t kWarpAllowedBit = 10;
+    return ((a_request.actorAttributes.data >> kWarpAllowedBit) & 1) != 0;
+}
+
 // Counts the paths that failed at about the same place. After enough of them it asks for the paths of a warp.
 void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_path)
 {
     const BSSpinLockGuard guard(lock);
     if (actor && g_warpingEnabled20b81e8) {
-        if (!a_request.object->IsWarpAllowed()) {
+        if (!IsWarpAllowed(*a_request.get())) {
             ResetStateToIdle7aa5f0();
             return;
         }
@@ -41,7 +48,7 @@ void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingReque
 
         BSPathingLocation location;
         actor->state.GetPathingLocation(location);
-        if (failureCount > 0 && !location.IsCloseTo11b81a0(lastFailureLocation, g_sameFailureDistance20b8260)) {
+        if (failureCount > 0 && !IsCloseTo11b81a0(location, lastFailureLocation, g_sameFailureDistance20b8260)) {
             failureCount = 0;
         }
         lastFailureLocation = location;
@@ -49,8 +56,8 @@ void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingReque
         if (failureCount >= g_failuresBeforeWarp20b8200) {
             BSTSmartPointer<BSPathingRequest> backwardRequest;
             BSTSmartPointer<BSPathingRequest> forwardRequest;
-            if (BuildBackwardRequest7a9f20(backwardRequest, *a_request.object, a_path) &&
-                BuildForwardRequest7aa3f0(forwardRequest, *a_request.object)) {
+            if (BuildBackwardRequest7a9f20(backwardRequest, *a_request.get(), a_path) &&
+                BuildForwardRequest7aa3f0(forwardRequest, *a_request.get())) {
                 BSPathManager::Get4d45c0().BuildPath11f30e0(backwardRequest, backwardPathQueue, true);
                 BSPathManager::Get4d45c0().BuildPath11f30e0(forwardRequest, forwardPathQueue, true);
                 state = STATE::kUnk2;

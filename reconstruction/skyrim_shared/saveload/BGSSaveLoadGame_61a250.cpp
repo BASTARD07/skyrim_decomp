@@ -13,7 +13,7 @@ extern FormTypeEntry gFormTypeTable[0x8A];          // data at 0x2078218
 extern PlayerCharacter* g_player3230778;            // data at 0x3230778
 extern TESDataHandler* g_dataHandler219ded8;        // data at 0x219ded8
 extern bool g_editorIDQueryBusy21a3788;             // data at 0x21a3788
-extern const BSPointerHandle<TESObjectREFR> g_nullHandle219e55c;     // data at 0x219e55c
+extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 extern const char g_format1908610[];                // data at 0x1908610
 
 void CreateRefHandle(std::uint32_t& a_out, Actor* a_actor);  // callee at 0x17e4b0
@@ -39,7 +39,7 @@ struct ActorHandle
     explicit ActorHandle(Actor* a_actor)
     {
         if ((a_actor->refCount & BSHandleRefObject::kRefCountMask) == 0) {
-            handle = g_nullHandle219e55c.handle;
+            handle = g_invalidHandle219e55c;
         } else {
             CreateRefHandle(handle, a_actor);
         }

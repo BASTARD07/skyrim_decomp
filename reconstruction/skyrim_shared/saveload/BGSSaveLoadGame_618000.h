@@ -6,17 +6,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018b9d0.cpp:274 resembles BGSSaveLoadGame::IsLoading (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SaveLoadMap, SaveLoadMap::table, FormIDMap, BGSSaveLoadFormIDMap::Load, ConstructedForm, ConstructedForm::form, ConstructedFormArray, ConstructedFormArray::begin, ConstructedFormArray::end, ConstructedFormArray::data, ConstructedFormArray::capacity, ConstructedFormArray::size, BGSConstructFormsInAllFilesMap::forms, SavedFileArray, SavedFileArray::Get, LoadFormDataArray, LoadFormDataArray::Deallocate: GUESS(low)
 // QueuedActorMapTraits, QueuedActorMap, ChangedFormIDMap, BGSSaveLoadGame::RemoveEmptyChanges, BGSSaveLoadGame::SetChangedFormID, BGSSaveLoadGame::LoadCellReferences, BGSSaveLoadGame::DeleteForm, BGSSaveLoadGame::GetCurrentFormID, BGSSaveLoadGame::IsLoading, BGSSaveLoadGame::kLoadingBit, BGSSaveLoadGame::kAllowChanges, BGSSaveLoadGame::kNoMinorVersion, BGSSaveLoadGame::constructedForms, BGSSaveLoadGame::formData: GUESS(low)
-// SaveLoadMap::unk00, BGSSaveLoadFormIDMap::unk64, ConstructedForm::unk08, ConstructedFormArray::unk14, BGSConstructFormsInAllFilesMap::unk00, BGSConstructFormsInAllFilesMap::unk78, BGSSaveLoadQueuedSubBufferMap::unk00, BGSSaveLoadHistory::unk00, BGSSaveLoadGame::unk345: GUESS(low); placeholders, purpose unknown
+// SaveLoadMap::unk00, BGSSaveLoadFormIDMap::unk64, ConstructedForm::unk08, ConstructedFormArray::unk14, BGSConstructFormsInAllFilesMap::unk78, BGSSaveLoadGame::unk345: GUESS(low); placeholders, purpose unknown
 // BGSSaveLoadFormIDMap, BGSConstructFormsInAllFilesMap, BGSSaveLoadQueuedSubBufferMap, TESFileCollection, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadFormIDMap::AddFormID, BGSSaveLoadFormIDMap::Clear, BGSConstructFormsInAllFilesMap::ConstructForms, BGSSaveLoadGame::SavePluginList, BGSSaveLoadGame::HandleUnrevertibleChanges, BGSSaveLoadGame::PerformQueuedInitPackageLocations, BGSSaveLoadGame::LoadForm, BGSSaveLoadGame::QueueInitPackageLocations: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSaveLoadFormIDMap::formIDToIndex, BGSSaveLoadFormIDMap::indexToFormID, BGSSaveLoadFormIDMap::nextIndex, BGSSaveLoadGame::savedFiles, BGSSaveLoadGame::queuedInitPackageLocations, BGSSaveLoadGame::references, BGSSaveLoadGame::changedFormIDs, BGSSaveLoadGame::history, BGSSaveLoadGame::oldChangesMap, BGSSaveLoadGame::globalFlags, LogLoadGameError: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSSaveLoadHistory: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
-// TESFileCollection::files, TESFileCollection::smallFiles, BGSSaveLoadGame::worldspaceFormIDMap, BGSSaveLoadGame::queuedSubBuffers, BGSSaveLoadGame::formIDMap, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadGame::currentMinorVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameSubBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// BGSConstructFormsInFileMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named in declarations
+// BGSLoadGameSubBuffer::buffer, BGSConstructFormsInAllFilesMap::files: CRASHLOGGER_PDB(59818@2026.10.24)
+// QueuedSubBufferTraits, QueuedSubBufferTraits::KeyType, QueuedSubBufferTraits::ValueType, QueuedSubBufferTraits::EntryType, QueuedSubBufferTraits::HashPolicy, QueuedSubBufferTraits::StorageType, ConstructFormsTraits, ConstructFormsTraits::KeyType, ConstructFormsTraits::ValueType, ConstructFormsTraits::EntryType, ConstructFormsTraits::HashPolicy, ConstructFormsTraits::StorageType: GUESS(low)
+// TESFileCollection::files, TESFileCollection::smallFiles, BGSSaveLoadGame::worldspaceFormIDMap, BGSSaveLoadQueuedSubBufferMap::queuedSubBuffers, BGSSaveLoadGame::queuedSubBuffers, BGSSaveLoadGame::formIDMap, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadGame::currentMinorVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_format19086d0: GUESS(low); data named after its use, with its address
 // a_unk, a_format: GUESS(low)
 // Adapted bodies: the layout of BGSSaveLoadGame, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_b_f4.cpp:60 (CC0-1.0); none in the function
 #pragma once
 #include "BGSSaveLoadChangesMap_613570.h"
+#include "BGSSaveLoadHistory.h"
 #include "BGSSaveLoadReferencesMap_631740.h"
 
 template <class Traits>
@@ -78,6 +82,18 @@ public:
 };
 static_assert(sizeof(ConstructedFormArray) == 0x18, "ConstructedFormArray size");
 
+// The forms of one plugin file that have to be built.
+class BGSConstructFormsInFileMap;
+
+struct ConstructFormsTraits
+{
+    typedef TESFile* KeyType;
+    typedef BGSConstructFormsInFileMap* ValueType;
+    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
+    typedef ScatterTableCRCHash<KeyType> HashPolicy;
+    typedef ScatterTableHeapStorage<EntryType> StorageType;
+};
+
 // Forms that have to be built from the plugin files, by file.
 class BGSConstructFormsInAllFilesMap
 {
@@ -87,11 +103,27 @@ public:
 
     void ConstructForms(bool a_unk);  // callee at 0x612e70
 
-    std::uint8_t         unk00[0x30];  // 00
-    ConstructedFormArray forms[3];     // 30
-    std::uint32_t        unk78;        // 78
+    SaveLoadMap<ConstructFormsTraits> files;  // 00
+    ConstructedFormArray forms[3];            // 30
+    std::uint32_t unk78;                      // 78
 };
 static_assert(sizeof(BGSConstructFormsInAllFilesMap) == 0x80, "BGSConstructFormsInAllFilesMap size");
+
+// A part of a saved form.
+class BGSLoadGameSubBuffer
+{
+public:
+    BGSSaveLoadBuffer buffer;  // 00
+};
+
+struct QueuedSubBufferTraits
+{
+    typedef TESForm* KeyType;
+    typedef BGSLoadGameSubBuffer ValueType;
+    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
+    typedef ScatterTableCRCHash<KeyType> HashPolicy;
+    typedef ScatterTableHeapStorage<EntryType> StorageType;
+};
 
 // Parts of saved forms that wait until their form is loaded.
 class BGSSaveLoadQueuedSubBufferMap
@@ -100,17 +132,9 @@ public:
     BGSSaveLoadQueuedSubBufferMap();   // callee at 0x6388c0
     ~BGSSaveLoadQueuedSubBufferMap();  // callee at 0x638900
 
-    std::uint8_t unk00[0x90];
+    SaveLoadMap<QueuedSubBufferTraits> queuedSubBuffers[3];  // 00
 };
-
-class BGSSaveLoadHistory
-{
-public:
-    BGSSaveLoadHistory();   // callee at 0x61f740
-    ~BGSSaveLoadHistory();  // callee at 0x61f7c0
-
-    std::uint8_t unk00[0x18];
-};
+static_assert(sizeof(BGSSaveLoadQueuedSubBufferMap) == 0x90, "BGSSaveLoadQueuedSubBufferMap size");
 
 class SavedFileArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {

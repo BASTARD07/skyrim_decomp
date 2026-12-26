@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; sibling bodies that the origin check or an index names, not opened).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x7197d0 AIProcess::ProcessWanderOneHour_High
 // CI hash: 0x7197d0 ?ProcessWanderOneHour_High@AIProcess@@QEAA_NPEAVActor@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_f_f4.cpp:173
@@ -36,10 +37,10 @@ bool AIProcess::ProcessWanderOneHour_High(Actor* a_actor)
     }
 
     BSPathfindingTemporary<PathingRequestClosePoint> request;
-    request.start = g_pathing31df208->MakeLocation4d7300(point, cell);
+    request.start.location = g_pathing31df208->MakeLocation4d7300(point, cell);
     request.minRadius = kMinRadius;
     request.maxRadius = static_cast<float>(package->GetLocationRadius(a_actor));
-    g_pathing31df208->FindClosePoint4d7d70(&request, point);
+    g_pathing31df208->FindClosePoint4d7d70(BSTSmartPointer<PathingRequestClosePoint>(&request), point);
 
     if (a_actor->state.IsSittingOrSleeping()) {
         StopInteractingIfAllowed722280(a_actor);

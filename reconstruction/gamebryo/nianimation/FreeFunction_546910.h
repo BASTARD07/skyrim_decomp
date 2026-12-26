@@ -22,6 +22,7 @@ class BSStaticStringT
 {
 public:
     BSStaticStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
+    // NOTE: a quirk of the original. The pointer is cleared although the object ends here.
     ~BSStaticStringT()
     {
         if (pString) {

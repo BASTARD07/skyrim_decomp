@@ -30,6 +30,8 @@ TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* a_source, T
             }
         }
 
+        // NOTE: a quirk of the original. The cell is still null here when the source is neither a cell nor a world space, or
+        // is a world space without a persistent cell; it is used all the same.
         cell->LockReferenceList();
         const TeleportDoorVisitor2c0aa0 visitor = { a_destination, &doors };
         cell->ForEachReference2cfda0(visitor);

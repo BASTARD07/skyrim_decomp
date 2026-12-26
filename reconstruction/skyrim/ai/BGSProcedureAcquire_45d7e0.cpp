@@ -22,7 +22,7 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& a_context) const
             IAITarget* const target = Parameters.GetParam<BGSPackageDataTarget>(0, a_context.rParams.pDataList);
             if (target) {
                 AITargetContext context(actor, a_context.rParams.pTarget);
-            const auto* const stealing = Parameters.GetParam<const BGSPackageDataBool>(2, a_context.rParams.pDataList);
+                const auto* const stealing = Parameters.GetParam<const BGSPackageDataBool>(2, a_context.rParams.pDataList);
                 const auto* const pickpocketing = Parameters.GetParam<const BGSPackageDataBool>(3, a_context.rParams.pDataList);
                 const auto* const killing = Parameters.GetParam<const BGSPackageDataBool>(4, a_context.rParams.pDataList);
                 const bool allowStealing = IsSet(stealing);

@@ -48,7 +48,8 @@ struct BGSSaveLoadBuffer
 
     BGSSaveLoadBuffer& operator=(const BGSSaveLoadBuffer& arOther) = default;
 
-    // Frees the saved bytes. Freeing memory never throws.
+    // Frees the saved bytes.
+    // noexcept: the exception data of 0x613900 has a terminate state around exactly the two calls of this helper
     void Free() noexcept
     {
         if (g_memoryManagerState != 2) {

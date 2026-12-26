@@ -2,19 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// BGSLoadGameBuffer::FillFromSaveFile, HistoryLineArray, HistoryLineArray::ReserveMore, BGSSaveLoadHistory::entries: GUESS(low)
-// BGSLoadGameBuffer::LoadString, BGSLoadGameBuffer::currentOffset, BGSSaveLoadHistory::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSLoadGameBuffer::FillFromSaveFile: GUESS(low)
+// BGSLoadGameBuffer::LoadString, BGSLoadGameBuffer::currentOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::unk10, BGSLoadGameBuffer::unk18: GUESS(low); placeholders, purpose unknown
-// BGSSaveLoadHistory: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_file, a_text, a_elementSize, a_count: GUESS(low)
+// a_file, a_text, a_elementSize: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
-#include "../../bscore/BSTArray_ce0a20.h"
+#include <cstdint>
 
-class Win32FileType;
+#include "BGSSaveLoadHistory.h"
 
 // Reader over the loaded block of a save game.
 class BGSLoadGameBuffer
@@ -34,28 +33,3 @@ public:
     std::uint32_t currentOffset;  // 24
 };
 static_assert(sizeof(BGSLoadGameBuffer) == 0x28, "BGSLoadGameBuffer size");
-
-class HistoryLineArray : public BSTArray<char*, BSTArrayHeapAllocator>
-{
-public:
-    // Makes room for a_count more elements.
-    void ReserveMore(std::uint32_t a_count)
-    {
-        const std::uint32_t used = QSize();
-        const std::uint32_t allocated = QAllocSize();
-        const std::uint32_t needed = used + a_count;
-        if (needed > allocated) {
-            SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), allocated, needed, sizeof(char*));
-        }
-    }
-};
-
-// Lines of text that are kept with a saved game.
-class BGSSaveLoadHistory
-{
-public:
-    void Load(Win32FileType* a_file);  // compared: 0x61fc60
-
-    HistoryLineArray entries;  // 00
-};
-static_assert(sizeof(BGSSaveLoadHistory) == 0x18, "BGSSaveLoadHistory size");

@@ -6,7 +6,8 @@
 // TESObjectREFR::LoadHavokData: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::LoadAnimation, BGSLoadGameSubBuffer::CreateLoadFormData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLoadGameSubBuffer::LoadAnimation, BGSLoadGameSubBuffer::LoadHavokData: GUESS(low)
-// BGSLoadGameSubBuffer::unk00: GUESS(low); placeholders, purpose unknown
+// BGSSaveLoadBuffer, BGSSaveLoadBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameSubBuffer::buffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_text190c1b0: GUESS(low); data named after its use, with its address
 // a_buffer, a_form: GUESS(low)
 // BGSLoadGameSubBuffer::LoadAnimation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
@@ -25,6 +26,13 @@ public:
 };
 
 // A part of a saved form that waits until its form can take it.
+// Points to saved bytes.
+struct BGSSaveLoadBuffer
+{
+    std::uint8_t* buffer;  // 00
+};
+
+// A part of a saved form.
 class BGSLoadGameSubBuffer
 {
 public:
@@ -34,5 +42,5 @@ public:
 private:
     void CreateLoadFormData(BGSLoadFormBuffer& a_buffer, TESForm* a_form);  // callee at 0x638680
 
-    std::uint8_t* unk00;  // 00
+    BGSSaveLoadBuffer buffer;  // 00
 };

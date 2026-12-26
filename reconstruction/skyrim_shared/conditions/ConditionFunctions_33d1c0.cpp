@@ -17,7 +17,7 @@ extern const char g_format1839100[];
 extern const char g_format1839138[];
 
 // Sets the result to the calling actor's pathing target angle offset about the axis given as the letter X, Y or Z, in
-// degrees from 0 to 360. A missing reference, a non-actor, an actor in a nonzero state or a bad axis prints a message
+// degrees from 0 to 360. A missing reference, a non-actor, an actor whose process level is not zero or a bad axis prints a message
 // instead; in console mode the axis and the result are printed.
 bool ConditionFunctions::GetPathingTargetAngleOffset(TESObjectREFR* a_thisObj, void* a_param1, void*, double& a_result)
 {

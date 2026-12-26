@@ -125,7 +125,7 @@ public:
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation
 {
 public:
-    static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& a_ref, float a_radius);  // compared: 0x448940
+    static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& a_ref, float a_radius);  // callee at 0x448940; compared in BGSAIWorldLocationRefRadius_448940.cpp
 };
 
 class IProcedureTreeExecState

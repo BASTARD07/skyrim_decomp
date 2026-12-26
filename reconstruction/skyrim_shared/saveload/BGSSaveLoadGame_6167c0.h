@@ -12,8 +12,6 @@
 #include "BGSSaveLoadGame_618000.h"
 #include "../forms/TESForm.h"
 
-class TESObjectREFR;
-
 class TESObjectCELL : public TESForm
 {
 public:

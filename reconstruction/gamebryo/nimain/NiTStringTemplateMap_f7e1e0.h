@@ -19,7 +19,7 @@
 // NiSequence::pName, NiTMapItem::pNext, NiTMapItem::value, NiTPointerAllocator::Block::operator new, NiTPointerAllocator::Block::pNext, NiTPointerAllocator::Block::aData, NiTPointerAllocator::uiCount, NiTPointerMap::ItemType, NiTPointerMap::KeyToHashIndex, NiTPointerMap::ppHashTable: GUESS(low)
 // NiTStringTemplateMap_f7e1e0: GUESS(low); the number is an address
 // a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: the search and the insertion of SetAt, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_f4.cpp:533 (CC0-1.0)
+// Adapted bodies: the search and the insertion of SetAt and the smart pointer NiPointer, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_f4.cpp:533 (CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -66,6 +66,7 @@ public:
         }
     }
 
+    // NOTE: a quirk of the original. The same pointer is stored twice.
     NiPointer(const NiPointer& arOther) : pObject(arOther.pObject)
     {
         T* const pNew = pObject;

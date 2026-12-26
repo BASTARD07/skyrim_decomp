@@ -28,6 +28,7 @@ bool TESSound::Load(TESFile* a_file)
             const AutoMemContext  context(kEditorIDContext);
             const AutoScrapBuffer buffer(a_file->actualChunkSize, kEditorIDAlignment);
             char* const           editorID = static_cast<char*>(buffer.data);
+            // NOTE: a quirk of the original. The buffer has the size of the chunk, but the read allows a fixed maximum.
             a_file->ReadData(editorID, kMaxEditorIDSize);
             SetFormEditorID(editorID);
             break;

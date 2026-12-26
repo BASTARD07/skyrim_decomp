@@ -26,7 +26,7 @@
 class BSSpinLock
 {
 public:
-    void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;  // callee at 0x1b4d80
+    void Lock(std::uint32_t a_pauseAttempts = 0);  // callee at 0x1b4d80
 };
 
 class ScrapHeap;

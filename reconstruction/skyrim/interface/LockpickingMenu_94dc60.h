@@ -74,7 +74,7 @@ public:
     void AddMessage(const BSFixedString& a_menuName, UI_MESSAGE_TYPE a_type, IUIMessageData* a_data);  // callee at 0x1b47f0
 };
 
-// Says whether something holds the player's attention; what it is was not found out.
+// What this object is was not found out. The menu is not opened while its function returns true.
 class Owner1169700
 {
 public:

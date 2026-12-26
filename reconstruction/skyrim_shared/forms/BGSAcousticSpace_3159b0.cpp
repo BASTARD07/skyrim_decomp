@@ -16,6 +16,7 @@ bool BGSAcousticSpace::Load(TESFile* a_file)
     constexpr std::size_t   kEditorIDAlignment = 8;
     constexpr std::uint32_t kMaxEditorIDSize = 0x200;
 
+    // NOTE: a quirk of the original. This first value is never read, because each case that uses the number resets it.
     std::uint32_t formID = 0;
     Function1e6900(this, a_file);
     SetFormFlag1e60b0(this, false);
@@ -25,6 +26,7 @@ bool BGSAcousticSpace::Load(TESFile* a_file)
             const AutoMemContext  context(kEditorIDContext);
             const AutoScrapBuffer buffer(a_file->actualChunkSize, kEditorIDAlignment);
             char* const           editorID = static_cast<char*>(buffer.data);
+            // NOTE: a quirk of the original. The buffer has the size of the chunk, but the read allows a fixed maximum.
             a_file->ReadData(editorID, kMaxEditorIDSize);
             SetFormEditorID(editorID);
             break;

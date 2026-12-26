@@ -99,9 +99,8 @@ public:
         return false;
     }
 
-    // Sets the value of a key and adds the key when it is missing.
-    // noinline: own body at 0x53cbd0; the image calls it out of line
-    __declspec(noinline) bool SetAt(const std::uint32_t& a_key, const V& a_value, bool*)
+    // Sets the value of a key and adds the key when it is missing. Callee at 0x53cbd0.
+    bool SetAt(const std::uint32_t& a_key, const V& a_value, bool*)
     {
         const std::uint32_t hash = HashOf(a_key);
         for (;;) {

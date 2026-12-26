@@ -9,7 +9,7 @@
 // TESNPC::actorValueOwner, TESObjectREFR::MoveToEditorLocation, QueueInitPackageLocations: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::GetReferenceName, CreateRefHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // FormTypeEntry, FormTypeEntry::name, kActorCharacter, kMovedChanges, gFormTypeTable, GetFormEditorIDLength, ActorHandle, ActorHandle::handle: GUESS(low)
-// g_player3230778, g_dataHandler219ded8, g_editorIDQueryBusy21a3788, g_nullHandle219e55c, g_format1908610: GUESS(low); data named after its use, with its address
+// g_player3230778, g_dataHandler219ded8, g_editorIDQueryBusy21a3788, g_invalidHandle219e55c, g_format1908610: GUESS(low); data named after its use, with its address
 // a_value, a_cell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_now, a_out, a_actor, a_form: GUESS(low)
 // BGSSaveLoadGame::HandleUnrevertibleChanges: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body

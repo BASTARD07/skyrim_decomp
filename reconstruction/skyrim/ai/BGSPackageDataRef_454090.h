@@ -2,8 +2,8 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:533
-// BSFixedString, BSFixedString::data, PackageDataFactories::Entry::next, BGSPackageDataList::data, BGSPackageDataList::uids: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CRC32Calculator, PackageDataFactories, PackageDataFactories::kTableSize, PackageDataFactories::GetCreator, PackageDataFactories::capacity, PackageDataFactories::freeCount, PackageDataFactories::lastFree, PackageDataFactories::sentinel, PackageDataFactories::entries, BGSPackageDataList::kNextIndex, BGSPackageDataList::count, UnitTestBGSPackageDataRef: GUESS(low)
+// BSFixedString, BSFixedString::data, PackageDataFactories::Entry::next, BGSPackageDataList::data, BGSPackageDataList::uids, BGSPackageDataList::dataSize, BGSPackageDataList::nextUID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CRC32Calculator, PackageDataFactories, PackageDataFactories::kTableSize, PackageDataFactories::GetCreator, PackageDataFactories::capacity, PackageDataFactories::freeCount, PackageDataFactories::lastFree, PackageDataFactories::sentinel, PackageDataFactories::entries, BGSPackageDataList::kNextIndex, UnitTestBGSPackageDataRef: GUESS(low)
 // CRC32Calculator::SizeOf64: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // IPackageData, PackageDataFactories::Entry, BGSPackageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // IAITarget, PackageDataCreator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
@@ -115,9 +115,10 @@ public:
     std::uint8_t Add44bf20(IPackageData* a_data, std::uint8_t a_index);  // callee at 0x44bf20
     void         DeleteData44c300();                                   // callee at 0x44c300
 
-    void*         data;   // 00
-    std::uint8_t* uids;   // 08
-    std::uint8_t  count;  // 10
+    IPackageData** data;      // 00
+    std::uint8_t*  uids;      // 08
+    std::uint16_t  dataSize;  // 10
+    std::uint8_t   nextUID;   // 12
 };
 static_assert(sizeof(BGSPackageDataList) == 0x18, "BGSPackageDataList size");
 

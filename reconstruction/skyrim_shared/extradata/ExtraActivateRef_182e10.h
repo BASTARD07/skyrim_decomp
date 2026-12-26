@@ -4,12 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_f4.cpp:498
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00aa0000_od_ob1_variant.cpp:8368 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:48139 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSPointerHandle, BSExtraData::GetType, BSExtraData::next, ExtraActivateRef::parents, ExtraActivateRef::activateFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle::bits, ExtraActivateRef::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSExtraData::GetType, BSExtraData::next, ExtraActivateRef::parents, ExtraActivateRef::activateFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraActivateRef::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectRefHandle, CopyBytes, ACTIVATE_REF, ACTIVATE_REF::operator new, ACTIVATE_REF::activateRef, ACTIVATE_REF::activateDelay, ActivateRefList, ActivateRefList::operator new, ActivateRefList::IsEmpty, ActivateRefList::AddHead, ActivateRefList::item, ActivateRefList::next: GUESS(low)
-// g_nullHandle219e55c: GUESS(low); data named after its use, with its address
+// g_invalidHandle219e55c: GUESS(low); data named after its use, with its address
 // Function182d20: GUESS(low); placeholders, purpose unknown
 // BSExtraData, ExtraActivateRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// ObjectRefHandle::handle: GUESS(low)
 // a_target, a_source, a_size, a_item, a_list, a_other: GUESS(low)
 // ExtraActivateRef::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of Copy, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_f4.cpp:498 (CC0-1.0)
@@ -22,28 +23,20 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/MemoryManager.h"
 
-class TESObjectREFR;
+extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 
-template <class T>
-class BSPointerHandle
+// The handle of a placed object; it starts as the shared empty handle.
+class ObjectRefHandle
 {
 public:
-    BSPointerHandle();
+    // NOTE: a quirk of the original. The handle is set to zero and then overwritten at once.
+    ObjectRefHandle() : handle(0) { handle = g_invalidHandle219e55c; }
 
-    std::uint32_t bits = 0;  // 00
+    std::uint32_t handle;  // 00
 };
 
-using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-extern const ObjectRefHandle g_nullHandle219e55c;  // data at 0x219e55c
-
-template <class T>
-BSPointerHandle<T>::BSPointerHandle()
-{
-    *this = g_nullHandle219e55c;
-}
-
-// Copies plain data of a given size.
+// Copies a block of plain data of the given size. A helper of this kind is also behind the key copies of the engine
+// (CopyKeyBytes in gamebryo/nianimation/NiRotKey_f8f6e0.h).
 inline void CopyBytes(void* a_target, const void* a_source, std::size_t a_size)
 {
     std::memcpy(a_target, a_source, a_size);
