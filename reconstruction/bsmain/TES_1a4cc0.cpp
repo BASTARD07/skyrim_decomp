@@ -93,7 +93,7 @@ namespace
 
 // 0x1a4cc0 TES::Function1a4cc0
 // Records in g_landFlags whether the layer is hidden and shows or hides it in the sky cell and the loaded cells.
-// NOTE: original updates the cell (0x2cacc0) only for the sky cell and the interior cells, not for the exterior ones.
+// NOTE: original calls 0x2cacc0 only for the sky cell and the interior cells, not for the exterior ones.
 void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_interiorOnly)
 {
     if (!a_show) {
