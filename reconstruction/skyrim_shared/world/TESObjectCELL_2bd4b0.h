@@ -9,10 +9,10 @@
 // BSMultiBoundNode::multiBound, ::cullingMode, ::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPortalGraph: EXE_RTTI STANDIN; gamebryo/nimain/BSPortalGraph_fda2d0.h and BSPortalGraph_fdadd0.h and unmapped/support/ShadowSceneNode_150e500.h have no NiRefObject base, constructor or portalSharedNode; bsshader/ShadowSceneNode.h and bsscript/TESWorldSpace_30b630.h declare NiRefObject or MemoryManager again
 // BSPortalGraph::portalSharedNode, ::cellID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, sceneRoot, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, i, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, graph, sharedNode: GUESS(low)
+// BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, sceneRoot, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, i, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, SetThreadFlag, a_set, data, graph, sharedNode: GUESS(low)
 // TESObjectCELL, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views. Main has them in skyrim_shared/world/TESObjectCELL.h, whose LOADED_CELL_DATA lacks the first members; their NiPointer type needs gamebryo/nimain/NiPointer.h, and including that there defines NiRefObject a second time in the accepted unit BSLimbIKModifierUtility_5527d0
 // TESObjectCELL::formID, ::GetFormID, ::cellFlags, ::cellState, ::cellData, ::worldSpace, ::loadedData, ::IsInteriorCell, TESObjectCELL::CellData, exterior, interior, EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::GetExteriorData, ::GetWorldCoordinates, ::GetCell3D, ::GetPortalGraph, ::Function2cbf50, ::Function2dac90, ::Function2c7d20, TESWorldSpace::Function30f620, TESObjectCELL::unk000, ::unk018, ::unk042, ::unk045, ::unk046, ::unk047, ::unk070, LOADED_CELL_DATA::unk10, ::unk18, EXTERIOR_DATA::unk00: GUESS(low)
+// TESObjectCELL::GetExteriorData, ::GetWorldCoordinates, ::GetCell3D, ::GetPortalGraph, ::UseWorldSpacePortalGraph, ::Function2cbf50, ::Function2dac90, ::Function2c7d20, TESWorldSpace::Function30f620, TESObjectCELL::unk000, ::unk018, ::unk042, ::unk045, ::unk046, ::unk047, ::unk070, LOADED_CELL_DATA::unk10, ::unk18, EXTERIOR_DATA::unk00: GUESS(low)
 // g_unk31def28, g_identityMatrix20ced98, g_saveLoadGame3223e18, gFlags_tls_0x670: GUESS(low); named as in the merged units that use them
 #pragma once
 
@@ -69,6 +69,7 @@ public:
     EXTERIOR_DATA* GetExteriorData() const;
     void           GetWorldCoordinates(float& a_x, float& a_y) const;
     NiNode*        GetCell3D() const;
+    void           UseWorldSpacePortalGraph();
     BSPortalGraph* GetPortalGraph();
     NiNode*        GetOrCreateCell3D();
     void           Function2cbf50();  // callee at 0x2cbf50, declared only
@@ -129,7 +130,7 @@ static_assert(sizeof(BSPortalGraph) == 0xC8, "BSPortalGraph size");
 extern std::uint32_t g_unk31def28;  // one bit for each child node of a cell; a set bit hides the node
 extern const NiMatrix3 g_identityMatrix20ced98;
 extern BGSSaveLoadGame* g_saveLoadGame3223e18;
-extern __declspec(thread) std::uint32_t gFlags_tls_0x670;
+extern __declspec(thread) std::uint32_t gFlags_tls_0x670;  // flags of the running thread
 
 extern const char kText_1824538[];  // the name of the dynamic node
 extern const char kText_17f4130[];  // the name of the shared portal node
@@ -145,6 +146,16 @@ constexpr std::uint8_t kCellStateHas3D = 4;
 // Bits of BGSSaveLoadGame::flags340 with which the call into the save game is left out.
 constexpr std::uint32_t kSaveLoadSkipMask = 0x12;
 
+// Sets or clears bit 0 of the running thread's flags.
+inline void SetThreadFlag(bool a_set)
+{
+    if (a_set) {
+        gFlags_tls_0x670 |= 1;
+    } else {
+        gFlags_tls_0x670 &= ~1u;
+    }
+}
+
 // True for a cell without a place in a world space.
 inline bool TESObjectCELL::IsInteriorCell() const
 {
@@ -157,7 +168,7 @@ inline EXTERIOR_DATA* TESObjectCELL::GetExteriorData() const
     return IsInteriorCell() ? nullptr : cellData.exterior;
 }
 
-// The south-west corner of an exterior cell; zero for an interior one.
+// The world coordinates of an exterior cell; zero for an interior one.
 inline void TESObjectCELL::GetWorldCoordinates(float& a_x, float& a_y) const
 {
     if (const EXTERIOR_DATA* data = GetExteriorData()) {
@@ -179,7 +190,16 @@ inline NiNode* TESObjectCELL::GetCell3D() const
     return result;
 }
 
-// The portal graph of the loaded cell; an interior cell makes its own when it has none.
+// Leaves the portal graph to the world space: has the world space make one when it has none (guess; its function is
+// declared only), and lets go of any graph of the cell's own.
+inline void TESObjectCELL::UseWorldSpacePortalGraph()
+{
+    worldSpace->Function30f620();
+    loadedData->portalGraph = nullptr;
+}
+
+// The portal graph of the loaded cell, or null for a cell without one of its own. An interior cell makes one when it is
+// missing; any other cell leaves that to its world space.
 inline BSPortalGraph* TESObjectCELL::GetPortalGraph()
 {
     AutoMemContext context(kPortalGraphMemoryContext);
@@ -188,10 +208,7 @@ inline BSPortalGraph* TESObjectCELL::GetPortalGraph()
             loadedData->portalGraph = new BSPortalGraph;
             loadedData->portalGraph->cellID = GetFormID();
         } else {
-            // guess: an exterior cell shares the graph of its world space, which this call creates when it is missing. The
-            // cell then lets go of a graph of its own.
-            worldSpace->Function30f620();
-            loadedData->portalGraph = nullptr;
+            UseWorldSpacePortalGraph();
         }
     }
     return loadedData->portalGraph;

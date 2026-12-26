@@ -571,7 +571,7 @@ public:
         }
     }
 
-    // Draws the object whatever its bound says, and gives it a bound that is not empty.
+    // Sets the flag for an object that is always drawn, and a bound of radius 1.
     void SetAlwaysDraw()
     {
         flags |= kAlwaysDraw;

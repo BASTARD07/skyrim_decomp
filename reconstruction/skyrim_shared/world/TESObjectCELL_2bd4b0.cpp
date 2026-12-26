@@ -22,7 +22,7 @@ NiNode* TESObjectCELL::GetOrCreateCell3D()
         root->local.translate = NiPoint3::ZERO;
         root->local.rotate = g_identityMatrix20ced98;
 
-        // The bound is centred on the cell, which is 4096 units wide.
+        // The bound is centred 2048 units from the cell's world coordinates on both axes.
         BSMultiBound* bound = new BSMultiBound;
         BSMultiBoundAABB* box = new BSMultiBoundAABB;
         NiPoint3 center;
@@ -144,13 +144,9 @@ NiNode* TESObjectCELL::GetOrCreateCell3D()
         if (!(g_saveLoadGame3223e18->flags340 & kSaveLoadSkipMask)) {
             // Bit 0 of the thread's flags is set during the call and gets its old value back.
             const bool wasClear = !(gFlags_tls_0x670 & 1);
-            gFlags_tls_0x670 |= 1;
+            SetThreadFlag(true);
             g_saveLoadGame3223e18->Function615af0(false);
-            if (!wasClear) {
-                gFlags_tls_0x670 |= 1;
-            } else {
-                gFlags_tls_0x670 &= ~1u;
-            }
+            SetThreadFlag(!wasClear);
         }
         cellState = kCellStateHas3D;
     }

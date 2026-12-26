@@ -5,7 +5,7 @@
 // 0x655a10 Main::Function655a10
 // Adapted bodies: none
 // SceneGraph: EXE_RTTI STANDIN; gamebryo/nimain/SceneGraph.h and SceneGraph_665640.h derive it from a BSSceneGraph of their own, not from NiNode, and the second declares the constructor without the three arguments passed here
-// ShadowSceneNode: EXE_RTTI STANDIN; no merged header declares its constructor, and bsshader/ShadowSceneNode.h declares NiRefObject again
+// ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no merged header declares its constructor, and bsshader/ShadowSceneNode.h declares NiRefObject again
 // BSClearZNode: EXE_RTTI STANDIN; unmapped/support/BSClearZNode_1563b90.h declares the constructor on a BSClearZNodeBase, not on NiNode, so AttachChild and SetName are out of reach there
 // BSParticleSystemManager: EXE_RTTI STANDIN; unmapped/support/BSParticleSystemManager_fef480.h declares the constructor on a NiNode_fef480 of its own, not on NiNode
 // BSFogProperty: EXE_RTTI STANDIN; gamebryo/nimain/BSFogProperty_155c300.h declares the constructor but includes NiObjectNET.h, which declares NiRefObject again, and BSFogProperty_155c410.h has no base and so no reference count
@@ -168,7 +168,7 @@ extern const char kText_1914448[];
 constexpr std::uint32_t kSceneMemoryContext = 0x6B;
 constexpr std::uint32_t kGrassMemoryContext = 0x22;
 
-// Value of BSMultiBoundNode::cullingMode that lets everything below the node through.
+// The value of BSMultiBoundNode::cullingMode for the node of the sky.
 constexpr std::uint32_t kDrawAll = 1;
 
 // The child with the given index, or null when the node has no such child.
