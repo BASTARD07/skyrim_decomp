@@ -14,11 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp (NiPointer::~NiPointer resemblance, CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (NiPointer::~NiPointer resemblance, CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp (NiRefObject::DecRefCount resemblance, CC0-1.0).
-// Resemblance: the origin check reports NiPointer::operator= as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401b0000_d_f4.cpp (CC0-1.0); not adapted from it.
-// Resemblance: the origin check reports NiPointer::~NiPointer as similar to momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp (CC0-1.0); not adapted from it.
-// Resemblance: the origin check reports NiPointer::~NiPointer as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp (CC0-1.0); not adapted from it.
-// Resemblance: the origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (CC0-1.0); not adapted from it.
-// Resemblance: the origin check reports NiRefObject::DecRefCount as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp (CC0-1.0); not adapted from it.
+// Resemblance: the origin check reports NiPointer::operator=, NiPointer::~NiPointer, and NiRefObject::DecRefCount as similar to the sibling files listed above (CC0-1.0); not adapted from them.
 // Adapted bodies: none
 #pragma once
 
