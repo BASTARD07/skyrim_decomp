@@ -10,7 +10,7 @@
 
 #include "NiPSysGravityModifier_f9d470.h"
 
-// The modifier cloned at 0xfa5670.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfa5670, with the one member that the clone copies.
 class NiPSysModifier_fa5670 : public NiPSysModifier
 {
 public:
@@ -20,7 +20,7 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fa5670, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfa6950.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfa6950, with the one member that the clone copies.
 class NiPSysAgeDeathModifier : public NiPSysModifier
 {
 public:
@@ -31,7 +31,7 @@ public:
 };
 static_assert(offsetof(NiPSysAgeDeathModifier, linked38) == 0x38, "linked38 offset");
 
-// The modifier cloned at 0xfac190.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfac190, with the one member that the clone copies.
 class NiPSysModifier_fac190 : public NiPSysModifier
 {
 public:
@@ -41,7 +41,7 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fac190, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfad100.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfad100, with the one member that the clone copies.
 class NiPSysModifier_fad100 : public NiPSysModifier
 {
 public:
@@ -51,7 +51,7 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fad100, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfb0a90.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfb0a90, with the one member that the clone copies.
 class NiPSysModifier_fb0a90 : public NiPSysModifier
 {
 public:
@@ -61,7 +61,7 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fb0a90, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfb7e10.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfb7e10, with the one member that the clone copies.
 class NiPSysModifier_fb7e10 : public NiPSysModifier
 {
 public:
@@ -71,7 +71,7 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fb7e10, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfbb920.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfbb920, with the one member that the clone copies.
 class NiPSysModifier_fbb920 : public NiPSysModifier
 {
 public:
@@ -81,7 +81,7 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fbb920, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfbc6a0.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfbc6a0, with the one member that the clone copies.
 class NiPSysModifier_fbc6a0 : public NiPSysModifier
 {
 public:
@@ -91,8 +91,8 @@ public:
 };
 static_assert(offsetof(NiPSysModifier_fbc6a0, linked30) == 0x30, "linked30 offset");
 
-// The modifier cloned at 0xfc0420.
-class NiPSysVolumeEmitter : public NiPSysModifier
+// Partial view of NiPSysModifier: the modifier cloned at 0xfc0420, with the one member that the clone copies.
+class NiPSysVolumeEmitter_fc0420 : public NiPSysModifier
 {
 public:
     void ProcessClone(NiCloningProcess* a_cloning);  // compared: 0xfc0420
@@ -100,9 +100,9 @@ public:
     std::uint8_t unk30[0x40];  // 30
     NiAVObject* linked70;  // 70
 };
-static_assert(offsetof(NiPSysVolumeEmitter, linked70) == 0x70, "linked70 offset");
+static_assert(offsetof(NiPSysVolumeEmitter_fc0420, linked70) == 0x70, "linked70 offset");
 
-// The modifier cloned at 0xfc11c0.
+// Partial view of NiPSysModifier: the modifier cloned at 0xfc11c0, with the one member that the clone copies.
 class NiPSysModifier_fc11c0 : public NiPSysModifier
 {
 public:

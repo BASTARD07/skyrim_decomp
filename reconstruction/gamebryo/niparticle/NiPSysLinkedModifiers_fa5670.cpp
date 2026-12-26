@@ -17,8 +17,8 @@
 // CI hash: 0xfbb920 ?ProcessClone@NiPSysModifier_fbb920@@QEAAXPEAUNiCloningProcess@@@Z
 // 0xfbc6a0 NiPSysModifier_fbc6a0::ProcessClone
 // CI hash: 0xfbc6a0 ?ProcessClone@NiPSysModifier_fbc6a0@@QEAAXPEAUNiCloningProcess@@@Z
-// 0xfc0420 NiPSysVolumeEmitter::ProcessClone
-// CI hash: 0xfc0420 ?ProcessClone@NiPSysVolumeEmitter@@QEAAXPEAUNiCloningProcess@@@Z
+// 0xfc0420 NiPSysVolumeEmitter_fc0420::ProcessClone
+// CI hash: 0xfc0420 ?ProcessClone@NiPSysVolumeEmitter_fc0420@@QEAAXPEAUNiCloningProcess@@@Z
 // 0xfc11c0 NiPSysModifier_fc11c0::ProcessClone
 // CI hash: 0xfc11c0 ?ProcessClone@NiPSysModifier_fc11c0@@QEAAXPEAUNiCloningProcess@@@Z
 // NiPSysAgeDeathModifier, NiPSysAgeDeathModifier::ProcessClone, NiPSysVolumeEmitter, NiPSysVolumeEmitter::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -157,12 +157,12 @@ void NiPSysModifier_fbc6a0::ProcessClone(NiCloningProcess* a_cloning)
 }
 
 // Finishes a clone: it follows the clone of the linked object, or the same object when that was not cloned.
-void NiPSysVolumeEmitter::ProcessClone(NiCloningProcess* a_cloning)
+void NiPSysVolumeEmitter_fc0420::ProcessClone(NiCloningProcess* a_cloning)
 {
     NiPSysModifier::ProcessClone(a_cloning);
     void* cloned = nullptr;
     a_cloning->GetAt(this, cloned);
-    NiPSysVolumeEmitter* const clone = static_cast<NiPSysVolumeEmitter*>(cloned);
+    NiPSysVolumeEmitter_fc0420* const clone = static_cast<NiPSysVolumeEmitter_fc0420*>(cloned);
     if (linked70) {
         if (a_cloning->GetAt(linked70, cloned)) {
             clone->linked70 = static_cast<NiAVObject*>(cloned);
