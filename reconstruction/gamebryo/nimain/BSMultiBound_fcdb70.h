@@ -4,6 +4,13 @@
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400d0000_e_f4.cpp:194 (similar body: BSMultiBound::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_1_f2.cpp:15 resembles NiPlane::Distance (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cc81d0.cpp:48 resembles NiPlane::WhichSide (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_a_f4_mbstarray.cpp:313 resembles NiTListItem::operator delete (operatordelete) (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_a_f4.cpp:35 resembles NiTPointerList::~NiTPointerList (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403559b0.cpp:62 resembles BSTArray::Clear (found by the origin check; the body is the merged one, unchanged here; that file was not opened for this change; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (similar body: NiTPointerList::GetNext)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00b80000_od_o2_nood_variant.cpp:49 (similar body: NiPlane::Distance)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00b80000_od_o2_nood_variant.cpp:53 (similar body: NiPlane::Distance)
