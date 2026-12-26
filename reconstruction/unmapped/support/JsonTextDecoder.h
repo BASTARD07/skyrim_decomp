@@ -24,26 +24,27 @@ struct JsonTextDecoder
 
     // inline: helper of AppendUnescaped.
     // Appends one 16-bit code as UTF-8.
+    // The bytes of a character are put together as a complete C string, with its closing zero.
+    // NOTE: original also hands Append the length, so the closing zero is written but not needed.
     // NOTE: original leaves out the codes 0xD800 to 0xDFFF; it does not join the two halves of a surrogate pair.
     static void AppendCode(std::uint16_t a_code, Text& a_out)
     {
         if (a_code < 0x80) {
-            const char bytes[] = { static_cast<char>(a_code), 0 };
+            const char bytes[] = { static_cast<char>(a_code), '\0' };
             a_out.Append(bytes, 1);
         } else if (a_code < 0x800) {
-            const char bytes[] = { static_cast<char>(0xC0 | (a_code >> 6)), static_cast<char>(0x80 | (a_code & 0x3F)), 0 };
+            const char bytes[] = { static_cast<char>(0xC0 | (a_code >> 6)), static_cast<char>(0x80 | (a_code & 0x3F)), '\0' };
             a_out.Append(bytes, 2);
         } else if (a_code < 0xD800 || a_code > 0xDFFF) {
             const char bytes[] = { static_cast<char>(0xE0 | (a_code >> 12)), static_cast<char>(0x80 | ((a_code >> 6) & 0x3F)),
-                static_cast<char>(0x80 | (a_code & 0x3F)), 0 };
+                static_cast<char>(0x80 | (a_code & 0x3F)), '\0' };
             a_out.Append(bytes, 3);
         }
     }
 
     // inline: helper of DecodeCharacter.
     // Appends the a_size characters at a_text, with every complete Unicode escape among them replaced by its character.
-    // Returns the number of characters it has read, which is all of them; the caller moves its own position on by that number.
-    static std::size_t AppendUnescaped(const char* a_text, std::size_t a_size, Text& a_out)
+    static void AppendUnescaped(const char* a_text, std::size_t a_size, Text& a_out)
     {
         const char* const end = a_text + a_size;
         for (const char* position = a_text; position != end; ++position) {
@@ -55,7 +56,6 @@ struct JsonTextDecoder
                 a_out.Append(position, 1);
             }
         }
-        return a_size;
     }
 
     // inline: helper of DecodeCharacter.
@@ -97,7 +97,8 @@ struct JsonTextDecoder
         char       decoded;
         if (a_escaped) {
             if (character == 'u') {
-                a_position += AppendUnescaped(a_position - 1, kUnicodeEscapeSize, a_out) - 2;  // the backslash is already passed, and the loop of the caller steps over the last digit
+                AppendUnescaped(a_position - 1, kUnicodeEscapeSize, a_out);
+                a_position += kUnicodeEscapeSize - 2;  // the backslash is already passed, and the loop of the caller steps over the last digit
                 a_escaped = false;
                 return;
             }
