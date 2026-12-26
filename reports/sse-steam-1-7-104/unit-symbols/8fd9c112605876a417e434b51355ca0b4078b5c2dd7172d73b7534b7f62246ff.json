@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DoGetRotationSpeed@Actor_6b5500@@UEAAMXZ": {
+      "rva": 7034112,
+      "size": 17
+    },
+    "?Function723490@@YAMPEAVAIProcess@@@Z": {
+      "rva": 7484560,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DoGetRotationSpeed@Actor_6b5500@@UEAAMXZ",
+        "rva": "0x6b5500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function723490@@YAMPEAVAIProcess@@@Z",
+        "rva": "0x723490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

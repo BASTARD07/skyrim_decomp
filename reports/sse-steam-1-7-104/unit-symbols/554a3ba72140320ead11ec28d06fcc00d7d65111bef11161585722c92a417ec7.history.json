@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/554a3ba72140320ead11ec28d06fcc00d7d65111bef11161585722c92a417ec7.json",
+  "versions": [
+    {
+      "sha256": "554a3ba72140320ead11ec28d06fcc00d7d65111bef11161585722c92a417ec7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadFromFile_f55880@@YA_NPEBDPEAX@Z",
+        "??0NiStreamLoader_f55880@@QEAA@XZ",
+        "?Load@NiStreamLoader_f55880@@QEAA_NPEBD@Z",
+        "?Extract@NiStreamLoader_f55880@@QEAA_NPEAX@Z",
+        "??1NiStreamLoader_f55880@@QEAA@XZ"
+      ]
+    }
+  ]
+}

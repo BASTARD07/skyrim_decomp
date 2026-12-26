@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetOppositeSupport@ConvexHullView@@QEBAMAEBUhkVector4@@@Z": {
+      "rva": 17775920,
+      "size": 102
+    },
+    "?g_signMask@@3T__m128@@B": {
+      "rva": 25578912,
+      "size": null
+    },
+    "?GetSupportVertex@ConvexHullView@@QEBAXAEBUhkVector4@@AEAU2@@Z": {
+      "rva": 17776128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetOppositeSupport@ConvexHullView@@QEBAMAEBUhkVector4@@@Z",
+        "rva": "0x10f3d30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_signMask@@3T__m128@@B",
+        "rva": "0x1864da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSupportVertex@ConvexHullView@@QEBAXAEBUhkVector4@@AEAU2@@Z",
+        "rva": "0x10f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
