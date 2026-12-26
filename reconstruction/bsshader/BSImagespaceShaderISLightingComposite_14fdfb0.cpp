@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; the included headers, which carry their own credits).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, BSImagespaceShaderISLightingComposite.h, BSImagespaceShaderISLightingCompositeMenu.h and BSImagespaceShaderISLightingCompositeNoDirectionalLight.h, labelled there).
 // Code origin: adapted from the merged twin 0x14feb90 (bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the three constructors, from BSImagespaceShaderISMinifyContrast::BSImagespaceShaderISMinifyContrast in bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.cpp (this project, MIT)
@@ -13,7 +13,7 @@
 #include "BSImagespaceShaderISLightingComposite_14fdfb0.h"
 
 // 0x14fdfb0 BSImagespaceShaderISLightingComposite::BSImagespaceShaderISLightingComposite
-// The LightingComposite pass.
+// Sets up the LightingComposite pass: the shader it runs, its constants and the textures it samples.
 // NOTE: original spells the shader it shares "ISLigthingComposite".
 BSImagespaceShaderISLightingComposite::BSImagespaceShaderISLightingComposite() :
     BSImagespaceShader(kISLightingCompositeShaderName)
@@ -38,7 +38,7 @@ BSImagespaceShaderISLightingComposite::BSImagespaceShaderISLightingComposite() :
 }
 
 // 0x14fe2d0 BSImagespaceShaderISLightingCompositeMenu::BSImagespaceShaderISLightingCompositeMenu
-// The LightingCompositeMenu pass.
+// Sets up the LightingCompositeMenu pass: the shader it runs, its constants and the textures it samples.
 // NOTE: original spells the shader it shares "ISLigthingComposite".
 BSImagespaceShaderISLightingCompositeMenu::BSImagespaceShaderISLightingCompositeMenu() :
     BSImagespaceShader(kISLightingCompositeMenuShaderName)
@@ -63,7 +63,7 @@ BSImagespaceShaderISLightingCompositeMenu::BSImagespaceShaderISLightingComposite
 }
 
 // 0x14fe5f0 BSImagespaceShaderISLightingCompositeNoDirectionalLight::BSImagespaceShaderISLightingCompositeNoDirectionalLight
-// The LightingCompositeNoDirectionalLight pass.
+// Sets up the LightingCompositeNoDirectionalLight pass: the shader it runs, its constants and the textures it samples.
 // NOTE: original spells the shader it shares "ISLigthingComposite".
 BSImagespaceShaderISLightingCompositeNoDirectionalLight::BSImagespaceShaderISLightingCompositeNoDirectionalLight() :
     BSImagespaceShader(kISLightingCompositeNoDirectionalLightShaderName)

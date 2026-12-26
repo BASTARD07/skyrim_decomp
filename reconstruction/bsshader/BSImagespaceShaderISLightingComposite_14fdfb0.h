@@ -1,10 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; the included headers, which carry their own credits).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, BSImagespaceShaderISLightingComposite.h, BSImagespaceShaderISLightingCompositeMenu.h and BSImagespaceShaderISLightingCompositeNoDirectionalLight.h, labelled there).
 // Code origin: adapted from the merged twin 0x14feb90 (bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSImagespaceShaderISLightingComposite, BSImagespaceShaderISLightingCompositeMenu, BSImagespaceShaderISLightingCompositeNoDirectionalLight: EXE_RTTI
 // kISLigthingCompositeShaderName, kAlbedoTexture, kDiffuseTexture, kSpecularTexture, kFogTexture, kDirDiffuseTexture, kDirSpecularTexture, kShadowMaskBufferTexture: GUESS(low) STANDIN
 // kISLightingCompositeShaderName, kISLightingCompositeClassName, kISLightingCompositeMenuShaderName, kISLightingCompositeMenuClassName, kISLightingCompositeNoDirectionalLightShaderName, kISLightingCompositeNoDirectionalLightClassName: GUESS(low) STANDIN
-// Larger, kFogParamConstant, kFogNearColorConstant, kSAOTexture: from BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
+// kFogParamConstant, kFogNearColorConstant, kSAOTexture: from BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
+// Larger: from BSImagespaceShader_14f43e0.h, labelled there
 // Adapted bodies: the three constructors, from BSImagespaceShaderISMinifyContrast::BSImagespaceShaderISMinifyContrast in bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.cpp (this project, MIT)
 #pragma once
 

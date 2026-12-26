@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included headers, which carry their own credits).
+// Source exposure: mixed (the pinned image listing; the declarations of ContentDetails_13500f0.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from the merged twin 0x1354980 (unmapped/support/GetContentRequest_1354980) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
@@ -10,8 +10,7 @@
 #include "UpdateContentRequest_136ded0.h"
 
 // 0x136ded0 UpdateContentRequest_136ded0::Read
-// Reads the reply: takes the value out of it, or reports what went wrong.
-// One request to a file: the value's constructor is expanded here only while one function of the file makes it.
+// Reads the service's reply to the request to update a content: hands the content's details to the caller, or reports what went wrong.
 FinishedResponse UpdateContentRequest_136ded0::Read(ServiceReply& a_reply)
 {
     Function1350950(a_reply);
