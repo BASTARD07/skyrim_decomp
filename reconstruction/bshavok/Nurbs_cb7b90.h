@@ -2,10 +2,10 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Nurbs_cb7b90::CurveDerivs, Point, CurveDerivs, FindSpan, DersBasisFuns: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// ArrayView_cb7b90, Nurbs_cb7b90, Scaled_cb83b0, data, size, capacityAndFlags, point, x, y, z, w, other, s, pt, n, p, U, P, u, d, CK, i, ders, nders, k, j, span, nd: GUESS(low); derivatives of a spline curve
+// ArrayView_cb7b90, Nurbs_cb7b90, Scaled_cb83b0, data, size, capacityAndFlags, x, y, z, w, other, s, pt, n, p, U, P, u, d, CK, i, ders, nders, k, j, span, nd: GUESS(low); derivatives of a spline curve
 #pragma once
 
-// Partial view of hkArray: the elements come first.
+// Partial view of the engine's array: the elements come first.
 template <class T>
 struct ArrayView_cb7b90
 {
@@ -27,7 +27,10 @@ public:
         Point& operator=(const Point& other);       // callee at 0xcb1e70
         Point& operator+=(const Point& other);      // callee at 0xcb1e90
 
-        float point[4];  // 00
+        float x;  // 00
+        float y;  // 04
+        float z;  // 08
+        float w;  // 0C
     };
 
     static void CurveDerivs(int n, int p, const ArrayView_cb7b90<float>& U, const ArrayView_cb7b90<Point>& P,
