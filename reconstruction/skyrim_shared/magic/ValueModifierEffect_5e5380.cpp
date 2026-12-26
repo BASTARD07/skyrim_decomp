@@ -14,7 +14,7 @@ ValueModifierEffect* Function5e5380(MagicTarget* a_target, MagicItem* a_item, Ef
     AutoMemContext context(0x5F);
     ValueModifierEffect* result = nullptr;
     if (a_effect) {
-        switch (a_effect->baseEffect->archetype) {
+        switch (reinterpret_cast<const EffectSettingArchetypeView*>(a_effect->baseEffect)->archetype) {
         case EffectArchetypes::ArchetypeID::kDemoralize:
             result = new DemoralizeEffect(a_target, a_item, a_effect);
             break;

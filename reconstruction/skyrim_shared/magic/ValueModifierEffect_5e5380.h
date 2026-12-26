@@ -5,7 +5,9 @@
 // EffectArchetypes, ArchetypeID, kCalm, kDemoralize, kFrenzy, kTurnUndead, kRally, kBanish: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/E/EffectArchetypes.h
 // ValueModifierEffect::ValueModifierEffect: CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0x5e6dd0
 // Function5e5380, a_target, a_item, a_effect, result: GUESS(low)
-// ValueModifierEffect, ActiveEffect, MagicTarget, MagicItem, Effect, EffectSetting, baseEffect, archetype: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
+// ValueModifierEffect, ActiveEffect, MagicTarget, MagicItem, Effect, EffectSetting, baseEffect: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
+// EffectSettingArchetypeView, archetype: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/E/EffectSetting.h; a partial view, the EffectSetting of ValueModifierEffect_5e6dd0.h declares no archetype
+// EffectSettingArchetypeView::unk00: GUESS(low); the bytes before the archetype, not used here
 // context, AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once
 
@@ -28,7 +30,14 @@ namespace EffectArchetypes
         kBanish = 42
     };
 }
-static_assert(offsetof(EffectSetting, archetype) == 0xC0, "the value the function selects by");
+
+// A partial view of an effect's setting, up to its archetype.
+struct EffectSettingArchetypeView
+{
+    std::uint8_t unk00[0xC0];                 // 00
+    EffectArchetypes::ArchetypeID archetype;  // C0
+};
+static_assert(offsetof(EffectSettingArchetypeView, archetype) == 0xC0, "the value the function selects by");
 
 class DemoralizeEffect : public ValueModifierEffect
 {
