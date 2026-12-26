@@ -99139,6 +99139,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsshader/BSBatchRenderer_15614a0` | `BSBatchRenderer::Function15614a0` (GUESS) | `sse-steam-1-7-104` / `0x15614a0` / 360 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15614a0.json` | matched | full | - |
 | `bsshader/BSBatchRenderer_1561610` | `BSBatchRenderer::Function1561610` (GUESS) | `sse-steam-1-7-104` / `0x1561610` / 20 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1561610.json` | matched | full | - |
 | `bsshader/BSBatchRenderer` | `BSBatchRenderer::Function1561630` (GUESS) | `sse-steam-1-7-104` / `0x1561630` / 26 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1561630.json` | matched | full | - |
+| `unmapped/support/BSBatchRenderer_1561780` | `BSBatchRenderer::Function1561780` (GUESS) | `sse-steam-1-7-104` / `0x1561780` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1561780.json` | matched | full | - |
 | `bsshader/BSBatchRenderer_15617d0` | `BSBatchRenderer::Function15617d0` (GUESS) | `sse-steam-1-7-104` / `0x15617d0` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15617d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1561b40` | `Function1561b40` (GUESS) | `sse-steam-1-7-104` / `0x1561b40` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1561b40.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_1561b60` | `Function1561b60` (GUESS) | `sse-steam-1-7-104` / `0x1561b60` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1561b60.json` | matched | full | - |
