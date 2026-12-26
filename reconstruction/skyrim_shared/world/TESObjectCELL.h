@@ -11,17 +11,14 @@
 // IDecalRefFunctor, UpdateAllDecalsRefFunctor: CRASHLOGGER_PDB(59818@2026.10.24); destructor names at 0x2d3990 and 0x2dc9d0
 // Function2da2e0, ForEachDecalRef: GUESS(low)
 // TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D, TESObjectCELL::cellState, ::autoWaterLoaded, ::IsInteriorCell, TESForm::GetFormID, BSPortalGraph, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EXTERIOR_DATA::worldX, ::worldY, TESObjectCELL::cellState, ::autoWaterLoaded, ::IsInteriorCell, TESForm::GetFormID, BSPortalGraph, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, TESWorldSpace::Function30f620, TESObjectCELL::Function2cbf50, ::Function2dac90, ::Function2c7d20: GUESS(low)
-// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
-// LOADED_CELL_DATA::unk10, ::unk18, TESObjectCELL::unk46, ::unk47: GUESS(low)
+// TESObjectCELL::unk46, ::unk47: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-#include "../../gamebryo/nimain/NiPointer.h"
 
 // LODRecord: GUESS(low); record whose value member sits at 0x144.
 struct LODRecord {
@@ -288,17 +285,7 @@ inline T* ResolveFormRef(const TESForm* a_owner, T* a_raw)
     return a_raw;
 }
 
-// LOADED_CELL_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct LOADED_CELL_DATA {
-    NiPointer<BSPortalGraph> portalGraph;  // 00
-    NiPointer<NiNode> cell3D;          // 08
-    NiPointer<NiNode> unk10;           // 10
-    NiPointer<NiNode> unk18;           // 18
-    std::uint8_t      unk20[0x140];    // 20
-    BGSEncounterZone* encounterZone;   // 160
-    std::uint8_t      unk168[0x10];    // 168
-    std::uint32_t     lodValue;        // 178
-};
+struct LOADED_CELL_DATA;  // defined in LOADED_CELL_DATA.h
 
 // TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members at the offsets the
 // compared functions read; the layout is the image's (59 virtual slots, size 0x148).

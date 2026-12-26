@@ -21,6 +21,7 @@
 // 0x2c5ca0 TESObjectCELL::Function2c5ca0
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
 #include "TESObjectCELL.h"
+#include "LOADED_CELL_DATA.h"
 
 void TESObjectCELL::EnterReferenceListLock()
 {

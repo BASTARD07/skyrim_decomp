@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/LOADED_CELL_DATA.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 (similar body: TESObjectCELL::IsInteriorCell, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // 0x2bd4b0 TESObjectCELL::GetOrCreateCell3D
 // Adapted bodies: none
 // TESObjectCELL::GetOrCreateCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -15,13 +16,15 @@
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSMultiBoundAABB, SetCenter, size, NiPoint3, NiMatrix3, NiNode, NiUpdateData, BSNiNode, BSMultiBound, BSCPCullingType, TestBit, BSFixedString, MemoryManager, Allocate, AttachChild, SetAlwaysDraw, SetAppCulled, SetFixedBound, SetMaterialsApplied, SetName, SetSize, UpdateObjectUpwards: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
 // BGSSaveLoadGame, Function615af0, flags340: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
-// TESObjectCELL, EXTERIOR_DATA, exterior, worldX, worldY, loadedData, IsInteriorCell, GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, GetFormID, Function30f620, Function2cbf50, Function2dac90, Function2c7d20, unk10, unk18, unk46, NiPointer, NiRefObject: from skyrim_shared/world/TESObjectCELL.h, labelled there
+// portalGraph, unk10, unk18, NiPointer, NiRefObject: from skyrim_shared/world/LOADED_CELL_DATA.h, labelled there
+// TESObjectCELL, EXTERIOR_DATA, exterior, worldX, worldY, loadedData, IsInteriorCell, GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, GetFormID, Function30f620, Function2cbf50, Function2dac90, Function2c7d20, unk46: from skyrim_shared/world/TESObjectCELL.h, labelled there
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../gamebryo/nimain/BSMultiBoundAABB_fce760.h"
 #include "../saveload/BGSSaveLoadGame_617030.h"
+#include "LOADED_CELL_DATA.h"
 #include "TESObjectCELL.h"
 
 // A node that is drawn or left out as a whole, by the bound it carries.

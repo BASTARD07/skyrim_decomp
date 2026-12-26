@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; bscore/AutoMemContext.h, contrib_bsshaderaccumulator/BSShaderAccumulator.h, gamebryo/nimain/HighActorCuller_73c350.h, unmapped/leaves/Unk14ec000_14ec000.h, unmapped/support/GrassManager_208c20.h, bsmain/Main.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142800000_e_f4_mbstarray-nipoint3copy.cpp:174 (similar body: BSFogProperty::operatornew, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // 0x655a10 Main::Function655a10
 // Adapted bodies: none
 // SceneGraph, ShadowSceneNode, BSClearZNode, BSParticleSystemManager: EXE_RTTI STANDIN; no merged header that fits beside NiNode_ee1330.h derives them from its NiNode, and AttachChild, SetAt2 and the reference count are needed here
