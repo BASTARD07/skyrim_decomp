@@ -109,7 +109,7 @@ public:
     bool Process() override;  // 05, callee at 0x78db80
 };
 
-extern PlayerControls*  g_playerControls31a5698;
-extern Setting          g_setting20b6890;        // guess: switched on while jumps are not started here
-extern Setting          g_setting20a8958;        // guess: the height of a jump at normal size
-extern Setting          g_setting20a8970;        // guess: scales a jump made while swimming
+extern PlayerControls*  g_playerControls31a5698;  // rva: 0x31a5698
+extern Setting          g_setting20b6890;  // rva: 0x20b6890; guess: switched on while jumps are not started here
+extern Setting          g_setting20a8958;  // rva: 0x20a8958; guess: the height of a jump at normal size
+extern Setting          g_setting20a8970;  // rva: 0x20a8970; guess: scales a jump made while swimming

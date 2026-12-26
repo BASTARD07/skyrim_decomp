@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/cellmopp.cpp:305
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/cellmopp.cpp:249
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/cellmopp.cpp:387
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (nothing was adapted from it; CC0-1.0)
 // CellMopp, CellMopp::~CellMopp, CellMopp::HeightFieldWeldingTasklet, weldingTasklets, rigidBodies: CRASHLOGGER_PDB(59818@2026.10.24)
 // CellMopp::Remove, CellMopp::Kill: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSWin32TaskletManager, BSWin32TaskletManager::GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -9,7 +9,7 @@
 // TweenMenuCameraState, intialRotation, initialFOV, currentAddedRot, targetAddedRot, currentAddedFOV, targetAddedFOV, endingState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // cameraRoot, newRotation, newMatrix, update: GUESS(low)
 // g_setting20ba748, g_setting20ba730, g_setting20ba778, g_unk327560c: GUESS(low); guess: two turning speeds, the zoom speed and the seconds since the last frame
-// delta, step, rate: GUESS(low)
+// delta, step, rate, zoomStep: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -51,6 +51,7 @@ inline void TweenMenuCameraState::UpdateInterpolation()
         const float    rate = endingState ? g_setting20ba748.data.f : g_setting20ba730.data.f;
         step.x *= rate;
         step.y *= rate;
+        // The difference is worked out again here, as in the cited sibling body.
         if (step.SqrLength() > (targetAddedRot - currentAddedRot).SqrLength()) {
             currentAddedRot = targetAddedRot;
         } else {
@@ -58,13 +59,13 @@ inline void TweenMenuCameraState::UpdateInterpolation()
         }
     }
     if (currentAddedFOV != targetAddedFOV) {
-        const float step = g_setting20ba778.data.f * g_unk327560c;
-        if (std::fabs(step) > std::fabs(targetAddedFOV - currentAddedFOV)) {
+        const float zoomStep = g_setting20ba778.data.f * g_unk327560c;
+        if (std::fabs(zoomStep) > std::fabs(targetAddedFOV - currentAddedFOV)) {
             currentAddedFOV = targetAddedFOV;
         } else if (targetAddedFOV < currentAddedFOV) {
-            currentAddedFOV -= step;
+            currentAddedFOV -= zoomStep;
         } else {
-            currentAddedFOV += step;
+            currentAddedFOV += zoomStep;
         }
     }
 }

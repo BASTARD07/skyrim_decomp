@@ -2,9 +2,10 @@
 // Code origin: declarations; the one-line setters of NiAVObject and the bodies of NiBound follow the sources named under Adapted bodies
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiAVObject::SetTranslate, ::SetRotate and ::SetScale, from the cited f4blk_141c20000_6_f2.cpp; NiAVObject::Has and ::Set, from the cited f4blk_1427d0000_0_f2.cpp; NiBound::SetCenterAndRadius, from the merged gamebryo/nimain/NiNode_ee24d0.h and the cited boltshader.cpp
+// Adapted bodies: NiAVObject::SetTranslate, ::SetRotate and ::SetScale, from the cited f4blk_141c20000_6_f2.cpp; NiAVObject::Has and ::Set, from the cited f4blk_1427d0000_0_f2.cpp; NiBound::HasNoRadius, after the test in the cited f4g_140faf550.cpp; NiBound::SetCenterAndRadius, from the merged gamebryo/nimain/NiNode_ee24d0.h and the cited boltshader.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_6_f2.cpp:182
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140faf550.cpp:210 (the integer test of a radius)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:59
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiBound.h:44
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262
@@ -20,7 +21,7 @@
 // NiBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Merge, SetCenterAndRadius, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged gamebryo/nimain/NiNode_ee24d0.h
 // SetTranslate, SetScale, Has, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SetRotate, a_translate, a_rotate, a_scale, a_other, a_center, a_radius, a_bit, Slot02 to Slot33, unk2C: GUESS(low)
+// NiBound::HasNoRadius, SetRotate, a_translate, a_rotate, a_scale, a_other, a_center, a_radius, a_bit, Slot02 to Slot33, unk2C: GUESS(low)
 // a_data, NiAVObject::unk03C, ::unk108: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_alphaGroupIndex: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 #pragma once
@@ -92,6 +93,9 @@ struct NiBound
         center = a_center;
         radius = a_radius;
     }
+
+    // Tells whether the sphere is empty. The radius is read as an integer, as in the test at the cited f4g_140faf550.cpp:210.
+    bool HasNoRadius() const { return radiusBits == 0; }
 
     NiPoint3 center;  // 00
     union

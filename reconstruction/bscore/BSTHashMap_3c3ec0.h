@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling symbol map; community declarations; merged units; CrashLogger PDB names; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
+// Source exposure: mixed (sibling symbol map; community declarations; merged units; CrashLogger PDB names; sibling decompilations, only for bodies that resemble these; the pinned image listing).
 // Code origin: declarations; the bodies follow the merged unit named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTHashMap::SetAt and ::QSize, BSTScatterTableBase::QSize and HashKey, from the merged bsscript/SkyrimVM_9da5f0.h; BSTHashMap::GetAt, from the same lookup in the merged skyrim_shared/actors/TESNPC.cpp (FindOverlays)

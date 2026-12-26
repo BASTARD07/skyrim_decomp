@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_3_f4.cpp:153
 // InputEvent, IDEvent, ButtonEvent, PlayerInputHandler, HeldStateHandler: EXE_RTTI
 // HasIDCode, QUserEvent, device, eventType, next, userEvent, idCode, value, heldDownSecs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CanProcess, ProcessThumbstick, ProcessMouseMove, ProcessButton, UpdateHeldStateActive, SetHeldStateActive, a_event, a_data, a_flag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing calls two of them two slots later than declared there
+// CanProcess, ProcessThumbstick, ProcessMouseMove, ProcessButton, UpdateHeldStateActive, SetHeldStateActive, a_event, a_data, a_flag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ProcessButton and SetHeldStateActive stand two slots later here than there
 // inputEventHandlingEnabled, heldStateActive, triggerReleaseEvent, ThumbstickEvent, MouseMoveEvent, PlayerControlsData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls::data, handlers, UserEvents, forceRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

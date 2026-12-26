@@ -1,7 +1,8 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; solved units; the image's run-time type information; the pinned image listing).
-// Code origin: drafted from the pinned image listing; the sibling body named in this unit has the same steps; names as labelled below
+// Code origin: drafted from the pinned image listing; the cited sibling body, opened afterwards, has the same steps; names as labelled below
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: AntiBloatAllocator::Allocate and its use in NiTPointerList::AddTail, after the call of the allocator in the cited sibling body (CC0-1.0)
 // NiBackToFrontAccumulator, NiAccumulator, itemsList, numItems, maxItems, items, depths, currItem, camera: CRASHLOGGER_PDB(59818@2026.10.24)
 // StartAccumulating, FinishAccumulating, a_camera, RegisterObjectArray, NiVisibleArray, array, currentSize, allocatedSize, a_visibleArray: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); slot 27 there and in the class table of the image
 // NiTPointerList, NiTListItem, next, prev, element, head, tail, AntiBloatAllocator, allocator, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

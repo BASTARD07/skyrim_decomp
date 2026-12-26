@@ -19,8 +19,8 @@
 struct BSGamerProfileEvent;
 struct PositionPlayerEvent;
 
-extern PlayerCharacter* g_player3230778;
-extern bool             g_flag32303b2;
+extern PlayerCharacter* g_player3230778;  // rva: 0x3230778
+extern bool             g_flag32303b2;  // rva: 0x32303b2
 
 class Main :
     public BSTEventSink<PositionPlayerEvent>,  // 00

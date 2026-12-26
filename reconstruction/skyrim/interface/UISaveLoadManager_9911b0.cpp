@@ -19,6 +19,7 @@ void UISaveLoadManager::Function9911b0(void*, const FxDelegateArgs& callArgs)
     key.isModded = static_cast<std::uint32_t>(isModded);
     g_saveLoadManager3223e60->sub_140588740(key);
 
+    // The step of the merged UISaveLoadManager::SetEntryList, which finds its two values at other places of the list.
     const double batch = callArgs._args[4]._value.number;
     UISaveLoadManager* manager = g_uiSaveLoadManager31e0140;
     manager->entryList = callArgs._args[3];

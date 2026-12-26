@@ -15,7 +15,7 @@ void BSParticleShaderProperty::Function1533780()
         bool     found = false;
         for (std::uint32_t i = 0; i < particleEmitters.size(); ++i) {
             NiAVObject* object = particleEmitters[i]->GetBoundsObject();
-            if (object && object->worldBound.radiusBits != 0) {
+            if (object && !object->worldBound.HasNoRadius()) {
                 const NiBound& other = object->worldBound;
                 if (found) {
                     bound.Merge(&other);

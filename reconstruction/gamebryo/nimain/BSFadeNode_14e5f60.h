@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
-// BSFadeNode::OnVisible, NiNode::OnVisible: CRASHLOGGER_PDB(59818@2026.10.24); the meaning of the third argument is a guess
+// BSFadeNode::OnVisible, NiNode::OnVisible: CRASHLOGGER_PDB(59818@2026.10.24); the meaning of the second argument is a guess
 // BSFadeNode, NiCamera, NiCullingProcess: STANDIN EXE_RTTI; partial views
 // camera, cameraRelatedUpdates, currentFade, unk13C, unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateFadeAmount, FadeUpdateData, GetWorldLocation, GetLODAdjust: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -43,13 +43,13 @@ public:
 };
 static_assert(offsetof(NiCullingProcess, cameraRelatedUpdates) == 0x11C, "NiCullingProcess::cameraRelatedUpdates offset");
 
-extern bool         g_fadeNodes20d663d;
-extern bool         g_fadeEnabled20d663c;
-extern float        g_fadeDistanceOverride33d3c54;
-extern float        g_frameSeconds20d68d4;
-extern float        g_fadeSeconds20d666c;
-extern float        g_fadeStepLimit20d668c;
-extern std::int32_t g_fadeFrame20d6690;
+extern bool         g_fadeNodes20d663d;  // rva: 0x20d663d
+extern bool         g_fadeEnabled20d663c;  // rva: 0x20d663c
+extern float        g_fadeDistanceOverride33d3c54;  // rva: 0x33d3c54
+extern float        g_frameSeconds20d68d4;  // rva: 0x20d68d4
+extern float        g_fadeSeconds20d666c;  // rva: 0x20d666c
+extern float        g_fadeStepLimit20d668c;  // rva: 0x20d668c
+extern std::int32_t g_fadeFrame20d6690;  // rva: 0x20d6690
 
 class BSFadeNode : public NiNode
 {

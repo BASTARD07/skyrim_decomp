@@ -110,8 +110,8 @@ static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 class NiQuaternion
 {
 public:
-    // Writes the rotation as a matrix. The image has a body of its own at 0x2fbdf0; the units that need it in place include
-    // gamebryo/nimain/NiQuaternion_8ffac0.h.
+    // Writes the rotation as a matrix. The function at 0x2fbdf0, compared in gamebryo/nimain/NiQuaternion_2fbdf0.cpp;
+    // gamebryo/nimain/NiQuaternion_8ffac0.h gives the same body as an inline function.
     void ToRotation(NiMatrix3& a_matrix) const;
 
     float w;  // 00

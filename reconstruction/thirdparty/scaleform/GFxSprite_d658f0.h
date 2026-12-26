@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling decompilations, only as names and places the origin check reports; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling decompilations, only for bodies that resemble these; merged units; the pinned image listing).
 // Code origin: the shared declarations of the units that work on display characters; the function compared in this unit is written from the pinned image listing; the small bodies follow the sources named under Adapted bodies, and EnsureCharacterHandle is written from the listing; the bases are those of the merged GFxASCharacter.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the GFxResourceID copy constructor and GetIDIndex, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResourceID.cpp (MIT); the GMatrix2D constructors and SetMatrix, from its include/RE/G/GMatrix2D.h (MIT)

@@ -46,7 +46,7 @@ public:
     virtual void* Alloc(std::size_t a_size, const void* a_info);  // 0A
 };
 
-extern GMemoryHeap* g_globalHeap3275ae0;
+extern GMemoryHeap* g_globalHeap3275ae0;  // rva: 0x3275ae0
 
 // The Windows lock object.
 struct CriticalSection

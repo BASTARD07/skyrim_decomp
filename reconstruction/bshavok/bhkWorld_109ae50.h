@@ -173,7 +173,8 @@ public:
         return body ? &body->collidable : nullptr;
     }
 
-    // The filter the body collides with, or an empty one without a body.
+    // The filter the body collides with, or an empty one without a body. The body is the one this class has in the merged
+    // bshavok/bhkRigidBody.h, where the functions compared in bhkRigidBody_10568d0.cpp and bhkRigidBody_10572a0.cpp use it too.
     CFilter GetCollisionFilter() const
     {
         const hkpLinkedCollidable* collidable = GetCollidable();
@@ -234,6 +235,8 @@ public:
         }
     }
 
+    // Gives the lock back and leaves the guard released. The class has this destructor on its own at 0x1b3060, compared in
+    // unmapped/support/Obj1b3060.cpp; the merged bshavok/bhkRigidBody.h has the same body.
     ~WorldLock()
     {
         if (world) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; sibling decompilations, only for bodies that resemble these; the pinned image listing).
 // Code origin: declarations, except the counting helpers, which follow the merged gamebryo/nimain/NiPointer.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount, from the merged gamebryo/nimain/NiPointer.h, which follows CommonLibSSE-NG (MIT)
