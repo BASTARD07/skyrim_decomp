@@ -5,7 +5,7 @@
 // Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngread.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted
 // 0x1197870 png_read_destroy
 // CI hash: 0x1197870 ?png_read_destroy@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@1@Z
-// tmp_jmp, png_error_ptr, error_fn, warning_fn, png_voidp, error_ptr, png_free_ptr, free_fn, png_info_destroy, png_free, zbuf, big_row_buf, prev_row, palette_lookup, dither_index, gamma_table, gamma_from_1, gamma_to_1, free_me, PNG_FREE_PLTE, palette, PNG_FREE_TRNS, trans, PNG_FREE_HIST, hist, gamma_16_table, gamma_shift, gamma_16_from_1, gamma_16_to_1, time_buffer, zstream, save_buffer, current_text, jmpbuf, png_struct, png_zfree: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// tmp_jmp, png_error_ptr, error_fn, warning_fn, png_voidp, error_ptr, png_free_ptr, free_fn, png_info_destroy, png_free, zbuf, big_row_buf, prev_row, palette_lookup, dither_index, gamma_table, gamma_from_1, gamma_to_1, free_me, PNG_FREE_PLTE, palette, PNG_FREE_TRNS, trans, PNG_FREE_HIST, hist, gamma_16_table, gamma_shift, gamma_16_from_1, gamma_16_to_1, time_buffer, zstream, save_buffer, current_text, jmpbuf, png_struct, png_zfree, i, istop: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // jmp_buf, memcpy, memset: from unmapped/support/FreeFunction_1196af0.h, labelled there
 #include "FreeFunction_1197870.h"
 
