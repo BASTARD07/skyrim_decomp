@@ -1,10 +1,20 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h, GuardedLogEmitters3.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h, GuardedLogEmitters3.h; through unmapped/buffers/CheckedCopy1421070.h, unmapped/buffers/HookedText_1268750.h, unmapped/buffers/InlineTextShared.h, bssystem/Owner128c340.h, unmapped/support/FreeFunction_128c1a0.h, unmapped/support/FreeFunction_128c360.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12586a0.h, unmapped/support/Obj12586e0.h).
 // Code origin: adapted from this project's reconstruction of 0x126ba90 (unmapped/buffers/InlineText126ba90); the constructor and members follow unmapped/buffers/HookedText_1268750.h and the append helpers unmapped/buffers/InlineText13fc280.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // InlineText141cf80, Free, Append, AppendText, LogNullText, kInlineCapacity, kWarning, heap, length, inlineText, a_text, a_count: GUESS(low) STANDIN
 // HookAllocator1268750: from the included header, labelled there
 // Adapted bodies: the constructor, from HookedText (unmapped/buffers/HookedText_1268750.h); Append and AppendText, from InlineText13fc280 (reconstruction/unmapped/buffers/InlineText13fc280.cpp).
+// CheckedCopy1421070, Copy: from unmapped/buffers/CheckedCopy1421070.h, labelled there
+// InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
+// GuardedLogEmitters3, Text_1acd380, Wrap141e010, gLogChannel_20d5024: from unmapped/wrappers/GuardedLogEmitters3.h, labelled there
+// Text_1acd328: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
+// Function128c340, Owner128c340: from bssystem/Owner128c340.h, labelled there
+// Function128c1a0: from unmapped/support/FreeFunction_128c1a0.h, labelled there
+// Function128c360: from unmapped/support/FreeFunction_128c360.h, labelled there
+// Function128c380: from unmapped/support/FreeFunction_128c380.h, labelled there
+// Function12586a0, Obj12586a0: from unmapped/support/Obj12586a0.h, labelled there
+// Function12586e0, Obj12586e0: from unmapped/support/Obj12586e0.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -22,8 +32,7 @@
 #include "unmapped/support/Obj12586e0.h"
 
 // Text with room for 149 characters in place; longer text moves to the heap block.
-// The merged InlineText13fc280 and the InlineText template of ServiceRequest.h have the same layout, but neither has a
-// constructor like this one or an append that can be used from another file, and HookedText only declares its append.
+// The merged views of this layout have neither a constructor like this one nor an append that can be used from another file.
 class InlineText141cf80
 {
 public:

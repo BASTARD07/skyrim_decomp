@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing; through thirdparty/scaleform/HashTypes_d3a120.h).
 // Code origin: explicit instantiation of the adapted templates in GHashSetBase.h with the stand-in types of HashTypes_d3a120.h; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd2fa90 GHashSetBase::Add<GHashNode>, HashTypes_d2fa90::Table

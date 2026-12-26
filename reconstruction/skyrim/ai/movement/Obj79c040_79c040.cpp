@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code through the merged type-name accessors; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code through the merged type-name accessors; the pinned image listing; through skyrim/ai/movement/Obj79d610_79d610.h).
 // Code origin: from the pinned image listing; the class follows Obj79d610_79d610.h, whose lists, entries, set-up data and writers it uses.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -11,7 +11,7 @@
 namespace
 {
     // Set-up data that holds an empty list of names and a switch that is on.
-    void WriteEmptyListAndSwitch(BSPathingStreamWrite& a_stream)
+    inline void WriteEmptyListAndSwitch(BSPathingStreamWrite& a_stream)
     {
         a_stream.Slot04(0);
         a_stream.Slot0A(true);

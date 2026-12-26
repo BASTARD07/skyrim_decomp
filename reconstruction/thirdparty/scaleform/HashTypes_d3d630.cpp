@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing; through thirdparty/scaleform/GPtr.h, thirdparty/scaleform/GRefCountImpl.h).
 // Code origin: explicit instantiation of the adapted templates in GHashSetBase.h with the stand-in types of the unit's header; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd3d630 GHashSetBase::Add, HashTypes_d3d630::Table
@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d3d630.h"
 
-// callee at 0xd559e0, compared in unmapped/support/Hashd559e0.cpp
+// callee at 0xd559e0, compared in a unit of its own on main
 template <>
 void HashTypes_d3d630::Table::SetRawCapacity(void*, UPInt);
 

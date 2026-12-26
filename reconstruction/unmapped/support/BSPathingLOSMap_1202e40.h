@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex.
 // prevOffset, i, navId, startOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle, BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40, GetNavmeshID, uiIndex, spNavmesh, rusTri: GUESS(low)
+// BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40, GetNavmeshID, uiIndex, spNavmesh, rusTri: GUESS(low)
 // BSNavmesh_1202e40: STANDIN GUESS(low); partial view of BSNavmesh (skyrim_shared/pathfinding/BSNavmesh.h): only what the code uses is declared
-// FindOffset_1202e40, offsets, visibility, visibilityCount, unk4C, navmeshes, unk40, navmeshCount, table, key, value, hash, entry, navmesh, old: GUESS(low)
+// FindOffset_1202e40, offsets, unk30, navmeshes, unk40, navmeshCount, table, key, value, hash, entry, navmesh, old: GUESS(low)
 // BSTSmartPointer, BSIntrusiveRefCounted, refCount, ptr, DecRef: from bscore/BSTSmartPointer.h, labelled there
 // UIntMap12035d0, UIntMapEntry12035d0, HashKeyce2570, capacity, sentinel, entries, next: from bssystem/UIntMap12035d0_12035d0.h, labelled there
 #pragma once
@@ -51,16 +51,11 @@ public:
     // Finds the navmesh and triangle that the running index falls in; false when there are no navmeshes or one has no offset.
     bool GetNavMeshAndTriangleForIndex(std::uint32_t uiIndex, BSTSmartPointer<BSNavmesh_1202e40>& spNavmesh, std::uint16_t& rusTri) const;
 
-    // Gives the first triangle that is not marked as seen; false when there is none.
-    bool GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh_1202e40>& spNavmesh, std::uint16_t& rusTri) const;
-
     UIntMap12035d0      offsets;       // 00
-    std::int8_t*        visibility;    // 30
+    std::uint64_t       unk30;         // 30
     BSNavmesh_1202e40** navmeshes;     // 38
     std::uint64_t       unk40;         // 40
     std::uint32_t       navmeshCount;  // 48
-    std::uint32_t       unk4C;         // 4C
-    std::uint32_t       visibilityCount;  // 50
 };
 static_assert(offsetof(BSPathingLOSMap_1202e40, navmeshes) == 0x38, "navmesh list offset");
 static_assert(offsetof(BSPathingLOSMap_1202e40, navmeshCount) == 0x48, "navmesh count offset");

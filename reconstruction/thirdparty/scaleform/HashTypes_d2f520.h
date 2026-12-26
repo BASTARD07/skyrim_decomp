@@ -1,7 +1,10 @@
-// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers through GHashSetBase.h; CrashLogger PDB names through the included headers; the pinned image listing; through thirdparty/scaleform/ScriptCallbackd1c7f0_d1c7f0.h).
 // Code origin: original stand-in types from the pinned image listing; the tables themselves are adapted in GHashSetBase.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashTypes_d2f520, HashF, Table: STANDIN GUESS(low); the game's own names for these types are not known
+// AutoHashAllocator, Clear, GHashSetBase, GHashsetEntry, SetRawCapacity: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// ScriptCallbackd1c7f0, name, node: from thirdparty/scaleform/ScriptCallbackd1c7f0_d1c7f0.h, labelled there
+// a_callback: GUESS(low)
 #pragma once
 
 #include "GHashSetBase.h"

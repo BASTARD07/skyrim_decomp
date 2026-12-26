@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; through unmapped/support/FreeFunction_440ba0.h).
 // Code origin: adapted from reconstruction/unmapped/support/FreeFunction_440ba0.cpp and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CompareFn_440ba0, PtrArray_440ba0: from unmapped/support/FreeFunction_440ba0.h, labelled there

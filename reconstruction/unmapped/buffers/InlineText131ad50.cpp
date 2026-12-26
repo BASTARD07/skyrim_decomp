@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h, GuardedLogEmitters2.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h, GuardedLogEmitters2.h; through unmapped/buffers/CheckedCopy131b3e0.h, unmapped/buffers/InlineTextShared.h).
 // Code origin: adapted from this project's reconstruction of 0x1270740 (unmapped/buffers/InlineText1270740) and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x131ad50 InlineText131ad50::Append
@@ -20,7 +20,7 @@
         }                                                                                   \
     } while (0)
 
-// Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
+// Appends the text and warns when there is none.
 void InlineText131ad50::Append(const char* a_text, unsigned __int64 a_count)
 {
     if (a_text) {

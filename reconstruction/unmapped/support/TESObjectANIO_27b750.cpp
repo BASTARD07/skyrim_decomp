@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x27b750 TESObjectANIO::Load
 // CI hash: 0x27b750 ?Load@TESObjectANIO@@UEAA_NPEAVTESFile@@@Z
-// Labels: TESObjectANIO_27b750.h.
+// Labels are in the header of this unit.
 // chunk, name, text: GUESS(low)
 // Adapted bodies: TESObjectANIO::Load, adapted from BGSArtObject::Load (0x25ce50) in reconstruction/unmapped/support/BGSArtObject_25ce50.cpp of this repository.
 #include "TESObjectANIO_27b750.h"

@@ -1,9 +1,11 @@
-// Source exposure: mixed (this project's unit for 0x13891e0; type names through the included header of main; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x13891e0; type names through the included header of main; the pinned image listing; through unmapped/support/FreeFunction_1320610.h).
 // Code origin: adapted from reconstruction/unmapped/support/FreeFunction_13891e0.cpp and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// bnet::AsyncOperationProxy, bnet::UniquePtr, BufferedComposite130a390, Node130a390, CallbackQueues, MakeUnique, GetClientQueues, GetContext_12fc5f0: from unmapped/support/FreeFunction_1320610.h, labelled there
+// bnet::AsyncOperationProxy, CallbackQueues, MakeUnique, GetClientQueues, GetContext_12fc5f0, client: from unmapped/support/FreeFunction_1320610.h, labelled there
 // Query1291130, Operation130c810, DeleteOperation_1290a50: GUESS(low) STANDIN
 // Function1291130, a_query, a_queues, unk148, AsyncSlot00, AsyncSlot01, operation, a_operation: GUESS(low)
+// BufferedComposite130a390, Node130a390: from unmapped/support/Object130a390.h, labelled there
+// bnet::UniquePtr: from unmapped/support/UniquePtr.h, labelled there
 #pragma once
 
 #include "unmapped/support/FreeFunction_1320610.h"

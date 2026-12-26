@@ -1,11 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; through unmapped/support/FreeFunction_440ba0.h).
 // Code origin: adapted from reconstruction/unmapped/support/FreeFunction_440ba0.cpp and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: Function1c5320, adapted from Function440ba0 in reconstruction/unmapped/support/FreeFunction_440ba0.cpp of this repository.
 // 0x1c5320 Function1c5320
 // CI hash: 0x1c5320 ?Function1c5320@@YAIAEAUPtrArray_440ba0@@P6AHPEAX1@ZII@Z
-// Labels: FreeFunction_1c5320.h.
+// Labels are in the header of this unit.
 #include "FreeFunction_1c5320.h"
 
 // Partitions a range of the array around the item at a_low using a_compare and returns where that item ends up.

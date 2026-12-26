@@ -1,10 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h; through leaves/RecordUpdates.h, unmapped/buffers/CheckedCopy1301770.h, unmapped/buffers/InlineTextShared.h).
 // Code origin: adapted from this project's reconstruction of 0x1379400 (reconstruction/unmapped/buffers/InlineText1379400.cpp) and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // InlineText1300740, InlineText1300740::Append, InlineText1300740::AppendText, a_text, a_count, heapBegin, heapEnd, heapCapacityEnd, length, inlineText, kInlineCapacity: GUESS(low)
-// RecordUpdates: from leaves/RecordUpdates.h, labelled there
+// RecordUpdates, CountCharacters_128eb90: from leaves/RecordUpdates.h, labelled there
 // Adapted bodies: InlineText1300740::Append and ::AppendText, adapted from 0x1379400 as above
 // compared: 0x1300740
+// LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, Text_1acd328, Text_1acd380, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
+// CheckedCopy1301770, Copy: from unmapped/buffers/CheckedCopy1301770.h, labelled there
+// InlineTextShared, Reserve1268070, text1acd350: from unmapped/buffers/InlineTextShared.h, labelled there
+// a_owner, a_ok, a_message, heapSize, oldLength, newLength, used, capacity, room: GUESS(low)
 #pragma once
 
 #include "../wrappers/NullCheckedLogForwarders.h"

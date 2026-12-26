@@ -5,6 +5,7 @@
 // hkMapBase: CRASHLOGGER_PDB(59818@2026.10.24)
 // resizeTable: SYMBOLS(tesv-2013-map)
 // TempTraceTotals, IntegerKeyOperations: GUESS(low) STANDIN; labelled in the included header
+// insert: from bshavok/hkMapBase_b71400.h, labelled there
 #pragma once
 
 #include "hkMapBase_b71400.h"

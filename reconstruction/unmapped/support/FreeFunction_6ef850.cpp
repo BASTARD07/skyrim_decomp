@@ -1,11 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; through unmapped/support/FreeFunction_440ba0.h).
 // Code origin: adapted from reconstruction/unmapped/support/FreeFunction_440ba0.cpp and the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: Function6ef850, adapted from Function440ba0 in reconstruction/unmapped/support/FreeFunction_440ba0.cpp of this repository.
 // 0x6ef850 Function6ef850
 // CI hash: 0x6ef850 ?Function6ef850@@YAIAEAUPtrArray_6ef850@@P6AHPEAX1@ZII@Z
-// Labels: FreeFunction_6ef850.h.
+// Labels are in the header of this unit.
 #include "FreeFunction_6ef850.h"
 
 // Partitions a range of the array around the item at a_low using a_compare and returns where that item ends up.
