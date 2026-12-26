@@ -404,7 +404,7 @@ public:
         }
     }
 
-    // The next four are defined in PackageLocation_4a44f0.cpp and TESPackage_49a590.cpp, whose functions call them.
+    // The next four are defined beside the functions that call them, at 0x4a44f0 and 0x49a590.
 
     // Points the output at the reference that a location relative to a reference is measured from.
     inline void FindAnchorReference(AIWorldLocationContext* a_context, NiPointer<TESObjectREFR>& a_out);
