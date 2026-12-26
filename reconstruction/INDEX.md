@@ -43037,6 +43037,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj78b420` | `Function78b420` (GUESS) | `sse-steam-1-7-104` / `0x78b420` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b420.json` | matched | full | - |
 | `unmapped/support/Obj78b430` | `Function78b430` (GUESS) | `sse-steam-1-7-104` / `0x78b430` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b430.json` | matched | full | - |
 | `unmapped/support/Value144bd0` | `Function78b440` (GUESS) | `sse-steam-1-7-104` / `0x78b440` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b440.json` | matched | full | - |
+| `skyrim/ai/LowActorUpdate78b450` | `Function78b450` (GUESS) | `sse-steam-1-7-104` / `0x78b450` / 182 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b450.json` | matched | full | - |
 | `unmapped/leaves/LeafForward78b510` | `LeafForward78b510::Forward` (GUESS) | `sse-steam-1-7-104` / `0x78b510` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b510.json` | matched | family | open |
 | `bscore/BSSimpleList_78b520` | `Function78b520` (GUESS) | `sse-steam-1-7-104` / `0x78b520` / 128 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b520.json` | matched | full | - |
 | `bscore/BSSimpleList_78b5a0` | `Function78b5a0` (GUESS) | `sse-steam-1-7-104` / `0x78b5a0` / 128 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x78b5a0.json` | matched | full | - |
