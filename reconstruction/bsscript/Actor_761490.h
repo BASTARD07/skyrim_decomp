@@ -5,7 +5,7 @@
 // x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::UpdateControllerSprint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_sprintStopThreshold20b82d8, mount, controls, wasSprinting, sprints, runs, blocks, isMoving, isBusy, isOverEncumbered, mayAttack, movesForward, movesStraight, hasStamina, isSprintingNow: GUESS(low)
+// g_sprintStopThreshold20b82d8, mount, controls, wasSprinting, sprints, runs, blocks, isMoving, isBusy, isOverEncumbered, attackAllowsSprint, movesForward, movesStraight, hasStamina, isSprintingNow: GUESS(low)
 #pragma once
 
 #include <cmath>

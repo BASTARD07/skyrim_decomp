@@ -7,7 +7,8 @@
 // QueuedPromoteQuestTask, QueuedPromoteReferencesTask, IOTask, BSTask: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // QueuedPromoteQuestTask::AddReference, aiFormID, apLocation, RefDataArray, PromotedRefsArray, pOwner, pQuest, LocationReferencesArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLocationReferenceIDArray, pLocation, ReferenceIDArray, index, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// size, BGSLocation, TESForm, TESQuest, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// size, BGSLocation, TESForm, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // unk08, taskData, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08: GUESS(low)
 #pragma once
 

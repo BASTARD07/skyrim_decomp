@@ -7,7 +7,8 @@
 // BGSDecalManager, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, BGSDecalManager::unk00, unk14, BGSDecalGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadAllDecals, DECAL_CREATION_DATA::DECAL_CREATION_DATA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ApplyDecal, DECAL_CREATION_DATA, origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, unk48, width, height, depth, rotation, parentCell, parallaxScale, unk90, shininess, angleThreshold, unkA0, unkB0, unkB4, unkB6, parallax, alphaTesting, alphaBlending, parallaxPasses, unkBB, unkBC, unkBE, unkC0: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSTextureSet, TESObjectCELL, NiColor, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSTextureSet, NiColor, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // color, handle, unkB5, unkBD, unkBF, a_buffer, a_decalData, a_forceAdd, a_decalGroup, count, decalData: GUESS(low)
 // NiPointer: declared and labelled in the included headers
 #pragma once

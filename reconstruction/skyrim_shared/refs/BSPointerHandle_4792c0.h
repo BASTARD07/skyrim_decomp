@@ -125,7 +125,7 @@ class HandleManager17ebe0
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ebe0; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x17ebe0; the image calls it out of line from the compared functions that use this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
@@ -139,7 +139,7 @@ class HandleManager18ff80
 public:
     using value_type = T;
 
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80; the image calls it out of line from the compared functions that use this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

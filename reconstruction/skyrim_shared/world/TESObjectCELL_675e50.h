@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// TESObjectCELL, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectCELL::isCellReset, TESObjectCELL::AttachReference3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_currentHours, a_lastReset, a_cleared, a_deferred, a_ref: GUESS(low)
-// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 #pragma once
 
 #include <cstdint>

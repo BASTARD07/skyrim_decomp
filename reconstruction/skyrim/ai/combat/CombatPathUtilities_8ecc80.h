@@ -32,7 +32,7 @@ class CombatPathRequestAdapter : public CombatPathRequest<CombatPathingRequestAd
 class CombatPathRequestFlight : public CombatPathRequestAdapter<PathingRequestFly>
 {
 public:
-    CombatPathRequestFlight();  // 0x8daed0
+    CombatPathRequestFlight();  // callee at 0x8daed0
 };
 
 class CombatPathRequestStandard : public CombatPathRequest<CombatPathingRequestStandard>
@@ -43,7 +43,7 @@ class CombatPathRequestStandard : public CombatPathRequest<CombatPathingRequestS
 class CombatPathDestinationRef : public CombatPathDestination
 {
 public:
-    CombatPathDestinationRef(TESObjectREFR* a_ref, float a_radius);  // 0x8dbce0
+    CombatPathDestinationRef(TESObjectREFR* a_ref, float a_radius);  // callee at 0x8dbce0
 
     BSPointerHandle<TESObjectREFR> hRef;         // 00
     BGSWorldLocation               location;     // 08

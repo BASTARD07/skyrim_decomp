@@ -1,12 +1,12 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the sources of the included headers).
-// Code origin: drafted from the pinned image listing and adapted from f4blk_1406e0000_c_f5.cpp:485; offsets are read from the listing.
+// Code origin: adapted from f4blk_1406e0000_c_f5.cpp:485 and corrected to the pinned image listing, which gives the offsets.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:485
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:161 (the names pActor and pDataList)
 // BGSProcedurePatrol, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle: EXE_RTTI; bases, offsets and slot numbers from the classes' tables, some template arguments left out
 // BGSProcedurePatrol::InitExecState, arContext, BGSProcedurePatrolExecState, fStandardPatrolPointRadius, pPatrolData, AITargetContext, AITargetContext::rUser, AITargetContext::pQuest, arUser, apQuest, IAITarget::GetRefOrContainer, PatrolActorPackageData::QHasPatrolPoints, PatrolActorPackageData::Init, apActor, ahInitialRef, abRepeatable, abStartAtNearestPoint, abWaitForOccupiedPoints: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PatrolActorPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
-// actor, execState, target, targetContext, firstPointHandle, firstPoint, repeatable, startAtNearestPoint, unk*: GUESS(low)
+// kTargetParam, kRadiusParam, kRepeatableParam, kStartAtNearestPointParam, actor, execState, target, targetContext, firstPointHandle, firstPoint, repeatable, startAtNearestPoint, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

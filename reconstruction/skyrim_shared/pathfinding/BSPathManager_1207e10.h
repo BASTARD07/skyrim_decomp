@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4.cpp:57
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_3_o2.cpp:96 (the name GetRayCastPath)
 // BSPathingLocation: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingRequest: GUESS(low) EXE_RTTI
+// BSPathingRequest: EXE_RTTI
 // RAYCASTPATH_RESULT, BSScrapArray, BSPathManager, BSPathManager::QInstance, BSPathManager::GetRayCastPath, BSPathManager::RequestPause, BSPathManager::QPaused, BSPathManager::Resume: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_request, a_start, a_goal, a_path: GUESS(low)
 #pragma once

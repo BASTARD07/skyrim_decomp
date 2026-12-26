@@ -49,12 +49,13 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-// Holds one reference to an object that counts its holders itself. Copying one is left out: nothing here does it.
+// Holds one reference to an object that counts its holders itself. It cannot be copied: nothing here does that.
 template <class T>
 class NiPointer
 {
 public:
     NiPointer() : _ptr(nullptr) {}
+    NiPointer(const NiPointer&) = delete;
     NiPointer(T* a_object) : _ptr(a_object)
     {
         if (a_object) {
@@ -68,6 +69,7 @@ public:
         }
     }
 
+    NiPointer& operator=(const NiPointer&) = delete;
     // Takes a reference to another object, then drops the one held before.
     NiPointer& operator=(T* a_object)
     {

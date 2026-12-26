@@ -83,6 +83,7 @@ public:
         if (GetRefMetaData(a_refID, &data) && data.TestFlag(SpecialRefMetaData::kDead)) {
             TESForm* form = LookupByID(a_refID);
             if (form) {
+                // The view the form gives of itself as a reference is read-only, so it only tells here that the form is one.
                 NiPointer<TESObjectREFR> ref(form->AsReference2() ? static_cast<TESObjectREFR*>(form) : nullptr);
                 if (ref) {
                     Actor* actor = ref->AsActor();

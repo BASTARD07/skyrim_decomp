@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
+// Code origin: drafted from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicMenu, ItemList, ItemList::Item, ItemList::GetSelectedItem, obj, BGSEquipSlot, ActorEquipManager, a_slot, a_actor, a_owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateMessage, a_message, a_callback, a_arg3, a_arg4, a_arg5, a_buttonText, a_secondaryButtonText, IMessageBoxCallback, s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

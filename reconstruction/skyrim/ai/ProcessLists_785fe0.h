@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the sources of the included headers).
-// Code origin: drafted from the pinned image listing and adapted from f4blk_140f00000_e_f4.cpp:1240; offsets are read from the listing.
+// Code origin: adapted from f4blk_140f00000_e_f4.cpp:1240 and corrected to the pinned image listing, which gives the offsets.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_e_f4.cpp:1240
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_f4.cpp:150 resembles IsBitSet (not opened while drafting; nothing was adapted from it; CC0-1.0)

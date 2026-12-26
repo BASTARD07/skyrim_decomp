@@ -8,8 +8,7 @@
 // BSPathingAvoidNodeArray, BSPathingRequest::SetInitialPathHeading, afHeading: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // BSPathingLocation::unk*, BSPathingStart::unk*, BSPathingRequest::kHasHeading, BSPathingRequest::GetTypeId, BSPathingRequest::Slot*, BSPathingRequest::unk*, BSPathingNode::unk*, BSPathingSolution::unk*, BSPathingSolution::currentCapacity, BSPathingSolution::currentSize, BSPathingSolution::unkA*, CombatPathingRequest::Function8e4f90, a_path, a_rhs: GUESS(low)
-// BSPathingRequest: GUESS(low) EXE_RTTI
-// PathingRequest, CombatPathingRequest, CombatPathingRequestStandard, CombatPathingRequestAdapter: EXE_RTTI
+// BSPathingRequest, PathingRequest, CombatPathingRequest, CombatPathingRequestStandard, CombatPathingRequestAdapter: EXE_RTTI
 // CombatPathingRequestMultiGoal: STANDIN EXE_RTTI
 // BSNavmeshInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

@@ -16,7 +16,7 @@
 #include "../skyrim_shared/actors/Actor_785fe0.h"
 
 // The point of an actor that a line of sight is drawn to.
-enum ACTOR_LOS_LOCATION
+enum ACTOR_LOS_LOCATION : std::int32_t
 {
     kOrigin,
     kEyes,

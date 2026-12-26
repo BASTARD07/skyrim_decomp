@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the sources of the included headers).
-// Code origin: drafted from the pinned image listing and adapted from f4blk_140f30000_f_f4.cpp:260; offsets are read from the listing.
+// Code origin: adapted from f4blk_140f30000_f_f4.cpp:260; the rotation, the turn into the frame of the actor and the offsets are from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_f_f4.cpp:260
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

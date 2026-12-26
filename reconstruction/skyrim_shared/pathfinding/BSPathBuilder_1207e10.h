@@ -38,8 +38,7 @@ struct BSNavmeshEdgeLocation
 static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
 // noinline: own body at 0x4f3660, in steps of 0x30; the image calls it out of line
-template <>
-BSTArray<BSPathingLocation>::~BSTArray();
+extern template BSTArray<BSPathingLocation>::~BSTArray();
 
 enum class RAYCASTPATH_RESULT : std::int32_t
 {

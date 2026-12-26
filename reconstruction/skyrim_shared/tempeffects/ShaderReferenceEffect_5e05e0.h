@@ -8,10 +8,10 @@
 // CheckTextures, StartParticleShaders, ClearTextureRequests, Flag, IsLoaded, GetTextureFromHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TextureRequest, ParticleShader, particleShaderProp, particleEmitter, textureRequests, particleShaders, unk0A8, soundHandle, particleShaderTexture, particlePaletteTexture, fillTexture, holesTexture, paletteTexture, lastRootNode, wornObject, effectData, effectShaderData, targetRoot, alphaTimer, addonAlpha, addonScale, effectShaderAge, flags, pushCount, BSEffectShaderData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // addonObjects, modelHandles: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSoundHandle, soundID, assumeSuccess, state, TESEffectShader, BSParticleShaderProperty, BSParticleShaderObjectEmitter, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle, soundID, assumeSuccess, state, BSParticleShaderProperty, BSParticleShaderObjectEmitter, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TextureHandle, entry: GUESS(low); as the merged unit bssystem/EntryDBBase_20bd20.h has them
 // SetFlag, a_on, TextureRequest::handle, TextureRequest::texture, Function26c030, Function5e1440, ModelHandle, kTexturesLoaded, kStarted, kReplaceEmitters, unk05, a_bit, a_texture, a_handle, a_emitter, a_property: GUESS(low)
-// NiTexture, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderEmitter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// TESEffectShader, NiTexture, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderEmitter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 #pragma once
 
 #include <cstddef>

@@ -9,7 +9,8 @@
 // BGSScene::unkB4, BGSScene::unkB5, BGSScene::unkB6, BGSScene::unkB7, BGSScene::unkB8, BGSScene::unkB9: GUESS(low); single bytes, as in the merged header BGSScene.h
 // unkA4, unkC4, a_flag: GUESS(low)
 // EvaluateProgressionFlag, RestartAllCurrentPhaseActions, SetSceneActive, fRandomSceneTimer, SCENE_PROGRESSION_TYPE, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSSceneAction, BGSScenePhase, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSceneAction, BGSScenePhase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // Function3a9f60, kNoAlias: GUESS(low); as in the merged unit BGSScene_3a9f60.h
 // a_ref, a_action, a_actionDone, kNoProgression, kPause, kEnd, kBitsPerAction, kCombat, kDialogue, kObserveCombat: GUESS(low); guess: the meanings follow the bit order of BGSScene::BehaviourFlag in CharmedBaryon/CommonLibSSE-NG@b93280e
 // TESForm, TESCondition, BSTArray, Find: declared and labelled in the included headers

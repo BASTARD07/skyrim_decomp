@@ -3,13 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLockGuard, from the merged ProcessLists_785310.h
 // HkxHandleSet721a90, BSSpinLockGuard::lock, MiddleHighProcessData::kHandleSets, MiddleHighProcessData::unk1C0, Lock, Unlock: GUESS(low)
-// BSSpinLockGuard, MiddleHighProcessData, MiddleHighProcessData::unk000, MiddleHighProcessData::unk1B8, MiddleHighProcessData::unk1E8, MiddleHighProcessData::unk1F0, MiddleHighProcessData::commandingActor, a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLockGuard, MiddleHighProcessData, MiddleHighProcessData::unk000, MiddleHighProcessData::unk1B8, MiddleHighProcessData::unk1E8, a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/refs/BSPointerHandle_4792c0.h"
 #include "../../skyrim_shared/world/SpinLock6437f0.h"
 
 struct HkxHandleSet721a90;
@@ -42,9 +41,6 @@ struct MiddleHighProcessData
     HkxHandleSet721a90* unk1B8;           // 1B8
     std::uint64_t       unk1C0[5];        // 1C0
     SpinLock6437f0      unk1E8;           // 1E8
-    std::uint64_t       unk1F0[5];        // 1F0
-    ActorHandle         commandingActor;  // 218
 };
 static_assert(offsetof(MiddleHighProcessData, unk1B8) == 0x1B8, "MiddleHighProcessData::unk1B8 offset");
 static_assert(offsetof(MiddleHighProcessData, unk1E8) == 0x1E8, "MiddleHighProcessData::unk1E8 offset");
-static_assert(offsetof(MiddleHighProcessData, commandingActor) == 0x218, "MiddleHighProcessData::commandingActor offset");

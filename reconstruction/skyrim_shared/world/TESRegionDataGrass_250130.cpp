@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:12237
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/region system/tesregiondatagrass.cpp:109
 // 0x250130 TESRegionDataGrass::LoadRegionDataGrass
-// Adapted bodies: TESRegionDataGrass::LoadRegionDataGrass follows f4g_14028c770.cpp:34, the byte order step is from the listing; TESRegionGrassObject::operator new (operatornew in the origin check) follows f4g_14028c770.cpp:24; the f3_decomp and fnv_decomp bodies were read for comparison
+// Adapted bodies: TESRegionDataGrass::LoadRegionDataGrass follows f4g_14028c770.cpp:34, the byte order step is from the listing; TESRegionGrassObject::operator new follows f4g_14028c770.cpp:24; the f3_decomp and fnv_decomp bodies were read for comparison
 #include "TESRegionDataGrass_250130.h"
 
 // The four letters RDGS as the file reader returns them.

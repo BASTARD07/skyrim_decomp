@@ -9,7 +9,7 @@
 // target, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::~BGSActionData, BGSActionData::Clone, BGSActionData::Process, TESActionData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathingRequestFlyAction, PathingRequestFly: EXE_RTTI
 // ActorMediator, ActorMediator::DoAction, eActionType, hTarget, TargetLocation, pFormEntry, pFormAction, pFormActionFailed, bDisableCollisionChecks, uiTargetCollisionGroup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::Function6a4840, ActorMover::Function792040, outRequest, PathingRequestFlyActionType_4f5b00, hActor, g_3230a38, a_actionData, a_source, a_action, a_target, request, flyAction, subject: GUESS(low)
+// Actor::Function6a4840, ActorMover::Function792040, outRequest, PathingRequestFlyActionType_4f5b00, hActor, g_3230a38, a_actionData, a_source, a_action, a_target, request, flyAction, subject, actionData: GUESS(low)
 // ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, PathingRequestFly::unk*, PathingRequestFlyAction::unk13C, TESIdleForm::unk2E: GUESS(low)
 // TESIdleForm::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI

@@ -16,6 +16,7 @@
 // g_movementInterfaceKey3350950: GUESS(low); as merged units such as skyrim/ai/movement/MovementAgentActorAvoider_121db60.h name slot 03 and its keys
 #pragma once
 
+#include <cfloat>
 #include <cstddef>
 #include <cstdint>
 
@@ -53,7 +54,7 @@ public:
 extern const MovementInterfaceKey g_movementInterfaceKey3350950;  // rva: 0x3350950; guess: names the path following interface
 
 // The water height of a place without water.
-constexpr float kNoWaterHeight = -3.4028234663852886e+38f;
+constexpr float kNoWaterHeight = -FLT_MAX;
 
 // The world height of the eyes, from the head node or else from the eye level.
 inline float Actor::GetEyeLocationZ() const

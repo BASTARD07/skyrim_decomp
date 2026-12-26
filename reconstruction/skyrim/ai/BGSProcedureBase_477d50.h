@@ -8,10 +8,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:161 (the names pActor and pDataList)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158 (the context classes and GetFloatParam)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_2_o2.cpp:291 resembles BGSProcedureBase::GetParam (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Actor, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSPackageDataList, BGSNamedPackageData::NameAndFlags, BGSPackageDataBool::QData, BGSPackageDataBasicTemplate::Data, BGSPackageDataFloat::QData, BGSProcessParams, BGSProcessParams::pActor, BGSProcessParams::pQuest, BGSProcessParams::pDataList, BGSProcessContext, BGSProcessContext::SetNodeFailed, BGSProcessContext::rParams, BGSProcessContext::rExecState, ParameterArray, ParameterArray::GetParam, IProcedure::InitExecState, IProcedure::InitActorLocation, BGSProcedureBase::GetParam, BGSProcedureBase::Parameters, arContext, arVisitor, auiIndex, aDefault: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSVisitProceduresInitActorLocation, BGSPackageDataFloat, IProcedureTreeExecState, IProcedure: EXE_RTTI
-// TESQuest, IPackageData, BGSPackageDataBool, BGSProcedureBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// IPackageData, BGSPackageDataBool, BGSProcedureBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSNamedPackageData, BGSPackageDataBasicTemplate, BGSPackageDataSaveableTemplate, BGSTypedItem, ParameterArray::parameters, ParameterArray::unk*, ParameterArray::resolved, IProcedure::Slot*, BGSProcedureBase::unk*, BGSProcedureTyped, Base, a_index, a_list, list, data: GUESS(low)
 #pragma once
 

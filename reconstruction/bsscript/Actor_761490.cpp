@@ -21,12 +21,12 @@ void PlayerCharacter::UpdateControllerSprint()
         bool isMoving = sprints || runs || blocks;
         bool isBusy = mount->Function674890();
         bool isOverEncumbered = mount->IsOverEncumbered();
-        bool mayAttack = HasSyncSprint() || !mount->IsAttacking();
+        bool attackAllowsSprint = HasSyncSprint() || !mount->IsAttacking();
         bool movesForward = controls->data.prevMoveVec.y > 0.0f;
         bool movesStraight = std::fabsf(controls->data.prevMoveVec.x) < g_sprintStopThreshold20b82d8.data.f;
         bool hasStamina = mount->GetActorValue(ActorValue::kStamina) > 0.0f;
 
-        bool isSprintingNow = playerFlags.isSprinting && isMoving && !isBusy && !isOverEncumbered && mayAttack && movesForward && movesStraight && hasStamina;
+        bool isSprintingNow = playerFlags.isSprinting && isMoving && !isBusy && !isOverEncumbered && attackAllowsSprint && movesForward && movesStraight && hasStamina;
         if (!isSprintingNow) {
             playerFlags.isSprinting = false;
         }

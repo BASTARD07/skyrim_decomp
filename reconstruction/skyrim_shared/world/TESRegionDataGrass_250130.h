@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14028c770.cpp:34
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14028c770.cpp:24 (TESRegionGrassObject::operator new, operatornew in the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14028c770.cpp:24 (TESRegionGrassObject::operator new, operatornew)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:12237
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/region system/tesregiondatagrass.cpp:109
 // TESRegionDataGrass, TESRegionGrassObject, TESRegionGrassObjectList: EXE_RTTI

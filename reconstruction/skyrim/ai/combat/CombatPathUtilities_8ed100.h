@@ -28,8 +28,8 @@ class CombatPathRequestMultiGoal : public CombatPathRequest<CombatPathingRequest
 class CombatPathRequestWeightedMultiGoal : public CombatPathRequestMultiGoal
 {
 public:
-    explicit CombatPathRequestWeightedMultiGoal(const BSScrapArray<float>& a_weights);              // 0x8da6f0
-    CombatPathRequestWeightedMultiGoal(const CombatPathRequestWeightedMultiGoal& a_other);  // 0x8ef080
+    explicit CombatPathRequestWeightedMultiGoal(const BSScrapArray<float>& a_weights);              // callee at 0x8da6f0
+    CombatPathRequestWeightedMultiGoal(const CombatPathRequestWeightedMultiGoal& a_other);  // callee at 0x8ef080
 
     BSTArray<float> weights;  // 08
 };
@@ -39,8 +39,8 @@ static_assert(sizeof(CombatPathRequestWeightedMultiGoal) == 0x20, "CombatPathReq
 class CombatPathDestinationLocations : public CombatPathDestination
 {
 public:
-    explicit CombatPathDestinationLocations(const BSScrapArray<BSTTuple<BGSWorldLocation, float>>& a_locations);  // 0x8eec60
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& a_other);                                // 0x8eeb50
+    explicit CombatPathDestinationLocations(const BSScrapArray<BSTTuple<BGSWorldLocation, float>>& a_locations);  // callee at 0x8eec60
+    CombatPathDestinationLocations(const CombatPathDestinationLocations& a_other);                                // callee at 0x8eeb50
 
     BSTArray<BSTTuple<BGSWorldLocation, float>> DestinationArray;  // 00
 };
