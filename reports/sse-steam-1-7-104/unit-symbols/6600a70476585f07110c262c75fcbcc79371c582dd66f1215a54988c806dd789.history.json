@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6600a70476585f07110c262c75fcbcc79371c582dd66f1215a54988c806dd789.json",
+  "versions": [
+    {
+      "sha256": "6600a70476585f07110c262c75fcbcc79371c582dd66f1215a54988c806dd789",
+      "base": null,
+      "added": [
+        "?ToCartesian@SphericalCoordinates@@QEAAXXZ",
+        "cosf",
+        "sinf"
+      ]
+    }
+  ]
+}

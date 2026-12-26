@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/615e262e6388f0460f76b2ee0886a56cb0f5f916fb0a7e433d1508119be2727c.json",
+  "versions": [
+    {
+      "sha256": "615e262e6388f0460f76b2ee0886a56cb0f5f916fb0a7e433d1508119be2727c",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentProcess",
+        "__imp_FreeLibrary",
+        "?Close@hkStackTracerImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

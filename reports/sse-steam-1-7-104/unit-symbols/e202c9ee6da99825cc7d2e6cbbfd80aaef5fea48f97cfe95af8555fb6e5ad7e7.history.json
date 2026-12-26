@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e202c9ee6da99825cc7d2e6cbbfd80aaef5fea48f97cfe95af8555fb6e5ad7e7.json",
+  "versions": [
+    {
+      "sha256": "e202c9ee6da99825cc7d2e6cbbfd80aaef5fea48f97cfe95af8555fb6e5ad7e7",
+      "base": null,
+      "added": [
+        "?Functioncc1ac0@hkFloatParseUtil@@SA?AUhkBool@@MM@Z",
+        "?getFloatType@hkFloatParseUtil@@SAHM@Z"
+      ]
+    }
+  ]
+}

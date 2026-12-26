@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06959dae63b24b9bb734a957cac0ed4c600cdb888ceb43bcd9c63eb9cec4707f.json",
+  "versions": [
+    {
+      "sha256": "06959dae63b24b9bb734a957cac0ed4c600cdb888ceb43bcd9c63eb9cec4707f",
+      "base": null,
+      "added": [
+        "?SetGlobalQuad@hkbWorldCommands@@QEAAXHAEBT__m128@@E@Z",
+        "??_7hkbSetWordVariableCommand@@6B@",
+        "?Add@hkbCommandQueue@@QEAAXAEBVhkReferencedObject@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a6820f7482cd176e2c395b196845ed40f69b5f675e35da8527cd8a41229edb1.json",
+  "versions": [
+    {
+      "sha256": "6a6820f7482cd176e2c395b196845ed40f69b5f675e35da8527cd8a41229edb1",
+      "base": null,
+      "added": [
+        "?SetBeenAttacked@Actor_6ca4a0@@QEAAX_N@Z",
+        "?Function725dd0@@YAXPEAVActorProcess@@_N@Z"
+      ]
+    }
+  ]
+}
