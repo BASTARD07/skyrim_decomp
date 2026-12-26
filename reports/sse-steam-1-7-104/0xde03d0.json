@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "275b53e0eb7c1f871bafd2e2b8f1b3ae5aefc99c6eee1acdf0e75031f57c3ca0",
+        "object_sha256": "8a809e05e8265373ba296d49faf793aa1af9dae64df10059efa42d188b2238c8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
+          "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+          "reconstruction/thirdparty/scaleform/GHashSetBase.h",
           "reconstruction/thirdparty/scaleform/ScriptFilter_de03d0.cpp",
           "reconstruction/thirdparty/scaleform/ScriptFilter_de03d0.h"
         ]
@@ -37,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "83e305e914c819d2624146c814f67d906a68f5a7",
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "e19689009f9ee63839cb502a98979c498609c30c",
+    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51914668634,
+    "run_id": 52005098994,
     "rva": "0xde03d0",
     "schema": 2,
-    "source_sha256": "ba4eb2126986bf6d104bf2a5a9b65ae569a33acfc6abc4b1b1d3a0b84baa5cfd",
+    "source_sha256": "ed8fe30168814910f4722af1419c1f8a086b8039399b8b9088dd2f3b52b3dbb1",
     "status": "pass",
     "symbols": [
       "??0ScriptFilter_de03d0@@QEAA@PEAVGASStringContext@@@Z"
@@ -93,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2ec33b2cc580ca0cd3831ddd9e07531ed97b03378be82aa42ca193bea3ecca28",
           "code_sections": 1,
-          "object_sha256": "275b53e0eb7c1f871bafd2e2b8f1b3ae5aefc99c6eee1acdf0e75031f57c3ca0"
+          "object_sha256": "8a809e05e8265373ba296d49faf793aa1af9dae64df10059efa42d188b2238c8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/ScriptFilter_de03d0.cpp",
-          "source_revision": "ba4eb2126986bf6d104bf2a5a9b65ae569a33acfc6abc4b1b1d3a0b84baa5cfd"
+          "source_revision": "ed8fe30168814910f4722af1419c1f8a086b8039399b8b9088dd2f3b52b3dbb1"
         },
         "symbol_map_sha256": "4235465a268ec8c0146be74048da77abc75c925e783e40cdd351174274f60797",
         "target": {
@@ -176,10 +178,12 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/ScriptFilter_de03d0.cpp",
-    "digest": "ba4eb2126986bf6d104bf2a5a9b65ae569a33acfc6abc4b1b1d3a0b84baa5cfd",
+    "digest": "ed8fe30168814910f4722af1419c1f8a086b8039399b8b9088dd2f3b52b3dbb1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
+      "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+      "reconstruction/thirdparty/scaleform/GHashSetBase.h",
       "reconstruction/thirdparty/scaleform/ScriptFilter_de03d0.cpp",
       "reconstruction/thirdparty/scaleform/ScriptFilter_de03d0.h"
     ]

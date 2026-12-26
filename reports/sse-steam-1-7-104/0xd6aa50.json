@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,30 +25,32 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6ac3c1b8e7d783aa59ed817fc13a9a76e7c68ff28ea87a058f7ef67f4831bbc3",
+        "object_sha256": "12e9ec3ac38e4cb74d511f1cbcfe1baad73d8fb505b2dc17ab6b2b4bc4f20b33",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASArrayObjectd6aa50.cpp",
           "reconstruction/thirdparty/scaleform/GASArrayObjectd6aa50.h",
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
+          "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+          "reconstruction/thirdparty/scaleform/GHashSetBase.h",
           "reconstruction/thirdparty/scaleform/StringLH_cfd1b0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ebcb99ae6e5afbab95574cd40d909e200d3d2d8e",
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ec5321afc5927af4ac41a4b4001ca66345d92d93",
+    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51928066481,
+    "run_id": 52005098994,
     "rva": "0xd6aa50",
     "schema": 2,
-    "source_sha256": "1bbc82ec8c4fa6358d7b20a109e1d3a23467d9a9fe3b46d8f473d22c0a77302b",
+    "source_sha256": "64f297393a66e1d914ff13d0128cde18643e68f783a3884a0a4ea203dc73908d",
     "status": "pass",
     "symbols": [
       "??0GASArrayObjectd6aa50@@QEAA@PEAVGASStringContext@@PEAVGASObject@@@Z"
@@ -93,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a3f63dcdc5cd9a25adde94b661c36bde9ac16439af16bb503c9297f8d7f6248c",
           "code_sections": 1,
-          "object_sha256": "6ac3c1b8e7d783aa59ed817fc13a9a76e7c68ff28ea87a058f7ef67f4831bbc3"
+          "object_sha256": "12e9ec3ac38e4cb74d511f1cbcfe1baad73d8fb505b2dc17ab6b2b4bc4f20b33"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASArrayObjectd6aa50.cpp",
-          "source_revision": "1bbc82ec8c4fa6358d7b20a109e1d3a23467d9a9fe3b46d8f473d22c0a77302b"
+          "source_revision": "64f297393a66e1d914ff13d0128cde18643e68f783a3884a0a4ea203dc73908d"
         },
         "symbol_map_sha256": "f41456c020f9b61c9427556f71ce84ec57eb4ddc64b341c2e9575b9f1f5991a3",
         "target": {
@@ -175,12 +177,14 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASArrayObjectd6aa50.cpp",
-    "digest": "1bbc82ec8c4fa6358d7b20a109e1d3a23467d9a9fe3b46d8f473d22c0a77302b",
+    "digest": "64f297393a66e1d914ff13d0128cde18643e68f783a3884a0a4ea203dc73908d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASArrayObjectd6aa50.cpp",
       "reconstruction/thirdparty/scaleform/GASArrayObjectd6aa50.h",
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
+      "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+      "reconstruction/thirdparty/scaleform/GHashSetBase.h",
       "reconstruction/thirdparty/scaleform/StringLH_cfd1b0.h"
     ]
   },

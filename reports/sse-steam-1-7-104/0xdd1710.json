@@ -27,11 +27,13 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4bf156131eedfca44e51adc199abf9d8a0d899328bed7b7bacc48e6f6e0da594",
+        "object_sha256": "c52a2c64f8b07b5d6b1f8d413eb3a7a129a9a88f97fc6b274998334fb8a94504",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
           "reconstruction/thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h",
+          "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+          "reconstruction/thirdparty/scaleform/GHashSetBase.h",
           "reconstruction/thirdparty/scaleform/ScriptClassSetup.h",
           "reconstruction/unmapped/support/FreeFunction_dd1710.cpp",
           "reconstruction/unmapped/support/FreeFunction_dd1710.h"
@@ -40,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "0f66ad665af3503befc748d5e3b04e4fff6d06d6",
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "ca53555201ab8470428617913c45a65d46cd74a2",
+    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +66,10 @@
     "recipe_sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51957912442,
+    "run_id": 52005098994,
     "rva": "0xdd1710",
     "schema": 2,
-    "source_sha256": "8df4960676d6714a41e7b754a862808df0a579e215e83d03d6894a16f0e255fd",
+    "source_sha256": "ca1c049b7859c05b0d1aba0776c9e99d5f5a285f9307460831cc12616673b37f",
     "status": "pass",
     "symbols": [
       "??0CtorFunction_dd1710@@QEAA@PEAVGASStringContext@@@Z"
@@ -102,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "86602249951231eda2df341a7049996938bbc0d5e3b717c93cfd20f99f3f15c7",
           "code_sections": 1,
-          "object_sha256": "4bf156131eedfca44e51adc199abf9d8a0d899328bed7b7bacc48e6f6e0da594"
+          "object_sha256": "c52a2c64f8b07b5d6b1f8d413eb3a7a129a9a88f97fc6b274998334fb8a94504"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_dd1710.cpp",
-          "source_revision": "8df4960676d6714a41e7b754a862808df0a579e215e83d03d6894a16f0e255fd"
+          "source_revision": "ca1c049b7859c05b0d1aba0776c9e99d5f5a285f9307460831cc12616673b37f"
         },
         "symbol_map_sha256": "75174e65772d2ed4be2ed8747728b9bd5660216b9f3e4354fdaf65751dd1a845",
         "target": {
@@ -179,11 +181,13 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_dd1710.cpp",
-    "digest": "8df4960676d6714a41e7b754a862808df0a579e215e83d03d6894a16f0e255fd",
+    "digest": "ca1c049b7859c05b0d1aba0776c9e99d5f5a285f9307460831cc12616673b37f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
       "reconstruction/thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h",
+      "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+      "reconstruction/thirdparty/scaleform/GHashSetBase.h",
       "reconstruction/thirdparty/scaleform/ScriptClassSetup.h",
       "reconstruction/unmapped/support/FreeFunction_dd1710.cpp",
       "reconstruction/unmapped/support/FreeFunction_dd1710.h"
