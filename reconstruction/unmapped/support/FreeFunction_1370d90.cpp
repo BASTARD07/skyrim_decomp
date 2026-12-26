@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through JsonFieldExtractors1.h and the headers of the text classes, labelled there: InlineText1270500.h, InlineText1270740.h, InlineText1270a00.h, InlineText1270cc0.h, InlineText1270e50.h, InlineText1271060.h, InlineText1271380.h, InlineText1271510.h, InlineText12716a0.h, InlineText12ae090.h, InlineText12fb060.h, InlineText1318560.h, InlineText137d7c0.h, InlineText137d9d0.h, InlineText13bae20.h, InlineText13fc070.h, InlineText13fc280.h, InlineText13fc410.h, InlineText1407110.h, InlineText14107c0.h, InlineText14109d0.h, InlineText_1270130.h; this project's reconstruction of 0x13710a0 through JsonTextDecoder.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; the decoding steps are in JsonTextDecoder.h, and of those AppendCode and AppendUnescaped are adapted from this project's reconstruction of 0x13710a0 (unmapped/buffers/UnescapedText13710a0.h, from pull request 3979 by Ben Corbin, merged).
+// Code origin: original reconstruction written from the pinned image listing; the decoding steps are in JsonTextDecoder.h, which hands a Unicode escape to the merged UnescapedText13710a0::AppendTo.
 // 0x1370d90 JsonDecode_1370d90
 // CI hash: 0x1370d90 JsonDecode_1370d90
 // 0x137f030 JsonDecode_137f030
@@ -45,7 +45,7 @@
 // CI hash: 0x140e690 JsonDecode_140e690
 // 0x142d110 JsonDecode_142d110
 // CI hash: 0x142d110 JsonDecode_142d110
-// Adapted bodies: JsonTextDecoder::AppendCode, JsonTextDecoder::AppendUnescaped (both in JsonTextDecoder.h, compiled into the functions here).
+// Adapted bodies: none.
 #include "FreeFunction_1370d90.h"
 
 // Decodes the text of a JSON string and appends it to out, which is an InlineText12fb060. In node, low is the address of the text and high its length.
