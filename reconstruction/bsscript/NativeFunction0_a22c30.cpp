@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of merged headers, labelled there).
+// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of bsscript/IVirtualMachine.h and merged headers, labelled there).
 // Code origin: adapted from the merged twin 0xa13700 (bsscript/NativeFunction0_a13700) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa22c30 BSScript::NativeFunction0<EffectSetting, bool>::MarshallAndDispatch

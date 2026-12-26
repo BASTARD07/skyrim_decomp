@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of unmapped/support/FreeFunction_3c9d00.h, labelled there).
+// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of unmapped/support/FreeFunction_3c9d00.h and bscore/BSTArray_916b20.h, labelled there).
 // Code origin: adapted from the merged twin 0x3c9d00 (unmapped/support/FreeFunction_3c9d00) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ArrayIterator, ItemAt, Resize, Reserve, Append: from unmapped/support/FreeFunction_3c9d00.h, labelled there
 // CopyPointerArray, Item390ad0, Item14e9930, source, destination: GUESS(low) STANDIN; the element types are not identified, only that they are stored as pointers
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray_916b20.h, labelled there
+// BSTArray, count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray_916b20.h, labelled there
 // index, used: GUESS(low)
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x3c9d00 (unmapped/support/FreeFunction_3c9d00).
 #pragma once

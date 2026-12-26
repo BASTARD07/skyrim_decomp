@@ -1,15 +1,18 @@
-// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of bsscript/NativeFunction1_a17610.h, labelled there).
+// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of bsscript/IVirtualMachine.h, bsscript/NativeFunction1_a17610.h and bsscript/NativeFunctionBase.h, labelled there).
 // Code origin: adapted from the merged twin 0xa17610 (bsscript/NativeFunction1_a17610) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESNPC, TESObjectCELL, NativeFunction1: EXE_RTTI
-// NativeFunctionBase, Variable, IVirtualMachine, StackFrame, MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsscript/NativeFunctionBase.h, labelled there
-// FormType::NPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Variable, IVirtualMachine, StackFrame, MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsscript/NativeFunctionBase.h, labelled there
 // ResolveNPC, kNPCType, result, handle, object: GUESS(low) STANDIN; follows ResolveLocation of the merged bsscript/NativeFunction1_a17610.h
 // UnpackArgument: from bsscript/NativeFunction1_a17610.h, labelled there
 // a_value, a_frame, a_index, a_page, ptr: GUESS(low)
+// BSTSmartPointer, type, IsObject, GetObject, GetStackFrameVariable, parent, size, UnpackObject: from bsscript/NativeFunctionBase.h, labelled there
+// Object, get, GetHandle, HandleIsType, IsHandleObjectAvailable, GetObjectForHandle, VMHandle, VMTypeID, g_objectHandlePolicy: from bsscript/IVirtualMachine.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0xa17610 (bsscript/NativeFunction1_a17610).
 #pragma once
 
+#include "IVirtualMachine.h"
+#include "NativeFunctionBase.h"
 #include "NativeFunction1_a17610.h"
 
 class TESNPC;

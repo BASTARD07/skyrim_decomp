@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of merged headers, labelled there).
+// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of bssystem/AutoRegisterFactory.h, unmapped/support/ScatterTable_45c9f0.h, bscore/BSFixedString.h and merged headers, labelled there).
 // Code origin: adapted from the merged twin 0x46d710 (unmapped/support/FreeFunction_46d710) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x479880 RegisterBGSProcedurePatrol_479880
 // CI hash: 0x479880 ?RegisterBGSProcedurePatrol_479880@@YAXXZ
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSFixedString.h, labelled there
+// AutoRegisterFactory, BSTDerivedCreator: from bssystem/AutoRegisterFactory.h, labelled there
+// NoOpPreviousValueFunctor_45c9f0: from unmapped/support/ScatterTable_45c9f0.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0x46d710 (unmapped/support/FreeFunction_46d710).
 #include "FreeFunction_479880.h"
 

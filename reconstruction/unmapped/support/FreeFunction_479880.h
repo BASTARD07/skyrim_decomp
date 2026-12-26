@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of unmapped/support/FreeFunction_46d710.h, labelled there).
+// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of unmapped/support/FreeFunction_46d710.h and bscore/BSFixedString.h, labelled there).
 // Code origin: adapted from the merged twin 0x46d710 (unmapped/support/FreeFunction_46d710) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedurePatrol, IProcedure, AutoRegisterCreator: EXE_RTTI
