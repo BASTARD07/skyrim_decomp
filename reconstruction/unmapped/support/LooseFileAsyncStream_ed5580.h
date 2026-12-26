@@ -7,6 +7,7 @@
 // LooseFileAsyncBase::unk08, LooseFileAsyncBase::unk44, LooseFileStreamBase::unk08, LooseFileStreamBase::unk20: GUESS(low)
 // LooseFileStreamBase::prefix, LooseFileStreamBase::fileName: GUESS(low); from the constructor at 0xed5460 and its caller at 0xed44c0
 // LooseFileAsyncBase::openCount, LooseFileStreamBase::Functioned6b20, a_writable, a_arg2: GUESS(low); from the use in DoOpen
+// kWritable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); StreamBase::Flags there
 // LooseFileAsyncStream::DoOpen, LooseFileAsyncStream::DoClose: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); overrides of the stream slots of those names
 // BSResource::LooseFileAsyncStream::~LooseFileAsyncStream: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -23,6 +24,8 @@ public:
 
 namespace BSResource
 {
+    constexpr long kWritable = 1 << 0;  // the bit of a stream's flags that says it can be written
+
     struct LooseFileStreamBase
     {
     public:

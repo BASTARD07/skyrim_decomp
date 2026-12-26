@@ -1,15 +1,12 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: stream base declarations from the community headers, reduced; reference counting and members read from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::AsyncArchiveStream: CRASHLOGGER_PDB(59818@2026.10.24); the class sits in an unnamed namespace in the image
 // BSResource::StreamBase, BSResource::Stream, BSResource::AsyncStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, StreamBase::totalSize, StreamBase::flags, StreamBase::kWritable, StreamBase::kRefCountBeg, StreamBase::kRefCountMask, StreamBase::IncRef, StreamBase::DecRef, AsyncStream::minPacketSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, StreamBase::totalSize, StreamBase::flags, StreamBase::kRefCountBeg, StreamBase::kRefCountMask, StreamBase::IncRef, StreamBase::DecRef, AsyncStream::minPacketSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamBase::unk0C: GUESS(low); not read here, it places the reference count at the offset the image uses
 // AsyncStream::Unk_05, AsyncStream::Unk_06, AsyncStream::Unk_07, AsyncStream::Unk_08, AsyncStream::Unk_09, AsyncStream::Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsyncArchiveStream::source, AsyncArchiveStream::unk28, AsyncArchiveStream::unk30: GUESS(low); offsets from the image
-// a_info, previous, expected, desired: GUESS(low); names of parameters and locals
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:47 resembles StreamBase::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -25,7 +22,6 @@ namespace BSResource
     class StreamBase
     {
     public:
-        static constexpr long kWritable = 1 << 0;
         static constexpr long kRefCountBeg = 0x1000;
         static constexpr long kRefCountMask = ~0xFFF;
 

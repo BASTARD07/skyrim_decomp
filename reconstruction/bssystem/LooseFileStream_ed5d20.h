@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::LooseFileStream: EXE_RTTI; the merged headers LooseFileStream_ed55c0.h and LooseFileStream_ed5840.h have views without the stream slots and the members used here
-// kWritable, a_info: declared and labelled in the included AsyncArchiveStream_eca6c0.h
+// kWritable: declared and labelled in the included LooseFileAsyncStream_ed5580.h
+// Functioned44c0, a_location, a_prefix, a_name, a_usedLocation, a_writable: GUESS(low)
+// a_info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a parameter of the stream slots
 // LooseFileLocation: declared and labelled in the included CacheDrive_edaa90.h
 // Stream_ed5d20: GUESS(low) STANDIN; BSResource::Stream in the image
 // Stream_ed5d20::DoClone, Stream_ed5d20::DoRead, Stream_ed5d20::DoWrite, Stream_ed5d20::DoSeek, Stream_ed5d20::DoSetEndOfStream, Stream_ed5d20::DoGetName, Stream_ed5d20::DoCreateAsync, SeekMode, BSFixedString, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,6 +23,11 @@ class BSFixedString;
 namespace BSResource
 {
     enum class SeekMode;
+
+    // Callee at 0xed44c0, a method of the location; its name and signature are a guess, that it opens an asynchronous stream is
+    // read from the image. The merged LooseFileLocation does not declare it.
+    ErrorCode Functioned44c0(LooseFileLocation* a_location, const char* a_prefix, const char* a_name, BSTSmartPointer<AsyncStream>& a_stream,
+        Location*& a_usedLocation, bool a_writable);
 
     // The synchronous stream with the slots that follow those of StreamBase. The merged Stream declares none of them, and units on
     // main create classes from it as it is.

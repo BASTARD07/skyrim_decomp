@@ -13,5 +13,5 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoCreateAsync(BSTSmartPointer
 {
     Location* usedLocation;
     const std::uint32_t streamFlags = flags;
-    return location->Functioned44c0(prefix, fileName, a_stream, usedLocation, (streamFlags & kWritable) != 0);
+    return Functioned44c0(location, prefix, fileName, a_stream, usedLocation, (streamFlags & kWritable) != 0);
 }
