@@ -5,6 +5,7 @@
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_menu: GUESS(low)
+// IMenu: from skyrim/interface/IMenu.h, labelled there
 // GMemory, pGlobalHeap, GMemoryHeap::Alloc, GMemoryHeap::Free: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // MethodName: GUESS(low); Scaleform's GString by its layout
 // CreateMenu, kMenuMemoryContext, unk30, unk38: GUESS(low)

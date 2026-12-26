@@ -22,8 +22,8 @@ struct HashTypes_d085d0
 // Declared, not defined here, so that it is called out of line: the copy at 0xd07a40.
 template <>
 void HashTypes_d085d0::Table::Clear();
-// Declared, not defined here, so that it is called out of line: the copy at 0xd065d0, which main has as
-// GHashSetd065d0::Add in thirdparty/scaleform/GHashSetd065d0_d065d0.cpp, for a set of 64-bit words.
+// Declared, not defined here, so that it is called out of line: the copy at 0xd065d0, matched on main in
+// thirdparty/scaleform/GHashSetd065d0_d065d0.cpp for a set of 64-bit words.
 template <>
 template <>
 void HashTypes_d085d0::Table::Add<GFxResource*>(void* a_memAddr, GFxResource* const& a_key, UPInt a_hashValue);
