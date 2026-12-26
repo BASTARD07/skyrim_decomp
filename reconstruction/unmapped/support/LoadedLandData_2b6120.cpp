@@ -7,7 +7,7 @@
 // CI hash: 0x2b6120 ??_GLoadedLandData@@QEAAPEAXI@Z
 #include "LoadedLandData_2b6120.h"
 
-// Uses the deleting destructor, which is the compared function; its body is in the merged class.
+// emission helper, not compared: makes the compiler emit the deleting destructor of the merged class.
 void DeleteLandData_2b6120(LoadedLandData* a_data)
 {
     delete a_data;

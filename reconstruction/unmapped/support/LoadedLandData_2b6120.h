@@ -7,5 +7,5 @@
 
 #include "skyrim_shared/world/LoadedLandData_2b4ad0.h"
 
-// Deletes the data of a land.
+// Deletes the data of a land. An emission helper, not compared.
 void DeleteLandData_2b6120(LoadedLandData* a_data);
