@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::ProcessDialogueActivate_High, AIProcess::GetPackageThatIsRunning, AIProcess::SetTargetForPackage, AIProcess::AddToProcedureIndexRunning, hTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, IsActor, iFormFlags, iFormID, sInGameFormFlags, cFormType, TESObjectREFR, GetCurrentScene, IsDead, GetDistanceSqFromReference, pObjectReference, Angle, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, GetPackageSetAsPcurrent, GetLocationOnActor, IsPathing, DidPathingFail, GetCurrentPathfindingGoal, BuildRequest, SetPathfindingGoal, RequestRotate, InitiateDialogue, EndDialogue, InitiateGetUpPackage, GetSitSleepState, nMoveMode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -11,8 +11,7 @@
 // NiPoint3, INFINITY_POINT3, fAIDialogueDistance, the parameters with the prefixes ap, ar, af and ab: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk<offset>, Slot<number>, afRadius, afAngleTolerance, nSitSleepState, kActorType, g_pathing31df208, refCount: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61, for BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:66, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61, for BSTSmartPointer::BSTSmartPointer, and CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:66, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 // bShowAllText: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); after the flag ShowAllTextInEditor of the sibling
 // Setting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetFloat, fValue, pName: GUESS(low)
@@ -25,8 +24,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_1_f5.cpp:290 holds the same helper as TESPackage::GetPackType (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Resembles powerof3/CommonLibSSE@654e55f include/RE/B/BSTSmartPointer.h:62, for BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
-// Resembles powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:86, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
+// Resembles powerof3/CommonLibSSE@654e55f include/RE/B/BSTSmartPointer.h:62, for BSTSmartPointer::BSTSmartPointer, and powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:86, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
 #pragma once
 
 #include <cstddef>

@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatInventory, FindCurrentMaximumRangeItem, aeCategory, pCombatController, InventoryArray, CombatInventoryItem, CATEGORY, GetMaxRange, CheckShouldEquip, GetResource, apController, arResource: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatInventoryResourceManager, ActorValueEntry, GetActorValueEntry, CheckResource, ActorValueArray, pOwner, pInventory, fRequiredMult, fRegenTime, fAvailable, fMaximum, CombatItemResource, GetAmount, fAmount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatHandlePtr, spActor, pActor, CombatCachedActor, pCached, hHandle, CombatController, hAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
