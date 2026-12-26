@@ -6,6 +6,7 @@
 // Adapted bodies: the compared body is adapted from the merged twin 0xa13700 (bsscript/NativeFunction0_a13700).
 #include "NativeFunction0_a22c30.h"
 
-// Reads the magic effect the script called this on, calls the native method and stores its answer; returns false
+// Script binding for a yes-or-no method on a magic effect: finds the effect the script called it on, asks the
+// native method and hands the answer back; returns false
 // without a call when the script value does not stand for a magic effect.
 template class BSScript::NativeFunction0<EffectSetting, bool>;

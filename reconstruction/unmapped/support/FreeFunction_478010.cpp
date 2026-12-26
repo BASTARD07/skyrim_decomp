@@ -21,7 +21,7 @@ inline AutoRegisterCreator<BGSProcedureOrbit, ProcedureFactoryManager>::AutoRegi
 {
 }
 
-// Sets the name of the procedure and registers its creator with the procedure factories, once.
+// Start-up step for the Orbit procedure of AI packages: names it and registers its creator with the factories, once.
 void RegisterBGSProcedureOrbit_478010()
 {
     g_procedureName_31ec8a8 = BSFixedString(g_procedureName_18c88bc);

@@ -6,6 +6,6 @@
 // Adapted bodies: the compared body is adapted from the merged twin 0xa11c10 (bsscript/NativeFunction2_a11c10).
 #include "NativeFunction2_a37160.h"
 
-// Reads the two flags and the faction the script called this on, calls the native method when there is such a
+// Script binding for a faction method that takes two switches: reads them and the faction, calls the native method when there is such a
 // faction, stores "no value" as the result and returns whether it was called.
 template class BSScript::NativeFunction2<TESFaction, void, bool, bool>;

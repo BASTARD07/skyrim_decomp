@@ -14,5 +14,5 @@ extern BSFixedString g_procedureName_31ec8a8;  // data at 0x31ec8a8
 
 class BGSProcedureOrbit;
 
-// Sets the name of the procedure and registers its creator.
+// Makes the Orbit procedure of AI packages known to the procedure factories under its name.
 void RegisterBGSProcedureOrbit_478010();  // compared: 0x478010

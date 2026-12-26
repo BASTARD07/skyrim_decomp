@@ -1,14 +1,15 @@
-// Source exposure: mixed (2013 linker map names; community headers; sibling game-code bodies, fo4-private@1b765c70, through the merged bsshader/ShadowSceneNode_R5CB.h and bscore/BSTArray_4f8890.h; the pinned image listing).
-// Code origin: SetSize, DestructItems and ConstructDefaultItems follow BSTArray of the merged reconstruction/bsshader/ShadowSceneNode_R5CB.h; checked against the pinned image listing. The unit was written by unwit1 (closed pull request #3923) and is taken over here.
+// Source exposure: mixed (2013 linker map names; community headers; sibling game-code bodies, fo4-private@1b765c70, through the merged bsshader/ShadowSceneNode_R5CB.h and bscore/BSTArray_4f8890.h; declarations of merged headers, labelled there; the pinned image listing).
+// Code origin: BSTArray of the merged reconstruction/bsshader/ShadowSceneNode_R5CB.h, rewritten as members of an array template with the element types of merged headers; checked against the pinned image listing. The bodies were written by unwit1 (closed pull request #3923, drafted with claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5) and are taken over here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:425 (as the merged bsshader/BSShadowLight_R5CB.cpp names it for SetSize; the sibling text was not checked for this unit)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
-// BSTArray_861a30, SetSize: SYMBOLS(tesv-2013-map); the map gives BSTArray, the suffix is ours
+// BSTArray_8e8890, SetSize: SYMBOLS(tesv-2013-map); the map gives BSTArray, the suffix is ours
 // ConstructDefaultItems, DestructItems, aiStart, aiCount: SIBLING(fo4-private@1b765c70, author-permission)
 // ChangeCount, Element, aiSize, bResult, pItem, count: GUESS(low)
-// Point861a30, x, y, z: GUESS(low) STANDIN
-// Element861a30, unk00, unk14: GUESS(low) STANDIN; the element type is not identified
 // BSTArray::SetSize: SIBLING(fo4-private@1b765c70, author-permission); the adapted body, credited as the merged reconstruction/bsshader/ShadowSceneNode_R5CB.h and its units credit it
+// Element8e8890, Element8e89d0, unk00, unk08, unk0A, unk10, unk1C: GUESS(low) STANDIN; the element types are not identified
+// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// ValueSlot: from leaves/EntryChecks.h, labelled there
 // Adapted bodies: BSTArray::SetSize, BSTArray::DestructItems and BSTArray::ConstructDefaultItems, from reconstruction/bsshader/ShadowSceneNode_R5CB.h
 #pragma once
 
@@ -16,45 +17,48 @@
 #include <cstdint>
 #include <new>
 
+#include "../gamebryo/nimain/NiPoint3_f23b90.h"
+#include "../leaves/EntryChecks.h"
 #include "../unmapped/wrappers/BSTArrayResizeConstruct.h"
 
-// Three floats that start at zero. guess: a point; the shared NiPoint3 declarations leave their members alone.
-struct Point861a30
+// A record that combat pathing fills. guess: two values that stand for a place on the navigation mesh, then a point.
+// The merged DataOperationsData::WideRow is the same record as its clear helper sees it, without a default value and with the
+// leading bytes unnamed.
+struct Element8e8890
 {
-    Point861a30() :
-        x(0.0F),
-        y(0.0F),
-        z(0.0F)
+    inline Element8e8890() :
+        unk10(0.0F, 0.0F, 0.0F)
     {
     }
 
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
+    std::uint64_t unk00;  // 00
+    std::uint16_t unk08;  // 08
+    std::uint8_t unk0A[6];  // 0A
+    NiPoint3 unk10;       // 10
+    std::uint32_t unk1C;  // 1C
 };
-static_assert(sizeof(Point861a30) == 0xC, "Point861a30 size");
+static_assert(offsetof(Element8e8890, unk10) == 0x10, "Element8e8890::unk10 offset");
+static_assert(sizeof(Element8e8890) == 0x20, "Element8e8890 size");
 
-// One array element. Only the point has a default value.
-struct Element861a30
+// The second merged record with its default value. guess: the same point, declared as two fields by the merged header.
+struct Element8e89d0 : EntryCheckData::ValueSlot
 {
-    Element861a30() {}
-
-    std::uint8_t unk00[0x14];  // 00
-    Point861a30 unk14;         // 14
+    inline Element8e89d0()
+    {
+        value = 0;
+        state = 0;
+    }
 };
-static_assert(offsetof(Element861a30, unk14) == 0x14, "Element861a30::unk14 offset");
-static_assert(sizeof(Element861a30) == 0x20, "Element861a30 size");
+static_assert(sizeof(Element8e89d0) == 0x20, "Element8e89d0 size");
 
-// An engine array on the general heap. The merged BSTArray in bscore/BSTArray.h declares neither SetSize nor the calls that make room;
-// the one in bsshader/ShadowSceneNode_R5CB.h has both, but always calls ConstructDefaultItems, which this SetSize also has in place.
-// SetSize differs from the body there in two ways: the storage calls are the declared functions of BSTArrayHeap, and the case that
-// needs no more room stands in ChangeCount. Destroying one of these elements does nothing.
+// An engine array on the general heap. The merged BSTArray in bscore/BSTArray.h declares neither SetSize nor the calls that make room.
+// Destroying one of these elements does nothing.
 template <class Element>
-class BSTArray_861a30 : public BSTArrayHeap
+class BSTArray_8e8890 : public BSTArrayHeap
 {
 public:
     // Gives the array aiSize elements: destroys the ones it loses, constructs the ones it gains. False when there is no room for them.
-    bool SetSize(std::uint32_t aiSize)
+    inline bool SetSize(std::uint32_t aiSize)
     {
         bool bResult = true;
         if (aiSize == 0) {
@@ -67,6 +71,8 @@ public:
                 }
             }
         } else if (aiSize == size) {
+            // NOTE: original sets the result again for an unchanged length, although nothing has changed it yet; BSTArray::SetSize of
+            // the merged bsshader/ShadowSceneNode_R5CB.h does the same.
             bResult = true;
         } else if (aiSize > capacity) {
             if (!capacity) {
@@ -87,7 +93,7 @@ public:
     }
 
     // Destroys the elements past aiSize, or constructs the ones missing up to it; there is room for them already.
-    void ChangeCount(std::uint32_t aiSize)
+    inline void ChangeCount(std::uint32_t aiSize)
     {
         if (aiSize < size) {
             DestructItems(aiSize, size - aiSize);
@@ -97,7 +103,7 @@ public:
     }
 
     // Destroys aiCount elements from aiStart on.
-    void DestructItems(std::uint32_t aiStart, std::uint32_t aiCount)
+    inline void DestructItems(std::uint32_t aiStart, std::uint32_t aiCount)
     {
         Element* pItem = static_cast<Element*>(data) + aiStart;
         for (std::uint32_t i = 0; i < aiCount; ++i) {
@@ -107,7 +113,7 @@ public:
     }
 
     // Builds aiCount elements from aiStart on.
-    void ConstructDefaultItems(std::uint32_t aiStart, std::uint32_t aiCount)
+    inline void ConstructDefaultItems(std::uint32_t aiStart, std::uint32_t aiCount)
     {
         Element* pItem = static_cast<Element*>(data) + aiStart;
         for (std::uint32_t i = 0; i < aiCount; ++i) {
@@ -116,4 +122,4 @@ public:
         }
     }
 };
-static_assert(sizeof(BSTArray_861a30<Element861a30>) == 0x18, "BSTArray_861a30 size");
+static_assert(sizeof(BSTArray_8e8890<Element8e8890>) == 0x18, "BSTArray_8e8890 size");

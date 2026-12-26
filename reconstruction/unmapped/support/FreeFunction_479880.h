@@ -14,5 +14,5 @@ extern BSFixedString g_procedureName_31ec8c0;  // data at 0x31ec8c0
 
 class BGSProcedurePatrol;
 
-// Sets the name of the procedure and registers its creator.
+// Makes the Patrol procedure of AI packages known to the procedure factories under its name.
 void RegisterBGSProcedurePatrol_479880();  // compared: 0x479880

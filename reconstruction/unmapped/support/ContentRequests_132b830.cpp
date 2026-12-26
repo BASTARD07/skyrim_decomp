@@ -11,26 +11,16 @@
 
 // Empties the output, asks the service for a list of user content and waits for the answer. Returns 2 until the answer is in, the status of
 // a successful answer, or 5 when the service does not take the request.
-std::int32_t ContentRequests_132b830::Request_132b830(ContentArray_132b830<BSUserContent>* a_out)
+std::int32_t ContentRequests_132b830::Request_132b830(BSTArray<BSUserContent>* a_out)
 {
     std::int32_t result = 2;
-    if (a_out->data) {
-        if (a_out->size != 0) {
-            BSUserContent* cur = a_out->data;
-            for (std::uint64_t count = a_out->size; count != 0; --count) {
-                cur->~BSUserContent();
-                ++cur;
-            }
-        }
-        a_out->Release();
-        a_out->size = 0;
-    }
+    EmptyContent_132b830(a_out);
 
     if (service->Check()) {
         // On success the callback copies the answer into the output and keeps the status.
-        Send_132b830([a_out, &result](BNetResult a_status, std::uint64_t, const ContentArray_132b830<BSUserContent>& a_response) {
-            if (a_status == BNetResult::kSuccess) {
-                a_response.CopyTo(a_out);
+        Send_132b830([a_out, &result](BNetResult a_status, std::uint64_t, const BSTArray<BSUserContent>& a_response) {
+            if (a_status == kSuccess_132b830) {
+                CopyContent_132b830(a_response, a_out);
                 result = static_cast<std::int32_t>(a_status);
             }
         })->Wait();
@@ -42,26 +32,16 @@ std::int32_t ContentRequests_132b830::Request_132b830(ContentArray_132b830<BSUse
 
 // Empties the output, asks the service for a second list of user content and waits for the answer. Returns 2 until the answer is in, the status of
 // a successful answer, or 5 when the service does not take the request.
-std::int32_t ContentRequests_132b830::Request_132bbd0(ContentArray_132b830<BSUserContent>* a_out)
+std::int32_t ContentRequests_132b830::Request_132bbd0(BSTArray<BSUserContent>* a_out)
 {
     std::int32_t result = 2;
-    if (a_out->data) {
-        if (a_out->size != 0) {
-            BSUserContent* cur = a_out->data;
-            for (std::uint64_t count = a_out->size; count != 0; --count) {
-                cur->~BSUserContent();
-                ++cur;
-            }
-        }
-        a_out->Release();
-        a_out->size = 0;
-    }
+    EmptyContent_132b830(a_out);
 
     if (service->Check()) {
         // On success the callback copies the answer into the output and keeps the status.
-        Send_132bbd0([a_out, &result](BNetResult a_status, std::uint64_t, const ContentArray_132b830<BSUserContent>& a_response) {
-            if (a_status == BNetResult::kSuccess) {
-                a_response.CopyTo(a_out);
+        Send_132bbd0([a_out, &result](BNetResult a_status, std::uint64_t, const BSTArray<BSUserContent>& a_response) {
+            if (a_status == kSuccess_132b830) {
+                CopyContent_132b830(a_response, a_out);
                 result = static_cast<std::int32_t>(a_status);
             }
         })->Wait();
@@ -73,26 +53,16 @@ std::int32_t ContentRequests_132b830::Request_132bbd0(ContentArray_132b830<BSUse
 
 // Empties the output, asks the service for a list of content collections and waits for the answer. Returns 2 until the answer is in, the status of
 // a successful answer, or 5 when the service does not take the request.
-std::int32_t ContentRequests_132b830::Request_132df90(ContentArray_132b830<BSUserContentCollection>* a_out)
+std::int32_t ContentRequests_132b830::Request_132df90(BSTArray<BSUserContentCollection>* a_out)
 {
     std::int32_t result = 2;
-    if (a_out->data) {
-        if (a_out->size != 0) {
-            BSUserContentCollection* cur = a_out->data;
-            for (std::uint64_t count = a_out->size; count != 0; --count) {
-                cur->~BSUserContentCollection();
-                ++cur;
-            }
-        }
-        a_out->Release();
-        a_out->size = 0;
-    }
+    EmptyContent_132b830(a_out);
 
     if (service->Check()) {
         // On success the callback copies the answer into the output and keeps the status.
-        Send_132df90([a_out, &result](BNetResult a_status, std::uint64_t, const ContentArray_132b830<BSUserContentCollection>& a_response) {
-            if (a_status == BNetResult::kSuccess) {
-                a_response.CopyTo(a_out);
+        Send_132df90([a_out, &result](BNetResult a_status, std::uint64_t, const BSTArray<BSUserContentCollection>& a_response) {
+            if (a_status == kSuccess_132b830) {
+                CopyContent_132b830(a_response, a_out);
                 result = static_cast<std::int32_t>(a_status);
             }
         })->Wait();

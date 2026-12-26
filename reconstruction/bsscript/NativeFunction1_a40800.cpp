@@ -6,7 +6,7 @@
 // Adapted bodies: the compared body is adapted from the merged twin 0xa17610 (bsscript/NativeFunction1_a17610).
 #include "NativeFunction1_a40800.h"
 
-// Reads the actor base argument and the cell the script called this on, calls the native method when there is such a
+// Script binding for a cell method that takes an actor base: reads that argument and the cell, calls the native method when there is such a
 // cell, stores "no value" as the result and returns whether it was called.
 template bool BSScript::NativeFunction1<TESObjectCELL, void, TESNPC*>::MarshallAndDispatch(Variable& a_baseValue,
     IVirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const;

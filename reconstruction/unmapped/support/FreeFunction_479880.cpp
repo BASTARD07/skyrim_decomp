@@ -21,7 +21,7 @@ inline AutoRegisterCreator<BGSProcedurePatrol, ProcedureFactoryManager>::AutoReg
 {
 }
 
-// Sets the name of the procedure and registers its creator with the procedure factories, once.
+// Start-up step for the Patrol procedure of AI packages: names it and registers its creator with the factories, once.
 void RegisterBGSProcedurePatrol_479880()
 {
     g_procedureName_31ec8c0 = BSFixedString(g_procedureName_18c88c4);

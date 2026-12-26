@@ -10,7 +10,8 @@
 // Adapted bodies: the compared bodies are adapted from the merged twin 0xa58610 (bsscript/NativeFunction1_a58610).
 #include "NativeFunction1_a18c40.h"
 
-// Each reads its one argument and the object the script called this on, calls the native method and stores its number.
+// Script bindings: each runs one native method that a game script calls on a location, a form list or a sound,
+// passing its one argument and handing the number it returns back to the script.
 template class BSScript::NativeFunction1<BGSLocation, std::uint32_t, BGSLocationRefType*>;  // compared: 0xa18c40
 template class BSScript::NativeFunction1<BGSListForm, std::int32_t, TESForm*>;              // compared: 0xa30350
 template class BSScript::NativeFunction1<TESSound, std::uint32_t, TESObjectREFR*>;          // compared: 0xa63040
