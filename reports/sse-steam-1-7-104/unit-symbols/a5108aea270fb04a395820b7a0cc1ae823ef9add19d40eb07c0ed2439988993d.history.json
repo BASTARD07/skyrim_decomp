@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a5108aea270fb04a395820b7a0cc1ae823ef9add19d40eb07c0ed2439988993d.json",
+  "versions": [
+    {
+      "sha256": "a5108aea270fb04a395820b7a0cc1ae823ef9add19d40eb07c0ed2439988993d",
+      "base": null,
+      "added": [
+        "?Find@AllocationTable@@QEBAPEBUAllocation@@_K@Z"
+      ]
+    }
+  ]
+}

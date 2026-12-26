@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d660579c391655356c4cbcf5e7d1cf2095811a2642defcec0c21139f664a28eb.json",
+  "versions": [
+    {
+      "sha256": "d660579c391655356c4cbcf5e7d1cf2095811a2642defcec0c21139f664a28eb",
+      "base": null,
+      "added": [
+        "?GetSignature@hkClass@@QEBAIH@Z",
+        "??_7hkCrc32StreamWriter@@6B@",
+        "?Write@hkClass@@QEBAXAEAVhkCrc32StreamWriter@@@Z",
+        "?GetParent@hkClass@@QEBAPEBV1@XZ",
+        "?GetCrc@hkCrc32StreamWriter@@QEBAIXZ"
+      ]
+    }
+  ]
+}
