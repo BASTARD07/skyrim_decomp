@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; FO4 sibling; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_7_f4.cpp:508 (resembles BipedAnim::IncRef; not opened while drafting; CC0-1.0)
@@ -48,8 +48,8 @@ public:
     // volatile: changed only through the interlocked intrinsics
     volatile long refCount;  // 00
     std::uint8_t  unknown04[0x10 - 0x04];
-    BIPOBJECT     objects[1];  // 10
-    std::uint8_t  unknown88[0x2778 - 0x88];
+    BIPOBJECT     objects[0x2A];  // 10 (42 biped slots)
+    std::uint8_t  unknown13C0[0x2778 - 0x13C0];
 };
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
