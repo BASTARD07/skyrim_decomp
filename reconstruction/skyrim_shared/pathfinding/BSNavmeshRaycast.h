@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public sibling momusdigital/f4_decomp; CommonLibSSE-NG declarations; other repository units; unmapped/support/FreeFunction_11fb290.h, labelled there; the pinned image listing).
+// Source exposure: mixed (the public sibling momusdigital/f4_decomp; CommonLibSSE-NG declarations; other repository units; the pinned image listing).
 // Code origin: adapted from the public sibling; the second exit-edge search, the steps toward the centre of the triangle and the edge information follow the pinned image listing; the operators of NiPoint3 are plain member-by-member arithmetic written for this unit, independently of the point classes listed below as similar (only the names are the community ones).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:268
@@ -22,17 +22,13 @@
 // The origin check also reports NiPoint3::operator+= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 (MIT); that file was not opened while drafting.
 // BSNavmeshRaycast, Cast, matchEdge, canTraverse, result, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, navmesh, triangle, edge, FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor, CombatNavmeshUtilities, CheckNavmeshLineOfSightFilter, CheckPathingLineOfSightFilter, GetCenter, FindExitEdge, ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, x, y, z, BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, kLedgeUp, kLedgeDown, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetEdgeExtraInfo, fEpsilonSC, MoveToward, Set, a_navmesh, a_triangle, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter, point, goal, fraction, other, scale, index, from, to, exitPoint, fromOnEdge, toOnEdge, a_triIndex, a_edgeIndex, a_outV0, a_outV1, a_cursor, a_out, matchingEdge, info, success, position, target, current, steps, targetOnEdge, positionOnEdge, next, edgeStart, edgeEnd, centre, edgeDirection, toTarget, corners, sum, difference, product, t: GUESS(low)
+// GetEdgeExtraInfo, fEpsilonSC, MoveToward, Set, a_navmesh, a_triangle, data, capacity, unk0C, count, unk14, unk07, size, flags, unk00, unk08, start, end, SearchNodeFunctor8e3530, EdgeFilter, point, goal, fraction, other, scale, index, from, to, exitPoint, fromOnEdge, toOnEdge, a_triIndex, a_edgeIndex, a_outV0, a_outV1, a_otherEdge, a_fraction, matchingEdge, info, success, position, target, current, steps, targetOnEdge, positionOnEdge, next, edgeStart, edgeEnd, centre, edgeDirection, toTarget, corners, sum, difference, product, t: GUESS(low)
 // NavmeshArray: GUESS(low) STANDIN
-// Function11fb290: from unmapped/support/FreeFunction_11fb290.h, labelled there
-// Point_11fb290: from unmapped/support/FreeFunction_11fb290.h, labelled there
-// Function11df7f0, Function11e0100, NavmeshCursor, NavmeshEdgeOut: GUESS(low) STANDIN; the names of the units that define them
+// Function11df7f0, Function11e0100, Function11fb290: GUESS(low) STANDIN; the names of the units that define them
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-#include "../../unmapped/support/FreeFunction_11fb290.h"
 
 // A point or a direction in the world.
 struct NiPoint3
@@ -148,8 +144,7 @@ struct BSNavmeshEdgeExtraInfo
 };
 static_assert(sizeof(BSNavmeshEdgeExtraInfo) == 0xC, "BSNavmeshEdgeExtraInfo size");
 
-struct NavmeshCursor;
-struct NavmeshEdgeOut;
+struct BSFastNavmeshEdgeHandle;
 
 // The walkable surface of a cell, reduced to what the ray uses. A stand-in (reconstruction/README.md, "Stand-ins"): the
 // shared BSNavmesh.h does not declare these arrays, so this unit does not include it.
@@ -162,8 +157,9 @@ public:
     bool Function11df7f0(std::uint16_t a_triIndex, std::int32_t a_edgeIndex, NiPoint3& a_outV0, NiPoint3& a_outV1) const;
     // Gives the height of a triangle at a location.
     bool ComputeTriangleZForLocation(std::uint16_t triangle, const NiPoint3& location, float& z) const;
-    // Finds the same edge in the neighbouring triangle (accepted in BSNavmesh.cpp) and tells whether there is one.
-    static bool Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
+    // Finds the same edge in the neighbouring triangle and tells whether there is one. Callee at 0x11e0100; the merged unit that
+    // has it, BSNavmesh.cpp, reads and fills the two handles through records of its own.
+    static bool Function11e0100(const BSFastNavmeshEdgeHandle* a_edge, BSFastNavmeshEdgeHandle* a_otherEdge);
 
     // The extra information of an edge, or null when it has none.
     const BSNavmeshEdgeExtraInfo* GetEdgeExtraInfo(std::uint16_t triangle, int edge) const
@@ -241,11 +237,10 @@ static_assert(sizeof(BSFastNavmeshEdgeLocation) == 0x28, "BSFastNavmeshEdgeLocat
 class FindMatchingEdgeFunctorUseHandles
 {
 public:
-    // Gives the matching edge and tells whether there is one. The unit that has 0x11e0100 names its two records NavmeshCursor
-    // and NavmeshEdgeOut; they are handed the handles, which hold the navmesh, the triangle and the edge at the same places.
+    // Gives the matching edge and tells whether there is one.
     bool operator()(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge) const
     {
-        return BSNavmesh::Function11e0100(reinterpret_cast<const NavmeshCursor*>(&edge), reinterpret_cast<NavmeshEdgeOut*>(&matchingEdge));
+        return BSNavmesh::Function11e0100(&edge, &matchingEdge);
     }
 };
 
@@ -303,6 +298,10 @@ public:
 // A plain function in the place of a functor.
 typedef bool EdgeFilter(const BSFastNavmeshEdgeLocation& from, const BSFastNavmeshEdgeHandle& to, const BSNavmeshEdgeExtraInfo* info);
 
+// Finds where two lines cross, seen from above, as a fraction of the way along the first one. Callee at 0x11fb290; the merged unit
+// that has it takes points of x and y only, the first two members of these.
+bool Function11fb290(const NiPoint3& start, const NiPoint3& end, const NiPoint3& from, const NiPoint3& to, float& a_fraction);
+
 // Moves a point a fraction of the way to another one.
 inline void MoveToward(NiPoint3& point, const NiPoint3& goal, float fraction)
 {
@@ -359,8 +358,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTr
                             success = next.navmesh->Function11df7f0(next.triangle, next.edge, edgeStart, edgeEnd);
                             if (success) {
                                 float t = 0.5f;
-                                // The callee's own header takes points of x and y only, the first two members of NiPoint3.
-                                Function11fb290(reinterpret_cast<const Point_11fb290&>(edgeStart), reinterpret_cast<const Point_11fb290&>(edgeEnd), reinterpret_cast<const Point_11fb290&>(position), reinterpret_cast<const Point_11fb290&>(target), t);
+                                Function11fb290(edgeStart, edgeEnd, position, target, t);
                                 if (t > 1.0f) {
                                     t = 1.0f;
                                 } else if (t < 0.0f) {
