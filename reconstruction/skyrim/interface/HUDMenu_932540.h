@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/HUDMeter_937ba0.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h and skyrim_shared/actors/Character_6c6380.h, labelled there).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/HUDMeter_937ba0.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h and skyrim_shared/actors/Character_6c6380.h and, through these, skyrim/interface/UIMessageQueue.h and skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
@@ -27,8 +27,10 @@
 // ControlMap, userEventSource: from skyrim/controls/ControlMap_cf1770.h, labelled there
 // HUDObject, HUDObject::view, HUDObject::root, HUDMeter, BSFixedString, setPctName, setBlinkingName, fadeOutName: from skyrim/interface/HUDMeter_937ba0.h, labelled there (names from CrashLogger PDB among them)
 // IMenu, uiMovie, menuFlags, depthPriority: from skyrim/interface/IMenu_99bbf0.h, labelled there
-// RefHandle, PlayerCharacter, GetSkills, Function78dc60, g_player3230778, HUDData, HUD_MESSAGE_TYPE, kUnk31, type, UIMessageQueue, InterfaceStrings: from skyrim/interface/SendHUDMessage_934f90.h, labelled there
-// ActorValue: from skyrim_shared/actors/Character_6c6380.h, labelled there
+// PlayerCharacter, GetSkills, Function78dc60, g_player3230778, HUDData, HUD_MESSAGE_TYPE, kUnk31, type: from skyrim/interface/SendHUDMessage_934f90.h, labelled there
+// UIMessageQueue, InterfaceStrings: from skyrim/interface/UIMessageQueue.h, labelled there
+// RefHandle: from skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there
+// ActorValue, kHealth, kMagicka, kStamina: from skyrim_shared/actors/Character_6c6380.h, labelled there
 #pragma once
 
 #include <cstddef>
