@@ -1780,7 +1780,8 @@ secret, host-path or steering. Never quote the notes in your answer.
 
 
 def include_rejection(exc, files):
-    """The sticky comment when `exc` is an include that does not resolve and the PR's files are why; else None.
+    """The sticky comment when `exc` is a unit's source that cannot be read (an include that does not resolve, or a
+    construct the digest refuses) and the PR's files are why; else None.
 
     The PR's files are why when the message names one of them (the including file, or a second candidate that
     makes the name ambiguous), or when the missing header is one the PR deletes or renames, which a unit main
@@ -1796,10 +1797,15 @@ def include_rejection(exc, files):
     if not (any(name in str(exc) for name in names)
             or target and any(Path(name).name == Path(target).name for name in gone)):
         return None
-    return ('With this PR\'s files on current main, a unit\'s includes do not resolve:\n\n'
+    if target:
+        what = 'a unit\'s includes do not resolve'
+        fix = 'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
+    else:
+        what = 'a unit\'s source cannot be read'
+        fix = 'Change the file the message names, '
+    return (f'With this PR\'s files on current main, {what}:\n\n'
             f'`{str(exc).replace("`", "")}`\n\n'
-            'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
-            'and push; the bot checks the new head.')
+            f'{fix}and push; the bot checks the new head.')
 
 
 def notes_rejection(found):

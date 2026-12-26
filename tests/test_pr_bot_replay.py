@@ -272,7 +272,7 @@ class Reviewers:
                                                         for r in rvas}})
 
     def handle(self, argv, input):
-        tool = Path(str(argv[0])).name
+        tool = Path(str(argv[0])).stem.lower()
         self.calls.append(tool)
         if self.codex == 'ok':
             Path(argv[argv.index('--output-last-message') + 1]).write_text(self.text(input.decode()))
@@ -413,7 +413,8 @@ class World:
         tool = Path(names[0]).name
         if tool == 'gh':
             return self.github.handle(names)
-        if tool == 'codex':
+        # On Windows the bot resolves codex on PATH, to codex.exe or codex.CMD.
+        if Path(names[0]).stem.lower() == 'codex':
             return self.reviewers.handle(names, kw.get('input') or b'')
         if tool.startswith('python') and any(n.endswith('bind.py') for n in names):
             return self.bind(names, kw)
@@ -1446,6 +1447,17 @@ class BrokenIncludeTests(Replay):
             self.assertIn('Gone.h', pr_bot.include_rejection(fault, files))
         self.assertIsNone(pr_bot.include_rejection(fault, other))
         self.assertIsNone(pr_bot.include_rejection(ValueError('invalid literal for int()'), includer))
+        self.assertIn('includes do not resolve', pr_bot.include_rejection(fault, includer))
+        refused = ValueError('reconstruction/a/Main.h: __COUNTER__; the translation unit cannot be derived')
+        said = pr_bot.include_rejection(refused, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertNotIn('include', said)
+        # The digest's refusal of a comment that names #include quotes the word; nothing there is unresolved.
+        with self.assertRaises(ValueError) as caught:
+            pr_bot.check_source_digest.quoted_includes(b'// see #include order\n', 'reconstruction/a/Main.h')
+        said = pr_bot.include_rejection(caught.exception, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertIn('Change the file the message names', said)
 
 
 class RejectedHeadTests(Replay):
