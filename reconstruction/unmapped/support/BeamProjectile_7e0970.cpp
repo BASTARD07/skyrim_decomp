@@ -1,26 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling, named by the origin check only).
+// Code origin: original reconstruction written from the pinned image listing; the walk follows TraverseScenegraphObjects of gamebryo/nimain/FreeFunction_6b8be0.h; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x7e0970 BeamProjectile::RegisterProceduralGeomSinks
-// CI hash: 0x7e0970 ?RegisterProceduralGeomSinks@BeamProjectile@@SA?AW4BSVisitControl@@PEAVNiAVObject@@PEAUBeamSinkContext@@@Z
-// Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ae0000_b_o2.cpp:494 resembles TraverseScenegraphNodes (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
+// 0x7e0970 TraverseScenegraphNodes<RegisterProceduralGeomSinksVisitor>
+// CI hash: 0x7e0970 ??$TraverseScenegraphNodes@URegisterProceduralGeomSinksVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAURegisterProceduralGeomSinksVisitor@@@Z
+// Adapted bodies: TraverseScenegraphNodes, whose walk follows TraverseScenegraphObjects of reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h
 #include "BeamProjectile_7e0970.h"
 
-// Recursively traverses a scene node hierarchy and registers the beam projectile on any procedural geometry event sources.
-// NOTE: original tests each answer against kStop although neither this visitor nor the recursion returns it; the walk
-// is written for any visitor, so it sees every node here.
-BSVisitControl BeamProjectile::RegisterProceduralGeomSinks(NiAVObject* a_object, BeamSinkContext* a_ctx)
-{
-    const auto visit = [a_ctx](NiNode* a_node) {
-        BeamGeomExtraData* const extra = a_node->GetExtraData(g_proceduralGeomExtraName);
-        if (extra != nullptr)
-        {
-            BeamProjectile* const beam = a_ctx->beam;
-            BeamEventSink* const  sink = (beam != nullptr) ? &beam->sink1E0 : nullptr;
-            extra->eventSource48.AddEventSink(sink);
-        }
-        return BSVisitControl::kContinue;
-    };
-    const auto descend = [a_ctx](NiAVObject* a_child) { return RegisterProceduralGeomSinks(a_child, a_ctx); };
-    return TraverseScenegraphNodes(a_object, visit, descend);
-}
+// Instantiates the node walk with the visitor that registers a beam projectile.
+template BSVisitControl TraverseScenegraphNodes<RegisterProceduralGeomSinksVisitor>(NiAVObject* a_object, RegisterProceduralGeomSinksVisitor& a_visitor);
