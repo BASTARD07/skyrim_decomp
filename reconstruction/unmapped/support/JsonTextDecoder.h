@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; this project's unmapped/buffers/UnescapedText13710a0.h; unmapped/support/Obj128edf0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: the steps for the Unicode escape are adapted from this project's reconstruction of 0x13710a0 (unmapped/buffers/UnescapedText13710a0.h, from pull request 3979 by Ben Corbin, merged); the rest is an original reconstruction written from the pinned image listing; the walking pointer hex in AppendUnescaped is our own spelling, found by compiling variants.
+// Code origin: the steps for the Unicode escape are adapted from this project's reconstruction of 0x13710a0 (unmapped/buffers/UnescapedText13710a0.h, from pull request 3979 by Ben Corbin, merged); the rest is an original reconstruction written from the pinned image listing.
 // Obj128edf0, Function128edf0: from unmapped/support/Obj128edf0.h, labelled there
 // JsonTextDecoder, AppendCode, AppendUnescaped, UnescapedLetter, DecodeCharacter, kBackslash, kSlash, kUnicodeEscapeSize, Text, a_code, a_text, a_size, a_out, a_letter, a_position, a_escaped, hex: GUESS(low)
 // Adapted bodies: AppendCode, AppendUnescaped.
@@ -41,14 +41,14 @@ struct JsonTextDecoder
     }
 
     // inline: helper of DecodeCharacter.
-    // Appends the a_size characters at a_text, with every complete Unicode escape among them replaced by its character. Returns a_size.
+    // Appends the a_size characters at a_text, with every complete Unicode escape among them replaced by its character.
+    // Returns the number of characters it has read, which is all of them; the caller moves its own position on by that number.
     static std::size_t AppendUnescaped(const char* a_text, std::size_t a_size, Text& a_out)
     {
         const char* const end = a_text + a_size;
         for (const char* position = a_text; position != end; ++position) {
             if (*position == kBackslash && static_cast<std::size_t>(end - position) >= kUnicodeEscapeSize && position[1] == 'u') {
-                const char* hex = position;
-                hex += 2;
+                const char* hex = position + 2;  // the four digits stand behind the backslash and the u
                 AppendCode(Obj128edf0::Function128edf0(hex), a_out);
                 position = hex + 3;  // the last digit; the loop steps behind it
             } else {
@@ -97,7 +97,7 @@ struct JsonTextDecoder
         char       decoded;
         if (a_escaped) {
             if (character == 'u') {
-                a_position += AppendUnescaped(a_position - 1, kUnicodeEscapeSize, a_out) - 2;  // from the u to the last digit
+                a_position += AppendUnescaped(a_position - 1, kUnicodeEscapeSize, a_out) - 2;  // the backslash is already passed, and the loop of the caller steps over the last digit
                 a_escaped = false;
                 return;
             }
