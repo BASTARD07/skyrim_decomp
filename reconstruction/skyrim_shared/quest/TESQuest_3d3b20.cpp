@@ -9,7 +9,8 @@
 // Adapted bodies: ShutDown, StopAllScenes, FreeCurrentInstanceData and the array from the cited sibling sources (CC0-1.0); GetScriptEventSourceHolder from the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp
 #include "TESQuest_3d3b20.h"
 
-// The only holder, made on first use; the body is that of the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp.
+// The only holder, made on first use; the body is that of the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp. It stands here
+// again because this function takes these steps in place, while the other users of the header call the merged function.
 inline ScriptEventSourceHolder* GetScriptEventSourceHolder()
 {
     static ScriptEventSourceHolder holder;

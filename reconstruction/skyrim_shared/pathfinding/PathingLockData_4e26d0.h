@@ -13,7 +13,7 @@
 // Slot05, BSPathingStreamRead, a_door, a_cost, a_actor, a_lockData, a_crime, a_rhs, a_stream: GUESS(low)
 // DoorLock::unk00 to unk40: GUESS(low)
 // PathingDoor: from PathingDoor_4e1950.h; TESObjectREFR, Actor, TESBoundObject, BSTSmartPointer: from bsscript/Actor_6c5220.h; TESActorBase, TESBoundAnimObject: from bsscript/Actor_6ad970.h; labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 resembles Actor::GetActorBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 (GetActorBase, its name and its one-line body)
 #pragma once
 
 #include <cstddef>

@@ -26,6 +26,7 @@ void Character::SetSelectedPower(TESForm* a_newPower)
             const bool       isPower = spell->GetSpellType() == MagicSystem::SpellType::kPower ||
                                  spell->GetSpellType() == MagicSystem::SpellType::kLesserPower;
             spell->Preload();
+            // NOTE: original; the refused spell has been loaded and the old choice reported as unequipped, although it stays selected.
             if (!isPower) {
                 return;
             }

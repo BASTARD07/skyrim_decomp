@@ -3,6 +3,7 @@
 // Adapted bodies: CombatPathUtilities::CreatePath, from f4blk_1411f0000_7_o2.cpp:1276
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411f0000_7_o2.cpp:1276 (CombatPathUtilities::CreatePath)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included bsscript/Actor_6b6a90.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // WeightedPath, reference, path: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8ed2d0 CombatPathUtilities::CreatePath

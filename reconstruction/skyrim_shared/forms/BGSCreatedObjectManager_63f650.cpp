@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources, also through unmapped/support/ScatterTable_640b30.h; sibling-build symbol names through that header; run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, also through unmapped/support/ScatterTable_640b30.h; sibling-build symbol names through that header; run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_4_f4.cpp:293

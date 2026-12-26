@@ -5,11 +5,12 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4246c0 BSFaceGenAnimationData::Function4246c0
 // Adapted bodies: BSFaceGenAnimationData::Function4246c0 follows BSFaceGenAnimationData::SetExpressionKeyframes (momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:919, CC0-1.0), with the override flag, the comparison and the free list added;
-// BSFaceGenKeyframeMultiple::operator new follows skyrim/ai/movement/MovementMessageMovementTypeChange_7a70f0.h; BSSpinLockGuard::BSSpinLockGuard and BSSpinLockGuard::~BSSpinLockGuard follow CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// BSFaceGenKeyframeMultiple::operator new follows skyrim/ai/movement/MovementMessageMovementTypeChange_7a70f0.h
 #include "BSFaceGenAnimationData_4246c0.h"
 
-// Sets the expressions the face moves to. Without values, or when the face has them already, the target is dropped;
-// while the expression is overridden nothing changes.
+// Sets the expressions the face moves to. The target is dropped when there are no values or unk21A is set, also while the
+// expression is overridden. Otherwise an override leaves everything as it is; without one the target is dropped when the face
+// has the values already, and set when it has not.
 void BSFaceGenAnimationData::Function4246c0(const float* a_values)
 {
     AutoMemContext context(kFaceGenMemoryContext);

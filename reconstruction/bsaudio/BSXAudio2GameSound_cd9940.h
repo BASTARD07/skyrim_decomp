@@ -7,7 +7,13 @@
 // requests, beamEnd, soundMessageList, resourceID, soundType, flags, durationMilliseconds, staticAttenuation, systemAttenuation, volume, listenerDistance, priority, category, outputModel, frequency, freqVariance: CRASHLOGGER_PDB(59818@2026.10.24)
 // src, buffersSubmitted, buffersQueued, packetIndex, volumeCurve, curvePoints, lastUpdateTime, samplesPlayed, playbackPosition, sourceVoice, dspSettings, emitter, cone, dataOffset, streamPackets, BSISoundCategory, BSISoundOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGameSound::Copy, BSXAudio2GameSound::Copy, SetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSXAudio2DataSrc, BSAudioDataSrc, BSSoundMessage: from BSXAudio2DataSrc_cdbb60.h; BSTSmartPointer: from bsscript/Actor_6c5220.h; labelled there
+// BSXAudio2DataSrc, BSAudioDataSrc: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; partial views, up to the stream
+// BSAudioDataSrc::flags, BSSoundMessage: CRASHLOGGER_PDB(59818@2026.10.24)
+// spAsyncStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_6_f4.cpp:155 (the member spAsyncStream of the data)
+// BSResource::AsyncStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsUnk1BSet, IsStreamed, kUnk1BBit, kStreamedMask: GUESS(low)
+// BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h, labelled there
 // BSGameSound::Unk_00 to BSGameSound::Unk_18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unnamed virtual slots
 // X3DAUDIO_DISTANCE_CURVE, X3DAUDIO_DISTANCE_CURVE_POINT, X3DAUDIO_DSP_SETTINGS, X3DAUDIO_EMITTER, X3DAUDIO_CONE: from the generated CrashLogger headers included below
 // kFlag1, kFlag100, kFlag200, kFlag2000, g_emitterAzimuths3273b10, a_source, a_playable, a_flag, a_on, unkNN: GUESS(low)
@@ -22,14 +28,46 @@
 #include "generated/crashlogger_pdb/types/X3DAUDIO_DSP_SETTINGS.h"
 #include "generated/crashlogger_pdb/types/X3DAUDIO_EMITTER.h"
 
-#include "bsaudio/BSXAudio2DataSrc_cdbb60.h"
 #include "bscore/AutoMemContext.h"
+#include "bsscript/Actor_6c5220.h"
 #include "unmapped/support/FreeFunction_10c240.h"
 
 class BSISoundCategory;
 class BSISoundOutputModel;
 class IXAudio2SourceVoice;
+struct BSSoundMessage;
 struct StreamPacket;
+
+namespace BSResource
+{
+    class AsyncStream;
+}
+
+// The data of a sound, for the audio system named by the parameter.
+template <class T>
+class BSAudioDataSrc : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSAudioDataSrc();  // 00
+
+    bool IsUnk1BSet() const { return ((flags >> kUnk1BBit) & 1) != 0; }
+
+    // True when the data is read piece by piece while it plays.
+    bool IsStreamed() const { return (flags & kStreamedMask) != 0; }
+
+    static constexpr std::uint32_t kUnk1BBit = 27;
+    static constexpr std::uint32_t kStreamedMask = 0x3000000;
+
+    std::uint32_t                            flags;          // 0C
+    BSTSmartPointer<BSResource::AsyncStream> spAsyncStream;  // 10
+};
+
+class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc>
+{
+public:
+    ~BSXAudio2DataSrc() override;  // 00
+};
+static_assert(offsetof(BSXAudio2DataSrc, flags) == 0x0C, "BSXAudio2DataSrc::flags offset");
 
 class BSGameSound
 {

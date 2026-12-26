@@ -44,5 +44,6 @@ void TESObjectARMA::AddToBiped(TESObjectARMO* a_armor, const BSTSmartPointer<Bip
     }
 
     TESModel* const part = firstPerson ? &bipedModel1stPersons[a_sex] : &bipedModels[a_sex];
+    // NOTE: original; the body is needed here, although the choice of the texture above allows for none.
     a_biped->SetBipedPart(a_armor, this, part, skinTexture);
 }

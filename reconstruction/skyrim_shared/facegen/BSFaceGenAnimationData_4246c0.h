@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:919
-// BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared alike in bsaudio/BSAudioManager_ccc3d0.h and skyrim_shared/facegen/BSFaceGenAnimationData_4246c0.h, whose other headers each bring their own NiObject and cannot be included together
+// BSSpinLockGuard: from bscore/BSSpinLockGuard_ccc3d0.h, labelled there
 // SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h, labelled there
 // BSFaceGenAnimationData, NiExtraData, NiExtraData::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenAnimationData::transitionTargetKeyFrame, ::expressionKeyFrame, ::unk040, ::modifierKeyFrame, ::phenomeKeyFrame, ::customKeyFrame, ::unk0C0, ::unk0E0, ::unk100, ::unk120, ::unk140, ::unk160, ::unk180: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,29 +20,12 @@
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSSpinLockGuard_ccc3d0.h"
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../declarations/NiObject.h"
 #include "../world/SpinLock6437f0.h"
 #include "BSFaceGenKeyframeExclusive_430b50.h"
-
-// Holds a spin lock for the length of a scope.
-class BSSpinLockGuard
-{
-public:
-    // Takes the lock.
-    explicit BSSpinLockGuard(SpinLock6437f0& a_lock) :
-        _lock(a_lock)
-    {
-        _lock.Lock();
-    }
-
-    // Gives the lock back.
-    ~BSSpinLockGuard() { _lock.Unlock(); }
-
-private:
-    SpinLock6437f0& _lock;  // 00
-};
 
 // A list of facial values.
 class BSFaceGenKeyframeMultiple : public BSFaceGenKeyframe

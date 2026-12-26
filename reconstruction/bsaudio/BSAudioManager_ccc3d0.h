@@ -4,18 +4,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:632
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:106 resembles BSSoundMessage::BSSoundMessage (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSSoundMessage::SetSPData and BSSoundMessage::~BSSoundMessage follow the merged units bsaudio/BSSoundMessage_cd4510.cpp and bsaudio/BSSoundMessage_cd2750.cpp;
-// the constructor of BSSoundMessage follows src/f4global/f4g_141ace260.cpp:632 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); BSSpinLockGuard: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:105 and src/RE/B/BSAtomic.cpp:110 (MIT).
-// BSAudioManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the same text as in bsaudio/BSXAudio2DataSrc_cdbb60.h, whose smart pointers do not go together with gamebryo/nimain/NiPointer.h
+// the constructor of BSSoundMessage follows src/f4global/f4g_141ace260.cpp:632 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// BSAudioManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, up to the flags
 // BSSoundMessage, SOUND_MSG, frontQueue, messageQueues, flags, message, id, iData, pData, spData, next, prev: CRASHLOGGER_PDB(59818@2026.10.24); as in bsaudio/BSAudioManager_ccb540.h
 // BSSoundMessage::SetSPData, vector3, curve: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SoundMessageList, AddTail: CRASHLOGGER_PDB(59818@2026.10.24); as in bsaudio/BSAudioManager_ccb540.h, the compared bsaudio unit SoundMessageList_cd4e30 has a stand-in message
 // NewMessage, IsRunning, kFlagRunning, g_audioLock3273958, g_audioManager3273930: GUESS(low); as in bsaudio/BSAudioManager_ccb540.h
-// BSSpinLockGuard, _lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared alike in bsaudio/BSAudioManager_ccc3d0.h and skyrim_shared/facegen/BSFaceGenAnimationData_4246c0.h, whose other headers each bring their own NiObject and cannot be included together
+// BSSpinLockGuard: from bscore/BSSpinLockGuard_ccc3d0.h; SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h; labelled there
 // NiAVObject, NiPoint3, NiPointer: declared in gamebryo/nimain/NiAVObject_f23b90.h and the headers it includes
-// SpinLock6437f0: declared in skyrim_shared/world/SpinLock6437f0.h
 // QueueNiRefObjectForDeferredRelease: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functioncca610: GUESS(low); as in the merged bsscript/GameFunctions_351e70.h
-// uiStreamingThreshold: GUESS(low)
 // g_zeroPoint331c458: GUESS(low); the name most merged units give this global
 // Functionccc3d0, SOUND_MSG::Unk24, kMaxCurveValue, a_type, a_target, a_number, a_payload, a_object, a_vector, a_rhs, a_data, a_message, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, unkNN: GUESS(low)
 #pragma once
@@ -23,28 +20,11 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/world/SpinLock6437f0.h"
 #include "bscore/BSFixedString.h"
+#include "bscore/BSSpinLockGuard_ccc3d0.h"
 #include "gamebryo/nimain/NiAVObject_f23b90.h"
 #include "gamebryo/nimain/NiPointer.h"
-
-// Holds a spin lock for the length of a scope.
-class BSSpinLockGuard
-{
-public:
-    // Takes the lock.
-    explicit BSSpinLockGuard(SpinLock6437f0& a_lock) :
-        _lock(a_lock)
-    {
-        _lock.Lock();
-    }
-
-    // Gives the lock back.
-    ~BSSpinLockGuard() { _lock.Unlock(); }
-
-private:
-    SpinLock6437f0& _lock;  // 00
-};
+#include "skyrim_shared/world/SpinLock6437f0.h"
 
 // Keeps an object until it can be released safely.
 void QueueNiRefObjectForDeferredRelease(const NiPointer<NiRefObject>& a_object);  // callee at 0xeec430
@@ -141,8 +121,6 @@ extern SpinLock6437f0 g_audioLock3273958;  // data at 0x3273958
 class BSAudioManager
 {
 public:
-    static BSAudioManager* Functioncca610();  // callee at 0xcca610
-
     // Sends a sound five values from 0 to 100.
     void Functionccc3d0(std::uint32_t a_soundID, std::uint16_t a_value1, std::uint16_t a_value2, std::uint16_t a_value3, std::uint16_t a_value4,
                         std::uint16_t a_value5);  // compared: 0xccc3d0
@@ -155,15 +133,12 @@ public:
     // Whether the audio thread takes messages.
     bool IsRunning() const { return (flags & kFlagRunning) != 0; }
 
-    std::int32_t      frontQueue;            // 000
-    std::uint32_t     unk004;                // 004
-    SoundMessageList* messageQueues[2];      // 008
-    std::uint64_t     unk018[34];            // 018
-    std::uint32_t     unk128;                // 128
-    std::uint32_t     uiStreamingThreshold;  // 12C
-    std::uint64_t     unk130[7];             // 130
-    std::uint32_t     unk168;                // 168
-    std::uint32_t     flags;                 // 16C
+    std::int32_t      frontQueue;        // 000
+    std::uint32_t     unk004;            // 004
+    SoundMessageList* messageQueues[2];  // 008
+    std::uint64_t     unk018[42];        // 018
+    std::uint32_t     unk168;            // 168
+    std::uint32_t     flags;             // 16C
 };
 static_assert(offsetof(BSAudioManager, flags) == 0x16C, "BSAudioManager::flags offset");
 

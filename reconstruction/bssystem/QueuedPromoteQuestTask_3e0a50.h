@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140088e30.cpp:96 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140317520.cpp:55 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f2.cpp:32 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:163 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14079bb60.cpp:393 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:158 resembles BSTArray::QItems (only the message class from line 632 on was read in this file; this place was not opened and nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018b9d0.cpp:12
 // QueuedPromoteQuestTask, QueuedPromoteReferencesTask, BGSLocation, TESQuest, BGSStoryManagerTreeForm: EXE_RTTI STANDIN; partial views, class names and bases from the image
 // QueuedPromoteQuestTask::Run, QueuedPromoteReferencesTask::Run, BGSLocation::LoadPersistentRefChunk: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged bssystem/IOTask.h names the slot Run too
@@ -22,7 +23,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // ShutDown, StopAllScenes, FreeCurrentInstanceData, MoveItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastVisitorID, TESCondition, QUEST_DATA, questDelayTime, QUEST_DATA::flags, priority, questType, instanceData, currentInstanceID, aliases, refAliasMap, unk0A0, aliasAccessLock, TESQuest::data, eventID, executedStages, waitingStages, objConditions, storyManagerConditions, branchedDialogue, topics, scenes, textGlobals, currentStage, alreadyRun, formEditorID, startEventData, promoteTask, promotedRefs, BGSBaseAlias, BGSQuestInstanceText, BGSQuestObjective, BGSScene, BGSStoryEvent, TESTopic, begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function3d44b0, kFlagsChange, GetKeepInstance, firstObjective, nextObjective, formEditorIDLength, a_items, a_to, a_from, unkNN: GUESS(low)
+// Function3d44b0, kFlagsChange, GetKeepInstance, firstObjective, nextObjective, formEditorIDLength, a_items, a_to, a_from, a_freeMemory, unkNN: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:83 resembles TESQuest::GetKeepInstance (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402a0000_d_o2.cpp:783 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_9_o2.cpp:368 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -30,10 +31,9 @@
 // CreateRefHandleByAliasID, a_aliasID, a_count, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::Find, BSTArray::ConstructItems: GUESS(low); as in the merged bscore/BSTArray_ce0a20.h
 // BSTArray::RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_o2.cpp:471 (BSTArray::RemoveAt, with its clear written out)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_b_f4_mbsscraparray-bstarrayheap-bstarray.cpp:66 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4.cpp:359 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_d_f5_mbsintrusiverefcounted-bsuntypedpointerhandle-nipoint3ops-nipoint3-nirefobjectdecref.cpp:265 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_o2.cpp:471 (BSTArray::RemoveAt, which empties an array of one element with a clear that keeps the block)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:226 (read after the match; Clear has the same switch there)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b76b0.cpp:35 resembles BSTArray::RemoveAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402139a0.cpp:168 resembles BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402139a0.cpp:169 resembles BSTArrayIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -233,20 +233,20 @@ public:
     void RemoveAt(std::uint32_t a_index)
     {
         if (this->QSize() == 1) {
-            if (this->QBuffer()) {
-                this->iSize = 0;
-            }
+            Clear(false);
         } else {
             this->MoveItems(this->QBuffer(), a_index, a_index + 1, this->QSize() - a_index - 1, sizeof(T));
             --this->iSize;
         }
     }
 
-    // Removes all elements and gives the storage back.
-    void Clear()
+    // Removes all elements; the storage is given back as well, unless it is to be kept.
+    void Clear(bool a_freeMemory = true)
     {
         if (this->QBuffer()) {
-            this->Deallocate();
+            if (a_freeMemory) {
+                this->Deallocate();
+            }
             this->iSize = 0;
         }
     }

@@ -26,7 +26,8 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext& a_context) const
                 ObjectListIterInterface::ConstIterator       item = items->Begin();
                 const ObjectListIterInterface::ConstIterator end = items->End();
                 while (item != end) {
-                    // NOTE: original - the step comes first, so the first entry is passed over and the place after the last one is read.
+                    // NOTE: original - the step comes first, so the first entry is passed over and the place after the last one is read. The two
+                    // ends are compared in the merged unmapped/support/Obj451650.cpp and unmapped/support/FreeFunction_451680.cpp.
                     ++item;
                     const RefrPointer ref(item->GetRefOrContainer(targetContext));
                     if (ref) {
