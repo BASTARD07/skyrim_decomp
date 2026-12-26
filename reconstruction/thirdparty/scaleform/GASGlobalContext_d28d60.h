@@ -144,10 +144,10 @@ public:
     GASStringContext*    context;  // 10
 };
 
-// The functions that every script can call without naming an object.
+// A guess from their use: the functions that every script can call without naming an object.
 extern const NameFunction g_functions20cceb0[];
 
-// The script functions that become members of the global object one by one.
+// A guess from their use: the script functions that become members of the global object one by one.
 void Functiond199d0();
 void Functiond19af0();
 void Functiond1a800();
