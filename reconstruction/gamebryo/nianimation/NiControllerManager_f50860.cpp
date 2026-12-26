@@ -1,0 +1,28 @@
+// Source exposure: mixed (the pinned image listing; community headers).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xf50860 NiControllerManager::DeactivateSequence
+// Adapted bodies: DeactivateSequence: the removal follows the merged NiControllerManager_f52940.cpp
+#include "NiControllerManager_f50860.h"
+
+// Takes one element out of a set; the last one fills the gap.
+template <class T>
+inline void RemoveAt(NiTPrimitiveSet<T>& a_set, std::uint32_t a_index)
+{
+    a_set._data[a_index] = a_set._data[--a_set._size];
+}
+
+// Stops a sequence at once and takes it out of the active set; tells whether it was in the set.
+bool NiControllerManagerView_f50860::DeactivateSequence(NiControllerSequence* a_sequence)
+{
+    bool removed = false;
+    if (a_sequence->Deactivate(0.0f, false)) {
+        for (std::uint32_t i = 0; i < activeSequences._size && !removed; ++i) {
+            if (activeSequences._data[i] == a_sequence) {
+                RemoveAt(activeSequences, i);
+                removed = true;
+            }
+        }
+    }
+    return removed;
+}

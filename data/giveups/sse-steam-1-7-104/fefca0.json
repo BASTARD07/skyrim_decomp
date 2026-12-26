@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfefca0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one plain draft of the whole function"
+      ],
+      "still_differs": "the target has the code of the array store of 0xee3840 inlined",
+      "suspected_cause": "guess: the store of the array class is visible where this function is compiled",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
