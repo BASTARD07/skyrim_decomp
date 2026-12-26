@@ -1,0 +1,19 @@
+// Source exposure: mixed (image RTTI; community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: adapted from the merged twin 0x57fd40 (unmapped/support/FreeFunction_57fd40) and written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Menu_929ca0, Function929ca0, menu, name, functionID, target: GUESS(low) STANDIN; the menu is not identified
+// SetMember_cf8350, ~GFxValue, kTypeMask, kDisplayObject: declared and labelled in the included unmapped/support/FreeFunction_57fd40.h
+// Adapted bodies: the compared body is adapted from the merged twin 0x57fd40 (unmapped/support/FreeFunction_57fd40).
+#pragma once
+
+#include <cstdint>
+
+#include "unmapped/support/FreeFunction_57fd40.h"
+
+// A menu with the same two bases at the same places; which menu it is is not known.
+class Menu_929ca0 : public IMenu, public GFxFunctionHandler
+{
+};
+static_assert(sizeof(Menu_929ca0) == 0x40, "Menu_929ca0 bases size");
+
+void Function929ca0(Menu_929ca0* menu, const char* name, std::int32_t functionID, GFxValue& target);  // compared: 0x929ca0

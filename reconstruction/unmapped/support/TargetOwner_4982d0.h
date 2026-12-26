@@ -1,0 +1,23 @@
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; merged headers with CommonLibSSE-NG declarations, sibling fo4-private names and CrashLogger PDB names).
+// Code origin: adapted from the merged twin 0x4a1c40 (skyrim/ai/TESUseWeaponPackageData_4a1c40) and written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TargetOwner_4982d0, SetTarget, unk00, unk40, a_target: GUESS(low) STANDIN; the class is not identified
+// PackageTarget, CopyFrom: declared and labelled in the included headers
+// Adapted bodies: the compared body is adapted from the merged twin 0x4a1c40 (skyrim/ai/TESUseWeaponPackageData_4a1c40).
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "skyrim/ai/TESUseWeaponPackageData_4a1c40.h"
+
+// An object that keeps its own copy of a package target at 0x40.
+class TargetOwner_4982d0
+{
+public:
+    void SetTarget(PackageTarget* a_target);  // compared: 0x4982d0
+
+    std::uint8_t   unk00[0x40];  // 00
+    PackageTarget* unk40;        // 40
+};
+static_assert(offsetof(TargetOwner_4982d0, unk40) == 0x40, "TargetOwner_4982d0::unk40 offset");
