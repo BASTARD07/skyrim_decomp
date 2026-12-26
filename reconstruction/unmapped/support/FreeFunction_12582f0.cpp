@@ -7,6 +7,7 @@
 
 #include <string>
 
+// noinline: 0x12582f0 calls std::string::assign out of line at 0x10d1b0 and the comparator binds the call.
 extern template std::string& std::string::assign(const char*, std::size_t);
 
 // Copies the log text, removes any trailing newline, and logs it through the sink matching a_entry->level.

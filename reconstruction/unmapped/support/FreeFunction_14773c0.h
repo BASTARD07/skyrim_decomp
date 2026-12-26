@@ -15,14 +15,14 @@
 #include "FreeFunction_13fbc70.h"
 #include "RangeItem1264fd0.h"
 
-// callee at 0x1264fd0, declared only: destroys a range of RangeItem1264fd0 elements
+// noinline: 0x14773c0 calls this std::_Destroy_range instantiation out of line at 0x1264fd0 and the comparator binds the call.
 extern template void std::_Destroy_range<HookAllocator1281c90<RangeItem1264fd0>>(
     RangeItem1264fd0* a_first, RangeItem1264fd0* a_last, HookAllocator1281c90<RangeItem1264fd0>& a_allocator);
 
 // Wraps Obj_13fbc70 destruction via callee at 0x13fbc70.
 struct Member160_14773c0;
 
-// noexcept: the target's exception data marks callee 0x13fbc70 as non-throwing.
+// noexcept: 0x14773c0 places the call to 0x13fbc70 inside a terminate EH state in the target exception data.
 void Destroy13fbc70(Member160_14773c0* a_obj) noexcept;  // callee at 0x13fbc70
 
 struct Member160_14773c0
@@ -33,7 +33,7 @@ struct Member160_14773c0
     };
     bool activeD8;
 
-    // noexcept: the target's exception data marks callee 0x13fbc70 as non-throwing.
+    // noexcept: 0x14773c0 places this destructor teardown inside a terminate EH state in the target exception data.
     ~Member160_14773c0() noexcept
     {
         Destroy13fbc70(this);

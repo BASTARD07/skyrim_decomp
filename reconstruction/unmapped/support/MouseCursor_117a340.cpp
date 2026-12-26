@@ -11,6 +11,7 @@ void MouseCursor_117a340::ProcessMouseMove(const MouseMoveEvent_117a340* a_event
     if (g_useSystemCursor_117a340) {
         Point_117a340 pt;
         GetCursorPos(&pt);
+        // NOTE: original leaves info.cbSize uninitialized before calling GetWindowInfo.
         WindowInfo_117a340 info;
         if (GetWindowInfo(GetForegroundWindow(), &info)) {
             cursorX = static_cast<float>(pt.x - info.rcClient.left);

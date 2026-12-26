@@ -5,6 +5,7 @@
 // Adapted bodies: none.
 #include "CompiledScriptLoader_14a50a0.h"
 
+// noinline: 0x14a50a0 calls this SetAtImpl instantiation out of line and the comparator binds the call.
 extern template bool BSTScatterTable<ScatterTableTraits_14a7760>::SetAtImpl<NoOpPreviousValueFunctor>(const BSFixedString&, const bool&, NoOpPreviousValueFunctor&);
 
 // Reads the count and each (name, flag) pair into a_object->userFlags, logging fatal errors on read failure.

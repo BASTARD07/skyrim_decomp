@@ -39,4 +39,5 @@ static_assert(offsetof(Element1288480, unk10) == 0x10, "Element1288480::unk10 of
 static_assert(offsetof(Element1288480, unk20) == 0x20, "Element1288480::unk20 offset");
 static_assert(sizeof(Element1288480) == 0x58, "Element1288480 size");
 
+// noinline: 0x1288480 calls this std::_Allocate instantiation out of line at 0x10ec50 and the comparator binds the call.
 extern template void* std::_Allocate<16, std::_Default_allocate_traits, 0>(std::size_t);

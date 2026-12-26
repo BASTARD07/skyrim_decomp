@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed through BSNavmeshMath_11fa5f0.h; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NavMesh_11e38d0, NavMeshTriangle_11e38d0, NavMeshVisitor_11e38d0, Point3_11e38d0, TestTriangle, GetTriangleVertices, Slot00, Visit, vertices, triangles, unk00, unk18, vertexIndices, unk06, a_triangleIndex, a_location, a_visitor, a_zDiff, a_v0, a_v1, a_v2, a_mesh, a_hitPoint: GUESS(low) STANDIN; partial views
+// NavMesh_11e38d0, NavMeshTriangle_11e38d0, NavMeshVisitor_11e38d0, Point3_11e38d0, TestTriangle, Visit, vertices, triangles, unk00, unk18, vertexIndices, unk06, a_triangleIndex, a_location, a_visitor, a_zDiff, a_v0, a_v1, a_v2, a_mesh, a_hitPoint: GUESS(low) STANDIN; partial views
 // BSNavmeshMath_11fa5f0, NiPoint3_11fa5f0: declared and labelled in BSNavmeshMath_11fa5f0.h
 // Adapted bodies: none.
 #pragma once
