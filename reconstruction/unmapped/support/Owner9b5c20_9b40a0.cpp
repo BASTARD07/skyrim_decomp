@@ -21,11 +21,8 @@
 // CI hash: 0x9b4dd0 ?GetStrings9b4dd0@Owner9b5c20@@QEAA_NIAEAVBSFixedString@@0@Z
 // CI hash: 0x9b4f30 ?GetStrings9b4f30@Owner9b5c20@@QEAA_NIAEAVBSFixedString@@0@Z
 // CI hash: 0x9b5090 ?GetStrings9b5090@Owner9b5c20@@QEAA_NIAEAVBSFixedString@@0@Z
-// Labels: Owner9b5c20_9b40a0.h.
 // kEntryContext, a_first, a_second, found: GUESS(low)
-// BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSFixedString, Copy: from bscore/BSFixedString.h, labelled there
-// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// BSSpinLockGuard, BSFixedString, Copy, MemoryContextScope: from bscore/BSSpinLockGuard_14b8dd0.h, bscore/BSFixedString.h and bscore/MemoryContextScope.h, labelled there
 // ClassTypeLeaf545380, QClassType: from unmapped/leaves/ClassTypeLeaf545380.h, labelled there
 // Owner9b5c20, Value9b7a00, Value9b9000, Entry9b5c20, table70, tableA8, lockA0, lockD8, pair, unk00, unk08, unk10, unk18, first, second, GetOrAdd9b5d90, GetOrAdd9b5ed0: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
 // Adapted bodies: none
