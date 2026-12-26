@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; CrashLogger PDB names; FO3 and FO4 sibling files noted below, not opened while drafting).
+// Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; CrashLogger PDB names; sibling files of momusdigital/f3_decomp and momusdigital/f4_decomp noted below, not opened while drafting).
 // Code origin: the body and declaration are from zlib 1.2.7 (pinned revision below).
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // scan_tree: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
