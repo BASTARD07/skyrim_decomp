@@ -69,7 +69,10 @@ virtual void        UpdateTransformAndBounds(NiUpdateData& a_data);
 virtual void        PreAttachUpdate(NiNode* a_parent, NiUpdateData& a_data);
 virtual void        PostAttachUpdate();
 virtual void        OnVisible(NiCullingProcess& a_process);
- NiNode* parent; };
+ NiNode* parent;
+    std::uint8_t unknown38[0xBC];
+    std::uint32_t flags;  // F4
+};
 class NiNode : public NiAVObject { public:
 virtual void AttachChild(NiAVObject* a_child, bool a_firstAvail = false);
 virtual void InsertChildAt(std::uint32_t a_idx, NiAVObject* a_child);
