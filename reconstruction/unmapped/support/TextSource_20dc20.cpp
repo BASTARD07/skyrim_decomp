@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included BSFixedString.h and MemoryContextScope.h, community headers and the names that those headers label).
+// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x20dc20 TextSource::GetText
@@ -14,7 +14,7 @@ void TextSource::GetText(BSFixedString& a_text, const TextSource& a_source, std:
         a_text.Copy(ClassTypeLeaf17eed0::QClassType());
     } else {
         const BSFixedString key(a_source.name);
-        TextList20dc20* const texts = g_texts2079578.Find(key, g_extension2079530, g_keepLoaded20795c8);
+        TextList20dc20* const texts = g_texts2079578.Find(key, g_extension2079530, g_flag20795c8);
         texts->GetEntry(a_index, a_text);
     }
 }
