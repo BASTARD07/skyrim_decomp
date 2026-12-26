@@ -19,7 +19,7 @@ void Owner552f10::Function552f10(void* a_arg)
         AutoMemContext inner(0x3A);
         event_source_send::BSAutoLock<BSSpinLock> lock(target->lock);
         if (target->index < target->count) {
-            query.Function549350(&target->GetEntries()[target->index]);
+            query.Function549350(&target->GetEntries()[target->index].record);
         }
     }
 }
