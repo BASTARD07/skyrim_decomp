@@ -2,7 +2,7 @@
 // Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_b_f4.cpp:622
-// ActorValue, ActorValue::kStamina, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kReanimate, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kCruising, FLY_STATE::kPerching, KNOCK_STATE_ENUM, KNOCK_STATE_ENUM::kNormal, SIT_SLEEP_STATE, WEAPON_STATE, WEAPON_STATE::kDrawn, ActorValueOwner::GetActorValue, IMovementState::DoGetMovementSpeed, ActorState1::movingBack, ActorState1::movingForward, ActorState1::movingRight, ActorState1::movingLeft, ActorState1::unk*, ActorState1::walking, ActorState1::running, ActorState1::sprinting, ActorState1::sneaking, ActorState1::swimming, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, ActorState2::talkingToPlayer, ActorState2::forceRun, ActorState2::forceSneak, ActorState2::headTracking, ActorState2::reanimating, ActorState2::weaponState, ActorState2::wantBlocking, ActorState2::flightBlocked, ActorState2::recoil, ActorState2::allowFlying, ActorState2::staggered, ActorState2::unk*, ActorState::kSwimming, ActorState::GetAttackState, ActorState::actorState1, ActorState::actorState2, a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValue, ActorValue::kHealth, ActorValue::kMagicka, ActorValue::kStamina, ActorValue::kVoicePoints, ActorValue::kDragonSouls, ACTOR_VALUE_MODIFIER, ACTOR_VALUE_MODIFIER::kDamage, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kReanimate, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kCruising, FLY_STATE::kPerching, KNOCK_STATE_ENUM, KNOCK_STATE_ENUM::kNormal, SIT_SLEEP_STATE, WEAPON_STATE, WEAPON_STATE::kDrawn, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, IMovementState::DoGetMovementSpeed, ActorState1::movingBack, ActorState1::movingForward, ActorState1::movingRight, ActorState1::movingLeft, ActorState1::unk*, ActorState1::walking, ActorState1::running, ActorState1::sprinting, ActorState1::sneaking, ActorState1::swimming, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, ActorState2::talkingToPlayer, ActorState2::forceRun, ActorState2::forceSneak, ActorState2::headTracking, ActorState2::reanimating, ActorState2::weaponState, ActorState2::wantBlocking, ActorState2::flightBlocked, ActorState2::recoil, ActorState2::allowFlying, ActorState2::staggered, ActorState2::unk*, ActorState::kSwimming, ActorState::GetAttackState, ActorState::actorState1, ActorState::actorState2, a_akValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // ActorValueOwner::Slot*, IMovementState::Slot*, ActorState::kSprinting, ActorState::Slot*, IPostAnimationChannelUpdateFunctor::Slot*, a_bits: GUESS(low)
 // IMovementState::GetMovementHeading: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -14,7 +14,16 @@
 
 enum class ActorValue : std::uint32_t
 {
-    kStamina = 26
+    kHealth = 24,
+    kMagicka = 25,
+    kStamina = 26,
+    kVoicePoints = 37,
+    kDragonSouls = 133
+};
+
+enum class ACTOR_VALUE_MODIFIER : std::int32_t
+{
+    kDamage = 2
 };
 
 enum class ACTOR_LIFE_STATE : std::uint32_t
@@ -52,7 +61,7 @@ class ActorValueOwner
 public:
     virtual ~ActorValueOwner();  // 00
     virtual float GetActorValue(ActorValue a_akValue);  // 01
-    virtual void Slot02();  // 02
+    virtual float GetPermanentActorValue(ActorValue a_akValue);  // 02
     virtual void Slot03();  // 03
     virtual void Slot04();  // 04
     virtual void Slot05();  // 05
