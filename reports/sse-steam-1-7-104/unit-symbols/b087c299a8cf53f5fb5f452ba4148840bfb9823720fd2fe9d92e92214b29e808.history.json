@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b087c299a8cf53f5fb5f452ba4148840bfb9823720fd2fe9d92e92214b29e808.json",
+  "versions": [
+    {
+      "sha256": "b087c299a8cf53f5fb5f452ba4148840bfb9823720fd2fe9d92e92214b29e808",
+      "base": null,
+      "added": [
+        "?Function10ae7f0@bhkConvexVerticesShape@@QEBAIAEAVNiStream@@@Z",
+        "?LoadArray@@YAXAEAVNiStream@@AEAUVectorArray@@@Z"
+      ]
+    }
+  ]
+}

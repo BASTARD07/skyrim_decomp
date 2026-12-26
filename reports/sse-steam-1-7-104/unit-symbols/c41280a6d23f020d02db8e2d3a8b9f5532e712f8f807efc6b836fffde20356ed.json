@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveAction@hkpWorld@@QEAAPEAVhkpAction@@PEAV2@H@Z": {
+      "rva": 11921792,
+      "size": 138
+    },
+    "?RemoveActionNow@hkpWorld@@QEAAXPEAVhkpAction@@@Z": {
+      "rva": 12068864,
+      "size": null
+    },
+    "?FireActionRemoved@@YAXPEAVhkpWorld@@PEAVhkpAction@@@Z": {
+      "rva": 11970976,
+      "size": null
+    },
+    "?FireActionRemoved@@YAXPEAVhkpAction@@@Z": {
+      "rva": 12067168,
+      "size": null
+    },
+    "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ": {
+      "rva": 11912160,
+      "size": null
+    },
+    "?ExecutePendingOperations@hkpWorld@@QEAAXXZ": {
+      "rva": 11912192,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveAction@hkpWorld@@QEAAPEAVhkpAction@@PEAV2@H@Z",
+        "rva": "0xb5e980",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveActionNow@hkpWorld@@QEAAXPEAVhkpAction@@@Z",
+        "rva": "0xb82800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FireActionRemoved@@YAXPEAVhkpWorld@@PEAVhkpAction@@@Z",
+        "rva": "0xb6a9a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FireActionRemoved@@YAXPEAVhkpAction@@@Z",
+        "rva": "0xb82160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ",
+        "rva": "0xb5c3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecutePendingOperations@hkpWorld@@QEAAXXZ",
+        "rva": "0xb5c400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

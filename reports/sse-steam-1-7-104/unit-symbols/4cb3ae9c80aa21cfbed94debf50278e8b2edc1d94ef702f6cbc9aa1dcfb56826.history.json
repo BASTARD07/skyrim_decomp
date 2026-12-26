@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4cb3ae9c80aa21cfbed94debf50278e8b2edc1d94ef702f6cbc9aa1dcfb56826.json",
+  "versions": [
+    {
+      "sha256": "4cb3ae9c80aa21cfbed94debf50278e8b2edc1d94ef702f6cbc9aa1dcfb56826",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?SwizzleMember@hkDataArrayNative@@QEBAPEAV1@PEBD@Z",
+        "?GetMemberByName@hkClass@@QEBAPEBVhkClassMember@@PEBD@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?GetCstyleArraySize@hkClassMember@@QEBAHXZ",
+        "?GetStructClass@hkClassMember@@QEBAPEBVhkClass@@XZ",
+        "??_7hkDataArrayNative@@6B@",
+        "?GetStoredSize@@YAHHHPEBVhkClass@@H@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/55691daf14c31f3b81882c35e6bfbe8aa4b8c04b230c7094a57900098ef8bcb2.json",
+  "versions": [
+    {
+      "sha256": "55691daf14c31f3b81882c35e6bfbe8aa4b8c04b230c7094a57900098ef8bcb2",
+      "base": null,
+      "added": [
+        "?SetMousePosition@hkpMouseSpringAction@@QEAAXAEBUhkVector4@@@Z",
+        "?g_absMask@@3T__m128@@B",
+        "?g_equalTolerance@@3T__m128@@B",
+        "?Activate@hkpRigidBody@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24c912c7283c385afd534e7296c9f02e86bbfa5f6a84e505031cf1221836225e.json",
+  "versions": [
+    {
+      "sha256": "24c912c7283c385afd534e7296c9f02e86bbfa5f6a84e505031cf1221836225e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RestoreSaveData@@YAXPEAVhkbCharacter@@PEAX@Z",
+        "??_7SaveDataRestoreFunctor@@6B@",
+        "?TraverseGraph@@YAXAEBUTraversalOptions@@PEAVhkbCharacter@@AEAVNodeFunctor@@@Z",
+        "??1SaveDataRestoreFunctor@@UEAA@XZ"
+      ]
+    }
+  ]
+}
