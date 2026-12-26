@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xde78e0 GFixedSizeHash<Key_de78e0>::operator()
 // CI hash: 0xde78e0 ??R?$GFixedSizeHash@UKey_de78e0@@@@QEBA_KAEBUKey_de78e0@@@Z
-// Adapted bodies: GFixedSizeHash::operator() and SDBM_Hash come from GHashSetBase.h, which names their CommonLibSSE-NG files and lines.
+// Adapted bodies: none. The hash comes from the included header GHashSetBase.h, which names its sources.
 // GFixedSizeHash, UPInt: from GHashSetBase.h, labelled there
 // Key_de78e0, unk00, unk08: STANDIN GUESS(low)
 #include "Key_de78e0.h"
