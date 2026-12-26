@@ -2,7 +2,7 @@
 // Code origin: declarations written by hand from the community headers and the local listings; a minimal stand-in layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// Declarations derived from powerof3/CommonLibSSE are under that project's licence, named in the SPDX line above.
 // 0x151e2e0 BSShaderAccumulator::StartAccumulating
 // 0x151ef00 BSShaderAccumulator::FinishAccumulatingPostResolveDepth
 // BSShaderAccumulator, NiAccumulator: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) EXE_RTTI

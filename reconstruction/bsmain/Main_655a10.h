@@ -12,7 +12,8 @@
 // SceneGraph::SceneGraph, ShadowSceneNode::ShadowSceneNode, BSFogProperty::BSFogProperty, BSClearZNode::BSClearZNode, BSParticleSystemManager::BSParticleSystemManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // SceneGraph::camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SceneGraph::customNearDistance, ::customFarDistance, ::useCustomNear, ::useCustomFar: CRASHLOGGER_PDB(59818@2026.10.24); as in gamebryo/nimain/SceneGraph.h
-// BSClearZNode::flag128, ::flag129, ::pad12A, ::value12C, ::value130: GUESS(low); named as in unmapped/support/BSClearZNode_1563b90.h
+// BSClearZNode::flag128, ::flag129, ::value12C, ::value130: GUESS(low); named as in unmapped/support/BSClearZNode_1563b90.h
+// BSClearZNode::unk12A: GUESS(low)
 // BSParticleSystemManager::member128, ::entry140: GUESS(low); named as in unmapped/support/BSParticleSystemManager_fef480.h
 // BSFogProperty::SetNearFarFromScale: GUESS(low); named as in gamebryo/nimain/BSFogProperty_155c410.h
 // BSFogProperty::operator new, ::fogFlags, SceneGraph::unk130, ShadowSceneNode::unk128, ::unk218, ::unk219, BSFogProperty::unk32, g_lodRootNode3230498, g_waterLODRoot3230510, g_objectLODRoot3230508, g_defaultPort20d6868, g_shadowSceneNode20d68b8, g_value20d6848, g_value20b5e78, g_flag32303b1, g_setting20d0360, g_grassManagerStorage32314c0, Function14ec020, GetChildAt, a_node, a_index, a_name, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_scale, a_arg, a_fog, a_size, kText_1914400, kText_19060c0, kText_182af30, kText_17f0de4, kText_19144dc, kText_1914408, kText_1914410, kText_1914418, kText_1914428, kText_1914438, kText_1914448, kSceneMemoryContext, kGrassMemoryContext, kDrawAll, context, grassContext, shadowNode, landLODNode, distantRefLODNode, treesNode, particles, updateData: GUESS(low)
@@ -57,7 +58,7 @@ public:
 static_assert(offsetof(SceneGraph, camera) == 0x128, "SceneGraph::camera offset");
 static_assert(sizeof(SceneGraph) == 0x150, "SceneGraph size");
 
-// The node below which everything lit and shadowed hangs.
+// What the code uses of the shadow scene node.
 class ShadowSceneNode : public NiNode
 {
 public:
@@ -98,7 +99,7 @@ public:
 
     bool          flag128;   // 128
     bool          flag129;   // 129
-    std::uint16_t pad12A;    // 12A
+    std::uint16_t unk12A;    // 12A
     float         value12C;  // 12C
     float         value130;  // 130
 };

@@ -87,7 +87,7 @@
 // NiAVObject::Cull: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiNode::Functionee2d60, GetCenter, GetFlag, SetFlag, SetParent: GUESS(low)
 // NiAlphaProperty, NiCullingProcess, NiExtraData, NiLines, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObjectNET::SetName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// NiObjectNET::SetName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); used with the author's permission as reported by the maintainer
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
 // kHidden, kAlwaysDraw, kFixedBound, kNoDismemberValidity, kMaterialsApplied, NiAVObject::SetAppCulled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetAlwaysDraw, SetFixedBound, SetMaterialsApplied, a_cull, a_fixed: GUESS(low)

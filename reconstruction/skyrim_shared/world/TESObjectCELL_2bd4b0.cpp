@@ -31,7 +31,7 @@ NiNode* TESObjectCELL::GetOrCreateCell3D()
         center.y += 2048.0f;
         center.z = 0.0f;
         box->SetCenter(center);
-        // Presumably half the width of the cell, 2048 units, and a margin of 1024 units on every side.
+        // The size of the box: 3072 units in x and in y, none in z.
         box->size.x = 3072.0f;
         box->size.y = 3072.0f;
         box->size.z = 0.0f;

@@ -18,6 +18,7 @@
 // NiTPointerList, NiBound, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low)
+// BSMultiBound::operator new, BSMultiBound::BSMultiBound: GUESS(low); the allocation is written as NiTListItem has it in this header
 // BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
 // NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundShape::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
