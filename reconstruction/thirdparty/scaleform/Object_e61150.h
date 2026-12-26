@@ -53,6 +53,7 @@ public:
         return g_globalHeap->AllocAutoHeap(a_owner, a_size, &info);
     }
 
+    // Starts with an empty name and all numbers zero.
     Block_e609b0() : unk18(0), unk1C(0), unk20(0), unk28(0), unk30(0), unk38(0), unk40(0) {}
     ~Block_e609b0() override;  // 00
 

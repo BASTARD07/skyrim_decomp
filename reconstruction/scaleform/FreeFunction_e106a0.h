@@ -33,7 +33,9 @@ class ImageFilterLut
 {
 public:
     unsigned int GetDiameter() const { return Diameter; }
+    // The offset of the first tap from the source position.
     int          GetStart() const { return Start; }
+    // The weights, one run of taps for each subpixel phase.
     const short* GetWeightArray() const { return WeightArray.weights; }
 
 private:
@@ -52,6 +54,7 @@ struct PixelFilterRGBA32
         TargetBytes = 4
     };
 
+    // Copies the four bytes of one pixel.
     static void CopySrcPixel(unsigned char* output, const unsigned char* input)
     {
         output[0] = input[0];
@@ -60,6 +63,7 @@ struct PixelFilterRGBA32
         output[3] = input[3];
     }
 
+    // Weighs the taps and writes one pixel with each channel held between 0 and 255.
     static void Filter(unsigned char* output, const unsigned char* input, const short* table, int phase, int tapCount)
     {
         int total[4] = {ImgFilterScale / 2, ImgFilterScale / 2, ImgFilterScale / 2, ImgFilterScale / 2};

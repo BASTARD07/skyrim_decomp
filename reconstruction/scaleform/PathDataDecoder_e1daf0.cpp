@@ -12,6 +12,7 @@
 // Adapted bodies: <ReadEdge>, from src/f4staging/f4blk_142300000_e_gs.cpp (0x14230efa0) and src/f4staging/f4blk_142300000_f_gs.cpp (0x14230f5f0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "PathDataDecoder_e1daf0.h"
 
+// Reads the bytes of one edge and unpacks them by the type in the low four bits.
 template <class Data>
 std::uint32_t PathDataDecoder<Data>::ReadEdge(std::uint32_t a_pos, std::int32_t* a_edge) const
 {

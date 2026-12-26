@@ -20,7 +20,9 @@ extern "C" const std::uint8_t FlatPathEdgeSizes[16];  // rva: 0x1a3e068
 // Encoded path bytes held in pages.
 struct PagedPathData
 {
+    // The byte at a position, counted across the pages.
     std::uint8_t ValueAt(std::size_t a_idx) const { return pages[a_idx >> 12][a_idx & 0xfff]; }
+    // The table of edge sizes that goes with paged data.
     static const std::uint8_t* EdgeSizes() { return PagedPathEdgeSizes; }
 
     std::uint64_t  unk00[3];  // 00
@@ -31,7 +33,9 @@ static_assert(offsetof(PagedPathData, pages) == 0x18, "PagedPathData::pages offs
 // Encoded path bytes held in one block.
 struct FlatPathData
 {
+    // The byte at a position of the block.
     std::uint8_t ValueAt(std::size_t a_idx) const { return data[a_idx]; }
+    // The table of edge sizes that goes with data in one block.
     static const std::uint8_t* EdgeSizes() { return FlatPathEdgeSizes; }
 
     const std::uint8_t* data;  // 00
