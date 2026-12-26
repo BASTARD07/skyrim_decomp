@@ -7093,9 +7093,10 @@ class Bot:
         try:
             with self.root_lock:
                 self.fetch_main_and_pr(number)
-                if self.run(['git', 'merge-base', '--is-ancestor', 'origin/main', head], check=False).returncode != 1:
+                main = self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()
+                if self.run(['git', 'merge-base', '--is-ancestor', main, head], check=False).returncode != 1:
                     return False
-            sha = self.merge_main_into_branch(pr, push_error=True)
+            sha = self.merge_main_into_branch(pr, push_error=True, refresh_main=main)
         except (GhFailure, HeadMoved):
             raise
         except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
@@ -9910,13 +9911,14 @@ class Bot:
                 names.append(line)
         return names
 
-    def merge_main_into_branch(self, pr, *, dedupe=False, push_error=False):
+    def merge_main_into_branch(self, pr, *, dedupe=False, push_error=False, refresh_main=None):
         """Merge origin/main into the contributor's branch and push the merge commit; the new head SHA, else None.
 
-        Never rebases or force-pushes, so the author's commits stay as they are. Done in a scratch worktree
-        whose merge is aborted unless every conflicting file is under reconstruction/ (or a near-miss record) and every conflict is a
-        header comment block (or record file) that can be resolved mechanically. Duplicate cleanup is staged in the
-        same scratch merge so the contributor's branch receives the complete repair at once.
+        Never rebases or force-pushes, so the author's commits stay as they are. A clean CI refresh can merge the
+        trees directly when main is still the commit checked for ancestry. Other merges use a scratch worktree
+        and abort unless every conflict is a header comment block under reconstruction/ or a near-miss record
+        that can be resolved mechanically. Duplicate cleanup is staged in the same scratch merge so the
+        contributor's branch receives the complete repair at once.
         """
         number, head = pr['number'], pr['headRefOid']
         info = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
@@ -9930,9 +9932,42 @@ class Bot:
         url = branch_url(owner['login'], repo['name'])
         scratch = self.work / 'merge-scratch' / f'pr{number}'
         git = ['git', '-c', f'core.hooksPath={os.devnull}', '-c', 'merge.conflictStyle=diff3']
+
+        def push(sha, cwd):
+            if not re.fullmatch(r'[0-9a-f]{40}', sha):
+                raise Stop('missing or invalid merge commit for branch update')
+            # The author's branch is never forced: a push that lost a race to a new commit is simply refused,
+            # and the fresh head is looked at on the next tick. gh's credentials, since a fork needs them.
+            pushed = self.run([*git, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
+                               'push', '--quiet', url, f'{sha}:refs/heads/{info["headRefName"]}'], cwd=cwd,
+                              check=False, pr_number=number)
+            if pushed.returncode == 0 and self.pr_claims is not None:
+                self.note_claim_activity(number)
+            if pushed.returncode and push_error:
+                # A refused push (auth, network or a race with the author) is the bot's attempt failing, not a
+                # conflict the author left.
+                raise Stop(f'pushing the merge of main to PR #{number} failed')
+            if pushed.returncode:
+                return None
+            self.carry_review(number, head, sha)
+            return sha
+
+        message = MAIN_MERGE_MESSAGE.format(branch=info['headRefName'])
         with self.root_lock:
             self.fetch_pr(number, head)
             main = self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()
+        if main == refresh_main and not dedupe:
+            # A checkout and its removal dominate a clean refresh. Keep the worktree for conflicts and
+            # for signed commits: commit-tree does not honour commit.gpgSign by itself.
+            signing = self.run([*git, 'config', '--bool', '--default=false', 'commit.gpgSign'], check=False)
+            if not signing.returncode and signing.stdout.strip() == b'false':
+                merged = self.run([*git, 'merge-tree', '--write-tree', '--no-messages', head, main], check=False)
+                tree = merged.stdout.decode(errors='replace').strip()
+                if (not merged.returncode and re.fullmatch(r'[0-9a-f]{40}', tree)
+                        and self.merge_keeps_pr_files(tree, head, main)):
+                    commit = self.run([*git, 'commit-tree', tree, '-p', head, '-p', main, '-m', message])
+                    return push(commit.stdout.decode().strip(), self.root)
+        with self.root_lock:
             self.run(['git', 'worktree', 'prune'], check=False)
             if scratch.exists():
                 shutil.rmtree(scratch, ignore_errors=True)
@@ -9940,7 +9975,6 @@ class Bot:
             scratch.parent.mkdir(parents=True, exist_ok=True)
             self.run([*git, 'worktree', 'add', '--quiet', '--detach', scratch, head])
         try:
-            message = MAIN_MERGE_MESSAGE.format(branch=info['headRefName'])
             merge = self.run([*git, 'merge', '--no-ff', '--no-commit', main], cwd=scratch,
                              check=False)
             if merge.returncode:
@@ -10001,21 +10035,7 @@ class Bot:
                 return None
             if dedupe:
                 self.check_head(number, head, 'push duplicate RVA repair')
-            # The author's branch is never forced: a push that lost a race to a new commit is simply refused,
-            # and the fresh head is looked at on the next tick. gh's credentials, since a fork needs them.
-            pushed = self.run([*git, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
-                               'push', '--quiet', url, f'HEAD:refs/heads/{info["headRefName"]}'], cwd=scratch,
-                              check=False, pr_number=number)
-            if pushed.returncode == 0 and self.pr_claims is not None:
-                self.note_claim_activity(number)
-            if pushed.returncode and push_error:
-                # A refused push (auth, network or a race with the author) is the bot's attempt failing, not a
-                # conflict the author left.
-                raise Stop(f'pushing the merge of main to PR #{number} failed')
-            if pushed.returncode:
-                return None
-            self.carry_review(number, head, sha)
-            return sha
+            return push(sha, scratch)
         finally:
             with self.root_lock:
                 self.run(['git', 'worktree', 'remove', '--force', scratch], check=False)
