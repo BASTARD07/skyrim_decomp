@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6c6178e5bb430185e8bb3296a16d109e59fe041894001dd74d1b7804aab0e070.json",
+  "versions": [
+    {
+      "sha256": "6c6178e5bb430185e8bb3296a16d109e59fe041894001dd74d1b7804aab0e070",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Add@?$InlineVector139c0d0@UItem1455f70@@$02@@QEAAX$$QEAUItem1455f70@@@Z",
+        "?push_back@?$vector@UItem1455f70@@U?$HookAllocator12655f0@UItem1455f70@@@@@std@@QEAAX$$QEAUItem1455f70@@@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?text1acf9a0@@3QBDB",
+        "?text1acf9f0@@3QBDB",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "?_Reallocate_exactly@?$vector@UItem1455f70@@U?$HookAllocator12655f0@UItem1455f70@@@@@std@@AEAAX_K@Z",
+        "??0?$ItemText139b460@$0CI@@@QEAA@$$QEAU0@@Z",
+        "??0?$ItemText139b460@$0BJA@@@QEAA@$$QEAU0@@Z",
+        "??$_Emplace_reallocate@UItem1455f70@@@?$vector@UItem1455f70@@U?$HookAllocator12655f0@UItem1455f70@@@@@std@@QEAAPEAUItem1455f70@@QEAU2@$$QEAU2@@Z",
+        "??1Item1455f70@@QEAA@XZ",
+        "?_Xlength@?$vector@UItem1455f70@@U?$HookAllocator12655f0@UItem1455f70@@@@@std@@CAXXZ"
+      ]
+    }
+  ]
+}
