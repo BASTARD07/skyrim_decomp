@@ -13,15 +13,15 @@
 float BC4_UNORM_1039d60::DecodeFromIndex(unsigned long long index) const
 {
     if (index == 0)
-        return static_cast<float>(m_data[0]) * (1.0f / 255.0f);
+        return static_cast<float>(m_end0) * (1.0f / 255.0f);
 
     if (index == 1)
-        return static_cast<float>(m_data[1]) * (1.0f / 255.0f);
+        return static_cast<float>(m_end1) * (1.0f / 255.0f);
 
-    float const value0 = static_cast<float>(m_data[0]) * (1.0f / 255.0f);
-    float const value1 = static_cast<float>(m_data[1]) * (1.0f / 255.0f);
+    float const value0 = static_cast<float>(m_end0) * (1.0f / 255.0f);
+    float const value1 = static_cast<float>(m_end1) * (1.0f / 255.0f);
 
-    if (m_data[0] > m_data[1])
+    if (m_end0 > m_end1)
     {
         unsigned long long const step = index - 1;
         return (static_cast<float>(7 - step) * value0 + static_cast<float>(step) * value1) * (1.0f / 7.0f);
