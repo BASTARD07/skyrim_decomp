@@ -32,7 +32,7 @@ public:
 struct MagicCaster::PostCreationCallback : public MagicTarget::IPostCreationModification
 {
     PostCreationCallback(MagicCaster* a_caster, bool a_arg2, void* a_arg3, void* a_arg4, float a_arg5, bool a_arg6, bool a_arg7,
-        const NiPoint3* a_arg8, Owner5cfcc0* a_arg9);  // compared: 0x5cfc30
+        void* a_arg8, void* a_arg9);  // compared: 0x5cfc30
     virtual ~PostCreationCallback();
     void ModifyActiveEffect(ActiveEffect* a_effect) override;  // compared: 0x5cfcc0
 
