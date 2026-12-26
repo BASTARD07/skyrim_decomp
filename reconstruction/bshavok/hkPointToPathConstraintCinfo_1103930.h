@@ -30,6 +30,8 @@ public:
 class NiStream
 {
 public:
+    void SaveCString(const char* a_string);  // callee at 0xee48e0
+
     std::uint8_t    unk000[0x2A0];  // 000
     NiBinaryStream* oStr;           // 2A0
 };

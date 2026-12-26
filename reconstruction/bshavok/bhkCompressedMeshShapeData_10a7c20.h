@@ -9,6 +9,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "hkVector4.h"
+
+class NiStream;
 struct hkpNamedMeshMaterial;
 struct bhkMeshMaterial;
 struct hkQsTransform;
@@ -41,6 +44,8 @@ public:
     T*            data;              // 00
     std::int32_t  size;              // 08
     std::uint32_t capacityAndFlags;  // 0C
+
+    std::int32_t getSize() const { return size; }
 };
 static_assert(sizeof(hkArray<std::uint32_t>) == 0x10, "hkArray size");
 
@@ -50,8 +55,16 @@ public:
     // Initializes the NiObject base and all ten Havok mesh data arrays to empty.
     bhkCompressedMeshShapeData();  // compared: 0x10a7c20
     ~bhkCompressedMeshShapeData() override;
+    virtual void SaveBinary(NiStream& a_stream);  // compared: 0x10a7210
 
-    std::uint8_t                  unk10[0x40];     // 10
+    std::int32_t                  bitsPerIndex;    // 10
+    std::int32_t                  bitsPerWIndex;   // 14
+    std::int32_t                  wIndexMask;      // 18
+    std::int32_t                  indexMask;       // 1C
+    float                         error;           // 20
+    std::uint8_t                  unk24[0xC];      // 24
+    hkVector4                     boundsMin;       // 30
+    hkVector4                     boundsMax;       // 40
     hkArray<std::uint32_t>        materials;       // 50
     hkArray<std::uint16_t>        materials16;     // 60
     hkArray<std::uint8_t>         materials8;      // 70
@@ -62,7 +75,9 @@ public:
     hkArray<hkVector4>            bigVertices;     // C0
     hkArray<Chunk>                chunks;          // D0
     hkArray<ConvexPiece>          convexPieces;    // E0
-    std::uint8_t                  unkF0[0x10];     // F0
+    std::uint8_t                  weldingType;     // F0
+    std::uint8_t                  materialType;    // F1
+    std::uint8_t                  unkF2[0xE];      // F2
 };
 static_assert(offsetof(bhkCompressedMeshShapeData, materials) == 0x50, "bhkCompressedMeshShapeData::materials offset");
 static_assert(offsetof(bhkCompressedMeshShapeData, materials16) == 0x60, "bhkCompressedMeshShapeData::materials16 offset");
