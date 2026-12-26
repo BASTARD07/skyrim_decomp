@@ -8,8 +8,8 @@
 // BSImagespaceShader::Render, BSRenderPass, BSBatchRenderer, BSGraphics::GetThreadRenderContextLock, ClearBSShaders: CRASHLOGGER_PDB(59818@2026.10.24)
 // PDB note: CrashLogger PDB prototype for 0x1565090 lists void (UI3DSceneManager*, int, char32_t*, bool), which disagrees with BSImagespaceShader::Render(BSGeometry*); BSRenderPass::ClearRenderPass is declared static to match sibling units while symbol-map notes an instance symbol at 0x1555920.
 // NiRefObject, BSShader, ImageSpaceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ImageSpaceEffect, effects, a_param: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RenderEffect, DispatchComputeShader, Unk190, unk190, unk18, unrecovered30, unrecovered50, a_effect, a_source, a_dest, a_groupsX, a_groupsY, a_groupsZ: GUESS(low)
+// ImageSpaceEffect, effects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RenderEffect, DispatchComputeShader, Unk190, unk190, unk18, unrecovered30, unrecovered50, a_effect, a_source, a_dest, a_param, a_groupsX, a_groupsY, a_groupsZ: GUESS(low)
 // RenderLockGuard, g_imageSpaceManager, owningThread, lockCount, unknown08, unknown10, unrecovered00, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low)
 #pragma once
 

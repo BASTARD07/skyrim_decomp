@@ -1,13 +1,23 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing; declarations of the included headers of bsshader and unmapped/support, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RENDER_TARGETS, RENDER_TARGET, kMOTION_VECTOR, kHDR_BLURSWAP, kHDR_DOWNSAMPLE0, kHDR_DOWNSAMPLE1, every kIBLENSFLARES name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers fit the ones used here
+// Code origin: original reconstruction from the pinned image listing.
+// RENDER_TARGETS, RENDER_TARGET, kMOTION_VECTOR, kHDR_BLURSWAP, kHDR_DOWNSAMPLE0, kHDR_DOWNSAMPLE1, kIBLENSFLARES_LIGHTS_FILTER, kIBLENSFLARES_DOWNSAMPLE_4X_4X_PING, kIBLENSFLARES_DOWNSAMPLE_16X_4Y_PING, kIBLENSFLARES_DOWNSAMPLE_16X_4Y_BLUR, kIBLENSFLARES_DOWNSAMPLE_16X_4Y_BLUR_SWAP, kIBLENSFLARES_DOWNSAMPLE_32X_4Y_PING, kIBLENSFLARES_DOWNSAMPLE_32X_4Y_BLUR, kIBLENSFLARES_DOWNSAMPLE_32X_4Y_BLUR_SWAP, kIBLENSFLARES_DOWNSAMPLE_16X_16X_PING, kIBLENSFLARES_DOWNSAMPLE_16X_16X_SWAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers fit the ones used here
 // kISCopyDynamicFetchDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its place in the community list of effects is 0x23
 // g_iblfLightsRangeDownshift, g_iblfIntensity, g_iblfBlurRadiusX, g_iblfBlurRadiusY, g_iblfBloomRadius, g_iblfBloomIntensity, g_iblfAnamorphicIntensity, g_iblfAnamorphicIntensityFar, g_iblfLateralRepeat: GUESS(low); after the words by which the console command at 0x37ddc0 sets these variables
 // g_iblfBlurPasses, g_iblfUseComputeShader, g_iblfBlurKernels, g_iblfWideBlurKernel, g_ratioInset20d04f8, g_ratioInset20d0510, kBlurKernelRows, kBlurKernelSize, kWideBlurRadius: GUESS(low)
 // LensFlareSampleShader_158aea0: GUESS(low) STANDIN; main's ImagespaceShader158aea0 (bsshader/ImagespaceShader158aa70.h) declares the global g_renderer with another type than BSImagespaceShaderISBlur_158ad50.h, so one file cannot include both
-// LensFlareLightsShader_158afe0: GUESS(low) STANDIN; main's Function_158afe0 (unmapped/support/Function_158afe0.h) takes a block of sixteen floats, and the block here holds a whole number at 0x10
+// LensFlareLightsShader_158afe0: GUESS(low) STANDIN; main's Function_158afe0 (unmapped/support/Function_158afe0.h) takes a block of sixteen floats, and the block here holds the count of lateral repeats as a whole number
 // LensFlareSample, x, y, weight, unk0C, LensFlareSampleConstants, texelSize, sampleCount, samples, LensFlareComputeConstants, ratios, limits, LensFlareLightsConstants, rangeDownshift, lateralRepeat, intensity, LensFlareBlurConstants, tapCount, taps, unk00, unk08, unk10, unk14, unk24, unk28, unk30, unk38, SetConstants, a_data, SetDirtyStates, a_compute: GUESS(low)
+// SetDepthStencilRenderTarget, SetRenderTarget, g_renderTargetManager, renderTargetData: from unmapped/support/FreeFunction_1015570.h, labelled there
+// BSImagespaceShader, Function15401b0, Owner_15401b0, blurShader: from unmapped/support/FreeFunction_15401b0.h, labelled there
+// ImageSpaceShaderParam, unk08: from unmapped/support/ImageSpaceShaderParam_152ae10.h, labelled there
+// Function158ad50: from bsshader/BSImagespaceShaderISBlur_158ad50.h, labelled there
+// DispatchComputeShader, RenderEffect, effects, g_imageSpaceManager: from bsshader/BSImagespaceShader_1565090.h, labelled there
+// ImageSpaceEffect, unk88: from bsshader/ImageSpaceEffect_1553b90.h, labelled there
+// Renderer, data, SRV, ClearRenderTargetViewNone, SetAlphaBlendMode, SetClearColorFromArray, SetClearColors, SetComputeSamplerMode, SetTexture, SetTextureAddressMode, SetTextureFilterMode, UpdateComputeConstants, UpdateViewPort, UpdateRenderTargetsAndStates, UpdateOrAssignCSUnorderedAccessView, UpdateOrAssignShadowCSTexture, g_renderer, g_shadowState: from bsshader/Renderer_1008c40.h, labelled there
+// GetDynamicHeightRatio, GetDynamicPreviousHeightRatio, GetDynamicPreviousWidthRatio, GetDynamicWidthRatio, dynamicResolutionLock, frameCount, g_graphicsState: from bsshader/State_ea270.h, labelled there
+// Ceil, SetDrawTarget, SetPassSampler, RestoreSampler, SetTexelSize, MakeSample, StoreSample, SetFourSamples, SetHorizontalTaps, SetVerticalTaps, DrawBlur, T: GUESS(low)
+// a_value, a_target, a_x, a_y, a_weight, a_sample, a_constants, a_first, a_second, a_third, a_fourth, a_intensity, a_kernel, a_size, a_radius, a_effect, a_sourceTarget, a_destTarget, a_texelSize, whole, result, texel, scale, current, previous, quarterTarget, previousQuarter, anamorphicTarget, previousAnamorphic, anamorphicFarTarget, previousAnamorphicFar, bloomTarget, previousBloom, sampleConstants, constants, lightsConstants, blurConstants, inset, width, height, groups, samples, atLeastOne, bloomRadius, radiusX, radiusY, shaderParam, upperLeft, lowerLeft, upperRight, lowerRight: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 // Adapted bodies: none
 #pragma once
@@ -117,8 +127,6 @@ public:
 
 namespace BSGraphics
 {
-    extern Renderer g_renderer;  // 0x3331f40
-
     void SetDirtyStates(bool a_compute);  // callee at 0x1010de0
 }
 
@@ -128,6 +136,7 @@ constexpr std::uint32_t kBlurKernelSize = 60;
 // This radius asks for the kernel outside the table.
 constexpr std::uint32_t kWideBlurRadius = 8;
 
+// The settings of the effect, then the two kernel tables and two insets of the used area.
 extern float         g_iblfLightsRangeDownshift;                          // 0x20d7e18
 extern std::uint32_t g_iblfBlurRadiusX;                                   // 0x20d7e30
 extern std::uint32_t g_iblfBlurRadiusY;                                   // 0x20d7e34

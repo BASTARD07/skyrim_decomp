@@ -1,8 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the names of the state's members adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; the names of the state's members adapted from powerof3/CommonLibSSE@654e55f (GPL-3.0).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSGraphics::State: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the merged headers with this struct lack the constructor and the destructor
-// frameCount, dynamicResolutionWidthRatio, dynamicResolutionHeightRatio, dynamicResolutionPreviousWidthRatio, dynamicResolutionPreviousHeightRatio, dynamicResolutionLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// frameCount, dynamicResolutionWidthRatio, dynamicResolutionHeightRatio, dynamicResolutionPreviousWidthRatio, dynamicResolutionPreviousHeightRatio, dynamicResolutionLock: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // GetDynamicWidthRatio, GetDynamicHeightRatio, GetDynamicPreviousWidthRatio, GetDynamicPreviousHeightRatio, unk00, unk58, unk66, unk67, unk124: GUESS(low)
 #pragma once
 

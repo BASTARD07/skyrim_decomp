@@ -1,8 +1,10 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing; declarations of the included headers of bsshader and unmapped/support, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x153e620 Owner_15401b0::Render
+// CI hash: 0x153e620 ?Render@Owner_15401b0@@QEAAHHH@Z
+// Labels: Owner_15401b0_153e620.h.
 // Adapted bodies: none
 #include "Owner_15401b0_153e620.h"
 
@@ -16,7 +18,8 @@ namespace
     // Rounds up to a whole number.
     inline float Ceil(float a_value)
     {
-        float result = static_cast<float>(static_cast<std::int32_t>(a_value));
+        const std::int32_t whole = static_cast<std::int32_t>(a_value);
+        float result = static_cast<float>(whole);
         if (result - a_value < 0.0f) {
             result += 1.0f;
         }
@@ -37,12 +40,14 @@ namespace
         BSGraphics::g_shadowState.SetTextureFilterMode(0, 1);
     }
 
+    // Puts the usual address and filter modes back.
     inline void RestoreSampler()
     {
         BSGraphics::g_shadowState.SetTextureAddressMode(0, 0);
         BSGraphics::g_shadowState.SetTextureFilterMode(0, 3);
     }
 
+    // The size of one texel of a target, as fractions of the whole picture.
     template <class T>
     inline void SetTexelSize(float (&a_texelSize)[2], T a_target)
     {
@@ -57,6 +62,7 @@ namespace
         return _mm_setr_ps(a_x, a_y, a_weight, 0.0f);
     }
 
+    // Copies one packed sample into the block.
     inline void StoreSample(LensFlareSample& a_sample, __m128 a_value)
     {
         // Writes the four numbers of the vector into the offsets, the weight and the unused number of the sample.
