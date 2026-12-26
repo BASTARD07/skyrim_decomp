@@ -6,6 +6,9 @@
 // RendererWindow, RenderTargetData, DepthStencilData, RendererData, CubemapRenderTargetData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, adapter, desiredRefreshRate, actualRefreshRate, scaleMode, scanlineOrdering, isNotWindowed, fullScreen, borderlessDisplay, readOnlyDepth, instantiated, requestedWindowSizeChange, newWidth, newHeight, presentInterval, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState, depthStencilDepthMode, depthStencilDepthModePrevious, depthStencilStencilMode, stencilRef, rasterStateDepthBiasMode, DIRTY_RENDERTARGET, DIRTY_DEPTH_MODE, DIRTY_DEPTH_STENCILREF_MODE, DIRTY_RASTER_DEPTH_BIAS: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // SetDepthMode, SetStencilMode, SetDepthBiasMode, SetTexture, unknown98, unknownA4, g_renderer, a_mode, a_slot, a_stencilRef, a_texture: GUESS(low)
+// UpdateViewPort, SetClearColors, ClearRenderTargetViewNone, UpdateOrAssignCSUnorderedAccessView, UpdateOrAssignShadowCSTexture: CRASHLOGGER_PDB(59818@2026.10.24); without parameters
+// SetDepthStencilRenderTarget, SetAlphaBlendMode, SetTextureAddressMode, SetTextureFilterMode, DIRTY_ALPHA_BLEND, depthStencilTarget, depthStencilSlice, depthStencilMode, alphaBlendMode, unknown40, unknown6C, unknownAC: GUESS(low)
+// SetClearColorFromArray, SetComputeSamplerMode, UpdateComputeConstants, a_target, a_slice, a_width, a_height, a_fullResolution, a_red, a_green, a_blue, a_alpha, a_address, a_filter, a_data, a_size: GUESS(low)
 // IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
 #pragma once
 
@@ -342,9 +345,10 @@ namespace BSGraphics
         void UpdateRenderTargetsAndStates(bool a_force);
         void UpdateViewPort(std::uint32_t a_width, std::uint32_t a_height, bool a_fullResolution);  // callee at 0x1009960
         void SetClearColors(float a_red, float a_green, float a_blue, float a_alpha);              // callee at 0x100a3f0
+        void SetClearColorFromArray();                                                             // callee at 0x100a460
         void ClearRenderTargetViewNone();                                                          // callee at 0x100a4c0
-        void SetComputeUnorderedAccess(std::uint32_t a_slot, std::int32_t a_target);                // callee at 0x100f930
-        void SetComputeTexture(std::uint32_t a_slot, std::int32_t a_target);                        // callee at 0x100f7e0
+        void UpdateOrAssignCSUnorderedAccessView(std::uint32_t a_slot, std::int32_t a_target);      // callee at 0x100f930
+        void UpdateOrAssignShadowCSTexture(std::uint32_t a_slot, std::int32_t a_target);            // callee at 0x100f7e0
         void SetComputeSamplerMode(std::uint32_t a_slot, std::uint32_t a_address, std::uint32_t a_filter);  // callee at 0x100f850
         void UpdateComputeConstants(const void* a_data, std::uint32_t a_size);                      // callee at 0x1010570
 
