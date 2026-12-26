@@ -8,9 +8,9 @@
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiNode::AttachChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::children, NiTObjectArray, NiTObjectArray::_data, ::_capacity, ::_freeIdx, ::_size, ::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members and the virtual destructor are declared
-// NiNode::NiNode, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
+// NiNode::NiNode: GUESS(low) STANDIN; the base, whose constructor is out of line
 // NiPointer: from gamebryo/nimain/NiPointer_ef9cc0.h, labelled there
-// NiBillboardNode::unk128, a_childCount: GUESS(low); the base gets a child count of zero, and the offset placeholder names the 16-bit word after it, which starts at one
+// NiBillboardNode::unk128, a_childCount, a_size: GUESS(low); the base gets a child count of zero, and the offset placeholder names the 16-bit word after it, which starts at one
 #pragma once
 
 #include <cstddef>

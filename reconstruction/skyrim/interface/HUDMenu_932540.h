@@ -16,7 +16,7 @@
 // FloatingQuestMarker::Function939b00, FloatingQuestMarker::unk28, FloatingQuestMarker::unk88, FloatingQuestMarker::unkA0, EnemyHealth::unk28, EnemyHealth::unk2C, EnemyHealth::unk30, EnemyHealth::unk34, EnemyHealth::unk38, EnemyHealth::unk50, EnemyHealth::unk68, EnemyHealth::unk80, Compass::unk28, HUDChargeMeter::unk28, HUDChargeMeter::unk2C, ShoutMeter::unk4C, HUDMenu::unk90: GUESS(low)
 // g_scaleformManager369b060, g_ioManager331f570, g_controlMap31a5690, g_inputDeviceManager3204b30, g_marker32566c0, kText_1976990, kText_1976998: GUESS(low)
 // g_healthSetPct3256718, g_magickaSetPct3256720, g_staminaSetPct3256728, g_shoutSetPct3256730, g_shoutSetBlinking3256738, g_magickaSetBlinking3256740, g_staminaSetBlinking3256748, g_staminaFadeOut3256750: GUESS(low); named after the members they fill
-// kInterfaceContext, kPartCount, kScaleMode, kDepthPriority: GUESS(low)
+// kInterfaceContext, kPartCapacity, kScaleMode, kDepthPriority: GUESS(low)
 // a_view, a_value, a_event, a_sender, experience, nextExperience, context, messageContext, notifications, marker, data: GUESS(low)
 // AutoMemContext, BSTArray, push_back, BSTEventSink, BSEventNotifyControl, BSTEventSource, AddEventSink, BSInputDeviceManager, remoteGamepadSource, BSScaleformManager, LoadMovie, GFxMovieView, GPtr, GFxValue, Invoke, IOManager, Functionfc7090, Functionfc70d0, TESObjectREFR, ControlMap, userEventSource, IMenu, uiMovie, menuFlags, depthPriority, kAssignCursorToRenderer, kCustomRendering, kAllowSaving, kRequiresUpdate, kAlwaysOpen, ScaleModeType, PlayerCharacter, GetSkills, Function78dc60, g_player3230778, HUDData, HUD_MESSAGE_TYPE, kUnk31, type, UIMessageQueue, AddMessage, InterfaceStrings, RefHandle, ActorValue, kHealth, kMagicka, kStamina, UI_MESSAGE_TYPE, kUpdate, CreateUIMessageData, hudData, hudMenu, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_invalidHandle219e55c: from bscore/AutoMemContext.h, bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h, skyrim/interface/UIMessageQueue.h, skyrim_shared/refs/RefHandleCreator_17e640.h, skyrim_shared/actors/Character_6c6380.h, labelled there
 // HUDObject, ClearRoot, HUDObject::view, HUDObject::root, HUDMeter, BSFixedString, setPctName, setBlinkingName, fadeOutName: from skyrim/interface/HUDMeter_937ba0.h, labelled there (names from CrashLogger PDB among them)
@@ -43,7 +43,7 @@
 struct BSRemoteGamepadEvent;
 class UserEventEnabledEvent;
 
-// The bar of one value of the player.
+// guess: the bar of one value of the player.
 class ActorValueMeter : public HUDMeter
 {
 public:
@@ -57,7 +57,7 @@ public:
 };
 static_assert(sizeof(ActorValueMeter) == 0x50, "ActorValueMeter size");
 
-// The bar that shows when the next shout is ready.
+// guess: the bar that shows when the next shout is ready.
 class ShoutMeter : public HUDMeter
 {
 public:
@@ -72,7 +72,7 @@ public:
 };
 static_assert(sizeof(ShoutMeter) == 0x50, "ShoutMeter size");
 
-// The name and health of the enemy.
+// guess: the name and health of the enemy.
 class EnemyHealth : public HUDObject
 {
 public:
@@ -108,7 +108,7 @@ public:
 };
 static_assert(sizeof(Compass) == 0x40, "Compass size");
 
-// The messages about quests, places and level progress.
+// guess: the messages about quests, places and level progress.
 class HUDNotifications : public HUDObject
 {
 public:
@@ -130,7 +130,7 @@ public:
 };
 static_assert(sizeof(HUDNotifications) == 0x78, "HUDNotifications size");
 
-// The eye that tells whether somebody sees the player.
+// guess: the eye that tells whether somebody sees the player.
 class StealthMeter : public HUDObject
 {
 public:
@@ -156,7 +156,7 @@ public:
 };
 static_assert(sizeof(StealthMeter) == 0x98, "StealthMeter size");
 
-// The charge of the enchanted weapons in both hands.
+// guess: the charge of the enchanted weapons in both hands.
 class HUDChargeMeter : public HUDObject
 {
 public:
@@ -173,7 +173,7 @@ public:
 };
 static_assert(sizeof(HUDChargeMeter) == 0x30, "HUDChargeMeter size");
 
-// The markers that float above the goals of a quest.
+// guess: the markers that float above the goals of a quest.
 class FloatingQuestMarker : public HUDObject
 {
 public:

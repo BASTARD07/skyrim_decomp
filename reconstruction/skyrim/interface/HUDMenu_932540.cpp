@@ -11,14 +11,14 @@
 namespace
 {
 constexpr std::uint32_t kInterfaceContext = 0x46;
-constexpr std::uint32_t kPartCount = 16;
+constexpr std::uint32_t kPartCapacity = 16;
 constexpr auto          kScaleMode = static_cast<GFxMovieView::ScaleModeType>(2);
 constexpr std::int8_t   kDepthPriority = 2;
 }
 
 // Loads the movie, makes the ten parts of the display and asks for the events the menu follows.
 HUDMenu::HUDMenu() :
-    objects(kPartCount),
+    objects(kPartCapacity),
     unk90(false)
 {
     AutoMemContext context(kInterfaceContext);
