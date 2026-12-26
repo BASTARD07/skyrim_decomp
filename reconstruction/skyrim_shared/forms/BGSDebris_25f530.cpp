@@ -24,10 +24,10 @@ bool BGSDebris::Load(TESFile* a_mod)
     std::int32_t chunk = a_mod->GetCurrentSubRecordType();
     while (chunk) {
         switch (chunk) {
-        case CHUNK_OBND:
+        case 0x444E424F:  // 'OBND'
             LoadObjectBound(a_mod);
             break;
-        case CHUNK_EDID: {
+        case 0x44494445: {  // 'EDID'
             AutoMemContext context(kFormTextContext);
             AutoScrapBuffer scrap(a_mod->actualChunkSize, kScratchAlignment);
             char* buffer = static_cast<char*>(scrap.QPtr());
@@ -35,10 +35,10 @@ bool BGSDebris::Load(TESFile* a_mod)
             SetFormEditorID(buffer);
             break;
         }
-        case CHUNK_VMAD:
+        case 0x44414D56:  // 'VMAD'
             LoadScriptData(a_mod);
             break;
-        case CHUNK_DATA: {
+        case 0x41544144: {  // 'DATA'
             const std::uint32_t size = a_mod->actualChunkSize;
             AutoScrapBuffer scrap(size, kScratchAlignment);
             const char* position = static_cast<const char*>(scrap.QPtr());
@@ -56,7 +56,7 @@ bool BGSDebris::Load(TESFile* a_mod)
             }
             break;
         }
-        case CHUNK_MODT:
+        case 0x54444F4D:  // 'MODT'
             if (lastData) {
                 Function1eaf40(lastData->textureIDs, lastData->addons, a_mod);
             }

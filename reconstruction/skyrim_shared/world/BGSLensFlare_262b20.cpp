@@ -15,10 +15,10 @@ bool BGSLensFlare::Load(TESFile* a_mod)
     SetInitialized(false);
     while (const std::int32_t chunkId = a_mod->GetCurrentSubRecordType()) {
         switch (chunkId) {
-        case CHUNK_OBND:
+        case 0x444E424F:  // 'OBND'
             LoadObjectBound(a_mod);
             break;
-        case CHUNK_EDID: {
+        case 0x44494445: {  // 'EDID'
             AutoMemContext context(kFormTextContext);
             AutoScrapBuffer buffer(a_mod->actualChunkSize, kScratchAlignment);
             char* text = static_cast<char*>(buffer.QPtr());
@@ -26,16 +26,16 @@ bool BGSLensFlare::Load(TESFile* a_mod)
             SetFormEditorID(text);
             break;
         }
-        case CHUNK_VMAD:
+        case 0x44414D56:  // 'VMAD'
             LoadScriptData(a_mod);
             break;
-        case CHUNK_CNAM:
+        case 0x4D414E43:  // 'CNAM'
             a_mod->ReadValue(colorInfluence);
             break;
-        case CHUNK_DNAM:
+        case 0x4D414E44:  // 'DNAM'
             a_mod->ReadValue(fadeDistRadiusScale);
             break;
-        case CHUNK_LFSP: {
+        case 0x5053464C: {  // 'LFSP'
             std::uint32_t spriteCount = 0;
             a_mod->ReadValue(spriteCount);
             a_mod->SeekNextSubrecord();

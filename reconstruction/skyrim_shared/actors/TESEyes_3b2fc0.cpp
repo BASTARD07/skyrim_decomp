@@ -19,7 +19,7 @@ bool TESEyes::Load(TESFile* a_mod)
     PrepareLoad(*a_mod);
     for (std::int32_t chunk = a_mod->GetCurrentSubRecordType(); chunk != 0; chunk = a_mod->GetCurrentSubRecordType()) {
         switch (chunk) {
-        case CHUNK_EDID:
+        case 0x44494445:  // 'EDID'
         {
             AutoMemContext context(kFormTextContext);
             AutoScrapBuffer buffer(a_mod->actualChunkSize, kScratchAlignment);
@@ -28,19 +28,19 @@ bool TESEyes::Load(TESFile* a_mod)
             SetFormEditorID(editorID);
             break;
         }
-        case CHUNK_OBND:
+        case 0x444E424F:  // 'OBND'
             LoadObjectBound(a_mod);
             break;
-        case CHUNK_VMAD:
+        case 0x44414D56:  // 'VMAD'
             LoadScriptData(a_mod);
             break;
-        case CHUNK_FULL:
+        case 0x4C4C5546:  // 'FULL'
             TESFullName::LoadFullNameChunk(this, a_mod);
             break;
-        case CHUNK_ICON:
+        case 0x4E4F4349:  // 'ICON'
             TESTexture::ReadTextureData(this, a_mod);
             break;
-        case CHUNK_DATA:
+        case 0x41544144:  // 'DATA'
             a_mod->ReadData(&flags, sizeof(flags));
             break;
         }
