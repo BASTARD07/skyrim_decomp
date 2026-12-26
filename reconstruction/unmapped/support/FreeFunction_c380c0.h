@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing and project declarations for the callback and scale setter).
 // Code origin: original declarations from the pinned image listing.
-// Input_c380c0, data, count, stride, Functionc380c0: GUESS(low) STANDIN; the callback takes a pointer and two integers
+// Input_c380c0, data, count, stride, Functionc380c0: GUESS(low) STANDIN; the input record holds a pointer and two integers
 #pragma once
 
 #include "Hostc363e0.h"

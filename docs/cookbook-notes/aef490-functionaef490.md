@@ -11,7 +11,7 @@
 
 ## What differed
 
-The node lookup returned a wide integer. The compiler extended its low signed part before loading the array descriptor. The target loaded the descriptor first and used a shorter extension.
+The initial draft kept the node lookup result as a wide integer until the array access. The difference was in the conversion to a signed index and the calculation of the element address.
 
 ## Spellings tried that did not help
 

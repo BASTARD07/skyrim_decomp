@@ -15,6 +15,8 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_S
 struct LockC77bf0 : CRITICAL_SECTION
 {
     LockC77bf0();
+
+    // Release the critical section when the allocator destroys its lock.
     ~LockC77bf0() { DeleteCriticalSection(this); }
 };
 
