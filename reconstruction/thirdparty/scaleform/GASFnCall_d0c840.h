@@ -196,6 +196,9 @@ public:
 
     static constexpr std::uint8_t kExtensionsOn = 1;
 
+    // The prototype object that new script objects of one type get.
+    GASObject* FindPrototyped27de0(std::int32_t a_type);  // callee at 0xd27de0
+
     std::uint64_t unk000[2];                 // 000
     GASStringNode* builtins[kBuiltinCount];  // 010
     GASStringManager* stringManager;         // 4F8
@@ -219,6 +222,7 @@ public:
     ASConstString CreateConstString(const char* a_text, std::size_t a_length) { return globalContext->stringManager->CreateConstString(a_text, a_length); }
 
     GASGlobalContext* globalContext;  // 00
+    std::uint8_t      version;        // 08, the version of the movie file that runs
 };
 
 class GFxASCharacter;
@@ -259,6 +263,7 @@ public:
     };
 
     GASValue() : type(kUndefined) {}
+    explicit GASValue(Type a_type) : type(a_type) {}
     explicit GASValue(double a_number) : type(kNumber), number(a_number) {}
     explicit GASValue(GASObject* a_object);            // callee at 0xd0bb00
     explicit GASValue(GFxASCharacter* a_character);  // callee at 0xd0bc90
@@ -375,6 +380,7 @@ public:
     enum PropertyFlags : std::uint8_t
     {
         kNotEnumerable = 0x01,
+        kNotDeletable = 0x02,
     };
 
     MemberValue() { propertyFlags = 0; }
@@ -430,7 +436,7 @@ public:
     virtual bool SetMember(GASStringContext* a_context, const ASConstString& a_name, const GASValue& a_value, const std::uint8_t& a_flags = 0);  // 0A
     virtual bool GetMember(GASStringContext* a_context, const ASConstString& a_name, GASValue* a_value);                                         // 0B
     virtual void Slot0C();
-    virtual void Slot0D();
+    virtual void Set__proto__(GASStringContext* a_context, GASObject* a_prototype);  // 0D, callee at 0xcf8630
     virtual void Slot0E();
     virtual void Slot0F();
     virtual void Slot10();
@@ -444,7 +450,7 @@ public:
     // For members whose name stays in memory.
     void GetConstMember(GASStringContext* a_context, const char* a_name, std::size_t a_nameLength, GASValue* a_value) { GetMember(a_context, a_context->CreateConstString(a_name, a_nameLength), a_value); }
     void GetConstMember(GASEnvironment* a_env, const char* a_name, std::size_t a_nameLength, GASValue* a_value) { GetMember_d12890(a_env, a_env->stringContext.CreateConstString(a_name, a_nameLength), a_value); }
-    void SetConstMember(GASStringContext* a_context, const char* a_name, std::size_t a_nameLength, const GASValue& a_value) { SetMember(a_context, a_context->CreateConstString(a_name, a_nameLength), a_value); }
+    void SetConstMember(GASStringContext* a_context, const char* a_name, std::size_t a_nameLength, const GASValue& a_value, const std::uint8_t& a_flags = 0) { SetMember(a_context, a_context->CreateConstString(a_name, a_nameLength), a_value, a_flags); }
 
     std::uint64_t unk08;  // 08
     GASObject* proto;     // 10
@@ -484,6 +490,9 @@ public:
 class GASObject : public GASRefCountBase, public GASObjectInterface
 {
 public:
+    GASObject() = default;
+    explicit GASObject(GASEnvironment* a_environment);  // callee at 0xd10f50
+
     virtual void ObjectSlot03();
     virtual GASValue GetValue();  // 04
     virtual void ObjectSlot05();

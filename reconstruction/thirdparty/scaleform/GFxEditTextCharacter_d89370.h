@@ -12,33 +12,75 @@
 
 // Views of a text field and its text as the script functions use them.
 
+// A string that names its own heap; it starts empty.
+class GStringDH : public GString
+{
+public:
+    explicit GStringDH(GMemoryHeap* a_heap);  // callee at 0xcfcc30
+
+    GMemoryHeap* heap;  // 08
+};
+static_assert(sizeof(GStringDH) == 0x10, "GStringDH size");
+
+// A colour as one number: opacity, red, green and blue.
+struct GColor
+{
+    explicit GColor(std::uint32_t a_data) : colorData(a_data) {}
+
+    std::uint32_t colorData;  // 00
+};
+
 // How characters look. Parts that are not set keep what they were in a merge.
 class TextFormat
 {
 public:
+    static constexpr std::uint32_t kBlack = 0xFF000000;
+
+    // Sets nothing: empty texts from a_heap, no image, an opaque black colour and every other part zero.
+    explicit TextFormat(GMemoryHeap* a_heap) :
+        references(1), fontList(a_heap), url(a_heap), imageDesc(nullptr), fontHandle(nullptr), color(GColor(kBlack)), unk3C(0), unk40(0), presentMask(0)
+    {
+    }
     ~TextFormat();  // callee at 0xd403b0
 
     TextFormat Merge_dffb60(const TextFormat& a_changes) const;
 
-    std::uint8_t unk00[0x48];  // 00
+    std::uint32_t references;   // 00
+    GStringDH     fontList;     // 08
+    GStringDH     url;          // 18
+    void*         imageDesc;    // 28
+    void*         fontHandle;   // 30
+    GColor        color;        // 38
+    std::uint32_t unk3C;        // 3C
+    std::uint8_t  unk40;        // 40
+    std::uint16_t presentMask;  // 42
 };
+static_assert(sizeof(TextFormat) == 0x48, "TextFormat size");
+static_assert(offsetof(TextFormat, presentMask) == 0x42, "TextFormat::presentMask offset");
 
 // How paragraphs look; the same for them.
 class ParagraphFormat
 {
 public:
+    // Sets nothing: no tab stops and every part zero.
+    ParagraphFormat() : references(1), tabStops(nullptr), unk10(nullptr), presentMask(0) {}
     ~ParagraphFormat();  // callee at 0xdfeaf0; the CrashLogger names file calls it FreeTabStops, here it runs where the object ends
 
     ParagraphFormat Merge_e00070(const ParagraphFormat& a_changes) const;
 
-    std::uint8_t unk00[0x20];  // 00
+    std::uint32_t references;   // 00
+    void*         tabStops;     // 08
+    void*         unk10;        // 10
+    std::uint32_t presentMask;  // 18
 };
+static_assert(sizeof(ParagraphFormat) == 0x20, "ParagraphFormat size");
 
 // The script TextFormat object.
 class GASTextFormatObject : public GASObject
 {
 public:
-    explicit GASTextFormatObject(GASEnvironment* a_env);  // callee at 0xdc7db0
+    explicit GASTextFormatObject(GASEnvironment* a_env);  // compared: 0xdc7db0
+    ~GASTextFormatObject() override;
 
     void SetTextFormat_dcaa70(GASStringContext* a_context, const TextFormat& a_format);
     void SetParagraphFormat_dca300(GASStringContext* a_context, const ParagraphFormat& a_format);
