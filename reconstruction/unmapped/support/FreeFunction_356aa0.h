@@ -8,6 +8,7 @@
 // kActorType: GUESS(low); name chosen here
 // Actor, ActorHandle, ActorRefPtr, AIProcess, ProcessLists, TESFaction, TESObjectREFR, PlayerCharacter, SendAssaultAlarm, IsGuard, formType, currentProcess, Function6f5520, Function77fc80, g_processLists219e570, g_player3230778: from skyrim/papyrus/Faction_a34b50.h, labelled there
 // NiPointer: from skyrim/papyrus/Faction_a34b50.h, labelled there
+// get: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
