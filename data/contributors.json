@@ -43,8 +43,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 38,
-      "matched_bytes": 8540
+      "verified_matches": 81,
+      "matched_bytes": 20077
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -214,8 +214,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1,
-      "matched_bytes": 193
+      "verified_matches": 9,
+      "matched_bytes": 1684
     },
     "paultony7": {
       "handle": "paultony7",
@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7109,
-      "matched_bytes": 924947
+      "verified_matches": 7209,
+      "matched_bytes": 949055
     }
   }
 }
