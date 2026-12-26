@@ -16,12 +16,12 @@ void FirstPersonState::UpdateSittingRotation()
             const float current = sittingRotation;
             if (current != 0.0f) {
                 if (current > 0.0f) {
-                    sittingRotation = current - g_sittingReturnSpeed20ba048.data.f * g_secondsSinceLastFrame3275608;
+                    sittingRotation = current - g_secondsSinceLastFrame3275608 * g_sittingReturnSpeed20ba048.data.f;
                     if (sittingRotation <= 0.0f) {
                         sittingRotation = 0.0f;
                     }
                 } else {
-                    sittingRotation = current + g_sittingReturnSpeed20ba048.data.f * g_secondsSinceLastFrame3275608;
+                    sittingRotation = current + g_secondsSinceLastFrame3275608 * g_sittingReturnSpeed20ba048.data.f;
                     if (sittingRotation >= 0.0f) {
                         sittingRotation = 0.0f;
                     }

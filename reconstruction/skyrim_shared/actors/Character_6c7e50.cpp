@@ -6,7 +6,7 @@
 // Adapted bodies: none in this file; the shared headers name those of their helpers
 #include "Character_6c7e50.h"
 
-// Gives a worn part a collision object that blends with the animation, in place of the plain one it came with, and moves the body over. While the scene is busy the work goes to the task queue.
+// Gives a worn part an attachment collision object, which blends with the animation, in place of the plain one it came with, and moves the body over. While the scene is busy the work goes to the task queue.
 std::uint32_t Character::Function6c7e50(bool a_queueValue, std::int32_t a_part)
 {
     if (IsTaskPoolRequired()) {
@@ -21,10 +21,10 @@ std::uint32_t Character::Function6c7e50(bool a_queueValue, std::int32_t a_part)
                 const NiPointer<bhkWorldObject> body(collision->body.get());
                 collision->SetBody(nullptr);
 
-                bhkBlendCollisionObject* blend = new bhkBlendCollisionObject();
-                collision->sceneObject->SetCollisionObject(blend);
-                blend->SetBody(body.get());
-                blend->unk28 = bhkBlendCollisionObject::kFullStrength;
+                bhkAttachmentCollisionObject* attachment = new bhkAttachmentCollisionObject();
+                collision->sceneObject->SetCollisionObject(attachment);
+                attachment->SetBody(body.get());
+                attachment->unk28 = bhkBlendCollisionObject::kFullStrength;
             }
         }
     }

@@ -4,9 +4,10 @@
 // bhkNiCollisionObject, bhkWorldObject, BipedAnim, BIPOBJECT, TESModel, TESObjectARMA, BGSTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // bhkNiCollisionObject::flags, body, BipedAnim::root, objects, item, addon, part, skinTexture, partClone, weaponManager, BIPOBJECT::unk28, BIPOBJECT::unk30, BIPOBJECT::unk38, BIPOBJECT::unk40, BIPOBJECT::unk48, BIPOBJECT::unk50, BIPOBJECT::unk58, BIPOBJECT::unk68, BIPOBJECT::unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkNiCollisionObject::SetBody, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
-// TaskQueueInterface, TaskQueueInterface::Function668c80, bhkBlendCollisionObject::bhkBlendCollisionObject, g_taskQueue3242650, kFullStrength, kPartCount, a_queueValue, a_part, a_body, a_reference, a_size, BipedAnim::unk04, bhkNiCollisionObject::unk1C, bhkBlendCollisionObject::unk28, bhkBlendCollisionObject::unk2C, bhkBlendCollisionObject::unk30, bhkBlendCollisionObject::unk38, bhkBlendCollisionObject::unk40: GUESS(low)
+// TaskQueueInterface, TaskQueueInterface::Function668c80, g_taskQueue3242650, kFullStrength, kPartCount, a_queueValue, a_part, a_body, a_reference, a_size, BipedAnim::unk04, bhkNiCollisionObject::unk1C, bhkBlendCollisionObject::unk28, bhkBlendCollisionObject::unk2C, bhkBlendCollisionObject::unk30, bhkBlendCollisionObject::unk38, bhkBlendCollisionObject::unk40: GUESS(low)
 // TESForm, TESObjectREFR, Character, PlayerCharacter: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
-// bhkBlendCollisionObject, bhkCollisionObject: EXE_RTTI
+// bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkCollisionObject: EXE_RTTI
+// bhkAttachmentCollisionObject::bhkAttachmentCollisionObject: EXE_RTTI; the function at 0x107f900 sets the table of this class
 #pragma once
 
 #include <cstddef>
@@ -46,9 +47,7 @@ class bhkBlendCollisionObject : public bhkCollisionObject
 public:
     static constexpr float kFullStrength = 1.0f;
 
-    bhkBlendCollisionObject();  // callee at 0x107f900
-
-    static void* operator new(std::size_t a_size);                    // callee at 0x10b9f0
+    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
     float         unk28;  // 28; guess: how strongly the body moves the scene object
     std::uint32_t unk2C;  // 2C
@@ -57,6 +56,14 @@ public:
     std::uint64_t unk40;  // 40
 };
 static_assert(sizeof(bhkBlendCollisionObject) == 0x48, "bhkBlendCollisionObject size");
+
+// A blending collision object with a class table of its own; it is no bigger than its base.
+class bhkAttachmentCollisionObject : public bhkBlendCollisionObject
+{
+public:
+    bhkAttachmentCollisionObject();  // callee at 0x107f900
+};
+static_assert(sizeof(bhkAttachmentCollisionObject) == 0x48, "bhkAttachmentCollisionObject size");
 
 // One worn part of an actor.
 struct BIPOBJECT

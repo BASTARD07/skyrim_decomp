@@ -128,7 +128,7 @@ public:
     static bhkNiCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_root);                          // callee at 0x1052030
     static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);
 
-    bhkCollisionObject* GetCollisionObject() const;  // callee at 0x1900a0
+    bhkCollisionObject* GetCollisionObject() const;  // callee at 0x405a50
 
     NiNode*                      parent;                   // 030
     std::uint32_t                parentIndex;              // 038
