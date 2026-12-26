@@ -4,13 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_o2.cpp:195
 // Adapted bodies: BSGameSound::SetFlag follows the cited file (CC0-1.0).
 // BSGameSound, BSXAudio2GameSound, IXAudio2VoiceCallback, IXAudio2SourceVoice, StreamPacket: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
-// beamEnd, resourceID, soundType, flags, durationMilliseconds, staticAttenuation, systemAttenuation, volume, listenerDistance, priority, category, outputModel, frequency, freqVariance: CRASHLOGGER_PDB(59818@2026.10.24)
+// requests, beamEnd, soundMessageList, resourceID, soundType, flags, durationMilliseconds, staticAttenuation, systemAttenuation, volume, listenerDistance, priority, category, outputModel, frequency, freqVariance: CRASHLOGGER_PDB(59818@2026.10.24)
 // src, buffersSubmitted, buffersQueued, packetIndex, volumeCurve, curvePoints, lastUpdateTime, samplesPlayed, playbackPosition, sourceVoice, dspSettings, emitter, cone, dataOffset, streamPackets, BSISoundCategory, BSISoundOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGameSound::Copy, BSXAudio2GameSound::Copy, SetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSXAudio2DataSrc, BSAudioDataSrc, BSSoundMessage: from BSXAudio2DataSrc_cdbb60.h; BSTSmartPointer: from bsscript/Actor_6c5220.h; labelled there
 // BSGameSound::Unk_00 to BSGameSound::Unk_18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unnamed virtual slots
 // X3DAUDIO_DISTANCE_CURVE, X3DAUDIO_DISTANCE_CURVE_POINT, X3DAUDIO_DSP_SETTINGS, X3DAUDIO_EMITTER, X3DAUDIO_CONE: from the generated CrashLogger headers included below
-// g_emitterAzimuths3273b10, a_source, a_playable, a_flag, a_on, unkNN: GUESS(low)
+// kFlag1, kFlag100, kFlag200, kFlag2000, g_emitterAzimuths3273b10, a_source, a_playable, a_flag, a_on, unkNN: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -59,6 +59,12 @@ public:
     virtual void Unk_16();                                    // 16
     virtual void Unk_17();                                    // 17
     virtual void Unk_18();                                    // 18
+
+    // Bits of flags whose meaning is not known.
+    static constexpr std::uint32_t kFlag1 = 0x1;
+    static constexpr std::uint32_t kFlag100 = 0x100;
+    static constexpr std::uint32_t kFlag200 = 0x200;
+    static constexpr std::uint32_t kFlag2000 = 0x2000;
 
     void SetFlag(std::uint32_t a_flag, bool a_on) { flags = a_on ? (flags | a_flag) : (flags & ~a_flag); }
 

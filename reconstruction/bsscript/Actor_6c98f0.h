@@ -7,7 +7,8 @@
 // TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // ControlMap, InputContext, LinkedMapping, controlMap, linkedMappings, contextPriorityStack, UserEventEnabled, enabledControls, IsMovementControlsEnabled, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_controlMap31a5690, g_taskQueue3242650: GUESS(low); the names merged units give these globals
-// CachedActorsScope, pController, kMovementBit, ControlMap::unk000, userEventSource, a_controller: GUESS(low)
+// ControlMap::kMovement: GUESS(low); after the flag of that name in RE/U/UserEvents.h of CommonLibSSE-NG, here a constant of this class
+// CachedActorsScope, pController, ControlMap::unk000, userEventSource, a_controller: GUESS(low)
 // Actor, AIProcess, ActorHandle, FLY_STATE, ACTOR_LIFE_STATE, g_playerHandle3230774: from Actor_6c5220.h; CombatController, CombatState: from skyrim/ai/combat/CombatMagicCasterCloak_8362c0.h; labelled there
 // BSTEventSource, HandleManager18ff80: from Actor_6ad970.h; BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; labelled there
 // AutoMemContext, NiPointer, BSPointerHandle, BSPointerHandleLookup, BSPointerHandleSmartPointer: declared in the included headers
@@ -40,9 +41,9 @@ class ControlMap
 {
 public:
     // True while the player may walk.
-    bool IsMovementControlsEnabled() const { return ((enabledControls >> kMovementBit) & 1) != 0; }
+    bool IsMovementControlsEnabled() const { return (enabledControls & kMovement) != 0; }
 
-    static constexpr std::uint32_t kMovementBit = 0;
+    static constexpr std::uint32_t kMovement = 1 << 0;
 
     struct InputContext;
     struct LinkedMapping;

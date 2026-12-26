@@ -19,20 +19,51 @@
 // g_minLocationRadius: GUESS(low); as in the merged skyrim/ai/ObjectListItem_450e00.h
 // Setting450e00: declared and labelled in the included header
 // TESPackage::unk2C, TESPackage::unk5C, PACKAGE_DATA::unk07, PackageTarget::unk01, PackageTarget::unk02, PackageTarget::unk14, PACK_SCHED_DATA::unk05, PACK_SCHED_DATA::unk06, PACK_SCHED_DATA::unk07, PackageEventAction::unk0C, TopicData::unk04: GUESS(low); named by offset
-// TESForm, TESObjectCELL, TESObjectREFR, Actor, PackageLocation: declared and labelled in the included headers
+// PackageLocation, IAIWorldLocationHandle: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases from the run-time type information
+// IAIWorldLocationHandle::AllocateLocation, IAIWorldLocationHandle::GetAsPackageLocation, IAIWorldLocationHandle::IsRefAtLocation, IAIWorldLocation, AIWorldLocationContext, a_context, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PackageLocation::IsRefAtLocationTrigger: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// RefrPointer, a_packageOwner, a_refInsideTrigger: GUESS(low)
+// TESForm, TESObjectCELL, TESObjectREFR, Actor, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: declared and labelled in the included headers
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_2_f4.cpp:352 (PackageTarget, TESPackage)
 #pragma once
 
 #include "../../bsmain/Setting450e00.h"
 #include "../../bsscript/Actor_6c5220.h"
-#include "PackageLocation_4a4de0.h"
 
+struct AIWorldLocationContext;
 class BGSIdleCollection;
+class IAIWorldLocation;
+class PackageLocation;
 class TESCombatStyle;
 class TESIdleForm;
 class TESConditionItem;
 class TESQuest;
 class TESTopic;
+
+// Holds the reference a handle names for as long as it lives.
+using RefrPointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
+
+class IAIWorldLocationHandle
+{
+public:
+    virtual ~IAIWorldLocationHandle();                                                          // 00
+    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext* a_context) = 0;    // 01
+    virtual PackageLocation*        GetAsPackageLocation();                                     // 02
+    virtual bool IsRefAtLocation(AIWorldLocationContext* a_context, TESObjectREFR* a_ref) = 0;  // 03
+};
+
+// Where a package is to be done (partial view: the members are left out).
+class PackageLocation : public IAIWorldLocationHandle
+{
+public:
+    ~PackageLocation() override;                                                             // 00
+    const IAIWorldLocation* AllocateLocation(AIWorldLocationContext* a_context) override;    // 01
+    PackageLocation* GetAsPackageLocation() override;                                        // 02
+    bool IsRefAtLocation(AIWorldLocationContext* a_context, TESObjectREFR* a_ref) override;  // 03
+
+    // True when the location is an activator that can hold references; then also tells whether the reference is inside it.
+    bool IsRefAtLocationTrigger(Actor* a_packageOwner, TESObjectREFR* a_ref, bool& a_refInsideTrigger) const;  // callee at 0x4a4de0
+};
 
 enum class PACKAGE_PROCEDURE_TYPE : std::uint8_t
 {
@@ -167,7 +198,6 @@ public:
         }
         return nullptr;
     }
-
 
     TESWorldSpace* GetLocationWorld(Actor* a_actor);     // callee at 0x499cf0
     TESObjectCELL* GetLocationCell(Actor* a_actor);      // callee at 0x499f50

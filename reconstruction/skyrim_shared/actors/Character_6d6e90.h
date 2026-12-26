@@ -38,5 +38,6 @@ public:
     void Function388080();  // callee at 0x388080
 };
 
+// The out-of-line copy of ScriptEventSourceHolder::GetSingleton in quest/TESQuest_3d3b20.h; this function calls it.
 ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 

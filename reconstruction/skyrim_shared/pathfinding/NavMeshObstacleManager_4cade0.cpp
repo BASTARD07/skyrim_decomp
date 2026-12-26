@@ -15,9 +15,8 @@ void NavMeshObstacleManager::ProcessNewReferences()
     while (position != QueuedRefsToAddA.End()) {
         TESObjectREFR* const ref = *position;
         ObstacleArrayPointer known;
-        const std::uint32_t  formID = ref->formID;
-        if (RefMap.GetAt(formID, known)) {
-            UpdateObstaclesForReference(ref->formID, ref);
+        if (RefMap.GetAt(ref->GetFormID(), known)) {
+            UpdateObstaclesForReference(ref->GetFormID(), ref);
             position = RemoveFast(QueuedRefsToAddA, position);
         } else if (ref->Get3D2()) {
             BSNavmeshObstacleData data;

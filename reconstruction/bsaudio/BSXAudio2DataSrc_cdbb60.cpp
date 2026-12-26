@@ -32,6 +32,8 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& a_fileID)
         if (stream->DoOpen() == BSResource::ErrorCode::kNone)
         {
             std::uint32_t size = spAsyncStream->totalSize;
+            // Only a long file of compressed sound is read in part. NOTE: original; a voice file is ruled out as well although the
+            // two extensions differ. The cited body has a limit of its own for a second extension at this place.
             if (finder.uiFoundExt == g_soundExtension_3273b68.uiExt && size > BSAudioManager::Functioncca610()->uiStreamingThreshold
                 && finder.uiFoundExt != g_soundExtension_3273b58.uiExt)
             {

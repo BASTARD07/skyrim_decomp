@@ -46,9 +46,9 @@ void BSXAudio2GameSound::Copy(BSGameSound* a_source, bool a_playable)
             Unk_0B();
             Unk_0D();
             Unk_03(false);
-            SetFlag(0x200, false);
-            SetFlag(0x2000, false);
+            SetFlag(kFlag200, false);
+            SetFlag(kFlag2000, false);
         }
-        SetFlag(0x101, true);
+        SetFlag(kFlag1 | kFlag100, true);
     }
 }

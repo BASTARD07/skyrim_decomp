@@ -42,7 +42,8 @@ void Actor::ModActorValue(ACTOR_VALUE_MODIFIER a_modifierType, ActorValue a_akVa
             total = 0.0f;
         }
     }
-    // NOTE: original; the total is asked for zero first although it only becomes zero here, as in the cited body.
+    // A remainder too small to matter counts as zero. NOTE: original; a total of exactly zero, the usual one once a modifier has
+    // run out, needs no rounding and is passed over first; the cited body asks in the same order.
     if (total != 0.0f && std::fabs(total) <= g_epsilon17ed698)
     {
         total = 0.0f;

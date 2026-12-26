@@ -178,7 +178,7 @@ public:
             if (form) {
                 ref = form->formType == FormType::Reference ? static_cast<TESObjectREFR*>(form) : nullptr;
             }
-            if (ref && (ref->refCount & BSHandleRefObject::kRefCountMask) == 0) {
+            if (ref && ref->QRefCount() == 0) {
                 handle = g_invalidHandle219e55c;
             } else {
                 ObjectRefHandle created;

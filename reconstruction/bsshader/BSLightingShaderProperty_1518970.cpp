@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427c0000_c_o2.cpp:792
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1518970 BSLightingShaderProperty::LinkObject
-// Adapted bodies: BSLightingShaderProperty::LinkObject, BSShaderProperty::GetFlag and NiPointer::operator= (header) follow the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0); MemoryManager::Instance as in the merged bscore/MemoryManager.h.
+// Adapted bodies: BSLightingShaderProperty::LinkObject, BSShaderProperty::ShareLoadedMaterial, BSShaderProperty::GetFlag and NiPointer::operator= (header) follow the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0); MemoryManager::Instance as in the merged bscore/MemoryManager.h.
 #include "BSLightingShaderProperty_1518970.h"
 
 namespace
@@ -23,14 +23,7 @@ void BSLightingShaderProperty::LinkObject(NiStream& a_stream)
     BSLightingShaderMaterialBase* const lightingMaterial = static_cast<BSLightingShaderMaterialBase*>(material);
     lightingMaterial->textureSet = static_cast<BSTextureSet*>(a_stream.GetObjectFromLinkID());
 
-    // The material that was read lives on the scrap heap; the property keeps a copy that others may share.
-    BSShaderMaterial* const loadedMaterial = material;
-    material = nullptr;
-    SetMaterial(loadedMaterial, false);
-    if (loadedMaterial) {
-        loadedMaterial->~BSShaderMaterial();
-        MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate(loadedMaterial);
-    }
+    ShareLoadedMaterial();
 
     if (!GetFlag(EShaderPropertyFlag::kMultipleTextures)) {
         if (!static_cast<BSLightingShaderMaterialBase*>(material)->textureSet) {

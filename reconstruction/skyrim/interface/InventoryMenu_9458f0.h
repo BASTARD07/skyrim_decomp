@@ -68,8 +68,9 @@ struct ItemList
                     Item* const item = Function904df0(*entry, ownerHandle);
                     (*entry)->Function940e50(&item->obj);
                 } else {
+                    // The menu has no use for this entry; its place in the list does not keep pointing at it.
                     delete *entry;
-                    *entry = nullptr;  // NOTE: original; cleared although the list ends right after
+                    *entry = nullptr;
                 }
             }
         }

@@ -18,7 +18,7 @@
 // Actor, TESForm, TESFullName, TESDescription, BGSKeywordForm, ActorValueOwner, BSTEventSink, BSTArray: declared and labelled in the included headers
 // AIProcess, HighProcessData, middleLow, middleHigh, high, AIProcess::unk18, AIProcess::unk130, GetHeadtrackTarget, a_target, Set3DUpdateFlag, a_flags, RESET_3D_FLAGS, kHead, kSkeleton, SetActorsDetectionEvent, a_location, a_soundLevel, a_actor, a_ref, PROCESS_TYPE, kHigh, processLevel, Movement, TypeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GetTimeDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function6ea950, SetCombatHeadtrackTarget, ClearCombatHeadtrackTarget, Function727f20, Function6f6c10, Function701250, Function702560, Function702720, Function7206c0: GUESS(low); the names the merged units of these addresses give, or their addresses
+// SetCombatHeadtrackTarget, ClearCombatHeadtrackTarget, Function727f20, Function6f6c10, Function701250, Function702560, Function702720, Function7206c0: GUESS(low); the names the merged units of these addresses give, or their addresses
 // HeadtrackType, kCombat, a_type, a_index, a_outType, a_inType, a_weapon, a_leftHand: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, value_type, a_handle, a_out: GUESS(low); the name merged units give 0x18ff80
 // CreateRefHandle17e4b0, a_outHandle, MakeHandle, created: GUESS(low); the first as in the merged bsscript/ConsoleFunctions_372630.h
@@ -73,7 +73,6 @@ class AIProcess
 {
 public:
     float GetTimeDelta() const;  // callee at 0x6e8300
-    ObjectRefHandle Function6ea950() const;  // callee at 0x6ea950
     void SetActorsDetectionEvent(Actor* a_actor, const NiPoint3& a_location, std::int32_t a_soundLevel, TESObjectREFR* a_ref);  // callee at 0x6f2560
     void SetCombatHeadtrackTarget(TESObjectREFR* a_target);  // callee at 0x6fe6f0
     void ClearCombatHeadtrackTarget();  // callee at 0x6fe820; guess: lets go of the head
@@ -117,7 +116,7 @@ class HandleManager18ff80
 public:
     using value_type = T;
 
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80; the image calls it out of line from 0x6c98f0 and 0x5c5d70
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

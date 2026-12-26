@@ -20,7 +20,8 @@
 // Effect::GetMagnitude, ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESObjectREFR, TESBoundObject, TESFullName, BGSKeywordForm, MagicTarget, ActorValue, NiPoint3: from bsscript/Actor_6c5220.h, labelled there
 // BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer: declared and labelled in the included headers
-// MagicItem::GetSpellType, SpellType, kPower, kLesserPower, MagicItem::IsPoison, PreloadableVisitor, VisitModel, VisitWeapon, a_model, a_weapon, a_visitor, GetAVEffect, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, primaryAV, projectileBase, BGSProjectile, TESModel, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::GetSpellType, SpellType, kPower, kLesserPower, MagicItem::IsPoison, PreloadableVisitor, VisitModel, VisitWeapon, a_model, a_weapon, a_visitor, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, primaryAV, projectileBase, BGSProjectile, TESModel, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::SetCostliestEffect: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unmapped/support/MagicItem_150aa0.h, GetAVEffect in CommonLibSSE-NG
 // MagicItem::Preload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItem::Function150df0, MagicItem::Function150e80, a_flag, EffectArray, EffectArray::data, EffectArray::capacity, EffectArray::size, unkNN: GUESS(low)
 // HandleEvent, GetElapsedTime, GetScale, SwitchAttachedRoot, GetSourcePosition, GetUseSourcePosition, GetNoInitialFlare, GetEffectPersists, GetGoryVisuals, RemoveHitEffect, GetTargetReference, GetHitEffectArt, GetHitEffectShader, GetManagerHandlesSaveLoad, GetAttachRoot, GetParticleAttachExtent, GetUseParticleAttachExtent, GetDoParticles, GetParticlesUseLocalSpace, GetUseRootWorldRotate, GetIsRootActor, GetClearWhenCellIsUnloaded, EffectShouldFaceTarget, GetFacingTarget, GetShaderUseParentCell, EffectAttachesToCamera, EffectRotatesWithCamera, GetAllowTargetRoot, IsReadyForAttach, SetWindPoint, GetWindPoint, GetAllowNo3D, SaveGame, LoadGame, a_event, a_root, a_attachRoot, a_refEffect, a_point, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -193,7 +194,7 @@ public:
 
     void Preload();  // compared: 0x150b80
 
-    EffectSetting* GetAVEffect() const;                                  // callee at 0x150aa0, SetCostliestEffect in the merged MagicItem_150aa0.h
+    EffectSetting* SetCostliestEffect();                                 // callee at 0x150aa0; finds and keeps avEffectSetting
     void           Function150df0(bool a_flag);                          // callee at 0x150df0
     void           Function150e80(PreloadableVisitor& a_visitor) const;  // callee at 0x150e80
 

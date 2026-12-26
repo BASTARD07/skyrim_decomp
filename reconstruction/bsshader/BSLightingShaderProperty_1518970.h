@@ -11,7 +11,7 @@
 // NiStream, header, groups, nifMaxVersion, nifMaxUserDefinedVersion, BSStreamHeader, version, author, processScript, exportScript, inputFilePath, NiPointer, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
-// BaseLinkObject: GUESS(low); the name the merged bsshader/BSWaterShaderProperty.h gives 0x14e7430
+// BaseLinkObject, ShareLoadedMaterial, loadedMaterial: GUESS(low); the first is the name the merged bsshader/BSWaterShaderProperty.h gives 0x14e7430, the second a method of its own for the steps three properties share
 // MemoryManager, GetThreadScrapHeap, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged bscore/MemoryManager.h lacks the second
 // Instance, SetUpOnce, g_memoryManager369a810, g_memoryManagerState369ac98: GUESS(low); the shape of the merged bscore/MemoryManager.h; most merged units give the two globals these names
 // a_flag, a_material, a_size, a_alignment, a_alignmentRequired, texCoordOffset, texCoordScale, hashKey, unk30, unk34, unk48, unk58, unk80: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -74,11 +74,11 @@ public:
         if (old != a_object) {
             if (a_object) {
                 // the count is shared across threads
-                _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->_refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&a_object->_refCount));
             }
             ptr = a_object;
             // the last holder deletes the object; the count is shared across threads
-            if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount)) == 0) {
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->_refCount)) == 0) {
                 old->DeleteThis();
             }
         }
@@ -214,6 +214,20 @@ class BSShaderProperty : public NiShadeProperty
 public:
     void BaseLinkObject(NiStream& a_stream);                        // callee at 0x14e7430
     void SetMaterial(BSShaderMaterial* a_material, bool a_makeOwn);  // callee at 0x14e8000
+
+    // Exchanges the material that was read from a file for one that properties may share. The one that was read lives on the
+    // scrap heap and is given back; a file need not bring one. The lighting, the effect (0x15295f0) and the water property
+    // (0x152c370, compared in the merged bsshader/BSWaterShaderProperty.cpp) all do these steps after loading.
+    void ShareLoadedMaterial()
+    {
+        BSShaderMaterial* const loadedMaterial = material;
+        material = nullptr;
+        SetMaterial(loadedMaterial, false);
+        if (loadedMaterial) {
+            loadedMaterial->~BSShaderMaterial();
+            MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate(loadedMaterial);
+        }
+    }
 
     // True when the bit is set.
     bool GetFlag(EShaderPropertyFlag a_flag) const { return (flags & static_cast<std::uint64_t>(a_flag)) > 0; }

@@ -26,12 +26,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: the bit tests IsDeleted, IsSkyMarker and IsSkyCell, and AITimeStamp follow the cited files (CC0-1.0); TESObjectREFR::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32, BSTSmartPointerIntrusiveRefCount::Acquire and Release include/RE/B/BSTSmartPointer.h:9 and :14, NiPoint3::operator+ and operator+= src/RE/N/NiPoint3.cpp:28 and :58 there (MIT).
 // TESForm, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsFormTypeChild, TESForm::Activate, TESForm::SetFormID, TESForm::GetObjectTypeName, TESForm::QAvailableInGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, FormID, TESFileContainer, TESFileContainer::array, TESFileArray, FORM, FORM_GROUP, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_mod, a_createEditorID, a_arg2, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_targetRef, a_activatorRef, a_targetCount, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of the methods above
+// TESForm::GetFormID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, FormID, TESFileContainer, TESFileContainer::array, TESFileArray, FORM, FORM_GROUP, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType::Activator, FormType::Container, FormType::Static, FormType::StaticCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, boundData, NiNPShortPoint3, NiPoint3, OBJ_REFR, objectReference, angle, location, TESFullName, GetFullNameLength, GetFullName, fullName, BGSKeyword, BGSKeywordForm, keywords, numKeywords, TESDescription, fileOffset, descriptionText, TESTexture, textureName, TESIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them
 // GetCoordinates, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::grassCreateLock, TESObjectCELL::grassTaskLock, kIsInteriorCell, IsInteriorCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // ExtraDataList, TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, MagicTarget, SpellDispelData, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them, slots counted in its class tables
-// TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, GetExclusiveBranch, SetExclusiveBranch, a_branch, GetBoundMax, Get3D2, GetBiped1, GetBiped2, a_firstPerson, BSTSmartPointer, NiAVObject, BipedAnim, MoveHavok, a_forceRec, IsDead, a_notEssential, CreateRefHandle, GetLinkedRef, a_keyword, SetPosition, a_pos, QRefCount, IsDisabled, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, GetExclusiveBranch, SetExclusiveBranch, a_branch, GetBoundMax, Get3D2, GetBiped1, GetBiped2, a_firstPerson, BSTSmartPointer, NiAVObject, BipedAnim, MoveHavok, a_forceRec, IsDead, a_notEssential, CreateRefHandle, SetPosition, a_pos, QRefCount, IsDisabled, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // postUpdateDispelList, MagicTarget::flags, GetActorValue, actorState1, actorState2, GetLifeState, GetFlyState, ACTOR_LIFE_STATE, kRestrained, FLY_STATE, kNone, kTakeOff, kCruising, kHovering, kLanding, kPerching, kAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue, ActorValue::kNone, kHealth, kMagicka, kStamina, kVoicePoints, ACTOR_VALUE_MODIFIER, kPermanent, kTemporary, kDamage, ActorValueStorage, LocalMap, LocalMap::actorValues, LocalMap::entries, baseValues, modifiers, ActorValueList, ActorValueList::actorValues, ActorValueInfo, enumName, abbreviation, ActorValueInfo::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the modifier is a signed index in this function
 // InitiateGetUpPackage, UpdateAlpha, IsInFaction, IsInCombat, UpdateCombat, StopCombat, UseSkill, a_av, a_points, a_arg3, HandleHealthDamage, a_attacker, a_damage, InitValues, CheckClampDamageModifier, a_delta, SwitchRace, a_race, a_player, StopInteractingQuick, a_unk02, IsAMount, kIsAMount, a_akValue, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build passes UseSkill one more argument
@@ -42,10 +43,10 @@
 // RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, ExtraDataList::GetPackage, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetActorMover, GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged skyrim_shared/refs/TESObjectREFR_22b2c0.h gives the second a form type that its body ignores and that no caller in the merged units passes
 // Modifiers, Modifiers::GetAllZero, Modifiers::values: from unmapped/support/Modifiers_6e2a10.h, labelled there
-// GetWorldObject, WorldObject, Function2eeba0, Function2ffa40, Function687450, Function6874a0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
+// Function2eeba0, Function2ffa40, Function687450, Function6874a0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
-// GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_ref, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
+// GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
 // FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -115,7 +116,6 @@ struct Effect;
 struct FORM;
 struct FORM_GROUP;
 struct LOADED_REF_DATA;
-struct WorldObject;
 class AIProcess;
 class Actor;
 class ActorMagicCaster;
@@ -486,7 +486,9 @@ public:
     virtual const char* GetObjectTypeName() const;  // 39
     virtual bool QAvailableInGame() const;  // 3A
 
-    const char*     GetFullName() const;  // callee at 0x1e8460
+    const char* GetFullName() const;  // callee at 0x1e8460
+
+    FormID GetFormID() const { return formID; }
 
     TESFileContainer sourceFiles;      // 08
     std::uint32_t    formFlags;        // 10
@@ -741,8 +743,6 @@ public:
     bool IsAnOwner(const Actor* a_actor, bool a_checkFactions, bool a_checkBase) const;  // callee at 0x300cf0
     float Function300ee0() const;  // callee at 0x300ee0
     DoorTeleportData* GetTeleportData();  // callee at 0x301090
-    TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword);  // callee at 0x302050
-    static WorldObject* GetWorldObject(TESObjectREFR* a_ref);  // callee at 0x407aa0
 
     // This reference as an actor, nothing when it is something else.
     Actor* AsActor();

@@ -84,7 +84,8 @@ namespace BSResource
     };
     static_assert(sizeof(ID) == 0xC, "BSResource::ID size");
 
-    // Root of the resource streams; the reference count lives in the upper bits of flags.
+    // Root of the resource streams; the reference count lives in the upper bits of flags. Written alike in
+    // bsscript/VirtualMachine_9ce6d0.h, the one that uses Open.
     class StreamBase
     {
     public:
@@ -201,8 +202,8 @@ namespace BSContainer
 }
 
 extern BSTSmallArray<BSResource::ID, 3> g_soundExtensions_20cc938;  // data at 0x20cc938, the extensions a sound file may have
-extern const BSResource::ID g_soundExtension_3273b58;                // data at 0x3273b58
-extern const BSResource::ID g_soundExtension_3273b68;                // data at 0x3273b68
+extern const BSResource::ID g_soundExtension_3273b58;                // data at 0x3273b58, guess: that of voice files
+extern const BSResource::ID g_soundExtension_3273b68;                // data at 0x3273b68, guess: that of compressed sound
 
 struct BSSoundMessage;
 class SoundMessageList;

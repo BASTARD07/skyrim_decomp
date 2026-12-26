@@ -24,7 +24,8 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* a_actor, bool) const
         } else if (target->data.objectReference == g_form31df270 || target->data.objectReference == g_testCharacterBase31df268) {
             radius = kMarkerRadius;
         } else {
-            // NOTE: original; the actor is not tested here although it is tested further down.
+            // BUG: original uses the actor here without a test; the test comes only further down, before the actor's reach is
+            // asked for. Both would matter for something that is no actor. The cited body uses it untested in both places.
             const TESPackage* const package = actor->extraList.GetPackage();
             if (packData.packType == PACKAGE_PROCEDURE_TYPE::kInGameDialogue && package && package->packTarg) {
                 radius = package->packTarg->GetTargValue();

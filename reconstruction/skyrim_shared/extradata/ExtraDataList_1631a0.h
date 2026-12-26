@@ -6,7 +6,7 @@
 // ExtraLargeRefOwnerCells::Function17e150, ExtraLargeRefOwnerCells::SetUnk28, ExtraLargeRefOwnerCells::unk2C, a_cell, a_value: GUESS(low)
 // g_ownerCellLock219e580: GUESS(low); as in skyrim_shared/extradata/ExtraLargeRefOwnerCells_17fb50.h
 // ExtraDataList, ExtraDataType: from bsscript/Actor_6c5220.h; BSExtraData: from ExtraAliasInstanceArray_1884a0.h; BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; the locks and the memory context from the merged headers; labelled there
-// guard: GUESS(low)
+// guard, kLargeRefContext: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -11,6 +11,7 @@
 // Copies the geometry, the links and the registered obstacles of this mesh to another one.
 void NavMesh::CopyNavMeshDataTo(BSTSmartPointer<NavMesh>& a_copy) const
 {
+    // NOTE: original; every list is copied except doorPortals, which the cited body in navmesh_loadsave.cpp leaves out too.
     a_copy->parentCell = parentCell;
     vertices.CopyTo(a_copy->vertices);
     triangles.CopyTo(a_copy->triangles);

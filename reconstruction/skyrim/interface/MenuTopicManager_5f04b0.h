@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the image's run-time type information and class tables; sibling sources).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
+// Code origin: drafted from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/dialogue/menutopic.cpp:444 (read before drafting: the step from a chosen topic to the next list; another structure, nothing was adapted from it; CC0-1.0)
 // MenuTopicManager, MenuTopicManager::selectedResponseNode, MenuTopicManager::dialogueList, MenuTopicManager::unk28, MenuTopicManager::rootTopicInfo, MenuTopicManager::lastSelectedDialogue, MenuTopicManager::criticalSection, MenuTopicManager::speaker, MenuTopicManager::lastSpeaker, MenuTopicManager::currentTopicInfo, MenuTopicManager::lastTopicInfo, MenuTopicManager::isGreetingPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

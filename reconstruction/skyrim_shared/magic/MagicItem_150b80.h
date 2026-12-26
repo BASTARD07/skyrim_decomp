@@ -3,14 +3,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_8_o2.cpp:225
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_a_o2.cpp:59 (the constructor of QueuedMagicItem)
-// PreloadCountVisitor, PreloadModelsVisitor, QueuedMagicItem, TESModelAndAnimationHandles, BSAutoQueuedResourceCollection, BSQueuedResourceCollectionBase, PostFlushNotify, BGSProjectile, BSTask, IOTask, QueuedFile: EXE_RTTI STANDIN; partial views, the slots of the tasks come from their class tables; BSTask and IOTask stand here because the merged bssystem/IOTask.h keeps the reference count and the priority as unnamed words
+// TESModelAndAnimationHandles, BSAutoQueuedResourceCollection, BSQueuedResourceCollectionBase, PostFlushNotify, BGSProjectile, BSTask, IOTask, QueuedFile: EXE_RTTI STANDIN; partial views, the slots of the tasks come from their class tables; BSTask and IOTask stand here because the merged bssystem/IOTask.h keeps the reference count and the priority as unnamed words
 // LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTask::Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, DoOnQueueMe, DoOnChildrenFinished, DoOnTaskFinished, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority, BSTask::refCount, QueuedFile::parent: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as the merged bssystem/IOTask.h and QueuedFile_fc7a60.h have them
 // QueuedFile::BeginProcessing, PostFlushNotify::state, PostFlushNotify::next, pendingCount, needNotifyFlag: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSModelDB, DBTraits, ArgsType: SYMBOLS(fo4-pdb); as in the merged QueuedAnimationObject_194a20.h
 // BSTask::IncRef, BSTask::DecRef, BSTask::GetPriority, taskData, memContext, a_weapon: GUESS(low); the members as in the merged bssystem/QueuedFile_fc7900.h
-// QueuedMagicItem::magicItem, QueuedMagicItem::projectileModel, PreloadCountVisitor::count, collection, BSAutoQueuedResourceCollection::parent, priority, resources, Function1d1790, ModelCollection, a_resources, a_args, a_item, a_effect, a_file, a_priority, a_parent, a_size, count, Handles, unkNN: GUESS(low)
+// collection, BSAutoQueuedResourceCollection::parent, priority, Function1d1790, a_args, a_file, a_priority, a_parent, count, Handles, unkNN: GUESS(low)
 // MagicItem and its method 0x150b80, EffectSetting: from skyrim/magic/ActiveEffect_5bd8f0.h; TESBoundObject, TESModel, BSTSmartPointer: from bsscript/Actor_6c5220.h; AutoMemContext, MemoryManager: from the merged headers; labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141710000_1_o2.cpp:228 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // VisitModel, VisitWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -179,55 +178,3 @@ public:
     QueuedFile*              parent;      // 10
     std::uint32_t            priority;    // 18
 };
-
-// The next three classes are local to one source file in the image.
-
-// Counts what there is to load.
-class PreloadCountVisitor : public MagicItem::PreloadableVisitor
-{
-public:
-    PreloadCountVisitor() : count(0) {}
-
-    void VisitModel(TESModel* a_model) override;         // 00
-    void VisitWeapon(TESObjectWEAP* a_weapon) override;  // 01
-
-    std::uint32_t count;  // 08
-};
-
-using ModelCollection = BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>;
-
-// Adds what there is to load to a collection.
-class PreloadModelsVisitor : public MagicItem::PreloadableVisitor
-{
-public:
-    explicit PreloadModelsVisitor(ModelCollection& a_resources) : resources(a_resources) {}
-
-    void VisitModel(TESModel* a_model) override;         // 00
-    void VisitWeapon(TESObjectWEAP* a_weapon) override;  // 01
-
-    ModelCollection& resources;  // 08
-};
-
-// The load of one magic item, beginning with the projectile of its main effect.
-class QueuedMagicItem : public AnimationSystemUtils::TESModelAndAnimationHandles
-{
-public:
-    QueuedMagicItem(MagicItem* a_item, const EffectSetting* a_effect) :
-        TESModelAndAnimationHandles(0, nullptr),
-        magicItem(a_item),
-        // NOTE: original; effect and projectile are both asked for, as in the cited constructor
-        projectileModel(a_effect && a_effect->data.projectileBase ? static_cast<TESModel*>(a_effect->data.projectileBase) : nullptr)
-    {
-        if (projectileModel) {
-            BSModelDB::DBTraits::ArgsType args = { 0, 3, true, false, true, true };
-            Function1d1790(projectileModel, &args);
-        }
-    }
-    ~QueuedMagicItem() override;
-
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    MagicItem* magicItem;        // 98
-    TESModel*  projectileModel;  // A0
-};
-static_assert(sizeof(QueuedMagicItem) == 0xA8, "QueuedMagicItem size");

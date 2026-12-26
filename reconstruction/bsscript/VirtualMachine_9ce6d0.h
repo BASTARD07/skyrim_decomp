@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:44
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b80000_9_f4_mbsfixedstring.cpp:71 resembles StreamBase::Open (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSResource, BSResource::StreamBase, BSResource::Stream, BSResource::ErrorCode, Info: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the slots of the community headers; StreamBase and ErrorCode as in bsaudio/BSXAudio2DataSrc_cdbb60.h, whose BSTSmartPointer does not go together with the one of the included header
+// BSResource, BSResource::StreamBase, BSResource::Stream, BSResource::ErrorCode, Info: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the slots of the community headers; StreamBase and ErrorCode are written alike in bsaudio/BSXAudio2DataSrc_cdbb60.h; that header cannot be included here, because it brings bsscript/Actor_6c5220.h with a BSTSmartPointer of its own
 // DoOpen, DoClose, DoGetKey, DoGetInfo, DoClone, DoRead, DecRef, IsWritable, totalSize, flags, kWritable, kRefCountBeg, kRefCountMask, kNone, kNotExist, kUnsupported: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_info, a_out, a_buffer, a_toRead, a_read: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamBase::Open, Stream::Read, BSResource::GetOrCreateStream, BSResource::Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

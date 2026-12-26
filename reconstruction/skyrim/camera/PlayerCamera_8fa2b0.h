@@ -80,7 +80,7 @@ static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
 
 class PlayerCamera :
     public TESCamera,                                                    // 00
-    public BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>  // 39
+    public BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>  // 39 in the image's type information, an empty base
 {
 public:
     NiQuaternion ApplyCameraShake(const NiQuaternion& a_rotation);  // compared: 0x8fa2b0

@@ -9,7 +9,7 @@
 #include "TESObjectARMA_27cd90.h"
 
 // guess: turns a value of 0 to 100 into a share just below one.
-constexpr float kTextureSwapScale = 0.00990099f;
+constexpr float kTextureSwapScale = 1.0f / 101.0f;
 
 // Dresses a body with this piece: picks the model of the sex and the view, and the skin texture that goes with the wearer.
 void TESObjectARMA::AddToBiped(TESObjectARMO* a_armor, const BSTSmartPointer<BipedAnim>& a_biped, SEX a_sex)

@@ -11,7 +11,7 @@
 // BGSSaveLoadManager::EditorIdLocationMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetAt, arKey, arOut, pEntry, bFound, uiHash: GUESS(low); spelled as in the table base of the cited f4g_1400c9ad0.cpp
 // GetAtImpl, Contains: GUESS(low)
-// BGSSaveLoadManager::Function629600, a_save, a_entry, editorID, IsEmptyeb1270, a_text, g_emptyText1b58020, TextOrEmpty, Owner159af30, Function159af30, BGSSaveLoadFileEntry::shownName, unk08, unk10, unk070, EditorIdLocationTable, SetAt, arValue, arFunctor, ignore, copy, previous: GUESS(low)
+// BGSSaveLoadManager::Function629600, a_save, a_entry, editorID, IsEmptyeb1270, MoveAssigneb1250, a_string, a_rhs, SetShownName, a_name, a_text, g_emptyText1b58020, TextOrEmpty, Owner159af30, Function159af30, BGSSaveLoadFileEntry::shownName, unk08, unk10, unk070, EditorIdLocationTable, SetAt, arValue, arFunctor, ignore, copy, previous: GUESS(low)
 // Partial views: only what the compared function reads is declared.
 // TESForm: from bsscript/Actor_6c5220.h, labelled there
 #pragma once
@@ -36,6 +36,10 @@ TESForm* LookupByEditorID(const char* editorID);  // callee at 0x1e5a30
 bool IsEmptyeb1270(const BSFixedString& a_text);  // callee at 0xeb1270
 extern const char g_emptyText1b58020[];           // rva: 0x1b58020
 
+// The move assignment BSFixedString::operator=(BSFixedString&&), which the shared bscore/BSFixedString.h does not declare: the two
+// strings change places.
+BSFixedString& MoveAssigneb1250(BSFixedString& a_string, BSFixedString&& a_rhs);  // callee at 0xeb1250
+
 // The text of a string, or the empty text while it has none.
 inline const char* TextOrEmpty(const BSFixedString& a_text) { return a_text.value ? a_text.value : g_emptyText1b58020; }
 
@@ -50,6 +54,9 @@ class BGSSaveLoadFileEntry
 {
 public:
     void PopulateFileEntryData();  // callee at 0x6149f0
+
+    // Gives the entry the name of a place.
+    void SetShownName(const char* a_name) { MoveAssigneb1250(shownName, BSFixedString(a_name)); }
 
     BSFixedString fileName;  // 00
     std::uint64_t unk08;     // 08

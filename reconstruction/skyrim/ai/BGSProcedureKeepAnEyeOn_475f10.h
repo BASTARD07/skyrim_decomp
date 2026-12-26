@@ -22,14 +22,14 @@
 // BGSProcedureBase::CreateExecState, BGSProcedureBase::InitExecState, BGSProcedureBase::Process, BGSProcedureBase::InitActorLocation, BGSVisitProceduresInitActorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared here on IProcedure, whose table already has these slots
 // ParameterArray::unk08, unk10, BGSProcessParams::unk18 to unk30, IProcedure::Unk01 to Unk0B, a_index, a_list, a_visitor, a_user, a_quest: GUESS(low)
 // a_context, a_ref: GUESS(low)
-// IAIWorldLocationHandle with AllocateLocation, GetAsPackageLocation and IsRefAtLocation: from PackageLocation_4a4de0.h; Actor, TESObjectREFR, FormType: from bsscript/Actor_6c5220.h; labelled there
+// IAIWorldLocationHandle with AllocateLocation, GetAsPackageLocation and IsRefAtLocation: from TESPackage_49c240.h; Actor, TESObjectREFR, FormType: from bsscript/Actor_6c5220.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bsscript/Actor_6c5220.h"
-#include "PackageLocation_4a4de0.h"
+#include "TESPackage_49c240.h"
 
 class BGSPackageDataList;
 class BGSPackageFlagOverrides;

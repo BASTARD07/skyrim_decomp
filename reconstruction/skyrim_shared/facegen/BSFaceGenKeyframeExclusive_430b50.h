@@ -7,7 +7,7 @@
 // BSFaceGenKeyframeExclusive: EXE_RTTI
 // BSFaceGenKeyframe::SetType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSFaceGenKeyframe::BlendWith, BSFaceGenKeyframeExclusive::BlendWith: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); declared on BSFaceGenKeyframeMultiple there
-// BSFaceGenKeyframe::GetType, BSFaceGenKeyframeExclusive::kNoEntry, BSFaceGenKeyframeExclusive::unk11, a_first, a_second, a_blend, a_type, a_entry, a_value: GUESS(low)
+// BSFaceGenKeyframe::GetType, BSFaceGenKeyframeExclusive::kNoEntry, BSFaceGenKeyframeExclusive::unk11, a_first, a_second, a_blend, a_type, a_entry, a_value, kHalf: GUESS(low)
 // Function4324d0, Function432570, Function4324b0, Function432550, field10, field14: GUESS(low); as in skyrim_shared/facegen/BSFaceGenKeyframeExclusive.h, here at their virtual slots
 #pragma once
 

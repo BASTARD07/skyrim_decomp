@@ -10,7 +10,7 @@
 // BGSRefAlias::RemoveFromRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraAliasInstanceArray::Function1884a0, a_ref: GUESS(low)
 // BSExtraData::BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_bytes: GUESS(low)
+// a_bytes, a_handle: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, ExtraDataType, BSFixedString, BSReadWriteLock and the handle: from bsscript/Actor_6c5220.h; BSTArray, TESQuest: from bssystem/QueuedPromoteQuestTask_3e0a50.h; labelled there
 // Other units that need extra data or the aliases of a quest include this header.

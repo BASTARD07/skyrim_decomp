@@ -9,18 +9,18 @@
 #include "BGSSaveLoadManager_629600.h"
 
 // guess: gives a save entry the name of its place: the name of the form when the form is loaded, else the remembered name;
-// a name that is known only from the save file is remembered.
+// a name that is known only from the save file is remembered, or the editor ID itself when the file has no name either.
 void BGSSaveLoadManager::Function629600(const Owner159af30* a_save, BGSSaveLoadFileEntry* a_entry)
 {
     BSFixedString editorID(TextOrEmpty(a_save->Function159af30()));
     const TESForm* const form = LookupByEditorID(editorID.value);
     const char* const fullName = form ? form->GetFullName() : nullptr;
     if (fullName) {
-        a_entry->shownName = BSFixedString(fullName);
+        a_entry->SetShownName(fullName);
     } else if (EditorIdLocationMap.Contains(editorID)) {
         BSFixedString location;
         EditorIdLocationMap.GetAt(editorID, location);
-        a_entry->shownName = BSFixedString(location.value);
+        a_entry->SetShownName(location.value);
     } else {
         if (IsEmptyeb1270(a_entry->shownName)) {
             a_entry->PopulateFileEntryData();

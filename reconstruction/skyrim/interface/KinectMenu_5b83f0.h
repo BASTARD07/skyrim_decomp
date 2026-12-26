@@ -184,6 +184,8 @@ public:
     virtual void Accept(CallbackProcessor* a_cbReg);  // 01
 };
 
+// The base of all menus. The shared skyrim/interface/IMenu.h declares the message of ProcessMessage as a reference; the menu
+// below allows for none, so the class stands here with a pointer.
 class IMenu : public FxDelegateHandler
 {
 public:

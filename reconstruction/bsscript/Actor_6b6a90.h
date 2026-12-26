@@ -166,7 +166,7 @@ class ActorMover
 public:
     virtual ~ActorMover();  // 00
 
-    bool Function78fca0(void* a_request);                              // callee at 0x78fca0
+    bool Function78fca0(void* a_request);                              // callee at 0x78fca0; the merged unit ActorMover_78fca0.h has the untyped parameter
     void Function792040(BSTSmartPointer<PathingRequest>& outRequest);  // callee at 0x792040
 
     Actor* actor;  // 08

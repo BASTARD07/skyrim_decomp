@@ -170,7 +170,8 @@ public:
     T* pItem;  // 00
 };
 
-// The engine's dynamic array. Clear does not destroy the elements: the arrays emptied here hold plain values and pointers.
+// The engine's dynamic array. Clear does not destroy the elements, so it is right only for plain values and pointers; all
+// arrays that the functions using this header empty are of that kind.
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {

@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community headers).
-// Code origin: drafted from the pinned image listing before the cited sibling file was read, except the body named under Adapted bodies; names are labelled in the header.
+// Code origin: drafted from the pinned image listing before the cited sibling files were read, except the bodies named under Adapted bodies; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:44
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_6_f4.cpp:184
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9ce6d0 Function9ce6d0
-// Adapted bodies: BSResource::StreamBase::DecRef (header) after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp (MIT), as in the merged bssystem/AsyncArchiveStream_eca6c0.h.
+// Adapted bodies: BSResource::StreamBase::DecRef (header) after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp (MIT), as in the merged bssystem/AsyncArchiveStream_eca6c0.h; BSResource::StreamBase::SetFlags (header) after the loop in src/f4staging/f4blk_141af0000_6_f4.cpp:184 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "VirtualMachine_9ce6d0.h"
 
 namespace
