@@ -1,8 +1,9 @@
-// Source exposure: mixed (community declarations and sibling names through the included shared headers gamebryo/nianimation/NiInterpolator_f5b7e0.h, bscore/BSFixedString.h, bscore/MemoryManager.h and bscore/AutoMemContext.h; New Vegas sibling member names as in the merged NiLookAtInterpolator_f7fe50.h; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations and sibling names through the included shared headers gamebryo/nianimation/NiInterpolator_f5b7e0.h, bscore/BSFixedString.h, bscore/MemoryManager.h and bscore/AutoMemContext.h; New Vegas sibling member names (four of them tagged there as Xbox 360 PDB names) as in the merged NiLookAtInterpolator_f7fe50.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the copy step follows the merged NiLookAtInterpolator::CopyMembers in reconstruction/gamebryo/nianimation/NiLookAtInterpolator_f7fe50.cpp, whose member names it reuses.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
-// m_uFlags, m_pkLookAt, m_kLookAtName, m_kTransformValue, m_aspInterpolators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NiLookAtInterpolator_f7fe50.h
+// m_pkLookAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NiLookAtInterpolator_f7fe50.h
+// m_uFlags, m_kLookAtName, m_kTransformValue, m_aspInterpolators: SYMBOLS(fnv-x360-pdb); the sibling's header tags these as Xbox 360 PDB names
 // NiLookAtInterpolator_f7fcc0, CopyMembers, SetBit, GetFlip, SetFlip, GetAxis, SetAxis, kFlip, kAxisMask, NiObjectClone_edc850, g_fixedString331d820, a_lookAt, a_axis, a_flip, a_dest, a_cloning, a_value, a_mask, a_object, clone: GUESS(low) STANDIN
 // NiInterpolator, NiInterpolator::CopyMembers, NiObject, NiAVObject, NiCloningProcess, NiPointer, NiQuatTransform: declared and labelled in the included gamebryo/nianimation/NiInterpolator_f5b7e0.h and its headers
 // BSFixedString, BSFixedString::Copy: declared and labelled in the included bscore/BSFixedString.h
