@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_1196a30.h, unmapped/support/FreeFunction_11974f0.h, unmapped/support/Obj11a0e50.h, unmapped/support/Obj11a1050.h, unmapped/support/Obj11a1060.h and unmapped/support/Obj11a2100.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_1196a30.h, unmapped/support/FreeFunction_11974f0.h, unmapped/support/Obj11a0e50.h, unmapped/support/Obj11a1050.h, unmapped/support/Obj11a1060.h, unmapped/support/Obj11a2100.h and unmapped/support/FreeFunction_1196af0.h, labelled there).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngread.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
@@ -7,6 +7,7 @@
 // 0x1198720 png_read_png
 // CI hash: 0x1198720 ?png_read_png@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@HPEAX@Z
 // row, sig_bit, PNG_TRANSFORM_INVERT_ALPHA, png_set_invert_alpha, png_read_info, height, png_bytep, PNG_TRANSFORM_STRIP_16, PNG_TRANSFORM_STRIP_ALPHA, PNG_TRANSFORM_PACKSWAP, png_set_packswap, PNG_TRANSFORM_EXPAND, bit_depth, color_type, PNG_COLOR_TYPE_PALETTE, png_get_valid, PNG_INFO_tRNS, PNG_TRANSFORM_INVERT_MONO, png_set_invert_mono, PNG_TRANSFORM_SHIFT, PNG_INFO_sBIT, png_color_8p, png_get_sBIT, png_set_shift, PNG_TRANSFORM_BGR, png_set_bgr, PNG_TRANSFORM_SWAP_ALPHA, png_set_swap_alpha, PNG_TRANSFORM_SWAP_ENDIAN, png_set_swap, png_free_data, PNG_FREE_ROWS, row_pointers, png_bytepp, png_malloc, free_me, png_read_image, valid, png_read_end: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// PNG_INFO_IDAT, PNG_UINT_32_MAX, png_error: from unmapped/support/FreeFunction_1196af0.h, labelled there
 #include "FreeFunction_1198720.h"
 
 /* Reads the whole image into memory at once, with the transformations that the caller selects. */

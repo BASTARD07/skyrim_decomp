@@ -12,7 +12,7 @@
 // 0x11984e0 png_read_init_3
 // CI hash: 0x11984e0 ?png_read_init_3@@YAXPEAPEAUpng_struct_def@@PEBD_K@Z
 // i, msg, tmp_jmp, png_create_struct_2, PNG_STRUCT_PNG, user_width_max, user_height_max, jmpbuf, png_free, zbuf, png_destroy_struct_2, png_set_mem_fn, png_set_error_fn, png_libpng_ver, flags, png_warning, zbuf_size, PNG_ZBUF_SIZE, png_bytep, png_malloc, png_uint_32, zstream, zalloc, png_zalloc, zfree, opaque, voidpf, Z_OK, Z_MEM_ERROR, Z_STREAM_ERROR, Z_VERSION_ERROR, next_out, avail_out, uInt, png_struct, png_info, warning_fn, png_destroy_struct, png_zfree, png_create_struct: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// abort, jmp_buf, memcpy, memset: from unmapped/support/FreeFunction_1196af0.h, labelled there
+// abort, jmp_buf, memcpy, memset, setjmp, inflateInit, png_error, PNG_FLAG_LIBRARY_MISMATCH, PNG_USER_WIDTH_MAX, PNG_USER_HEIGHT_MAX: from unmapped/support/FreeFunction_1196af0.h, labelled there
 // FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
 #include "FreeFunction_11982a0.h"
 

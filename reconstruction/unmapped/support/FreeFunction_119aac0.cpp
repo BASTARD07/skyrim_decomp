@@ -10,7 +10,7 @@
 // 0x119ad00 png_write_init_3
 // CI hash: 0x119ad00 ?png_write_init_3@@YAXPEAPEAUpng_struct_def@@PEBD_K@Z
 // i, msg, tmp_jmp, png_struct, png_info, warning_fn, png_warning, png_libpng_ver, error_fn, flags, jmpbuf, png_destroy_struct, PNG_STRUCT_PNG, user_width_max, user_height_max, png_set_write_fn, zbuf_size, PNG_ZBUF_SIZE, zbuf, png_bytep, png_malloc, png_uint_32, png_set_filter_heuristics, PNG_FILTER_HEURISTIC_DEFAULT, png_create_struct: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// jmp_buf, memcpy, memset: from unmapped/support/FreeFunction_1196af0.h, labelled there
+// jmp_buf, memcpy, memset, png_error, PNG_USER_WIDTH_MAX, PNG_USER_HEIGHT_MAX: from unmapped/support/FreeFunction_1196af0.h, labelled there
 // FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
 #include "FreeFunction_119aac0.h"
 

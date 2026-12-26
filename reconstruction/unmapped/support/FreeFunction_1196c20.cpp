@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_1196a30.h and unmapped/support/FreeFunction_11972c0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_1196a30.h, unmapped/support/FreeFunction_11972c0.h and unmapped/support/FreeFunction_1196af0.h, labelled there).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
@@ -11,6 +11,7 @@
 // 0x1197210 png_info_destroy
 // CI hash: 0x1197210 ?png_info_destroy@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z
 // i, row, png_create_struct_2, malloc_fn, mem_ptr, PNG_FREE_TEXT, free_me, text, key, png_free, num_text, PNG_FREE_TRNS, trans, valid, PNG_INFO_tRNS, PNG_FREE_SCAL, PNG_INFO_sCAL, PNG_FREE_PCAL, pcal_purpose, pcal_units, pcal_params, pcal_nparams, PNG_INFO_pCAL, PNG_FREE_ICCP, iccp_name, iccp_profile, PNG_INFO_iCCP, PNG_FREE_SPLT, splt_palettes, name, entries, splt_palettes_num, PNG_INFO_sPLT, unknown_chunk, data, PNG_FREE_UNKN, unknown_chunks, unknown_chunks_num, PNG_FREE_HIST, hist, PNG_INFO_hIST, PNG_FREE_PLTE, palette, PNG_INFO_PLTE, num_palette, PNG_FREE_ROWS, row_pointers, height, PNG_FREE_MUL, PNG_FREE_ALL, num_chunk_list, chunk_list: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// PNG_INFO_IDAT: from unmapped/support/FreeFunction_1196af0.h, labelled there
 #include "FreeFunction_1196c20.h"
 
 /* Reserve the memory for an info_struct for the application.  We don't
@@ -179,7 +180,7 @@ if ((mask & PNG_FREE_HIST)  & info_ptr->free_me)
 /* free any PLTE entry that was internally allocated */
 if ((mask & PNG_FREE_PLTE) & info_ptr->free_me)
 {
-    png_free(png_ptr, info_ptr->palette);  // upstream: png_zfree, whose body is this call
+    png_free(png_ptr, info_ptr->palette);  // upstream: png_zfree, which png.c defines as this call
     info_ptr->palette = NULL;
     info_ptr->valid &= ~PNG_INFO_PLTE;
     info_ptr->num_palette = 0;
