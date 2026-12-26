@@ -4,7 +4,7 @@
 // 0xd3bec0 QuickSortSliced
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: none
-#include "SortDisplayObjects_d3bec0.h"
+#include "ReadingOrderLess_d3bec0.h"
 
 template void QuickSortSliced<DisplayObjectArray_d3bec0, ReadingOrderLess_d3bec0>(
     DisplayObjectArray_d3bec0&, std::size_t, std::size_t, ReadingOrderLess_d3bec0);
