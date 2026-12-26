@@ -11,7 +11,8 @@
 // unk0000, unk0020, unk0730, unk07A0, unk0800, unk0860, unk08C8, unk0930, unk0AE0, unk0B28, unk0B48, unk0BA8, unk0C90, unk0CB0, unk0F48, unk0F80, unk1568, unk1570, unk1574, unk1580, unk1581: GUESS(low)
 // unk158C, unk158D, unk1590, unk1592: GUESS(low)
 // Adapted bodies: Function144e260 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
-// Size, capacityEnd, text: from unmapped/support/ServiceRequest.h, labelled there
+// doc, name, errState, errBuf, code: GUESS(low); the members as unmapped/wrappers/JsonFieldExtractors1.h declares them
+// Size, end, capacityEnd, text: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

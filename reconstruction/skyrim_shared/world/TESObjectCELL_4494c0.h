@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESObjectCELL, TESObjectCELL::Function4494c0, TESObjectCELL::~TESObjectCELL, TESObjectCELL::ClearData, TESObjectCELL::Load, TESObjectCELL::CreateDuplicateForm, TESObjectCELL::FindInFileFast, TESObjectCELL::SaveGame, TESObjectCELL::LoadGame, TESObjectCELL::Revert, TESObjectCELL::InitItemImpl, TESObjectCELL::GetFormDetailedString, TESObjectCELL::SetAltered, TESObjectCELL::BelongsInGroup, TESObjectCELL::CreateGroupData, TESObjectCELL::GetFormEditorID, TESObjectCELL::SetFormEditorID, TESObjectCELL::IsParentForm, TESObjectCELL::IsFormTypeChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: CRASHLOGGER_PDB(59818@2026.10.24); the decorated names are the PDB's
-// CellInfoNode::owner, CellInfoNode::info, CellInfoSeed::x, CellInfoSeed::y, CellInfoSeed::z: GUESS(low); offsets and the twelve-byte seed are read from the listing
+// BGSAIWorldLocationInteriorCell: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSAIWorldLocationInteriorCell::cell, BGSAIWorldLocationInteriorCell::point, a_point, a_normal, location, normal: GUESS(low)
+// TESObjectCELL::Function2c36c0: GUESS(low); the name that skyrim_shared/world/TESObjectCELL_2c35c0.h has for this callee
+// NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 // g_interiorCellCreator_31e7780: GUESS(low); unmapped/support/FreeFunction_454a40.cpp registers the maker of interior cell locations there
 // IBSTCreator: from bssystem/AutoRegisterFactory.h, labelled there; IAIWorldLocation: from skyrim/ai/IAIWorldLocation.h, labelled there
 // unknown20: GUESS(low)
@@ -14,27 +16,21 @@
 #include <cstddef>
 #include "declarations/TESForm.h"
 #include "../../bssystem/AutoRegisterFactory.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "../../skyrim/ai/IAIWorldLocation.h"
 
-struct CellInfoNode;
+class TESObjectCELL;
 
-// The seed the info fill starts from: three zeroed scalars, twelve bytes in the listing.
-struct CellInfoSeed
-{
-    float x;
-    float y;
-    float z;
-};
-static_assert(sizeof(CellInfoSeed) == 0xC, "seed size");
-
-// The package location of an interior cell.
-struct CellInfoNode : public IAIWorldLocation
+// The package location of an interior cell: the cell and a point.
+class BGSAIWorldLocationInteriorCell : public IAIWorldLocation
 {
 public:
-    void*        owner;  // 08
-    void*        info;   // 10
+    TESObjectCELL* cell;   // 08
+    NiPoint3       point;  // 10
 };
-static_assert(offsetof(CellInfoNode, info) == 0x10, "info offset");
+static_assert(offsetof(BGSAIWorldLocationInteriorCell, cell) == 0x08, "cell offset");
+static_assert(offsetof(BGSAIWorldLocationInteriorCell, point) == 0x10, "point offset");
+static_assert(sizeof(BGSAIWorldLocationInteriorCell) == 0x20, "location size");
 
 // Makes the locations of interior cells; 0x454a40 registers it.
 extern IBSTCreator<IAIWorldLocation>* g_interiorCellCreator_31e7780;  // 0x31e7780
@@ -59,8 +55,8 @@ public:
     virtual bool SetFormEditorID(const char* a_str) ;  // 33
     virtual bool IsParentForm() ;  // 34
     virtual bool IsFormTypeChild(FormType a_type) ;  // 36
-    void FillInfo(void** a_out, const CellInfoSeed& a_seed);  // 0x2c36c0
-    CellInfoNode* Function4494c0();  // 0x4494c0
+    void Function2c36c0(NiPoint3* a_point, NiPoint3* a_normal);  // callee at 0x2c36c0, declared only
+    BGSAIWorldLocationInteriorCell* Function4494c0();  // 0x4494c0
 
     std::uint8_t unknown20[0x120];  // 20
 };
