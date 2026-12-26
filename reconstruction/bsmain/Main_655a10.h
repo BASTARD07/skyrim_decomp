@@ -22,7 +22,7 @@
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSShaderAccumulator, activeShadowSceneNode: from contrib_bsshaderaccumulator/BSShaderAccumulator.h, labelled there
 // NiCamera, NiRect, port, BSMultiBoundNode, cullingMode: from gamebryo/nimain/HighActorCuller_73c350.h, labelled there
-// NiNode, NiAVObject, NiObjectNET, NiPoint3, NiUpdateData, BSFixedString, SetSize, _freeIdx, _data, SetName, SetFixedBound, SetAlwaysDraw, UpdateObjectUpwards, AttachChild, SetAt2, local: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// NiNode, NiAVObject, NiObjectNET, NiPoint3, NiUpdateData, BSFixedString, SetSize, _freeIdx, _data, SetName, SetFixedBound, SetAlwaysDraw, UpdateObjectUpwards, AttachChild, SetAt2, children, local, translate: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // Unk14ec000, Function14ec000: from unmapped/leaves/Unk14ec000_14ec000.h, labelled there

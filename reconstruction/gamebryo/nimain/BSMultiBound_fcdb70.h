@@ -22,7 +22,7 @@
 // NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundShape::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNiNode::CopyMembers: GUESS(low)
-// BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSCullingProcess, BSCPCullingType, BSCPCullingType::kAllPass, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown10, BSCullingFrameCounter, g_cullingFrameCounter: GUESS(low)
 // NiPlane::Distance: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiTPointerList::GetNext, NiPlane::Distance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)

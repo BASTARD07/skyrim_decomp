@@ -18,7 +18,7 @@
 
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSMultiBoundAABB, SetCenter, size: from gamebryo/nimain/BSMultiBoundAABB_fce760.h, labelled there
-// BSNiNode, BSMultiBound, BSCPCullingType: from gamebryo/nimain/BSMultiBound_fcdb70.h, labelled there
+// BSNiNode, BSMultiBound, BSCPCullingType, kAllPass: from gamebryo/nimain/BSMultiBound_fcdb70.h, labelled there
 // NiPoint3, NiMatrix3, NiNode, NiUpdateData, TestBit, BSFixedString, AttachChild, SetAlwaysDraw, SetAppCulled, SetFixedBound, SetMaterialsApplied, SetName, SetSize, UpdateObjectUpwards, NiAVObject, ZERO, children, flags, kNoDismemberValidity, local, rotate, translate, x, y, z: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // BGSSaveLoadGame, Function615af0, flags340: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
