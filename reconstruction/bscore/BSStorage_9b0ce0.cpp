@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "BSStorage_9b0ce0.h"
 
+// Write a value of four bytes to the storage.
 // guess: which of the two copies is for numbers with a sign.
 template BSStorageDefs::ErrorCode BSStorage::WriteValue(std::uint32_t a_value);
 template BSStorageDefs::ErrorCode BSStorage::WriteValue(std::int32_t a_value);

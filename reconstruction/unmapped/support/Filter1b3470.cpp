@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "Filter1b3470.h"
 
-// Hands the item on when its unk40 is in the list, and returns what that gives. Returns one for no item or one that is not in the list.
+// Hands the item on when its unk40 is in the list, and returns what that gives. Returns one when there is no item or its unk40 is not in the list.
 std::uint32_t Filter1b3470::Visit(Item1b3470* const& a_item)
 {
     std::uint32_t result = 1;
@@ -21,7 +21,7 @@ std::uint32_t Filter1b3470::Visit(Item1b3470* const& a_item)
     return result;
 }
 
-// Hands the item on when its unk40 is in the list, and returns what that gives. Returns one for no item or one that is not in the list.
+// Hands the item on when its unk40 is in the list, and returns what that gives. Returns one when there is no item or its unk40 is not in the list.
 std::uint32_t Filter1b3510::Visit(Item1b3470* const& a_item)
 {
     std::uint32_t result = 1;

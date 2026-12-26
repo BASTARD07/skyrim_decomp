@@ -10,6 +10,7 @@
 #include "SceneActionResultsCallBack_3acbb0.h"
 
 // Lets the base class read its part, then reads the number of a form and one more value, and tells whether all of it worked.
+// BUG: original sets unk10 also when the base class could not read its part; the number then has no bytes from the storage.
 bool SceneActionResultsCallBack::Load(BSStorage& a_storage)
 {
     bool read = Function2fe9c0(a_storage);
@@ -20,6 +21,7 @@ bool SceneActionResultsCallBack::Load(BSStorage& a_storage)
 }
 
 // Lets the base class read its part, then reads the number of a form and one more value, and tells whether all of it worked.
+// BUG: original sets unk10 also when the base class could not read its part; the number then has no bytes from the storage.
 bool ScenePhaseResultsCallBack::Load(BSStorage& a_storage)
 {
     bool read = Function2fe9c0(a_storage);

@@ -28,14 +28,14 @@ struct Owned13b3c10
     Release release;  // 08
 };
 
-// What a job calls at its end, and the object that goes with it.
+// The two members that every job here has.
 struct Callback13b3c10
 {
     Object1303f90     shared;  // 00
     Owned13b3c10      owned;   // 28
 };
 
-// What all jobs start with.
+// The base of the jobs.
 class JobBase13b3c10
 {
 public:

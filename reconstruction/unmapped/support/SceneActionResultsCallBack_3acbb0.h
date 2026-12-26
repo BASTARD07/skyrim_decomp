@@ -11,7 +11,7 @@
 
 #include "Owner3e12b0.h"
 
-// Keeps what a script asked for until an action of a scene ends.
+// The callback that the image's type information names for the results of a scene's action.
 class SceneActionResultsCallBack : public Base3e12b0
 {
 public:
@@ -21,7 +21,7 @@ public:
 };
 static_assert(offsetof(SceneActionResultsCallBack, unk14) == 0x14, "SceneActionResultsCallBack::unk14 offset");
 
-// Keeps what a script asked for until a phase of a scene ends.
+// The callback that the image's type information names for the results of a scene's phase.
 class ScenePhaseResultsCallBack : public Base3e12b0
 {
 public:

@@ -9,7 +9,7 @@
 // Adapted bodies: none
 #include "FreeFunction_5c7720.h"
 
-// Returns true when the object's number is not zero, or when its target is the one at 0x31df300 while the state's number is
+// Returns true when the object's number is not zero, or when its target is the one that g_unk31df300 points to while the state's number is
 // zero. Otherwise returns false, and if there is a target, a_result gets a number that is made on the first use.
 bool Function5c7720(Object5c7720* a_object, void*, void*, std::int32_t* a_result)
 {
@@ -32,7 +32,7 @@ bool Function5c7720(Object5c7720* a_object, void*, void*, std::int32_t* a_result
     return waits;
 }
 
-// Returns true when the object's number is not zero, or when its target is the one at 0x31df300 while the state's number is
+// Returns true when the object's number is not zero, or when its target is the one that g_unk31df300 points to while the state's number is
 // zero. Otherwise returns false, and if there is a target, a_result gets a number that is made on the first use.
 bool Function5e63e0(Object5c7720* a_object, void*, void*, std::int32_t* a_result)
 {
