@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (similar body: BSHandleRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (similar body: BSHandleRefObject::DecRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Adapted bodies: none; the cited bodies are only look-alikes
 // BSPointerHandle, BSHandleRefObject, kRefCountMask, TESForm, TESObjectREFR, ObjectRefHandle, CombatSearchDoor, doorHandle, linkedDoorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk08, a_out, unk09, unk0A, handle, g_invalidHandle219e55c, CreateRefHandle17e640, a_reference, GetRefHandle, a_door, a_linkedDoor, SearchDoorArray, Function822070, unk0C: GUESS(low)
@@ -104,5 +105,6 @@ class SearchDoorArray : public BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>
 {
 public:
     // Appends the record of a door; returns its index, or kNoIndex without memory.
+    // The merged CombatGroup_81f390.h declares it without a result, which its caller does not use.
     std::uint32_t Function822070(TESObjectREFR* a_door, NiPointer<TESObjectREFR> a_linkedDoor);  // compared: 0x822070
 };

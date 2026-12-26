@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 (similar body: NiPointer::~NiPointer, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401b0000_d_f4.cpp:56 (similar body: NiPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:23 (similar body: NiPointer::Attach, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Adapted bodies: none; the cited bodies are only look-alikes
 // NiRefObject, DeleteThis, IncRefCount, _refCount, DecRefCount, _ptr, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // count, unk0C, a_ptr, a_other, Attach, old, get: GUESS(low)
 #pragma once

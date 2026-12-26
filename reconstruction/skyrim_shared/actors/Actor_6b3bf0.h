@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_3_o2_mbstarray.cpp:143 (similar body: Actor::GetActorBase, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Adapted bodies: none; the cited bodies are only look-alikes
 // Actor, TESObjectREFR, TESForm, TESBoundObject, TESNPC, BipedAnim: EXE_RTTI
 // Actor::WornArmorChanged_14060CFD0: CRASHLOGGER_PDB(59818@2026.10.24); the name carries a stale address suffix that is not this build's address
 // GetBiped2, BSTSmartPointer, _ptr, OBJ_REFR, objectReference, data, GetActorBase, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

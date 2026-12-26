@@ -5,7 +5,8 @@
 // 0xc5a740 readInteger64
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417c0000_9_o2.cpp:1263 readInteger64 (CC0-1.0)
 // Adapted bodies: readInteger64
-// text, result, index, length, base, digit: GUESS(low)
+// result, index, length, base, digit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// text: GUESS(low)
 #include "FreeFunction_c5a740.h"
 
 std::uint64_t readInteger64(hkStreamReader& a_reader, bool& a_negative)

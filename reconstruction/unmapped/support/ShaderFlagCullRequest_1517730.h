@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, sibling decompilation code through FreeFunction_1517920.h; CrashLogger PDB names and layouts through NiAVObject.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ShaderFlagCullRequest, kExemptFlag, kWeaponBloodFlag, kNoBlending, HasFlag, a_shader, a_flag, a_geometry, shader, shaderFlag, show, a_object, a_visitor: GUESS(low)
+// ShaderFlagCullRequest, kExemptFlag, kWeaponBloodFlag, kClearBlendModes, HasFlag, a_shader, a_flag, a_geometry, shader, shaderFlag, show, a_object, a_visitor: GUESS(low)
 #pragma once
 
 #include "FreeFunction_1517920.h"
@@ -14,8 +14,8 @@ struct ShaderFlagCullRequest
     static const std::uint32_t kExemptFlag = 35;
     static const std::uint32_t kWeaponBloodFlag = 49;
 
-    // Clears the bits that turn alpha blending on and choose its modes.
-    static const std::uint16_t kNoBlending = 0xFE01;
+    // Clears the bits that choose the two modes of alpha blending.
+    static const std::uint16_t kClearBlendModes = 0xFE01;
 
     static bool HasFlag(const BSShaderProperty* a_shader, std::uint32_t a_flag) { return (a_shader->flags & (1ull << a_flag)) > 0; }
 
@@ -31,7 +31,7 @@ struct ShaderFlagCullRequest
             shader->SetFlags(static_cast<EShaderPropertyFlag8>(kWeaponBloodFlag), true);
             NiAlphaProperty* const alpha = a_geometry->alphaProperty;
             if (alpha && shader->GetRTTI() == &BSLightingShaderProperty::rtti) {
-                alpha->alphaFlags &= kNoBlending;
+                alpha->alphaFlags &= kClearBlendModes;
             }
         }
         return BSVisitControl::kContinue;

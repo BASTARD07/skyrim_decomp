@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00940000_o2.cpp:22316 (similar body: min2, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140250000_4_o2.cpp:1027 (similar body: min2, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: hkbClipGeneratorUtils::blendInFloatSlots
-// kMaxReal, min2, a_left, a_right, identity, slot, numPrevious, previousWeight: GUESS(low)
+// identity, slot, previousWeight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kMaxReal, min2, a_left, a_right, numPrevious: GUESS(low)
 #include "hkbClipGeneratorUtils_b1da70.h"
 
 // Havok's largest float, which marks a slot that holds no value yet.

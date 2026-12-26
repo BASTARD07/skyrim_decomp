@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_7_f2_mnipoint3copy-nipoint3ops.cpp:87 (similar body: BGSWorldLocation::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Adapted bodies: none; the cited bodies are only look-alikes
 // TESForm, NiPoint3, x, y, z, BGSWorldLocation, AITimeStamp, timeStamp, CombatTarget, targetHandle, detectLevel, stealthPoints, lastKnownLoc, searchLoc, lastKnownTimeStamp, attackedMember, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // space: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, Merge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
