@@ -9,7 +9,6 @@
 // IObjectHandlePolicy, VMHandle: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
-// MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140242360.cpp:108 holds the same helper as BSScrapArray::~BSScrapArray (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404da9a0.cpp:77 holds the same helper as Object::operator delete (found by the origin check; CC0-1.0)
