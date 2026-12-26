@@ -2,13 +2,12 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xeaf890 NiStandardAllocator::Reallocate
-// CI hash: 0xeaf890 ?Reallocate@NiStandardAllocator@@UEAAPEAXPEAEAEA_K1I_N_KPEBDH4@Z
 // Adapted bodies: none.
 #include "NiStandardAllocator_eaf890.h"
 
 // Resize an allocation, preserving the size prefix and moving small blocks through the allocator.
 void* NiStandardAllocator::Reallocate(unsigned char* memory, std::size_t& size, std::size_t& alignment,
-    unsigned int event, bool accurate, std::size_t oldSize, const char* file, int line, const char* function)
+    unsigned event, bool accurate, std::size_t oldSize, const char* file, int line, const char* function)
 {
     constexpr std::size_t unknown = static_cast<std::size_t>(-1);
     constexpr std::size_t prefix = sizeof(NiStandardAllocatorHeader);
@@ -16,12 +15,11 @@ void* NiStandardAllocator::Reallocate(unsigned char* memory, std::size_t& size, 
         memory -= prefix;
         auto* block = reinterpret_cast<NiStandardAllocatorHeader*>(memory);
         auto* bytes = reinterpret_cast<unsigned char*>(&oldSize);
-        // NOTE: only the low four bytes of the unknown-size marker are replaced.
-        const auto* stored = reinterpret_cast<const unsigned char*>(&block->size);
-        bytes[0] = stored[0];
-        bytes[1] = stored[1];
-        bytes[2] = stored[2];
-        bytes[3] = stored[3];
+// NOTE: Only the low four bytes replace the unknown size sentinel.
+        bytes[0] = block->bytes[0];
+        bytes[1] = block->bytes[1];
+        bytes[2] = block->bytes[2];
+        bytes[3] = block->bytes[3];
     }
 
     auto* block = reinterpret_cast<NiStandardAllocatorHeader*>(memory);
@@ -51,12 +49,10 @@ void* NiStandardAllocator::Reallocate(unsigned char* memory, std::size_t& size, 
     if (result && prefixed) {
         const auto newSize = size;
         auto* header = static_cast<NiStandardAllocatorHeader*>(result);
-        // The size field is written a byte at a time.
-        auto* stored = reinterpret_cast<unsigned char*>(&header->size);
-        stored[0] = static_cast<unsigned char>(newSize);
-        stored[1] = static_cast<unsigned char>(newSize >> 8);
-        stored[2] = static_cast<unsigned char>(newSize >> 16);
-        stored[3] = static_cast<unsigned char>(newSize >> 24);
+        header->bytes[0] = static_cast<unsigned char>(newSize);
+        header->bytes[1] = static_cast<unsigned char>(newSize >> 8);
+        header->bytes[2] = static_cast<unsigned char>(newSize >> 16);
+        header->bytes[3] = static_cast<unsigned char>(newSize >> 24);
         result = header + 1;
     }
     return result;

@@ -32,14 +32,14 @@ extern void* Sentinel_20d45e4[];
 
 // Scatter table whose entry buffer is part of the object. A guess: the insert helpers of these tables hash a
 // key of the width given here and the lookups walk entries of key, value and next pointer; no helper here shows it.
-// apSentinel is the address that ends every chain.
+// guess: apSentinel is the address that ends every chain.
 template <class K, std::uint32_t N, void** apSentinel>
 struct StaticScatterMap {
     typedef BSTScatterTableTraits<K, void*, BSTScatterTableDefaultKVStorage,
         BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<K>, N> Traits;
     typedef typename Traits::EntryType EntryType;
 
-    // main's kernel declares no constructor; this one starts its three counts.
+    // BSTScatterTableKernel (bscore/BSTScatterTableKernel_12b7770.h) declares no constructor; this one starts its three counts.
     struct Kernel : public BSTScatterTableKernel<Traits> {
         // Starts the counts at zero.
         Kernel() {

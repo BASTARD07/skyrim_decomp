@@ -24,7 +24,7 @@ struct UrlBuilder143beb0 {
     char*         capacityEnd;            // 010
     std::uint64_t unk018;                 // 018: the number of characters held (a guess)
     char          inlineStorage[0xFA0];   // 020
-    bool          unkFC0;                 // FC0: once set, nothing more is appended
+    bool          unkFC0;                 // FC0: once set, nothing more is appended (a guess)
     char          separator;              // FC1
 };
 static_assert(sizeof(UrlBuilder143beb0) == 0xFC8, "UrlBuilder143beb0 size");

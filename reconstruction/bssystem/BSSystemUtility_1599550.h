@@ -86,7 +86,7 @@ public:
     BSSystemUtility();  // compared: 0x1599550
     ~BSSystemUtility() override;
 
-    // A guess: a string of at most 0x7F characters. It is only cleared here.
+    // A guess: a string of at most 0x7F characters; the constructor empties it.
     char          initString[0x80];  // 60
     std::uint64_t unkE0;        // E0
     std::uint64_t unkE8;        // E8

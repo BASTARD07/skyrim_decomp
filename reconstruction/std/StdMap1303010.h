@@ -11,7 +11,7 @@
 // The class behind the shared pointers is not known; this code only holds them.
 struct Owned1303010;
 
-// The map and the tree under it. guess: the key is an id and the value is a shared pointer.
+// Only short names for the map and the tree under it; the struct holds no data. guess: the key is an id and the value is a shared pointer.
 struct StdMap1303010
 {
     using Map = std::map<std::uint64_t, std::shared_ptr<Owned1303010>>;

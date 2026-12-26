@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, CrashLogger layouts, sibling game code, the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger layouts, executable RTTI, sibling game code, the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling bodies named in the header; names and prototypes as labelled there
 // 0x223770 GetHighestPriority

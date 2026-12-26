@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; FO4 PDB names; the pinned image listing; bscore/MemoryManager.h, gamebryo/nianimation/NiFloatKey_f6eb80.h and bssystem/NiStream_19e930.h, labelled there).
+// Source exposure: mixed (CrashLogger PDB names; FO4 PDB names; the pinned image listing; executable RTTI; bscore/MemoryManager.h, gamebryo/nianimation/NiFloatKey_f6eb80.h and bssystem/NiStream_19e930.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // BSStream, BSStream::sub_140CF7DB0: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -38,6 +38,7 @@ static_assert(sizeof(NiBezFloatKey) == 0x10, "NiBezFloatKey size");
 static_assert(offsetof(NiBezFloatKey, m_fInTan) == 0x08, "NiBezFloatKey::m_fInTan offset");
 static_assert(offsetof(NiBezFloatKey, m_fOutTan) == 0x0C, "NiBezFloatKey::m_fOutTan offset");
 
+// The executable's type information names NiStream as the base; iStr, read here, is at 0x298 in it.
 class BSStream : public NiStream
 {
 public:

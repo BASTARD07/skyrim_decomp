@@ -21,6 +21,7 @@ class BGSLensFlareSpriteData
 public:
     void LoadFrom(BGSLensFlareSpriteDataReader& reader);
 
+    // guess: eight floats and one word; this unit only copies their bytes.
     float unk00;          // 00
     float unk04;          // 04
     float unk08;          // 08

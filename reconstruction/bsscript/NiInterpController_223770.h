@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers, CrashLogger layouts, sibling game code, the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger layouts, executable RTTI, sibling game code, the pinned image listing).
 // Code origin: adapted from the sibling bodies named below; declarations are stand-ins with names from the sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Stand-in declarations: NiRTTI, NiObjectNET, NiAVObject, NiTimeController, NiInterpController, NiMultiTargetTransformController.
-// NiRTTI, NiObjectNET, NiAVObject, NiTimeController, NiInterpController, NiMultiTargetTransformController, NiBlendTransformInterpolator, NiObjectNET::GetController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI, NiObjectNET, NiAVObject, NiTimeController, NiInterpController, NiMultiTargetTransformController, NiObjectNET::GetController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMultiTargetTransformController::blendInterps, NiMultiTargetTransformController::targets, NiMultiTargetTransformController::numInterps: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiMultiTargetTransformController::ms_RTTI, NiInterpController::INVALID_INDEX, GetHighestPriority: SIBLING(fo4-private@1b765c70, author-permission)
+// NiBlendTransformInterpolator: STANDIN EXE_RTTI; its members are guesses, labelled on the next lines
 // NiBlendTransformInterpolator::highPriority: GUESS(low)
 // NiBlendTransformInterpolator::unk08, NiBlendTransformInterpolator::flags, NiBlendTransformInterpolator::arraySize, NiBlendTransformInterpolator::interpolatorCount, NiBlendTransformInterpolator::singleIndex, NiBlendTransformInterpolator::unk1D, NiMultiTargetTransformController::GetIndex: GUESS(low); the names are those main's blend interpolator units use
 // Sibling source: fo4-private@1b765c70 src/Shared/Misc/GlobalFunc.cpp:21

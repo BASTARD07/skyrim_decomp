@@ -109,7 +109,8 @@ struct NiPoint2
     float y;
 };
 
-// The same block as in the unit of 0x2a8120, with the same community names.
+// The block of TESImageSpaceModifier_2a8120.h: the same data members in the same order, without its Clear;
+// its padding fields are named unk<offset> here.
 struct ImageSpaceModifierData
 {
     template <class T>

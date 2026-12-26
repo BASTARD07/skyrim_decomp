@@ -27,7 +27,7 @@ struct Array_132b230
 };
 static_assert(offsetof(Array_132b230, size) == 0x10, "size offset");
 
-// What the service hands to the completion callback.
+// guess: what the service hands to the completion callback.
 struct Response_132b230
 {
     void CopyTo(Array_132b230* a_out) const;  // external: 0x12c1b50
