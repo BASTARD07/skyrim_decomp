@@ -26,6 +26,7 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSSpinLock.h"
 #include "bscore/BSTArray_73c7e0.h"
 #include "bscore/BSTEventSink.h"
 #include "bscore/BSTEventSource_771060.h"
