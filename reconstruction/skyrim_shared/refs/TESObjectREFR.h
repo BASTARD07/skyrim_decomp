@@ -8,6 +8,7 @@
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 class BGSLocation;
@@ -386,7 +387,7 @@ public:
     virtual void Unk_87();
     virtual void Unk_88();
     virtual void Unk_89();
-    virtual void Unk_8A();
+    virtual void Unk_8A(bool a_arg);  // 8A
     virtual void Unk_8B();
     virtual void Unk_8C();
     virtual void Unk_8D();
@@ -487,13 +488,52 @@ public:
     bool Function2e4ae0() const;
     bool Function2e49c0() const;
     bool Function2e4800() const;
+
+    void Function2f1e50(TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace);  // callee at 0x2f1e50
+    void Function17fcd0(bool a_first, bool a_second);                         // callee at 0x17fcd0
+    void Function2f0ef0(const NiPoint3* a_position);                          // callee at 0x2f0ef0
+    void Function2dfbd0(void* a_first, void* a_second);                       // callee at 0x2dfbd0
 };
 
+class ActorProcess;
+
+// Unk_8A, Unk_98 to Unk_AB, unkA0, Function2f1e50, Function17fcd0, Function2f0ef0, Function2dfbd0, Function693200, Function691a40, Function67f510, Function678a50, a_arg, a_cell, a_worldSpace, a_position, a_first, a_second, a_state, a_target: GUESS(low); slot numbers and places read from the pinned image
+// currentProcess, ActorProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the character reference type that GetTransform tests for.
 class Actor : public TESObjectREFR {
 public:
     static constexpr FormType FORMTYPE = FormType::ActorCharacter;
+
+    virtual void Unk_98();
+    virtual bool Unk_99(bool a_arg);  // 99
+    virtual void Unk_9A();
+    virtual void Unk_9B();
+    virtual void Unk_9C();
+    virtual void Unk_9D();
+    virtual void Unk_9E();
+    virtual void Unk_9F();
+    virtual void Unk_A0();
+    virtual void Unk_A1();
+    virtual void Unk_A2();
+    virtual void Unk_A3();
+    virtual void Unk_A4();
+    virtual void Unk_A5();
+    virtual void Unk_A6();
+    virtual void Unk_A7();
+    virtual void Unk_A8();
+    virtual void Unk_A9(const NiPoint3* a_position, bool a_arg);  // A9
+    virtual void Unk_AA();
+    virtual void Unk_AB(bool a_first, bool a_second);  // AB
+
+    void Function693200(std::uint32_t a_state);     // callee at 0x693200
+    void Function691a40();                          // callee at 0x691a40
+    void Function67f510(TESObjectREFR* a_target);  // callee at 0x67f510
+    void Function678a50(std::int32_t a_arg);        // callee at 0x678a50
+
+    std::uint8_t  unkA0[0x58];     // A0
+    ActorProcess* currentProcess;  // F8
 };
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 template <class T>
 const T* TESObjectREFR::As() const

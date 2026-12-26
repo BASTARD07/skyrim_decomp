@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld::CalcContentStatistics, its members, hkCriticalSection, hkpSimulation, hkpSimulationIsland, hkpRigidBody, hkpWorldMaintenanceMgr, hkpBroadPhase, hkpTreeWorldManager, hkpTypedBroadPhaseDispatcher, hkpPhantomBroadPhaseListener, hkpEntityEntityBroadPhaseListener, hkpBroadPhaseBorderListener, hkpMtThreadStructure, hkpCollisionFilter, hkpCollisionDispatcher, hkpConvexListFilter, hkpDebugInfoOnPendingOperationQueues, hkpBroadPhaseBorder, hkpPhantom, hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostSimulationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener, hkpContactListener: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpWorld, hkpProcessCollisionInput, hkpWorldOperationQueue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); main has no shared declaration: hkpWorldCallbackUtil_b69d40.h declares only the listener arrays of hkpWorld, hkpWorld_b5a190.h only broadPhase to collisionFilter, hkpWorld_b59d80.h hkpProcessCollisionInput without members
+// hkpWorld, the types of its members and their names: from bhkUnaryAction_1090df0.h, labelled there
+// hkpProcessCollisionInput, hkpWorldOperationQueue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged hkpWorld_b59d80.h has the first without members and hkpWorldOperationQueue_b7f410.h has the second with other members
+// hkpDebugInfoOnPendingOperationQueues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpPendingOperation_b58150, hkpBodyOperation_b58150, storage, m_pending, m_next, m_bodyOperations, m_islandMerges, m_config, a_collector, a_class: GUESS(low) STANDIN
 // hkStatisticsCollector: from hkStatisticsCollector.h, labelled there; hkArray: from hkArray.h
 // AddClassObject, a_name, a_object, a_size, a_flags: from hkbStateMachine_af4e40.h, labelled there
@@ -12,8 +13,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bhkUnaryAction_1090df0.h"
 #include "hkArray.h"
-#include "hkReferencedObject.h"
 #include "hkStatisticsCollector.h"
 #include "hkbStateMachine_af4e40.h"
 
@@ -57,36 +58,6 @@ extern const char g_pstIntLisPtrName[];  // data at 0x19f5368
 extern const char g_pstColLisPtrName[];  // data at 0x19f5378
 extern const char g_collLisPtrName[];  // data at 0x19f5388
 
-class hkCriticalSection;
-class hkpMtThreadStructure;
-class hkpSimulationIsland;
-class hkpSimulation;
-class hkpRigidBody;
-class hkpWorldMaintenanceMgr;
-class hkpBroadPhase;
-class hkpTreeWorldManager;
-class hkpTypedBroadPhaseDispatcher;
-class hkpPhantomBroadPhaseListener;
-class hkpEntityEntityBroadPhaseListener;
-class hkpBroadPhaseBorderListener;
-class hkpCollisionFilter;
-class hkpCollisionDispatcher;
-class hkpConvexListFilter;
-class hkpBroadPhaseBorder;
-class hkpPhantom;
-class hkpActionListener;
-class hkpEntityListener;
-class hkpPhantomListener;
-class hkpConstraintListener;
-class hkpWorldDeletionListener;
-class hkpIslandActivationListener;
-class hkpWorldPostSimulationListener;
-class hkpWorldPostIntegrateListener;
-class hkpWorldPostCollideListener;
-class hkpIslandPostIntegrateListener;
-class hkpIslandPostCollideListener;
-class hkpContactListener;
-
 // The size is what the statistics add up per queued operation.
 struct hkpPendingOperation_b58150
 {
@@ -118,58 +89,6 @@ struct hkpDebugInfoOnPendingOperationQueues
     hkpDebugInfoOnPendingOperationQueues* m_next;  // 10
 };
 
-class hkpWorld : public hkReferencedObject
-{
-public:
-    // Reports the memory of the world and of what it owns.
-    void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
-
-    hkpSimulation*                         simulation;                      // 010
-    std::uint8_t                           unk018[0x18];                    // 018
-    hkpSimulationIsland*                   fixedIsland;                     // 030
-    hkpRigidBody*                          fixedRigidBody;                  // 038
-    hkArray<hkpSimulationIsland*>          activeSimulationIslands;         // 040
-    hkArray<hkpSimulationIsland*>          inactiveSimulationIslands;       // 050
-    hkArray<hkpSimulationIsland*>          dirtySimulationIslands;          // 060
-    hkpWorldMaintenanceMgr*                maintenanceMgr;                  // 070
-    std::uint8_t                           unk078[0x10];                    // 078
-    hkpBroadPhase*                         broadPhase;                      // 088
-    hkpTreeWorldManager*                   kdTreeManager;                   // 090
-    std::uint8_t                           unk098[8];                       // 098
-    hkpTypedBroadPhaseDispatcher*          broadPhaseDispatcher;            // 0A0
-    hkpPhantomBroadPhaseListener*          phantomBroadPhaseListener;       // 0A8
-    hkpEntityEntityBroadPhaseListener*     entityEntityBroadPhaseListener;  // 0B0
-    hkpBroadPhaseBorderListener*           broadPhaseBorderListener;        // 0B8
-    hkpMtThreadStructure*                  multithreadedSimulationJobData;  // 0C0
-    hkpProcessCollisionInput*              collisionInput;                  // 0C8
-    hkpCollisionFilter*                    collisionFilter;                 // 0D0
-    hkpCollisionDispatcher*                collisionDispatcher;             // 0D8
-    hkpConvexListFilter*                   convexListFilter;                // 0E0
-    hkpWorldOperationQueue*                pendingOperations;               // 0E8
-    std::uint8_t                           unk0F0[0x18];                    // 0F0
-    hkpDebugInfoOnPendingOperationQueues*  pendingOperationQueues;          // 108
-    std::uint8_t                           unk110[0x18];                    // 110
-    hkCriticalSection*                     modifyConstraintCriticalSection;  // 128
-    std::uint8_t                           unk130[8];                        // 130
-    hkCriticalSection*                     islandDirtyListCriticalSection;   // 138
-    hkCriticalSection*                     propertyMasterLock;               // 140
-    std::uint8_t                           unk148[0x50];                     // 148
-    hkArray<hkpPhantom*>                   phantoms;                         // 198
-    hkArray<hkpActionListener*>            actionListeners;                  // 1A8
-    hkArray<hkpEntityListener*>            entityListeners;                  // 1B8
-    hkArray<hkpPhantomListener*>           phantomListeners;                 // 1C8
-    hkArray<hkpConstraintListener*>        constraintListeners;              // 1D8
-    hkArray<hkpWorldDeletionListener*>     worldDeletionListeners;           // 1E8
-    hkArray<hkpIslandActivationListener*>  islandActivationListeners;        // 1F8
-    hkArray<hkpWorldPostSimulationListener*> worldPostSimulationListeners;   // 208
-    hkArray<hkpWorldPostIntegrateListener*>  worldPostIntegrateListeners;    // 218
-    hkArray<hkpWorldPostCollideListener*>    worldPostCollideListeners;      // 228
-    hkArray<hkpIslandPostIntegrateListener*> islandPostIntegrateListeners;   // 238
-    hkArray<hkpIslandPostCollideListener*>   islandPostCollideListeners;     // 248
-    hkArray<hkpContactListener*>             contactListeners;               // 258
-    std::uint8_t                             unk268[0x28];                   // 268
-    hkpBroadPhaseBorder*                     broadPhaseBorder;               // 290
-};
 static_assert(offsetof(hkpWorld, activeSimulationIslands) == 0x40, "activeSimulationIslands offset");
 static_assert(offsetof(hkpWorld, pendingOperationQueues) == 0x108, "pendingOperationQueues offset");
 static_assert(offsetof(hkpWorld, phantoms) == 0x198, "phantoms offset");

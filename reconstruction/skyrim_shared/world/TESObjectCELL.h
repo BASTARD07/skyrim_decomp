@@ -56,6 +56,7 @@ class BGSLoadFormBuffer;
 class TESFile;
 class TESObjectREFR;
 class bhkWorld;
+class NiPoint3;
 
 class IDecalRefFunctor
 {
@@ -216,6 +217,7 @@ public:
 };
 static_assert(sizeof(ExtraDataList) == 0x18, "layout");
 
+// Function2c4400, a_start, a_end: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // EXTERIOR_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); XCLC data of an exterior cell.
 // ~EXTERIOR_DATA: GUESS(low); the callee at RVA 0x2d38c0 destroys and frees the data; the image calls it
 // with a delete flag, which a plain delete expression on this stand-in does not reproduce.
@@ -334,5 +336,8 @@ public:
     int  Function2c1210();
     bool QCanHideLOD() const;
     void Function2c5ca0(LODSource* a_src);
+
+    // Returns true when a segment stays in the own cell at either end or crosses its rectangle between them.
+    bool Function2c4400(const NiPoint3& a_start, const NiPoint3& a_end);
 };
 static_assert(sizeof(TESObjectCELL) == 0x148, "layout");
