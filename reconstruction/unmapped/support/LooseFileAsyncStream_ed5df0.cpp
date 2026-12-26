@@ -9,9 +9,9 @@
 
 #include <intrin.h>
 
-// Raises the open count. When that makes it one, calls 0xed6b20 with the stream's lowest flag and turns its answer into
-// an error code: 0 is no error, 2 is not found, 4 is an invalid path, and anything else is a file error. For any other
-// count it returns the code for no error.
+// Raises the open count. When that makes it one, calls 0xed6b20 with the stream's lowest flag and true, and turns the
+// state of the file into an error code. A file that is still in its first state counts as a file error, like every
+// state without a code of its own. For any other count it returns the code for no error.
 BSResource::ErrorCode BSResource::LooseFileAsyncStream::DoOpen()
 {
     // Interlocked update: the count is changed atomically.
@@ -21,15 +21,15 @@ BSResource::ErrorCode BSResource::LooseFileAsyncStream::DoOpen()
 
         ErrorCode result = ErrorCode::kNotExist;
         switch (status) {
-        case 0:
+        case kFileOpened:
             result = ErrorCode::kNone;
             break;
-        case 1:
+        case kFileNeverOpened:
             result = ErrorCode::kFileError;
             break;
-        case 2:
+        case kFileMissing:
             break;
-        case 4:
+        case kFileBadPath:
             result = ErrorCode::kInvalidPath;
             break;
         default:
