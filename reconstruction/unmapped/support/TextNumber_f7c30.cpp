@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image; unmapped/support/TextPair_f6fd0.h, labelled there).
+// Source exposure: mixed (the listing of the pinned image; unmapped/support/TextNumber_f7c30.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // g_textNumbers_33563a0: GUESS(low)

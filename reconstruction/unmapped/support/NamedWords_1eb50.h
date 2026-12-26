@@ -14,7 +14,7 @@ struct Words_1eb50
     const char* const* words;  // 08
 };
 
-// The name of a perk entry point, with the words for its arguments.
+// The name of a perk entry point (a guess from the texts), with the words for its arguments.
 struct NamedWords_1eb50
 {
     const char*   name;   // 00

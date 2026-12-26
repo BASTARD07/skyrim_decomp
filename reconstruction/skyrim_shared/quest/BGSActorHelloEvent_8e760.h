@@ -20,7 +20,7 @@ extern const char kActor2Name_18e61e8[];
 extern const char kActorHelloEventName_18e6458[];
 extern const char kActorHelloEventId_18e6450[];
 
-// The story event of one actor greeting another, with what its registration needs.
+// The story event of one actor greeting another (a guess from the event's text), with what its registration needs.
 class BGSActorHelloEvent
 {
     friend class BGSStoryEventAutoRegister<BGSActorHelloEvent>;
