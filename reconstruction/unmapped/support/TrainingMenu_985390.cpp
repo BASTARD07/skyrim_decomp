@@ -11,7 +11,7 @@
 TrainingMenu::TrainingMenu()
 {
     g_scaleform369b060->Function116fda0(this, view, g_movieName19811b8, 2, 0.0F);
-    menuFlags = kPausesGame | kModal | kDisablePauseMenu;
+    menuFlags = kPausesGame | kUsesMenuContext | kUpdateUsesCursor;
     if (!g_input3204b30->Functioncf97b0()) {
         menuFlags |= kUsesCursor;
     }

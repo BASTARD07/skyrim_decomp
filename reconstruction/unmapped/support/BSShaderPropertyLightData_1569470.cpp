@@ -12,6 +12,7 @@
 void BSShaderPropertyLightData_1569470::PopLightListFence(BSGeometry1569cc0* a_geometry)
 {
     unk20 = fence != kNoFence;
+    // NOTE: original: the test for an empty list is not needed, since the last test stops the loop as well.
     for (std::uint32_t i = lights.size - 1; !lights.IsEmpty() && i >= fence && i != 0xFFFFFFFF; --i) {
         BSLight1569470* const light = lights.data[i];
         if (!light->dynamic) {

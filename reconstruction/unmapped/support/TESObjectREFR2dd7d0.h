@@ -1,4 +1,4 @@
-// Source exposure: mixed (community names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)

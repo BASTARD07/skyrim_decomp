@@ -5,7 +5,7 @@
 // GFxMovieView985390, MenuOpenCloseEvent985390, IMenu116ed40, MenuEventSink985390, BSScaleformManager116fda0, BSInputDeviceManagercf97b0, MenuEventSource3ccde0, MenuEvents985390, TrainerPtr985390: GUESS(low) STANDIN
 // ProcessEvent, a_event, a_source, Flag, unk08, view, unk19, unk20, Function116fda0, a_menu, a_view, a_name, a_scaleMode, a_alpha, Functioncf97b0, Function3ccde0, a_sink, unk00, source, Function935090, a_mode, g_scaleform369b060, g_input3204b30, g_menuEvents219e5c0, unk40, background, g_movieName19811b8, g_menuMode19811c8: GUESS(low)
 // trainer, skillName, skillMeter, trainerSkill, timesTrained, trainCost, currentGold: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kPausesGame, kUsesCursor, kModal, kDisablePauseMenu, depthPriority, menuFlags: GUESS(low); named after the members of IMenu in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// kPausesGame, kUsesCursor, kUsesMenuContext, kUpdateUsesCursor, depthPriority, menuFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from include/RE/I/IMenu.h
 #pragma once
 
 #include "bsscaleform/GFxValue.h"
@@ -21,8 +21,8 @@ public:
     {
         kPausesGame = 1 << 0,
         kUsesCursor = 1 << 2,
-        kModal = 1 << 3,
-        kDisablePauseMenu = 1 << 10
+        kUsesMenuContext = 1 << 3,
+        kUpdateUsesCursor = 1 << 10
     };
 
     IMenu116ed40();

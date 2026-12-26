@@ -67,7 +67,7 @@ public:
     virtual void Unk_02();                                           // 02
     virtual void Unk_03();                                           // 03
     virtual void Unk_04();                                           // 04
-    virtual bool ProcessThumbstick(ThumbstickEvent5b1170* a_event);  // 05
+    virtual bool ProcessThumbstick(ThumbstickEvent5b1170* a_event);  // 05; the community header has it at 03, but the table of the menu in this build has the function at 05
 };
 
 class ModManagerMenu_5b1170 : public IMenu5b1170, public MenuEventHandler_5b1170
