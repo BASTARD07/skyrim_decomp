@@ -1,10 +1,10 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted (WriteValues, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
+// Code origin: adapted (WriteValue, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
 // 0x10a7210 bhkCompressedMeshShapeData::SaveBinary
 // CI hash: 0x10a7210 ?SaveBinary@bhkCompressedMeshShapeData@@UEAAXAEAVNiStream@@@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through hkPointToPathConstraintCinfo_1103930.h)
-// Adapted bodies: WriteValues, from the sibling body cited here (CC0-1.0), which writes one value; this one writes a run of them.
+// Adapted bodies: WriteValue for a run of values, from the sibling body cited here (CC0-1.0), which writes one value.
 #include "bhkCompressedMeshShapeData_10a7210.h"
 
 // Writes the settings and the bounds, then every array as its length followed by its elements.

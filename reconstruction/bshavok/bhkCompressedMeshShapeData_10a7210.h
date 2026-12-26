@@ -1,13 +1,13 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations, CrashLogger PDB names, a sibling source and the pinned image listing, some of them through bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted (WriteValues, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
+// Code origin: adapted (WriteValue, from the sibling body cited below); the rest is an original reconstruction from the pinned image listing.
 // hkpNamedMeshMaterial: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of the class in bshavok/hkpStorageExtendedMeshShape_c2a550.h, which brings bshavok/hkArray.h: its struct hkArray cannot stand beside the class hkArray of bhkCompressedMeshShapeData_10a7c20.h
-// bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece, NiStream, bhkCompressedMeshShapeData, data, size, hkArray, hkVector4, NiBinaryStream, SaveCString, WriteValue, _absoluteCurrentPos, _writeFn, oStr, translation, rotation, hkStringPtr, Text: from bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there
+// bhkMeshMaterial, BigTriangle, Chunk, ConvexPiece, NiStream, bhkCompressedMeshShapeData, data, size, hkArray, hkVector4, NiBinaryStream, SaveCString, _absoluteCurrentPos, _writeFn, oStr, translation, rotation, hkStringPtr, Text, SaveBinary, bitsPerIndex, bitsPerWIndex, wIndexMask, indexMask, error, boundsMin, boundsMax, weldingType, materialType, materials, materials16, materials8, meshMaterials, namedMaterials, transforms, bigTriangles, bigVertices, chunks, convexPieces: from bshavok/bhkCompressedMeshShapeData_10a7c20.h, bshavok/hkPointToPathConstraintCinfo_1103930.h, bshavok/hkQsTransform.h and bshavok/hkStringPtr_aa7850.h, labelled there
 // filterInfo, name: OBSERVED STANDIN; the label bshavok/hkpStorageExtendedMeshShape_c2a550.h gives them, names from the image's reflection data
 // materialID, a, b, c, material, weldingInfo, transformIndex, offset, vertices, indices, stripLengths, materialInfo, reference, faceVertices, faceOffsets: CRASHLOGGER_PDB(59818@2026.10.24)
 // ArraySize, SaveArray, SaveShortArray, SaveByteArray, SaveVectors, a_values, a_count, a_output, a_stream, a_array, a_vectors, T, i: GUESS(low)
-// WriteValues: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted, name not taken from it
-// Adapted bodies: WriteValues, from the sibling body cited here (CC0-1.0), which writes one value; this one writes a run of them.
+// WriteValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name, and the body that the form for a run of values adapts
+// Adapted bodies: WriteValue for a run of values, from the sibling body cited here (CC0-1.0), which writes one value.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through hkPointToPathConstraintCinfo_1103930.h)
 // The elements of the arrays that bhkCompressedMeshShapeData saves, and the helpers that write whole arrays.
 #pragma once
@@ -72,7 +72,7 @@ static_assert(sizeof(ConvexPiece) == 0x50, "ConvexPiece size");
 
 // Writes a run of plain values of one size and moves the position on.
 template <class T>
-inline void WriteValues(NiBinaryStream* a_output, const T* a_values, std::int32_t a_count)
+inline void WriteValue(NiBinaryStream* a_output, const T* a_values, std::int32_t a_count)
 {
     std::uint32_t size = sizeof(T);
     a_output->_absoluteCurrentPos += a_output->_writeFn(a_output, a_values, a_count * sizeof(T), &size, 1);
@@ -92,7 +92,7 @@ inline void SaveArray(NiStream& a_stream, const hkArray<T>& a_array)
     const std::int32_t size = a_array.size;
     WriteValue(a_stream.oStr, size);
     if (size > 0) {
-        WriteValues(a_stream.oStr, a_array.data, size);
+        WriteValue(a_stream.oStr, a_array.data, size);
     }
 }
 
