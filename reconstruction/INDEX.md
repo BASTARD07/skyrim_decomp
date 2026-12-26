@@ -35917,6 +35917,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/MagicCaster_5ca880` | `MagicCaster::Function5ca880` (GUESS) | `sse-steam-1-7-104` / `0x5ca880` / 593 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5ca880.json` | matched | full | - |
 | `skyrim/magic/MagicCaster` | `MagicCaster::InterruptCast` (COMMUNITY) | `sse-steam-1-7-104` / `0x5caae0` / 104 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x5caae0.json` | matched | full | - |
 | `unmapped/support/Obj5cbd40` | `Function5cbd40` (GUESS) | `sse-steam-1-7-104` / `0x5cbd40` / 73 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cbd40.json` | matched | full | - |
+| `skyrim/magic/ActorMagicCaster_5ccbf0` | `ActorMagicCaster::Function5ccbf0` (GUESS) | `sse-steam-1-7-104` / `0x5ccbf0` / 250 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5ccbf0.json` | matched | full | - |
 | `skyrim/magic/MagicCaster_5cd0d0` | `MagicCaster::CheckCast` (GUESS) | `sse-steam-1-7-104` / `0x5cd0d0` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cd0d0.json` | matched | full | open |
 | `skyrim/magic/MagicCaster` | `MagicCaster::GetCasterAsActor` (COMMUNITY) | `sse-steam-1-7-104` / `0x5cd100` / 3 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x5cd100.json` | matched | full | open |
 | `skyrim/magic/MagicCaster_5cd110` | `MagicCaster::Function5cd110` (GUESS) | `sse-steam-1-7-104` / `0x5cd110` / 97 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cd110.json` | matched | full | - |
@@ -64733,6 +64734,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objd359d0` | `Functiond359d0` (GUESS) | `sse-steam-1-7-104` / `0xd359d0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd359d0.json` | matched | full | - |
 | `unmapped/fields/FieldLeafd359e0` | `Functiond359e0` (GUESS) | `sse-steam-1-7-104` / `0xd359e0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd359e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d359f0` | `Functiond359f0` (GUESS) | `sse-steam-1-7-104` / `0xd359f0` / 130 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd359f0.json` | matched | full | - |
+| `thirdparty/scaleform/GFxASCharacter_d35bc0` | `GFxASCharacter::Functiond35bc0` (GUESS) | `sse-steam-1-7-104` / `0xd35bc0` / 241 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd35bc0.json` | matched | full | - |
 | `thirdparty/scaleform/GFxASCharacter_d35cc0` | `GFxASCharacter::Functiond35cc0` (GUESS) | `sse-steam-1-7-104` / `0xd35cc0` / 144 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd35cc0.json` | matched | full | - |
 | `thirdparty/scaleform/GFxASCharacter` | `GFxASCharacter::Functiond35d50` (GUESS) | `sse-steam-1-7-104` / `0xd35d50` / 13 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xd35d50.json` | matched | full | - |
 | `thirdparty/scaleform/GFxASCharacter_d35f00` | `GFxASCharacter::Functiond35f00` (GUESS) | `sse-steam-1-7-104` / `0xd35f00` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd35f00.json` | matched | full | - |
