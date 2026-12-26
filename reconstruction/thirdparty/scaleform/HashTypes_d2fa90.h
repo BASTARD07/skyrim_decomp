@@ -7,7 +7,7 @@
 
 #include "HashTypes_d3a120.h"
 
-// The same map from a script string to a byte, for its second compared function.
+// A set of nodes, each a byte under a script string; the string alone is hashed. The table type is the one of HashTypes_d3a120.
 struct HashTypes_d2fa90
 {
     using Table = HashTypes_d3a120::Table;  // compared: 0xd2fa90
