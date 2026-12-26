@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Function787f60, LookupForm787f60, Form787f60, HandleRefObject787f60, ActorPtr787f60, SubObj787f60, TESForm787f60, DeleteThis, IncRefCount, DecRefCount, formType, handleRef, subC0, refCount: GUESS(low) STANDIN
 #pragma once
 

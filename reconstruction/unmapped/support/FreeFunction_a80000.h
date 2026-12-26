@@ -1,7 +1,8 @@
 // Source exposure: mixed (community library source: JsonCpp 9cb88d2c, MIT; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing, following JsonCpp Value::append layout.
 // SPDX-License-Identifier: MIT (JsonCpp, Copyright (c) 2007-2010 Baptiste Lepilleur; full text: licenses/jsoncpp.txt)
-// Functiona80000, Valuea80000, value, type, allocated, unk0A, comments, start, limit, Size: GUESS(low) STANDIN
+// Value, type, allocated, comments, start, limit, append: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
+// Functiona80000, Valuea80000, value, unk0A, Size: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// BSPathingLocation, BSPathingCell, BSNavmesh, BSNavmeshInfo, BSPathingCellManager, NiPoint3, BSTSmartPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3_11b6950, BSPathingCell_11b6950, BSTSmartPointer_11b6950, BSNavmesh_11b6950, BSNavmeshInfo_11b6950, BSNavmeshInfoArray_11b6950, BSPathingCellManager_11b6950, PathingCellInfoMap_11b6950, BSPathingLocation_11b6950: GUESS(low) STANDIN
 // g_cellManager_11b6950, g_pathingCellInfoMap_11b6950, IncRef, DecRef, GetNavMesh, FindTriangle, GetPathingCell, Lookup, Function11b83e0, kNoTriangle: GUESS(low)
 #pragma once

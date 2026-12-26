@@ -10,7 +10,7 @@
 struct ListPartAe5960
 {
     ListPartAe5960();   // callee at 0xce0cb0
-    ~ListPartAe5960();  // declared out of line so constructing the second member keeps an unwind frame
+    ~ListPartAe5960();  // Releases internal list resources; defined out of line.
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

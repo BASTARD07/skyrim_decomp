@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations via skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMagicCasterWard, CombatController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatMagicCasterWard_834b30, CombatController_834b30, Form_834b30, Refr_834b30, TargetEntry_834b30, TargetArray_834b30, TargetHolder_834b30, RefPtr17ed00_834b30, Function834b30: GUESS(low) STANDIN
-// unk00, unk08, unk14, unk30, targets50, data, size, handle14, VFunc478, slot01 to slot8E: GUESS(low)
+// unk00, unk08, targets50, data, size, handle14, VFunc478, slot01 to slot8E: GUESS(low)
 #pragma once
 
 #include <cstddef>

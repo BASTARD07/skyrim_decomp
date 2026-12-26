@@ -11,8 +11,8 @@ bool CombatMagicCasterWard_834b30::Function834b30(CombatController_834b30* a_con
 {
     bool found = false;
     TargetHolder_834b30* const holder = a_controller->unk08;
-    TargetArray_834b30* const targets = &holder->targets50;
-    if (targets) {
+    if (holder) {
+        TargetArray_834b30* const targets = &holder->targets50;
         for (std::uint32_t i = 0; i < targets->size; ++i) {
             TargetEntry_834b30* const* const data = targets->data;
             const BSPointerHandle<Refr_834b30> handle = data[i]->handle14;
