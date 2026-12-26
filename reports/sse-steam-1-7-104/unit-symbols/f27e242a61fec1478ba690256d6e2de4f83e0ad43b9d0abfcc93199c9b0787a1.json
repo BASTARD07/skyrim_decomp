@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Functionb7b970@hkpSimulationIsland@@QEAA_NXZ": {
+      "rva": 12040560,
+      "size": 242
+    },
+    "?g_memoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?AllocateSlow@StackMemory@@QEAAPEAXH@Z": {
+      "rva": 11153824,
+      "size": null
+    },
+    "??0UnionFind@@QEAA@AEAULocalInts@@H@Z": {
+      "rva": 12658032,
+      "size": null
+    },
+    "?Functionb7be60@hkpSimulationIsland@@QEAA_NAEAVUnionFind@@@Z": {
+      "rva": 12041824,
+      "size": null
+    },
+    "?FreeSlow@StackMemory@@QEAAXPEAXH@Z": {
+      "rva": 11154480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb7b970@hkpSimulationIsland@@QEAA_NXZ",
+        "rva": "0xb7b970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateSlow@StackMemory@@QEAAPEAXH@Z",
+        "rva": "0xaa31a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0UnionFind@@QEAA@AEAULocalInts@@H@Z",
+        "rva": "0xc12570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb7be60@hkpSimulationIsland@@QEAA_NAEAVUnionFind@@@Z",
+        "rva": "0xb7be60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeSlow@StackMemory@@QEAAXPEAXH@Z",
+        "rva": "0xaa3430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

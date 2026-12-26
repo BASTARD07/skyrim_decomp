@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d1bf80d06602b20ed4b30b5b5bd4363674c63dc41d79dc8289dcec5622cdd035.json",
+  "versions": [
+    {
+      "sha256": "d1bf80d06602b20ed4b30b5b5bd4363674c63dc41d79dc8289dcec5622cdd035",
+      "base": null,
+      "added": [
+        "?RemoveFromWorld@hkaRagdollInstance@@QEAAHXZ",
+        "?RemoveConstraint@hkpWorld@@QEAA?AUhkBool@@PEAVhkpConstraintInstance@@@Z",
+        "?RemoveEntityBatch@hkpWorld@@QEAAXPEBQEAVhkpRigidBody@@H@Z"
+      ]
+    }
+  ]
+}

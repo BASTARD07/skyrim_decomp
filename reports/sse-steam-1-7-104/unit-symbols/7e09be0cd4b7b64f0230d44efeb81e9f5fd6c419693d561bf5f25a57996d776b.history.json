@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7e09be0cd4b7b64f0230d44efeb81e9f5fd6c419693d561bf5f25a57996d776b.json",
+  "versions": [
+    {
+      "sha256": "7e09be0cd4b7b64f0230d44efeb81e9f5fd6c419693d561bf5f25a57996d776b",
+      "base": null,
+      "added": [
+        "?SetFromQTransform@hkMatrixTransform@@QEAAXAEBUhkQTransform@@@Z",
+        "?SetFromQuaternion@hkRotation@@QEAAXAEBUhkQuaternion@@@Z",
+        "?g_firstThreeLanes@@3T__m128@@B",
+        "?g_ones@@3T__m128@@B"
+      ]
+    }
+  ]
+}

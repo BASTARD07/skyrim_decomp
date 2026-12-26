@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3bae4494d1cae94e2cc67af9eb8ac110b6b751e2a73e9dc7fd4f70da5de24cbb.json",
+  "versions": [
+    {
+      "sha256": "3bae4494d1cae94e2cc67af9eb8ac110b6b751e2a73e9dc7fd4f70da5de24cbb",
+      "base": null,
+      "added": [
+        "?GetMaximumProjection@hkpTransformShape@@UEBAMAEBUhkVector4@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39b374e3a69d20bcfcf99df3369c124e66d9e2ffc1692beb21e77bc1f9d7eafb.json",
+  "versions": [
+    {
+      "sha256": "39b374e3a69d20bcfcf99df3369c124e66d9e2ffc1692beb21e77bc1f9d7eafb",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Create@HkDynamicClassNameRegistry_b2e520@@QEAAPEAXXZ",
+        "?g_tlsSlot_b2e520@@3IA",
+        "??_7BaseClassReg_b2e520@@6B@",
+        "?g_versionStr_b2e520@@3QBDB",
+        "??0StringMap_b2e520@@QEAA@UInitTag_b2e520@@@Z",
+        "??_7DynamicClassReg_b2e520@@6B@",
+        "?g_classReg_b2e520@@3PEAVDynamicClassReg_b2e520@@EA",
+        "?RemoveReference@RefBase_b2e520@@QEAAXXZ",
+        "??_7TypeNameReg_b2e520@@6B@",
+        "?g_typeReg_b2e520@@3PEAVTypeNameReg_b2e520@@EA",
+        "??_7VtableReg_b2e520@@6B@",
+        "?g_vtableReg_b2e520@@3PEAVVtableReg_b2e520@@EA",
+        "?RegisterAll@HkDynamicClassNameRegistry_b2e520@@QEAAPEAXXZ"
+      ]
+    }
+  ]
+}

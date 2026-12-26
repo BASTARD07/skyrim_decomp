@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3142ac79fecda22b20329165ed6011d425cdfe9c9bac4b07887e6b0f10ce47d1.json",
+  "versions": [
+    {
+      "sha256": "3142ac79fecda22b20329165ed6011d425cdfe9c9bac4b07887e6b0f10ce47d1",
+      "base": null,
+      "added": [
+        "??1BSPSysInheritVelocityModifier@@UEAA@XZ",
+        "??_7BSPSysInheritVelocityModifier@@6B@",
+        "??1NiPSysModifier@@UEAA@XZ"
+      ]
+    }
+  ]
+}

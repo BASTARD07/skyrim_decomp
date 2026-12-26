@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/127a454a0432deb18fa4196ddd60fb5dcbb9fa48d50c3a9251df7d21b5f82735.json",
+  "versions": [
+    {
+      "sha256": "127a454a0432deb18fa4196ddd60fb5dcbb9fa48d50c3a9251df7d21b5f82735",
+      "base": null,
+      "added": [
+        "??0BGSGamebryoSequenceGenerator@@QEAA@XZ",
+        "??_7hkbNode@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??_7BGSGamebryoSequenceGenerator@@6B@"
+      ]
+    }
+  ]
+}
