@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SettingT, Setting, data, f: declared in bsmain/SettingT.h and labelled there; the type of the global is that of its class table
 // Adapted bodies: none in this file; the included headers name their own
-// g_setting20d3d40, kPathingMemContext, navMeshes: GUESS(low)
+// g_setting20d3d40, navMeshes: GUESS(low)
 #pragma once
 
 #include "Pathing.h"

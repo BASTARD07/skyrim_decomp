@@ -1,13 +1,15 @@
-// Source exposure: mixed (the pinned image listing; community declarations; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units of this project; names as labelled below
+// Source exposure: mixed (the pinned image listing; community declarations; the iterators of a sibling decompilation; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies, which follow solved units of this project, the community header and one sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Iterator with GetValue, begin and end follow the iterator of the same kind of table in skyrim/ai/combat/CombatBehaviorTreeManager_874660.h, and Get does for key and value what GetValue does for the value; Find has the walk of the one in bsscript/BSTScatterTableBase_9bad10.h; ChainIterator and erase follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT), changed so that one walk remembers the previous entry and finds and removes in a single pass; DestructEntry and the move of the following entry as raw memory follow bscore/BSTHashMap4b6800.h (MIT)
+// Adapted bodies: Iterator with GetValue, begin and end follow the iterator of the same kind of table in skyrim/ai/combat/CombatBehaviorTreeManager_874660.h, and Iterator::Get is that of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_e_f4.cpp (CC0-1.0); Find has the walk of the one in bsscript/BSTScatterTableBase_9bad10.h; ChainIterator and erase follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT), changed so that one walk remembers the previous entry and finds and removes in a single pass; DestructEntry and the move of the following entry as raw memory follow bscore/BSTHashMap4b6800.h (MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_e_f4.cpp:204 (Iterator::Get)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_b_f4_mbsscraparray-bstarray.cpp:441 resembles BSTHashMap::size (found by the origin check; read for comparison afterwards, nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142890000_a_f4.cpp:422 resembles ChainIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSTHashMap, size, begin, end, erase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last four are members of BSTScatterTable there
-// ScatterTableMapTraits, Table, Iterator, ChainIterator, cur, endPtr, current, previous, at_end, remove, Get, GetValue, Find, DestructEntry, unk00, table, a_key, a_value, a_cur, a_end, a_rhs, a_table, a_first, a_entry: GUESS(low)
-// KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey, KeysEqual: GUESS(low); from the included header, labelled there
+// BSTHashMap, size, begin, end, erase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTScatterTable has size, begin, end and erase there
+// ScatterTableMapTraits, Table, Iterator, ChainIterator, cur, endPtr, current, previous, at_end, remove, GetValue, Find, DestructEntry, unk00, table, a_key, a_value, a_cur, a_end, a_rhs, a_table, a_first, a_entry: GUESS(low)
+// Get: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// KeyType, ValueType, EntryType, HashPolicy, StorageType, HashOf, KeysEqual: GUESS(low); from the included header, labelled there
 // result, found, hash, entry, it, removed, sentinel, following: GUESS(low)
 #pragma once
 
@@ -50,11 +52,10 @@ public:
             return *this;
         }
 
-        // The key and the value of the entry, or zeros when there is no entry.
+        // Copies out the key and the value of the entry; leaves both alone when there is no entry, as at the end of an
+        // empty table.
         void Get(K& a_key, V& a_value) const
         {
-            a_key = 0;
-            a_value = 0;
             if (cur) {
                 a_key = cur->Key;
                 a_value = cur->Value;
@@ -174,8 +175,7 @@ public:
     // Removes the entry with the given key, if there is one, and keeps its chain intact.
     void erase(const K& a_key)
     {
-        std::uint32_t hash;
-        HashKey(hash, a_key);
+        const std::uint32_t hash = Table::HashOf(a_key);
         if (table.kStorage.pTable) {
             EntryType* entry = &table.kStorage.pTable[hash & (table.uiSize - 1)];
             if (entry->pNext) {

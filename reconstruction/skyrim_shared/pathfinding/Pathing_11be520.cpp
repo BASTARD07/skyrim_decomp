@@ -22,7 +22,7 @@ void Pathing::Function11be520(const BSPathingRequest& a_request, BSPathingSoluti
         a_solution.currentPathingNodes.size() >= 2) {
         BSPathingNode* const first = a_solution.GetNode(0);
         const BSPathingNode* const second = a_solution.GetNode(1);
-        // NOTE: original: GetNode does not check the index, and both pointers are tested although the size was checked above
+        // NOTE: original tests both pointers, as the sibling body cited above does.
         if (first && second) {
             if ((second->location.location - first->location.location).SqrLength() > g_float17ff7dc) {
                 // NOTE: original: the global is used without a null check

@@ -41,8 +41,8 @@ struct RaceSexMenuEvent
     struct NameChangedEvent;
 };
 
-// A string held in its own fixed buffer. The solved units unmapped/support/BSStringT_19ebc0.h and BSStringT_1c9390.h
-// show it to be the engine's BSStringT with a storage policy that keeps 260 characters inline.
+// A string held in its own fixed buffer. The solved units unmapped/support/BSStringT_19ebc0.h and
+// unmapped/support/BSStringT_1c9390.h show it to be the engine's BSStringT with a storage policy that keeps 260 characters inline.
 struct FixedString260
 {
     // Starts without a text.

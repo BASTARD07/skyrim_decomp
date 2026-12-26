@@ -6,16 +6,13 @@
 // 0x11bcfb0 Pathing::Function11bcfb0
 // Adapted bodies: none; GetNavMeshHeight in the sibling source below does the same work with the same limit
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathfind.cpp:1382
-// kPathingMemContext, kMaxHeightDifference, point, found, navMesh, triangle: GUESS(low)
+// kMaxHeightDifference, point, found, navMesh, triangle: GUESS(low)
 #include "Pathing_11bcfb0.h"
 
 #include <cmath>
 
 namespace
 {
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-
     // How far the height of the navmesh may lie from the height of the location.
     constexpr float kMaxHeightDifference = 180.0f;
 }

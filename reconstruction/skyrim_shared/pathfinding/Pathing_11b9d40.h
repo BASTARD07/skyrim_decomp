@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // SortIntersectingEdgesFunctor: EXE_RTTI; as in SortIntersectingEdgesFunctor_11c4c80.h
-// kPathingMemContext, kReservedItems, kReservedResults, a_results, unk08, results, location, radiusSquared: GUESS(low)
+// kReservedItems, kReservedResults, a_results, unk08, results, location, radiusSquared: GUESS(low)
 // BSFastNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size agrees with the listing
 // BSFastNavmeshEdgeLocation::edge, BSFastNavmeshEdgeLocation::location, maxHeightBelow, maxHeightAbove, a_maxHeightBelow, a_maxHeightAbove: GUESS(low); after the parameters of the sibling function, in the spelling of this file
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_o2.cpp:595 (the type and those parameters)

@@ -8,12 +8,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_c_o2.cpp:302 (GetPathingCell)
 #include "Pathing_4db070.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // Gets the pathing cell for a point: by the given world space and the point's grid key, or else from the given game cell.
 bool Pathing::GetPathingCell(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace,
     BSTSmartPointer<BSPathingCell>& a_cellOut)

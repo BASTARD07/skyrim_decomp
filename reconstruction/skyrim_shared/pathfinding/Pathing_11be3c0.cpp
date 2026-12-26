@@ -9,9 +9,6 @@
 
 namespace
 {
-    // guess: an allocation context, named after its value; what it stands for is not known
-    constexpr std::uint32_t kMemContext4E = 0x4E;
-
     // guess: marks a request made from a solution
     constexpr std::uint32_t kRequestFlag100 = 1 << 8;
 }

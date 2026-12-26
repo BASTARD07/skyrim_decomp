@@ -7,12 +7,6 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11b94c0.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // guess: resolves a location to a navmesh. Returns 1 when it already has navmesh data, 2 when the search
 // through the navmeshes near it succeeds and 0 when that fails.
 std::uint32_t Pathing::Function11b94c0(BSPathingLocation& a_location, std::uint32_t a_arg2, void* a_arg3)

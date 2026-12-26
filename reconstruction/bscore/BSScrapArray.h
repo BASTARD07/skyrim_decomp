@@ -38,7 +38,8 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const
-// BSTSmartPointer::operator=, Functionce0c10, Free, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
+// BSTArrayHeapAllocator::Free: GUESS(low); as in bscore/BSTArray.h. The merged unit skyrim_shared/forms/BGSTypedKeywordValueArray_ce0ed0.h defines the function as Clear of a keyword array
+// BSTSmartPointer::operator=, Functionce0c10, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
 #pragma once
 
 #include <cstddef>

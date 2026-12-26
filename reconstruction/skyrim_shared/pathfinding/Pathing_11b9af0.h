@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4_mnipoint3copy.cpp:35 (these types and the member names of the functor)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:213 resembles BSFastNavmeshTriHandle::operator= (found by the origin check; not opened for this file; CC0-1.0)
 // TriangleFilter11be740, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
-// a_rhs, Function11c43f0, Function11c4560, kPathingMemContext, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
+// a_rhs, Function11c43f0, Function11c4560, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
 #pragma once
 
 #include <cfloat>

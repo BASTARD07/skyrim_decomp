@@ -21,7 +21,7 @@ public:
     using value_type = T;
 
     // Looks an object up by its handle; false when there is none.
-    // noinline: own body at 0x18ff80
+    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

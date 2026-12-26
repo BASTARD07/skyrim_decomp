@@ -7,12 +7,6 @@
 // Adapted bodies: none from a community or sibling source; the shape follows the unit Pathing_4d74c0 and the key building the unit Pathing_4daf00
 #include "Pathing_4d7300.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // Builds a pathing location for a point in a game cell, looking its pathing cell up by world space and packed
 // coordinates outdoors and by the cell's form id indoors.
 BSPathingLocation Pathing::Function4d7300(const NiPoint3& a_location, TESObjectCELL* a_cell)

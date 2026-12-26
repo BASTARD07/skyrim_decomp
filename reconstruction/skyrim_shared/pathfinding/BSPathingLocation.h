@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the executable's run-time type information; sibling symbol map, for one name; the pinned image listing; names and one body from sibling decompilations, through solved units; other sibling decompilations, only as names and places the origin check reports).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the executable's run-time type information; sibling symbol map, for one name; the pinned image listing; names and two bodies from sibling decompilations, some through solved units; other sibling decompilations, only as names and places the origin check reports).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // The classes that the pathing units share. Slot numbers come from each class's virtual table in the image; SlotNN is a slot whose purpose is not known.
-// Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the NiPoint3 copy constructor has the body of the one in BSPathingLocation_11b66b0.h; the default constructor zeroes the components, as the avoid node made in 0x4db970 shows; NiPoint3::operator= is that of momusdigital/f4_decomp@ac7151ed include/NiPoint3.h (CC0-1.0); the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
+// Adapted bodies: the NiPoint3 component constructor, operator+, operator- and SqrLength follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h and src/RE/N/NiPoint3.cpp (MIT); the NiPoint3 copy constructor has the body of the one in BSPathingLocation_11b66b0.h; the default constructor zeroes the components, as the avoid node made in 0x4db970 shows; NiPoint3::operator= is that of momusdigital/f4_decomp@ac7151ed include/NiPoint3.h (CC0-1.0); BSPathingSolution::GetNode is that of the file there that the sibling line for it cites (CC0-1.0); the PathingCellInfo constructor is that of PathingCell_4dfe60.h, and BSPathingRequest::operator new has the body of the one there
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (NiPoint3::operator=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; not opened, and nothing was adapted from it; CC0-1.0)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110 (the name BSPathingLocation::Write, by way of the solved unit skyrim/ai/movement/MovementPlannerAgentWarp_7a9dd0.h; the file itself was not used)
@@ -19,7 +19,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_o2.cpp:153 resembles BSPathingSolution::GetNode (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_o2.cpp:153 resembles BSPathingSolution::GetNode (read for comparison; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:100 resembles BSPathingGoal::SetLocation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew in the origin check) (found by the origin check; not opened for this file; CC0-1.0)
 // NiPoint3, x, y, z, operator+, operator-, SqrLength, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -64,7 +64,6 @@ class IDebugText;
 class IMovementParameters;
 class MovementMessage;
 class TESObjectCELL;
-class TESWorldSpace;
 class bhkWorld;
 struct BSCompressedNavmeshBounds;
 struct PathRequestSettings;
@@ -288,9 +287,8 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 public:
     ~BSPathingSolution();  // callee at 0x11d7300
 
-    // Hands out a path node by its index, as a pointer like GetLastNode in BSPathingSolution_11c7090.h does. The index is
-    // not checked.
-    BSPathingNode* GetNode(std::uint32_t a_index) { return &currentPathingNodes[a_index]; }
+    // Hands out a path node by its index, which is not checked.
+    BSPathingNode* GetNode(std::uint32_t a_index) { return currentPathingNodes.data() + a_index; }
 
     std::uint32_t                          unk04;                        // 04
     BSTSmallArray<BSVirtualPathingNode, 2> virtualPathingNodes;          // 08

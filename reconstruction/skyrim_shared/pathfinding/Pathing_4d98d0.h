@@ -19,7 +19,7 @@
 // TeleportPath::ComputeLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_0_f2_mbstarrayheap-nipoint3math-nipoint3ops.cpp:131 (the name TeleportPath::ComputeLength)
 // Key4e5b10, Value4e5b10: GUESS(low); declared only; the key and value of the node table are not identified, the names are those of bsscript/Key4e5b10.h, which empties it
-// AStarNodePage, kMemContext4E, kReservedItems, a_node, a_nodes, a_from, a_to, a_path, search, unk14, unk1C0: GUESS(low)
+// AStarNodePage, kReservedItems, a_node, a_nodes, a_from, a_to, a_path, search, unk14, unk1C0: GUESS(low)
 #pragma once
 
 #include "Pathing.h"

@@ -7,12 +7,6 @@
 // Adapted bodies: none from a community or sibling source; the shape follows the unit Pathing_4d74c0
 #include "Pathing_4d7630.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // Builds a pathing location from a world location, looking its pathing cell up by grid key in a world space and by
 // form id in a cell.
 BSPathingLocation Pathing::Function4d7630(const BGSWorldLocation& a_location)

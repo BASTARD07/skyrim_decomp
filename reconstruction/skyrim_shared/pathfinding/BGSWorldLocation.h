@@ -11,9 +11,9 @@
 // ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: STANDIN EXE_RTTI; partial views
 // boolBits, updateTargetTimer, criticalStage, currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the solved unit skyrim_shared/actors/Actor_674b70.h
-// Slot01, Slot02, Slot03, Slot04, Slot06, Slot07, Slot08, Slot09, a_out, unk0F4: GUESS(low); the forms of slots 07 and 09 are those of the solved units Actor_6b5820.h and Actor_6b5b00.h, slot 09 unlike the community declaration
+// Slot01, Slot02, Slot03, Slot04, Slot06, Slot07, Slot08, Slot09, a_out, unk0F4: GUESS(low); the forms of slots 07 and 09 are those of the solved units skyrim_shared/actors/Actor_6b5820.h and skyrim_shared/actors/Actor_6b5b00.h, slot 09 unlike the community declaration
 // GetCoordinates, IsInteriorCell, kIsInteriorCell, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetFormID, GetBaseObject, GetParentCell, TESObjectREFR::data, objectReference, angle, OBJ_REFR::location, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormID is a member of TESForm there, which the shared TESForm.h leaves out
+// GetFormID, GetBaseObject, GetParentCell, TESObjectREFR::data, objectReference, angle, OBJ_REFR::location, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormID is a member of TESForm there, which skyrim_shared/forms/TESForm.h leaves out
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/refs/TESObjectREFR.h
 // BGSWorldLocation, pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCellOrWorld, space: CRASHLOGGER_PDB(59818@2026.10.24)

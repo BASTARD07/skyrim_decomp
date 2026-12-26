@@ -9,8 +9,6 @@
 
 namespace
 {
-    // guess: an allocation context, named after its value; what it stands for is not known
-    constexpr std::uint32_t kMemContext4E = 0x4E;
     // guess: room asked for in each array before the search
     constexpr std::uint32_t kReservedItems = 10;
 }

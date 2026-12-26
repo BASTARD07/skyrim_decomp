@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the included header names its own
-// bgs, saveload, LoadEntryRequest: EXE_RTTI; the class table the target stores is this class's
+// bgs, saveload, LoadEntryRequest: EXE_RTTI
 // kLoadEntryFlags, LoadEntryRequest::entry, request, a_entry: GUESS(low)
 #pragma once
 

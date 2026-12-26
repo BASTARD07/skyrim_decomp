@@ -7,12 +7,6 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11b9d40.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // guess: walks what lies around a point on one navmesh, collects the edges within the radius and tells whether there are any.
 bool Pathing::Function11b9d40(const BSTSmartPointer<BSNavmesh>& a_navMesh, const NiPoint3& a_location, float a_radius,
     float a_maxHeightBelow, float a_maxHeightAbove, BSScrapArray<BSFastNavmeshEdgeLocation>& a_results)

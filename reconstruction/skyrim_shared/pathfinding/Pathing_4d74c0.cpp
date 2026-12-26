@@ -7,12 +7,6 @@
 // Adapted bodies: none from a community or sibling source; the shape follows the solved unit Pathing_4d7280
 #include "Pathing_4d74c0.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // Builds a pathing location for a point in a world space, looking its pathing cell up by grid key.
 BSPathingLocation Pathing::Function4d74c0(const NiPoint3& a_location, const TESWorldSpace* a_worldSpace)
 {

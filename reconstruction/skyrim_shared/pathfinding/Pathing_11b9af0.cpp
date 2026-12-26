@@ -7,12 +7,6 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11b9af0.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // guess: walks what lies around a point and hands out the nearest open edge when it is nearer than the radius.
 bool Pathing::Function11b9af0(const NiPoint3& a_location, float a_radius, BSNavmeshEdgeLocation& a_resultOut)
 {

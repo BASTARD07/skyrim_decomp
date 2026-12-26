@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: Function4d75a0, repeated from Pathing_4d75a0.cpp
+// GetPathingCell: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared in the included header
 // pathingCell, location: GUESS(low)
 #pragma once
 

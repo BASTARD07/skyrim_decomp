@@ -7,12 +7,6 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4daf00.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // Gets the pathing cell for a game cell: by world space and packed coordinates outdoors, by the cell's form id indoors.
 bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathingCell>& a_cellOut)
 {

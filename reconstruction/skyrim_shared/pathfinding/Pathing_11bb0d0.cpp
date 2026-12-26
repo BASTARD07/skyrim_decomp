@@ -7,12 +7,6 @@
 // Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11bb0d0.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
 // guess: checks the line of sight from a location to a point and tells whether it ended on the given navmesh triangle.
 bool Pathing::Function11bb0d0(BSPathingLocation& a_from, const NiPoint3& a_to, BSNavmesh* a_navMesh, std::uint16_t a_triangle,
     BSPathingLocation* a_locationOut, CheckLineOfSightFilter* a_sightFilter)
