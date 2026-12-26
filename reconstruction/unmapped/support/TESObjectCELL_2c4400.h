@@ -12,7 +12,7 @@
 #include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 #include "../../skyrim_shared/world/TESObjectCELL.h"
 
-bool FunctionFccc30(GridRect* a_rect, void* a2, void* a3, const float* a4);  // callee at 0xfccc30
+bool FunctionFccc30(GridRect* a_rect, void* a2, void* a3, const float* a4);  // callee at 0xfccc30; presumably it writes the crossing point through a4, which the merged declaration makes const
 
 // Returns the cell index of a world coordinate.
 inline int ToCellIndex_2c4400(float value)

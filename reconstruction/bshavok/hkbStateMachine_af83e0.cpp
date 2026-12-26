@@ -9,8 +9,21 @@
 // Labels: hkbStateMachine_af83e0.h.
 #include "hkbStateMachine_af83e0.h"
 
-// Marks for each transition whether its trigger and its initiate interval are already open: without an entering event and either with an
-// exit event or with a start time that is not later than zero.
+// Starts the mark of one interval afresh: the interval is open from the beginning when it has no entering event and either an exit event
+// or a start time that is not later than zero.
+static inline void InitIntervalMark(const hkbStateMachine::TimeInterval& a_interval, std::uint8_t a_mark, std::uint8_t& a_marks)
+{
+    a_marks &= ~a_mark;
+    if (a_interval.enterEventId == -1) {
+        if (a_interval.exitEventId != -1) {
+            a_marks |= a_mark;
+        } else if (a_interval.enterTime <= 0.0f) {
+            a_marks |= a_mark;
+        }
+    }
+}
+
+// Marks for each transition which of its two intervals, the trigger and the initiate interval, are open from the beginning.
 void hkbStateMachine::initTransitionIntervals(const TransitionInfoArray* a_transitions, hkArray<std::uint8_t>& a_flags)
 {
     if (!a_transitions) {
@@ -20,27 +33,13 @@ void hkbStateMachine::initTransitionIntervals(const TransitionInfoArray* a_trans
     for (int i = 0; i < count; ++i) {
         const std::uint16_t entryFlags = a_transitions->transitions._data[i].flags;
         const TransitionInfo& entry = a_transitions->transitions._data[i];
-        std::uint8_t active = 0;
+        std::uint8_t marks = 0;
         if (entryFlags & 2) {
-            if (entry.initiateInterval.enterEventId == -1) {
-                if (entry.initiateInterval.exitEventId != -1) {
-                    active |= 2;
-                } else if (entry.initiateInterval.enterTime <= 0.0f) {
-                    active |= 2;
-                }
-            }
+            InitIntervalMark(entry.initiateInterval, 2, marks);
         }
         if (entryFlags & 1) {
-            // NOTE: original clears this bit although nothing has set it before.
-            active &= ~1;
-            if (entry.triggerInterval.enterEventId == -1) {
-                if (entry.triggerInterval.exitEventId != -1) {
-                    active |= 1;
-                } else if (entry.triggerInterval.enterTime <= 0.0f) {
-                    active |= 1;
-                }
-            }
+            InitIntervalMark(entry.triggerInterval, 1, marks);
         }
-        a_flags._data[i] = active;
+        a_flags._data[i] = marks;
     }
 }
