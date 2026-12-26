@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xbdfd10 CollectEventClipsbdfd10
-// CI hash: 0xbdfd10 ?CollectEventClipsbdfd10@@YA_NPEAVhkbCharacter@@PEAVEventListbdfd10@@PEAVClipListbdfd10@@@Z
+// CI hash: 0xbdfd10 ?CollectEventClipsbdfd10@@YA_NPEAVhkbCharacter@@PEAVEventListbdfd10@@PEAV?$BSScrapArray@UActiveClip@@@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_bdfd10.h"
 
 // Collects the clips that the character's graph can play for the events; false without a graph.
-bool CollectEventClipsbdfd10(hkbCharacter* a_character, EventListbdfd10* a_events, ClipListbdfd10* a_clips)
+bool CollectEventClipsbdfd10(hkbCharacter* a_character, EventListbdfd10* a_events, BSScrapArray<ActiveClip>* a_clips)
 {
     if (a_character->behaviorGraph) {
         BShkbUtils::ProspectiveEventClipAddingFunctor functor(a_events, a_clips);

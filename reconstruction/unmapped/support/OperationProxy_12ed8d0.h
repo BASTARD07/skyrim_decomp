@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger names through the included header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// OperationProxy_12ed8d0, IsRunning, OperationRef12ed8d0, HasOperation, Slot00, vfunc_1, handle, unk08: GUESS(low) STANDIN; the merged OperationProxy12ed8d0.h declares the same class without the members that are read here
+// OperationProxy_12ed8d0, IsRunning, OperationRef12ed8d0, HasOperation, Slot00, Slot01, handle, unk08: GUESS(low) STANDIN; the merged OperationProxy12ed8d0.h declares the same class without the members that are read here
 // OperationHandle1309010, StateLock1309010, Operation1309010: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
@@ -30,8 +30,8 @@ public:
 class OperationProxy_12ed8d0
 {
 public:
-    virtual void  Slot00();   // 00
-    virtual float vfunc_1();  // 01; the name of the merged AsyncOperationProxy
+    virtual void  Slot00();  // 00
+    virtual float Slot01();  // 01; the merged AsyncOperationProxy declares it with a float result
 
     // guess: true while the operation has not finished.
     bool IsRunning() const;  // compared: 0x12ed8d0

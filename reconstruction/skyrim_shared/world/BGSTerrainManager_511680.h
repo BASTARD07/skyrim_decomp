@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger names; names from the public Fallout 4 sibling decompilation through accepted units).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; CrashLogger names; names and one body from the public Fallout 4 sibling decompilation through accepted units).
+// Code origin: original reconstruction from the pinned image listing, except the adapted bodies named below; names as labelled below.
+// Adapted bodies: TerrainChunkDB511680::Release from the merged Function514e00 (unmapped/support/FreeFunction_514e00.cpp); TerrainChunkEntry511680::IsLoaded from the merged skyrim_shared/world/BGSTerrainNode_518ad0.h, which follows momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // BGSTerrainManager_511680, BGSTerrainNode_511680, BGSTerrainNode_511680::manager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; views of the classes that BGSTerrainManager.h declares without these members
 // BGSTerrainChunk_511680: STANDIN GUESS(low); BGSTerrainChunk, with the member used here

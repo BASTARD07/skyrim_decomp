@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "PathFollowerStatePlayIdle_1245af0.h"
 
-// 1 in state 2, else 0. The switch names every known state, as the original tells all three apart.
+// 1 in state 2, else 0. Every known state is listed.
 std::uint32_t PathFollowerStatePlayIdle_1245af0::GetResult1245af0()
 {
     switch (eState) {

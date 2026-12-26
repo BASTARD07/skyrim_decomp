@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkClass, hkClassMember, hkClass::getMember, hkClass::getNumMembers, hkClassMember::getArrayMemberSize, m_name, m_class, m_enum, m_type, m_subtype, m_cArraySize, m_flags, m_offset, m_attributes: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what this function needs is declared
 // SizeOfRelativeArraysc66110, a_class, a_object, a_name, kRelativeArrayType: GUESS(low)
-// DataObjectc66110, DataObjectc66110::GetMember, DataObjectc66110::implementation, DataValuec66110, DataValuec66110::AsArray, DataValuec66110::implementation, DataValuec66110::unk08, DataArrayc66110, DataArrayc66110::GetSize, DataArrayc66110::implementation: GUESS(low) STANDIN
+// DataObjectc66110, DataObjectc66110::GetMember, DataObjectc66110::implementation, DataValuec66110, DataValuec66110::AsArray, DataValuec66110::implementation, DataValuec66110::unk08, DataArrayc66110, DataArrayc66110::GetSize, DataArrayc66110::implementation: GUESS(low) STANDIN; bshavok/hkDataObject_c5ae70.h has other handles of the same family
 #pragma once
 
 #include <cstddef>

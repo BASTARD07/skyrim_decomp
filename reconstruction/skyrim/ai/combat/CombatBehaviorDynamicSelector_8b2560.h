@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorDynamicSelector_8b2560: EXE_RTTI STANDIN; the class whose Enter is the merged 0x8aff80, under a name of its own: in the merged CombatBehaviorSavedData.h the selector is a member at 00 whose choice is another function, here it is an empty base at 01
 // CombatBehavior8b2560: GUESS(low) STANDIN; the part of CombatBehavior that 0x8b2560 uses
-// CombatBehavior8b2560::StartChildThread, CombatBehavior8b2560::Fail: CRASHLOGGER_PDB(59818@2026.10.24); callees at 0x86d870 and 0x8728f0
+// CombatBehavior8b2560::StartChildThread, CombatBehavior8b2560::Fail: CRASHLOGGER_PDB(59818@2026.10.24); callees at 0x86d870 and 0x8728f0; the second belongs to CombatBehaviorAccessors there
 // CombatBehaviorDynamicSelector_8b2560::Update, CombatBehaviorDynamicSelector_8b2560::childThread, CombatBehaviorDynamicSelector_8b2560::child, CombatBehaviorDynamicSelector_8b2560::interval, CombatBehaviorDynamicSelector_8b2560::timer: GUESS(low); the offsets, sizes, order and constants are from the listing
 #pragma once
 

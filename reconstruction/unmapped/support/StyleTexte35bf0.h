@@ -41,7 +41,7 @@ struct StyledItemse35bf0
     std::size_t                     count;  // 08
 };
 
-// guess: returns the lower case form of a character.
+// Returns a character in one letter case. unmapped/support/FreeFunction_cfc3e0.cpp names it after the upper case.
 int FoldCasecfc3e0(std::uint16_t a_character);  // callee at 0xcfc3e0
 
 // Compares the first a_length characters of a text with a whole word, without regard to case; zero means equal.

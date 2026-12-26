@@ -38,7 +38,7 @@ public:
 class HandleArray6f3840 : public BSTArray<ActorHandle, BSTArrayHeapAllocator>
 {
 public:
-    // Takes the element at a_index out; the elements after it move down.
+    // Takes the element at a_index out; the elements after it move down. The same steps as BSTArray::Remove of the included header.
     void RemoveAt(std::uint32_t a_index)
     {
         if (QSize() == 1) {

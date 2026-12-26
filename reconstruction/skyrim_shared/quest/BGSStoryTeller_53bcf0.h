@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing; community headers and CrashLogger names; sibling sources through the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; community headers and CrashLogger names; the anonymous Fallout 4 sibling through the form of the iterator in bsshader/ShadowSceneNode_Pool.h; sibling sources through the included headers).
+// Code origin: original reconstruction from the pinned image listing, except the adapted bodies named below; names as labelled below.
+// Adapted bodies: the constructors and the destructor of QuestList53bcf0::Iterator follow BSTArrayIterator in bsshader/ShadowSceneNode_Pool.h (fo4-private@1b765c70, author-permission), taken through the merged skyrim_shared/world/TESWorldSpace_310d90.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryTeller, g_storyTeller: declared in BGSStoryTeller_53baf0.h
 // BGSSaveLoadGame, TESForm: declared in BGSSaveLoadGame.h
 // BSTArray: declared in bscore/BSTArray.h
-// QuestList53bcf0, QuestList53bcf0::Iterator, position, begin, end, a_position, a_other: GUESS(low) STANDIN
+// QuestList53bcf0::Iterator: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the form of BSTArrayIterator in bsshader/ShadowSceneNode_Pool.h
+// QuestList53bcf0, position, begin, end, a_position, a_other: GUESS(low) STANDIN
 // TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESQuest, TESQuest::StartsEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESQuest::SetKeepInstance, TESQuest::kAllowRepeatStages, TESQuest::kStartsEnabled: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -11,7 +11,7 @@
 
 namespace
 {
-// Returns a_base followed by the text for a_kind.
+// Returns a_base followed by the text for a_kind. A copy of the merged function named above, whose body is not in its header.
 inline UrlText_13e5980 MakeUrl1430a90(const char* a_base, std::int32_t a_kind)
 {
     UrlText_13e5980 url(a_base);

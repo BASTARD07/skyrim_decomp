@@ -41,7 +41,7 @@ class ItemArray452e90<RatedListItem451ff0>
 {
 public:
     // Builds a copy of a_item in each of a_count places from a_index on.
-    // noinline: the target calls 0x4529c0 for this, as the insertions compared in bscore/SortedItemArray_452e90.cpp do.
+    // noinline: only declared here, because the target calls 0x4529c0 for it, as the insertions compared in bscore/SortedItemArray_452e90.cpp do.
     // noexcept: 0x4529c0 calls no function, and the exception data of 0x451ff0 has no entry for the call.
     void Fill(std::uint32_t a_index, std::uint32_t a_count, const RatedListItem451ff0& a_item) noexcept;  // callee at 0x4529c0
 

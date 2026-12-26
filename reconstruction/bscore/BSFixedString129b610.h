@@ -2,7 +2,8 @@
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFixedString129b610: GUESS(low) STANDIN; BSFixedString with the members that BSFixedString.h does not declare
-// BSFixedString129b610::BSFixedString129b610, BSFixedString129b610::operator=, BSFixedString129b610::operator==: CRASHLOGGER_PDB(59818@2026.10.24); its class at 0xeb0f90, 0xeb1250 and 0xeb1280
+// BSFixedString129b610::BSFixedString129b610, BSFixedString129b610::operator=: CRASHLOGGER_PDB(59818@2026.10.24); BSFixedString there, at 0xeb0f90 and 0xeb1250
+// BSFixedString129b610::operator==: GUESS(low); as in bscore/BSFixedString_eb1280.h
 // BSFixedString129b610::GetText, BSFixedString129b610::c_str, a_rhs, a_text: GUESS(low)
 #pragma once
 

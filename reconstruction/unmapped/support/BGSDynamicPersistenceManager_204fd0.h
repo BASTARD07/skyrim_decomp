@@ -42,7 +42,7 @@ public:
 class TaskList204fd0 : public BSTArray<TaskPointer204fd0, BSTArrayHeapAllocator>
 {
 public:
-    // The index of the task, or kNoIndex.
+    // The index of the task, or kNoIndex. The same steps as BSTArray::Find of the included header, which takes an element, not a plain pointer.
     std::uint32_t Find(const IOTask* a_task) const
     {
         std::uint32_t       found = kNoIndex;

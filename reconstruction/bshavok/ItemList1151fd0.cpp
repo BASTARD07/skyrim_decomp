@@ -10,16 +10,16 @@
 // Takes a free slot from the first block, or from a new one when that block is full, and links the copy behind the last item.
 ListItem1151fd0* ItemList1151fd0::AppendCopy(const ListItem1151fd0& a_source)
 {
-    Block* source = head;
-    if (!source || !source->freeSlots) {
-        source = AddBlock();
+    Block* block = head;
+    if (!block || !block->freeSlots) {
+        block = AddBlock();
     }
-    Slot* slot = source->freeSlots;
-    source->freeSlots = slot->nextFree;
+    Slot* slot = block->freeSlots;
+    block->freeSlots = slot->nextFree;
 
     ListItem1151fd0* item = &slot->item;
-    item->block = source;
-    ++source->used;
+    item->block = block;
+    ++block->used;
 
     item->first = a_source.first;
     item->second = a_source.second;

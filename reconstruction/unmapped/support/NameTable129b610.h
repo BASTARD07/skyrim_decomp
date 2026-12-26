@@ -1,9 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger names; community headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFixedString129b610: GUESS(low) STANDIN; the engine's BSFixedString with the members that the included headers do not declare
-// BSFixedString129b610::BSFixedString129b610, BSFixedString129b610::operator=, BSFixedString129b610::operator==, BSFixedString129b610::~BSFixedString129b610: CRASHLOGGER_PDB(59818@2026.10.24); its class at 0xeb0f90, 0xeb1250 and 0xeb1280
-// NameTable129b610, NameRecord129b610, NamePair129b610, NameTable129b610::Clear, NameTable129b610::Find, NameTable129b610::FindFirst, NameTable129b610::FindKey, ElementArray129b610, ElementArray129b610::Size, ElementArray129b610::Items, ElementArray129b610::operator[], BSFixedString129b610::c_str, a_index, text, key, first, second, unk10, names, records, a_text, a_rhs, a_first, a_second, a_out, a_name: GUESS(low) STANDIN
+// BSFixedString129b610: declared and labelled in bscore/BSFixedString129b610.h
+// NameTable129b610, NameRecord129b610, NamePair129b610, NameTable129b610::Clear, NameTable129b610::Find, NameTable129b610::FindFirst, NameTable129b610::FindKey, ElementArray129b610, ElementArray129b610::Size, ElementArray129b610::Items, ElementArray129b610::operator[], a_index, text, key, first, second, unk10, names, records, a_first, a_second, a_out, a_name: GUESS(low) STANDIN
 // Request129c100, Request129c100::Wait: GUESS(low) STANDIN; declared in Request129c100.h
 // BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSTArray.h
 #pragma once

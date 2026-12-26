@@ -21,6 +21,7 @@ struct QuadVectorbef280 : hkVector4
     hkBool IsFinite3() const;  // callee at 0xaa74e0: the first three values are finite
 };
 
+// RULE-EXCEPTION: R1, hkQsTransform with vectors that have the two checks; the merged vector class does not declare them.
 struct TransformViewbef280
 {
     QuadVectorbef280 translation;  // 00

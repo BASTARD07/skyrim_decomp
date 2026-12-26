@@ -28,7 +28,7 @@ std::int32_t MiscStatManager_24a2a0::Function24a2a0(const BSFixedString& a_name,
             if (static_cast<MiscStat*>(g_miscStats.data)[i].kName.value == a_name.value) {
                 ++static_cast<MiscStat*>(g_miscStats.data)[i].value;
                 result = static_cast<MiscStat*>(g_miscStats.data)[i].value;
-                i = g_miscStats.size;
+                i = g_miscStats.size;  // ends the loop
             }
         }
     }

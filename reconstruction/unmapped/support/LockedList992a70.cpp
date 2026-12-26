@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x992a70 LockedList992a70::TakeFirst
 // CI hash: 0x992a70 ?TakeFirst@LockedList992a70@@QEAAPEAVItem992a70@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none here; the lock functions that are inlined are the adapted ones of the included bscore headers.
 #include "LockedList992a70.h"
 
 #include "../../bscore/MemoryManager.h"

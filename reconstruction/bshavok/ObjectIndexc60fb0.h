@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkArray.h and the allocator headers, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling-build symbol names and, for a resemblance only, siblings; community headers, 2013 linker map names through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ObjectIndexc60fb0, ObjectIndexc60fb0::CollectObjects, ObjectIndexc60fb0::derivedClasses, ObjectIndexc60fb0::objects: GUESS(low) STANDIN; the class is not identified
+// ObjectIndexc60fb0, ObjectIndexc60fb0::CollectObjects, ObjectIndexc60fb0::derivedClasses, ObjectIndexc60fb0::objects: GUESS(low) STANDIN; the class is not identified, bshavok/hkDataWorldDict_c5cd90.h has a class of the same family
 // ChainMapc60fb0, ChainMapc60fb0::Entry, ChainMapc60fb0::entries, value, next, kNoEntryc60fb0: GUESS(low) STANDIN
 // FirstDerivedc60ad0, FirstObjectc60ae0, a_map, a_class, a_withDerived, a_objects: GUESS(low) STANDIN
 // unk00, unk08, unk40: GUESS(low); not used here

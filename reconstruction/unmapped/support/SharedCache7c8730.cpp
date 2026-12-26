@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7c8730 SharedCache7c8730::FindOrLoad
 // CI hash: 0x7c8730 ?FindOrLoad@SharedCache7c8730@@QEAA_NAEBQEBXAEAV?$BSTSmartPointer@VCountedObject@@@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none here; the lock functions that are inlined are the adapted ones of the included bscore headers.
 #include "SharedCache7c8730.h"
 
 // Gives the object of a key; one that is not in the map yet is loaded and added.

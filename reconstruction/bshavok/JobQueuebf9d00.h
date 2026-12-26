@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkSemaphore_c03c30.h, CrashLogger PDB names and symbol names of a sibling build; Fallout 4 PDB names through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// JobQueuebf9d00, JobQueuebf9d00::WakeWaitingThread, JobQueuebf9d00::numQueues, JobQueuebf9d00::firstCustomQueue, JobQueuebf9d00::endCustomQueue, JobQueuebf9d00::semaphores, JobQueuebf9d00::numThreadKinds: GUESS(low) STANDIN; the owner is not identified
+// JobQueuebf9d00, JobQueuebf9d00::WakeWaitingThread, JobQueuebf9d00::numQueues, JobQueuebf9d00::firstCustomQueue, JobQueuebf9d00::endCustomQueue, JobQueuebf9d00::semaphores, JobQueuebf9d00::numThreadKinds: GUESS(low) STANDIN; guess: the owner is hkJobQueue, of which bshavok/hkJobQueue_bf9f60.h has another part
 // QueueStatebf9d00, QueueStatebf9d00::numWaiting, QueueStatebf9d00::queues, JobRingbf9d00, JobRingbf9d00::entries, JobRingbf9d00::capacity, JobRingbf9d00::head, JobRingbf9d00::tail, JobRingbf9d00::numUsed: GUESS(low) STANDIN
 // ReleaseSemaphoreCountc03c60, a_state, a_index, a_semaphore, a_count, kMaxThreadKindsbf9d00: GUESS(low) STANDIN
 // unk00, unk54, unk70, unk98: GUESS(low); not used here

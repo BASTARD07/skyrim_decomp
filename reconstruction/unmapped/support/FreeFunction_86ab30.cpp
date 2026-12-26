@@ -32,10 +32,11 @@ float GetAngleFromMotion86ab30(const Actor86ab30* a_actor, const Point86ab30& a_
             Point86ab30 toTarget;
             toTarget.xy.x = a_target.xy.x - a_actor->position.xy.x;
             toTarget.xy.y = a_target.xy.y - a_actor->position.xy.y;
-            toTarget.z = a_target.z - a_actor->position.z;
+            toTarget.z = a_target.z - a_actor->position.z;  // the heading below uses only x and y
 
             float targetHeading = Functionedbe70(&toTarget.xy);
             float turn = Functionedbe70(&velocity.xy) - targetHeading;
+            // As in 0x4728f0, two equal headings need no more work.
             if (turn != 0.0f)
             {
                 if (turn < 0.0f)

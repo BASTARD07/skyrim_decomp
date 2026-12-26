@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included header: sibling game-code names and bodies, 2013 map names, CrashLogger PDB names, community headers, the image's type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArray, BSTArrayHeapAllocator: declared in bscore/BSTArray_ce0a20.h; Deallocate is the name of its function at the same address
+// BSTArray, BSTArrayHeapAllocator: declared in bscore/BSTArray_ce0a20.h
 // IdRequest60c250, Start, SendNext60c100, IsWaiting, unk00, entries, unk20, request, ids, sentCount, kNoRequest: GUESS(low)
 // IdList60c250, IdList60c250::Deallocate, Free, Entry60c250, unk00, id: GUESS(low)
 #pragma once

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// OptionalValue127b160: GUESS(low) STANDIN; two classes, because the image copies the second value through a base class
+// OptionalValue127b160: GUESS(low) STANDIN; a guess about the design: a value class on top of a storage class
 // OptionalPair127b160, unk00, unk10, unk20, unk28: GUESS(low) STANDIN; the merged OptionalPair_1277fb0.h has the same layout with a move only
 // HookAllocator12655f0, Optional1277fb0: GUESS(low) STANDIN; declared in the included headers
 #pragma once
@@ -12,7 +12,7 @@
 #include "../unmapped/support/Optional1277fb0.h"
 #include "HookAllocator12655f0.h"
 
-// The value class that users see; its base class copies and clears.
+// guess: the value class that users see, on top of the class that stores, copies and clears.
 template <class T>
 class OptionalValue127b160 : public Optional1277fb0<T>
 {

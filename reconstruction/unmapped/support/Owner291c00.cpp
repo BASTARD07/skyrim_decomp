@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x291c00 Owner291c00::Function291c00
 // CI hash: 0x291c00 ?Function291c00@Owner291c00@@QEAA_NHH@Z
-// Adapted bodies: none.
+// Adapted bodies: none here; the lock functions that are inlined are the adapted ones of the included bscore headers.
 #include "Owner291c00.h"
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
