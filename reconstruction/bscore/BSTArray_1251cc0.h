@@ -1,9 +1,12 @@
-// Source exposure: mixed (2013 linker map and CrashLogger PDB names; declarations of merged headers, labelled there; the pinned image listing).
+// Source exposure: mixed (2013 linker map and CrashLogger PDB names; declarations of gamebryo/nimain/NiFrustumPlanes_fe8200.h, generated/crashlogger_pdb/types/NiPoint3.h, unmapped/support/MovementErrorFrame_12515c0.h and unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there; the pinned image listing).
 // Code origin: adapted from the merged BSTArrayResizeConstruct::Op773050 (reconstruction/unmapped/wrappers/BSTArrayResizeConstruct.cpp), rewritten as members of the array template; checked against the pinned image listing. The unit was written by unwit1 (closed pull request #3688, drafted with claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5) and is taken over here.
 // SPDX-License-Identifier: CC0-1.0
 // BSTArray_1251cc0, SetSize, ConstructDefaultItems: SYMBOLS(tesv-2013-map); the map gives BSTArray, the suffix is ours
 // Grow, Element603b60, unk00, unk0C, Element, a_capacity, a_count, a_first, a_size, ok: GUESS(low)
 // NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFrustumPlanes: from gamebryo/nimain/NiFrustumPlanes_fe8200.h, labelled there
+// MovementErrorFrame: from unmapped/support/MovementErrorFrame_12515c0.h, labelled there
+// ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50, BSTArrayHeap: from unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there
 // Adapted bodies: BSTArray_1251cc0::SetSize and BSTArray_1251cc0::Grow, from BSTArrayResizeConstruct::Op773050 in reconstruction/unmapped/wrappers/BSTArrayResizeConstruct.cpp
 #pragma once
 

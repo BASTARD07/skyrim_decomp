@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of merged headers, labelled there).
+// Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of bsscript/NativeFunction1_a18d10.h, labelled there).
 // Code origin: adapted from the merged twin 0xa58610 (bsscript/NativeFunction1_a58610) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSListForm, BGSLocation, BGSLocationRefType, TESForm, TESObjectREFR, TESSound, NativeFunction1: EXE_RTTI

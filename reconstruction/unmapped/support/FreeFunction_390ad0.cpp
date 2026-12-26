@@ -5,6 +5,7 @@
 // CI hash: 0x390ad0 ??$CopyPointerArray@UItem390ad0@@@@YA_NAEBV?$BSTArray@PEAUItem390ad0@@VBSTArrayHeapAllocator@@@@AEAV0@@Z
 // 0x14e9930 CopyPointerArray<Item14e9930>
 // CI hash: 0x14e9930 ??$CopyPointerArray@UItem14e9930@@@@YA_NAEBV?$BSTArray@PEAUItem14e9930@@VBSTArrayHeapAllocator@@@@AEAV0@@Z
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray_916b20.h, labelled there
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x3c9d00 (unmapped/support/FreeFunction_3c9d00).
 #include "FreeFunction_390ad0.h"
 

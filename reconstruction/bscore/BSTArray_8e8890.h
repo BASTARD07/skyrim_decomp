@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 linker map names; community headers; sibling game-code bodies, fo4-private@1b765c70, through the merged bsshader/ShadowSceneNode_R5CB.h and bscore/BSTArray_4f8890.h; declarations of merged headers, labelled there; the pinned image listing).
+// Source exposure: mixed (2013 linker map names; community headers; sibling game-code bodies, fo4-private@1b765c70, through the merged bsshader/ShadowSceneNode_R5CB.h and bscore/BSTArray_4f8890.h; declarations of gamebryo/nimain/NiPoint3_f23b90.h, leaves/EntryChecks.h, merged headers and unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there; the pinned image listing).
 // Code origin: BSTArray of the merged reconstruction/bsshader/ShadowSceneNode_R5CB.h, rewritten as members of an array template with the element types of merged headers; checked against the pinned image listing. The bodies were written by unwit1 (closed pull request #3923, drafted with claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5) and are taken over here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:425 (as the merged bsshader/BSShadowLight_R5CB.cpp names it for SetSize; the sibling text was not checked for this unit)
@@ -9,7 +9,8 @@
 // BSTArray::SetSize: SIBLING(fo4-private@1b765c70, author-permission); the adapted body, credited as the merged reconstruction/bsshader/ShadowSceneNode_R5CB.h and its units credit it
 // Element8e8890, Element8e89d0, unk00, unk08, unk0A, unk10, unk1C: GUESS(low) STANDIN; the element types are not identified
 // NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
-// ValueSlot: from leaves/EntryChecks.h, labelled there
+// ValueSlot, EntryCheckData: from leaves/EntryChecks.h, labelled there
+// ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50, BSTArrayHeap: from unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there
 // Adapted bodies: BSTArray::SetSize, BSTArray::DestructItems and BSTArray::ConstructDefaultItems, from reconstruction/bsshader/ShadowSceneNode_R5CB.h
 #pragma once
 

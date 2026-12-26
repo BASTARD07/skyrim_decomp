@@ -20,7 +20,7 @@ std::int32_t ContentRequests_132b830::Request_132b830(BSTArray<BSUserContent>* a
         // On success the callback copies the answer into the output and keeps the status.
         Send_132b830([a_out, &result](BNetResult a_status, std::uint64_t, const BSTArray<BSUserContent>& a_response) {
             if (a_status == kSuccess_132b830) {
-                CopyContent_132b830(a_response, a_out);
+                CopyContent_12c1b50(a_response, a_out);
                 result = static_cast<std::int32_t>(a_status);
             }
         })->Wait();
@@ -41,7 +41,7 @@ std::int32_t ContentRequests_132b830::Request_132bbd0(BSTArray<BSUserContent>* a
         // On success the callback copies the answer into the output and keeps the status.
         Send_132bbd0([a_out, &result](BNetResult a_status, std::uint64_t, const BSTArray<BSUserContent>& a_response) {
             if (a_status == kSuccess_132b830) {
-                CopyContent_132b830(a_response, a_out);
+                CopyContent_12c1b50(a_response, a_out);
                 result = static_cast<std::int32_t>(a_status);
             }
         })->Wait();
@@ -62,7 +62,7 @@ std::int32_t ContentRequests_132b830::Request_132df90(BSTArray<BSUserContentColl
         // On success the callback copies the answer into the output and keeps the status.
         Send_132df90([a_out, &result](BNetResult a_status, std::uint64_t, const BSTArray<BSUserContentCollection>& a_response) {
             if (a_status == kSuccess_132b830) {
-                CopyContent_132b830(a_response, a_out);
+                CopyContent_12c1b50(a_response, a_out);
                 result = static_cast<std::int32_t>(a_status);
             }
         })->Wait();

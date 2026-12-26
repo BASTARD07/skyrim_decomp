@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; declarations of bshavok/LocalValueArray_1b2be0.h, labelled there).
 // Code origin: adapted from the merged twin 0x7e9ba0 (bshavok/LocalValueArray_7e9ba0) and written from the pinned image listing.
 // Itembdcb10, Itembe3500, Item1054f10, unk00, unk08: GUESS(low) STANDIN; only the size of each element is known
-// LocalValueArray: declared and labelled in the included bshavok/LocalValueArray_1b2be0.h
+// LocalValueArray: from bshavok/LocalValueArray_1b2be0.h, labelled there
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x7e9ba0 (bshavok/LocalValueArray_7e9ba0).
 #pragma once
 

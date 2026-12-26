@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; declarations of merged units, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of unmapped/support/CheckedOptional.h, labelled there; declarations of merged units, labelled there).
 // Code origin: adapted from the merged twin 0x12592c0 (unmapped/support/OptionalWord12592c0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Value12ac6f0, Value12cdb10, Value13367e0, Value1336800, unk00, unk08: GUESS(low) STANDIN
-// CheckedOptional: declared and labelled in unmapped/support/CheckedOptional.h
+// CheckedOptional: from unmapped/support/CheckedOptional.h, labelled there
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x12592c0 (unmapped/support/OptionalWord12592c0).
 #pragma once
 
