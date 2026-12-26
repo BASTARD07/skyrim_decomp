@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Function12e3900, Response12dab80, Operation1360ce0, DownloadOptions1360ce0, Destroy: GUESS(low) STANDIN
+// Response12dab80::Fail: GUESS(low); makes the result of a failed request
 // a_collectionId: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // Function1305bc0, CreateForSession12e3900, InlineText, WebRequestResult: from unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceHolder.h, unmapped/support/InlineText_1360a70.h and bssystem/WebRequest_1353b50.h, labelled there

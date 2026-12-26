@@ -52,6 +52,6 @@ struct Argument_14a2730
         arStream.offset = iEnd & 63;
     }
 
-    // Reads a three-bit argument type and moves the reader past the argument; a string's handle is rebuilt and destroyed, and a null or unknown type leaves only the type read.
+    // Reads a three-bit argument type and moves the reader past the argument; a string's handle is rebuilt and destroyed, and a null type leaves only the type read.
     static void ReleaseBitStream(BitReader14a3ab0& arStream, std::uint32_t auiLocalVarBits, std::uint32_t auiMemberVarBits);
 };

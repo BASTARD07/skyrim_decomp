@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_o2.cpp:35965 resembles NiMatrix3::GetCol (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream, NiBinaryStream, NiUpdateData, NiBound, NiTimeController, NiCullingProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream, NiBinaryStream, NiUpdateData, NiBound, NiTimeController, NiCullingProcess, NiCamera, NiVisibleArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiTArray members at NG's offsets
 // center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiBound members
 // _writeFn, oStr, _absoluteCurrentPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

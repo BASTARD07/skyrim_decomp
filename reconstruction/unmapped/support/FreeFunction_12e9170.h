@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Function12e9170, Operation1373ff0, TokenText1373ff0: GUESS(low) STANDIN
+// Operation1373ff0::Destroy: GUESS(low); the slot that destroys the operation
 // a_token, a_sessionToken, g_noSession3356390: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // CreateForSession12e3900, ServiceSession, Function1305590, WebRequestResult: from unmapped/support/ServiceHolder.h, unmapped/support/ServiceSession.h, unmapped/support/FreeFunction_1305590.h and bssystem/WebRequest_1353b50.h, labelled there

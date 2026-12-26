@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Function1324e50, Response131f790, Operation13bc1a0: GUESS(low) STANDIN
+// Response131f790::Fail, Operation13bc1a0::Destroy: GUESS(low); the first makes the result of a failed request, the second is the slot that destroys the operation
+// Function1305590: from unmapped/support/FreeFunction_1305590.h, labelled there
 // a_sessionToken, g_noSession3358f98: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // CreateForSession12e3900, ServiceSession, WebRequestResult: from unmapped/support/ServiceHolder.h, unmapped/support/ServiceSession.h and bssystem/WebRequest_1353b50.h, labelled there
