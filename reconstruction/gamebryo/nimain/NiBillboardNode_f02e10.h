@@ -48,7 +48,7 @@ public:
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
 
-    // The two low bits are cleared, not all of an old mode.
+    // NOTE: original clears only the two low bits before it sets the new mode, so other old bits of the mode stay.
     void SetFaceMode(std::uint16_t a_mode)
     {
         unk128 &= ~3;

@@ -44,7 +44,7 @@ constexpr std::uint16_t kFaceMode = 4;
 constexpr float         kQueryScale = 0.04f;
 
 // Sets the size of an object relative to its parent; the sign is dropped.
-void SetScale(NiAVObject* a_object, float a_scale)
+inline void SetScale(NiAVObject* a_object, float a_scale)
 {
     a_object->local.scale = std::fabs(a_scale);
 }
@@ -135,6 +135,7 @@ void Sun::Init(NiNode* a_root)
     sunQuery = static_cast<BSGeometry*>(sunBase->Clone());
     sunQuery->flags |= kHidden;
     SetScale(sunQuery, kQueryScale);
+    // NOTE: original sets this flag on the copy too, after setting it on the body that the copy is made from.
     sunQuery->flags |= kSelectiveUpdate;
     sunBaseNode->AttachChild(sunQuery, true);
 

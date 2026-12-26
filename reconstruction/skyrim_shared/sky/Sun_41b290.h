@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Sun: EXE_RTTI STANDIN; the Sun of bsmain/Main_65c0f0.h stands on a node class without flags, scale or constructor
-// SkyObject: EXE_RTTI STANDIN; the SkyObject of bsmain/Main_65c0f0.h has only its destructor and the root node
+// Sun: EXE_RTTI STANDIN; the Sun of skyrim_shared/sky/Sun_41ad30.h and its neighbours has no SkyObject base, the one of bsmain/Main_65c0f0.h comes with its own memory manager and node classes
+// SkyObject: EXE_RTTI STANDIN; the SkyObject of skyrim_shared/sky/SkyObject_41a180.h and SkyObject_41a320.h comes with a second NiRefObject, the one of bsmain/Main_65c0f0.h with its own memory manager
 // NiDirectionalLight, NiDirectionalLight::NiDirectionalLight, NiDirectionalLight::worldDir, NiDirectionalLight::effectColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the one of gamebryo/nimain/NiDirectionalLight_f04570.h stands on a light without node members, and its accepted constructor needs a NiPoint3 without a constructor
-// NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade, NiColor, NiColor::red, NiColor::green, NiColor::blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiLight, NiLight::ambient, NiLight::diffuse, NiLight::radius, NiLight::fade: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NiLight of gamebryo/nimain/NiDirectionalLight_f042e0.h stands on NiObject, without flags or node members
 // unk138, a_size: GUESS(low)
 // SkyObject::GetRoot, SkyObject::Init, SkyObject::Update, SkyObject::root, a_root, a_sky, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sun::Init, Sun::Update, Sun::glareScale, Sun::doOcclusionTests, Sun::sunAccumulator, BSShaderAccumulator, Sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,7 +18,7 @@
 // SetScale, a_object, a_scale: GUESS(low)
 // kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
 // a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
-// NiNode, NiBillboardNode, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColorA, MemoryManager, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790: from the included headers, labelled there
+// NiNode, NiBillboardNode, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColorA, MemoryManager, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790, NiColor: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -30,25 +30,11 @@
 #include "bsshader/BSSkyShaderProperty_1552f50.h"
 #include "gamebryo/nimain/BSGeometry_efc9f0.h"
 #include "gamebryo/nimain/NiBillboardNode_f02e10.h"
+#include "gamebryo/nimain/NiColor_ef2e80.h"
 #include "gamebryo/nimain/NiGeometryData_ef9cc0.h"
 
 class BSShaderAccumulator;
 class Sky;
-
-class NiColor
-{
-public:
-    NiColor() :
-        red(0.0f),
-        green(0.0f),
-        blue(0.0f)
-    {}
-
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-};
-static_assert(sizeof(NiColor) == 0x0C, "NiColor size");
 
 class NiLight : public NiAVObject
 {

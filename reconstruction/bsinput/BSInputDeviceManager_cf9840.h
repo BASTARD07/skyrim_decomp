@@ -4,10 +4,16 @@
 // BSInputDeviceManager: STANDIN GUESS(low)
 // BSInputDeviceManager::Functioncf9840: GUESS(low)
 // BSInputDeviceManager::device, InputDeviceViewcf9840: GUESS(low)
+// BSInputDeviceManager::unk78, BSInputDeviceManager::remoteGamepadSource: GUESS(low)
+// BSRemoteGamepadEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+
+#include "bscore/BSTEventSource_771060.h"
+
+struct BSRemoteGamepadEvent;
 
 // InputDeviceViewcf9840: STANDIN GUESS(low); observed interface prefix.
 struct InputDeviceViewcf9840 { virtual void Unknown0();
@@ -25,5 +31,7 @@ public:
     bool Functioncf9840();
     std::uint8_t unknown0[112];
     InputDeviceViewcf9840* device;
+    std::uint8_t unk78[0x20];  // 78
+    BSTEventSource<BSRemoteGamepadEvent> remoteGamepadSource;  // 98; AddEventSink at 0x93c990
 };
 static_assert(offsetof(BSInputDeviceManager, device) == 112, "field offset");

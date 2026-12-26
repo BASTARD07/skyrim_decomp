@@ -28,7 +28,7 @@ namespace
 {
 constexpr std::uint32_t kInterfaceContext = 0x46;
 constexpr std::uint32_t kPartCount = 16;
-constexpr std::uint32_t kScaleMode = 2;
+constexpr auto          kScaleMode = static_cast<GFxMovieView::ScaleModeType>(2);
 constexpr std::int8_t   kDepthPriority = 2;
 }
 
