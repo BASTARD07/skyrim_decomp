@@ -8,7 +8,7 @@
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // CombatAcquireItem, CombatBehaviorAcquireItem, CombatBehaviorContextAcquireWeapon, CombatBehaviorFindWeapon, Function879e60, Function879ed0, Function879ee0, Function879ef0: from skyrim/ai/combat/CombatBehaviorAcquireItem.h, labelled there
 // BSFixedString, FLAG, PRIORITY, CombatAimController, CombatBehaviorAcquireResource, CombatBehaviorDisableAim, CombatBehaviorFollowPath, CombatBehaviorIdle, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
-// Adapted bodies: none known. The origin check reports CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3 as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_e_f4.cpp:657 (CC0-1.0)
+// Adapted bodies: none known in this unit; the included CombatBehaviorSavedData.h names its own. The origin check reports CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3 as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_e_f4.cpp:657 (CC0-1.0)
 #pragma once
 
 #include "CombatBehaviorAcquireItem.h"

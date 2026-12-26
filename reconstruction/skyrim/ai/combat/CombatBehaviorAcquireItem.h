@@ -6,6 +6,7 @@
 // CombatAcquireItem: GUESS(low)
 // CombatBehaviorContextAcquireWeapon::Function879e60, CombatBehaviorContextAcquireWeapon::Function879ed0, CombatBehaviorContextAcquireWeapon::Function879ee0, CombatBehaviorContextAcquireWeapon::Function879ef0: GUESS(low)
 // CombatPath: EXE_RTTI STANDIN; declared only, the class itself is in CombatBehaviorExpression.h
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // CombatAcquireItem::reference, CombatAcquireItem::form, CombatBehaviorAcquireItem::Update, CombatBehaviorAcquireItem::object00, CombatBehaviorAcquireItem::item, CombatBehaviorAcquireItem::timer20, CombatBehaviorAcquireItem::timer28, CombatBehaviorContextAcquireWeapon::item00, CombatBehaviorContextAcquireWeapon::item18, CombatAcquireItem::unk10, WeaponChoice87a240, WeaponChoice87a240::item00, WeaponChoice87a240::item18, WeaponChoice87a240::unk30, CombatBehaviorFindWeapon::choices, CombatBehaviorFindWeapon::pathing, CombatBehaviorContextAcquireWeapon::pathing: GUESS(low); the offsets, sizes, order and constants are from the listing
 #pragma once
 
