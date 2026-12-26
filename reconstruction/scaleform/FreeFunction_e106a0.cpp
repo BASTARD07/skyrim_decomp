@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing, the cited public sibling bodies).
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7 (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7 (the filter and the row resampler, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7
 // 0xe106a0 Scaleform::Render::ResizeImageRow<PixelFilterRGBA32>

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations and main's declarations through the included headers, among them reconstruction/unmapped/support/FreeFunction_e61000.h and reconstruction/thirdparty/scaleform/GString_cff530.h).
-// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe61150 Object_e61150::Save
 // CI hash: 0xe61150 ?Save@Object_e61150@@QEBAXPEAVWriter_e61000@@I@Z

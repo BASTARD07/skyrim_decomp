@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing; community declarations and main's declarations through the included headers, among them reconstruction/unmapped/support/FreeFunction_e61000.h and reconstruction/thirdparty/scaleform/GString_cff530.h).
-// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
 // Object_e61150, WriteText, Item_e61a80, Part_e60d00, Part_e60440, Part_e60720, Block_e609b0, Entry_e61150, WriteValue, Save: GUESS(low)
 // field10, field18, field1C, field20, field24, field28, field2C, field30, field34, field38, field3C, field40, field44, field48, field4C: GUESS(low)
 // field50, field54, field58, field5C, field60, field64, field68, field6C, field70, field74, field78, field7C, field80, field84, field88: GUESS(low)
 // field8C, field90, field94, field98, field9C, fieldA0, fieldA4, fieldA8, fieldAC, items, part_c8, part_d0, values, longValues: GUESS(low)
 // block108, block110, block118, entries, part138, id, name, value, flag, name10, unk00, unk08, unk14, unk18, unk1C, unk20, unk28, unk30, unk38, unk40: GUESS(low)
-// block, entry, info, a_owner, a_size, a_statId, a_text, a_value, a_version, a_writer: GUESS(low)
+// i, block, entry, info, a_owner, a_size, a_statId, a_text, a_value, a_version, a_writer: GUESS(low)
 // Writer_e61000, Write: from reconstruction/unmapped/support/FreeFunction_e61000.h, labelled there
 // GString, GStringLH, GetLength, c_str: from GString_cff530.h, labelled there
 // GRefCountImpl, GPtr, Adopt, GArrayData, data, size, g_globalHeap, AllocAutoHeap, GAllocDebugInfo, statId: from GRefCountImplCore.h, labelled there

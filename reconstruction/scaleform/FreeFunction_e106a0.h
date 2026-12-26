@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing, the cited public sibling bodies).
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7 (the filter and the row resampler, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7 (the filter and the row resampler, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7
 // Scaleform, Render, ImageFilterLut, PixelFilterRGBA32, ResizeImageRow, CopySrcPixel, Filter, ImageFilterConstants, GetDiameter, GetStart, GetWeightArray, Radius, Diameter, Start, WeightArray, ImgSubpixelShift, ImgSubpixelScale, ImgSubpixelMask, ImgFilterShift, ImgFilterScale, ImgMaxFilterRadius, SourceBytes, TargetBytes, dstInc, factor, filter, lut, phase, srcCoordX, table, tapCount, total, output, input, pDst, dstWidth, pSrc, srcWidth, taps, windowStart, tap, position, sourceColumn, column, first, tmpSrc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FilterWeights, weights, PixelFilter: GUESS(low)
