@@ -10,6 +10,9 @@
 
 struct NiColor
 {
+    NiColor() = default;
+    NiColor(float a_r, float a_g, float a_b) : r(a_r), g(a_g), b(a_b) {}
+
     void Clamp();  // compared: 0xef2e80
 
     float r;  // 00

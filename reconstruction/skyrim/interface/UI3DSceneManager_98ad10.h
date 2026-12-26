@@ -32,6 +32,7 @@ static_assert(offsetof(MenuObject_98ad10, offset) == 0x6C, "MenuObject_98ad10::o
 
 struct UI3DSceneManager_98ad10
 {
+    void CreateMenuLights();                                // compared: 0x98b520
     void ActivateLightScheme(std::int32_t a_scheme);        // compared: 0x98ad10
     void PrepareLightScheme_98be80(std::int32_t a_scheme);  // callee: 0x98be80
 

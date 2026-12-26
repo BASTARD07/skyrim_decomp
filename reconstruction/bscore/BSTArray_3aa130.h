@@ -93,6 +93,20 @@ public:
         }
         return index;
     }
+
+    // Changes the element count, growing the block first when it is too small; new elements are left as they are.
+    void SetSize(std::uint32_t a_newSize)
+    {
+        bool ready = true;
+        if (iSize != a_newSize && A::QAllocSize() < a_newSize) {
+            ready = A::QAllocSize() == 0 ? A::Allocate(a_newSize, sizeof(T)) : A::Reallocate(a_newSize, iSize, 0, 0, sizeof(T));
+        }
+        if (ready) {
+            iSize = a_newSize;
+        }
+    }
+
+    T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
 };
 
 // The elements of the two arrays.

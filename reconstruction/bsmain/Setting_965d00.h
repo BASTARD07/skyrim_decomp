@@ -17,7 +17,10 @@ public:
     {
         bool b;
         float f;
+        std::int32_t i;
     };
+
+    float GetFloat() const { return settingValue.f; }
 
     SettingValue settingValue;  // 08
     const char* settingName;    // 10
