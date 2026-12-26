@@ -15,5 +15,5 @@ static_assert(offsetof(TaskMap::MapNode, next) == 0x10, "next offset");
 static_assert(offsetof(TaskMap::MapInterface, previous) == 0x20, "previous offset");
 static_assert(offsetof(TaskMap::MapInterface, next) == 0x30, "next offset");
 
-// noinline: the target calls this instance (0xfc5de0) out of line; it is compiled in SynchronizedMap_fc5de0.cpp.
+// noinline: the target calls this instance (0xfc5de0) out of line; it is compiled in the unit of that address.
 extern template void SynchronizedMap<std::int64_t, NiPointer<BSTask>>::MapInterface::ScanForDeletedNodes();
