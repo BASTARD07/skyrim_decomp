@@ -28,12 +28,15 @@
 // imageBasedLensFlarePass, separableBlurPass, lightEffectCompositePass, copySubRegionPass, debugSnowPass, expPass, lightingCompositePass, perlinNoisePass: GUESS(low)
 // reflectionsRayTracingPass, ambientOcclusionPass, ambientOcclusionComputePass, indirectLightingPass, simpleColorPass, snowSubsurfacePass, temporalAntiAliasingPass, upsampleDynamicResolutionPass: GUESS(low)
 // waterBlendPass, underwaterMaskPass, a_effect, a_object, InitEffects, GetShader, unk00, unk38: GUESS(low)
-// BSImagespaceShader, ImageSpaceEffect, NiTPrimitiveArray, data: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// modData, unk160: GUESS(low)
+// ImageSpaceModData, data: from reconstruction/skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4720.h, labelled there
+// BSImagespaceShader, ImageSpaceEffect, NiTPrimitiveArray: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4720.h"
 #include "BSImagespaceShader_14f43e0.h"
 
 class ApplyReflectionsPass;
@@ -213,7 +216,9 @@ public:
 
     std::uint8_t unk00[0x20];                      // 00
     NiTPrimitiveArray<ImageSpaceEffect*> effects;  // 20
-    std::uint8_t unk38[0x130];                     // 38
+    std::uint8_t unk38[0xE0];                      // 38
+    ImageSpaceModData modData;                     // 118
+    std::uint8_t unk160[0x8];                      // 160
     ApplyReflectionsPass* applyReflectionsPass;  // 168
     ApplyVolumetricLightingPass* applyVolumetricLightingPass;  // 170
     BasicCopyPass* basicCopyPass;  // 178
@@ -237,4 +242,5 @@ public:
     UnderwaterMaskPass* underwaterMaskPass;  // 208
 };
 static_assert(offsetof(ImageSpaceManager, effects) == 0x20, "effects offset");
+static_assert(offsetof(ImageSpaceManager, modData) == 0x118, "modData offset");
 static_assert(offsetof(ImageSpaceManager, applyReflectionsPass) == 0x168, "pass offset");
