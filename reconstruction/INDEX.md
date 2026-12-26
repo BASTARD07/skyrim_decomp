@@ -37536,6 +37536,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/magic/MagicTarget_5d2e80` | `MagicTarget::Function5d2e80` (GUESS) | `sse-steam-1-7-104` / `0x5d2e80` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2e80.json` | matched | full | - |
 | `unmapped/leaves/Leaf5d2ec0` | `Leaf5d2ec0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x5d2ec0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2ec0.json` | matched | family | open |
 | `skyrim_shared/magic/MagicTarget_5d2ed0` | `MagicTarget::Function5d2ed0` (GUESS) | `sse-steam-1-7-104` / `0x5d2ed0` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2ed0.json` | matched | full | - |
+| `skyrim_shared/magic/MagicTarget_5d2f30` | `MagicTarget::Function5d2f30` (GUESS) | `sse-steam-1-7-104` / `0x5d2f30` / 128 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2f30.json` | matched | full | - |
 | `unmapped/leaves/Leaf5d2fc0` | `Leaf5d2fc0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x5d2fc0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2fc0.json` | matched | family | open |
 | `unmapped/leaves/Leaf5d2fd0` | `Leaf5d2fd0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x5d2fd0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2fd0.json` | matched | family | open |
 | `skyrim_shared/magic/MagicTarget_5d2fe0` | `MagicTarget::CheckResistance` (GUESS) | `sse-steam-1-7-104` / `0x5d2fe0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5d2fe0.json` | matched | full | open |
