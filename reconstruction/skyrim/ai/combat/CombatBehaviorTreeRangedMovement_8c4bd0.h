@@ -57,7 +57,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorChil
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>();  // callee at 0x8879b0
 
-// The tree of an actor that moves while it fights from a distance.
+// Guess from its name: the tree of an actor that moves while it fights from a distance.
 class CombatBehaviorTreeRangedMovement : public CombatBehaviorTree_8c4bd0
 {
 public:

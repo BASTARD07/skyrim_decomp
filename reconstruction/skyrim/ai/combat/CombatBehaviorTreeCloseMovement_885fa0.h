@@ -54,7 +54,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFall
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorSurround>();  // callee at 0x887a40
 
-// The tree of an actor that moves while it fights at close range.
+// Guess from its name: the tree of an actor that moves while it fights at close range.
 class CombatBehaviorTreeCloseMovement : public CombatBehaviorTree_8c4bd0
 {
 public:

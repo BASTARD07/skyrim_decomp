@@ -28,7 +28,7 @@ struct CallbackLock_32590b0
     std::uint32_t count;  // 04
 };
 
-// A hash map with its entries outside the object. Guess from its members: a scatter table of the engine, here for waiting scripts.
+// Guess from its members: a hash map with its entries outside the object, a scatter table of the engine, here for waiting scripts.
 struct CallbackMap_32590b0
 {
     std::uint64_t unk00;       // 00

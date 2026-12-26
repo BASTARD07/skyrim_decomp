@@ -68,7 +68,7 @@ inline float GetSettingValue(const SettingT<GameSettingCollection>& a_setting)
     return a_setting.data.f;
 }
 
-// A node that fails when its expression does not hold.
+// Guess from its name: a node that fails when its expression does not hold.
 template <class EXPRESSION>
 class CombatBehaviorTreeNodeCondition : public CombatBehaviorTreeHeapNode
 {
@@ -93,7 +93,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorOrbi
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorTakeoff>();  // callee at 0x8aed60
 
-// The tree of an actor that can fly while it fights.
+// Guess from its name: the tree of an actor that can fly while it fights.
 class CombatBehaviorTreeFlight : public CombatBehaviorTree_8c4bd0
 {
 public:

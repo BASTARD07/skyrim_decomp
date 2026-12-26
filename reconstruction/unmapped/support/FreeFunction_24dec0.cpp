@@ -127,7 +127,7 @@ namespace
     }
 }
 
-// Registers the fixed strings one after another.
+// Guess from what it passes on: registers the fixed strings one after another.
 void Function24dec0()
 {
     Add(0, Obj1745320::g_unk31a5010, true);

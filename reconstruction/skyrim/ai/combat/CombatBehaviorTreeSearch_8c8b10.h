@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h and CombatBehaviorSearch.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTree_8c4bd0.h, CombatBehaviorSavedData.h, CombatBehaviorExpression.h and CombatBehaviorSearch.h, labelled there, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code, of which no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeSearch, CombatBehaviorForceFail, CombatBehaviorSearchCenter, CombatBehaviorSearchWander: EXE_RTTI
@@ -7,10 +7,12 @@
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, Func, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // CombatBehaviorContextSearch, CombatBehaviorSearch, CombatBehaviorSearchLocation, CombatBehaviorSearchInvestigateDoor, COMBAT_SEARCH_PRIORITY, Function8c67c0, Function8d0670: from skyrim/ai/combat/CombatBehaviorSearch.h, labelled there
 // CombatBehaviorFallbackSelector, CombatBehaviorIdle, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence, NextChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// GameSettingCollection, SettingT: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 #pragma once
 
 #include <cstdint>
 
+#include "CombatBehaviorExpression.h"
 #include "CombatBehaviorSearch.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
@@ -51,7 +53,7 @@ float Function8ce1d0(SettingT<GameSettingCollection>* a_setting);  // callee at 
 constexpr COMBAT_SEARCH_PRIORITY kSearchPriorityLow = static_cast<COMBAT_SEARCH_PRIORITY>(0);
 constexpr COMBAT_SEARCH_PRIORITY kSearchPriorityHigh = static_cast<COMBAT_SEARCH_PRIORITY>(30);
 
-// A node that calls its function at each update.
+// Guess from its name: a node that calls its function at each update.
 template <class EXPRESSION>
 class CombatBehaviorTreeNodeUpdateFunction : public CombatBehaviorTreeHeapNode
 {
@@ -70,7 +72,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorSequ
 template <>
 CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>();  // callee at 0x8879b0
 
-// The tree of an actor that searches for a target it has lost.
+// Guess from its name: the tree of an actor that searches for a target it has lost.
 class CombatBehaviorTreeSearch : public CombatBehaviorTree_8c4bd0
 {
 public:
