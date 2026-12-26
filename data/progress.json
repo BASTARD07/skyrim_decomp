@@ -113561,7 +113561,19 @@
 {"id":"sse-steam-1-7-104-0x1192510","build_id":"sse-steam-1-7-104","rva":18425104,"size":403,"status":"matched","name":"Function1192510","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1192510.json","report":"reports/sse-steam-1-7-104/0x1192510.json"},
 {"id":"sse-steam-1-7-104-0x11a5080","build_id":"sse-steam-1-7-104","rva":18501760,"size":579,"status":"matched","name":"Function11a5080","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a5080.json","report":"reports/sse-steam-1-7-104/0x11a5080.json"},
 {"id":"sse-steam-1-7-104-0x11a5700","build_id":"sse-steam-1-7-104","rva":18503424,"size":582,"status":"matched","name":"Function11a5700","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a5700.json","report":"reports/sse-steam-1-7-104/0x11a5700.json"},
-{"id":"sse-steam-1-7-104-0x11a64a0","build_id":"sse-steam-1-7-104","rva":18506912,"size":233,"status":"matched","name":"Function11a64a0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a64a0.json","report":"reports/sse-steam-1-7-104/0x11a64a0.json"}
+{"id":"sse-steam-1-7-104-0x11a64a0","build_id":"sse-steam-1-7-104","rva":18506912,"size":233,"status":"matched","name":"Function11a64a0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a64a0.json","report":"reports/sse-steam-1-7-104/0x11a64a0.json"},
+{"id":"sse-steam-1-7-104-0xfa5670","build_id":"sse-steam-1-7-104","rva":16406128,"size":212,"status":"matched","name":"NiPSysAirFieldModifier::Functionfa5670","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfa5670.json","report":"reports/sse-steam-1-7-104/0xfa5670.json"},
+{"id":"sse-steam-1-7-104-0xfa6950","build_id":"sse-steam-1-7-104","rva":16410960,"size":212,"status":"matched","name":"NiPSysAgeDeathModifier::Functionfa6950","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfa6950.json","report":"reports/sse-steam-1-7-104/0xfa6950.json"},
+{"id":"sse-steam-1-7-104-0xfac190","build_id":"sse-steam-1-7-104","rva":16433552,"size":212,"status":"matched","name":"NiPSysDragFieldModifier::Functionfac190","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfac190.json","report":"reports/sse-steam-1-7-104/0xfac190.json"},
+{"id":"sse-steam-1-7-104-0xfad100","build_id":"sse-steam-1-7-104","rva":16437504,"size":212,"status":"matched","name":"NiPSysDragModifier::Functionfad100","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfad100.json","report":"reports/sse-steam-1-7-104/0xfad100.json"},
+{"id":"sse-steam-1-7-104-0xfb0a90","build_id":"sse-steam-1-7-104","rva":16452240,"size":212,"status":"matched","name":"NiPSysGravityFieldModifier::Functionfb0a90","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfb0a90.json","report":"reports/sse-steam-1-7-104/0xfb0a90.json"},
+{"id":"sse-steam-1-7-104-0xfb7e10","build_id":"sse-steam-1-7-104","rva":16481808,"size":212,"status":"matched","name":"NiPSysRadialFieldModifier::Functionfb7e10","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfb7e10.json","report":"reports/sse-steam-1-7-104/0xfb7e10.json"},
+{"id":"sse-steam-1-7-104-0xfbb920","build_id":"sse-steam-1-7-104","rva":16496928,"size":212,"status":"matched","name":"NiPSysTurbulenceFieldModifier::Functionfbb920","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfbb920.json","report":"reports/sse-steam-1-7-104/0xfbb920.json"},
+{"id":"sse-steam-1-7-104-0xfbc6a0","build_id":"sse-steam-1-7-104","rva":16500384,"size":212,"status":"matched","name":"NiPSysVortexFieldModifier::Functionfbc6a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfbc6a0.json","report":"reports/sse-steam-1-7-104/0xfbc6a0.json"},
+{"id":"sse-steam-1-7-104-0xfc0420","build_id":"sse-steam-1-7-104","rva":16516128,"size":212,"status":"matched","name":"NiPSysVolumeEmitter::Functionfc0420","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfc0420.json","report":"reports/sse-steam-1-7-104/0xfc0420.json"},
+{"id":"sse-steam-1-7-104-0xfc11c0","build_id":"sse-steam-1-7-104","rva":16519616,"size":212,"status":"matched","name":"NiPSysFieldModifier::Functionfc11c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfc11c0.json","report":"reports/sse-steam-1-7-104/0xfc11c0.json"},
+{"id":"sse-steam-1-7-104-0x11a4a70","build_id":"sse-steam-1-7-104","rva":18500208,"size":279,"status":"matched","name":"Function11a4a70","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a4a70.json","report":"reports/sse-steam-1-7-104/0x11a4a70.json"},
+{"id":"sse-steam-1-7-104-0x11a4b90","build_id":"sse-steam-1-7-104","rva":18500496,"size":279,"status":"matched","name":"Function11a4b90","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a4b90.json","report":"reports/sse-steam-1-7-104/0x11a4b90.json"}
   ],
   "milestones": [
     {
@@ -113603,7 +113615,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-26T10:06:03Z",
+  "updated_at": "2026-12-26T10:07:25Z",
   "work_items": [
     {
       "id": "pin-target",
