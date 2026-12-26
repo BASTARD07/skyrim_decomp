@@ -73,10 +73,25 @@ struct BSBatchRenderer
     static void ClearBSShaders(bool a_clearAll);
 };
 
+class ImageSpaceEffect;
+
 struct ImageSpaceManager
 {
-    std::uint8_t unrecovered00[0x48];
-    BSGeometry* unk48;  // 48
+    // An object of the manager with one flag that effects raise.
+    struct Unk190
+    {
+        std::uint8_t unrecovered00[0x18];
+        bool         unk18;  // 18
+    };
+
+    void RenderEffect(std::int32_t a_effect, std::int32_t a_source, std::int32_t a_dest, void* a_param);  // callee at 0x14ee060
+
+    std::uint8_t       unrecovered00[0x28];
+    ImageSpaceEffect** effects;  // 28
+    std::uint8_t       unrecovered30[0x18];
+    BSGeometry*        unk48;  // 48
+    std::uint8_t       unrecovered50[0x140];
+    Unk190*            unk190;  // 190
 };
 extern ImageSpaceManager* g_imageSpaceManager;
 
@@ -94,6 +109,7 @@ public:
     virtual void Unk_09();
     virtual void Unk_0A();  // 0A (0x50)
     virtual void Unk_0B();  // 0B (0x58)
+    virtual void DispatchComputeShader(std::uint32_t a_groupsX, std::uint32_t a_groupsY, std::uint32_t a_groupsZ);  // 0C (0x60)
 
     void Render(BSGeometry* a_shape);
 };
