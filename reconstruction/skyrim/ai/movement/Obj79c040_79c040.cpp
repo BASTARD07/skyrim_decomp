@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; permitted sibling game code through the merged type-name accessors; the pinned image listing).
-// Code origin: from the pinned image listing; the class follows the pattern of Obj79db30_79db30, whose lists, entries and writers it uses; the small array with its adapted accessor and destructor comes from Obj79b960_79b960.h.
+// Code origin: from the pinned image listing; the class follows Obj79d610_79d610.h, whose lists, entries, set-up data and writers it uses.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x79c040 Obj79c040::Obj79c040
 // CI hash: 0x79c040 ??0Obj79c040@@QEAA@XZ
-// Adapted bodies: BSTSmallArrayHeapAllocator::GetData and BSTSmallArray::~BSTSmallArray, through Obj79b960_79b960.h, as in the merged bscore/BSTSmallArray_19aa30.h.
+// Adapted bodies: BSTSmallArrayHeapAllocator::GetData and BSTSmallArray::~BSTSmallArray, through Obj79d610_79d610.h, as in the merged bscore/BSTSmallArray_19aa30.h.
 // WriteEmptyListAndSwitch, a_stream: GUESS(low)
 #include "Obj79c040_79c040.h"
 
@@ -22,7 +22,7 @@ namespace
 // movement interfaces, the third with the names, and fourteen agents, four of them with their set-up data.
 Obj79c040::Obj79c040()
 {
-    TypeNameList79db30<7> typeNames;
+    TypeNames79c040 typeNames;
     typeNames.push_back(ClassTypeLeaf122cf50::QClassType());
     typeNames.push_back(ClassTypeLeaf11cd050::QClassType());
     typeNames.push_back(MovementHandlerAgentStairsHelper::QClassAgentType());
