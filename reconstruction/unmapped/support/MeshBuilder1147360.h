@@ -50,8 +50,8 @@ class MeshBuilder1147360
 public:
     Triangle1147360* AddTriangle(Vertex1147360* a_first, Vertex1147360* a_second, Vertex1147360* a_third);  // compared: 0x1147360
 
-    // Works out the plane through three points.
-    void ComputePlane(const Vector41147360& a_first, const Vector41147360& a_second, const Vector41147360& a_third, Vector41147360& a_plane, bool a_normalize);  // callee at 0x11401f0
+    // Works out the plane through three points; bshavok/HullBuilder_11401a0.h declares it as ComputePlane11401f0.
+    bool ComputePlane(const Vector41147360& a_first, const Vector41147360& a_second, const Vector41147360& a_third, Vector41147360& a_plane, bool a_normalize);  // callee at 0x11401f0
 
     std::uint64_t       unk00[5];   // 00
     TriangleList1147360 triangles;  // 28

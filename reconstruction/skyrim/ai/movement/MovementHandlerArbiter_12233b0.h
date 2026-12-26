@@ -61,7 +61,7 @@ public:
         unk38(0.0f),
         unk3C(0.0f),
         unk40(0.0f),
-        unk44(0.0f),
+        unk44(0),
         owner(nullptr),
         activeHandler(nullptr),
         updateTracker(NullHandlerTracker<MovementHandlerUpdateDataSmallDelta>()),
@@ -76,7 +76,7 @@ public:
     float                  unk38;          // 38
     float                  unk3C;          // 3C
     float                  unk40;          // 40
-    float                  unk44;          // 44
+    std::uint32_t          unk44;          // 44, a whole number in 0x1223930
     BSTArray<void*>        handlers;       // 48
     void*                  owner;          // 60
     IMovementHandlerAgent* activeHandler;  // 68

@@ -31,7 +31,8 @@ class hkOwnedArraybd85e0 : public hkArray<T>
 {
 public:
     // Leaves the array empty; the storage goes back unless the top bit of the capacity marks it as not owned.
-    // __forceinline: guess: the end of a list should cost no calls besides those of its elements and the allocator.
+    // __forceinline: guess: the end of a list should cost no calls besides those of its elements and the allocator;
+    // the list of 0xc47b40 holds this body without a call.
     __forceinline ~hkOwnedArraybd85e0()
     {
         DestroyElements(this->_data, this->_size);

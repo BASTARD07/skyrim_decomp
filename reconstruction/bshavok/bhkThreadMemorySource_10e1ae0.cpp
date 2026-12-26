@@ -29,6 +29,7 @@ void* bhkThreadMemorySource::blockAlloc(std::int32_t a_bytes)
                 a_bytes = static_cast<std::int32_t>(GetBlockSize_cddb50(&MemoryManager::Instance(), block, false));
                 break;
             }
+            // This source is a heap of the game too, and it is the one that ran out.
             // NOTE: the original does not look at the answer in retry; it always tries again.
             IMemoryHeap* const heap = this;
             bool               retry = false;

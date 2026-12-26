@@ -103,7 +103,7 @@ struct IMovementState
     virtual float DoGetMovementSpeed() const = 0;                               // 05
     virtual float DoGetRotationSpeed() const = 0;                              // 06
     virtual void  Unk07() const = 0;                                           // 07
-    virtual void  GetMaxSpeeds(Movement::MaxSpeeds& a_speeds) const = 0;       // 08
+    virtual bool  GetMaxSpeeds(Movement::MaxSpeeds& a_speeds) const = 0;       // 08
     virtual float GetScale() const = 0;                                        // 09
 };
 

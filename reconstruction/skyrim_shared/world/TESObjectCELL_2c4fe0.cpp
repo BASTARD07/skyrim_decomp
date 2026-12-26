@@ -9,7 +9,7 @@
 // kReferenceContext, context, place, angle: GUESS(low)
 #include "TESObjectCELL_2c4fe0.h"
 
-// Moves what lies around in the cell into a loot bag.
+// Moves what lies around in the cell into a loot bag; the same steps as the merged 0x2c5160 (TESObjectCELL_2c5160.cpp).
 inline void TESObjectCELL::FillLootBag(TESObjectREFR* a_lootBag)
 {
     if (a_lootBag->GetObjectReference() == g_lootBagObject21a3690) {

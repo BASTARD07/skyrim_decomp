@@ -65,6 +65,7 @@ public:
         Page*          page;  // 08
     };
 
+    // NOTE: original: tests the first page although a queue with entries always has one.
     iterator begin() { return currFront == currAlloc ? end() : iterator(head ? currFront : nullptr, head); }
     iterator end()
     {

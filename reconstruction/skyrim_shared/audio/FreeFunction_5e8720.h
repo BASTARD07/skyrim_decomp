@@ -67,6 +67,8 @@ public:
     virtual ~Object31dfd80();  // 00
 };
 
+// Merged units declare three of these under other names: g_object31dfd80 is g_soundStateOwner31dfd80 and g_current32119d8 is
+// g_soundDescriptor32119d8 in skyrim_shared/saveload/BGSLoadGameBuffer_5e9d80.h, g_regionSounds20b4a00 is g_table20b4a00 in bsscript/BSTScatterTableBase_93070.h.
 extern BSTEventSource<BGSActorCellEvent>*                 g_playerCellSource32119e8;
 extern UI*                                                g_ui219e5c0;
 extern Object31dfd80*                                     g_object31dfd80;
