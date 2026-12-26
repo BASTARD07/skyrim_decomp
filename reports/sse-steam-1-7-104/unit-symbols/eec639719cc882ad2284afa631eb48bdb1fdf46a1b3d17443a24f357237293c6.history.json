@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eec639719cc882ad2284afa631eb48bdb1fdf46a1b3d17443a24f357237293c6.json",
+  "versions": [
+    {
+      "sha256": "eec639719cc882ad2284afa631eb48bdb1fdf46a1b3d17443a24f357237293c6",
+      "base": null,
+      "added": [
+        "?RegisterStreamables@bhkConstraintChain@@QEAA_NAEAVNiStream@@@Z",
+        "?RegisterStreamables@bhkConstraint@@QEAA_NAEAVNiStream@@@Z"
+      ]
+    }
+  ]
+}

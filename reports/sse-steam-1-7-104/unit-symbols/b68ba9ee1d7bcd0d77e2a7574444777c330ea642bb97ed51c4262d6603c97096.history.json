@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b68ba9ee1d7bcd0d77e2a7574444777c330ea642bb97ed51c4262d6603c97096.json",
+  "versions": [
+    {
+      "sha256": "b68ba9ee1d7bcd0d77e2a7574444777c330ea642bb97ed51c4262d6603c97096",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1295f90@@YA?AUProxy_1295f90@@PEBXPEBURequestInput_1295f90@@@Z",
+        "__chkstk",
+        "??_7?$CopyableCallable@UClosureCapture_1295f90@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$shared_ptr@X@std@@VHttpResponseInfo@bnet@@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?CleanupClosure_1295f60@@YAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$shared_ptr@X@std@@VHttpResponseInfo@bnet@@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$Callback@V?$shared_ptr@X@std@@VHttpResponseInfo@bnet@@@bnet@@6B@",
+        "?SendRequest_12ef760@@YA?AUProxy_1295f90@@AEBUParams_1295f90@@AEBV?$Callback@V?$shared_ptr@X@std@@VHttpResponseInfo@bnet@@@bnet@@@Z",
+        "??1HeaderList_1295f90@@QEAA@XZ",
+        "??1Params_1295f90@@QEAA@XZ",
+        "??1?$Callback@V?$shared_ptr@X@std@@VHttpResponseInfo@bnet@@@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

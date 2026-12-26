@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??0SubMenu_91b680@@QEAA@PEAXPEAUFurniture_91b680@@AEBVRefPtr_91b680@@@Z": {
+      "rva": 9549440,
+      "size": 390
+    },
+    "?g_menuName_91b680@@3QBDB": {
+      "rva": 25963848,
+      "size": null
+    },
+    "??0CraftingSubMenu_91b680@@QEAA@PEAXPEAUFurniture_91b680@@AEBVGFxValue_91b680@@@Z": {
+      "rva": 9546672,
+      "size": null
+    },
+    "?ObjectRelease_cf6890@@YAXPEAX0PEBD@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??_7SubMenu_91b680@@6BBase00_91b680@@@": {
+      "rva": 26688576,
+      "size": null
+    },
+    "??_7SubMenu_91b680@@6BBase10_91b680@@@": {
+      "rva": 26688648,
+      "size": null
+    },
+    "??0HeapAllocator_91b680@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0ArrayBase_91b680@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?g_sentinel_91b680@@3EA": {
+      "rva": 34319120,
+      "size": null
+    },
+    "?g_titleFormat_91b680@@3QBDB": {
+      "rva": 25260632,
+      "size": null
+    },
+    "?g_settingWorkBench_91b680@@3PEBDEB": {
+      "rva": 34274744,
+      "size": null
+    },
+    "?g_settingArmor_91b680@@3PEBDEB": {
+      "rva": 34274696,
+      "size": null
+    },
+    "sprintf_s": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?g_settingWeapon_91b680@@3PEBDEB": {
+      "rva": 34274720,
+      "size": null
+    },
+    "?SetTitle_9264c0@CraftingSubMenu_91b680@@QEAAXPEBD@Z": {
+      "rva": 9594048,
+      "size": null
+    },
+    "?UpdateCraftingInfo_922000@CraftingSubMenu_91b680@@QEAAXI@Z": {
+      "rva": 9576448,
+      "size": null
+    },
+    "??1GFxValue_91b680@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    },
+    "??1CraftingSubMenu_91b680@@UEAA@XZ": {
+      "rva": 9552368,
+      "size": null
+    },
+    "??1Array_91b680@@QEAA@XZ": {
+      "rva": 9550112,
+      "size": null
+    },
+    "??1HashTable_91b680@@QEAA@XZ": {
+      "rva": 9551344,
+      "size": null
+    },
+    "??1RefPtr_91b680@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    },
+    "??1HeapAllocator_91b680@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SubMenu_91b680@@QEAA@PEAXPEAUFurniture_91b680@@AEBVRefPtr_91b680@@@Z",
+        "rva": "0x91b680",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_menuName_91b680@@3QBDB",
+        "rva": "0x18c2d48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CraftingSubMenu_91b680@@QEAA@PEAXPEAUFurniture_91b680@@AEBVGFxValue_91b680@@@Z",
+        "rva": "0x91abb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease_cf6890@@YAXPEAX0PEBD@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SubMenu_91b680@@6BBase00_91b680@@@",
+        "rva": "0x1973c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SubMenu_91b680@@6BBase10_91b680@@@",
+        "rva": "0x1973c88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0HeapAllocator_91b680@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ArrayBase_91b680@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sentinel_91b680@@3EA",
+        "rva": "0x20bab10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_titleFormat_91b680@@3QBDB",
+        "rva": "0x1817258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_settingWorkBench_91b680@@3PEBDEB",
+        "rva": "0x20afdb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_settingArmor_91b680@@3PEBDEB",
+        "rva": "0x20afd88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "sprintf_s",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_settingWeapon_91b680@@3PEBDEB",
+        "rva": "0x20afda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTitle_9264c0@CraftingSubMenu_91b680@@QEAAXPEBD@Z",
+        "rva": "0x9264c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCraftingInfo_922000@CraftingSubMenu_91b680@@QEAAXI@Z",
+        "rva": "0x922000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue_91b680@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CraftingSubMenu_91b680@@UEAA@XZ",
+        "rva": "0x91c1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Array_91b680@@QEAA@XZ",
+        "rva": "0x91b920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1HashTable_91b680@@QEAA@XZ",
+        "rva": "0x91bdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RefPtr_91b680@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1HeapAllocator_91b680@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

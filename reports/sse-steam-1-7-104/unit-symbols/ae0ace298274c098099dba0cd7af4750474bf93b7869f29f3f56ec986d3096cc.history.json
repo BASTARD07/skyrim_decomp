@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae0ace298274c098099dba0cd7af4750474bf93b7869f29f3f56ec986d3096cc.json",
+  "versions": [
+    {
+      "sha256": "ae0ace298274c098099dba0cd7af4750474bf93b7869f29f3f56ec986d3096cc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function104e760@@YAXPEAUSelf_104e760@@@Z",
+        "?g_tlsContext_104e760_tls_0x768@@3IA",
+        "?g_lockEnabled_104e760@@3_NA",
+        "?LockForWrite@ReadWriteLock_104e760@@QEAAXXZ",
+        "?RemoveItem@PhysicsWorld_104e760@@QEAAXPEAUQueuedItem_104e760@@@Z",
+        "?RemoveReference@QueuedItem_104e760@@QEAAXXZ",
+        "memset",
+        "?UnlockForWrite@ReadWriteLock_104e760@@QEAAXXZ",
+        "??1TlsScopeGuard_104e760@@QEAA@XZ",
+        "??1WriteLockGuard_104e760@@QEAA@XZ"
+      ]
+    }
+  ]
+}

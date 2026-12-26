@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d35b4bd2ae523d44bfa24fc8d2dbf3b4dd0271d031138c0dec8054cb9936512.json",
+  "versions": [
+    {
+      "sha256": "9d35b4bd2ae523d44bfa24fc8d2dbf3b4dd0271d031138c0dec8054cb9936512",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?CharacterCallback@hkpCharacterRigidBodyListener@@QEAAXPEAVhkpWorld@@PEAVhkpCharacterRigidBody@@@Z",
+        "?g_monitorStreamTlsSlot@@3IA",
+        "?g_callbackTimerName@@3QBDB",
+        "?DiscardVerticalPoints@hkpCharacterRigidBodyListener@@QEAAXPEAVhkpCharacterRigidBody@@@Z",
+        "?UnweldContactPoints@hkpCharacterRigidBodyListener@@QEAAXPEAVhkpWorld@@PEAVhkpCharacterRigidBody@@@Z",
+        "?g_timerEnd@@3QBDB",
+        "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ",
+        "?ExecutePendingOperations@hkpWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}
