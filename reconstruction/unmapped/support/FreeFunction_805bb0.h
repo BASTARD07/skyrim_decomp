@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SPDX-License-Identifier: CC0-1.0
 // VatsManager_805bb0, SingletonBase_805bb0, ArrayBuf_805bb0, ArraySize_805bb0, Array_805bb0, HandlePrimaryBase_805bb0, HandleRefBase_805bb0, HandleObj_805bb0, HandleRefPtr_805bb0, RefObj_805bb0, RefPtr_805bb0: GUESS(low) STANDIN

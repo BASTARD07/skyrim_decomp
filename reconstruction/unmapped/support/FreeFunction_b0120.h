@@ -45,11 +45,11 @@ static_assert(offsetof(Manager3_b0120, table08) == 0x08, "Manager3_b0120::table0
 
 std::uint32_t GetKey1_8cf9c0();
 std::uint32_t GetKey2_8cf810();
-// noexcept: the image's exception state map excludes calls to this getter from the enclosing unwind state.
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x89e370) only zero-initializes its static table and registers cleanup.
 Manager1_b0120* GetManager1_89e370() noexcept;
-// noexcept: the image's exception state map excludes calls to this getter from the enclosing unwind state.
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x4fa1b0) only zero-initializes its static table and registers cleanup.
 Manager2_b0120* GetManager2_4fa1b0() noexcept;
-// noexcept: the image's exception state map excludes calls to this getter from the enclosing unwind state.
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x80dc90) only zero-initializes its static table and registers cleanup.
 Manager3_b0120* GetManager3_80dc90() noexcept;
 
 class Creator1_b0120

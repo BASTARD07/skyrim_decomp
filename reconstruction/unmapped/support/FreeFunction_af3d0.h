@@ -39,11 +39,11 @@ static_assert(offsetof(Manager3_af3d0, table08) == 0x08, "Manager3_af3d0::table0
 
 std::uint32_t GetKey1_89d6f0();  // callee at 0x89d6f0
 std::uint32_t GetKey2_89d500();  // callee at 0x89d500
-// noexcept: singleton manager accessor does not throw.
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x89e370) only zero-initializes its static table and registers cleanup.
 Manager1_af3d0* GetManager1_89e370() noexcept;  // callee at 0x89e370
-// noexcept: singleton manager accessor does not throw.
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x4fa1b0) only zero-initializes its static table and registers cleanup.
 Manager2_af3d0* GetManager2_4fa1b0() noexcept;  // callee at 0x4fa1b0
-// noexcept: singleton manager accessor does not throw.
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x80dc90) only zero-initializes its static table and registers cleanup.
 Manager3_af3d0* GetManager3_80dc90() noexcept;  // callee at 0x80dc90
 
 class Creator1_af3d0 {

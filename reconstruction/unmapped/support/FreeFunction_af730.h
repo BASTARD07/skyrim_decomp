@@ -75,11 +75,11 @@ struct Manager3_af730
 
 std::uint32_t GetTypeIdA_af730();  // rva: 0x8a7b60
 std::uint32_t GetTypeIdB_af730();  // rva: 0x8a7960
-// noexcept: returns the static singleton manager without throwing
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x89e370) only zero-initializes its static table and registers cleanup.
 Manager1_af730* GetManager1_af730() noexcept;  // rva: 0x89e370
-// noexcept: returns the static singleton manager without throwing
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x4fa1b0) only zero-initializes its static table and registers cleanup.
 Manager2_af730* GetManager2_af730() noexcept;  // rva: 0x4fa1b0
-// noexcept: returns the static singleton manager without throwing
+// noexcept: merged body in leaves/StaticZeroTable.cpp (0x80dc90) only zero-initializes its static table and registers cleanup.
 Manager3_af730* GetManager3_af730() noexcept;  // rva: 0x80dc90
 
 struct AutoReg1_af730 : Creator1_af730

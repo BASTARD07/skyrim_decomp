@@ -20,7 +20,7 @@ struct Map1Table_afc60
 
 struct Map1Mgr_afc60
 {
-    // noexcept: 0xafc60 has no IP-to-state transition before 0x4e33a0 at +0x4a.
+    // noexcept: merged body in leaves/StaticZeroTable.cpp (0x89e370) only zero-initializes its static table and registers cleanup.
     static Map1Mgr_afc60* GetSingleton_89e370() noexcept;  // callee at 0x89e370
 
     std::uint64_t   unk00;    // 00
@@ -64,7 +64,7 @@ struct Map2Table_afc60
 
 struct Map2Mgr_afc60
 {
-    // noexcept: 0xafc60 has no IP-to-state transition before 0x4f34a0 at +0x9e.
+    // noexcept: merged body in leaves/StaticZeroTable.cpp (0x4fa1b0) only zero-initializes its static table and registers cleanup.
     static Map2Mgr_afc60* GetSingleton_4fa1b0() noexcept;  // callee at 0x4fa1b0
 
     std::uint64_t   unk00;    // 00
@@ -99,7 +99,7 @@ struct Map3Table_afc60
 
 struct Map3Mgr_afc60
 {
-    // noexcept: 0xafc60 has no IP-to-state transition before 0x80d6f0 at +0xe4.
+    // noexcept: merged body in leaves/StaticZeroTable.cpp (0x80dc90) only zero-initializes its static table and registers cleanup.
     static Map3Mgr_afc60* GetSingleton_80dc90() noexcept;  // callee at 0x80dc90
 
     std::uint64_t   unk00;    // 00
