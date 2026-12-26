@@ -9,6 +9,8 @@
 #include <cstring>
 
 // Move into the caller's buffer if it has spare room, or resize the allocated buffer.
+// guess: the allocator owns the old storage because both paths free or resize it.
+// The resize path appears to require clear capacity flags because it uses the full field as a count.
 void ResizeBuffer_aa3820(hkMemoryAllocator& a_allocator, void* a_array, int a_elementSize, void* a_buffer, int a_capacity)
 {
     hkArray<void>& array = *static_cast<hkArray<void>*>(a_array);
