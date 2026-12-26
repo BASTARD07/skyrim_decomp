@@ -21,11 +21,13 @@ review each) and lands far less. After your first function, every claim is a bat
 Skip this if you are already inside a clone. You need git and Python 3.11 or newer.
 
 ```sh
-git clone https://github.com/Mudcrab-Team/skyrim_decomp.git
+git clone --filter=blob:none https://github.com/Mudcrab-Team/skyrim_decomp.git
 cd skyrim_decomp
 ```
 
-If cloning stalls, use `git -c http.version=HTTP/1.1 clone` with the same address.
+Keep `--filter=blob:none`: it skips old versions of files, which are most of the roughly 3 GB history, and git
+fetches one by itself when a command needs it. If cloning stalls, use
+`git clone -c http.version=HTTP/1.1 --filter=blob:none` with the same address.
 
 On Windows use `.\sr.cmd` wherever this page says `./sr`. Run `./sr --json doctor` to see what is
 already present.
@@ -99,7 +101,8 @@ nothing. That waits until step 7, after the claim. Look in this order and take t
 1. **A generator already covers it.** [docs/generators.md](generators.md) lists every family
    generator with the shape it emits. You run it in step 7, on the claimed members only.
 2. **Twins of matched functions.** `tools/twins/twins.py plan` lists open functions with the same
-   instructions as a matched one (planning only; `stamp` comes in step 7). One batch of 105 strict
+   instructions as a matched one (planning only; `stamp` comes in step 7). It leaves out what other
+   people hold in live claims and open pull requests. One batch of 105 strict
    twins that passed `compare` merged in December 2026 with none rejected.
 3. **One class.** `./sr --json next --class '^NiAVObject$' --count 200` (for a template name shown
    with `<>`, match the prefix only: `--class '^NiTMapBase'`).
@@ -255,8 +258,8 @@ keep up with.
   the rest. Fix the dropped ones in your next batch.
 - To fix units in a PR that already has a review, **remove** them from it (removing whole units this
   PR added needs no new review; see [self-review.md](self-review.md)) and ship the fixed versions in the next batch, instead of reworking them in place.
-- Never force-push over reviewed commits; after merging `main` into the branch, post a fresh ready
-  self-review for the new head.
+- Never force-push over reviewed commits. Merging `main` into the branch needs a fresh ready self-review
+  only when the merge changes the PR's own files ([self-review.md](self-review.md)).
 - Questions or findings for maintainers go in a **new issue** ([how](contributing-agent.md#getting-help)),
   not a PR comment.
 

@@ -46,10 +46,13 @@ class Classification(unittest.TestCase):
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'missing'}}), 'needs_review')
         # The CI hash job bound the function but cannot compare its relocation layout (#2778).
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout'}}), 'needs_review')
+        self.assertEqual(self.kind('fail:host2', host_why={0x10: {'host2': 'host-include'}}), 'needs_review')
         # Without host 2's match the layout may be the source's: a mismatch only when host 2 failed too.
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source'}}), 'needs_review')
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source',
                                                                    'host2': 'bytes differ'}}), 'mismatch')
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source',
+                                                                   'host2': 'host-include'}}), 'needs_review')
         self.assertEqual(self.kind('fail:missing'), 'needs_review')
         self.assertEqual(self.kind('fail:record'), 'needs_review')
 
@@ -86,8 +89,8 @@ class Strikes(unittest.TestCase):
         text = '| R1 | match | a |\n| R38 | match | b |\nR40 in prose is not a row\n| R39 | match | c |\n'
         self.assertEqual(verdicts.rules_in_force(text), ['R1', 'R38', 'R39'])
         self.assertEqual(verdicts.rules_in_force(None), [])
-        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'R3 is not one']),
-                         ['R38', 'R40'])
+        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'x.cpp:3: R41 loop: w', 'R3 is not one']),
+                         ['R38', 'R40', 'R41'])
 
 
 class Comment(unittest.TestCase):
