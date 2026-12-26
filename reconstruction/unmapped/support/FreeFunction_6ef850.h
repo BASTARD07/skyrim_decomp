@@ -29,6 +29,6 @@ struct PtrArray_6ef850
         return Buffer()[a_index];
     }
 };
-static_assert(sizeof(PtrArray_6ef850) == 0x10);
+static_assert(sizeof(PtrArray_6ef850) == 0x10, "PtrArray_6ef850 size");
 
 std::uint32_t Function6ef850(PtrArray_6ef850& a_array, CompareFn_440ba0 a_compare, std::uint32_t a_low, std::uint32_t a_high);
