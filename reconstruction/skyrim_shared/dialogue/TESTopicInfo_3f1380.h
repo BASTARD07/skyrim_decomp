@@ -6,7 +6,7 @@
 // TESTopicInfo: EXE_RTTI; of its own only the static function is declared
 // KillSDM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_table_209deb0: GUESS(low); the name the merged bscore/Key174cf80.cpp gives it
-// FreeStorage, ReleaseTable, a_storage, a_table, a_visit, a_releaseStorage, entry, remaining: GUESS(low)
+// FreeStorage, ReleaseTable, a_storage, a_table, a_visit, entry, remaining: GUESS(low)
 // Table174cf80, BSTScatterTableBase, DestroyEntry*: declared and labelled in the included headers; the three DestroyEntry functions are named there after the clearing function of their table and stand at 0x3f47b0, 0x3f47d0 and 0x3f47e0
 #pragma once
 

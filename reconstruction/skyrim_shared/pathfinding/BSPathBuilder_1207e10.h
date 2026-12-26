@@ -8,7 +8,7 @@
 // BuildStraightPathUsingRayCasts, IPathBuilder, RAYCASTPATH_RESULT, BSRayCastPathRequest, BSRayCastPath, eType, eResult, spInitialPathRequest, StartLocation, GoalLocation, Edges, Nodes, spRequest, BuildPath, BSPathManagerUtils, QIsTaskletThread: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSWin32TaskletManager, GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCurrentThreadId: OBSERVED; the import at 0x17c8440
-// kInProgress, kSucceeded, kFailed, kStraightPath, g_useRayCasts20d4270, Slot01, Slot02, Slot03, a_threadID, a_from, a_to, a_outPath, a_request, a_path, request, path, search, unk08, unk0C, unk38, unk68, unk70, unk74, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0: GUESS(low); Slot03 as in the merged AStarSearch_123d670.h; that the nodes are plain locations rests on the step of the array destructor
+// kInProgress, kSucceeded, kFailed, kStraightPath, g_useRayCasts20d4270, Slot01, Slot02, Slot03, a_threadID, a_from, a_to, a_outPath, a_request, a_path, request, path, search, unk08, unk0C, unk38, unk68, unk70, unk74, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0: GUESS(low); Slot03 as in the merged AStarSearch_123d670.h; that the nodes are plain locations rests on the size of the array's elements, 0x30 bytes
 // BSNavmeshEdgeLocation::triangle, BSNavmeshEdgeLocation::edge, BSNavmeshEdgeLocation::point: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -37,7 +37,7 @@ struct BSNavmeshEdgeLocation
 };
 static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
-// noinline: own body at 0x4f3660, in steps of 0x30; the image calls it out of line
+// noinline: own body at 0x4f3660, for elements of 0x30 bytes; the image calls it out of line
 extern template BSTArray<BSPathingLocation>::~BSTArray();
 
 enum class RAYCASTPATH_RESULT : std::int32_t

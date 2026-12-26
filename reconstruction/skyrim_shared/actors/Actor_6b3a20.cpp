@@ -23,7 +23,7 @@ bool Actor::RemoveWornItem(TESBoundObject* a_wornObject, std::int32_t a_number, 
     }
 
     bool removed = false;
-    bool unequip = true;
+    bool handled = true;
     InventoryChanges* inventory = extraList.GetInventoryChanges();
     if (inventory) {
         std::uint16_t uniqueID = 0;
@@ -44,7 +44,7 @@ bool Actor::RemoveWornItem(TESBoundObject* a_wornObject, std::int32_t a_number, 
             GetScriptEventSourceHolder()->Function6c2af0(&self, formID, uniqueID, originalRefr, false);
         }
 
-        removed = !inventory->Function232330(&unequip, a_wornObject, a_number, this, a_extra, a_left);
+        removed = !inventory->Function232330(&handled, a_wornObject, a_number, this, a_extra, a_left);
         WornArmorChanged(nullptr);
     }
     return removed;

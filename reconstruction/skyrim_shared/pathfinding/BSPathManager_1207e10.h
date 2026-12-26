@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included headers).
-// Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
+// Code origin: declarations after the sources labelled below, checked against the pinned image listing; the licence line below is that of the included BSTSmartPointer_739a40.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_4_f4_mbstarray.cpp:444
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f2.cpp:131

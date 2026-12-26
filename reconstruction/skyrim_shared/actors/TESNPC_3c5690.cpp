@@ -11,7 +11,7 @@
 // The number of biped slots.
 constexpr std::int32_t kBipedSlotCount = 42;
 
-// Collects the model paths this actor base needs, as asked: its best armor for every slot and for both sexes, its best weapon, and always the skeleton.
+// Collects the model paths this actor base needs, as asked: its best armor for every slot and for both sexes, its best weapon, and always one path of its race (guess: the skeleton).
 void TESNPC::Function3c5690(BSSimpleList<const char*>* a_list, bool a_armor, bool a_weapon)
 {
     if (a_armor) {
