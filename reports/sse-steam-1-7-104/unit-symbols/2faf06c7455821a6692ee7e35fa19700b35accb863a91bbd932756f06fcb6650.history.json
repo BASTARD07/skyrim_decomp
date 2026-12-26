@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2faf06c7455821a6692ee7e35fa19700b35accb863a91bbd932756f06fcb6650.json",
+  "versions": [
+    {
+      "sha256": "2faf06c7455821a6692ee7e35fa19700b35accb863a91bbd932756f06fcb6650",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?Function24cc20@@YAXPEAUOwner_24cc20@@IMI@Z",
+        "?g_maxCount_20a6dd0@@3IA",
+        "?CreateNode_24cdd0@@YAPEAVNiAVObject_24cc20@@PEAUOwner_24cc20@@G@Z",
+        "?g_defaultDuration_20a6cb0@@3MA",
+        "?g_memMgrState_369ac98@@3IA",
+        "?g_memMgr_369a810@@3UMemoryManager_24cc20@@A",
+        "?EnsureInit@MemoryManager_24cc20@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager_24cc20@@QEAAPEAX_KI_N@Z",
+        "?g_extraName_31a4fd0@@3UBSFixedString_24cc20@@B",
+        "??0NiExtraData_24cc20@@QEAA@AEBUBSFixedString_24cc20@@@Z",
+        "??_7FadeExtraData_24cc20@@6B@",
+        "?AddExtraData@NiAVObject_24cc20@@QEAAXPEAVNiExtraData_24cc20@@@Z",
+        "?g_nodeName_1806ad8@@3QBDB",
+        "??0BSFixedString_24cc20@@QEAA@PEBD@Z",
+        "?SetName@NiAVObject_24cc20@@QEAAXAEBUBSFixedString_24cc20@@@Z",
+        "??1BSFixedString_24cc20@@QEAA@XZ",
+        "?UpdateAlpha@NiAVObject_24cc20@@QEAAXPEBM@Z",
+        "?Update@NiAVObject_24cc20@@QEAAXAEAUNiUpdateData_24cc20@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

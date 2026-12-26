@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25752c7d8dd4612601ab968fff4be2cbd4e0c258edda50da50450b2a6cd1b594.json",
+  "versions": [
+    {
+      "sha256": "25752c7d8dd4612601ab968fff4be2cbd4e0c258edda50da50450b2a6cd1b594",
+      "base": null,
+      "added": [
+        "local-yjtk74kf-eekos22g-rfrcbfr7-g7atmhfi-pcqttss3-zjgwunge-ai4a",
+        "?g_memContext_af620_tls_0x768@@3IA",
+        "_Init_thread_epoch",
+        "?g_name_af620@@3QBDB",
+        "local-hxjxull4-6zj36thh-f5nf2jz3-upcs6vxr-xuanrxe4-jcz2wfr3-gz4a",
+        "??0FixedString_af620@@QEAA@PEBD@Z",
+        "?$TSS0@?1??Get@Registry_af620@@SAAEAU2@XZ@4HA",
+        "?instance@?1??Get@Registry_af620@@SAAEAU2@XZ@4U2@A",
+        "?AddKey_af620@@YAXPEAURegistry_af620@@PEBUKeyBase_af620@@@Z",
+        "local-afkzq54n-elgooudq-5i6d6jvp-34ez3bu5-xkrjgadz-x7toek4l-4zya",
+        "atexit",
+        "_Init_thread_header",
+        "?g_sentinelA_af620@@3QBEB",
+        "?g_sentinelB_af620@@3QBEB",
+        "??__Finstance@?1??Get@Registry_af620@@SAAEAU1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "??1KeyBase_af620@@QEAA@XZ",
+        "??1FixedString_af620@@QEAA@XZ",
+        "??1MemScope_af620@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
