@@ -177,6 +177,31 @@ class PrecheckTests(WorkDir):
         with self.assertRaisesRegex(pr_bot.Stop, 'pins'):
             self.run_precheck(bad)
 
+    def test_a_kept_compare_of_a_header_main_has_changed_since_is_an_old_base(self):
+        kept = self.evidence(source={'source_revision': '0' * 64, 'path': 'reconstruction/a/B.cpp'})
+        kept[0x10]['row']['source_sha256'] = '0' * 64
+        state = pr_bot.State(self.tree / '.w' / 'state', 7, HEAD)
+        state.set('base_sha', 'base')
+        with mock.patch.object(self.bot, 'changed_on_main', return_value={'reconstruction/a/B.h'}):
+            found = self.run_precheck(kept)
+        self.assertEqual(pr_bot.old_base_only(found), {0x10})
+        with mock.patch.object(self.bot, 'changed_on_main', return_value={'reconstruction/a/Other.h'}):
+            with self.assertRaisesRegex(pr_bot.Stop, 'pins'):
+                self.run_precheck(kept)
+
+    def test_main_changes_since_the_base_leave_out_the_prs_own_files(self):
+        calls = []
+
+        def run(argv, **kw):
+            calls.append((argv, kw))
+            return subprocess.CompletedProcess(argv, 0, b'reconstruction/a/B.cpp\0reconstruction/a/C.h\0')
+        self.bot.run = run
+        files = [{'filename': 'reconstruction/a/B.cpp'}]
+        self.assertEqual(self.bot.changed_on_main(files, 'base'), {'reconstruction/a/C.h'})
+        self.assertEqual(self.bot.changed_on_main(files, None), set())
+        [(argv, kw)] = calls
+        self.assertEqual((argv[-2:], kw['cwd']), (['base', 'HEAD'], self.bot.tree))
+
     def test_a_second_host_digest_that_differs_is_reported(self):
         evidence = self.evidence()
         evidence[0x10]['row']['source_sha256'] = '1' * 64
@@ -806,7 +831,7 @@ class GhFailureTests(WorkDir):
     def test_git_calls_that_write_a_tree_get_a_longer_limit(self):
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
-                ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
+                ['git', 'reset', '--hard'], ['git', 'read-tree', '-m', '-u', 'HEAD', 'x'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
                 ['git', '-C', 'dir', 'checkout', 'x'], ['git', 'merge', '--squash', 'x'],
                 ['git', 'merge', '-s', 'ours', '--no-ff', 'x'],
                 ['git', '-c', 'core.x=y', 'merge', '--no-ff', '--no-commit', 'x'])
@@ -2144,6 +2169,54 @@ class PoolTests(WorkDir):
         self.assertIn('slot released', str(caught.exception))
         self.assertEqual(bot.demand, [0])  # the next PR that waits for CI keeps its place
 
+    def hash_wait(self, age, demand=1, status='in_progress'):
+        """What `host1` raises for a hash run that started `age` seconds ago, and how long it slept in the slot."""
+        now, slept = [1_800_000_000.0], []
+        bot = FakeBot(self.work)
+        bot.demand = [demand]
+        bot.config['hash_wait'] = 600
+        started = pr_bot.datetime.datetime.fromtimestamp(now[0] - (age or 0), pr_bot.datetime.timezone.utc)
+        run = {'status': status, 'id': 1, 'started_at': started.strftime('%Y-%m-%dT%H:%M:%SZ')} if age is not None else None
+        bot.latest_hash_run = lambda head, unusable: run
+        bot.approve_pending = lambda head: None
+        bot.probe_hash_run = lambda *a, **kw: True
+
+        def sleep(seconds):
+            slept.append(seconds)
+            now[0] += seconds
+        with mock.patch.object(pr_bot.time, 'sleep', sleep), mock.patch.object(pr_bot.time, 'time', lambda: now[0]):
+            with self.assertRaises(pr_bot.Waiting) as caught:
+                pr_bot.Bot.host1(bot, 5, 'a' * 40, [0x10], pr_bot.State(self.work / 'state', 5, 'a' * 40))
+        return caught.exception, sum(slept), now[0]
+
+    def test_a_hash_run_that_just_started_gives_the_slot_up_at_once_until_it_is_likely_done(self):
+        exc, slept, now = self.hash_wait(age=30)
+        self.assertEqual((slept, exc.ready - now), (0, pr_bot.HASH_USUAL - 30))
+        exc, slept, now = self.hash_wait(age=None)  # nothing has started yet
+        self.assertEqual((slept, exc.ready - now), (0, pr_bot.HASH_USUAL))
+
+    def test_a_hash_run_that_is_nearly_done_is_waited_for_in_the_slot(self):
+        for age in (pr_bot.HASH_USUAL - pr_bot.HASH_WORTH_WAITING, pr_bot.HASH_USUAL + 900):
+            with self.subTest(age=age):
+                exc, slept, now = self.hash_wait(age=age)
+                self.assertEqual((slept, exc.ready), (pr_bot.HASH_YIELD_AFTER, now))
+
+    def test_the_slot_is_kept_while_no_other_pr_is_ready(self):
+        exc, slept, _now = self.hash_wait(age=30, demand=0)
+        self.assertGreaterEqual(slept, 600)
+        self.assertNotIsInstance(exc, pr_bot.HashPending)
+
+    def test_a_pr_that_gave_its_slot_up_is_not_tried_again_before_its_run_is_likely_done(self):
+        for ready, wanted in ((200, 200), (0, pr_bot.WAIT_RETRY)):
+            with self.subTest(ready=ready):
+                bot = FakeBot(self.work)
+                pr = dict(number=5 + ready, headRefOid='a' * 40, author={'login': 'carol'})
+                bot.process = mock.Mock(side_effect=pr_bot.HashPending('hash check has not finished', 1000 + ready))
+                with self.assertRaises(pr_bot.Waiting):
+                    pr_bot.Bot.attempt(bot, pr, now=1000)
+                ledger = pr_bot.State(bot.state_dir, pr['number'], pr['headRefOid']).get('failure')
+                self.assertEqual((ledger['next'], ledger['waiting']), (1000 + wanted, True))
+
     def test_a_gh_outage_lists_nothing_and_waits_out_the_shared_backoff(self):
         now, naps, listed = [0.0], [], []
 
@@ -2638,6 +2711,9 @@ class PoolTests(WorkDir):
         thread = threading.Thread(target=worker)
         thread.start()
         done.wait(5)
+        real = mock.patch.object(FakeBot, 'reports_present', pr_bot.Bot.reports_present)
+        real.start()  # there are no reports, so the tasks cannot be copied out of the busy tree
+        self.addCleanup(real.stop)
         with mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0.05):
             self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
         self.assertEqual(seen, [])
@@ -2659,6 +2735,39 @@ class PoolTests(WorkDir):
         thread.join()
         self.assertEqual(len(seen), 2)
         self.assertFalse(bot.for_slot(1).tree_lock()._is_owned())
+
+    def test_a_retry_copies_the_tasks_out_of_a_busy_tree_and_does_not_wait_for_it(self):
+        state, head = self.approved(7, 'c', merged=True)
+        report = self.work / 'tree-1/.local/tasks/prbot-7-cccccccc-0/attempts/1/0x10/report.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{}')
+        bot = self.claims_bot().for_slot('maint')
+        seen = []
+        bot.record = lambda pr, st, rvas: (seen.append((bot.tree / report.relative_to(self.work / 'tree-1')).is_file()),
+                                           st.set('recorded', True))
+        held, release = threading.Event(), threading.Event()
+
+        def worker():
+            with bot.for_slot(1).tree_lock():
+                held.set()
+                release.wait(10)
+        thread = threading.Thread(target=worker)
+        thread.start()
+        held.wait(5)
+        try:
+            with mock.patch.object(pr_bot, 'comparator_passed', return_value=True), \
+                    mock.patch.object(FakeBot, 'reports_present', pr_bot.Bot.reports_present), \
+                    mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0):
+                with bot.pr_lock(7):  # its own worker is still at it
+                    self.assertEqual(bot.retry_records(self.work / 'state'), [])
+                self.assertFalse(bot.tree.exists())
+                self.assertEqual(bot.retry_records(self.work / 'state'), [7])
+        finally:
+            release.set()
+            thread.join()
+        self.assertEqual(seen, [True])
+        self.assertTrue(report.is_file())
+        self.assertFalse(bot.tree_lock()._is_owned())
 
     def test_a_retry_leaves_a_pr_to_the_worker_that_still_finishes_it(self):
         state, head = self.approved(21, 'a', merged=True)
