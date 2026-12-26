@@ -30,8 +30,8 @@ public:
 };
 
 extern TextTable20dc20 g_texts2079578;    // data at 0x2079578
-extern const char*     g_extension2079530;   // data at 0x2079530, the extension of one kind of text file
-extern bool            g_keepLoaded20795c8;  // data at 0x20795c8, the value of a setting that keeps such texts loaded
+extern const char*     g_extension2079530;   // data at 0x2079530; the image has the address of a file extension there
+extern bool            g_keepLoaded20795c8;  // data at 0x20795c8; guess: the value of the setting whose name follows it in the image, about keeping texts loaded
 
 class TextSource
 {
@@ -40,6 +40,6 @@ public:
     static void GetText(BSFixedString& a_text, const TextSource& a_source, std::uint32_t a_index);  // compared: 0x20dc20
 
     std::uint8_t unk00[0x58];  // 00
-    char         name[0x104];  // 58, the name of a file; guess: with the usual length of a path
+    char         name[0x104];  // 58; guess: the name of a file, with the usual length of a path
 };
 static_assert(offsetof(TextSource, name) == 0x58, "TextSource::name offset");

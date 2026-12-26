@@ -28,7 +28,7 @@ public:
         a_other.storage.state = 0;
     }
 
-    void MoveFrom(void* a_storage, void* a_type);  // callee at 0x1271270
+    void MoveFrom(Storage1274be0* a_storage, void* a_type);  // callee at 0x1271270
 
     std::uint64_t unk00;          // 00
     void*         type;           // 08
