@@ -5,8 +5,7 @@
 // HUDMeter::ctor, HUDMeter::setPctName, HUDMeter::setBlinkingName, HUDMeter::fadeOutName, HUDMeter::fillPct: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class and was not used
 // HUDObject::view, HUDObject::root: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue, GFxMovieView, GPtr, BSFixedString, MemoryManager: from the included headers, labelled there
-// HUDObject::ChangeType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of GFxValue there
-// HUDObject::ClearRoot, HUDObject::kUndefined, a_value, a_type, a_view, a_size, kFullFill, pad44: GUESS(low)
+// HUDObject::ResetScriptValue, HUDObject::ClearRoot, HUDObject::kUndefined, a_value, a_type, a_view, a_size, kFullFill, pad44: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,8 +31,8 @@ public:
     {}
     virtual ~HUDObject();  // 00
 
-    // Gives up what a script value holds and changes its type.
-    static void ChangeType(GFxValue& a_value, std::uint32_t a_type)
+    // Gives up what a script value of this part holds and sets its type.
+    static void ResetScriptValue(GFxValue& a_value, std::uint32_t a_type)
     {
         if (a_value.IsManaged()) {
             a_value.ReleaseManaged();
@@ -42,7 +41,7 @@ public:
     }
 
     // Forgets the script object that stands for this part.
-    void ClearRoot() { ChangeType(root, kUndefined); }
+    void ClearRoot() { ResetScriptValue(root, kUndefined); }
 
     // The type of a script value that holds nothing.
     static constexpr std::uint32_t kUndefined = 0;

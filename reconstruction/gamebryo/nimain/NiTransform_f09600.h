@@ -6,7 +6,7 @@
 // NiTransform, NiMatrix3, NiPoint3, NiBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::ZERO, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // f3_decomp@f5bac1b5 is a permitted sibling (AGENTS.md, Keep private inputs private).
-// x, y, z, entry, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z, NiPoint3::NiPoint3, a_x, a_y, a_z, entry, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // kIdentityMatrix, MakeIdentity, CopyFrom, LoadBound, SaveBound, SaveBinary: GUESS(low)
 #pragma once

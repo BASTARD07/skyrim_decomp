@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (binary-analysis; community headers; the merged header bscore/BSTEventSource_771060.h).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSInputDeviceManager: STANDIN GUESS(low)

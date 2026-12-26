@@ -106,7 +106,7 @@ extern Setting        fSunGlareSize;         // data at 0x209e8e0
 extern NiColor        defaultMaterialColor;  // data at 0x20cee50
 extern const NiPoint3 g_zeroPoint331c458;    // data at 0x331c458
 
-// Makes a shape from arrays, which it takes over; an array may be left out.
+// Makes a shape from arrays; an array may be left out.
 BSGeometry* CreateTriShape(std::uint32_t a_triangleCount, const std::uint16_t* a_indices, std::uint32_t a_vertexCount,
     const NiPoint3* a_points, const NiPoint2* a_texCoords, const void* a_unk05, const NiPoint3* a_normals, const void* a_unk07,
     const void* a_unk08, const NiColorA* a_colors, const void* a_unk10, const void* a_unk11, const void* a_unk12,

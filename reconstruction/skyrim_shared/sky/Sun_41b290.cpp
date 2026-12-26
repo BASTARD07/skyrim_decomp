@@ -120,7 +120,7 @@ void Sun::Init(NiNode* a_root)
     sunQuery = static_cast<BSGeometry*>(sunBase->Clone());
     sunQuery->flags |= kHidden;
     SetScale(sunQuery, kQueryScale);
-    // NOTE: original sets this flag on the copy too, after setting it on the body that the copy is made from.
+    // The copy is updated selectively as well.
     sunQuery->flags |= kSelectiveUpdate;
     sunBaseNode->AttachChild(sunQuery, true);
 
