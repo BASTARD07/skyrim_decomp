@@ -1,12 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing; skyrim/papyrus/Faction_a34b50.h, labelled there).
+// Source exposure: mixed (community headers; the pinned image listing; skyrim/papyrus/Faction_a34b50.h and unmapped/support/FreeFunction_772010.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, Actor: from skyrim/papyrus/Faction_a34b50.h, labelled there
-// Function74b6a0, BSSpinLockGuard, _lock, Lookup772010, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
-// Table74b6a0, Table74b6a0::Entry, unk00, capacity, freeCount, freeIndex, sentinel, unk20, entries, key, value, next: GUESS(low); the callee at 0x772010 reads capacity, sentinel and entries
+// Function74b6a0, BSSpinLockGuard, _lock, unk3E8, unk5A8, a_key: GUESS(low); stand-in members and classes
+// ScatterTable_772010, Function772010: from unmapped/support/FreeFunction_772010.h, labelled there
 // BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports BSSpinLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT) and powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
-// a_lock, a_table: GUESS(low) STANDIN; placeholder names
+// a_lock: GUESS(low) STANDIN; placeholder names
 // guard, unk100, unk08, unk3F0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,6 +15,7 @@
 #include <intrin.h>
 
 #include "../../skyrim/papyrus/Faction_a34b50.h"
+#include "../../unmapped/support/FreeFunction_772010.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -59,29 +60,6 @@ private:
 };
 static_assert(sizeof(BSSpinLockGuard) == 0x08, "BSSpinLockGuard size");
 
-// The hash table the lookup at 0x772010 walks: chained entries in one array, the last pointing at the sentinel.
-struct Table74b6a0
-{
-    struct Entry
-    {
-        std::uint64_t key;    // 00
-        std::uint64_t value;  // 08
-        Entry* next;          // 10
-    };
-
-    std::uint64_t unk00;          // 00
-    std::uint32_t unk08;          // 08
-    std::uint32_t capacity;       // 0C
-    std::uint32_t freeCount;      // 10
-    std::uint32_t freeIndex;      // 14
-    const Entry* sentinel;        // 18
-    std::uint64_t unk20;          // 20
-    Entry* entries;               // 28
-};
-static_assert(sizeof(Table74b6a0) == 0x30, "Table74b6a0 size");
-
-void Lookup772010(Table74b6a0* a_table, const std::uint64_t& a_key);
-
 class PlayerCharacter : public Actor
 {
 public:
@@ -90,7 +68,7 @@ public:
     std::uint8_t unk100[0x3E8 - 0x100];  // 100
     BSSpinLock unk3E8;           // 3E8
     std::uint8_t unk3F0[0x5A8 - 0x3F0];  // 3F0
-    Table74b6a0 unk5A8;          // 5A8
+    ScatterTable_772010 unk5A8;          // 5A8
 };
 static_assert(offsetof(PlayerCharacter, unk3E8) == 0x3E8, "PlayerCharacter unk3E8 offset");
 static_assert(offsetof(PlayerCharacter, unk5A8) == 0x5A8, "PlayerCharacter unk5A8 offset");
