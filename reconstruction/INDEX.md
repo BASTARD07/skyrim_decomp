@@ -99271,6 +99271,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objectdf1f00` | `Function15f4ba0` (GUESS) | `sse-steam-1-7-104` / `0x15f4ba0` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15f4ba0.json` | matched | full | - |
 | `skyrim/interface/UI_Text_15f4bc0` | `Function15f4bc0` (GUESS) | `sse-steam-1-7-104` / `0x15f4bc0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15f4bc0.json` | matched | full | - |
 | `skyrim/interface/UI_Text_15f4be0` | `UI_Text::Function15f4be0` (GUESS) | `sse-steam-1-7-104` / `0x15f4be0` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15f4be0.json` | matched | full | - |
+| `skyrim/interface/UI_Text_15f4c20` | `UI_Text::Function15f4c20` (GUESS) | `sse-steam-1-7-104` / `0x15f4c20` / 167 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x15f4c20.json` | matched | full | - |
 | `skyrim/interface/UI_Text` | `UI_Text::Function15f4cd0` (GUESS) | `sse-steam-1-7-104` / `0x15f4cd0` / 108 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x15f4cd0.json` | matched | full | - |
 | `skyrim/interface/UI_Text_15f4d50` | `Function15f4d50` (GUESS) | `sse-steam-1-7-104` / `0x15f4d50` / 285 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15f4d50.json` | matched | full | - |
 | `skyrim/interface/Owner15f5080` | `Function15f5080` (GUESS) | `sse-steam-1-7-104` / `0x15f5080` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15f5080.json` | matched | full | - |
