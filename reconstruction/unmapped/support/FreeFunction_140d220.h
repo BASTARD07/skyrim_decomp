@@ -3,7 +3,8 @@
 // Code origin: adapted from the merged twin 0x1449100 (unmapped/support/FreeFunction_1449100) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function140d220, Records140d220, Convert140d220, a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType: GUESS(low)
-// Append_14127e0, Back_14122a0, a_records: GUESS(low); merged units compile these functions for other record types
+// Append_14127e0, a_records: GUESS(low); no merged unit compiles it
+// Back_14122a0: GUESS(low); merged as Obj14122a0::Function14122a0, for another element type
 // StdVector1412d20: from std/StdVector1412d20.h, labelled there; the element type under which the vector's reserve is merged
 // JsonFieldExtractors1JsonReader, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonErrorBuf: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_1449100.cpp (this project, CC0-1.0)

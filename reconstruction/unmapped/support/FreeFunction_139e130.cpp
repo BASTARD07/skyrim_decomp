@@ -6,17 +6,18 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Labels: FreeFunction_139e130.h.
 // 0x139e130 Function139e130
-// CI hash: 0x139e130 ?Function139e130@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAUStdVector13a0750@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAU?$ReaderRecords139e130@V?$vector@UStdVector13a0750@@V?$allocator@UStdVector13a0750@@@std@@@std@@@@_N8@Z
+// CI hash: 0x139e130 ?Function139e130@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAUStdVector13a0750@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAU?$ReaderRecords139e130@V?$vector@UStdVector13a0750@@V?$allocator@UStdVector13a0750@@@std@@@std@@$00@@_N8@Z
 #include "FreeFunction_139e130.h"
 
 // 0x139e130 Function139e130
 // Reads the array named a_key and converts each item into a new record of a_out.
 // Returns false after a failed read or conversion; the quiet flags leave a failed read unreported.
+// For the game this fills one list of records from a JSON reply, probably of the Bethesda.net service (a guess).
 bool Function139e130(JsonFieldExtractors1JsonReader* a_reader, const char* a_key, Convert139e130 a_convert,
                      Records139e130* a_out, bool a_quietMissing, bool a_quietType)
 {
     Items13e9750<1> items;
-    const int result = JsonReadArray_139e5c0(a_reader->doc, a_key, &items);
+    const int result = JsonReadArray_139e5c0(static_cast<const ConfigNode*>(a_reader->doc), a_key, &items);
     if (result == 0) {
         if (items.count > a_out->Capacity()) {
             a_out->heap.reserve(items.count);
