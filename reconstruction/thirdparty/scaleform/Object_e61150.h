@@ -9,6 +9,7 @@
 // Writer_e61000, Write: from reconstruction/unmapped/support/FreeFunction_e61000.h, labelled there
 // GString, GStringLH, GetLength, c_str: from GString_cff530.h, labelled there
 // GRefCountImpl, GPtr, Adopt, GArrayData, data, size, g_globalHeap, AllocAutoHeap, GAllocDebugInfo, statId: from GRefCountImplCore.h, labelled there
+// Adapted bodies: none
 #pragma once
 
 #include <cstddef>
