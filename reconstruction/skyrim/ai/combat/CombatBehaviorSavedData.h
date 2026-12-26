@@ -1170,6 +1170,7 @@ public:
     void Exit() {}
     void SaveGame(BGSSaveGameBuffer* a_buffer);
 
+    const NiPointer<CombatInventoryItem>& Function55fc90() const;  // callee at 0x55fc90, declared only
     bool                      Function88ccf0();        // callee at 0x88ccf0, declared only
     bool                      Function88cde0() const;  // callee at 0x88cde0, declared only
     bool                      EquipItem();             // callee at 0x88ce20, declared only
