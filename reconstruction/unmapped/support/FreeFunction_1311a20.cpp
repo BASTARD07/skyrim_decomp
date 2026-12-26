@@ -28,7 +28,7 @@ Obj1310790 Function1311a20(std::uint64_t a_session, const CurrencyIdList1311a20&
     }
 
     const RequestOptional<RequestSetting> option;
-    return GetContext_12fc5f0()->client->Submit_13485b0(
+    return GetContext_12fc5f0()->client->Submit_13485b0<Obj1310790>(
         bnet::UniquePtr<Request_139f530>(
             NewRequest<Request_139f530>(session, a_currencyIds, option, std::move(callback)),
             &DeleteRequest_130f880));

@@ -3,12 +3,12 @@
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
 // Function1473580, Response1473580, Callback1473580, Slot1, Slot2, Clone, TokenText1473580, Request_1487cb0, Unk_03, Unk_04: GUESS(low) STANDIN
-// Client1473580, Submit_13485b0, GetContext_12fc5f0, Fail_12da290, DeleteRequest_14729e0, g_noSession_33d36a8: GUESS(low) STANDIN
+// Fail_12da290, DeleteRequest_14729e0, g_noSession_33d36a8: GUESS(low) STANDIN
 // a_session, a_token, a_callback, a_request, a_error, a_sessionToken, unk000, unk078, unk080, text, session: GUESS(low)
 // Obj12da290, FixedText, ServiceRequest, ServiceRequestBase, bnet::UniquePtr, SessionContext: declared and labelled in the included headers
 // callback, token: GUESS(low) STANDIN; placeholder names
 // Obj12da290: from unmapped/support/Obj12da290.h, labelled there
-// CloneForSession, FindSession_13050d0, IsReady_12fce70, NewRequest, Session, Function1305590, SessionContext, client: from unmapped/support/SessionCallback.h, labelled there
+// CloneForSession, FindSession_13050d0, GetContext_12fc5f0, IsReady_12fce70, NewRequest, Session, Function1305590, SessionClient, SessionContext, Submit_13485b0, client: from unmapped/support/SessionCallback.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -56,21 +56,13 @@ public:
 };
 static_assert(sizeof(Request_1487cb0) == 0x23040, "Request_1487cb0 size");
 
-class Client1473580
-{
-public:
-    Obj12da290 Submit_13485b0(bnet::UniquePtr<ServiceRequestBase>&& a_request);
-};
-
 // guess: what a failed session lookup is compared with.
 extern std::shared_ptr<Session> g_noSession_33d36a8;
 
-SessionContext<Client1473580>* GetContext_12fc5f0();
-
-void DeleteRequest_14729e0(Request_1487cb0* a_request);
+void DeleteRequest_14729e0(Request_1487cb0* a_request);  // callee at 0x14729e0, declared only
 
 // Reports a_error to the callback and returns a handle for the failed request.
 // guess: Obj12da290.h, which knows no caller, has a pointer in place of the error code and a neutral type for the callback.
-Obj12da290 Fail_12da290(std::uint64_t a_error, bnet::UniquePtr<Response1473580>&& a_callback);
+Obj12da290 Fail_12da290(std::uint64_t a_error, bnet::UniquePtr<Response1473580>&& a_callback);  // callee at 0x12da290, declared only
 
 Obj12da290 Function1473580(std::uint64_t a_session, const TokenText1473580& a_token, const Callback1473580& a_callback);  // compared: 0x1473580

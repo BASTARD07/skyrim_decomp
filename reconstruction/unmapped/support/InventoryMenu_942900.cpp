@@ -6,9 +6,9 @@
 // CI hash: 0x942900 ??0InventoryMenu@@QEAA@XZ
 // 0x946710 CreateMenu<InventoryMenu>
 // CI hash: 0x946710 ??$CreateMenu@VInventoryMenu@@@@YAPEAVInventoryMenu@@XZ
-// CreateMenu, GMemory: declared and labelled in skyrim/interface/Console_909ad0.h
 // Adapted bodies: none.
 // CreateMenu: from skyrim/interface/Console_909ad0.h, labelled there
+// GMemory, pGlobalHeap, Alloc, Free: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 #include "InventoryMenu_942900.h"
 #include "../../skyrim/interface/Console_909ad0.h"
 

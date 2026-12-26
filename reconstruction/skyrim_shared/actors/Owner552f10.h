@@ -3,8 +3,9 @@
 // Code origin: adapted from this project's reconstruction of 0x6a6cb0 (reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp).
 // Owner552f10, Function552f10, holder00, a_arg, context, inner, object, query, target, lock: GUESS(low) STANDIN
 // BSAutoLock, event_source_send: from leaves/BSTEventSource.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // DataA549350, Function549350, Obj549350: from unmapped/support/Obj549350.h, labelled there
-// GetEntries, Holder6a6cb0, NiPointer, Object6a6cb0, _ptr, count, index, record: from skyrim_shared/actors/Character_6a6cb0.h, labelled there
+// BSSpinLock, GetEntries, Holder6a6cb0, NiPointer, Object6a6cb0, _ptr, count, index, record: from skyrim_shared/actors/Character_6a6cb0.h, labelled there
 #pragma once
 
 #include <cstdint>

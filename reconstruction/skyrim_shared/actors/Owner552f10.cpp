@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x6a6cb0 (reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0x6a6cb0 (reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp).
+// Labels: Owner552f10.h.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // CI hash: 0x552f10 ?Function552f10@Owner552f10@@QEAAXPEAX@Z
 // 0x552f10 Owner552f10::Function552f10

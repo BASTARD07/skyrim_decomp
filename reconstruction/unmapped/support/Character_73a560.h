@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Character, Character::Func296_140693BF0, InitiateDoNothingPackage, procedureType, kCannibal, PACKAGE_PROCEDURE_TYPE__Cannibal, SetLocReference, SetTargReference, IsInterruptPackage, SetRunOncePackage: CRASHLOGGER_PDB(59818@2026.10.24)
-// CharacterFeedingActor, feedingFlags, CharacterFeedingLocation, ~CharacterFeedingLocation, SetLocationType, locationData, CharacterFeedingTarget, ~CharacterFeedingTarget, SetTargetType, SetCount, targetData, CharacterFeedingPackage, CreatePackage, SetLocation, SetTarget, prefix, flags, beforeTarget, target, beforeProcedure, CharacterFeedingProcess, Function726fe0, ClearHeadTarget, RefreshTime, GetOptionA, GetOptionB, GetOptionC, GetHandle, GetIndex, processData, previous, CharacterFeedingExtra, SavePackage, extraData, CharacterFeedingDispatch, earlier, Interrupt, intervening, ApplyPackage, following, IsBlocked, GetPackageBeforeFeeding, dispatch, beforeExtra, extra, process: GUESS(low)
+// Character, TESObjectREFR, Character::Func296_140693BF0, Character::InitiateVampireFeedPackage_1406939B0, InitiateDoNothingPackage, procedureType, kCannibal, PACKAGE_PROCEDURE_TYPE__Cannibal, SetLocReference, SetTargReference, IsInterruptPackage, SetRunOncePackage: CRASHLOGGER_PDB(59818@2026.10.24)
+// CharacterFeedingActor, feedingFlags, CharacterFeedingLocation, ~CharacterFeedingLocation, SetLocationType, locationData, CharacterFeedingTarget, ~CharacterFeedingTarget, SetTargetType, SetCount, targetData, CharacterFeedingPackage, CreatePackage, SetLocation, SetTarget, prefix, flags, beforeTarget, target, beforeProcedure, CharacterFeedingProcess, Function726fe0, ClearHeadTarget, RefreshTime, GetOptionA, GetOptionB, GetOptionC, GetHandle, GetIndex, processData, previous, CharacterFeedingExtra, SavePackage, extraData, CharacterFeedingDispatch, earlier, Interrupt, intervening, ApplyPackage, following, IsBlocked, GetPackageBeforeFeeding, dispatch, beforeExtra, extra, process, actor, furniture: GUESS(low)
 #pragma once
 
 class Character;
+class TESObjectREFR;
 class CharacterFeedingActor
 {
 public:
@@ -88,6 +89,7 @@ class Character
 {
 public:
     void Func296_140693BF0(CharacterFeedingActor* actor);
+    void InitiateVampireFeedPackage_1406939B0(CharacterFeedingActor* actor, TESObjectREFR* furniture);  // compared: 0x73a320
     CharacterFeedingPackage* GetPackageBeforeFeeding();
 
     CharacterFeedingDispatch* dispatch;

@@ -4,7 +4,7 @@
 // VirtualAlloc: OBSERVED; a Win32 kernel32 import called by the compared function
 // kMemCommit, kPageReadWrite: GUESS(high); the Windows values MEM_COMMIT and PAGE_READWRITE
 // data18, bytes, pages, descriptors, prev, freeDescriptors, freePages, usedPages, locked, bottom, top, reservedSize, blocks, current, blockCount, reservedPages, committedBytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// data10, next, owner, grow, page, Function10e4350, Page_10e4350, PageBlock_10e4350, PageDescriptor_10e4350, PageAllocator_10e4350, unk00, kPagesPerBlock, result, block, head, candidate, count, best, newBlock, descriptor, offset, address, size, allocationType, protect: GUESS(low)
+// data10, next, owner, grow, page, Function10e4350, Page_10e4350, PageBlock_10e4350, PageDescriptor_10e4350, PageAllocator_10e4350, unk00, kPagesPerBlock, kShift, kSize, result, block, head, candidate, count, best, newBlock, descriptor, offset, address, size, allocationType, protect: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +28,10 @@ static_assert(sizeof(PageDescriptor_10e4350) == 0x20, "PageDescriptor_10e4350 si
 // One page of memory.
 struct Page_10e4350
 {
-    char bytes[0x2000];  // 00
+    static constexpr int kShift = 13;           // log2 of the page size
+    static constexpr int kSize = 1 << kShift;  // the size of a page in bytes
+
+    char bytes[kSize];  // 00
 };
 
 // A block of pages followed by their records and the block's own links.

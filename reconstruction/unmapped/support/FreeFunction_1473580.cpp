@@ -24,7 +24,7 @@ Obj12da290 Function1473580(std::uint64_t a_session, const TokenText1473580& a_to
     }
 
     const char* const token = session->Function1305590();
-    return GetContext_12fc5f0()->client->Submit_13485b0(
+    return GetContext_12fc5f0()->client->Submit_13485b0<Obj12da290>(
         bnet::UniquePtr<Request_1487cb0>(
             NewRequest<Request_1487cb0>(token, a_token, std::move(callback)),
             &DeleteRequest_14729e0));
