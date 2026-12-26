@@ -21,7 +21,6 @@
 // 0x2c5ca0 TESObjectCELL::Function2c5ca0
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
 #include "TESObjectCELL.h"
-#include "LOADED_CELL_DATA.h"
 
 void TESObjectCELL::EnterReferenceListLock()
 {
@@ -127,11 +126,11 @@ void TESObjectCELL::Function2bb150(bool a_set)
 bool TESObjectCELL::Function2bf600() const
 {
     std::uint16_t flags = cellFlags;
-    if (TestFormBit(flags, 5)) {
+    if (TestBit(flags, 5)) {
         return true;
     }
 
-    if (TestFormBit(flags, 6)) {
+    if (TestBit(flags, 6)) {
         return true;
     }
 

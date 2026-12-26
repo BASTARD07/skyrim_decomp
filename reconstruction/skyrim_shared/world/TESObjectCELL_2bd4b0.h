@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, skyrim_shared/world/LOADED_CELL_DATA.h, skyrim_shared/world/TESObjectCELL.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 (similar body: TESObjectCELL::IsInteriorCell, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
@@ -10,6 +10,9 @@
 // BSPortalGraph: EXE_RTTI STANDIN; gamebryo/nimain/BSPortalGraph_fda2d0.h and BSPortalGraph_fdadd0.h and unmapped/support/ShadowSceneNode_150e500.h have no NiRefObject base, constructor or portalSharedNode; bsshader/ShadowSceneNode.h and bsscript/TESWorldSpace_30b630.h declare NiRefObject or MemoryManager again
 // BSPortalGraph::portalSharedNode, ::cellID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundNode::BSMultiBoundNode, BSPortalGraph::BSPortalGraph, BSPortalGraph::operator new, a_size, BSPortalGraph::unk10, ::unk78, kText_1824538, kText_17f4130, kCell3DMemoryContext, kPortalGraphMemoryContext, kCellStateBuilding3D, kCellStateHas3D, kSaveLoadSkipMask, a_x, a_y, context, result, cell3D, root, bound, box, center, childNode0, childNode1, childNode2, childNode3, dynamicNode, i, childNode5, childNode6, childNode7, childNode8, childNode9, childNode10, childNode9Ref, childNode10Ref, quadNode, quadBound, s_dynamicNodeName, updateData, wasClear, data, graph, sharedNode: GUESS(low)
+// TESObjectCELL, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views. Main has them in skyrim_shared/world/TESObjectCELL.h, whose LOADED_CELL_DATA lacks the first members; their NiPointer type needs gamebryo/nimain/NiPointer.h, and including that there defines NiRefObject a second time in the accepted unit BSLimbIKModifierUtility_5527d0
+// TESObjectCELL::formID, ::GetFormID, ::cellFlags, ::cellState, ::cellData, ::worldSpace, ::loadedData, ::IsInteriorCell, TESObjectCELL::CellData, exterior, interior, EXTERIOR_DATA::worldX, ::worldY, LOADED_CELL_DATA::portalGraph, ::cell3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::GetExteriorData, ::GetWorldCoordinates, ::GetCell3D, ::GetPortalGraph, ::Function2cbf50, ::Function2dac90, ::Function2c7d20, TESWorldSpace::Function30f620, TESObjectCELL::unk000, ::unk018, ::unk042, ::unk045, ::unk046, ::unk047, ::unk070, LOADED_CELL_DATA::unk10, ::unk18, EXTERIOR_DATA::unk00: GUESS(low)
 // g_unk31def28, g_identityMatrix20ced98, g_saveLoadGame3223e18, gFlags_tls_0x670: GUESS(low); named as in the merged units that use them
 #pragma once
 
@@ -19,9 +22,7 @@
 // NiPoint3, NiMatrix3, NiNode, NiUpdateData, TestBit, BSFixedString, AttachChild, SetAlwaysDraw, SetAppCulled, SetFixedBound, SetMaterialsApplied, SetName, SetSize, UpdateObjectUpwards, NiAVObject, ZERO, children, flags, kNoDismemberValidity, local, rotate, translate, x, y, z: from gamebryo/nimain/NiNode_ee1330.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // BGSSaveLoadGame, Function615af0, flags340: from skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there
-// portalGraph, unk10, unk18: from skyrim_shared/world/LOADED_CELL_DATA.h, labelled there
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
-// TESObjectCELL, EXTERIOR_DATA, exterior, worldX, worldY, loadedData, IsInteriorCell, GetExteriorData, GetWorldCoordinates, GetCell3D, GetPortalGraph, GetFormID, Function30f620, Function2cbf50, Function2dac90, Function2c7d20, unk46: from skyrim_shared/world/TESObjectCELL.h, labelled there
 #include <cstddef>
 #include <cstdint>
 
@@ -29,9 +30,67 @@
 #include "../../bscore/MemoryManager.h"
 #include "../../gamebryo/nimain/BSMultiBoundAABB_fce760.h"
 #include "../../gamebryo/nimain/NiNode_ee1330.h"
+#include "../../gamebryo/nimain/NiPointer.h"
 #include "../saveload/BGSSaveLoadGame_617030.h"
-#include "LOADED_CELL_DATA.h"
-#include "TESObjectCELL.h"
+
+class BSPortalGraph;
+struct INTERIOR_DATA;
+
+// The place of an exterior cell in its world space.
+struct EXTERIOR_DATA {
+    std::uint8_t unk00[0x18];  // 00
+    float        worldX;       // 18
+    float        worldY;       // 1C
+};
+
+class TESWorldSpace {
+public:
+    void Function30f620();  // callee at 0x30f620, declared only
+};
+
+// What a cell holds only while it is loaded.
+struct LOADED_CELL_DATA {
+    NiPointer<BSPortalGraph> portalGraph;  // 00
+    NiPointer<NiNode>        cell3D;       // 08
+    NiPointer<NiNode>        unk10;        // 10
+    NiPointer<NiNode>        unk18;        // 18
+};
+
+class TESObjectCELL {
+public:
+    union CellData {
+        EXTERIOR_DATA* exterior;
+        INTERIOR_DATA* interior;
+    };
+
+    std::uint32_t  GetFormID() const { return formID; }
+    bool           IsInteriorCell() const;
+    EXTERIOR_DATA* GetExteriorData() const;
+    void           GetWorldCoordinates(float& a_x, float& a_y) const;
+    NiNode*        GetCell3D() const;
+    BSPortalGraph* GetPortalGraph();
+    NiNode*        GetOrCreateCell3D();
+    void           Function2cbf50();  // callee at 0x2cbf50, declared only
+    void           Function2dac90();  // callee at 0x2dac90, declared only
+    void           Function2c7d20();  // callee at 0x2c7d20, declared only
+
+    std::uint8_t      unk000[0x14];  // 000
+    std::uint32_t     formID;        // 014
+    std::uint8_t      unk018[0x28];  // 018
+    std::uint16_t     cellFlags;     // 040
+    std::uint8_t      unk042[2];     // 042
+    std::uint8_t      cellState;     // 044
+    std::uint8_t      unk045;        // 045
+    std::uint8_t      unk046;        // 046
+    std::uint8_t      unk047[0x21];  // 047
+    CellData          cellData;      // 068
+    std::uint8_t      unk070[0xB8];  // 070
+    TESWorldSpace*    worldSpace;    // 128
+    LOADED_CELL_DATA* loadedData;    // 130
+};
+static_assert(offsetof(TESObjectCELL, formID) == 0x14, "TESObjectCELL::formID offset");
+static_assert(offsetof(TESObjectCELL, cellData) == 0x68, "TESObjectCELL::cellData offset");
+static_assert(offsetof(TESObjectCELL, loadedData) == 0x130, "TESObjectCELL::loadedData offset");
 
 // A node that is drawn or left out as a whole, by the bound it carries.
 class BSMultiBoundNode : public BSNiNode
