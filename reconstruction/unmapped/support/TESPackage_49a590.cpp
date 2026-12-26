@@ -5,7 +5,7 @@
 // 0x49a590 TESPackage::GetLocationReference
 // CI hash: 0x49a590 ?GetLocationReference@TESPackage@@QEAAPEAVTESObjectREFR@@PEAVActor@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14071aa30.cpp:1
-// Adapted bodies: TESPackage::GetLocationReference, from src/f4global/f4g_14071aa30.cpp (0x14071aa30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: TESPackage::GetLocationReference, with its part moved into the inline member PackageLocation::FindQuestReference, from src/f4global/f4g_14071aa30.cpp (0x14071aa30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TESPackage_49a590.h"
 
 // Points the output at the reference of a quest alias, asking the location for its kind.
@@ -42,6 +42,7 @@ TESObjectREFR* TESPackage::GetLocationReference(Actor* a_actor)
             break;
         case PackageLocation::kNearLinkedReference:
             // NOTE: original looks the linked reference up for the test and again for its use.
+            // No keyword is passed here; IsRefAtLocation (0x4a44f0) passes what Function4a3690 returns. Why they differ is not known.
             if (a_actor && a_actor->GetLinkedRef(nullptr)) {
                 reference = a_actor->GetLinkedRef(nullptr);
             }

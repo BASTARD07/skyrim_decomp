@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the declarations of PackageTarget_4a64c0.h; community declarations; declarations of skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; the declarations of PackageTarget_4a64c0.h; community declarations; CrashLogger PDB names; declarations of skyrim_shared/refs/BSPointerHandleLookup.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; names as labelled in the header.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -24,6 +24,7 @@ void PackageTarget::LoadGame(BGSLoadFormBuffer* a_buffer)
     case PTT_TYPE:
     case PTT_REF_ALIAS:
     case PTT_INTERRUPT_DATA:
+        // All three kinds keep a 32-bit number at the same place (objType, aliasID, interruptTarg); one read serves them.
         a_buffer->LoadDataEndian(&target.aliasID, sizeof(target.aliasID), sizeof(target.aliasID));
         break;
     }

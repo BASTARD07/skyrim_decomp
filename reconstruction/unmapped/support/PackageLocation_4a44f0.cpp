@@ -5,7 +5,7 @@
 // 0x4a44f0 PackageLocation::IsRefAtLocation
 // CI hash: 0x4a44f0 ?IsRefAtLocation@PackageLocation@@UEAA_NPEAUAIWorldLocationContext@@PEAVTESObjectREFR@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_7_f4_mnipoint3copy.cpp:11
-// Adapted bodies: PackageLocation::IsRefAtLocation, from src/f4staging/f4blk_140720000_7_f4_mnipoint3copy.cpp (0x140727910) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: PackageLocation::IsRefAtLocation, with its parts moved into the inline members FindAnchorReference, FindAliasReference and FindAnchorPoint, from src/f4staging/f4blk_140720000_7_f4_mnipoint3copy.cpp (0x140727910) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "PackageLocation_4a44f0.h"
 
 // Points the output at the reference that a location relative to a reference is measured from.
