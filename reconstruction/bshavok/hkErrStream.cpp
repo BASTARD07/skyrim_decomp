@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; FNV, F3, and FO4 sibling similarity notes; the pinned image listing).
 // Code origin: original stand-ins written from the pinned image listing; names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7dbaa0 hkErrStream::Func2
