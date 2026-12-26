@@ -8,5 +8,5 @@
 
 #include <cstdint>
 
-#include "../../skyrim/ai/ProcessLists_219e570.h"
+#include "../../skyrim/ai/ProcessListsView_219e570.h"
 #include "../refs/TESObjectREFR_2f60c0.h"

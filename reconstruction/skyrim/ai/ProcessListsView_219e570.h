@@ -13,7 +13,8 @@
 #include "../../bscore/BSTArray_ce0980.h"
 #include "../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
 
-// Partial view: only the members and calls the units use.
+// Partial view: only the members and calls the units use. The merged ProcessLists_219e570.h has a fuller one, which came to main later and builds on other
+// declarations of the actors and their handles than the units here.
 class ProcessLists
 {
 public:
