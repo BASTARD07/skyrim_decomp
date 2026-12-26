@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddToWorld@hkaRagdollInstance@@QEAAHPEAVhkpWorld@@UhkBool@@@Z": {
+      "rva": 12536864,
+      "size": 195
+    },
+    "?AddEntityBatch@hkpWorld@@QEAAXPEBQEAVhkpRigidBody@@HH@Z": {
+      "rva": 11882016,
+      "size": null
+    },
+    "?AddConstraint@hkpWorld@@QEAAXPEAVhkpConstraintInstance@@@Z": {
+      "rva": 11884864,
+      "size": null
+    },
+    "?UpdateCollisionFilterOnEntity@hkpWorld@@QEAAXPEAVhkpRigidBody@@HH@Z": {
+      "rva": 11890640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddToWorld@hkaRagdollInstance@@QEAAHPEAVhkpWorld@@UhkBool@@@Z",
+        "rva": "0xbf4c20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEntityBatch@hkpWorld@@QEAAXPEBQEAVhkpRigidBody@@HH@Z",
+        "rva": "0xb54e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddConstraint@hkpWorld@@QEAAXPEAVhkpConstraintInstance@@@Z",
+        "rva": "0xb55940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCollisionFilterOnEntity@hkpWorld@@QEAAXPEAVhkpRigidBody@@HH@Z",
+        "rva": "0xb56fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

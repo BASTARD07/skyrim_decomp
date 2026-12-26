@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/589e757f26e937a03b356585a11614ca1f6fca0526ef7c733401a7da75111390.json",
+  "versions": [
+    {
+      "sha256": "589e757f26e937a03b356585a11614ca1f6fca0526ef7c733401a7da75111390",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?AllocatePose@hkbCharacter@@QEAAXXZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?Allocate@hkMemoryAllocator@@QEAAPEAXH@Z",
+        "?MemCpy@@YAXPEAXPEBXH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1hkCpuJobThreadPool@@UEAA@XZ": {
+      "rva": 17714672,
+      "size": 234
+    },
+    "??_7hkCpuJobThreadPool@@6B@": {
+      "rva": 27881368,
+      "size": null
+    },
+    "?WaitForCompletion@hkCpuJobThreadPool@@QEAAXXZ": {
+      "rva": 17715008,
+      "size": null
+    },
+    "?Release@hkSemaphore@@QEAAXH@Z": {
+      "rva": 12598320,
+      "size": null
+    },
+    "?Acquire@hkSemaphore@@QEAAXXZ": {
+      "rva": 12598288,
+      "size": null
+    },
+    "?Functionaa2ab0@@YAXH@Z": {
+      "rva": 11152048,
+      "size": null
+    },
+    "??1hkSemaphore@@QEAA@XZ": {
+      "rva": 12598272,
+      "size": null
+    },
+    "??1hkThread@@QEAA@XZ": {
+      "rva": 11220592,
+      "size": null
+    },
+    "??_7hkBaseObject@@6B@": {
+      "rva": 25299864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1hkCpuJobThreadPool@@UEAA@XZ",
+        "rva": "0x10e4df0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkCpuJobThreadPool@@6B@",
+        "rva": "0x1a96f98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WaitForCompletion@hkCpuJobThreadPool@@QEAAXXZ",
+        "rva": "0x10e4f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@hkSemaphore@@QEAAXH@Z",
+        "rva": "0xc03c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Acquire@hkSemaphore@@QEAAXXZ",
+        "rva": "0xc03c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa2ab0@@YAXH@Z",
+        "rva": "0xaa2ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkSemaphore@@QEAA@XZ",
+        "rva": "0xc03c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkThread@@QEAA@XZ",
+        "rva": "0xab3670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBaseObject@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

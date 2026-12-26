@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d764800e7e5080723e1b6c23382a19eb30ac0a73f990d52a0edc0a167b82dd4.json",
+  "versions": [
+    {
+      "sha256": "3d764800e7e5080723e1b6c23382a19eb30ac0a73f990d52a0edc0a167b82dd4",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1hkbRagdollDriver@@UEAA@XZ",
+        "??_7hkbRagdollDriver@@6B@",
+        "?SetWorld@hkbRagdollDriver@@QEAAXPEAVhkpWorld@@@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?Free@hkMemoryAllocator@@QEAAXPEAX@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ClearAndDeallocate@PointerMap@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "?FinishDestruction@PointerMap@@QEAAXXZ",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

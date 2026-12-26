@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?OpenWriter@hkNativeFileSystem@@UEAAPEAVhkStreamWriter@@PEBD@Z": {
+      "rva": 11166512,
+      "size": 250
+    },
+    "?g_memoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?g_mapFileName@@3P6APEBDPEBDAEAUhkStringBuf@@@ZEA": {
+      "rva": 34328296,
+      "size": null
+    },
+    "??0hkStdioStreamWriter@@QEAA@PEBD@Z": {
+      "rva": 11194624,
+      "size": null
+    },
+    "??0hkBufferedStreamWriter@@QEAA@PEAVhkStreamWriter@@H@Z": {
+      "rva": 11192512,
+      "size": null
+    },
+    "?RemoveReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?g_containerTempAllocator@@3VhkMemoryAllocator@@A": {
+      "rva": 34328064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OpenWriter@hkNativeFileSystem@@UEAAPEAVhkStreamWriter@@PEBD@Z",
+        "rva": "0xaa6330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mapFileName@@3P6APEBDPEBDAEAUhkStringBuf@@@ZEA",
+        "rva": "0x20bcee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkStdioStreamWriter@@QEAA@PEBD@Z",
+        "rva": "0xaad100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkBufferedStreamWriter@@QEAA@PEAVhkStreamWriter@@H@Z",
+        "rva": "0xaac8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_containerTempAllocator@@3VhkMemoryAllocator@@A",
+        "rva": "0x20bce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

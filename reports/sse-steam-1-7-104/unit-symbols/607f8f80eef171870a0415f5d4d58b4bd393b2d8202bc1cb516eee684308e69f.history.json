@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/607f8f80eef171870a0415f5d4d58b4bd393b2d8202bc1cb516eee684308e69f.json",
+  "versions": [
+    {
+      "sha256": "607f8f80eef171870a0415f5d4d58b4bd393b2d8202bc1cb516eee684308e69f",
+      "base": null,
+      "added": [
+        "__real@3a83126f",
+        "__real@c2c80000",
+        "__real@40490fdb",
+        "?IsValid@hkpRagdollLimitsData@@UEBA?AUhkBool@@XZ",
+        "?IsOk@Rotation@@QEBA?AUhkBool@@M@Z"
+      ]
+    }
+  ]
+}
