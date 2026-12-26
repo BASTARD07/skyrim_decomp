@@ -32692,6 +32692,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/pathfinding/NavMeshObstacleManager_4cf130` | `NavMeshObstacleManager::Function4cf130` (GUESS) | `sse-steam-1-7-104` / `0x4cf130` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4cf130.json` | matched | full | - |
 | `unmapped/support/Obj4cf1e0` | `Function4cf1e0` (GUESS) | `sse-steam-1-7-104` / `0x4cf1e0` / 29 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4cf1e0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMeshObstacleManager_4cf210` | `NavMeshObstacleManager::Function4cf210` (GUESS) | `sse-steam-1-7-104` / `0x4cf210` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4cf210.json` | matched | full | - |
+| `unmapped/support/BoxOwner_4d0830` | `Function4d0830` (GUESS) | `sse-steam-1-7-104` / `0x4d0830` / 107 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4d0830.json` | matched | full | - |
 | `unmapped/support/FreeFunction_4d09e0` | `Function4d09e0` (GUESS) | `sse-steam-1-7-104` / `0x4d09e0` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4d09e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_4d0de0` | `Function4d0de0` (GUESS) | `sse-steam-1-7-104` / `0x4d0de0` / 16 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4d0de0.json` | matched | full | - |
 | `unmapped/support/Obj4d1160` | `Function4d1160` (GUESS) | `sse-steam-1-7-104` / `0x4d1160` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4d1160.json` | matched | full | - |
@@ -49716,6 +49717,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj8db1a0` | `Function8db1a0` (GUESS) | `sse-steam-1-7-104` / `0x8db1a0` / 142 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db1a0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_8db240` | `Function8db240` (GUESS) | `sse-steam-1-7-104` / `0x8db240` / 119 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db240.json` | matched | full | - |
 | `leaves/BSTArrayMemberCtors_02` | `Function8db2c0` (GUESS) | `sse-steam-1-7-104` / `0x8db2c0` / 76 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db2c0.json` | matched | full | - |
+| `unmapped/support/RecordSource_8db470` | `Function8db470` (GUESS) | `sse-steam-1-7-104` / `0x8db470` / 165 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db470.json` | matched | full | - |
 | `unmapped/support/FreeFunction_8db520` | `Function8db520` (GUESS) | `sse-steam-1-7-104` / `0x8db520` / 153 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db520.json` | matched | full | - |
 | `bscore/Unlock8db700` | `Function8db700` (GUESS) | `sse-steam-1-7-104` / `0x8db700` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db700.json` | matched | full | - |
 | `skyrim/ai/combat/CombatPathRequestFlyingAttack_8db720` | `Function8db720` (GUESS) | `sse-steam-1-7-104` / `0x8db720` / 16 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8db720.json` | matched | full | - |
@@ -80764,6 +80766,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_11e6610` | `Function11e6610` (GUESS) | `sse-steam-1-7-104` / `0x11e6610` / 209 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e6610.json` | matched | full | - |
 | `unmapped/support/Obj11e66f0` | `Function11e66f0` (GUESS) | `sse-steam-1-7-104` / `0x11e66f0` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e66f0.json` | matched | full | - |
 | `unmapped/support/Obj11e6730` | `Function11e6730` (GUESS) | `sse-steam-1-7-104` / `0x11e6730` / 71 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e6730.json` | matched | full | - |
+| `unmapped/support/Mesh11e6780_11e6780` | `Function11e6780` (GUESS) | `sse-steam-1-7-104` / `0x11e6780` / 131 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e6780.json` | matched | full | - |
 | `unmapped/support/FreeFunction_11e6810` | `Function11e6810` (GUESS) | `sse-steam-1-7-104` / `0x11e6810` / 188 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e6810.json` | matched | full | - |
 | `skyrim_shared/pathfinding/BSNavmesh11e6ed0` | `BSNavmesh::Function11e6ed0` (GUESS) | `sse-steam-1-7-104` / `0x11e6ed0` / 471 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x11e6ed0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/BSNavmesh` | `BSNavmesh::GetGridCellCount` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x11e70b0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11e70b0.json` | matched | full | - |
@@ -82478,6 +82481,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/pathfinding/BSNavmeshEdgeExtraInfo_124afe0` | `Function124afe0` (GUESS) | `sse-steam-1-7-104` / `0x124afe0` / 49 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x124afe0.json` | matched | full | - |
 | `unmapped/support/Obj124b020` | `Function124b020` (GUESS) | `sse-steam-1-7-104` / `0x124b020` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x124b020.json` | matched | full | - |
 | `unmapped/support/LocalObj11e5ef0_124b240` | `Function124b240` (GUESS) | `sse-steam-1-7-104` / `0x124b240` / 503 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x124b240.json` | matched | full | - |
+| `unmapped/support/PathWalk_124ccd0` | `Function124ccd0` (GUESS) | `sse-steam-1-7-104` / `0x124ccd0` / 131 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x124ccd0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_124f3a0` | `Function124f3a0` (GUESS) | `sse-steam-1-7-104` / `0x124f3a0` / 194 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x124f3a0.json` | matched | full | - |
 | `unmapped/support/Owner124f470` | `Function124f470` (GUESS) | `sse-steam-1-7-104` / `0x124f470` / 35 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x124f470.json` | matched | full | - |
 | `unmapped/support/Owner124f470` | `Function124f4a0` (GUESS) | `sse-steam-1-7-104` / `0x124f4a0` / 35 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x124f4a0.json` | matched | full | - |
