@@ -1,0 +1,102 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; fo4-private through the merged unit of 0x145af0; the included shared headers, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the constructor and InitializeData repeat the merged units of 0x1457e0 and 0x145af0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// The form bases, the components, BGSPickupPutdownSounds and the CreateImpl body: from ConcreteFormFactory_268480.h and the headers it includes, labelled there
+// AlchemyItem, MagicItem: STANDIN EXE_RTTI; the product named by the factory's type descriptor, with its bases and their offsets. Declared here because no merged header has them on the shared form bases
+// AlchemyItem::AlchemyItem, MagicItem::MagicItem: EXE_RTTI; the constructors take the class names
+// AlchemyItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission)
+// Sibling source: fo4-private@1b765c70 src/Shared/Magic/AlchemyItem.cpp:20
+// Effect, EffectSetting, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
+// AlchemyItemData, costOverride, flags, addictionItem, addictionChance, consumptionSound, data, messageIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// effects, hostileCount, avEffectSetting, preloadCount, preloadItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kAlchemyItemFormType: GUESS(low); the AlchemyItem form type, which the shared enumeration leaves out
+// Adapted bodies: AlchemyItem::AlchemyItem and InitializeData, from the merged units of 0x1457e0 (skyrim_shared/magic/AlchemyItem_1457e0.cpp) and 0x145af0 (skyrim_shared/magic/AlchemyItem_145af0.cpp)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "ConcreteFormFactory.h"
+#include "ConcreteFormFactory_268480.h"
+
+class Effect;
+class EffectSetting;
+class SpellItem;
+
+// The form type of an alchemy item: potions, poisons and food.
+constexpr FormType kAlchemyItemFormType = static_cast<FormType>(0x2E);
+
+// Anything that carries magic effects.
+class MagicItem :
+    public TESBoundObject,
+    public TESFullName,
+    public BGSKeywordForm
+{
+public:
+    MagicItem();                     // callee at 0x14fff0, declared only
+    ~MagicItem() override;           // 00
+    void InitializeData() override;  // 04, callee at 0x1500b0, declared only
+
+    BSTArray<Effect*> effects;          // 58
+    std::int32_t      hostileCount;     // 70
+    EffectSetting*    avEffectSetting;  // 78
+    std::uint32_t     preloadCount;     // 80
+    void*             preloadItem;      // 88
+};
+static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
+
+// What an alchemy item adds to its magic effects.
+struct AlchemyItemData
+{
+    AlchemyItemData() :
+        costOverride(-1),
+        flags(0),
+        addictionItem(nullptr),
+        addictionChance(0.0f),
+        consumptionSound(nullptr)
+    {}
+
+    std::int32_t            costOverride;      // 00
+    std::uint32_t           flags;             // 04
+    SpellItem*              addictionItem;     // 08
+    float                   addictionChance;   // 10
+    BGSSoundDescriptorForm* consumptionSound;  // 18
+};
+static_assert(sizeof(AlchemyItemData) == 0x20, "AlchemyItemData size");
+
+class AlchemyItem :
+    public MagicItem,
+    public TESModelTextureSwap,
+    public TESIcon,
+    public BGSMessageIcon,
+    public TESWeightForm,
+    public BGSEquipType,
+    public BGSDestructibleObjectForm,
+    public BGSPickupPutdownSounds
+{
+public:
+    // Records the form type and gives the item's own data the start values; the separate copy is at 0x1457e0.
+    AlchemyItem()
+    {
+        formType = kAlchemyItemFormType;
+        InitializeData();
+    }
+    ~AlchemyItem() override;  // 00
+
+    // Resets the item's own data, then the magic effects; the separate copy is at 0x145af0.
+    void InitializeData() override  // 04
+    {
+        data.costOverride = -1;
+        data.flags = 0;
+        data.addictionItem = nullptr;
+        data.addictionChance = 0.0f;
+        data.consumptionSound = nullptr;
+        MagicItem::InitializeData();
+    }
+
+    AlchemyItemData data;         // 138
+    TESIcon         messageIcon;  // 158
+};
+static_assert(offsetof(AlchemyItem, data) == 0x138, "AlchemyItem::data offset");
+static_assert(offsetof(AlchemyItem, messageIcon) == 0x158, "AlchemyItem::messageIcon offset");
+static_assert(sizeof(AlchemyItem) == 0x168, "the allocation size the creator requests");
