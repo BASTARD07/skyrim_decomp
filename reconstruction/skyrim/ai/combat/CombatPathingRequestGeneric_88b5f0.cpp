@@ -13,7 +13,8 @@
 
 namespace
 {
-    std::uint32_t HashName(const char* a_name)
+    // The hash of a name.
+    inline std::uint32_t HashName(const char* a_name)
     {
         std::uint32_t hash = 0;
         Function0ce2240(hash, a_name, false);
@@ -21,7 +22,7 @@ namespace
     }
 
     // The key: the name's hash combined with the two other keys.
-    std::uint32_t ComputeKey()
+    inline std::uint32_t ComputeKey()
     {
         const std::uint32_t name = HashName(Global1954428::text);
         return Function889a80() ^ Function861130() ^ name;
