@@ -5,6 +5,7 @@
 // 0xbc8690 BSResource::EntryDB_42eed0<BShkbHkxDB::DBTraits>::RemoveEntry
 // CI hash: 0xbc8690 ?RemoveEntry@?$EntryDB_42eed0@UDBTraits@BShkbHkxDB@@@BSResource@@UEAAHAEBUResourceKey_42eed0@2@PEAX@Z
 // Adapted bodies: none.
+// DBTraits_bc8690: GUESS(low); the name of this file pair
 // BShkbHkxDB, DBTraits: from EntryDB_246130.h, labelled there
 // EntryDB_42eed0, RemoveEntry, ResourceKey_42eed0: from EntryDB_42eed0.h, labelled there
 #include "DBTraits_bc8690.h"

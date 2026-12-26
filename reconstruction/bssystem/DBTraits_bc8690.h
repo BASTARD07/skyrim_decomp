@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; one more instance of the template in EntryDB_42eed0.h.
 // Adapted bodies: none.
+// DBTraits_bc8690: GUESS(low); the name of this file pair
 // BShkbHkxDB, DBTraits: from EntryDB_246130.h, labelled there
 // EntryDB_42eed0, RemoveEntry, ResourceKey_42eed0: from EntryDB_42eed0.h, labelled there
 #pragma once

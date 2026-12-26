@@ -1,17 +1,17 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: the same steps as the matched unit unmapped/support/FreeFunction_12761d0, on other data.
 // SPDX-License-Identifier: CC0-1.0
-// Function12760c0, Header_12760c0, String_12760c0, Entry_12760c0, IAllocatorFunctor_12760c0, HeapAllocator_12760c0, ArrayBase_12760c0, AllocatorFunctor_12760c0, EntryArray_12760c0, Iterator, Owner_12760c0, Set, Allocate, Reallocate, Deallocate, AppendIndex, Begin, End, Add, unk00, unk08, unk10, unk18, unk20, data, size, capacity, head, field28, text, allocator, ptr, unk138, entries, a_other, a_str, a_maxLen, a_count, a_itemSize, a_minimum, a_frontCount, a_shiftCount, a_backCount, a_functor, a_capacity, a_allocator, a_rhs, a_value, a_self, a_out, it, idx: GUESS(low)
+// Function12760c0, EntryHead_12760c0, String_12760c0, Entry_12760c0, IAllocatorFunctor_12760c0, HeapAllocator_12760c0, ArrayBase_12760c0, AllocatorFunctor_12760c0, EntryArray_12760c0, Iterator, Owner_12760c0, Set, Allocate, Reallocate, Deallocate, AppendIndex, Begin, End, Add, unk00, unk08, unk10, unk18, unk20, data, size, capacity, head, field28, text, allocator, ptr, unk138, entries, a_other, a_str, a_maxLen, a_count, a_itemSize, a_minimum, a_frontCount, a_shiftCount, a_backCount, a_functor, a_capacity, a_allocator, a_rhs, a_value, a_self, a_out, it, idx: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
 
-struct Header_12760c0
+struct EntryHead_12760c0
 {
-    Header_12760c0(const Header_12760c0& a_other);  // callee at 0x584b00
-    ~Header_12760c0();                              // callee at 0x125ad10
+    EntryHead_12760c0(const EntryHead_12760c0& a_other);  // callee at 0x584b00
+    ~EntryHead_12760c0();                              // callee at 0x125ad10
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
@@ -19,7 +19,7 @@ struct Header_12760c0
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20
 };
-static_assert(sizeof(Header_12760c0) == 0x28, "Header_12760c0 size");
+static_assert(sizeof(EntryHead_12760c0) == 0x28, "EntryHead_12760c0 size");
 
 struct String_12760c0
 {
@@ -39,7 +39,7 @@ static_assert(sizeof(String_12760c0) == 0x10, "String_12760c0 size");
 
 struct Entry_12760c0
 {
-    Header_12760c0 head;     // 00
+    EntryHead_12760c0 head;     // 00
     std::uint64_t  field28;  // 28
     String_12760c0 text;     // 30
 };

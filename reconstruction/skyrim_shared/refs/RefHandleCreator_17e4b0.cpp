@@ -2,11 +2,11 @@
 // Code origin: the same body as the matched RefHandleCreator<TESObjectREFR>::Create, instantiated for one more object type.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x17e4b0 RefHandleCreator<Object_17e4b0>::Create
-// CI hash: 0x17e4b0 ?Create@?$RefHandleCreator@VObject_17e4b0@@@@SA?AV?$RefHandle@VObject_17e4b0@@@@PEAVObject_17e4b0@@@Z
+// 0x17e4b0 RefHandleCreator<RefTarget_17e4b0>::Create
+// CI hash: 0x17e4b0 ?Create@?$RefHandleCreator@VRefTarget_17e4b0@@@@SA?AV?$RefHandle@VRefTarget_17e4b0@@@@PEAVRefTarget_17e4b0@@@Z
 // Adapted bodies: BSReadLockGuard and BSWriteLockGuard through bscore/BSReadWriteLock.h (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); the body of Create follows the merged unit RefHandleCreator_17e640.
 // RefHandleCreator, Create, RefHandle, TESObjectREFR, BSWriteLockGuard: from RefHandleCreator_17e640.h, labelled there
-// Object_17e4b0: STANDIN GUESS(low); the type is not identified
+// RefTarget_17e4b0: STANDIN GUESS(low); the type is not identified
 #include "RefHandleCreator_17e4b0.h"
 
 // The handle of the object. Without one, the first free slot is taken: its age goes up, it is marked in use and
@@ -44,4 +44,4 @@ RefHandle<T> RefHandleCreator<T>::Create(T* a_object)
 }
 
 
-template RefHandle<Object_17e4b0> RefHandleCreator<Object_17e4b0>::Create(Object_17e4b0*);
+template RefHandle<RefTarget_17e4b0> RefHandleCreator<RefTarget_17e4b0>::Create(RefTarget_17e4b0*);
