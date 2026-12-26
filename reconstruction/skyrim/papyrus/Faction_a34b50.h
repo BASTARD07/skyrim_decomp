@@ -9,7 +9,7 @@
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // g_processLists219e570, g_player3230778: GUESS(low); the names the merged units skyrim_shared/actors/Actor_6a50d0.h and Actor_a01e10.h use
 // ProcessLists::Function77fc80, AIProcess::Function6f5520, kText19a40d0, a_stackID, a_severity, IVirtualMachine::Slot01, Actor::unk30, Actor::unkEC, TESForm::unk08, ActorRefPtr, a_vm, a_stackId, a_self, a_handle, a_faction, a_arg3, a_arg4, a_actor, a_player, a_arg, a_victim, a_flag, a_str, Actor::kGuardBit, TESForm::unk1B, a_flags, a_bit: GUESS(low); IsGuard reads the kGuard bit through the bit-index helper of docs/matching-cookbook.md rule 16; the merged unit Actor_a01e10.h names the call at 0x6f5520 Function6f4520, after its .text section offset
-// TestBit: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
+// TestBit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once

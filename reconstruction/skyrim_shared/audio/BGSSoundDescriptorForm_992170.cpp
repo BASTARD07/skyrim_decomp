@@ -16,8 +16,8 @@ void BGSSoundDescriptorForm::PlayMenuSound()
     }
     BSSoundHandle sound;
     BSAudioManager::GetSingleton()->BuildSoundDataFromDescriptor(sound, *this, 0x10);
-    // Default object 0x97 is taken to be the output model menu sounds are played through (a guess).
-    BGSSoundOutput* output = static_cast<BGSSoundOutput*>(BGSDefaultObjectManager::GetDefaultObject(0x97));
+    // The default object at this place is the output model of the interface, so the form is a BGSSoundOutput.
+    BGSSoundOutput* output = static_cast<BGSSoundOutput*>(BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kInterfaceOutputModel));
     sound.SetOutputModel(output);
     sound.Play();
 }

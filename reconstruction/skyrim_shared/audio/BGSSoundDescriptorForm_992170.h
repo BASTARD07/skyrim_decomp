@@ -7,7 +7,8 @@
 // BSSoundHandle, BSAudioManager::BuildSoundDataFromDescriptor, BSSoundHandle::Play, BSSoundHandle::SetOutputModel, soundID, assumeSuccess, state: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAudioManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BGSSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its two bases are declared, the second is what the default object 0x97 is passed as
+// BGSSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its two bases are declared, the second is what the sound takes
+// BGSDefaultObjectManager::kInterfaceOutputModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that project names the place 151 of the default objects so
 // BSISoundDescriptor: from bsaudio/BSISoundDescriptor.h, labelled there
 // BSISoundOutputModel: from bsaudio/BSISoundOutputModel.h, labelled there
 // TESFile, TESForm: from declarations/TESForm.h, labelled there
@@ -53,9 +54,15 @@ public:
 class BGSDefaultObjectManager
 {
 public:
+    enum : std::uint32_t
+    {
+        kInterfaceOutputModel = 151
+    };
+
     static TESForm* GetDefaultObject(std::uint32_t a_index);
 };
 
+// An output model as a form of the game data: how a sound is sent to the speakers.
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel
 {
 };
