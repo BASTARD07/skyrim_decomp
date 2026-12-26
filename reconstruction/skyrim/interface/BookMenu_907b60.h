@@ -11,16 +11,18 @@
 // SimpleAnimationGraphManagerHolder::unk08, SimpleAnimationGraphManagerHolder::unk10: GUESS(low)
 // IMenu, GPtr, GFxMovieView, BSTEventSink, IAnimationGraphManagerHolder, BSTSingletonImplicit: declared and labelled in the included headers
 // BookMenu::unk7C, BookMenu::unk97: GUESS(low); filler words, called pad there in the community headers
+// tolower, a_ch: OBSERVED; a function of the C runtime
 // Adapted bodies: BSstristr, from f4blk_140120000_7_o2.cpp:155; RemapTable::RemapChar and the names of GetIMGTagFilename, from f4blk_141250000_9_o2.cpp:52.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <cctype>
 #include <cstring>
 
 #include "bsscript/Actor_6c5220.h"
 #include "skyrim/interface/IMenu.h"
+
+extern "C" __declspec(dllimport) int __cdecl tolower(int a_ch);
 
 extern const char g_imagePrefix196ffa4[];  // rva: 0x196ffa4
 
