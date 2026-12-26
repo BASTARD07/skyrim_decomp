@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function78d720@@YAXPEAUSelf_78d720@@_N@Z": {
+      "rva": 7919392,
+      "size": 379
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@URef_78d720@@@@SA_NAEBV?$BSPointerHandle@URef_78d720@@@@AEAV?$NiPointer@URef_78d720@@@@@Z": {
+      "rva": 1638272,
+      "size": null
+    },
+    "?LockForRead@ReadWriteLock_78d720@@QEAAXXZ": {
+      "rva": 13513296,
+      "size": null
+    },
+    "?HasType@ExtraDataList_78d720@@QEBA_NI@Z": {
+      "rva": 1405920,
+      "size": null
+    },
+    "?UnlockForRead@ReadWriteLock_78d720@@QEAAXXZ": {
+      "rva": 13514000,
+      "size": null
+    },
+    "?GetExtraObject@Ref_78d720@@QEAAXPEAUSmartPtr_78d720@@@Z": {
+      "rva": 3041040,
+      "size": null
+    },
+    "?Detach@Self_78d720@@QEAAX_N@Z": {
+      "rva": 7919120,
+      "size": null
+    },
+    "?SetExtraObject@ExtraDataList_78d720@@QEAAXPEAUSmartPtr_78d720@@@Z": {
+      "rva": 1522080,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URef_78d720@@@@@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1SmartPtr_78d720@@QEAA@XZ": {
+      "rva": 1555552,
+      "size": null
+    },
+    "??1?$NiPointer@URef_78d720@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    },
+    "??1ReadLockGuard_78d720@@QEAA@XZ": {
+      "rva": 1553808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function78d720@@YAXPEAUSelf_78d720@@_N@Z",
+        "rva": "0x78d720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@URef_78d720@@@@SA_NAEBV?$BSPointerHandle@URef_78d720@@@@AEAV?$NiPointer@URef_78d720@@@@@Z",
+        "rva": "0x18ff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForRead@ReadWriteLock_78d720@@QEAAXXZ",
+        "rva": "0xce3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasType@ExtraDataList_78d720@@QEBA_NI@Z",
+        "rva": "0x1573e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForRead@ReadWriteLock_78d720@@QEAAXXZ",
+        "rva": "0xce3510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtraObject@Ref_78d720@@QEAAXPEAUSmartPtr_78d720@@@Z",
+        "rva": "0x2e6710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Detach@Self_78d720@@QEAAX_N@Z",
+        "rva": "0x78d610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetExtraObject@ExtraDataList_78d720@@QEAAXPEAUSmartPtr_78d720@@@Z",
+        "rva": "0x1739a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URef_78d720@@@@@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SmartPtr_78d720@@QEAA@XZ",
+        "rva": "0x17bc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@URef_78d720@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ReadLockGuard_78d720@@QEAA@XZ",
+        "rva": "0x17b590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

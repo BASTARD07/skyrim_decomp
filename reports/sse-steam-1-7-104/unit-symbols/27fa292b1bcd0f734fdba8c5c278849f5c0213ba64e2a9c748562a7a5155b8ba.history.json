@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27fa292b1bcd0f734fdba8c5c278849f5c0213ba64e2a9c748562a7a5155b8ba.json",
+  "versions": [
+    {
+      "sha256": "27fa292b1bcd0f734fdba8c5c278849f5c0213ba64e2a9c748562a7a5155b8ba",
+      "base": null,
+      "added": [
+        "?Slot01@hkgpMesh__NearestFeaturePolicy_1151d30@@UEAAMPEBUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+        "?Distance_1121ec0@@YAMAEBUhkVector4@@000AEAU1@1@Z"
+      ]
+    }
+  ]
+}
