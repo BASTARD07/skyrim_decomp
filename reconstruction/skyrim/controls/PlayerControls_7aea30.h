@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; merged units; the pinned image listing).
 // Code origin: drafted from the pinned image listing and community declarations; the declaration of PlayerControls::DoAction in the shared header follows the cited sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_2_f4_mbsfixedstring-bsintrusiverefcounted.cpp:248
-// PlayerControls, BSInputDeviceManager, BSInputDeviceManager::IsGamepadEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerControls, BSInputDeviceManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSInputDeviceManager::Functioncf97b0: GUESS(low); as in the merged unit bsinput/BSInputDeviceManager_cf97b0.h
 // DEFAULT_OBJECT::kActionLeftRelease, DEFAULT_OBJECT::kActionRightInterrupt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem::CastingSource, MagicSystem::CastingSource::kLeftHand, MagicSystem::CastingSource::kRightHand, MagicSystem::CastingSource::kOther: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UI, UI::IsMenuOpen, a_menuName, InterfaceStrings, InterfaceStrings::dialogueMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -36,7 +37,8 @@ static_assert(offsetof(InterfaceStrings, dialogueMenu) == 0x98, "dialogue menu n
 class BSInputDeviceManager
 {
 public:
-    bool IsGamepadEnabled();  // callee at 0xcf97b0
+    // Whether the game runs on a Steam Deck or its gamepad is enabled, as the merged unit bsinput/BSInputDeviceManager_cf97b0.cpp reads it.
+    bool Functioncf97b0();  // callee at 0xcf97b0
 };
 
 extern UI*                   g_ui219e5c0;                   // data at 0x219e5c0

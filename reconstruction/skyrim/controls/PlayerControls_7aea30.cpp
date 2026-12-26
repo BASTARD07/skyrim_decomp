@@ -38,7 +38,7 @@ void PlayerControls::Function7aea30()
         attackBlockHandler->SetHeldStateActive(false);
     }
     if (g_ui219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->dialogueMenu)) {
-        notifyingHandlers = !g_inputDeviceManager3204b30->IsGamepadEnabled();
+        notifyingHandlers = !g_inputDeviceManager3204b30->Functioncf97b0();
     }
 }
 
