@@ -72816,8 +72816,12 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/LeafForwardf870a0` | `LeafForwardf870a0::Forward` (GUESS) | `sse-steam-1-7-104` / `0xf870a0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf870a0.json` | matched | family | open |
 | `unmapped/leaves/LeafForwardf870b0` | `LeafForwardf870b0::Forward` (GUESS) | `sse-steam-1-7-104` / `0xf870b0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf870b0.json` | matched | family | open |
 | `unmapped/leaves/LeafForwardf870c0` | `LeafForwardf870c0::Forward` (GUESS) | `sse-steam-1-7-104` / `0xf870c0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf870c0.json` | matched | family | open |
+| `unmapped/support/NiSequence_f87640` | `Functionf870d0` (GUESS) | `sse-steam-1-7-104` / `0xf870d0` / 284 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf870d0.json` | matched | full | - |
+| `unmapped/support/NiSequence_f87640` | `Functionf87430` (GUESS) | `sse-steam-1-7-104` / `0xf87430` / 163 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf87430.json` | matched | full | - |
+| `unmapped/support/NiSequence_f87640` | `Functionf874e0` (GUESS) | `sse-steam-1-7-104` / `0xf874e0` / 345 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf874e0.json` | matched | full | - |
 | `unmapped/support/NiSequence_f87640` | `Functionf87640` (GUESS) | `sse-steam-1-7-104` / `0xf87640` / 298 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf87640.json` | matched | full | - |
 | `unmapped/support/Objf87770` | `Functionf87770` (GUESS) | `sse-steam-1-7-104` / `0xf87770` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf87770.json` | matched | full | - |
+| `unmapped/support/NiSequence_f878d0` | `Functionf878d0` (GUESS) | `sse-steam-1-7-104` / `0xf878d0` / 284 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf878d0.json` | matched | full | - |
 | `unmapped/support/Objf879f0` | `Functionf879f0` (GUESS) | `sse-steam-1-7-104` / `0xf879f0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf879f0.json` | matched | full | - |
 | `gamebryo/nimain/NiTArrayf87a00` | `Functionf87a00` (GUESS) | `sse-steam-1-7-104` / `0xf87a00` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf87a00.json` | matched | full | - |
 | `gamebryo/nimain/NiTArrayf87a60` | `Functionf87a60` (GUESS) | `sse-steam-1-7-104` / `0xf87a60` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf87a60.json` | matched | full | - |
