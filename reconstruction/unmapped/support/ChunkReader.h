@@ -84,7 +84,7 @@ public:
 
 // Copies the next value, turns it around when the contents have the other byte order, and moves on.
 template <class T>
-void ChunkReader::Read(T& a_value)
+inline void ChunkReader::Read(T& a_value)
 {
     if (Has(sizeof(T))) {
         std::memcpy(&a_value, next, sizeof(T));
@@ -96,7 +96,7 @@ void ChunkReader::Read(T& a_value)
 }
 
 template <class T>
-void ChunkReader::ReadNumbers(T* a_values, std::size_t a_count)
+inline void ChunkReader::ReadNumbers(T* a_values, std::size_t a_count)
 {
     for (std::size_t i = 0; i < a_count; ++i) {
         Read(a_values[i]);
@@ -104,7 +104,7 @@ void ChunkReader::ReadNumbers(T* a_values, std::size_t a_count)
 }
 
 template <class T>
-void ChunkReader::ReadForm(T*& a_form)
+inline void ChunkReader::ReadForm(T*& a_form)
 {
     if (Has(sizeof(std::uint32_t))) {
         std::uint32_t id;

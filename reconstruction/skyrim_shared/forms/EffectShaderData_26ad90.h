@@ -110,7 +110,7 @@ struct EffectShaderData
     // Turns the record from the file's byte order into the machine's, or back.
     void SwapEndian();  // compared: 0x26ad90
 
-    std::uint8_t            unk00;                                            // 000; three unused bytes follow
+    std::uint8_t            unk00;                                            // 000; the reader of the record skips the three bytes after it
     D3DBLEND                membraneShaderSourceBlendMode;                    // 004
     D3DBLENDOP              membraneShaderBlendOperation;                     // 008
     D3DCMPFUNC              membraneShaderZTestFunction;                      // 00C
