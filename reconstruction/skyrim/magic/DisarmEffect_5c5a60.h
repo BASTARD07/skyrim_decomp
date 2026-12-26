@@ -1,5 +1,6 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_b_o2.cpp:137 (the unnamed Fallout 4 counterpart; opened after the draft, nothing was taken from it)
 // DisarmEffect, StaggerEffect, ActiveEffect, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, DisarmEffect::Update, a_delta, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

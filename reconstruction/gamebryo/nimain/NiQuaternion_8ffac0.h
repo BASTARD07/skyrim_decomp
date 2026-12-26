@@ -9,7 +9,8 @@
 
 #include "gamebryo/nimain/NiPoint3_675110.h"
 
-// Writes the rotation matrix of a unit quaternion: the inline body of the member that NiPoint3_675110.h declares.
+// Writes the rotation matrix of a unit quaternion. NiPoint3_675110.h only declares this member, for the functions of the image that
+// call it at 0x2fbdf0; this header is for those that have its steps in their own code.
 inline void NiQuaternion::ToRotation(NiMatrix3& a_matrix) const
 {
     const float tx = 2.0f * x;

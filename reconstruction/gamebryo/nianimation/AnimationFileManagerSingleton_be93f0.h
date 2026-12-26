@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and sizes; sibling sources; the pinned image listing).
-// Code origin: written from the listing; the four small bodies of AnimationFileInfo correspond to the sources named under Adapted bodies and were compared with them afterwards; names as labelled below
+// Code origin: written from the listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: AnimationFileInfo::packed, AnimationFileInfo::assign and AnimationFileInfo::operator= correspond to FileID::packed, FileID::assign and ID::operator= of the sister file cited below; AnimationFileInfo::operator== corresponds to ID::operator== of the solved reconstruction/bssystem/EntryDBBase_20bd20.h. The compared body follows neither.
+// Adapted bodies: none. The four small bodies of AnimationFileInfo are the same as FileID::packed, FileID::assign and ID::operator= of the sister file cited below, which was opened afterwards and gave names only, and as ID::operator== of the merged bssystem/EntryDBBase_20bd20.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140160240.cpp:31
 // AnimationFileManagerSingleton::~AnimationFileManagerSingleton, lockA, lockB, currentAnimation, AnimationFileInfo, crc32Filename, crc32Path, LoadedAnimation, fileInfo, counter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // extension: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community member is four characters, read here as one word

@@ -5,8 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:126 resembles QueuedFile::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // DestructibleObjectStage, DestructibleObjectData, health, numStages, flags, stages, replacementModelRefCount, preloadedReplacementModels: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedFile, QueuedFile::GetTotalChildrenCount, BSTask, IOTask, QueuedFile::parent, QueuedFile::children, state: CRASHLOGGER_PDB(59818@2026.10.24)
-// IO_TASK_PRIORITY: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_object, a_size, BSTask::IncRefCount, BSTask::DecRefCount, BSTask::refCount, kPreloadPriority, unk0C, taskData, memContext, a_priority, a_parent, unk06, unk14: GUESS(low)
+// a_object, a_size, BSTask::IncRefCount, BSTask::DecRefCount, BSTask::refCount, unk0C, taskData, memContext, a_priority, a_parent, unk06, unk14: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -19,11 +18,6 @@
 #include "skyrim_shared/forms/TESFullName_3c8410.h"
 
 struct DestructibleObjectStage;
-
-enum IO_TASK_PRIORITY : std::uint32_t
-{
-    kPreloadPriority = 5,
-};
 
 class BSTask
 {

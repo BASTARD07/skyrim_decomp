@@ -14,7 +14,7 @@
 // bhkCharRigidBodyController::GetWorldImpl, hkpCharacterRigidBody::listener: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // bhkCharacterRigidBody::~bhkCharacterRigidBody, bhkCharacterPointCollector, rigidBody, ignoredCollisionStartCollector: CRASHLOGGER_PDB(59818@2026.10.24); there rigidBody, an unnamed word and ignoredCollisionStartCollector are members of the character body, which is 0x20 bytes in the merged bshavok/bhkCharacterRigidBody_10df110.h
 // hkpCharacterRigidBody::sub_140ABA2D0: CRASHLOGGER_PDB(59818@2026.10.24); there a member of ahkpCharacterRigidBody
-// GetBhkWorld, RemoveListener, g_setting20d24e0, world, a_ptr, hkpRootCdPoint::unk2C, ::unk3C, hkpCharacterRigidBody::unk20, bhkCharRigidBodyController::unk368: GUESS(low)
+// RemoveListener, g_setting20d24e0, a_ptr, hkpRootCdPoint::unk2C, ::unk3C, hkpCharacterRigidBody::unk20, bhkCharRigidBodyController::unk368: GUESS(low)
 // a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -69,13 +69,6 @@ public:
 
     // The body that stands for the character, or null.
     hkpRigidBody* GetRigidBody() const { return GetCharacterBody() ? GetCharacterBody()->Functionb98910() : nullptr; }
-
-    // The engine wrapper of the world the body is in, or null.
-    bhkWorld* GetBhkWorld()
-    {
-        ahkpWorld* world = GetWorld1();
-        return world ? world->userData : nullptr;
-    }
 
     // Takes the listener off the character's body, under the write lock of the world the body is in.
     void RemoveListener()

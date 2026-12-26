@@ -7,7 +7,7 @@
 // a_mod: GUESS(low)
 // BGSDestructibleObjectForm::PreloadReplacementModels, BGSDestructibleObjectForm::QueueStagePreloads, QueuedFile, TESFullName::LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSKeyword: EXE_RTTI
-// a_files, a_form, a_fullName, a_object, a_priority, a_texture, a_type, BGSKeywordForm::unk14, TESDescription::unk08: GUESS(low)
+// kPreloadPriority, a_files, a_form, a_fullName, a_object, a_priority, a_texture, a_type, BGSKeywordForm::unk14, TESDescription::unk08: GUESS(low)
 // TESContainer::ContainerCanHoldForm, TESContainer::ContainerCanHoldType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IO_TASK_PRIORITY, TESTexture::ReadTextureData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDestructibleObjectForm, BGSKeywordForm, TESContainer, TESDescription, TESFullName, TESTexture: STANDIN EXE_RTTI
@@ -23,7 +23,12 @@ class BGSKeyword;
 class QueuedFile;
 struct ContainerObject;
 struct DestructibleObjectData;
-enum IO_TASK_PRIORITY : std::uint32_t;
+
+// How urgent the loading of a file is.
+enum IO_TASK_PRIORITY : std::uint32_t
+{
+    kPreloadPriority = 5,
+};
 
 // The parts a form is put together from. Of their own virtual functions only the destructors are declared.
 class TESFullName : public BaseFormComponent

@@ -37,7 +37,7 @@ __declspec(noinline) inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
     }
 
     constexpr std::uint32_t kFastSpinThreshold = 10000;
-    // The sleep counter stands in a small object of its own, as in the merged body.
+    // guess: the waiting step of the lock, an object that counts its short sleeps.
     struct
     {
         std::uint32_t uiCounter;

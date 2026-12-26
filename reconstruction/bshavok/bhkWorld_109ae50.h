@@ -125,6 +125,13 @@ public:
     virtual bool MoveToWorld(bhkWorld* a_world);  // 29
     virtual void RemoveFromCurrentWorld();       // 2A
 
+    // The engine wrapper of the world the object is in, or null.
+    bhkWorld* GetBhkWorld()
+    {
+        ahkpWorld* world = GetWorld1();
+        return world ? world->userData : nullptr;
+    }
+
     std::uint64_t unk18;  // 18
 };
 static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
@@ -173,8 +180,7 @@ public:
         return body ? &body->collidable : nullptr;
     }
 
-    // The filter the body collides with, or an empty one without a body. The body is the one this class has in the merged
-    // bshavok/bhkRigidBody.h, where the functions compared in bhkRigidBody_10568d0.cpp and bhkRigidBody_10572a0.cpp use it too.
+    // The filter the body collides with. It stays empty without a physics body or without collision data.
     CFilter GetCollisionFilter() const
     {
         const hkpLinkedCollidable* collidable = GetCollidable();
@@ -183,13 +189,6 @@ public:
             filter.filter = collidable->broadPhaseHandle.collisionFilterInfo;
         }
         return filter;
-    }
-
-    // The engine wrapper of the world the body is in, or null.
-    bhkWorld* GetBhkWorld()
-    {
-        ahkpWorld* world = GetWorld1();
-        return world ? world->userData : nullptr;
     }
 };
 

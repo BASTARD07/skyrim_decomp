@@ -11,7 +11,8 @@
 // speed, speedVariance, declination, declinationVariance, planarAngle, planarAngleVariance, initialColor, initialRadius, radiusVariance, lifeSpan, lifeSpanVariance: GUESS(low); as in the merged gamebryo/niparticle/NiPSysEmitter_fa0290.h
 // linkedObject: GUESS(low); as in the merged gamebryo/niparticle/NiPSysVolumeEmitter.h
 // NiPSysModifier::unk1C, NiPSysModifier::unk29, NiPSysModifier::unk2A, NiPSysModifier::unk2C, NiPSysEmitter::unk30, NiPSysEmitter::unk6C: GUESS(low)
-// emitterObjects, unk78, unk7C, a_size, a_dest, index, clone: GUESS(low)
+// emitterObjects: GUESS(low); as in the merged BSPSysArrayEmitter_fe1390.cpp and _fe11c0.h, which build and destroy this array as NiTPrimitiveArray
+// unk78, unk7C, a_size, a_dest, index, clone: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

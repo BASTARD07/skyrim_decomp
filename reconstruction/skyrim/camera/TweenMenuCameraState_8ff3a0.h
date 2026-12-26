@@ -9,7 +9,7 @@
 // TweenMenuCameraState, intialRotation, initialFOV, currentAddedRot, targetAddedRot, currentAddedFOV, targetAddedFOV, endingState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // cameraRoot, newRotation, newMatrix, update: GUESS(low)
 // g_setting20ba748, g_setting20ba730, g_setting20ba778, g_unk327560c: GUESS(low); guess: two turning speeds, the zoom speed and the seconds since the last frame
-// delta, step, rate, zoomStep: GUESS(low)
+// step, rate, zoomStep: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -46,12 +46,10 @@ static_assert(sizeof(TweenMenuCameraState) == 0x50, "TweenMenuCameraState size")
 inline void TweenMenuCameraState::UpdateInterpolation()
 {
     if (!(currentAddedRot == targetAddedRot)) {
-        const NiPoint2 delta = targetAddedRot - currentAddedRot;
-        NiPoint2       step = delta * g_unk327560c;
-        const float    rate = endingState ? g_setting20ba748.data.f : g_setting20ba730.data.f;
+        NiPoint2    step = (targetAddedRot - currentAddedRot) * g_unk327560c;
+        const float rate = endingState ? g_setting20ba748.data.f : g_setting20ba730.data.f;
         step.x *= rate;
         step.y *= rate;
-        // The difference is worked out again here, as in the cited sibling body.
         if (step.SqrLength() > (targetAddedRot - currentAddedRot).SqrLength()) {
             currentAddedRot = targetAddedRot;
         } else {

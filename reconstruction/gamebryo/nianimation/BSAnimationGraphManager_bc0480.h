@@ -6,8 +6,8 @@
 // BSAnimationGraphManager: STANDIN EXE_RTTI; partial views with their full base lists
 // BSAnimationGraphChannel, BShkbAnimationGraph: STANDIN EXE_RTTI; partial views, of BShkbAnimationGraph without its bases
 // BSAnimationGraphEvent, boundChannels, bumpedChannels, graphs, updateLock, BSAnimationGraphChannel::~BSAnimationGraphChannel, PollChannelUpdateImpl, ResetImpl, a_arg1, channelName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _capacity, _size, heap, local, data, size, empty, begin, end: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class builds it from an allocator base and a size base, its _capacity shares a word with the inline flag, and its begin and end give plain pointers; that they give a position object here follows the getters of the merged bscore/BSTArray_453750.cpp and bscore/SmallArrayEnd_1803d0.h
+// _capacity, _local, _size, heap, local, data, size, empty, begin, end: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class builds it from an allocator base and a size base, and its begin and end give plain pointers; that they give a position object here follows the getters of the merged bscore/BSTArray_453750.cpp and bscore/SmallArrayEnd_1803d0.h
 // BSTArrayIterator, pCurrent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_ptr, a_rhs: GUESS(low); spelled ptr and rhs in the sister source
 // sub_140AEF530, sub_140AEFD90: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -70,7 +70,7 @@ class BSTSmallArray
 {
 public:
     // The first entry, wherever the entries are stored.
-    T* data() { return _capacity < 0 ? _data.local : _data.heap; }
+    T* data() { return _local ? _data.local : _data.heap; }
     // The number of entries.
     std::uint32_t size() const { return _size; }
     // True when there is no entry.
@@ -80,7 +80,8 @@ public:
     // The position after the last entry, or of nothing when there is none.
     BSTArrayIterator<T> end() { return empty() ? nullptr : data() + size(); }
 
-    std::int32_t _capacity;  // 00; negative while the entries are stored inside
+    std::uint32_t _capacity : 31;  // 00:00
+    std::uint32_t _local : 1;      // 00:31, set while the entries are stored inside
     std::uint32_t unk04;     // 04
     union
     {
@@ -106,9 +107,9 @@ public:
 class BShkbAnimationGraph
 {
 public:
-    bool sub_140AEF530();
-    void sub_140AEFD90(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels);
-    void Functionbcf480(const bool& a_flag);
+    bool sub_140AEF530();                                                             // callee at 0xbcecb0
+    void sub_140AEFD90(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels);  // callee at 0xbcf570
+    void Functionbcf480(const bool& a_flag);                                          // callee at 0xbcf480
 };
 
 // Runs the behavior graphs of one holder; partial view.

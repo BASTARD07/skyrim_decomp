@@ -1,9 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: declarations only; the base classes are those of the image's run-time type information
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiNode: EXE_RTTI
 // children, DetachChild2, a_child: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot35 to Slot37: GUESS(low)
+// a_alphaGroupIndex: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiNode::OnVisible: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

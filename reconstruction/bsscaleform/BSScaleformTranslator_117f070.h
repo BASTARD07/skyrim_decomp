@@ -4,9 +4,8 @@
 // Adapted bodies: BSScaleformTranslator::Translate, from the sibling line below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422e0000_7_f4.cpp:74
 // GFxTranslator::GetCaps, GFxTranslator::OnWordWrapping, TranslateInfo, TranslateInfo::SetResult, key, result, instanceName, flags, BSTranslator, BSFixedStringW, BSScaleformTranslator, BSScaleformTranslator::Translate, translator, wwMode, a_translateInfo, a_resultText, a_resultLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// wcslen, wcscpy_s: OBSERVED; standard C library functions, declared here by their standard names
 // BSTranslator::GetTranslation, arTranslation, arKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSFixedStringW::Seteb1d20, BSFixedStringW::Geteb1be0, BSFixedStringW::data, BSFixedStringW::BSFixedStringW, a_text, a_flag, unk08, unk14, unk1C, unk00, unk20, capacity, freeCount, good, sentinel, entries, a_destination, a_count, a_source, translation, lookup, length, count, buffer, text, kMarker: GUESS(low)
+// BSFixedStringW::Seteb1d20, BSFixedStringW::Geteb1be0, BSFixedStringW::data, BSFixedStringW::BSFixedStringW, a_text, a_flag, unk08, unk14, unk1C, unk00, unk20, capacity, freeCount, good, sentinel, entries, translation, lookup, length, count, buffer, text, kMarker: GUESS(low)
 // a_desc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxTranslator, GFxState, GRefCountBase, GRefCountBaseStatImpl, GRefCountImpl: EXE_RTTI; the bases as the image's run-time type information records them
 // stateType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,13 +15,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cwchar>
 
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "thirdparty/scaleform/GRefCountNTSImpl.h"
-
-// The C library's wide string helpers.
-extern "C" std::size_t wcslen(const wchar_t* a_text);
-extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* a_destination, std::size_t a_count, const wchar_t* a_source);
 
 class GFxWStringBuffer;
 

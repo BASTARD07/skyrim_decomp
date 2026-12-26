@@ -50,6 +50,8 @@ class BSTSmartPointer
 public:
     // Starts out empty.
     BSTSmartPointer() : _ptr(nullptr) {}
+    // Declared only: a copy has to be counted.
+    BSTSmartPointer(const BSTSmartPointer& a_rhs);
     // The last owner deletes the object.
     ~BSTSmartPointer() { Release(_ptr); }
 
