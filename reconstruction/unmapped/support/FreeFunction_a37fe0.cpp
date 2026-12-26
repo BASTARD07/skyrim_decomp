@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a392a0.h, FreeFunction_a37690.h, FreeFunction_a392b0.h: labelled there.
+// Source exposure: mixed (the pinned image listing; through the included headers, labelled there, CommonLibSSE-NG declarations, of which no text stands in this file); NativeFunctionBase_a30a20.h, FreeFunction_a392a0.h, FreeFunction_a37690.h, FreeFunction_a392b0.h: labelled there.
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
 // 0xa37fe0 RegisterFormNatives

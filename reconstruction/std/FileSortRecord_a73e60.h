@@ -68,7 +68,7 @@ static_assert(sizeof(SortNumber_a73e60) == 0x18, "SortNumber_a73e60 size");
 // What is sorted: a record with the names of its files. The copy constructor is the implicit one.  // compared: 0xa74320
 struct FileSortRecord
 {
-    // NOTE: original assigns everything but the last flag; its body is accepted in unmapped/support/FreeFunction_a6de20.cpp.
+    // NOTE: original assigns everything but the last flag, as the accepted body of 0xa6de20 shows.
     FileSortRecord& operator=(const FileSortRecord& a_other);  // callee at 0xa6de20
     const char* GetFile() const;                                     // callee at 0xa6e040
 

@@ -7,13 +7,13 @@
 // TESForm::GetFullName: CRASHLOGGER_PDB(59818@2026.10.24)
 // formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CategoryMap, CategoryMap::unk00, CategoryMap::table, CategoryMap::Insert: GUESS(low) STANDIN
-// FxDelegateHandler::unk08, TESForm::unk00, TESForm::unk18, CraftingSubMenu::SetTitle, FormatString: GUESS(low)
+// FxDelegateHandler::unk08, TESForm::unk00, TESForm::unk18, CraftingSubMenu::SetTitle, FormatString, g_sentinel207b65c: GUESS(low)
 // ConstructibleObjectMenu::unk150, ConstructibleObjectMenu::unk158: GUESS(low); named by offset
 // ConstructibleObjectMenu::unk100, ConstructibleObjectMenu::categories, ConstructibleObjectMenu::unk148, ConstructibleObjectMenu::AddCategory, ConstructibleObjectMenu::PopulateEntryList: GUESS(low)
 // a_key, a_value, a_view, a_furniture, a_menuName, a_title, a_defaultObject, a_category, a_buffer, a_index, a_size, a_format, category, i, keyword, manager, replaced: GUESS(low)
 // Function1c8530, GetObject, objectInit, objects, Owner1c8530: from bsinput/Owner1c8530.h, labelled there
 // GFxValue, GetMember, Invoke, IsArray, IsObject, SetElement, SetMember: from bsscaleform/GFxValue.h, labelled there
-// Function293160, Function_293160, Entry293160, capacity, freeCount, lastFree, sentinel, entries: from unmapped/support/Function_293160.h, labelled there; g_sentinel207b65c: GUESS(low)
+// Function293160, Function_293160, Entry293160, capacity, freeCount, lastFree, sentinel, entries: from unmapped/support/Function_293160.h, labelled there
 // SettingT, data, s: from bsmain/SettingT.h, labelled there
 #pragma once
 
