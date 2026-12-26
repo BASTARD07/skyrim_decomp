@@ -20180,6 +20180,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/Leaf1e35c0` | `Leaf1e35c0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x1e35c0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1e35c0.json` | matched | family | open |
 | `skyrim_shared/forms/TESForm` | `TESForm::ClearData` (COMMUNITY) | `sse-steam-1-7-104` / `0x1e36b0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1e36b0.json` | matched | delta | open |
 | `skyrim_shared/forms/TESForm_1e36c0` | `TESForm::ClearDataComponent` (GUESS) | `sse-steam-1-7-104` / `0x1e36c0` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1e36c0.json` | matched | full | open |
+| `skyrim_shared/forms/TESForm_1e37d0` | `TESForm::Function1e37d0` (GUESS) | `sse-steam-1-7-104` / `0x1e37d0` / 6367 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1e37d0.json` | matched | full | - |
 | `skyrim_shared/world/TESWaterForm_1e50c0` | `TESWaterForm::Function1e50c0` (GUESS) | `sse-steam-1-7-104` / `0x1e50c0` / 211 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1e50c0.json` | matched | full | - |
 | `skyrim_shared/forms/TESForm_1e5650` | `TESForm::Function1e5650` (GUESS) | `sse-steam-1-7-104` / `0x1e5650` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1e5650.json` | matched | full | - |
 | `skyrim_shared/actors/Character_1e5680` | `Character::Function1e5680` (GUESS) | `sse-steam-1-7-104` / `0x1e5680` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1e5680.json` | matched | full | - |
@@ -22151,6 +22152,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/forms/BGSHazard_261f30` | `Function261f30` (GUESS) | `sse-steam-1-7-104` / `0x261f30` / 110 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x261f30.json` | matched | full | - |
 | `skyrim_shared/forms/BGSHazard_261fb0` | `BGSHazard::Function261fb0` (GUESS) | `sse-steam-1-7-104` / `0x261fb0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x261fb0.json` | matched | full | - |
 | `skyrim_shared/forms/BGSHazard` | `BGSHazard::InitializeData` (COMMUNITY) | `sse-steam-1-7-104` / `0x261fc0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x261fc0.json` | matched | label-only | open |
+| `skyrim_shared/forms/BGSHazard_2622f0` | `BGSHazard::Function2622f0` (GUESS) | `sse-steam-1-7-104` / `0x2622f0` / 368 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2622f0.json` | matched | full | - |
 | `skyrim_shared/forms/BGSHazard_262470` | `Function262470` (GUESS) | `sse-steam-1-7-104` / `0x262470` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x262470.json` | matched | full | - |
 | `skyrim_shared/forms/BGSHazard_2624a0` | `BGSHazard::Function2624a0` (GUESS) | `sse-steam-1-7-104` / `0x2624a0` / 42 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2624a0.json` | matched | full | - |
 | `skyrim_shared/forms/BGSHazard_2624d0` | `Function2624d0` (GUESS) | `sse-steam-1-7-104` / `0x2624d0` / 19 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2624d0.json` | matched | full | - |
@@ -22418,6 +22420,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/Leaf26aa90` | `Leaf26aa90::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x26aa90` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x26aa90.json` | matched | family | open |
 | `skyrim_shared/forms/ConcreteObjectFormFactory` | `Function26aaa0` (GUESS) | `sse-steam-1-7-104` / `0x26aaa0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x26aaa0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_26ab00` | `Function26ab00` (GUESS) | `sse-steam-1-7-104` / `0x26ab00` / 46 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x26ab00.json` | matched | full | - |
+| `skyrim_shared/forms/EffectShaderData_26ad90` | `Function26ad90` (GUESS) | `sse-steam-1-7-104` / `0x26ad90` / 1194 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x26ad90.json` | matched | full | - |
 | `skyrim_shared/forms/TESEffectShader_26b240` | `Function26b240` (GUESS) | `sse-steam-1-7-104` / `0x26b240` / 191 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x26b240.json` | matched | full | - |
 | `bsscript/TESEffectShader_26b310` | `Function26b310` (GUESS) | `sse-steam-1-7-104` / `0x26b310` / 181 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x26b310.json` | matched | full | - |
 | `unmapped/support/Obj26b3d0` | `Function26b3d0` (GUESS) | `sse-steam-1-7-104` / `0x26b3d0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x26b3d0.json` | matched | full | - |
