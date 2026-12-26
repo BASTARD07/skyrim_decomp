@@ -109972,7 +109972,13 @@
 {"id":"sse-steam-1-7-104-0x11a15b0","build_id":"sse-steam-1-7-104","rva":18486704,"size":226,"status":"matched","name":"Function11a15b0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a15b0.json","report":"reports/sse-steam-1-7-104/0x11a15b0.json"},
 {"id":"sse-steam-1-7-104-0x11a7b60","build_id":"sse-steam-1-7-104","rva":18512736,"size":165,"status":"matched","name":"Function11a7b60","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11a7b60.json","report":"reports/sse-steam-1-7-104/0x11a7b60.json"},
 {"id":"sse-steam-1-7-104-0x11ab040","build_id":"sse-steam-1-7-104","rva":18526272,"size":930,"status":"matched","name":"Function11ab040","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11ab040.json","report":"reports/sse-steam-1-7-104/0x11ab040.json"},
-{"id":"sse-steam-1-7-104-0x11ad650","build_id":"sse-steam-1-7-104","rva":18536016,"size":3645,"status":"matched","name":"Function11ad650","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11ad650.json","report":"reports/sse-steam-1-7-104/0x11ad650.json"}
+{"id":"sse-steam-1-7-104-0x11ad650","build_id":"sse-steam-1-7-104","rva":18536016,"size":3645,"status":"matched","name":"Function11ad650","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11ad650.json","report":"reports/sse-steam-1-7-104/0x11ad650.json"},
+{"id":"sse-steam-1-7-104-0x156960","build_id":"sse-steam-1-7-104","rva":1403232,"size":283,"status":"matched","name":"ExtraDataList::Function156960","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x156960.json","report":"reports/sse-steam-1-7-104/0x156960.json"},
+{"id":"sse-steam-1-7-104-0x3b00c0","build_id":"sse-steam-1-7-104","rva":3866816,"size":363,"status":"matched","name":"TESActorBase::Function3b00c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3b00c0.json","report":"reports/sse-steam-1-7-104/0x3b00c0.json"},
+{"id":"sse-steam-1-7-104-0x960e50","build_id":"sse-steam-1-7-104","rva":9834064,"size":360,"status":"matched","name":"DirectionHandler::Function960e50","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x960e50.json","report":"reports/sse-steam-1-7-104/0x960e50.json"},
+{"id":"sse-steam-1-7-104-0xd449e0","build_id":"sse-steam-1-7-104","rva":13912544,"size":245,"status":"matched","name":"GFxMovieRoot::Functiond449e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd449e0.json","report":"reports/sse-steam-1-7-104/0xd449e0.json"},
+{"id":"sse-steam-1-7-104-0xffe320","build_id":"sse-steam-1-7-104","rva":16769824,"size":323,"status":"matched","name":"BSProceduralLightningController::Functionffe320","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xffe320.json","report":"reports/sse-steam-1-7-104/0xffe320.json"},
+{"id":"sse-steam-1-7-104-0x1180c10","build_id":"sse-steam-1-7-104","rva":18353168,"size":349,"status":"matched","name":"GFxDrawTextManager::Function1180c10","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1180c10.json","report":"reports/sse-steam-1-7-104/0x1180c10.json"}
   ],
   "milestones": [
     {
@@ -110014,7 +110020,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-26T01:30:16Z",
+  "updated_at": "2026-12-26T01:31:00Z",
   "work_items": [
     {
       "id": "pin-target",
