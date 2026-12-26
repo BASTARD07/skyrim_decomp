@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// MarkupParser_e40fe0::GetNextAttributeValue, GetNextAttributeValue, AppendToBuf, AppendCharToBuf, SkipSpaces, Alloc, Realloc, IsFinished, IsEscapedChar, GetCurCharPtr, GetCurCharLen, SetHandleEscapes, GetChar, DecodeEscapedChar, pCurChar, pNextChar, pEnd, CurChar, HandleEscapes, pHeap, pBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// Heap_e40fe0, g_globalHeape40fe0, MarkupCharIter_e40fe0, MarkupParser_e40fe0, State_e40fe0, kStart, kError, kAttribute, kValue, kEndOfElement, state, iter, bufSize, bufPos, handle, prev, size, info, oldPtr, newSize, str, len, c, value, valueSz, found, quote, bufferUsed, vf00, vf01, vf02, vf03, vf04, vf05, vf06, vf07, vf08, vf09: GUESS(low); reads one attribute value of a tag
+// MarkupParser_e40fe0::GetNextAttributeValue, MarkupParser_e40fe0::SkipAttribute, SkipAttribute, GetNextAttributeValue, AppendToBuf, AppendCharToBuf, SkipSpaces, Alloc, Realloc, IsFinished, IsEscapedChar, GetCurCharPtr, GetCurCharLen, SetHandleEscapes, GetChar, DecodeEscapedChar, pCurChar, pNextChar, pEnd, CurChar, HandleEscapes, pHeap, pBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// g_alnumTable_e467a0, IsAlnum_e467a0, charCode, offset, Heap_e40fe0, g_globalHeape40fe0, MarkupCharIter_e40fe0, MarkupParser_e40fe0, State_e40fe0, kStart, kError, kAttribute, kValue, kEndOfElement, state, iter, bufSize, bufPos, handle, prev, size, info, oldPtr, newSize, str, len, c, value, valueSz, found, quote, bufferUsed, vf00, vf01, vf02, vf03, vf04, vf05, vf06, vf07, vf08, vf09: GUESS(low); reads and skips the attributes of a tag
 #pragma once
 
 #include <cstddef>
@@ -27,6 +27,20 @@ public:
 };
 
 extern Heap_e40fe0* g_globalHeape40fe0;  // external: 0x3275ae0
+
+extern const std::uint16_t g_alnumTable_e467a0[];  // data: 0x1a24260
+
+inline int IsAlnum_e467a0(wchar_t charCode)
+{
+    unsigned offset = g_alnumTable_e467a0[charCode >> 8];
+    if (offset == 0) {
+        return 0;
+    }
+    if (offset == 1) {
+        return 1;
+    }
+    return (g_alnumTable_e467a0[offset + ((charCode >> 4) & 15)] & (1 << (charCode & 15))) != 0;
+}
 
 // A position in the markup, with the character there already decoded.
 class MarkupCharIter_e40fe0
@@ -80,6 +94,7 @@ public:
     };
 
     bool GetNextAttributeValue(const wchar_t** value, std::size_t* valueSz);
+    void SkipAttribute();
 
 private:
     void SkipSpaces();                                    // callee at 0xe3e040
