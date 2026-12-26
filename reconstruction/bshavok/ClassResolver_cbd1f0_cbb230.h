@@ -13,7 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 #include "ClassResolver_cbd1f0.h"
 #include "Owneraa5f90.h"
