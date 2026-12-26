@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image and CrashLogger PDB names, through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the members are those of the merged Object1481b80.
+// Code origin: original reconstruction from the pinned image listing; the members up to the operation are those of the merged Object1481b80.
 // SPDX-License-Identifier: CC0-1.0
 // BufferedComposite130a390, Node130a390, Slot05, AsyncSlot00, AsyncSlot01: from Object130a390.h, labelled there
 // OnlineOperation_1482d20, bnet::impl::FixedString, bnet::impl::StdAllocator: from the included headers, labelled there

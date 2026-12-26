@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Buffer13434a0, Buffer1343500: declared and labelled in the included headers
-// Request_13436b0, RequestBase_13436b0, Primary_13436b0, Second_13436b0, Third_13436b0, Fourth_13436b0, address, body, inlineAddress, inlineBody, unk08, unk150, unk11C8: GUESS(low)
+// Request_13436b0, RequestBase_13436b0, Primary_13436b0, Second_13436b0, Third_13436b0, Fourth_13436b0, address, body, inlineAddress, inlineBody, unk08, unk150: GUESS(low)
 #pragma once
 
 #include "Buffer13434a0.h"

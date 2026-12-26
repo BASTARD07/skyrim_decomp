@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Connections_1347790, ConnectionsBase_1347790, ConnectionSink_1347790, Connection_1347790, Find, Function1347790, Function1348120, Slot00 to Slot03, unk08: GUESS(low)
+// Connections_1347790, ConnectionsBase_1347790, ConnectionSink_1347790, Connection_1347790, Find, Function1347790, Function1348120, Slot00 to Slot03: GUESS(low)
 #pragma once
 
 #include <cstddef>

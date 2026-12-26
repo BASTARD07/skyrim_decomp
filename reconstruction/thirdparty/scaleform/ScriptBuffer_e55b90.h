@@ -1,31 +1,19 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations through the included header; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and Fallout 4 sibling locations, through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GMemoryHeap, g_globalHeap: declared and labelled in the included header
-// GRefCountImplCore: CRASHLOGGER_PDB(59818@2026.10.24)
-// ScriptBuffer_e55b90, ScriptBufferBase_e55b90, refCount, unk10, unk20, data: GUESS(low)
+// GRefCountImplCore, g_globalHeap: from the included header, labelled there
+// ScriptBuffer_e55b90, ScriptBufferBase_e55b90, unk10, unk20, data: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bsscaleform/GMemoryHeap.h"
-
-class GRefCountImplCore
-{
-public:
-    virtual ~GRefCountImplCore();  // callee at 0xcf3100
-
-    std::int32_t refCount;  // 08
-};
+#include "GRefCountImplCore.h"
 
 class ScriptBufferBase_e55b90 : public GRefCountImplCore
 {
 public:
     ~ScriptBufferBase_e55b90() override {}
-
-    // Objects of the interface library live on its own heap.
-    static void operator delete(void* a_memory) { g_globalHeap->Free(a_memory); }
 
     std::uint64_t unk10;  // 10
 };

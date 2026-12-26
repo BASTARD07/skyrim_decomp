@@ -1,17 +1,16 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations through the included header; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and Fallout 4 sibling locations, through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GMemoryHeap, g_globalHeap: declared and labelled in the included header
-// GRefCountImplCore: CRASHLOGGER_PDB(59818@2026.10.24)
-// TextResources_e25800, Blocks_e25800, Pages_e25800, Lines_e25800, refCount, unk00, unk10, unk48, count, items, blocks, pages, lines, pagesC8, linesE8, unk98, unk108: GUESS(low); the merged Obje25250, Obje251c0 and Obje26fc0 have the same members
+// GRefCountImplCore, g_globalHeap: from the included header, labelled there
+// TextResources_e25800, Blocks_e25800, Pages_e25800, Lines_e25800, unk00, unk10, unk48, count, items, blocks, pages, lines, pagesC8, linesE8, unk98, unk108: GUESS(low); the merged Obje25250, Obje251c0 and Obje26fc0 have the same members
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bsscaleform/GMemoryHeap.h"
+#include "GRefCountImplCore.h"
 
-// Three arrays that differ in how they free their blocks.
+// Three array types. Each has a destructor of its own, and the three destructors do the same thing.
 struct Blocks_e25800
 {
     ~Blocks_e25800();  // callee at 0xe26fc0
@@ -42,22 +41,11 @@ struct Lines_e25800
     void**        items;  // 18
 };
 
-class GRefCountImplCore
-{
-public:
-    virtual ~GRefCountImplCore();  // callee at 0xcf3100
-
-    std::int32_t refCount;  // 08
-};
-
 class TextResources_e25800 : public GRefCountImplCore
 {
 public:
     TextResources_e25800();
     ~TextResources_e25800() override = default;  // compared: 0xe25800, as the deleting destructor
-
-    // Objects of the interface library live on its own heap.
-    static void operator delete(void* a_memory) { g_globalHeap->Free(a_memory); }
 
     std::uint64_t  unk10[3];  // 10
     Blocks_e25800  blocks;    // 28

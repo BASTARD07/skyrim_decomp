@@ -4,7 +4,7 @@
 // SkyrimScript, LatentPlayerMover, BSTSingletonImplicit, BGSActorCellEvent: EXE_RTTI; the image has the class in an unnamed namespace
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent, BSTSmartPointer, BSIntrusiveRefCounted: declared and labelled in the included headers
 // GetTeleportHelper: GUESS(low); the name that the merged callers at 0xa1ef60 and 0xa1f000 use
-// Timer_a228a0, InitializeFrequency, VirtualMachine_a228a0, CountedVirtualMachine_a228a0, startTicks, unk08, timer, vm, stackId, waiting: GUESS(low); the members are those that ProcessEvent at 0xa227b0 reads
+// Timer_a228a0, InitializeFrequency, VirtualMachine_a228a0, CountedVirtualMachine_a228a0, startTicks, unk08, timer, vm, stackId, waiting: GUESS(low); as in the merged skyrim/papyrus/LatentPlayerMover_a227b0.h, whose view has no constructor
 #pragma once
 
 #include <cstddef>
@@ -48,6 +48,7 @@ namespace SkyrimScript
 class LatentPlayerMover : public BSTEventSink<BGSActorCellEvent>, public BSTSingletonImplicit<LatentPlayerMover>
 {
 public:
+    // vm starts empty because the only object is static; the image does not set it.
     LatentPlayerMover()
     {
         Timer_a228a0::InitializeFrequency();
