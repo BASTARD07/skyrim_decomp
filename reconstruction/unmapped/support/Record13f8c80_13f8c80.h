@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Body13f8c80, Block13f8c80, FixedText13f8c80, Optional13f8c80, Data13f8c80, first, last, limit, count, items, unk00, length, text, value, hasValue, words, a_other, text0000, unk0048, unk0050, unk0058, numbers0060, text00C8, text01D8, text0238, text0358, text0478, text04D8, text05F8, unk0658, text0660, text06A8, text06F0, text0740, unk0790, unk0798, unk07A0, unk07B0, flags07C0, texts07D8, texts0918, texts0BB8, numbers0D58, unk0DC0, unk1368, unk1370, text1378, items1418, data5438, unk5748, Record13f8c80, body, buffer, Owner13f8c80: GUESS(low) STANDIN; original names are unknown
+// Body13f8c80, Block13f8c80, FixedText13f8c80, Optional13f8c80, Data13f8c80, first, last, limit, count, items, unk00, length, text, value, hasValue, words, a_other, text0000, unk0048, unk0050, unk0058, numbers0060, text00C8, text01D8, text0238, text0358, text0478, text04D8, text05F8, unk0658, text0660, text06A8, text06F0, text0740, unk0790, unk0798, unk07A0, unk07B0, flags07C0, texts07D8, texts0918, texts0BB8, numbers0D58, unk0DC0, unk1368, unk1370, text1378, items1418, data5438, unk5748, Record13f8c80, body, buffer: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include <cstddef>
@@ -99,8 +99,3 @@ struct Record13f8c80
 };
 static_assert(offsetof(Record13f8c80, buffer) == 0x5750, "Record13f8c80::buffer offset");
 static_assert(sizeof(Record13f8c80) == 0x5768, "Record13f8c80 size");
-
-// Holds the unit's name only; the function itself is the standard library's.
-class Owner13f8c80
-{
-};

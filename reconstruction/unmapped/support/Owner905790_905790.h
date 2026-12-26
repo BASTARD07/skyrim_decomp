@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner905790, Owner905790::PushBack, Value905790, IsManaged, ObjectInterface905790, ObjectAddRef, Resize, DestroyValues905220, Reserve905c70, objectInterface, type, data, size, capacity, a_heap, a_capacity, a_count, a_newSize, a_other, a_value, a_data: GUESS(low) STANDIN; original names are unknown
+// Owner905790, Owner905790::PushBack, Owner942700, Owner942700::PushBack, Owner942700::values, unk00, Value905790, IsManaged, ObjectInterface905790, ObjectAddRef, Resize, DestroyValues905220, Reserve905c70, objectInterface, type, data, size, capacity, a_heap, a_capacity, a_count, a_newSize, a_other, a_value, a_data: GUESS(low) STANDIN; original names are unknown
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -65,3 +65,15 @@ public:
 };
 static_assert(offsetof(Owner905790, size) == 0x08, "Owner905790::size offset");
 static_assert(offsetof(Owner905790, capacity) == 0x10, "Owner905790::capacity offset");
+
+// An object that keeps a list of script values.
+class Owner942700
+{
+public:
+    // Adds the value at the end of the list.
+    void PushBack(const Value905790& a_value);  // compared: 0x942700
+
+    std::uint8_t unk00[8];  // 00
+    Owner905790  values;    // 08
+};
+static_assert(offsetof(Owner942700, values) == 0x08, "Owner942700::values offset");

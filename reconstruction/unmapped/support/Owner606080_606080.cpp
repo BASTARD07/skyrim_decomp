@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x606080 Owner606080::Finish
+// 0x607170 Owner606080::OnFinished
 // CI hash: 0x606080 ?Finish@Owner606080@@QEAAX_N@Z
+// CI hash: 0x607170 ?OnFinished@Owner606080@@SAXPEAX_N@Z
 // Adapted bodies: none
 #include "Owner606080_606080.h"
 
@@ -23,4 +25,10 @@ void Owner606080::Finish(bool a_succeeded)
         callback(outcome, error, unk90);
     }
     SetListeners605bc0(nullptr, nullptr);
+}
+
+// Passes the outcome of the finished operation on to the shared object.
+void Owner606080::OnFinished(void*, bool a_succeeded)
+{
+    g_owner3220818->Finish(a_succeeded);
 }

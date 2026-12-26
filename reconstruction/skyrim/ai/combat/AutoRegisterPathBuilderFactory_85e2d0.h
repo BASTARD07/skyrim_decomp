@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; Fallout 4 sibling bodies seen only as scan results).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_3_f4.cpp:173 resembles RequestPtr::RequestPtr (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)

@@ -16,14 +16,10 @@ struct Patha6e0b0
 {
     Patha6e0b0() : text(nullptr), length(0), capacity(0) {}
 
-    // The room goes away with the object, so only the pointer to it is cleared. The game also has this destructor as a function of
-    // its own, at 0x19aa10, and that one makes the same test; the merged FixedString260 (bhkRigidBody_10572a0.h) is the same class.
-    ~Patha6e0b0()
-    {
-        if (text) {
-            text = nullptr;
-        }
-    }
+    // Forgets the text; its room goes away with the object. Written as in the merged BGSSaveLoadManager_6273f0.h, which has the same
+    // class. The function of the game at 0x19aa10 does the same after a test of the pointer; what that test is for is not known, and
+    // the function compared here does not show it.
+    ~Patha6e0b0() { text = nullptr; }
 
     // noexcept: this function's exception data has no change of state for this call, and the callee has no exception data.
     void Format1c9390(const char* a_format, ...) noexcept;  // callee at 0x1c9390

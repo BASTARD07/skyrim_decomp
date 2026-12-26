@@ -1,7 +1,8 @@
 // Source exposure: mixed (a class name from the CrashLogger map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TileList1612ed0, Function1613100, SelectRow, column, row, tileHeight, kColumns, unk00: GUESS(low) STANDIN; the class CrashLogger names InfiniteList, a page of tiles with four in a row
+// TileList1612ed0, Function1613100, SelectRow, column, row, tileHeight, kColumns, unk00: GUESS(low) STANDIN; a page of tiles with four in a row
+// InfiniteList: CRASHLOGGER_PDB(59818@2026.10.24); the name of TileList1612ed0 there
 // ScrollMove1612ed0, StartTo, position, from, to, active, duration, elapsed, unk18, a_target, Function1612ed0, a_list, a_scroll, a_row, a_index: GUESS(low)
 #pragma once
 

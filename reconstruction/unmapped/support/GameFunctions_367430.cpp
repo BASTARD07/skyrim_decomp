@@ -17,6 +17,7 @@ bool GameFunctions::GetReplacedItemType(const SCRIPT_PARAMETER* a_paramInfo, Scr
     if (Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
                                 a_locals, &itemSlot)) {
         result = true;
+        // Every condition function takes its two parameters as untyped pointers; this one's first is the slot number itself.
         ConditionFunctions367430::GetReplacedItemType(
             a_thisObj, reinterpret_cast<void*>(static_cast<std::intptr_t>(itemSlot)), nullptr, a_result);
         if (Script_tls_0x600) {

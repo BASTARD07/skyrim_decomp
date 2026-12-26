@@ -35,7 +35,7 @@ struct Registry810250
 };
 static_assert(offsetof(Registry810250, flags) == 0x38, "Registry810250::flags offset");
 
-// noexcept: the exception data of the constructor has no state for this call.
+// noexcept: the exception data of the constructor has no state for this call, and the callee has no exception data.
 Registry810250* GetRegistry810fc0() noexcept;  // callee at 0x810fc0
 
 // A flag with a name.

@@ -11,7 +11,7 @@ void Function116eb60(const PooledName116eb60& a_menu, std::uint32_t a_type, bool
 {
     AutoMemContext context(kInterfaceMemory116eb60);
     if (g_messageQueue21a05c0) {
-        MenuMessageData116eb60* data = g_interfaceNames21a05c8->messageData.Create();
+        MenuMessageData116eb60* data = CreateMessageData62e6a0(g_interfaceNames21a05c8->messageData);
         data->flag = a_flag;
         g_messageQueue21a05c0->AddMessage(a_menu, a_type, data);
     }

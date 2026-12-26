@@ -21,12 +21,8 @@ public:
     {
     }
 
-    ~ShortText12a3870()
-    {
-        text = nullptr;
-        length = 0;
-        capacity = 0;
-    }
+    // Forgets the text; its room goes away with the object.
+    ~ShortText12a3870() { text = nullptr; }
 
     const char* Get() const { return text ? text : g_emptyText1b58020; }
 

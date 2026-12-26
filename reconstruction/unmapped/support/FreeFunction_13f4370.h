@@ -26,7 +26,7 @@ struct Pieces13f4370
 {
     ~Pieces13f4370() { Clear(); }
 
-    // noexcept: the exception data has no state for this call.
+    // noexcept: this function's exception data has no state for this call, and the callee has no exception data.
     void Clear() noexcept;  // callee at 0x1404510
 
     Block13f4370  block;          // 0000

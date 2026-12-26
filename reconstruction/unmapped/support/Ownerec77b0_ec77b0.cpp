@@ -9,7 +9,7 @@
 namespace
 {
     // Gives the memory of a file back to where the flags say that it came from.
-    void FreeFile(File_ec77b0* a_file, std::uint32_t a_flags)
+    inline void FreeFile(File_ec77b0* a_file, std::uint32_t a_flags)
     {
         if (a_flags & Ownerec77b0::kPooled) {
             FreePooled_edba70(a_file);

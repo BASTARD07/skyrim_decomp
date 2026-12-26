@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; Fallout 4 PDB names; 2013 Skyrim map names through SweptShape_56b580.h; the pinned image listing).
+// Source exposure: mixed (community headers; Fallout 4 PDB names; 2013 Skyrim map names through SweptShape_56b580.h; the pinned image listing; Fallout 4 sibling bodies seen only as scan results).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)

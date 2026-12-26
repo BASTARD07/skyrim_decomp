@@ -1,11 +1,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CriticalSection1187a20, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, EnterCriticalSection, a_section, LeaveCriticalSection, SectionGuard1187a20, section, ViewObject1187a20, Unk_00, Unk_01, Release, TextureDevice1187a20, ReleaseLater, a_view, ReleasePending, unk000, ListLink11a3d60, textures, unk630, lock, TextureBase1187a20, a_textures, Unlink, RemoveLink1187a20, a_link, link, prev, next, unk08, unk20, TextureShape1187a20, unk00, Texture1187a20, a_device, shape, device, texture, shaderView: GUESS(low) STANDIN; original names are unknown
+// CriticalSection1187a20, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, EnterCriticalSection, a_section, LeaveCriticalSection, SectionGuard1187a20, section, ViewObject1187a20, Unk_00, Unk_01, Release, TextureDevice1187a20, ReleaseLater, a_view, ReleasePending, unk000, ListLink11a3d60, textures, unk630, lock, TextureBase1187a20, a_textures, Unlink, RemoveLink1187a20, a_link, link, prev, next, unk08, unk20, TextureShape1187a20, unk00, unk04, unk0C, unk10, unk14, unk18, unk1C, unk24, unk28, Texture1187a20, a_device, shape, device, texture, shaderView: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "FreeFunction_11a3d60.h"
 
@@ -56,7 +57,6 @@ public:
 static_assert(offsetof(TextureDevice1187a20, textures) == 0x620, "TextureDevice1187a20::textures offset");
 static_assert(offsetof(TextureDevice1187a20, lock) == 0x640, "TextureDevice1187a20::lock offset");
 
-// The part that every texture has.
 // Takes a link out of its list.
 inline void RemoveLink1187a20(ListLink11a3d60& a_link)
 {
@@ -66,6 +66,7 @@ inline void RemoveLink1187a20(ListLink11a3d60& a_link)
     a_link.prev = nullptr;
 }
 
+// The part that every texture has.
 class TextureBase1187a20
 {
 public:
@@ -86,17 +87,36 @@ public:
 };
 static_assert(sizeof(TextureBase1187a20) == 0x38, "TextureBase1187a20 size");
 
-// Size, format and the like of a texture.
+// guess: size, format and the like of a texture.
 struct TextureShape1187a20
 {
-    std::uint32_t unk00[11];  // 00
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
+    std::uint32_t unk20;  // 20
+    std::uint32_t unk24;  // 24
+    std::uint32_t unk28;  // 28
 };
 static_assert(sizeof(TextureShape1187a20) == 0x2C, "TextureShape1187a20 size");
 
 class Texture1187a20 : public TextureBase1187a20
 {
 public:
-    explicit Texture1187a20(TextureDevice1187a20* a_device);
+    // Makes an empty texture and puts it into the list of the device.
+    explicit Texture1187a20(TextureDevice1187a20* a_device) :
+        TextureBase1187a20(&a_device->textures),
+        device(a_device),
+        texture(nullptr),
+        shaderView(nullptr)
+    {
+        std::memset(&shape, 0, sizeof(shape));
+    }
+
     // Lets go of both views and leaves the list of the device.
     ~Texture1187a20() override;  // compared: 0x1187a20
 

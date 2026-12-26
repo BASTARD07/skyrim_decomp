@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and one community source file; CrashLogger PDB names, none taken; run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers and one community source file; CrashLogger PDB names, none taken; run-time type information; the pinned image listing; Fallout 4 sibling bodies seen only as scan results).
 // Code origin: original reconstruction from the pinned image listing; class names and members after the community headers, reduced to what the compared functions need; two bodies are adapted, see Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

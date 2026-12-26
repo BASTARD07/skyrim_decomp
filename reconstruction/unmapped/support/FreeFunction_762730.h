@@ -5,7 +5,7 @@
 // UserEvents::jump, UserEvents::sneak, UserEvents::hotkey2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/U/UserEvents.h at 0x78, 0x90 and 0x250
 // BSFixedString, data, unk00, unk80, unk98: GUESS(low) STANDIN
 // EmptyString17eed0: GUESS(low); returns the shared empty string
-// ControlCode762730, kFirst, kSecond, kThird, ControlName762730, a_code, g_userEvents32048d0, Manager762730, g_manager3245338, Function931870, a_manager, a_control, Function762730: GUESS(low) STANDIN
+// ControlCode762730, kFirst762730, kSecond762730, kThird762730, ControlName762730, a_code, g_userEvents32048d0, Manager762730, g_manager3245338, Function931870, a_manager, a_control, Function762730: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -10,10 +10,9 @@
 void Function124ebe0(Joiner124ebe0& a_joiner)
 {
     for (std::uint32_t i = 0; i < a_joiner.seamCount; ++i) {
-        const Seam124ebe0& seam = *a_joiner.seams[i];
-        if (seam.firstTriangle != kNoTriangle124ebe0 && seam.secondTriangle != kNoTriangle124ebe0) {
-            JoinFirst124ebe0(*a_joiner.mesh, *a_joiner.seams[i]);
-            JoinSecond124ebe0(*a_joiner.mesh, *a_joiner.seams[i]);
+        if (a_joiner.seams[i]->firstTriangle != kNoTriangle124ebe0 && a_joiner.seams[i]->secondTriangle != kNoTriangle124ebe0) {
+            a_joiner.mesh->triangles[a_joiner.seams[i]->firstTriangle].SetNeighbor(a_joiner.seams[i]->firstEdge, a_joiner.seams[i]->secondTriangle);
+            a_joiner.mesh->triangles[a_joiner.seams[i]->secondTriangle].SetNeighbor(a_joiner.seams[i]->secondEdge, a_joiner.seams[i]->firstTriangle);
         }
     }
 }

@@ -14,7 +14,7 @@
 class Owner9ed350 : public TableStoreLeaf1496cd0
 {
 public:
-    Owner9ed350();  // stand-in: defined in the .cpp, so that the class and its destructor exist
+    Owner9ed350();  // stand-in: defined in the .cpp so the compiler emits the class's vtable and destructor
 
     // No destructor is declared; the one the class gets by itself is compared: 0x9ed350
 

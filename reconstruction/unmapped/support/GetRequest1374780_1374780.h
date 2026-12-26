@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Callback1374780, OwnedCallback1374780, a_other, callback, release, Unk_01, Unk_02, Clone, GetRequest1374780, Request13dba50, a_host, a_port, a_path, Body13dba50, a_body, a_callback, a_enabled: GUESS(low) STANDIN; original names are unknown
+// Callback1374780, OwnedCallback1374780, a_other, callback, release, Unk_01, Unk_02, Clone, GetRequest1374780, Request13dba50, a_host, a_port, a_path, Body13dba50, a_body, a_callback, a_enabled, Function1374620: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include "Request13dba50_13dba50.h"
@@ -42,3 +42,7 @@ public:
 };
 static_assert(offsetof(GetRequest1374780, callback) == 0x21FC0, "GetRequest1374780::callback offset");
 static_assert(sizeof(GetRequest1374780) == 0x21FD0, "GetRequest1374780 size");
+
+// Creates a request in memory from the global hooks.
+// compared: 0x1374620
+GetRequest1374780* Function1374620(const char* const& a_host, const std::uint16_t& a_port, const char* const& a_path, Body13dba50* a_body, const Callback1374780& a_callback);

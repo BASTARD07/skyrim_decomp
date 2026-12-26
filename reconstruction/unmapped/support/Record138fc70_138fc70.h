@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Value138fc70, a_other, first, last, limit, count, numbers, Record138fc70, word00, word02, first, second, Owner138fc70: GUESS(low) STANDIN; original names are unknown
+// Value138fc70, a_other, first, last, limit, count, numbers, Record138fc70, word00, word02, first, second: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include <cstddef>
@@ -39,8 +39,3 @@ struct Record138fc70
 };
 static_assert(offsetof(Record138fc70, second) == 0x38, "Record138fc70::second offset");
 static_assert(sizeof(Record138fc70) == 0x68, "Record138fc70 size");
-
-// Holds the unit's name only; the function itself is the standard library's.
-class Owner138fc70
-{
-};

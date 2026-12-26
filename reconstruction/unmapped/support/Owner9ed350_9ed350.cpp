@@ -7,5 +7,6 @@
 #include "Owner9ed350_9ed350.h"
 
 // The compared function is the destructor the class gets by itself: it gives up both objects, the second one first.
-// The constructor is a stand-in; it is defined here so that the class and its destructor exist.
+// The constructor below is a stand-in that makes the compiler emit the class and its destructor, as in the merged
+// bsinput/ButtonEvent_7b1690.cpp. The class declares no destructor: one that it declared would store its own vtable first.
 Owner9ed350::Owner9ed350() = default;

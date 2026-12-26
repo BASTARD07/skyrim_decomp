@@ -16,6 +16,7 @@ void Functiondc0370(const GASFnCall& a_call)
         index = static_cast<std::int32_t>(a_call.Arg(0).ToNumber(a_call.environment));
     }
     if (static_cast<std::uint32_t>(index) < movie->GetMouseCount()) {
+        // BUG: original reads the state without a test; it is null when the movie has more mice than it keeps states for.
         a_call.result->SetNumber(movie->GetMouseState(index)->buttons);
     }
 }

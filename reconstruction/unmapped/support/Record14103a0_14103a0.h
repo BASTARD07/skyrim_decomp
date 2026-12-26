@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Body14103a0, Text14103a0, first, last, limit, length, text, a_other, text000, text820, text860, text900, unk960, Record14103a0, body, unk968, unk96C, Owner14103a0: GUESS(low) STANDIN; original names are unknown
+// Body14103a0, Text14103a0, first, last, limit, length, text, a_other, text000, text820, text860, text900, unk960, Record14103a0, body, unk968, unk96C: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include <cstddef>
@@ -49,8 +49,3 @@ struct Record14103a0
 };
 static_assert(offsetof(Record14103a0, unk96C) == 0x96C, "Record14103a0::unk96C offset");
 static_assert(sizeof(Record14103a0) == 0x970, "Record14103a0 size");
-
-// Holds the unit's name only; the function itself is the standard library's.
-class Owner14103a0
-{
-};

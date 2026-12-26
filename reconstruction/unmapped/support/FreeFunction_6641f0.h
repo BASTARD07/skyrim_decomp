@@ -16,7 +16,7 @@ struct Thread6641f0
     void Finish();                              // callee at 0xce4190
 };
 
-// The script engine, which lives in static storage.
+// The script engine, which lives in static storage. Its size is not known; only the first word is declared.
 class ScriptVM6641f0
 {
 public:
@@ -26,7 +26,7 @@ public:
 };
 
 extern ScriptVM6641f0* g_scriptVM21a36e0;         // data at 0x21a36e0
-extern std::uint64_t   g_scriptVMStorage32316d0;  // data at 0x32316d0
+extern std::uint64_t   g_scriptVMStorage32316d0;  // data at 0x32316d0, the first word of storage whose size is not known
 
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr);  // callee at 0xcdd6d0
 

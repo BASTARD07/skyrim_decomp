@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; a Fallout 4 sibling body seen only as a scan result).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140690000_f_f2.cpp:19 resembles Larger (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)

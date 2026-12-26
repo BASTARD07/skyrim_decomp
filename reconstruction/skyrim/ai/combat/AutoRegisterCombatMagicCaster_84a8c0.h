@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; a Fallout 4 sibling body seen only as a scan result).
 // Code origin: original reconstruction from the pinned image listing; class names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_b_o2.cpp:939 resembles AutoRegisterFactory::AutoRegisterFactory (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
@@ -6,7 +6,9 @@
 // CombatInventoryItemMagicT, CombatInventoryItemMagic, CombatInventoryItemShout, CombatInventoryItemStaff, CombatInventoryItemPotion, CombatInventoryItemScroll: EXE_RTTI
 // CombatMagicCasterArmor, CombatMagicCasterBoundItem, CombatMagicCasterCloak, CombatMagicCasterDisarm, CombatMagicCasterInvisibility, CombatMagicCasterLight, CombatMagicCasterOffensive, CombatMagicCasterParalyze, CombatMagicCasterReanimate, CombatMagicCasterRestore, CombatMagicCasterScript, CombatMagicCasterStagger, CombatMagicCasterSummon, CombatMagicCasterTargetEffect, CombatMagicCasterWard: EXE_RTTI
 // IBSTCreator, BSTDerivedCreator, BSTCreateFactoryManager, factories, Create, Destroy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatObjectFactoryMap, Entry, key, factory, next, capacity, free, good, sentinel, room, entries, g_tableEnd20b96b0, instance, GetSingleton, Insert, GetClassType, Register, unk00, Key, Size, Parent, Manager, Product, Inventory, Caster, a_key, a_factory, a_replaced, a_type, a_object, replaced: GUESS(low) STANDIN; the image keeps AutoRegisterCombatMagicCaster in an unnamed namespace
+// next, capacity, free, good, sentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSTScatterTable and its entries there, spelled with an underscore
+// Entry: GUESS(low)
+// CombatObjectFactoryMap, key, factory, room, entries, g_tableEnd20b96b0, instance, GetSingleton, Insert, GetClassType, Register, unk00, Key, Size, Parent, Manager, Product, Inventory, Caster, a_key, a_factory, a_replaced, a_type, a_object, replaced: GUESS(low) STANDIN; the image keeps AutoRegisterCombatMagicCaster in an unnamed namespace
 #pragma once
 
 #include <cstddef>

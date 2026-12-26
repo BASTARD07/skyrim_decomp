@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; Fallout 4 sibling bodies seen only as scan results).
 // Code origin: original reconstruction from the pinned image listing; the smart pointer follows CommonLibSSE-NG, names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathBuilderT, CombatPathBuilderStandard, CombatPathBuilderOpen, CombatPathingRequestGeneric, CombatPathingRequestMultiGoal, CombatPathingRequest, CombatPathBuilder, CombatPathingSearchPolicyStandard: EXE_RTTI

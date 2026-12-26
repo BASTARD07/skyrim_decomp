@@ -23,7 +23,7 @@ struct Heapce5660
 static_assert(offsetof(Heapce5660, lock) == 0x8, "Heapce5660::lock offset");
 static_assert(offsetof(Heapce5660, lockOwner) == 0x270, "Heapce5660::lockOwner offset");
 
-// Holds a lock word, or none, until the end of the scope.
+// Holds a lock word until the end of the scope.
 class SpinGuardce5660
 {
 public:
@@ -38,6 +38,7 @@ public:
         _mm_mfence();
     }
 
+    // NOTE: the original tests the pointer here, although the constructor has used it without a test.
     ~SpinGuardce5660()
     {
         if (lock) {

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// kNoTriangle124ebe0, Triangle124ebe0, JoinFirst124ebe0, JoinSecond124ebe0, a_mesh, a_seam, SetNeighbor, a_edge, a_triangle, ClearNeighbor, neighbors, flags, vertices, Mesh124ebe0, unk00, triangles, Seam124ebe0, firstTriangle, secondTriangle, firstEdge, secondEdge, Joiner124ebe0, seams, capacity, unk34, seamCount, unk3C, mesh, Function124ebe0, a_joiner: GUESS(low) STANDIN; original names are unknown
+// kNoTriangle124ebe0, Triangle124ebe0, SetNeighbor, a_edge, a_triangle, ClearNeighbor, neighbors, flags, vertices, Mesh124ebe0, unk00, triangles, Seam124ebe0, firstTriangle, secondTriangle, firstEdge, secondEdge, Joiner124ebe0, seams, capacity, unk34, seamCount, unk3C, mesh, Function124ebe0, a_joiner: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include <cstddef>
@@ -68,17 +68,5 @@ struct Joiner124ebe0
 static_assert(offsetof(Joiner124ebe0, seams) == 0x28, "Joiner124ebe0::seams offset");
 static_assert(offsetof(Joiner124ebe0, seamCount) == 0x38, "Joiner124ebe0::seamCount offset");
 static_assert(offsetof(Joiner124ebe0, mesh) == 0x40, "Joiner124ebe0::mesh offset");
-
-// Puts the second triangle of the seam on the edge of the first one.
-inline void JoinFirst124ebe0(Mesh124ebe0& a_mesh, const Seam124ebe0& a_seam)
-{
-    a_mesh.triangles[a_seam.firstTriangle].SetNeighbor(a_seam.firstEdge, a_seam.secondTriangle);
-}
-
-// Puts the first triangle of the seam on the edge of the second one.
-inline void JoinSecond124ebe0(Mesh124ebe0& a_mesh, const Seam124ebe0& a_seam)
-{
-    a_mesh.triangles[a_seam.secondTriangle].SetNeighbor(a_seam.secondEdge, a_seam.firstTriangle);
-}
 
 void Function124ebe0(Joiner124ebe0& a_joiner);  // compared: 0x124ebe0

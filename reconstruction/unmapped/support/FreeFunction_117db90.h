@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // EnterCriticalSection, LeaveCriticalSection: GUESS(high); the system or runtime names
-// CriticalSection117db90, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, a_section, MemoryHeap117db90, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, System117db90, unk000, lock, g_system333fdf0, g_heap3275ae0, Function117db90: GUESS(low) STANDIN; the two heap slots are only known by their places
+// CriticalSection117db90, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, a_section, SectionGuard117db90, section, MemoryHeap117db90, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, System117db90, unk000, lock, g_system333fdf0, g_heap3275ae0, Function117db90: GUESS(low) STANDIN; the two heap slots are only known by their places
 #pragma once
 
 #include <cstddef>
@@ -27,8 +27,10 @@ class SectionGuard117db90
 public:
     explicit SectionGuard117db90(CriticalSection117db90& a_section) : section(a_section) { EnterCriticalSection(&section); }
     ~SectionGuard117db90() { LeaveCriticalSection(&section); }
+
     CriticalSection117db90& section;
 };
+
 // The memory heap of the interface library.
 class MemoryHeap117db90
 {

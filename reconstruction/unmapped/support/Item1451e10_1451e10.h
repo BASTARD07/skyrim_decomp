@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Buffer1451e10, Text1451e10, Element1451e10, first, last, limit, length, count, text, elements, value, hasValue, a_other, unk00, unk08, unk10, unk11, unk14, unk18, text18, text20, unk48, unk108, unk110, unk118, Part1451e10, Section1451e10, unk000, Item1451e10, unk008, unk078, unk080, unk1A0, unk2C0, unk5E0, Owner1451e10: GUESS(low) STANDIN; original names are unknown
+// Buffer1451e10, Text1451e10, Element1451e10, first, last, limit, length, count, text, elements, value, hasValue, a_other, unk00, unk08, unk10, unk11, unk14, unk18, text18, text20, unk48, unk108, unk110, unk118, Part1451e10, Section1451e10, unk000, Item1451e10, unk008, unk078, unk080, unk1A0, unk2C0, unk5E0: GUESS(low) STANDIN; original names are unknown
 #pragma once
 
 #include <cstddef>
@@ -93,8 +93,3 @@ struct Item1451e10
 static_assert(offsetof(Item1451e10, unk078) == 0x78, "Item1451e10::unk078 offset");
 static_assert(offsetof(Item1451e10, unk5E0) == 0x5E0, "Item1451e10::unk5E0 offset");
 static_assert(sizeof(Item1451e10) == 0x900, "Item1451e10 size");
-
-// Holds the unit's name only; the function itself is the standard library's.
-class Owner1451e10
-{
-};

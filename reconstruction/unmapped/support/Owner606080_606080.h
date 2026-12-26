@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner606080, Owner606080::Finish, SetListeners605bc0, Callback606080, Outcome606080, Outcome606080::kFailed, Outcome606080::kSucceeded, Outcome606080::kError, a_succeeded, a_first, a_second, outcome, unk00, callback, unk48, unk88, unk90, unk94, error: GUESS(low) STANDIN; original names are unknown
+// Owner606080, Owner606080::Finish, Owner606080::OnFinished, g_owner3220818, a_context, SetListeners605bc0, Callback606080, Outcome606080, Outcome606080::kFailed, Outcome606080::kSucceeded, Outcome606080::kError, a_succeeded, a_first, a_second, outcome, unk00, callback, unk48, unk88, unk90, unk94, error: GUESS(low) STANDIN; original names are unknown
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -20,13 +20,17 @@ using Callback606080 = std::function<void(Outcome606080, std::uint32_t, std::uin
 class Owner606080
 {
 public:
+    // Reports the outcome to the listener and drops both listeners.
     void Finish(bool a_succeeded);  // compared: 0x606080
+
+    // Passes the outcome of a finished operation on to the shared object.
+    static void OnFinished(void* a_context, bool a_succeeded);  // compared: 0x607170
 
     // Replaces both listeners.
     void SetListeners605bc0(Callback606080 a_first, Callback606080 a_second);  // callee at 0x605bc0
 
     std::uint8_t  unk00[8];     // 00
-    Callback606080 callback;  // 08
+    Callback606080 callback;    // 08
     std::uint8_t  unk48[0x40];  // 48
     std::uint64_t unk88;        // 88
     std::uint32_t unk90;        // 90
@@ -37,3 +41,5 @@ static_assert(offsetof(Owner606080, callback) == 0x08, "Owner606080::callback of
 static_assert(offsetof(Owner606080, unk88) == 0x88, "Owner606080::unk88 offset");
 static_assert(offsetof(Owner606080, unk90) == 0x90, "Owner606080::unk90 offset");
 static_assert(offsetof(Owner606080, error) == 0x98, "Owner606080::error offset");
+
+extern Owner606080* g_owner3220818;  // data at 0x3220818

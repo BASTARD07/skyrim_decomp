@@ -1,10 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (a CrashLogger PDB name, through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function926950, Args926950, Value926950, Value926950::GetNumber, Menu926950, Menu926950::Update928890, PlaySound9920a0, kFocusSound1971dc0, unk00, number, menu, unk20, args, argCount, unk000, itemCount, unk12C, selectedIndex, unk20C, hasSelection, a_args, a_name, index, lastIndex: GUESS(low) STANDIN; original names are unknown
+// Function926950, Args926950, Value926950, Value926950::GetNumber, Menu926950, Menu926950::Update928890, kFocusSound1971dc0, unk00, number, menu, unk20, args, argCount, unk000, itemCount, unk12C, selectedIndex, unk20C, hasSelection, a_args, index, lastIndex: GUESS(low) STANDIN; original names are unknown
+// PlaySound: declared and labelled in FreeFunction_9920a0.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
+
+#include "FreeFunction_9920a0.h"
 
 // A number that a movie passes.
 struct Value926950
@@ -45,7 +48,5 @@ static_assert(offsetof(Args926950, args) == 0x28, "Args926950::args offset");
 static_assert(offsetof(Args926950, argCount) == 0x30, "Args926950::argCount offset");
 
 extern const char kFocusSound1971dc0[];  // data at 0x1971dc0
-
-void PlaySound9920a0(const char* a_name);  // callee at 0x9920a0
 
 void Function926950(const Args926950& a_args);  // compared: 0x926950

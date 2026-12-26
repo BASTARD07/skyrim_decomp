@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_element: EXE_RTTI
-// UI_elementRect, left, top, right, bottom, visible, active, hittable, bounds, owner, id, parent, children, kind, a_other, a_left, a_top, a_right, a_bottom: GUESS(low)
+// UI_elementRect, Set, left, top, right, bottom, visible, active, hittable, bounds, owner, id, parent, children, kind, a_other, a_left, a_top, a_right, a_bottom: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -10,14 +10,16 @@
 
 struct UI_elementRect
 {
-    UI_elementRect(float a_left, float a_top, float a_right, float a_bottom) :
-        left(a_left), top(a_top), right(a_right), bottom(a_bottom)
+    UI_elementRect(float a_left, float a_top, float a_right, float a_bottom) { Set(a_left, a_top, a_right, a_bottom); }
+    UI_elementRect(const UI_elementRect& a_other) { Set(a_other.left, a_other.top, a_other.right, a_other.bottom); }
+
+    // Sets all four edges.
+    void Set(float a_left, float a_top, float a_right, float a_bottom)
     {
-    }
-    // Copies through the constructor above, value by value.
-    UI_elementRect(const UI_elementRect& a_other) :
-        UI_elementRect(a_other.left, a_other.top, a_other.right, a_other.bottom)
-    {
+        left = a_left;
+        top = a_top;
+        right = a_right;
+        bottom = a_bottom;
     }
 
     float left;    // 00
