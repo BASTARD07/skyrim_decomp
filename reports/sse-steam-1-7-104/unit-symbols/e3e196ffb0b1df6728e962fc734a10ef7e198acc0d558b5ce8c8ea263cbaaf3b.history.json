@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3e196ffb0b1df6728e962fc734a10ef7e198acc0d558b5ce8c8ea263cbaaf3b.json",
+  "versions": [
+    {
+      "sha256": "e3e196ffb0b1df6728e962fc734a10ef7e198acc0d558b5ce8c8ea263cbaaf3b",
+      "base": null,
+      "added": [
+        "?DispatchMask@EventDispatcher_d37170@@QEAAXPEBUEventRecord_d37170@@PEAX@Z",
+        "?DispatchSingle@EventDispatcher_d37170@@QEAAXPEBUEventRecord_d37170@@PEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/08d091a1935d36324a2963862e98e6bc3aeb1072b3377d26fe5e274c535b94be.json",
+  "versions": [
+    {
+      "sha256": "08d091a1935d36324a2963862e98e6bc3aeb1072b3377d26fe5e274c535b94be",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?SyncNodes@GraphSync_adb4d0@@QEAAXXZ",
+        "?CalcMapBytes_adb4d0@@YAHH@Z",
+        "?g_tlsSlot_adb4d0@@3IA",
+        "?SlowAlloc@LifoAllocator_adb4d0@@QEAAPEAXH@Z",
+        "?InitExternal@PointerMap_adb4d0@@QEAAXPEAXH@Z",
+        "?g_allocator_adb4d0@@3UAllocator_adb4d0@@A",
+        "?Insert@PointerMap_adb4d0@@QEAAXAEAUAllocator_adb4d0@@PEBX1@Z",
+        "?Remap@RemapTarget_adb4d0@@QEAAXPEAUPointerMap_adb4d0@@@Z",
+        "?ClearAndDeallocate@PointerMap_adb4d0@@QEAAXAEAUAllocator_adb4d0@@@Z",
+        "?SlowFree@LifoAllocator_adb4d0@@QEAAXPEAXH@Z",
+        "?DestroyMap@PointerMap_adb4d0@@QEAAXXZ"
+      ]
+    }
+  ]
+}
