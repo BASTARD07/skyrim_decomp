@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf07a9e98ee3e8ae1221cb8acc61c1a9f3ce66166ae24470b4f4e38e205df09c.json",
+  "versions": [
+    {
+      "sha256": "bf07a9e98ee3e8ae1221cb8acc61c1a9f3ce66166ae24470b4f4e38e205df09c",
+      "base": null,
+      "added": [
+        "?Modify@hkbSenseHandleModifier@@QEAAXAEBVhkbContext@@AEBUhkbGeneratorOutput@@@Z",
+        "?GetSensorPosition@hkbSenseHandleModifier@@QEAAXAEBVhkbContext@@AEBUhkbGeneratorOutput@@AEAUhkVector4@@@Z",
+        "?GetDistances@hkbSenseHandleModifier@@QEAAXAEAM0@Z",
+        "?Functionb18700@hkbSenseHandleModifier@@QEAAXAEBUhkVector4@@MMAEBVhkbContext@@@Z",
+        "?Functionb18450@hkbSenseHandleModifier@@QEAAXAEBUhkVector4@@MMAEBVhkbContext@@@Z",
+        "?Functionb17fc0@hkbSenseHandleModifier@@QEAAXAEBUhkVector4@@MMAEBVhkbContext@@@Z",
+        "?UpdateOutput@hkbSenseHandleModifier@@QEAAXXZ"
+      ]
+    }
+  ]
+}

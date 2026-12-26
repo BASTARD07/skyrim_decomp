@@ -6,6 +6,7 @@
 // PlayerCharacter::PlayerFlags, PlayerFlags::travelUseDoor, PlayerFlags::fastTraveling, PlayerFlags::overAutoAimTarget, PlayerFlags::showQuestItems, PlayerFlags::unk0_4, PlayerFlags::unk1_*, PlayerFlags::unk2_*, PlayerFlags::unk3_*, PlayerFlags::unk4_*, PlayerFlags::hasQueuedEquipAnim, PlayerFlags::escaping, PlayerFlags::forceQuestTargetRepath, PlayerFlags::sleeping, PlayerFlags::greetingPlayer, PlayerFlags::aiControlledToPos, PlayerFlags::aiControlledFromPos, PlayerFlags::aiControlledPackage, PlayerFlags::returnToLastKnownGoodPosition, PlayerFlags::isBeingChased, PlayerFlags::isInThirdPersonMode, PlayerFlags::target3DDistant, PlayerFlags::isInCombat, PlayerFlags::attemptedYieldInCurrentCombat, PlayerFlags::isLoading, PlayerFlags::shouldUpdateCrosshair, PlayerFlags::healthTutorialShown, PlayerFlags::magickaTutorialShown, PlayerFlags::staminaTutorialShown, PlayerFlags::goToJailQueued, PlayerFlags::isSprinting, PlayerFlags::isSungazing, PlayerFlags::dragonRideTargetLocked, PlayerFlags::everModded, PlayerFlags::servingJailTime, PlayerCharacter::playerFlags, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerFlags::unk5_5, PlayerFlags::unk5_6, PlayerFlags::unk5_7, PlayerFlags::unk6, PlayerCharacter::Function6d9250, PlayerCharacter::Function7513d0, PlayerCharacter::Function751460, PlayerCharacter::Function7514f0, PlayerCharacter::unk*, g_player3230778, g_actor31df300: GUESS(low)
 // PlayerCharacter::UpdateControllerSprint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PlayerCharacter::GetEquippedWeaponsDamage: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "Actor_785fe0.h"
@@ -69,6 +70,7 @@ public:
     static_assert(sizeof(PlayerFlags) == 0x8, "PlayerFlags size");
 
     void UpdateControllerSprint();  // compared: 0x761490
+    float GetEquippedWeaponsDamage();  // callee at 0x7397e0
 
     std::int32_t Function6d9250();                // callee at 0x6d9250; guess: why no shout is possible now, 0 for no reason
     // guess: these three keep the list of bow shots: begin one, set the open ones' value, end one.

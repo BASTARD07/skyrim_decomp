@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?characterInteractionCallback@bhkCharProxyController@@UEAAXPEAVhkpCharacterProxy@@0AEBUhkpCharacterObjectInteractionEvent@@@Z": {
+      "rva": 17400224,
+      "size": 102
+    },
+    "?GetPhantom@hkpCharacterProxy@@QEBAPEBVhkpPhantom@@XZ": {
+      "rva": 12180976,
+      "size": null
+    },
+    "?FindTarget@@YAPEAXIPEBVhkpPhantom@@@Z": {
+      "rva": 17197216,
+      "size": null
+    },
+    "?Function1066f50@bhkCharacterController@@QEAAXPEAXAEBUhkpCharacterObjectInteractionEvent@@@Z": {
+      "rva": 17198928,
+      "size": null
+    },
+    "?g_interactionListener@@3PEAVInteractionListener@@EA": {
+      "rva": 52752544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?characterInteractionCallback@bhkCharProxyController@@UEAAXPEAVhkpCharacterProxy@@0AEBUhkpCharacterObjectInteractionEvent@@@Z",
+        "rva": "0x10981a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPhantom@hkpCharacterProxy@@QEBAPEBVhkpPhantom@@XZ",
+        "rva": "0xb9ddf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindTarget@@YAPEAXIPEBVhkpPhantom@@@Z",
+        "rva": "0x10668a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1066f50@bhkCharacterController@@QEAAXPEAXAEBUhkpCharacterObjectInteractionEvent@@@Z",
+        "rva": "0x1066f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interactionListener@@3PEAVInteractionListener@@EA",
+        "rva": "0x324f0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

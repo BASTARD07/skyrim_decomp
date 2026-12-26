@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpTriSampledHeightFieldBvTreeShape_b49920@@QEAA@PEAVhkReferencedObject@@UhkBool@@@Z": {
+      "rva": 11835680,
+      "size": 89
+    },
+    "??_7hkpTriSampledHeightFieldBvTreeShape_b49920@@6B@": {
+      "rva": 27176600,
+      "size": null
+    },
+    "??_7hkpSingleShapeContainer@@6B@": {
+      "rva": 27159480,
+      "size": null
+    },
+    "?addReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpTriSampledHeightFieldBvTreeShape_b49920@@QEAA@PEAVhkReferencedObject@@UhkBool@@@Z",
+        "rva": "0xb49920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpTriSampledHeightFieldBvTreeShape_b49920@@6B@",
+        "rva": "0x19eae98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpSingleShapeContainer@@6B@",
+        "rva": "0x19e6bb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

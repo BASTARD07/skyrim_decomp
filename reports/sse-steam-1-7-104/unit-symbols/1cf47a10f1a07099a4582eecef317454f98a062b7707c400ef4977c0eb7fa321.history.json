@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1cf47a10f1a07099a4582eecef317454f98a062b7707c400ef4977c0eb7fa321.json",
+  "versions": [
+    {
+      "sha256": "1cf47a10f1a07099a4582eecef317454f98a062b7707c400ef4977c0eb7fa321",
+      "base": null,
+      "added": [
+        "?RequestIslandActivation@hkpWorld@@QEAAXPEAVhkpSimulationIsland@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z"
+      ]
+    }
+  ]
+}

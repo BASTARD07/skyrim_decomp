@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkaDefaultAnimationControlMapperData@@QEAA@PEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@@Z": {
+      "rva": 12543744,
+      "size": 161
+    },
+    "??_7hkaDefaultAnimationControlMapperData@@6B@": {
+      "rva": 27303600,
+      "size": null
+    },
+    "?AddReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?BuildTables@@YAXPEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@AEAU?$hkArray@F@@22@Z": {
+      "rva": 12509152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkaDefaultAnimationControlMapperData@@QEAA@PEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@@Z",
+        "rva": "0xbf6700",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkaDefaultAnimationControlMapperData@@6B@",
+        "rva": "0x1a09eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildTables@@YAXPEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@AEAU?$hkArray@F@@22@Z",
+        "rva": "0xbedfe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CalcContentStatistics@hkpPhantom@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z": {
+      "rva": 11990944,
+      "size": 213
+    },
+    "?g_hkpWorldObjectClass@@3VhkClass@@B": {
+      "rva": 52842944,
+      "size": null
+    },
+    "?CalcContentStatistics@hkpWorldObject@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z": {
+      "rva": 11917728,
+      "size": null
+    },
+    "?GetAllocatedSize@@YAHPEBXH@Z": {
+      "rva": 11208464,
+      "size": null
+    },
+    "?g_overlapListenersName@@3QBDB": {
+      "rva": 27220464,
+      "size": null
+    },
+    "?g_phantomListenersName@@3QBDB": {
+      "rva": 27220480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CalcContentStatistics@hkpPhantom@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "rva": "0xb6f7a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkpWorldObjectClass@@3VhkClass@@B",
+        "rva": "0x32651c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcContentStatistics@hkpWorldObject@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "rva": "0xb5d9a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAllocatedSize@@YAHPEBXH@Z",
+        "rva": "0xab0710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_overlapListenersName@@3QBDB",
+        "rva": "0x19f59f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_phantomListenersName@@3QBDB",
+        "rva": "0x19f5a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
