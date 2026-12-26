@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of the merged unit unmapped/support/FreeFunction_f30ba0.h, labelled there).
+// Source exposure: mixed (FNV sibling; the pinned image listing; declarations of the merged unit unmapped/support/FreeFunction_f30ba0.h, labelled there).
 // Code origin: adapted from the merged twin 0xf30ba0 (unmapped/support/FreeFunction_f30ba0) and written from the pinned image listing.
 // 0xf39350 CapsuleCapsuleFindIntersect_f39350
 // CI hash: 0xf39350 ?CapsuleCapsuleFindIntersect_f39350@@YA_NMAEBVNiBoundingVolume@@AEBUNiPoint3@@01AEAMAEAU2@_N33@Z
