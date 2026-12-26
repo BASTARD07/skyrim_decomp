@@ -31,6 +31,20 @@ struct ModifierB641c0
     std::uint8_t unk12[0x1E]; // 0x12
     __m128 vec30;             // 0x30
     __m128 vec40;             // 0x40
+
+    // Allocates a modifier block from the thread-local allocator.
+    static void* operator new(std::size_t a_size)
+    {
+        auto* state = static_cast<ThreadStateB641c0*>(g_tlsGetValueB641c0(g_tlsSlotB641c0));
+        return state->alloc->Alloc(static_cast<std::int32_t>(a_size));
+    }
+
+    // Initializes the modifier type tag and structure size.
+    ModifierB641c0()
+        : type(0x1B)
+        , size(sizeof(ModifierB641c0))
+    {
+    }
 };
 static_assert(sizeof(ModifierB641c0) == 0x50, "ModifierB641c0 size");
 

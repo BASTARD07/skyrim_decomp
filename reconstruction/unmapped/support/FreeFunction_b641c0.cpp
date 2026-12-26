@@ -15,12 +15,7 @@ void SetModifierVectorsB641c0(OwnerB641c0* a_owner, const __m128& a_first, const
         mod->vec30 = a_first;
         mod->vec40 = a_second;
     } else {
-        auto* state = static_cast<ThreadStateB641c0*>(g_tlsGetValueB641c0(g_tlsSlotB641c0));
-        auto* created = static_cast<ModifierB641c0*>(state->alloc->Alloc(sizeof(ModifierB641c0)));
-        if (created) {
-            created->type = 0x1B;
-            created->size = sizeof(ModifierB641c0);
-        }
+        ModifierB641c0* created = new ModifierB641c0;
         created->vec30 = a_first;
         created->vec40 = a_second;
         AddModifierB641c0(a_owner, a_owner->list, created);

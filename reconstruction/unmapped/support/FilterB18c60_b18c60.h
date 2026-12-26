@@ -9,6 +9,12 @@
 struct BoolResultB18c60
 {
     bool value; // 0x00
+
+    // Copies the wrapped boolean value.
+    BoolResultB18c60(const BoolResultB18c60& a_other)
+        : value(a_other.value)
+    {
+    }
 };
 
 struct EntryB18c60
@@ -39,6 +45,6 @@ void GrowArrayB18c60(AllocatorB18c60* a_alloc, OutArrayB18c60* a_arr, std::int32
 
 struct FilterB18c60
 {
-    BoolResultB18c60* Check(BoolResultB18c60* a_out, std::uint32_t a_mask, std::uint32_t a_tag) const;
+    BoolResultB18c60 Check(std::uint32_t a_mask, std::uint32_t a_tag) const;
     void Collect(const ListB18c60& a_list, std::uint32_t a_mask, OutArrayB18c60& a_out) const;
 };

@@ -16,7 +16,7 @@ struct ChildShapeC589b0
 
 struct SubPartC589b0
 {
-    std::uint8_t unk00[0x28]; // 0x00
+    std::uint8_t unk00[0x28];  // 0x00
     std::int32_t numTriangles; // 0x28
 };
 
@@ -28,12 +28,17 @@ struct ShapeBufferC589b0
 struct BoolResultC589b0
 {
     bool value; // 0x00
+
+    // Copies the wrapped boolean value.
+    BoolResultC589b0(const BoolResultC589b0& a_other)
+        : value(a_other.value)
+    {
+    }
 };
 
 extern float g_weldEpsC589b0;
 
-BoolResultC589b0* IsValidTriangleC589b0(
-    BoolResultC589b0* a_out,
+BoolResultC589b0 IsValidTriangleC589b0(
     const void* a_v0,
     const void* a_v1,
     const void* a_v2,
@@ -46,9 +51,9 @@ struct ContainerC589b0
 
 struct MeshShapeC589b0
 {
-    std::uint8_t unk00[0x20];  // 0x00
-    ContainerC589b0 container; // 0x20
-    std::uint8_t unk21[0xD7];  // 0x21
+    std::uint8_t unk00[0x20];            // 0x00
+    ContainerC589b0 container;           // 0x20
+    std::uint8_t unk21[0xD7];            // 0x21
     std::int32_t numBitsForSubpartIndex; // 0xF8
 
     std::int32_t CountDegenerate(const SubPartC589b0& a_subpart, std::uint32_t a_subpartIndex) const;

@@ -15,8 +15,7 @@ std::int32_t MeshShapeC589b0::CountDegenerate(const SubPartC589b0& a_subpart, st
         ShapeBufferC589b0 buf;
         std::uint32_t key = (a_subpartIndex << (32 - numBitsForSubpartIndex)) | static_cast<std::uint32_t>(i);
         ChildShapeC589b0* tri = container.GetChildShape(key, buf);
-        BoolResultC589b0 ok;
-        if (!IsValidTriangleC589b0(&ok, tri->v0, tri->v1, tri->v2, g_weldEpsC589b0)->value) {
+        if (!IsValidTriangleC589b0(tri->v0, tri->v1, tri->v2, g_weldEpsC589b0).value) {
             ++badCount;
         }
     }

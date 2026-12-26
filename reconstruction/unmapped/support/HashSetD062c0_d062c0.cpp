@@ -13,30 +13,8 @@ std::uint64_t* HashSetD062c0::Find(const std::uint64_t& a_key) const
     if (!table) {
         return nullptr;
     }
-
-    const std::uint64_t mask = table->sizeMask;
-    const std::uint64_t target = a_key;
-    const std::uint64_t hash = ((target >> 6) ^ target) & mask;
-    std::int64_t idx = static_cast<std::int64_t>(hash);
-    EntryD062c0* entry = &GetEntry(hash);
-    if (entry->nextInChain == -2) {
-        return nullptr;
-    }
-    if ((((entry->key >> 6) ^ entry->key) & mask) != hash) {
-        return nullptr;
-    }
-
-    for (;;) {
-        if ((((entry->key >> 6) ^ entry->key) & mask) == hash && entry->key == target) {
-            break;
-        }
-        idx = entry->nextInChain;
-        if (idx == -1) {
-            return nullptr;
-        }
-        entry = &GetEntry(static_cast<std::uint64_t>(idx));
-    }
-
+    const std::uint64_t hash = (a_key >> 6) ^ a_key;
+    const std::int64_t idx = FindIndexCore(a_key, hash);
     if (idx >= 0) {
         return &GetEntry(static_cast<std::uint64_t>(idx)).key;
     }

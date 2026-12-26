@@ -15,6 +15,7 @@ struct MoveString12eea70
 
     void CopyFrom(const char* src, std::uint64_t len);
 
+    // Moves string contents from other and clears other's buffer.
     MoveString12eea70(MoveString12eea70&& other) noexcept
     {
         length = 0;
