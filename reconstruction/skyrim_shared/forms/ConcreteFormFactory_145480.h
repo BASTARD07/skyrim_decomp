@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; fo4-private through the merged unit of 0x145af0; the included shared headers, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the constructor and InitializeData repeat the merged units of 0x1457e0 and 0x145af0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// The form bases, the components, BGSPickupPutdownSounds and the CreateImpl body: from ConcreteFormFactory_268480.h and the headers it includes, labelled there
+// FormType, TESBoundObject, TESFullName, BGSKeywordForm, BSTArray, TESModelTextureSwap, BGSDestructibleObjectForm, formType, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// BGSSoundDescriptorForm, BGSPickupPutdownSounds, CreateImpl, TESIcon, BGSMessageIcon, TESWeightForm, BGSEquipType: from skyrim_shared/forms/ConcreteFormFactory_268480.h, skyrim_shared/forms/ConcreteFormFactory_322f30.h and skyrim_shared/forms/ConcreteFormFactory_2734d0.h, labelled there
 // AlchemyItem, MagicItem: STANDIN EXE_RTTI; the product named by the factory's type descriptor, with its bases and their offsets. Declared here because no merged header has them on the shared form bases
 // AlchemyItem::AlchemyItem, MagicItem::MagicItem: EXE_RTTI; the constructors take the class names
 // AlchemyItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission)

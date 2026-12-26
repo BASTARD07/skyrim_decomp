@@ -1,7 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; momusdigital/f4_decomp@ac7151ed, a sibling decompilation; gamebryo/nimain/NiBound_efeca0.h, labelled there).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// Entryf25ea0, Callbackf25ea0, g_callback331dcf8, Functionf25ea0: GUESS(low) STANDIN
+// NiBound, m_fRadius: from gamebryo/nimain/NiBound_efeca0.h, labelled there
+// NiBoundingVolume: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Callbackf25ea0, g_callback331dcf8, Functionf25ea0: GUESS(low) STANDIN
 #pragma once
 
 #include "../../gamebryo/nimain/NiBound_efeca0.h"

@@ -7,6 +7,7 @@
 // CI hash: 0xf248b0 ?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z
 // Adapted bodies: TestMovingBoundsf248b0, from src/f4staging/f4blk_141be0000_1_o2.cpp (0x141be1360) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // data0, data1, volume0, volume1: GUESS(low); names chosen here
+// Labels: FreeFunction_f248b0.h.
 #include "FreeFunction_f248b0.h"
 
 // Whether two moving objects touch within the time span; fills in the time, the place and the normals of the contact.

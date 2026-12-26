@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_e_f2.cpp:6
 // Adapted bodies: the small accessors of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // NiPlane, NiSegment, NiCapsule, NiTrigon, NiBoundingVolume, NiStream, NiTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// FindIntersect, a_time, a_volume0, a_velocity0, a_volume1, a_velocity1, a_intersectTime, a_intersectPoint, a_calcNormals, a_normal0, a_normal1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in gamebryo/nimain/NiUnionBV_f3dfd0.h
 // NiBoxBV, NiCapsuleBV, GetNormal, Distance, GetCenter, GetBox, GetAxis, GetExtent, GetCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadBinary, SaveBinary, Type, WhichObjectIntersect, UpdateWorldData, Create, Clone, Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kNormal, m_fConstant, m_kCenter, m_fRadius, m_kOrigin, m_kDirection, m_kSegment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
