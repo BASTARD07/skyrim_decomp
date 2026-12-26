@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through the included headers, labelled there).
-// Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/Journal_SystemTab_9a74a0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x9a81d0 Journal_SystemTab::Function9a81d0
 // CI hash: 0x9a81d0 ?Function9a81d0@Journal_SystemTab@@QEAAXPEAVCallbackProcessor@@@Z
 // 0x9a8dd0 Journal_SystemTab::Function9a8dd0
 // CI hash: 0x9a8dd0 ?Function9a8dd0@Journal_SystemTab@@QEAAXPEAVCallbackProcessor@@@Z
-// Labels: Journal_SystemTab_9a81d0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: the registering functions follow SleepWaitMenu::Accept.
 #include "Journal_SystemTab_9a81d0.h"
 

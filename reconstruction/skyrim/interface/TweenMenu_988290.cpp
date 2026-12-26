@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through the included headers, labelled there).
-// Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/TweenMenu_988710.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x988290 TweenMenu::Accept
 // CI hash: 0x988290 ?Accept@TweenMenu@@UEAAXPEAVCallbackProcessor@@@Z
-// Labels: TweenMenu_988290.h.
+// Labels: in the header of this unit.
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #include "TweenMenu_988290.h"
 

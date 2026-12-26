@@ -9,7 +9,8 @@
 // FxResponseArgs::FxResponseArgs, FxResponseArgs::Add, _values, _index, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FxDelegateArgs, FxDelegateArgs::Respond, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the callee at 0x117a8a0 does what the community body of Respond does
 // Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, kManagedBitIndex, TestValueBit, a_word, a_bit, a_owner, a_object, a_callArgs, unk0C, responseArgs: GUESS(low)
-// CallbackProcessor, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CallbackProcessor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_processor: GUESS(low)
 // Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: GUESS(low)
 // Journal_SystemTab::RequestInputMappings, Journal_SystemTab::StartRemapMode, Journal_SystemTab::ResetControlsToDefaults, Journal_SystemTab::ResetControlsToDefaultsOunce, Journal_SystemTab::RequestGameplayOptions, Journal_SystemTab::RequestDisplayOptions, Journal_SystemTab::RequestAudioOptions, Journal_SystemTab::OptionChange: GUESS(low); named after the text each callback is registered under
 #pragma once
