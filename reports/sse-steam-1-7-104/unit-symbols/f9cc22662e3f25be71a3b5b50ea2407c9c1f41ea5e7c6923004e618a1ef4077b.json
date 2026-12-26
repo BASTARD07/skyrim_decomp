@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1hkpSimpleConstraintContactMgr@@UEAA@XZ": {
+      "rva": 12047040,
+      "size": 106
+    },
+    "??_7hkpSimpleConstraintContactMgr@@6B@": {
+      "rva": 27222376,
+      "size": null
+    },
+    "?RemoveConstraintNow@hkpWorld@@QEAAXPEAVhkpConstraintInstance@@H@Z": {
+      "rva": 11921936,
+      "size": null
+    },
+    "??1hkpConstraintInstance@@UEAA@XZ": {
+      "rva": 11941696,
+      "size": null
+    },
+    "??1hkpSimpleContactConstraintData@@UEAA@XZ": {
+      "rva": 12050128,
+      "size": null
+    },
+    "??_7hkBaseObject@@6B@": {
+      "rva": 25299864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1hkpSimpleConstraintContactMgr@@UEAA@XZ",
+        "rva": "0xb7d2c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpSimpleConstraintContactMgr@@6B@",
+        "rva": "0x19f6168",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveConstraintNow@hkpWorld@@QEAAXPEAVhkpConstraintInstance@@H@Z",
+        "rva": "0xb5ea10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkpConstraintInstance@@UEAA@XZ",
+        "rva": "0xb63740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkpSimpleContactConstraintData@@UEAA@XZ",
+        "rva": "0xb7ded0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBaseObject@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

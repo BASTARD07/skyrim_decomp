@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06fed6d23f8df7c96f540ff36f1b7c00114396608676c6d1e36166f50f31ac80.json",
+  "versions": [
+    {
+      "sha256": "06fed6d23f8df7c96f540ff36f1b7c00114396608676c6d1e36166f50f31ac80",
+      "base": null,
+      "added": [
+        "?RegisterAgentc306c0@@YAXPEAVhkpCollisionDispatcher@@@Z",
+        "?Functionc2fbb0@@YAXXZ",
+        "?Functionc2fc10@@YAXXZ",
+        "?Functionc2f850@@YAXXZ",
+        "?Functionc2f990@@YAXXZ",
+        "?Functionc2fa00@@YAXXZ",
+        "?Functionc2fa40@@YAXXZ",
+        "?Functionc2fa90@@YAXXZ",
+        "?Functionc2fac0@@YAXXZ",
+        "?RegisterAgent@hkpCollisionDispatcher@@QEAAXAEBUAgentFunctions@@HH@Z"
+      ]
+    }
+  ]
+}
