@@ -5,8 +5,7 @@
 // Element13f6940, Element140f910, Element14508d0, Element1450fd0, Part13f6940, Part14508d0, part00, a_other: GUESS(low) STANDIN; the element types are not identified, only the constructor of each part and the size are known
 // Item5A8, Item5618: from ../unmapped/support/HookedVector_12735a0.h, labelled there
 // Texts1410540: from ../unmapped/support/Item1273970.h, labelled there
-// Part1450530: from ../unmapped/support/Element1450530.h, labelled there
-// StdAllocator12dba20: from StdVector12dba20.h, labelled there
+// Part1450530: from ../unmapped/support/Element1450530.h; StdAllocator12dba20: from StdVector12dba20.h; labelled there
 #pragma once
 
 #include <cstddef>

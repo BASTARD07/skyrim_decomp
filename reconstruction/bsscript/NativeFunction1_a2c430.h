@@ -3,10 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa2c430 BSScript::NativeFunction1<BSScript::StaticFunctionTag, void, TESImageSpaceModifier*>::MarshallAndDispatch
 // Adapted bodies: ResolveImageSpaceModifier and the UnpackArgument specialisation, from ResolveReference and UnpackArgument in bsscript/NativeFunction1_a1c640.h (this project, MIT; CommonLibSSE-NG@b93280e, MIT).
-// NativeFunction1, StaticFunctionTag: from StaticFunctionTag.h, labelled there
-// TESImageSpaceModifier, FORMTYPE: from TESImageSpaceModifier_a3aad0.h, labelled there
+// NativeFunction1, StaticFunctionTag: from StaticFunctionTag.h; TESImageSpaceModifier, FORMTYPE: from TESImageSpaceModifier_a3aad0.h; NoneVariable: from NativeFunction1_a1c640.h; labelled there
 // Variable, StackFrame, type, IsObject, GetObject, GetStackFrameVariable, parent, size, UnpackArgument: from NativeFunctionBase.h, labelled there
-// NoneVariable: from NativeFunction1_a1c640.h, labelled there
 // BSTSmartPointer, Object, get, GetHandle, VMHandle, IVirtualMachine, g_objectHandlePolicy, HandleIsType, IsHandleObjectAvailable, GetObjectForHandle: from IVirtualMachine.h, labelled there
 // ResolveImageSpaceModifier: GUESS(low); named like ResolveReference in NativeFunction1_a1c640.h
 #pragma once
