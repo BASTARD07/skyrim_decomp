@@ -1,17 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and the existing declarations on main).
+// Code origin: original; the global is the existing object whose vtable the target stores
 // SPDX-License-Identifier: CC0-1.0
-// Object17b16b0: GUESS(low) STANDIN
-// g_object20cdfe8: GUESS(low)
+// GFxResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); existing class in thirdparty/scaleform/GFxMovieDef_d7d2a0.h
+// g_resource20cdfe8: GUESS(low); global whose vtable is stored by the target
 // Function17b16b0: GUESS(low)
 #pragma once
 
-class Object17b16b0
-{
-public:
-    virtual ~Object17b16b0() {}
-};
+#include "../../thirdparty/scaleform/GFxMovieDef_d7d2a0.h"
 
 void Function17b16b0();
 
-extern Object17b16b0 g_object20cdfe8;
+extern GFxResource g_resource20cdfe8;

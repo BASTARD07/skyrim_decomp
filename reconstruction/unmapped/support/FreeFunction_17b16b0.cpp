@@ -1,9 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and the existing declarations on main).
+// Code origin: original; the global is the existing object whose vtable the target stores
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// 0x17b16b0 g_object20cdfe8 (teardown)
-// CI hash: 0x17b16b0 ??__Fg_object20cdfe8@@YAXXZ
+// 0x17b16b0 g_resource20cdfe8 (teardown)
+// CI hash: 0x17b16b0 ??__Fg_resource20cdfe8@@YAXXZ
 #include "FreeFunction_17b16b0.h"
 
-Object17b16b0 g_object20cdfe8;
+GFxResource g_resource20cdfe8;

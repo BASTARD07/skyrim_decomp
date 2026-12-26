@@ -1,17 +1,18 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and the existing declarations on main).
+// Code origin: original; the global is the existing object whose vtable the target stores
 // SPDX-License-Identifier: CC0-1.0
-// Object17b1800: GUESS(low) STANDIN
-// g_object20ce600: GUESS(low)
+// KeyInterface_d068f0: GUESS(low); existing main type from ResourceKey_d068f0.h, destructor inline in the teardown
+// g_keyInterface20ce600: GUESS(low); global whose vtable is stored by the target
 // Function17b1800: GUESS(low)
 #pragma once
 
-class Object17b1800
+class KeyInterface_d068f0
 {
 public:
-    virtual ~Object17b1800() {}
+    virtual ~KeyInterface_d068f0() {}
+    virtual void AddRef(void* a_data);
 };
 
 void Function17b1800();
 
-extern Object17b1800 g_object20ce600;
+extern KeyInterface_d068f0 g_keyInterface20ce600;
