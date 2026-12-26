@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers; the array and shader classes of reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers, names of the FO4 and FNV sibling sources and of a sibling symbol map by way of the included headers; the array and shader classes of reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: ImageSpaceManager_14eee10.h.

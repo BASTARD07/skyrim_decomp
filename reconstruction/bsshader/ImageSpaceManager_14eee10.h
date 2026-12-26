@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers; the array and shader classes of reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers, names of the FO4 and FNV sibling sources and of a sibling symbol map by way of the included headers; the array and shader classes of reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the constructor bodies follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -42,7 +42,7 @@
 // ISWaterDisplacementWadingRipple, ISWaterFlow, ISWaterRainHeightmap, ISWaterSmoothHeightmap, ISWaterWadingHeightmap, ISWorldMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ISWorldMapNoSkyBlur, Map, Noise, RadialBlur, Refraction, VolumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaterDisplacement, WorldMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Allocate, MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Allocate, MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceManager, name, originalShaderName, samplerNames, vsConstantNames, RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // effects: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSImagespaceShaderBlur11, BSImagespaceShaderBlur13, BSImagespaceShaderBlur15, BSImagespaceShaderBlur3, BSImagespaceShaderBlur5, BSImagespaceShaderBlur7: EXE_RTTI
@@ -74,7 +74,7 @@
 // copySubRegionPass, debugSnowPass, expPass, imageBasedLensFlarePass, indirectLightingPass, lightEffectCompositePass: GUESS(low)
 // lightingCompositePass, perlinNoisePass, reflectionsRayTracingPass, separableBlurPass, simpleColorPass, snowSubsurfacePass: GUESS(low)
 // temporalAntiAliasingPass, underwaterMaskPass, upsampleDynamicResolutionPass, waterBlendPass: GUESS(low)
-// kImageTexture: GUESS(low) STANDIN
+// kImageTexture: GUESS(low)
 // Add: SIBLING(fo4-private@1b765c70, author-permission)
 // SetSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // AutoMemContext: SYMBOLS(fo4-pdb)
