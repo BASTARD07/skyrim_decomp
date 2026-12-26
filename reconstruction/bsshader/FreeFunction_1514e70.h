@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_a_o2.cpp:790
-// Adapted bodies: none.
+// Adapted bodies: IsVisiblePastOccluders1514e70 follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // IsVisiblePastOccluders1514e70, a_viewPoint, a_culler, a_shape: GUESS(low) STANDIN
 // OccluderPlanes1514e70, OccluderCuller1514e70, camera, planes: GUESS(low) STANDIN; a view of the culling process
 // BoundShape1514e70, Slot25, Slot26, Slot27, Slot28, Slot29, CompletelyWithinFrustum, a_planes: GUESS(low) STANDIN; a view of BSMultiBoundShape
@@ -11,7 +11,8 @@
 // OccluderBox1514e70, IsPotentiallyVisible, BuildFrustumPlanes, a_camera, frustumPlanes: GUESS(low) STANDIN; a view of BSOcclusionBox
 // OccluderItem1514e70, next, previous, occluder, OccluderGraph1514e70, firstOccluder: GUESS(low) STANDIN
 // OccluderScene1514e70, portalGraph, g_shadowSceneNode20d68b0: GUESS(low) STANDIN; the main shadow scene node
-// unk00, unk10, unk20, unk44, unk48: GUESS(low)
+// MultiBound1514e70, data: GUESS(low) STANDIN; a view of BSMultiBound
+// unk00, unk10, unk14, unk20, unk44, unk48, a_bound: GUESS(low)
 // NiAVObject, NiObject, NiPoint3: declared in the included header
 #pragma once
 
@@ -108,3 +109,15 @@ struct OccluderScene1514e70
 extern OccluderScene1514e70* g_shadowSceneNode20d68b0;  // data at 0x20d68b0
 
 bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, OccluderCuller1514e70& a_culler, BoundShape1514e70* a_shape);
+
+// The bound object of a node: it holds the volume.
+class MultiBound1514e70 : public NiObject
+{
+public:
+    std::uint32_t      unk10;  // 10
+    std::uint32_t      unk14;  // 14
+    BoundShape1514e70* data;   // 18
+};
+
+// Whether no occluder of the scene hides the volume of the bound object from the view point.
+bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, OccluderCuller1514e70& a_culler, MultiBound1514e70* a_bound);
