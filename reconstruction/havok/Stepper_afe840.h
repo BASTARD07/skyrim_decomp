@@ -47,6 +47,7 @@ public:
             ListCommand* command = reinterpret_cast<ListCommand*>(stream->current);
             command->name = a_listName;
             command->stepName = a_stepName;
+            // cycle counter: the timer event stores its low half
             command->time = static_cast<std::uint32_t>(__rdtsc());
             stream->current = reinterpret_cast<char*>(command + 1);
         }
@@ -58,6 +59,7 @@ public:
         if (stream->current < stream->capacity) {
             Command* command = reinterpret_cast<Command*>(stream->current);
             command->name = a_name;
+            // cycle counter: the timer event stores its low half
             command->time = static_cast<std::uint32_t>(__rdtsc());
             stream->current = reinterpret_cast<char*>(command + 1);
         }
