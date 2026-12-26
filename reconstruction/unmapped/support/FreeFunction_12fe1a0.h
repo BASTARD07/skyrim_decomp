@@ -1,46 +1,51 @@
+// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// ThreadHolder1385cf0, bnet::UniquePtr: declared and labelled in the included headers
-// Function12fe1a0, Workers12fe1a0, Listener12fe1a0, Service12fe1a0, first, second, unk0000, unkB948, workers, OnStopped, listener, stopped, unk000, unk158, unk0158, unk1A58: GUESS(low)
+// Data_12fe1a0, unknown, first, second, Reset_12fe1a0, Listener_12fe1a0, notify, State_12fe1a0, prefix, listener, ready, reserved, data, release, Detach_12fe1a0, state, Finish_12fe1a0, Function12fe1a0: GUESS(low)
 #pragma once
-
-#include "FreeFunction_1385cf0.h"
-#include "UniquePtr.h"
 
 #include <intrin.h>
 
-#include <cstddef>
-#include <cstdint>
-
-// The two worker threads and the data they share.
-struct Workers12fe1a0
-{
-    std::uint8_t         unk0000[0xB938];  // 0000
-    ThreadHolder1385cf0  first;            // B938
-    std::uint8_t         unkB948[0x2058];  // B948
-    ThreadHolder1385cf0  second;           // D9A0
-};
-static_assert(offsetof(Workers12fe1a0, first) == 0xB938, "Workers12fe1a0::first offset");
-static_assert(offsetof(Workers12fe1a0, second) == 0xD9A0, "Workers12fe1a0::second offset");
-
-class Listener12fe1a0
-{
-public:
-    virtual ~Listener12fe1a0();
-    virtual void OnStopped() = 0;  // 01
+struct Data_12fe1a0 {
+    char unknown[0xb938];
+    char first[0x2068];
+    char second[1];
 };
 
-struct Service12fe1a0
-{
-    std::uint8_t       unk0000[0x150];   // 0000
-    Listener12fe1a0*   listener;         // 0150
-    std::uint8_t       unk0158[0x18FC];  // 0158
-    char               stopped;          // 1A54
-    std::uint64_t      unk1A58[3];       // 1A58
-    bnet::UniquePtr<Workers12fe1a0> workers;  // 1A70
-};
-static_assert(offsetof(Service12fe1a0, stopped) == 0x1A54, "Service12fe1a0::stopped offset");
-static_assert(offsetof(Service12fe1a0, workers) == 0x1A70, "Service12fe1a0::workers offset");
+void Reset_12fe1a0(void*);
 
-void Function12fe1a0(Service12fe1a0* a_service);  // compared: 0x12fe1a0
+struct Listener_12fe1a0 {
+    virtual ~Listener_12fe1a0();
+    virtual void notify() = 0;
+};
+
+struct State_12fe1a0 {
+    char prefix[0x150];
+    Listener_12fe1a0* listener;
+    char unknown[0x18fc];
+    char ready;
+    char reserved[27];
+    Data_12fe1a0* data;
+    void (*release)(Data_12fe1a0*);
+};
+
+// noexcept: the target's exception data has a __std_terminate state covering this call.
+inline auto Detach_12fe1a0(State_12fe1a0* state) noexcept
+{
+    auto release = state->release;
+    state->release = nullptr;
+    auto* data = state->data;
+    state->data = nullptr;
+    if (release)
+        release(data);
+    return release;
+}
+
+// noexcept: the target's exception data has a __std_terminate state covering this call.
+inline void Finish_12fe1a0(void (*release)(Data_12fe1a0*)) noexcept
+{
+    if (release)
+        release(nullptr);
+}
+
+void Function12fe1a0(State_12fe1a0* state);
