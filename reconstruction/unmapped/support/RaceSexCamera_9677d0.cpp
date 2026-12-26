@@ -7,7 +7,7 @@
 // CI hash: 0x9677d0 ?SetCameraRoot@RaceSexCamera_9677d0@@QEAAXPEAVNiNode9677d0@@@Z
 #include "RaceSexCamera_9677d0.h"
 
-// guess: puts the camera where the node is and turns it the same way; then moves the node 75 units back in its own place.
+// guess: puts the camera where the node is and turns it the same way; then gives the node the place of the camera, 75 units less in y.
 void RaceSexCamera_9677d0::SetCameraRoot(NiNode9677d0* a_root)
 {
     const AutoMemContext context(0x46);

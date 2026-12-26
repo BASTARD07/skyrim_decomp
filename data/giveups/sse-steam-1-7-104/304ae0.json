@@ -9,7 +9,7 @@
         "the pointer as an NiPointer and as a plain pointer",
         "the early return and the nested form"
       ],
-      "still_differs": "one load and one address in the branch without a door are made in another order",
+      "still_differs": "the order of two steps differs in the branch without a door",
       "suspected_cause": "the out parameter is cleared through a function of the smart pointer that the draft does not have",
       "best_similarity": 0.95,
       "similarity_basis": "aligned instruction sequence similarity",

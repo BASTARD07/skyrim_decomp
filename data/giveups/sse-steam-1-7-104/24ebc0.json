@@ -10,7 +10,7 @@
         "a switch on a local copy, and on an int and an unsigned result",
         "a chain of ifs"
       ],
-      "still_differs": "the target copies the type to a second register before it counts down through the cases; the drafts count down in the first",
+      "still_differs": "the choice of registers differs where the type of the entry is told apart",
       "suspected_cause": "the type is used once more in the original, or it comes back through a wrapper that keeps it",
       "best_similarity": 0.94,
       "similarity_basis": "aligned instruction sequence similarity",

@@ -12,7 +12,7 @@
 
 #include <cstdint>
 
-// guess: the point class of the engine.
+// guess: the point class of the engine; here with the assignment that it needs for copying one coordinate after the other.
 class Point9677d0
 {
 public:

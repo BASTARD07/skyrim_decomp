@@ -9,7 +9,7 @@
 
 #include <cstring>
 
-// guess: makes a light without colors. The clear undoes what the constructor of the data has set; only the fog clamp is set again.
+// guess: makes a light without colors. NOTE: original: the clear undoes what the constructor of the data has set; only the fog clamp is set again.
 BGSLightingTemplate::BGSLightingTemplate()
 {
     formType = kLightingTemplate;

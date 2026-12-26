@@ -9,7 +9,7 @@
         "the release as a member and in the destructor",
         "the decrement as an exchange and add and as a decrement"
       ],
-      "still_differs": "the table of the heap is loaded into another register before the memory of the string is freed",
+      "still_differs": "the choice of registers differs where the memory of the string is freed",
       "suspected_cause": "the free goes through a wrapper function of the library",
       "best_similarity": 0.92,
       "similarity_basis": "aligned instruction sequence similarity",

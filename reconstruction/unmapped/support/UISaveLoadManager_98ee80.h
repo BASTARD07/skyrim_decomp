@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and its run-time type information).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SaveLoadEvent98ee80, SaveLoadSink98ee80, Callbacks98ee80, SingletonBase98ee80, ExternalTexture116f410, SaveEntries98ee80, Stringeb0f90, SaveLoadSource62f900, SaveLoadEvents159a8d0, UISaveLoadManager_98ee80: GUESS(low) STANDIN
@@ -35,7 +35,7 @@ public:
     std::uint8_t unk00;  // 00 in the base; its place in the manager is behind the two others
 };
 
-// guess: BSScaleformExternalTexture; a picture that the menu can show.
+// guess: a picture that the menu can show.
 class ExternalTexture116f410
 {
 public:

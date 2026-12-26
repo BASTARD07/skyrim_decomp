@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CriticalSection3336550, CriticalSectionGuard3336550, BSFixedString3336548, hkThreadMemory10e10d0, hkLifoAllocatoraa38f0, HavokThreadMemory3336578, ThreadMemory3336578: GUESS(low) STANDIN
+// The names hkThreadMemory and hkLifoAllocator are those that the CrashLogger PDB (59818@2026.10.24) has, in generated/crashlogger_pdb/types; no Havok source was read.
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, a_section, section, data, g_name3336548, unk008, unk50, a_name, a_size, a_unk2, a_flags, a_memory, Function10a1030, Function10a1140, unk000, unk004, memory, allocator, current, flags, unk23C, name, size, unk24C, unk250, threadID, g_threadMemoryLock3336550, g_threadMemory3336578, g_threadMemoryCount3336678: GUESS(low)
 // EnterCriticalSection, GetCurrentThreadId, LeaveCriticalSection: GUESS(high); the Windows functions that the image imports
 #pragma once

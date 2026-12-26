@@ -14,6 +14,7 @@ void GFxLog_e739f0::LogMessageVarg(std::uint32_t, const char* a_format, std::va_
     char buffer[2048];
     buffer[0] = 0;
     if (StdioCommon::FormatTruncatedChecked(buffer, sizeof(buffer), kWhatFits, a_format, nullptr, a_arguments) == -1) {
+        // NOTE: original: ends the text once more after it was cut.
         buffer[sizeof(buffer) - 1] = 0;
     }
     OutputDebugStringA(buffer);

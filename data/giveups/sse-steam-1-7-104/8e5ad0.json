@@ -8,7 +8,7 @@
       "tried": [
         "the size read directly and through a helper that tests the address"
       ],
-      "still_differs": "the target tests the address of the size member and reads the size through this; the draft reads it through the array",
+      "still_differs": "the size of the array is read in another way",
       "suspected_cause": "the size comes from a base class of the array by a cast that tests for null",
       "best_similarity": 0.9,
       "similarity_basis": "aligned instruction sequence similarity",

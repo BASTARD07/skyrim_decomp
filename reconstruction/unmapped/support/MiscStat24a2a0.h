@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // StringEntryeb1100, BSFixedString24a2a0, ActorValueOwner24a2a0, ActorBase24a2a0, Actor24a2a0, PlayerCharacter24a2a0, MiscStat24a2a0: GUESS(low) STANDIN
-// a_other, data, entry, Unk_01, Unk_02, GetBaseActorValue, a_value, Function24a2a0, a_unk1, name, unk08, g_player31df300: GUESS(low)
+// a_other, data, entry, Unk_01, Unk_02, a_value, Function24a2a0, a_unk1, name, unk08, g_player31df300: GUESS(low)
+// GetBaseActorValue: GUESS(low); named after the function in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #pragma once
 
 #include <cstdint>
@@ -18,6 +19,7 @@ public:
 };
 
 // guess: the string class proper; its copy and its end are those of the entry.
+// guess: the string class proper, on top of the entry.
 class BSFixedString24a2a0
 {
 public:
