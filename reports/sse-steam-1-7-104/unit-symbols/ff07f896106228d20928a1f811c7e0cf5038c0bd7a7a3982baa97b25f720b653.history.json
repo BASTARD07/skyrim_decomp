@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ff07f896106228d20928a1f811c7e0cf5038c0bd7a7a3982baa97b25f720b653.json",
+  "versions": [
+    {
+      "sha256": "ff07f896106228d20928a1f811c7e0cf5038c0bd7a7a3982baa97b25f720b653",
+      "base": null,
+      "added": [
+        "__imp__splitpath_s",
+        "__imp_strncmp",
+        "__imp_strcat_s",
+        "__imp_strcpy_s",
+        "?CombineFileNames@FileFinder_eb3d00@@SAXPEBD0PEAD@Z",
+        "?kParentFolder@@3QBDB",
+        "?kSeparator@@3QBDB"
+      ]
+    }
+  ]
+}
