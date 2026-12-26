@@ -20,7 +20,8 @@ using VMHandle = std::uint64_t;
 
 void ReportMissingEventName();
 
-// The name of a script event, which must not be missing.
+// The engine's class for the names of script events, with the constructor it has in the units of 0x9d7450, 0x9db090,
+// 0x9db370 and 0x9ddd80 too: it serves every caller and reports a name that is missing.
 class ScriptEventName : public BSFixedString
 {
 public:

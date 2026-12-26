@@ -19,6 +19,8 @@ void SendStoryEvent_9cfa60(VMHandle a_handle, const BGSStoryEvent* a_event, BSSc
     if (a_event->index == g_killActorStoryEventIndex20b3a60) {
         static ScriptEventName eventName(kOnStoryKillActorName_198d950);
         a_vm->SendEvent(a_handle, eventName, StoryEventArguments<RefStoryEventArgConverter, RefStoryEventArgConverter, LocationStoryEventArgConverter, UIntStoryEventArgConverter, UIntStoryEventArgConverter>(
+            // The member codes stand as literals because the function copies their characters into the event's arguments.
+            // They were tried as extern const char arrays; the function is not equal then.
             // literal: OBSERVED; copied inline
             a_event, a_vm, "R1", "R2", "L1", "V1", "V2"));
     } else if (a_event->index == g_assaultActorStoryEventIndex20b3a64) {
