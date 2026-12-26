@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj79c040: STANDIN GUESS(low); a made-up name, the image does not name this class
 // TypeNames79c040: STANDIN GUESS(low); the list of Obj79d610_79d610.h with room for seven names
-// typeNameBuffer, buffer620, buffer628, buffer630, buffer638, Write, a_stream, a_buffer, nameCount, i: GUESS(low)
+// typeNameBuffer, buffer620, buffer628, stream628, buffer630, buffer638, Write, a_stream, a_buffer, nameCount, i: GUESS(low)
 // ClassTypeLeaf1221240, ClassTypeLeaf122af40, ClassTypeLeaf122cac0, ClassTypeLeaf122cf50, ClassTypeLeaf11cd050, ClassTypeLeaf121c660, ClassTypeLeaf121dc80, ClassTypeLeaf122d670, ClassTypeLeaf122f680, ClassTypeLeaf11ca860, ClassTypeLeaf1227650, MovementHandlerAgentStairsHelper, MovementHandlerAgentSprintActionTrigger, MovementPlannerAgentWarp: STANDIN GUESS(low); placeholder owners of the type-name accessors, only the accessor is declared
 // QClassType, QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission); named as in the merged units of these accessors
 // size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the array in the included header

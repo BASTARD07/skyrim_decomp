@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h, as this project's FreeFunction_5a01a0.cpp has it; the second copy of the library in the image. The local n, for the number of codes of one length, is an addition to the library's text.
 // stbi__build_huffman, h, count, i, j, k, code, s, c, m: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__huffman, FAST_BITS: from the included header, labelled there
+// StbImageB, stbi__huffman, FAST_BITS: from the included header, labelled there
 // n: GUESS(low)
 #pragma once
 
