@@ -7,7 +7,7 @@
 // Adapted bodies: none
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00aa0000_od_ob1_variant.cpp:8368 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:48139 resembles CopyBytes (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Labels: TESForm_1e37d0.h. The names LoadData, of its parameters and of the locals are guesses.
+// The name LoadData and those of its parameters and locals are guesses; the labels are in the header of this unit.
 #include "TESForm_1e37d0.h"
 
 // Reads the current part of a file: first the data of the record, value by value for five kinds of forms and as one block for all others, then what is left
