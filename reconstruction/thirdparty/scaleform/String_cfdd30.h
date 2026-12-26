@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // String_cfdd30::AppendString, String_cfdd30::operator=, AppendString, AllocDataCopy2, AllocDataCopy1, AllocData, operator=, ToCStr, DataDesc, GetSize, Release, GetData, SetData, GetHeap, GetAllocHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // StringHeap_cfdd30, String_cfdd30, StringBuffer_cfdd30, g_nullData_cfdd30, GetEncodeStringSize_d05ac0, EncodeString_d05150, g_stringHeap_cfdd30, HeapKind, kGlobal, kLocal, kDynamic, kKindMask, size, refCount, data, bits, heap, a_text, a_length: GUESS(low); a string and its append
+// g_emptyText_cfdd30: GUESS(low) STANDIN; text that is not recovered here
 #pragma once
 
 #include <cstddef>
@@ -37,11 +38,13 @@ extern StringHeap_cfdd30* g_stringHeap_cfdd30;  // data at 0x3275ae0
 std::size_t GetEncodeStringSize_d05ac0(const wchar_t* a_text, std::size_t a_length);        // callee at 0xd05ac0
 void        EncodeString_d05150(char* a_dest, const wchar_t* a_text, std::size_t a_length);  // callee at 0xd05150
 
+extern const char g_emptyText_cfdd30[];  // data at 0x1b58020
+
 // Partial view of a growable text buffer.
 class StringBuffer_cfdd30
 {
 public:
-    const char* ToCStr() const { return data ? data : ""; }
+    const char* ToCStr() const { return data ? data : g_emptyText_cfdd30; }
     std::size_t GetSize() const { return size; }
 
     const char* data;  // 00
@@ -66,6 +69,7 @@ public:
 
         void Release()
         {
+            // interlocked: strings on several threads share the block
             const long old = _InterlockedExchangeAdd(&refCount, -1);
             if (old - 1 == 0) {
                 g_stringHeap_cfdd30->Free(this);
@@ -74,7 +78,7 @@ public:
 
         std::size_t size;      // 00, the top bit is a flag
         long        refCount;  // 08
-        char        data[1];   // 0C
+        char        data[4];   // 0C
     };
 
     void AppendString(const char* a_text, std::size_t a_length);
@@ -124,6 +128,7 @@ extern String_cfdd30::DataDesc g_nullData_cfdd30;  // data at 0x20cce00
 inline String_cfdd30::DataDesc* String_cfdd30::AllocData(StringHeap_cfdd30* a_heap, std::size_t a_size)
 {
     if (a_size == 0) {
+        // interlocked: strings on several threads share the block
         _InterlockedExchangeAdd(&g_nullData_cfdd30.refCount, 1);
         return &g_nullData_cfdd30;
     }
