@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatProjectileAimController, AITimer, aiTimer, flags, timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unit-local copy, no body adapted
-// Function80c230, AimFlags_80c230, Set, bits, point, delta, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
+// Function80c230, AimFlags_80c230, Set, bits, a_bits, a_on, point, delta, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
 // Adapted bodies: none known. The origin check reports NiPoint3::operator+ as similar to
 // CommonLibSSE-NG (b93280e, src/RE/N/NiPoint3.cpp:28, MIT); that file was not opened while
 // drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h resembles NiPoint3::operator+ and NiPoint3::operator= (named by the project's origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -50,13 +51,26 @@ struct AITimer
 struct AimFlags_80c230
 {
     // Switches the given bits on or off.
-    void Set(std::uint32_t a_flags, bool a_on)
+    void Set(std::uint32_t a_bits, bool a_on)
     {
         if (a_on) {
-            bits |= a_flags;
+            bits |= a_bits;
         } else {
-            bits &= ~a_flags;
+            bits &= ~a_bits;
         }
+    }
+
+    // The operators serve CombatBehaviorContextRanged_55dba0.h, which sets and clears single bits.
+    AimFlags_80c230& operator|=(std::uint32_t a_bits)
+    {
+        bits |= a_bits;
+        return *this;
+    }
+
+    AimFlags_80c230& operator&=(std::uint32_t a_bits)
+    {
+        bits &= a_bits;
+        return *this;
     }
 
     std::uint32_t bits;  // 00
