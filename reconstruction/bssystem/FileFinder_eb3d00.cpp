@@ -31,6 +31,7 @@ void FileFinder_eb3d00::CombineFileNames(const char* a_base, const char* a_addit
                     break;
                 }
             }
+            // NOTE: original test; it cannot fail, last always points into folder
             if (last) {
                 *last = '\0';
                 a_addition += 3;
