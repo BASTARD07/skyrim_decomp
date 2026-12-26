@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb2d7b1212a97620dd6a956ce86feb9a442e997754ea190d6c7ced2c10747e0f.json",
+  "versions": [
+    {
+      "sha256": "bb2d7b1212a97620dd6a956ce86feb9a442e997754ea190d6c7ced2c10747e0f",
+      "base": null,
+      "added": [
+        "?Function704aa0@@YAXPEAUActorProcess_704aa0@@PEAUActor_704aa0@@@Z",
+        "?HasAnAggroRadius@AIForm_704aa0@@QEAA_NXZ",
+        "?g_player_704aa0@@3PEAUActor_704aa0@@EA",
+        "?g_gameTime_704aa0@@3MA",
+        "?g_timeLimit_704aa0@@3MB",
+        "?GetAggroRadius@AIForm_704aa0@@QEAAII@Z",
+        "?IsCombatTarget@Actor_704aa0@@QEAA_NPEAU1@@Z",
+        "?CheckHostile@Actor_704aa0@@QEAA_NPEAU1@_N@Z",
+        "?GetStateA@Actor_704aa0@@QEAAHXZ",
+        "?GetStateB@Actor_704aa0@@QEAAHXZ",
+        "?OnAggroA@ActorProcess_704aa0@@QEAAXPEAUActor_704aa0@@0@Z",
+        "?OnAggroB@ActorProcess_704aa0@@QEAAXPEAUActor_704aa0@@0I@Z"
+      ]
+    }
+  ]
+}
