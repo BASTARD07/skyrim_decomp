@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpSimpleMeshShape@@QEAA@M@Z": {
+      "rva": 17989824,
+      "size": 119
+    },
+    "??0hkpShapeCollection@@QEAA@HH@Z": {
+      "rva": 11833904,
+      "size": null
+    },
+    "??_7hkpSimpleMeshShape@@6BhkpShape@@@": {
+      "rva": 27887960,
+      "size": null
+    },
+    "??_7hkpSimpleMeshShape@@6BhkpShapeContainer@@@": {
+      "rva": 27888072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpSimpleMeshShape@@QEAA@M@Z",
+        "rva": "0x11280c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpShapeCollection@@QEAA@HH@Z",
+        "rva": "0xb49230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpSimpleMeshShape@@6BhkpShape@@@",
+        "rva": "0x1a98958",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpSimpleMeshShape@@6BhkpShapeContainer@@@",
+        "rva": "0x1a989c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
