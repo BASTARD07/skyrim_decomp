@@ -23,6 +23,9 @@
 // MagicTarget::Slot*, kNeverTimeStamp, Modifiers::permanent, Modifiers::temporary, Modifiers::damage, Actor::SlotA*, Actor::SlotAA*, Actor::SlotAB*, Actor::SlotAC*, Actor::SlotAD*, Actor::SlotAE*, Actor::SlotAF*, Actor::SlotB*, Actor::SlotBA*, Actor::SlotBB*, Actor::SlotBC*, Actor::SlotBD*, Actor::SlotBE*, Actor::SlotBF*, Actor::SlotC*, Actor::SlotCA*, Actor::SlotCB*, Actor::SlotCC*, Actor::SlotCD*, Actor::SlotCE*, Actor::SlotCF*, Actor::SlotD*, Actor::SlotDA*, Actor::SlotDB*, Actor::SlotDC*, Actor::SlotDD*, Actor::SlotDE*, Actor::SlotDF*, Actor::SlotE*, Actor::SlotEA*, Actor::SlotEB*, Actor::SlotEC*, Actor::SlotED*, Actor::SlotEE*, Actor::SlotEF*, Actor::SlotF*, Actor::SlotFA*, Actor::SlotFB*, Actor::SlotFC*, Actor::SlotFD*, Actor::SlotFE*, Actor::SlotFF*, Actor::Slot*, Actor::Function69bc90, Actor::Function6a4840, Actor::Function3ccaa0, Actor::Function674890, Actor::Function679d50, Actor::GetEyeHeight685b30, Actor::Function687450, Actor::Function69ff80, Actor::IsEscortingPlayer, Actor::Function6abb90, Actor::Function6af250, Actor::Function6d3890, Actor::GetEyeLocationZ, Actor::unk*, a_changedItem, a_playLine, a_showHit, a_clearOtherActors, a_wornObject, a_number, a_extra, a_left, abReset, abRace, a_fromEyes, a_hours, a_always: GUESS(low)
 // Actor::RemoveWornItem: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Actor::GetShieldObjectSlot, Actor::IsRunning, Actor::GetHeight, Actor::GetActorMover, Actor::HasCastableSpell: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::GetWarmthRating: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::GetGoldAmount, Actor::GetActorValueModifier, a_modifier, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::Function6c9f00, Actor::Function742970, a_inventoryWeight, a_carryWeight: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -278,6 +281,7 @@ public:
 
     std::int32_t GetShieldObjectSlot();                               // callee at 0x2e5ba0; the biped slot that holds the shield, or none
     bool         Function3ccaa0() const;                              // callee at 0x3ccaa0; guess: whether the actor is crouched, swimming or on a mount
+    float        GetWarmthRating();                                   // callee at 0x41de80
     bool         IsRunning() const;                                   // callee at 0x6742a0
     bool         Function674890() const;                              // callee at 0x674890; a state in which a mount cannot sprint
     void         RemoveFarSkinObject();                               // callee at 0x676030
@@ -286,6 +290,7 @@ public:
     float        GetEyeHeight685b30(bool a_fromEyes) const;           // callee at 0x685b30
     bool         IsOverEncumbered() const;                            // callee at 0x685fc0
     float        Function687450() const;                              // callee at 0x687450; guess: the eye level above the feet
+    std::int32_t GetGoldAmount();                                     // callee at 0x68be50
     bool         Function69ff80(PlayerCharacter* apLeader);           // callee at 0x69ff80; guess: tells whether this actor follows the other one
     bool         IsEscortingPlayer();                                 // callee at 0x6a00c0
     bool         ShouldReset(std::uint32_t a_hours, bool a_always) const;  // callee at 0x6a0e40
@@ -296,9 +301,12 @@ public:
     bool         IsBlocking() const;                                  // callee at 0x6aef60
     std::int32_t Function6af250();                                    // callee at 0x6af250; guess: a state query, 0 when nothing is under way
     void         ConstructorInitialize(bool abAddToProcessList);      // callee at 0x6af650
+    float        GetActorValueModifier(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_value) const;  // callee at 0x6c5440
+    float        Function6c9f00();                                    // callee at 0x6c9f00; presumably the damage resistance
     // guess: hands out the mount when the actor is on one; ten merged headers call it GetMount, which is the name of 0x6d32c0.
     bool         Function6d3890(NiPointer<Actor>& a_outMount);        // callee at 0x6d3890
     bool         HasCastableSpell(MagicSystem::CastingSource a_source);  // callee at 0x6d6d00; HasSelectedSpell in the merged unit of that address
+    void         Function742970(float& a_inventoryWeight, float& a_carryWeight);  // callee at 0x742970
 
     // The process level, or none without a process.
     PROCESS_TYPE GetProcessLevel() const
