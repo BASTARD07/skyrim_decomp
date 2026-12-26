@@ -423,6 +423,9 @@ class ClaimTests(Base):
 
     def test_old_open_pull_request_is_not_lapsed(self):
         pr = dict(item('someone', 72, 7), pull_request=True)
+        for owner in ('me', 'other'):
+            idle = dict(pr, author=owner, assignees=[owner], draft=True, updated_at='2020-01-01T00:00:00Z')
+            self.assertEqual(contrib.claim_state([idle], 'me'), ([], [], []))
         mine, fresh, stale = contrib.claim_state([pr], 'me')
         self.assertEqual((mine, fresh, stale), ([], [pr], []))
 

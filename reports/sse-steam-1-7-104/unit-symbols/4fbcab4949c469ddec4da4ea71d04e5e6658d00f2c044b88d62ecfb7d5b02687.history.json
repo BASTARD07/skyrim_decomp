@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4fbcab4949c469ddec4da4ea71d04e5e6658d00f2c044b88d62ecfb7d5b02687.json",
+  "versions": [
+    {
+      "sha256": "4fbcab4949c469ddec4da4ea71d04e5e6658d00f2c044b88d62ecfb7d5b02687",
+      "base": null,
+      "added": [
+        "?Set@hkQsTransform@@QEAA?AUhkBool@@AEBUhkMatrix4@@@Z",
+        "?DecomposeMatrix@@YAXAEBUhkMatrix4@@AEAUMatrixParts@@@Z"
+      ]
+    }
+  ]
+}

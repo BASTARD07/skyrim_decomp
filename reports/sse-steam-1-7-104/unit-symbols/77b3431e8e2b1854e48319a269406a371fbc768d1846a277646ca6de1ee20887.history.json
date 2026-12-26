@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77b3431e8e2b1854e48319a269406a371fbc768d1846a277646ca6de1ee20887.json",
+  "versions": [
+    {
+      "sha256": "77b3431e8e2b1854e48319a269406a371fbc768d1846a277646ca6de1ee20887",
+      "base": null,
+      "added": [
+        "__imp_FindFirstFileA",
+        "__imp_strcpy_s",
+        "__imp_FindNextFileA",
+        "__imp_FindClose",
+        "?PlatformBuildFileList@FileFinder@@SAIPEBD0PEAV?$BSSimpleList@PEBD@@@Z",
+        "strrchr",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bcafbcabd0f138339e75a79ecdd987e95cca6aab42cd75889f41c20bbc728d3c.json",
+  "versions": [
+    {
+      "sha256": "bcafbcabd0f138339e75a79ecdd987e95cca6aab42cd75889f41c20bbc728d3c",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Create@hkTypeInfoRegistry@@SAPEAV1@XZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??_7hkTypeInfoRegistry@@6B@",
+        "??0hkStringMap@@QEAA@UContainerHeapAllocator@@@Z"
+      ]
+    }
+  ]
+}
