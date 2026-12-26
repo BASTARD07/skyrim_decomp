@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation and project headers; unmapped/support/NiPoint3_11ec460.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation and project headers; unmapped/support/NiPoint3_11ec460.h and unmapped/support/Bounds_11ec460.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Function11da7e0.
 // path, test, query, start, parameter, point, initial, key, local, bestParameter, bestPoint, bestDistance, searching, segment, a, b, fraction, distance, hit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
@@ -6,16 +6,16 @@
 // Function11da7e0: GUESS(low); the name is our own
 // CurvePath_11da7e0, HermiteSegment_11da7e0, CurveKnot_11da7e0, CurveTest_11da7e0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the words of the file named in the .cpp, with an address added here
 // NiPoint3: from unmapped/support/NiPoint3_11ec460.h, labelled there
-// Function190410, Function11daaf0, g_pointOrigin331c458, g_unsetPoint20ced88, kStopDistance_11da7e0, kSearchSteps_11da7e0, unk0C, unk44, unk00, unk98: GUESS(low); the two globals keep the names project headers use, the others are chosen here
+// g_pointOrigin331c458, g_unsetPoint20ced88: from unmapped/support/Bounds_11ec460.h, labelled there
+// Function190410, Function11daaf0, kStopDistance_11da7e0, kSearchSteps_11da7e0, unk0C, unk44, unk00, unk98: GUESS(low); the two globals keep the names project headers use, the others are chosen here
 #pragma once
 
 #include <cfloat>
 #include <cstdint>
 
+#include "Bounds_11ec460.h"
 #include "NiPoint3_11ec460.h"
 
-extern const NiPoint3 g_pointOrigin331c458;  // 0x331c458
-extern NiPoint3       g_unsetPoint20ced88;   // 0x20ced88
 
 // The coefficients of one curve piece between two knots.
 struct HermiteSegment_11da7e0

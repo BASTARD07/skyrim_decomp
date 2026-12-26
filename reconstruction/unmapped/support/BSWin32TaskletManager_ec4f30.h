@@ -6,7 +6,8 @@
 // Functionec5980: GUESS(low); the name bsinput/BSWin32TaskletManager_ec5980.h gives this function
 // BSTaskletManager_ec4f30: STANDIN GUESS(low); partial view of BSTaskletManager (bscore/BSTaskletManager_ec39f0.h): what the code uses
 // BSWin32TaskletManager_ec4f30: STANDIN GUESS(low); partial view of BSWin32TaskletManager (bsinput/BSWin32TaskletManager_ec3870.h): what the code uses
-// CallbackCounter_ec4f30, callbacks, CreateSemaphoreA, InitializeCriticalSection, CreateThread, ThreadStart_ec4f30, security, initialCount, maximumCount, name, section, stackSize, start, parameter, creationFlags, threadId, manager, Unk_00, unk0A, unk0C, unk79, unk7A, unk7C, unk2A8, kMaxThreads, kQueues, kMaxSemaphoreCount, kCreateSuspended: GUESS(low)
+// CreateSemaphoreA, InitializeCriticalSection, CreateThread: OBSERVED; Windows functions the program imports by these names
+// CallbackCounter_ec4f30, callbacks, ThreadStart_ec4f30, security, initialCount, maximumCount, name, section, stackSize, start, parameter, creationFlags, threadId, manager, Unk_00, unk0A, unk0C, unk79, unk7A, unk7C, unk2A8, kMaxThreads, kQueues, kMaxSemaphoreCount, kCreateSuspended: GUESS(low)
 // CriticalSection_ec4f30, DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount: GUESS(low)
 #pragma once
 
