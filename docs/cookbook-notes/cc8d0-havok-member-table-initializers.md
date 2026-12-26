@@ -31,7 +31,7 @@ hkClassMember hkpMaterialMembers[] = {
 };
 ```
 
-Nothing has to be guessed about the contents. The call to the `hkClass` constructor (0xab1660) next to each table names
+The field values do not have to be guessed (most names of the tables and texts still are guesses). The call to the `hkClass` constructor (0xab1660) next to each table names
 the class and gives the table's start and length, `hkClassEnum` starts with the enum's name, and the class description of
 `hkClassMember` itself names the type and flag constants.
 
