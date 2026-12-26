@@ -6,6 +6,7 @@
 // strcpy_s: LIBRARY(C runtime); the checked copy
 // RegQueryValueExA, a_dest, a_destSize, a_src, a_key, a_valueName, a_reserved, a_data, a_dataSize: Windows API name with own parameter names
 // textName, text, ok, wasClosed: GUESS(low); locals
+// RegSettingCollection_ffae90::ReadSetting: CrashLogger names it RegSettingCollection::ReadSetting; the suffix marks this unit's own view of the class
 #pragma once
 
 #include <cstddef>

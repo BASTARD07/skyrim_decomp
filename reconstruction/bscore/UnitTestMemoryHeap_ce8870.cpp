@@ -1,16 +1,16 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: UnitTestMemoryHeap::TestMergeFreeBlocks.
+// Code origin: adapted from the sibling decompilation; adapted bodies: UnitTestMemoryHeap_ce8870::TestMergeFreeBlocks.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0xce8870 UnitTestMemoryHeap::TestMergeFreeBlocks
-// CI hash: 0xce8870 ?TestMergeFreeBlocks@UnitTestMemoryHeap@@QEAA_NPEAX0@Z
+// 0xce8870 UnitTestMemoryHeap_ce8870::TestMergeFreeBlocks
+// CI hash: 0xce8870 ?TestMergeFreeBlocks@UnitTestMemoryHeap_ce8870@@QEAA_NPEAX0@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_a_o2.cpp:468
-// Adapted bodies: UnitTestMemoryHeap::TestMergeFreeBlocks.
-#include "UnitTestMemoryHeap.h"
+// Adapted bodies: UnitTestMemoryHeap_ce8870::TestMergeFreeBlocks.
+#include "UnitTestMemoryHeap_ce8870.h"
 
 // Merges two free blocks that lie next to each other, given by their data in either order, and says whether the heap
 // then has one block less and the first block covers both.
-bool UnitTestMemoryHeap::TestMergeFreeBlocks(void* a_firstMemory, void* a_secondMemory)
+bool UnitTestMemoryHeap_ce8870::TestMergeFreeBlocks(void* a_firstMemory, void* a_secondMemory)
 {
     const std::int32_t oldNumBlocks = numBlocks;
     bool               merged = false;

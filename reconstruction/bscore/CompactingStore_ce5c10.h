@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// CompactingStore_ce5c10::RequestCompact, IMemoryStoreBase, BlockHeader, FreeBlock, MergeFrom, PushFree, UpdateFree, MergeBlockList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// CompactingStore_ce5c10::RequestCompact, IMemoryStoreBase_ce5c10, BlockHeader, FreeBlock, MergeFrom, PushFree, UpdateFree, MergeBlockList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // kNumSmallLists, unk08, firstBlock, smallBlocks, currentFree, unk250, numFreeBlocks, compactions, g_data3275638, a_amount, a_block, a_flag, a_list, a_previous, merged, block, i, gap, status, amount: GUESS(low); members, parameters and locals
 #pragma once
 
@@ -12,15 +12,15 @@ struct FreeBlock;
 
 extern std::int32_t g_data3275638;  // data at 0x3275638; stops a compaction when it is set
 
-// Something that hands out memory. No data members: partial view of IMemoryStoreBase.
-class IMemoryStoreBase
+// Something that hands out memory. No data members: partial view of IMemoryStoreBase_ce5c10.
+class IMemoryStoreBase_ce5c10
 {
 public:
-    virtual ~IMemoryStoreBase();
+    virtual ~IMemoryStoreBase_ce5c10();
 };
 
 // A heap that moves its blocks together to win room.
-class CompactingStore_ce5c10 : public IMemoryStoreBase
+class CompactingStore_ce5c10 : public IMemoryStoreBase_ce5c10
 {
 public:
     static constexpr std::uint32_t kNumSmallLists = 66;
