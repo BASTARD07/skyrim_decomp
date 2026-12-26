@@ -6,5 +6,6 @@
 // CI hash: 0x1428570 ??1?$_Uninitialized_backout_al@PEAV?$UniquePtr@UObject1428570@@@bnet@@V?$AcquiringAllocator1302e30@V?$UniquePtr@UObject1428570@@@bnet@@@@@std@@QEAA@XZ
 #include "StdElement1428570.h"
 
-// Destroys the elements built so far, unless they were given away.
+// Cleanup guard for constructing elements in place: unless the finished range was released from the guard, its
+// destructor destroys the elements built so far.
 template Backout1428570::~_Uninitialized_backout_al();
