@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; sibling sources, none opened; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; sibling sources, none opened; the image's run-time type information; the sources of the included headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x954550 MagicMenu::Function954550
-// Adapted bodies: GFxValue::IsDisplayObject, IsBool, GetBool, GetMember, IsManagedValue and the destructor, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:708 (GFxValue::IsDisplayObject), src/RE/G/GFxValue.cpp:671 (GFxValue::IsBool), src/RE/G/GFxValue.cpp:713 (GFxValue::GetBool), src/RE/G/GFxValue.cpp:817 (GFxValue::GetMember), src/RE/G/GFxValue.cpp:995 (GFxValue::IsManagedValue) and src/RE/G/GFxValue.cpp:550 (GFxValue::~GFxValue) (MIT).
+// Adapted bodies: none
 #include "MagicMenu_954550.h"
 
 // Equips the selected spell or shout and refreshes the list; for a shout that is shown as unusable it says why.

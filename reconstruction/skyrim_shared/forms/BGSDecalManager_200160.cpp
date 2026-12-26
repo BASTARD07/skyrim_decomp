@@ -1,9 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; merged units; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; merged units; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_f4_mbstarray.cpp:278
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_5_o2.cpp:717 (DECAL_CREATION_DATA::DECAL_CREATION_DATA)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BGSDecalManager::LoadAllDecals (its loop; the decals there are of another kind) and DECAL_CREATION_DATA::DECAL_CREATION_DATA, after the cited sibling files
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bshavok/bhkcollisionobject_h_unit_o2_variant.cpp:384
@@ -10,16 +10,16 @@
 // Resets the attached objects of the shield and of every weapon slot.
 void BipedAnim::Function21aaa0()
 {
-    const RefPtr17ebe0 actor(actorRef);
+    const ObjectRefHandlePtr17ebe0 actor(actorRef);
     if (actor) {
         const std::int32_t shieldSlot = static_cast<Actor*>(actor.get())->GetShieldObjectSlot();
         if (shieldSlot != kNone && shieldSlot <= kEditorTotal) {
             const BIPOBJECT& shield = objects[shieldSlot];
             if (shield.partClone) {
-                if (bhkBlendCollisionObject* collision = shield.partClone->GetBlendCollision()) {
+                if (bhkBlendCollisionObject* collision = GetBlendCollision(shield.partClone.get())) {
                     collision->ActivateKeyframed();
                 }
-                shield.partClone->ResetLocal();
+                ResetLocal(shield.partClone.get());
             }
         }
     }
@@ -27,10 +27,10 @@ void BipedAnim::Function21aaa0()
     for (std::int32_t slot = kFirstWeaponSlot; slot <= kLastWeaponSlot; ++slot) {
         const BIPOBJECT& weapon = objects[slot];
         if (weapon.partClone) {
-            if (bhkBlendCollisionObject* collision = weapon.partClone->GetBlendCollision()) {
+            if (bhkBlendCollisionObject* collision = GetBlendCollision(weapon.partClone.get())) {
                 collision->ActivateKeyframed();
             }
-            weapon.partClone->ResetLocal();
+            ResetLocal(weapon.partClone.get());
         }
     }
 }

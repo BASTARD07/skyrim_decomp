@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing and its run-time type information).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing and its run-time type information; the sources of the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json

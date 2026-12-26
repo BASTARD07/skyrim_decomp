@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; merged units; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; merged units; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_3_o2.cpp:45
 // Adapted bodies: ExtraRefrPath::LoadGame, after the cited sibling body

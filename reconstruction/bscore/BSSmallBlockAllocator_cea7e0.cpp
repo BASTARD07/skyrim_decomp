@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources of the included headers).
 // Code origin: AllocateFromPool is adapted from f4g_141b1c640.cpp:55; names are labelled in the header, which gives the origin of the Pool helpers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json

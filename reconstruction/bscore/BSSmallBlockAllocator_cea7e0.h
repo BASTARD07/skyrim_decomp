@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; the pinned image listing; the sources of the included headers).
 // Code origin: AllocateFromPool is adapted from f4g_141b1c640.cpp:55; the Pool helpers were drafted from the pinned image listing before f4blk_141b10000_b_o2.cpp:832 was read.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSmallBlockAllocator::AllocateFromPool and BSAutoLockCS, from f4g_141b1c640.cpp:55 and :11.
@@ -6,10 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_7_o2.cpp:656
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_b_o2.cpp:832
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e20000_2_o2.cpp:396
-// BSSmallBlockAllocator, BSCriticalSection, CRITICAL_SECTION, BSSmallBlockAllocatorUtil::FreeBlock, BSSmallBlockAllocatorUtil::BlockPage, BSSmallBlockAllocatorUtil::Pool, BSSmallBlockAllocator::Pool, BSSmallBlockAllocator::MegaBlockPage, MemoryStats: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSmallBlockAllocator, BSSmallBlockAllocatorUtil::FreeBlock, BSSmallBlockAllocatorUtil::BlockPage, BSSmallBlockAllocatorUtil::Pool, BSSmallBlockAllocator::Pool, BSSmallBlockAllocator::MegaBlockPage, MemoryStats: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMemoryStoreBase, IMemoryStoreBase::~IMemoryStoreBase, IMemoryStoreBase::Size, IMemoryStoreBase::GetMemoryStats, IMemoryStoreBase::ContainsBlockImpl, IMemoryStore, IMemoryStore::~IMemoryStore, IMemoryStore::AllocateAlignImpl, IMemoryStore::DeallocateAlignImpl, IMemoryStore::TryAllocateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSmallBlockAllocator::~BSSmallBlockAllocator, BSSmallBlockAllocator::Size, BSSmallBlockAllocator::GetMemoryStats, BSSmallBlockAllocator::ContainsBlockImpl, BSSmallBlockAllocator::AllocateAlignImpl, BSSmallBlockAllocator::DeallocateAlignImpl, BSSmallBlockAllocator::TryAllocateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// next, left, right, blocks, totalElem, freeElem, pageList, currAlloc, totalFreeBlocks, totalAllocatedBlocks, totalBytes, elementSize, lock, criticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, pools, addressSpaceSize, allocBase, blockPageCommitMin, blockPageCommit, megaBlockPageList, megaBlockCurrAlloc, totalFreeBlockPages, allowDecommits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// next, left, right, blocks, totalElem, freeElem, pageList, currAlloc, totalFreeBlocks, totalAllocatedBlocks, totalBytes, elementSize, lock, pools, addressSpaceSize, allocBase, blockPageCommitMin, blockPageCommit, megaBlockPageList, megaBlockCurrAlloc, totalFreeBlockPages, allowDecommits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mem, a_stats, a_block, a_size, a_alignment, a_freeBlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSmallBlockAllocator::AllocateFromPool, BSSmallBlockAllocator::AllocBlockPage, BSSmallBlockAllocatorUtil::Pool::AllocateFromPage, BSSmallBlockAllocatorUtil::Pool::AddPage, BSSmallBlockAllocatorUtil::Pool::RemovePage, BSAutoLockCS, pLock, arLock, arPool, abAddPages, arpBuffer, apPage, apBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSmallBlockAllocatorUtil::Pool::InsertPage, kPageBytes, unk1C, unk1234, unk1265, unk1266, a_section: GUESS(low)
@@ -19,28 +19,11 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "BSCriticalSection_cea7e0.h"
+
 struct MemoryStats;
-
-struct CRITICAL_SECTION
-{
-    void* debugInfo;              // 00
-    std::int32_t lockCount;       // 08
-    std::int32_t recursionCount;  // 0C
-    void* owningThread;           // 10
-    void* lockSemaphore;          // 18
-    std::uintptr_t spinCount;     // 20
-};
-static_assert(sizeof(CRITICAL_SECTION) == 0x28, "CRITICAL_SECTION size");
-
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* a_section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* a_section);
-
-class BSCriticalSection
-{
-public:
-    CRITICAL_SECTION criticalSection;  // 00
-};
-static_assert(sizeof(BSCriticalSection) == 0x28, "BSCriticalSection size");
 
 // Holds a critical section for the length of a scope.
 class BSAutoLockCS

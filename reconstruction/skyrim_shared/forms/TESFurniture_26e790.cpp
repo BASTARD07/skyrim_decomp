@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; merged units; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; merged units; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesfurniture.cpp:49
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_4_o2.cpp:553 (InitItemImpl sets one of the flags from a keyword there)

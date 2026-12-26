@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
 // Code origin: drafted from the pinned image listing, except the body named under Adapted bodies; the cited sibling bodies were read before the draft, and names from them are labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140510000_6_o2.cpp:570
@@ -23,18 +23,18 @@ void Actor::Function69bc90(bool a_playLine, bool a_showHit)
     }
 
     const float nextTime = currentProcess->Function7025a0();
-    if (lastUpdate < nextTime && lastUpdate > nextTime - g_setting20a9720.data.f) {
+    if (lastUpdate < nextTime && lastUpdate > nextTime - g_painDelay20a9720.data.f) {
         return;
     }
-    currentProcess->Function702580(lastUpdate + g_setting20a9720.data.f);
+    currentProcess->Function702580(lastUpdate + g_painDelay20a9720.data.f);
 
     if (this == g_actor31df300) {
         if (a_showHit && g_vats31a5720->VATSMode == VATS_MODE::kNone) {
-            const float hitStrength = g_setting20a6ba0.data.f;
+            const float hitStrength = g_getHitPainMult20a6ba0.data.f;
             ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), hitStrength, nullptr);
         }
         if (!g_ui219e5c0->GameIsPaused()) {
-            Rumble::AddDiscreteRumble(Rumble::kRumble1, g_setting20a9750.data.f, g_setting20a9738.data.f);
+            Rumble::AddDiscreteRumble(Rumble::kRumble1, g_rumblePainStrength20a9750.data.f, g_rumblePainTime20a9738.data.f);
         }
     }
 

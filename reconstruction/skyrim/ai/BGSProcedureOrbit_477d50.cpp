@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from f4blk_1406e0000_a_o2.cpp:616; layouts, offsets and calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_a_o2.cpp:616
@@ -30,7 +30,7 @@ void BGSProcedureOrbit::InitActorLocation(BGSProcessContext& arContext, BGSVisit
         Actor*                  actor = arContext.rParams.pActor;
         const IAIWorldLocation* location = state.pLocation;
         NiPoint3                position = location->GetLocation();
-        position.z += GetFloatParam(arContext, kHeightParam, kDefaultHeight);
+        position.z += GetParam<BGSPackageDataFloat, float>(arContext, kHeightParam, kDefaultHeight);
         actor->SetPositionBase(position);
 
         TESObjectCELL* cell = location->GetCell();

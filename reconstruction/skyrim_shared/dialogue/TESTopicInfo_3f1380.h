@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_f_o2.cpp:473
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_o2.cpp:549 (KillTable)
@@ -7,7 +7,7 @@
 // KillSDM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_table_209deb0: GUESS(low); the name the merged bscore/Key174cf80.cpp gives it
 // FreeStorage, ReleaseTable, a_storage, a_table, a_visit, a_releaseStorage, entry, remaining: GUESS(low)
-// Table174cf80, BSTScatterTableBase, the keys, values, visitors and other tables, and the memory manager: declared and labelled in the included headers
+// Table174cf80, BSTScatterTableBase: declared and labelled in the included headers
 #pragma once
 
 #include "bscore/Key174cf80.h"

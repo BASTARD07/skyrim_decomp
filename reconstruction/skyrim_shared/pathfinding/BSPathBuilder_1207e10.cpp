@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; CrashLogger PDB names and layouts; community headers; the pinned image listing and its run-time type information).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names and layouts; community headers; the pinned image listing and its run-time type information; the sources of the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_4_f4_mbstarray.cpp:444
@@ -9,7 +9,7 @@
 // Looks for a straight path between two locations with rays, through the path manager when this thread may not cast them itself.
 RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(const BSPathingLocation& a_from, const BSPathingLocation& a_to, BSScrapArray<BSPathingLocation>& a_outPath)
 {
-    if (g_useRayCastPaths20d4278) {
+    if (g_useRayCasts20d4270.data.b) {
         if (BSPathManagerUtils::QIsTaskletThread()) {
             return BSPathManager::QInstance()->GetRayCastPath(spRequest, a_from, a_to, a_outPath);
         }

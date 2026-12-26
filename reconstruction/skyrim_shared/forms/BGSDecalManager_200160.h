@@ -1,74 +1,27 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; merged units; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; merged units; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_f4_mbstarray.cpp:278
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_5_o2.cpp:717 (DECAL_CREATION_DATA::DECAL_CREATION_DATA)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial view of BGSDecalManager: only the counters at its start.
 // BGSDecalManager, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, BGSDecalManager::unk00, unk14, BGSDecalGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LoadAllDecals, LoadVariableSizedValue, DECAL_CREATION_DATA::DECAL_CREATION_DATA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadAllDecals, DECAL_CREATION_DATA::DECAL_CREATION_DATA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ApplyDecal, DECAL_CREATION_DATA, origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, unk48, width, height, depth, rotation, parentCell, parallaxScale, unk90, shininess, angleThreshold, unkA0, unkB0, unkB4, unkB6, parallax, alphaTesting, alphaBlending, parallaxPasses, unkBB, unkBC, unkBE, unkC0: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSLoadGameBuffer, BGSLoadGameBuffer::~BGSLoadGameBuffer, GetVersion, buffer, unk10, unk18, unk1C, unk20, bufferPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiNode, BGSTextureSet, TESObjectCELL, NiPoint3, NiPoint3::NiPoint3, NiPoint3::operator=, a_rhs, x, y, z, NiMatrix3, entry, NiColor, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_zeroPoint331c458, g_invalidHandle219e55c: GUESS(low); the names merged units give them
-// g_identityMatrix20ced98: GUESS(low); after what the sibling constructor copies at this place
-// Function4b4240, color, handle, unkB5, unkBD, unkBF, a_buffer, a_decalData, a_forceAdd, a_decalGroup, count, decalData: GUESS(low)
-// NiObject, NiObjectNET, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
-// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle::handle, ObjectRefHandle: GUESS(low); as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
-// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// T: GUESS(low)
-// NiPointer, NiRefObject: declared and labelled in the included headers
+// BGSTextureSet, TESObjectCELL, NiColor, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// color, handle, unkB5, unkBD, unkBF, a_buffer, a_decalData, a_forceAdd, a_decalGroup, count, decalData: GUESS(low)
+// NiPointer: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "gamebryo/nimain/NiPointer.h"
+#include "../../gamebryo/nimain/NiAVObject_6a30c0.h"
+#include "../refs/BSPointerHandle_4792c0.h"
+#include "../saveload/BGSLoadGameBuffer_18bda0.h"
 
+class TESObjectCELL;
 class BGSDecalGroup;
 class BGSTextureSet;
-class NiNode;
-class TESObjectCELL;
-// Partial views: the functions and members of the scene objects are left out.
-class NiObject : public NiRefObject
-{
-};
-
-class NiObjectNET : public NiObject
-{
-};
-
-class NiAVObject : public NiObjectNET
-{
-};
-
-struct NiPoint3
-{
-    // Leaves the coordinates open.
-    NiPoint3() {}
-
-    // Copies the three coordinates.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-extern const NiPoint3 g_zeroPoint331c458;  // rva: 0x331c458
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-extern const NiMatrix3 g_identityMatrix20ced98;  // rva: 0x20ced98
 
 struct NiColor
 {
@@ -76,19 +29,6 @@ struct NiColor
     float green;
     float blue;
 };
-
-class TESObjectREFR;
-
-// The number an object is known by.
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
-
-using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-extern const std::uint32_t g_invalidHandle219e55c;  // rva: 0x219e55c
 
 // What a new decal is placed on and how it looks.
 struct DECAL_CREATION_DATA
@@ -168,23 +108,6 @@ struct DECAL_CREATION_DATA
 };
 static_assert(offsetof(DECAL_CREATION_DATA, unkC0) == 0xC0, "unkC0 offset");
 static_assert(sizeof(DECAL_CREATION_DATA) == 0xC8, "DECAL_CREATION_DATA size");
-
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();       // 00
-    virtual std::uint8_t GetVersion();  // 01
-
-    std::uint32_t LoadVariableSizedValue();              // 0x637e10; LoadPackedSize in one merged caller
-    void Function4b4240(DECAL_CREATION_DATA& a_decalData);  // 0x4b4240
-
-    void*         buffer;          // 08
-    std::uint64_t unk10;           // 10
-    std::uint32_t unk18;           // 18
-    std::uint32_t unk1C;           // 1C
-    std::uint32_t unk20;           // 20
-    std::uint32_t bufferPosition;  // 24
-};
 
 class BGSDecalManager
 {

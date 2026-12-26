@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing before f4blk_140ec0000_0_f2.cpp:158 was read; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ec0000_0_f2.cpp:158
@@ -23,7 +23,7 @@ void PlayerCharacter::UpdateControllerSprint()
         bool isOverEncumbered = mount->IsOverEncumbered();
         bool mayAttack = HasSyncSprint() || !mount->IsAttacking();
         bool movesForward = controls->data.prevMoveVec.y > 0.0f;
-        bool movesStraight = std::fabsf(controls->data.prevMoveVec.x) < g_setting20b82d8.data.f;
+        bool movesStraight = std::fabsf(controls->data.prevMoveVec.x) < g_sprintStopThreshold20b82d8.data.f;
         bool hasStamina = mount->GetActorValue(ActorValue::kStamina) > 0.0f;
 
         bool isSprintingNow = playerFlags.isSprinting && isMoving && !isBusy && !isOverEncumbered && mayAttack && movesForward && movesStraight && hasStamina;

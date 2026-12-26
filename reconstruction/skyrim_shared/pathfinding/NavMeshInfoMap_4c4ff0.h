@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing and its run-time type information).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing and its run-time type information; the sources of the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTScatterTable::end and iterator::iterator, from f4blk_140740000_e_f4.cpp, BSTScatterTable::GetNext and iterator::operator++, from f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp, both of momusdigital/f4_decomp@ac7151ed (CC0-1.0); iterator::FirstUsedEntry, from the merged unit bscore/BSTScatterTable436e90.h; BSTScatterTable::size, from CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT)
@@ -9,7 +9,6 @@
 // NavMeshInfoMap, BSNavmeshInfoMap, BSNavmeshInfo, BSNavmeshInfoMap::IVisitor, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, Load, a_mod, InitItemImpl, SetAltered, a_set, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PrecomputedNavmeshInfoPathMap, BSPrecomputedNavmeshInfoPathMap, allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, BSTSingletonExplicit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, BSTScatterTable::size, _capacity, _free, _good, _sentinel, BSTScatterTable::end, BSTScatterTable::iterator, entry_type, entry_type::next, entry_type::value, a_key, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTHashMapBase::GetNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of BSTScatterTable here
 // BSTScatterTable::_entries, current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_where, a_array, a_count, Reserve, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, SetAllocSize_ce0c10, BSReadWriteLock, BSReadLockGuard, TESForm: declared in the included headers
 #pragma once

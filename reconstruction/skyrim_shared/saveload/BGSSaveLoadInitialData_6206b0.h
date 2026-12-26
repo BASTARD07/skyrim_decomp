@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from the cited sibling file and the merged bssystem/Win32FileType_614170.h; checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_a_o2.cpp:916
@@ -9,6 +9,7 @@
 // Win32FileType::ReadFile: CRASHLOGGER_PDB(59818@2026.10.24); the name there of the same steps at 0x614170
 // position, readCallback, unknown00, unknown0c, unk01, unk02, g_initialDataRecords, a_file, a_buffer, a_size, a_count, a_unk, count, result: GUESS(low)
 // Adapted bodies: Win32FileType::ReadFile, from the merged bssystem/Win32FileType_614170.cpp.
+// BGSSaveLoadUtilities: GUESS(low)
 #pragma once
 
 #include <cstddef>

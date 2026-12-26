@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from the cited sibling body to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14028c770.cpp:34
@@ -17,6 +17,7 @@
 // MemoryManager, MemoryManager::Instance: declared and labelled in the included header
 // a_file, a_data, a_object, a_block, a_bytes, unk000, unk2A4, TESRegionGrassObject::unk08, TESRegionGrassObject::unk10: GUESS(low)
 // pObjects: SIBLING(fo4-private@1b765c70, author-permission); the name the merged unit TESRegionDataGrass_2505b0.h gives it
+// RDGS: GUESS(low)
 #pragma once
 
 #include <cstddef>

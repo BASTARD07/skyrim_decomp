@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from the cited sibling body to the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:139868
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dc0ea0.cpp:516
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6b3a20 Actor::RemoveWornItem
-// Adapted bodies: Actor::RemoveWornItem follows actor.cpp:139868; the script event, its ids and the worn armor call are from the listing; f4g_140dc0ea0.cpp:516, which sends the same event, was read after the draft
+// Adapted bodies: Actor::RemoveWornItem follows actor.cpp:139868; the script event, its ids and the worn armor call are from the listing; f4g_140dc0ea0.cpp:516, which sends the same event, was read for comparison
 #include "Actor_6b3a20.h"
 
 // Takes a worn item off the actor, tells the scripts about it and refreshes the worn models.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (sibling sources; symbol names of the 2013 linker map and community declarations through the merged headers; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_f_o2.cpp:473
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_o2.cpp:549 (KillTable)
@@ -18,6 +18,7 @@ inline void FreeStorage(void* a_storage)
 }
 
 // Calls the visitor on every used entry and clears it; gives the storage back when asked to. A table without storage holds nothing.
+// This is the KillTable of the cited sibling; the first table has a clearing function of its own, 0x3f37e0.
 template <class Key, class Value>
 inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visit)(const Key&, const Value&), bool a_releaseStorage)
 {
