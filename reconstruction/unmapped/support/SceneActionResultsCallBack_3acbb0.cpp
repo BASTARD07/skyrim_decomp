@@ -9,7 +9,7 @@
 // Adapted bodies: none
 #include "SceneActionResultsCallBack_3acbb0.h"
 
-// Lets the base class read its part, then reads the number of a form and one more value, and tells whether all of it worked.
+// Lets the base class read its part, then reads the number of a form and one more value, and tells whether all of it worked. Nothing more is read after a failure.
 // BUG: original sets unk10 also when the base class could not read its part or the number itself could not be read.
 bool SceneActionResultsCallBack::Load(BSStorage& a_storage)
 {
@@ -20,7 +20,7 @@ bool SceneActionResultsCallBack::Load(BSStorage& a_storage)
     return read && a_storage.ReadValue(unk14) == BSStorageDefs::ErrorCode::kNone;
 }
 
-// Lets the base class read its part, then reads the number of a form and one more value, and tells whether all of it worked.
+// Lets the base class read its part, then reads the number of a form and one more value, and tells whether all of it worked. Nothing more is read after a failure.
 // BUG: original sets unk10 also when the base class could not read its part or the number itself could not be read.
 bool ScenePhaseResultsCallBack::Load(BSStorage& a_storage)
 {

@@ -8,14 +8,12 @@
 // Adapted bodies: none
 #include "Job13b3c10.h"
 
-// Starts empty.
-Job13b3c10::Job13b3c10() :
-    callback()
+// Emission helper, not compared: the compiler emits the deleting destructor with it.
+Job13b3c10::Job13b3c10()
 {
 }
 
-// Starts empty.
-Job13b3d40::Job13b3d40() :
-    callback()
+// Emission helper, not compared: the compiler emits the deleting destructor with it.
+Job13b3d40::Job13b3d40()
 {
 }
