@@ -8,7 +8,7 @@
 // formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CategoryMap, CategoryMap::unk00, CategoryMap::table, CategoryMap::Insert: GUESS(low) STANDIN
 // FxDelegateHandler::unk08, TESForm::unk00, TESForm::unk18, CraftingSubMenu::SetTitle, FormatString: GUESS(low)
-// ConstructibleObjectMenu::unk150, ConstructibleObjectMenu::unk158: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ConstructibleObjectMenu::unk150, ConstructibleObjectMenu::unk158: GUESS(low); named by offset
 // ConstructibleObjectMenu::unk100, ConstructibleObjectMenu::categories, ConstructibleObjectMenu::unk148, ConstructibleObjectMenu::AddCategory, ConstructibleObjectMenu::PopulateEntryList: GUESS(low)
 // a_key, a_value, a_view, a_furniture, a_menuName, a_title, a_defaultObject, a_category, a_buffer, a_size, a_format, category, i, keyword, replaced: GUESS(low)
 // Function1c8530, GetObject, Owner1c8530: from bsinput/Owner1c8530.h, labelled there
