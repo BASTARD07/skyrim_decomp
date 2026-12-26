@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6177b0241c111596a5bfcaffa736ad88884a06e013fc9c5dc0fc42c0840c9b4c.json",
+  "versions": [
+    {
+      "sha256": "6177b0241c111596a5bfcaffa736ad88884a06e013fc9c5dc0fc42c0840c9b4c",
+      "base": null,
+      "added": [
+        "?SetVariable@GFxMovieRoot_d529f0@@QEAA_NPEBDPEBUGFxValue_d529f0@@I@Z",
+        "?Release@LogObj_d529f0@@QEAAXXZ",
+        "?g_nullPathMsg_d529f0@@3QBDB",
+        "?LogError@Logger_d529f0@@QEAAXPEBD@Z",
+        "?CreateString@StringManager_d529f0@@QEAAPEAUStringNode_d529f0@@PEBD@Z",
+        "?GFxValueToASValue@GFxMovieRoot_d529f0@@QEAAXPEBUGFxValue_d529f0@@PEAUScriptValue_d529f0@@@Z",
+        "?SetVariable@Env_d529f0@@QEAA_NPEBUStringHandle_d529f0@@PEBUScriptValue_d529f0@@PEAX_N@Z",
+        "?QueueSetVariable@GFxMovieRoot_d529f0@@QEAAXPEBUStringHandle_d529f0@@PEBUScriptValue_d529f0@@I@Z",
+        "??1ScriptValue_d529f0@@QEAA@XZ",
+        "?ReleaseNode@StringNode_d529f0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

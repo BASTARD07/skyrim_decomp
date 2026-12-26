@@ -20,15 +20,19 @@
 // DisableRigidConstraints: GUESS; callee of UpdateRigidConstraints disable path, bound by hint to 0x105c290
 // a_arg2, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); purpose unknown
 // BSFixedString: declared and labelled in the included bscore/BSFixedString.h
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer and assignment
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer, assignment, conversion and member access
+// operator T*: GUESS(low); a plain conversion to the held pointer
+// operator->: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pointer: GUESS(low); NG names the pointer differently
 // NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts from the image
 // operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound by hint to 0x3059a0
 // IsInvalid: GUESS; callee at 0xef5c60 that decides whether the previous world transform needs a refresh, bound by hint
 // NiRTTILink: GUESS; local view of NiRTTI with the parent link at offset 8
-// NiExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque
+// NiExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and the two slots after NiObject's
+// IsStreamable, IsCloneable: CRASHLOGGER_PDB(59818@2026.10.24); named there on the BSFaceGenModelExtraData overrides of slots 25 and 26
 // NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members up to the extra-data array
 // name, controllers, extra, extraDataSize, GetExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); the NiObjectNET member copy at 0xeea3e0
 // maxExtraData, unk2C: GUESS(low); the second halfword and padding to sizeof 0x30
 // NiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 25 to 29 and sceneObject
 // sceneObject, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -122,6 +126,9 @@ public:
 		return *this;
 	}
 
+	operator T*() const { return pointer; }
+	T* operator->() const { return pointer; }
+
 	T* pointer{ nullptr };  // 00
 };
 
@@ -177,13 +184,23 @@ extern const NiRTTI NiRTTI_BSFlattenedBoneTree;
 extern const NiRTTI NiRTTI_bhkCollisionObject;
 extern const BSFixedString kBoneMapName;
 
+class NiExtraData : public NiObject {
+public:
+	virtual bool IsStreamable() const;  // 25
+	virtual bool IsCloneable() const;   // 26
+
+	BSFixedString name;  // 10
+};
+static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
+
 class NiObjectNET : public NiObject {
 public:
 	bool RegisterStreamables(NiStream& a_stream) override;       // 1A
+	void CopyMembers(NiObjectNET* a_dest, NiCloningProcess& a_cloning);
 	NiExtraData* GetExtraData(const BSFixedString& a_key) const;
 
 	BSFixedString      name;           // 10
-	NiTimeController*  controllers;    // 18
+	NiPointer<NiTimeController> controllers;  // 18
 	NiExtraData**      extra;          // 20
 	std::uint16_t      extraDataSize;  // 28
 	std::uint16_t      maxExtraData;   // 2A

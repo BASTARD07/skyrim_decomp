@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "?FlushToQueues@DeferredQueue_afdf70@@QEAAXPEBX@Z": {
+      "rva": 11526000,
+      "size": 405
+    },
+    "?MapLookup_aa6960@@YA_JPEBX_J1@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?GrowQueue_acb130@@YAXPEAUEventQueue_afdf70@@H@Z": {
+      "rva": 11317552,
+      "size": null
+    },
+    "?g_arrayAlloc_afdf70@@3EA": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveArray_aa36f0@@YAXPEAXPEAUDeferredQueue_afdf70@@HH@Z": {
+      "rva": 11155184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FlushToQueues@DeferredQueue_afdf70@@QEAAXPEBX@Z",
+        "rva": "0xafdf70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapLookup_aa6960@@YA_JPEBX_J1@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GrowQueue_acb130@@YAXPEAUEventQueue_afdf70@@H@Z",
+        "rva": "0xacb130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_arrayAlloc_afdf70@@3EA",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveArray_aa36f0@@YAXPEAXPEAUDeferredQueue_afdf70@@HH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

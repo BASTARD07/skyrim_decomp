@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?CollectAndProcess@NodeBatch_b02b90@@QEAAHPEAUGraph_b02b90@@PEAX@Z": {
+      "rva": 11545488,
+      "size": 392
+    },
+    "?g_memoryRouterTls_b02b90@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?AllocateFromNewChunk@LifoAllocator_b02b90@@QEAAPEAXH@Z": {
+      "rva": 11153824,
+      "size": null
+    },
+    "?ResolveNode@Graph_b02b90@@QEAAPEAUSubNode_b02b90@@PEAU2@@Z": {
+      "rva": 11331168,
+      "size": null
+    },
+    "?PtrMapGet_b02b90@@YA_JPEBX_J1@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?ProcessBatch_b02b90@@YAHPEAPEAXHPEAX@Z": {
+      "rva": 11691168,
+      "size": null
+    },
+    "?SlowBlockFree@LifoAllocator_b02b90@@QEAAXPEAXH@Z": {
+      "rva": 11154480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectAndProcess@NodeBatch_b02b90@@QEAAHPEAUGraph_b02b90@@PEAX@Z",
+        "rva": "0xb02b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTls_b02b90@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateFromNewChunk@LifoAllocator_b02b90@@QEAAPEAXH@Z",
+        "rva": "0xaa31a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveNode@Graph_b02b90@@QEAAPEAUSubNode_b02b90@@PEAU2@@Z",
+        "rva": "0xace660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PtrMapGet_b02b90@@YA_JPEBX_J1@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessBatch_b02b90@@YAHPEAPEAXHPEAX@Z",
+        "rva": "0xb264a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SlowBlockFree@LifoAllocator_b02b90@@QEAAXPEAXH@Z",
+        "rva": "0xaa3430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
