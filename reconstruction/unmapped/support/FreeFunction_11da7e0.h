@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function11da7e0.
 // path, test, query, start, parameter, point, initial, key, local, bestParameter, bestPoint, bestDistance, searching, segment, a, b, fraction, distance, hit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // knots, count, cubic, quadratic, linear, origin, displacement, inversePlanarLengthSquared, position, tangent: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Function11da7e0, CurvePath_11da7e0, HermiteSegment_11da7e0, CurveKnot_11da7e0, CurveTest_11da7e0: GUESS(low); the words are those of the f4_decomp file, the address at the end is added here
+// Function11da7e0: GUESS(low); the name is our own
+// CurvePath_11da7e0, HermiteSegment_11da7e0, CurveKnot_11da7e0, CurveTest_11da7e0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine; the address at the end is added here
 // NiPoint3: from unmapped/support/NiPoint3_11ec460.h, labelled there
 // Function190410, Function11daaf0, g_pointOrigin331c458, g_unsetPoint20ced88, kStopDistance_11da7e0, kSearchSteps_11da7e0, unk0C, unk44, unk00, unk98: GUESS(low); the two globals keep the names project headers use, the others are chosen here
 #pragma once
@@ -57,7 +58,7 @@ struct CurvePath_11da7e0
 
 typedef bool (*CurveTest_11da7e0)(void*, const NiPoint3&, const NiPoint3&, NiPoint3&, float&, float&);
 
-// The search over pieces ends once a piece's distance is below this.
+// The search over pieces ends once the best distance found so far is below this.
 constexpr float kStopDistance_11da7e0 = 10.0f;
 // How many steps the search inside one piece takes.
 constexpr std::uint32_t kSearchSteps_11da7e0 = 10;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiPoint3::operator=, NiPoint3::operator-, NiPoint3::squared.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_0_f2.cpp:49
@@ -8,8 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resemblance: the origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT); that file was not opened while drafting and nothing was adapted from it.
-// NiPoint3: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): what the units that include this use
-// squared, x, y, z, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
+// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of NiPoint3, with the names that gamebryo/nimain/NiPoint3.h labels so
+// squared, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #pragma once
 
 // Partial view of NiPoint3: x, y and z.

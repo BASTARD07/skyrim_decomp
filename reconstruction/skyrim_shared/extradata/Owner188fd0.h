@@ -4,8 +4,8 @@
 // TESForm: EXE_RTTI
 // a_cell: GUESS(low)
 // Function188fd0, Owner188fd0: GUESS(low) STANDIN
-// ownerCells: GUESS(low)
-// vtable, next: GUESS(low) STANDIN
+// ownerCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// next: GUESS(low) STANDIN
 // kContext: GUESS(low)
 // BSSpinLockGuard, Find, data, g_ownerCellLock219e580, OwnerCellArray: from skyrim_shared/extradata/ExtraLargeRefOwnerCells_17fb50.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
@@ -23,9 +23,10 @@ public:
     // The allocation context in force while the list is changed.
     static constexpr std::uint32_t kContext = 0x61;
 
+    virtual ~Owner188fd0();  // declared only
+
     void Function188fd0(TESForm* a_cell);
 
-    void*          vtable;      // 00
     void*          next;        // 08
     OwnerCellArray ownerCells;  // 10
 };

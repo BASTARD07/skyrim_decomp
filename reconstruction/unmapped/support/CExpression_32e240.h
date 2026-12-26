@@ -45,6 +45,7 @@ struct ExpressionOperator_32e240
 };
 static_assert(sizeof(ExpressionOperator_32e240) == 0x8, "ExpressionOperator_32e240 size");
 
+// 2, 5: OBSERVED; the values of the two errors
 enum EXPRESSION_ERROR_32e240
 {
     Success_32e240 = 0,

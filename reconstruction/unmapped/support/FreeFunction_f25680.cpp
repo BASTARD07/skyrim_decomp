@@ -17,12 +17,12 @@ void InitializeCollisionTypes_f25680()
     }
     g_initialized331dcd0 = true;
     Calleeee5570(const_cast<char*>(g_text1a50a88), reinterpret_cast<void*>(NiCollisionData::CreateObject));
-    gDispatchTable_f25ab0[Box_f25680] = reinterpret_cast<DispatchFn_f25ab0>(Functionf2d940);
-    gDispatchTable_f25ab0[Capsule_f25680] = reinterpret_cast<DispatchFn_f25ab0>(Functionf38550);
-    gDispatchTable_f25ab0[HalfSpace_f25680] = reinterpret_cast<DispatchFn_f25ab0>(Functionf39cc0);
+    gDispatchTable_f25ab0[Box_f25680] = Functionf2d940;
+    gDispatchTable_f25ab0[Capsule_f25680] = Functionf38550;
+    gDispatchTable_f25ab0[HalfSpace_f25680] = Functionf39cc0;
     gDispatchTable_f25ab0[Lozenge_f25680] = reinterpret_cast<DispatchFn_f25ab0>(LoadSphereBV_f3bf20);
-    gDispatchTable_f25ab0[Sphere_f25680] = reinterpret_cast<DispatchFn_f25ab0>(Functionf3bd60);
-    gDispatchTable_f25ab0[Union_f25680] = reinterpret_cast<DispatchFn_f25ab0>(Functionf3d300);
+    gDispatchTable_f25ab0[Sphere_f25680] = Functionf3bd60;
+    gDispatchTable_f25ab0[Union_f25680] = Functionf3d300;
     CollisionRoutine_f25680* tests = static_cast<CollisionRoutine_f25680*>(
         Unlockeac790::Functioneac790(VolumeCount_f25680 * VolumeCount_f25680 * sizeof(CollisionRoutine_f25680)));
     tests[Sphere_f25680 * VolumeCount_f25680 + Sphere_f25680] = Functionf3c2e0;

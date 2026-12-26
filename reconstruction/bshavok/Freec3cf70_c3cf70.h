@@ -1,8 +1,10 @@
 // Source exposure: mixed (the sibling reconstruction for the body shape; declarations of the included merged headers; declarations from reconstruction/bshavok/Owneraa5f90.h, reconstruction/bshavok/hkStaticClassNameRegistry_b323f0.h, labelled there; the pinned image listing).
-// Code origin: adapted from the sibling decompilation named in the .cpp.
+// Code origin: adapted from momusdigital/fnv_decomp@2b07cb3e src/havok/common/serialize/util/hknativepackfileutils.cpp:471; adapted bodies: Freec3cf70::CheckPackfileHeader_c3cf70.
 // SPDX-License-Identifier: CC0-1.0
-// Freec3cf70, CheckPackfileHeader_c3cf70, PackfileHeader_c3cf70, LayoutRules_c3cf70, g_hostLayoutRules20c2888: GUESS(low); own names
-// magic0, magic1, userTag, fileVersion, layoutRules, unk14, contentsVersion, flags, unk3c, pointerSize, littleEndian, reusePadding, emptyBaseClass, a_header, a_error, GetContentsVersion_b34220: GUESS(low)
+// Freec3cf70, PackfileHeader_c3cf70, LayoutRules_c3cf70, g_hostLayoutRules20c2888: GUESS(low); own names
+// CheckPackfileHeader_c3cf70 (its body), magic0, magic1, userTag, fileVersion, layoutRules, contentsVersion, flags: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// pointerSize, littleEndian, reusePadding, emptyBaseClass, unk3c: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// unk14, a_header, a_error, GetContentsVersion_b34220: GUESS(low)
 // Functionaa5f90, Owneraa5f90: from bshavok/Owneraa5f90.h, labelled there
 // hkString, strCmp: from bshavok/hkStaticClassNameRegistry_b323f0.h, labelled there
 // expected: GUESS(low); name chosen here

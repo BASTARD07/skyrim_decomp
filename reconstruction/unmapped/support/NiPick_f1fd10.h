@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiPick_f1fd10::Results::FindClosest.
 // NiPick_f1fd10::Results::FindClosest, SetAt, m_pBase, m_usSize, m_usESize, m_uiValidResults, m_fDistance, bestIdx, best, i, cur, bCloser, uiIndex, pRecord: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Results, Record: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Results, Record: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // NiPick_f1fd10: STANDIN GUESS(low); partial view of NiPick (gamebryo/nimain/NiPick_f1f8d0.h): what the code uses
 // unk00, unk10, unk16: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

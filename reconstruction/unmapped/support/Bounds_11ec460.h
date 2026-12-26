@@ -5,7 +5,7 @@
 // Triangle, x, y, z, index, nearest, distance, i, tri, corners, dz, height, j, candidate, next, d, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // low, high, triangles, vertices, count, point: GUESS(low); members and parameter of those of the f4_decomp file Bounds, spelled as there
 // NiPoint3, squared: from unmapped/support/NiPoint3_11ec460.h, labelled there
-// Bounds_11ec460: GUESS(low); the word is those of the f4_decomp file, not known as a class of the engine
+// Bounds_11ec460: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
 // Function11fa5f0, Function11f8f00: GUESS(low)
 // g_unsetPoint20ced88: GUESS(low); the spelling of the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11cfff0.h
 // g_pointOrigin331c458: GUESS(low); the spelling of the merged unit gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the sibling reconstruction for the body shape; declarations of the included merged headers; declarations from reconstruction/bshavok/Owneraa5f90.h, reconstruction/bshavok/hkStaticClassNameRegistry_b323f0.h, labelled there; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: Freec3cf70::CheckPackfileHeader_c3cf70.
+// Code origin: adapted from momusdigital/fnv_decomp@2b07cb3e src/havok/common/serialize/util/hknativepackfileutils.cpp:471; adapted bodies: Freec3cf70::CheckPackfileHeader_c3cf70.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Freec3cf70::CheckPackfileHeader_c3cf70, from the sibling body cited below (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

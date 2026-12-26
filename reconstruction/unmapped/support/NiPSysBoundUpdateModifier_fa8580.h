@@ -52,7 +52,7 @@ public:
 };
 static_assert(offsetof(NiPSysBoundUpdateModifier, bounds) == 0x38, "NiPSysBoundUpdateModifier::bounds offset");
 
-// The point with all three numbers zero; not yet defined in this repository.
+// A shared point that is copied into the bounds; not yet defined in this repository.
 extern const NiPoint3 g_pointOrigin331c458;  // 0x331c458
 
 // Gives the smaller of two numbers.

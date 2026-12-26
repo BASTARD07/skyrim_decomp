@@ -31,10 +31,10 @@ public:
     bool invalid() const { return scale == -FLT_MAX && rotate.x == -FLT_MAX && translate.x == -FLT_MAX; }
 
     // Writes the inverse of this transform.
-    void Functionf5fce0(AccumulatedTransform_f6c1c0& a_result) const;
+    void Functionf5fce0(AccumulatedTransform_f6c1c0& a_result) const;  // callee at 0xf5fce0, declared only
 
     // Returns this transform combined with another one.
-    AccumulatedTransform_f6c1c0 Functionf5fe60(const AccumulatedTransform_f6c1c0& a_other) const;
+    AccumulatedTransform_f6c1c0 Functionf5fe60(const AccumulatedTransform_f6c1c0& a_other) const;  // callee at 0xf5fe60, declared only
 };
 static_assert(sizeof(AccumulatedTransform_f6c1c0) == 0x20, "AccumulatedTransform_f6c1c0 size");
 
