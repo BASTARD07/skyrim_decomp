@@ -1,4 +1,4 @@
-// Source exposure: mixed (declarations of the included merged headers; declarations from reconstruction/unmapped/buffers/CheckedCopy12ea6b0.h, reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h, reconstruction/unmapped/support/FreeFunction_128eb40.h, reconstruction/unmapped/support/FreeFunction_14261c0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (declarations of the included merged headers; declarations from reconstruction/unmapped/buffers/CheckedCopy12ea6b0.h, reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h, reconstruction/unmapped/support/WideText12fd9f0.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json

@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; gamebryo/nimain/NiNode_ee24d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPSysBoundUpdateModifier::Functionfa8580.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00620000_o2.cpp:25401 (MinInt resembles it, found by the similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00620000_o2.cpp:39184 (MaxInt resembles it, found by the similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3, NiBound, NiBound::Merge, NiAVObject, NiNode: from gamebryo/nimain/NiNode_ee24d0.h, labelled there

@@ -1,15 +1,13 @@
-// Source exposure: mixed (declarations of the included merged headers; declarations from reconstruction/unmapped/buffers/CheckedCopy12ea6b0.h, reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h, reconstruction/unmapped/support/FreeFunction_128eb40.h, reconstruction/unmapped/support/FreeFunction_14261c0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (declarations of the included merged headers; declarations from reconstruction/unmapped/buffers/CheckedCopy12ea6b0.h, reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h, reconstruction/unmapped/support/WideText12fd9f0.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// WideText12e6e40, AssignMultibyte, Append_12ddab0, Text_12ea3f0, NarrowText12e6e40, HeapBlock_126e430: GUESS(low) STANDIN; the original owners are unknown
-// ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: GUESS(low)
+// WideText12e6e40, AssignMultibyte, Append_12ddab0, Text_12ea3f0, NarrowText12e6e40: GUESS(low) STANDIN; the original owners are unknown
+// HeapBlock_126e430, ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: from unmapped/support/WideText12fd9f0.h, labelled there
 // CheckedCopy12ea6b0, Copy, source: from unmapped/buffers/CheckedCopy12ea6b0.h, labelled there
 // LogConsoleEn_128c380, LogConsole_12586a0, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12586e0, LogVerbosity_128c340, gLogChannel_20d5024: from unmapped/wrappers/NullCheckedLogForwarders.h, labelled there
-// Function128eb40: from unmapped/support/FreeFunction_128eb40.h, labelled there
-// gGlobalAllocFn, gGlobalFreeFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
-// a_destination, a_capacity, a_source, a_count, a_memory, a_text, a_length, a_heap, a_owner, wideLength: GUESS(low); names chosen here
+// a_count, a_text, a_length, wideLength: GUESS(low); names chosen here
 // addedSize, kInlineCapacity, oldLength, oldSize, used: GUESS(low); names chosen here
-// Capacity, Clear, Data, HeapCapacity, Release, Resize: GUESS(low); names chosen here
+// Clear, Data, HeapCapacity, Resize: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -17,52 +15,7 @@
 
 #include "../buffers/CheckedCopy12ea6b0.h"
 #include "../wrappers/NullCheckedLogForwarders.h"
-#include "FreeFunction_128eb40.h"
-#include "FreeFunction_14261c0.h"
-
-// The format of a logged text.
-extern const char    g_textFormat_1ad2778[];
-
-// Converts multibyte text to wide text. Without a destination it only counts; -1 means failure.
-// The merged declaration of the converter takes both texts as untyped, writable memory.
-inline std::size_t ConvertToWide(wchar_t* a_destination, std::size_t a_capacity, const char* a_source, std::size_t a_count)
-{
-    return Function128eb40(a_destination, a_capacity, const_cast<char*>(a_source), a_count);
-}
-
-// Makes the heap block hold at least a_capacity wide characters.
-void ReserveWide_12dbe30(void* a_heap, std::size_t a_capacity, void* a_owner);
-
-// A heap block of characters that releases its memory when it goes away.
-class HeapBlock_126e430
-{
-public:
-    // Makes an empty block.
-    HeapBlock_126e430() : begin(nullptr), capacityEnd(nullptr) {}
-    // Releases the memory, if there is any.
-    ~HeapBlock_126e430()
-    {
-        if (begin) {
-            Release(begin);
-        }
-    }
-
-    // Frees memory through the global allocator hooks, if they are set.
-    static void Release(void* a_memory)
-    {
-        if (gGlobalAllocFn && gGlobalFreeFn) {
-            gGlobalFreeFn(a_memory);
-        }
-    }
-
-    // Returns the number of characters the block can hold.
-    std::size_t Capacity() const { return capacityEnd - begin; }
-
-    // begin, end, capacityEnd: GUESS(low)
-    char* begin;        // 00
-    char* end;          // 08
-    char* capacityEnd;  // 10
-};
+#include "WideText12fd9f0.h"
 
 // Narrow text with room for 4047 characters in place; longer text moves to the heap block.
 class NarrowText12e6e40

@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bscore/BSSimpleList_2409f0.h, declarations/TESForm.h and declarations/BaseFormComponent.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Owner14cd50::Function14cd50, Owner14cd50::IsInList, Owner14cd50::CompareNames.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_2_o2.cpp:103
 // Adapted bodies: Function14cd50, IsInList and CompareNames, from src/f4staging/f4blk_140070000_2_o2.cpp (0x140072420) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

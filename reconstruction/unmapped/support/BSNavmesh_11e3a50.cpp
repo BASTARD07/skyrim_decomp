@@ -14,7 +14,7 @@ bool BSNavmesh_11e3a50::ComputeTriangleZForLocation(std::uint16_t ausTriangleInd
     const BSNavmeshTriangle_11e3a50& tri = static_cast<const BSNavmeshTriangle_11e3a50*>(Triangles.data)[ausTriangleIndex];
     const BSNavmeshVertex_11e3a50* vertices = static_cast<const BSNavmeshVertex_11e3a50*>(Vertices.data);
     const NiPoint3& corner0 = vertices[tri.Vertices[0]].Location;
-    // The first y of the triangle, kept by value for the two places that use it in the determinant and in dy0.
+    // The first corner's y is the base of both edges' y and of dy0, so it is read once.
     const float corner0Y = corner0.y;
     const NiPoint3& corner1 = vertices[tri.Vertices[1]].Location;
     const NiPoint3& corner2 = vertices[tri.Vertices[2]].Location;

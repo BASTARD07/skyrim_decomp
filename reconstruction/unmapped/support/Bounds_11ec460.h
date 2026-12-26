@@ -38,8 +38,8 @@ struct Bounds_11ec460
     std::uint16_t           count;      // 28
 };
 
-extern NiPoint3       g_unsetPoint20ced88;    // start value of an edge's nearest point
-extern const NiPoint3 g_pointOrigin331c458;  // answer for a point inside the box
+extern NiPoint3       g_unsetPoint20ced88;    // 0x20ced88, start value of an edge's nearest point
+extern const NiPoint3 g_pointOrigin331c458;  // 0x331c458, answer for a point inside the box
 
 // Guess from the use: says whether a point lies over a triangle within the given heights, and gives the height difference.
 bool Function11fa5f0(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, float&, float, float);  // callee at 0x11fa5f0, declared only

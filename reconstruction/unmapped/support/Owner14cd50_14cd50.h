@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bscore/BSSimpleList_2409f0.h, declarations/TESForm.h and declarations/BaseFormComponent.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: Owner14cd50::Function14cd50, Owner14cd50::IsInList, Owner14cd50::CompareNames.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_2_o2.cpp:103
 // Adapted bodies: Function14cd50, IsInList and CompareNames, from src/f4staging/f4blk_140070000_2_o2.cpp (0x140072420) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // BSSimpleList, BSSimpleList::AddHead, m_item, m_pkNext: from bscore/BSSimpleList_2409f0.h, labelled there
@@ -37,7 +37,7 @@ static_assert(sizeof(EffectSetting) == 0x30, "the part of EffectSetting declared
 
 typedef BSSimpleList<EffectSetting*> List14cd50;
 
-// The list this function walks; not yet defined in this repository.
+// Stands for the game's global at 0x2076650, the first node of a list of effect settings. No unit defines it yet; skyrim_shared/magic/EffectSetting_14d330.h declares the same address as g_list2076650, with a node type of its own.
 extern List14cd50 g_effects2076650;  // 0x2076650
 
 class Owner14cd50

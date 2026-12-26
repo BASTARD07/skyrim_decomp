@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; gamebryo/nimain/NiNode_ee24d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPSysBoundUpdateModifier::Functionfa8580.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xfa8580 NiPSysBoundUpdateModifier::Functionfa8580
 // CI hash: 0xfa8580 ?Functionfa8580@NiPSysBoundUpdateModifier@@QEAAXMAEBUMeshParticleData_fa8580@@@Z

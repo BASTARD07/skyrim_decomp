@@ -8,18 +8,6 @@
 // CI hash: 0xc3cf70 ?CheckPackfileHeader_c3cf70@Freec3cf70@@SAHPEBUPackfileHeader_c3cf70@@PEAPEBD@Z
 #include "Freec3cf70_c3cf70.h"
 
-// kText_1a120e0, kText_1a120f0, kText_1a12130, kText_1a12190, kText_1a121e0, kText_1a12240: GUESS(low)
-// kText_1a122a8, kText_1a122d8, kText_1a122f8: GUESS(low)
-extern const char kText_1a120e0[];
-extern const char kText_1a120f0[];
-extern const char kText_1a12130[];
-extern const char kText_1a12190[];
-extern const char kText_1a121e0[];
-extern const char kText_1a12240[];
-extern const char kText_1a122a8[];
-extern const char kText_1a122d8[];
-extern const char kText_1a122f8[];
-
 // Returns zero if the program can load a packfile with this header; otherwise returns one and gives the reason.
 int Freec3cf70::CheckPackfileHeader_c3cf70(const PackfileHeader_c3cf70* a_header, const char** a_error)
 {
@@ -57,8 +45,7 @@ int Freec3cf70::CheckPackfileHeader_c3cf70(const PackfileHeader_c3cf70* a_header
     }
     if (a_header->layoutRules.emptyBaseClass != g_hostLayoutRules20c2888.emptyBaseClass) {
         if (a_error) {
-            *a_error =
-                kText_1a12240;
+            *a_error = kText_1a12240;
         }
         return 1;
     }

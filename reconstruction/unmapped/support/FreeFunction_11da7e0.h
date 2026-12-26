@@ -14,15 +14,13 @@
 
 #include "NiPoint3_11ec460.h"
 
-
-
-extern const NiPoint3 g_pointOrigin331c458;
-extern NiPoint3 g_unsetPoint20ced88;
+extern const NiPoint3 g_pointOrigin331c458;  // 0x331c458
+extern NiPoint3       g_unsetPoint20ced88;   // 0x20ced88
 
 // The coefficients of one curve piece between two knots.
 struct HermiteSegment_11da7e0
 {
-    // Starts with every vector at the origin and the inverse length at the float maximum.
+    // Starts with every vector as a copy of g_pointOrigin331c458 and the inverse length at the float maximum.
     HermiteSegment_11da7e0()
         : cubic(g_pointOrigin331c458), quadratic(g_pointOrigin331c458), linear(g_pointOrigin331c458), origin(g_pointOrigin331c458),
           displacement(g_pointOrigin331c458), inversePlanarLengthSquared(FLT_MAX)
