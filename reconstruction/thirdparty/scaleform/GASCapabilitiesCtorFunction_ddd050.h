@@ -15,7 +15,7 @@ public:
     // The number of the class and of its name.
     static constexpr int kType = 0x11;
 
-    explicit GASCapabilitiesCtorFunction(GASStringContext* a_context);  // callee at 0xddbb60
+    explicit GASCapabilitiesCtorFunction(GASStringContext* a_context);  // compared: 0xddbb60
     ~GASCapabilitiesCtorFunction() override;
 
     static FunctionRef Register(GASGlobalContext* a_globalContext);  // compared: 0xddd050
