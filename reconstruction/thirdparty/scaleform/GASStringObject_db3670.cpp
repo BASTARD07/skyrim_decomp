@@ -18,6 +18,7 @@ bool GASStringObject::FindMember(GASStringContext* a_context, const GASString& a
         }
         return true;
     }
+    // Any other name is only known when the base object has it.
     if (found) {
         return true;
     }
