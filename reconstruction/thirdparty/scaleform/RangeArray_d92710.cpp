@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing; an F4 sibling helper the origin check flagged as similar, not opened).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xd92710 RangeArray_d92710::IteratorAt
-// Adapted bodies: none known. The origin check reports Contains as similar to an F4 sibling helper; it was not opened.
+// Adapted bodies: none known.
 #include "RangeArray_d92710.h"
 
 // The position of the range that holds the index, or an empty position.

@@ -1,36 +1,19 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing; an F4 sibling helper the origin check flagged as similar, not opened).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// RangeArray_d92710, Range, Iterator, start, length, unk10, Last, Contains, CompareTo, FindIndex, IteratorAt, a_index, a_array, ranges, size, array, index, lower, upper, middle, order, found: GUESS(low) STANDIN
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142270000_9_f4.cpp:291 resembles Contains (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// RangeArray_d92710, Iterator, FindIndex, IteratorAt, a_index, a_array, ranges, size, array, index, lower, upper, middle, order, found: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "GFxEditTextCharacter_d914f0.h"
+
 // A sorted array of index ranges, each with a payload. Partial view: only what the lookup reads.
 struct RangeArray_d92710
 {
-    struct Range
-    {
-        // The last index the range holds.
-        std::int64_t Last() const { return start + length - 1; }
-        // True when the range holds the index.
-        bool Contains(std::int64_t a_index) const { return a_index >= start && a_index <= Last(); }
-
-        // Zero when the range holds the index, positive when the range lies after it, negative when before.
-        int CompareTo(std::int64_t a_index) const
-        {
-            if (Contains(a_index)) {
-                return 0;
-            }
-            return a_index < start ? int(start - a_index) : int(Last() - a_index);
-        }
-
-        std::int64_t  start;   // 00
-        std::uint64_t length;  // 08
-        void*         unk10;   // 10, the payload
-    };
+    // The element type, shared with the range search at 0xd914f0.
+    using Range = ::Range;
 
     // A position in the array; an empty one has no array and the index -1.
     struct Iterator
