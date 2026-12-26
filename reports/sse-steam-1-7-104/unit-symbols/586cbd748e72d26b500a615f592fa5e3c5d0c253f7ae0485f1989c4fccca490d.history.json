@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/586cbd748e72d26b500a615f592fa5e3c5d0c253f7ae0485f1989c4fccca490d.json",
+  "versions": [
+    {
+      "sha256": "586cbd748e72d26b500a615f592fa5e3c5d0c253f7ae0485f1989c4fccca490d",
+      "base": null,
+      "added": [
+        "?SetReferencedObject@bhkSerializable@@UEAAXPEAVhkReferencedObject@@@Z",
+        "?SetReferencedObject@bhkRefObject@@UEAAXPEAVhkReferencedObject@@@Z"
+      ]
+    }
+  ]
+}

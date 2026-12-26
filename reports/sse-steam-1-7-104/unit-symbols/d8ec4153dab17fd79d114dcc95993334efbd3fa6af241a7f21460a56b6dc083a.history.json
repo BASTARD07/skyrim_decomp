@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d8ec4153dab17fd79d114dcc95993334efbd3fa6af241a7f21460a56b6dc083a.json",
+  "versions": [
+    {
+      "sha256": "d8ec4153dab17fd79d114dcc95993334efbd3fa6af241a7f21460a56b6dc083a",
+      "base": null,
+      "added": [
+        "?GetConstraintMotors@hkpConstraintUtils@@SAHPEBVhkpConstraintData@@AEAPEAVhkpConstraintMotor@@11@Z",
+        "??0hkErrStream@@QEAA@PEADH@Z",
+        "?g_noMotorsText@@3QBDB",
+        "??6hkErrStream@@QEAAAEAV0@PEBD@Z",
+        "?g_error@@3PEAVhkError@@EA",
+        "?g_sourceFileName@@3QBDB",
+        "??1hkErrStream@@UEAA@XZ",
+        "?GetTwistMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
+        "?GetConeMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
+        "?GetPlaneMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ"
+      ]
+    }
+  ]
+}

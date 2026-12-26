@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90cd28f7fe756683a2aaf84b33013f11fa920e2fb41b4c66cbf971ea4e49997b.json",
+  "versions": [
+    {
+      "sha256": "90cd28f7fe756683a2aaf84b33013f11fa920e2fb41b4c66cbf971ea4e49997b",
+      "base": null,
+      "added": [
+        "__xmm@00000000000000003f80000000000000",
+        "??0hkpLinearParametricCurve@@QEAA@XZ",
+        "??_7hkpLinearParametricCurve@@6B@"
+      ]
+    }
+  ]
+}

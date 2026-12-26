@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a58ee1f2bf682099455dd10395eb14561b61261e16b45cd803d67ac0b40b972.json",
+  "versions": [
+    {
+      "sha256": "1a58ee1f2bf682099455dd10395eb14561b61261e16b45cd803d67ac0b40b972",
+      "base": null,
+      "added": [
+        "??0hkaDefaultAnimationControlMapperData@@QEAA@PEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@@Z",
+        "??_7hkaDefaultAnimationControlMapperData@@6B@",
+        "?AddReference@hkReferencedObject@@QEBAXXZ",
+        "?BuildTables@@YAXPEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@AEAU?$hkArray@F@@22@Z"
+      ]
+    }
+  ]
+}

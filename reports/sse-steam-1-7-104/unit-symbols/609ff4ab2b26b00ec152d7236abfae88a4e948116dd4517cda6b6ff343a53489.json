@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpConvexListAgent@@QEAA@AEBVhkpCdBody@@0AEBUhkpCollisionInput@@PEAVhkpContactMgr@@@Z": {
+      "rva": 13158640,
+      "size": 171
+    },
+    "??0hkpGskfAgent@@QEAA@AEBVhkpCdBody@@0PEAVhkpContactMgr@@@Z": {
+      "rva": 13383456,
+      "size": null
+    },
+    "??_7hkpConvexListAgent@@6B@": {
+      "rva": 27372848,
+      "size": null
+    },
+    "?SetMulInverseMul@Transform@@QEAAXAEBUhkTransform@@0@Z": {
+      "rva": 11158624,
+      "size": null
+    },
+    "?Init@hkpGskCache@@QEAAXPEBVhkpShape@@0AEBUhkTransform@@@Z": {
+      "rva": 13195104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpConvexListAgent@@QEAA@AEBVhkpCdBody@@0AEBUhkpCollisionInput@@PEAVhkpContactMgr@@@Z",
+        "rva": "0xc8c8f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpGskfAgent@@QEAA@AEBVhkpCdBody@@0PEAVhkpContactMgr@@@Z",
+        "rva": "0xcc3720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpConvexListAgent@@6B@",
+        "rva": "0x1a1ad30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMulInverseMul@Transform@@QEAAXAEBUhkTransform@@0@Z",
+        "rva": "0xaa4460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@hkpGskCache@@QEAAXPEBVhkpShape@@0AEBUhkTransform@@@Z",
+        "rva": "0xc95760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

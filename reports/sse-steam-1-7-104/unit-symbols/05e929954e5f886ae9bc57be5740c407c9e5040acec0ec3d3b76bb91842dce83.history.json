@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/05e929954e5f886ae9bc57be5740c407c9e5040acec0ec3d3b76bb91842dce83.json",
+  "versions": [
+    {
+      "sha256": "05e929954e5f886ae9bc57be5740c407c9e5040acec0ec3d3b76bb91842dce83",
+      "base": null,
+      "added": [
+        "??1hkpCollisionDispatcher@@UEAA@XZ",
+        "??_7hkpCollisionDispatcher@@6B@",
+        "?Functionb34e40@hkpCollisionDispatcher@@QEAAXXZ",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

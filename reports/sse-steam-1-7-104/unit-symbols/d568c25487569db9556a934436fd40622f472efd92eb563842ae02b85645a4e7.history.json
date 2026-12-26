@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d568c25487569db9556a934436fd40622f472efd92eb563842ae02b85645a4e7.json",
+  "versions": [
+    {
+      "sha256": "d568c25487569db9556a934436fd40622f472efd92eb563842ae02b85645a4e7",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f400000",
+        "?SetWorld@bhkCharRigidBodyController@@QEAAXPEAVbhkWorld@@@Z",
+        "?GetRigidBody@hkpCharacterRigidBody@@QEBAPEAVhkpRigidBody@@XZ",
+        "?RgbFromFloats@hkColor@@SAIMMMM@Z",
+        "?SetBodyColor@@YAXPEAVhkpRigidBody@@I@Z"
+      ]
+    }
+  ]
+}
