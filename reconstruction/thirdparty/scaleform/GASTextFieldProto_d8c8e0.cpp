@@ -45,6 +45,7 @@ GASTextFieldProto::GASTextFieldProto(GASStringContext* a_context, GASObject* a_p
     SetNamedMemberd8c8e0(this, a_context, g_text1a298b0, GASValue(GASValue::kUnset), kTextFieldMemberFlags);
     SetNamedMemberd8c8e0(this, a_context, g_text1a29888, GASValue(GASValue::kUnset), kTextFieldMemberFlags);
     AddFunctionsd13360(this, a_context, g_functions1a2ee80, MemberFlags::kReadOnly);
+    // The default format: the callee fills the object it is handed and gives it back.
     Settingse51d40 defaultFormat;
-    Functiond996a0(*Functione51d40(&defaultFormat));
+    TextFieldObject::Functiond996a0(*Functione51d40(&defaultFormat));
 }

@@ -64,7 +64,7 @@ static_assert(offsetof(TextFormat, presentMask) == 0x42, "TextFormat::presentMas
 class ParagraphFormat
 {
 public:
-    // Sets nothing: no tab stops and every part zero.
+    // Sets nothing: no tab stops and every other part zero.
     ParagraphFormat() : references(1), tabStops(nullptr), unk10(nullptr), presentMask(0) {}
     ~ParagraphFormat();  // callee at 0xdfeaf0; it runs where the object ends
 

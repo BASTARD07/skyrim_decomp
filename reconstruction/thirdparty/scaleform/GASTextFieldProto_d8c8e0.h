@@ -67,7 +67,7 @@ inline void SetNamedMemberd8c8e0(GASObject* a_object, GASStringContext* a_contex
     a_object->SetMember0A(a_context, a_context->globalContext->stringManager->Intern(a_name), a_value, a_flags);
 }
 
-// The prototype object of the text field class.
+// The prototype object of the text field class. ScriptPrototype<T> is derived from T, so it is a TextFieldObject itself.
 class GASTextFieldProto : public ScriptPrototype<TextFieldObject>
 {
 public:

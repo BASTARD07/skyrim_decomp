@@ -10,8 +10,10 @@
 // ConditionalChildSelector, CombatBehaviorDynamicSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorAcquireResource, CombatBehaviorParallel, Actor, BSFixedString, CombatController, CheckCombatArea, CombatGroup, CombatInventory, CombatState, Function856ce0, Function856df0, Function8c3d10: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateLink, TreeBuilder, ValueNode, MemberFunc, GetNode, CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // GetFloat, fCombatRangedDistance: from skyrim/ai/combat/Setting.h, labelled there
+// FLY_STATE: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 #pragma once
 
+#include "CombatBehaviorExpression.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTreeNodeObject2_8d4770.h"
 #include "CombatBehaviorTree_8c4bd0.h"
@@ -23,6 +25,7 @@ class ConditionalChildSelector;
 class TESCombatStyle
 {
 public:
+    // The type is known by its name only; the one value the tree passes is kCombatStyleFlagUnk2.
     enum FLAG : int
     {
     };
@@ -63,7 +66,8 @@ extern const char kText_1963ce8[];  // 0x1963ce8, the name of a link node
 extern const char kText_1b59d38[];  // 0x1b59d38, the name of the tree of the search link
 
 constexpr TESCombatStyle::FLAG kCombatStyleFlagUnk2 = static_cast<TESCombatStyle::FLAG>(2);
-constexpr FLY_STATE           kFlyStateNone = static_cast<FLY_STATE>(0);
+// The state of an actor that does not fly (guess).
+constexpr FLY_STATE kFlyStateNone = static_cast<FLY_STATE>(0);
 
 // Guess from its name: the tree that chooses how an actor moves in combat.
 // NOTE: the run-time type names of its nodes make CombatState::Function856ce0 a const member function and Actor::Function673b60 a non-const one. CombatController.h and the header of Character::FightsInWater declare
