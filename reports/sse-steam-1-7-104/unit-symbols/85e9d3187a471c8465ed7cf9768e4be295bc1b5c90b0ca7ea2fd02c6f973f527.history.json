@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85e9d3187a471c8465ed7cf9768e4be295bc1b5c90b0ca7ea2fd02c6f973f527.json",
+  "versions": [
+    {
+      "sha256": "85e9d3187a471c8465ed7cf9768e4be295bc1b5c90b0ca7ea2fd02c6f973f527",
+      "base": null,
+      "added": [
+        "?updateTransitionIntervalsForEvent@hkbStateMachine_af93c0@@QEAAXHPEBVTransitionInfoArray@1@AEAU?$hkArray@E@@@Z"
+      ]
+    }
+  ]
+}

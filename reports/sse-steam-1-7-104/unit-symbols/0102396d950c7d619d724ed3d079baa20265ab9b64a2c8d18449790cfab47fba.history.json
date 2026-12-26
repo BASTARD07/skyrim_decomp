@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0102396d950c7d619d724ed3d079baa20265ab9b64a2c8d18449790cfab47fba.json",
+  "versions": [
+    {
+      "sha256": "0102396d950c7d619d724ed3d079baa20265ab9b64a2c8d18449790cfab47fba",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5b32e0@@YAXPEAUScriptValue_5b32e0@@@Z",
+        "?g_member1_5b32e0@@3QBDB",
+        "?GetMember@ObjectInterface_5b32e0@@QEBA_NPEAXPEBDPEAUScriptValue_5b32e0@@_N@Z",
+        "?g_member2_5b32e0@@3QBDB",
+        "?SetMember@ObjectInterface_5b32e0@@QEAA_NPEAXPEBDAEBUScriptValue_5b32e0@@_N@Z",
+        "?ObjectRelease@ObjectInterface_5b32e0@@QEAAXPEAUScriptValue_5b32e0@@PEAX@Z",
+        "?g_key_5b32e0@@3PEBXEB",
+        "?QueryName_5b32e0@@YAXPEAUScriptValue_5b32e0@@PEBXPEAUFixedString_5b32e0@@@Z",
+        "?ProcessName1_5b32e0@@YAXPEBD@Z",
+        "?ProcessName2_5b32e0@@YAXPEBD@Z",
+        "?NotifyFlag_5b32e0@@YAX_N@Z",
+        "?g_member3_5b32e0@@3QBDB",
+        "?UpdateA_5b32e0@@YAXPEAUScriptValue_5b32e0@@@Z",
+        "?UpdateB_5b32e0@@YAXPEAUScriptValue_5b32e0@@@Z",
+        "??1FixedString_5b32e0@@QEAA@XZ",
+        "??1ScriptValue_5b32e0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -161,8 +161,13 @@ claim is what stops someone else spending those hours on the same function. So t
   is in a header, a helper or the recipe.
 
 A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
-(`Claim: #<issue>`) is open, however long the review takes. Once `submit` has opened the PR, the PR itself also
-holds the functions it lists (its body carries a claim block) until it is merged or closed.
+(`Claim: #<issue>`) is open and not a draft, however long the review takes. Once `submit` has opened the PR, the PR itself also
+holds the functions it lists (its body carries a claim block) until it is merged or closed, unless it is an idle
+draft.
+
+**Idle drafts.** A draft counts as activity only when something happens on it. A draft PR with no activity for
+24 hours holds no functions, and the bot closes it once every claim it links has closed. Your branch stays; claim
+the functions again and open a new PR to continue.
 
 **Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
 and you have 24 hours from that line to do what the status asks. Waiting on you means:

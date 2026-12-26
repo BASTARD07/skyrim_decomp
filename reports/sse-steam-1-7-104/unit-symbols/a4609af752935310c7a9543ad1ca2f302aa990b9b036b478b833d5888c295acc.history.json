@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4609af752935310c7a9543ad1ca2f302aa990b9b036b478b833d5888c295acc.json",
+  "versions": [
+    {
+      "sha256": "a4609af752935310c7a9543ad1ca2f302aa990b9b036b478b833d5888c295acc",
+      "base": null,
+      "added": [
+        "?Functionf0750@@YAXXZ",
+        "?g_src00_f0750@@3PEAXEA",
+        "?g_dst_f0750@@3PAPEAXA",
+        "?g_src01_f0750@@3PEAXEA",
+        "?g_src02_f0750@@3PEAXEA",
+        "?g_src03_f0750@@3PEAXEA",
+        "?g_src04_f0750@@3PEAXEA",
+        "?g_src05_f0750@@3PEAXEA",
+        "?g_src06_f0750@@3PEAXEA",
+        "?g_src07_f0750@@3PEAXEA",
+        "?g_src08_f0750@@3PEAXEA",
+        "?g_src09_f0750@@3PEAXEA",
+        "?g_src10_f0750@@3PEAXEA",
+        "?g_src11_f0750@@3PEAXEA",
+        "?g_src12_f0750@@3PEAXEA",
+        "?g_src13_f0750@@3PEAXEA",
+        "?g_src14_f0750@@3PEAXEA",
+        "?g_src15_f0750@@3PEAXEA",
+        "?g_src16_f0750@@3PEAXEA",
+        "?g_src17_f0750@@3PEAXEA",
+        "?g_src18_f0750@@3PEAXEA",
+        "?g_src19_f0750@@3PEAXEA",
+        "?g_src20_f0750@@3PEAXEA",
+        "?g_src21_f0750@@3PEAXEA",
+        "?g_src22_f0750@@3PEAXEA",
+        "?g_src23_f0750@@3PEAXEA",
+        "?g_src24_f0750@@3PEAXEA",
+        "?g_src25_f0750@@3PEAXEA"
+      ]
+    }
+  ]
+}

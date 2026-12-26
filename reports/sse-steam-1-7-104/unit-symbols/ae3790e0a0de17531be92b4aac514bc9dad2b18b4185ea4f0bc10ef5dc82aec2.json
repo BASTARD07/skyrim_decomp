@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function8760c0@@YAXPEAX@Z": {
+      "rva": 8872128,
+      "size": 364
+    },
+    "?g_combatThread8760c0_tls_0x6a0@@3PEAUThread_8760c0@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1696,
+      "size": null
+    },
+    "?g_val1_8760c0@@3MA": {
+      "rva": 34226416,
+      "size": null
+    },
+    "?g_val2_8760c0@@3MA": {
+      "rva": 34226440,
+      "size": null
+    },
+    "?g_key_8760c0@@3_KA": {
+      "rva": 34315904,
+      "size": null
+    },
+    "?g_gameTime_8760c0@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "??0Crc32_8760c0@@QEAA@PEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "?AllocateSlot@Buffer_8760c0@@QEAA?AUBufferSlot_8760c0@@I@Z": {
+      "rva": 5632272,
+      "size": null
+    },
+    "?InsertImpl@Table_8760c0@@QEAA_NAEBQEBXAEBIPEA_N@Z": {
+      "rva": 5653696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function8760c0@@YAXPEAX@Z",
+        "rva": "0x8760c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_combatThread8760c0_tls_0x6a0@@3PEAUThread_8760c0@@EA",
+        "tls_offset": "0x6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_val1_8760c0@@3MA",
+        "rva": "0x20a40f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_val2_8760c0@@3MA",
+        "rva": "0x20a4108",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_key_8760c0@@3_KA",
+        "rva": "0x20b9e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_gameTime_8760c0@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Crc32_8760c0@@QEAA@PEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateSlot@Buffer_8760c0@@QEAA?AUBufferSlot_8760c0@@I@Z",
+        "rva": "0x55f110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertImpl@Table_8760c0@@QEAA_NAEBQEBXAEBIPEA_N@Z",
+        "rva": "0x5644c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
