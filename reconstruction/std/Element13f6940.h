@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the form of the element classes and of the instantiation follows the merged std/StdVector144a7e0.h (this project, CC0-1.0).
 // Element13f6940, Element140f910, Element14508d0, Element1450fd0, Part13f6940, Part14508d0, part00, a_other: GUESS(low) STANDIN; the element types are not identified, only the constructor of each part and the size are known
-// StdAllocator12dba20: declared and labelled in StdVector12dba20.h
-// Item5A8, Item5618: declared and labelled in HookedVector_12735a0.h
-// Texts1410540: declared and labelled in Item1273970.h
-// Part1450530: declared and labelled in Element1450530.h
+// StdAllocator12dba20, Item5A8, Item5618, Texts1410540, Part1450530: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
