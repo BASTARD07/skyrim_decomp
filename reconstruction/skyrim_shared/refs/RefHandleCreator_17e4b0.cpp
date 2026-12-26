@@ -5,8 +5,9 @@
 // 0x17e4b0 RefHandleCreator<RefTarget_17e4b0>::Create
 // CI hash: 0x17e4b0 ?Create@?$RefHandleCreator@VRefTarget_17e4b0@@@@SA?AV?$RefHandle@VRefTarget_17e4b0@@@@PEAVRefTarget_17e4b0@@@Z
 // Adapted bodies: BSReadLockGuard and BSWriteLockGuard through bscore/BSReadWriteLock.h (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); the body of Create follows the merged unit RefHandleCreator_17e640.
-// RefHandleCreator, Create, RefHandle, TESObjectREFR, BSWriteLockGuard: from RefHandleCreator_17e640.h, labelled there
-// RefTarget_17e4b0: STANDIN GUESS(low); the type is not identified
+// RefHandleCreator, Create, RefHandle, TESObjectREFR, BSWriteLockGuard: through RefHandleCreator_17e640.h, labelled in the headers it includes
+// RefTarget_17e4b0: STANDIN GUESS(low); the type is not identified, and its derivation from TESObjectREFR is a guess too
+// CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24); the name given for 0x17e4b0, not used because the body is one more instance of Create
 #include "RefHandleCreator_17e4b0.h"
 
 // The handle of the object. Without one, the first free slot is taken: its age goes up, it is marked in use and

@@ -4,8 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xde78e0 GFixedSizeHash<Key_de78e0>::operator()
 // CI hash: 0xde78e0 ??R?$GFixedSizeHash@UKey_de78e0@@@@QEBA_KAEBUKey_de78e0@@@Z
-// Adapted bodies: none. The hash comes from the included header GHashSetBase.h, which names its sources.
-// GFixedSizeHash, UPInt: from GHashSetBase.h, labelled there
+// Adapted bodies: GFixedSizeHash::operator() and SDBM_Hash, through GHashSetBase.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GFixedSizeHash.h:10 and :20 (MIT).
+// GFixedSizeHash, SDBM_Hash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UPInt: from GArrayDataBase_e5f480.h, labelled there
 // Key_de78e0, unk00, unk08: STANDIN GUESS(low)
 #include "Key_de78e0.h"
 
