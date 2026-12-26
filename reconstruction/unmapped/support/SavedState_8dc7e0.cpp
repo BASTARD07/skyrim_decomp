@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none here; SetSize of the included merged KeyArray_17ffd0.h, labelled SIBLING there, is part of the compared code.
+// Adapted bodies: none here; SetSize of the included merged KeyArray_17ffd0.h is part of the compared code.
 // 0x8dc7e0 SavedState_8dc7e0::LoadGame
 #include "SavedState_8dc7e0.h"
 
