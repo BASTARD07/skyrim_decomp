@@ -8,7 +8,7 @@
 // BSAudioManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BGSSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its two bases are declared, the second is what the sound takes
-// BGSDefaultObjectManager::kInterfaceOutputModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that project names the place 151 of the default objects so
+// BGSDefaultObjectManager::kInterfaceOutputModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name that project gives to entry 151 of the default objects
 // BSISoundDescriptor: from bsaudio/BSISoundDescriptor.h, labelled there
 // BSISoundOutputModel: from bsaudio/BSISoundOutputModel.h, labelled there
 // TESFile, TESForm: from declarations/TESForm.h, labelled there

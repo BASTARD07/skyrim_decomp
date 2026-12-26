@@ -4,7 +4,7 @@
 // targetActor, targetForm, selfActor, handle, foundActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Function356aa0: GUESS(low); the body is adapted from the file named in the .cpp
 // Script, ParseParameters, SCRIPT_PARAMETER, ScriptData, ScriptLocals: from bsscript/ConsoleFunctions_353760.h, labelled there
-// a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as other repository units declare them
+// a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as other repository units declare them; the MIT line above is for these names only
 // kActorType: GUESS(low); name chosen here
 // Actor, ActorHandle, ActorRefPtr, AIProcess, ProcessLists, TESFaction, TESObjectREFR, PlayerCharacter, SendAssaultAlarm, IsGuard, formType, currentProcess, Function6f5520, Function77fc80, g_processLists219e570, g_player3230778: from skyrim/papyrus/Faction_a34b50.h, labelled there
 // NiPointer: from skyrim/papyrus/Faction_a34b50.h, labelled there

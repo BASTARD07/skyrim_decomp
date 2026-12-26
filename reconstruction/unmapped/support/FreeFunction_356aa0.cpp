@@ -5,7 +5,7 @@
 // 0x356aa0 Function356aa0
 // CI hash: 0x356aa0 ?Function356aa0@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_a_o2.cpp:1531
-// Adapted bodies: Function356aa0, from src/f4staging/f4blk_1404f0000_a_o2.cpp (0x1404faf70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Function356aa0, from src/f4staging/f4blk_1404f0000_a_o2.cpp (0x1404faf70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the MIT line above is for the parameter names after CommonLibSSE-NG only.
 #include "FreeFunction_356aa0.h"
 
 namespace
