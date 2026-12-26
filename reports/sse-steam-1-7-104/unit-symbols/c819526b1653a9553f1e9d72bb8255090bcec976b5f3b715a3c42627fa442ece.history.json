@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c819526b1653a9553f1e9d72bb8255090bcec976b5f3b715a3c42627fa442ece.json",
+  "versions": [
+    {
+      "sha256": "c819526b1653a9553f1e9d72bb8255090bcec976b5f3b715a3c42627fa442ece",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function12f6390@@YAHXZ",
+        "GetContext12f6390",
+        "Status12f6390",
+        "Mode12f6390"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c1c3dd19c1b9e68d7a38e4c54c1e651650f536ae070e4407f1bc1814823d3b7.json",
+  "versions": [
+    {
+      "sha256": "9c1c3dd19c1b9e68d7a38e4c54c1e651650f536ae070e4407f1bc1814823d3b7",
+      "base": null,
+      "added": [
+        "?Apply@PatchManager@@QEAAHPEAX@Z",
+        "?Recompute@PatchManager@@QEAAHXZ",
+        "?ApplyPatches@@YAHPEAXPEBX@Z"
+      ]
+    }
+  ]
+}

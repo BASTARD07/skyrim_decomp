@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6005d364e70ef6480cc09969ddbf59e034d9d25648bef75e0573bd519368f131.json",
+  "versions": [
+    {
+      "sha256": "6005d364e70ef6480cc09969ddbf59e034d9d25648bef75e0573bd519368f131",
+      "base": null,
+      "added": [
+        "?ResetCache@AIProcessTargetPrefix@P206Target@@QEAAXXZ",
+        "?Function738dc0@@YAXPEAUCachedValues@P206Target@@@Z"
+      ]
+    }
+  ]
+}

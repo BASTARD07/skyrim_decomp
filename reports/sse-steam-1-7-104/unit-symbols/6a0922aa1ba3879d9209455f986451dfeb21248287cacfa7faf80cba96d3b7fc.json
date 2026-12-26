@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?BuildNode@hkpMoppSplitter@@QEAAHPEAUSplitNode@@PEAX1@Z": {
+      "rva": 18006736,
+      "size": 136
+    },
+    "?Prepare@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX1@Z": {
+      "rva": 18011408,
+      "size": null
+    },
+    "?BuildLeft@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX1@Z": {
+      "rva": 18015264,
+      "size": null
+    },
+    "?BuildRight@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX@Z": {
+      "rva": 18015728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?BuildNode@hkpMoppSplitter@@QEAAHPEAUSplitNode@@PEAX1@Z",
+        "rva": "0x112c2d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Prepare@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX1@Z",
+        "rva": "0x112d510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildLeft@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX1@Z",
+        "rva": "0x112e420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildRight@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX@Z",
+        "rva": "0x112e5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

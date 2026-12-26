@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a353aea0b87730e2064f0ee5bad44e6c11da697de9ce76665074ee16d630ace4.json",
+  "versions": [
+    {
+      "sha256": "a353aea0b87730e2064f0ee5bad44e6c11da697de9ce76665074ee16d630ace4",
+      "base": null,
+      "added": [
+        "?Function15475d0@BSLightingShader@@QEAAXXZ",
+        "?g_shadowState20cfc00@@3URendererShadowState@@A",
+        "?g_shaderHolder33D40A0@@3PEAUShaderHolder33D40A0@@EA",
+        "?Function1579240@BSLightingShader@@QEAAXXZ"
+      ]
+    }
+  ]
+}
