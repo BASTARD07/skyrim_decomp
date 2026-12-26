@@ -4,7 +4,7 @@
 // EffectSetting, NativeFunction0: EXE_RTTI
 // VMTypeIDOf: from bsscript/NativeFunction0_a13700.h, labelled there
 // value: GUESS(low)
-// VMTypeID: from bsscript/IVirtualMachine.h, labelled there
+// VMTypeID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsscript/IVirtualMachine.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0xa13700 (bsscript/NativeFunction0_a13700).
 #pragma once
 
