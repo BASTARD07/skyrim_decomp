@@ -5,7 +5,7 @@
 // HUDMeter::ctor, HUDMeter::setPctName, HUDMeter::setBlinkingName, HUDMeter::fadeOutName, HUDMeter::fillPct: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class and was not used
 // HUDObject::view, HUDObject::root: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue, GFxMovieView, GPtr, BSFixedString, MemoryManager: from the included headers, labelled there
-// HUDObject::ResetScriptValue, HUDObject::ClearRoot, HUDObject::kUndefined, a_value, a_type, a_view, a_size, kFullFill, pad44: GUESS(low)
+// HUDObject::ResetScriptValue, HUDObject::ClearRoot, HUDObject::kUndefined, a_value, a_type, a_view, a_size, kFullFill, unk44: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -61,7 +61,7 @@ public:
     BSFixedString setBlinkingName;  // 30
     BSFixedString fadeOutName;  // 38
     float         fillPct;  // 40
-    std::uint32_t pad44;  // 44
+    std::uint32_t unk44;  // 44
 };
 static_assert(sizeof(HUDMeter) == 0x48, "HUDMeter size");
 static_assert(offsetof(HUDMeter, fillPct) == 0x40, "fillPct offset");

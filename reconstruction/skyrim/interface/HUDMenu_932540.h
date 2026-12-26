@@ -8,7 +8,8 @@
 // EnemyHealth, Compass, StealthMeter, FloatingQuestMarker: EXE_RTTI STANDIN; the headers of these classes (EnemyHealth_93bce0.h, Compass_93bc60.h, StealthMeter_93c220.h, FloatingQuestMarker_93bda0.h in skyrim/interface) each declare a second HUDObject without view and root
 // HUDNotifications, HUDChargeMeter: EXE_RTTI STANDIN; skyrim/interface/HUDNotifications_93c080.h comes with another BSTArray, HUDChargeMeter_938520.h with a second GFxValue
 // ActorValueMeter::actorValue, ShoutMeter::cooldown: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HUDNotifications::Notification, HUDNotifications::queue, HUDNotifications::questRoot, HUDNotifications::objectives, HUDNotifications::time, HUDNotifications::levelPoints: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community name of questRoot is root, like the member of the base
+// HUDNotifications::Notification, HUDNotifications::queue, HUDNotifications::objectives, HUDNotifications::time, HUDNotifications::levelPoints: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HUDNotifications::questRoot: GUESS(low); the community class calls this member root, the name the member of the base has here
 // StealthMeter::stealthMeter, StealthMeter::sneakAnim, StealthMeter::sneakTextHolder, StealthMeter::sneakText, StealthMeter::unk88, StealthMeter::unk8C, StealthMeter::unk90, StealthMeter::unk91: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HUDMenu::objects, HUDMenu::health, HUDMenu::stamina, HUDMenu::magicka, HUDMenu::shout, HUDMenu::root, HUDMenu::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UserEventEnabledEvent, BSRemoteGamepadEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared by name only
