@@ -4,8 +4,6 @@
 // BSImagespaceShaderISLightingCompositeMenu, BSImagespaceShaderISLightingCompositeMenu::Unk_0D: GUESS(low)
 #pragma once
 
-#include "BSImagespaceShader_14f43e0.h"
-
 #include <cstdint>
 #include <cstddef>
 
@@ -20,10 +18,8 @@ struct Unk0DInfo
 };
 static_assert(sizeof(Unk0DInfo) == 0x30, "Unk0DInfo size");
 
-class BSImagespaceShaderISLightingCompositeMenu : public BSImagespaceShader
+class BSImagespaceShaderISLightingCompositeMenu
 {
 public:
-    BSImagespaceShaderISLightingCompositeMenu();  // compared: 0x14fe2d0
-
     Unk0DInfo* Unk_0D(Unk0DInfo* a_out);
 };
