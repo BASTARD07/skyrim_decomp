@@ -9,6 +9,8 @@
 // IAllocatorFunctor, InventoryItems, kCore, cBytes, cLocal, bLocal, bCachedAttacker, iActorValue, kNoActorValue, kNoIndex, QItems, GetAttacker, hResult, g_fRequiredMult, g_fRegenTime, Slot<number>, unk<offset>: GUESS(low); names chosen here
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, for BSTArray::~BSTArray (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
+// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetFloat, fValue, pName: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140088e30.cpp:96 holds the same helper as BSTArray::operator[] (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140317520.cpp:55 holds the same helper as BSTArray::operator[] (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 holds the same helper as BSTArray::~BSTArray (found by the origin check; CC0-1.0)
@@ -230,6 +232,7 @@ std::uint32_t SortedInsert(BSTArray<T, A>& arArray, const T& arValue, const TOrd
 {
     bool bFoundExact;
     const std::uint32_t uiIndex = FindFirstGreaterEqualSorted(arArray, arValue, arFunctor, bFoundExact);
+    // NOTE: original makes this test although the search always gives an index.
     if (uiIndex != kNoIndex) {
         arArray.Insert(uiIndex, arValue);
     }
@@ -414,5 +417,19 @@ public:
     float fRegenTime;                                                 // 34
 };
 
-extern float g_fRequiredMult;  // external: 0x20a3478
-extern float g_fRegenTime;     // external: 0x20a3490
+// A setting of the game that holds a number.
+class Setting
+{
+public:
+    virtual ~Setting();
+
+    float GetFloat() const { return fValue; }
+
+    float fValue;         // 08
+    std::uint32_t unk0C;  // 0C
+    const char* pName;    // 10
+};
+static_assert(sizeof(Setting) == 0x18, "Setting size");
+
+extern Setting g_fRequiredMult;  // external: 0x20a3470
+extern Setting g_fRegenTime;     // external: 0x20a3488

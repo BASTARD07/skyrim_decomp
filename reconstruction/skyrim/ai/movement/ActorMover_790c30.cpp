@@ -20,7 +20,7 @@ namespace
 bool ActorMover::RequestRotateActor(float afTargetAngle, float afAngleTolerance)
 {
     if (afAngleTolerance == kUseDefaultTolerance) {
-        afAngleTolerance = kDegToRad * fDefaultAngleTolerance;
+        afAngleTolerance = kDegToRad * fDefaultAngleTolerance.GetFloat();
     }
 
     float fAngleDifference = pActor->GetHeading(false) - afTargetAngle;

@@ -2,12 +2,14 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // ActorMover, ActorMover::RequestRotateActor, afTargetAngle, afAngleTolerance, pActor, TESForm, TESObjectREFR, Actor, GetHeading, QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE and its values, eType, Point, fAngle, fAngleToleranceCCW, fAngleToleranceCW: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE and its values, eType, Point, fAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, NiPoint3, INFINITY_POINT3, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementInterface, MovementControllerNPC, GetInterface, IMovementSetGoal, SetGoal, TypeString, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Slot<number>, unk<offset>, fDefaultAngleTolerance, kDegToRad, g_pathing31df208, abUnknown: GUESS(low); names chosen here
+// Slot<number>, unk<offset>, fAngleTolerance, fDefaultAngleTolerance, kDegToRad, g_pathing31df208, abUnknown: GUESS(low); names chosen here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetFloat, fValue, pName: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (found by the origin check; CC0-1.0)
@@ -395,8 +397,21 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // external: 0x6a51b0
 };
 
-// The value of a game setting, in degrees.
-extern const float fDefaultAngleTolerance;  // external: 0x20a0e98
+// A setting of the game that holds a number.
+class Setting
+{
+public:
+    virtual ~Setting();
+
+    float GetFloat() const { return fValue; }
+
+    float fValue;         // 08
+    std::uint32_t unk0C;  // 0C
+    const char* pName;    // 10
+};
+static_assert(sizeof(Setting) == 0x18, "Setting size");
+
+extern Setting fDefaultAngleTolerance;  // external: 0x20a0e90, in degrees
 extern const float kDegToRad;               // external: 0x18121c8
 
 // Sends an actor's wishes to the movement system.

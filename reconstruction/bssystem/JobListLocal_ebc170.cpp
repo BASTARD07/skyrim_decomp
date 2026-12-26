@@ -65,7 +65,8 @@ int BSJobs::JobListLocal::RunJobsInternal(std::uint32_t auiThreadNum, ThreadJobL
             if (arState.LastJobIndex == arState.NextJobIndex &&
                 CurrentJob.CAS(arState.NextJobIndex, arState.NextJobIndex + 1) == arState.NextJobIndex) {
                 JobA[arState.LastJobIndex].Function(JobA[arState.LastJobIndex].pData);
-                bDone |= --uiJobsLeft == 0;
+                --uiJobsLeft;
+                bDone |= uiJobsLeft == 0;
                 iResult |= kRanJob;
                 if (SignalJobCountA[arState.SignalIndex].Decrement() == 0 && arState.SignalIndex == SignalJobCountA.QSize() - 1) {
                     if (pEventFlag) {

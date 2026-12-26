@@ -4,12 +4,14 @@
 // FileFinder, FileFinder::PlatformBuildFileList, apSearchName, apBaseFilename, apFileList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // FileTime_ec3fb0, FoundFile_ec3fb0, low, high, fileAttributes, creationTime, lastAccessTime, lastWriteTime, sizeHigh, sizeLow, unk024, fileName, shortName: GUESS(low); the search record of the platform, its layout as in the merged unit FreeFunction_ec4ae0.h
 // FindFirstFileA, FindNextFileA, FindClose: GUESS(low); platform functions, known from the imports of the image
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSSimpleList.h"
+#include "bscore/MemoryManager.h"
 
 // A time of the file system.
 struct FileTime_ec3fb0

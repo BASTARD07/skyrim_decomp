@@ -54,11 +54,11 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
                     float fDialogueDistance;
                     if (pPackage->GetPackageTarget()) {
                         fDialogueDistance = static_cast<float>(pPackage->GetPackageTarget()->GetTargValue());
-                        if (!(fDialogueDistance > 0.0f)) {
-                            fDialogueDistance = fAIDialogueDistance;
+                        if (fDialogueDistance <= 0.0f) {
+                            fDialogueDistance = fAIDialogueDistance.GetFloat();
                         }
                     } else {
-                        fDialogueDistance = fAIDialogueDistance;
+                        fDialogueDistance = fAIDialogueDistance.GetFloat();
                     }
                     float fTalkerZ = sptargettalker->GetLocationOnActor().z;
                     if (fabsf(apActor->GetLocationOnActor().z - fTalkerZ) > kHeightReach) {
@@ -87,6 +87,7 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
                             apActor->SetPathfindingGoal(BSTSmartPointer<BSPathingRequest>(spRequest));
                         }
                     } else if (apActor->GetDistanceSqFromReference(sptargettalker.get(), false, false) < fDialogueDistance * fDialogueDistance) {
+                        // NOTE: original tests both speakers here, after it has already used them.
                         if (sptargettalker && spstartedconversation) {
                             if (sptargettalker->GetSitSleepState() == SIT_SLEEP_NORMAL && sptargettalker.get() != apActor) {
                                 sptargettalker->RequestRotate(spstartedconversation->Location, kDefaultRotateSpeed);

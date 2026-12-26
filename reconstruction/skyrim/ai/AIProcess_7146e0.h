@@ -13,6 +13,8 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61, for BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:66, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
+// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetFloat, fValue, pName: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:113 holds the same helper as NiPoint3::operator-= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dad3c0.cpp:113 holds the same helper as BSPathingRequest::IncRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e30a70.cpp:683 holds the same helper as TESForm::IsActor (found by the origin check; CC0-1.0)
@@ -21,7 +23,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:69 holds the same helper as BSTSmartPointer::Acquire (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_1_f5.cpp:290 holds the same helper as TESPackage::GetPackType (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
 // Resembles powerof3/CommonLibSSE@654e55f include/RE/B/BSTSmartPointer.h:62, for BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
 // Resembles powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:86, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
 #pragma once
@@ -501,8 +503,21 @@ public:
 };
 static_assert(offsetof(DialoguePackage, bSceneGenerated) == 0xFC, "DialoguePackage::bSceneGenerated offset");
 
-// The value of a game setting.
-extern const float fAIDialogueDistance;  // external: 0x20a0358
+// A setting of the game that holds a number.
+class Setting
+{
+public:
+    virtual ~Setting();
+
+    float GetFloat() const { return fValue; }
+
+    float fValue;         // 08
+    std::uint32_t unk0C;  // 0C
+    const char* pName;    // 10
+};
+static_assert(sizeof(Setting) == 0x18, "Setting size");
+
+extern Setting fAIDialogueDistance;  // external: 0x20a0350
 
 // The part of an actor that decides what it does.
 class AIProcess

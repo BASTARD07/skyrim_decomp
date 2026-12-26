@@ -5,9 +5,10 @@
 // TypeInfo, RawType and its values, GetRawType, IsArray, uData, eRawType, pComplexTypeInfo, Object, GetHandle, IncRef, DecRef, pHandlePolicy, Variable, VarType, uiValue, QType, AsObjectReference, CastToString, Cleanup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectTypeInfo, QName, sName, QString, Internal, IFuncCallQuery, CallType and its values, GetFunctionCallInfo, BSTSmartPointer, Acquire, Release, pPtr, GetPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase, BSScrapArrayAllocator, BSScrapArray, Deallocate, Clear, pHeap, pBuffer, uiAllocSize, iSize, QSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PostError, GetEmptyString, ScriptName, BSsprintf, uiAddress, kObjectFlag, apMessage, unk<offset>: GUESS(low); names chosen here
+// PostError, BSsprintf, g_selfFormat1b24de0, g_unknownSelf1b24de8, g_nameSeparator17f5da0, g_unknownObject1b24b18, g_requestedCall1b24e00, g_paramFormat1b24e18, uiAddress, kObjectFlag, apMessage, unk<offset>: GUESS(low); names chosen here
 // IObjectHandlePolicy, VMHandle, VMTypeID: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// BSFixedStringCS, QClassType: from bscore/BSFixedStringCS_14dd760.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140242360.cpp:108 holds the same helper as BSScrapArray::~BSScrapArray (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
@@ -31,18 +32,19 @@
 #include <intrin.h>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/BSFixedStringCS_14dd760.h"
 #include "bscore/MemoryManager.h"
 #include "bsscript/IObjectHandlePolicy.h"
 
-const BSFixedString& GetEmptyString();                                                     // external: 0x17eed0
 int BSsprintf(char* apBuffer, std::size_t auiSize, const char* apFormat, ...);  // external: 0x118990
 
-// The text of a script name. It starts out as the shared empty text, and it is destroyed through a function of its own.
-class ScriptName : public BSFixedString
-{
-public:
-    ScriptName() : BSFixedString(GetEmptyString()) {}
-};
+// The texts of the log.
+extern const char g_selfFormat1b24de0[];      // external: 0x1b24de0
+extern const char g_unknownSelf1b24de8[];     // external: 0x1b24de8
+extern const char g_nameSeparator17f5da0[];   // external: 0x17f5da0
+extern const char g_unknownObject1b24b18[];   // external: 0x1b24b18
+extern const char g_requestedCall1b24e00[];   // external: 0x1b24e00
+extern const char g_paramFormat1b24e18[];     // external: 0x1b24e18
 
 inline const char* QString(const BSFixedString& arString) { return arString.value; }
 
@@ -148,6 +150,7 @@ namespace BSScript
 
         TypeInfo()
         {
+            // NOTE: original clears the address and then sets the type.
             uData.pComplexTypeInfo = nullptr;
             uData.eRawType = NONE;
         }
@@ -238,7 +241,7 @@ namespace BSScript
             };
 
             virtual ~IFuncCallQuery();                                                                                                                                                                 // 0
-            virtual bool GetFunctionCallInfo(CallType& aeCallType, BSTSmartPointer<ObjectTypeInfo>& arkObjType, ScriptName& arsFuncName, Variable& arkSelf, BSScrapArray<Variable>& arkArgs) const = 0;  // 1
+            virtual bool GetFunctionCallInfo(CallType& aeCallType, BSTSmartPointer<ObjectTypeInfo>& arkObjType, BSFixedStringCS& arsFuncName, Variable& arkSelf, BSScrapArray<Variable>& arkArgs) const = 0;  // 1
 
             // The count is shared by several threads.
             void IncRef() { _InterlockedIncrement(&uiRefCount); }

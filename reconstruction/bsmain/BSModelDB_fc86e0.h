@@ -5,9 +5,10 @@
 // NiRefObject, DeleteThis, IncRefCount, DecRefCount, uiCount, m_uiRefCount, NiObject, IsNode, IsGeometry, IsNiGeometry, NiAVObject, NiNode, SetAt, NiPointer, m_pObject, Acquire, Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiStream, GetObjectCount, GetObjectAt, m_kTopObjects, NiTLargeArray, GetSize, GetAt, m_pBase, m_uiSize, BSStream, KillObjectRefMap, FreeAllObjects, Load, pObjectRefMap, spNodeReferences, BSNodeReferences, NiBinaryStream, BSResourceNiBinaryStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTexture, QLoadLevel, SetLoadLevel, BSResource, ErrorCode, EC_NONE, StreamBase, Stream, Location, DecRef, uiFlags, GetOrCreateStream, BSTSmartPointer, pPtr, QLength, QString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MemoryManager, Instance, Allocate, MEM_CONTEXT, MC_FILE_MODELDB, AutoMemContext, Enter, Leave, the parameters with the prefixes ap, ar, au, ae, a and ab: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// MEM_CONTEXT, MC_FILE_MODELDB, AutoMemContext, Enter, Leave, the parameters with the prefixes ap, ar, au, ae, a and ab: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSShaderResourceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessModel, g_pShaderResourceManager, g_pModelProcessor, g_uiLoadLevel_tls_0x9e0, g_eMemContext_tls_0x768, eOldMemContext, ObjectRefMap, ObjectRefTable, kRefCountStep, kRefCountMask, Slot<number>, unk<offset>: GUESS(low); names chosen here
+// _absoluteCurrentPos, _readFn, _writeFn, stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 holds the same helper as NiPointer::~NiPointer (found by the origin check; CC0-1.0)
@@ -22,9 +23,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 holds the same helper as NiPointer::Acquire (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 holds the same helper as NiPointer::Release (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_c_o2.cpp:256 holds the same helper as NiRefObject::DecRefCount (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bscore/memoryusagetracker.cpp:6 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/modelloader.cpp:3532 resembles BSStream::~BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesobjectcell_ob1_variant.cpp:130 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bscore/memoryusagetracker.cpp:6 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/modelloader.cpp:3532 resembles BSStream::~BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesobjectcell_ob1_variant.cpp:130 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; no-licence)
 #pragma once
 
 #include <cstddef>
@@ -281,8 +282,12 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();  // 00
 
-    std::uint64_t unk08[2];  // 08
+    std::uint32_t _absoluteCurrentPos;  // 08
+    std::uint32_t unk0C;                // 0C
+    void* _readFn;                      // 10
+    void* _writeFn;                     // 18
 };
+static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
 class BSResourceNiBinaryStream : public NiBinaryStream
 {
@@ -290,7 +295,10 @@ public:
     BSResourceNiBinaryStream(const BSTSmartPointer<BSResource::Stream>& arpStream, bool abPrefetchAll, bool abUseOwnBuffers);  // external: 0xf012f0
     ~BSResourceNiBinaryStream() override;                                                                                     // external: 0xf014c0
 
-    std::uint64_t unk18[4];  // 18
+    BSTSmartPointer<BSResource::Stream> stream;  // 20
+    void* buffer;                                // 28
+    std::uint32_t streamPos;                     // 30
+    BSResource::ErrorCode lastError;             // 34
 };
 static_assert(sizeof(BSResourceNiBinaryStream) == 0x38, "BSResourceNiBinaryStream size");
 

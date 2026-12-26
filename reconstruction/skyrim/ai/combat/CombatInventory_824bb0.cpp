@@ -30,7 +30,7 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(CombatInventor
         }
 
         CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
-        CombatInventoryResourceManager resourceManager(spattacker.get(), this, g_fRequiredMult, g_fRegenTime);
+        CombatInventoryResourceManager resourceManager(spattacker.get(), this, g_fRequiredMult.GetFloat(), g_fRegenTime.GetFloat());
         for (std::int32_t iIndex = static_cast<std::int32_t>(sortedItemArray.QSize()) - 1; iIndex >= 0; --iIndex) {
             CombatInventoryItem* pItem = sortedItemArray[iIndex].Second;
             if (pItem->CheckShouldEquip(pCombatController)) {

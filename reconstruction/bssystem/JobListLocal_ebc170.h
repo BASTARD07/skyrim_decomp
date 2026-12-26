@@ -48,7 +48,7 @@ inline std::int64_t BSTAtomicValue<std::int64_t>::CAS(std::int64_t auiExpect, st
 template <>
 inline std::int64_t BSTAtomicValue<std::int64_t>::Decrement()
 {
-    return _InterlockedDecrement64(&Value);  // atomic: other threads release references too
+    return _InterlockedDecrement64(&Value);  // atomic: other threads finish jobs too
 }
 
 // An event of the system.

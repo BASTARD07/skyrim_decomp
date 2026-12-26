@@ -5,7 +5,7 @@
 // 0xec3fb0 FileFinder::PlatformBuildFileList
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b67cc0.cpp:24
 // Adapted bodies: FileFinder::PlatformBuildFileList, from src/f4global/f4g_141b67cc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// kSeparator: GUESS(low)
+// kSeparator, kInvalidHandle: GUESS(low)
 // fileCount, fileData, searchHandle, prefixLength, baseSeparator, pathSize, path, separator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "FileFinder_ec3fb0.h"
 
@@ -14,6 +14,8 @@
 namespace
 {
     constexpr char kSeparator = 0x5C;  // backslash
+    // What the platform returns when nothing was found.
+    void* const kInvalidHandle = reinterpret_cast<void*>(-1);
 }
 
 std::uint32_t FileFinder::PlatformBuildFileList(const char* apSearchName, const char* apBaseFilename, BSSimpleList<const char*>* apFileList)
@@ -21,7 +23,7 @@ std::uint32_t FileFinder::PlatformBuildFileList(const char* apSearchName, const 
     std::uint32_t fileCount = 0;
     FoundFile_ec3fb0 fileData;
     void* searchHandle = FindFirstFileA(apSearchName, &fileData);
-    if (searchHandle != reinterpret_cast<void*>(-1)) {
+    if (searchHandle != kInvalidHandle) {
         // The folder part of the base name, with its last separator.
         int prefixLength = static_cast<int>(strlen(apBaseFilename));
         const char* baseSeparator = strrchr(apBaseFilename, kSeparator);
@@ -35,6 +37,7 @@ std::uint32_t FileFinder::PlatformBuildFileList(const char* apSearchName, const 
             memcpy(path, apBaseFilename, prefixLength);
             path[prefixLength] = 0;
             char* separator = strrchr(path, kSeparator);
+            // BUG: a path without a separator is not freed.
             if (separator) {
                 ++separator;
                 strcpy_s(separator, pathSize - (separator - path), fileData.fileName);

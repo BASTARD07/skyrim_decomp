@@ -179,6 +179,8 @@ inline bool IsSet(std::uint32_t auiFlags, std::uint32_t auiBit)
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
+class AIProcess;
+
 class Actor : public TESForm
 {
 public:
@@ -196,7 +198,7 @@ public:
     std::uint8_t unk20[0xC8];  // 20
     std::uint32_t uiBoolBits;  // E8
     std::uint32_t unkEC[3];    // EC
-    void* pProcess;            // F8
+    AIProcess* pProcess;       // F8
 };
 static_assert(offsetof(Actor, uiBoolBits) == 0xE8, "Actor::uiBoolBits offset");
 static_assert(offsetof(Actor, pProcess) == 0xF8, "Actor::pProcess offset");

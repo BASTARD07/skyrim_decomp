@@ -14,9 +14,7 @@ void TESDataHandler::CloseAllRegisteredArchives()
     SpinLockGuard guard(g_archiveLock);
     BSTSmartPointer<BSResource::Stream> spStream;
     for (auto iter = g_registeredArchives.Begin(); iter != g_registeredArchives.End(); iter = g_registeredArchives.RemoveAt(iter)) {
-        if (iter.pCurr) {
-            spStream.Set(iter.pCurr->QValue());
-        }
+        g_registeredArchives.GetAt(iter, spStream);
         if (spStream->QFlags() & BSResource::StreamBase::kUserFlag8) {
             spStream->Close();
         }

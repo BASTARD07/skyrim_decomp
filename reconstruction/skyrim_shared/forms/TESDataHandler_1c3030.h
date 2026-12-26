@@ -2,12 +2,13 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // TESDataHandler, TESDataHandler::CloseAllRegisteredArchives, BSNonReentrantSpinLock, Lock, Unlock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSResource, StreamBase, Stream, DoOpen, DoClose, DoGetKey, DoGetInfo, IncRef, DecRef, Close, QFlags, AndUserFlags, uiTotalSize, uiFlags, auiMask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSResource, StreamBase, Stream, DoOpen, DoClose, IncRef, DecRef, Close, QFlags, AndUserFlags, uiTotalSize, uiFlags, auiMask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmartPointer, pPtr, arRhs, BSTScatterTableEntry, Key, Value, pNext, QKey, QValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTScatterTable, HashToIndex, ConstIterator, Iterator, pCurr, pEnd, Begin, End, RemoveAt, uiSize, uiFree, uiLastFree, pTerminator, pTable, aWhere: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTScatterTable, HashToIndex, ConstIterator, Iterator, pCurr, pEnd, Begin, End, RemoveAt, uiSize, uiFree, uiLastFree, pTerminator, pTable, aWhere, GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kUserFlag8, kUserFlags, kOneReference, kReferences, FirstInUse, bFound, pEntry, pFirst, pLast, pEntries, GenerateCRC64, SpinLockGuard, rLock, pRequested, unk<offset>, g_archiveLock, g_registeredArchives: GUESS(low); names chosen here
 // Sleep: GUESS(low); platform function, known from the imports of the image
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e503b0.cpp:456 holds the same helper as BSTSmartPointer::operator= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403e41e0.cpp:762 holds the same helper as BSNonReentrantSpinLock::Lock (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404228a0.cpp:325 holds the same helper as BSTScatterTableEntry::~BSTScatterTableEntry (found by the origin check; CC0-1.0)
@@ -138,16 +139,14 @@ public:
     BSTSmartPointer() : pPtr(nullptr) {}
     ~BSTSmartPointer() { Release(pPtr); }
 
-    BSTSmartPointer& operator=(const BSTSmartPointer& arRhs);  // external: 0x1c6ab0
-
-    // The same as the assignment, written into its caller.
-    void Set(const BSTSmartPointer& arRhs)
+    BSTSmartPointer& operator=(const BSTSmartPointer& arRhs)
     {
         if (arRhs.pPtr != pPtr) {
             T* pOld = pPtr;
             pPtr = Acquire(arRhs.pPtr);
             Release(pOld);
         }
+        return *this;
     }
 
     T* operator->() const { return pPtr; }
@@ -229,6 +228,16 @@ public:
         return Iterator(pLast, pLast);
     }
 
+    // Copies the value of an entry; false when there is no entry.
+    bool GetAt(const Iterator& aWhere, TValue& arValue) const
+    {
+        if (!aWhere.pCurr) {
+            return false;
+        }
+        arValue = aWhere.pCurr->QValue();
+        return true;
+    }
+
     // Removes the entry and returns the one after it.
     Iterator RemoveAt(const Iterator& aWhere)
     {
@@ -299,6 +308,6 @@ extern BSTScatterTable<BSFixedString, BSTSmartPointer<BSResource::Stream>> g_reg
 class TESDataHandler
 {
 public:
-    // Closes every archive that a plugin brought in and forgets it.
+    // Closes the flagged archives of the table and empties it.
     void CloseAllRegisteredArchives();  // compared: 0x1c3030
 };

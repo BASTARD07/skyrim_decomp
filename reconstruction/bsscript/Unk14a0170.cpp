@@ -24,7 +24,7 @@ void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQue
 
     Internal::IFuncCallQuery::CallType ecallType = Internal::IFuncCallQuery::METHOD;
     BSTSmartPointer<ObjectTypeInfo> pobjType;
-    ScriptName sfuncName;
+    BSFixedStringCS sfuncName;
     Variable kself;
     BSScrapArray<Variable> kargs;
 
@@ -35,26 +35,26 @@ void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQue
             BSTSmartPointer<Object> spSelfObj(kself.AsObjectReference());
             BSFixedString sselfObj;
             Object::pHandlePolicy->ConvertHandleToString(spSelfObj->GetHandle(), sselfObj);
-            BSsprintf(sbuffer, kLineSize, "\t\t[%s].", QString(sselfObj));
+            BSsprintf(sbuffer, kLineSize, g_selfFormat1b24de0, QString(sselfObj));
         } else {
-            strcpy_s(sbuffer, kLineSize, "\t\t<unknown self>.");
+            strcpy_s(sbuffer, kLineSize, g_unknownSelf1b24de8);
         }
 
         if (pobjType.GetPtr()) {
             strcat_s(sbuffer, kLineSize, QString(pobjType->QName()));
-            strcat_s(sbuffer, kLineSize, ".");
+            strcat_s(sbuffer, kLineSize, g_nameSeparator17f5da0);
         } else {
-            strcat_s(sbuffer, kLineSize, "<unknown object>.");
+            strcat_s(sbuffer, kLineSize, g_unknownObject1b24b18);
         }
 
         strcat_s(sbuffer, kLineSize, QString(sfuncName));
-        strcat_s(sbuffer, kLineSize, "() - (requested call)");
+        strcat_s(sbuffer, kLineSize, g_requestedCall1b24e00);
         arkErrorLogger.PostError(sbuffer, ErrorLogger::ERR_INFO);
 
         for (std::uint32_t i = 0; i < kargs.QSize(); ++i) {
             char svarString[kValueSize];
             kargs[i].CastToString(svarString, kValueSize, true, false);
-            BSsprintf(sbuffer, kLineSize, "\t\t\t[param %d]: %s", i, svarString);
+            BSsprintf(sbuffer, kLineSize, g_paramFormat1b24e18, i, svarString);
             arkErrorLogger.PostError(sbuffer, ErrorLogger::ERR_INFO);
         }
     }
