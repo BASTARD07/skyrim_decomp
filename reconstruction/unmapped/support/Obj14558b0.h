@@ -28,7 +28,11 @@ struct Part14532d0
     Element1450310* last;   // 08
     Element1450310* end;    // 10
     std::size_t count;      // 18
-    std::uint64_t inlineItems[8 * sizeof(Element1450310) / sizeof(std::uint64_t)];  // 20
+    // The items in place: a union, because only those that were added are alive.
+    union
+    {
+        Element1450310 inlineItems[8];  // 20
+    };
 };
 static_assert(sizeof(Part14532d0) == 0x3A0, "Part14532d0 size");
 
