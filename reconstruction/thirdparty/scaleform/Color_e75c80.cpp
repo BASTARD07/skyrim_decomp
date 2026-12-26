@@ -16,16 +16,13 @@ void Color_e75c80::SetHSV(float h, float s, float v)
 
     if (s == 0)
     {
-        // achromatic (gray)
         r = g = b = v;
         goto convert_rgb;
     }
-    // sector 0 to 5
     if (h == 1.0)
         h = 0.0;
     else
         h *= 6.0;
-    // factorial part of hue
     f = h - (int)h;
     p = v * (1.0f - s);
     q = v * (1.0f - s * f);

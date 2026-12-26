@@ -8,7 +8,7 @@
 // Adapted bodies: Color_e75010::ConvertRGBToHSI.
 #include "Color_e75010.h"
 
-// Hue comes back as an angle, saturation and intensity from 0 to 1.
+// Returns hue, saturation and intensity from 0 to 1.
 void Color_e75010::ConvertRGBToHSI(double r, double g, double b, double* ph, double* ps, double* pi)
 {
     double intensity = (r + g + b) / 3.0;
@@ -22,7 +22,7 @@ void Color_e75010::ConvertRGBToHSI(double r, double g, double b, double* ph, dou
     else
     {
         double angle = acos(0.5 * (r - g + r - b) / sqrt((r - g) * (r - g) + (r - b) * (g - b)));
-        // the library's constant here is 2/pi, used for the lower half
+        // NOTE: original; the lower half subtracts from 2/pi, not from a full turn, so hue can be negative.
         hue = (g > b) ? angle : 0.63661977236758134308 - angle;
     }
 
