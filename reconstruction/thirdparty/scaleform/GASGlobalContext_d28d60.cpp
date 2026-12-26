@@ -1,10 +1,36 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included headers; labelled there: thirdparty/scaleform/GASAmpMarkerCtorFunction_dc6e90.h, thirdparty/scaleform/GASArrayCtorFunction_d6cea0.h, thirdparty/scaleform/GASAsBroadcasterCtorFunction_db98b0.h, thirdparty/scaleform/GASBevelFilterCtorFunction_de4490.h, thirdparty/scaleform/GASBitmapDataCtorFunction_dacb80.h, thirdparty/scaleform/GASBitmapFilterCtorFunction_dddd70.h, thirdparty/scaleform/GASBlurFilterCtorFunction_de2820.h, thirdparty/scaleform/GASBooleanCtorFunction_db66f0.h, thirdparty/scaleform/GASButtonCtorFunction_ddad10.h, thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h, thirdparty/scaleform/GASColorCtorFunction_da0780.h, thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.h, thirdparty/scaleform/GASDateCtorFunction_dbd6c0.h, thirdparty/scaleform/GASDropShadowFilterCtorFunction_ddf870.h, thirdparty/scaleform/GASExternalInterfaceCtorFunction_dc2dc0.h, thirdparty/scaleform/GASGlowFilterCtorFunction_de1380.h, thirdparty/scaleform/GASImeCtorFunction_dd3160.h, thirdparty/scaleform/GASMathCtorFunction_db7eb0.h, thirdparty/scaleform/GASMatrixCtorFunction_da35a0.h, thirdparty/scaleform/GASMovieClipLoaderCtorFunction_d86330.h, thirdparty/scaleform/GASNumberCtorFunction_db5370.h, thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h, thirdparty/scaleform/GASSharedObjectCtorFunction_dcdeb0.h, thirdparty/scaleform/GASStageCtorFunction_db10e0.h, thirdparty/scaleform/GASStringCtorFunction_db3970.h, thirdparty/scaleform/GASTextSnapshotCtorFunction_dd0d50.h).
 // Code origin: written from the pinned image listing on top of the merged thirdparty/scaleform/ScriptClassSetup.h, GASPrototypeBase.h and the headers of the classes that it names. No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd28d60 GASGlobalContext::PopulateGlobals
 // CI hash: 0xd28d60 ?PopulateGlobals@GASGlobalContext@@QEAAXPEAVGFxMovieRoot@@@Z
 // AddClass, Maker, ClassReference, a_classes, a_package: GUESS(low)
+// GASMathCtorFunction, MathPrototype: from thirdparty/scaleform/GASMathCtorFunction_db7eb0.h, labelled there
+// GASArrayCtorFunction, ArrayPrototype: from thirdparty/scaleform/GASArrayCtorFunction_d6cea0.h, labelled there
+// GASNumberCtorFunction, NumberPrototype: from thirdparty/scaleform/GASNumberCtorFunction_db5370.h, labelled there
+// GASStringCtorFunction, StringPrototype, kStringName: from thirdparty/scaleform/GASStringCtorFunction_db3970.h, labelled there
+// GASBooleanCtorFunction, BooleanPrototype: from thirdparty/scaleform/GASBooleanCtorFunction_db66f0.h, labelled there
+// GASColorCtorFunction, ColorPrototype: from thirdparty/scaleform/GASColorCtorFunction_da0780.h, labelled there
+// GASButtonCtorFunction, ButtonPrototypedd63a0: from thirdparty/scaleform/GASButtonCtorFunction_ddad10.h, labelled there
+// GASMovieClipLoaderCtorFunction, MovieClipLoaderPrototype: from thirdparty/scaleform/GASMovieClipLoaderCtorFunction_d86330.h, labelled there
+// GASStageCtorFunction, StagePrototype: from thirdparty/scaleform/GASStageCtorFunction_db10e0.h, labelled there
+// GASSelectionCtorFunction, SelectionPrototype: from thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h, labelled there
+// GASAsBroadcasterCtorFunction, AsBroadcasterPrototype: from thirdparty/scaleform/GASAsBroadcasterCtorFunction_db98b0.h, labelled there
+// GASTextSnapshotCtorFunction, TextSnapshotPrototype: from thirdparty/scaleform/GASTextSnapshotCtorFunction_dd0d50.h, labelled there
+// GASDateCtorFunction, DatePrototype: from thirdparty/scaleform/GASDateCtorFunction_dbd6c0.h, labelled there
+// GASSharedObjectCtorFunction, SharedObjectPrototype: from thirdparty/scaleform/GASSharedObjectCtorFunction_dcdeb0.h, labelled there
+// GASAmpMarkerCtorFunction, AmpMarkerPrototype: from thirdparty/scaleform/GASAmpMarkerCtorFunction_dc6e90.h, labelled there
+// GASMatrixCtorFunction, MatrixPrototype: from thirdparty/scaleform/GASMatrixCtorFunction_da35a0.h, labelled there
+// GASCapabilitiesCtorFunction: from thirdparty/scaleform/GASCapabilitiesCtorFunction_ddd050.h, labelled there
+// GASImeCtorFunction, ImePrototype: from thirdparty/scaleform/GASImeCtorFunction_dd3160.h, labelled there
+// GASExternalInterfaceCtorFunction, ExternalInterfacePrototype: from thirdparty/scaleform/GASExternalInterfaceCtorFunction_dc2dc0.h, labelled there
+// GASBitmapDataCtorFunction, BitmapDataPrototype: from thirdparty/scaleform/GASBitmapDataCtorFunction_dacb80.h, labelled there
+// RegisterBitmapFilterdddd70, FilterClassSetup, FilterPrototype, FilterObject: from thirdparty/scaleform/FilterClassSetup.h, labelled there
+// GASDropShadowFilterCtorFunction, DropShadowFilterObject, g_functions1a39db8: from thirdparty/scaleform/GASDropShadowFilterCtorFunction_ddf870.h, labelled there
+// GASGlowFilterCtorFunction, g_functions1a3a228: from thirdparty/scaleform/GASGlowFilterCtorFunction_de1380.h, labelled there
+// GASBlurFilterCtorFunction, g_functions1a3a658: from thirdparty/scaleform/GASBlurFilterCtorFunction_de2820.h, labelled there
+// GASBevelFilterCtorFunction, g_functions1a3aa88: from thirdparty/scaleform/GASBevelFilterCtorFunction_de4490.h, labelled there
+// GASColorMatrixFilterCtorFunction, g_functions1a3aee0: from thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.h, labelled there
 // Adapted bodies: none.
 #include "GASGlobalContext_d28d60.h"
 
