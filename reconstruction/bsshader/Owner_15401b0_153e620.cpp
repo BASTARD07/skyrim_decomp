@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing; declarations of the included headers of bsshader and unmapped/support, labelled there).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; the pinned image listing; declarations of unmapped/support/FreeFunction_1015570.h, unmapped/support/FreeFunction_15401b0.h, unmapped/support/ImageSpaceShaderParam_152ae10.h, bsshader/BSImagespaceShaderISBlur_158ad50.h, bsshader/BSImagespaceShader_1565090.h, bsshader/ImageSpaceEffect_1553b90.h, bsshader/Renderer_1008c40.h and bsshader/State_ea270.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast.json
