@@ -29,6 +29,7 @@ bool TestMovingBoundsf248b0(float a_deltaTime, NiAVObject* a_object0, NiAVObject
             return NiBoundingVolume::FindIntersect(a_deltaTime, *data0->m_pkWorldABV, data0->m_kWorldVelocity, *data1->m_pkWorldABV,
                 data1->m_kWorldVelocity, a_time, a_point, a_calcNormals, a_normal0, a_normal1);
         }
+        // NOTE: original passes the volume of the sphere on without a test, here and below; it is null when no callback is registered.
         const NiBoundingVolume* volume0 = data0->m_pkWorldABV;
         return NiBoundingVolume::FindIntersect(a_deltaTime, *volume0, data0->m_kWorldVelocity,
             *Functionf25ea0(&a_object1->m_kWorldBound), data1->m_kWorldVelocity, a_time, a_point, a_calcNormals, a_normal0, a_normal1);

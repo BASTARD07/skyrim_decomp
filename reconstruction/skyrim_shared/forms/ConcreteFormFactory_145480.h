@@ -1,18 +1,19 @@
-// Source exposure: mixed (community declarations; momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the executable's run-time type information; fo4-private through the merged unit of 0x145af0; skyrim_shared/forms/ConcreteFormFactory.h and skyrim_shared/forms/ConcreteFormFactory_268480.h, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the constructor and InitializeData repeat the merged units of 0x1457e0 and 0x145af0
+// Source exposure: mixed (community declarations; momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the executable's run-time type information; the merged units of 0x1457e0 and 0x145af0, and fo4-private through the second; skyrim_shared/forms/ConcreteFormFactory.h and skyrim_shared/forms/ConcreteFormFactory_268480.h, labelled there; the pinned image listing).
+// Code origin: the constructor and InitializeData are adapted from this project's merged units of 0x1457e0 and 0x145af0, the constructor also from the sibling cited below; the factory function is original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FormType, TESBoundObject, TESFullName, BGSKeywordForm, BSTArray, TESModelTextureSwap, BGSDestructibleObjectForm, formType, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
 // BGSSoundDescriptorForm, BGSPickupPutdownSounds, TESIcon, BGSMessageIcon, TESWeightForm, BGSEquipType: from skyrim_shared/forms/ConcreteFormFactory_268480.h, skyrim_shared/forms/ConcreteFormFactory_322f30.h and skyrim_shared/forms/ConcreteFormFactory_2734d0.h, labelled there
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
 // AlchemyItem, MagicItem: STANDIN EXE_RTTI; the product named by the factory's type descriptor, with its bases and their offsets. ConcreteFormFactory_14d8a0.h has a MagicItem with the same members, but on TESForm_264530.h, which defines the form classes a second time and lacks the icon, message icon, weight, equip and sound bases used here
 // AlchemyItem::AlchemyItem, MagicItem::MagicItem: EXE_RTTI; the constructors take the class names
+// MagicItem::InitializeData, MagicItem::~MagicItem, AlchemyItem::~AlchemyItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 4 and 0 of the tables
 // AlchemyItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/AlchemyItem.cpp:20
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_f4.cpp:239
 // Effect, EffectSetting, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // AlchemyItemData, costOverride, flags, addictionItem, addictionChance, consumptionSound, data, messageIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // effects, hostileCount, avEffectSetting, preloadCount, preloadItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kAlchemyItemFormType: GUESS(low); the AlchemyItem form type, which the shared enumeration leaves out
+// kAlchemyItemFormType: GUESS(low); the value is the number in the factory's run-time type name, and the enumeration in TESForm_2636c0.h has no name for it
 // Adapted bodies: AlchemyItem::AlchemyItem and InitializeData, from the merged units of 0x1457e0 (skyrim_shared/magic/AlchemyItem_1457e0.cpp) and 0x145af0 (skyrim_shared/magic/AlchemyItem_145af0.cpp); AlchemyItem::AlchemyItem is also treated as adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_f4.cpp:239 (CC0-1.0), which has a body of the same shape
 #pragma once
 
@@ -26,7 +27,7 @@ class Effect;
 class EffectSetting;
 class SpellItem;
 
-// The form type of an alchemy item: potions, poisons and food.
+// The form type of an alchemy item (guess: potions, poisons and food).
 constexpr FormType kAlchemyItemFormType = static_cast<FormType>(0x2E);
 
 // Anything that carries magic effects.

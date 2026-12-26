@@ -27,7 +27,7 @@ struct Pulse_15ba6e0 : Phase_15ba6e0
     bool         fired;       // 10
     std::uint8_t unk11[3];    // 11
 
-    // Starts at rest, with a first delay of a quarter of a second and a tenth of a second after it.
+    // Starts at rest; 0.25 lies between the first two pulses and 0.1 between the later ones (guess: seconds).
     Pulse_15ba6e0()
     {
         firstTime = 0.25f;
