@@ -9,7 +9,7 @@
 // BSTempEffect, NiPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings, GetSingleton, skinnedDecalNode, decalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk08, unk110, pad0C, pad04: GUESS(low)
+// unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk110, pad0C, pad04: GUESS(low)
 // a_arrBufLen, a_name: GUESS(low) STANDIN; placeholder names
 // NiAVObject, SetName, T: GUESS(low) STANDIN; placeholder names
 #pragma once
