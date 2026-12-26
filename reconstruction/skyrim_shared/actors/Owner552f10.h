@@ -17,7 +17,7 @@
 class Owner552f10
 {
 public:
-    // Within its memory context, asks the held object for its target and hands the entry at the target's current index to the query object under the target's lock.
+    // Within its memory context, asks the first holder for its object; when there is one, hands the entry at that object's current index to the query object under the object's lock.
     void Function552f10(void* a_arg);
 
     // the object that hands out the target

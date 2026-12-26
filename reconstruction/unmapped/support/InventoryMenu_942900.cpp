@@ -14,7 +14,7 @@
 
 // The creator takes the memory from Scaleform's global heap.
 inline void* InventoryMenu::operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
-// The memory goes back to the same heap.
+// Used by the new expression of CreateMenu when the constructor throws: the memory goes back to the same heap.
 inline void InventoryMenu::operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
 
 // Load the inventory movie, check its root property and enable inventory controls.

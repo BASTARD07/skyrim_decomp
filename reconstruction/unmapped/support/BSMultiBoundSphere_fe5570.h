@@ -16,7 +16,7 @@
 
 #include <cstdint>
 
-// Partial view of the oriented box shape: the byte that says whether it can be treated as an axis aligned box.
+// Partial view of the oriented box shape with the one byte that is tested here. guess: it is set when the box can be treated as an axis aligned one.
 class BSMultiBoundOBB_fe5570 : public BSMultiBoundAABB
 {
 public:
