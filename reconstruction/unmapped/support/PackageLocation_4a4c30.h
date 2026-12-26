@@ -57,7 +57,8 @@ class TESPackage;
 class NiPoint3
 {
 public:
-    // Builds a point at the origin.
+    // Builds a point at the origin; the test of a place at 0x4a44f0 starts from one.
+    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
     // Takes the three coordinates of another point.
     NiPoint3(const NiPoint3& a_point) : x(a_point.x), y(a_point.y), z(a_point.z) {}
 
