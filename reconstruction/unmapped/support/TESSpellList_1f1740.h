@@ -29,7 +29,7 @@ public:
         // A new set of lists starts empty.
         SpellData() : spells(nullptr), levSpells(nullptr), shouts(nullptr), numSpells(0), numLevSpells(0), numShouts(0) {}
         static void* operator new(std::size_t size);  // 0x10b9f0
-        // Matches the new above if the construction fails.
+        // Matches the new above if the construction fails; an emission helper, not compared.
         static void operator delete(void* memory);  // declared only
 
         SpellItem**    spells;        // 00

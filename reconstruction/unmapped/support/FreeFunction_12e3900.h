@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/InlineText_1360a70.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/Option13115a0.h and unmapped/support/ServiceQueue_13485b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/InlineText_1360a70.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceHolder.h and unmapped/support/ServiceQueue_13485b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
-// Function12e3900, Response12dab80, Operation1360ce0, DownloadOptions1360ce0: GUESS(low) STANDIN
+// Function12e3900, Response12dab80, Operation1360ce0, DownloadOptions1360ce0, Destroy: GUESS(low) STANDIN
 // a_collectionId: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
-// Function1305bc0, CreateForSession13115a0, InlineText, WebRequestResult: from unmapped/support/FreeFunction_1305bc0.h, unmapped/support/Option13115a0.h, unmapped/support/InlineText_1360a70.h and bssystem/WebRequest_1353b50.h, labelled there
+// Function1305bc0, CreateForSession12e3900, InlineText, WebRequestResult: from unmapped/support/FreeFunction_1305bc0.h, unmapped/support/ServiceHolder.h, unmapped/support/InlineText_1360a70.h and bssystem/WebRequest_1353b50.h, labelled there
 // kNoSession, kNotReady, queue, Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 // unk000, sessionId, unk00008, a_error, a_response, a_session, a_options, a_operation, a_sessionId, a_factory: GUESS(low)
 // result, response, unk23038, collectionId: GUESS(low)
@@ -15,7 +15,7 @@
 #include "../../bssystem/WebRequest_1353b50.h"
 #include "InlineText_1360a70.h"
 #include "FreeFunction_1305bc0.h"
-#include "Option13115a0.h"
+#include "ServiceHolder.h"
 #include "ServiceQueue_13485b0.h"
 
 // The response of this request; its failure is reported by 0x12dab80.

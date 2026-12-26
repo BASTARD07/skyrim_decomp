@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; Object_f10460.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing; Object_f10460.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Object_f10460::Functionf10460.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf10460 Object_f10460::Functionf10460
@@ -14,6 +14,7 @@ void Object_f10460::Functionf10460(NiCullingProcess& culler)
     const NiCamera* camera = culler.camera;
     int r = plane.Classify(camera->world.translate);
     if (r == 0) {
+        // NOTE: original classifies the camera's direction as if it were a point when the camera lies on the plane.
         r = plane.Classify(camera->GetWorldDirection());
     }
     Pair_f10460* p = children;

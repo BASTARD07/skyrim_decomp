@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/Option13115a0.h, unmapped/support/ServiceQueue_13485b0.h and unmapped/support/ServiceSession.h, labelled there).
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/ServiceHolder.h, unmapped/support/ServiceQueue_13485b0.h and unmapped/support/ServiceSession.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // 0x12e9170 Function12e9170
@@ -16,7 +16,7 @@ ServiceResult Function12e9170(std::uint64_t a_sessionId, const TokenText1373ff0&
     {
         return Response12da290::Fail(ServiceError::kNotReady, a_factory.Create());
     }
-    ServiceHolder<Response12da290> response = CreateForSession13115a0(a_factory, a_sessionId);
+    ServiceHolder<Response12da290> response = CreateForSession12e3900(a_factory, a_sessionId);
     const std::shared_ptr<ServiceSession> session = FindSession13050d0(a_sessionId);
     if (g_noSession3356390 == session)
     {

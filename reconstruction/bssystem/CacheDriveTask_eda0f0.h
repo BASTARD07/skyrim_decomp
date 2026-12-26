@@ -6,12 +6,12 @@
 // CacheDriveTask_eda0f0, CopyStream, CacheContext_eda0f0, CacheDrive_eda0f0, CacheDriveOp_eda0f0, AsyncFunctor_eda0f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names chosen here, after the file named above
 // StreamView_eda0f0, AsyncStreamView_eda0f0, SetBits_eda0f0, ClearBits_eda0f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); slot names and bodies of the file named above; main's AsyncStream declares slot 0A without parameters, so it is not derived from
 // OnBeginInitial, OnAccumulateTotalsComplete, OnValidateFilesComplete, OnValidateSpaceComplete, OnUpdateTotalProcessed, OnValid, OnInit, OnPacketWrite, OnComplete, OnError: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name of the file named above
-// DoClone, DoRead, DoWrite, DoStartRead, DoStartPacketAlignedBufferedRead, DoStartWrite, DoTruncate, DoWait, Open, Read, Wait, Close, TestProgress: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name of the file named above
+// Write, DoClone, DoRead, DoWrite, DoStartRead, DoStartPacketAlignedBufferedRead, DoStartWrite, DoTruncate, DoWait, Open, Read, Wait, Close, TestProgress: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name of the file named above
 // kText_1a45a68, kText_1a45ab8, kFileError_eda0f0, kUnsupported_eda0f0: GUESS(low); named by the address
 // kForever_eda0f0, kWriteMode_eda0f0, kOpenBits_eda0f0, kOpenBuffered_eda0f0, kOpenUnbuffered_eda0f0, kFullReadHint_eda0f0, kPauseRequested_eda0f0, kPaused_eda0f0: GUESS(low); values from the image, names chosen here
 // WaitForSingleObject, ReleaseMutex: Win32 API names
 // DoOpen, DoClose, BSResource, StreamBase, flags, BSTSmartPointer, BSIntrusiveRefCounted, ptr: from bssystem/AsyncArchiveStream_eca6c0.h and bscore/BSTSmartPointer.h
-// CacheDriveTask_ed84b0, unk38, unk39: from bssystem/CacheDriveTask_ed84b0.h
+// CacheDriveTask_ed84b0, unk38, unk39, ErrorCode, kNone: from bssystem/CacheDriveTask_ed84b0.h and bssystem/LocationTree_ed13b0.h
 // Leafedbc10, Invoke, Objed7e40, Functioned7e40: from unmapped/leaves/Leafedbc10.h and unmapped/support/Objed7e40.h
 // source, size, position, fileSize, path, drive, unk08, buffer, bufferSize, unk20, unk28, unk30, pauseEvent, blockingMutex, pauseFlags: GUESS(low); names chosen here
 // a_word, a_bits, a_buffer, a_bytes, a_read, a_written, a_offset, a_transferred, a_block, a_buffered, a_fullReadHint, openFlags, a_drive, a_context, a_destination, a_source, a_operation: GUESS(low)

@@ -14,7 +14,7 @@ RaceSexMenu::~RaceSexMenu()
     Close();
     g_raceSexMenuPlayer->graph.SetBool(&RaceSexMenuGetKeys()->active, false);
     g_raceSexMenuPlayer->graph.SetFloat(&g_raceSexMenuWeightKey, weight);
-    g_raceSexMenuPlayer->flags &= ~8u;
+    g_raceSexMenuPlayer->flags &= ~kRaceSexMenuPlayerFlag8;
     g_raceSexMenuEvents->Remove(this);
     camera.Enable(false);
     RaceSexMenuRestore();

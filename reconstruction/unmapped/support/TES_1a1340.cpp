@@ -26,6 +26,7 @@ void TES::ResizeGrid(std::uint32_t a_gridSize)
 
         GridCellArray* grid = new GridCellArray;
 
+        // NOTE: original calls the base's SetCenter directly here, not the override of GridCellArray.
         grid->GridArray::SetCenter(loadedGrid->unk08, loadedGrid->unk0C);
 
         std::uint32_t destOffset;
