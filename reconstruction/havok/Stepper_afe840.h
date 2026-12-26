@@ -75,7 +75,7 @@ public:
 void GenerateStep_afe840(void* a_context, void* a_data, void* a_output, std::int32_t a_flags);        // callee at 0xafe130
 void ApplyStep_afe840(void* a_context, void* a_data, std::int32_t a_count, float a_deltaTime);       // callee at 0xaff070
 
-// Partial view: one timed step of the particle update.
+// Partial view: one step run inside timers.
 class Stepper_afe840
 {
 public:
