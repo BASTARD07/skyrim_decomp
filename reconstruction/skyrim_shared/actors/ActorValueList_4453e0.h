@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// kActorValueCount: GUESS(high); the value of ActorValue::kTotal in community headers
 // ActorValueList, ActorValueInfo, ClampValue, Clamp, Is, a_bit, a_highest, a_index, a_lowest, a_value, flags, g_list219dec8, info, infos, lowest, value, kSmallFromOne, kSmall, kPercent, unk00: GUESS(low)
 #pragma once
 
@@ -23,6 +24,9 @@ public:
 };
 static_assert(offsetof(ActorValueInfo, flags) == 0x60, "ActorValueInfo::flags offset");
 
+// How many actor values there are.
+constexpr std::uint32_t kActorValueCount = 164;
+
 class ActorValueList
 {
 public:
@@ -30,7 +34,7 @@ public:
     static float ClampValue(std::int32_t a_index, float a_value);  // compared: 0x4453e0
 
     std::uint64_t   unk00;     // 00
-    ActorValueInfo* infos[1];  // 08, the first of one for each actor value
+    ActorValueInfo* infos[kActorValueCount];  // 08
 };
 
 extern ActorValueList* g_list219dec8;  // data at 0x219dec8
