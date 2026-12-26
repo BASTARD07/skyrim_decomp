@@ -13,7 +13,7 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // MagicTarget, GetActiveEffectList, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24)
-// EffectNode, EffectVisitor, HasTargetVisitor, Accept, target, found: GUESS(low)
+// EffectNode, EffectVisitor, HasTargetVisitor, VisitEffects, Accept, target, found: GUESS(low)
 #pragma once
 #include <cstdint>
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
