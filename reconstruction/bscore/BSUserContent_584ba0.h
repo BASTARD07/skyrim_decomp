@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; type information of the image, through a matched unit; through the included headers: sibling game-code names and bodies, 2013 map names, CrashLogger PDB names, community headers).
-// Code origin: the classes and their members are those of the merged unmapped/support/BSUserContent.h, written with the string and the array of this folder; TextPairKey, TextPairEntry, UserContentTail and the two classes that are only named are original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; the declarations of the merged unit unmapped/support/BSUserContent, which draw on community headers and the image's run-time type information; the included headers bscore/BSString_10d710.h and bscore/BSTArray_ce0a20.h, which draw on sibling game-code names and bodies, 2013 map names, CrashLogger PDB names and community headers, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPlatform::BSUserContent: EXE_RTTI; that its copy constructor is the function at 0x584ba0 comes from unmapped/support/BSUserContent.h
+// Code origin: the classes and their members are those of the merged unit unmapped/support/BSUserContent, written with the string and the array of this folder; TextPairKey, TextPairEntry, UserContentTail, the two classes that are only named, the element types of the arrays at 1B0, 1C8 and 228 and the copy constructor are original, from the pinned image listing.
+// BSPlatform::BSUserContent: EXE_RTTI; the function at 0x584ba0 stores the table of this class (0x18f0928) in the new object and copies the members, so it is the copy constructor
 // BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, BSPlatform::UserContentTail, BSPlatform::ContentObject1B0, BSPlatform::ContentObject228, number, text, first, second, unk00, unk01, unk04, unk08, unk18, unk28, unk30, unk38, unk40, unk48, a_other: GUESS(low)
-// BSUserContent members: GUESS(low) STANDIN; types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
+// unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkC8, unkD0, unkF8, unk100, unk101, unk102, unk103, unk104, unk105, unk106, unk107, unk108, unk109, unk10A, unk10B, unk10C, unk10D, unk10E, unk10F, unk110, unk111, unk112, unk114, unk118, unk120, unk130, unk138, unk140, unk148, unk150, unk154, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228, unk240, unk258: GUESS(low) STANDIN; members of BSUserContent: types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
+// BSString: from bscore/BSString_10d710.h, labelled there
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include "BSString_10d710.h"
@@ -13,14 +15,14 @@
 #include <cstdint>
 #include <memory>
 
-// User content for the units bscore/BSTArray_*.cpp that store it in an array. unmapped/support/BSUserContent.h has the same classes, but it
-// brings another BSTArray.
+// User content for the units bscore/BSTArray_*.cpp that store it in an array. The merged unit unmapped/support/BSUserContent has the same
+// classes, but its header brings another BSTArray.
 namespace BSPlatform
 {
     // A number and a text.
     struct NumberedText
     {
-        NumberedText(const NumberedText& a_other);  // callee at 0xce7ac0, declared only
+        NumberedText(const NumberedText& a_other);  // callee at 0xce7ac0, declared only; accepted as Functionce7ac0
 
         std::uint32_t number;  // 00
         BSString text;         // 08
