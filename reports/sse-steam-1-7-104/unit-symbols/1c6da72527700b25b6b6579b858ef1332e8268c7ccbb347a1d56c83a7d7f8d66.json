@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ExitState@StateAction_af4120@@QEAAXPEBUContext_af4120@@PEAX@Z": {
+      "rva": 11485472,
+      "size": 396
+    },
+    "?GetSender_ace660@@YAPEAXPEAX0@Z": {
+      "rva": 11331168,
+      "size": null
+    },
+    "?MapLookup_aa6960@@YA_JPEBX_J1@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?GrowQueue_acb130@@YAXPEAUEventQueue_af4120@@H@Z": {
+      "rva": 11317552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ExitState@StateAction_af4120@@QEAAXPEBUContext_af4120@@PEAX@Z",
+        "rva": "0xaf4120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSender_ace660@@YAPEAXPEAX0@Z",
+        "rva": "0xace660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapLookup_aa6960@@YA_JPEBX_J1@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GrowQueue_acb130@@YAXPEAUEventQueue_af4120@@H@Z",
+        "rva": "0xacb130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

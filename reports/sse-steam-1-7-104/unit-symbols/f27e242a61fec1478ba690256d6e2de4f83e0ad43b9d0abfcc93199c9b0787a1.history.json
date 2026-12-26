@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f27e242a61fec1478ba690256d6e2de4f83e0ad43b9d0abfcc93199c9b0787a1.json",
+  "versions": [
+    {
+      "sha256": "f27e242a61fec1478ba690256d6e2de4f83e0ad43b9d0abfcc93199c9b0787a1",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionb7b970@hkpSimulationIsland@@QEAA_NXZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?AllocateSlow@StackMemory@@QEAAPEAXH@Z",
+        "??0UnionFind@@QEAA@AEAULocalInts@@H@Z",
+        "?Functionb7be60@hkpSimulationIsland@@QEAA_NAEAVUnionFind@@@Z",
+        "?FreeSlow@StackMemory@@QEAAXPEAXH@Z"
+      ]
+    }
+  ]
+}

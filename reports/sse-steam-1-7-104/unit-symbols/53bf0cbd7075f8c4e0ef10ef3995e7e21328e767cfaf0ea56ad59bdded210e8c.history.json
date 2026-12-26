@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/53bf0cbd7075f8c4e0ef10ef3995e7e21328e767cfaf0ea56ad59bdded210e8c.json",
+  "versions": [
+    {
+      "sha256": "53bf0cbd7075f8c4e0ef10ef3995e7e21328e767cfaf0ea56ad59bdded210e8c",
+      "base": null,
+      "added": [
+        "??0?$NativeFunction0@VTESObjectREFR@@X@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0NativeFunctionBase@NF_util@BSScript@@QEAA@PEBD0_NI@Z",
+        "??_7?$NativeFunction0@VTESObjectREFR@@X@BSScript@@6B@"
+      ]
+    }
+  ]
+}
