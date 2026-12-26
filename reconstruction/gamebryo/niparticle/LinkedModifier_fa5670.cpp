@@ -21,11 +21,11 @@
 // CI hash: 0xfc0420 ?ProcessClone@NiPSysVolumeEmitter_fc0420@@QEAAXPEAUNiCloningProcess@@@Z
 // 0xfc11c0 LinkedModifier_fc11c0::ProcessClone
 // CI hash: 0xfc11c0 ?ProcessClone@LinkedModifier_fc11c0@@QEAAXPEAUNiCloningProcess@@@Z
-// NiPSysAgeDeathModifier, NiPSysAgeDeathModifier::ProcessClone, NiPSysVolumeEmitter, NiPSysVolumeEmitter::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysAgeDeathModifier, NiPSysAgeDeathModifier::ProcessClone, NiPSysVolumeEmitter, NiPSysVolumeEmitter::ProcessClone, NiPSysAgeDeathModifier_fa6950, NiPSysVolumeEmitter_fc0420: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysModifier, NiCloningProcess: from NiPSysGravityModifier_f9d470.h, labelled there
 // LinkedModifier_fa5670, LinkedModifier_fac190, LinkedModifier_fad100, LinkedModifier_fb0a90, LinkedModifier_fb7e10, LinkedModifier_fbb920, LinkedModifier_fbc6a0, LinkedModifier_fc11c0: STANDIN GUESS(low); the classes are not identified
 // linked30, linked38, linked70, unk30, a_cloning, cloned, clone: GUESS(low)
-// Adapted bodies: ProcessClone, after the matched NiPSysGravityModifier::ProcessClone in NiPSysGravityModifier_f9d470.cpp
+// Adapted bodies: none.
 #include "LinkedModifier_fa5670.h"
 
 // Finishes a clone: it follows the clone of the linked object, or the same object when that was not cloned.

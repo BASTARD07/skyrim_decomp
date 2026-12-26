@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through thirdparty/scaleform/GFxMovieRoot.h, community headers labelled there).
+// Source exposure: mixed (the pinned image listing; thirdparty/scaleform/GFxMovieRoot.h and the sources labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: twins of the matched 0xe1eb70 (unmapped/support/Ownere1eb70_e1eb70) with the members 0x18 bytes earlier: one template written from that source.
 // Adapted bodies: Remove follows the matched Ownere1eb70::Functione1eb70 in unmapped/support/Ownere1eb70_e1eb70.cpp.
