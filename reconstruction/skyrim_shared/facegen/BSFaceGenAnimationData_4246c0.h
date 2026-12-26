@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:919
-// BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BSFaceGenAnimationData_426df0.h, whose view of the class compared here is another one
+// BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared alike in bsaudio/BSAudioManager_ccc3d0.h and skyrim_shared/facegen/BSFaceGenAnimationData_4246c0.h, whose other headers each bring their own NiObject and cannot be included together
 // SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h, labelled there
 // BSFaceGenAnimationData, NiExtraData, NiExtraData::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenAnimationData::transitionTargetKeyFrame, ::expressionKeyFrame, ::unk040, ::modifierKeyFrame, ::phenomeKeyFrame, ::customKeyFrame, ::unk0C0, ::unk0E0, ::unk100, ::unk120, ::unk140, ::unk160, ::unk180: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,7 +12,7 @@
 // BSFaceGenKeyframeMultiple::BlendWith, a_blend: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the parameter is named afBlend there
 // BSFaceGenKeyframeMultiple, BSFaceGenKeyframeMultiple::values, BSFaceGenKeyframeMultiple::count, BSFaceGenKeyframeMultiple::isUpdated, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenKeyframeMultiple::SetValues, BSFaceGenKeyframeMultiple::GetValue: GUESS(low); SetValues as in that header
-// g_faceGenShared31e1128, g_faceGenLock31e1140, TakeFreeKeyframe, keyframe, guard, size, last: GUESS(low); the first as in skyrim_shared/facegen/BSFaceGenAnimationData_423c60.h
+// g_faceGenShared31e1128, g_faceGenLock31e1140, TakeFreeKeyframe, RemoveAt, a_array, keyframe, guard, size: GUESS(low); the first as in skyrim_shared/facegen/BSFaceGenAnimationData_423c60.h
 // BSFaceGenKeyframe: from BSFaceGenKeyframeExclusive_430b50.h; the other shared types come from the merged headers; labelled there
 #pragma once
 
@@ -131,6 +131,14 @@ static_assert(offsetof(BSFaceGenAnimationData, exprOverride) == 0x21E, "BSFaceGe
 extern BSTArray<BSFaceGenKeyframeMultiple*, BSTArrayHeapAllocator> g_faceGenShared31e1128;
 extern SpinLock6437f0                                              g_faceGenLock31e1140;
 
+// Takes one element out of an array and closes the gap; the block stays.
+template <class T, class Allocator>
+inline void RemoveAt(BSTArray<T, Allocator>& a_array, std::uint32_t a_index)
+{
+    a_array.MoveItems(a_array.QItems(), a_index, a_index + 1, a_array.QSize() - a_index - 1, sizeof(T));
+    --a_array.iSize;
+}
+
 // Takes the last keyframe out of the free list; null when the list is empty.
 inline BSFaceGenKeyframeMultiple* TakeFreeKeyframe()
 {
@@ -138,10 +146,8 @@ inline BSFaceGenKeyframeMultiple* TakeFreeKeyframe()
     BSSpinLockGuard            guard(g_faceGenLock31e1140);
     const std::uint32_t        size = g_faceGenShared31e1128.QSize();
     if (size != 0) {
-        const std::uint32_t last = size - 1;
-        keyframe = g_faceGenShared31e1128[last];
-        g_faceGenShared31e1128.MoveItems(g_faceGenShared31e1128.QItems(), last, last + 1, size - last - 1, sizeof(BSFaceGenKeyframeMultiple*));
-        --g_faceGenShared31e1128.iSize;
+        keyframe = g_faceGenShared31e1128[size - 1];
+        RemoveAt(g_faceGenShared31e1128, size - 1);
     }
     return keyframe;
 }

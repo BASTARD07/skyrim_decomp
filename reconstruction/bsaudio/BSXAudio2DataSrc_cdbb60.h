@@ -18,7 +18,7 @@
 // Functioncca610, g_soundExtensions_20cc938, g_soundExtension_3273b58, g_soundExtension_3273b68: GUESS(low); the names the merged units bsscript/GameFunctions_351e70.h and bssystem/SoundExtension_e3de0.h use
 // StreamBase::Open, StreamBase::DecRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bsscript/VirtualMachine_9ce6d0.h
 // IsWritable, kRefCountBeg, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functionccc3d0, kMaxCurveValue, kUnk1BBit, kStreamedMask, kOpenBits, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, a_array, Malloc, uiStreamingThreshold, kAudioFlag, a_file, a_extension, a_folder, a_id, a_stream, a_functor, a_fileID, a_buffer, a_size, a_offset, a_flags, unkNN: GUESS(low)
+// Functionccc3d0, kMaxCurveValue, kUnk1BBit, IsUnk1BSet, kStreamedMask, IsStreamed, kOpenBits, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, a_array, Malloc, uiStreamingThreshold, kAudioFlag, a_file, a_extension, a_folder, a_id, a_stream, a_functor, a_fileID, a_buffer, a_size, a_offset, a_flags, unkNN: GUESS(low)
 // AsyncStream::StartPacketAlignedBufferedRead, id: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:44 resembles StreamBase::IsWritable (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:73 resembles StreamBase::Open (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -265,6 +265,11 @@ public:
         BSTSmartPointer<BSResource::AsyncStream>* rspStream;   // 10
         std::uint32_t                             uiFoundExt;  // 18
     };
+
+    bool IsUnk1BSet() const { return ((flags >> kUnk1BBit) & 1) != 0; }
+
+    // True when the data is read piece by piece while it plays.
+    bool IsStreamed() const { return (flags & kStreamedMask) != 0; }
 
     static constexpr std::uint32_t kUnk1BBit = 27;
     static constexpr std::uint32_t kStreamedMask = 0x3000000;

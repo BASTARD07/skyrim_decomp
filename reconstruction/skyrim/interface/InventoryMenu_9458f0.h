@@ -69,7 +69,7 @@ struct ItemList
                     (*entry)->Function940e50(&item->obj);
                 } else {
                     delete *entry;
-                    *entry = nullptr;
+                    *entry = nullptr;  // the list no longer owns it
                 }
             }
         }

@@ -38,7 +38,7 @@ void BSXAudio2GameSound::Copy(BSGameSound* a_source, bool a_playable)
 
     src = source->src;
 
-    if (src && !TestBit(src->flags, BSXAudio2DataSrc::kUnk1BBit) && (src->flags & BSXAudio2DataSrc::kStreamedMask) != 0)
+    if (src && !src->IsUnk1BSet() && src->IsStreamed())
     {
         buffersQueued = 0;
         if (a_playable)

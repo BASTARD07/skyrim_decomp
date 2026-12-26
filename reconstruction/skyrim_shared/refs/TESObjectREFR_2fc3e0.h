@@ -4,15 +4,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14042fde0.cpp:147
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403ef430.cpp:220
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_d_o2.cpp:567 resembles BGSSaveLoadGame::IsSaving (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// IAnimationStreamWrite, AnimationStreamSaveGame, BGSSaveGameBuffer, BGSSaveFormBuffer, NiObjectNET, NiAVObject, NiTimeController, NiControllerManager: EXE_RTTI STANDIN; bases, the slots of the streams and the pure ones come from the class tables; partial views; NiObjectNET is declared here because declarations/NiObjectNET.h has no named members
+// IAnimationStreamWrite, AnimationStreamSaveGame, BGSSaveGameBuffer, BGSSaveFormBuffer, NiObjectNET, NiAVObject, NiTimeController, NiControllerManager: EXE_RTTI STANDIN; bases, the slots of the streams and the pure ones come from the class tables; partial views; NiObjectNET stands with the same members as in bsshader/BSLightingShaderProperty_1518970.h, on another merged NiObject; declarations/NiObjectNET.h has no named members
 // SaveBipedObjectsFunctor, SaveBipedObjectsFunctor::stream, WriteBool, IAnimationStreamWrite::Write, SaveString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the loop over the slots is merged as Function2fe050 in unmapped/support/FreeFunction_2fe050.h
 // AnimationStreamSaveGame::buffer, Function7d9600, a_data: GUESS(low); named as in the merged units of those addresses
 // DynamicCast2163f0: GUESS(low); CrashLogger has it as a static function of NiObject, which the included header does not declare; with g_rtti331dd58 as in the merged bsscript/GameFunctions_350bc0.h
-// BGSSaveGameBuffer::buffer, BGSSaveGameBuffer::size, bufferPosition, BGSSaveFormBuffer::unk18, unk20, form, NiObjectNET::name, controllers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BGSSaveGameBuffer::buffer, BGSSaveGameBuffer::size, bufferPosition, BGSSaveFormBuffer::unk18, unk20, form, NiObjectNET::name, controllers, extra, extraDataSize, maxSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named only
 // BGSSaveLoadGame, pluginList, worldspaceFormIDMap, BGSSaveLoadGame::unk158, reconstructFormsMap, queuedSubBuffersMap, formIDMap, saveLoadHistory, unk318, BGSSaveLoadChangesMap, saveLoadChanges, unk338, BGSSaveLoadGame::flags, currentMinorVersion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the flag kSaving there
 // BGSSaveLoadGame::unk018, BGSSaveLoadGame::unk098, BGSSaveLoadGame::unk0C8, gBGSSaveLoadGame, IsSaving, kSavingBit: GUESS(low); the pointer is the one NG reads for the save-load manager, named as in contrib_arrowprojectile/ArrowProjectile_7ddd60.h
-// Function2e31a0, WriteUInt32, Slot01 to Slot0B, kNoTime, a_buffer, a_value, a_text, a_flags, a_seconds, a_type, a_from: GUESS(low)
+// Function2e31a0, NiObjectNET::unk2C, WriteUInt32, Slot01 to Slot0B, kNoTime, a_buffer, a_value, a_text, a_flags, a_seconds, a_type, a_from: GUESS(low)
 // g_rtti331dd58: GUESS(low)
 // NiObject: declared in the merged header; BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; TESObjectREFR and its method 0x2fc3e0, ExtraDataList: from bsscript/Actor_6c5220.h; BipedAnim: from TESObjectREFR_2efe20.h; labelled there
 #pragma once
@@ -26,6 +26,7 @@
 #include "TESObjectREFR_2efe20.h"
 
 class BGSSaveLoadChangesMap;
+class NiExtraData;
 class NiRTTI;
 
 // A game file that is written (partial view, its slots after 00 are left out).
@@ -117,10 +118,14 @@ public:
 class NiObjectNET : public NiObject
 {
 public:
-    const char*       name;         // 10
-    NiTimeController* controllers;  // 18
+    BSFixedString     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
 };
-static_assert(offsetof(NiObjectNET, controllers) == 0x18, "NiObjectNET::controllers offset");
+static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
 class NiAVObject : public NiObjectNET
 {
@@ -161,4 +166,3 @@ public:
 static_assert(offsetof(BGSSaveLoadGame, flags) == 0x340, "BGSSaveLoadGame::flags offset");
 
 extern BGSSaveLoadGame* gBGSSaveLoadGame;  // data at 0x3223e18
-

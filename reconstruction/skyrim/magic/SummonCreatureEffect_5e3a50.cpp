@@ -33,7 +33,7 @@ void SummonCreatureEffect::DoSummon()
     if (ref) {
         Actor* const actor = ref->AsActor();
         if (actor) {
-            commandedActor.handle = GetHandleBits(actor);
+            commandedActor = MakeHandle(actor);
             actor->SetPosition(location);
             actor->MoveHavok(false);
 

@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_e_o2.cpp:666
 // TESObjectARMA, TESModelTextureSwap, BSTextureSet, BGSTextureSet, BGSListForm: EXE_RTTI STANDIN; partial views, their own virtual slots are left out; BSTextureSet stands on another merged NiObject than in bsshader/BSLightingShaderProperty_1518970.h
 // TESObjectARMA::AddToBiped: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SEXES, SEX, kMale, kFemale, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); signed here because the image extends the value with its sign
+// SEXES, SEX, kMale, kFemale, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a signed value here
 // OBJ_ARMA, priorities, modelRange, unused, detectionSoundValue, weaponAdjust, TESObjectARMA::data, bipedModels, bipedModel1stPersons, skinTextures, skinTextureSwapLists, additionalRaces, footstepSet, artObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // forms, scriptAddedTempForms, scriptAddedFormCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSListForm::GetCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged skyrim_shared/forms/BGSListForm.h has it

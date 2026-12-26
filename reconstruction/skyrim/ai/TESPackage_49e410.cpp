@@ -7,12 +7,6 @@
 // Adapted bodies: TESPackage::GetPackageRadiusActorToRefTarget (momusdigital/f4_decomp, CC0-1.0)
 #include "TESPackage_49e410.h"
 
-// The reference as an actor, or null when it is something else.
-inline Actor* AsActor(TESObjectREFR* a_ref)
-{
-    return a_ref->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_ref) : nullptr;
-}
-
 // How near the actor has to come to its current target: a fixed distance for furniture and markers, else the value of the
 // package's target, else the size of the target plus the actor's reach. Without a target, or with no distance found, the
 // default radius.
@@ -21,7 +15,7 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* a_actor, bool) const
     constexpr std::int32_t kFurnitureRadius = 10;
     constexpr std::int32_t kMarkerRadius = 20;
 
-    Actor* const      actor = AsActor(a_actor);
+    Actor* const      actor = a_actor->AsActor();
     const RefrPointer target(a_actor->GetCurrentTarget());
     std::int32_t      radius = 0;
     if (target) {
@@ -38,7 +32,7 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* a_actor, bool) const
                 radius = packTarg->GetTargValue();
             }
             if (!radius) {
-                Actor* const targetActor = AsActor(target.get());
+                Actor* const targetActor = target->AsActor();
                 if (!targetActor) {
                     radius = static_cast<std::int32_t>(target->Function2eeba0());
                     const FormType type = target->data.objectReference->formType;

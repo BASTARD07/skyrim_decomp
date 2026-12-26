@@ -20,6 +20,7 @@
 // Function6ea950, SetCombatHeadtrackTarget, ClearCombatHeadtrackTarget, Function727f20, Function6f6c10, Function701250, Function702560, Function702720, Function7206c0: GUESS(low); the names the merged units of these addresses give, or their addresses
 // HeadtrackType, kCombat, a_type, a_index, a_outType, a_inType, a_weapon, a_leftHand: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, value_type, a_handle, a_out: GUESS(low); the name merged units give 0x18ff80
+// CreateRefHandle17e4b0, a_outHandle, MakeHandle, created: GUESS(low); the first as in the merged bsscript/ConsoleFunctions_372630.h
 // GarbageCollector: EXE_RTTI STANDIN
 // GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::Function64df30, g_garbageCollector219e5d0, a_refr, a_unkFlag, a_object: GUESS(low); the first two as in skyrim_shared/actors/Character_678a50.h
@@ -93,6 +94,20 @@ public:
     PROCESS_TYPE     processLevel;  // 137
 };
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
+
+// Writes the handle of a reference, as a plain number.
+void CreateRefHandle17e4b0(std::uint32_t* a_outHandle, TESObjectREFR* a_ref);  // callee at 0x17e4b0
+
+// The handle of an actor, the empty one when nobody holds the actor any more.
+inline ActorHandle MakeHandle(Actor* a_actor)
+{
+    if (a_actor && a_actor->QRefCount() == 0) {
+        return ActorHandle{ g_invalidHandle219e55c };
+    }
+    std::uint32_t created;
+    CreateRefHandle17e4b0(&created, a_actor);
+    return ActorHandle{ created };
+}
 
 // Looks actors up through 0x18ff80, a third copy of the lookup.
 template <class T>

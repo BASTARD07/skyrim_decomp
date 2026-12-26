@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing; every class comes from the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// TESObjectREFR and its method 0x3b96d0: and TESIdleForm: from bsscript/Actor_6c5220.h; BSScrapArray, the clips and what works on them: from TESObjectREFR_3b94e0.h; labelled there
+// TESObjectREFR and its method Function3b96d0, TESIdleForm: from bsscript/Actor_6c5220.h; BSScrapArray, the clips and what works on them: from TESObjectREFR_3b94e0.h; labelled there
 // TESObjectREFR::Function3b96d0: GUESS(low)
 #pragma once
 

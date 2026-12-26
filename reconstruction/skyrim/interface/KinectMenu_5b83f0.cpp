@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "KinectMenu_5b83f0.h"
 
-// An update meant for this menu is carried out. A menu that is asked to show itself again is hidden instead. The setting at
-// 0x20b47c8 turns the answers to both ways of showing off.
+// An update meant for this menu is carried out. A menu that is asked to show itself again is hidden instead. A setting turns
+// the answers to both ways of showing off.
 UI_MESSAGE_RESULTS KinectMenu::ProcessMessage(UIMessage* a_message)
 {
     AutoMemContext     context(kMenuMemoryContext);

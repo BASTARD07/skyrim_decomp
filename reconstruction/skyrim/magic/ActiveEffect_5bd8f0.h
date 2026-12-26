@@ -110,7 +110,7 @@ public:
 };
 static_assert(sizeof(ReferenceEffectController) == 0x8, "ReferenceEffectController size");
 
-// Partial view: the virtual functions are left out.
+// What the game asks about a hit effect of a magic effect.
 class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
 public:

@@ -11,9 +11,9 @@
 NiQuaternion PlayerCamera::ApplyCameraShake(const NiQuaternion& a_rotation)
 {
     NiMatrix3    shakeMatrix;
+    float        xAngle;
     float        yAngle;
     float        zAngle;
-    float        xAngle;
     NiQuaternion rotation = g_unk20cf010;
 
     const float strength = GetCameraShake(g_updateTime219e5f0, shakeMatrix);

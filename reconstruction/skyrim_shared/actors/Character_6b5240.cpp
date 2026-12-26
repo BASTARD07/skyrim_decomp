@@ -8,7 +8,6 @@
 // Movement::MaxSpeeds::MaxSpeeds, Movement::TypeData::TypeData and MovementMessage::operator new follow skyrim/ai/movement/MovementMessageMovementTypeChange_7a70f0.h
 #include "Character_6b5240.h"
 
-
 // Works the movement type out again for an actor in high process; when its name changed, stores it in the process
 // and sends the movement controller a message with the old and the new one.
 void Character::Function6b5240()

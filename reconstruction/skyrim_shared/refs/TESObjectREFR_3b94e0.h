@@ -51,8 +51,8 @@ public:
         }
     }
 
-    // Gets room for the first elements; tells whether that worked.
-    bool Reserve(std::uint32_t a_count) { return InitialReserve(Functor(this), a_count, sizeof(T)); }
+    // Gets room for the first elements.
+    void Reserve(std::uint32_t a_count) { InitialReserve(Functor(this), a_count, sizeof(T)); }
 
     // Appends a copy; an array that cannot grow stays as it is.
     void Add(const T& a_item)

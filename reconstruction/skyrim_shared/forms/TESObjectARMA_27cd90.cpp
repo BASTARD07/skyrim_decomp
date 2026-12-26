@@ -8,7 +8,6 @@
 // playerBiped, kTextureSwapScale: GUESS(low); the image holds this constant at 0x1815f28
 #include "TESObjectARMA_27cd90.h"
 
-
 // guess: turns a value of 0 to 100 into a share just below one.
 constexpr float kTextureSwapScale = 0.00990099f;
 

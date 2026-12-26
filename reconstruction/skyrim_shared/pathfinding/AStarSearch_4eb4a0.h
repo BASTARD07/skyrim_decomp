@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140786850.cpp:97
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140786850.cpp:69 (the copy constructor of BSFastNavmeshTriLocation::Tri)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:500
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_1_o2.cpp:111
 // AStarSearch: EXE_RTTI STANDIN; partial view, only the destructor slot and the compared function
@@ -30,7 +31,7 @@ struct BSFastNavmeshTriLocation
 {
     struct Tri
     {
-        // Copies the two members and leaves the padding alone.
+        // Copies one place on the mesh, as the cited declaration has it.
         Tri(const Tri& a_other) :
             pNavmeshInfo(a_other.pNavmeshInfo),
             usTriangle(a_other.usTriangle)

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSStaticStringT from the merged gamebryo/nianimation/IAnimationGraphManagerHolder_553620.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:135
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400d9610.cpp:19 (the destructor of BSStaticStringT)
 // NiUpdateData, time, NiUpdateData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStaticStringT, cBuffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR: from bsscript/Actor_6c5220.h; BSScrapArray: from TESObjectREFR_3b94e0.h; NiNode, AutoMemContext: from the merged headers; labelled there
@@ -30,6 +31,7 @@ template <std::uint32_t N>
 class BSStaticStringT
 {
 public:
+    // NOTE: original; the pointer is cleared although the string is gone afterwards. The cited declaration does the same.
     ~BSStaticStringT()
     {
         if (pString) {

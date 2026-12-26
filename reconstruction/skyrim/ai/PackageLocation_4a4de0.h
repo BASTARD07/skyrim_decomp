@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_8_o2.cpp:271
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_8_o2.cpp:347
 // PackageLocation, IAIWorldLocationHandle: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases from the run-time type information, members from the community headers
-// PackageLocation::Type, Type::kNearReference, Type::kNearPackageStartLocation, Type::kNearEditorLocation, Type::kObjectID, Type::kObjectType, Type::kNearLinkedReference, Type::kNearSelf, PackageLocation::Data, Data::object, Data::refHandle, PackageLocation::locType, PackageLocation::rad, PackageLocation::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image reads the type as a signed byte
+// PackageLocation::Type, Type::kNearReference, Type::kNearPackageStartLocation, Type::kNearEditorLocation, Type::kObjectID, Type::kObjectType, Type::kNearLinkedReference, Type::kNearSelf, PackageLocation::Data, Data::object, Data::refHandle, PackageLocation::locType, PackageLocation::rad, PackageLocation::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type is a signed byte
 // PackageLocation::IsRefAtLocationTrigger, PackageLocation::GetRunningPackageLocReference, PackageLocation::GetLocRefHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocationHandle::AllocateLocation, IAIWorldLocationHandle::GetAsPackageLocation, IAIWorldLocationHandle::IsRefAtLocation, IAIWorldLocation, AIWorldLocationContext, a_context, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // found, a_actor, a_packageOwner, a_refInsideTrigger, RefrPointer, Function407cc0, a_world, a_trigger: GUESS(low)
@@ -69,6 +69,8 @@ public:
     }
 
     // The reference the location stands for while the actor runs its package, or null.
+    // NOTE: original; the type of the package's start is told apart before the others, the linked reference is asked for twice,
+    // and an actor is asked for before it is handed on, all as in the method of that name in the cited file.
     TESObjectREFR* GetRunningPackageLocReference(Actor* a_actor) const
     {
         TESObjectREFR* ref = nullptr;
@@ -80,7 +82,6 @@ public:
                 ref = found.get();
             } break;
             case Type::kNearLinkedReference:
-                // The linked reference is asked for a second time once it is known to exist.
                 if (a_actor && a_actor->GetLinkedRef(nullptr)) {
                     ref = a_actor->GetLinkedRef(nullptr);
                 }
@@ -105,7 +106,6 @@ public:
         }
         return ref;
     }
-
 
     bool IsRefAtLocationTrigger(Actor* a_packageOwner, TESObjectREFR* a_ref, bool& a_refInsideTrigger) const;  // compared: 0x4a4de0
 

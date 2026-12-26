@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; CrashLogger PDB names; sibling sources; sibling symbol map; community headers).
 // Code origin: declarations follow the cited sibling file, the merged bscore/BSTArray_ce0a20.h and community headers; offsets come from the pinned image listing.
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included bssystem/IOTask.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_7_f4_mbstarray.cpp:86
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405d9b50.cpp:541
@@ -14,7 +14,7 @@
 // QueuedPromoteQuestTask::Run, QueuedPromoteReferencesTask::Run, BGSLocation::LoadPersistentRefChunk: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged bssystem/IOTask.h names the slot Run too
 // RefDataArray, PromotedRefsArray, pOwner, pQuest, LocationReferencesArray, BGSLocationReferenceIDArray, pLocation, ReferenceIDArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); offsets from the listing
 // UnloadedRefData, iRefID, iParentSpaceID, uiCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, BSTArray: EXE_RTTI; the declarations of the merged bscore/BSTArray_ce0a20.h with the constructors and the release that the image calls and that header leaves out; the other array units of this set include them from here
+// BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, BSTArray: EXE_RTTI; the declarations of the merged bscore/BSTArray_ce0a20.h with the constructors and the release that header leaves out; the other array units of this set include them from here
 // Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // QSize, BSTArrayIterator, Begin, End, BSTArray::Clear: SYMBOLS(tesv-2013-map)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -81,8 +81,8 @@ public:
 
     std::uint32_t QSize() const { return iSize; }
 
-    // Gets room for the first elements; tells whether that worked.
-    bool InitialReserve(const IAllocatorFunctor& a_allocator, std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce09f0
+    // Gets room for the first elements.
+    std::uint32_t InitialReserve(const IAllocatorFunctor& a_allocator, std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce09f0
 
     // Counts one more element, which is not built yet, and returns its index; kNoIndex without memory.
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);  // callee at 0xce0a20
@@ -137,7 +137,6 @@ class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
 public:
     explicit BSTArrayAllocatorFunctor(A* a_allocator) : pAllocator(a_allocator) {}
-    ~BSTArrayAllocatorFunctor() override {}
 
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const override;
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_frontCount, std::uint32_t a_shift, std::uint32_t a_backCount, std::uint32_t a_itemSize) const override;
@@ -146,15 +145,12 @@ public:
     A* pAllocator;  // 08
 };
 
-// A place in an array. The image keeps such places in memory as objects that are destroyed, hence the destructor; which special
-// members the original declares is not known.
+// A place in an array.
 template <class T>
 class BSTArrayIterator
 {
 public:
     explicit BSTArrayIterator(T* a_item) : pItem(a_item) {}
-    BSTArrayIterator(const BSTArrayIterator& a_other) : pItem(a_other.pItem) {}
-    ~BSTArrayIterator() {}
 
     T& operator*() const { return *pItem; }
 
@@ -293,7 +289,7 @@ public:
     ObjectRefHandle CreateRefHandleByAliasID(std::uint32_t a_aliasID);  // callee at 0x3d8590
     void            Function3da3d0();                                   // callee at 0x3da3d0
 
-    bool GetKeepInstance() const { return ((data.flags >> 13) & 1) != 0; }
+    bool GetKeepInstance() const { return (data.flags & kKeepInstance) != 0; }
 
     // The next two have their bodies in skyrim_shared/quest/TESQuest_3d3b20.h.
     void StopAllScenes();            // stops every scene of the quest
@@ -332,6 +328,7 @@ public:
 static_assert(offsetof(TESQuest, data) == 0xD8, "TESQuest::data offset");
 static_assert(offsetof(TESQuest, scenes) == 0x208, "TESQuest::scenes offset");
 static_assert(sizeof(TESQuest) == 0x268, "TESQuest size");
+
 // Loads a set of references and keeps them loaded (partial view).
 class QueuedPromoteReferencesTask : public IOTask
 {

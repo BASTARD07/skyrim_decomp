@@ -6,7 +6,7 @@
 // SummonCreatureEffect, SummonCreatureEffect::location, SummonCreatureEffect::rotation, SummonCreatureEffect::commandedActor, SummonCreatureEffect::unkAC, SummonCreatureEffect::summonPlacementEffect, SummonCreatureEffect::unkB8, SummonCreatureEffect::unkB9, SummonPlacementEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler, TESDataHandler::CreateReferenceAtLocation, a_base, a_rotation, a_targetCell, a_selfWorldSpace, a_alreadyCreatedRef, a_primitive, a_forcePersist, a_arg11, BGSPrimitive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the ninth argument is a null pointer here, the community header has a reference to a handle
 // TESDataHandler::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_dynamicPersistence219e5b8, CreateRefHandle17e4b0, GetHandleBits, SOUND_LEVEL, kLevel0, a_reference, a_promoter, a_level, a_unk08, a_outHandle, TESDataHandler::singleton, handle: GUESS(low)
+// g_dynamicPersistence219e5b8, SOUND_LEVEL, kLevel0, a_reference, a_promoter, a_level, a_unk08, TESDataHandler::singleton: GUESS(low)
 // owner, creature, cell, creatureRef, creatureHandle, ref, actor, deleteCreature, process: GUESS(low)
 // BGSDynamicPersistenceManager, BGSDynamicPersistenceManager::PromoteReference, AIFormulas, AIFormulas::GetSoundLevelValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // SummonCreatureEffect::unkBA, SummonCreatureEffect::unkBC: GUESS(low); filler words, called pad there in the community headers
@@ -26,20 +26,6 @@
 
 class BGSPrimitive;
 class SummonPlacementEffect;
-
-// Callee at 0x17e4b0: makes the handle of an actor.
-void CreateRefHandle17e4b0(std::uint32_t* a_outHandle, TESObjectREFR* a_ref);
-
-// The handle of an actor as a plain number; an actor that nobody holds has none.
-inline std::uint32_t GetHandleBits(TESObjectREFR* a_ref)
-{
-    if (a_ref->QRefCount() == 0) {
-        return g_invalidHandle219e55c;
-    }
-    std::uint32_t handle;
-    CreateRefHandle17e4b0(&handle, a_ref);
-    return handle;
-}
 
 enum SOUND_LEVEL
 {

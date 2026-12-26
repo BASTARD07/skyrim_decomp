@@ -1,27 +1,17 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; CrashLogger PDB names; sibling sources; community headers).
 // Code origin: declarations follow the cited sibling files and community headers; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:199
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:485
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:254
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407207b0.cpp:349
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140df0000_f_f4.cpp:94
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140df0000_f_f4.cpp:573
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d83530.cpp:1073
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d98580.cpp:354
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d828f0.cpp:266
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e80120.cpp:184
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2e200.cpp:656
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406edb40.cpp:192
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp:920
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:199 (the compared function and the steps it calls)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:485 (the state of a running patrol)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:254 (GetBoolParam)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406edb40.cpp:192 (PatrolActorPackageData)
 // BGSProcedurePatrol, BGSProcedurePatrolExecState, BGSTypedItem, PatrolActorPackageData, ActorPackageData, BGSNamedPackageData: EXE_RTTI STANDIN; partial views, class names and bases from the image
 // kProcedurePatrolParamTypes: EXE_RTTI
 // BGSProcedurePatrol::ProcessLow, StartTravelToRefLow, TravelingToNextRefLow, AtRefLow, QHasPatrolPoints, PatrolStage, kInit, kStartTravel, kTraveling, kAtReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fStandardPatrolPointRadius, pPatrolData, eState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSPackageDataBool, GetValue, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/BGSProcedureFollow_46ee20.h has them
 // PatrolActorPackageData::Function7bc520, unk0C to unk38, unk18, kValueBit, a_rideHorse, a_elapsed: GUESS(low)
-// IPackageData, BGSProcessContext, BGSProcedureBase, BGSProcedureTyped, IProcedureTreeExecState, ParameterArray: from BGSProcedureKeepAnEyeOn_475f10.h; Actor, TESObjectREFR, TESObjectCELL, AIProcess, PlayerCharacter: from bsscript/Actor_6c5220.h; labelled there
+// IPackageData, BGSProcessContext, BGSProcedureBase, BGSProcedureTyped, IProcedureTreeExecState, ParameterArray: from BGSProcedureKeepAnEyeOn_475f10.h; Actor, TESObjectREFR, TESObjectCELL: from bsscript/Actor_6c5220.h; AIProcess, PlayerCharacter: from bsscript/Actor_6ad970.h; labelled there
 // GetBoolParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

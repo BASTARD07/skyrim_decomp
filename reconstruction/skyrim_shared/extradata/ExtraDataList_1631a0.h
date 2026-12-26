@@ -24,8 +24,6 @@ extern BSSpinLock g_ownerCellLock219e580;
 class ExtraLargeRefOwnerCells : public BSExtraData
 {
 public:
-    // Starts without cells.
-    ExtraLargeRefOwnerCells() {}
     ~ExtraLargeRefOwnerCells() override;     // 00
     ExtraDataType GetType() const override;  // 01
 
@@ -44,4 +42,3 @@ public:
 };
 static_assert(offsetof(ExtraLargeRefOwnerCells, ownerCells) == 0x10, "ExtraLargeRefOwnerCells::ownerCells offset");
 static_assert(sizeof(ExtraLargeRefOwnerCells) == 0x30, "ExtraLargeRefOwnerCells size");
-

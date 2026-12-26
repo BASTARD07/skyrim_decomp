@@ -18,7 +18,7 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* a_cell, std::uint32_t a_
     if (a_cell) {
         ExtraLargeRefOwnerCells* owners = static_cast<ExtraLargeRefOwnerCells*>(GetByType(ExtraDataType::kLargeRefOwnerCells));
         if (!owners) {
-            owners = new ExtraLargeRefOwnerCells();
+            owners = new ExtraLargeRefOwnerCells;
             Add(owners);
         }
         owners->Function17e150(a_cell);

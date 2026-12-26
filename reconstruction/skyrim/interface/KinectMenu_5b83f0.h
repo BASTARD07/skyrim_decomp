@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing; names and layouts are labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_c_f4.cpp:79 (read after drafting: the queue of that game has another structure; nothing was adapted from it; CC0-1.0)
-// KinectMenu, KinectMenu::ProcessMessage, KinectMenu::ProcessEvent, KinectMenu::root, IMenu, IMenu::Accept, IMenu::PostCreate, IMenu::Unk_03, IMenu::ProcessMessage, IMenu::AdvanceMovie, IMenu::PostDisplay, IMenu::PreDisplay, IMenu::RefreshPlatform, uiMovie, depthPriority, menuFlags, inputContext, fxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the message is a pointer here because the function tests it
+// KinectMenu, KinectMenu::ProcessMessage, KinectMenu::ProcessEvent, KinectMenu::root, IMenu, IMenu::Accept, IMenu::PostCreate, IMenu::Unk_03, IMenu::ProcessMessage, IMenu::AdvanceMovie, IMenu::PostDisplay, IMenu::PreDisplay, IMenu::RefreshPlatform, uiMovie, depthPriority, menuFlags, inputContext, fxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the message is a pointer here, the function allows for none
 // GRefCountImplCore, GRefCountImpl, GRefCountBase, FxDelegateHandler, a_cbReg, _refCount, CallbackProcessor, GFxMovieView, FxDelegate, a_message, a_interval, a_currentTime, a_event, a_eventSource, MenuOpenCloseEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases of the menu as the merged skyrim/interface/IMenu.h has them
 // UI_MESSAGE_RESULTS, UI_MESSAGE_RESULTS::kHandled, UI_MESSAGE_RESULTS::kIgnore, UI_MESSAGE_RESULTS::kPassOn, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, UI_MESSAGE_TYPE::kShow, UI_MESSAGE_TYPE::kReshow, UI_MESSAGE_TYPE::kHide: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,7 +15,7 @@
 // AutoMemContext, BSFixedString, Setting, MemoryManager, GFxValue, BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 // UIMessage::unk0C, UIMessage::unk19, UIMessage::unk1A, UIMessage::unk1C, UIMessageQueue::unk37C, UIMessageQueue::unk000: GUESS(low); filler words, called pad there in the community headers
 // Adapted bodies: none
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // UIMessage::operator new: GUESS(low); the allocation operator of a heap message
 #pragma once
 

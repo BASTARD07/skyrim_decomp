@@ -12,8 +12,8 @@
 // DisguiseEffect::EvaluateConditions, DisguiseEffect::SaveGame, DisguiseEffect::LoadGame, DisguiseEffect::FinishLoadGame, DisguiseEffect::Start, DisguiseEffect::Finish, a_delta, a_forceUpdate, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots of RE/D/DisguiseEffect.h
 // DisguiseEffect::InitiateDetectionCheck: SIBLING(fo4-private@1b765c70, author-permission); the name the merged unit skyrim/magic/DisguiseEffect_5c5d40.h gives the call FinishLoadGame makes, that it is this function is a guess
 // DetectionUpdated, KnowledgeArray, uiCount, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_processLists219e570, CreateHandle17e4b0, ActorPointer18ff80: GUESS(low); the names merged units use
-// DetectionChecker::disguise, DetectionChecker::targetActor, MakeHandle, DetectionCollector::Function7c4de0, DetectionCollector::Slot05, DetectionListener::Slot03, DetectionListener::Slot04, CheckerPointer, kCollectorFlags, kNormalPriority, ActorKnowledge, a_knowledge, a_flags, a_disguise, a_out, a_actor, a_size, count, created, unkNN: GUESS(low)
+// g_processLists219e570, ActorPointer18ff80: GUESS(low); the names merged units use
+// DetectionChecker::disguise, DetectionChecker::targetActor, DetectionCollector::Function7c4de0, DetectionCollector::Slot05, DetectionListener::Slot03, DetectionListener::Slot04, CheckerPointer, kCollectorFlags, kNormalPriority, ActorKnowledge, a_knowledge, a_flags, a_disguise, a_size, count, unkNN: GUESS(low)
 // Actor, MagicTarget, BSTSmartPointer: from bsscript/Actor_6c5220.h; PlayerCharacter, HandleManager18ff80: from bsscript/Actor_6ad970.h; ActiveEffect: from ActiveEffect_5bd8f0.h; BSTArray: from bssystem/QueuedPromoteQuestTask_3e0a50.h; the handle and MemoryManager: from the merged headers; labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,19 +31,6 @@
 #include "ActiveEffect_5bd8f0.h"
 
 class ActorKnowledge;
-
-std::uint32_t* CreateHandle17e4b0(std::uint32_t* a_out, Actor* a_actor);  // callee at 0x17e4b0
-
-// The handle of an actor, the empty one when nothing refers to the actor any more.
-inline ActorHandle MakeHandle(Actor* a_actor)
-{
-    if (a_actor && (a_actor->refCount & BSHandleRefObject::kRefCountMask) == 0) {
-        return ActorHandle{ g_invalidHandle219e55c };
-    }
-    std::uint32_t created;
-    CreateHandle17e4b0(&created, a_actor);
-    return ActorHandle{ created };
-}
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 

@@ -8,6 +8,12 @@
 
 #include "../../magic/ActiveEffect_5bd8f0.h"
 
+// The magnitude of an effect, turned into another measure.
+inline float ScaledMagnitude(const Effect& a_effect, float a_scale)
+{
+    return a_effect.GetMagnitude() * a_scale;
+}
+
 // guess: tells whether a cloak spell is worth casting. Not while fleeing, nor when the common check fails or the attacker
 // already has the spell. Else true when the controller's items do not keep the fight outside the cloak's radius, or when
 // the spell lasts long enough and the target is inside the radius.
@@ -17,9 +23,7 @@ bool CombatMagicCasterCloak::CheckShouldEquip(CombatController* a_controller, Co
     if (!a_controller->IsFleeing()) {
         const CombatActorLock attacker(a_controller->GetAttackerRef());
         if (CheckCost(a_controller, a_item) && !CheckAlreadyCast(attacker.actor, a_item->GetMagic())) {
-            // The share per magnitude is read before the magnitude call, the base after it.
-            const float perMagnitude = g_cloakRadiusPerMagnitude20a87a8.value.f;
-            const float radius = a_item->effect->GetMagnitude() * perMagnitude + g_cloakRadiusBase20a2e40.value.f;
+            const float radius = ScaledMagnitude(*a_item->effect, g_cloakRadiusPerMagnitude20a87a8.value.f) + g_cloakRadiusBase20a2e40.value.f;
             if (!a_controller->inventory->KeepsDistance(radius)) {
                 result = true;
             } else if (a_item->tacticalDuration >= g_cloakMinDuration20a2a80.value.f) {

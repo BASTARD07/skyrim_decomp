@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; community headers; CrashLogger PDB names; the public Fallout 4 sibling decompilation).
 // Code origin: declarations follow the community headers, merged units and the cited sibling; offsets come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included Actor_6b6a90.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_5_f2_mnipoint3a-nipoint3.cpp:253
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_6_f2.cpp:23 resembles NiPoint3::Unitize (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: the constructors and destructor of BGSActionData and TESActionData follow the merged unit skyrim_shared/actors/Character_6cbdb0.h,
@@ -145,7 +145,7 @@ public:
         ActionInput(a_unk20, a_source, a_action, a_receiver),
         flags(0)
     {}
-    // Releases the two event names and the input part.
+    // Releases the two event names and the input part; the merged BGSActionData_2401f0.cpp compares this destructor on its own.
     ~BGSActionData() override {}           // 00
     virtual BGSActionData* Clone() const;  // 04
     virtual bool Process();                // 05

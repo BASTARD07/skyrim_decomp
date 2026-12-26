@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_f4.cpp:84
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524 resembles MovementMessage::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524 resembles MovementMessage::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MovementMessageReceiver3350a40: GUESS(low)
 // Movement, Movement::SPEED_DIRECTIONS, Movement::SPEED_DIRECTIONS::kTotal, Movement::MaxSpeeds, Movement::MaxSpeeds::kWalk, Movement::MaxSpeeds::kRun, Movement::MaxSpeeds::kTotal, Movement::MaxSpeeds::speeds, Movement::MaxSpeeds::rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Movement::TypeData, Movement::TypeData::typeName, Movement::TypeData::defaultData, Movement::TypeData::directional, Movement::TypeData::movementSpeed, Movement::TypeData::rotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

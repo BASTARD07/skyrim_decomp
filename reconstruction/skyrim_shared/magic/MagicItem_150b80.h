@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_8_o2.cpp:225
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_a_o2.cpp:59 (the constructor of QueuedMagicItem)
 // PreloadCountVisitor, PreloadModelsVisitor, QueuedMagicItem, TESModelAndAnimationHandles, BSAutoQueuedResourceCollection, BSQueuedResourceCollectionBase, PostFlushNotify, BGSProjectile, BSTask, IOTask, QueuedFile: EXE_RTTI STANDIN; partial views, the slots of the tasks come from their class tables
 // LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTask::Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, DoOnQueueMe, DoOnChildrenFinished, DoOnTaskFinished, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority, BSTask::refCount, QueuedFile::parent: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as the merged bssystem/IOTask.h and QueuedFile_fc7a60.h have them
@@ -214,6 +215,7 @@ public:
     QueuedMagicItem(MagicItem* a_item, const EffectSetting* a_effect) :
         TESModelAndAnimationHandles(0, nullptr),
         magicItem(a_item),
+        // NOTE: original; effect and projectile are both asked for, as in the cited constructor
         projectileModel(a_effect && a_effect->data.projectileBase ? static_cast<TESModel*>(a_effect->data.projectileBase) : nullptr)
     {
         if (projectileModel) {

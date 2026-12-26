@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; sibling symbol map; community headers).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read, except the bodies named under Adapted bodies; names are labelled in the header.
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included bssystem/IOTask.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_7_f4_mbstarray.cpp:86
 // 0x3e0a50 QueuedPromoteQuestTask::Run

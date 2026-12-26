@@ -1,9 +1,7 @@
-// Source exposure: mixed (the pinned image listing; run-time type information; CrashLogger PDB names; community headers; the public Fallout 4 sibling decompilation; the public Fallout 3 one is cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing; run-time type information; CrashLogger PDB names; community headers; the public Fallout 4 sibling decompilation).
 // Code origin: declarations follow the CrashLogger layouts and the cited sibling; offsets and slots come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_b_o2.cpp:195
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSGameSound::SetFlag follows the cited file (CC0-1.0).
 // BSGameSound, BSXAudio2GameSound, IXAudio2VoiceCallback, IXAudio2SourceVoice, StreamPacket: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // beamEnd, resourceID, soundType, flags, durationMilliseconds, staticAttenuation, systemAttenuation, volume, listenerDistance, priority, category, outputModel, frequency, freqVariance: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -12,12 +10,11 @@
 // BSXAudio2DataSrc, BSAudioDataSrc, BSSoundMessage: from BSXAudio2DataSrc_cdbb60.h; BSTSmartPointer: from bsscript/Actor_6c5220.h; labelled there
 // BSGameSound::Unk_00 to BSGameSound::Unk_18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unnamed virtual slots
 // X3DAUDIO_DISTANCE_CURVE, X3DAUDIO_DISTANCE_CURVE_POINT, X3DAUDIO_DSP_SETTINGS, X3DAUDIO_EMITTER, X3DAUDIO_CONE: from the generated CrashLogger headers included below
-// g_emitterAzimuths3273b10, a_source, a_playable, a_flag, a_on, TestBit, a_flags, a_bit, unkNN: GUESS(low)
+// g_emitterAzimuths3273b10, a_source, a_playable, a_flag, a_on, unkNN: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "generated/crashlogger_pdb/types/X3DAUDIO_CONE.h"
 #include "generated/crashlogger_pdb/types/X3DAUDIO_DISTANCE_CURVE.h"
@@ -33,12 +30,6 @@ class BSISoundCategory;
 class BSISoundOutputModel;
 class IXAudio2SourceVoice;
 struct StreamPacket;
-
-// Tests one bit of a flag word, taking the word by value.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
 
 class BSGameSound
 {
