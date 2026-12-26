@@ -1,17 +1,19 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; fo4-private through the merged unit of 0x145af0; the included shared headers, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations; momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the executable's run-time type information; fo4-private through the merged unit of 0x145af0; skyrim_shared/forms/ConcreteFormFactory.h and skyrim_shared/forms/ConcreteFormFactory_268480.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the constructor and InitializeData repeat the merged units of 0x1457e0 and 0x145af0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FormType, TESBoundObject, TESFullName, BGSKeywordForm, BSTArray, TESModelTextureSwap, BGSDestructibleObjectForm, formType, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
-// BGSSoundDescriptorForm, BGSPickupPutdownSounds, CreateImpl, TESIcon, BGSMessageIcon, TESWeightForm, BGSEquipType: from skyrim_shared/forms/ConcreteFormFactory_268480.h, skyrim_shared/forms/ConcreteFormFactory_322f30.h and skyrim_shared/forms/ConcreteFormFactory_2734d0.h, labelled there
-// AlchemyItem, MagicItem: STANDIN EXE_RTTI; the product named by the factory's type descriptor, with its bases and their offsets. Declared here because no merged header has them on the shared form bases
+// BGSSoundDescriptorForm, BGSPickupPutdownSounds, TESIcon, BGSMessageIcon, TESWeightForm, BGSEquipType: from skyrim_shared/forms/ConcreteFormFactory_268480.h, skyrim_shared/forms/ConcreteFormFactory_322f30.h and skyrim_shared/forms/ConcreteFormFactory_2734d0.h, labelled there
+// ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
+// AlchemyItem, MagicItem: STANDIN EXE_RTTI; the product named by the factory's type descriptor, with its bases and their offsets. ConcreteFormFactory_14d8a0.h has a MagicItem with the same members, but on TESForm_264530.h, which defines the form classes a second time and lacks the icon, message icon, weight, equip and sound bases used here
 // AlchemyItem::AlchemyItem, MagicItem::MagicItem: EXE_RTTI; the constructors take the class names
 // AlchemyItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/AlchemyItem.cpp:20
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_f4.cpp:239
 // Effect, EffectSetting, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // AlchemyItemData, costOverride, flags, addictionItem, addictionChance, consumptionSound, data, messageIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // effects, hostileCount, avEffectSetting, preloadCount, preloadItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kAlchemyItemFormType: GUESS(low); the AlchemyItem form type, which the shared enumeration leaves out
-// Adapted bodies: AlchemyItem::AlchemyItem and InitializeData, from the merged units of 0x1457e0 (skyrim_shared/magic/AlchemyItem_1457e0.cpp) and 0x145af0 (skyrim_shared/magic/AlchemyItem_145af0.cpp)
+// Adapted bodies: AlchemyItem::AlchemyItem and InitializeData, from the merged units of 0x1457e0 (skyrim_shared/magic/AlchemyItem_1457e0.cpp) and 0x145af0 (skyrim_shared/magic/AlchemyItem_145af0.cpp); AlchemyItem::AlchemyItem is also treated as adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_9_f4.cpp:239 (CC0-1.0), which has a body of the same shape
 #pragma once
 
 #include <cstddef>

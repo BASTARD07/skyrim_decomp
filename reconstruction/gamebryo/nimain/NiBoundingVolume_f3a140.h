@@ -12,6 +12,7 @@
 // LoadBinary, SaveBinary, Type, WhichObjectIntersect, UpdateWorldData, Create, Clone, Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kNormal, m_fConstant, m_kCenter, m_fRadius, m_kOrigin, m_kDirection, m_kSegment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kEdge0, m_kEdge1, m_kBox, m_kAxis, m_fExtent, m_kCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
 // Adapted bodies: GetAxis follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_e_f2.cpp:6 (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_5_f2.cpp:134 resembles GetAxis (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute macros of that text to the library).
 // Adapted bodies: Distance is treated as adapted; the source cited next has a body of the same shape.
