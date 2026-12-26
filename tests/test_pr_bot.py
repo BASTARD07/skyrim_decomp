@@ -1088,9 +1088,9 @@ class ProcessTests(unittest.TestCase):
         out = bot.process(PR)
         self.assertFalse(out['merge'])
         self.assertEqual((bot.seen('mac'), bot.seen('review'), bot.seen('gh', 'pr', 'merge')), ([], [], []))
-        merge = bot.seen('git', 'merge', '-s', 'ours', '--no-ff')
+        merge = bot.seen('git', 'commit-tree', '-p', 'HEAD', '-p', HEAD)
         self.assertEqual(len(merge), 1)
-        self.assertEqual(merge[0][-1], HEAD)
+        self.assertEqual(merge[0][-1], 'HEAD^{tree}')  # main's own files
         self.assertIn('Co-authored-by: alice <99+alice@users.noreply.github.com>', merge[0][-2])
         self.assertEqual(len(bot.seen('git', 'push', '--quiet', 'origin', 'HEAD:main')), 1)
         self.assertEqual(len(bot.seen('gh', 'pr', 'comment')), 1)

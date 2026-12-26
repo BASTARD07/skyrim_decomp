@@ -285,7 +285,9 @@ LOST_MERGE_AGE = 3600  # seconds after a merge before a bot that did not see it 
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 # Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
-GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'reset', 'worktree'})
+# On Windows `reset --hard`, and the `stash create` inside every `merge`, look at each file of the tree in turn: 14 to
+# 50 s here. `checkout --force HEAD`, `merge-tree` with `read-tree`, and `commit-tree` do the same work in about 1 s.
+GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'read-tree', 'reset', 'worktree'})
 GIT_TREE_TIMEOUT = 1800
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
@@ -5693,9 +5695,9 @@ class Bot:
     def _prepare_tree(self, base):
         self._ensure_clone()
         self.run(['git', 'fetch', '--quiet', str(self.root), base], cwd=self.tree, check=False)
-        # The checkout below keeps an edited file that both revisions hold alike, so without a finished reset the
+        # The checkout below keeps an edited file that both revisions hold alike, so unless this one finishes the
         # last PR's text would be compared as this one's.
-        self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree)
+        self.run(['git', 'checkout', '--quiet', '--force', 'HEAD'], cwd=self.tree)
         # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
         # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
         # git refuses to overwrite the stray untracked copy.
@@ -5901,6 +5903,11 @@ class Bot:
                 return 'leak'
         return None
 
+    def merge_ours(self, message, head):
+        """`git merge -s ours --no-ff -m MESSAGE HEAD` in the slot's tree: a merge commit that leaves the files as they are."""
+        made = self.run(['git', 'commit-tree', '-p', 'HEAD', '-p', head, '-m', message, 'HEAD^{tree}'], cwd=self.tree)
+        self.run(['git', 'reset', '--quiet', '--soft', made.stdout.decode().strip()], cwd=self.tree)
+
     def merge_landed(self, pr, base):
         """Mark a PR whose content is all on main as merged, without closing it and without changing the tree.
 
@@ -5923,7 +5930,7 @@ class Bot:
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '--detach', 'origin/main'], cwd=self.tree)
-            self.run(['git', 'merge', '-s', 'ours', '--no-ff', '-m', message, head], cwd=self.tree)
+            self.merge_ours(message, head)
             if self.run(['git', 'push', '--quiet', 'origin', 'HEAD:main'], cwd=self.tree,
                         check=False, pr_number=number).returncode == 0:
                 return 'merged'
@@ -9064,7 +9071,7 @@ class Bot:
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
             if not all(name.startswith('reports/') for name in changed):
-                self.run(['git', 'reset', '--quiet', '--hard', 'origin/main'], cwd=self.tree)
+                self.run(['git', 'checkout', '--quiet', '--force', 'HEAD'], cwd=self.tree)
                 raise Stop('record compaction changed files outside reports/')
             if not changed:
                 return
@@ -9233,7 +9240,7 @@ class Bot:
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
             if not all(map(is_generated, changed)):
-                self.run(['git', 'reset', '--quiet', '--hard', 'origin/main'], cwd=self.tree)
+                self.run(['git', 'checkout', '--quiet', '--force', 'HEAD'], cwd=self.tree)
                 raise Stop('regenerate changed files other than the generated ones')
             if not changed:
                 return
@@ -10496,7 +10503,7 @@ class Bot:
             return self.run(['git', *args], cwd=tree, check=check, pr_number=pr_number)
 
         def abandon(*, prepared=False):
-            git('reset', '--quiet', '--hard', check=False)
+            git('checkout', '--quiet', '--force', 'HEAD', check=False)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             return False if prepared else fallback()
 
@@ -10511,7 +10518,9 @@ class Bot:
                 self.refuse_unreviewed(number, head, state.get('delta'), main)
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
-            if git('merge', '--squash', head, check=False).returncode:
+            merged = git('merge-tree', '--write-tree', '--no-messages', main, head, check=False)
+            if merged.returncode or git('read-tree', '-m', '-u', 'HEAD', merged.stdout.decode().strip(),
+                                        check=False).returncode:
                 return abandon()
             names = git('diff', '--cached', '--name-only', '-z').stdout.decode(errors='replace').split('\0')
             if any(n and not in_scope(n) for n in names):
@@ -10563,10 +10572,9 @@ class Bot:
                 now = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
                 if now.get('headRefOid') != head or now.get('state') != 'OPEN':
                     return abandon()
-                git('merge', '-s', 'ours', '--no-ff', '-m',
-                    f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
-                    f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
-                    f'merged and leaves the tree as it is.', head)
+                self.merge_ours(f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
+                                f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
+                                f'merged and leaves the tree as it is.', head)
                 self.step(number, head, 'land-push')
                 if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                     return True
