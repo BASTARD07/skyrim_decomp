@@ -13,8 +13,6 @@ struct Owned13b3c10
 {
     using Release = void (*)(void*);
 
-    // Starts without an object.
-    Owned13b3c10() : object(nullptr), release(nullptr) {}
     // Releases the object when there is a function for it, then clears the pointer.
     ~Owned13b3c10()
     {

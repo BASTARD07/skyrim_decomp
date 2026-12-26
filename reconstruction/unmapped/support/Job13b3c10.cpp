@@ -9,11 +9,13 @@
 #include "Job13b3c10.h"
 
 // Starts empty.
-Job13b3c10::Job13b3c10()
+Job13b3c10::Job13b3c10() :
+    callback()
 {
 }
 
 // Starts empty.
-Job13b3d40::Job13b3d40()
+Job13b3d40::Job13b3d40() :
+    callback()
 {
 }
