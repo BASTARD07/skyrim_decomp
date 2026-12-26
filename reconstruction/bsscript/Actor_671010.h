@@ -14,7 +14,7 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
-#include "../skyrim/ai/ProcessListsView_219e570.h"
+#include "../skyrim/ai/ProcessLists_7858c0.h"
 #include "../skyrim_shared/forms/TESDataHandler_219ded8.h"
 #include "../skyrim_shared/magic/MagicItem_150df0.h"
 #include "../skyrim_shared/refs/TESObjectREFR_2f60c0.h"
