@@ -2,8 +2,9 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function15401b0, RefObj_15401b0, RefPtr_15401b0, Slot_15401b0, Owner_15401b0, g_texPathA_1b44e00, g_texPathB_1b44e20, GetTexture_14ec0a0, SetMode_1555120, SetFilter_1555130, SetTexture_1554fe0: GUESS(low) STANDIN
-// LensFlareBlurShader_158ad50, LensFlareSampleShader_158aea0, LensFlareLightsShader_158afe0, blurShader, sampleShader, computeShader, lightsShader, enabled, unk10, unk20, Render, a_sourceTarget, a_destTarget: GUESS(low)
+// LensFlareSampleShader_158aea0, LensFlareLightsShader_158afe0, blurShader, sampleShader, computeShader, lightsShader, enabled, unk10, unk20, Render, a_sourceTarget, a_destTarget: GUESS(low)
 // BSImagespaceShader: EXE_RTTI
+// BSImagespaceShaderISBlur: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none.
 #pragma once
 
@@ -91,7 +92,7 @@ struct Slot_15401b0
 };
 static_assert(sizeof(Slot_15401b0) == 0x20, "Slot_15401b0 size");
 
-class LensFlareBlurShader_158ad50;
+class BSImagespaceShaderISBlur;
 class LensFlareSampleShader_158aea0;
 class LensFlareLightsShader_158afe0;
 class BSImagespaceShader;
@@ -101,7 +102,7 @@ struct Owner_15401b0
 {
     std::int32_t Render(std::int32_t a_sourceTarget, std::int32_t a_destTarget);  // compared: 0x153e620
 
-    LensFlareBlurShader_158ad50*   blurShader;     // 00
+    BSImagespaceShaderISBlur*      blurShader;     // 00
     LensFlareSampleShader_158aea0* sampleShader;   // 08
     void*                          unk10;          // 10
     BSImagespaceShader*            computeShader;  // 18

@@ -5,7 +5,7 @@
 // ImageSpaceEffect, ImageSpaceEffect::IsActive, ImageSpaceEffect::~ImageSpaceEffect, ImageSpaceEffect::Render, ImageSpaceEffect::Setup, ImageSpaceEffect::ShutDown, ImageSpaceEffect::BorrowTextures, ImageSpaceEffect::ReturnTextures, ImageSpaceEffect::UpdateParams, ImageSpaceEffect::SetRenderStates, ImageSpaceEffect::RestoreRenderStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTriShape, ImageSpaceEffectParam, ImageSpaceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceEffect::active: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown09, unk88, unknown89: GUESS(low)
+// unknown09: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -29,8 +29,6 @@ public:
     virtual bool RestoreRenderStates(ImageSpaceEffectParam* a_param);  // 09
 
     bool active;  // 08
-    std::uint8_t unknown09[0x7F];
-    bool unk88;  // 88
-    std::uint8_t unknown89[0x07];
+    std::uint8_t unknown09[0x87];
 };
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");

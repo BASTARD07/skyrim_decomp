@@ -53,13 +53,13 @@ namespace
     // A sample as one vector: where it is taken, how much it counts and an unused number.
     inline __m128 MakeSample(float a_x, float a_y, float a_weight)
     {
-        // The four numbers in the order in which the shader block holds them.
+        // Packs the two offsets, the weight and a zero into one vector.
         return _mm_setr_ps(a_x, a_y, a_weight, 0.0f);
     }
 
     inline void StoreSample(LensFlareSample& a_sample, __m128 a_value)
     {
-        // A sample does not always lie on a 16 byte boundary.
+        // Writes the four numbers of the vector into the offsets, the weight and the unused number of the sample.
         _mm_storeu_ps(&a_sample.x, a_value);
     }
 
@@ -129,7 +129,7 @@ namespace
     // Draws one pass of the repeated blur and takes its source away, so that the next pass can draw to it.
     inline void DrawBlur(Owner_15401b0& a_effect, const LensFlareBlurConstants& a_constants)
     {
-        a_effect.blurShader->SetConstants(&a_constants);
+        a_effect.blurShader->Function158ad50(&a_constants);
         a_effect.blurShader->Render(nullptr);
         BSGraphics::g_shadowState.SetTexture(0, nullptr);
         BSGraphics::SetDirtyStates(false);
@@ -320,7 +320,7 @@ std::int32_t Owner_15401b0::Render(std::int32_t a_sourceTarget, std::int32_t a_d
     blurConstants.unk10 = 1.0f;
     blurConstants.tapCount = 2 * bloomRadius + 1;
     SetHorizontalTaps(blurConstants, RENDER_TARGETS::kIBLENSFLARES_LIGHTS_FILTER, g_iblfBloomIntensity, bloomRadius);
-    blurShader->SetConstants(&blurConstants);
+    blurShader->Function158ad50(&blurConstants);
     SetPassSampler();
     blurShader->Render(nullptr);
     RestoreSampler();
@@ -330,7 +330,7 @@ std::int32_t Owner_15401b0::Render(std::int32_t a_sourceTarget, std::int32_t a_d
     // BUG: original divides by the width of the source here, although the taps lie one below the other.
     SetVerticalTaps(blurConstants, g_renderTargetManager.renderTargetData[RENDER_TARGETS::kHDR_DOWNSAMPLE0].width,
         g_iblfBloomIntensity, bloomRadius);
-    blurShader->SetConstants(&blurConstants);
+    blurShader->Function158ad50(&blurConstants);
     SetPassSampler();
     blurShader->Render(nullptr);
     RestoreSampler();
@@ -351,7 +351,7 @@ std::int32_t Owner_15401b0::Render(std::int32_t a_sourceTarget, std::int32_t a_d
     SetDrawTarget(RENDER_TARGETS::kIBLENSFLARES_DOWNSAMPLE_16X_16X_SWAP);
     g_shadowState.SetTexture(0, g_renderer.data.renderTargets[bloomTarget].SRV);
     SetHorizontalTaps(blurConstants, bloomTarget, g_iblfBloomIntensity, bloomRadius);
-    blurShader->SetConstants(&blurConstants);
+    blurShader->Function158ad50(&blurConstants);
     SetPassSampler();
     blurShader->Render(nullptr);
     RestoreSampler();
@@ -363,7 +363,7 @@ std::int32_t Owner_15401b0::Render(std::int32_t a_sourceTarget, std::int32_t a_d
     SetVerticalTaps(blurConstants,
         g_renderTargetManager.renderTargetData[RENDER_TARGETS::kIBLENSFLARES_DOWNSAMPLE_16X_16X_SWAP].width,
         g_iblfBloomIntensity, bloomRadius);
-    blurShader->SetConstants(&blurConstants);
+    blurShader->Function158ad50(&blurConstants);
     SetPassSampler();
     blurShader->Render(nullptr);
     RestoreSampler();

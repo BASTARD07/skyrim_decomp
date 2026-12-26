@@ -5,9 +5,11 @@
 // kISCopyDynamicFetchDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its place in the community list of effects is 0x23
 // g_iblfLightsRangeDownshift, g_iblfIntensity, g_iblfBlurRadiusX, g_iblfBlurRadiusY, g_iblfBloomRadius, g_iblfBloomIntensity, g_iblfAnamorphicIntensity, g_iblfAnamorphicIntensityFar, g_iblfLateralRepeat: GUESS(low); after the words by which the console command at 0x37ddc0 sets these variables
 // g_iblfBlurPasses, g_iblfUseComputeShader, g_iblfBlurKernels, g_iblfWideBlurKernel, g_ratioInset20d04f8, g_ratioInset20d0510, kBlurKernelRows, kBlurKernelSize, kWideBlurRadius: GUESS(low)
-// LensFlareBlurShader_158ad50, LensFlareSampleShader_158aea0, LensFlareLightsShader_158afe0: GUESS(low) STANDIN; the merged BSImagespaceShaderISBlur, ImagespaceShader158aea0 and Function_158afe0 hold the same three uploads, but they are no BSImagespaceShader and so cannot draw
+// LensFlareSampleShader_158aea0: GUESS(low) STANDIN; main's ImagespaceShader158aea0 (bsshader/ImagespaceShader158aa70.h) declares the global g_renderer with another type than BSImagespaceShaderISBlur_158ad50.h, so one file cannot include both
+// LensFlareLightsShader_158afe0: GUESS(low) STANDIN; main's Function_158afe0 (unmapped/support/Function_158afe0.h) takes a block of sixteen floats, and the block here holds a whole number at 0x10
 // LensFlareSample, x, y, weight, unk0C, LensFlareSampleConstants, texelSize, sampleCount, samples, LensFlareComputeConstants, ratios, limits, LensFlareLightsConstants, rangeDownshift, lateralRepeat, intensity, LensFlareBlurConstants, tapCount, taps, unk00, unk08, unk10, unk14, unk24, unk28, unk30, unk38, SetConstants, a_data, SetDirtyStates, a_compute: GUESS(low)
 // Every other name comes from an included header and is labelled there.
+// Adapted bodies: none
 #pragma once
 
 #include <cstddef>
@@ -16,8 +18,9 @@
 #include "../unmapped/support/FreeFunction_1015570.h"
 #include "../unmapped/support/FreeFunction_15401b0.h"
 #include "../unmapped/support/ImageSpaceShaderParam_152ae10.h"
+#include "BSImagespaceShaderISBlur_158ad50.h"
 #include "BSImagespaceShader_1565090.h"
-#include "ImageSpaceEffect.h"
+#include "ImageSpaceEffect_1553b90.h"
 #include "Renderer_1008c40.h"
 #include "State_ea270.h"
 
@@ -99,12 +102,6 @@ struct LensFlareBlurConstants
     float         taps[16][4];  // 30
 };
 static_assert(sizeof(LensFlareBlurConstants) == 0x130, "LensFlareBlurConstants size");
-
-class LensFlareBlurShader_158ad50 : public BSImagespaceShader
-{
-public:
-    void SetConstants(const LensFlareBlurConstants* a_data);  // callee at 0x158ad50
-};
 
 class LensFlareSampleShader_158aea0 : public BSImagespaceShader
 {
