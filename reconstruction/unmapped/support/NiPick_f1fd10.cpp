@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; declarations of gamebryo/nimain/NiPick_f1f8d0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the partial view follows gamebryo/nimain/NiPick_f1f8d0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPick_f1fd10::Results::FindClosest.
 // Recipe: reconstruction/recipes/o2-fpfast.json
