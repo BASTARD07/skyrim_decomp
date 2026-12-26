@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; the Fallout 3 and New Vegas siblings, named by the origin check only; declarations of skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSString.h, labelled there; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the public Fallout 4 sibling decompilation; in further files the Fallout 4 sibling, named by the origin check only; the Fallout 3 and New Vegas siblings, named by the origin check only; declarations of skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSString.h, labelled there; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below; the handle lookup and its pointers come with skyrim_shared/refs/BSPointerHandleLookup.h, and four small bodies are adapted from the sibling decompilation.
-// Adapted bodies: PackageLocation::GetLocRefHandle, PackageLocation::GetRadius, TESObjectCELL::IsInteriorCell, TESObjectCELL::GetWorldSpace, from the three files named first below of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: PackageLocation::GetLocRefHandle, PackageLocation::GetRadius, TESObjectCELL::IsInteriorCell, TESObjectCELL::GetWorldSpace, from the three files named first below of momusdigital/f4_decomp@ac7151ed, CC0-1.0. The origin check also reports TESObjectCELL::IsInteriorCell and TESObjectCELL::GetWorldSpace as similar to two further files named below; nothing here is from those two.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_8_o2.cpp:251
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_7_f4_mnipoint3copy.cpp:258
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_a_f4.cpp:60
@@ -10,6 +10,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402f0000_8_f4.cpp:504 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:2390 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:86 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_4_o2.cpp:1231 resembles TESObjectCELL::GetWorldSpace (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // TESForm, TESWorldSpace, TESObjectREFR, Actor, TESObjectCELL, BGSLocation, BGSBaseAlias, TESQuest, IAIWorldLocationHandle, PackageLocation, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the members that this family of units uses
 // AIWorldLocationContext, BGSKeyword, IAIWorldLocation, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // BSString: STANDIN GUESS(low); as in bscore/BSString.h, after the BSStringT of the community header; declared only
@@ -73,7 +75,7 @@ public:
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-// The point at the origin.
+// A constant point; the name guesses that it is the origin.
 extern const NiPoint3 g_pointOrigin331c458;
 
 // The kinds of form that the package code asks for.
