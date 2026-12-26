@@ -1,0 +1,202 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "7385f3962c38a750c62960544891bd86a1b9025449e82fb7c9304ce80c68468a",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/bhkRigidBodyT_1081520.cpp",
+          "reconstruction/bshavok/bhkRigidBodyT_1081520.h",
+          "reconstruction/bshavok/bhkRigidBody_1081450.h",
+          "reconstruction/bshavok/hkVector4_1081450.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ff2f3cdbbb0f9e14a7246bec4a1b557e0aea77da",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "9e3f075ff15cc316d7df62d4d88ba550243b46b6",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "0f5cd8961372f5029a35dbd6a734798c904e9802ab79cb3fde605beeff6d609d",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "cdad0c26f0e27a83f5ffe73cebc97def4bb38d1d595e13b113f019ff0ace54a0",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52011564160,
+    "rva": "0x1081520",
+    "schema": 2,
+    "source_sha256": "a60c6b43840e468e31a9b46d7afa58d60a7e1b67d8c13fd9790e103eaa4fcc79",
+    "status": "pass",
+    "symbols": [
+      "?SetRotation@bhkRigidBodyT@@UEAAXAEBUhkQuaternion@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "0f5cd8961372f5029a35dbd6a734798c904e9802ab79cb3fde605beeff6d609d",
+      "normalized_sha256": "cdad0c26f0e27a83f5ffe73cebc97def4bb38d1d595e13b113f019ff0ace54a0",
+      "rva": 17306912,
+      "size": 154
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/bhkRigidBodyT_1081520.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1081520",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "e653fe7bc0cecbc49f3694668b51ec4c841d660b89737037781692dc0abb2941",
+          "code_sections": 1,
+          "object_sha256": "7385f3962c38a750c62960544891bd86a1b9025449e82fb7c9304ce80c68468a"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 150,
+          "code_bytes_total": 154,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 17306912,
+          "size": 154,
+          "symbol": "?SetRotation@bhkRigidBodyT@@UEAAXAEBUhkQuaternion@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/bhkRigidBodyT_1081520.cpp",
+          "source_revision": "a60c6b43840e468e31a9b46d7afa58d60a7e1b67d8c13fd9790e103eaa4fcc79"
+        },
+        "symbol_map_sha256": "81172ec615c2b0bd02f8658313bf69165bef26b36ca0fba9b37a4a04bce91947",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1081520"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/bhkRigidBodyT_1081520.cpp",
+    "digest": "a60c6b43840e468e31a9b46d7afa58d60a7e1b67d8c13fd9790e103eaa4fcc79",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/bhkRigidBodyT_1081520.cpp",
+      "reconstruction/bshavok/bhkRigidBodyT_1081520.h",
+      "reconstruction/bshavok/bhkRigidBody_1081450.h",
+      "reconstruction/bshavok/hkVector4_1081450.h"
+    ]
+  },
+  "submitter": "nathanhikarov",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/81172ec615c2b0bd02f8658313bf69165bef26b36ca0fba9b37a4a04bce91947.json",
+    "sha256": "81172ec615c2b0bd02f8658313bf69165bef26b36ca0fba9b37a4a04bce91947"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

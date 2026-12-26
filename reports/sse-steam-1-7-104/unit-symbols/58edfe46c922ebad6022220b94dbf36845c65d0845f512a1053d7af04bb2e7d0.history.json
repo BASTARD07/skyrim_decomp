@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58edfe46c922ebad6022220b94dbf36845c65d0845f512a1053d7af04bb2e7d0.json",
+  "versions": [
+    {
+      "sha256": "58edfe46c922ebad6022220b94dbf36845c65d0845f512a1053d7af04bb2e7d0",
+      "base": null,
+      "added": [
+        "?Functionb1c200@hkbBlendingTransitionEffect@@QEBA_NAEAVhkbBehaviorGraph@@@Z",
+        "?GetNodeTemplate@hkbBehaviorGraph@@QEAAPEAVhkbNode@@PEAV2@@Z",
+        "?GetWithDefault@hkPointerMap@@QEBA_K_K0@Z"
+      ]
+    }
+  ]
+}

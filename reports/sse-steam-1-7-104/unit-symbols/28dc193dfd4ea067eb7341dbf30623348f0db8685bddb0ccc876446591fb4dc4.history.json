@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28dc193dfd4ea067eb7341dbf30623348f0db8685bddb0ccc876446591fb4dc4.json",
+  "versions": [
+    {
+      "sha256": "28dc193dfd4ea067eb7341dbf30623348f0db8685bddb0ccc876446591fb4dc4",
+      "base": null,
+      "added": [
+        "?BuildJacobian@hkpMalleableConstraintData@@QEAAXAEBUJacobianInput@@PEAX@Z",
+        "?BuildJacobianOfBridge@@YAXPEBUConstraintAtom@@AEBUJacobianInput@@_NPEAX@Z",
+        "?BuildJacobianOfAtoms@@YAXPEBUConstraintAtom@@HAEBUJacobianInput@@PEAX@Z"
+      ]
+    }
+  ]
+}

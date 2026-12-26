@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe7a64df559030832e59b12b269efd4e1f34bf12e5a0f836a8e659b626268ba5.json",
+  "versions": [
+    {
+      "sha256": "fe7a64df559030832e59b12b269efd4e1f34bf12e5a0f836a8e659b626268ba5",
+      "base": null,
+      "added": [
+        "??1hkpContinuousSimulation@@UEAA@XZ",
+        "??_7hkpContinuousSimulation@@6B@",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ClearAndDeallocate@EntitySet@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "??1EntitySet@@QEAA@XZ",
+        "??1hkpSimulation@@UEAA@XZ"
+      ]
+    }
+  ]
+}

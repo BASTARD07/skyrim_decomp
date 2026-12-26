@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsLoadable@hkSerializeUtil@@SAHPEAVhkStreamReader@@@Z": {
+      "rva": 12761488,
+      "size": 248
+    },
+    "?DetectTagfile@@YA?AUTagfileFormat@@PEAVhkStreamReader@@@Z": {
+      "rva": 13009680,
+      "size": null
+    },
+    "??0hkStringPtr@@QEAA@XZ": {
+      "rva": 11171520,
+      "size": null
+    },
+    "?DetectFormat@@YAXPEAVhkStreamReader@@AEAUFormatDetails@@@Z": {
+      "rva": 12760736,
+      "size": null
+    },
+    "?g_hostLayout@@3QBEB": {
+      "rva": 34351240,
+      "size": null
+    },
+    "?CompareBytes@@YAHPEBX0H@Z": {
+      "rva": 11165664,
+      "size": null
+    },
+    "?GetCurrentVersion@@YAPEBDXZ": {
+      "rva": 11747872,
+      "size": null
+    },
+    "?CompareText@@YAHPEBD0@Z": {
+      "rva": 11163888,
+      "size": null
+    },
+    "?g_versionRegistry@@3PEAVVersionRegistry@@EA": {
+      "rva": 52902112,
+      "size": null
+    },
+    "??1hkStringPtr@@QEAA@XZ": {
+      "rva": 11171792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsLoadable@hkSerializeUtil@@SAHPEAVhkStreamReader@@@Z",
+        "rva": "0xc2b990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DetectTagfile@@YA?AUTagfileFormat@@PEAVhkStreamReader@@@Z",
+        "rva": "0xc68310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkStringPtr@@QEAA@XZ",
+        "rva": "0xaa76c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DetectFormat@@YAXPEAVhkStreamReader@@AEAUFormatDetails@@@Z",
+        "rva": "0xc2b6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hostLayout@@3QBEB",
+        "rva": "0x20c2888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompareBytes@@YAHPEBX0H@Z",
+        "rva": "0xaa5fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentVersion@@YAPEBDXZ",
+        "rva": "0xb34220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompareText@@YAHPEBD0@Z",
+        "rva": "0xaa58f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_versionRegistry@@3PEAVVersionRegistry@@EA",
+        "rva": "0x32738e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkStringPtr@@QEAA@XZ",
+        "rva": "0xaa77d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

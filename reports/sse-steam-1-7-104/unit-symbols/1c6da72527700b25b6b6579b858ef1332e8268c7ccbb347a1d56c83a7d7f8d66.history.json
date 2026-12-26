@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c6da72527700b25b6b6579b858ef1332e8268c7ccbb347a1d56c83a7d7f8d66.json",
+  "versions": [
+    {
+      "sha256": "1c6da72527700b25b6b6579b858ef1332e8268c7ccbb347a1d56c83a7d7f8d66",
+      "base": null,
+      "added": [
+        "?ExitState@StateAction_af4120@@QEAAXPEBUContext_af4120@@PEAX@Z",
+        "?GetSender_ace660@@YAPEAXPEAX0@Z",
+        "?MapLookup_aa6960@@YA_JPEBX_J1@Z",
+        "?GrowQueue_acb130@@YAXPEAUEventQueue_af4120@@H@Z"
+      ]
+    }
+  ]
+}

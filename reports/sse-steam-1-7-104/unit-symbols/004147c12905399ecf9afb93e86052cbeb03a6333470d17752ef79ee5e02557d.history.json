@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/004147c12905399ecf9afb93e86052cbeb03a6333470d17752ef79ee5e02557d.json",
+  "versions": [
+    {
+      "sha256": "004147c12905399ecf9afb93e86052cbeb03a6333470d17752ef79ee5e02557d",
+      "base": null,
+      "added": [
+        "??0hkOrientHingedBodyAction@@QEAA@PEAXAEBUhkVector4@@1MM0@Z",
+        "??0hkpUnaryAction@@QEAA@PEAX0@Z",
+        "??_7hkOrientHingedBodyAction@@6B@"
+      ]
+    }
+  ]
+}

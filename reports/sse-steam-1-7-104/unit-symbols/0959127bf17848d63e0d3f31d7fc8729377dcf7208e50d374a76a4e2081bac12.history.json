@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0959127bf17848d63e0d3f31d7fc8729377dcf7208e50d374a76a4e2081bac12.json",
+  "versions": [
+    {
+      "sha256": "0959127bf17848d63e0d3f31d7fc8729377dcf7208e50d374a76a4e2081bac12",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?TagStates@@YAXPEAVhkbCharacter@@@Z",
+        "??_7iStateTaggingFunctor@@6B@",
+        "?TraverseGraph@@YAXAEBUTraversalOptions@@PEAVhkbCharacter@@AEAVNodeFunctor@@@Z",
+        "??1iStateTaggingFunctor@@UEAA@XZ"
+      ]
+    }
+  ]
+}
