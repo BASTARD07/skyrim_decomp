@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap, g_globalHeap: declared and labelled in the included header
-// Shared_d74ec0, File_d74ec0, FileBase_d74ec0, FileListener_d74ec0, Thread_d74ec0, Queue_d74ec0, refCount, shared, context, thread, queue, unk08, unk10, unk18, list: GUESS(low)
+// Shared_d74ec0, File_d74ec0, FileBase_d74ec0, FileListener_d74ec0, Thread_d74ec0, Queue_d74ec0, refCount, shared, context, thread, queue, unk00, list: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,7 +19,7 @@ public:
     virtual ~FileBase_d74ec0();  // callee at 0xd74ab0
 
     std::int32_t  refCount;  // 08
-    Shared_d74ec0* shared;    // 10
+    Shared_d74ec0* shared;   // 10
 };
 
 class FileListener_d74ec0
@@ -51,8 +51,10 @@ public:
     // Objects of the interface library live on its own heap.
     static void operator delete(void* a_memory) { g_globalHeap->Free(a_memory); }
 
-    void* context;  // 20
-    Thread_d74ec0 thread;  // 28
-    Queue_d74ec0 queue;  // 50
+    void*         context;  // 20
+    Thread_d74ec0 thread;   // 28
+    Queue_d74ec0  queue;    // 50
 };
-static_assert(sizeof(File_d74ec0) == 0x58, "the size its deleting destructor passes to the delete");
+// The size is a constant in the image: the deleting destructor has a second path, for objects that the global delete frees, and
+// that path is given the size. The compiler writes both paths.
+static_assert(sizeof(File_d74ec0) == 0x58, "File_d74ec0 size");

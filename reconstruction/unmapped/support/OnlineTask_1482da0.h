@@ -1,45 +1,40 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (type names in the pinned image and CrashLogger PDB names, through the included headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the members are those of the merged Object1481fb0.
 // SPDX-License-Identifier: CC0-1.0
-// bnet::AsyncOperationProxy: declared and labelled in the included header
-// OnlineTask_1482da0, OnlineTaskBase_1482da0, OnlineTaskEvents_1482da0, Function1482da0, Finish, operation, kCancelled, unk08, Slot00 to Slot04: GUESS(low)
+// PrimaryBase130a390, Node130a390, Slot05, AsyncSlot00, AsyncSlot01: from Object130a390.h, labelled there
+// OnlineOperation_1482d20, Session1481a20, ByteQueue1481a20, bnet::UniquePtr: from the included headers, labelled there
+// OnlineTask_1482da0, kCancelled, unk40, unk48, unk50, unk58, unk60, unk1090, input, session, operation: GUESS(low) STANDIN
 #pragma once
-
-#include "AsyncOperationProxy_12ed570.h"
 
 #include <cstddef>
 #include <cstdint>
 
-class OnlineTaskBase_1482da0
+#include "Object130a390.h"
+#include "Object1481a20.h"
+#include "OnlineOperation_1482d20.h"
+#include "UniquePtr.h"
+
+// guess: a job with a byte queue. The merged Object1481fb0 is the same class as its destructor shows it; the base of that view
+// declares only the destructor, so it has no Slot05.
+class OnlineTask_1482da0 : public PrimaryBase130a390, public Node130a390
 {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Finish(std::uint64_t a_result);  // 05
-
-    std::uint64_t unk08[2];  // 08
-};
-static_assert(sizeof(OnlineTaskBase_1482da0) == 0x18, "OnlineTaskBase_1482da0 size");
-
-class OnlineTaskEvents_1482da0
-{
-public:
-    virtual void Function1482da0();
-
-    std::uint64_t unk08[529];  // 08
-};
-static_assert(sizeof(OnlineTaskEvents_1482da0) == 0x1090, "OnlineTaskEvents_1482da0 size");
-
-class OnlineTask_1482da0 : public OnlineTaskBase_1482da0, public OnlineTaskEvents_1482da0
-{
-public:
-    // The result that this function finishes the task with.
+    // The result that this function ends the job with.
     static constexpr std::uint64_t kCancelled = 0x200000000000B;
 
-    void Function1482da0() override;  // compared: 0x1482da0
+    bool Slot06() override;
+    void AsyncSlot00() override;  // compared: 0x1482da0, for the base at 0x18
+    float AsyncSlot01() override;
 
-    bnet::AsyncOperationProxy operation;  // 10A8
+    void* unk40;                              // 0040
+    void* unk48;                              // 0048
+    void* unk50;                              // 0050
+    void* unk58;                              // 0058
+    std::uint64_t unk60[2];                   // 0060
+    ByteQueue1481a20 input;                   // 0070
+    void* unk1090;                            // 1090
+    bnet::UniquePtr<Session1481a20> session;  // 1098
+    OnlineOperation_1482d20 operation;               // 10A8
 };
+static_assert(offsetof(OnlineTask_1482da0, input) == 0x70, "OnlineTask_1482da0::input offset");
+static_assert(offsetof(OnlineTask_1482da0, operation) == 0x10A8, "OnlineTask_1482da0::operation offset");

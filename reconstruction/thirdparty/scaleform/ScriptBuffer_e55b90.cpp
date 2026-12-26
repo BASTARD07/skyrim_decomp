@@ -8,4 +8,4 @@
 #include "ScriptBuffer_e55b90.h"
 
 // The compared function is the deleting destructor; this constructor makes the compiler write it.
-ScriptBuffer_e55b90::ScriptBuffer_e55b90() : data(nullptr) {}
+ScriptBuffer_e55b90::ScriptBuffer_e55b90() {}

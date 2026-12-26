@@ -8,4 +8,4 @@
 #include "File_d74ec0.h"
 
 // The compared function is the deleting destructor; this constructor makes the compiler write it.
-File_d74ec0::File_d74ec0() : context(nullptr) {}
+File_d74ec0::File_d74ec0() {}

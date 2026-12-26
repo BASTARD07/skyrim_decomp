@@ -48,7 +48,7 @@ public:
 };
 static_assert(sizeof(RequestBase_13436b0) == 0x210, "RequestBase_13436b0 size");
 
-// A request with two texts that are kept in place while they fit.
+// guess: a request with two buffers, each followed by the room for its content while that is short.
 class Request_13436b0 : public RequestBase_13436b0
 {
 public:
