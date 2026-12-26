@@ -4,11 +4,12 @@
 // CombatBehaviorTreeMovement: EXE_RTTI STANDIN; a second declaration of the class in CombatBehaviorTreeLowCombat_afad0.h, which cannot be included here: it brings the class CombatBehaviorTree of CombatBehaviorTreeRanged_912d0.h, a second definition of the one of CombatBehaviorExpression.h. There the class has a constructor and no BuildTree
 // TESCombatStyle: EXE_RTTI STANDIN; a view of the class of the same name in CombatController.h, which cannot be included here: its CombatState is a second definition of the one of CombatBehaviorSavedData.h
 // TESCombatStyle::FLAG: EXE_RTTI
-// TESCombatStyle::Function8c3d00, kCombatStyleFlagUnk2, kFlyStateNone: GUESS(low)
-// CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, labelled there
-// kText_*: GUESS(low)
-// ConditionalChildSelector, CombatBehaviorDynamicSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorAcquireResource, CombatBehaviorParallel: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
-// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateLink, TreeBuilder, ValueNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// TESCombatStyle::Function8c3d00, kCombatStyleFlagUnk2, kFlyStateNone, a_flags: GUESS(low)
+// CombatBehaviorTreeNodeObject2, arg0: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, labelled there
+// kText_1837610, kText_184e274, kText_19577b8, kText_1957c98, kText_1959240, kText_1959d48, kText_195a8e0, kText_195a8f0, kText_195ca50, kText_195de50, kText_195fa48, kText_1962670, kText_1962698, kText_19628b0, kText_1963bc0, kText_1963bd8, kText_1963bf8, kText_1963c10, kText_1963c20, kText_1963c30, kText_1963c40, kText_1963c50, kText_1963c70, kText_1963c80, kText_1963c90, kText_1963ca0, kText_1963cb8, kText_1963cd0, kText_1963ce8, kText_1b59d38: GUESS(low)
+// ConditionalChildSelector, CombatBehaviorDynamicSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorAcquireResource, CombatBehaviorParallel, Actor, BSFixedString, CombatController, CheckCombatArea, CombatGroup, CombatInventory, CombatState, Function856ce0, Function856df0, Function8c3d10: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateLink, TreeBuilder, ValueNode, MemberFunc, GetNode, CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// GetFloat, fCombatRangedDistance: from skyrim/ai/combat/Setting.h, labelled there
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
@@ -65,7 +66,7 @@ constexpr TESCombatStyle::FLAG kCombatStyleFlagUnk2 = static_cast<TESCombatStyle
 constexpr FLY_STATE           kFlyStateNone = static_cast<FLY_STATE>(0);
 
 // Guess from its name: the tree that chooses how an actor moves in combat.
-// NOTE: the run-time type names of its nodes make CombatState::Function856ce0 a const member function and Actor::Function673b60 a non-const one. CombatController.h and Character_673b60.h (Character::FightsInWater) declare
+// NOTE: the run-time type names of its nodes make CombatState::Function856ce0 a const member function and Actor::Function673b60 a non-const one. CombatController.h and the header of Character::FightsInWater declare
 // these two addresses the other way round.
 class CombatBehaviorTreeMovement : public CombatBehaviorTree_8c4bd0
 {

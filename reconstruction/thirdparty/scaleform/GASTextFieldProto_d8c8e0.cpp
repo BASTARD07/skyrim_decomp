@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xd8c8e0 GASTextFieldProto::GASTextFieldProto
 // CI hash: 0xd8c8e0 ??0GASTextFieldProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z
-// Labels: GASTextFieldProto_d8c8e0.h.
 // Adapted bodies: the constructor of the prototype object follows GASButtonProto::GASButtonProto of thirdparty/scaleform/GASButtonProto_dd63a0.cpp (merged, CC0-1.0); TextFieldObjectd8c8e0 follows ButtonObjectdd63a0 of the header beside it
 #include "GASTextFieldProto_d8c8e0.h"
 
@@ -12,9 +11,10 @@
 GASTextFieldProto::GASTextFieldProto(GASStringContext* a_context, GASObject* a_prototype, const FunctionRef& a_constructor) :
     ScriptPrototype<TextFieldObjectd8c8e0>(a_context, a_prototype, a_constructor)
 {
-    // NOTE: the merged unmapped/support/FreeFunction_db9790.h declares Functiondb9790 with a stand-in class of its own, Target_db9790, for the object it adds a table of functions to. The object passed is the script
+    // NOTE: the merged header of Functiondb9790 declares it with a stand-in class of its own, Target_db9790, for the object it adds a table of functions to. The object passed is the script
     // interface of this prototype object.
-    Functiondb9790(a_context, reinterpret_cast<Target_db9790*>(static_cast<GASObjectInterface*>(this)));
+    GASObjectInterface* const scriptInterface = this;
+    Functiondb9790(a_context, reinterpret_cast<Target_db9790*>(scriptInterface));
     AddFunctionsd13360(this, a_context, g_functions1a2edf0, MemberFlags::kReadOnly);
     SetNamedMemberd8c8e0(this, a_context, g_text1a298f8, GASValue(GASValue::kUnset), kTextFieldMemberFlags);
     SetNamedMemberd8c8e0(this, a_context, g_text1a298f0, GASValue(GASValue::kUnset), kTextFieldMemberFlags);
