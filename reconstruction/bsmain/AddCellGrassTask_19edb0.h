@@ -8,12 +8,14 @@
 // AddCellGrassTask, AddCellGrassTask::CreateGrassLoadTaskForCell: SYMBOLS(tesv-2013-map)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // IOManager, ExtraTask173800, Function17e840: GUESS(low)
+// BSTask::IncRefCount, BSTask::DecRefCount, remaining: GUESS(low); the names that the shared pointer templates ask for
 // BSTSmartPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "../unmapped/support/TESObjectLAND_19edb0.h"
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/MemoryManager.h"
@@ -25,6 +27,22 @@ class BSTask
 {
 public:
     virtual ~BSTask();
+
+    // Counts one more holder.
+    void IncRefCount()
+    {
+        _InterlockedIncrement(&refCount);  // the count is shared between threads
+    }
+
+    // Gives one holder back and deletes the task when it was the last one.
+    void DecRefCount()
+    {
+        long remaining = _InterlockedDecrement(&refCount);  // the count is shared between threads
+        if (remaining == 0) {
+            delete this;
+        }
+    }
+
     long refCount;
     std::uint32_t unknown0C;
     std::uint64_t unknown10;

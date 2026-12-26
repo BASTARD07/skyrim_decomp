@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from pinned-image observations, in the form of the matched unit gamebryo/nimain/BSSubIndexTriShape_ff5d10, with the member copy as a function of its own as in gamebryo/nimain/BSMultiIndexTriShape_1574e40.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateClone, a_size, a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Ownerf1d700: STANDIN GUESS(low); a view of BSSegmentedTriShape
+// Ownerf1d700: STANDIN GUESS(low); a class derived from the NiTriShape declared here; its name is a guess
 // NiTriShape: EXE_RTTI
 // propertyState, effectState, skinInstance, modelData: GUESS(low); as gamebryo/nimain/NiTriBasedGeom.h names them
 // unk130: GUESS(low)

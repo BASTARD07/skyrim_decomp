@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bsmain/AddCellGrassTask_19edb0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bsmain/AddCellGrassTask_19edb0.h and gamebryo/nimain/NiPointer_194880.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: ExtraDataList::Function173800.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_9_f4.cpp:151
@@ -12,5 +12,5 @@
 void ExtraDataList::Function173800(BSTSmartPointer<AddCellGrassTask>& a_out)
 {
     ExtraTask173800* record = Function17e840(kTaskExtraType);
-    AssignTask(a_out, record ? TaskRef173800(record->task) : TaskRef173800(nullptr));
+    AssignTask(a_out, record ? record->task : NiPointer<AddCellGrassTask>(nullptr));
 }

@@ -9,7 +9,7 @@
 
 #include <utility>
 
-// Fails the request with a fixed result: FailRequest writes it to the callback, queues the callback and returns the operation.
+// Fails the request with a fixed result and returns the operation that FailRequest gives.
 bnet::AsyncOperationProxy Function1327fe0(bnet::UniquePtr<EventCallback1327fe0>&& a_callback)
 {
     return FailRequest(kFailure1327fe0, std::move(a_callback));
