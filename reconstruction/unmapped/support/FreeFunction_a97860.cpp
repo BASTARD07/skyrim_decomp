@@ -6,6 +6,8 @@
 // 0xa97860 updatewindow
 // CI hash: 0xa97860 ?updatewindow@@YAHPEAUz_stream@@I@Z
 // Adapted bodies: updatewindow.
+// updatewindow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a similar body is there; nothing here was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp resembles updatewindow (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include <cstring>
 
 #include "FreeFunction_a97860.h"
@@ -18,7 +20,7 @@ int updatewindow(z_streamp strm, unsigned out)
 
     state = (struct inflate_state *)strm->state;
 
-    /* if it hasn't been done already, allocate space for the window */
+    /* if it hasn't been done already, get memory for the window */
     if (state->window == Z_NULL) {
         state->window = (unsigned char *)
                         ZALLOC(strm, 1U << state->wbits,
