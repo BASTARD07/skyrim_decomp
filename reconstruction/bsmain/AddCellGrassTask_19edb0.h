@@ -77,7 +77,7 @@ public:
     T* ptr;
 };
 
-struct ExtraTask173800;  // the record that Function17e840 finds for one of the types (unmapped/support/Owner173800_173800.h)
+struct ExtraTask173800;  // the record that Function17e840 finds for one of the types (unmapped/support/ExtraDataList_173800.h)
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ExtraDataList

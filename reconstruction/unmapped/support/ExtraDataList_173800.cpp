@@ -6,7 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x173800 ExtraDataList::Function173800
 // CI hash: 0x173800 ?Function173800@ExtraDataList@@QEAAXAEAV?$BSTSmartPointer@VAddCellGrassTask@@@@@Z
-#include "Owner173800_173800.h"
+#include "ExtraDataList_173800.h"
 
 // Sets a_out to the task of the list's record of type 0xA7, or to null when there is no such record.
 void ExtraDataList::Function173800(BSTSmartPointer<AddCellGrassTask>& a_out)

@@ -11,7 +11,8 @@
 // a_ptr, a_dest, context, clone, i: GUESS(low)
 // unknown09, unknown11: GUESS(low)
 // segmentData, numSegments, unk144, unk148, unk149, unk14A: GUESS(low)
-// NiAVObject, NiObject, NiCloningProcess: from gamebryo/nimain/NiAVObject.h and the header it includes, labelled there
+// NiAVObject: from gamebryo/nimain/NiAVObject.h, labelled there
+// NiObject, NiCloningProcess: from gamebryo/nimain/NiObject.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
