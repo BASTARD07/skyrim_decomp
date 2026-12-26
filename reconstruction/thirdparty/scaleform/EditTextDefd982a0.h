@@ -1,17 +1,17 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through thirdparty/scaleform/GFxStream_d4a1f0.h, thirdparty/scaleform/ResourceReference.h and thirdparty/scaleform/StreamReaderd79300.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through thirdparty/scaleform/GFxStream_d4a1f0.h, thirdparty/scaleform/ResourceReference.h and thirdparty/scaleform/StreamReaderd79300.h, labelled there; unmapped/support/FreeFunction_d79150.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0xd982a0 EditTextDefd982a0::Read
 // EditTextDefd982a0, GFxStreamd982a0, TextStringd982a0: GUESS(low)
 // LoadProcessd982a0, LoadDatad982a0: STANDIN GUESS(low); LoadProcess_df8650.h of main holds these places of LoadProcess and LoadData in unnamed blocks and ends before the second stream pointer
+// kText_1a2fb40, kText_1a2fb70, kText_1a2fbb0, kText_1a2fc00, kText_1a2fc20, kText_1a2fc30, kText_1a2fc50, kText_1a2fca8: GUESS(low); texts of the image, named by their address
 // ReadUInt, PopulateBuffer, ReadU16, ReadS16, ReadRect, ReadColor, ReadString, LogParse, GetFontResource, Read, ToCStr, SetFlag, Flag: GUESS(low)
 // fontRef, fontId, textRect, textHeight, color, maxLength, leftMargin, rightMargin, indent, leading, defaultText, variableName, flags, alignment, loadData, stream, altStream, header, text: GUESS(low)
 // unknown00, unknown40, unknownB0, kFlagWordWrap, kFlagMultiline, kFlagPassword, kFlagReadOnly, kFlagAutoSize, kFlagSelectable, kFlagBorder, kFlagHtml, kFlagUseDeviceFont, kFlagHasLayout: GUESS(low)
 // bit, bitCount, byteCount, font, format, hasColor, hasFont, hasLayout, hasMaxLength, hasText, id, in, kFlagBits, kHeaderSize, mask, out, process, rect, value: GUESS(low)
-// GFxStream, unusedBits, dataSize, pos, buffer, ReadU8: from GFxStream_d4a1f0.h, labelled there
-// ResourceReference: from ResourceReference.h, labelled there
-// Colord79300: from StreamReaderd79300.h, labelled there
-// Rect_d79150, left00, top04, right08, bottom0C: from ../../unmapped/support/FreeFunction_d79150.h, labelled there
+// GFxStream, unusedBits, dataSize, pos, buffer, ReadU8, ResourceReference: from thirdparty/scaleform/GFxStream_d4a1f0.h and thirdparty/scaleform/ResourceReference.h, labelled there
+// Colord79300, Rect_d79150, left00, top04, right08, bottom0C: from thirdparty/scaleform/StreamReaderd79300.h and unmapped/support/FreeFunction_d79150.h, labelled there
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
@@ -21,6 +21,15 @@
 #include "ResourceReference.h"
 #include "StreamReaderd79300.h"
 #include "../../unmapped/support/FreeFunction_d79150.h"
+
+extern const char kText_1a2fb40[];
+extern const char kText_1a2fb70[];
+extern const char kText_1a2fbb0[];
+extern const char kText_1a2fc00[];
+extern const char kText_1a2fc20[];
+extern const char kText_1a2fc30[];
+extern const char kText_1a2fc50[];
+extern const char kText_1a2fca8[];
 
 // A text behind a pointer whose two low bits hold flags; the characters stand behind a small header.
 struct TextStringd982a0
@@ -32,7 +41,7 @@ struct TextStringd982a0
     std::uintptr_t header;  // 00
 };
 
-// The reader of GFxStream_d4a1f0.h with the members this loader calls besides.
+// The shared stream reader with the members this loader calls besides.
 class GFxStreamd982a0 : public GFxStream
 {
 public:

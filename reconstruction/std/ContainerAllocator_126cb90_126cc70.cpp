@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: adapted from the merged twin 0x1335350 (std/ContainerAllocator_126cb90) and written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; std/ContainerAllocator_126cb90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the merged twin 0x1335350 (std/ContainerAllocator_126cb90) and written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x126cc70 std::vector<Value_126cc70, ContainerAllocator_126cb90>::vector
 // CI hash: 0x126cc70 ??0?$vector@W4Value_126cc70@@U?$ContainerAllocator_126cb90@W4Value_126cc70@@@@@std@@QEAA@AEBV01@@Z

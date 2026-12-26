@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; type names in the pinned image through StdAllocator.h).
-// Code origin: adapted from the merged twin 0x144a7e0 (std/StdVector144a7e0) and written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; type names in the pinned image through StdAllocator.h; unmapped/support/Element1450530.h, unmapped/support/HookedVector_12735a0.h, unmapped/support/Item1273970.h and std/StdVector12dba20.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the merged twin 0x144a7e0 (std/StdVector144a7e0) and written from the pinned image listing.
 // 0x13f6940 std::vector<Element13f6940, StdAllocator12dba20<Element13f6940>>::_Emplace_reallocate<>
 // 0x140f910 std::vector<Element140f910, StdAllocator12dba20<Element140f910>>::_Emplace_reallocate<>
 // 0x14508d0 std::vector<Element14508d0, StdAllocator12dba20<Element14508d0>>::_Emplace_reallocate<>

@@ -1,20 +1,12 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through thirdparty/scaleform/GFxStream_d4a1f0.h, thirdparty/scaleform/ResourceReference.h and thirdparty/scaleform/StreamReaderd79300.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through thirdparty/scaleform/GFxStream_d4a1f0.h, thirdparty/scaleform/ResourceReference.h and thirdparty/scaleform/StreamReaderd79300.h, labelled there; unmapped/support/FreeFunction_d79150.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // 0xd982a0 EditTextDefd982a0::Read
 // CI hash: 0xd982a0 ?Read@EditTextDefd982a0@@QEAAXPEAULoadProcessd982a0@@@Z
 // Labels: EditTextDefd982a0.h.
+// Adapted bodies: none.
 #include "EditTextDefd982a0.h"
-
-extern const char kText_1a2fb40[];
-extern const char kText_1a2fb70[];
-extern const char kText_1a2fbb0[];
-extern const char kText_1a2fc00[];
-extern const char kText_1a2fc20[];
-extern const char kText_1a2fc30[];
-extern const char kText_1a2fc50[];
-extern const char kText_1a2fca8[];
 
 // 0xd982a0 EditTextDefd982a0::Read
 // Reads the definition from the tag and writes what it read to the parse log.
