@@ -7,6 +7,7 @@
 // NiAVObject::GetRTTI, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary, ::IsEqual, ::ProcessClone, ::PostLinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::parent, ::local, ::world, ::flags, ::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateControllers, ::PerformOp, ::AttachProperty, ::SetMaterialNeedsUpdate, ::SetDefaultMaterialNeedsUpdateFlag, ::GetObjectByName, ::SetSelectiveUpdateFlags, ::UpdateDownwardPass, ::UpdateSelectedDownwardPass, ::UpdateRigidDownwardPass, ::UpdateWorldBound, ::UpdateWorldData, ::UpdateTransformAndBounds, ::PreAttachUpdate, ::PostAttachUpdate, ::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, NiAlphaProperty, NiCullingProcess, NiUpdateData, PerformOpFunc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named here only
 // NiAVObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiAVObject_edc850.h
 // NiMalloc: SYMBOLS(tesv-2013-map)
 // NiCloningProcess::GetClone, CloneNode, cloneMapCapacity, cloneMapEnd, cloneMapEntries, unk10, unk38, unkB0, unkF8, flags109, unknown00, unknown10, unknown20, key, value, next: GUESS(low)

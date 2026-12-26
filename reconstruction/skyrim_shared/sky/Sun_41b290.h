@@ -12,6 +12,7 @@
 // CreateTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged FreeFunction_152f520.h
 // fSunBaseSize, fSunGlareSize: OBSERVED; the names in the settings themselves
 // defaultMaterialColor, g_zeroPoint331c458: GUESS(low); as in the merged ConcreteFormFactory_321f10.h and NiPoint3_331c458.h
+// SetScale, a_object, a_scale: GUESS(low)
 // kVertexAlignment, kQuadVertices, kQuadTriangles, kQuadIndices, kHidden, kSelectiveUpdate, kSunBody, kSunGlare, kQueryScale, kFaceMode: GUESS(low)
 // a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_normals, a_unk07, a_unk08, a_colors, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
 // NiNode, NiBillboardNode, NiDirectionalLight, BSGeometry, NiGeometryData, NiPoint2, NiPoint3, NiColor, NiColorA, NiPointer, Setting, BSSkyShaderProperty, Unlockeac790: from the included headers, labelled there
