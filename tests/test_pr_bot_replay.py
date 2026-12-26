@@ -2175,8 +2175,24 @@ class OldBaseTests(Replay):
         self.assertEqual(self.branch(), self.old)
         self.assertTrue(self.merged(7))
 
+    def ci_finishes_after_the_compare(self):
+        """The real host1 records `ci` only from a finished run; here the run ends once the compare has started.
+
+        Recorded at once, it raced the look before the compare, which takes a recorded `ci` as a finished run."""
+        compared, finished = threading.Event(), self.bot.host1
+        self.w.on_compile = compared.set
+
+        def host1(*args):
+            self.assertTrue(compared.wait(30), 'the compare waited for the CI run')
+            return finished(*args)
+        self.bot.host1 = host1
+        patcher = mock.patch.object(pr_bot, 'CI_LOOKUP', 3600)  # a look that waits must not just time out
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_the_compare_does_not_wait_for_an_unfinished_ci_run(self):
         self.ci_compiled('0' * 64)
+        self.ci_finishes_after_the_compare()
         self.w.ci.runs[self.old][-1]['status'] = 'in_progress'
         self.run_pr()
         self.assertEqual(self.w.compiled, [(7, self.old[:8])])
@@ -2184,6 +2200,7 @@ class OldBaseTests(Replay):
 
     def test_a_failed_lookup_of_the_ci_run_leaves_the_pr_to_the_normal_course(self):
         self.ci_compiled('0' * 64)
+        self.ci_finishes_after_the_compare()
         self.bot.latest_hash_run = mock.Mock(side_effect=pr_bot.Stop('gh failed'))
         self.run_pr()
         self.assertEqual(self.w.compiled, [(7, self.old[:8])])
