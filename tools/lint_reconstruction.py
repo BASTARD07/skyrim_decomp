@@ -76,23 +76,31 @@ recorded lookup table of a recorded library (LIBRARY_TABLES).
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
 import bisect
+from concurrent.futures import ProcessPoolExecutor
 import functools
 import hashlib
+from itertools import repeat
 import json
+import multiprocessing
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import sys
+import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
+from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
 COMPARED_LINE = re.compile(r'^//[ \t]*0x[0-9a-fA-F]+(?:[ \t]|$)', re.M)
+# VS 2005 is admitted for one range of the image; every RVA a unit on its recipes claims must lie in it.
+CI_HASH_RVA = re.compile(r'//[ \t]*CI hash:[ \t]*(0x[0-9a-fA-F]+)')
 # `// CI hash: 0x<rva> <symbol>` binds a compared function to its decorated symbol, the same
 # mechanical content as a compared line; the form is exactly the one the CI hash job reads.
 # A drafter's record of the cookbook rules that fixed a function; counted by tools/cookbook_rank.py.
@@ -197,7 +205,9 @@ FREEFORM_LABEL_FILES = frozenset((
 def label_grammar_applies(name, text):
     """Whether the v2 label grammar applies to this file."""
     return name not in FREEFORM_LABEL_FILES or bool(LABELS_VERSION.search(text[:4000]))
-LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z0-9.+-]+\)'
+# A COMMUNITY revision is a commit hash. gameswf alone lives in Subversion and is cited as `r<number>`.
+REVISION = r'(?:[0-9a-f]{7,40}|(?<=tu-testbed/gameswf@)r[0-9]+)'
+LABEL = (rf'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@{REVISION}, [A-Za-z0-9.+-]+\)'
          r'|SIBLING\((?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+|fo4-private)@[0-9a-f]{7,40}, [A-Za-z0-9.+-]+\)'
          r'|CRASHLOGGER_PDB\(59818@[0-9A-Za-z][0-9A-Za-z.+-]*\)'
          r'|SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)'
@@ -815,8 +825,10 @@ COMMUNITY_LICENCES = {
     'lz4/lz4': 'BSD-2-Clause',
     'libtom/libtomcrypt': 'public-domain',
     'open-source-parsers/jsoncpp': 'MIT',
+    'singularinversions/FaceGenBaseLibrary': 'MIT',
+    'tu-testbed/gameswf': 'public-domain',
 }
-COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
+COMMUNITY_LABEL = re.compile(rf'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@({REVISION}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
 COMMUNITY_OPEN = re.compile(r'community\(', re.I)
 
@@ -904,6 +916,8 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
         ('open-source-parsers/jsoncpp', 'JsonCpp', 'licenses/jsoncpp.txt', 'Copyright (c) 2007-2010 Baptiste Lepilleur'),
+        ('singularinversions/FaceGenBaseLibrary', 'FaceGenBaseLibrary', 'licenses/FaceGenBaseLibrary.txt',
+         'Copyright (c) 2015 Singular Inversions Inc.'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -919,6 +933,7 @@ OTHER_LIBRARIES = {
             'Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler'),
            ('lz4/lz4', 'BSD-2-Clause', 'LZ4 and its xxHash', 'licenses/LZ4.txt', 'Copyright (c) 2011-2015, Yann Collet'),
            ('libtom/libtomcrypt', 'LicenseRef-public-domain', 'LibTomCrypt', 'licenses/LibTomCrypt.txt', 'Tom St Denis'),
+           ('tu-testbed/gameswf', 'LicenseRef-public-domain', 'gameswf', 'licenses/gameswf-r1714.txt', 'Thatcher Ulrich'),
        )},
 }
 # SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
@@ -927,6 +942,7 @@ OTHER_TEXT_SHA256 = {
     'licenses/zlib-1.2.7.txt': 'a21b4f954aee2fecdcb57bff9702b6de62e49806f5d4e66130484a3ebb7f8c81',
     'licenses/LZ4.txt': 'b20fbdf3128b1ba0c25709e6148e4088c125fde73d31a423ae0f062718f1eae4',
     'licenses/LibTomCrypt.txt': 'f93c7b684f5504cd291459c70909d779f369103245a30d30b8821d13fb6c0c05',
+    'licenses/gameswf-r1714.txt': 'c13265a3fae441d6edcf5fe6fa8c9a6433f56d831c15ffe4fa3bcccee3c71d52',
 }
 LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
@@ -1021,12 +1037,12 @@ def licence_text_problems(root, licence_text=LICENCE_TEXT, copyright_line=NG_COP
 
 def numbered_header_lines(header):
     """[(file line number, line)] of the header lines that count against HEADER_LIMIT: everything but
-    labels, sibling citations, compared-function, CI hash binding and `Cookbook:` rule lines and the SPDX line. `header` is a
+    labels, sibling citations, compared-function, CI hash binding, `Cookbook:` rule and `Update 1:` lines and the SPDX line. `header` is a
     `leading_comment`, which starts at line 1 of the file and keeps blank lines."""
     return [(n, ln) for n, ln in enumerate(header.split('\n'), 1) if ln.strip() and ln.strip() != '//'
             and not LABEL_WORD.search(ln) and 'Sibling source:' not in ln and not COMPARED_LINE.match(ln.strip())
             and not CI_HASH_BINDING.fullmatch(ln.strip()) and not COOKBOOK_HIT.fullmatch(ln.strip())
-            and 'SPDX-License-Identifier' not in ln]
+            and not UPDATE1_HAVOK_LINE.match(ln) and 'SPDX-License-Identifier' not in ln]
 
 
 def counted_header_lines(header):
@@ -1087,7 +1103,7 @@ def licence_problems(name, text, header):
         m = COMMUNITY_LABEL.match(text, opening.start())
         if not m:
             problems.append(f'{where}: a COMMUNITY( label is not "COMMUNITY(<owner>/<repo>@<rev>, <licence>)" '
-                            '(upper case, lower-case hex revision, one licence word)')
+                            '(upper case, a lower-case hex revision or r<number> for tu-testbed/gameswf, one licence word)')
             continue
         repo, _, licence = m.groups()
         listed = known.get(repo.casefold())
@@ -1203,6 +1219,53 @@ def free_function_header_problems(blob, name, header):
     return [f'{name}: header must declare a free function with a name-origin label']
 
 
+def vs2005_range_problems(root, name, area, cls, cpp_text=None):
+    """The finding when the unit of `name` is built with VS 2005 and claims anything outside the admitted range.
+    Linting either file reads the .cpp, and the header only when the .cpp names such a recipe, so a change to the
+    header alone is held too. `cpp_text` is the .cpp when the caller has it already."""
+    # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
+    files = [root / f'reconstruction/{area}/{cls}.{ext}' for ext in ('cpp', 'h')]
+    def read(f):
+        return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
+    cpp = read(files[0]) if cpp_text is None else cpp_text
+    if '/msvc-14.00.50727-' not in recipe_built_with(cpp):
+        return []
+    pair = [cpp, read(files[1])]
+    rvas = claimed_rvas(pair) | {int(rva, 16) for text in pair for rva in CI_HASH_RVA.findall(text)}
+    if rvas and all(rva in XAPOBASE_RANGE for rva in rvas):
+        return []
+    return [f'{name}: the msvc-14.00.50727 recipes are for functions of the XAPOBase range only '
+            f'(0x{XAPOBASE_RANGE.start:x} to 0x{XAPOBASE_RANGE.stop:x}); see docs/authorizations.md']
+
+
+def recipe_built_with(cpp):
+    """The recipe a .cpp is compiled with, or ''. The compile takes the first recipe path anywhere in the unit
+    (ci_target_hash_check.unit_recipe). In lower case: Windows opens the file under any spelling of its name."""
+    hit = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
+    return hit[0].lower() if hit else ''
+
+
+# The line a Havok unit built with VS 2015 Update 1 carries: why it is Havok code, and how Update 2 differed.
+UPDATE1_HAVOK_LINE = re.compile(r'^// Update 1: (?!.*<what )Havok code, \S.*; 19\.00\.23918 tried, \S', re.M)
+
+
+def update1_problems(name, header, cpp):
+    """The finding when a .cpp uses VS 2015 Update 1 without what its recipe asks for (docs/authorizations.md):
+    the -o2-gs recipes are for recorded libraries, all others for Havok code that Update 2 does not match."""
+    recipe = recipe_built_with(cpp)
+    if '/msvc-19.00.23506-' not in recipe:
+        return []
+    if '/msvc-19.00.23506-o2-gs' in recipe:
+        if any(f'COMMUNITY({repository}@' in cpp for repository in LIBRARY_NOTICES):
+            return []
+        return [f'{name}: the msvc-19.00.23506-o2-gs recipes are for units of recorded libraries only; '
+                'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"']
+    if UPDATE1_HAVOK_LINE.search(header):
+        return []
+    return [f'{name}: this msvc-19.00.23506 recipe is for Havok code that 19.00.23918 does not match; add the line '
+            '"// Update 1: Havok code, <what shows it>; 19.00.23918 tried, <what differed>"']
+
+
 def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_files=None):
     """Findings for one file; `skeleton_ok` skips only the skeleton-placeholder rule, `compact` adds
     the header budget that new and changed units must meet."""
@@ -1283,6 +1346,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
+    problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
         if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '
@@ -1296,6 +1360,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
                             'leave it out for the default recipe')
+        problems += update1_problems(name, header, text)
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():
@@ -1352,19 +1417,50 @@ def declared_by_include(root, name, targets, classes):
     return False
 
 
-def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=()):
+LINT_CHUNK = 1000
+
+
+def _lint_names(root, names, build_id, skeleton_ok, compact):
+    """(findings, the licences its files name) for one run of names."""
+    problems, spdx_files = [], set()
+    for name in names:
+        problems += lint_file(root, name, build_id, name in skeleton_ok, name in compact, spdx_files)
+    return problems, spdx_files
+
+
+def _end_with_parent():
+    """End this pool worker when the process that started it is gone.
+
+    On Windows stopping that process leaves its workers running, and they hold its output pipe open for whoever
+    reads it. tools/check.py stops the lint this way when the validation beside it fails.
+    """
+    def watch(parent):
+        parent.join()
+        os._exit(1)
+    threading.Thread(target=watch, args=(multiprocessing.parent_process(),), daemon=True).start()
+
+
+def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
-    may still hold skeleton placeholders."""
+    may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
+    the findings and their order are the same."""
     root = Path(root)
     skeleton_ok, compact = set(skeleton_ok), set(compact)
     target = json.loads((root / 'builds/target.json').read_text())
     if names is None:
         base = root / 'reconstruction'
         names = sorted(p.relative_to(root).as_posix() for p in base.rglob('*') if p.is_file()) if base.is_dir() else []
-    problems, spdx_files = [], set()
-    for name in names:
-        problems += lint_file(root, name, target.get('build_id'), name in skeleton_ok, name in compact, spdx_files)
-    for licence_text, copyright_line in sorted(spdx_files):
+    build_id = target.get('build_id')
+    if jobs > 1:
+        chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
+        with ProcessPoolExecutor(max_workers=jobs, initializer=_end_with_parent) as pool:
+            parts = list(pool.map(_lint_names, repeat(root), chunks, repeat(build_id),
+                                  [skeleton_ok.intersection(chunk) for chunk in chunks],
+                                  [compact.intersection(chunk) for chunk in chunks]))
+    else:
+        parts = [_lint_names(root, names, build_id, skeleton_ok, compact)]
+    problems = [problem for found, _ in parts for problem in found]
+    for licence_text, copyright_line in sorted(set().union(*(licences for _, licences in parts))):
         problems += licence_text_problems(root, licence_text, copyright_line)
     return problems
 

@@ -33,14 +33,30 @@ class ObjectShapeTests(unittest.TestCase):
         self.assertIsNone(object_problem(obj(*sorted(SECTIONS - {'.drectve'}))))
         self.assertIsNone(object_problem(obj(settings='')))
 
+    def test_the_setting_of_a_vectorized_loop_is_accepted(self):
+        self.assertIsNone(object_problem(obj(settings=SETTINGS + '/alternatename:__isa_available=__isa_available_default ')))
+
     def test_any_other_section_is_refused(self):
         for name in ('.zz', '.mydata', '.text', '.text$zz', '.data$a', '.rdata$z', '.CRT$XCA', '.CRT$XIU', '.Data', 'text'):
             with self.subTest(name):
                 self.assertIn('section', object_problem(obj(name)) or '')
 
+    def test_what_the_vs2005_compiler_writes_is_accepted_for_its_objects_only(self):
+        manifest = (' /manifestdependency:"type=\'win32\' name=\'Microsoft.VC80.CRT\' version=\'8.0.50727.762\' '
+                    'processorArchitecture=\'amd64\' publicKeyToken=\'1fc8b3b9a1e18e3b\'" ')
+        blob = obj('.text', settings=SETTINGS + manifest)
+        self.assertIsNone(object_problem(blob, vs2005=True))
+        self.assertIn('section', object_problem(blob) or '')
+        self.assertEqual(object_problem(obj(settings=manifest)), SETTING)
+        other = obj(settings=manifest.replace('VC80.CRT', 'VC80.ATL'))
+        self.assertEqual(object_problem(other, vs2005=True), SETTING)
+
     def test_any_other_linker_setting_is_refused(self):
         for text in ('/export:F', '/DEFAULTLIB:"other"', '/ENTRY:F', '/SECTION:.text,RWE', '/alternatename:a=b', '/merge:.a=.b',
-                     '/DEFAULTLIB:"MSVCRT"/export:F', 'F', '-export:F'):
+                     '/DEFAULTLIB:"MSVCRT"/export:F', 'F', '-export:F', '/alternatename:__isa_available=other',
+                     '/alternatename:other=__isa_available_default', '/alternatename:__isa_available=__isa_available_default2',
+                     '/alternatename:__isa_available=__ISA_AVAILABLE_DEFAULT',
+                     '/alternatename:__isa_available=__isa_available_default/export:F'):
             with self.subTest(text):
                 self.assertEqual(object_problem(obj(settings=SETTINGS + text)), SETTING)
 

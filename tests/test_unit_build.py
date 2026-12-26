@@ -8,10 +8,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -35,6 +37,7 @@ echo "$(basename "$src")"
 case "${FAKE_MODE:-ok}" in
   ok)       echo "Note: including file: $here/reconstruction/synth/Synth.h";;
   relative) echo 'Note: including file: reconstruction\synth\Synth.h';;
+  lowered)  echo "Note: including file: $(echo "$here/reconstruction/synth" | tr A-Z a-z)/Synth.h";;
   escape)   echo 'Note: including file: ../escape.h';;
   relative_extra) echo 'Note: including file: reconstruction/synth/Synth.h'
             echo 'Note: including file: reconstruction/synth/Other.h';;
@@ -54,6 +57,20 @@ def sha(path):
 
 
 class Pure(unittest.TestCase):
+    def test_an_interrupted_comparison_does_not_supply_a_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            args = ROOT, folder, folder / 'candidate.obj', folder / 'image', folder / 'diagnostics.json'
+            with mock.patch('verify_function.run', side_effect=KeyboardInterrupt), \
+                    mock.patch.object(subprocess, 'run') as cli:
+                with self.assertRaises(KeyboardInterrupt):
+                    ub.verify_built(*args)
+                cli.assert_not_called()
+            with mock.patch('verify_function.run', side_effect=OSError(28, 'No space left on device')), \
+                    mock.patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 2, '', 'error')) as cli:
+                self.assertEqual(ub.verify_built(*args), (2, 'error'))
+                self.assertIn(str(ROOT / 'tools/verifier/verify_function.py'), cli.call_args.args[0])
+
     def test_clean_env_removes_search_and_flag_variables(self):
         env = ub.clean_env({'PATH': '/bin', 'INCLUDE': 'x', 'CL': '/Ox', '_CL_': '/FIx.h', 'LIB': 'y',
                             'LIBPATH': 'z', 'EXTERNAL_INCLUDE': 'w', 'HOME': '/h'})
@@ -138,6 +155,43 @@ class Pure(unittest.TestCase):
         self.assertEqual(ub.fold_case_includes(paths, '/w/repo', ['reconstruction/a/B.h'], []),
                          (['reconstruction/a/B.h'], paths[1:]))
 
+    def test_lower_case_toolchain_paths_count_only_when_they_open_that_file(self):
+        exact = '/Users/A/MSVC/Windows Kits/10/Include/um/DirectXMathConvert.inl'
+        # What Wine prints for a header included by its neighbour: the folder in lower case.
+        printed = 'z:' + (posixpath.dirname(exact).lower() + '/DirectXMathConvert.inl').replace('/', '\\')
+        strangers = ['/users/a/msvc-other/x.h', '/users/a/msvc/../secret.h', 'c:\\users\\a\\msvc\\x.h',
+                     posixpath.dirname(exact).lower() + '/Missing.h']
+
+        def insensitive(a, b):  # a volume that ignores case, as macOS has by default
+            if a.lower() != exact.lower():
+                raise FileNotFoundError(a)
+            return a.lower() == b.lower()
+
+        def fold(opened, samefile):
+            paths = types.SimpleNamespace(join=posixpath.join, realpath=posixpath.normpath, samefile=samefile)
+            with mock.patch.object(ub, 'os', types.SimpleNamespace(path=paths)):
+                return ub.fold_case_toolchain(opened, '/Users/A/repo', '/Users/A/MSVC')
+        self.assertEqual(fold([printed, *strangers], insensitive), (1, strangers))
+        # The path has to open the toolchain's file: a name that only folds to one is still outside.
+        self.assertEqual(fold([printed], lambda a, b: False), (0, [printed]))
+
+    def test_on_linux_a_case_variant_that_exists_must_be_the_closure_file(self):
+        def fold(existing, samefile):
+            paths = types.SimpleNamespace(join=posixpath.join, realpath=posixpath.normpath, samefile=samefile,
+                                          lexists=lambda p: p in existing)
+            with mock.patch.object(ub, 'os', types.SimpleNamespace(path=paths)), \
+                    mock.patch.object(ub.sys, 'platform', 'linux'):
+                return ub.fold_case_includes(['/w/REPO/reconstruction/a/b.h'], '/w/repo', ['reconstruction/a/b.h'], [])
+        accepted, refused = (['reconstruction/a/b.h'], []), ([], ['/w/REPO/reconstruction/a/b.h'])
+
+        def missing(a, b):
+            raise FileNotFoundError(b)
+        self.assertEqual(fold((), missing), accepted)  # Wine's spelling names nothing on this volume
+        other = ('/w/REPO/reconstruction/a/b.h',)
+        self.assertEqual(fold(other, lambda a, b: True), accepted)
+        self.assertEqual(fold(other, lambda a, b: False), refused)
+        self.assertEqual(fold(other, missing), refused)
+
     def test_closure_difference_both_directions(self):
         closure = ['reconstruction/a/B.cpp', 'reconstruction/a/B.h']
         self.assertIsNone(ub.closure_difference(['reconstruction/a/B.h'], 'reconstruction/a/B.cpp', closure))
@@ -150,10 +204,105 @@ class Pure(unittest.TestCase):
         self.assertEqual(ub.mismatch_offset('candidate function is 3 bytes'), '-')
 
 
+class StableSource(unittest.TestCase):
+    """The compiler names unnamed namespaces and lambdas after the source's full path, so it must not vary by run."""
+
+    CPP, HEADER = 'reconstruction/a/B.cpp', 'reconstruction/a/B.h'
+
+    def setUp(self):
+        held = tempfile.TemporaryDirectory()
+        self.addCleanup(held.cleanup)
+        self.tmp = Path(held.name).resolve()
+        self.base = self.tmp / 'prep'
+
+    def run_copy(self, name, cpp='#include "B.h"\nnamespace {\nint x;\n}\n'):
+        repo = self.tmp / name / 'repo'
+        (repo / 'reconstruction/a').mkdir(parents=True)
+        (repo / self.CPP).write_text(cpp)
+        (repo / self.HEADER).write_text('#pragma once\n')
+        (repo / 'unrelated.txt').write_text(name)
+        return repo
+
+    def source(self, repo):
+        return ub.stable_source(repo, [self.CPP, self.HEADER], self.base)
+
+    def test_two_runs_of_one_source_compile_at_one_path(self):
+        first, second = self.source(self.run_copy('run-1')), self.source(self.run_copy('run-2'))
+        self.assertEqual(first, second)
+        self.assertEqual(sorted(p.relative_to(first).as_posix() for p in first.rglob('*') if p.is_file()),
+                         [self.CPP, self.HEADER])
+
+    def test_sources_that_share_a_digest_do_not_share_a_copy(self):
+        one = self.run_copy('run-1')
+        commented = self.run_copy('run-2', '// Another comment.\n#include "B.h"\nnamespace {\nint x;\n}\n')
+        moved = self.run_copy('run-3')
+        (moved / self.CPP).rename(moved / 'reconstruction/a/C.cpp')
+        renamed = ['reconstruction/a/C.cpp', self.HEADER]
+        closure = [self.CPP, self.HEADER]
+        self.assertEqual({ub.tu_digest(one, closure), ub.tu_digest(commented, closure), ub.tu_digest(moved, renamed)},
+                         {ub.tu_digest(one, closure)})
+        first = self.source(one)
+        others = [self.source(commented), ub.stable_source(moved, renamed, self.base)]
+        self.assertEqual(len({first, *others}), 3)
+        self.assertEqual((first / self.CPP).read_bytes(), (one / self.CPP).read_bytes())
+
+    def test_a_parallel_compile_in_the_copy_does_not_discard_it(self):
+        repo = self.run_copy('run-1')
+        stable = self.source(repo)
+        (stable / '.local/compile-supervisor-1').mkdir(parents=True)
+        (stable / '.local/compile-supervisor-1/out').write_text('')
+        with mock.patch.object(ub, 'discard') as discard:
+            self.assertEqual(self.source(repo), stable)
+        discard.assert_not_called()
+
+    def test_a_file_system_error_is_not_a_failed_comparison(self):
+        repo = self.run_copy('run-1')
+        with mock.patch.object(ub.os, 'utime', side_effect=OSError), self.assertRaises(ub.UnitError) as raised:
+            self.source(repo)
+        self.assertEqual(raised.exception.code, ub.EXIT_SYNC)
+
+    def test_every_unit_compiles_in_the_stable_copy(self):
+        for number, cpp in enumerate(('auto f = [] { return 1; };\n', 'namespace /* c */ {\nint x;\n}\n', 'int x;\n')):
+            with self.subTest(cpp):
+                runs = [self.source(self.run_copy(f'run-{number}-{n}', '#include "B.h"\n' + cpp)) for n in (1, 2)]
+                self.assertEqual(runs[0], runs[1])
+                self.assertEqual(runs[0].parent, self.base / ub.STABLE_COPIES)
+
+    def test_a_file_that_cannot_be_read_is_not_a_failed_comparison(self):
+        repo = self.run_copy('run-1')
+        (repo / self.HEADER).unlink()
+        with self.assertRaises(ub.UnitError) as raised:
+            self.source(repo)
+        self.assertEqual(raised.exception.code, ub.EXIT_SYNC)
+
+    def test_without_a_host_directory_the_run_copy_is_used(self):
+        repo = self.run_copy('run-1')
+        self.assertEqual(ub.stable_source(repo, [self.CPP, self.HEADER], None), repo)
+
+    def test_a_changed_or_added_file_is_never_compiled(self):
+        repo = self.run_copy('run-1')
+        stable = self.source(repo)
+        (stable / self.HEADER).write_text('int changed;\n')
+        self.assertEqual((self.source(repo) / self.HEADER).read_text(), '#pragma once\n')
+        (stable / 'reconstruction/a/Extra.h').write_text('int extra;\n')
+        self.assertFalse((self.source(repo) / 'reconstruction/a/Extra.h').exists())
+        (stable / self.HEADER).write_text('int changed;\n')
+        with mock.patch.object(ub, 'discard'), self.assertRaises(ub.UnitError):
+            self.source(repo)
+
+    def test_only_old_copies_of_other_sources_are_removed(self):
+        old, recent, last = (self.run_copy(name, f'namespace {{\nint {name};\n}}\n') for name in ('a', 'b', 'c'))
+        old, recent = self.source(old), self.source(recent)
+        os.utime(old, (1, 1))
+        kept = self.source(last)
+        self.assertEqual(sorted(p.name for p in kept.parent.iterdir()), sorted([recent.name, kept.name]))
+
+
 @unittest.skipIf(sys.platform == 'win32', 'the fake msvc-wine compiler is a bash script, which the native Windows host path cannot run')
 class HostRun(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp()).resolve()
+        # The upper-case letter keeps the `lowered` path outside the repository until it is folded.
+        self.tmp = Path(tempfile.mkdtemp(prefix='Host-')).resolve()
         self.repo, self.msvc, self.work = self.tmp / 'repo', self.tmp / 'msvc', self.tmp / 'work'
         self.log = self.tmp / 'log'
         self.log.mkdir()
@@ -241,12 +390,31 @@ class HostRun(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('prep cached' if ub.boot_id() else 'prep checked', out)
 
+    def test_a_unit_compiles_in_the_stable_copy(self):
+        (self.repo / 'reconstruction/synth/Synth.cpp').write_text('#include "Synth.h"\nauto f = [] { return 1; };\n')
+        code, out = self.run_build()
+        self.assertEqual(code, 0, out)
+        copies = list((self.tmp / ub.STABLE_COPIES).iterdir())
+        self.assertEqual(len(copies), 1)
+        opened = (self.work / 'includes.txt').read_text()
+        self.assertIn(copies[0].name, opened)
+        self.assertNotIn(str(self.repo), opened)
+        # The closure check still applies there: a file the compile was not meant to open is not in the copy.
+        (self.repo / 'reconstruction/synth/Other.h').write_text('#pragma once\n')
+        code, out = self.run_build('extra')
+        self.assertEqual(code, 4, out)
+
     def test_compiler_opening_a_file_outside_the_closure_fails(self):
         (self.repo / 'reconstruction/synth/Other.h').write_text('#pragma once\n')
         code, out = self.run_build('extra')
         self.assertEqual(code, 4)
         self.assertEqual(self.error(), 'include-closure-mismatch')
         self.assertIn('Other.h', out)
+
+    @unittest.skipUnless(sys.platform in ('darwin', 'linux'), 'the verifier folds Wine\'s spelling on macOS and Linux only')
+    def test_a_lower_cased_closure_include_reaches_the_comparator(self):
+        code, out = self.run_build('lowered')
+        self.assertEqual(code, 0, out)
 
     def test_relative_show_includes_reaches_the_comparator(self):
         code, out = self.run_build('relative')
