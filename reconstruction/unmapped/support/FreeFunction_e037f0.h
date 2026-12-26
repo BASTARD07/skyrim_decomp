@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from the pinned executable listing.
 // SPDX-License-Identifier: CC0-1.0
-// Functione037f0, Functiond03aa0, Obje037f0, tag00, tag01, f08, unk08, f10, f18, sub20: GUESS(low)
+// Functione037f0, Functiond03aa0, Obje037f0, tag00, tag01, f08, f10, f18, sub20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,11 +12,7 @@ struct Obje037f0
     std::uint8_t tag00;
     std::uint8_t tag01;
     std::uint8_t unk02[0x06];
-    union
-    {
-        void* f08;           // 08
-        std::int32_t unk08;  // 08, the 32-bit number that the constructor at 0xe2f610 stores here
-    };
+    void* f08;
     std::uint32_t f10;
     std::uint32_t unk14;
     void* f18;

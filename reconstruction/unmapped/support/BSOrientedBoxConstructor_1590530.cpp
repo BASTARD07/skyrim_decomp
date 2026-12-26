@@ -14,6 +14,7 @@ bool BSOrientedBoxConstructor_1590530::Function1590530(CornerPoints_1590530& poi
 {
     NiPoint3_1590530 up(0.0f, 0.0f, 1.0f);
     NiPoint3_1590530 side = (start - end).cross(up);
+    // NOTE: original zeroes z although the cross product with the up axis already gives zero; it states that the side is level.
     side.z = 0.0f;
     side.unitize();
     side = side * halfWidth;
