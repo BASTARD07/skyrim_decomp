@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; through BSFixedString.h, BSSpinLockGuard_14b8dd0.h, MemoryContextScope.h, ClassTypeLeaf545380.h and Owner9b5c20_9b5c20.h, community headers and sibling symbol-file names).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b3640 Owner9b5c20::SetStrings9b3640
@@ -22,8 +22,20 @@
 // CI hash: 0x9b4f30 ?GetStrings9b4f30@Owner9b5c20@@QEAA_NIAEAVBSFixedString@@0@Z
 // CI hash: 0x9b5090 ?GetStrings9b5090@Owner9b5c20@@QEAA_NIAEAVBSFixedString@@0@Z
 // Labels: Owner9b5c20_9b40a0.h.
+// kEntryContext, a_first, a_second, found: GUESS(low)
+// BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
+// BSFixedString, Copy: from bscore/BSFixedString.h, labelled there
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// ClassTypeLeaf545380, QClassType: from unmapped/leaves/ClassTypeLeaf545380.h, labelled there
+// Owner9b5c20, Value9b7a00, Value9b9000, Entry9b5c20, table70, tableA8, lockA0, lockD8, pair, unk00, unk08, unk10, unk18, first, second, GetOrAdd9b5d90, GetOrAdd9b5ed0: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
 // Adapted bodies: none
 #include "Owner9b5c20_9b40a0.h"
+
+#include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSSpinLockGuard_14b8dd0.h"
+#include "../../bscore/MemoryContextScope.h"
+#include "../leaves/ClassTypeLeaf545380.h"
+#include "Owner9b5c20_9b5c20.h"
 
 // The allocation context for the new entries.
 constexpr std::uint32_t kEntryContext = 0x18;

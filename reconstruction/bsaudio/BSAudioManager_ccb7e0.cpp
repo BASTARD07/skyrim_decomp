@@ -16,8 +16,9 @@
 // CI hash: 0xccc670 ?Functionccc670@BSAudioManager@@QEAAXI@Z
 // CI hash: 0xccc830 ?Functionccc830@BSAudioManager@@QEAAXI@Z
 // CI hash: 0xccca50 ?Functionccca50@BSAudioManager@@QEAAXI@Z
-// BSAudioManager, ComposeMessage, SOUND_MSG, Play, Unk5, Unk6, Unk7, Unk26, Unk30, Unk48: from BSAudioManager_ccb540.h, labelled there
+// BSAudioManager, ComposeMessage, SOUND_MSG, Play, Unk5, Unk6, Unk7, Unk26, Unk30, Unk48: from bsaudio/BSAudioManager_ccb540.h, labelled there
 // g_zeroPoint331c458: from gamebryo/nimain/NiQuatTransform.h, labelled there
+// a_soundID: GUESS(low)
 // Adapted bodies: none
 #include "BSAudioManager_ccb7e0.h"
 
