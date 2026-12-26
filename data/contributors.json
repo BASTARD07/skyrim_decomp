@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1060,
-      "matched_bytes": 137799
+      "verified_matches": 1061,
+      "matched_bytes": 137993
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -162,6 +162,15 @@
       "label": null,
       "verified_matches": 90,
       "matched_bytes": 2032
+    },
+    "hondasasimo": {
+      "handle": "hondasasimo",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 200
     },
     "ichxorya": {
       "handle": "ichxorya",
