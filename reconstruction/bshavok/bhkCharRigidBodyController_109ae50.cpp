@@ -15,19 +15,17 @@ void bhkCharRigidBodyController::GetPositionImpl(TransformData::Vector& a_pos, b
     if (charRigidBody.GetRigidBody()) {
         TransformData::Vector turnedOffset = _mm_load_ps(g_vector19ba670.quad);  // starts as the zero vector
         TransformData::Frame  transform;
-        {
-            WorldLock worldLock(GetWorld(), WorldLockMode::kRead);
-            if (g_setting20d24e0.data.b && charRigidBody.GetRigidBody()->GetWorld() && !charRigidBody.GetRigidBody()->GetWorld()->Functionb5b240()) {
-                const hkpRigidBody* body = charRigidBody.GetRigidBody();
-                body->motion.Functionb4f5a0(body->GetWorld()->sub_140A7CAF0(), transform);
-            } else {
-                transform = charRigidBody.GetRigidBody()->motion.transform;
-            }
-            if (a_applyCenterOffset) {
-                VectorTransforms::TransformDirection_aa7180(&turnedOffset, &transform.basis, &kCenterOffset);
-            }
-            a_pos = TransformData::Difference(transform.origin, turnedOffset);
+        WorldLock worldLock(GetWorld(), WorldLockMode::kRead);
+        if (g_setting20d24e0.data.b && charRigidBody.GetRigidBody()->GetWorld() && !charRigidBody.GetRigidBody()->GetWorld()->Functionb5b240()) {
+            const hkpRigidBody* body = charRigidBody.GetRigidBody();
+            body->motion.Functionb4f5a0(body->GetWorld()->sub_140A7CAF0(), transform);
+        } else {
+            transform = charRigidBody.GetRigidBody()->motion.transform;
         }
+        if (a_applyCenterOffset) {
+            VectorTransforms::TransformDirection_aa7180(&turnedOffset, &transform.basis, &kCenterOffset);
+        }
+        a_pos = TransformData::Difference(transform.origin, turnedOffset);
     } else {
         a_pos = _mm_load_ps(g_vector19ba670.quad);  // the zero vector
     }

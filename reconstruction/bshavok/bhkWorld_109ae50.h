@@ -180,7 +180,8 @@ public:
         return body ? &body->collidable : nullptr;
     }
 
-    // The filter the body collides with. It stays empty without a physics body or without collision data.
+    // The filter the body collides with. It stays empty without a physics body. NOTE: original; the collision data are asked for first and the body once
+    // more, though the first already answers it. The merged bshavok/bhkRigidBody.h has the same method, as this whole class follows it.
     CFilter GetCollisionFilter() const
     {
         const hkpLinkedCollidable* collidable = GetCollidable();
