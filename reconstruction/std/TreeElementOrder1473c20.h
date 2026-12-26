@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; an explicit instantiation of the compiler's standard header template.
 // TreeElementOrder1473c20, a_left, a_right: GUESS(low) STANDIN; the type of the comparison does not show in the compared code
+// shorter, order: GUESS(low)
 // TreeElement1343410, TreeArray1343410, TextSpan1343410, Compare, name, text, length, heap, count, data, a_other: from unmapped/support/TreeArray1343410_1343410.h, labelled there
 // CompareBytes_1473b20: from unmapped/support/FreeFunction_1473b20.h, labelled there
 #pragma once
