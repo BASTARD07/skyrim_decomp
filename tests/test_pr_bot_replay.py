@@ -25,6 +25,8 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
+from check_source_digest import fresh_closure  # noqa: E402
+from digest_v2 import tu_digest  # noqa: E402
 import pr_bot  # noqa: E402
 import prereview  # noqa: E402
 
@@ -1410,6 +1412,42 @@ class HashJobTests(Replay):
         self.assertTrue(head)
 
 
+class BrokenIncludeTests(Replay):
+    """A PR that leaves an include unresolved is held by itself, not counted as a bot error (#5193)."""
+
+    def test_a_deleted_header_that_a_newer_unit_on_main_includes_is_said_on_the_pr(self):
+        self.w.move_main({'reconstruction/fx/Shared.h': '// shared\n'})
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        git(self.w.src, 'rm', '-q', 'reconstruction/fx/Shared.h')
+        self.w.push_to_pr(7, {})
+        self.w.move_main({'reconstruction/fx/Newer.cpp': '#include "Shared.h"\n'})
+
+        def affected_accepted(bot, units, files, functions):
+            pr_bot.check_source_digest.fresh_closure(bot.tree, 'reconstruction/fx/Newer.cpp')
+            return {}, []
+        with mock.patch.object(ReplayBot, 'affected_accepted', affected_accepted):
+            log = self.w.poll(self.bot, times=4)
+        self.assertFalse(self.merged(7), log)
+        self.assertEqual(len(self.w.sticky(7)), 1, log)
+        self.assertIn('Shared.h', self.w.sticky(7)[0])
+        self.assertIn('Merge current main', self.w.sticky(7)[0])
+        self.assertNotIn('bot-error', log + self.w.sticky(7)[0])
+        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(8), log)
+
+    def test_only_an_include_fault_that_the_prs_files_explain_is_its_authors(self):
+        fault = ValueError('reconstruction/a/Main.h: #include "Gone.h" cannot be resolved inside the repository')
+        removed = [dict(filename='reconstruction/a/Gone.h', status='removed')]
+        renamed = [dict(filename='reconstruction/a/New.h', previous_filename='reconstruction/a/Gone.h', status='renamed')]
+        includer = [dict(filename='reconstruction/a/Main.h', status='added')]
+        other = [dict(filename='reconstruction/a/Other.h', status='removed')]
+        for files in (removed, renamed, includer):
+            self.assertIn('Gone.h', pr_bot.include_rejection(fault, files))
+        self.assertIsNone(pr_bot.include_rejection(fault, other))
+        self.assertIsNone(pr_bot.include_rejection(ValueError('invalid literal for int()'), includer))
+
+
 class RejectedHeadTests(Replay):
     def test_a_rejected_head_is_said_once_and_never_looked_at_again_until_a_push(self):
         self.w.make_pr(7, {unit_path(0x1000): 'int Nothing() { return 0; }\n'})
@@ -1542,7 +1580,7 @@ class MainMovesTests(Replay):
         self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
         self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
 
-    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+    def land_after_main_is_merged_into_the_branch(self):
         base_unit = unit(0x1000)
         self.w.move_main({unit_path(0x1000): base_unit})
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000, '// pr note\n')})
@@ -1560,11 +1598,19 @@ class MainMovesTests(Replay):
         text = git(self.w.origin, 'show', f'main:{unit_path(0x1000)}')
         self.assertIn('// main note', text)
         self.assertIn('// pr note', text)
-        # A merge commit in the history takes the plain squash; its records are written afterwards, with the maps
-        # the tree clean removed bound again.
-        self.assertEqual(self.w.github.merges, [7])
-        self.assertTrue(self.w.bound)
+        self.assertTrue(self.w.bound)  # the maps the tree clean removed are bound again for the records
         self.assertIn(f'reports/{BUILD}/0x1000.json', self.w.main_files())
+
+    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+        self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [])  # source and records in one push, not the plain squash
+        self.assertIn(f'reports/{BUILD}/0x1000.json',
+                      git(self.w.origin, 'show', '--name-only', '--format=', 'main^1').split())
+
+    def test_a_history_that_may_not_enter_main_takes_the_plain_squash_and_records_afterwards(self):
+        with mock.patch.object(pr_bot.Bot, 'history_problem', return_value='merge-commit'):
+            self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [7])
 
     def test_a_conflict_in_a_function_body_is_left_to_the_author_and_said_once(self):
         self.w.move_main({unit_path(0x1000): unit(0x1000)})
@@ -1992,6 +2038,55 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.reviewers.calls, [])
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
+
+    def ci_compiled(self, digest=None, verdict='pass'):
+        """CI's finished run says it compiled `digest`; without one, exactly what the bot's own tree holds."""
+        self.bot.precheck = lambda *args, **kw: {}
+
+        def host1(number, head, functions, state, *rest):
+            own = tu_digest(self.bot.tree, fresh_closure(self.bot.tree, unit_path(0x1000)))
+            state.set('ci', {'rows': {str(0x1000): {'source_sha256': digest or own}}})
+            return {r: verdict for r in functions}
+        self.bot.host1 = host1
+
+    def test_a_ci_run_of_an_older_main_is_seen_before_the_compare(self):
+        self.ci_compiled('0' * 64)
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(self.w.compiled, [])
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+
+    def test_a_ci_run_of_the_same_source_is_compared_on_the_head_as_it_is(self):
+        self.ci_compiled()
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+        self.assertTrue(self.merged(7))
+
+    def test_the_compare_does_not_wait_for_an_unfinished_ci_run(self):
+        self.ci_compiled('0' * 64)
+        self.w.ci.runs[self.old][-1]['status'] = 'in_progress'
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+
+    def test_a_failed_lookup_of_the_ci_run_leaves_the_pr_to_the_normal_course(self):
+        self.ci_compiled('0' * 64)
+        self.bot.latest_hash_run = mock.Mock(side_effect=pr_bot.Stop('gh failed'))
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+
+    def test_the_compare_goes_on_when_main_cannot_be_merged_or_the_ci_run_has_another_verdict(self):
+        for verdict, merges in (('pass', pr_bot.OLD_BASE_MERGES), ('regressed', 0), ('fail', 0)):
+            with self.subTest(verdict=verdict):
+                self.setUp()
+                self.ci_compiled('0' * 64, verdict)
+                self.w.state(self.bot, 7).set('old_base_merges', [time.time()] * merges)
+                self.run_pr()
+                self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+                self.assertEqual(self.branch(), self.old)
 
     def refresh(self):
         return self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7))
