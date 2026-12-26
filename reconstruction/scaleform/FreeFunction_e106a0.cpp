@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_d_gs.cpp:7
 // 0xe106a0 Scaleform::Render::ResizeImageRow<PixelFilterRGBA32>
 // CI hash: 0xe106a0 ??$ResizeImageRow@UPixelFilterRGBA32@Render@Scaleform@@@Render@Scaleform@@YAXPEAEIHPEBEIPEBHAEBUPixelFilterRGBA32@01@AEBVImageFilterLut@01@@Z
-// Labels: FreeFunction_e106a0.h.
 // Adapted bodies: <ResizeImageRow>, from src/f4staging/f4blk_142420000_d_gs.cpp (0x14242d1b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_e106a0.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and main's declarations through the included headers, among them reconstruction/unmapped/support/FreeFunction_e61000.h).
+// Source exposure: mixed (the pinned image listing; community declarations and main's declarations through the included headers, among them reconstruction/unmapped/support/FreeFunction_e61000.h and reconstruction/thirdparty/scaleform/GString_cff530.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

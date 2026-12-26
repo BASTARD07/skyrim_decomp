@@ -9,7 +9,6 @@
 // 0xe1e140 PathDataDecoder<FlatPathData>::ReadEdge
 // CI hash: 0xe1daf0 ?ReadEdge@?$PathDataDecoder@UPagedPathData@@@@QEBAIIPEAH@Z
 // CI hash: 0xe1e140 ?ReadEdge@?$PathDataDecoder@UFlatPathData@@@@QEBAIIPEAH@Z
-// Labels: PathDataDecoder_e1daf0.h.
 // Adapted bodies: <ReadEdge>, from src/f4staging/f4blk_142300000_e_gs.cpp (0x14230efa0) and src/f4staging/f4blk_142300000_f_gs.cpp (0x14230f5f0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "PathDataDecoder_e1daf0.h"
 
