@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, CrashLogger layouts, executable RTTI, sibling game code, the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger layouts, run-time type names, sibling game code, the pinned image listing).
 // Code origin: adapted from the sibling bodies named below; declarations are stand-ins with names from the sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Stand-in declarations: NiRTTI, NiObjectNET, NiAVObject, NiTimeController, NiInterpController, NiMultiTargetTransformController.

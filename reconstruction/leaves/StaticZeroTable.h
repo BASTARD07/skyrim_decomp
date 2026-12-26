@@ -39,7 +39,7 @@ struct StaticScatterMap {
         BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<K>, N> Traits;
     typedef typename Traits::EntryType EntryType;
 
-    // BSTScatterTableKernel (bscore/BSTScatterTableKernel_12b7770.h) declares no constructor; this one starts its three counts.
+    // BSTScatterTableKernel declares no constructor; this one starts its three counts.
     struct Kernel : public BSTScatterTableKernel<Traits> {
         // Starts the counts at zero.
         Kernel() {
