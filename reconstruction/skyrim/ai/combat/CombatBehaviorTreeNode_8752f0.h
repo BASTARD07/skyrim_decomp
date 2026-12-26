@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorTreeNode, name, parent, children: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// The type of CombatBehaviorTreeNode::name is OBSERVED: the tree builders in CombatBehaviorTree_8c4bd0.h assign an engine string to it.
 // CombatBehaviorTreeNode::~CombatBehaviorTreeNode, ChildArray, data, size, pad2C: GUESS(low)
 #pragma once
 

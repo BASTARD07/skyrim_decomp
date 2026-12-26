@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeRangedMovement, CombatBehaviorStrafe, CombatBehaviorChildSelector: EXE_RTTI
-// CombatBehaviorContextRangedMovement: STANDIN EXE_RTTI; the class of the tree's context, its members are not declared here
+// CombatBehaviorContextRangedMovement: STANDIN EXE_RTTI; the class of the tree's context; of its members only the function this tree asks is declared here
 // Function8c3e70, Function8f3650, RandomNode, a_actor, a_name, a_chance, a_node: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, GetNode, CombatBehaviorTreeNode, CreateLink, CreateContextNode, Func, MemberFunc: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // kText_1964258, kText_1964270, kText_1964288, kText_195a908, kText_195a9b8, kText_19642a8, kText_19642b8, kText_195b6e8, kText_195c0b8, kText_19642c8, kText_19642e0, kText_19642f0, kText_195aa04, kText_19642f8: GUESS(low)
@@ -61,7 +61,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_8c4bd0::CreateNode<CombatBehaviorFall
 class CombatBehaviorTreeRangedMovement : public CombatBehaviorTree_8c4bd0
 {
 public:
-    // Adds a node that is entered with the given chance.
+    // guess from its arguments: adds a node that is entered with the given chance
     static TreeBuilder RandomNode(const char* a_name, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(Actor*), CombatBehaviorTree::CombatBehaviorAttacker>> a_chance, CombatBehaviorTreeNode* a_node);  // callee at 0x880fb0
 
     void BuildTree() override;  // 00, compared: 0x8c4bd0

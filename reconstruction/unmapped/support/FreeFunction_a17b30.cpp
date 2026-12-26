@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a17b30.h"
 
-// Binds 10 native functions.
+// Binds the 10 native functions of the script class Location. The name of this function is ours, labelled in the header.
 void RegisterLocationNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
 {
     using namespace BSScript;

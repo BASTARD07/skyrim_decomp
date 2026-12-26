@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a3cb40.h"
 
-// Binds 13 native functions.
+// Binds the 13 native functions of the script class ActorBase. The name of this function is ours, labelled in the header.
 void RegisterActorBaseNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
 {
     using namespace BSScript;

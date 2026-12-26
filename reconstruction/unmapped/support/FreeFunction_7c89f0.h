@@ -29,9 +29,9 @@ class ActorHandlerTable_7c89f0 :
         BSTScatterTableHeapAllocator<IHandlerFunctor<Actor, BSFixedStringCI>>, 256>>
 {
 public:
-    ~ActorHandlerTable_7c89f0();
+    ~ActorHandlerTable_7c89f0();  // declared only; runs when the one manager is destroyed at the end of the program
 
-    // Stores a maker under a name, over any maker the name already has.
+    // guess from its name and arguments: stores a maker under a name
     bool SetAtImpl_7cfae0(const BSFixedStringCI& arKey, IBSTCreator<IHandlerFunctor<Actor, BSFixedStringCI>>* const& arValue, NoOpPreviousValueFunctor_7cfae0& arPreviousValue);
 
     EntryType* pSentinel;                           // 0010

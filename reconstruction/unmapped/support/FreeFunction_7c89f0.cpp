@@ -8,7 +8,8 @@
 #include "FreeFunction_7c89f0.h"
 
 // Registers the makers of all handlers of the actors' animation events, once. Each handler class is the one the run-time
-// type information of its maker names; for StopMountCameraHandler and RagdollStartHandler the text is another name.
+// type information of its maker names. In the image the texts registered for StopMountCameraHandler and RagdollStartHandler
+// are not the names of their classes.
 void RegisterActorHandlers_7c89f0()
 {
     static AutoRegisterCreator<WeaponRightSwingHandler, ActorHandlerManager_7c89f0> weaponRightSwingHandler(kText_193a9f8);
