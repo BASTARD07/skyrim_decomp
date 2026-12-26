@@ -61,7 +61,7 @@ public:
     std::uint32_t actorRef;                     // 2770
     std::uint32_t unk2774;                      // 2774
 };
-static_assert(sizeof(BipedAnim) == 0x2778, "a biped is freed as 0x2778 bytes");
+static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
 namespace AnimationSystemUtils
 {

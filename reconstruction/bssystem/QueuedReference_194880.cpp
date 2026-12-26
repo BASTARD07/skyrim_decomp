@@ -19,7 +19,7 @@ void QueuedReference::CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHo
         if (ProjectToLoadA[0].QLength() != 0) {
             AnimationSystemUtils::QueuedReferenceAnimationTask task(aspHolder, ProjectToLoadA, kProjectCount, kPriority);
             task.AttemptForceProcess();
-            // The cited sibling body declares the pointer first and fills it afterwards too.
+            // The parts of the body have graphs of their own.
             BSTSmartPointer<BipedAnim> biped;
             biped = aspHolder->GetBiped2();
             if (biped) {

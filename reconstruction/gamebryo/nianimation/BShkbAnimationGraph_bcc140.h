@@ -86,8 +86,8 @@ public:
     virtual void Unk_02();                                         // 02
     virtual void Init(const char* apParams, BSFadeNode* apRoot);  // 03
 
-    std::int32_t uiSource;  // 08; the index of the float slot
-    void*        spTarget;  // 10
+    std::uint32_t uiSource;  // 08; the index of the float slot
+    void*         spTarget;  // 10
 };
 
 // Gives controllers the scene objects their float slots name.
@@ -100,7 +100,7 @@ public:
 
     BSContainer::ForEachResult operator()(BShkNonTransformController* apController) const
     {
-        if (apController && static_cast<std::uint32_t>(apController->uiSource) < uiFloatSlots) {
+        if (apController && apController->uiSource < uiFloatSlots) {
             BShkNonTransformController::ConstructionInfo cinfo(pSkeleton->floatSlots[apController->uiSource]);
             cinfo.pRoot = pRoot;
             apController->Init(cinfo.Params, cinfo.pRoot);

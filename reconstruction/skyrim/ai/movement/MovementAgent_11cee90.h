@@ -9,7 +9,7 @@
 // pRegisterInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingSolution: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only its name is used
 // fLastParameter, eState, spRequest, spPath, IsUsingDetailedPath, arfRetDistance, MovementAgentPathFollowerStandard::PickPathStartIdle, spStoredIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IMovementQueryPathFollowing::Function11cee90, MovementAgentPathFollowerStandard::Function11cee90, lock, kLastPathState, kPathState13, unk*, Slot*: GUESS(low)
+// IMovementQueryPathFollowing::Function11cee90, MovementAgentPathFollowerStandard::Function11cee90, lock, kFirstPathState, kLastPathState, kPathState13, unk*, Slot*: GUESS(low)
 // PathIdleData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only its name is used
 // BSIntrusiveRefCounted, BSReadWriteLock, BSTSmartPointer, IMovementInterface, IMovementState: from the included headers, labelled there
 #pragma once
@@ -77,6 +77,7 @@ class MovementAgentPathFollowerStandard :
     public IMovementHandlerAgent         // 040
 {
 public:
+    static constexpr std::uint32_t kFirstPathState = 1;
     static constexpr std::uint32_t kLastPathState = 8;
     static constexpr std::uint32_t kPathState13 = 13;
 

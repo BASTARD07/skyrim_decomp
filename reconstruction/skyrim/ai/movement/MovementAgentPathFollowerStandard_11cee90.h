@@ -62,5 +62,5 @@ static_assert(offsetof(BSPathingSolution, bIncompletePath) == 0xA8, "BSPathingSo
 
 inline bool MovementAgentPathFollowerStandard::IsUsingDetailedPath() const
 {
-    return ((eState >= 1 && eState <= kLastPathState) || eState == kPathState13) && spPath && spPath->GetNumNodes() != 0;
+    return ((eState >= kFirstPathState && eState <= kLastPathState) || eState == kPathState13) && spPath && spPath->GetNumNodes() != 0;
 }

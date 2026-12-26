@@ -23,7 +23,7 @@ bool ShadowSceneNode::UpdateQueuedObjectLighting(NiAVObject* a_root, ShadowScene
     }
 
     bool          result = true;
-    std::uint32_t i = 0;  // set here in the cited fnv_decomp body too, before the kind of node is known
+    std::uint32_t i = 0;  // the place of the next child to look at
     NiSwitchNode* switchNode = node->AsSwitchNode();
     if (switchNode) {
         NiAVObject* child = switchNode->GetActiveChild();

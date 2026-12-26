@@ -1,13 +1,15 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; the pinned image listing).
-// Code origin: drafted from the pinned image listing before the cited sibling bodies were read; names from them are labelled;
-// AngleDifference has the body of the merged unit unmapped/support/FreeFunction_4728f0.cpp
+// Code origin: drafted from the pinned image listing before the cited sibling body of CheckAim was read; names from it are labelled. GetAngleDelta is adapted from the cited fnv_decomp body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x80a0b0 CombatAimController::CheckAim
-// Adapted bodies: AngleDifference, from AngleDifference4728f0 in that merged unit; GetAngleDelta, at f4_decomp src/f4staging/f4blk_1406c0000_7_f2.cpp:12, has the same cases and also gives the side
+// Adapted bodies: GetAngleDelta, from src/fallout_shared/globalfunc.cpp:2060 of fnv_decomp (CC0-1.0); the merged unmapped/support/FreeFunction_4728f0.cpp has the same cases and gives no direction, the f4_decomp one multiplies the direction in
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc.cpp:2060
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f5.cpp:378
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_7_f2.cpp:12
-// AngleDifference, a_from, a_to, kPi, kTwoPi, kDegreesToHalfRadians, attacker, heading, direction, difference: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_c_f5_mbstarray-nipoint3a-nipoint3copy-nipoint3math-nipoint3ops-nirefobjectctor.cpp:703 resembles GetAngleDelta, an inline one that also gives the direction (found by the origin check; nothing was adapted from it; CC0-1.0)
+// GetAngleDelta, startAngle, targetAngle, pfOutDir, angleDelta: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// kPi, kTwoPi, kDegreesToHalfRadians, attacker, heading, direction, ignoredDirection: GUESS(low)
 #include "CombatAimController_80a0b0.h"
 
 #include <cmath>
@@ -18,22 +20,26 @@ namespace
     constexpr float kTwoPi = 6.2831855f;
     constexpr float kDegreesToHalfRadians = 0.00872664619f;
 
-    // The difference of two directions, brought back towards half a turn on either side.
-    // NOTE: original quirk: above half a turn the sign is lost, the result is the length of the way back. The test for zero
-    // changes nothing here: the same difference in the sibling GetAngleDelta also gives the side, which stays zero without a turn.
-    inline float AngleDifference(float a_from, float a_to)
+    // The turn from one angle to another, the short way round, and its direction: 1 or -1, or 0 without a turn.
+    // NOTE: original quirk: a turn to the other side keeps its minus sign when it is less than half a turn.
+    inline float GetAngleDelta(float startAngle, float targetAngle, float* pfOutDir)
     {
-        float difference = a_to - a_from;
-        if (difference != 0.0f) {
-            if (difference < 0.0f) {
-                if (difference <= -kPi) {
-                    difference += kTwoPi;
+        float angleDelta = targetAngle - startAngle;
+        *pfOutDir = 0.0f;
+        if (angleDelta != 0.0f) {
+            *pfOutDir = 1.0f;
+            if (angleDelta < 0.0f) {
+                if (angleDelta > -kPi) {
+                    *pfOutDir = -1.0f;
+                } else {
+                    angleDelta += kTwoPi;
                 }
-            } else if (difference > kPi) {
-                difference = kTwoPi - difference;
+            } else if (angleDelta > kPi) {
+                *pfOutDir = -1.0f;
+                angleDelta = kTwoPi - angleDelta;
             }
         }
-        return difference;
+        return angleDelta;
     }
 }
 
@@ -47,6 +53,7 @@ bool CombatAimController::CheckAim(float a_maxAngle)
     CombatActorLock attacker(GetAttacker());
     const float heading = static_cast<Character*>(attacker.actor)->Function6add10();
     const NiPoint3 direction = P - attacker.actor->data.location;
-    const float difference = AngleDifference(Functionedbe70(direction), heading);
-    return std::fabs(difference) < a_maxAngle * kDegreesToHalfRadians;
+    float ignoredDirection;
+    const float angleDelta = GetAngleDelta(Functionedbe70(direction), heading, &ignoredDirection);
+    return std::fabs(angleDelta) < a_maxAngle * kDegreesToHalfRadians;
 }

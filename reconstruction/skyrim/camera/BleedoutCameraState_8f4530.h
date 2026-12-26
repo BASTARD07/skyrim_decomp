@@ -9,7 +9,7 @@
 // unk*: GUESS(low)
 // NiPoint2, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, SetCameraHandle, Unk_0A, ProcessWeaponDrawnChange, GetFreeRotationMode, SetFreeRotationMode, UpdateRotation, HandleLookInput, RefHandle, BSTSmartPointer, BGSLoadFormBuffer, BGSSaveFormBuffer, a_nextState, a_buf, a_handle, a_drawn, a_weaponSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots
-// TESCameraState, TESCameraState::camera, TESCameraState::id, PlayerInputHandler, PlayerInputHandler::inputEventHandlingEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ThirdPersonState, TESCameraState, TESCameraState::camera, TESCameraState::id, PlayerInputHandler, PlayerInputHandler::inputEventHandlingEnabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // thirdPersonCameraObj, thirdPersonFOVControl, translation, rotation, posOffsetExpected, posOffsetActual, targetZoomOffset, currentZoomOffset, targetYaw, currentYaw, savedZoomOffset, pitchZoomOffset, collisionPos, collisionPosValid, animatedBoneName, animationRotation, freeRotation, freeRotationEnabled, stateNotActive, toggleAnimCam, applyOffsets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCamera, TESCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerCamera::Function8fb240, PlayerCamera::Function8fa5d0, a_target, a_position, a_flag: GUESS(low)

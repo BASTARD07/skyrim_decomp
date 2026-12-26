@@ -36,7 +36,7 @@ void BGSProcedureFlightGrab::InitActorLocation(BGSProcessContext& arContext, BGS
         TESObjectCELL* cell = target->parentCell;
         TESWorldSpace* worldSpace = target->GetWorldSpace();
         if (IsTaskPoolRequired()) {
-            // The orbit procedure of the first cited file takes the queue into a local too.
+            // The scene must not be changed now, so the move waits in the queue.
             TaskQueueInterface* queue = g_taskQueue3242650;
             queue->Function668bd0(actor, &position, actor->GetHeading(false), false);
         } else {

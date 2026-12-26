@@ -37,7 +37,7 @@ public:
     std::uint16_t sLen;        // 110
     std::uint16_t sMaxLen;     // 112
 };
-static_assert(sizeof(BSStaticStringT<260>) == 0x118, "the size its array destruction passes");
+static_assert(sizeof(BSStaticStringT<260>) == 0x118, "BSStaticStringT size");
 
 namespace BShkbHkxDB
 {

@@ -10,7 +10,7 @@
 // mcaster, P, field_24, combat_control, target, priority1, priority2: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController, attackerHandle, targetHandle, handleCount, cachedAttacker, cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatController::GetAttackerRef: GUESS(low); the names of CombatActorRef.h
-// Slot05, Slot06, Slot09, Slot0A, aimFlags, a_handle, a_actor, a_maxAngle: GUESS(low)
+// Slot05, Slot06, Slot09, Slot0A, aimFlags, aimTimer, a_handle, a_actor, a_maxAngle: GUESS(low)
 // Character: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function6add10: GUESS(low); the name of the merged unit skyrim_shared/actors/Character_6add10.h
 // g_clock324430c: GUESS(low); the name most merged units use for this global

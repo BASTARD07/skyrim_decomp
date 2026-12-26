@@ -78,7 +78,7 @@ namespace BSScript
         std::uint32_t                   unk28;           // 28; counts
         void*                           data;            // 30
     };
-    static_assert(sizeof(ObjectTypeInfo) == 0x38, "an object type is freed as 0x38 bytes");
+    static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
 
     class WritableStringTable
     {

@@ -62,7 +62,7 @@ class hkbEventBase
 public:
     // An event without a payload.
     explicit hkbEventBase(std::int32_t a_id) : id(a_id), payload(nullptr) {}
-    // The cited sibling class writes its copy out too, and so does the event below.
+    // Shares the payload of the other event.
     hkbEventBase(const hkbEventBase& e) : id(e.id), payload(e.payload) {}
 
     std::int32_t     id;       // 00
