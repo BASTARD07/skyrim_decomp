@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations, names from the image's run-time type information through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x53d230 Function53d230

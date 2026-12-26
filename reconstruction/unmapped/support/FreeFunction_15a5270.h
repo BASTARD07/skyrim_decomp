@@ -1,4 +1,4 @@
-// Source exposure: mixed (the 2013 linker map and CrashLogger PDB names through an included header; the pinned image listing).
+// Source exposure: mixed (the 2013 linker map and CrashLogger PDB names through an included header; the pinned image listing; community declarations, names from the sibling decompilations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSFixedString, ClassTypeLeaf17eed0, QClassType, CompactingStoreAccessor_ce4800: declared and labelled in the included headers
