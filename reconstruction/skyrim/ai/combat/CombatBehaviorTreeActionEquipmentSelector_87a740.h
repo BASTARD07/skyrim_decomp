@@ -9,7 +9,7 @@
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateLink, TreeBuilder, ValueNode, ConditionalNode, MemberFunc, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
 // CombatBehaviorDynamicConditionalNode, CombatBehaviorEquipContext, CombatBehaviorRepeat, CombatBehaviorSequence, CombatInventoryItem, EquipItem, Function88ccf0, Function88cde0, Function88ce80, TYPE, ValueChildSelector: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 // CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
-// Adapted bodies: none known. The origin check reports CombatBehaviorTreeNodeEvaluateFunction::CombatBehaviorTreeNodeEvaluateFunction as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410d0000_9_f4.cpp:321 (CC0-1.0)
+// Adapted bodies: none known in this unit; the included CombatBehaviorSavedData.h names its own. The origin check reports CombatBehaviorTreeNodeEvaluateFunction::CombatBehaviorTreeNodeEvaluateFunction as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410d0000_9_f4.cpp:321 (CC0-1.0)
 #pragma once
 
 #include "CombatBehaviorExpression.h"
