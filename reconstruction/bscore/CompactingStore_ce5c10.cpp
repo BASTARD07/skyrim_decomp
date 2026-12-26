@@ -6,7 +6,7 @@
 // CI hash: 0xce5c10 ?RequestCompact@CompactingStore_ce5c10@@QEAA_K_K@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_7_o2.cpp:937
 // Adapted bodies: CompactingStore_ce5c10::RequestCompact.
-#include "CompactingStore.h"
+#include "CompactingStore_ce5c10.h"
 
 // Moves blocks together until there is a free stretch of the wanted size, and returns that stretch's size, or zero.
 std::uint64_t CompactingStore_ce5c10::RequestCompact(std::uint64_t a_amount)

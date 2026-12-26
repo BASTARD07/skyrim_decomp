@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// RegSettingCollection::ReadSetting, Setting_ffae90, DataSize, DataType, SetStringValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// RegSettingCollection_ffae90::ReadSetting, Setting_ffae90, DataSize, DataType, SetStringValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // Type, kBool, kString, Unk01, Unk02, Unk03, Unk04, OpenHandle, CloseHandle, subKey, handle, unk118, value, name, data, storedType, size, kRegSz, kRegBinary, kRegDword, kMaxName, kMaxText, a_setting, a_write, a_value, a_name: GUESS(low); members, parameters and constants
 // strcpy_s: LIBRARY(C runtime); the checked copy
 // RegQueryValueExA, a_dest, a_destSize, a_src, a_key, a_valueName, a_reserved, a_data, a_dataSize: Windows API name with own parameter names
@@ -48,10 +48,10 @@ public:
 static_assert(sizeof(Setting_ffae90) == 0x18, "Setting_ffae90 size");
 
 // The settings that are kept in the registry.
-class RegSettingCollection
+class RegSettingCollection_ffae90
 {
 public:
-    virtual ~RegSettingCollection();            // 00
+    virtual ~RegSettingCollection_ffae90();            // 00
     virtual void Unk01();                       // 01
     virtual void Unk02();                       // 02
     virtual void Unk03();                       // 03
@@ -64,4 +64,4 @@ public:
     void*         handle;         // 110
     std::uint64_t unk118[2];      // 118
 };
-static_assert(sizeof(RegSettingCollection) == 0x128, "RegSettingCollection size");
+static_assert(sizeof(RegSettingCollection_ffae90) == 0x128, "RegSettingCollection_ffae90 size");

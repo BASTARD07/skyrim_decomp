@@ -1,15 +1,15 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: RegSettingCollection::ReadSetting.
+// Code origin: adapted from the sibling decompilation; adapted bodies: RegSettingCollection_ffae90::ReadSetting.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xffae90 RegSettingCollection::ReadSetting
-// CI hash: 0xffae90 ?ReadSetting@RegSettingCollection@@UEAA_NAEAVSetting_ffae90@@@Z
+// 0xffae90 RegSettingCollection_ffae90::ReadSetting
+// CI hash: 0xffae90 ?ReadSetting@RegSettingCollection_ffae90@@UEAA_NAEAVSetting_ffae90@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cf7800.cpp:1
-// Adapted bodies: RegSettingCollection::ReadSetting.
-#include "RegSettingCollection.h"
+// Adapted bodies: RegSettingCollection_ffae90::ReadSetting.
+#include "RegSettingCollection_ffae90.h"
 
 // Reads a setting's value from the registry. The key is opened for this if it is not open yet, and closed again.
-bool RegSettingCollection::ReadSetting(Setting_ffae90& a_setting)
+bool RegSettingCollection_ffae90::ReadSetting(Setting_ffae90& a_setting)
 {
     bool        ok = false;
     const char* name = a_setting.name;
