@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Stand-in for hkMemoryAllocator with buffer deallocation at vtable slot 4.
+// Stand-in for a memory allocator with buffer deallocation at vtable slot 4.
 class Allocator_c480e0
 {
 public:
@@ -20,7 +20,7 @@ public:
 
 extern Allocator_c480e0 g_heapAllocator_c480e0;
 
-// Stand-in for hkArray<std::uint32_t> layout with its owning destructor.
+// Stand-in for a 32-bit element array layout with its owning destructor.
 struct Array_c480e0
 {
     ~Array_c480e0()
@@ -41,14 +41,14 @@ struct Array_c480e0
 };
 static_assert(sizeof(Array_c480e0) == 0x10, "Array_c480e0 size");
 
-// Stand-in for hkBaseObject providing the base vtable restored at destructor exit.
+// Stand-in base object providing the base vtable restored at destructor exit.
 class BaseObj_c480e0
 {
 public:
     virtual ~BaseObj_c480e0() {}  // 00
 };
 
-// Stand-in for a Havok object owning two 32-bit element arrays and a base subobject.
+// Stand-in object owning two 32-bit element arrays and a base subobject.
 class HavokObj_c480e0
 {
 public:

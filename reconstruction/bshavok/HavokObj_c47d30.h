@@ -60,7 +60,7 @@ struct ByteArray_c47d30
 };
 static_assert(sizeof(ByteArray_c47d30) == 0x10, "ByteArray_c47d30 size");
 
-// Stand-in base object whose destructor restores the hkBaseObject vtable.
+// Stand-in base object whose destructor restores the base vtable.
 class BaseObj_c47d30
 {
 public:

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (the pinned image listing; its run-time type information; CrashLogger PDB name; Address Library name).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x117e3b0 GFxZlibSupport::CreateZlibFile
 // Adapted bodies: none

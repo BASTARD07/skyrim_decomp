@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB layout hints).
 // Code origin: original reconstruction from the pinned image listing.
 // UnequipArmorFunctor_23f9f0: EXE_RTTI STANDIN; UnequipArmorFunctor
-// Visit, BGSBipedObjectForm_23f9f0, FillsBipedSlot, ActorEquipManager_23f9f0, UnequipObject, formType: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; ActorEquipManager
+// Visit, BGSBipedObjectForm_23f9f0, FillsBipedSlot, ActorEquipManager_23f9f0, UnequipObject, formType, bipedObjectSlots, armorType: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; ActorEquipManager
 // ArmorForm_23f9f0, InventoryEntry_23f9f0, g_actorEquipManager_23f9f0, GetDefaultSlot_23f9f0, bipedModel, object, slotMask, actor, unk00, unk1B, a_slotMask, a_entry, a_actor, a_object, a_extraData, a_count, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotToReplace: GUESS(low)
 #pragma once
 
@@ -12,10 +12,13 @@
 // Stand-in for the biped object component on an armor form.
 struct BGSBipedObjectForm_23f9f0
 {
+    virtual ~BGSBipedObjectForm_23f9f0();
     bool FillsBipedSlot(std::uint32_t a_slotMask) const;
 
-    std::uint8_t unk00[0x18];  // 00
+    std::uint32_t bipedObjectSlots;  // 08
+    std::uint32_t armorType;         // 0C
 };
+static_assert(sizeof(BGSBipedObjectForm_23f9f0) == 0x10, "BGSBipedObjectForm_23f9f0 size");
 
 // Stand-in for an armor form carrying its form type and embedded biped component.
 struct ArmorForm_23f9f0

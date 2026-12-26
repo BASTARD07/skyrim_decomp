@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// FormatRuns_e444c0, Unit_e444c0, Functione44730, Functione45d40, Functione444c0, unk00, data, length, unk10, formats, unk40, modId, a_startPos, a_len, a_endPos: GUESS(low)
+// FormatRuns_e444c0, Unit_e444c0, Functione44730, Functione45d40, Functione444c0, runs, runCount, runCapacity, unk18, data, length, unk10, formats, unk40, modId, a_startPos, a_len, a_endPos: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,7 +12,10 @@ struct FormatRuns_e444c0
 {
     void Functione44730(std::size_t a_startPos, std::size_t a_len);
 
-    std::uint8_t unk00[0x20];  // 00
+    void*         runs;         // 00
+    std::size_t   runCount;     // 08
+    std::size_t   runCapacity;  // 10
+    std::uint64_t unk18;        // 18
 };
 static_assert(sizeof(FormatRuns_e444c0) == 0x20, "FormatRuns_e444c0 size");
 

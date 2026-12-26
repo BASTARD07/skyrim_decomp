@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB layout hints).
 // Code origin: original reconstruction from the pinned image listing.
 // hkbEvaluateExpressionModifier_ae0b00, hkbBindable_ae0b00, hkReferencedObject_ae0b00, RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkbEvaluateExpressionModifier
-// HeapAllocator_ae0b00, HeapAllocatorStorage_ae0b00, SubObject38_ae0b00, RefPtr_ae0b00, IndexArray_ae0b00, g_heapAllocator_ae0b00, BufFree, vftable, ptr, sub38, ref50, ref58, indices, data, size, capacityAndFlags, unk00, a_ptr, a_numBytes, Slot0, Slot1, Slot2, Slot3: GUESS(low)
+// HeapAllocator_ae0b00, HeapAllocatorImpl_ae0b00, GetAllocator_ae0b00, SubObject38_ae0b00, RefPtr_ae0b00, IndexArray_ae0b00, g_heapAllocator_ae0b00, BufFree, ptr, sub38, ref50, ref58, indices, data, size, capacityAndFlags, unk00, a_ptr, a_numBytes, Slot0, Slot1, Slot2, Slot3: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,19 +11,24 @@
 class HeapAllocator_ae0b00
 {
 public:
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void BufFree(void* a_ptr, std::int32_t a_numBytes) = 0;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void BufFree(void* a_ptr, std::int32_t a_numBytes);
 };
 
-struct HeapAllocatorStorage_ae0b00
+class HeapAllocatorImpl_ae0b00 : public HeapAllocator_ae0b00
 {
-    void* vftable;  // 00
 };
 
-extern HeapAllocatorStorage_ae0b00 g_heapAllocator_ae0b00;
+extern HeapAllocatorImpl_ae0b00 g_heapAllocator_ae0b00;
+
+// Returns the global heap allocator through its base interface reference.
+inline HeapAllocator_ae0b00& GetAllocator_ae0b00()
+{
+    return g_heapAllocator_ae0b00;
+}
 
 class hkReferencedObject_ae0b00
 {
@@ -58,7 +63,7 @@ struct IndexArray_ae0b00
     {
         size = 0;
         if (capacityAndFlags >= 0) {
-            reinterpret_cast<HeapAllocator_ae0b00*>(&g_heapAllocator_ae0b00)->BufFree(
+            GetAllocator_ae0b00().BufFree(
                 data,
                 (capacityAndFlags & 0x3FFFFFFF) * static_cast<std::int32_t>(sizeof(std::uint16_t)));
         }

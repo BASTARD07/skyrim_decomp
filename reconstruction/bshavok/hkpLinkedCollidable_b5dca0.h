@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB layout hints).
 // Code origin: original reconstruction from the pinned image listing.
-// hkpLinkedCollidable_b5dca0, hkpCollidable_b5dca0, hkpCdBody_b5dca0, hkpTypedBroadPhaseHandle_b5dca0, m_shape, m_shapeKey, m_motion, m_parent, m_ownerOffset, m_forceCollideOntoPpu, m_shapeSizeOnSpu, m_broadPhaseHandle, m_boundingVolumeData, m_allowedPenetrationDepth, m_collisionEntries, m_id, m_type, m_objectQualityType, m_collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkpLinkedCollidable
-// BoundingVolumeData_b5dca0, CollisionEntryArray_b5dca0, SetOwner, data, size, capacityAndFlags, unk00, a_shape, a_motion, a_type, a_owner: GUESS(low)
+// hkpLinkedCollidable_b5dca0, hkpCollidable_b5dca0, hkpCdBody_b5dca0, hkpTypedBroadPhaseHandle_b5dca0, m_shape, m_shapeKey, m_motion, m_parent, m_ownerOffset, m_forceCollideOntoPpu, m_shapeSizeOnSpu, m_broadPhaseHandle, m_boundingVolumeData, m_allowedPenetrationDepth, m_collisionEntries, m_id, m_type, m_objectQualityType, m_collisionFilterInfo, m_min, m_expansionMin, m_expansionShift, m_max, m_expansionMax, m_numChildShapeAabbs, m_capacityChildShapeAabbs, m_childShapeAabbs, m_childShapeKeys: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkpLinkedCollidable
+// BoundingVolumeData_b5dca0, CollisionEntryArray_b5dca0, SetOwner, data, size, capacityAndFlags, unk1F, unk24, a_shape, a_motion, a_type, a_owner: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,7 +36,18 @@ static_assert(sizeof(hkpTypedBroadPhaseHandle_b5dca0) == 0x0C, "hkpTypedBroadPha
 struct BoundingVolumeData_b5dca0
 {
     BoundingVolumeData_b5dca0();
-    std::uint8_t unk00[0x38];  // 00
+
+    std::uint32_t  m_min[3];                   // 00
+    std::uint8_t   m_expansionMin[3];          // 0C
+    std::uint8_t   m_expansionShift;           // 0F
+    std::uint32_t  m_max[3];                   // 10
+    std::uint8_t   m_expansionMax[3];          // 1C
+    std::uint8_t   unk1F;                      // 1F
+    std::uint16_t  m_numChildShapeAabbs;       // 20
+    std::uint16_t  m_capacityChildShapeAabbs;  // 22
+    std::uint32_t  unk24;                      // 24
+    void*          m_childShapeAabbs;          // 28
+    std::uint32_t* m_childShapeKeys;           // 30
 };
 static_assert(sizeof(BoundingVolumeData_b5dca0) == 0x38, "BoundingVolumeData size");
 

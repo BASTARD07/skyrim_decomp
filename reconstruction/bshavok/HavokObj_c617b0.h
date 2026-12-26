@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// HavokObj_c617b0, StringResult_c617b0, StringMap_c617b0, DuplicateString_c617b0, InternString, GetWithDefault, Insert, value, stringMap, unk00, a_value, a_str, a_key, a_default: GUESS(low)
+// HavokObj_c617b0, StringResult_c617b0, StringMap_c617b0, DuplicateString_c617b0, InternString, GetWithDefault, Insert, value, entries, numElems, hashMod, stringMap, unk00, a_value, a_str, a_key, a_default: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,8 +17,12 @@ struct StringMap_c617b0
 {
     const char* GetWithDefault(const char* a_key, const char* a_default);
     void Insert(const char* a_key, const char* a_value);
-    std::uint8_t unk00[0x10];  // 00
+
+    void*        entries;   // 00
+    std::int32_t numElems;  // 08
+    std::int32_t hashMod;   // 0C
 };
+static_assert(sizeof(StringMap_c617b0) == 0x10, "StringMap_c617b0 size");
 
 const char* DuplicateString_c617b0(const char* a_str);
 

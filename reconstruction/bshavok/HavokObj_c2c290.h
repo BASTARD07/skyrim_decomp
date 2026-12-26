@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-// Stand-in for hkStringPtr used to receive a parsed attribute value.
+// Stand-in for a tagged string pointer used to receive a parsed attribute value.
 class StringPtr_c2c290
 {
 public:

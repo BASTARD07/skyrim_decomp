@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB name hints).
 // Code origin: original reconstruction from the pinned image listing.
-// writeString: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkStreamWriter_aaf830, StringLength_aaf830, kNullText_aaf830, Unk_01, Unk_02, Unk_03, Write, a_text, a_buf, a_count: GUESS(low) STANDIN
+// hkStreamWriter_aaf830, writeString: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkStreamWriter
+// StringLength_aaf830, kNullText_aaf830, Unk_01, Unk_02, Unk_03, Write, a_text, a_buf, a_count: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

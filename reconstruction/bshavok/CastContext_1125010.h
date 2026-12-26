@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing.
-// Shape_1125010, CdBody_1125010, Output_1125010, FilterSub_1125010, FilterOwner_1125010, AgentEntry_1125010, Dispatcher_1125010, CastContext_1125010, Function1125010, shape, type, fraction, unk00, unk08, unk10, unk18, unk28, unk2B0, filter, output, bodyA, typeIndex, dispatcher, a_body, a_out, a_bodyA, a_bodyB: GUESS(low)
+// Shape_1125010, CdBody_1125010, Output_1125010, FilterSub_1125010, FilterOwner_1125010, AgentEntry_1125010, Dispatcher_1125010, CastInput_1125010, CastContext_1125010, Function1125010, shape, type, fraction, unk00, unk08, unk10, unk18, unk28, unk2B0, filter, output, bodyA, typeIndex, input, dispatcher, a_body, a_out, a_bodyA, a_bodyB: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -64,6 +64,12 @@ struct Dispatcher_1125010
 static_assert(offsetof(Dispatcher_1125010, matrix) == 0x2B0, "matrix offset");
 static_assert(offsetof(Dispatcher_1125010, agents) == 0xAC0, "agents offset");
 
+// Stand-in cast input subobject whose first member is the collision dispatcher.
+struct CastInput_1125010
+{
+    Dispatcher_1125010* dispatcher;  // 00
+};
+
 // Stand-in cast context holding filter, output, primary body, type index, and dispatcher input.
 class CastContext_1125010
 {
@@ -76,10 +82,10 @@ public:
     CdBody_1125010*      bodyA;        // 28
     std::int32_t         typeIndex;    // 30
     std::uint8_t         unk34[0x0C];  // 34
-    Dispatcher_1125010*  dispatcher;   // 40
+    CastInput_1125010    input;        // 40
 };
 static_assert(offsetof(CastContext_1125010, filter) == 0x18, "filter offset");
 static_assert(offsetof(CastContext_1125010, output) == 0x20, "output offset");
 static_assert(offsetof(CastContext_1125010, bodyA) == 0x28, "bodyA offset");
 static_assert(offsetof(CastContext_1125010, typeIndex) == 0x30, "typeIndex offset");
-static_assert(offsetof(CastContext_1125010, dispatcher) == 0x40, "dispatcher offset");
+static_assert(offsetof(CastContext_1125010, input) == 0x40, "input offset");

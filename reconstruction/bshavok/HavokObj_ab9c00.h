@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Stand-in for hkResult returned via hidden pointer.
+// Stand-in for a status value returned via hidden pointer.
 struct Result_ab9c00
 {
     Result_ab9c00() {}

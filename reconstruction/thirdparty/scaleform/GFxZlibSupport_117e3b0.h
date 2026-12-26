@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB name).
+// Source exposure: mixed (the pinned image listing; its run-time type information; CrashLogger PDB name; Address Library name).
 // Code origin: original reconstruction from the pinned image listing.
 // GFxZlibSupport: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN
 // CreateZlibFile: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

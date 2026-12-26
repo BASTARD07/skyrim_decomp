@@ -2,19 +2,24 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // GFxMovieDefImpl_d83400, WaitForFrame: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; GFxMovieDefImpl
-// Mutex_d83400, WaitCondition_d83400, LoadUpdateSync_d83400, MovieLoadState_d83400, MovieLoadData_d83400, MovieBindData_d83400, MutexLocker_d83400, Lock, Unlock, Wait, unk00, mutex, waitCondition, loadState, framesLoaded, unkDC, sync, state, loadData, bindData, a_mutex, a_delay, a_frame: GUESS(low)
+// Mutex_d83400, WaitCondition_d83400, LoadUpdateSync_d83400, MovieLoadState_d83400, MovieLoadData_d83400, MovieBindData_d83400, MutexLocker_d83400, Lock, Unlock, Wait, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, mutex, waitCondition, loadState, framesLoaded, unkDC, sync, state, loadData, bindData, a_mutex, a_delay, a_frame: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// Stand-in mutex with Lock and Unlock methods.
+// Stand-in mutex wrapping a critical section with Lock and Unlock methods.
 struct Mutex_d83400
 {
     void Lock();
     void Unlock();
 
-    std::uint8_t unk00[0x28];  // 00
+    void*         debugInfo;       // 00
+    std::int32_t  lockCount;       // 08
+    std::int32_t  recursionCount;  // 0C
+    void*         owningThread;    // 10
+    void*         lockSemaphore;   // 18
+    std::uint64_t spinCount;       // 20
 };
 static_assert(sizeof(Mutex_d83400) == 0x28, "Mutex_d83400 size");
 

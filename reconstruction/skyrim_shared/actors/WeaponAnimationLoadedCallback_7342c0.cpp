@@ -15,7 +15,6 @@ void WeaponAnimationLoadedCallback_7342c0::OnLoaded(void*, AnimRequest_7342c0* a
     *callbackSlot = nullptr;
     Actor_7342c0* target = actor;
     std::uint32_t state = target->actorState2;
-    target->vtable->UpdateWeaponState(
-        target,
-        (((state & 0xE0u) >= 0x60u) || ((static_cast<std::uint8_t>(state) & 0xE0u) == 0x40u)) ? true : false);
+    target->UpdateWeaponState(
+        ((state & 0xE0u) >= 0x60u) || ((static_cast<std::uint8_t>(state) & 0xE0u) == 0x40u));
 }

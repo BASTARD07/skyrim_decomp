@@ -10,7 +10,7 @@
 extern "C" std::uint32_t g_routerTlsSlot_b2e070;
 extern "C" void* (*const g_tlsGetValue_b2e070)(std::uint32_t a_slot);
 
-// Stand-in for hkMemoryRouter exposing the heap allocator pointer.
+// Stand-in for a thread-local memory router exposing the heap allocator pointer.
 struct MemoryRouter_b2e070
 {
     std::uint8_t unk00[0x58];  // 00

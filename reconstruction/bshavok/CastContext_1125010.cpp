@@ -13,8 +13,8 @@ float CastContext_1125010::Function1125010(CdBody_1125010* a_body)
     if (shapeB && bodyA != a_body) {
         bool enabled;
         if (*filter->sub.IsCollisionEnabled(&enabled, bodyA, a_body)) {
-            const std::uint8_t agentIdx = dispatcher->matrix[typeIndex][shapeB->type];
-            dispatcher->agents[agentIdx].linearCast(bodyA, a_body, &dispatcher, output);
+            const std::uint8_t agentIdx = input.dispatcher->matrix[typeIndex][shapeB->type];
+            input.dispatcher->agents[agentIdx].linearCast(bodyA, a_body, &input, output);
         }
     }
     return output->fraction;
