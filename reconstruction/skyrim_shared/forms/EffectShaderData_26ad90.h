@@ -20,7 +20,7 @@
 // particleShaderAnimatedEndFrame, particleShaderAnimatedLoopStartFrame, particleShaderAnimatedLoopStartVariance, particleShaderAnimatedFrameCount, particleShaderAnimatedFrameCountVariance, fillTextureEffectTextureScaleU: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fillTextureEffectTextureScaleV: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectShaderData::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared with 32 bits there, but only its first byte is read from the file
-// EffectShaderData::particleShaderInitialVelocity, EffectShaderData::particleShaderAcceleration: GUESS(low); each stands for three numbers that the community headers name separately
+// EffectShaderData::particleShaderInitialVelocity, EffectShaderData::particleShaderAcceleration, EffectShaderData::fillTextureEffectColorKeyScales, EffectShaderData::fillTextureEffectColorKeyTimes: GUESS(low); each stands for three numbers that the community headers name separately
 // NiPoint3: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there; that three numbers are a point is a guess
 // EffectShaderData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a plain 32-bit value here, a set of named flags there
 // EffectShaderData::sceneGraphEmitDepthLimit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared with 32 bits there, but only 16 bits are converted here
@@ -206,12 +206,26 @@ struct EffectShaderData
     BGSSoundDescriptorForm* ambientSound;                                     // 140
     Color                   fillTextureEffectColorKey2;                       // 148
     Color                   fillTextureEffectColorKey3;                       // 14C
-    float                   fillTextureEffectColorKeyScaleTimeColorKey1Scale; // 150
-    float                   fillTextureEffectColorKeyScaleTimeColorKey2Scale; // 154
-    float                   fillTextureEffectColorKeyScaleTimeColorKey3Scale; // 158
-    float                   fillTextureEffectColorKeyScaleTimeColorKey1Time;  // 15C
-    float                   fillTextureEffectColorKeyScaleTimeColorKey2Time;  // 160
-    float                   fillTextureEffectColorKeyScaleTimeColorKey3Time;  // 164
+    union
+    {
+        float fillTextureEffectColorKeyScales[3];  // 150
+        struct
+        {
+            float fillTextureEffectColorKeyScaleTimeColorKey1Scale;  // 150
+            float fillTextureEffectColorKeyScaleTimeColorKey2Scale;  // 154
+            float fillTextureEffectColorKeyScaleTimeColorKey3Scale;  // 158
+        };
+    };
+    union
+    {
+        float fillTextureEffectColorKeyTimes[3];  // 15C
+        struct
+        {
+            float fillTextureEffectColorKeyScaleTimeColorKey1Time;  // 15C
+            float fillTextureEffectColorKeyScaleTimeColorKey2Time;  // 160
+            float fillTextureEffectColorKeyScaleTimeColorKey3Time;  // 164
+        };
+    };
     float                   colorScale;                                       // 168
     float                   birthPositionOffset;                              // 16C
     float                   birthPositionOffsetVariance;                      // 170

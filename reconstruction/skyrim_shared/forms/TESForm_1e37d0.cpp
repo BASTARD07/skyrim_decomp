@@ -100,8 +100,8 @@ void TESForm::LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
         reader.ReadForm(data->ambientSound);
         reader.Read(data->fillTextureEffectColorKey2);
         reader.Read(data->fillTextureEffectColorKey3);
-        reader.ReadNumbers(&data->fillTextureEffectColorKeyScaleTimeColorKey1Scale, 3);
-        reader.ReadNumbers(&data->fillTextureEffectColorKeyScaleTimeColorKey1Time, 3);
+        reader.ReadNumbers(data->fillTextureEffectColorKeyScales, 3);
+        reader.ReadNumbers(data->fillTextureEffectColorKeyTimes, 3);
         reader.Read(data->colorScale);
         reader.Read(data->birthPositionOffset);
         reader.Read(data->birthPositionOffsetVariance);

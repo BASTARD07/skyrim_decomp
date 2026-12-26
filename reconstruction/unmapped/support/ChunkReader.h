@@ -1,5 +1,5 @@
-// Source exposure: mixed (a community class name; the pinned image listing; the New Vegas sibling source through bscore/ByteOrder.h).
-// Code origin: the class and its templates were moved here from unmapped/support/ChunkReader_1462a0.h, so that a unit with another NiColor can use them; the added members are original, from the pinned image listing.
+// Source exposure: mixed (the community name NiPoint3; the pinned image listing; the New Vegas sibling source through bscore/ByteOrder.h).
+// Code origin: the class and its templates were moved here from unmapped/support/ChunkReader_1462a0.h, so that skyrim_shared/forms/TESForm_1e37d0.cpp can use them too; the added members are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ChunkReader, ChunkReader::~ChunkReader, Read, ReadPoint, ReadNumbers, ReadForm, ReadByte, ReadPadded, SkipByte, Has, id, i, a_data, a_values, a_count, a_form, a_value, a_size, data, next, size, unk18, swapBytes: GUESS(low) STANDIN
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the three numbers of 0x1cec70 are a point is a guess
@@ -112,6 +112,7 @@ inline void ChunkReader::ReadForm(T*& a_form)
         if (swapBytes) {
             ByteOrder::Swap(id);
         }
+        // Presumably the id waits in the place of the pointer until the forms are linked.
         a_form = reinterpret_cast<T*>(static_cast<std::uintptr_t>(id));
         next += sizeof(id);
     }
