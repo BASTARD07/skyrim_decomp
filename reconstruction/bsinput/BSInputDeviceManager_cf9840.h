@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis.
 // Code origin: original reconstruction from pinned-image observations.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSInputDeviceManager: STANDIN GUESS(low)
 // BSInputDeviceManager::Functioncf9840: GUESS(low)
 // BSInputDeviceManager::device, InputDeviceViewcf9840: GUESS(low)
