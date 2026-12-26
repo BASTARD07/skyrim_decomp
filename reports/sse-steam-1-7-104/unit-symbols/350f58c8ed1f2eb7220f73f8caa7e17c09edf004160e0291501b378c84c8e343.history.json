@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/350f58c8ed1f2eb7220f73f8caa7e17c09edf004160e0291501b378c84c8e343.json",
+  "versions": [
+    {
+      "sha256": "350f58c8ed1f2eb7220f73f8caa7e17c09edf004160e0291501b378c84c8e343",
+      "base": null,
+      "added": [
+        "??0hkbTransitionEffect@@QEAA@AEBV0@@Z",
+        "??0hkbNode@@QEAA@AEBV0@@Z",
+        "??_7hkbTransitionEffect@@6B@"
+      ]
+    }
+  ]
+}
