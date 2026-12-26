@@ -5887,17 +5887,26 @@ class Bot:
         return [] if shown.returncode else verdicts.rules_in_force(shown.stdout.decode(errors='replace'))
 
     def history_problem(self, base, head):
-        """Why the PR's own commits may not enter main, or None. A merge publishes every one of them."""
+        """Why the PR's own commits may not enter main, or None. A merge publishes every one of them.
+
+        A merge of main into the branch is compared with its parent on main: whatever it holds beyond main, also a
+        hand-made conflict resolution, is in that difference. Any other merge is refused.
+        """
         out = self.run(['git', 'rev-list', '--reverse', '--parents', f'{base}..{head}'], cwd=self.root).stdout.decode()
         for line in out.splitlines():
             commit, *parents = line.split()
-            if len(parents) != 1:
+            before = parents[0] if len(parents) == 1 else None
+            if len(parents) == 2:
+                before = next((parent for parent in parents if self.run(
+                    ['git', 'merge-base', '--is-ancestor', parent, base], check=False, cwd=self.root).returncode == 0),
+                    None)
+            if before is None:
                 return 'merge-commit'
-            names = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', parents[0], commit],
+            names = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', before, commit],
                              cwd=self.root).stdout.decode(errors='replace').split('\0')
             if any(n and not in_scope(n) for n in names):
                 return 'scope'
-            if self.leakgrep(parents[0], commit)[0]:
+            if self.leakgrep(before, commit)[0]:
                 return 'leak'
             if self.leakgrep_text(self.run(['git', 'log', '-1', '--format=%B', commit], cwd=self.root).stdout.decode(errors='replace')):
                 return 'leak'
