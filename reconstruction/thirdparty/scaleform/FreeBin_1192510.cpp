@@ -13,8 +13,8 @@ void FreeBin_1192510::VisitUnused(SegVisitor_1192510* visitor, std::size_t shift
 {
     for (std::size_t i = 0; i < BinSize; ++i)
     {
-        visitUnusedNode(ListBin1.Roots[i], visitor, shift, cat);
-        visitUnusedNode(ListBin2.Roots[i], visitor, shift, cat);
-        visitUnusedInTree(TreeBin1.Roots[i], visitor, shift, cat);
+        visitUnusedNode(listRoots1[i], visitor, shift, cat);
+        visitUnusedNode(listRoots2[i], visitor, shift, cat);
+        visitUnusedInTree(treeRoots[i], visitor, shift, cat);
     }
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESCondition_4a6ce0::MoveConditionItem.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -8,7 +8,7 @@
 // Adapted bodies: TESCondition_4a6ce0::MoveConditionItem.
 #include "TESCondition_4a6ce0.h"
 
-// Adapted from the sibling decompilation.
+// Moves one item of the list a place down or up; CrashLogger names this TESCondition::MoveConditionItem.
 bool TESCondition_4a6ce0::MoveConditionItem(TESConditionItem_4a6ce0* apCondItem, bool abDown)
 {
     bool bResult = false;

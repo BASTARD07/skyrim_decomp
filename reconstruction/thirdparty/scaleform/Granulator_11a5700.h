@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Granulator_11a5700::freeSegment, Accessor, AddrChild, AddrParent, AlignShift, Allocator, Buffer, ClearLinks, Filler, FindEqual, Footprint, Free, FreeSeg, GetChild, GetChildPtr, GetKey, GetMinSize, GetNext, GetParent, GetPrev, Gives, Granularity, HasRealloc, HdrCapacity, HdrList, HdrPageSize, HeadBytes, Headers, KeyBits, MaxAlign, MinAlign, MinSize, PushBack, PushFront, ReleaseSegment, Remove, Root, SetChild, SetNext, SetParent, SetPrev, Size, T, UseCount, UsedSeg, a, alignSize, and, back, bits, c, freeSegment, getSegBase, getSegSize, hasHeaders, hdrPage, hdrSeg, hdrSize, header, hptr, i, is, its, key, n, node, once, p, pNext, pPrev, pSysAlloc, page, ptr, ret, seg, segSize, segment, self, size, tailBytes, that, unk00, unk31, unused, vf00, vf01, vf02, vf03, vf04, what: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// Granulator_11a5700::freeSegment, Accessor, AddrChild, AddrParent, AlignShift, Allocator, Buffer, ClearLinks, Filler, FindEqual, Footprint, Free, FreeSeg, GetChild, GetKey, GetMinSize, GetNext, GetParent, GetPrev, Gives, Granularity, HasRealloc, HdrCapacity, HdrList, HdrPageSize, HeadBytes, Headers, KeyBits, MaxAlign, MinAlign, MinSize, PushBack, PushFront, ReleaseSegment, Remove, Root, SetChild, SetNext, SetParent, SetPrev, Size, T, UseCount, UsedSeg, a, alignSize, and, back, bits, c, freeSegment, getSegBase, getSegSize, hasHeaders, hdrPage, hdrSeg, hdrSize, header, hptr, i, is, its, key, n, node, once, p, pNext, pPrev, pSysAlloc, page, ptr, ret, seg, segSize, segment, self, size, tailBytes, that, unk00, unk31, unused, vf00, vf01, vf02, vf03, vf04, what: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // AllocLite_11a5700, Granulator_11a5700, HdrPage_11a5700, List2_11a5700, ListNode_11a5700, List_11a5700, RadixTree_11a5700, SegListAccessor_11a5700, SegTreeAccessor_11a5700, SysAllocPaged_11a5700, TreeSeg_11a5700: GUESS(low); gives a segment back, and its header page once that is unused
 #pragma once
 
@@ -132,7 +132,6 @@ public:
         static std::size_t GetKey(const TreeSeg_11a5700* n) { return std::size_t(n->Buffer); }
         static TreeSeg_11a5700* GetChild(TreeSeg_11a5700* n, std::size_t i) { return n->AddrChild[i]; }
         static const TreeSeg_11a5700* GetChild(const TreeSeg_11a5700* n, std::size_t i) { return n->AddrChild[i]; }
-        static TreeSeg_11a5700** GetChildPtr(TreeSeg_11a5700* n, std::size_t i) { return &n->AddrChild[i]; }
         static TreeSeg_11a5700* GetParent(TreeSeg_11a5700* n) { return n->AddrParent; }
         static const TreeSeg_11a5700* GetParent(const TreeSeg_11a5700* n) { return n->AddrParent; }
         static void SetParent(TreeSeg_11a5700* n, TreeSeg_11a5700* p) { n->AddrParent = p; }
