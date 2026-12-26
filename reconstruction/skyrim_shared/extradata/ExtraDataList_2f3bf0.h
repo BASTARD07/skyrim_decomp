@@ -4,13 +4,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_f_f4.cpp:92 (names only; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:40617 resembles ExtraDataList::IsEmpty (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/extradatalist.cpp:408 (names only; CC0-1.0)
 // BSExtraData, BaseExtraList: EXE_RTTI
 // BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataType, kStartingPosition, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetExtraDataUnsafe, ExtraDataList::GetLocation, ExtraDataList::RemoveExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetEditorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::RemoveExtra, ExtraDataList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ExtraDataList::GetLeveledItem: GUESS(low); the names the merged units for these addresses use
-// BGSLocation, Actor, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
+// BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // a_extra, a_destroy, guard: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 #pragma once
@@ -20,10 +21,7 @@
 
 #include "bscore/BSReadWriteLock.h"
 
-class Actor;
 class BGSLocation;
-template <class T>
-class BSPointerHandle;
 
 enum class ExtraDataType
 {

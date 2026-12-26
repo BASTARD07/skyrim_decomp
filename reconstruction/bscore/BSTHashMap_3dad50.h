@@ -120,7 +120,7 @@ public:
     // How many entries are used.
     std::uint32_t Count() const { return _capacity - _free; }
 
-    // Gives the first used entry.
+    // Gives the first used entry. The body is that of begin in the merged bscore/BSTScatterTable436e90.h.
     iterator begin() const
     {
         iterator     first(nullptr, nullptr);

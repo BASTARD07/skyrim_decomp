@@ -6,7 +6,7 @@
 // TESObjectWEAP::weight (in its TESWeightForm there), BGSAttackData::event, BGSAttackData::data, AttackData, damageMult, attackChance, attackSpell, AttackData::flags, attackAngle, strikeAngle, staggerOffset, attackType, knockDown, recoveryTime, staminaMult, AttackFlag, AttackFlag::kBashAttack, AttackFlag::kPowerAttack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEntryPoint, BGSEntryPoint::HandleEntryPoint, a_entryPoint, a_perkOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the entry point call is not variadic here
 // kModPowerAttackStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BGSEntryPoint::ENTRY_POINTS there
-// a_weapon, a_value, g_powerBashStamina20a7bd8, g_bashStamina20a7bc0, g_staminaWeaponMult20a7ef0, g_staminaWeaponBase20a7ed8, g_staminaScale20a7f08: GUESS(low)
+// a_weapon, a_value, bash, g_powerBashStamina20a7bd8, g_bashStamina20a7bc0, g_staminaWeaponMult20a7ef0, g_staminaWeaponBase20a7ed8, g_staminaScale20a7f08: GUESS(low)
 // g_unarmedWeapon31df2c0: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_866b20.h
 // unk030, unk34: GUESS(low); regions no code here reads
 // ActorValueOwner: from skyrim_shared/actors/ActorValueOwner_69ff80.h; Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; TESBoundObject: from skyrim_shared/forms/TESForm_3f2180.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; Setting: from bsmain/Setting_116fda0.h; labelled there

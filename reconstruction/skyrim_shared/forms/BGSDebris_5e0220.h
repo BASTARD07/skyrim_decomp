@@ -2,6 +2,7 @@
 // Code origin: declarations only, except the one-line accessor, which has its name from the sibling source
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006a0000_o2.cpp:60122 resembles BGSDebris::GetData (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/magicshaderhiteffect.cpp:1155 (calls BGSDebris::GetData; names only; CC0-1.0)
 // BGSDebris: EXE_RTTI
 // BGSDebrisData, percentage, BGSDebrisData::flags, fileName, BGSDebris::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDebris::GetData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

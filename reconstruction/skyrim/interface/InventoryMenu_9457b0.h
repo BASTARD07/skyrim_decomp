@@ -18,7 +18,7 @@
 // The handle of the reference that owns the items, or the empty handle.
 inline ObjectRefHandle InventoryChanges::GetOwnerHandle() const
 {
-    return ObjectRefHandle(owner ? owner->CreateRefHandle().handle : g_invalidHandle219e55c);
+    return owner ? ObjectRefHandle(owner->CreateRefHandle().handle) : ObjectRefHandle();
 }
 
 class ItemList

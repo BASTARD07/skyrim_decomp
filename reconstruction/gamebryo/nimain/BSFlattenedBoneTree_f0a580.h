@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_4_f4.cpp:446
 // Adapted bodies: FindBoneByTransformVisitor::operator() from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_4_f4.cpp:446 (CC0-1.0); this game's bone reference holds a plain pointer and there is no separate found flag
 // BSVisit, BSVisitControl, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in RE/B/BSVisit.h
-// kSkipChildren, BSVisit::TraverseScenegraphAVObjects, apAVObject, visitor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kSkipChildren, BSVisit::TraverseScenegraphAVObjects, apAVObject, visitor, eControl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_flattenedBoneTreeRTTI331d718: GUESS(low); the type of the bone tree, because its members are read right after the test
 // pworldTransform, pfromChild, arOutBoneRef, apObject (all four in FindBoneByTransformVisitor here), BSFlattenedBoneRef, BSFlattenedBoneRef::spBaseObj, BSFlattenedBoneRef::iBone: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FindBoneByTransformVisitor, a_base, a_bone, found, tree, index, node, count: GUESS(low); the sibling visitor has no name of its own

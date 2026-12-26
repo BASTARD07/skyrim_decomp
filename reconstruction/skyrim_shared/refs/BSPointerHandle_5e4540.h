@@ -11,7 +11,7 @@
 // BSHandleRefObject: EXE_RTTI; its base is that of the type information
 // BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, BSHandleRefObject::kRefCountMask, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out, BSPointerHandleSmartPointer, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: STANDIN GUESS(low); the names the merged BSPointerHandleLookup.h uses
-// g_invalidHandle219e55c, a_object, index, age, entry: GUESS(low); the global as in the merged unit skyrim/magic/CommandEffect_5c48a0.h
+// value_type, Manager, g_invalidHandle219e55c, a_object, index, age, entry: GUESS(low); the global as in the merged unit skyrim/magic/CommandEffect_5c48a0.h
 // NiRefObject, NiRefObject::DeleteThis: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
 #pragma once
 
@@ -62,7 +62,7 @@ public:
     // Names nothing.
     BSPointerHandle() : handle(g_invalidHandle219e55c) {}
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR and 0x17e4b0 for Actor
-    // Holds a number that is known already.
+    // Holds a number that is known already. The community handle has this constructor too.
     explicit BSPointerHandle(std::uint32_t a_handle) : handle(a_handle) {}
 
     bool operator==(const BSPointerHandle& a_rhs) const { return handle == a_rhs.handle; }

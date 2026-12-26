@@ -5,15 +5,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_3_f4.cpp:153 (names only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_2_f4.cpp:182 resembles SpellData::GetSpell (found by the origin check; nothing was adapted from it; CC0-1.0)
 // The merged skyrim_shared/forms/TESForm.h has the same form class, but next to an extra data list without members and a magic item without its base classes; the units that need those include this header.
-// TESForm, TESObject, TESBoundObject, TESBoundAnimObject, TESFullName, TESModel, TESModelTextureSwap, BGSKeywordForm, BGSMenuDisplayObject, BGSPreloadable, BGSDestructibleObjectForm, BGSEquipType, TESDescription, TESSpellList, BGSSkinForm, BGSBipedObjectForm, BGSAttackDataForm: EXE_RTTI
+// TESForm, TESObject, TESBoundObject, TESBoundAnimObject, TESFullName, TESModel, BGSKeywordForm, BGSMenuDisplayObject, BGSPreloadable, BGSDestructibleObjectForm, BGSEquipType, TESDescription, TESSpellList, BGSSkinForm, BGSBipedObjectForm, BGSAttackDataForm: EXE_RTTI
 // InitializeDataComponent, ClearDataComponent, CopyComponent, InitializeData, ClearData, Load, LoadPartial, LoadEdit, CreateDuplicateForm, AddChange, RemoveChange, FindInFileFast, CheckSaveGame, SaveGame, LoadGame, InitLoadGame, FinishLoadGame, Revert, InitItemImpl, GetDescriptionOwnerFile, GetSavedFormType, GetFormDetailedString, GetKnown, GetRandomAnim, GetPlayable, IsHeadingMarker, GetDangerous, QHasCurrents, GetObstacle, QIsLODLandObject, GetOnLocalMap, GetMustUpdate, SetOnLocalMap, GetIgnoredBySandbox, SetDelete, SetAltered, SaveObjectBound, LoadObjectBound, IsBoundObject, IsObject, IsMagicItem, IsWater, AsReference1, AsReference2, GetRefCount, GetTextForParsedSubTag, Copy, BelongsInGroup, CreateGroupData, GetFormEditorID, SetFormEditorID, IsParentForm, IsParentFormTree, IsFormTypeChild, Activate, SetFormID, GetObjectTypeName, QAvailableInGame, a_rhs, a_mod, a_createEditorID, a_arg2, a_changeFlags, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_type, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_id, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESForm.h, as in the merged declarations/TESForm.h
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, ActorCharacter, Package, FormList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, FORM, FORM_GROUP, BGSSaveFormBuffer, BGSLoadFormBuffer, TESObjectREFR, BGSKeyword, BGSEquipSlot, TESObjectARMO, BGSAttackDataMap, DestructibleObjectData, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // NiNPShortPoint3, x, y, z, BOUND_DATA, boundMin, boundMax, boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
+// fullName, model, textures, addons, numTextures, numAddons, keywords, numKeywords, menuDispObject, BGSDestructibleObjectForm::data, equipSlot, fileOffset, descriptionText, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, skin, BIPED_MODEL::bipedObjectSlots, BIPED_MODEL::armorType (both in BGSBipedObjectForm here), attackDataMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the pointers to tables are kept plain, SpellData is nested in TESSpellList there
 // SpellData::GetSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm::GetFile, TESForm::AddCompileIndex, a_idx, a_file, TESObject::Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk34, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
+// FormID, TESForm::unk1B, TESForm::unk1C, unk24, unk2C, unk14, a_index, Unk_3C to Unk_52: GUESS(low)
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 #pragma once
 
@@ -182,15 +182,6 @@ public:
     std::uint32_t  unk24;        // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
-
-class TESModelTextureSwap : public TESModel
-{
-public:
-    void*         alternateTextures;     // 28
-    std::uint32_t numAlternateTextures;  // 30
-    std::uint32_t unk34;                 // 34
-};
-static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
 class BGSKeywordForm : public BaseFormComponent
 {

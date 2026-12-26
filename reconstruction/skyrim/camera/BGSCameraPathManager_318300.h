@@ -11,7 +11,7 @@
 // BGSCameraPath::AllowsNoShots: GUESS(low); the callee tests the top bit of the path flags, kAllowNoShots in RE/B/BGSCameraPath.h
 // NiFormArray::GetFormAt, NiFormArray::data, NiFormArray::capacity: CRASHLOGGER_PDB(59818@2026.10.24); the layout of its NiFormArray type
 // NiFormArray::formCount, a_index: GUESS(low); as in the merged unit skyrim/camera/BGSCameraPath_316990.h
-// CAMERA_SHOT_DATA::unk00, BGSCameraPath::unk20: GUESS(low)
+// CAMERA_SHOT_DATA::unk00, BGSCameraPath::unk20, searching: GUESS(low)
 // TESForm, TESModel: from skyrim_shared/forms/TESForm_3f2180.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; labelled there
 #pragma once
 

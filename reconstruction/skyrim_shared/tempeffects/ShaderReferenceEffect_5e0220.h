@@ -3,19 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/magicshaderhiteffect.cpp:1155
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_1_o2.cpp:401
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402feba0.cpp:186 resembles ModelHandle::ModelHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_e_f4.cpp:742 resembles ModelHandle::~ModelHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 resembles AddModel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d00000_7_f4_mbstarray-nipoint3copy-nipoint3.cpp:33 resembles AddModel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ShaderReferenceEffect, ReferenceEffect, TESEffectShader: EXE_RTTI; partial views
 // effectData, EffectShaderData::addonModels (TESEffectShader::addonModels here), ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetAddonModels: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// ModelHandle, modelRequests: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// modelRequests: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RequestModel2: CRASHLOGGER_PDB(59818@2026.10.24)
 // Callee20c650: declared in the included merged header unmapped/support/Owner21eab0_21eab0.h
-// ShaderReferenceEffect::Function5e0220, ModelEntry, entry, kNoError, unk020, unk048, unk090, a_path, a_handle, a_args, a_other, a_array, index: GUESS(low)
+// ShaderReferenceEffect::Function5e0220, kNoError, kNoIndex, unk020, unk048, unk090, a_path, a_handle, a_args, a_array, index: GUESS(low)
 // AddModel: GUESS(low); the Add of the merged bscore/BSTArray_3aa130.h with an element that is moved instead of built
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_3aa130.h; BGSDebris: from skyrim_shared/forms/BGSDebris_5e0220.h; ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_784ad0.h; labelled there
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_3aa130.h; BGSDebris: from skyrim_shared/forms/BGSDebris_5e0220.h; ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_784ad0.h; ModelHandle: from bssystem/ModelHandle_5e0220.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,6 +22,7 @@
 #include <new>
 
 #include "bscore/BSTArray_3aa130.h"
+#include "bssystem/ModelHandle_5e0220.h"
 #include "skyrim_shared/forms/BGSDebris_5e0220.h"
 #include "skyrim_shared/tempeffects/ReferenceEffect_784ad0.h"
 #include "unmapped/support/Owner21eab0_21eab0.h"
@@ -49,22 +49,8 @@ struct ArgsType
 };
 static_assert(sizeof(ArgsType) == 0xC, "ArgsType size");
 
-class ModelEntry;
-
-// Keeps a model of the model database in use. Callee20c650 gives a model back and accepts null.
-class ModelHandle
-{
-public:
-    ModelHandle() : entry(nullptr) {}
-
-    // Takes the model over from the other handle.
-    ModelHandle(ModelHandle&& a_other) : entry(a_other.entry) { a_other.entry = nullptr; }
-
-    ~ModelHandle() { Callee20c650(entry); }
-
-    ModelEntry* entry;  // 00
-};
-static_assert(sizeof(ModelHandle) == 0x8, "ModelHandle size");
+// Gives the model back. Callee20c650 does that and accepts null.
+inline ModelHandle::~ModelHandle() { Callee20c650(entry); }
 
 // Moves a model into a new last element of the array; without room it stays where it is.
 inline void AddModel(BSTArray<ModelHandle, BSTArrayHeapAllocator>& a_array, ModelHandle&& a_handle)

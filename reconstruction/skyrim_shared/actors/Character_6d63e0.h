@@ -8,7 +8,7 @@
 // IsPermanentSpell, type: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kEveryActorAbility: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BGSDefaultObjectManager.h
 // BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24); the class is a partial view
-// a_spell, a_index, unk14: GUESS(low)
+// a_spell, a_index, actorRace, unk14: GUESS(low)
 // Actor: from skyrim_shared/refs/TESObjectREFR_69ff80.h; SpellItem, SpellType: from skyrim_shared/magic/MagicItem_6d63e0.h; SpellData, TESSpellList: from skyrim_shared/forms/TESForm_3f2180.h; TESRace: from skyrim_shared/actors/TESRace_6f6240.h; labelled there
 #pragma once
 

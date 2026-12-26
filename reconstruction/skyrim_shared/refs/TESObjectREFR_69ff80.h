@@ -17,7 +17,7 @@
 // a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_queue3DTasks, a_firstPerson, a_forceRec, a_notEssential, a_object, a_mount, ITEM_REMOVE_REASON, kRemove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged units bsscript/GameFunctions_34d850.h and skyrim_shared/refs/TESObjectREFR.h
 // TESObjectREFR::GetShieldObjectSlot: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under Actor
-// TESObjectREFR::AsActor, TESObjectREFR::Function2e7570, TESObjectREFR::VisitWorn5d5af0, a_light, lock90: GUESS(low); as in the merged units TESObjectREFR_2e7570.h, TESObjectREFR_5d5af0.h and TESObjectREFR_17fcd0.h
+// TESObjectREFR::AsActor, TESObjectREFR::Function2e7570, TESObjectREFR::VisitWorn5d5af0, a_light, lock90: GUESS(low); as in the merged units TESObjectREFR_2e7310.h, TESObjectREFR_2e7570.h, TESObjectREFR_5d5af0.h and TESObjectREFR_17fcd0.h
 // BGSLocation, BipedAnim, BSTSmartPointer, InventoryChanges, NiAVObject, NiLight, BSLight, TESObjectCELL, TESObjectWEAP, TESRace, HighProcessData, MiddleHighProcessData, CombatController, bhkCharacterController, RefrInteraction, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, ActiveEffect, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -36,7 +36,7 @@
 // Actor::Function6abe40, Actor::Function6be200, Actor::Function6d87a0, a_mountActor, a_commander, a_command, a_left: GUESS(low); the Function names as in the merged units for these addresses, where there is one
 // PlayerCharacter::Function748cf0, PlayerCharacter::Function755000, PlayerCharacter::Function941130, a_anim, a_changes: GUESS(low); as in the merged units for these addresses; CrashLogger names 0x748cf0 Is1stPersonBiped
 // PlayerCharacter::Function75dc90, PlayerCharacter::Function75d8a0: GUESS(low)
-// ActorProcess, ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim/ai/ActorProcess_6f5120.h; the community headers call the class AIProcess
+// ActorProcess, ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim/ai/ActorProcess_6e84a0.h; the community headers call the class AIProcess
 // AIProcess::GetCharController, AIProcess::middleHigh, AIProcess::high, AIProcess::currentPackage, AIProcess::unk048, AIProcess::processLevel (all six in ActorProcess here), ActorPackage, ActorPackage::package: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::GetTarget, ActorProcess::GetFollowTarget, ActorProcess::SetPlantedExplosiveFlag, a_set: GUESS(low); as in the merged units for these addresses
 // ActorProcess::Function701e60, ActorProcess::Function726ce0, a_actor, a_commanderHandle, a_commanded: GUESS(low)

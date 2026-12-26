@@ -5,7 +5,7 @@
 // BookMenu::PreDisplay, BookMenu::book, BookMenu::numRenderTargets, BookMenu::pageTexture: CRASHLOGGER_PDB(59818@2026.10.24)
 // RenderTargetManager::SetRenderTarget, RenderTargetManager::SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24); SetRenderTarget is a renderer method there, the object passed is the target manager; the merged body at 0x1015670 leaves out the last parameter, which it does not use and other merged callers pass
 // ImageSpaceManager, ImageSpaceEffectParam, ImageSpaceEffectEnum, ISCopy, RenderTargetManager, RENDER_TARGET, RENDER_TARGET_DEPTHSTENCIL, kBOOK_TEXT_0, kBOOK_TEXT, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_rtManager3335600, g_imageSpaceManager33d40a0: GUESS(low); as in the merged units bsshader/VolumetricLightingDescriptor_15312d0.h and skyrim/interface/BookMenu_9070e0.h
+// g_rtManager3335600, g_imageSpaceManager33d40a0: GUESS(low); as in the merged units bsshader/VolumetricLightingDescriptor_15312d0.h and skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4820.h
 // ImageSpaceManager::Function14ee590, g_setPageMethod196ff60, kTargetMode, a_effect, a_source, a_target, a_param, a_slot, a_mode, a_slice, a_viewport, a_arg4, page, unk50, unk70, unk7C: GUESS(low)
 // IMenu: from skyrim/interface/IMenu_99bbf0.h; SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/BSAnimationGraphManager_5567d0.h; BSGraphics::Renderer: from bsshader/Renderer_1578e50.h; GFxMovieView: from bsscaleform/GFxMovieView_907130.h; GFxValue: from bsscaleform/GFxValue.h; labelled there
 #pragma once

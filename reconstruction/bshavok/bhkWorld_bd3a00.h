@@ -140,7 +140,7 @@ public:
         return havokBody ? &havokBody->collidable : nullptr;
     }
 
-    // The collision filter of the object, or an empty one.
+    // The collision filter of the object, or an empty one. The body is the one this class has in the merged bshavok/bhkRigidBody.h.
     CFilter GetCollisionFilter() const
     {
         const hkpCollidable* const collidable = GetCollidable();

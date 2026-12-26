@@ -19,7 +19,7 @@
 // NiQuaternion::ToRotation, NiMatrix3::SetCol: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as in the merged gamebryo/nimain/NiQuaternion_2fbdf0.h
 // NiQuaternion::SetRotationFromEulerXYZ: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiQuaternion::operator!=, NiQuaternion::Functionef8b30, kSmallestLength, a_t, a_from, a_to, a_rotation, a_column, a_0, a_1, a_2, a_xAngle, a_yAngle, a_zAngle: GUESS(low)
+// NiQuaternion::operator!=, NiQuaternion::Functionef8b30, kSmallestLength, a_t, a_from, a_to, a_rotation, a_column, a_0, a_1, a_2, a_xAngle, a_yAngle, a_zAngle, tx to tzz: GUESS(low)
 #pragma once
 
 #include <cmath>

@@ -12,8 +12,7 @@
 // SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveVariable, a_value, a_formID, a_unusedMetaDataArg, a_swapSize, a_flags: GUESS(low); as in the merged saveload/BGSSaveGameBuffer.h and BGSSaveGameBuffer_639a80.h
 // BSTTuple, first, second, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the copy assignment without a self-assignment test is that of the cited sibling BSTTuple
-// BSReadWriteLock, BSReadLockGuard: declared in bscore/BSReadWriteLock.h
-// g_lock31a5738: GUESS(low); as in the merged bscore/BSReadWriteLock_ef20.h
+// BSReadLockGuard: from bscore/BSReadWriteLock.h; g_lock31a5738: from bscore/BSReadWriteLock_ef20.h; labelled there
 // g_table207b720: GUESS(low); as in the merged bsscript/BSTScatterTableBase_197a0.h, here with the fields of key and value
 // SavedValue29b540, SavedValueTable29b540, kValueSwapSize: GUESS(low)
 // Adapted bodies: BSTTuple::operator= follows the cited sibling (CC0-1.0)
@@ -23,7 +22,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSReadWriteLock.h"
+#include "bscore/BSReadWriteLock_ef20.h"
 #include "bscore/BSTHashMap_3dad50.h"
 
 // Two values kept together.
@@ -51,8 +50,7 @@ static_assert(sizeof(SavedValue29b540) == 0x8, "SavedValue29b540 size");
 // The saved values by form ID.
 using SavedValueTable29b540 = BSTScatterTable<std::uint32_t, SavedValue29b540>;
 
-extern BSReadWriteLock         g_lock31a5738;    // rva: 0x31a5738
-extern SavedValueTable29b540 g_table207b720;  // rva: 0x207b720, guarded by the lock above
+extern SavedValueTable29b540 g_table207b720;  // rva: 0x207b720, guarded by g_lock31a5738
 
 class BGSSaveGameBuffer
 {

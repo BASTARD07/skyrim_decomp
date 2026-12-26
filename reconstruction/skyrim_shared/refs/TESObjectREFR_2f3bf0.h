@@ -5,7 +5,7 @@
 // ExtraStartingPosition: EXE_RTTI
 // FILE_POS_ROT, pos, rot, startPosition, ExtraStartingPosition::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // cell, world, position, startingPosition: GUESS(low)
-// 0x2f3bf0 stands in slot 3C of the class's virtual table; CrashLogger gives this address the name of an unrelated class.
+// The function at 0x2f3bf0 stands in slot 3C of the class's virtual table; CrashLogger gives this address the name of an unrelated class.
 // TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; TESObjectCELL: from skyrim_shared/world/TESObjectCELL_68f2e0.h; TESWorldSpace: from skyrim_shared/world/TESWorldSpace_2f3bf0.h; ExtraDataList, BSExtraData: from skyrim_shared/extradata/ExtraDataList_2f3bf0.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; labelled there
 #pragma once
 

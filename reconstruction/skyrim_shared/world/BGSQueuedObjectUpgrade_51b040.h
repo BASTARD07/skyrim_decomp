@@ -10,7 +10,7 @@
 // Perform, NewBlocks, bBlockExists, pNode, BGSDistantObjectBlock, Attach, BGSTerrainNode, GetChild, hObjects, pChildren, uiFlags, UnloadData, CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSResource, EntryBase, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, uiCtrl, BtoEntry, pData, pEntry, BtoHandle, Release, MoveTo, QEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PushReleased: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of its queue class there
-// apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// apEntry, arTarget, auiIndex, pNew, pOld, pDB, pChild, uiState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_entryDB31eeb80: GUESS(low); the type follows the cited sibling, whose handle uses the database of the object blocks here; merged units call this global g_queuedTaskManager31eeb80 or g_subsystemB31eeb80
 // Function509820, a_queues, a_index: GUESS(low); Push of a stand-in class in the merged unit unmapped/support/Obj509820.h
 // BtoReleaseQueues, kLastUse, kObjects, kChildCount, kObjectStateMask, kObjectState40, kObjectState80, ObjectState, SetObjectState, a_state, a_type, current, expected, done, unk00 to unk44, Unk_01 to Unk_05: GUESS(low)

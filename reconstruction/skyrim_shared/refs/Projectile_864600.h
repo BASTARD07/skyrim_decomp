@@ -13,9 +13,9 @@
 // Projectile::RemoveImpacts, Projectile::GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // remaining: GUESS(low)
 // ActorCause::IncRefCount, ActorCause::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ImpactData, ModelDBHandle, ModelDBHandle::entry, BSSoundHandle::Functioncc9dd0, Projectile::GetDesiredTarget, Projectile::TestFlag, Projectile::HasExplosionTimer, a_bit, QueuedFile::refCount: GUESS(low)
+// ImpactData, BSSoundHandle::Functioncc9dd0, Projectile::GetDesiredTarget, Projectile::TestFlag, Projectile::HasExplosionTimer, a_bit, QueuedFile::refCount: GUESS(low)
 // kActiveInInventoryBit, kProjectileContext, kPhantomContext, unk0B0 to unk1D8, Unk_A2 to Unk_C1: GUESS(low); kActiveInInventoryBit after the flag ACTIVE_IN_INVENTORY of the cited Fallout 4 file, here as a bit number
-// TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; labelled there
+// TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_69ff80.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; ModelHandle: from bssystem/ModelHandle_5e0220.h; labelled there
 #pragma once
 
 #include <cfloat>
@@ -24,6 +24,7 @@
 #include <intrin.h>
 
 #include "bscore/BSSimpleList_3f31b0.h"
+#include "bssystem/ModelHandle_5e0220.h"
 #include "skyrim_shared/refs/TESObjectREFR_69ff80.h"
 
 class BGSExplosion;
@@ -63,16 +64,6 @@ public:
     }
 
     long refCount;  // 08
-};
-
-// Keeps a model of the model database in use. guess: the same kind of handle as ModelHandle in ShaderReferenceEffect_5e0220.h, whose release is a call with
-// the entry; here the destructor is the call.
-class ModelDBHandle
-{
-public:
-    ~ModelDBHandle();  // callee at 0x19adc0
-
-    void* entry;  // 00
 };
 
 class BSSoundHandle
@@ -149,7 +140,7 @@ public:
     std::uint32_t                    unk16C;               // 16C
     EffectSetting*                   avEffect;             // 170
     NiPointer<QueuedFile>            projectileDBFiles;    // 178
-    ModelDBHandle                    muzzleFlashDBHandle;  // 180
+    ModelHandle                      muzzleFlashDBHandle;  // 180
     NiPointer<NiRefObject>           unk188;               // 188
     std::uint32_t                    unk190[4];            // 190
     float                            weaponDamage;         // 1A0

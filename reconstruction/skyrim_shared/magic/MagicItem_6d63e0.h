@@ -9,7 +9,7 @@
 // EffectSetting::kFlag25, EffectSetting::HasFlag25, a_effects: GUESS(low)
 // Effect, EffectItem, magnitude, area, duration, effectItem, baseEffect, Effect::cost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellType, SpellType::kDisease, SpellType::kAbility, SpellType::kAddiction, MagicItem::GetSpellType, MagicItem::Traverse, a_visitor, MagicItem::effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, MagicItemTraversalFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// The merged unit for 0x151d10 calls MagicItem::Traverse VisitEffects, a guessed name.
+// The merged unit for 0x151d10 calls MagicItem::Traverse VisitEffects and its parameter EffectVisitor*, both guessed names.
 // SpellItem::Preload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk0C, unk1A, unk1C, unk20, unk084, Unk_54 to Unk_70: GUESS(low)
 // The base classes: from skyrim_shared/forms/TESForm_3f2180.h; BSSimpleList: from bscore/BSSimpleList_3f31b0.h; BSTArray: from bscore/BSTArray.h; BSFixedString: from bscore/BSFixedString.h; labelled there

@@ -103,10 +103,10 @@ void Actor::MoveHavok(bool a_forceRec)
 
             // A living ragdoll loses its attachments while no lock is held; a lock that was held before is taken again.
             const bool releaseAttachments = ragdoll && !IsDead(false);
-            if (releaseAttachments && lockCount != 0) {
-                world->Function104df60(false);
-            }
             if (releaseAttachments) {
+                if (lockCount != 0) {
+                    world->Function104df60(false);
+                }
                 RemoveAttachmentsFromWorldFunctor removeFunctor;
                 ForEachAnimationGraph(removeFunctor);
             }
