@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing); gamebryo/nimain/FreeFunction_6b8be0.h labelled there.
+// Source exposure: mixed (community headers; the pinned image listing; declarations of gamebryo/nimain/FreeFunction_6b8be0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x6b8be0 (reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

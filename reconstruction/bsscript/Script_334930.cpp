@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, 2013 map and CommonLibSSE-NG declarations through Script_334930.h).
+// Source exposure: mixed (the pinned image listing; this project's unit bsscript/Script_335e40; declarations of bsscript/Script_34cf30.h, skyrim/interface/ConsoleLog_90f1b0.h and skyrim_shared/actors/PlayerCharacter_760e00.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x335e40 (bsscript/Script_335e40.cpp).
 // Adapted bodies: adapted from this project's reconstruction of 0x335e40 (bsscript/Script_335e40.cpp).

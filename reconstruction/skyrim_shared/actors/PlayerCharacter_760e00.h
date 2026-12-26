@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 map names; the executable's RTTI; the pinned image listing; a resemblance to sibling decompilation code, see the Sibling source line).
+// Source exposure: mixed (community headers; CrashLogger PDB names; 2013 map names; the executable's RTTI; the pinned image listing; a resemblance to sibling decompilation code, see the Sibling source lines).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::IsTrespassing adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). Otherwise none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them. The origin check reports ActorState::GetWeaponState as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_4_f4.cpp:259 (CC0-1.0); that file was not opened and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_4_f4.cpp:259 resembles ActorState::GetWeaponState (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // PlayerCharacter, Character, Actor, TESObjectREFR, ActorState, PlayerCamera: STANDIN EXE_RTTI; partial views: TESObjectREFR leaves out its base TESForm, Actor its ActorValueOwner; the function sits in the vtable for the subobject at 0xC0, where RTTI places ActorState
 // Actor::IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsTrespassing: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,7 +11,7 @@
 // ActorState::Unk_15, Actor::GetHandle, ActorHandle, BSPointerHandle, _handle, cameraTarget, isWeapSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, ActorState::GetWeaponState, ActorState::IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsWeaponDrawing: GUESS(low); the state between wanting to draw and drawn
-// TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
+// TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a form-type checked cast to Actor; the sibling has this name, as the origin check reports; its file was not opened
 // TESForm, kFormTypeActor: from skyrim_shared/forms/TESForm_2e3c90.h, labelled there
 // ActorState::Slot01 to ActorState::Slot14, stateWord, weaponStateWord, drawn, other: STANDIN GUESS(low)
 // The bool parameter and result of Unk_15 are a guess that follows the merged ActorState_6c2cc0 unit
