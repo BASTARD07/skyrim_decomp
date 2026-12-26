@@ -5,7 +5,7 @@
 // data, TESFile, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, _data, IsChecked, FindModByFileName_14016D1B0, SetChecked, CheckMastersPresent, ReadPluginsTxt, WritePluginsTxt: CRASHLOGGER_PDB(59818@2026.10.24)
 // FixModDependencies: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_checked, a_names, a_unk, a_files, a_name, g_dataHandler219ded8: GUESS(low)
+// a_checked, a_names, a_activeOnly, a_files, a_name, g_dataHandler219ded8: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
@@ -36,7 +36,7 @@ public:
 class TESDataHandler
 {
 public:
-    static void ReadPluginsTxt(OwningArray5b6ed0<BSFixedString>& a_names, bool a_unk);  // callee at 0x1c09c0
+    static void ReadPluginsTxt(OwningArray5b6ed0<BSFixedString>& a_names, bool a_activeOnly);  // callee at 0x1c09c0
     static void WritePluginsTxt(OwningArray5b6ed0<TESFile*>& a_files);                  // callee at 0x1c0550
 
     TESFile* FindModByFileName_14016D1B0(const char* a_name) const;  // callee at 0x1bd730

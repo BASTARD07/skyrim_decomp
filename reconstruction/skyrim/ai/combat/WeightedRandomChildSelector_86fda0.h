@@ -13,6 +13,8 @@
 class CombatBehaviorTreeNode;
 
 // Picks the next child of a node at random. A child that weighs more is picked more often, and no child is picked twice.
+// The merged CombatBehaviorSavedData.h has this name with a byte and a number behind it, 8 bytes in all, for the loading of a saved game. Here
+// the function keeps 32 bits at 00, and the merged CombatBehaviorNode_8b0010.h gives its selector the same 4 bytes.
 class WeightedRandomChildSelector
 {
 public:

@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_c_o2.cpp:191 NiStream::SaveFixedStringTable (CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:10799 (similar body: NiStreamSaveBinary, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_1_o2.cpp:142 (similar body: NiStreamSaveBinary for one value, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
-// Adapted bodies: NiStream::SaveFixedStringTable, NiStreamSaveBinary
+// Adapted bodies: NiStream::SaveFixedStringTable
 // NiStreamSaveBinary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_values, a_count, a_value, componentSize, longest, i, length, maximum, text, a_stream: GUESS(low)
 #include "NiStream_ee7ab0.h"

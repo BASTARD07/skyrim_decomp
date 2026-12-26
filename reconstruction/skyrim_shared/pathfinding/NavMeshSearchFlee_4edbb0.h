@@ -145,7 +145,7 @@ public:
 static_assert(offsetof(PathingRequestFlee, avoidNodes) == 0x98, "PathingRequestFlee::avoidNodes offset");
 static_assert(offsetof(PathingRequestFlee, minFleeDistance) == 0x100, "PathingRequestFlee::minFleeDistance offset");
 
-// A triangle of a mesh and the point it stands for.
+// A triangle of a mesh and the point it stands for. The merged BSPathingLocation_4eb2d0.h has the point at 0C; the flee search reads it at 10.
 struct BSFastNavmeshTriLocation
 {
     BSNavmesh*    navMesh;   // 00

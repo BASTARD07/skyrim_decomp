@@ -14,7 +14,7 @@
 class hkXmlStreamParser_c6f370 : public hkXmlStreamParser
 {
 public:
-    std::int32_t advance();  // callee at 0xcc0c70
+    void advance();  // callee at 0xcc0c70; it returns the lexeme it read, which is not used here
 };
 
 // Reads one number from a piece of the text; zero when that worked.
