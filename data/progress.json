@@ -32470,7 +32470,7 @@
 {"id":"sse-steam-1-7-104-0x1538fa0","build_id":"sse-steam-1-7-104","rva":22253472,"size":2755,"status":"mapped","name":"Function1538fa0","name_origin":"GUESS","name_source":"@88bb60d5","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x1539f10","build_id":"sse-steam-1-7-104","rva":22257424,"size":1684,"status":"mapped","name":"Main::RenderWorld","name_origin":"COMMUNITY","name_source":"@0ba37a8b","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x1541230","build_id":"sse-steam-1-7-104","rva":22286896,"size":938,"status":"mapped","name":"Function1541230","name_origin":"GUESS","name_source":"@53243bfc","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
-{"id":"sse-steam-1-7-104-0x1541f40","build_id":"sse-steam-1-7-104","rva":22290240,"size":5188,"status":"mapped","name":"Function1541f40","name_origin":"GUESS","name_source":"@2ad9afd9","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x1541f40","build_id":"sse-steam-1-7-104","rva":22290240,"size":5188,"status":"matched","name":"Function1541f40","name_origin":"GUESS","name_source":"@2ad9afd9","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1541f40.json","report":"reports/sse-steam-1-7-104/0x1541f40.json"},
 {"id":"sse-steam-1-7-104-0x1547210","build_id":"sse-steam-1-7-104","rva":22311440,"size":648,"status":"mapped","name":"Function1547210","name_origin":"GUESS","name_source":"@88bb60d5","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x154b770","build_id":"sse-steam-1-7-104","rva":22329200,"size":252,"status":"mapped","name":"Function154b770","name_origin":"GUESS","name_source":"@88bb60d5","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x154b880","build_id":"sse-steam-1-7-104","rva":22329472,"size":773,"status":"mapped","name":"Function154b880","name_origin":"GUESS","name_source":"@53243bfc","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
@@ -115900,7 +115900,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-26T21:34:36Z",
+  "updated_at": "2026-12-26T21:39:54Z",
   "work_items": [
     {
       "id": "pin-target",
