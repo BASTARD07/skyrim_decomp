@@ -66,7 +66,7 @@ class ParagraphFormat
 public:
     // Sets nothing: no tab stops and every part zero.
     ParagraphFormat() : references(1), tabStops(nullptr), unk10(nullptr), presentMask(0) {}
-    ~ParagraphFormat();  // callee at 0xdfeaf0; the CrashLogger names file calls it FreeTabStops, here it runs where the object ends
+    ~ParagraphFormat();  // callee at 0xdfeaf0; it runs where the object ends
 
     ParagraphFormat Merge_e00070(const ParagraphFormat& a_changes) const;
 

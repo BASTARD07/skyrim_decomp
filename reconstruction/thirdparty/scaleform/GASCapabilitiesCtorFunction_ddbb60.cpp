@@ -15,7 +15,7 @@ namespace
     constexpr std::uint8_t kCapabilityFlags = 6;
 }
 
-// Makes the object that tells a script what the player can do, with one member for each property. Most of them are false; the rest hold fixed texts and numbers, and the screen size and the server text are not set here.
+// Makes the object that tells a script what the player can do, with one member for each property. Most of them are false, three have no value of their own, and the rest hold fixed texts and numbers.
 GASCapabilitiesCtorFunction::GASCapabilitiesCtorFunction(GASStringContext* a_context) :
     GASCFunctionObject(a_context)
 {

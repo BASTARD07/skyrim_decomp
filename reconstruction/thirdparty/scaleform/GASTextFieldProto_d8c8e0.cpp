@@ -7,7 +7,7 @@
 // Adapted bodies: the constructor of the prototype object follows GASButtonProto::GASButtonProto of thirdparty/scaleform/GASButtonProto_dd63a0.cpp (merged, CC0-1.0)
 #include "GASTextFieldProto_d8c8e0.h"
 
-// Makes the prototype object of the text field class, links the constructor function to it, adds constant members and two tables of functions, thirty members without a value of their own and a default text format.
+// Makes the prototype object of the text field class, links the constructor function to it, adds two tables of functions, thirty members without a value of their own and one that is null, none of which a script can delete, and sets up a default text format.
 GASTextFieldProto::GASTextFieldProto(GASStringContext* a_context, GASObject* a_prototype, const FunctionRef& a_constructor) :
     ScriptPrototype<TextFieldObject>(a_context, a_prototype, a_constructor)
 {

@@ -15,7 +15,7 @@ namespace
     constexpr std::int32_t kTextFormatPrototype = 0x20;
 }
 
-// Makes a TextFormat object that sets nothing, gives it its prototype and every member of the class as null. Movies from version 8 on also have two members for the spacing of letters, and a member for the opacity is added when the extensions are on.
+// Makes a TextFormat object that sets nothing, gives it its prototype and every member of the class as null. Movies from version 8 on also have two more members, and one is added when the extensions are on (guess: the spacing of letters and the opacity).
 GASTextFormatObject::GASTextFormatObject(GASEnvironment* a_env) :
     GASObject(a_env),
     textFormat(a_env->stringContext.globalContext->heap)
