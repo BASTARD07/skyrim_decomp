@@ -9,7 +9,7 @@
 // One animated value: where it comes from, where it goes and how long it takes. The names are guesses from use.
 struct UIAnimation
 {
-    // How the value gets to its goal. One way is a jump; how the other two differ is not known here.
+    // How the value gets to its goal. One way is a jump; how the other three differ is not known here.
     enum Ease : std::uint32_t
     {
         kEase_1 = 1,

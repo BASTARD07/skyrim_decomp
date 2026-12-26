@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations through the shared headers gamebryo/nimain/NiObjectNET.h and bscore/BSReadWriteLock.h; the pinned image listing).
+// Source exposure: mixed (community declarations through the shared headers gamebryo/nimain/NiObjectNET.h and bscore/BSReadWriteLock.h; the CommonLibSSE-NG source body of DeleteExtraData, opened after the match to confirm a parameter name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xeeb6d0 NiObjectNET::DeleteExtraData
