@@ -3,9 +3,8 @@
 // BSImagespaceShaderISUnderwaterMask: EXE_RTTI
 // Unk_0D: GUESS(low)
 // kISUnderwaterMaskClassName, kWaterShaderName, kISUnderwaterMaskShaderName: GUESS(low)
-// BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// effectTextures, SetSize, name, originalShaderName, psConstantNames, Reserve, Larger, QAllocSize, QSize, unk1A0: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
-// isComputeShader, CreateShaders: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader, CreateShaders, Larger, QAllocSize, QSize, Reserve, SetSize, effectTextures, isComputeShader, name: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// originalShaderName, psConstantNames, unk1A0: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"
