@@ -5118,10 +5118,29 @@ class Bot:
                 issues[linked] = issue
         entries = None if effective_functions else held['entries']
 
+        author = (raw.get('user') or {}).get('login')
+        taken = []
+        if any(issue.get('state') == 'closed' for issue in issues.values()):
+            # A closed claim no longer keeps others off its functions (an idle draft holds nothing).
+            wanted = batch_claims.ClaimIntervals(held['entries'] if rvas is None else [(r, r + 1) for r in rvas])
+            me = (author or '').casefold()
+
+            def rival(claim):
+                owners = {login.casefold() for login in claim['assignees'] or [claim['author']] if login}
+                return me not in owners and any(wanted.overlaps(a, b) for a, b in claim['entries'])
+            try:
+                # The timeline of each overlapping claim: it carries takeovers, renewals and linked PR activity.
+                others = [c for c in self.github_issues().open_claims(with_activity=rival) if rival(c)]
+            except Stop:
+                raise
+            except RuntimeError as exc:
+                raise GhFailure(f'could not list the open claims: {exc}') from exc
+            taken = [entry for claim in others for entry in batch_claims.live_entries(claim)]
+
         def judge(wanted):
             return batch_claims.prior_claim_problems(
-                wanted, build, (raw.get('user') or {}).get('login'), held['body'], issues,
-                opened_at=raw.get('created_at'), entries=entries)
+                wanted, build, author, held['body'], issues,
+                opened_at=raw.get('created_at'), entries=entries, taken=taken)
         problems = judge(rvas)
         if problems and rvas and hasattr(self, 'main_matched'):
             # The checkout read above can be hours behind: a function matched since then needs no claim (#5511).
@@ -9768,7 +9787,13 @@ class Bot:
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
         import claims
         self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
-        return claims.sweep(self.github_issues(), claims.git_json(self.tree, 'origin/main'))
+        gh = self.github_issues()
+        result = claims.sweep(gh, claims.git_json(self.tree, 'origin/main'))
+        # After the sweep, so that a claim it has just closed releases its draft in the same pass.
+        drafts = claims.close_idle_drafts(gh)
+        if drafts:
+            print(f'{stamp()} closed idle drafts: ' + ', '.join(f'#{n}' for n in drafts), flush=True)
+        return result
 
     def refresh_rendering(self):
         """Publish the rendering milestone from main when the public progress inventory changes."""
