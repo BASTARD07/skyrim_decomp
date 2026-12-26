@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
-// Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
+// Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs-c.json
 // 0x119b590 png_build_gamma_table
 // CI hash: 0x119b590 png_build_gamma_table
@@ -10,9 +10,10 @@
 
 #include <math.h>
 
-/* Builds the tables that apply the gamma correction, for 8-bit and for 16-bit rows. */
+/* The factor for each shift, by which the 16-bit tables spread their rows. */
 const static int png_gamma_shift[] =
    {0x10, 0x21, 0x42, 0x84, 0x110, 0x248, 0x550, 0xff0, 0x00};
+/* Builds the tables that apply the gamma correction, for 8-bit and for 16-bit rows. */
 void /* PRIVATE */
 png_build_gamma_table(png_structp png_ptr)
 {

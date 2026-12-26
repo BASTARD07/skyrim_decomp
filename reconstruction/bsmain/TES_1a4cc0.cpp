@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included merged headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the classes come from the merged TES_1a4170.h and TESWaterSystem_52c540.h.
+// Source exposure: mixed (community declarations, CrashLogger PDB names and a sibling hint through the included bsmain/TES_1a4170.h and skyrim_shared/world/TESWaterSystem_52c540.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; the classes come from the merged TES_1a4170.h and TESWaterSystem_52c540.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1a4cc0 TES::Function1a4cc0
 // CI hash: 0x1a4cc0 ?Function1a4cc0@TES@@QEAAXI_N0@Z
@@ -31,6 +31,7 @@ namespace
         }
     }
 
+    // The same for the node that the water system returns, a class of its own.
     inline void SetAppCulled(ReconstructedTESWaterSystem::NiAVObject* a_object, bool a_culled)
     {
         if (a_culled) {

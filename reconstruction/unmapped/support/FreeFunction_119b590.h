@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; libpng 1.2.18 source).
-// Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
-// png_build_gamma_table, png_struct, png_color_8_struct, PNG_BACKGROUND, PNG_16_TO_8, PNG_RGB_TO_GRAY, PNG_COLOR_MASK_COLOR, PNG_MAX_GAMMA_8, png_sizeof, png_gamma_shift, png_structp, png_color_8, png_byte, png_bytep, png_uint_16, png_uint_16p, png_uint_16pp, png_uint_32, png_malloc, bit_depth, color_type, transformations, gamma_shift, gamma, screen_gamma, gamma_table, gamma_from_1, gamma_to_1, gamma_16_table, gamma_16_from_1, gamma_16_to_1, sig_bit, red, green, blue, gray, alpha, png_ptr: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
+// png_build_gamma_table, png_struct, png_color_8_struct, PNG_BACKGROUND, PNG_16_TO_8, PNG_RGB_TO_GRAY, PNG_COLOR_MASK_COLOR, PNG_MAX_GAMMA_8, png_sizeof, png_gamma_shift, size, png_structp, png_color_8, png_byte, png_bytep, png_uint_16, png_uint_16p, png_uint_16pp, png_uint_32, png_malloc, bit_depth, color_type, transformations, gamma_shift, gamma, screen_gamma, gamma_table, gamma_from_1, gamma_to_1, gamma_16_table, gamma_16_from_1, gamma_16_to_1, sig_bit, red, green, blue, gray, alpha, png_ptr: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_struct_def: STANDIN COMMUNITY(pnggroup/libpng@413ed282, Libpng); partial view of the png_struct of unmapped/support/FreeFunction_1196af0.h, which is C++ and cannot be included by a C unit. Only the members this unit uses are named.
+// g, i, ig, j, shift, num, fin, fout, last, max: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // unk000, unk158, unk258: GUESS(low) STANDIN; the bytes between those members, which this unit does not use
 #pragma once
 
