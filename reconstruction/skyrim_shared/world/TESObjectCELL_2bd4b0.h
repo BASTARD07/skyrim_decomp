@@ -110,6 +110,7 @@ static_assert(sizeof(BSMultiBoundNode) == 0x138, "BSMultiBoundNode size");
 class BSPortalGraph : public NiRefObject
 {
 public:
+    // Takes the memory from the game's own heap.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -187,8 +188,9 @@ inline BSPortalGraph* TESObjectCELL::GetPortalGraph()
             loadedData->portalGraph = new BSPortalGraph;
             loadedData->portalGraph->cellID = GetFormID();
         } else {
+            // guess: an exterior cell shares the graph of its world space, which this call creates when it is missing. The
+            // cell then lets go of a graph of its own.
             worldSpace->Function30f620();
-            // NOTE: original stores null here into the graph pointer, which the test above found null.
             loadedData->portalGraph = nullptr;
         }
     }

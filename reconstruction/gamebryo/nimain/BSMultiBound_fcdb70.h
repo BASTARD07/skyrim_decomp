@@ -382,6 +382,7 @@ static_assert(sizeof(BSNiNode) == 0x128, "BSNiNode size");
 class BSMultiBound : public NiObject
 {
 public:
+    // Takes the memory from the game's own heap.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

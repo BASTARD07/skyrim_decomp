@@ -75,6 +75,7 @@ static_assert(sizeof(ShadowSceneNode) == 0x308, "ShadowSceneNode size");
 class BSFogProperty : public NiObjectNET
 {
 public:
+    // Takes the memory from the game's own heap.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -171,7 +172,7 @@ constexpr std::uint32_t kGrassMemoryContext = 0x22;
 constexpr std::uint32_t kDrawAll = 1;
 
 // The child with the given index, or null when the node has no such child.
-// NOTE: original writes through the result without a null test.
+// NOTE: original tests the index here, but its callers in this unit write through the result without a null test.
 inline NiAVObject* GetChildAt(const NiNode* a_node, std::uint32_t a_index)
 {
     if (a_node->children._freeIdx <= a_index) {
