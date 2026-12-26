@@ -21,6 +21,7 @@ public:
 // guess: the empty string that all share.
 inline const BSFixedString34c4c0& GetEmptyString34c4c0()
 {
+    // literal: OBSERVED; empty string
     static BSFixedString34c4c0 empty("");
     return empty;
 }
