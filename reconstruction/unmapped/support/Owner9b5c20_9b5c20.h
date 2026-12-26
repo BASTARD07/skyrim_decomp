@@ -7,11 +7,7 @@
 // The merged Table9b7790.h, Table9b7860.h and Table19cb50.h have the lookups of the three tables. Their value types leave out what a new object starts with, so this unit has its own: the count and the inner tables have constructors here.
 // Entry9b5c20, lockA0, tableA8, lockD8, Value9b9000, unk10, unk18, a_first, a_second, GetOrAdd9b5ed0, GetStrings9b40a0, GetStrings9b41f0, GetStrings9b4dd0, GetStrings9b4f30, GetStrings9b5090: GUESS(low)
 // SetStrings9b3640, SetStrings9b37f0, SetStrings9b48c0, SetStrings9b4a70, SetStrings9b4c20: GUESS(low)
-// MemoryManager: from bscore/MemoryManager.h, labelled there
-// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
-// BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
+// Labelled in the header each comes from: MemoryManager: from bscore/MemoryManager.h; MemoryContextScope: from bscore/MemoryContextScope.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSFixedString: from bscore/BSFixedString.h; BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h.
 // Entry9b5c20 and Value9b9000 are partial views beside Item_9b9000 and Node_9b9000 (FreeFunction_9b9000.h): those describe the objects for their release, with raw pointers and declared destructors; storing into them needs shared pointers and strings built from BSFixedString.
 #pragma once
 

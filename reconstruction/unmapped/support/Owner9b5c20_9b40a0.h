@@ -2,12 +2,7 @@
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // FindShared9b40a0, Node9b40a0, a_table, a_key, a_value, key, value, next, node, hash: GUESS(low)
-// Owner9b5c20, SharedTable9b5c20, SharedPtr9b5c20, Value9b7a00, Value9b9000, Entry9b5c20, table70, tableA8, lockA0, lockD8, table, entries, size, sentinel, ptr, pair, unk00, unk08, unk10, unk18, first, second, GetOrAdd9b5d90, GetOrAdd9b5ed0: from Owner9b5c20_9b5c20.h, labelled there
-// BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSFixedString, Copy: from bscore/BSFixedString.h, labelled there
-// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
-// ClassTypeLeaf545380, QClassType: from leaves/ClassTypeLeaf545380.h, labelled there
-// HashKey: from bscore/ModelLoader_196d50.h, labelled there
+// Labelled in the header each comes from: Owner9b5c20, SharedTable9b5c20, SharedPtr9b5c20, Value9b7a00, Value9b9000, Entry9b5c20, table70, tableA8, lockA0, lockD8, table, entries, size, sentinel, ptr, pair, unk00, unk08, unk10, unk18, first, second, GetOrAdd9b5d90, GetOrAdd9b5ed0: from Owner9b5c20_9b5c20.h; BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSFixedString, Copy: from bscore/BSFixedString.h; MemoryContextScope: from bscore/MemoryContextScope.h; ClassTypeLeaf545380, QClassType: from leaves/ClassTypeLeaf545380.h; HashKey: from bscore/ModelLoader_196d50.h.
 #pragma once
 
 #include "../../bscore/BSFixedString.h"
