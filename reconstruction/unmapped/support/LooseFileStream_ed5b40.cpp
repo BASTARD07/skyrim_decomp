@@ -6,7 +6,7 @@
 // 0xed5b40 LooseFileStream_ed5b40::DoClone
 #include "LooseFileStream_ed5b40.h"
 
-// The memory context of streams.
+// guess: the memory context of streams.
 static constexpr std::uint32_t kStreamContext = 8;
 
 // Hands out a copy of the stream.

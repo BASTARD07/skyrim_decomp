@@ -6,7 +6,7 @@
 // 0x12531b0 BSBethesdaPlatform_12531b0::GetSessionId
 #include "BSBethesdaPlatform_12531b0.h"
 
-// Gives the identifier of the session, or one of zeros while there is none.
+// guess: gives the identifier of the session, or one of zeros while there is none.
 PlatformResult_12531b0 BSBethesdaPlatform_12531b0::GetSessionId(TargetText_12531b0& a_text)
 {
     a_text.Format(g_identifierFormat1acd550, 0, 0, 0, 0, 0, 0);

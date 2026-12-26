@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-// Something that is loaded in the background. A partial view.
+// Something that is loaded in the background. A partial view; the merged bssystem/EntryDB_246390.h has a resource entry with the same field and mask.
 struct LoadingItem_96acb0
 {
     static constexpr std::uint32_t kStateMask = 0x70000000;
@@ -16,11 +16,11 @@ struct LoadingItem_96acb0
 
     std::uint64_t unk00;  // 00
     std::uint32_t unk08;  // 08
-    // volatile: the compared code reads the array again after each look at this field, as after a volatile access; another thread changes it.
+    // volatile: guess: the loading threads change the state while others read it
     volatile std::uint32_t flags;  // 0C
 };
 
-// An array of such items; a place can be empty.
+// An array of such items; a place can be empty. The members are those of the engine's BSTArray.
 struct LoadingArray_96acb0
 {
     // Tells whether none of the items is still being loaded.

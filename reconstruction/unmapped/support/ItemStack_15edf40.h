@@ -15,7 +15,7 @@ public:
     virtual ~StackItem_15edf40();  // 00
 };
 
-// An object that owns a stack of such items. A partial view.
+// An object that owns a stack of such items. A partial view. guess: the merged Host15edf00 is the same object; it has a vector at the same place.
 class ItemStack_15edf40
 {
 public:

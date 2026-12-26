@@ -44,7 +44,8 @@ public:
 };
 static_assert(sizeof(BSMultiBoundAABB_fe3fc0) == 0x40, "BSMultiBoundAABB_fe3fc0 size");
 
-// The object that makes vertex buffers. The slots before the called one are not known here.
+// The object that makes vertex buffers. The slots before the called one are not known here. The merged GeometryRenderer331d7c0 in
+// BSMultiStreamInstanceTriShape_fe37a0.h is the same object up to the slot after this one; its run-time type is IRendererResourceManager.
 class StreamRenderer_fe3fc0
 {
 public:
@@ -83,7 +84,7 @@ public:
 
 extern StreamRenderer_fe3fc0* g_streamRenderer331d7c0;  // rva: 0x331d7c0
 
-// One batch of instances with its own vertex buffer.
+// One batch of instances with its own vertex buffer. The merged InstanceGroup_fe2ae0 declares this constructor.
 class InstanceGroup_fe3fc0
 {
 public:

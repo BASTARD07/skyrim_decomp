@@ -17,6 +17,7 @@ static inline void MultiplySizes(GRenderVertexCounts& a_counts, std::uint32_t a_
     }
 }
 
+// The same for the rows of the two tables; a level also has a count.
 static inline void MultiplyRows(RowTable_e58f50<LevelRow_e58f50>& a_levels, std::uint32_t a_factor)
 {
     for (std::uint64_t i = 0; i < a_levels.rows.size; ++i) {

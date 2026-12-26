@@ -1,19 +1,17 @@
 // Source exposure: mixed (this project's unit for 0x12f0020; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// Response_12d32f0, Requester_12d32f0, ResultCallback_12d32f0, ResultHandler_12d32f0: GUESS(low) STANDIN
-// OnResponse, a_response, unk00, context, LookupCode_12b4840, a_error, ReportError_12d3900, a_context, a_requester, a_result, requester, OnFinished, callback, Function, Argument, Invoke, a_function, a_argument: GUESS(low)
-// Result_12d1760, response, error: from the included headers, labelled there
+// Requester_12d32f0, ResultCallback_12d32f0, ResultHandler_12d32f0: GUESS(low) STANDIN
+// OnResponse, a_response, unk00, context, LookupCode_12b4840, a_result, ReportError_12d3900, a_context, a_error, a_requester, requester, OnFinished, callback: GUESS(low)
+// Result_12d1760, error, response: from the included headers, labelled there
 #pragma once
 
 #include "Notifier12f0020.h"
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <utility>
-
-// What a request came back with; the type of the response is not known.
-struct Response_12d32f0;
 
 // The object that waits for the response. A partial view.
 class Requester_12d32f0

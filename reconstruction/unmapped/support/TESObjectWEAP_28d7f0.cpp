@@ -9,8 +9,8 @@
 // Queues the second model of the weapon, if it has one, and the models of its impact data set.
 void TESObjectWEAP_28d7f0::QueueModelsImpl(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>& arQueued, std::uint32_t aePriority, QueuedFile* apParent)
 {
-    if ((flags & kHasScope) != 0 && scope) {
-        arQueued->AddRequest(scope, BSModelDB::DBTraits::ArgsType(0));
+    if ((flags & kHasScope) != 0 && unk1B8) {
+        arQueued->AddRequest(unk1B8, BSModelDB::DBTraits::ArgsType(0));
     }
 
     if (impactDataSet) {

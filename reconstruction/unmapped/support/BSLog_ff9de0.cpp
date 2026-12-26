@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: LogArray_ff9de0::RemoveAt follows BSTArray::Remove and Clear of the merged bscore/BSTArray_ce0a20.h.
 // 0xff9de0 BSLog_ff9de0::~BSLog_ff9de0
 #include "BSLog_ff9de0.h"
 

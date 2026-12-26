@@ -6,15 +6,8 @@
 // 0x12d32f0 ResultHandler_12d32f0::OnFinished
 #include "ResultHandler_12d32f0.h"
 
-// Calls a function object.
-template <class Function, class Argument>
-inline void Invoke(const Function& a_function, Argument&& a_argument)
-{
-    a_function(std::forward<Argument>(a_argument));
-}
-
 // Moves the result out of the caller's object and handles it.
 void ResultHandler_12d32f0::OnFinished(Result_12d1760&& a_result)
 {
-    Invoke(callback, std::move(a_result));
+    std::invoke(callback, std::move(a_result));
 }

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: FinishReading repeats Function12ccc80 of the merged unmapped/support/Obj12ccc80.cpp.
 // 0x12ce510 ResultHandler_12ce510::OnFinished
 #include "ResultHandler_12ce510.h"
 

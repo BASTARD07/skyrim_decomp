@@ -1,14 +1,14 @@
 // Source exposure: mixed (this project's unit for 0x12cb050; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// TextEntry_1284320, TextEntries_1284320, TextResponse_1284320, TextResult_1284320, StoredText_1284320, TextKeeper_1284320, TextResultCallback_1284320, TextResultHandler_1284320: GUESS(low) STANDIN
-// GetText, textCapacityEnd, textBegin, textRoom, unk0000, textEnd, textLength, InRoom, blockBegin, blockEnd, Data, room, blockCapacityEnd, count, unk000, entries, a_other, requestId, holder, result, info, service, Set, a_text, a_maxLength, c_str, data, size, capacity, unk00, text, TextCallback_1284320, a_result, response, target, keeper, base, request, code, inRoom, OnFinished: GUESS(low)
-// HeldObject_133a5f0, object, bnet, HttpResponseInfo, g_emptyText1b58020, BSPlatform, BNetResult, BSAsyncRequest, BSAsyncRequestBase, LogResponse_12b1ec0, FindRequest_12b2b60, LookupCode_12b4840, RemoveRequest_12b2ef0, callback: from the included headers, labelled there
+// TextEntry_1284320, TextEntries_1284320, TextResponse_1284320, TextResult_1284320, TextKeeper_1284320, TextResultCallback_1284320, TextResultHandler_1284320: GUESS(low) STANDIN
+// unk0000, InRoom, blockBegin, blockEnd, blockCapacityEnd, count, room, unk000, entries, a_other, unk00, TextCallback_1284320, a_result, target, keeper, base, request, code, inRoom, OnFinished: GUESS(low)
+// InlineText_12cb050, text, requestId, HeldObject_133a5f0, holder, result, bnet, HttpResponseInfo, info, service, BSString, BSPlatform, BNetResult, response, object, LogResponse_12b1ec0, FindRequest_12b2b60, BSAsyncRequest, BSAsyncRequestBase, LookupCode_12b4840, Set, Get, callback, c_str, RemoveRequest_12b2ef0: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_12cb050.h"
 #include "RequestPost_133a5f0.h"
-#include "TextJoiner_1542e0.h"
+#include "bscore/BSString_10d710.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,15 +18,8 @@
 // One entry of a response; only its text is known.
 struct TextEntry_1284320
 {
-    // The characters, wherever they are kept.
-    const char* GetText() const { return textCapacityEnd != textBegin ? textBegin : textRoom; }
-
-    std::uint8_t unk0000[0x1528];  // 0000
-    const char*  textBegin;        // 1528
-    const char*  textEnd;          // 1530
-    const char*  textCapacityEnd;  // 1538
-    std::size_t  textLength;       // 1540
-    char         textRoom[8];      // 1548
+    std::uint8_t       unk0000[0x1528];  // 0000
+    InlineText_12cb050 text;             // 1528
 };
 
 // The entries of a response: the first ones in place, more in a block. A partial view.
@@ -34,8 +27,6 @@ struct TextEntries_1284320
 {
     // Tells whether the entries are kept in place.
     bool InRoom() const { return blockBegin == blockEnd; }
-
-    const TextEntry_1284320* Data() const { return InRoom() ? room : blockBegin; }
 
     const TextEntry_1284320* blockBegin;        // 00
     const TextEntry_1284320* blockEnd;          // 08
@@ -66,23 +57,11 @@ public:
 };
 static_assert(sizeof(TextResult_1284320) == 0x450, "TextResult_1284320 size");
 
-// A text of the game that can be set.
-struct StoredText_1284320
-{
-    void Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x10d710
-
-    const char* c_str() const { return data ? data : g_emptyText1b58020; }
-
-    char*         data;      // 00
-    std::uint16_t size;      // 08
-    std::uint16_t capacity;  // 0A
-};
-
 // guess: the object that keeps the text of the last response.
 struct TextKeeper_1284320
 {
-    std::uint64_t      unk00;  // 00
-    StoredText_1284320 text;   // 08
+    std::uint64_t unk00;  // 00
+    BSString      text;   // 08
 };
 
 using TextCallback_1284320 = std::function<void(BSPlatform::BNetResult, std::uint64_t, const char*)>;
@@ -102,9 +81,10 @@ struct TextResultCallback_1284320
             if (auto* const request = dynamic_cast<BSPlatform::BSAsyncRequest<TextCallback_1284320>*>(static_cast<BSPlatform::BSAsyncRequestBase*>(base))) {
                 const std::uint32_t code = LookupCode_12b4840(reinterpret_cast<const void*>(result));
                 if (response && code == 0) {
+                    // Where the entries are does not depend on how many there are, so it is found out first.
                     const bool inRoom = response->entries.InRoom();
                     if (response->entries.count > 0) {
-                        target->text.Set((inRoom ? response->entries.room : response->entries.blockBegin)->GetText(), 0);
+                        target->text.Set((inRoom ? response->entries.room : response->entries.blockBegin)->text.Get(), 0);
                     }
                 }
                 if (request->callback) {

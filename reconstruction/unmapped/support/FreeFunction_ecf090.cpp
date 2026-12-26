@@ -20,8 +20,8 @@ static inline ExtensionIndex_ecf090* GetIndex(std::uint32_t a_extension)
 bool FindFile_ecf090(const char* a_path, void* a_entry)
 {
     bool                         found = false;
-    const PathId_ecf090          id(a_path);
-    ExtensionIndex_ecf090* const index = GetIndex(id.extension);
+    const BSResource::ID_ed3e80  id(a_path);
+    ExtensionIndex_ecf090* const index = GetIndex(id.ext);
     if (index) {
         found = LookUp_ecd6d0(index, id, a_entry) == 0;
     }

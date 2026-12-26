@@ -39,7 +39,7 @@ struct FixedText_12531b0
 };
 static_assert(sizeof(FixedText_12531b0) == 0x38, "FixedText_12531b0 size");
 
-// guess: keeps the identifier of the session.
+// guess: keeps the identifier of the session. The merged State_1291880 has more of its members and names the callee Rebuild_1291880.
 class SessionText_12531b0
 {
 public:
@@ -52,7 +52,7 @@ public:
 struct TargetText_12531b0
 {
     std::int32_t Format(const char* a_format, ...);                 // callee at 0x127190
-    void         Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x10d710
+    bool         Set(const char* a_text, std::uint32_t a_maxLength);  // callee at 0x10d710
 
     char*         data;      // 00
     std::uint16_t size;      // 08

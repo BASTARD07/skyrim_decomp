@@ -1,54 +1,73 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// SourceInfo_117bf10, MemorySource_117bf10, PieceSource_117bf10, SysAllocator_117bf10: GUESS(low) STANDIN
-// minAlign, unk08, granularity, unk18, Slot00, Slot01, Slot02, GetInfo, a_info, Start, a_source, pieces, source, current, unk160, info: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SysAllocPaged_117bf10: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GSysAllocBase and GSysAllocPaged in one class
+// Info, minAlign, maxAlign, granularity, sysDirectThreshold, maxHeapGranularity, hasRealloc, InitHeapEngine, ShutdownHeapEngine, GetInfo, a_heapDesc, a_info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PieceSource_117bf10, SysAllocator_117bf10: GUESS(low) STANDIN
+// Slot00, Start, a_source, handle, field10, field18, field20, field28, unk30, field38, unk40, pieces, source, current, unk160, info: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-// What a source of memory tells about itself.
-struct SourceInfo_117bf10
-{
-    std::uint64_t minAlign;     // 00
-    std::uint64_t unk08;        // 08
-    std::uint64_t granularity;  // 10; zero when the source takes any size
-    std::uint64_t unk18[3];     // 18
-};
-
-// A source of memory.
-class MemorySource_117bf10
+// Where the heaps get their pages from: GSysAllocBase and GSysAllocPaged in one class, with the slots up to the one that is called here. The
+// merged GMemoryHeapPT_117c0e0.h has both with all their slots. The first slot is the destructor there. Here it is a plain slot, as in the merged
+// FreeFunction_11931e0.h: the library was built without exception handling, and there is no recipe for that together with stack checks.
+class SysAllocPaged_117bf10
 {
 public:
-    virtual void Slot00();                             // 00
-    virtual void Slot01();                             // 01
-    virtual void Slot02();                             // 02
-    virtual void GetInfo(SourceInfo_117bf10* a_info);  // 03
+    // What a source of pages tells about itself.
+    struct Info
+    {
+        std::size_t minAlign;            // 00
+        std::size_t maxAlign;            // 08
+        std::size_t granularity;         // 10; guess: zero when any size can be had
+        std::size_t sysDirectThreshold;  // 18
+        std::size_t maxHeapGranularity;  // 20
+        bool        hasRealloc;          // 28
+    };
+    static_assert(sizeof(Info) == 0x30, "Info size");
+
+    virtual void Slot00();                                // 00; the destructor
+    virtual bool InitHeapEngine(const void* a_heapDesc);  // 01
+    virtual void ShutdownHeapEngine();                    // 02
+    virtual void GetInfo(Info* a_info) const = 0;         // 03
 };
 
-// Splits large pieces of a source; a source in its own right. The merged DeletingLeaf1193080 is its class with the destructor.
-class PieceSource_117bf10 : public MemorySource_117bf10
+// guess: gets large pieces from another source and hands them out in pages. The merged Stream_1192f60 is the same class with another constructor;
+// the names of the members follow it.
+class PieceSource_117bf10 : public SysAllocPaged_117bf10
 {
 public:
     PieceSource_117bf10();  // callee at 0x1193050
 
-    void Start(MemorySource_117bf10* a_source);  // callee at 0x11931e0
+    void Start(SysAllocPaged_117bf10* a_source);  // callee at 0x11931e0
 
-    std::uint64_t unk08[38];  // 08
+    void GetInfo(Info* a_info) const override;  // 03
+
+    void*         handle;       // 08
+    std::uint64_t field10;      // 10
+    std::uint64_t field18;      // 18
+    std::uint64_t field20;      // 20
+    std::uint64_t field28;      // 28
+    std::uint64_t unk30;        // 30
+    std::uint64_t field38;      // 38
+    std::uint8_t  unk40[0xF8];  // 40; room for the first pieces, which this function does not touch
 };
 static_assert(sizeof(PieceSource_117bf10) == 0x138, "PieceSource_117bf10 size");
 
-// guess: the allocator that all heaps of the library stand on.
-class SysAllocator_117bf10
+// guess: the source that all heaps of the library stand on; it passes requests on to another one.
+class SysAllocator_117bf10 : public SysAllocPaged_117bf10
 {
 public:
-    explicit SysAllocator_117bf10(MemorySource_117bf10* a_source);  // compared: 0x117bf10
-    virtual ~SysAllocator_117bf10();  // 00
+    explicit SysAllocator_117bf10(SysAllocPaged_117bf10* a_source);  // compared: 0x117bf10
 
-    PieceSource_117bf10   pieces;       // 008
-    MemorySource_117bf10* source;       // 140
-    MemorySource_117bf10* current;      // 148; the source, or the pieces when the source has a granularity
-    std::uint64_t         granularity;  // 150
-    std::uint64_t         minAlign;     // 158
-    std::uint64_t         unk160;       // 160
+    void GetInfo(Info* a_info) const override;  // 03
+
+    PieceSource_117bf10    pieces;       // 008
+    SysAllocPaged_117bf10* source;       // 140
+    SysAllocPaged_117bf10* current;      // 148; the source, or the pieces when the source has a granularity
+    std::size_t            granularity;  // 150
+    std::size_t            minAlign;     // 158
+    std::uint64_t          unk160;       // 160
 };
