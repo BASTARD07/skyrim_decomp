@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9d1d4d76f16bdd22f7461782c400fee459562d96893207ebe5824448da7f19ca",
+        "object_sha256": "4d8e62dfe07966ddbdf5b31f4e61377d86dd8297c18c49ae73c6f40bbcac28e7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTSmartPointer.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e74046898644909b3b2045bd7903fe0198cd1f86",
+    "base_sha": "26b475c5d8c43afe1ae2e2e283b0f7d90b0998e6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "a091dc258f4200a4eeb43d01f45eb5c5130a985a",
+    "head_sha": "21d155d7541eafbf9c5e72f19bcaa382dc4414f3",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51961268805,
+    "run_id": 51994616575,
     "rva": "0x8bb2c0",
     "schema": 2,
-    "source_sha256": "04116e62ed0a5f7fc4fe823ee15d74e62881b0f8d5c0d25999a29c323320297e",
+    "source_sha256": "15666fcfaf2752649eb9d374ee0f1d2542da0036d4c3b862af3187790290f5df",
     "status": "pass",
     "symbols": [
       "?LoadGame@SavedObjectTime8bb2c0@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "35dabfceb54e149add8cf06614fc47178962d48537a406b44ff86bf49145d557",
           "code_sections": 1,
-          "object_sha256": "9d1d4d76f16bdd22f7461782c400fee459562d96893207ebe5824448da7f19ca"
+          "object_sha256": "4d8e62dfe07966ddbdf5b31f4e61377d86dd8297c18c49ae73c6f40bbcac28e7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/SavedObjectTime8bb2c0.cpp",
-          "source_revision": "04116e62ed0a5f7fc4fe823ee15d74e62881b0f8d5c0d25999a29c323320297e"
+          "source_revision": "15666fcfaf2752649eb9d374ee0f1d2542da0036d4c3b862af3187790290f5df"
         },
         "symbol_map_sha256": "cc35669d52aab329a1212eebff3773dcd92fc9456cdbefef14269b4548a365c4",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/SavedObjectTime8bb2c0.cpp",
-    "digest": "04116e62ed0a5f7fc4fe823ee15d74e62881b0f8d5c0d25999a29c323320297e",
+    "digest": "15666fcfaf2752649eb9d374ee0f1d2542da0036d4c3b862af3187790290f5df",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTSmartPointer.h",
