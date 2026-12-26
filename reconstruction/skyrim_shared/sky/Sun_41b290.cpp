@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/MemoryManager.h, bscore/Unlockeac790.h, bsmain/Setting_69bc90.h, bsshader/BSSkyShaderProperty_1552f50.h, gamebryo/nimain/BSGeometry_efc9f0.h, gamebryo/nimain/NiBillboardNode_f02e10.h, gamebryo/nimain/NiColor_ef2e80.h, gamebryo/nimain/NiGeometryData_ef9cc0.h and, through these, gamebryo/nimain/NiTransform_f09600.h and gamebryo/nimain/NiPointer_ef9cc0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Labels: the header of this unit.

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/HUDMeter_937ba0.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h and skyrim_shared/actors/Character_6c6380.h and, through these, skyrim/interface/UIMessageQueue.h and skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/AutoMemContext.h, bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/HUDMeter_937ba0.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h and skyrim_shared/actors/Character_6c6380.h and, through these, skyrim/interface/UIMessageQueue.h and skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // HUDMenu: EXE_RTTI STANDIN; the HUDMenu of skyrim/interface/Console_909ad0.h stands on the IMenu of IMenu.h, a second IMenu; those of skyrim/interface/HUDMenu_934ca0.h and its neighbours declare no constructor
@@ -12,11 +12,12 @@
 // StealthMeter::stealthMeter, StealthMeter::sneakAnim, StealthMeter::sneakTextHolder, StealthMeter::sneakText, StealthMeter::unk88, StealthMeter::unk8C, StealthMeter::unk90, StealthMeter::unk91: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HUDMenu::objects, HUDMenu::health, HUDMenu::stamina, HUDMenu::magicka, HUDMenu::shout, HUDMenu::root, HUDMenu::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UserEventEnabledEvent, BSRemoteGamepadEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared by name only
-// FloatingQuestMarker::Function939b00, unk28, unk2C, unk30, unk34, unk38, unk4C, unk50, unk68, unk80, unk88, unkA0, unk90, pad4C: GUESS(low)
+// FloatingQuestMarker::Function939b00, FloatingQuestMarker::unk28, FloatingQuestMarker::unk88, FloatingQuestMarker::unkA0, EnemyHealth::unk28, EnemyHealth::unk2C, EnemyHealth::unk30, EnemyHealth::unk34, EnemyHealth::unk38, EnemyHealth::unk50, EnemyHealth::unk68, EnemyHealth::unk80, Compass::unk28, HUDChargeMeter::unk28, HUDChargeMeter::unk2C, ShoutMeter::unk4C, HUDMenu::unk90: GUESS(low)
 // g_scaleformManager369b060, g_ioManager331f570, g_controlMap31a5690, g_inputDeviceManager3204b30, g_marker32566c0, kText_1976990, kText_1976998: GUESS(low)
 // g_healthSetPct3256718, g_magickaSetPct3256720, g_staminaSetPct3256728, g_shoutSetPct3256730, g_shoutSetBlinking3256738, g_magickaSetBlinking3256740, g_staminaSetBlinking3256748, g_staminaFadeOut3256750: GUESS(low); named after the members they fill
 // kInterfaceContext, kPartCount, kScaleMode, kDepthPriority: GUESS(low)
 // a_view, a_value, a_event, a_sender, experience, nextExperience, context, messageContext, notifications, marker, data: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSTArray, push_back: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTEventSink, BSEventNotifyControl: from bscore/BSTEventSink.h, labelled there
 // BSTEventSource, AddEventSink: from bscore/BSTEventSource_771060.h, labelled there
@@ -25,10 +26,10 @@
 // GFxMovieView, GPtr, GFxValue, Invoke: from bsscaleform/GFxMovieView_907130.h, labelled there
 // IOManager, Functionfc7090, Functionfc70d0, TESObjectREFR: from bsscript/GameFunctions_35e390.h, labelled there
 // ControlMap, userEventSource: from skyrim/controls/ControlMap_cf1770.h, labelled there
-// HUDObject, HUDObject::view, HUDObject::root, HUDMeter, BSFixedString, setPctName, setBlinkingName, fadeOutName: from skyrim/interface/HUDMeter_937ba0.h, labelled there (names from CrashLogger PDB among them)
+// HUDObject, ClearRoot, HUDObject::view, HUDObject::root, HUDMeter, BSFixedString, setPctName, setBlinkingName, fadeOutName: from skyrim/interface/HUDMeter_937ba0.h, labelled there (names from CrashLogger PDB among them)
 // IMenu, uiMovie, menuFlags, depthPriority: from skyrim/interface/IMenu_99bbf0.h, labelled there
 // PlayerCharacter, GetSkills, Function78dc60, g_player3230778, HUDData, HUD_MESSAGE_TYPE, kUnk31, type: from skyrim/interface/SendHUDMessage_934f90.h, labelled there
-// UIMessageQueue, InterfaceStrings: from skyrim/interface/UIMessageQueue.h, labelled there
+// UIMessageQueue, AddMessage, InterfaceStrings: from skyrim/interface/UIMessageQueue.h, labelled there
 // RefHandle: from skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there
 // ActorValue, kHealth, kMagicka, kStamina: from skyrim_shared/actors/Character_6c6380.h, labelled there
 #pragma once
@@ -36,6 +37,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/AutoMemContext.h"
 #include "bscore/BSTArray_73c7e0.h"
 #include "bscore/BSTEventSink.h"
 #include "bscore/BSTEventSource_771060.h"
@@ -63,7 +65,6 @@ public:
     ~ActorValueMeter() override;  // 00
 
     ActorValue    actorValue;  // 48
-    std::uint32_t pad4C;       // 4C
 };
 static_assert(sizeof(ActorValueMeter) == 0x50, "ActorValueMeter size");
 

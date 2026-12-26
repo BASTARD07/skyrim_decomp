@@ -1,15 +1,12 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged header bscore/AutoMemContext.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/AutoMemContext.h, bscore/BSTArray_73c7e0.h, bscore/BSTEventSink.h, bscore/BSTEventSource_771060.h, bsinput/BSInputDeviceManager_cf9840.h, bsscaleform/BSScaleformManager_1170310.h, bsscaleform/GFxMovieView_907130.h, bsscript/GameFunctions_35e390.h, skyrim/controls/ControlMap_cf1770.h, skyrim/interface/HUDMeter_937ba0.h, skyrim/interface/IMenu_99bbf0.h, skyrim/interface/SendHUDMessage_934f90.h and skyrim_shared/actors/Character_6c6380.h and, through these, skyrim/interface/UIMessageQueue.h and skyrim_shared/refs/RefHandleCreator_17e640.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Labels: the header of this unit.
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // 0x932540 HUDMenu::HUDMenu
 // CI hash: 0x932540 ??0HUDMenu@@QEAA@XZ
 #include "HUDMenu_932540.h"
-
-#include "bscore/AutoMemContext.h"
 
 namespace
 {
