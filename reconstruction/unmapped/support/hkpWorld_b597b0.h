@@ -8,6 +8,7 @@
 // FindWorldExtension, Unk_03, Unk_04, a_world, a_id, extension, i, unk000, unk018, unk10, unk1C: GUESS(low)
 // hkArray, _data, _size: from bshavok/hkArray.h, labelled there
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
+// RemoveReference: GUESS(low); hkpWorld::~hkpWorld gives up the reference of every extension it detaches
 #pragma once
 
 #include <cstddef>
@@ -24,8 +25,9 @@ class hkpWorldExtension : public hkReferencedObject
 public:
     virtual void Unk_03(void* a_world);  // 03
     virtual void Unk_04(void* a_world);  // 04
+    void         RemoveReference();      // callee at 0xaa2770, declared only
 
-    std::uint64_t unk10;  // 10, only keeps the offset
+    std::uint64_t unk10;  // 10, the world; cleared when it is destroyed
     std::int32_t  id;     // 18
     std::uint32_t unk1C;  // 1C, only keeps the offset
 };
