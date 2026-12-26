@@ -10,7 +10,8 @@
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
 // QBuffer, QAllocSize and the forwarding bodies of BSTArrayAllocatorFunctor follow the matched reconstruction/bsshader/ShadowSceneNode.h.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); none known for BSTArray::operator[], which the origin check reports as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 (CC0-1.0)
 #pragma once
 
 #include <cstdint>
