@@ -5,6 +5,13 @@
 // Camera, Fog, Scene, Light, LightNode, Renderer, Targets, State, Target, DepthTarget, Effects: GUESS(low) STANDIN; partial views inferred from their use in these passes
 // DirectX, XMFLOAT4A, XMFLOAT4, XMStoreFloat4A, XMLoadFloat4: from the platform DirectXMath header
 // Float4, VectorRow, CameraParams, MipParams, RawParams, CompositeParams, Bind, BindDepth, Sampler, Normalize: GUESS(low)
+// Occlusion, renderer, targets, state, effects, scene, camera, sceneIndex: GUESS(low)
+// composite, halfSize, weightCentre, temporal, applyFog, filterReflections, reflections, snow: GUESS(low)
+// centreWeight, maxDepth, intensity, radius, bias, exponent, historyDifference: GUESS(low)
+// colourScale, reflectionScale, clampScale, colourMode, red, green, blue: GUESS(low)
+// sparkleA, sparkleB, sparkleC, sparkleD, sparkleE, sparkleF, sparkleG, sparkleH: GUESS(low)
+// sparkleEnabled, sparkleFlag0, sparkleFlag1, sparkleFlag2: GUESS(low)
+// Flush_1010de0, MipCount_153c8f0, Mask_153c900, GetFog_14ec040: GUESS(low)
 #pragma once
 
 #include <cstdint>
