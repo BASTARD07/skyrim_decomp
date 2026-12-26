@@ -15,17 +15,3 @@ struct Itembdcb10
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
 };
-
-// Only the size of this element is known.
-struct Itembe3500
-{
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-};
-
-// Only the size of this element is known.
-struct Item1054f10
-{
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-};

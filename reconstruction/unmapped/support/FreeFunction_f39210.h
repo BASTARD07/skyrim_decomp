@@ -47,6 +47,3 @@ private:
 bool CapsuleSphereFindIntersect_f39210(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0, const NiBoundingVolume& kBV1,
     const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals, NiPoint3& kNormal0,
     NiPoint3& kNormal1);  // compared: 0xf39210
-bool CapsuleCapsuleFindIntersect_f39350(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0, const NiBoundingVolume& kBV1,
-    const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals, NiPoint3& kNormal0,
-    NiPoint3& kNormal1);  // compared: 0xf39350

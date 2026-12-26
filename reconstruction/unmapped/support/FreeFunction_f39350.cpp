@@ -3,7 +3,7 @@
 // 0xf39350 CapsuleCapsuleFindIntersect_f39350
 // CI hash: 0xf39350 ?CapsuleCapsuleFindIntersect_f39350@@YA_NMAEBVNiBoundingVolume@@AEBUNiPoint3@@01AEAMAEAU2@_N33@Z
 // Adapted bodies: the compared body is adapted from the merged twin 0xf30ba0 (unmapped/support/FreeFunction_f30ba0).
-#include "FreeFunction_f39210.h"
+#include "FreeFunction_f39350.h"
 
 // Finds when two moving capsules first touch within fTime.
 bool CapsuleCapsuleFindIntersect_f39350(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0, const NiBoundingVolume& kBV1,

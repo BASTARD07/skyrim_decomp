@@ -4,7 +4,7 @@
 // 0xbe3500 LocalValueArray<Itembe3500>::~LocalValueArray
 // CI hash: 0xbe3500 ??1?$LocalValueArray@UItembe3500@@@@QEAA@XZ
 // Adapted bodies: the compared body is adapted from the merged twin 0x7e9ba0 (bshavok/LocalValueArray_7e9ba0).
-#include "LocalValueArray_bdcb10.h"
+#include "Itembe3500.h"
 
 // Gives the thread's block back and then frees the storage, if the array has storage of its own.
 template class LocalValueArray<Itembe3500>;  // compared: 0xbe3500

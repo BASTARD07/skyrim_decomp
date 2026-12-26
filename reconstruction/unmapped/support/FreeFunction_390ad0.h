@@ -11,6 +11,10 @@
 struct Item390ad0;
 struct Item14e9930;
 
+// Copies one array of pointers over another.
+template <class T>
+bool CopyPointerArray(const BSTArray<T*>& source, BSTArray<T*>& destination);  // compared: 0x390ad0
+
 // Copies an array of pointers over another. Returns false when the destination cannot grow to the size of a longer source.
 template <class T>
 bool CopyPointerArray(const BSTArray<T*>& source, BSTArray<T*>& destination)
