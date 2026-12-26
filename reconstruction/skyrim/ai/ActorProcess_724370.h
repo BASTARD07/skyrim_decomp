@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess, ActorProcess::Function724370: GUESS(low)
 // MiddleHighProcessData, g_decayRate3275608, g_decayScale20b70f8: GUESS(low)
 // unk2A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
