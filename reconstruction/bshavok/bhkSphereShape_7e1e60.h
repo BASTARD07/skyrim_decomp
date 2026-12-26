@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; community headers; sibling symbol map; through the merged units named below, CrashLogger PDB names).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the constructors of bhkSerializable, bhkShape, bhkSphereRepShape and bhkConvexShape, bhkSerializable::operator new and BuildShapeWrapper from the merged bshavok/bhkBoxShape_2f7b70.h and bshavok/bhkRigidBody.h; bhkSphereShape::bhkSphereShape follows the box constructor of bshavok/bhkBoxShape_2f7b70.cpp; bhkSphereShape::GetRadius follows bhkConvexShape::GetRadius of bshavok/bhkCharacterController.h
-// bhkRefObject, bhkSerializable, bhkShape, bhkSphereRepShape, bhkConvexShape, bhkSphereShape: EXE_RTTI STANDIN; one view for the units of this batch, on the scene-object classes of gamebryo/nimain/NiObject_150ed00.h
+// Adapted bodies: the constructors of bhkSerializable, bhkShape, bhkSphereRepShape and bhkConvexShape and BuildShapeWrapper from the merged bshavok/bhkBoxShape_2f7b70.h and bshavok/bhkRigidBody.h; bhkSphereShape::bhkSphereShape follows the box constructor of bshavok/bhkBoxShape_2f7b70.cpp; bhkSphereShape::GetRadius follows bhkConvexShape::GetRadius of bshavok/bhkCharacterController.h
+// bhkRefObject, bhkSerializable, bhkShape, bhkSphereRepShape, bhkConvexShape, bhkSphereShape: EXE_RTTI STANDIN; one view for all units, on the scene-object classes of gamebryo/nimain/NiObject_150ed00.h
 // SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, bhkWorld, hkpWorld, ahkpWorld, hkpConvexShape, hkpConvexShape::radius, a_object, a_increment, a_world, a_stream, Unk_2B, Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRadius, hkConvexShapeCinfo, fDefaultRadiusSC: SYMBOLS(tesv-2013-map); as in the merged unit bshavok/bhkCharacterController.h
 // bhkCinfo, bhkSphereShapeCinfo, bhkSphereShapeCinfo::radius, bhkSerializable::cinfo, objectCount, BuildShapeWrapper, a_wrapper, a_cinfo, a_created, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30: GUESS(low); the names of the merged units bshavok/bhkBoxShape_2f7b70.h and bshavok/bhkRigidBody.h
@@ -73,7 +73,7 @@ class bhkSerializable : public bhkRefObject
 public:
     bhkSerializable() : cinfo(nullptr) {}
 
-    static void* operator new(std::size_t a_size);  // the image has it at 0x10b9f0, which 0x7ff6a0 calls, and as part of 0x7e1e60
+    static void* operator new(std::size_t a_size);  // own body at 0x10b9f0; defined in skyrim_shared/refs/ConeProjectile_7e1e60.h
 
     virtual hkpWorld* GetWorld1();  // 27
     virtual ahkpWorld* GetWorld2() const;  // 28

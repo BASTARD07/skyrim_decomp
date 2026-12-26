@@ -70,7 +70,7 @@ public:
 };
 static_assert(sizeof(GFxValue) == 0x18, "GFxValue size");
 
-void DestroyItems_905220(GFxValue* a_data, std::uint64_t a_count);  // callee at 0x905220
+void DestroyItems_905220(GFxValue* a_data, std::uint64_t a_count);  // callee at 0x905220; for GFxValue, the one element type used here
 
 // A growing array on the Scaleform heap.
 template <class T>

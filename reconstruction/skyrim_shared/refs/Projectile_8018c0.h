@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the .cpp names the one it holds.
 // GetAngleToProjectedTarget: CRASHLOGGER_PDB(59818@2026.10.24)

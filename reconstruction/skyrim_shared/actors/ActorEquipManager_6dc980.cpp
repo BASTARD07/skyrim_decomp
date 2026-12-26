@@ -6,7 +6,6 @@
 // Adapted bodies: none
 #include "ActorEquipManager_6dc980.h"
 
-
 // Unequips an inventory entry from the hand of the given slot, or from both hands when no slot is given.
 void ActorEquipManager::Function6dc980(Actor* a_actor, InventoryEntryData* a_entry, const BGSEquipSlot* a_slot)
 {

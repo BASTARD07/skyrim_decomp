@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; the executable's run-time type information).
-// Code origin: declarations as labelled below; SaveData is adapted from the cited sibling body.
+// Code origin: declarations as labelled below; SaveData is adapted from the cited sibling body, LoadValue comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSSaveGameBuffer::SaveData from the cited file (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_0_f4_mhkmasktocmpfdat142c87890.cpp:217

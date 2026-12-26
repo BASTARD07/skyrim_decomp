@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorEquipManager, ActorEquipManager::UnequipObject, a_actor, a_object, a_extraData, a_count, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotToReplace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorEquipManager::Function6dc980, a_entry: GUESS(low); unequips what an inventory entry has in the hands

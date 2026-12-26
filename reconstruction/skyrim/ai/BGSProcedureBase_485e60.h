@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing; the executable's run-time type information).
-// Code origin: declarations only; names as labelled below.
+// Code origin: declarations as labelled below; the body named under Adapted bodies follows the merged header named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: BGSProcessParams::GetDataList from the merged skyrim/ai/BGSProcedureFollow_46ee20.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_f_f4.cpp:227 (InitActorLocation and the contexts; names only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158 (the parameters; names only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_a_o2.cpp:616 (InitActorLocation; names only)

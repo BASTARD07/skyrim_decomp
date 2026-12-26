@@ -5,7 +5,7 @@
 // IMessageBoxCallback, IMessageBoxCallback::~IMessageBoxCallback, IMessageBoxCallback::Run, IMessageBoxCallback::Message, IMessageBoxCallback::unk0C, a_msg, kUnk1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the message is one byte wide here
 // BGSSaveLoadManager, BGSSaveLoadManager::Thread, BGSSaveLoadManager::Thread::isRunnning, BGSSaveLoadManager::Thread::isBusy, BGSSaveLoadManager::Thread::haveTask, BGSSaveLoadManager::Thread::asyncSaveLoadOperationQueue, BGSSaveLoadManager::thread, BGSSaveLoadManager::unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSThread, BSThread::lock, BSThread::thread, ownerThread, threadID, ownerThreadID, initialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSSaveDataEvent, NameChangedEvent, BSSystemEvent, BGSSaveLoadManagerEvent: EXE_RTTI; partial views, the bases of the manager
+// BSSaveDataEvent, RaceSexMenuEvent, NameChangedEvent, BSSystemEvent, BGSSaveLoadManagerEvent: EXE_RTTI; partial views, the bases of the manager
 // Request, Request::~Request, Request::unk0C, Request::unk10, BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has the count as a volatile unsigned word
 // IUIMessageData, IUIMessageData::~IUIMessageData, IUIMessageData::unk08, BSUIMessageData, BSUIMessageData::~BSUIMessageData, BSUIMessageData::Data, BSUIMessageData::str, BSUIMessageData::fixedStr, BSUIMessageData::data, b, u, f, p, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::Thread::sub_14058C2E0: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -19,7 +19,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/BSCriticalSection_5eec80.h"
 #include "../../bscore/BSFixedString.h"

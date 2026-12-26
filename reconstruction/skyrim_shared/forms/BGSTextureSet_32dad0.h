@@ -17,7 +17,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bssystem/BSAutoQueuedResourceCollection_262530.h"
@@ -64,7 +63,7 @@ public:
 class BGSTextureSet : public TESBoundObject, public BSTextureSet
 {
 public:
-    void QueueTextureSet(std::uint32_t aePriority, QueuedFile* apParent, bool abNoSpecular) const;
+    void QueueTextureSet(std::uint32_t aePriority, QueuedFile* apParent, bool abNoSpecular) const;  // compared: 0x32dad0
 
     TESTexture     textures[kUsedTotal];        // 40
     DecalData*     decalData;                   // C0

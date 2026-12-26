@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned-image listing, community headers, CrashLogger PDB names, sibling sources, the executable's run-time type information).
 // CrashLogger gives this address the name of an unrelated class, AutoRegisterCombatObject; class and slot here come from the run-time type information
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_a_o2.cpp:616
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/BSTSmartPointer_194880.h"
 #include "../../gamebryo/nimain/NiTransform_73c5c0.h"

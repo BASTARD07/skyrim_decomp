@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing; the executable's run-time type information; sibling symbol map).
-// Code origin: declarations only; names as labelled below.
+// Code origin: declarations as labelled below; IsTemporary, a test of one bit of the record flags, comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:590 (IsTemporary; names only)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:43159 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)

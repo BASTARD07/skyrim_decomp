@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSTArray_3ac6e0.h"

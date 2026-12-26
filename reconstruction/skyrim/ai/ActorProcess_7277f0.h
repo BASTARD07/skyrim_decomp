@@ -13,7 +13,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bsmain/Setting_965d00.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"

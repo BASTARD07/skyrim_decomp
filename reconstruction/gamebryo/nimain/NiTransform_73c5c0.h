@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
 // Code origin: declarations after the community headers; the bodies named under Adapted bodies follow the sources named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPoint3::NiPoint3 (the copy) from f4_decomp f4blk_140e90000_2_o2.cpp:802; NiPoint3::operator= from f4_decomp f4blk_141240000_6_o2.cpp:791; NiPoint3::operator+=, NiPoint3::operator- and NiMatrix3::operator* from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 and :33 and src/RE/N/NiMatrix3.cpp:187 (MIT)
+// Adapted bodies: NiPoint3::NiPoint3 (the copy) from f4_decomp f4blk_140e90000_2_o2.cpp:802; NiPoint3::operator= from f4_decomp f4blk_141240000_6_o2.cpp:791; NiPoint3::operator==, NiPoint3::operator+=, NiPoint3::operator- and NiMatrix3::operator* from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:17, :57 and :32 and src/RE/N/NiMatrix3.cpp:187 (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_2_o2.cpp:802
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_6_o2.cpp:791
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=, :104 NiPoint3::operator-, :112 NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,7 +12,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 resembles NiMatrix3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_4_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:21 resembles NiMatrix3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius, a_x, a_y, a_z, a_rhs, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMatrix3::SetEulerAnglesZXY: GUESS(medium); the name of the merged unit gamebryo/nimain/NiMatrix3_ede280.cpp
 // NiQuaternion, NiQuaternion::w, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

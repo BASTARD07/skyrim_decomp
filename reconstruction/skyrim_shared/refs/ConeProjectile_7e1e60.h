@@ -6,7 +6,7 @@
 // GetCollisionShape, impactResult, environmentTimer, coneAngleTangent, initialCollisionSphereRadius, origin, collisionShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 8 bytes further on in this build
 // ConeProjectile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // unk*: GUESS(low)
-// bhkShape, bhkSphereShape, MemoryManager, NiPointer, Projectile: from the included headers, labelled there
+// bhkShape, bhkSphereShape, MemoryManager, NiPoint3, NiPointer, Projectile: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -25,7 +25,7 @@ public:
     float                     environmentTimer;              // 1E4
     float                     coneAngleTangent;              // 1E8
     float                     initialCollisionSphereRadius;  // 1EC
-    float                     origin[3];                     // 1F0
+    NiPoint3                  origin;                        // 1F0
     std::uint32_t             unk1FC;                        // 1FC
     NiPointer<bhkSphereShape> collisionShape;                // 200
 };

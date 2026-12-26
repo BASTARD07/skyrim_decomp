@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; sibling symbol map; community headers; CrashLogger names; Fallout 4 PDB names through the included header; the executable's run-time type information).
-// Code origin: adapted from the cited sibling body; offsets, the parameter and the calls come from the pinned image listing.
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; bscore/BSTHashMap_3d5c70.h names those of the table
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_3_o2.cpp:852 (an unnamed function there)

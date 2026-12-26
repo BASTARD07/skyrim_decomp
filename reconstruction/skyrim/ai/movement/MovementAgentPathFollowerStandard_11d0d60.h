@@ -6,7 +6,7 @@
 // IMovementControllerRegisterInterface, IMovementSelectIdle: EXE_RTTI; partial views, the bases as in the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h
 // RegisterInterface, UnregisterInterface, a_key, a_handler: GUESS(low); the names and slots of that unit
 // IMovementControllerRegisterInterface::GetInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IdleResultMovementData, DynamicAnimationFilename, MovementCorrection, eCorrectionType, PathIdleData, refCount, Correction, IdleData, MovementSelectIdleUtils: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing
+// IdleResultMovementData, DynamicAnimationFilename, MovementCorrection, eCorrectionType, PathIdleData, Correction, IdleData, MovementSelectIdleUtils: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views, the sizes are those of the listing
 // GetInterface is in slot 03: CrashLogger PDB 59818@2026.10.24 has two functions of that name there, in slots 02 and 03
 // MovementSelectIdleUtils::PickPathStartIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that the callee, which takes fewer parameters, is this function
 // g_selectIdleName3350a30, g_stateName3350a10, a_name, a_state, a_selectIdle, a_query, a_idle, a_correction, a_other, a_size, movementValues, parameters, times, unk*, Slot*: GUESS(low)
@@ -67,13 +67,12 @@ struct MovementCorrection
 static_assert(sizeof(MovementCorrection) == 0x88, "MovementCorrection size");
 
 // An idle that was picked for a path.
-struct PathIdleData
+struct PathIdleData : public BSIntrusiveRefCounted  // 00
 {
     PathIdleData();  // callee at 0x11d26a0
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    std::int32_t           refCount;    // 00
     MovementCorrection     Correction;  // 04
     std::uint32_t          unk8C;       // 8C
     IdleResultMovementData IdleData;    // 90

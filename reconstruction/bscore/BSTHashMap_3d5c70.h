@@ -1,16 +1,17 @@
 // Source exposure: mixed (sibling sources; community headers; the pinned image listing; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
-// Code origin: the table is the merged template bscore/BSTScatterTable.h; its walk and its lookup are adapted from the cited sibling bodies; Count follows the pinned image listing.
+// Code origin: the table is the merged template bscore/BSTScatterTable.h; its walk and its lookup are adapted from the cited sibling bodies; Count follows the pinned image listing; the start of the table follows a merged header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTHashMap::ConstIterator with its destructor and operator++, BeginImpl, EndImpl and GetOccupied from the first two files below, ConstIterator::GetValue from the third, Find from the fourth, ForEachImpl from the fifth and sixth (CC0-1.0); all of them are members of the table there
+// Adapted bodies: BSTHashMap::ConstIterator with its destructor and operator++, BeginImpl, EndImpl and GetOccupied from the first two files below, ConstIterator::GetValue from the third, Find from the fourth, ForEachImpl from the fifth and sixth (CC0-1.0); all of them are members of the table there. The constructor of HashMapTable from the constructor of NiCloningProcess in the merged gamebryo/nimain/NiAVObject_ee09b0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:761 (ConstIterator, its empty destructor on line 766)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:795
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_2_o2.cpp:67
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:939
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_1_f4.cpp:140
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402b4b90.cpp:407 resembles HashMapTable::HashMapTable (read after the functions matched; only the name QTerminatorAddr comes from it; CC0-1.0)
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there it is a base of the table's own class
-// ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, Find, Remove, GetValue, arValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the table there
-// ScatterTableMapTraits, Table, Count, table, arKey, hash, entry, pCur, unk00, it, endIt: GUESS(low)
+// ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, Find, Remove, GetValue, arValue, QTerminatorAddr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the table there
+// ScatterTableMapTraits, HashMapTable, Table, Count, table, arKey, hash, entry, pCur, unk00, it, endIt: GUESS(low)
 // BSTScatterTable, HashOf, KeysEqual, KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
@@ -29,13 +30,35 @@ struct ScatterTableMapTraits
     typedef ScatterTableHeapStorage<EntryType> StorageType;
 };
 
+// The table of a map, with its start and its end; the merged table has neither.
+template <class K, class V>
+class HashMapTable : public BSTScatterTable<ScatterTableMapTraits<K, V>>
+{
+public:
+    typedef ScatterTableEntry<K, V> EntryType;
+
+    // Starts without entries.
+    HashMapTable()
+    {
+        this->uiSize = 0;
+        this->uiFree = 0;
+        this->uiLastFree = 0;
+        this->pSentinel = QTerminatorAddr();
+        this->kStorage.pTable = nullptr;
+    }
+    ~HashMapTable();  // callee at 0x20ade0 and 0x20aea0 for the two maps of a cloning process
+
+    // The place that ends every chain of the table.
+    static EntryType* QTerminatorAddr();
+};
+
 // A map: eight bytes of its own, then the table.
 template <class K, class V>
 class BSTHashMap
 {
 public:
-    typedef BSTScatterTable<ScatterTableMapTraits<K, V>> Table;
-    typedef ScatterTableEntry<K, V>                      EntryType;
+    typedef HashMapTable<K, V>      Table;
+    typedef ScatterTableEntry<K, V> EntryType;
 
     // Walks the used entries of the table.
     struct ConstIterator

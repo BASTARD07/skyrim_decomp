@@ -1,14 +1,14 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the .cpp names those it holds.
 // ImpactData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // desiredTargetLoc, negativeVelocity, collidee, colObj, material, damageRootNodeType, collidedLayer, damageRootNode, impactResult, unk48, unk49: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a projectile are 8 bytes further on in this build
 // LogLoadGameError: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the classes between it and the counted base are left out. That GetRigidBodyAtIndex gives one is a guess from the count function called on it, which is that of Havok objects; merged BSFadeNode_223e90.h writes bhkRigidBody, the wrapper, as the result
+// hkpRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the classes between it and the counted base are left out. gamebryo/nimain/NiAVObject_150ed00.h says why GetRigidBodyAtIndex gives one
 // ImpactData::FinishLoadGame, sTargetWorldObjectCount, sTargetWorldObjectIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); two members the community header leaves unnamed
 // g_projectileManager21a36d0, g_worldObjectCountChanged1943120, a_format, unk*: GUESS(low)
-// hkReferencedObject, Manager, ObjectRefHandle, Projectile: from the included headers, labelled there
+// hkReferencedObject, Manager, NiPoint3, ObjectRefHandle, Projectile: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -35,8 +35,8 @@ struct ImpactData
     // Finds the body that was hit again, if the object that was hit still has as many bodies as before.
     void FinishLoadGame();
 
-    float           desiredTargetLoc[3];  // 00
-    float           negativeVelocity[3];  // 0C
+    NiPoint3        desiredTargetLoc;     // 00
+    NiPoint3        negativeVelocity;     // 0C
     ObjectRefHandle collidee;             // 18
     hkpRigidBody*   colObj;               // 20
     void*           material;             // 28

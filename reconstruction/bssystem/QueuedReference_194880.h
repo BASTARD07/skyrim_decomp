@@ -1,10 +1,10 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
-// Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_3_f4.cpp:343
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedReference::CreateAnimationGraph, aspHolder, ProjectToLoadA, LoadBipedAnimationGraphs, aspReference, apProjects, auiProjectCount, aePriority, spReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AnimationSystemUtils, QueuedReferenceAnimationTask, TESModelDB::TESQueuedHandles, QueuedModel: EXE_RTTI; the bases as in the run-time type information of the image
+// AnimationSystemUtils, QueuedReferenceAnimationTask, QueuedModel: EXE_RTTI; the bases as in the run-time type information of the image
 // BipedAnim, root, objects, bufferedObjects, actorRef, BIPOBJECT, item, addon, part, skinTexture, partClone, weaponManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // kPartCount, unk*: GUESS(low)
 // AutoMemContext, BSIntrusiveRefCounted, BSStaticStringT, IAnimationGraphManagerLoadingTask, NiPointer, TESForm, TESObjectREFR, TESQueuedHandles: from the included headers, labelled there
@@ -12,8 +12,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
-#include <intrin.h>
 
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/BSIntrusiveRefCounted.h"

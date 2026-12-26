@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
-// Code origin: declarations as labelled below; MakeRefHandle follows the merged unit skyrim/ai/PackageLocation_4a36b0, RemoveLock comes from the pinned image listing.
+// Code origin: declarations as labelled below; MakeRefHandle follows the merged unit skyrim/ai/PackageLocation_4a36b0, GetFormID and RemoveLock come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MakeRefHandle, from that merged unit
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_0_f4_mhkmasktocmpfdat142c87890.cpp:237 (SaveHavokData, Get3D; names only)

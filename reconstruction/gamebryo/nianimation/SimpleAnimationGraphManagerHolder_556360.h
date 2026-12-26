@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSFixedString.h"

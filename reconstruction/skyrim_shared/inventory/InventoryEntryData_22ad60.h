@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community headers; CrashLogger names; the executable's run-time type information).
-// Code origin: adapted from the cited sibling bodies; layouts, the lock and the calls come from the pinned image listing.
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:414
 // CountAndPruneEntries: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

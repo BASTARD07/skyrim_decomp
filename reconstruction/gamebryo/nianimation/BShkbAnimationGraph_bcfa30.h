@@ -7,7 +7,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
 
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../bscore/BSScrapArray_bea4f0.h"

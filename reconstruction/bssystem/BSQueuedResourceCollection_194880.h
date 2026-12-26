@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; the executable's run-time type information).
-// Code origin: declarations after the sources named in the labels; the counting of a task follows the cited sibling bodies.
+// Code origin: declarations after the sources named in the labels; the counting of a task and ArgsType follow the cited sibling bodies, the constructors of the collections and operator new come from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: IOTask::DecRefCount from the first file below; IOTask::IncRefCount from the second; the ArgsType constructor from the third (CC0-1.0)

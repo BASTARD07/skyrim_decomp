@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
 
 #include "../../bscore/BSScrapArray_bea4f0.h"
 #include "../../bscore/BSTHashMap_3d5c70.h"

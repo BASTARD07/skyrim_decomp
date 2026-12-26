@@ -24,7 +24,8 @@ inline float CombatUtilities::CalculateItemMaxRange(Actor* apActor, TESForm* apI
     return maxRange;
 }
 
-// The longest range of the offensive items among everything an actor has equipped, or zero without any.
+// The longest range of the offensive items among everything an actor has equipped, or zero without any. The walk in the first
+// cited file (ForEachEquipped, line 90) asks whether there is a list too.
 inline float CombatUtilities::GetMaximumEquippedRange(Actor* apActor)
 {
     float maximum = 0.0F;

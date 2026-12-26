@@ -5,7 +5,7 @@
 // HitData, HitData::hitPosition, HitData::hitDirection, HitData::aggressor, HitData::target, HitData::sourceRef, HitData::attackData, HitData::weapon, HitData::criticalEffect, HitData::attackDataSpell, HitData::VATSCommand, HitData::totalDamage, HitData::physicalDamage, HitData::targetedLimbDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); attackData is kept as a bare pointer
 // HitData::percentBlocked, HitData::resistedPhysicalDamage, HitData::resistedTypedDamage, HitData::stagger, HitData::sneakAttackBonus, HitData::bonusHealthDamageMult, HitData::pushBack, HitData::reflectedDamage, HitData::criticalDamageMult, HitData::flags, HitData::equipIndex, HitData::skill, HitData::damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSAttackData, MagicItem, TESObjectWEAP, SpellItem, VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their names are used
-// HitData::GetHitPosition, HitData::GetHitDirection: GUESS(low); the image hands the callee a copy of each vector, made after the test for a projectile, so something returned them by value
+// HitData::GetHitPosition, HitData::GetHitDirection: GUESS(low); accessors that give a copy. The cited sibling has the two vectors as members and hands them over directly
 // ActorPtr, unk24: GUESS(low)
 // Actor, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPoint3, TESObjectREFR: from the included headers, labelled there
 #pragma once

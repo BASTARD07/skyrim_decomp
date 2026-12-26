@@ -1,11 +1,12 @@
 // Source exposure: mixed (community headers; the pinned image listing; the executable's run-time type information; through the included headers, sibling sources and CrashLogger PDB names).
-// Code origin: declarations only; names as labelled below.
+// Code origin: declarations as labelled below; GetDesiredTarget comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f4_mnipoint3copy.cpp:682 (GetRotation; names only)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc3510.cpp:357 resembles Projectile::GetDesiredTarget (read after the functions matched; nothing was adapted from it; CC0-1.0)
 // Projectile, Projectile::Manager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view with all slots and the full size, the members are 8 bytes further on in this build
 // ImpactData, bhkShape, impacts, shooter, desiredTarget, Projectile::flags, Projectile::Flags, kInited, GetGravity, GetCollisionShape, ShouldUseDesiredTarget, FinishLoadGame, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Projectile::GetRotation, arRotation, apFireNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetBaseProjectile, GetDesiredTarget, Function7fbfa0, Function7f7ab0, a_projectile, Slot*, unk0B0, unk130, unk1D0, unk1D8: GUESS(low)
+// Projectile::GetRotation, GetDesiredTarget, arRotation, apFireNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetBaseProjectile, Function7fbfa0, Function7f7ab0, a_projectile, Slot*, unk0B0, unk130, unk1D0, unk1D8: GUESS(low)
 // BSSimpleList, NiMatrix3, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
 

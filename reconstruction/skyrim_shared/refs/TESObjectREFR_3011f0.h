@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; sibling sources; the executable's run-time type information).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; f4blk_1403e0000_d_o2.cpp:462 of f4_decomp, a related function, was read after drafting, and only the name SendLockChanged comes from it
+// Code origin: declarations only, after the sources named in the labels; f4blk_1403e0000_d_o2.cpp:462 of f4_decomp, a related function, was read after drafting, and only the name SendLockChanged comes from it
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_d_o2.cpp:462
 // ScriptEventSourceHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -8,13 +8,11 @@
 // SendLockChanged: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function there
 // a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lockChangedEvent, unk*: GUESS(low)
-// BSTEventSource, NiPointer, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
+// BSTEventSource, NiPoint3, NiPointer, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-#include <intrin.h>
 
 #include "../../bscore/BSTEventSource_2e1810.h"
 #include "TESObjectREFR_194880.h"
@@ -23,8 +21,8 @@
 struct DoorTeleportData
 {
     ObjectRefHandle linkedDoor;   // 00
-    float           position[3];  // 04
-    float           rotation[3];  // 10
+    NiPoint3        position;     // 04
+    NiPoint3        rotation;     // 10
     std::int8_t     flags;        // 1C
 };
 static_assert(sizeof(DoorTeleportData) == 0x20, "DoorTeleportData size");

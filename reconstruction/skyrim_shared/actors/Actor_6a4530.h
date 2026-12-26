@@ -21,7 +21,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSIntrusiveRefCounted.h"

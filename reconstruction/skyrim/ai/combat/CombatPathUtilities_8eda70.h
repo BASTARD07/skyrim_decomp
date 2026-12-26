@@ -16,7 +16,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../../gamebryo/nimain/NiTransform_73c5c0.h"
 #include "CombatPathT_8eda70.h"

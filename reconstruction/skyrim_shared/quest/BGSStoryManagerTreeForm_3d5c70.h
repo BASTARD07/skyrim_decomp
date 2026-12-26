@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing; sibling sources; the executable's run-time type information).
-// Code origin: declarations as labelled below, except the body named under Adapted bodies.
+// Code origin: declarations as labelled below; StartsEnabled comes from the pinned image listing, the functor from the cited sibling files.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESQuest::ForEachTopicFunctor::operator() from the cited files (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_a_o2.cpp:1326

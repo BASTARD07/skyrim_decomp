@@ -1,12 +1,12 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the executable's run-time type information; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing, except the copy, swap and write sequence, which follows reconstruction/bssystem/BSFile_eaf320.cpp
+// Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResourceNiBinaryStream, stream, buffer, streamPos, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream, BufferInfo, ReadFn, WriteFn, a_this, good, seek, tell, get_info, set_endian_swap, a_numBytes, a_buf, a_doSwap, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base and the slots as in the run-time type information and class table of the image
 // BSResource, BSResource::Stream, BufferType, GetThreadScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the image passes GetThreadScrapHeap a zero argument the community header does not have
-// BSResourceNiBinaryStream::Functionf01a70, Functionf018a0, Functioneae2e0, Function121210, Copy_10c240, a_manager, a_reserved, a_dst, a_dstSize, a_src, a_count, a_data, a_block, unk0C: GUESS(low)
-// Adapted bodies: BSResourceNiBinaryStream::Functionf01a70 (its copy, swap and write sequence) from the unit named above
-// MemoryManager, ScrapHeap: from the included headers, labelled there
+// BSResourceNiBinaryStream::Functionf01a70, Functionf018a0, Functioneae2e0, Function121210, a_manager, a_reserved, a_data, a_block, unk0C: GUESS(low)
+// Adapted bodies: none in this file; the .cpp names the one it holds
+// Copy_10c240, MemoryManager, ScrapHeap: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -14,13 +14,13 @@
 
 #include "../bscore/BSTScatterTable.h"
 #include "../bscore/MemoryManager.h"
+#include "../unmapped/support/FreeFunction_159bab0.h"
 
 // Gives the scrap heap of the running thread. A member of the memory manager; the merged class does not declare it, so it takes
 // the manager as its first argument here, as in the merged bshavok/bhkRigidBody_10568d0.h.
 ScrapHeap* GetThreadScrapHeap(MemoryManager* a_manager, std::uint32_t a_reserved);  // callee at 0xcdd7e0
 
 void Function121210(void* a_block);                                                              // callee at 0x121210; gives a game heap block back
-void Copy_10c240(void* a_dst, std::size_t a_dstSize, const void* a_src, std::size_t a_count);    // callee at 0x10c240
 void Functioneae2e0(void* a_data, std::uint32_t a_bytes, const std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);  // callee at 0xeae2e0; guess: swaps the byte order of the components
 
 namespace BSResource

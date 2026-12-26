@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community headers; the executable's run-time type information).
-// Code origin: declarations only; names as labelled below.
+// Code origin: declarations as labelled below; the constructor of AITargetContext comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_f_f4.cpp:227 (names only)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:173 resembles AITargetContext::AITargetContext (read after the functions matched; nothing was adapted from it; CC0-1.0)
 // IPackageData, IAITarget, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle: EXE_RTTI; the bases as in the run-time type information of the image
 // AITargetContext, GetTargetHandle, IsAtTarget, arContext, apRef, pQuest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocation, AIWorldLocationContext, AllocateLocation, GetAsPackageLocation, IsRefAtLocation, PackageLocation, a_context, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the location context is taken by reference, as in the merged ObjectListItem_450e00.h

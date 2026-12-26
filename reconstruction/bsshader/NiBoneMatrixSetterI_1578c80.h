@@ -7,9 +7,9 @@
 // NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinInstance, skinData, skinPartition, rootParent, bones, boneWorldTransforms, frameID, numMatrices, numRegisters, allocatedSize, boneMatrices, prevBoneMatrices, NiSkinData, NiSkinData::skinPartition, boneData, NiSkinData::bones, NiSkinPartition, NiSkinPartition::Partition, vertexDesc, weights, vertexMap, bonePalette, triList, stripLengths, vertices, triangles, numBones, strips, bonesPerVertex, buffData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; reduced views
 // FlushConstantGroup, ApplyConstantGroupVS, auiSlot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ConstantPool3331f40, Function10104f0, g_constantPool3331f40, a_buffer, a_skin, a_partition, a_transform, Copy_10c240, a_dst, a_dstSize, a_src, a_count, Function1015800, Slot00, g_lastSkin_tls_0x2a00, unk*, k*: GUESS(low)
-// Adapted bodies: BSShader::SetBoneMatrices, FlushConstantGroup and ApplyConstantGroupVS from the cited sibling
-// AutoMemContext, NiObject, NiRefObject: from the included headers, labelled there
+// ConstantPool3331f40, Function10104f0, g_constantPool3331f40, a_buffer, a_skin, a_partition, a_transform, Function1015800, Slot00, g_lastSkin_tls_0x2a00, unk*, k*: GUESS(low)
+// Adapted bodies: FlushConstantGroup and ApplyConstantGroupVS from the cited sibling
+// AutoMemContext, Copy_10c240, NiObject, NiRefObject: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,6 +17,7 @@
 
 #include "../bscore/AutoMemContext.h"
 #include "../gamebryo/nimain/NiObject_150ed00.h"
+#include "../unmapped/support/FreeFunction_159bab0.h"
 #include "Renderer_10107b0.h"
 
 class NiAVObject;
@@ -85,8 +86,7 @@ extern ConstantPool3331f40 g_constantPool3331f40;  // data at 0x3331f40
 // The skin whose matrices this thread uploaded last.
 extern __declspec(thread) const NiSkinInstance* g_lastSkin_tls_0x2a00;
 
-void Copy_10c240(void* a_dst, std::size_t a_dstSize, const void* a_src, std::size_t a_count);  // callee at 0x10c240
-void Function1015800(NiSkinInstance* a_skin, const NiTransform* a_transform);                 // callee at 0x1015800; guess: computes the matrices of the bones
+void Function1015800(NiSkinInstance* a_skin, const NiTransform* a_transform);  // callee at 0x1015800; guess: computes the matrices of the bones
 
 // Ends the writing into a shader constant buffer.
 inline void FlushConstantGroup(ID3D11Buffer** a_buffer)

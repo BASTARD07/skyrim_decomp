@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources; sibling symbol map; the executable's run-time type information).
 // CrashLogger gives this address the name of an unrelated class, hkbBehaviorGraph::GlobalTransitionData; class and slot here come from the run-time type information
-// Code origin: declarations only, checked against the pinned image listing.
+// Code origin: declarations as labelled below; GetBaseProjectile, which casts the placed object, comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProjectile, BGSProjectileData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSProjectile::data, coneSpread, collisionRadius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

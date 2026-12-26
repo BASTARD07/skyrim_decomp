@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; sibling sources; the executable's run-time type information).
-// Code origin: declarations after the sources named in the labels; the two bodies follow the cited sibling files.
+// Code origin: declarations after the sources named in the labels; the two bodies of the list follow the cited sibling files, those of BSExtraData come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ExtraDataList::GetByType with the lock from the first file below, as in the merged skyrim_shared/refs/TESObjectREFR_2f3af0.h; ExtraDataList::BaseExtraList_ItemsInList from the second (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14047c410.cpp:40

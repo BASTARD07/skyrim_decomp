@@ -10,14 +10,13 @@
 // unk0C, unk20, unk24, unk28: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141317920.cpp:19 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: the TypeInfo members from the cited sibling; BSScrapArray::~BSScrapArray from reconstruction/bscore/BSScrapArray_9c5200.h. Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0; found by the origin check, nothing was adapted from it)
+// Adapted bodies: the constructor of TypeInfo from the cited sibling. Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0; found by the origin check, nothing was adapted from it)
 // Variable::PreSave is CollectSaveStrings in the CrashLogger names
 // BSFixedString, BSFixedStringCS, BSIntrusiveRefCounted, BSScrapArray, BSTSmartPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../bscore/BSFixedStringCS_14dd760.h"
 #include "../bscore/BSIntrusiveRefCounted.h"
