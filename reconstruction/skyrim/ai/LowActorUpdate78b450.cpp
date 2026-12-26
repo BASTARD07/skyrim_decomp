@@ -7,7 +7,7 @@
 #include "LowActorUpdate78b450.h"
 
 // Stores the start time, the time budget and the settings of one update, adds one to gActiveCount, clears gProcessed and
-// gFlag3245519, sets gNextIndex back to zero when it is at or past a_batchSize, and signals gDoneEvent.
+// gFlag3245519, sets gNextIndex back to zero when it is at or past a_batchSize, and signals gStartEvent.
 LowActorUpdate78b450::LowActorUpdate78b450(float a_seconds, float a_value, bool a_flag, float a_value2, std::uint32_t a_batchSize)
 {
     gStartTicks = Unlockce43d0::Functionce43d0();
@@ -21,5 +21,5 @@ LowActorUpdate78b450::LowActorUpdate78b450(float a_seconds, float a_value, bool 
     gValue3245514 = a_value2;
     gFlag3245518 = a_flag;
     gFlag3245519 = false;
-    SetEvent(gDoneEvent);
+    SetEvent(gStartEvent);
 }
