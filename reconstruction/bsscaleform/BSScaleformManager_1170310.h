@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bsscaleform/GFxMovieView_907130.h"
+#include "GFxMovieView_907130.h"
 
 class IMenu;
 

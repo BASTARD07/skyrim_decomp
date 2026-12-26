@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Labels: Sun_41b290.h.
+// Labels: the header of this unit.
 // 0x41b290 Sun::Init
 // CI hash: 0x41b290 ?Init@Sun@@UEAAXPEAVNiNode@@@Z
 #include "Sun_41b290.h"

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Labels: HUDMenu_932540.h.
+// Labels: the header of this unit.
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // 0x932540 HUDMenu::HUDMenu
 // CI hash: 0x932540 ??0HUDMenu@@QEAA@XZ

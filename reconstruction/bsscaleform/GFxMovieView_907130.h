@@ -16,7 +16,7 @@
 
 #include <cstdint>
 
-#include "bsscaleform/GFxValue.h"
+#include "GFxValue.h"
 
 // A counted pointer that takes over the reference it is made from.
 template <class T>

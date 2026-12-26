@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-#include "bscore/BSTEventSink.h"
+#include "BSTEventSink.h"
 
 // Tells its sinks about events; only the call that adds a sink is declared.
 template <class Event>

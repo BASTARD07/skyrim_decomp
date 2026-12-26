@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/MemoryManager.h, bscore/Unlockeac790.h, bsmain/Setting_69bc90.h, bsshader/BSSkyShaderProperty_1552f50.h, gamebryo/nimain/BSGeometry_efc9f0.h, gamebryo/nimain/NiBillboardNode_f02e10.h, gamebryo/nimain/NiColor_ef2e80.h and gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there).
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation, for the name of one callee, through a merged header; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the merged headers bscore/MemoryManager.h, bscore/Unlockeac790.h, bsmain/Setting_69bc90.h, bsshader/BSSkyShaderProperty_1552f50.h, gamebryo/nimain/BSGeometry_efc9f0.h, gamebryo/nimain/NiBillboardNode_f02e10.h, gamebryo/nimain/NiColor_ef2e80.h, gamebryo/nimain/NiGeometryData_ef9cc0.h and, through one of these, gamebryo/nimain/NiTransform_f09600.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; declarations after the community headers and the sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
@@ -25,7 +25,9 @@
 // BSGeometry, SetupGeometry, shaderProperty: from gamebryo/nimain/BSGeometry_efc9f0.h, labelled there
 // NiNode, NiBillboardNode, AttachChild, SetFaceMode: from gamebryo/nimain/NiBillboardNode_f02e10.h, labelled there
 // NiColor: from gamebryo/nimain/NiColor_ef2e80.h, labelled there
-// NiGeometryData, TPtrAllocation, AllocateVertices, AllocateNormals, AllocateColors, AllocateTextures, NiPoint2, NiPoint3, NiColorA, NiPointer: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
+// NiGeometryData, TPtrAllocation, AllocateVertices, AllocateNormals, AllocateColors, AllocateTextures, NiPoint2, NiColorA: from gamebryo/nimain/NiGeometryData_ef9cc0.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiTransform_f09600.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer_ef9cc0.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <cstddef>
 
-#include "bscore/BSTEventSource_771060.h"
+#include "../bscore/BSTEventSource_771060.h"
 
 struct BSRemoteGamepadEvent;
 

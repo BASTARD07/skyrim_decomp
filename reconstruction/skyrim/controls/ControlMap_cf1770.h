@@ -9,7 +9,7 @@
 
 #include <cstdint>
 
-#include "bscore/BSTEventSource_771060.h"
+#include "../../bscore/BSTEventSource_771060.h"
 
 class UserEventEnabledEvent;
 
