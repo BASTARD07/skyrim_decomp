@@ -23,6 +23,7 @@ void UI_Manager::ShowPage(std::int32_t a_page, void* a_subject, bool a_back)
 void UI_Manager::UpdateContent(CreationInfo* a_content)
 {
     unk30->Function15c9d80(a_content);
+    // This is UI_homePage::UpdateContent (0x15ff0a0), which the image has expanded here; its body is not visible in this file.
     UI_homePage* const home = homePage;
     for (std::uint32_t i = 0; i < home->rows.size; ++i) {
         UI_ScrollingList* row = home->Row(i);

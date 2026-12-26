@@ -57,7 +57,8 @@ class GetItemRequest_1443a50 : public ReplyRequest<ObjectOwner<StoreItem_1443a50
 public:
     FinishedResponse Read(ServiceReply& a_reply) override;  // 03, compared: 0x1443a50
 
-    // Called first with every reply. guess: it writes it to the log.
+    // Called first with every reply; keeps its codes and its text as the error of the response. Compared as SetError in the merged
+    // FailingRequest_1443fe0.cpp, whose class has another response type.
     void Function1443fe0(ServiceReply& a_reply);
 
     std::uint32_t unk23040;  // 23040; the last argument of the converter
