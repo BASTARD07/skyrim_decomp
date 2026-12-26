@@ -5,6 +5,8 @@
 // bhkAabbPhantom::CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
 // bhkAabbPhantomCinfo, bhkAabbPhantomCinfo::aabb: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // hkpAabbPhantom::aabb: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkAabbPhantom::Unk_2B: GUESS(low); frees the stored settings record
+// operator delete: GUESS(low); of the settings record, inferred from the exception table of Unk_2B
 #pragma once
 
 #include "bhkPhantomCinfo.h"
@@ -21,6 +23,11 @@ struct bhkAabbPhantomCinfo : bhkPhantomCinfo
     // Storage the caller has already taken from a heap. The image tests it for null before this record is built, which
     // the standard placement form does not do; other settings records lack the test and have no operator of their own.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
+    // Its partner, for a constructor that throws.
+    static void operator delete(void*, void*) {}
+    // No known function calls this one. It is inferred from the exception table of Unk_2B (0x10837a0), which keeps the
+    // empty state that the explicit destructor call leaves when the record has this operator. The heap is a guess.
+    static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, true); }
 
     hkAabb aabb;  // 30
 };
@@ -29,6 +36,7 @@ static_assert(sizeof(bhkAabbPhantomCinfo) == 0x50, "the allocation size the wrap
 class bhkAabbPhantom : public bhkPhantom
 {
 public:
+    void Unk_2B(bool a_free) override;  // 2B, compared: 0x10837a0
     void Unk_2E(bhkCinfo* a_cinfo) override;     // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;  // 2F
 
