@@ -7,7 +7,7 @@
 // CI hash: 0x1542e0 ?Visit@TextJoiner_1542e0@@QEAAIPEAVTextItem148b40@@@Z
 #include "TextJoiner_1542e0.h"
 
-// guess: adds the text of one item, with a space before all but the first.
+// guess: adds the text of one item, with a separator before all but the first.
 std::uint32_t TextJoiner_1542e0::Visit(TextItem148b40* a_item)
 {
     BSString1542e0 itemText;

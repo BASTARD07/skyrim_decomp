@@ -12,7 +12,8 @@
 
 #include <cstdint>
 
-// guess: the point class of the engine; here with the assignment that it needs for copying one coordinate after the other.
+// guess: the point class of the engine. Its written-out assignment is the one that NiPoint3 has in the merged headers
+// bsscript/GameFunctions_3678f0.h and bshavok/bhkLiquidAction_10bf080.h.
 class Point9677d0
 {
 public:

@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DetachHavok: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkWorldObject7fa360, Projectile_7fa360: GUESS(low) STANDIN
 // a_object, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Function1047f70, a_unk2, a_unk3, unkB0, unkE4, phantom, unk118, sound, countdownSound, unk148, unk150, unk16C, effect, modelFile, muzzleFlashModel, unk188, unk1AC, decalWidth, projectileFlags, unk1D8, unk1D9, guard: GUESS(low)

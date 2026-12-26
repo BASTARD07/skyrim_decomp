@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieView5b1170, ThumbstickEvent5b1170, IMenu5b1170, MenuEventHandler_5b1170, ModManagerMenu_5b1170: GUESS(low) STANDIN
 // Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, a_method, a_result, a_arguments, a_count, unk00, x, y, unk08, view, unk18, a_event, SetNumber, a_value, a_number, arguments, g_rightStickMethod18f4c38: GUESS(low)
 // Invoke: GUESS(low); named after the function in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)

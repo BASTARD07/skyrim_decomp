@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadBuffer3b05d0, TESForm1e5770, TESActorBaseData1ddaf0, TESContainer3b05d0, TESSpellList1f2280, TESAIForm1defb0, TESFullName20d150, TESActorBase_3b05d0: GUESS(low) STANDIN
-// HasChanged, a_bit, changeFlags, Function637b30, a_text, unk00, Function1e5770, a_buffer, sourceFiles, unk1B, unk1C, boundMin, boundMax, unk2C, Function1ddaf0, templateForms, factionCapacity, unk4C, factionCount, objects, objectCount, Function1f2280, effects, Function1defb0, aiData, firstPackage, nextPackages, unk28, Function20d150, a_name, text, LoadGame, container, spells, ai, fullName, name, context: GUESS(low)
+// kNameChanged, HasChanged, a_bit, changeFlags, Function637b30, a_text, unk00, Function1e5770, a_buffer, sourceFiles, unk1B, unk1C, boundMin, boundMax, unk2C, Function1ddaf0, templateForms, factionCapacity, unk4C, factionCount, objects, objectCount, Function1f2280, effects, Function1defb0, aiData, firstPackage, nextPackages, unk28, Function20d150, a_name, text, LoadGame, container, spells, ai, fullName, name, context: GUESS(low)
 // actorData, deathItem, voiceType, baseTemplateForm, factions, formFlags, formID, inGameFormFlags, formType, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StringEntryeb1100, BSFixedString24a2a0, ActorValueOwner24a2a0, ActorBase24a2a0, Actor24a2a0, PlayerCharacter24a2a0, MiscStat24a2a0: GUESS(low) STANDIN
-// a_other, data, entry, Unk_01, Unk_02, a_value, Function24a2a0, a_unk1, name, unk08, g_player31df300: GUESS(low)
+// a_other, data, entry, Unk_01, Unk_02, a_value, Function24a2a0, a_unk1, name, unk08, unk10, unk18, g_player31df300: GUESS(low)
 // GetBaseActorValue: GUESS(low); named after the function in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #pragma once
 
@@ -19,7 +19,6 @@ public:
 };
 
 // guess: the string class proper; its copy and its end are those of the entry.
-// guess: the string class proper, on top of the entry.
 class BSFixedString24a2a0
 {
 public:
@@ -40,7 +39,9 @@ class ActorBase24a2a0
 public:
     virtual ~ActorBase24a2a0();  // 00
 
-    std::uint64_t unk08[0x16];  // 08
+    std::uint64_t unk08;        // 08
+    std::uint64_t unk10;        // 10
+    std::uint64_t unk18[0x14];  // 18
 };
 
 class Actor24a2a0 : public ActorBase24a2a0, public ActorValueOwner24a2a0

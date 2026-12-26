@@ -7,7 +7,7 @@
       "category": "register-schedule",
       "tried": [
         "the loop inline and in a member function",
-        "the recipe with fast floating point, which removes the parity branch"
+        "the recipe with fast floating point, which drops the check for values that cannot be compared"
       ],
       "still_differs": "all instructions are there; this and the loop counter have each other's saved register, and the float registers are one off",
       "suspected_cause": "an inlined function takes this and the ease time before the first test",

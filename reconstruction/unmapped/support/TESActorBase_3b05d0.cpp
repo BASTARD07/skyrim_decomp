@@ -14,7 +14,8 @@ void TESActorBase_3b05d0::LoadGame(LoadBuffer3b05d0* a_buffer)
     actorData.Function1ddaf0(a_buffer);
     spells.Function1f2280(a_buffer);
     ai.Function1defb0(a_buffer);
-    if (a_buffer->HasChanged(5)) {
+    constexpr std::uint32_t kNameChanged = 5;
+    if (a_buffer->HasChanged(kNameChanged)) {
         char name[0x104];
         a_buffer->Function637b30(name);
         const AutoMemContext context(0x65);
