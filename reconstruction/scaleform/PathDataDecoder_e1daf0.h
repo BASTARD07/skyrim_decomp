@@ -4,9 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142300000_e_gs.cpp:7
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142300000_f_gs.cpp:7
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142300000_4_o2.cpp:742 resembles PathDataDecoder::ReadEdge (found by tools/check_origin.py after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// PathDataDecoder, ReadEdge, ReadRawEdge, ValueAt, pData, nb: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PathDataDecoder, ReadEdge, ReadRawEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PagedPathData, FlatPathData, unk00, pages, data, EdgeSizes, PagedPathEdgeSizes, FlatPathEdgeSizes: GUESS(low)
-// Data, a_data, a_edge, a_idx, a_pos: GUESS(low)
+// ValueAt, pData, nb, Data, a_data, a_edge, a_idx, a_pos: GUESS(low)
 // Adapted bodies: PathDataDecoder::ReadRawEdge, from the raw reader in src/f4staging/f4blk_142300000_e_gs.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
 
