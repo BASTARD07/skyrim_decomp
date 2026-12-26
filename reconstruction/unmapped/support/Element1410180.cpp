@@ -7,8 +7,8 @@
 // Adapted bodies: none.
 #include "Element1410180.h"
 
-// Not compared: shares _Change_array in the same translation unit as _Emplace_reallocate (matched separately at 0x14120f0).
-template void std::vector<Element1410180, HookAllocator12655f0<Element1410180>>::_Reallocate_exactly(std::size_t);
+// noinline: the target calls _Change_array out of line at 0x1411d30.
+extern template void std::vector<Element1410180, HookAllocator12655f0<Element1410180>>::_Change_array(Element1410180* const, const std::size_t, const std::size_t);
 
 // Inserts a copied 4-byte element into a full vector by allocating a larger block and moving existing elements.
 template Element1410180* std::vector<Element1410180, HookAllocator12655f0<Element1410180>>::_Emplace_reallocate<const Element1410180&>(Element1410180*, const Element1410180&);
