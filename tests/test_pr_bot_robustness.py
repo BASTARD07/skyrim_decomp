@@ -1137,7 +1137,7 @@ class PoolTests(WorkDir):
 
     def test_a_fault_is_retried_before_any_other_pr_starts(self):
         fault = dict(signature='HostFailure: x', count=1, next=0, posted=False)
-        taken, err = self.taken_by_poll(self.prs(1, 2, 3), {2: {'failure': fault}}, at_once=2)
+        taken, err = self.taken_by_poll(self.prs(1, 2, 3), {2: {'failure': fault}})
         self.assertEqual(taken, [2])
         self.assertIn('PR #2 failed: HostFailure: x; no other PR starts', err)
 
@@ -1216,24 +1216,54 @@ class PoolTests(WorkDir):
             self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), {2: 'f' * 40}),
                              ({}, set(), {2}))
 
-    def test_no_second_pr_starts_while_a_fault_is_being_retried(self):
-        prs, started, release = self.prs(1, 2), [], threading.Event()
+    def started_beside_retries(self, faults, at_once):
+        """The PRs of 1 to 5 that begin while the retries of `faults` ({number: next try}) run, in order."""
+        prs, started, release = self.prs(1, 2, 3, 4, 5), [], threading.Event()
 
         def work(pr, tree):
             started.append(pr['number'])
             release.wait(30)
         bot = self.pool_bot(lambda *a: prs, work)
-        pr_bot.State(bot.work / 'state', 2, prs[1]['headRefOid']).set(
-            'failure', dict(signature='HostFailure: x', count=1, next=0, posted=False))
+        for number, due in faults.items():
+            pr_bot.State(bot.work / 'state', number, prs[number - 1]['headRefOid']).set(
+                'failure', dict(signature='HostFailure: x', count=1, next=due, posted=False))
         ticks = []
 
         def sleep(seconds):
+            time.sleep(0.2)
             ticks.append(list(started))
             if len(ticks) >= 3:
                 release.set()
+        with (contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()),
+              mock.patch.object(pr_bot, 'slot_free', lambda running, workers: running < workers)):
+            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=sleep, rounds=3)
+        return ticks[1]
+
+    def test_others_take_the_free_places_while_a_fault_is_being_retried(self):
+        self.assertEqual(sorted(self.started_beside_retries({2: 0}, 3)), [1, 2, 3])
+
+    def test_one_place_goes_to_the_retry_alone(self):
+        self.assertEqual(self.started_beside_retries({2: 0}, 1), [2])
+
+    def test_a_second_fault_that_waits_for_its_try_still_holds_the_others(self):
+        self.assertEqual(self.started_beside_retries({2: 0, 4: 2 ** 40}, 3), [2])
+
+    def test_a_retry_that_fails_again_holds_the_others(self):
+        prs, taken = self.prs(1, 2, 3), []
+        bot = self.pool_bot(lambda *a: prs, None)
+
+        def attempt(pr, now=None):
+            taken.append(pr['number'])
+            pr_bot.State(bot.work / 'state', pr['number'], pr['headRefOid']).set(
+                'failure', dict(signature='HostFailure: x', count=2, next=2 ** 40, posted=False))
+            raise pr_bot.HostFailure('x')
+        bot.attempt = attempt
+        pr_bot.State(bot.work / 'state', 2, prs[1]['headRefOid']).set(
+            'failure', dict(signature='HostFailure: x', count=1, next=0, posted=False))
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-            pr_bot.poll(bot, 0, workers=2, at_once=2, sleep=sleep, rounds=3)
-        self.assertNotIn(1, ticks[1])
+            pr_bot.poll(bot, 0, workers=2, at_once=2, sleep=lambda s: time.sleep(0.2), rounds=6)
+        self.assertLessEqual(len(taken), 2)  # the retry and at most the one PR in the other place
+        self.assertEqual(taken[0], 2)
 
     def test_a_wait_older_than_an_hour_still_goes_ahead_of_new_prs(self):
         wait = dict(signature='Waiting: hash run', count=9, next=0, posted=False, waiting=True, since=0)
