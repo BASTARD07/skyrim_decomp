@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included headers; labelled there: thirdparty/scaleform/GASLoadVarsProto_d874f0.h, thirdparty/scaleform/GASMovieClipProto_d59f20.h, thirdparty/scaleform/GASPrototypeBase.h, thirdparty/scaleform/ScriptClassSetup.h).
-// Code origin: written from the pinned image listing on top of the merged thirdparty/scaleform/ScriptClassSetup.h and GASPrototypeBase.h. No Scaleform SDK source was used.
+// Code origin: written from the pinned image listing on top of the merged thirdparty/scaleform/ScriptClassSetup.h, GASPrototypeBase.h and the headers of the classes that the unit names. No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot, GFxMovieRoot::heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; GFxMovieRoot_d53180.h has the class with the heap but defines GMemoryHeap again; the generated PDB type of the name is a struct, which changes the name that GASGlobalContext_d1c340.h asks for
 // GASGlobalObject, GASGlobalObject::globalContext: STANDIN GUESS(low); GASGlobalObject_d1c3d0.h has the class but defines GASObjectInterface again, and the generated PDB type of the name has no members
@@ -7,11 +7,16 @@
 // GASObjectCtorFunction: STANDIN GUESS(low); GASObjectCtorFunction_d111a0.h has the class but includes GASCFunctionObject.h, which defines GASObjectInterface again
 // GASKeyProto: STANDIN GUESS(low); GASPrototype_db89d0.h has the class but defines GASStringNode again
 // MemberVisitor, MemberVisitor::Visit, a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; GASFnCall_d0c840.h has the class but defines GMemoryHeap again, and its Visit takes that header's string and value classes
-// GASFunctionCtorFunction, GASFunctionProto, GASMovieClipCtorFunction, GASKeyCtorFunction, GASKeyCtorFunction::Recorddbe490, records, GASKeyCtorFunction::movieRoot, unk00, unk04, unk08, unk70, MemberHiderd28d60, MemberHiderd28d60::object, MemberHiderd28d60::context: STANDIN GUESS(low)
-// Functiond62970, g_functions20cceb0, Functiond199d0, Functiond19af0, Functiond1a800, Functiond1a140, Functiond26240, AddPackaged1dc00, RegisterLoadVarsd884e0, RegisterMousedc1600, RegisterTextFieldd989c0, RegisterTextFormatdc92d0, RegisterTransformdab1b0, RegisterPointdaf5c0, RegisterRectangleda9250, RegisterColorTransformda58b0: STANDIN GUESS(low)
+// GASFunctionCtorFunction, GASMovieClipCtorFunction: STANDIN GUESS(low); no header of main declares these classes
+// GASFunctionProto: STANDIN GUESS(low); no header of main declares the class, and unmapped/support/FreeFunction_d16250.h has its constructor as Functiond16250, declared outside any class, which a new expression cannot call
+// GASKeyCtorFunction, GASKeyCtorFunction::Recorddbe490, records, GASKeyCtorFunction::movieRoot, unk00, unk04, unk08, unk70: STANDIN GUESS(low); no header of main declares the class
+// MemberHiderd28d60, MemberHiderd28d60::object, MemberHiderd28d60::context: STANDIN GUESS(low); no header of main declares the class, and unmapped/support/FreeFunction_d2f1f0.h has its Visit as Functiond2f1f0, declared outside any class, which cannot override a virtual function
+// Functiond62970: STANDIN GUESS(low); thirdparty/scaleform/GFxSprite_d62970.h has it as a member of ObjectToValued62970, which cannot be passed as a plain function pointer, and defines GASObject again
+// g_functions20cceb0, Functiond199d0, Functiond19af0, Functiond1a800, Functiond1a140, Functiond26240, AddPackaged1dc00, RegisterLoadVarsd884e0, RegisterMousedc1600, RegisterTextFieldd989c0, RegisterTextFormatdc92d0, RegisterTransformdab1b0, RegisterPointdaf5c0, RegisterRectangleda9250, RegisterColorTransformda58b0: STANDIN GUESS(low)
 // g_text1a28bd0, g_text1a28be0, g_text1a28c00, g_text1a28c18, g_text1a291d8, g_text1a291e8, g_text1a291f4, g_text1a29200, g_text1a29210, g_text1a29220: STANDIN GUESS(low); texts of the image, declared by address
 // a_movieRoot, a_value, a_flags, a_globalContext, a_context, a_constructor, a_prototype, a_addFunctions, a_object: GUESS(low)
 // GASString, GASValue, GASStringContext, ScriptPrototype, FunctionRef, ScriptPtr, Share, NameFunction, ClassTable, ClassMaker, ClassEntry, SetMember0A, kClassName, MemberFlags, kNone, globalObject, Set, kObjectType, kFunctionName, kKeyName, kMovieClipName, AddConstMembersd1d920, builtins, kMathName, kArrayName, kNumberName, kBooleanName, kColorName, kButtonName, kMovieClipLoaderName, kLoadVarsName, kStageName, kSelectionName, kAsBroadcasterName, kMouseName, kTextFieldName, kTextFormatName, kTextSnapshotName, kDateName, kSharedObjectName, kAmpName, geometryPackage, kTransformName, kMatrixName, kPointName, kRectangleName, kColorTransformName, imePackage, kCapabilitiesName, kImeName, externalPackage, kExternalInterfaceName, bitmapPackage, kBitmapDataName, filterPackage, kBitmapFilterName, kDropShadowFilterName, kGlowFilterName, kBlurFilterName, kBevelFilterName, kColorMatrixFilterName, Functiond35bc0, VisitMembers, GASCFunctionObject, GASGlobalContext, GASObject, function, Container, ValueType, NodeRef, FindValue, Add, Set__proto__, GASMovieClipProto, SetNamedMember, FunctionValued0bc20, Register, PackageClassSetup, ScriptClassSetup: from thirdparty/scaleform/GASPrototypeBase.h, thirdparty/scaleform/GHashSetBase.h, thirdparty/scaleform/GASMovieClipProto_d59f20.h, thirdparty/scaleform/GASLoadVarsProto_d874f0.h, thirdparty/scaleform/ScriptClassSetup.h, labelled there
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
@@ -100,7 +105,7 @@ public:
 };
 static_assert(sizeof(GASMovieClipCtorFunction) == 0x70, "GASMovieClipCtorFunction size");
 
-// The constructor function of the key class. It keeps the movie.
+// The constructor function of the key class.
 class GASKeyCtorFunction : public GASCFunctionObject
 {
 public:
