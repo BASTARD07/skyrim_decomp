@@ -4,7 +4,7 @@
 // HashTypes_d085d0, Table: STANDIN GUESS(low)
 // GHashSetBase, GHashsetEntry, GlobalHashAllocator, PointerHash, Clear, SetRawCapacity: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // a_memAddr, a_key, a_hashValue, a_newSize: GUESS(low)
-// GFxResource: GUESS(low) STANDIN; the key is taken to be a resource pointer because the matched clear function called here (0xd07a40) holds such a set
+// GFxResource: GUESS(low) STANDIN; the key is taken to be a resource pointer because the clear function that SetRawCapacity calls for a size of 0 (0xd07a40, matched on main in thirdparty/scaleform/GFxResourceWeakLib_d07a40.cpp) holds such a set
 #pragma once
 
 #include <cstdint>
@@ -19,10 +19,11 @@ struct HashTypes_d085d0
     using Table = GHashSetBase<GFxResource*, PointerHash<GFxResource>, GlobalHashAllocator<0x2>, GHashsetEntry<GFxResource*, PointerHash<GFxResource>>>;
 };
 
-// noinline: the target calls this copy out of line, at 0xd07a40.
+// Declared, not defined here, so that it is called out of line: the copy at 0xd07a40.
 template <>
 void HashTypes_d085d0::Table::Clear();
-// noinline: the target calls this copy out of line, at 0xd065d0.
+// Declared, not defined here, so that it is called out of line: the copy at 0xd065d0, which main has as
+// GHashSetd065d0::Add in thirdparty/scaleform/GHashSetd065d0_d065d0.cpp, for a set of 64-bit words.
 template <>
 template <>
 void HashTypes_d085d0::Table::Add<GFxResource*>(void* a_memAddr, GFxResource* const& a_key, UPInt a_hashValue);

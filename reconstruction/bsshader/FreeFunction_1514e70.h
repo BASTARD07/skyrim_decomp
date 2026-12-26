@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_a_o2.cpp:790
-// Adapted bodies: none.
+// Adapted bodies: IsVisiblePastOccluders1514e70 follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // IsVisiblePastOccluders1514e70, a_viewPoint, a_culler, a_shape: GUESS(low) STANDIN
 // OccluderPlanes1514e70, OccluderCuller1514e70, camera, planes: GUESS(low) STANDIN; a view of the culling process
 // BoundShape1514e70, Slot25, Slot26, Slot27, Slot28, Slot29, CompletelyWithinFrustum, a_planes: GUESS(low) STANDIN; a view of BSMultiBoundShape

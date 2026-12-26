@@ -31,10 +31,11 @@
 // 0x99fa50 CreateMenu<MapMenu>
 // CI hash: 0x99fa50 ??$CreateMenu@VMapMenu@@@@YAPEAVMapMenu@@XZ
 // Adapted bodies: none.
-// BSInputDeviceManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSInputDeviceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial class holding only the callee used here
 // Functioncf97b0, g_inputDeviceManager3204b30, g_messageBoxMenu32583f8, g_messageBoxMovieName197c478: GUESS(low)
 // kPausesGame975, kUsesCursor975, kUpdateUsesCursor975, kMenuMode975: GUESS(low); meaning of the stored flag values is a guess
 // BSScaleformManager, ScaleModeType, LoadMovie, kExactFit, g_scaleformManager369b060: from skyrim/interface/SafeZoneMenu_974b60.h, labelled there
+// INPUT_CONTEXT_ID: from skyrim/interface/IMenu.h, labelled there
 #include "Console_909ad0.h"
 #include "SafeZoneMenu_974b60.h"
 
@@ -104,9 +105,9 @@ template RaceSexMenu* CreateMenu<RaceSexMenu>();
 template StatsMenu* CreateMenu<StatsMenu>();
 template MapMenu* CreateMenu<MapMenu>();
 
-// 0x964260
-// Loads the box's movie; without a gamepad it also asks for the cursor to be updated, and it records the new menu.
-inline MessageBoxMenu::MessageBoxMenu()
+// Loads the box's movie; when the device manager's test fails it also asks for the cursor to be updated, and it records the new menu.
+inline MessageBoxMenu::MessageBoxMenu() :
+    unk30(0)
 {
     g_scaleformManager369b060->LoadMovie(this, uiMovie, g_messageBoxMovieName197c478, ScaleModeType::kExactFit, 0.0f);
     depthPriority = 10;
