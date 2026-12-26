@@ -33,6 +33,8 @@ struct ExternalIdAccountInfo
 };
 static_assert(sizeof(ExternalIdAccountInfo) == 0xA8, "ExternalIdAccountInfo size");
 
+// The merged unmapped/support/TextRecord141aaf0.cpp has this address as std::iter_swap over a record type of its own. Here the
+// sort expands iter_swap and calls the exchange of two accounts, which has the same code.
 void swap(ExternalIdAccountInfo& a_left, ExternalIdAccountInfo& a_right);  // callee at 0x13c1e40
 }
 

@@ -6,17 +6,17 @@
 // CI hash: 0x2c8fe0 ?GetIntSeenSection@TESObjectCELL@@QEAAPEAVIntSeenData@@CC_N@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_1_f4.cpp:83 TESObjectCELL::GetIntSeenSection (CC0-1.0)
 // Adapted bodies: TESObjectCELL::GetIntSeenSection
-// kSeenDataContext, kSeenDataChanged, context, section, seenData, previous: GUESS(low)
+// kCellContext, kSeenDataChanged, context, section, seenData, previous: GUESS(low)
 #include "TESObjectCELL_2c8fe0.h"
 
 // Finds the seen data of one section of an interior cell; adds the section when it is missing and asked for.
 IntSeenData* TESObjectCELL::GetIntSeenSection(std::int8_t a_x, std::int8_t a_y, bool a_create)
 {
-    // The allocation context for seen data.
-    constexpr std::uint32_t kSeenDataContext = 0x6A;
+    // The allocation context of the cell's functions.
+    constexpr std::uint32_t kCellContext = 0x6A;
     constexpr std::uint32_t kSeenDataChanged = 1u << 31;
 
-    AutoMemContext context(kSeenDataContext);
+    AutoMemContext context(kCellContext);
     IntSeenData* section = nullptr;
     if (cellFlags & kInterior) {
         SeenData* const seenData = extraList.Function16e590();

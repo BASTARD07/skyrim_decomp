@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; sibling decompilation code; the pinned image listing).
 // Code origin: adapted in part from the sibling bodies cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:198 BSTObjectArena::begin (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:204 BSTObjectArena::end (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:198 BSTObjectArena::const_iterator::operator++ (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:213 BSTObjectArena::begin (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:219 BSTObjectArena::end (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:611 (similar body: iterator::operator*, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Adapted bodies: PointerQueue21e5e0::begin, PointerQueue21e5e0::end, PointerQueue21e5e0::iterator::operator++
 // a_other, iterator, begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -4,8 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x21e5e0 PointerQueue21e5e0::MoveTo
 // CI hash: 0x21e5e0 ?MoveTo@PointerQueue21e5e0@@QEAAXAEAV1@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:198 BSTObjectArena::begin (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:204 BSTObjectArena::end (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:198 BSTObjectArena::const_iterator::operator++ (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:213 BSTObjectArena::begin (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_8_o2.cpp:219 BSTObjectArena::end (CC0-1.0)
 // Adapted bodies: PointerQueue21e5e0::begin, PointerQueue21e5e0::end, PointerQueue21e5e0::iterator::operator++
 // pointer: GUESS(low)
 #include "PointerQueue21e5e0.h"

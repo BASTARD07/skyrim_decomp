@@ -5,7 +5,7 @@
 // 0x14b2c00 BSScript::Internal::VirtualMachine::CastObject
 // CI hash: 0x14b2c00 ?CastObject@VirtualMachine@Internal@BSScript@@UEAA_NAEBV?$BSTSmartPointer@VObject@BSScript@@@@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@AEAV4@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_4_f4.cpp:186 VirtualMachine::CastObject (CC0-1.0)
-// Adapted bodies: BSScript::VirtualMachine::CastObject
+// Adapted bodies: BSScript::Internal::VirtualMachine::CastObject
 // handle, typeID: GUESS(low)
 #include "VirtualMachine_14b2c00.h"
 

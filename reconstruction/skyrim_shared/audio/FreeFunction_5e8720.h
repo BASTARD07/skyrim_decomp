@@ -73,7 +73,7 @@ extern BSTEventSource<BGSActorCellEvent>*                 g_playerCellSource3211
 extern UI*                                                g_ui219e5c0;
 extern Object31dfd80*                                     g_object31dfd80;
 extern void*                                              g_current32119d8;
-extern BSTScatterTableBase<Key5e8720*, RegionSound5e8720*>g_regionSounds20b4a00;
+extern BSTScatterTableBase<Key5e8720*, RegionSound5e8720*> g_regionSounds20b4a00;
 extern BSTEventSink<BGSActorCellEvent>                    g_cellAcousticSpaceListener20b4be0;
 extern BSTEventSink<MenuModeChangeEvent>                  g_menuModeChangeListener20b4be8;
 extern BSTEventSink<MenuOpenCloseEvent>                   g_loadMenuOpenCloseListener20b4bf8;
