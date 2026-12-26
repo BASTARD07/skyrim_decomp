@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // String_cfdd30::AppendString, String_cfdd30::operator=, AppendString, AllocDataCopy2, AllocDataCopy1, AllocData, operator=, ToCStr, DataDesc, GetSize, Release, GetData, SetData, GetHeap, GetAllocHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // StringHeap_cfdd30, String_cfdd30, StringBuffer_cfdd30, g_nullData_cfdd30, GetEncodeStringSize_d05ac0, EncodeString_d05150, g_stringHeap_cfdd30, HeapKind, kGlobal, kLocal, kDynamic, kKindMask, size, refCount, data, bits, heap, a_text, a_length: GUESS(low); a string and its append
+// DataDesc::GetSize and DataDesc::Release resemble bodies in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422a0000_a_f4.cpp and f4blk_142290000_7_o2.cpp (CC0-1.0): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_emptyText_cfdd30: GUESS(low) STANDIN; text that is not recovered here
 #pragma once
 
