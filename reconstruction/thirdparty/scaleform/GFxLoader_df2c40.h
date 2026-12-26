@@ -4,7 +4,6 @@
 // GFxLoader_df2c40, BuildPath, IsAbsolutePath, PathLocationdf2c40, kSlashdf2c40, kBackslashdf2c40, unk00, fileName, parentPath: GUESS(low) STANDIN
 // GStringdf2c40, Append, GetByteSize, kSizeMask, a_out, a_location, a_path, a_text, a_length, a_other: GUESS(low) STANDIN
 // g_str_190b1c0: GUESS(low)
-// Loaderdf2690: GUESS(low) STANDIN
 // GString: declared and labelled in the included GString_cff530.h
 // DecodeNextCharacterd048a0: declared and labelled in the included FreeFunction_d048a0.h
 #pragma once
@@ -54,11 +53,4 @@ struct GFxLoader_df2c40
     static bool IsAbsolutePath(const char* a_path);
     // Writes the path to open: the file name itself when absolute, otherwise joined to the parent folder.
     static void BuildPath(GStringdf2c40* a_out, const PathLocationdf2c40& a_location);
-};
-
-// guess: an object with a path-building member that does not use its own data.
-struct Loaderdf2690
-{
-    // Writes the path to open, as GFxLoader_df2c40::BuildPath does.
-    void BuildPath(GStringdf2c40* a_out, const PathLocationdf2c40& a_location);
 };

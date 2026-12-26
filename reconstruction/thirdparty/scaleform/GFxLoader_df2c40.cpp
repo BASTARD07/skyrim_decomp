@@ -3,8 +3,6 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xdf2c40 GFxLoader_df2c40::BuildPath
-// 0xdf2690 Loaderdf2690::BuildPath
-// CI hash: 0xdf2690 ?BuildPath@Loaderdf2690@@QEAAXPEAVGStringdf2c40@@AEBUPathLocationdf2c40@@@Z
 // Adapted bodies: none.
 #include "GFxLoader_df2c40.h"
 
@@ -56,10 +54,4 @@ void GFxLoader_df2c40::BuildPath(GStringdf2c40* a_out, const PathLocationdf2c40&
     } else {
         *a_out = a_location.fileName;
     }
-}
-
-// Writes the path to open, as GFxLoader_df2c40::BuildPath does.
-void Loaderdf2690::BuildPath(GStringdf2c40* a_out, const PathLocationdf2c40& a_location)
-{
-    GFxLoader_df2c40::BuildPath(a_out, a_location);
 }
