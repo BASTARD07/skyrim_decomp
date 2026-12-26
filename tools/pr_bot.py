@@ -8493,6 +8493,13 @@ class Bot:
                for f in files if f.get('status') != 'added'} if base else {}
         return now, {name: text for name, text in old.items() if text is not None}
 
+    def changed_on_main(self, files, base):
+        """The files main changed between the PR's base and the main under this tree, without the PR's own."""
+        if not base:
+            return set()
+        out = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'], cwd=self.tree).stdout
+        return set(out.decode(errors='replace').split('\0')) - {''} - {f['filename'] for f in files}
+
     def base_text(self, base, name):
         """`name` as the commit `base` has it, or None."""
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
@@ -8531,6 +8538,7 @@ class Bot:
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side, image = {}, [], self.vtable_image()
         sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
+        moved = functools.cache(lambda: self.changed_on_main(files, state.get('base_sha')))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
@@ -8543,6 +8551,10 @@ class Bot:
                     continue
                 facts, _report = self.binding_facts(cpp, digest, evidence.get(rva, {}))
                 mine, theirs = prereview.binding_split(facts)
+                # A compare kept from an earlier try binds the unit as main then was; main has changed it since. That
+                # is an old base, which merging main cures, not a fault of the bot (#5300: it held every other PR).
+                if theirs and set(theirs) <= set(prereview.DIGEST_FACTS) and moved().intersection(closure):
+                    mine, theirs = [prereview.DIGEST_FACTS[1]], []
                 bot_side += [f'0x{rva:x}: {fact}' for fact in theirs]
                 lines = ([] if rva in unchanged else list(unit_lines)) + [
                     f'0x{rva:x}: {prereview.BINDING_ADVICE[fact]}' for fact in mine]
