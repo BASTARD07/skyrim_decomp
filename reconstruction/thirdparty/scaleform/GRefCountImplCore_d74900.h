@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap, GMemoryHeap::Alloc, GLock, GLock::GLock, GLock::cs, a_spinCount, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; that the lock member is a GLock is a guess from its size and argument
 // RefCountImplBase0, a_flag: GUESS(low); the name the merged GRefCountImplCore_d747d0.h gives this class and its constructor; the CrashLogger names call the address GRefCountImplCore::sub_140F6D590
-// GRefCountImplCore: STANDIN EXE_RTTI; the image gives this name to the first virtual table of the object. The merged GRefCountNTSImpl.h declares the class without the constructor that sets the count, and GRefCountImplCore_d747d0.h uses the name for a class above this one
+// GRefCountImplCore: STANDIN EXE_RTTI; the image gives this name to the first virtual table of the object. declared here because the constructor that sets the first count belongs to this class, while the merged GRefCountNTSImpl.h leaves it out; the merged GRefCountImplCore_d747d0.h uses the name for a class above this one
 // GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore::GRefCountImplCore, GRefCountImplCore::unk0C: GUESS(low)
 // RefCountImplBase0::RefCountImplBase0, RefCountImplBase0::~RefCountImplBase0, shared, SharedBlockd74900, SharedBlockd74900::SharedBlockd74900, SharedBlockd74900::refCount, SharedBlockd74900::lock, g_globalHeap3275ae0: GUESS(low)
@@ -82,7 +82,7 @@ struct SharedBlockd74900
         refCount = 1;
     }
 
-    // The movie library's heap; RefCountImplBase0 tests the allocation before the block is built.
+    // The movie library's heap.
     static void* operator new(std::size_t a_size) { return g_globalHeap3275ae0->Alloc(a_size, nullptr); }
 
     std::int32_t  refCount;  // 00

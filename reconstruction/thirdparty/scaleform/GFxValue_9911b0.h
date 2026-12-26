@@ -1,10 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilations, only as names and places the origin check reports; the pinned image listing).
-// Code origin: declarations; the text accessor is written from the pinned image listing
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:736 resembles GFxValue::GetString (found by the origin check after drafting; not opened; nothing was copied from it; MIT)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:749 resembles GFxValue::GetString (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// _args, _handler, _movieView, _numArgs, _objectInterface, _responseID, _type, _value, FxDelegateArgs, FxDelegateHandler, GetString, GFxMovieView, GFxValue, IsManagedValue, kManagedBit, managedString, number, string, ValueUnion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _args, _handler, _movieView, _numArgs, _objectInterface, _responseID, _type, _value, FxDelegateArgs, FxDelegateHandler, GFxMovieView, GFxValue, number, string, ValueUnion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk0C: GUESS(low)
 // a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, a_data, a_movieRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -39,21 +36,15 @@ public:
         GFxMovieRoot* _movieRoot;  // 00
     };
 
-    static constexpr std::uint32_t kManagedBit = 6;
 
     union ValueUnion
     {
         double             number;
         const char*        string;
-        const char* const* managedString;
     };
 
     GFxValue& operator=(const GFxValue& a_rhs);  // callee at 0x5759c0
 
-    // Whether the value holds a counted reference to an object of the movie.
-    bool IsManagedValue() const { return ((_type >> kManagedBit) & 1) != 0; }
-    // The text; a value with a counted reference reaches it through that object.
-    const char* GetString() const { return IsManagedValue() ? *_value.managedString : _value.string; }
 
     ObjectInterface* _objectInterface;  // 00
     std::uint32_t    _type;             // 08

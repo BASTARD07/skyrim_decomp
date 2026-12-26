@@ -9,7 +9,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14297 resembles NiPoint2::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14299 resembles NiPoint2::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:82357 resembles NiMatrix3::SetCol (taken by way of the merged gamebryo/nimain/NiQuaternion_2fbdf0.h; not opened; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760 resembles NiQuaternion::ToRotation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint2.h:16 resembles NiPoint2::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_7_o2.cpp:366 resembles NiPoint2::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -83,6 +82,7 @@ public:
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
+// A rotation: three rows of three numbers, the one member the class has.
 class NiMatrix3
 {
 public:

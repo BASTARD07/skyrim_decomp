@@ -16,7 +16,7 @@
 // BSShader::MakeRenderPass: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_property, a_geometry, a_numLights, a_lights: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the parameter types are those of the merged bsshader/BSShader_1555820.h too, which defines MakeRenderPass
 // a_passEnum: GUESS(low); as in that merged header
-// BSLight, BSShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSShaderProperty: EXE_RTTI
 // ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
 // a_pass, a_technique, a_alpha, a_flags: GUESS(low)
 // a_clearAll, a_readOnly: GUESS(low); as in the merged BSImagespaceShader_1565090.h and BSCubeMapCamera_1559ea0.h: their callers pass them, while the merged definitions BSBatchRenderer_15608d0.h and RenderTargetManager_1015670.h need neither and leave them out; the target is signed, because -1 stands for none

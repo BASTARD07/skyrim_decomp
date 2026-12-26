@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x80ee90 CombatAreaReference::Update
-// Adapted bodies: none here; the header names its own
+// Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_b_f5.cpp:281
 #include "CombatAreaReference_80ee90.h"
 
@@ -12,7 +12,7 @@ void CombatAreaReference::Update()
 {
     constexpr float kUpdateInterval = 0.25f;
 
-    if (g_clock324430c - unk54.aiTimer > unk54.timer) {
+    if (unk54.IsElapsed()) {
         if (reference.handle) {
             RefrPointer17ebe0 refr(reference);
             if (!refr) {
@@ -22,7 +22,6 @@ void CombatAreaReference::Update()
                 location = TESObjectREFR::GetReferencePositionInSpace(*refr.get(), current);
             }
         }
-        unk54.aiTimer = g_clock324430c;
-        unk54.timer = kUpdateInterval;
+        unk54.Start(kUpdateInterval);
     }
 }

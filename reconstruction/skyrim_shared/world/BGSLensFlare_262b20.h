@@ -1,13 +1,13 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, also through the included array header; sibling symbol map; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the sibling body cited below, corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BGSLensFlare::Load, BGSLensFlareSprite::operator new and ClearArray follow the sibling file cited below (CC0-1.0); the editor ID part has the form of skyrim_shared/forms/BGSVoiceType_3aebd0.cpp
+// Adapted bodies: BGSLensFlare::Load and BGSLensFlareSprite::operator new follow the sibling file cited below (CC0-1.0); the editor ID part has the form of skyrim_shared/forms/BGSVoiceType_3aebd0.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_f_f4.cpp:602
 // BGSLensFlare, BGSLensFlare::Load, BSLensFlareRenderData, BSLensFlareRenderData::fadeDistRadiusScale, BSLensFlareRenderData::colorInfluence, BSLensFlareRenderData::sprites, BSLensFlareSpriteRenderData, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLensFlareSprite: EXE_RTTI
 // BGSLensFlareSprite::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0x2633f0
-// context, buffer, text, chunkId, spriteCount, sprite, item, count, i, a_array, ClearArray: GUESS(low)
-// BGSLensFlareSprite::unk10, BGSLensFlareSprite::unk28, BGSLensFlareSprite::unk2C, BGSLensFlareSprite::unk30, BGSLensFlareSprite::unk38, BGSLensFlareSprite::unk40, BGSLensFlareSprite::unk48, BGSLensFlareSprite::unk50: GUESS(low)
+// context, buffer, text, chunkId, spriteCount, sprite, i: GUESS(low)
+// BSLensFlareSpriteRenderData::unk10, BSLensFlareSpriteRenderData::unk28, BSLensFlareSpriteRenderData::unk2C, BSLensFlareSpriteRenderData::unk30, BSLensFlareSpriteRenderData::unk38, BSLensFlareSpriteRenderData::unk40, BGSLensFlareSprite::unk48, BGSLensFlareSprite::unk50: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -16,7 +16,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/AutoScrapBuffer_117f070.h"
-#include "bscore/BSTArray_3aa130.h"
+#include "bscore/BSTArray_675110.h"
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPointer_1ff8e0.h"
 #include "gamebryo/nimain/NiRefObject_786350.h"
@@ -49,27 +49,11 @@ public:
 };
 static_assert(sizeof(BGSLensFlareSprite) == 0x58, "BGSLensFlareSprite size");
 
-// Destroys the elements of an array and gives its storage back.
-template <class T, class A>
-inline void ClearArray(BSTArray<T, A>& a_array)
-{
-    T* item = static_cast<T*>(a_array.QBuffer());
-    if (item) {
-        const std::uint32_t count = a_array.iSize;
-        for (std::uint32_t i = 0; i < count; ++i) {
-            item->~T();
-            ++item;
-        }
-        a_array.Deallocate();
-        a_array.iSize = 0;
-    }
-}
-
 struct BSLensFlareRenderData
 {
-    float                                                                     fadeDistRadiusScale;  // 00
-    float                                                                     colorInfluence;       // 04
-    BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>   sprites;              // 08
+    float                                            fadeDistRadiusScale;  // 00
+    float                                            colorInfluence;       // 04
+    BSTArray<NiPointer<BSLensFlareSpriteRenderData>> sprites;              // 08
 };
 static_assert(sizeof(BSLensFlareRenderData) == 0x20, "BSLensFlareRenderData size");
 

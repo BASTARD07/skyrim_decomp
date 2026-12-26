@@ -23,6 +23,8 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
 // Takes the lock. The owner only adds a hold; another thread polls, then sleeps, until the count is zero.
+// The included bscore/BSSpinLock.h only declares this member. Its body stands here because the exception data of the
+// compared function treats taking the lock as a call that cannot throw, which the body shows and the declaration does not.
 // noinline: own body at 0x1b4d80, compared in bscore/BSSpinLockGuard_199fa0.cpp; the image calls it out of line
 __declspec(noinline) inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
 {

@@ -10,10 +10,10 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_4_o2.cpp:109 resembles NiBound::SetCenterAndRadius (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428d0000_9_f5_mnipoint3a-nipoint3copy-nipoint3ops-nipoint3-nirefobject.cpp:101 resembles NiAVObject::SetTranslate (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiNode: EXE_RTTI
+// NiNode, NiCullingProcess, NiCollisionObject, TESObjectREFR: EXE_RTTI
 // NiObject, NiObjectNET, NiAVObject: STANDIN EXE_RTTI; the slot counts are those of the classes' virtual tables in the image
-// CreateClone, a_cloning, NiCloningProcess, name, controllers, extra, extraDataSize, maxSize, NiExtraData, NiTimeController, NiCullingProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// parent, parentIndex, collisionObject, NiCollisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, TESObjectREFR, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
+// CreateClone, a_cloning, NiCloningProcess, name, controllers, extra, extraDataSize, maxSize, NiExtraData, NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); counted pointers are written as plain ones
 // NiAVObject::OnVisible, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the second argument is what the image passes
 // NiUpdateData, NiUpdateData::time, ::flags: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in the merged gamebryo/nimain/NiAVObject.h
 // UpdateObjectUpwards, NiAVObject::GetCollisionObject, bhkCollisionObject: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -97,7 +97,7 @@ struct NiBound
     union
     {
         float        radius;      // 0C
-        std::int32_t radiusBits;  // 0C; the radius is tested against zero as an integer
+        std::int32_t radiusBits;  // 0C; the same four bytes, read as an integer
     };
 };
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");

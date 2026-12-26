@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; sibling sources; solved units; the executable's RTTI; the pinned image listing).
 // Code origin: adapted from the sibling destructor named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: the empty destructors of BaseFormComponent and TESFullName, from the merged skyrim_shared/actors/TESClass_3b2c20.h, and of TESDescription, from the merged skyrim_shared/forms/TESDescription.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectbook.cpp:344
 // BaseFormComponent, TESModel, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, BGSMessageIcon, BGSPickupPutdownSounds, TESObjectBOOK: EXE_RTTI
 // OBJ_BOOK, OBJ_BOOK::flags, OBJ_BOOK::type, OBJ_BOOK::Teaches, actorValueToAdvance, spell, teaches, SpellItem, TESObjectSTAT, TESObjectBOOK::data, inventoryModel, itemCardDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

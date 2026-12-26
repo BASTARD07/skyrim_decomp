@@ -10,7 +10,7 @@
 #include <cstdint>
 
 #include "GFxSprite_d658f0.h"
-#include "GFxValue_909e00.h"
+#include "GFxValue_9911b0.h"
 
 // Position, scale and rotation of a character, as scripts see them.
 struct GeometryRecord

@@ -11,16 +11,14 @@
 ActorHandle CombatTargetSelectorStandard::SelectTarget()
 {
     ActorPointer18ff80 actor(target);
-    if (!Function81cce0(controller->GetCombatGroup(), actor.get()) || g_clock324430c - unk28.aiTimer > unk28.timer) {
+    if (!Function81cce0(controller->GetCombatGroup(), actor.get()) || unk28.IsElapsed()) {
         const ActorHandle picked = FindBestTarget();
-        float             interval;
         if (picked.handle != target.handle) {
             target = picked;
-            interval = fCombatTargetSelectorSwitchedUpdateTime.data.f;
+            unk28.Start(fCombatTargetSelectorSwitchedUpdateTime.data.f);
         } else {
-            interval = fCombatTargetSelectorUpdateTime.data.f;
+            unk28.Start(fCombatTargetSelectorUpdateTime.data.f);
         }
-        unk28.Start(g_clock324430c, interval);
     }
     return target;
 }

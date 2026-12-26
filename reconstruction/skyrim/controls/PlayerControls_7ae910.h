@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; PlayerControls::ForceReleaseHeldStateHandlers resembles the sibling body cited below, which was read only after this one was written and gave names, no code
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the start values of the events from bsinput/ButtonEvent_cfafe0.h
+// Adapted bodies: the start values of the events from bsinput/ButtonEvent_cfafe0.h; the empty destructor of InputEvent from the merged bsinput/ButtonEvent_7b1a90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_3_f4.cpp:153
 // InputEvent, IDEvent, ButtonEvent, PlayerInputHandler, HeldStateHandler: EXE_RTTI
 // HasIDCode, QUserEvent, device, eventType, next, userEvent, idCode, value, heldDownSecs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

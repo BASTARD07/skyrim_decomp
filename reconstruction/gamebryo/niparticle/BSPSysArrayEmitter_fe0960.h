@@ -73,7 +73,7 @@ static_assert(sizeof(NiPSysVolumeEmitter) == 0x78, "NiPSysVolumeEmitter size");
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter
 {
 public:
-    // The engine heap; CreateClone tests the allocation before constructing.
+    // The engine heap.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

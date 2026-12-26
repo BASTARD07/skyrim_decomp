@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410a0000_2_f4.cpp:569
 // CombatTargetSelectorStandard, CombatTargetSelector: EXE_RTTI
 // target, unk1C, unk20, unk28: GUESS(low); the names of the merged unit CombatTargetSelectorStandard_862200.h
-// controller, actor, picked, interval, Function81cce0: GUESS(low)
+// controller, actor, picked, Function81cce0: GUESS(low)
 // a_actor, a_group, Slot05: GUESS(low)
 // CombatTargetSelector::SelectTarget, CombatTargetSelectorStandard::SelectTarget, CombatTargetSelectorStandard::FindBestTarget, fCombatTargetSelectorSwitchedUpdateTime, fCombatTargetSelectorUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Every other name comes from an included header and is labelled there.

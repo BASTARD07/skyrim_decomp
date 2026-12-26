@@ -39,7 +39,7 @@ bool BGSLensFlare::Load(TESFile* a_mod)
             std::uint32_t spriteCount = 0;
             a_mod->ReadValue(spriteCount);
             a_mod->SeekNextSubrecord();
-            ClearArray(sprites);
+            sprites.Clear();
             for (std::uint32_t i = 0; i < spriteCount; ++i) {
                 BGSLensFlareSprite* sprite = new BGSLensFlareSprite;
                 sprite->Load(a_mod);

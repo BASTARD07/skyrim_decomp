@@ -14,7 +14,7 @@
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
-#include "thirdparty/scaleform/GFxValue_909e00.h"
+#include "thirdparty/scaleform/GFxValue_9911b0.h"
 
 enum class UI_MESSAGE_TYPE : std::uint32_t
 {

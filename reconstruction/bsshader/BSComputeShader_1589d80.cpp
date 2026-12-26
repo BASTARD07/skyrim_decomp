@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations; merged units).
-// Code origin: original reconstruction from the pinned image listing, except the map helpers in the header, which follow a merged unit.
+// Source exposure: mixed (the pinned image listing; community declarations; the sources of the included headers).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1589d80 BSComputeShader::Function1589d80
-// Adapted bodies: BSTHashMap::SetAt, BSTHashMap::QSize and BSTScatterTableBase::QSize (header) follow the merged bsscript/SkyrimVM_9da5f0.h
+// Adapted bodies: none here; the map comes from bscore/BSTHashMap_3c3ec0.h
 #include "BSComputeShader_1589d80.h"
 
 // Reads a count and that many compiled shaders from the file, stores each under its id, and returns

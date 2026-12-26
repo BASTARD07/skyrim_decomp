@@ -1,10 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; merged units; the image's run-time type information; the pinned image listing).
-// Code origin: declarations; the small members are written from the pinned image listing
+// Code origin: declarations; the getters of CombatController are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: AITimer::Start and AITimer::IsElapsed, from the merged skyrim/ai/combat/CombatBehaviorSavedData.h
 // ActorHandle, AITimer::aiTimer, AITimer::timer, CombatObject::GetObjectType, CombatObject::LoadGame, CombatObject::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AITimer::Start, AITimer::IsElapsed: GUESS(low); as in the merged skyrim/ai/combat/CombatBehaviorSavedData.h
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatObject: EXE_RTTI
-// a_buffer, a_now, a_seconds, AITimer::Start, GetAttackerHandle, GetCombatGroup, unk08, g_clock324430c: GUESS(low)
+// a_buffer, a_seconds, GetAttackerHandle, GetCombatGroup, unk08, g_clock324430c: GUESS(low)
 // CombatController, CombatController::attackerHandle, CombatController::combatGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: EXE_RTTI
@@ -20,14 +22,19 @@ class Actor;
 class CombatGroup;
 using ActorHandle = BSPointerHandle<Actor>;
 
+extern float g_clock324430c;  // rva: 0x324430c; guess: the time that combat timers are measured in
+
 struct AITimer
 {
-    // Starts the timer at the given time for the given number of seconds.
-    void Start(float a_now, float a_seconds)
+    // Starts a wait of the given number of seconds from now.
+    void Start(float a_seconds)
     {
+        aiTimer = g_clock324430c;
         timer = a_seconds;
-        aiTimer = a_now;
     }
+
+    // Whether the wait is over.
+    bool IsElapsed() const { return g_clock324430c - aiTimer > timer; }
 
     float aiTimer;  // 00
     float timer;    // 04
@@ -47,8 +54,6 @@ public:
     ActorHandle  attackerHandle;  // 28
 };
 static_assert(offsetof(CombatController, attackerHandle) == 0x28, "CombatController::attackerHandle offset");
-
-extern float g_clock324430c;  // rva: 0x324430c; guess: the time that combat timers are measured in
 
 class CombatObject : public NiRefObject
 {

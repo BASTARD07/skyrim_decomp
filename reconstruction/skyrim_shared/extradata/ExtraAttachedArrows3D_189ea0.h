@@ -1,10 +1,10 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; solved units of this project; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited CC0 Fallout 4 body, extended and corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none here; the array destructor comes from the included header
+// Adapted bodies: BSExtraData::~BSExtraData, which is empty in the merged skyrim_shared/extradata/BSExtraData.h too; DataItem::Reset is written from the pinned image listing; the array destructor comes from the included header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2.cpp:295
 // DataItem, arrow3D, timeStamp, source, data, nextStorage, oldestStorage, BGSProjectile, GetType, IsNotEqual, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and callees as in bscore/BSTArray.h
+// TaskQueueInterface::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DataItem::Reset, kMemoryContext, context: GUESS(low)
 // ExtraAttachedArrows3D: STANDIN EXE_RTTI; partial views with their full base lists
 // ExtraAttachedArrows3D::unk2C: GUESS(low)

@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_0_f2.cpp:172
 // BSFadeNode::OnVisible, NiNode::OnVisible: CRASHLOGGER_PDB(59818@2026.10.24); the meaning of the third argument is a guess
-// BSFadeNode, NiCamera, NiCullingProcess, camera, cameraRelatedUpdates, currentFade, unk13C, unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSFadeNode, NiCamera, NiCullingProcess: STANDIN EXE_RTTI; partial views
+// camera, cameraRelatedUpdates, currentFade, unk13C, unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateFadeAmount, FadeUpdateData, GetWorldLocation, GetLODAdjust: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ComputeFadeAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, distanceScale, GetFadeKind, kAlwaysShownKind, g_fadeEnabled20d663c, g_fadeDistanceOverride33d3c54, g_fadeFrame20d6690, g_frameSeconds20d68d4: GUESS(low); as in BSFadeNode_14e7120.h and BSFadeNode_14e6440.h

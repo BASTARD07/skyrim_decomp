@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_6_f2.cpp:182
 // 0xf69760 NiTransformController::Update
-// Adapted bodies: NiTransformController::Update and the NiQuatTransform helpers from f4_decomp; DontDoUpdate follows nianimation/BSNiAlphaPropertyTestRefController_157ca50.h
+// Adapted bodies: NiTransformController::Update and the NiQuatTransform helpers from f4_decomp; DontDoUpdate follows gamebryo/nianimation/BSNiAlphaPropertyTestRefController_157ca50.h
 #include "NiTransformController_f69760.h"
 
 #include <cmath>

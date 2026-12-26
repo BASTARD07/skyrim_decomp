@@ -80,7 +80,7 @@ public:
     float matrix[4][2];  // 00
 };
 
-// A 2D transform: two rows of scale, skew and translation.
+// A 2D transform: two rows of scale, skew and translation, the one member the class has.
 class GMatrix2D
 {
 public:

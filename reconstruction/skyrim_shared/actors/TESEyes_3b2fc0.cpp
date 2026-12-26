@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; FO4 PDB hints through the solved units named in the header; the pinned image listing).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; Fallout 4 PDB names through the included headers; the pinned image listing).
 // Code origin: adapted from the cited CC0 Fallout 4 body, corrected to the pinned image listing; checked afterwards against the cited CC0 Fallout: New Vegas body, which gives ReadTextureData
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

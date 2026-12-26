@@ -7,7 +7,6 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nipick.cpp:70 (opened after the draft matched; the destructor there has the same shape; nothing was adapted from it; CC0-1.0)
 // NiTScrapHeapInterface: EXE_RTTI
 // NiTScrapHeapInterface::Deallocate, a_array: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the body is written for this unit
-// Community source: NiTArray::~NiTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h:33 (not opened while drafting; nothing was adapted from it; MIT)
 // GetRecord: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once

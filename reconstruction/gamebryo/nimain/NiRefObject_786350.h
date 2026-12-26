@@ -6,10 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:525 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiRefObject: STANDIN EXE_RTTI; a second view of the class in the merged gamebryo/nimain/NiPointer.h, which brings a pointer class along
+// NiRefObject: STANDIN EXE_RTTI; declared here because the merged gamebryo/nimain/NiPointer.h, which has the class too, brings a pointer class of the same name as the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // NiRefObject::DeleteThis, ::IncRefCount, ::DecRefCount, ::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the count is volatile there
 // ms_totalObjects, NiRefObject::unk0C, remaining: GUESS(low)
 #pragma once
@@ -17,8 +16,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-// An object that counts its holders and deletes itself after the last. It stands here without a pointer class, so that a
-// unit can use it beside any merged header that brings its own.
+// An object that counts its holders and deletes itself after the last.
 class NiRefObject
 {
 public:
