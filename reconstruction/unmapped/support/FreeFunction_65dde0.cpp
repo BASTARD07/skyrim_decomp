@@ -9,7 +9,7 @@
 void InitFileCache_65dde0()
 {
     if (!g_useFileCache) {
-        CheckSetting66f660();
+        Function66f660();
     }
     Function63be60(g_useFileCache);
     g_firstCache->Function63bef0();

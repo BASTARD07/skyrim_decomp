@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxKeyboardState_ded560: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class name, the merged GFxMovieRoot_d50a90.h has it with no members, hence the suffix
-// KeyQueue, KeyRecord, kKeyQueueSize, buffer, putIdx, getIdx, count, keyQueue, keyboardIndex, charCode, code, ascii: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// keymap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community splits the last three bytes off as toggled, this function clears all 0x20 bytes as one
+// KeyQueue, KeyRecord, kKeyQueueSize, buffer, putIdx, getIdx, count, keyQueue, keyboardIndex, keymap, toggled, charCode, code, ascii: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Reset, Clear, eventType, specialKeys, unk000: GUESS(low)
 #pragma once
 
@@ -49,7 +48,8 @@ public:
     std::uint64_t unk000[3];      // 000
     KeyQueue      keyQueue;       // 018
     std::uint8_t  keyboardIndex;  // 664
-    std::uint8_t  keymap[0x20];   // 665; one bit for each key, then the lock keys
+    std::uint8_t  keymap[0x1D];   // 665; one bit for each key
+    bool          toggled[3];     // 682
 };
 static_assert(offsetof(GFxKeyboardState_ded560, keymap) == 0x665, "GFxKeyboardState_ded560::keymap offset");
 static_assert(sizeof(GFxKeyboardState_ded560) == 0x688, "GFxKeyboardState_ded560 size");

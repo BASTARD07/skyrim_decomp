@@ -10,4 +10,5 @@ void GFxKeyboardState_ded560::Reset()
 {
     keyQueue.Clear();
     std::memset(keymap, 0, sizeof(keymap));
+    std::memset(toggled, 0, sizeof(toggled));
 }

@@ -1,27 +1,23 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through hkMemoryAllocator_aa3a70.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// hkMemoryAllocator_bd9510, OwnedHavokBlock_bd9510, FunctionAA3A70, block, owns: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// OwnedHavokBlock_bd9510, block, owns: GUESS(low) STANDIN
+// hkMemoryAllocator: declared and labelled in the included header
 // hkMemoryRouter_bd9510, heap: CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// g_hkMemoryRouterTlsSlot, a_block, a_index, unk00: GUESS(low)
+// g_hkMemoryRouterTlsSlot, a_index, unk00: GUESS(low)
 // TlsGetValue: OBSERVED; a Windows import
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The merged hkMemoryAllocator.h does not declare the function that frees a block of unknown size.
-class hkMemoryAllocator_bd9510
-{
-public:
-    void FunctionAA3A70(void* a_block);  // callee at 0xaa3a70
-};
+#include "hkMemoryAllocator_aa3a70.h"
 
 // A partial view of the memory router of a thread.
 struct hkMemoryRouter_bd9510
 {
-    std::uint8_t              unk00[0x58];  // 00
-    hkMemoryAllocator_bd9510* heap;         // 58
+    std::uint8_t       unk00[0x58];  // 00
+    hkMemoryAllocator* heap;         // 58
 };
 static_assert(offsetof(hkMemoryRouter_bd9510, heap) == 0x58, "hkMemoryRouter_bd9510::heap offset");
 
