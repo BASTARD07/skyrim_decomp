@@ -11,12 +11,14 @@
 // unk01: GUESS(low); the PDB treats these bytes as padding
 // hkHeapArray, ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h, labelled there
 // a_object, a_size: GUESS(low)
+// hkMemoryRouter, TlsGetValue, g_hkMemoryRouterTlsSlot: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/hkHeapArray_b96a60.h"
+#include "bshavok/hkReferencedObjectInlineView.h"
 
 class hkpBodyOperation;
 class hkpEntity;
