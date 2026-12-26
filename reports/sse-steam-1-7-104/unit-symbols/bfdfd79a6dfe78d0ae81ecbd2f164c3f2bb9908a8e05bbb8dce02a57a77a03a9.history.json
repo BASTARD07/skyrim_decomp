@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bfdfd79a6dfe78d0ae81ecbd2f164c3f2bb9908a8e05bbb8dce02a57a77a03a9.json",
+  "versions": [
+    {
+      "sha256": "bfdfd79a6dfe78d0ae81ecbd2f164c3f2bb9908a8e05bbb8dce02a57a77a03a9",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?MarkForRead@hkMultiThreadCheck@@QEAAXH@Z",
+        "?g_threadCheckSection@@3PEAXEA"
+      ]
+    }
+  ]
+}

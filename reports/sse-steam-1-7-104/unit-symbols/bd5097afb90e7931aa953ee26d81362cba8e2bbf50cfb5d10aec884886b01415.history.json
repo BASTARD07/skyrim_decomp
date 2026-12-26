@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bd5097afb90e7931aa953ee26d81362cba8e2bbf50cfb5d10aec884886b01415.json",
+  "versions": [
+    {
+      "sha256": "bd5097afb90e7931aa953ee26d81362cba8e2bbf50cfb5d10aec884886b01415",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Create@hkRemoteObjectProcess@@SAPEAVhkProcess@@XZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??0hkRemoteObjectProcess@@QEAA@XZ"
+      ]
+    }
+  ]
+}

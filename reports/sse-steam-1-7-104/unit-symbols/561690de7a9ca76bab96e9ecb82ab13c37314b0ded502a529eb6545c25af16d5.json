@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@3f8000003f8000003f8000003f800000": {
+      "rva": 25334848,
+      "size": null
+    },
+    "??0hkpMeshShape@@QEAA@MH@Z": {
+      "rva": 12934928,
+      "size": 131
+    },
+    "??0hkpShapeCollection@@QEAA@HH@Z": {
+      "rva": 11833904,
+      "size": null
+    },
+    "??_7hkpMeshShape@@6BhkpShape@@@": {
+      "rva": 27356616,
+      "size": null
+    },
+    "??_7hkpMeshShape@@6BhkpShapeContainer@@@": {
+      "rva": 27356736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@3f8000003f8000003f8000003f800000",
+        "rva": "0x1829440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpMeshShape@@QEAA@MH@Z",
+        "rva": "0xc55f10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpShapeCollection@@QEAA@HH@Z",
+        "rva": "0xb49230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpMeshShape@@6BhkpShape@@@",
+        "rva": "0x1a16dc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpMeshShape@@6BhkpShapeContainer@@@",
+        "rva": "0x1a16e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
