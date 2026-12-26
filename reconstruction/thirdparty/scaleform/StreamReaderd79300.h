@@ -30,13 +30,7 @@ public:
     void ReadColor(Colord79300* a_color);
 
     // Reads a color without one: red, green, blue. The color is opaque.
-    void ReadOpaqueColor(Colord79300* a_color)
-    {
-        a_color->red = ReadByte();
-        a_color->green = ReadByte();
-        a_color->blue = ReadByte();
-        a_color->alpha = 0xFF;
-    }
+    void ReadOpaqueColor(Colord79300* a_color);
 
     // The next byte; fills the buffer again when all of it has been read. The flag at 0x29 is cleared by every read.
     std::uint8_t ReadByte()

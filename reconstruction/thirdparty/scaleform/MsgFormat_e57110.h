@@ -5,7 +5,8 @@
 // MsgFormat, NextFormatter, Bind, DataSize, MemPool, StackMemPool, Buff, BuffPtr, BuffSize, pHeap, Alloc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MsgFormat::FormatNumber, NumberFormattere57110, NumberFormattere57110::unk00, kBufferSize, block, used: GUESS(low) STANDIN
 // MsgFormat::unk00, MsgFormat::unk0A: GUESS(low) STANDIN
-// Adapted bodies: Alloc and the allocation operators of NumberFormattere57110 follow the cited source (CC0-1.0).
+// MsgFormat::FormatText, MsgFormat::FormatNode, TextFormatterd70580, TextFormatterd70580::unk00, NodeFormatterd70510, NodeFormatterd70510::unk00: GUESS(low) STANDIN
+// Adapted bodies: Alloc and the allocation operators of the three formatters follow the cited source (CC0-1.0).
 #pragma once
 
 #include <cstddef>
@@ -61,12 +62,50 @@ public:
 };
 static_assert(sizeof(NumberFormattere57110) == 0x60, "NumberFormattere57110 size");
 
+// Writes a text into a message; partial view. The merged StringViewd70580_d70580.h has its members, but no operator new.
+class TextFormatterd70580
+{
+public:
+    TextFormatterd70580(MsgFormat& a_format, const char* a_text);  // callee at 0xd70580
+
+    // Takes the memory from the pool of the message.
+    static void* operator new(std::size_t a_size, StackMemPool& a_pool) { return a_pool.Alloc(a_size); }
+
+    // Leaves the memory to the pool.
+    static void operator delete(void*, StackMemPool&) {}
+
+    std::uint8_t unk00[0x28];  // 00
+};
+static_assert(sizeof(TextFormatterd70580) == 0x28, "TextFormatterd70580 size");
+
+// Writes the text of a shared text node into a message; partial view. The merged FreeFunction_d70510.h has its members, but no operator new.
+class NodeFormatterd70510
+{
+public:
+    NodeFormatterd70510(MsgFormat& a_format, const std::uintptr_t& a_node);  // callee at 0xd70510
+
+    // Takes the memory from the pool of the message.
+    static void* operator new(std::size_t a_size, StackMemPool& a_pool) { return a_pool.Alloc(a_size); }
+
+    // Leaves the memory to the pool.
+    static void operator delete(void*, StackMemPool&) {}
+
+    std::uint8_t unk00[0x28];  // 00
+};
+static_assert(sizeof(NodeFormatterd70510) == 0x28, "NodeFormatterd70510 size");
+
 // Fills the places of a message format with values.
 class MsgFormat
 {
 public:
     // Puts a number into every place that waits for the current argument.
     void FormatNumber(const std::int64_t& a_value);
+
+    // Puts a text into every place that waits for the current argument.
+    void FormatText(const char* const& a_value);
+
+    // Puts the text of a node into every place that waits for the current argument. The low two bits of a_value do not belong to the address.
+    void FormatNode(const std::uintptr_t& a_value);
 
     std::uint8_t unk00[0x9];    // 000
     std::uint8_t DataSize;      // 009, the number of the current argument
@@ -76,6 +115,9 @@ public:
 private:
     bool NextFormatter();                                             // callee at 0xd72dd0
     void Bind(NumberFormattere57110* a_formatter, bool a_allocated);  // callee at 0xd70d40
+    // The same callee; the views of the formatters here have no common base class.
+    void Bind(TextFormatterd70580* a_formatter, bool a_allocated);
+    void Bind(NodeFormatterd70510* a_formatter, bool a_allocated);
 };
 static_assert(offsetof(MsgFormat, DataSize) == 0x9, "MsgFormat::DataSize offset");
 static_assert(offsetof(MsgFormat, MemPool) == 0x1E0, "MsgFormat::MemPool offset");
