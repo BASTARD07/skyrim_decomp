@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; names from the included unmapped/support/FreeFunction_a980a0.h, unmapped/support/FreeFunction_a9a030.h and unmapped/support/FreeFunction_a9b460.h, labelled there; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; sibling decompilation; names from the included unmapped/support/FreeFunction_a980a0.h, unmapped/support/FreeFunction_a9a030.h and unmapped/support/FreeFunction_a9b460.h, labelled there; CrashLogger PDB names).
 // Code origin: adapted from deflate.c of zlib 1.2.7 and checked against the pinned image.
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
