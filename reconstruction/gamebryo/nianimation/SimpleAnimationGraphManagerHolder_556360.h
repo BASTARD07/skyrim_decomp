@@ -4,13 +4,12 @@
 // Adapted bodies: the SimpleAnimationGraphManagerLoadingTask constructor and operator new from the sibling file below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:178
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:153 (SimpleAnimationGraphManagerLoadingTask::operator new, operatornew in the origin check)
-// SimpleAnimationGraphManagerHolder, SimpleAnimationGraphManagerLoadingTask: EXE_RTTI
-// BSAnimationGraphManager, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AnimationSystemUtils, RetrieveBehaviorGraphDataFrom3D: CRASHLOGGER_PDB(59818@2026.10.24)
+// AnimationSystemUtils, SimpleAnimationGraphManagerLoadingTask: EXE_RTTI
+// RetrieveBehaviorGraphDataFrom3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // holder, priority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_size, a_path, a_object, a_outGraphPath: GUESS(low)
 // a_unused: GUESS(low); as the merged gamebryo/nimain/NiAVObject_549600.h names it, whose body does not read it
-// AutoMemContext, BSFixedString, IAnimationGraphManagerLoadingTask, MemoryManager: from the included headers, labelled there
+// AutoMemContext, BSFixedString, IAnimationGraphManagerLoadingTask, MemoryManager, NiAVObject, SimpleAnimationGraphManagerHolder: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,10 +21,6 @@
 #include "../../bscore/MemoryManager.h"
 #include "IAnimationGraphManagerLoadingTask_194880.h"
 #include "SimpleAnimationGraphManagerHolder_965d00.h"
-
-class BSAnimationGraphManager;
-class NiAVObject;
-class SimpleAnimationGraphManagerHolder;
 
 namespace AnimationSystemUtils
 {

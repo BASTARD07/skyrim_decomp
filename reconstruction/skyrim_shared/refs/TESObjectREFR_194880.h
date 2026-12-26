@@ -8,7 +8,7 @@
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units of references, with all bases, slots and the full size, the bases as the run-time type information of the image has them
 // TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last members lie 8 bytes further on in this build
 // Get3D1, Get3D2, GetBiped2, BipedAnim, GetFireNode, GetCurrent3D, AsProjectile, Projectile, NiAVObject, BSTSmartPointer, a_firstPerson, ObjectRefHandle, TESObjectREFR::FinishLoadGame, a_buf, CreateAnimNoteReceiver, GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos, ChangeFlags, kLockExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AddChange, GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos, ChangeFlags, kLockExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, MoveRefToNewSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/actors/SceneActor.cpp calls the function UpdateScene, on a view of its own
 // SaveHavokData, apSaveGameBuffer, Get3D, GetRadius, apActorC, abIgnoreReservations, BGSHavokSaveData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -62,7 +62,7 @@ public:
         kLockExtra = 1 << 12,
     };
 
-    void FinishLoadGame(BGSLoadFormBuffer* a_buf) override;  // 11, callee at 0x2e1180
+    void FinishLoadGame(BGSLoadFormBuffer* a_buf) override;  // 11, callee at 0x2e1180; its merged unit has a buffer class of its own, FinishLoadBuffer
 
     // add
     virtual void Slot3B();  // 3B

@@ -14,6 +14,7 @@
 // ParameterArray::parameters, ParameterArray::unk08, ParameterArray::resolved: GUESS(low); the layout of the same array in the merged unit unmapped/support/FreeFunction_45c350.h
 // IProcedure, BGSProcedureBase: EXE_RTTI STANDIN; as in the merged skyrim/ai/BGSProcedureBase.h, which has other names for the slots
 // unk28, unk30: GUESS(low); the names of that header
+// Unk01 to Unk09: GUESS(low)
 #pragma once
 
 #include <cstddef>

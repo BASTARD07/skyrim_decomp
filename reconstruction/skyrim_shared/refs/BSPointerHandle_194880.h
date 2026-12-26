@@ -10,7 +10,7 @@
 // BSHandleRefObject::DecRefCount, kRefCountMask, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandle::handle, BSPointerHandleSmartPointer, HandleManager17ebe0, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleLookup, Lookup, kIndexMask, kAgeMask, kInUseBit, kIndexShift, index, age, entry, a_object, a_out, T, Manager: STANDIN GUESS(low); the names of the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // That merged header has the handle without constructors, and brings a pointer that cannot be copied and a counted base without its own base; the units here copy pointers and pass handles by value.
-// NiPointer, NiRefObject: from the included headers, labelled there
+// DeleteThis, NiPointer, NiRefObject: from the included headers, labelled there
 #pragma once
 
 #include <cstdint>

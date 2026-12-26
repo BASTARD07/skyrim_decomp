@@ -7,11 +7,12 @@
 // MenuTopicManager::blockingBranches, MenuTopicManager::topLevelBranches, MenuTopicManager::isGreetingPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuTopicManager::menuOpen, forceGoodbye, shutMenu, rumorTopicAdded, waitingToAdvance, advanceRequested, skipHeadResponse: CRASHLOGGER_PDB(59818@2026.10.24)
 // MenuTopicManager::ClearTopicList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// MenuTopicManager::Dialogue, topicText, unk10, unk11, unk12, unk13, unk14, responses, parentQuest, parentTopicInfo, parentTopic, currentResponse, unk48, neverSaid, unk4A, unk4C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MenuTopicManager::Dialogue, topicText, unk10, unk11, unk12, unk13, unk14, responses, parentQuest, parentTopicInfo, currentResponse, unk48, neverSaid, unk4A, unk4C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueResponse, DialogueResponse::text, animFaceArchType, percent, voice, speakerIdle, listenIdle, voiceSound, useEmotion, soundLip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString, TESQuest, TESTopic, TESTopicInfo, TESIdleForm, BGSSoundDescriptorForm, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DeleteAllItems: GUESS(low); after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h
 // MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
+// parentTopic: GUESS(low); the community header has that name for the member at 38
 // a_list, a_clearGreeting, unk16, unk38, BSString::data, BSString::size, BSString::capacity: GUESS(low)
 // BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink: from the included headers, labelled there
 #pragma once
@@ -104,7 +105,7 @@ public:
         bool                             neverSaid;        // 49
         std::uint16_t                    unk4A;            // 4A
         std::uint32_t                    unk4C;            // 4C
-        TESTopic*                        parentTopic;      // 50; named as in merged MenuTopicManager_5ee620.h and _5f0ec0.h
+        TESTopic*                        parentTopic;      // 50; named as in the merged MenuTopicManager_5ee620.h and MenuTopicManager_5f0ec0.h
     };
     static_assert(sizeof(Dialogue) == 0x58, "Dialogue size");
 

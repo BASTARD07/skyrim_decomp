@@ -10,10 +10,10 @@
 void BShkbAnimationGraph::GetVariableNamesbcfa30(BSScrapArray<BSFixedString>& a_names) const
 {
     a_names.Clear();
-    a_names.SetAllocSize(projectDBData->variableIndices.table.Count());
-    using ConstIterator = BSTScatterTable<BSFixedString, std::int32_t>::ConstIterator;
-    ConstIterator       it = projectDBData->variableIndices.table.BeginImpl();
-    const ConstIterator end = projectDBData->variableIndices.table.EndImpl();
+    a_names.SetAllocSize(projectDBData->variableIndices.Count());
+    using ConstIterator = BSTHashMap<BSFixedString, std::int32_t>::ConstIterator;
+    ConstIterator       it = projectDBData->variableIndices.BeginImpl();
+    const ConstIterator end = projectDBData->variableIndices.EndImpl();
     for (; it != end; ++it) {
         a_names.Add(it.pCurr->Key);
     }

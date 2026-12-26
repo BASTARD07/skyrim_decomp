@@ -31,7 +31,8 @@ public:
             a_object->IncRefCount();
         }
     }
-    // Shares the object another pointer holds.
+    // Shares the object another pointer holds. The cited class (include/NiPointer.h:19) also sets the pointer first and once more
+    // from Acquire.
     NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr) { _ptr = Acquire(a_rhs._ptr); }
     // Gives the reference back.
     ~NiPointer() { Release(_ptr); }

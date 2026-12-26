@@ -9,7 +9,7 @@
 // Unk_03, Activate, Update, a_context, a_timestep, hkbEventBase::id, payload, sender, hkbBindable::variableBindingSet, cachedBindables, areBindablesCached, hkbNode::userData, name, id, cloneState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // handleEvent, e, hkbContext, hkbEvent, hkbEventBase, hkBool: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that slot 6 is handleEvent is a guess
 // a_id, a_character, a_world, a_attachmentManager, a_animationCache, m_cBooleanValue: GUESS(low)
-// unk24: GUESS(low)
+// unk24, Unk_01, Unk_02: GUESS(low)
 // hkbGenerator: EXE_RTTI; partial view
 // AutoMemContext, BSIntrusiveRefCounted, hkbCharacter: from the included headers, labelled there
 #pragma once
@@ -62,6 +62,7 @@ class hkbEventBase
 public:
     // An event without a payload.
     explicit hkbEventBase(std::int32_t a_id) : id(a_id), payload(nullptr) {}
+    // The cited sibling class writes its copy out too, and so does the event below.
     hkbEventBase(const hkbEventBase& e) : id(e.id), payload(e.payload) {}
 
     std::int32_t     id;       // 00

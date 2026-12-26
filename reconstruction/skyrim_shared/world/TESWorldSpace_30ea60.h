@@ -11,13 +11,14 @@
 // TESWorldSpace::AddCell, apCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectCELL::IsPersistentCell, TESObjectCELL::SetExteriorWorldSpace, kInterior, value: GUESS(low); names of the merged unit TESObjectCELL_2b9710
 // QContainsKeyImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function here, because the shared table does not declare it
-// a_x, a_y, arTable, arKey, CellMapTraits, unk*: GUESS(low)
+// a_x, a_y, arTable, arKey: GUESS(low)
 // AutoMemContext, BSSpinLock, BSTScatterTable, ScatterTableCRCHash, ScatterTableEntry, ScatterTableHeapStorage, TESForm, TESFullName, TESModel: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSReadWriteLock_ef20.h"
 #include "../../bscore/BSSpinLock.h"
+#include "../../bscore/BSTHashMap_3d5c70.h"
 #include "../../bscore/BSTScatterTable.h"
 #include "../forms/TESBoundObject_262530.h"
 
@@ -50,16 +51,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cellFlags offset");
 
-// The table from packed cell coordinates to the cell there.
-struct CellMapTraits
-{
-    typedef std::uint32_t KeyType;
-    typedef TESObjectCELL* ValueType;
-    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
-    typedef ScatterTableCRCHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
-};
-
 // Tells whether the table holds an entry with this key.
 template <class Traits>
 inline bool QContainsKeyImpl(const BSTScatterTable<Traits>& arTable, const typename Traits::KeyType& arKey)
@@ -89,9 +80,8 @@ class TESWorldSpace :
 public:
     bool AddCell(TESObjectCELL* apCell);  // compared: 0x30ea60
 
-    std::uint64_t                  unk058;          // 058
-    BSTScatterTable<CellMapTraits> cellMap;         // 060
-    TESObjectCELL*                 persistentCell;  // 088
+    BSTHashMap<std::uint32_t, TESObjectCELL*> cellMap;         // 058; the key packs the coordinates of a cell
+    TESObjectCELL*                            persistentCell;  // 088
 };
-static_assert(offsetof(TESWorldSpace, cellMap) == 0x60, "cellMap offset");
+static_assert(offsetof(TESWorldSpace, cellMap) == 0x58, "cellMap offset");
 static_assert(offsetof(TESWorldSpace, persistentCell) == 0x88, "persistentCell offset");

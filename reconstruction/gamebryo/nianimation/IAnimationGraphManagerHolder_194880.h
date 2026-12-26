@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_3_f4.cpp:343 (HasAnimationGraphManager; names only)
 // IAnimationGraphManagerHolder: EXE_RTTI STANDIN; partial view, the slots after the destructor are left out
-// BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAnimationStreamRead: EXE_RTTI
+// BSAnimationGraphEvent, IAnimationStreamRead: EXE_RTTI
 // HasAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function553160, a_stream: GUESS(low)
 #pragma once

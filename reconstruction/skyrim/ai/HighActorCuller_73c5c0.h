@@ -24,7 +24,6 @@
 #include "../../skyrim_shared/actors/Actor_73c5c0.h"
 
 class BSMultiBound;
-class NiCamera;
 class NiVisibleArray;
 
 class NiCamera : public NiAVObject

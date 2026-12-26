@@ -10,7 +10,7 @@
 // FormType, FormID, Enchantment, Spell, Scroll, Furniture, Weapon, Ammo, ActorCharacter, Shout, sourceFiles, formFlags, formID, inGameFormFlags, formType, LookupByID, a_formID, a_changeFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveFromDataStructures, pAllForms, AllFormsMapLock, AllFormsEditorIDMapLock: SYMBOLS(tesv-2013-map)
 // IsTemporary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// FormMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in full by the unit TESForm_1e5d60
+// BSTHashMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bscore/BSTHashMap_3d5c70.h has it in full
 // a_force, kTemporaryBit, unk1B: GUESS(low)
 #pragma once
 
@@ -23,10 +23,12 @@ class BSFixedString;
 class BSReadWriteLock;
 class FORM;
 class FORM_GROUP;
-class FormMap;
 class TESBoundObject;
 class TESFile;
 class TESObjectREFR;
+
+template <class K, class V>
+class BSTHashMap;
 
 using FormID = std::uint32_t;
 
@@ -127,9 +129,9 @@ public:
 
     void RemoveFromDataStructures(bool a_force);  // compared: 0x1e5d60
 
-    static FormMap*        pAllForms;                // data at 0x21a3808
-    static BSReadWriteLock AllFormsMapLock;          // data at 0x21a3c98
-    static BSReadWriteLock AllFormsEditorIDMapLock;  // data at 0x21a3ca0
+    static BSTHashMap<FormID, TESForm*>* pAllForms;                // data at 0x21a3808
+    static BSReadWriteLock               AllFormsMapLock;          // data at 0x21a3c98; g_lock21a3c98 in the merged bscore/BSReadWriteLock_ef20.h
+    static BSReadWriteLock               AllFormsEditorIDMapLock;  // data at 0x21a3ca0; g_lock21a3ca0 there
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

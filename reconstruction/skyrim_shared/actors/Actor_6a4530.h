@@ -8,10 +8,10 @@
 // PathingRequestFly, PathingRequestFly::flightIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); size and members as the merged pathfinding/PathingRequestFly_4f50b0.h and PathingRequestFly_4f5290.h have them
 // unk100, unk104, unk110, unk114, unk118, unk11C, unk120: GUESS(low)
 // ActionInput::ActionInput: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSAction, TESIdleForm, TESIdleForm::animFileName, TESIdleForm::animEventName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActorMover, BGSAction, TESIdleForm, TESIdleForm::animFileName, TESIdleForm::animEventName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionInput::GetSourceActorState, ActionInput::Unk_02, ActionInput::GetSourceSequencer, BGSAnimationSequencer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActionOutput::ActionOutput, ActorMediator, ActorMover, ActorMover::Function792040, PathingRequest, g_3230a38, outRequest: GUESS(low); named as the merged units Actor_6a5040.h, ActorMediator_6dfe80.h and Character_69fb20.h name them
+// ActionOutput::ActionOutput, ActorMediator, ActorMover::Function792040, PathingRequest, g_3230a38, outRequest: GUESS(low); named as the merged units Actor_6a5040.h, ActorMediator_6dfe80.h and Character_69fb20.h name them
 // PathingRequestFlyTakeOff: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequestFlyTakeOff::FromRequest, a_request, PathingRequestFlyTakeOff::Function4f7960, a_unk20, a_source, a_action, a_target: GUESS(low)
 // TESIdleForm::unk20, unk14, unk24, unk2C, unk5C: GUESS(low)

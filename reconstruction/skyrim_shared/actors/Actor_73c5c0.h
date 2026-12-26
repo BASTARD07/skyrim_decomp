@@ -16,7 +16,8 @@
 // InitiateWaitForDialoguePackage: SYMBOLS(tesv-2013-map)
 // GetActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function672e00, Function673b40, Function675310, Function687450, Function6874a0, Function691aa0, Function697450, GetEquippedItemArray: GUESS(low); the names of the merged units at these addresses; some of those have the function in Character, PlayerCharacter or a class of its own
-// ActorMover, HitData, NiNode, TESPackage, bhkCharacterController, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMover, HitData, NiNode, TESPackage, bhkCharacterController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI
 // a_node, a_flag, a_arg, unk0F4, unk100, unk108, unk208, Slot*: GUESS(low)
 // ActorProcess, ActorState, ActorValueOwner, BSPointerHandle, BSTArray, BSTEventSink, EquippedObject, FormType, IPostAnimationChannelUpdateFunctor, MagicTarget, NiPoint3, TESObjectREFR: from the included headers, labelled there
 #pragma once

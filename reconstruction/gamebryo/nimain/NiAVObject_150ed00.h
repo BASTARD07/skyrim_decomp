@@ -6,7 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_2_o2.cpp:802
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:32 resembles NiNode::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiObjectNET, NiAVObject, NiNode, BSFadeNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units of scene objects, the overrides of the classes and the slots a fade node adds are left out
-// NiPointer, NiTimeController, NiExtraData, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, PerformOpFunc, NiAlphaProperty, NiCullingProcess, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData: EXE_RTTI
+// NiPointer, NiTimeController, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, PerformOpFunc, NiAlphaProperty, NiCullingProcess, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag, GetObjectByName, SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible, Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AttachChild, InsertChildAt, DetachChild1, DetachChild2, DetachChildAt1, DetachChildAt2, SetAt1, SetAt2, UpdateUpwardPass, a_child, a_firstAvail, a_idx, a_childOut, a_arrBufLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_data, a_func, a_property, a_needsUpdate, a_name, a_selectiveUpdate, a_selectiveUpdateTransforms, a_rigid, a_arg2, a_flag, a_parent, a_process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

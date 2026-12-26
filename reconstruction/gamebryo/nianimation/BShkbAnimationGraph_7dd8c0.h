@@ -24,7 +24,7 @@
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../bscore/BSTEventSource_2e1810.h"
-#include "../../bscore/BSTScatterTable_3d5c70.h"
+#include "../../bscore/BSTHashMap_3d5c70.h"
 #include "../../bshavok/hkReferencedObject_aa26b0.h"
 #include "../nimain/NiPointer_194880.h"
 
@@ -64,7 +64,6 @@ public:
     }
 
     explicit operator bool() const { return _ptr != nullptr; }
-    operator T*() const { return _ptr; }
     T* operator->() const { return _ptr; }
 
     T* _ptr;  // 00

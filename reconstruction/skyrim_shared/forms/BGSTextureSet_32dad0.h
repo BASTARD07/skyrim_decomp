@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgstextureset.cpp:96
 // BGSTextureSet, BSTextureSet, BSTextureDB::QueuedHandles: EXE_RTTI
 // BGSTextureSet::QueueTextureSet, aePriority, apParent, abNoSpecular: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// textures, decalData, BGSTextureSet::flags, textureFileIDs, DecalData, kDiffuse, kEnvironment, kUsedTotal, BSResource, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// textures, decalData, BGSTextureSet::flags, textureFileIDs, DecalData, Texture, kDiffuse, kEnvironment, kUsedTotal, BSResource, BSResource::ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0xfd6850, which queues one texture by its ID
 // g_tls_0x5d4: GUESS(low); as in the merged bssystem/QueuedAnimationObject_194a20.h
 // a_id, a_arg2, a_environment, a_level, a_arg5: GUESS(low)

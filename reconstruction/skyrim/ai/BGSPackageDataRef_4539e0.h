@@ -5,13 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_e_f5.cpp:8
 // BGSPackageDataRef, BGSPackageDataPointerTemplate, BGSNamedPackageData, kPackageDataRef2TypeName: EXE_RTTI; the bases and the template arguments are those of the run-time type information
 // a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAIWorldLocation, AIWorldLocationContext, AllocateLocation, rUser, rPackageData, pQuest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AIWorldLocationContext::rUser, rPackageData, AIWorldLocationContext::pQuest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PackageTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); GetRef is the name the merged unit PackageTarget_4a5d10.h gives the callee
 // g_minLocationRadius: GUESS(low); as in the merged unit ObjectListItem_450e00.h
 // CreateRefLocation448940, a_ref, a_radius: GUESS(low); the name of the merged unit BGSPackageDataRefOLD_44dba0.h
 // target: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Base, Pointed, TypeName, T, unk10: GUESS(low)
-// AITargetContext, AutoMemContext, IAITarget, NiPointer, ObjectRefHandle, Setting, TESObjectREFR: from the included headers, labelled there
+// AIWorldLocationContext, AITargetContext, AllocateLocation, AutoMemContext, IAITarget, IAIWorldLocation, NiPointer, ObjectRefHandle, Setting, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

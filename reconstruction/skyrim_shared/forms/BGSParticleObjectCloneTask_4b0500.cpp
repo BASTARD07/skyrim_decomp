@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // kOwnUses: GUESS(low)
 // 0x4b0500 BGSParticleObjectCloneTask::Process
-// Adapted bodies: none in this file; the header names those of NiCloningProcess
+// Adapted bodies: none in this file; the header names that of NiCloningProcess
 #include "BGSParticleObjectCloneTask_4b0500.h"
 
 namespace
@@ -17,7 +17,7 @@ constexpr std::uint32_t kOwnUses = 2;
 // Gets the particle object: a copy the world offers, else the model itself when no one else uses it, else a fresh clone.
 bool BGSParticleObjectCloneTask::Process()
 {
-    const ModelEntry4b0500* const entry = ModelHandle;
+    const ModelEntry* const entry = ModelHandle;
     NiPointer<NiAVObject>         model(entry->data);
     if (model) {
         if (!(uiFlags & kReuseWorldModel) || !g_tes32303b8 || !g_tes32303b8->Function1a9080(model, spClone)) {

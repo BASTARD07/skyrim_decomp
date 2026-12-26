@@ -30,7 +30,7 @@ void TESForm::RemoveFromDataStructures(bool a_force)
             BSWriteLockGuard editorIDsGuard(AllFormsEditorIDMapLock);
 
             TESForm* existing = nullptr;
-            pAllForms->GetAt(formID, existing);
+            pAllForms->Find(formID, existing);
             if (!existing || existing == this) {
                 pAllForms->Remove(formID, removedForm);
                 removed = true;

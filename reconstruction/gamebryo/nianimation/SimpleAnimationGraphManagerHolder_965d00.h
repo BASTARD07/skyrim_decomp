@@ -2,7 +2,9 @@
 // Code origin: declarations only; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_1_f4.cpp:249 (CreateBackgroundSimpleManager; names only)
-// SimpleAnimationGraphManagerHolder, animationGraphManager, loadingTask, BSAnimationGraphManager, SimpleAnimationGraphManagerLoadingTask, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units, the slots after the destructor are left out
+// SimpleAnimationGraphManagerLoadingTask: EXE_RTTI
+// SimpleAnimationGraphManagerHolder: EXE_RTTI STANDIN; one view for all units, the slots after the destructor are left out
+// animationGraphManager, loadingTask, BSAnimationGraphManager, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateBackgroundSimpleManager, ar3DForInfo, aePriority, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SimpleAnimationGraphManagerHolder::Function556500: GUESS(low); named as in the merged SimpleAnimationGraphManagerHolder_556500.h
 // a_unk: GUESS(low)

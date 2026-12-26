@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MistMenu, MistMenu::ambientColors, MistMenu::mistModel, MistMenu::mistModelDBHandle, MistMenu::loadScreenDBHandle, MistMenu::cameraPath, MistMenu::cameraPathNode, MistMenu::cameraPathSequence, MistMenu::cameraPathController, MistMenu::logoShaderProperty, MistMenu::loadScreenModel, MistMenu::originalImageSpace, MistMenu::cameraFOV, MistMenu::angleZ, MistMenu::cameraRotate, MistMenu::showMist, MistMenu::showLoadScreen, MistMenu::unk0A0, MistMenu::unk0A4, MistMenu::unk0A8, MistMenu::unk108, MistMenu::unk10C, MistMenu::unk136, MistMenu::unk137, MistMenu::unk138, MistMenu::unk139: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
 // MistMenu::InitLoadScreen3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// ModelEntry, ModelEntry::ctrl, ModelEntry::next, ModelEntry::stream, ModelEntry::data, ModelHandle, ModelHandle::_entry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); short names for the model database's entry and handle types
+// ModelHandle, ModelHandle::_entry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a short name for the model database's handle type
 // a_x, a_y, a_z, NiColor, NiColor::red, NiColor::green, NiColor::blue, a_child: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UI3DSceneManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // UI3DSceneManager::AttachChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_uiSceneManager3230a00, g_emptyString: GUESS(low); as the merged units name them
 // MistMenu::Function965d00, Functionef9110, a_out, a_model, g_mistModelXSetting20bb428, g_mistModelYSetting20bb440, g_mistModelZSetting20bb458, g_mistModelAngleSetting20bb470: GUESS(low)
-// unk00, unk0C, unk10, unk13A, unk13C: GUESS(low)
-// BSIntrusiveRefCounted, IMenu, MenuEventHandler, NiAVObject, NiMatrix3, NiNode, NiPointer, NiQuaternion, SettingT, SimpleAnimationGraphManagerHolder: from the included headers, labelled there
+// unk13A, unk13C: GUESS(low)
+// BSIntrusiveRefCounted, IMenu, MenuEventHandler, ModelEntry, NiAVObject, NiMatrix3, NiNode, NiPointer, NiQuaternion, SettingT, SimpleAnimationGraphManagerHolder: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,6 +18,7 @@
 
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../bsmain/Setting_965d00.h"
+#include "../../bssystem/ModelEntry_965d00.h"
 #include "../../gamebryo/nianimation/SimpleAnimationGraphManagerHolder_965d00.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
 #include "../../gamebryo/nimain/NiPointer_194880.h"
@@ -32,19 +33,6 @@ struct NiColor
     float green;  // 4
     float blue;   // 8
 };
-
-// A model in the model database.
-struct ModelEntry
-{
-    std::uint64_t unk00;      // 00
-    std::uint32_t ctrl;       // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint64_t unk10;      // 10
-    ModelEntry* next;         // 18
-    void* stream;             // 20
-    NiPointer<NiNode> data;   // 28
-};
-static_assert(offsetof(ModelEntry, data) == 0x28, "ModelEntry::data offset");
 
 // Refers to a model in the model database.
 struct ModelHandle

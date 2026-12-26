@@ -5,10 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_6_o2.cpp:366
 // PackageLocation::LoadGame, apLoadGameBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // PackageLocation, PackageLocation::~PackageLocation, AllocateLocation, GetAsPackageLocation, IsRefAtLocation, a_context, a_ref, PackageLocation::Type, kNearReference, kInCell, kNearPackageStartLocation, kNearEditorLocation, kObjectID, kObjectType, kAlias_Reference, kAlias_Location, locType, rad, PackageLocation::data, PackageLocation::Data, object, refHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAIWorldLocation, AIWorldLocationContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // eObjType, uiAliasID, uiPackDataUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the union of the class there
 // Unk10, Unk11, unk09, unk0A: GUESS(low)
-// BGSLoadGameBuffer, IAIWorldLocationHandle, ObjectRefHandle, TESForm, TESObjectREFR: from the included headers, labelled there
+// AIWorldLocationContext, BGSLoadGameBuffer, IAIWorldLocation, IAIWorldLocationHandle, ObjectRefHandle, TESForm, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

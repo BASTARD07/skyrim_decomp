@@ -12,12 +12,12 @@
 // Tells whether one of the quest's aliases is filled by the reference with the given form ID.
 bool TESQuest::Function3d5c70(std::uint32_t a_refID) const
 {
-    using ConstIterator = BSTScatterTable<std::uint32_t, ObjectRefHandle>::ConstIterator;
+    using ConstIterator = BSTHashMap<std::uint32_t, ObjectRefHandle>::ConstIterator;
 
     const BSReadLockGuard guard(aliasAccessLock);
     bool                  bFound = false;
-    ConstIterator         kIter = refAliasMap.table.BeginImpl();
-    while (kIter != refAliasMap.table.EndImpl() && !bFound) {
+    ConstIterator         kIter = refAliasMap.BeginImpl();
+    while (kIter != refAliasMap.EndImpl() && !bFound) {
         ObjectRefHandle handle{ g_invalidHandle219e55c };
         kIter.GetValue(handle);
         ++kIter;

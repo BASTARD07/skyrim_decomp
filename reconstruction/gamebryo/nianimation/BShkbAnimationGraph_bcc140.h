@@ -12,7 +12,7 @@
 // BShkNonTransformController, pSkeleton, pRoot, uiFloatSlots, ConstructionInfo, pName, arName, Params, ParseName, Init, apParams, apRoot, uiSource, spTarget, apController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NonTransControllerTargetFinder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the constructor is not there and comes from the listing
 // a_skeleton, a_root: GUESS(low)
-// cinfo: GUESS(low)
+// cinfo, Unk_01, Unk_02: GUESS(low)
 // BSIntrusiveRefCounted, ForEachResult, hkRefPtr: from the included headers, labelled there
 #pragma once
 

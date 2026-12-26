@@ -8,7 +8,7 @@
 // TESShout, TESShout::Variation, TESShout::variations, Variation::word, Variation::spell, Variation::recoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESShout::Function387e20: GUESS(low); named as in the merged unit skyrim_shared/dialogue/TESShout_387e20.h
 // unk*, MagicItem::Slot53 to MagicItem::Slot63: GUESS(low); the Slot names are virtual slots that are not used here
-// MagicItem::Traverse is VisitEffects in the merged MagicItem_151d10.h, and MagicItemTraversalFunctor is EffectVisitor there
+// MagicItem::Traverse is VisitEffects in the merged MagicItem_151d10.h, and MagicItemTraversalFunctor is EffectVisitor there; the visitor is a reference as in the community header, a pointer in that unit
 // BGSEquipType, BGSMenuDisplayObject, TESBoundObject, TESDescription, TESEnchantableForm, TESForm, TESFullName, TESIcon, TESModelTextureSwap, TESObjectREFR: from the included headers, labelled there
 #pragma once
 

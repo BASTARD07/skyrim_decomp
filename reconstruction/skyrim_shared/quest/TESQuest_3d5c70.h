@@ -9,6 +9,6 @@
 #include <cstdint>
 
 #include "../../bscore/BSReadWriteLock.h"
-#include "../../bscore/BSTScatterTable_3d5c70.h"
+#include "../../bscore/BSTHashMap_3d5c70.h"
 #include "../refs/TESObjectREFR_194880.h"
 #include "BGSStoryManagerTreeForm_3d5c70.h"

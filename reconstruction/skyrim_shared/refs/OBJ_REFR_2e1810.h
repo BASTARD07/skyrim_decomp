@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing; through the included header, sibling sources).
+// Source exposure: mixed (community headers; the pinned image listing; through the included header, sibling sources; the executable's run-time type information).
 // Code origin: declarations only; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// OBJ_REFR, objectReference, angle, location, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, objectReference, angle, location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: EXE_RTTI
 // NiPoint3: from the included headers, labelled there
 #pragma once
 

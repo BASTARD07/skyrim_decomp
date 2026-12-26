@@ -10,8 +10,6 @@
 // g_clonedReference_tls_0x5f8, g_cloned3D_tls_0x5f0: GUESS(low); the names of the merged unit bssystem/QueuedCharacter_198ac0.h
 // Get3D, BGSHavokSaveData, cFlags, uiFirst, uiSecond, uiThird, pFirstRoot, pSecondRoot, pRootObject, pSaveBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pOwner, Flags, kCharacterAngles, unk*: GUESS(low)
-// bhkCharacterMoveFinishEvent: EXE_RTTI; an event of the character controller
-// loadedData, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placed data written out as plain members, the last ones 8 bytes further on in this build
 // BGSSaveFormBuffer, BSTEventSource, NiAVObject, NiRefObject, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
@@ -23,8 +21,6 @@
 #include "../actors/Actor_73c5c0.h"
 #include "../saveload/BGSLoadFormBuffer_5d84e0.h"
 #include "TESObjectREFR_194880.h"
-
-class bhkWorldObject;
 
 // What a walk through the collision objects of a 3D tree is told.
 struct CollisionVisitorData

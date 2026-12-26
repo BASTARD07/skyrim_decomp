@@ -43,7 +43,7 @@ namespace BShkbHkxDB
 {
     struct DBTraits;
 
-    // Partial view: the entries are left as numbers.
+    // The queued animation files of a behavior project.
     class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
     {
     public:

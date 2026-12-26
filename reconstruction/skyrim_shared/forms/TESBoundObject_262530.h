@@ -1,10 +1,13 @@
-// Source exposure: mixed (community headers; the pinned image listing; the executable's run-time type information; sibling symbol map).
+// Source exposure: mixed (community headers; the pinned image listing; the executable's run-time type information; sibling symbol map; sibling sources).
 // Code origin: declarations only; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:747 (the parameters of QueueModelsImpl; names only)
 // TESObject, TESBoundObject, TESFullName, TESModel, TESModelTextureSwap, TESTexture, TESIcon, TESEnchantableForm, TESDescription, TESImageSpaceModifiableForm, BGSMenuDisplayObject, BGSEquipType, BGSPreloadable, BGSDestructibleObjectForm: EXE_RTTI STANDIN; partial views, one for all units of forms that are made of these parts
 // boundData, fullName, GetFullNameLength, GetFullName, GetModel, SetModel, a_model, GetAsModelTextureSwap, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, textureName, formEnchanting, castingType, amountofEnchantment, fileOffset, descriptionText, imageSpaceModifying, menuDispObject, equipSlot, BGSDestructibleObjectForm::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPreloadable::QueueModelsImpl: SYMBOLS(fo4-pdb)
-// arQueued, aePriority, apParent, unk2C, Slot*: GUESS(low)
+// arQueued, aePriority, apParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// InitializeDataComponent, ClearDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk2C, Slot*: GUESS(low)
 // BaseFormComponent, BSFixedString, TESForm: from the included headers, labelled there
 #pragma once
 

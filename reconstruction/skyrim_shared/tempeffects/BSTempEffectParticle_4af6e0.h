@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; through BSTScatterTable.h, sibling symbol data, 2013 map names and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; through bscore/BSTHashMap_3d5c70.h, sibling symbol data, 2013 map names and CrashLogger PDB names).
 // Code origin: drafted from the pinned image listing; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_4_f4.cpp:201
@@ -10,12 +10,12 @@
 // NiControllerSequence::endKeyTime, NiControllerSequence::Activate, a_interpIndex, a_maxOffset, a_seqWeight, a_easeInTime, a_partnerSequence, a_transition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectParticle::PlaySequence, apcSequenceName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_rtti331dd58: GUESS(low); named as in the merged unit bsscript/GameFunctions_350bc0.h
-// IsKindOf, ToControllerManager, a_type, a_object, sequence, unk*: GUESS(low)
+// KeysEqual, arLeft, arRight, IsKindOf, ToControllerManager, a_type, a_object, sequence, unk*: GUESS(low)
 // BSFixedString, BSFixedStringCS, BSTempEffect, BSTHashMap, NiAVObject, NiObject, NiPointer, NiRTTI, NiTimeController: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/BSFixedStringCS_14dd760.h"
-#include "../../bscore/BSTScatterTable_3d5c70.h"
+#include "../../bscore/BSTHashMap_3d5c70.h"
 #include "../../gamebryo/nianimation/NiTimeController_4af6e0.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
 #include "../../gamebryo/nimain/NiPointer_194880.h"
@@ -24,9 +24,13 @@
 #include <cstddef>
 #include <cstdint>
 
-class NiControllerSequence;
-
 extern const NiRTTI g_rtti331dd58;  // data at 0x331dd58, presumably the record of NiControllerManager
+
+// Equal pooled strings share one text, so the handles are compared.
+inline bool KeysEqual(const BSFixedStringCS& arLeft, const BSFixedStringCS& arRight)
+{
+    return arLeft.value == arRight.value;
+}
 
 // Partial view.
 class NiControllerSequence : public NiObject
@@ -48,7 +52,7 @@ public:
     NiControllerSequence* GetSequenceByName(const BSFixedString& a_name) const
     {
         NiControllerSequence* sequence = nullptr;
-        stringMap.table.Find(BSFixedStringCS(a_name), sequence);
+        stringMap.Find(BSFixedStringCS(a_name), sequence);
         return sequence;
     }
 

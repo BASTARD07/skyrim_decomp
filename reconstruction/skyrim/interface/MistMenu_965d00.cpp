@@ -19,7 +19,7 @@ void MistMenu::Function965d00()
     rotation.ToRotation(mistModelDBHandle._entry->data->local.rotate);
 
     const NiPoint3 position(g_mistModelXSetting20bb428.settingValue.f, g_mistModelYSetting20bb440.settingValue.f, g_mistModelZSetting20bb458.settingValue.f);
-    NiNode* model = mistModelDBHandle._entry->data.get();
+    NiAVObject* model = mistModelDBHandle._entry->data.get();
     model->local.translate = position;
     CreateBackgroundSimpleManager(0, model, kAnimationLoadPriority);
 

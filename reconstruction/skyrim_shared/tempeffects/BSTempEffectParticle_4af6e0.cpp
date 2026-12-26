@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; through BSTScatterTable.h, sibling symbol data, 2013 map names and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; through bscore/BSTHashMap_3d5c70.h, sibling symbol data, 2013 map names and CrashLogger PDB names).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_4_f4.cpp:201

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028
 // Adapted bodies: BGSDefaultObjectManager::GetObject and BGSDefaultObjectManager::IsObjectInitialized (CommonLibSSE-NG, MIT)
-// BGSDefaultObjectManager, GetSingleton, GetObject, IsObjectInitialized, a_idx, objects, objectInit, DEFAULT_OBJECTS, kWaitForDialoguePackage, kActionFlyStart, BGSEquipSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDefaultObjectManager, GetSingleton, GetObject, IsObjectInitialized, a_idx, objects, objectInit, DEFAULT_OBJECTS, DEFAULT_OBJECT, kWaitForDialoguePackage, kActionFlyStart, BGSEquipSlot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLeftHandEquip, GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged skyrim_shared/world/BGSDefaultObjectManager.h declares them
 // kDefaultObjectCount, unkD34: GUESS(low)
 // TESForm: from the included headers, labelled there

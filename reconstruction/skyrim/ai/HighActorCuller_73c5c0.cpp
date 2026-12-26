@@ -21,6 +21,7 @@ constexpr float         kMinFade = 0.00001f;
 // Culls the actor's model and records in the actor which visibility tests it passed.
 void HighActorCuller::Operate(Actor* a_actor)
 {
+    // NOTE: original: this is the model of the reference, not what an actor's own Get3D2 would give.
     NiAVObject* object = a_actor->TESObjectREFR::Get3D2();
     std::uint32_t visFlags = 0;
     if (object) {

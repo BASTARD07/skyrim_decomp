@@ -73,7 +73,7 @@ class bhkSerializable : public bhkRefObject
 public:
     bhkSerializable() : cinfo(nullptr) {}
 
-    static void* operator new(std::size_t a_size);  // own body at 0x10b9f0; the unit ConeProjectile_7e1e60 has it inline
+    static void* operator new(std::size_t a_size);  // the image has it at 0x10b9f0, which 0x7ff6a0 calls, and as part of 0x7e1e60
 
     virtual hkpWorld* GetWorld1();  // 27
     virtual ahkpWorld* GetWorld2() const;  // 28

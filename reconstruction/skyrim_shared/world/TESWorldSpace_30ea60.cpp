@@ -36,11 +36,11 @@ bool TESWorldSpace::AddCell(TESObjectCELL* apCell)
         std::int32_t cellY;
         apCell->GetCoordinates(cellX, cellY);
         const std::uint32_t key = (static_cast<std::int16_t>(cellX) << 16) | static_cast<std::uint16_t>(cellY);
-        if (QContainsKeyImpl(cellMap, key)) {
+        if (QContainsKeyImpl(cellMap.table, key)) {
             return false;
         }
         NoOpPreviousValueFunctor previous;
-        cellMap.SetAtImpl(key, apCell, previous);
+        cellMap.table.SetAtImpl(key, apCell, previous);
     }
 
     apCell->SetExteriorWorldSpace(this);

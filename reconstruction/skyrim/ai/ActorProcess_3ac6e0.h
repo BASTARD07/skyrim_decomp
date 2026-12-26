@@ -5,7 +5,7 @@
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls the class AIProcess
 // EquippedObject, EquippedObject::object, EquippedObject::slot, equippedForms, BGSEquipSlot, GetEquippedLeftHand, GetEquippedRightHand, processLevel, PROCESS_TYPE, PROCESS_TYPE::kMiddleHigh, middleLow, middleHigh, MiddleLowProcessData, MiddleHighProcessData, a_actor, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of its AIProcess; partial view up to the process level
 // ActorPackage, ActorPackage::pPackage, CurrentPackage, SetCurrentPackage, ClearCurrentDataforProcess, SetupNewPackage, StartNewPackage, apPackage, apActor, UpdateDeferredHideDismemberedLimbs, afDeltaTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetProcedureIndexRunning, HasRunOncePackage, SetTarget, ComputeLastTimeProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetProcedureIndexRunning, HasRunOncePackage, SetTarget, ComputeLastTimeProcessed: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit AIProcess207Pass has the last one as UpdateTimeBits
 // GetTarget: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
 // Function725300: GUESS(low); named after its address, as its merged unit has it
 // ActorPackage::unk00, unk10, unk28, unkB8: GUESS(low)

@@ -8,6 +8,7 @@
 // CalculateCurrentScenePackage, CalculateCurrentScenePackageFunctor, iIndex, pActor, apPackage, apParentScene, apActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // actorID, startPhase, endPhase, flags, BGSSceneAction::unk14, unk15, unk16, index, unk1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_packageProcedures20b7dc0, kLastProcedure, IsAtLastProcedure, a_package, a_process, type: GUESS(low); the names of the merged unit skyrim_shared/quest/BGSSceneActionPackage_3ac2e0.h
+// Unk01 to Unk0F, Unk12, Unk13: GUESS(low)
 // RememberPackageStartLocation is Function6a2150 of Character in merged Character_6a2150.h
 // Actor, ActorProcess, BSTArray, ForEachResult, TESPackage: from the included headers, labelled there
 #pragma once

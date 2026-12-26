@@ -17,7 +17,7 @@ void ActorProcess::UpdateDeferredHideDismemberedLimbs(Actor* apActor, float afDe
         DeferredHideLimb* previous = nullptr;
         DeferredHideLimb* current = middleHigh->headDeferredHideLimb;
         while (current) {
-            DeferredHideLimb* limb = current;
+            DeferredHideLimb* limb = current;  // the entry handled now; current moves on before the entry is deleted
             bool              remove = false;
             if (!limb->dismemberedLimbRoot || limb->dismemberedLimbRoot->GetRefCount() <= 1 ||
                 (limb->replacementLimb && limb->replacementLimb->GetRefCount() <= 1)) {

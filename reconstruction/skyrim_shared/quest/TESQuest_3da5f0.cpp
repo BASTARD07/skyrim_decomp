@@ -18,7 +18,7 @@ void TESQuest::Function3da5f0()
         };
         const ForEachTopicFunctor<decltype(visitor)> functor = { visitor };
         for (int i = 0; i < kBranchedTotal; ++i) {
-            branchedDialogue[i].table.ForEachImpl(functor);
+            branchedDialogue[i].ForEachImpl(functor);
         }
         for (int i = 0; i < kTotal - kBranchedTotal; ++i) {
             // NOTE: original: the functor asks whether there is a list, which an array of the quest always is.

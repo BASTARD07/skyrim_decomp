@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_a_o2.cpp:616
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
 // BGSProcedureFlightGrab, BGSProcedureFlightGrabExecState: EXE_RTTI; the bases as in the run-time type information of the image
-// BGSProcedureOrbit::InitActorLocation, arContext, BGSProcedureOrbit::arVisitor, UpdateExecState, hTarget, spRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); InitActorLocation as the orbit procedure there has it, StartFlight as the unit skyrim_shared/actors/Actor_6a4530 has it
-// a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// InitActorLocation, arContext, arVisitor, UpdateExecState, hTarget, spRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); InitActorLocation as the orbit procedure there has it, StartFlight as the unit skyrim_shared/actors/Actor_6a4530 has it
+// a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTaskPoolRequired, TaskQueueInterface, Function668bd0, g_taskQueue3242650: GUESS(low); the names of the merged units PlayerCharacter_7dd840, GameFunctions_364650, TaskQueueInterface and Character_67c0d0
 // a_ref, a_heading, a_flag: GUESS(low)
 // BGSProcedureBase, BGSProcessContext, BGSVisitProceduresInitActorLocation, BSPathingRequest, BSTSmartPointer, IProcedureTreeExecState, NiPoint3, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
@@ -30,7 +30,7 @@ class TaskQueueInterface
 public:
     void Function668bd0(TESObjectREFR* a_ref, const NiPoint3* a_pos, float a_heading, bool a_flag);  // 0x668bd0
 };
-extern TaskQueueInterface* g_taskQueue3242650;
+extern TaskQueueInterface* g_taskQueue3242650;  // data at 0x3242650
 
 // What a running flight grab remembers between steps. The template between these two classes is left out.
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState

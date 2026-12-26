@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14061c240.cpp:49
 // operator new[], operator delete[], a_size, a_block: GUESS(low); the array new and delete of the engine use the game heap
-// MemoryManager: from the included headers, labelled there
+// Instance, MemoryManager: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

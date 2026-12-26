@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:158
 // BGSProcedureSit: EXE_RTTI; the bases as in the run-time type information of the image
 // InitActorLocation, arContext, arVisitor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Unk01 to Unk09: GUESS(low)
 // CrashLogger gives this address the name of an unrelated template, CombatInventoryItemMagicT; class and slot here come from the run-time type information
 // BGSProcedureBase, BGSProcessContext, BGSVisitProceduresInitActorLocation: from the included headers, labelled there
 #pragma once

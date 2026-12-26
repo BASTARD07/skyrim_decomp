@@ -3,16 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfff310 BSBoneLODExtraData::CopyMembers
-// Adapted bodies: none in this file; bscore/BSTArray_3ac6e0.h names those of the sorted insertion
+// Adapted bodies: none in this file; the header and bscore/BSTArray_3ac6e0.h name those of the sorted insertion
 #include "BSBoneLODExtraData_fff310.h"
 
-// Copies the base members, then puts a copy of every entry in key order into the other object.
+// Copies the base members, then adds every entry to the other object, which keeps its list in order.
 void BSBoneLODExtraData::CopyMembers(BSBoneLODExtraData* a_dest)
 {
     NiExtraData::CopyMembers(a_dest);
     for (std::uint32_t i = 0; i < lods.size; ++i) {
-        // NOTE: original: the entry is copied first, and the one that goes in is made from the parts of the copy.
         const BoneLODEntry entry(lods[i]);
-        a_dest->lods.InsertSorted({ entry.key, entry.lodName });
+        a_dest->AddBoneLODData(entry.key, entry.lodName);
     }
 }

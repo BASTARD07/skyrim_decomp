@@ -19,10 +19,11 @@
 // BeginProcessing, pendingCount, needNotifyFlag, threadDepthMarker, dependency, children, QueuedFile::state, PostFlushNotify::state, PostFlushNotify::next: CRASHLOGGER_PDB(59818@2026.10.24)
 // IOTask::IncRefCount, IOTask::DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DBTraits, ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess, BSModelDB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueuedResourceEntry, queue: CRASHLOGGER_PDB(59818@2026.10.24)
+// queue: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSModelDB::QueuedHandles, TESModelDB::TESQueuedHandles: EXE_RTTI
 // AddRequest, apModel, arArgs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTSmallArrayHeapAllocator, QueuedResourceEntryArray, capacity, isLocal, heap, local, a_priority, a_parent, a_LODmult, a_size, Database, Traits, Count, N: GUESS(low)
+// BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::capacity, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QueuedResourceEntryArray, isLocal, a_priority, a_parent, a_LODmult, a_size, Database, Traits, Count, N: GUESS(low)
 // BSQueuedResourceCollection, BSResource::EntryDB: EXE_RTTI; the template between the collections and their base, one view for all collections
 // BSResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot02, unk55, count: GUESS(low)
@@ -132,8 +133,6 @@ namespace BSResource
     template <class Traits>
     class EntryDB;
 }
-
-class QueuedResourceEntry;
 
 // The storage of a small array: room for N bytes in the object, or a heap block when they are not enough.
 template <std::uint32_t N>

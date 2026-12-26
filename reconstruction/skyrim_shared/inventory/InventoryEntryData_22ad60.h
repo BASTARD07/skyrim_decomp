@@ -5,7 +5,8 @@
 // CountAndPruneEntries: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function228e80, a_leftHand, unk14: GUESS(low); the callee returns countDelta
-// InventoryEntryData, InventoryEntryData::object, extraLists, countDelta, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, InventoryEntryData::object, extraLists, countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: EXE_RTTI
 // BSReadWriteLock, BSSimpleList, ExtraDataList: from the included headers, labelled there
 #pragma once
 

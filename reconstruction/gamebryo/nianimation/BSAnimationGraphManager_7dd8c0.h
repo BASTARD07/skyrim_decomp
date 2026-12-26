@@ -11,8 +11,8 @@
 // g_unk326fb50, Obj17b0700: declared in unmapped/support/Obj17b0700.h
 // currentThread, sleeper, uiCounter: SYMBOLS(fo4-pdb); as in the merged unit bscore/BSSpinLockGuard_199fa0.cpp
 // attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
-// lockCount: GUESS(low)
+// size, VisitGraph7dda40, Visitor7dda40, a_visitor, a_graph, graphLock, kMemoryContext3A, acquired, kFastSpinThreshold, a_milliseconds: GUESS(low)
+// Sleep, _mm_lfence, _mm_pause, _mm_sfence: OBSERVED; an import of the image, and the fences and the pause of its lock
 // AutoMemContext, BShkbAnimationGraph, BSIntrusiveRefCounted, BSSpinLock, BSTArray, BSTEventSink, BSTSmartPointer, Obj17b0700: from the included headers, labelled there
 #pragma once
 

@@ -4,7 +4,7 @@
 // Adapted bodies: none in this file; the .cpp names the one it holds
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:747 (BGSExplosion::QueueModelsImpl there)
 // BGSHazard::QueueModelsImpl: SYMBOLS(fo4-pdb)
-// arQueued, aePriority, apParent: GUESS(low); spelled as in the cited file
+// arQueued, aePriority, apParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSHazard, BGSImpactDataSet: EXE_RTTI
 // BGSHazardData, BGSHazard::data, limit, radius, lifetime, imageSpaceRadius, targetInterval, BGSHazardData::flags, spell, light, impactDataSet, sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellItem, TESObjectLIGH, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
