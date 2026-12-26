@@ -17,7 +17,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
 #include "../tempeffects/ReferenceEffect_36d190.h"

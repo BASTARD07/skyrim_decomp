@@ -18,7 +18,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../actors/Actor_785fe0.h"
 

@@ -2,9 +2,9 @@
 // Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_f4_mbstarray.cpp:278
-// DECAL_CREATION_DATA, BGSLoadGameBuffer::Function637ef0: CRASHLOGGER_PDB(59818@2026.10.24)
+// DECAL_CREATION_DATA: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BGSLoadGameBuffer::kHalfFloatVersion, BGSLoadGameBuffer::Function4b4240, BGSLoadGameBuffer::LoadFloats, a_decalData, a_elementSize, dest, byteCount: GUESS(low)
+// BGSLoadGameBuffer::kHalfFloatVersion, BGSLoadGameBuffer::Function4b4240, BGSLoadGameBuffer::Function637ef0, BGSLoadGameBuffer::LoadFloats, a_decalData, a_elementSize, dest, byteCount: GUESS(low)
 // BGSLoadGameBuffer::GetVersion, BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::buffer, BGSLoadGameBuffer::unk*, BGSLoadGameBuffer::bufferPosition, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::LoadVariableSizedValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once

@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/BSTArray_3def40.h"
 #include "../../bsmain/Setting_69bc90.h"

@@ -17,10 +17,11 @@ inline void FreeStorage(void* a_storage)
     g_memoryManager.Free(a_storage, false);
 }
 
-// Calls the visitor on every used entry and clears it, then gives the storage back. A table without storage holds nothing.
-// This is the KillTable of the cited sibling without its choice to keep the storage, which nobody here uses. The ClearEachImpl of the merged table class frees through ReleaseEntries, which has no body for these tables; the first table has a clearing function of its own, 0x3f37e0.
+// Calls the visitor on every used entry and clears it; gives the storage back when asked to. A table without storage holds nothing.
+// This is the KillTable of the cited sibling, a member of the table class there, with its choice to keep the storage; the merged ClearEachImpl has the
+// same two parameters but frees through ReleaseEntries, which has no body for these tables. The first table has a clearing function of its own, 0x3f37e0.
 template <class Key, class Value>
-inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visit)(const Key&, const Value&))
+inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visit)(const Key&, const Value&), bool a_releaseStorage)
 {
     if (a_table.entries) {
         auto* entry = a_table.entries;
@@ -30,9 +31,11 @@ inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visi
                 entry->next = nullptr;
             }
         }
-        FreeStorage(a_table.entries);
-        a_table.entries = nullptr;
-        a_table.capacity = 0;
+        if (a_releaseStorage) {
+            FreeStorage(a_table.entries);
+            a_table.entries = nullptr;
+            a_table.capacity = 0;
+        }
     } else {
         a_table.capacity = 0;
     }
@@ -44,7 +47,7 @@ inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visi
 void TESTopicInfo::KillSDM()
 {
     g_table_209deb0.ClearEachImpl(Table174cf80::IgnoreEntry, true);
-    ReleaseTable(g_table209dee0, DestroyEntry3f42b0);
-    ReleaseTable(g_table209df10, DestroyEntry3f4370);
-    ReleaseTable(g_table209df40, DestroyEntry3f4130);
+    ReleaseTable(g_table209dee0, DestroyEntry3f42b0, true);
+    ReleaseTable(g_table209df10, DestroyEntry3f4370, true);
+    ReleaseTable(g_table209df40, DestroyEntry3f4130, true);
 }

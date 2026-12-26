@@ -20,7 +20,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <intrin.h>
 
 #include "../../bscore/CRC32Calculator_3f5e10.h"
 #include "../../skyrim/camera/PlayerCamera_3f5e10.h"
