@@ -5,12 +5,8 @@
 // TESCombatStyle: EXE_RTTI STANDIN; a view of the class of the same name in CombatController.h, which cannot be included here: its CombatState is a second definition of the one of CombatBehaviorSavedData.h
 // TESCombatStyle::FLAG: EXE_RTTI
 // TESCombatStyle::Function8c3d00, kCombatStyleFlagUnk2, kFlyStateNone, a_flags, a_function, a_arg0, a_arg1, call, T, ARG0, ARG1, FUNCTION: GUESS(low)
-// CombatBehaviorTreeNodeObject2, arg0: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, labelled there
+// CombatBehaviorTreeNodeObject2, arg0, ConditionalChildSelector, CombatBehaviorDynamicSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorAcquireResource, CombatBehaviorParallel, Actor, BSFixedString, CombatController, CheckCombatArea, CombatGroup, CombatInventory, CombatState, Function856ce0, Function856df0, Function8c3d10, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateLink, TreeBuilder, ValueNode, MemberFunc, GetNode, CombatBehaviorExpression, GetFloat, fCombatRangedDistance, FLY_STATE, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorMemberFunc1, ActorState, function, Function8b0db0, Function673bb0, Function6a6a40, Function673b60, Function8c3cc0, Function8c3ce0, Function8b3de0: from skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, skyrim/ai/combat/CombatBehaviorSavedData.h, skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, skyrim/ai/combat/Setting.h, skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 // kText_1837610, kText_184e274, kText_19577b8, kText_1957c98, kText_1959240, kText_1959d48, kText_195a8e0, kText_195a8f0, kText_195ca50, kText_195de50, kText_195fa48, kText_1962670, kText_1962698, kText_19628b0, kText_1963bc0, kText_1963bd8, kText_1963bf8, kText_1963c10, kText_1963c20, kText_1963c30, kText_1963c40, kText_1963c50, kText_1963c70, kText_1963c80, kText_1963c90, kText_1963ca0, kText_1963cb8, kText_1963cd0, kText_1963ce8, kText_1b59d38: GUESS(low)
-// ConditionalChildSelector, CombatBehaviorDynamicSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorAcquireResource, CombatBehaviorParallel, Actor, BSFixedString, CombatController, CheckCombatArea, CombatGroup, CombatInventory, CombatState, Function856ce0, Function856df0, Function8c3d10: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
-// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateLink, TreeBuilder, ValueNode, MemberFunc, GetNode, CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// GetFloat, fCombatRangedDistance: from skyrim/ai/combat/Setting.h, labelled there
-// FLY_STATE: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"

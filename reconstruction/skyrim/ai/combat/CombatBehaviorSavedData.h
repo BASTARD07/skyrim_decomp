@@ -73,8 +73,7 @@ class BSPointerHandle
 public:
     BSPointerHandle() : handle(0) {}
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR
-    // The copies are written out here; CommonLibSSE-NG defaults these two and writes out only the converting ones. The nodes that pass handles along are only reproduced with them,
-    // so the original handle is not a plain number to the compiler either.
+    // Not trivial: a handle is not a number.
     BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
     BSPointerHandle& operator=(const BSPointerHandle& a_rhs)
     {
