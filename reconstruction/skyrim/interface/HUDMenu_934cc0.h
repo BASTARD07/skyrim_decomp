@@ -1,0 +1,13 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through the included headers, labelled there).
+// Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// g_registerHUDComponentsName19769c0, g_myLogName19769f0: GUESS(low) STANDIN; named after the texts
+// HUDMenu, CallbackProcessor, MessageBoxMenu: from the included headers, labelled there
+// Adapted bodies: none.
+#pragma once
+
+#include "Console_909ad0.h"
+
+// The names the movie uses.
+extern const char g_registerHUDComponentsName19769c0[];  // data at 0x19769c0
+extern const char g_myLogName19769f0[];  // data at 0x19769f0

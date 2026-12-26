@@ -2,64 +2,23 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Console, LoadingMenu, MessageBoxMenu, StatsMenu, TrainingMenu, TutorialMenu, ContainerMenu, HUDMenu, LockpickingMenu, MistMenu, RaceSexMenu, MapMenu: EXE_RTTI; partial views with only what the functions here use, their own members are left out
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CallbackProcessor, FxDelegateArgs, MethodName: from CallbackProcessor.h, labelled there
+// Accept, a_processor, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
-// MethodName: GUESS(low); Scaleform's GString by its layout
 // CreateMenu, kMenuMemoryContext, unk30, unk38: GUESS(low)
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
-// MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release: GUESS(low)
+// HUDMenu::RegisterHUDComponents, HUDMenu::GetButtonFromUserEvent, HUDMenu::MyLog: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../thirdparty/scaleform/GArrayDataBase_e5f480.h"
+#include "CallbackProcessor.h"
 #include "IMenu.h"
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
-
-// A shared Scaleform string.
-class MethodName
-{
-public:
-    // The low two bits of the descriptor word carry the heap kind.
-    static constexpr std::uintptr_t kHeapTypeBits = 0x3;
-
-    struct DataDesc
-    {
-        // The last string to let go frees the descriptor.
-        void Release()
-        {
-            // Descriptors are shared between threads, so the count drops atomically.
-            if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-                GMemory::pGlobalHeap->Free(this);
-            }
-        }
-
-        std::size_t   capacity;  // 00
-        // volatile: changed only through the interlocked intrinsics
-        volatile long refCount;  // 08
-    };
-
-    MethodName(const char* a_text);  // callee at 0xcfc860
-    ~MethodName() { reinterpret_cast<DataDesc*>(descriptor & ~kHeapTypeBits)->Release(); }
-
-    std::uintptr_t descriptor;  // 00
-};
-
-class FxDelegateArgs;
-
-// Collects the functions a menu's movie may call, each under the name the movie uses.
-class CallbackProcessor
-{
-public:
-    using Callback = void (*)(const FxDelegateArgs& a_params);
-
-    virtual ~CallbackProcessor();                                             // 00
-    virtual void Process(const MethodName& a_methodName, Callback a_method) = 0;  // 01
-};
 
 // The names the movies use.
 extern const char g_executeCommandName1970d58[];  // 0x1970d58
@@ -157,6 +116,11 @@ public:
     HUDMenu();
     static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
     static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
+    void Accept(CallbackProcessor* a_processor) override;  // 01, compared: 0x934cc0
+
+    static void RegisterHUDComponents(const FxDelegateArgs& a_params);  // callee at 0x934e20
+    static void GetButtonFromUserEvent(const FxDelegateArgs& a_params);  // callee at 0x991e30
+    static void MyLog(const FxDelegateArgs& a_params);  // callee at 0x934f80
 
     std::uint64_t unk30;  // 30
     std::uint64_t unk38[12];  // 38

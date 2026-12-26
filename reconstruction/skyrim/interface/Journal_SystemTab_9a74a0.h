@@ -8,6 +8,9 @@
 // FxResponseArgs::FxResponseArgs, FxResponseArgs::Add, _values, _index, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FxDelegateArgs, FxDelegateArgs::Respond, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the callee at 0x117a8a0 does what the community body of Respond does
 // Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, kManagedBitIndex, TestValueBit, a_word, a_bit, a_owner, a_object, a_callArgs, unk0C, responseArgs: GUESS(low)
+// CallbackProcessor, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: GUESS(low)
+// Journal_SystemTab::RequestInputMappings, Journal_SystemTab::StartRemapMode, Journal_SystemTab::ResetControlsToDefaults, Journal_SystemTab::ResetControlsToDefaultsOunce, Journal_SystemTab::RequestGameplayOptions, Journal_SystemTab::RequestDisplayOptions, Journal_SystemTab::RequestAudioOptions, Journal_SystemTab::OptionChange: GUESS(low); named after the text each callback is registered under
 #pragma once
 
 #include <cstddef>
@@ -119,10 +122,24 @@ public:
     void Respond(FxResponseArgsBase& a_params) const;  // callee at 0x117a8a0
 };
 
-// The system tab of the journal; only the two callbacks are declared.
+class CallbackProcessor;
+
+// The system tab of the journal; only what the functions here use is declared.
 class Journal_SystemTab
 {
 public:
+    void Function9a81d0(CallbackProcessor* a_processor);  // compared: 0x9a81d0
+    void Function9a8dd0(CallbackProcessor* a_processor);  // compared: 0x9a8dd0
+
+    static void RequestInputMappings(const FxDelegateArgs& a_params);  // callee at 0x9a8580
+    static void StartRemapMode(const FxDelegateArgs& a_params);  // callee at 0x9a8620
+    static void ResetControlsToDefaults(const FxDelegateArgs& a_params);  // callee at 0x9a8730
+    static void ResetControlsToDefaultsOunce(const FxDelegateArgs& a_params);  // callee at 0x9a8790
+    static void RequestGameplayOptions(const FxDelegateArgs& a_params);  // callee at 0x9a8f30
+    static void RequestDisplayOptions(const FxDelegateArgs& a_params);  // callee at 0x9aa0f0
+    static void RequestAudioOptions(const FxDelegateArgs& a_params);  // callee at 0x9aaf70
+    static void OptionChange(const FxDelegateArgs& a_params);  // callee at 0x9ab260
+
     static void Function9a74a0(const FxDelegateArgs& a_callArgs);  // compared: 0x9a74a0
     static void Function9a76a0(const FxDelegateArgs& a_callArgs);  // compared: 0x9a76a0
 };
