@@ -53,7 +53,7 @@ int stbi__do_zlib(stbi__zbuf *a, char *obuf, int olen, int, int parse_header)
 }
 
 // Makes the pixels of one colour transparent; every alpha value is 255 before.
-// tc is an array of the caller and never part of the picture, hence __restrict.
+// __restrict: upstream's one caller, stbi__parse_png_file, passes its own local array, so tc never overlaps the picture.
 int stbi__compute_transparency(stbi__png *z, stbi_uc *__restrict tc, int out_n)
 {
    stbi__context *s = z->s;
@@ -78,8 +78,8 @@ int stbi__compute_transparency(stbi__png *z, stbi_uc *__restrict tc, int out_n)
    return 1;
 }
 
-// Replaces the palette numbers of a picture by the colours they stand for.
-// palette is an array of the caller and never part of the picture, hence __restrict. The third parameter, its length, is not used.
+// Replaces the palette numbers of a picture by the colours they stand for. The third parameter, the length of the palette, is not used.
+// __restrict: upstream's one caller, stbi__parse_png_file, passes its own local array, so palette never overlaps the picture.
 int stbi__expand_png_palette(stbi__png *a, stbi_uc *__restrict palette, int, int pal_img_n)
 {
    stbi__uint32 i, pixel_count = a->s->img_x * a->s->img_y;
@@ -115,7 +115,8 @@ int stbi__expand_png_palette(stbi__png *a, stbi_uc *__restrict palette, int, int
 }
 
 // Loads a PNG picture and returns its pixels, or a null pointer when that fails.
-// Nothing else points at the decoder p while it is in use, hence __restrict. Upstream's conversion to a wished number of channels is not part of the game's copy.
+// Upstream's conversion to a wished number of channels is not part of the game's copy.
+// __restrict: upstream's one caller, stbi__png_load, keeps the decoder p in a local, so x, y and comp never point into it.
 unsigned char *stbi__do_png(stbi__png *__restrict p, int *x, int *y, int *comp)
 {
    unsigned char *result=NULL;

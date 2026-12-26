@@ -12,7 +12,7 @@
 namespace StbImageB
 {
 // Builds the picture from its unpacked rows; an interlaced one is put together from its seven passes.
-// Nothing else points at the decoder a while it is in use, hence __restrict.
+// __restrict: upstream keeps the decoder a in a local of the function that starts the reading, so no buffer of the picture overlaps it.
 int stbi__create_png_image(stbi__png *__restrict a, stbi_uc *image_data, stbi__uint32 image_data_len, int out_n, int depth, int color, int interlaced)
 {
    stbi_uc *final;

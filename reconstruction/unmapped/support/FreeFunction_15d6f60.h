@@ -5,7 +5,8 @@
 // stbi__create_png_image, stbi__create_png_image_raw: COMMUNITY(nothings/stb@21866938, MIT)
 // image_data, image_data_len, out_x, out_y, out_n, depth, color, interlaced, raw, raw_len: COMMUNITY(nothings/stb@21866938, MIT)
 // a: from unmapped/support/FreeFunction_15d8600.h, labelled there
-// x, y: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// x, y, stbi__png, stbi__uint32, img_x, img_y, stbi__malloc, img_n, STBI_FREE: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// stbi_uc, out: from unmapped/support/FreeFunction_15dc300.h, labelled there
 #pragma once
 
 #include "FreeFunction_15d8600.h"

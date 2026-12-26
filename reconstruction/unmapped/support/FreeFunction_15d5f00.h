@@ -5,7 +5,8 @@
 // stbi__compute_transparency, stbi__expand_png_palette, stbi__parse_png_file, stbi__do_png, stbi__do_zlib: COMMUNITY(nothings/stb@21866938, MIT)
 // obuf, olen, tc, out_n, palette, pal_img_n, p, comp: COMMUNITY(nothings/stb@21866938, MIT)
 // stbi__zexpand, stbi__parse_zlib, z, a, n, zout, parse_header: from unmapped/support/FreeFunction_15d8600.h, labelled there
-// x, y: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// x, y, stbi__zbuf, stbi__png, z_expandable, zout_start, zout_end, stbi__context, stbi__uint32, img_x, img_y, stbi__malloc, STBI_FREE, img_out_n, expanded, idata: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// stbi_uc: from unmapped/support/FreeFunction_15dc300.h, labelled there
 #pragma once
 
 #include "FreeFunction_15d8600.h"

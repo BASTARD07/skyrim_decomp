@@ -50,7 +50,8 @@ BSTriShape_ff22e0* Functionff1f60(const NiPoint3_ff22e0& end, const NiPoint3_ff2
     }
     std::uint16_t* indices = static_cast<std::uint16_t*>(MemMgrAlloc_cde250(MemMgrInst_369a810, sizeof(g_table_1a6fb60), 0, false));
     std::memcpy(indices, g_table_1a6fb60, sizeof(g_table_1a6fb60));
-    BSTriShape_ff22e0* mesh = g_geometryRenderer331d7c0->CreateShape(12, 8, vertices, nullptr, endColor || startColor ? colors : 0, indices);
+    // NOTE: original tests both colors again, although a single one already stands in for the other.
+    BSTriShape_ff22e0* mesh = g_geometryRenderer331d7c0->CreateShape(12, 8, vertices, nullptr, endColor || startColor ? colors : nullptr, indices);
     BSEffectShaderProperty_ff22e0* property = g_geometryRenderer331d7c0->CreateEffectProperty(false);
     if (property) {
         property->Attach(mesh);

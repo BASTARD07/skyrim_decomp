@@ -105,7 +105,7 @@ public:
         {
             // Other threads change the same link, so the test and the store are one atomic step.
             const bool exchanged = _InterlockedCompareExchange64(&a_target->value, a_desired, a_expected) == a_expected;
-            // The new link must be seen before anything that follows.
+            // NOTE: original also issues a full fence here, although the interlocked step already is one.
             _mm_mfence();
             return exchanged;
         }
