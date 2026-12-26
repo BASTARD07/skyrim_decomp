@@ -1,17 +1,18 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: declarations after the merged gamebryo/nimain/NiNode_ee1330.h and the community headers, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiTObjectArray::GetSize and GetAt and the two views of the radius, from the merged gamebryo/nimain/NiNode_ee1330.h
+// Adapted bodies: NiTObjectArray::GetSize and GetAt, from the merged gamebryo/nimain/NiNode_ee1330.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTObjectArray.h:51 resembles NiTObjectArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:200 resembles NiTObjectArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140192910.cpp:215 resembles NiTObjectArray::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// The merged NiNode_ee1330.h declares these classes too; it brings its own counted pointer and string, which the reference headers beside it cannot take.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiBound.h:12 (the two views of the radius)
+// The merged NiNode_ee1330.h declares these classes too; it brings its own counted pointer and string, which the headers in skyrim_shared/refs cannot take.
 // NiExtraData, NiTimeController, bhkBlendCollisionObject, NiCollisionObject, NiAVObject, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectREFR, NiObject, NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiObject::GetRTTI, NiObject::AsBhkBlendCollisionObject, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiCollisionObject::sceneObject, NiBound, NiBound::center, NiBound::radius, NiAVObject::kHidden, NiAVObject::UpdateWorldData, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::flags, NiAVObject::userData, NiAVObject::fadeAmount, NiAVObject::lastUpdatedFrameCounter, NiAVObject::flags02, NiTObjectArray, NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTObjectArray::_size, NiTObjectArray::_growthSize, NiNode::DetachChild2, NiNode::children, a_data, a_key, a_child, NiBound::radiusBits, NiTObjectArray::GetSize, NiTObjectArray::GetAt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiObject::GetRTTI, NiObject::AsBhkBlendCollisionObject, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiCollisionObject::sceneObject, NiBound, NiBound::center, NiBound::radius, NiAVObject::kHidden, NiAVObject::UpdateWorldData, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::flags, NiAVObject::userData, NiAVObject::fadeAmount, NiAVObject::lastUpdatedFrameCounter, NiAVObject::flags02, NiTObjectArray, NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTObjectArray::_size, NiTObjectArray::_growthSize, NiNode::DetachChild2, NiNode::children, a_data, a_key, a_child, NiTObjectArray::GetSize, NiTObjectArray::GetAt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject::Slot*, NiCollisionObject::Slot*, NiAVObject::Slot*, NiAVObject::unk*, NiNode::Slot*, a_culled, a_index: GUESS(low)
 // NiAVObject::GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAVObject::SetAppCulled: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiAVObject::SetAppCulled, NiBound::radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -115,7 +116,7 @@ struct NiBound
     union
     {
         float        radius;      // 0C
-        std::int32_t radiusBits;  // 0C, the same number for tests against zero
+        std::int32_t radiusBits;  // 0C, the radius as a whole word; merged units test it that way, as gamebryo/nimain/NiNode_ee1560.cpp does
     };
 };
 

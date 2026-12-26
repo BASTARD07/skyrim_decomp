@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources, none opened; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the community class and checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GFxValue::IsObject, IsDisplayObject, IsBool, GetBool, GetMember, Invoke, IsManagedValue and the destructor, after CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:691, :708, :671, :713, :817, :829, :995 and :550 (MIT)

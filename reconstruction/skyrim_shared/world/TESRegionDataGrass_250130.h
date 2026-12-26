@@ -18,6 +18,7 @@
 // a_file, a_data, a_object, a_block, a_bytes, unk000, unk2A4, TESRegionGrassObject::unk08, TESRegionGrassObject::unk10: GUESS(low)
 // pObjects: SIBLING(fo4-private@1b765c70, author-permission); the name the merged unit TESRegionDataGrass_2505b0.h gives it
 // RDGS: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 #pragma once
 
 #include <cstddef>

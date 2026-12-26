@@ -1,17 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; sibling sources; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from f4blk_140da0000_c_o2.cpp:491 and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::Function6a4840 (f4blk_140da0000_c_o2.cpp:491).
+// Adapted bodies: Actor::Function6a4840 (f4blk_140da0000_c_o2.cpp:491); BGSActionData::~BGSActionData, which is empty in f4g_1406cd7c0.cpp:529 (CC0-1.0) and in the merged skyrim/ai/AIProcess_6f0a20.h too
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_c_o2.cpp:491
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_5_f2_mnipoint3a-nipoint3.cpp:135
-// BGSAction, TESIdleForm, conditions, IDLE_DATA, loopMin, loopMax, flags, animationGroupSelection, replayDelay, childIdles, parentIdle, prevIdle, animFileName, animEventName, NiFormArray, TESCondition, TESConditionItem, head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cd7c0.cpp:529 (BGSActionData::~BGSActionData)
+// BGSAction, TESIdleForm, conditions, IDLE_DATA, loopMin, loopMax, flags, animationGroupSelection, replayDelay, childIdles, parentIdle, prevIdle, animFileName, animEventName, NiFormArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // target, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::~BGSActionData, BGSActionData::Clone, BGSActionData::Process, TESActionData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequestFlyAction, PathingRequestFly: EXE_RTTI
 // ActorMediator, ActorMediator::DoAction, eActionType, hTarget, TargetLocation, pFormEntry, pFormAction, pFormActionFailed, bDisableCollisionChecks, uiTargetCollisionGroup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::Function6a4840, ActorMover, ActorMover::Function792040, outRequest, PathingRequestFlyActionType_4f5b00, hActor, g_3230a38, a_actionData, a_source, a_action, a_target, a_subject, request, flyAction, subject: GUESS(low)
+// Actor::Function6a4840, ActorMover::Function792040, outRequest, PathingRequestFlyActionType_4f5b00, hActor, g_3230a38, a_actionData, a_source, a_action, a_target, request, flyAction, subject: GUESS(low)
 // ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, PathingRequestFly::unk*, PathingRequestFlyAction::unk13C, TESIdleForm::unk2E: GUESS(low)
 // TESIdleForm::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -20,23 +21,14 @@
 
 #include "../skyrim/ai/ActionInput_6a4840.h"
 #include "../skyrim_shared/actors/Actor_785fe0.h"
+#include "../skyrim_shared/conditions/TESCondition.h"
 #include "../skyrim_shared/forms/BGSDefaultObjectManager_6a4840.h"
 #include "../skyrim_shared/pathfinding/BSPathingRequest_8d9320.h"
 
 class NiFormArray;
-class TESConditionItem;
 
 class BGSAction : public BGSKeyword
 {
-};
-
-// A list of condition items.
-class TESCondition
-{
-public:
-    bool IsTrue(TESObjectREFR* a_subject, TESObjectREFR* a_target) const;  // callee at 0x4a6e20
-
-    TESConditionItem* head;  // 00
 };
 
 struct IDLE_DATA
@@ -88,7 +80,7 @@ public:
         flags(0)
     {
     }
-    // Written out, though it has nothing to release: the image gives the object the table of this class back before the bases clean up.
+    // Has nothing of its own to release.
     ~BGSActionData() override {}            // 00
     virtual BGSActionData* Clone() const;  // 04
     virtual bool Process();                 // 05
@@ -112,7 +104,7 @@ public:
     bool DoAction(BGSActionData& a_actionData);  // callee at 0x6dfbc0
 };
 
-extern ActorMediator* g_3230a38;
+extern ActorMediator* g_3230a38;  // rva: 0x3230a38
 
 // A request to fly.
 class PathingRequestFly : public PathingRequest

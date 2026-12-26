@@ -21,8 +21,6 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 
-enum class ExtraDataType : std::uint32_t;
-
 constexpr std::uint32_t kSwimBreadcrumbMemoryContext = 0x61;
 
 enum class BREADCRUMB_STATE

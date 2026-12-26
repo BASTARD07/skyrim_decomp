@@ -2,11 +2,11 @@
 // Code origin: drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bshavok/bhkcollisionobject_h_unit_o2_variant.cpp:384
-// a_type, a_object, a_allowActivate: GUESS(low); the parameters of slot 2E, named after the motion type setter declared in the cited bhkcollisionobject_h_unit_o2_variant.cpp:384
-// bhkWorldObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_type, a_allowActivate: GUESS(low); the parameters of slot 2E, named after the motion type setter declared in the cited bhkcollisionobject_h_unit_o2_variant.cpp:384
+// bhkWorldObject, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // local, rotate, translate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCollisionObject, bhkCollisionObject::~bhkCollisionObject, bhkNiCollisionObject, bhkNiCollisionObject::~bhkNiCollisionObject, flags, Flag, kActive, body, bhkBlendCollisionObject, Unk_2E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kKeyframed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the value of hkpMotion::MotionType
+// MotionType, kKeyframed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the value of hkpMotion::MotionType
 // BipedAnim::Function21aaa0, bhkBlendCollisionObject::ActivateKeyframed, unk*: GUESS(low)
 // GetBlendCollision, ResetLocal: GUESS(low)
 #pragma once

@@ -6,10 +6,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc3510.cpp:292 resembles GetFormFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::UpdateSkyCellSkin, Actor::GetNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TES::GetCellPriority, ModelLoader, ModelLoader::QueueReference, ModelLoader::GetSingleton, IO_TASK_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_ref, a_cell, a_position: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_cell, a_position: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiCamera, TES, TES::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldCamera_1405B6060: CRASHLOGGER_PDB(59818@2026.10.24)
-// kSkyCellFlag, a_priority, a_allowQueueing, g_tes32303b8, g_modelLoader219e5e8: GUESS(low)
+// kSkyCellFlag, a_priority, a_allowQueueing, g_tes32303b8, g_modelLoader219e5e8, a_ref: GUESS(low)
 // Adapted bodies: Actor::UpdateSkyCellSkin, after f4blk_140d70000_4_o2.cpp; Actor::GetNPC and GetFormFlag, after the helpers beside it; the call sequence for the new model also follows RemoveFarSkinObject in f4blk_140d70000_4_f4.cpp:538.
 // GetFormFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of TESForm there
 // a_form: GUESS(low)

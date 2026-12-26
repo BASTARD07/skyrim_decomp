@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; the pinned image listing).
 // Code origin: adapted from the merged array headers and the cited sibling bodies, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTArray::Add, AddUninitialized and ConstructItems, from the merged bsscript/SkyrimVM_9d96a0.h; BSTArray::~BSTArray and BSTArray::Clear, from the merged bscore/BSTArray.h; BSTArray::DestructItems, after f4g_140400c00.cpp:174 (CC0-1.0); BSTArrayAllocatorFunctor, from the merged bscore/BSTArray_73c7e0.h; BSTArrayHeapAllocator::QBuffer, from the merged bscore/BSTArray_3aa130.h
+// Adapted bodies: BSTArray::Add, AddUninitialized and ConstructItems, from the merged bsscript/SkyrimVM_9d96a0.h; BSTArray::~BSTArray and BSTArray::Clear, from the merged bscore/BSTArray.h; BSTArray::DestructItems, after f4g_140400c00.cpp:174 (CC0-1.0); BSTArrayAllocatorFunctor, from the merged bscore/BSTArray_73c7e0.h; BSTArray::Reserve, after the merged bscore/BSTArray2d3e00.h; BSTArrayHeapAllocator::QBuffer, from the merged bscore/BSTArray_3aa130.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140690000_5_o2.cpp:45 (BSTArray::Clear and DestructItems)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_4_f4_mbstarray.cpp:444
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:939 ForEachTopicFunctor::operator()
@@ -21,11 +21,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140240000_1_f4.cpp:103 resembles BSTArray::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_4_o2.cpp:43 resembles BSTArray::ConstructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_0_f5_mbsfixedstring-bsscraparray-bstarray.cpp:270 resembles BSTArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSTArrayNoIndex, BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unk*, BSTArrayBase::unk*, BSTArrayAllocatorFunctor::functorOwner, BSScrapArrayAllocator::Free, a_functor, a_capacity, Allocator, a_allocator, a_other, a_item, a_array, a_first, a_copies, item, first, BSTArrayHeapAllocator::Allocate, BSTArrayHeapAllocator::Reallocate, BSTArrayHeapAllocator::Deallocate, BSTArrayAllocatorFunctor::Allocate, BSTArrayAllocatorFunctor::Reallocate, BSTArrayAllocatorFunctor::Deallocate, BSScrapArrayAllocator::allocator: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_a_o2_mnipoint3.cpp:32 resembles BSTArray::Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_d_o2_mbstarray.cpp:208 resembles BSTArray::Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSTArrayNoIndex, BSTArray::Reserve, BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unk*, BSTArrayBase::unk*, BSTArrayAllocatorFunctor::functorOwner, BSScrapArrayAllocator::Free, a_functor, a_capacity, Allocator, a_allocator, a_other, a_item, a_array, a_first, a_copies, item, first, BSTArrayHeapAllocator::Allocate, BSTArrayHeapAllocator::Reallocate, BSTArrayHeapAllocator::Deallocate, BSTArrayAllocatorFunctor::Allocate, BSTArrayAllocatorFunctor::Reallocate, BSTArrayAllocatorFunctor::Deallocate, BSScrapArrayAllocator::allocator: GUESS(low)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArrayBase::_size, BSScrapArrayAllocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity, BSScrapArrayAllocator::unk*, BSTArray::size, BSTArray::data, BSTArray::begin, BSTArray::end, BSTArray::clear, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_pos, a_count, BSTArrayAllocatorFunctor, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArrayBase::IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSTArrayBase::_size, BSScrapArrayAllocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity, BSScrapArrayAllocator::unk*, BSTArray::size, BSTArray::data, BSTArray::begin, BSTArray::end, BSTArray::clear, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_pos, a_count, BSTArrayAllocatorFunctor, i, a_newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::QBuffer: SIBLING(fo4-private@1b765c70, author-permission)
-// BSTArrayBase::AddUninitialized, BSTArray::Add, BSTArray::ConstructItems: SYMBOLS(tesv-2013-map)
+// BSTArrayBase::AddUninitialized, BSTArrayBase::SetAllocSize, BSTArray::Add, BSTArray::ConstructItems: SYMBOLS(tesv-2013-map)
 // BSTArray::Clear, BSTArray::CopyTo, BSTArray::ForEach, BSTArray::DestructItems, BSScrapArray, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -77,6 +79,9 @@ public:
 
     // Makes room for one more element; returns its index, or BSTArrayNoIndex when there is no room.
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elemSize);  // callee at 0xce0a20
+
+    // Makes room for a number of elements; false without memory.
+    bool SetAllocSize(const IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_newCapacity, std::uint32_t a_elemSize);  // callee at 0xce0c10
 
     std::uint32_t _size;  // 00
     std::uint32_t unk04;  // 04
@@ -144,6 +149,12 @@ public:
             ConstructItems(index, 1, a_item);
         }
         return index;
+    }
+
+    // Makes room for a number of elements; false without memory.
+    bool Reserve(std::uint32_t a_newCapacity)
+    {
+        return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->_capacity, a_newCapacity, sizeof(T));
     }
 
     // Destroys the elements and gives the block back.

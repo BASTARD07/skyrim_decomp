@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_0_f2.cpp:177
 // ShaderReferenceEffect: EXE_RTTI; 63 slots in the image's table of the class
 // CheckTextures, StartParticleShaders, ClearTextureRequests, Flag, IsLoaded, GetTextureFromHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TextureRequest, ParticleShader, particleShaderProp, particleEmitter, textureRequests, particleShaders, unk0A8, soundHandle, particleShaderTexture, particlePaletteTexture, fillTexture, holesTexture, paletteTexture, lastRootNode, wornObject, effectData, effectShaderData, targetRoot, alphaTimer, addonAlpha, addonScale, effectShaderAge, flags, pushCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TextureRequest, ParticleShader, particleShaderProp, particleEmitter, textureRequests, particleShaders, unk0A8, soundHandle, particleShaderTexture, particlePaletteTexture, fillTexture, holesTexture, paletteTexture, lastRootNode, wornObject, effectData, effectShaderData, targetRoot, alphaTimer, addonAlpha, addonScale, effectShaderAge, flags, pushCount, BSEffectShaderData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // addonObjects, modelHandles: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSoundHandle, soundID, assumeSuccess, state, TESEffectShader, BSParticleShaderProperty, BSParticleShaderObjectEmitter, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TextureHandle, entry: GUESS(low); as the merged unit bssystem/EntryDBBase_20bd20.h has them
@@ -19,9 +19,9 @@
 
 #include "../../bscore/BSTArray_3def40.h"
 #include "../../bssystem/EntryBase_721a90.h"
+#include "../forms/TESForm_6b3a20.h"
 #include "ReferenceEffect_36d190.h"
 
-class TESBoundObject;
 class BSEffectShaderData;
 
 // Partial views: the functions and members of the textures, the properties and the emitters are left out.
@@ -57,8 +57,8 @@ class BSParticleShaderObjectEmitter : public BSParticleShaderEmitter
 {
 };
 
-// Partial view: the base TESForm and the members are left out.
-class TESEffectShader
+// Partial view: the members are left out.
+class TESEffectShader : public TESForm
 {
 public:
     void Function26c030(BSParticleShaderObjectEmitter* a_emitter);  // 0x26c030; guess: ends the work of an emitter

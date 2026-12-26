@@ -12,7 +12,7 @@
 inline const BSFurnitureMarker* GetMarker(const NiAVObject* a_root, std::uint32_t a_index)
 {
     BSFurnitureMarkerNode* const node = BSFurnitureMarkerNode::GetFrom(a_root);
-    if (node && a_index < node->markers.size) {
+    if (node && a_index < node->markers.size()) {
         return node->Functionff13a0(a_index);
     }
     return nullptr;
@@ -54,7 +54,7 @@ inline std::uint32_t GetMarkerCount(NiAVObject* a_root)
     std::uint32_t count = 0;
     BSFurnitureMarkerNode* const node = BSFurnitureMarkerNode::FindBSFurnitureMarkerNode(a_root);
     if (node) {
-        count = node->markers.size;
+        count = node->markers.size();
     }
     return count;
 }

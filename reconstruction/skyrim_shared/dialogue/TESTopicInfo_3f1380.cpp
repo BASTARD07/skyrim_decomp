@@ -18,7 +18,7 @@ inline void FreeStorage(void* a_storage)
 }
 
 // Calls the visitor on every used entry and clears it; gives the storage back when asked to. A table without storage holds nothing.
-// This is the KillTable of the cited sibling; the first table has a clearing function of its own, 0x3f37e0.
+// This is the KillTable of the cited sibling. The ClearEachImpl of the merged table class frees through ReleaseEntries, which has no body for these tables; the first table has a clearing function of its own, 0x3f37e0.
 template <class Key, class Value>
 inline void ReleaseTable(BSTScatterTableBase<Key, Value>& a_table, void (*a_visit)(const Key&, const Value&), bool a_releaseStorage)
 {

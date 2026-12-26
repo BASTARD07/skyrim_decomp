@@ -49,7 +49,7 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-// Holds one reference to an object that counts its holders itself.
+// Holds one reference to an object that counts its holders itself. Copying one is left out: nothing here does it.
 template <class T>
 class NiPointer
 {

@@ -165,6 +165,7 @@ class BSSmallBlockAllocator : public IMemoryStore
 public:
     struct MegaBlockPage;
 
+    // The pool of the allocator; it adds nothing, as in the community class.
     struct Pool : public BSSmallBlockAllocatorUtil::Pool
     {
     };

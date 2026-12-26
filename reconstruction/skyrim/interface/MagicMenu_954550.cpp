@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; sibling sources, none opened; the image's run-time type information; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -16,7 +16,7 @@ void MagicMenu::Function954550(const BGSEquipSlot* a_slot)
         TESForm* form = item->form;
         if (!item->IsEnabled()) {
             // NOTE: original: the form is not checked here.
-            if (form->formType == kShoutFormType) {
+            if (form->formType == FormType::Shout) {
                 if (g_player3230778->Function6d9250() == 0) {
                     CreateMessage(g_shoutBlockedText20af000.data.s, nullptr, 0, 25, 4, g_okText20abc70.data.s, nullptr);
                 } else {
@@ -24,9 +24,9 @@ void MagicMenu::Function954550(const BGSEquipSlot* a_slot)
                 }
             }
         } else if (((item->Function956d10() >> kBlockedBit) & 1) == 0 && form) {
-            if (form->formType == kSpellFormType) {
+            if (form->formType == FormType::Spell) {
                 g_equipManager31a42f8->Function6dd410(g_player3230778, form, a_slot);
-            } else if (form->formType == kShoutFormType) {
+            } else if (form->formType == FormType::Shout) {
                 g_equipManager31a42f8->Function6dd510(g_player3230778, form);
             }
             itemList->Update_Impl(g_player3230778);

@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling class; offsets and slots come from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_3_f4.cpp:1052
-// MountInteraction, RefrInteraction, SyncQueueObj, BSIntrusiveRefCounted: EXE_RTTI
+// MountInteraction, RefrInteraction, SyncQueueObj: EXE_RTTI
 // MountInteraction::DesyncImpl, BSAnimationGraphManager::RemoveDependentManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RefrInteraction::Unk_02, RefrInteraction::Unk_03, RefrInteraction::Unk_04, RefrInteraction::Unk_05, RefrInteraction::Unk_06, RefrInteraction::Unk_07, RefrInteraction::Unk_08, RefrInteraction::synced, SyncQueueObj::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphManager, BSAnimationGraphChannel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

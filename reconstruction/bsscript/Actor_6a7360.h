@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_0_f2.cpp:15
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_b_o2.cpp:285
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409b0000_c_f4.cpp:519
-// z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// translate, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// translate, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMovementQueryPathFollowing: EXE_RTTI
 // Actor::ComputePathLookAtPoint, Actor::GetLocationOnActor, IMovementQueryPathFollowing::GetCurrentGoalAndRadius, IMovementQueryPathFollowing::GetDistanceToCurrentGoal, IMovementQueryPathFollowing::GetPointAtPathDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // afMinDistance, afMaxDistance, afLookAhead, arPoint, path, found, distance, goalDistance, goalRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

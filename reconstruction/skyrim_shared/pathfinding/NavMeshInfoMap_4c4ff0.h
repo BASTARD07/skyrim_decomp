@@ -5,20 +5,19 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_e_f4.cpp:360
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp:230 (GetNext)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_1_f4_mbstarray.cpp:120 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_d_o2_mbstarray.cpp:208 resembles Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshInfoMap, BSNavmeshInfoMap, BSNavmeshInfo, BSNavmeshInfoMap::IVisitor, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, Load, a_mod, InitItemImpl, SetAltered, a_set, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PrecomputedNavmeshInfoPathMap, BSPrecomputedNavmeshInfoPathMap, allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, BSTSingletonExplicit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, BSTScatterTable::size, _capacity, _free, _good, _sentinel, BSTScatterTable::end, BSTScatterTable::iterator, entry_type, entry_type::next, entry_type::value, a_key, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTScatterTable::_entries, current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_where, a_array, a_count, Reserve, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
-// BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, SetAllocSize_ce0c10, BSReadWriteLock, BSReadLockGuard, TESForm: declared in the included headers
+// BSTScatterTable::_entries, current, last, found, FirstUsedEntry, a_from, a_to, key, Key, T, a_table, a_where, NavmeshInfoArray, unk00, unk08, unk20: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
+// BSTArray, BSTArrayHeapAllocator, BSReadWriteLock, BSReadLockGuard, TESForm: declared in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSReadWriteLock.h"
-#include "../../bscore/BSTArray2d3e00.h"
-#include "../forms/TESForm.h"
+#include "../../bscore/BSTArray_3def40.h"
+#include "../forms/TESForm_6b3a20.h"
 
 class BSNavmeshInfo;
 
@@ -101,14 +100,7 @@ public:
     entry_type*   _entries;   // 28
 };
 
-// Gives an array room for a number of elements.
-template <class T>
-inline bool Reserve(BSTArray<T, BSTArrayHeapAllocator>& a_array, std::uint32_t a_count)
-{
-    return SetAllocSize_ce0c10(&a_array, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_array), a_array.QAllocSize(), a_count, sizeof(T));
-}
-
-using NavmeshInfoArray = BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>;
+using NavmeshInfoArray = BSTArray<BSNavmeshInfo*>;
 
 template <class T>
 class BSTSingletonExplicit
@@ -131,8 +123,8 @@ public:
 class BSPrecomputedNavmeshInfoPathMap : public BSTSingletonExplicit<BSPrecomputedNavmeshInfoPathMap>
 {
 public:
-    BSTArray<BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>*, BSTArrayHeapAllocator> allPaths;        // 00
-    BSTScatterTable<const BSNavmeshInfo*, std::uint32_t>                                    infoToIndexMap;  // 18
+    BSTArray<BSTArray<const BSNavmeshInfo*>*>            allPaths;        // 00
+    BSTScatterTable<const BSNavmeshInfo*, std::uint32_t> infoToIndexMap;  // 18
 };
 
 class PrecomputedNavmeshInfoPathMap : public BSPrecomputedNavmeshInfoPathMap

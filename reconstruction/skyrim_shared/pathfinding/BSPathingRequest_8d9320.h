@@ -4,14 +4,14 @@
 // Adapted bodies: BSPathingRequest::SetInitialPathHeading, from f4blk_1411d0000_b_f4.cpp:622 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:408
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_b_f4.cpp:622
-// BSNavmeshInfo, BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSPathingStart, BSPathingStart::location, BSPathingStart::tangent, BSPathingRequest::start, BSPathingRequest::avoidNodeArray, BSPathingRequest::unkA*, BSPathingNode, BSPathingSolution, BSPathingSolution::firstLoadedVirtualNodeIndex, BSPathingSolution::lastLoadedVirtualNodeIndex, BSPathingSolution::currentPathingNodes, BSPathingSolution::bIncompletePath, BSPathingSolution::bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSPathingStart, BSPathingStart::location, BSPathingStart::tangent, BSPathingRequest::start, BSPathingRequest::avoidNodeArray, BSPathingRequest::unkA*, BSPathingNode, BSPathingSolution, BSPathingSolution::firstLoadedVirtualNodeIndex, BSPathingSolution::lastLoadedVirtualNodeIndex, BSPathingSolution::currentPathingNodes, BSPathingSolution::bIncompletePath, BSPathingSolution::bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingAvoidNodeArray, BSPathingRequest::SetInitialPathHeading, afHeading: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
-// BSPathingLocation::unk*, BSPathingStart::unk*, BSPathingRequest::kHasHeading, BSPathingRequest::GetTypeId, BSPathingRequest::Slot*, BSPathingRequest::unk*, BSPathingNode::unk*, BSPathingSolution::unk*, BSPathingSolution::currentCapacity, BSPathingSolution::currentSize, BSPathingSolution::unkA*, CombatPathingRequest::Function8e4f90, a_path: GUESS(low)
+// BSPathingLocation::unk*, BSPathingStart::unk*, BSPathingRequest::kHasHeading, BSPathingRequest::GetTypeId, BSPathingRequest::Slot*, BSPathingRequest::unk*, BSPathingNode::unk*, BSPathingSolution::unk*, BSPathingSolution::currentCapacity, BSPathingSolution::currentSize, BSPathingSolution::unkA*, CombatPathingRequest::Function8e4f90, a_path, a_rhs: GUESS(low)
 // BSPathingRequest: GUESS(low) EXE_RTTI
 // PathingRequest, CombatPathingRequest, CombatPathingRequestStandard, CombatPathingRequestAdapter: EXE_RTTI
 // CombatPathingRequestMultiGoal: STANDIN EXE_RTTI
-// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -82,7 +82,7 @@ public:
 
     BSPathingStart                           start;           // 010
     std::uint64_t                            unk48[10];       // 048
-    BSTSmartPointer<BSPathingAvoidNodeArray> avoidNodeArray;  // 098
+    BSTSmartPointer<BSPathingAvoidNodeArray> avoidNodeArray;  // 098; a member of BSPathingRestrictions in the CrashLogger types, at the same place
     std::uint64_t                            unkA0[12];       // 0A0
 };
 static_assert(offsetof(BSPathingRequest, avoidNodeArray) == 0x98, "BSPathingRequest::avoidNodeArray offset");

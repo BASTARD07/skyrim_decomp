@@ -3,29 +3,29 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:447
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_c_o2.cpp:397
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140330000_f_f4.cpp:84 resembles GetItemIndex (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // phases, actors, actorFlags, actorProgressionFlags, actions, parentQuest, flags, isPlaying, BGSScene::unkB1, BGSScene::unkB2, BGSScene::unkB3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // currentPhaseIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSScene::unkB4, BGSScene::unkB5, BGSScene::unkB6, BGSScene::unkB7, BGSScene::unkB8, BGSScene::unkB9: GUESS(low); single bytes, as in the merged header BGSScene.h
 // unkA4, unkC4, a_flag: GUESS(low)
-// EvaluateProgressionFlag, RestartAllCurrentPhaseActions, SetSceneActive, fRandomSceneTimer, SCENE_PROGRESSION_TYPE, ACTOR_ACTION_TYPE, GetItemIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSSceneAction, BGSScenePhase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EvaluateProgressionFlag, RestartAllCurrentPhaseActions, SetSceneActive, fRandomSceneTimer, SCENE_PROGRESSION_TYPE, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSceneAction, BGSScenePhase, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function3a9f60, kNoAlias: GUESS(low); as in the merged unit BGSScene_3a9f60.h
-// a_ref, a_action, a_actionDone, a_item, kNoIndex, kNoProgression, kPause, kEnd, kBitsPerAction, kCombat, kDialogue, kObserveCombat: GUESS(low); guess: the meanings follow the bit order of BGSScene::BehaviourFlag in CharmedBaryon/CommonLibSSE-NG@b93280e
-// Adapted bodies: GetItemIndex follows the cited sibling body and the search loop of BGSScene::Function3a7630 in the merged unit BGSScene.cpp
-// a_array, T: GUESS(low)
-// TESForm, TESQuest, TESCondition, BSTArray: declared and labelled in the included headers
+// a_ref, a_action, a_actionDone, kNoProgression, kPause, kEnd, kBitsPerAction, kCombat, kDialogue, kObserveCombat: GUESS(low); guess: the meanings follow the bit order of BGSScene::BehaviourFlag in CharmedBaryon/CommonLibSSE-NG@b93280e
+// TESForm, TESCondition, BSTArray, Find: declared and labelled in the included headers
 // BGSScene::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "TESQuest.h"
+#include "../../bscore/BSTArray_4c9920.h"
+#include "../conditions/TESCondition.h"
+#include "../forms/TESForm_6b3a20.h"
 
 class BGSSceneAction;
 class BGSScenePhase;
+class TESQuest;
 
 // What the scene does when the watched thing happens to an actor.
 enum SCENE_PROGRESSION_TYPE : std::uint32_t
@@ -42,22 +42,6 @@ enum ACTOR_ACTION_TYPE : std::uint32_t
     kDialogue = 2,
     kObserveCombat = 3,
 };
-
-constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
-
-// The first place of an array that holds the item, or kNoIndex.
-template <class T>
-inline std::uint32_t GetItemIndex(const BSTArray<T>& a_array, const T& a_item)
-{
-    std::uint32_t index = kNoIndex;
-    for (std::uint32_t i = 0; i < a_array.size && index == kNoIndex; ++i) {
-        if (a_array.data[i] == a_item) {
-            index = i;
-        }
-    }
-    return index;
-}
-static_assert(sizeof(BSTArray<std::uint32_t>) == 0x18, "BSTArray size");
 
 class BGSScene : public TESForm
 {

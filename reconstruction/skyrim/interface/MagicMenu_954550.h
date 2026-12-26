@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; sibling sources, none opened; the image's run-time type information; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations and helper bodies; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicMenu, ItemList, ItemList::Item, ItemList::GetSelectedItem, obj, BGSEquipSlot, ActorEquipManager, a_slot, a_actor, a_owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,7 +8,6 @@
 // MagicMenu::Function954550, ItemList::Item::Function956d10, ActorEquipManager::Function6dd410, ActorEquipManager::Function6dd510, ItemList::Item::IsEnabled, form, kUiContext, kBlockedBit: GUESS(low)
 // MagicMenu::itemList, a_form, a_text, a_sound, a_queueOnce, g_equipManager31a42f8, g_enabledMember1842800: GUESS(low)
 // g_shoutBlockedText20af000, g_shoutRecoveringText20af018, g_okText20abc70, unk*: GUESS(low)
-// kSpellFormType, kShoutFormType: GUESS(low); the values of FormType::Spell and FormType::Shout in CommonLibSSE-NG
 // TESForm, FormType: declared and labelled in the included headers
 #pragma once
 
@@ -19,15 +18,10 @@
 #include "../../bsscaleform/GFxValue_5b8e50.h"
 #include "../../skyrim_shared/actors/PlayerCharacter_761490.h"
 #include "bscore/AutoMemContext.h"
-#include "skyrim/interface/IMenu.h"
+#include "IMenu_5b8e50.h"
 
 class BGSEquipSlot;
 class IMessageBoxCallback;
-
-// The form types of a spell and of a shout.
-constexpr FormType kSpellFormType = static_cast<FormType>(22);
-
-constexpr FormType kShoutFormType = static_cast<FormType>(119);
 
 class ActorEquipManager
 {

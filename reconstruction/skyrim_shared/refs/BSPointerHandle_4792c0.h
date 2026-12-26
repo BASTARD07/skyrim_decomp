@@ -10,9 +10,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The merged BSPointerHandleLookup.h declares these classes too; its handle has no constructor from a number and no copy constructor of its own.
 // BSHandleRefObject, Actor, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSHandleRefObject::kRefCountMask, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleSmartPointer, ActorHandle, ObjectRefHandle, CreateRefHandle, ActorHandlePtr, a_rhs, a_out, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::kRefCountMask, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleSmartPointer, ActorHandle, ObjectRefHandle, CreateRefHandle, ActorHandlePtr, a_rhs, a_ref, a_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleEntry, HandleEntry::flags, HandleEntry::ptr, g_handleTable, BSPointerHandleLookup, BSPointerHandleLookup::Lookup: GUESS(low); as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
-// HandleEntry::unk*, g_invalidHandle219e55c, BSPointerHandle::handle, BSPointerHandleManagerInterface::value_type, HandleManager17ebe0::value_type, HandleManager18ff80::value_type, ObjectRefHandlePtr, ObjectRefHandlePtr17ebe0, a_handle, kIndexMask, kAgeMask, kInUseBit, kIndexShift, age, entry, Manager: GUESS(low)
+// HandleEntry::unk*, g_invalidHandle219e55c, BSPointerHandle::handle, BSPointerHandleManagerInterface::value_type, HandleManager17ebe0::value_type, HandleManager18ff80::value_type, ObjectRefHandlePtr, ObjectRefHandlePtr17ebe0, kIndexMask, kAgeMask, kInUseBit, kIndexShift, age, entry, Manager, a_out: GUESS(low)
 // BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, HandleManager18ff80, HandleManager18ff80::GetSmartPointer: GUESS(low); the image keeps three copies of the lookup
 // ActorPointer18ff80: STANDIN GUESS(low)
@@ -68,7 +68,7 @@ public:
     explicit BSPointerHandle(std::uint32_t a_handle) : handle(a_handle) {}
     BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
 
-    // Whether it names something.
+    // Whether it names something; a list of handles tells by it whether its first place is in use.
     explicit operator bool() const { return handle != 0; }
 
     std::uint32_t handle;  // 00
@@ -111,7 +111,7 @@ class BSPointerHandleManagerInterface
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from every function that uses this header
+    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the image calls it out of line from the compared functions that use this lookup
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);

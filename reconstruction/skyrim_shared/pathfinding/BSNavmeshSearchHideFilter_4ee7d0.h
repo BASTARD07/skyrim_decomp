@@ -8,8 +8,8 @@
 // CanCrossEdge, NavmeshSearchHideFilter, rThreatLocation, HideFilter, NavmeshSearchTraversalData, FromNodeCenter, ToNodeCenter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NavmeshSearchHighLevelSolutionFilter, rHighLevelSolution, LockMeshes, NavmeshSearchLedgeFilter, NavmeshSearchDistFromCenterFilter, rCenter, fSqrRadius, NavmeshSearchDoorFilter, spActorLockData, bCanOpenDoors, IgnoreLocks, NavmeshSearchBadNodeFilter, rBadNodes, fBadNodeCostMultiplier, HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshFlagCosts, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost, BSNavmeshFlagFilters, BSNavmeshFlagFilters::FlagCostsA, BSNavmeshFlagFilters::uiMustHaveFlags, BSNavmeshFlagFilters::uiCantHaveFlags, NavmeshSearchTriangleFlagFilter, FlagFilters, NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSNavmesh, BSNavmeshInfo, BSPathingAvoidNodeArray, BSPathingLockData, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmesh, BSPathingAvoidNodeArray, BSPathingLockData, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// x, y, BSNavmeshInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNearFalloff, a_data, a_inOutCost, dx, dy, nearness, stepVector, toThreat, threatDistance, stepLength, approach: GUESS(low); the slot order and the size of BSNavmeshSearchFilters as in the merged unit BSNavmeshSearchMaxCostFilters_4f09e0
 #pragma once
 
@@ -59,10 +59,11 @@ struct NavmeshSearchHighLevelSolutionFilter
 };
 static_assert(sizeof(NavmeshSearchHighLevelSolutionFilter) == 0x118, "NavmeshSearchHighLevelSolutionFilter size");
 
-// Keeps nothing; it takes one byte.
+// Has no members; the cited sibling file records it as one byte without any.
 struct NavmeshSearchLedgeFilter
 {
 };
+static_assert(sizeof(NavmeshSearchLedgeFilter) == 0x1, "NavmeshSearchLedgeFilter size");
 
 struct NavmeshSearchDistFromCenterFilter
 {

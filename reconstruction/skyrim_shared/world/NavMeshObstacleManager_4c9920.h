@@ -12,8 +12,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:79 (Find, AddUnique, RemoveFast)
 // ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) EXE_RTTI
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// CellAttachDetachEvent, NavMeshObstacleManager::ProcessEvent, a_value, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReferenceArray, FormIDArray, kObstacleMemContext, OBSTACLE_MANAGER_BACKGROUND_STATE::kWaitingForPause, NavMeshObstacleManager::kSwapInterval, NavMeshObstacleManager::Function4cbc60, NavMeshObstacleManager::Function4cbce0, NavMeshObstacleManager::Function4cd090, NavMeshObstacleManager::ReleaseQueues, NavMeshObstacleManager::Function4d3f50, NavMeshObstacleManager::Function4d4510, NavMeshObstacleManager::unk*, g_obstacleLock31ecc80, a_array, a_reference: GUESS(low)
+// CellAttachDetachEvent, NavMeshObstacleManager::ProcessEvent, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceArray, FormIDArray, kObstacleMemContext, OBSTACLE_MANAGER_BACKGROUND_STATE::kWaitingForPause, NavMeshObstacleManager::kSwapInterval, NavMeshObstacleManager::Function4cbc60, NavMeshObstacleManager::Function4cbce0, NavMeshObstacleManager::Function4cd090, NavMeshObstacleManager::ReleaseQueues, NavMeshObstacleManager::Function4d3f50, NavMeshObstacleManager::Function4d4510, NavMeshObstacleManager::unk*, g_obstacleLock31ecc80, a_array, a_reference, a_event, a_eventSource: GUESS(low)
 // RemoveFirstEqualFast, NavMeshObstacleManager::OBSTACLE_MANAGER_BACKGROUND_STATE, OBSTACLE_MANAGER_BACKGROUND_STATE::kIdle, NavMeshObstacleManager::OnDoorOpen, NavMeshObstacleManager::OnDoorRemove, NavMeshObstacleManager::Update, NavMeshObstacleManager::AddObstacleForReference, NavMeshObstacleManager::RemoveObstacleForReference, NavMeshObstacleManager::ProcessNewReferences, NavMeshObstacleManager::ProcessRemovedReferences, NavMeshObstacleManager::ProcessActivatedObstacles, NavMeshObstacleManager::ProcessDeactivatedObstacles, NavMeshObstacleManager::ProcessAllObstacles, NavMeshObstacleManager::ProcessMovingReferences, NavMeshObstacleManager::QueueTasks, NavMeshObstacleManager::ProcessOpenDoors, NavMeshObstacleManager::ProcessClosedDoors, NavMeshObstacleManager::ProcessRemovedDoors, NavMeshObstacleManager::bUpdateAllObstacles, NavMeshObstacleManager::QueuedRefsToAddA, NavMeshObstacleManager::QueuedClosedDoorA, NavMeshObstacleManager::QueuedOpenDoorA, NavMeshObstacleManager::QueuedRemovedDoorA, NavMeshObstacleManager::OpenDoorMap, NavMeshObstacleManager::ClosedDoorMap, NavMeshObstacleManager::CurrentNavMeshTaskMap, NavMeshObstacleManager::eState, NavMeshObstacleManager::fTimeToNextSwap, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NavMeshObstacleManager: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 #pragma once
@@ -71,7 +71,7 @@ public:
     void OnDoorRemove(TESObjectREFR* a_reference);  // compared: 0x4c9c70
     void Update();                                  // compared: 0x4c9e50
 
-    void          AddObstacleForReference(TESObjectREFR* a_reference);     // callee at 0x4c96a0; QueueObstacleUpdate, a guess, in the merged unit of that address
+    void          AddObstacleForReference(TESObjectREFR* a_reference);     // callee at 0x4c96a0; the callers here hand it the reference; the merged unit of that address calls it QueueObstacleUpdate, a guess, and leaves the argument untyped
     void          RemoveObstacleForReference(TESObjectREFR* a_reference);  // callee at 0x4c9730
     void          ProcessNewReferences();  // callee at 0x4cade0
     void          ProcessRemovedReferences();  // callee at 0x4cb000

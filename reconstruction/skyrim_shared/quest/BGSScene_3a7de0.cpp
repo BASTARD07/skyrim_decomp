@@ -19,9 +19,9 @@ void BGSScene::EvaluateProgressionFlag(const TESObjectREFR* a_ref, ACTOR_ACTION_
     }
     const std::uint32_t firstBit = a_action * kBitsPerAction;
     std::uint32_t       progression = kNoProgression;
-    const std::uint32_t index = GetItemIndex(actors, alias);
-    if (index < actorProgressionFlags.size) {
-        const std::uint32_t progressionFlags = actorProgressionFlags.data[index];
+    const std::uint32_t index = Find(actors, alias);
+    if (index < actorProgressionFlags.size()) {
+        const std::uint32_t progressionFlags = actorProgressionFlags[index];
         for (std::uint32_t i = 0; progression == kNoProgression && i < kBitsPerAction; ++i) {
             if (progressionFlags & (1 << (firstBit + i))) {
                 progression = i + 1;

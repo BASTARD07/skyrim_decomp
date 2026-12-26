@@ -6,7 +6,7 @@
 // Adapted bodies: BGSSaveLoadGame::GetFlag and the CommandedActorData constructor after f4blk_140e70000_7_o2.cpp:494
 // ActorProcess::SetCommandingActor, CommandedActorData::apEffect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SaveLoadManager is the name there of BGSSaveLoadGame, and the handle is passed by value there
 // CommandedActorData, commandedActor, activeEffect, BGSSaveLoadGame, BGSSaveLoadGame::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// g_commandedActorsLock32442a0, g_saveLoadGame3223e18: GUESS(low); spelled as in merged units
+// g_commandedActorsLock32442a0, gBGSSaveLoadGame: GUESS(low); spelled as in merged units
 // kLoadingBit, BGSSaveLoadGame::unk000: GUESS(low)
 // SpinLock6437f0: declared and labelled in the included headers
 #pragma once
@@ -33,7 +33,7 @@ public:
     std::uint32_t flags;          // 340
 };
 static_assert(offsetof(BGSSaveLoadGame, flags) == 0x340, "BGSSaveLoadGame::flags offset");
-extern BGSSaveLoadGame* g_saveLoadGame3223e18;
+extern BGSSaveLoadGame* gBGSSaveLoadGame;  // data at 0x3223e18
 
 // An actor under command and the effect that put it there.
 struct CommandedActorData

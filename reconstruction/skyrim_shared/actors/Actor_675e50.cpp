@@ -2,6 +2,7 @@
 // Code origin: adapted from f4blk_140d70000_4_o2.cpp:1139 and f4blk_140d70000_4_f4.cpp:538; offsets, slots, order and the extra test against the player come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_4_o2.cpp:1139
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_4_f4.cpp:538
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x675e50 Actor::UpdateSkyCellSkin
 // Adapted bodies: Actor::UpdateSkyCellSkin, after f4blk_140d70000_4_o2.cpp; Actor::GetNPC and GetFormFlag, after the helpers beside it; the call sequence for the new model also follows RemoveFarSkinObject in f4blk_140d70000_4_f4.cpp:538.

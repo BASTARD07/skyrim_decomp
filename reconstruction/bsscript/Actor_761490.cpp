@@ -11,7 +11,7 @@
 void PlayerCharacter::UpdateControllerSprint()
 {
     NiPointer<Actor> mount;
-    if (GetMount(mount)) {
+    if (Function6d3890(mount)) {
         bool wasSprinting = mount->HasSyncSprint();
         PlayerControls* controls = g_playerControls31a5698;
 

@@ -2,9 +2,9 @@
 // Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// NiPointer, ScriptEventSourceHolder::SendLockChanged, a_ref, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, ScriptEventSourceHolder::SendLockChanged, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptEventSourceHolder, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
-// ScriptEventSourceHolder::Function6c2af0, a_baseObject, a_uniqueID, a_originalRefr, a_equipped: GUESS(low)
+// ScriptEventSourceHolder::Function6c2af0, a_baseObject, a_uniqueID, a_originalRefr, a_equipped, a_actor: GUESS(low)
 #pragma once
 
 #include <cstdint>

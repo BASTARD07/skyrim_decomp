@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraAliasInstanceArray, BSExtraData, BaseExtraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // InventoryChanges, ExtraDataList::GetInventoryChanges, ExtraDataList::GetReferenceHandle, ExtraDataList::GetUniqueIDs: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataType, PresenceBitfield, BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, a_rhs, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataType, PresenceBitfield, BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission)
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetAttachRef, ExtraDataList::GetAttachRefChildren: SYMBOLS(tesv-2013-map)
-// ExtraDataList::GetAliasInstanceArray, a_uniqueID, a_baseID: GUESS(low)
+// ExtraDataList::GetAliasInstanceArray, a_uniqueID, a_baseID, a_out: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -52,7 +52,7 @@ class ExtraDataList
 {
 public:
     InventoryChanges*              GetInventoryChanges() const;                                       // callee at 0x164c20
-    ObjectRefHandle                GetReferenceHandle() const;                                        // callee at 0x164c80
+    ObjectRefHandle                GetReferenceHandle() const;                                        // callee at 0x164c80; the merged unit of that address writes the returned handle through a pointer
     void                           GetAttachRef(NiPointer<TESObjectREFR>& a_out);                     // callee at 0x165bb0
     BSSimpleList<ObjectRefHandle>* GetAttachRefChildren();                                            // callee at 0x165e20
     void                           GetUniqueIDs(std::uint16_t* a_uniqueID, std::uint32_t* a_baseID);  // callee at 0x171e90

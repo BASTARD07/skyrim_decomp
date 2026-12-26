@@ -4,7 +4,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f30000_f_f4.cpp:260
 // MovementTweenerAgentNodeFollower, MovementTweenerAgent, MovementAgent, IMovementTweenerAgent, IPipelineStageInterface, ITweenerNodeFollowerSetup: EXE_RTTI; bases and slot numbers from the class's tables
 // MovementTweenerAgentNodeFollower::Update, MovementTweenerAgentNodeFollower::pRegisterInterface, MovementTweenerAgentNodeFollower::MyID, MovementTweenerAgentNodeFollower::hActor, MovementTweenerAgentNodeFollower::spNodeToFollow, MovementTweenerAgentNodeFollower::Lock, IMovementTweenerAgent::Update, MovementHandlerOutputDataSmallDelta, MovementTweenerAgentOutputData, MovementTweenerAgentOutputData::DeltaVector, IMovementControllerRegisterInterface, arData, arRetData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the node's world transform 0x7C into it as there
 // MovementTweenerAgentOutputData::rotation, lock, actor, transform, offset, unk*: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, NiPointer: from the included headers, labelled there
 #pragma once

@@ -23,7 +23,7 @@ void CombatPath::BuildRequest()
         if (pathingState && pathingState->GetCurrentPath(currentPath)) {
             request->Function8e4f90(currentPath);
         }
-        if (mover->combatController && !mover->combatController->SetupPathingRequest(request._ptr)) {
+        if (mover->combatController && !mover->combatController->SetupPathingRequest(request.get())) {
             state = STATE::kUnreachable;
         }
     }

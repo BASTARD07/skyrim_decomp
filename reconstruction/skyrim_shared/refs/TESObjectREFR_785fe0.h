@@ -13,7 +13,7 @@
 // IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, TESObjectREFR::SlotA*, TESObjectREFR::SetPositionBase, TESObjectREFR::HasSyncSprint, TESObjectREFR::AsActor, TESObjectREFR::unk*, a_inheritRotation, a_matrix, a_newCell, a_newSpace: GUESS(low)
 // TESObjectREFR::AddLockChange, TESObjectREFR::GetMyLock, TESObjectREFR::GetObjectReference, TESObjectREFR::GetHandle, TESObjectREFR::DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::DetachAllChildRef3D: SYMBOLS(tesv-2013-map)
-// TESObjectREFR::GetItemCount, TESObjectREFR::GetRotationMatrix, TESObjectREFR::GetTransform, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::sub_140556E30, TESObjectREFR::unk*: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::GetItemCount, TESObjectREFR::GetRotationMatrix, TESObjectREFR::GetTransform, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::sub_140556E30: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 

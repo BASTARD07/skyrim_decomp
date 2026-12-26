@@ -7,8 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f2.cpp:131
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_9_f4_mnipoint3copy-nipoint3.cpp:706
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BGSWorldLocation, BGSWorldLocation::pos, BGSWorldLocation::cellOrWorldSpace, CombatPathT::GetObjectType, CombatPathT::SaveGame, a_actor, a_ref, BSTTuple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatPathRequest, CombatPathRequest::pathingRequest, CombatPathDestination, CombatPathT, CombatPathT::Slot*, Request, Destination, a_destination, a_request, a_buffer, a_radius, a_speed, a_location, a_locations, a_weights: GUESS(low)
+// BGSWorldLocation, BGSWorldLocation::pos, BGSWorldLocation::cellOrWorldSpace, CombatPathT::GetObjectType, CombatPathT::SaveGame, BSTTuple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatPathRequest, CombatPathRequest::pathingRequest, CombatPathDestination, CombatPathT, CombatPathT::Slot*, Request, Destination, a_destination, a_request, a_buffer, a_radius, a_speed, a_location, a_locations, a_weights, a_actor, a_ref: GUESS(low)
 // CombatPathT::LoadGame, CombatPathT::GetRequest, CombatPathT::CreateRequest, CombatPathUtilities, CombatPathUtilities::CreatePath, BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

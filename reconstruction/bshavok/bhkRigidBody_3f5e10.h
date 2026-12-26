@@ -81,4 +81,3 @@ class bhkEntity : public bhkWorldObject
 class bhkRigidBody : public bhkEntity
 {
 };
-

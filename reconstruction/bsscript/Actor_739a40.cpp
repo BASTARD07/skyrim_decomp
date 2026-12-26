@@ -31,7 +31,7 @@ void Actor::DoReset3D(bool a_updateWeight)
         }
     }
     if (IsTaskPoolRequired()) {
-        g_taskQueue3242650->Function668b50(this);
+        TaskQueueInterface::GetSingleton()->Function668b50(this);
         return;
     }
     currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(

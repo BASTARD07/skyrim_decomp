@@ -6,7 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ca2a40.cpp:17 (BSTAtomicValue)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_b_f4_mbsscraparray-bstarray.cpp:442 resembles BSTHashMap::empty (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTHashMap, entry_type::value, entry_type::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// entry_type::key, BSTHashMap::unk*, Key, hash, entry, BSTHashMap::entry_type, BSTHashMap::size, BSTHashMap::empty, BSTHashMap::_capacity, BSTHashMap::_free, BSTHashMap::_good, BSTHashMap::_sentinel, BSTHashMap::_entries, a_key: GUESS(low)
+// BSTHashMap::size, BSTHashMap::empty, BSTHashMap::_capacity, BSTHashMap::_free, BSTHashMap::_good, BSTHashMap::_sentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of its base BSTScatterTable there
+// entry_type::key, BSTHashMap::unk*, Key, hash, entry, BSTHashMap::entry_type, BSTHashMap::_entries, a_key: GUESS(low)
 // BSTHashMap::HasKey, Value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

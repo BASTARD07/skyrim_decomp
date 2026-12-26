@@ -13,8 +13,8 @@
 // Finds the point to look at on the path ahead, at eye height; false without a path or a point.
 bool Actor::ComputePathLookAtPoint(float afMinDistance, float afMaxDistance, float afLookAhead, NiPoint3& arPoint) const
 {
-    const IMovementQueryPathFollowing* path = movementController._ptr ?
-        static_cast<const IMovementQueryPathFollowing*>(movementController._ptr->QueryInterface(&g_movementInterfaceKey3350950)) : nullptr;
+    const IMovementQueryPathFollowing* path = movementController ?
+        static_cast<const IMovementQueryPathFollowing*>(movementController->QueryInterface(&g_movementInterfaceKey3350950)) : nullptr;
     bool found = path != nullptr;
     if (found) {
         float distance = DoGetMovementSpeed() * afLookAhead;

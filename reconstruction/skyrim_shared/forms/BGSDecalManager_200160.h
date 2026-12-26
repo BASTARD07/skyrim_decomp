@@ -113,7 +113,7 @@ class BGSDecalManager
 {
 public:
     void LoadAllDecals(BGSLoadGameBuffer* a_buffer);
-    void ApplyDecal(DECAL_CREATION_DATA& a_decalData, bool a_forceAdd, BGSDecalGroup* a_decalGroup);  // 0x1fef30
+    void ApplyDecal(DECAL_CREATION_DATA& a_decalData, bool a_forceAdd, BGSDecalGroup* a_decalGroup);  // callee at 0x1fef30; BGSDecalManagerRequest in the merged unit of that address is a partial view of the same data
 
     std::uint32_t unk00;                       // 00
     std::uint32_t decalCountCurrentFrame;      // 04

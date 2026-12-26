@@ -2,8 +2,8 @@
 // Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLockGuard, from the merged ProcessLists_785310.h
-// HkxHandleSet721a90, BSSpinLockGuard::lock, MiddleHighProcessData::kHandleSets, MiddleHighProcessData::unk*, Lock, Unlock: GUESS(low)
-// BSSpinLockGuard, MiddleHighProcessData, MiddleHighProcessData::unk*, MiddleHighProcessData::commandingActor, a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HkxHandleSet721a90, BSSpinLockGuard::lock, MiddleHighProcessData::kHandleSets, MiddleHighProcessData::unk1C0, Lock, Unlock: GUESS(low)
+// BSSpinLockGuard, MiddleHighProcessData, MiddleHighProcessData::unk000, MiddleHighProcessData::unk1B8, MiddleHighProcessData::unk1E8, MiddleHighProcessData::unk1F0, MiddleHighProcessData::commandingActor, a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

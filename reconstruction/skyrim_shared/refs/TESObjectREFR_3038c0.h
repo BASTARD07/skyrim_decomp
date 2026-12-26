@@ -2,7 +2,7 @@
 // Code origin: drafted from the pinned image listing, except DetachFromParentRef3D, which follows the merged unit TESObjectREFR_3036a0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_2_f5.cpp:326
-// DetachAllChildRef3D: SYMBOLS(tesv-2013-map); candidates for these classes, matched to the functions by what the listing does (guess)
+// DetachAllChildRef3D: SYMBOLS(tesv-2013-map); which function of the map this one is, is a guess from what the image does
 // DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // rotate, translate, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Adapted bodies: TESObjectREFR::DetachFromParentRef3D follows the merged unit TESObjectREFR_3036a0

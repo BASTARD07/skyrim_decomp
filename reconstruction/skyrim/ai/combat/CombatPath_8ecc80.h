@@ -10,9 +10,9 @@
 // BGSLoadGameBuffer, BGSSaveGameBuffer, CombatObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSPathingAvoidNode, CombatObject::LoadGame, CombatPath::CreateRequest, CombatPath::AddAvoidNode, CombatPath::BuildRequest, CombatPath::StartPath, CombatPath::StartQueuedPath, arNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPathingRequest, CombatPath: EXE_RTTI
-// CombatObject::GetObjectType, CombatObject::SaveGame, AITimer, AITimer::aiTimer, AITimer::timer, a_actor, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatObject::GetObjectType, CombatObject::SaveGame, AITimer, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // STATE, STATE::kNone, STATE::kStarted, STATE::kStopped, STATE::kUnreachable, CombatPath::actorhandle, CombatPath::state, CombatPath::last_state, CombatPath::speed, CombatPath::PathRetryTimer, CombatPath::timer, CombatPath::speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatPath::kSprintSpeed, CombatPath::GetRequest, CombatPath::Slot*, CombatPath::Function8d9000, CombatPath::Function8d95e0, CombatPath::Function8da190, CombatPath::HasEnded, a_buffer, a_speed: GUESS(low)
+// CombatPath::kSprintSpeed, CombatPath::GetRequest, CombatPath::Slot*, CombatPath::Function8d9000, CombatPath::Function8d95e0, CombatPath::Function8da190, CombatPath::HasEnded, a_buffer, a_speed, a_actor, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>

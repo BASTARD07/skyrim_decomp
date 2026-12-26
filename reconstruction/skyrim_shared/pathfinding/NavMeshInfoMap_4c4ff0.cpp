@@ -13,8 +13,8 @@ void NavMeshInfoMap::GetAllNavMeshInfo(NavmeshInfoArray& a_results)
 {
     BSReadLockGuard guard(mapLock);
 
-    a_results.iSize = 0;
-    Reserve(a_results, infoMap.size());
+    a_results._size = 0;
+    a_results.Reserve(infoMap.size());
 
     BSTScatterTable<std::uint32_t, BSNavmeshInfo*>::iterator it(infoMap);
     while (it.current != infoMap.end()) {

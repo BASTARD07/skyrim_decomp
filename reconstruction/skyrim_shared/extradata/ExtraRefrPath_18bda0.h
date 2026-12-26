@@ -5,7 +5,7 @@
 // ExtraRefrPath, ExtraRefrPath::~ExtraRefrPath, ExtraRefrPath::GetType, PATH_TYPE, startPos, startTangent, startEuler, goalPos, goalTangent, goalEuler, speed, maxRotSpeed, currentParameter, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // x: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kHalfFloatVersion, a_buffer, pathType: GUESS(low)
+// a_buffer, pathType: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,11 +14,6 @@
 #include "../../gamebryo/nimain/NiPoint3_7ab700.h"
 #include "../saveload/BGSLoadGameBuffer_18bda0.h"
 #include "ExtraDataList_6b3a20.h"
-
-enum class ExtraDataType : std::uint32_t;
-
-// guess: the save version whose float values are stored as half floats.
-constexpr std::uint8_t kHalfFloatVersion = 0x37;
 
 class ExtraRefrPath : public BSExtraData
 {

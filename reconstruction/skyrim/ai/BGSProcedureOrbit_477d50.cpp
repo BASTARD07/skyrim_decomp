@@ -36,8 +36,7 @@ void BGSProcedureOrbit::InitActorLocation(BGSProcessContext& arContext, BGSVisit
         TESObjectCELL* cell = location->GetCell();
         TESWorldSpace* worldSpace = location->GetWorldSpace();
         if (IsTaskPoolRequired()) {
-            TaskQueueInterface* queue = g_taskQueue3242650;
-            queue->Function668bd0(actor, &position, actor->GetHeading(false), false);
+            TaskQueueInterface::GetSingleton()->Function668bd0(actor, &position, actor->GetHeading(false), false);
         } else {
             actor->SetPosition(position, true);
         }

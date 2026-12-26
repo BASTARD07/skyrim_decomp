@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_o2.cpp:395
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:79 (Find, AddUnique, RemoveFast)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:342 (the name bUpdateAllObstacles)
 // OnDoorRemove: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_reference: GUESS(low); IsSliding, kObstacleMemContext and the lock as in the merged units that have them
 // AutoMemContext, BSWriteLockGuard, FormType: declared in the included headers

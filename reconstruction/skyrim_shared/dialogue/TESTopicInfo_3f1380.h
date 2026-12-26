@@ -3,13 +3,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_f_o2.cpp:473
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_o2.cpp:549 (KillTable)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESTopicInfo: EXE_RTTI; only the static function is declared
+// TESTopicInfo: EXE_RTTI; of its own only the static function is declared
 // KillSDM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_table_209deb0: GUESS(low); the name the merged bscore/Key174cf80.cpp gives it
 // FreeStorage, ReleaseTable, a_storage, a_table, a_visit, a_releaseStorage, entry, remaining: GUESS(low)
-// Table174cf80, BSTScatterTableBase: declared and labelled in the included headers
+// Table174cf80, BSTScatterTableBase, DestroyEntry*: declared and labelled in the included headers; the three DestroyEntry functions are named there after the clearing function of their table and stand at 0x3f47b0, 0x3f47d0 and 0x3f47e0
 #pragma once
 
+#include "../forms/TESForm_6b3a20.h"
 #include "bscore/Key174cf80.h"
 #include "bsscript/BSTScatterTableBase_22180.h"
 #include "bsscript/BSTScatterTableBase_221a0.h"
@@ -18,8 +19,8 @@
 // guess: what is known of each topic info beyond the form itself; four tables keyed by the form.
 extern Table174cf80 g_table_209deb0;  // 0x209deb0
 
-// Partial view: the base TESForm and the members are left out.
-class TESTopicInfo
+// Partial view: the members are left out.
+class TESTopicInfo : public TESForm
 {
 public:
     static void KillSDM();

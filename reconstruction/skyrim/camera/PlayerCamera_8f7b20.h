@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_8_f4.cpp:252
 // PlayerCamera::~PlayerCamera: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function558420: GUESS(low); the name the merged unit unmapped/support/FreeFunction_558420.h gives the callee
-// g_playerCamera31a5478, kHavokContext: GUESS(low)
+// kHavokContext: GUESS(low)
 // AutoMemContext: from the included header bscore/AutoMemContext.h, labelled there
 #pragma once
 
@@ -14,8 +14,6 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "PlayerCamera_3f5e10.h"
-
-extern PlayerCamera* g_playerCamera31a5478;  // rva: 0x31a5478
 
 void Function558420();  // callee at 0x558420
 

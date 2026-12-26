@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectCELL::isCellReset, TESObjectCELL::AttachReference3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_currentHours, a_lastReset, a_cleared, a_deferred: GUESS(low)
-// a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_currentHours, a_lastReset, a_cleared, a_deferred, a_ref: GUESS(low)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 #pragma once
 
 #include <cstdint>

@@ -3,13 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_a_o2.cpp:916
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/saveload/bgssaveloadinitialdata.cpp:400
-// BGSSaveLoadInitialData, BGSSaveLoadInitialData::LoadInitialDataStruct, INITIAL_DATA_TYPE, INITIAL_DATA_NONE, InitialDataTypeData, ucDataSize, DecompressBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSaveLoadInitialData, BGSSaveLoadInitialData::LoadInitialDataStruct, INITIAL_DATA_TYPE, INITIAL_DATA_NONE, InitialDataTypeData, ucDataSize, BGSSaveLoadUtilities, DecompressBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apFile, auiCompressedSize, aeType, apInitialDataBuffer, apBuffer, apInputBuffer, auiInputBufferSize, apOutputBuffer, auiOutputBufferSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Win32FileType: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the receiver's identity is not proven
 // Win32FileType::ReadFile: CRASHLOGGER_PDB(59818@2026.10.24); the name there of the same steps at 0x614170
 // position, readCallback, unknown00, unknown0c, unk01, unk02, g_initialDataRecords, a_file, a_buffer, a_size, a_count, a_unk, count, result: GUESS(low)
 // Adapted bodies: Win32FileType::ReadFile, from the merged bssystem/Win32FileType_614170.cpp.
-// BGSSaveLoadUtilities: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,7 +22,7 @@ namespace BGSSaveLoadUtilities
 void DecompressBuffer(void* apInputBuffer, std::uint32_t auiInputBufferSize, void* apOutputBuffer, std::uint32_t auiOutputBufferSize);  // callee at 0x632fe0
 }
 
-// An open save file.
+// An open save file. The merged bssystem/Win32FileType_614170.h declares the reading function without a body and under a placeholder name.
 class Win32FileType
 {
 public:

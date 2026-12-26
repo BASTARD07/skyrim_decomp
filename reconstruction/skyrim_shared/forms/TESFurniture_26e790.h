@@ -4,23 +4,23 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_4_o2.cpp:553 (InitItemImpl sets one of the flags from a keyword there)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views: class table slots after the last one declared are left out.
-// TESFurniture, EntryPointData, entryPoint, disabledEntryPoints, keyword, entryPointDataArray, workBenchData, furnFlags, associatedForm, ActiveMarker, kCanSit, kCanSleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFurniture, EntryPointData, entryPoint, disabledEntryPoints, keyword, entryPointDataArray, workBenchData, furnFlags, associatedForm, ActiveMarker, kCanSit, kCanSleep, a_object, a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESMagicTargetForm, TESObjectACTI, soundLoop, soundActivate, waterForm, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSOpenCloseForm, BGSOpenCloseForm::~BGSOpenCloseForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData, NiExtraData::~NiExtraData, name, BSFixedString, BSFurnitureMarker, offset, heading, entryProperties, BSFurnitureMarkerNode, markers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FindBSFurnitureMarkerNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsMarkerEnabled: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Functionff13a0, g_fixedString332e398: GUESS(low); the names merged units give them
-// kHasLeanMarker, kIsSpecialFurniture, Function26e790, GetFrom, SetFlag, kMaxMarkers, sit, sleep, lean, a_object, a_index, a_root, a_flag, a_on, canSit, canSleep, canLean, count, node, marker, GetMarker, GetMarkerCount, IsSitMarker, IsSleepMarker, IsLeanMarker, unk10: GUESS(low)
+// kHasLeanMarker, kIsSpecialFurniture, Function26e790, GetFrom, SetFlag, kMaxMarkers, sit, sleep, lean, a_root, a_flag, a_on, canSit, canSleep, canLean, count, node, marker, GetMarker, GetMarkerCount, IsSitMarker, IsSleepMarker, IsLeanMarker, unk10: GUESS(low)
 // BSTArray, size, NiObject: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSTArray_3def40.h"
 #include "../../gamebryo/nimain/NiAVObject_6a30c0.h"
 #include "BGSDefaultObjectManager_6a4840.h"
-#include "bscore/BSTArray.h"
 
 extern const BSFixedString g_fixedString332e398;
 
@@ -75,7 +75,7 @@ class TESObjectACTI :
     public TESBoundAnimObject,         // 00
     public TESFullName,                // 30
     public TESModelTextureSwap,        // 40
-    public TESMagicTargetForm,         // A8
+    public TESMagicTargetForm,         // no data
     public BGSDestructibleObjectForm,  // 78
     public BGSOpenCloseForm,           // 88
     public BGSKeywordForm              // 90

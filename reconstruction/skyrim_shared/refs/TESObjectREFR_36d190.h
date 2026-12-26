@@ -2,11 +2,11 @@
 // Code origin: adapted from the cited sibling body; class layouts follow the community headers and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140422180.cpp:150
-// TESObjectREFR::ApplyArtObject, a_artObject, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, TESEffectShader, OwnedController::a_attachRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::ApplyArtObject, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, TESEffectShader, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffectController, ReferenceEffectController::HandleEvent, ReferenceEffectController::GetElapsedTime, ReferenceEffectController::GetScale, ReferenceEffectController::SwitchAttachedRoot, ReferenceEffectController::GetSourcePosition, ReferenceEffectController::GetUseSourcePosition, ReferenceEffectController::GetNoInitialFlare, ReferenceEffectController::GetEffectPersists, ReferenceEffectController::GetGoryVisuals, ReferenceEffectController::RemoveHitEffect, ReferenceEffectController::GetTargetReference, ReferenceEffectController::GetHitEffectArt, ReferenceEffectController::GetHitEffectShader, ReferenceEffectController::GetManagerHandlesSaveLoad, ReferenceEffectController::GetAttachRoot, ReferenceEffectController::GetParticleAttachExtent, ReferenceEffectController::GetUseParticleAttachExtent, ReferenceEffectController::GetDoParticles, ReferenceEffectController::GetParticlesUseLocalSpace, ReferenceEffectController::GetUseRootWorldRotate, ReferenceEffectController::GetIsRootActor, ReferenceEffectController::GetClearWhenCellIsUnloaded, ReferenceEffectController::EffectShouldFaceTarget, ReferenceEffectController::GetFacingTarget, ReferenceEffectController::GetShaderUseParentCell, ReferenceEffectController::EffectAttachesToCamera, ReferenceEffectController::EffectRotatesWithCamera, ReferenceEffectController::GetAllowTargetRoot, ReferenceEffectController::IsReadyForAttach, ReferenceEffectController::SetWindPoint, ReferenceEffectController::GetWindPoint, ReferenceEffectController::GetAllowNo3D, ReferenceEffectController::SaveGame, ReferenceEffectController::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // OwnedController, OwnedController::OwnedController, OwnedCameraEffectController, OwnedCameraEffectController::OwnedCameraEffectController, pShader, pArt, spAttachRootOverride, hTarget, hFacingTarget, bInheritRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // controller, ModelReferenceEffect, SimpleAnimationGraphManagerHolder, animationGraphManager, loadingTask, hitEffectArtData, loadGameSubBuffer, artObject, cloneTask, artObject3D, ModelReferenceEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, some members as plain words
-// OwnedController::SetTarget, OwnedController::SetFacingTarget, a_target, a_inheritRotation, a_controller, a_size, a_facingTarget, a_out, unkD4: GUESS(low)
+// OwnedController::SetTarget, OwnedController::SetFacingTarget, a_target, a_inheritRotation, a_controller, a_size, a_facingTarget, unkD4, a_artObject, OwnedController::a_attachRoot: GUESS(low)
 // Adapted bodies: the constructor of OwnedController follows the cited sibling's member order, checked against the pinned image listing; OwnedController::SetFacingTarget has the shape of the merged unit leaves/BSPointerHandleCtor_01 (0x5dc360)
 // MemoryManager: declared in the included header
 // ModelReferenceEffect::ProcessEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -138,7 +138,7 @@ public:
 };
 static_assert(sizeof(ModelReferenceEffect) == 0xD8, "ModelReferenceEffect size");
 
-// NOTE: both handles get a value before the setters run; the default constructor in the cited f4g_140422180.cpp gives them the same two start values.
+// NOTE: original: both handles start with a value although the setters give them another; the default constructor in the cited f4g_140422180.cpp has the same two start values.
 inline OwnedController::OwnedController(TESObjectREFR* a_target, BGSArtObject* a_artObject, TESObjectREFR* a_facingTarget, NiAVObject* a_attachRoot) :
     hTarget(0), pShader(nullptr), pArt(a_artObject), hFacingTarget(g_invalidHandle219e55c), spAttachRootOverride(a_attachRoot)
 {

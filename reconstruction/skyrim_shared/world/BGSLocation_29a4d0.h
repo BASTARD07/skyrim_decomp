@@ -85,7 +85,7 @@ public:
             if (form) {
                 NiPointer<TESObjectREFR> ref(form->AsReference2() ? static_cast<TESObjectREFR*>(form) : nullptr);
                 if (ref) {
-                    Actor* actor = ref.get()->AsActor();
+                    Actor* actor = ref->AsActor();
                     if (actor) {
                         dead = !actor->ShouldReset(g_calendar21a05d0->GetHoursPassed(), false);
                     }

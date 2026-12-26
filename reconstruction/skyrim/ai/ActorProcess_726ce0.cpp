@@ -12,7 +12,7 @@ void ActorProcess::SetCommandingActor(const ActorHandle& ahCommandingActor, Acto
 {
     if (middleHigh) {
         BSSpinLockGuard guard(&g_commandedActorsLock32442a0);
-        if (middleHigh->commandingActor.handle != ahCommandingActor.handle || g_saveLoadGame3223e18->GetFlag(BGSSaveLoadGame::kLoadingBit)) {
+        if (middleHigh->commandingActor.handle != ahCommandingActor.handle || gBGSSaveLoadGame->GetFlag(BGSSaveLoadGame::kLoadingBit)) {
             CommandedActorData commandedActorData(apCommandEffect);
             commandedActorData.commandedActor = apProcessOwner ? ActorHandle(apProcessOwner->CreateRefHandle().handle) : ActorHandle(g_invalidHandle219e55c);
 

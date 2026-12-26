@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:823
 // TESCameraState, TESCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::unk*, TESCameraState::camera, TESCameraState::id, CameraStates, CameraStates::CameraState, CameraState::kTotal, TESCamera::SetCameraRoot, TESCamera::Update, TESCamera::rotationInput, TESCamera::translationInput, TESCamera::zoomInput, TESCamera::cameraRoot, TESCamera::currentState, TESCamera::enabled, BSTSingletonSDM, PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, PlayerCamera::rigidBody, PlayerCamera::objectFadeHandle, PlayerCamera::lock, PlayerCamera::worldFOV, PlayerCamera::firstPersonFOV, PlayerCamera::pos, PlayerCamera::idleTimer, PlayerCamera::yaw, PlayerCamera::allowAutoVanityMode, a_root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSingletonSDMOpStaticBuffer, BSTSingletonSDM::spSingleton, Unk120::unk*, PlayerCamera::unk*, Op: GUESS(low)
+// BSTSingletonSDMOpStaticBuffer, BSTSingletonSDM::spSingleton, Unk120::unk*, Op: GUESS(low)
 // PlayerCamera: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // PlayerCamera::Unk120, PlayerCamera::unk*: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once

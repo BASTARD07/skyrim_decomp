@@ -18,7 +18,7 @@ void Actor::Function69bc90(bool a_playLine, bool a_showHit)
     }
 
     if (IsTaskPoolRequired()) {
-        g_taskQueue3242650->Function668d60(this, a_playLine, a_showHit);
+        TaskQueueInterface::GetSingleton()->Function668d60(this, a_playLine, a_showHit);
         return;
     }
 

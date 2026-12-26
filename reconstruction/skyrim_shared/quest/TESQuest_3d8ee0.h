@@ -9,9 +9,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_f_o2.cpp:543 (the name IsFormReserved)
 // instanceData, currentInstanceID, aliases, refAliasMap, unk0A0, aliasAccessLock, data, eventID, executedStages, waitingStages, objectives, objConditions, storyManagerConditions, branchedDialogue, topics, QUEST_DATA, DIALOGUE_TYPE, kBranchedTotal, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, words stand for members this function does not read
 // GetAllMatchingInfos, GetAllMatchingInfosFunctor, infos, speaker, listener, checkConditions, topic, selectedTopic, matchedTopic, type, subtype, branch, found, ForEachTopicFunctor, DIALOGUE_SUBTYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESTopic, TESTopicInfo, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTopic, TESTopicInfo, BGSDialogueBranch, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConstIterator, GetOccupied, BeginImpl, EndImpl: SYMBOLS(tesv-2013-map); the walk names of the merged unit bsscript/SkyrimVM_9e5540.h
-// BranchTopicMap, BranchTopicMap::unk00, BranchTopicMap::table, BranchTopicMap::Find, BranchTopicTable, key, current, end, BranchTopicTable::unk00, BranchTopicTable::capacity, BranchTopicTable::unk08, BranchTopicTable::unk0C, BranchTopicTable::sentinel, BranchTopicTable::unk18, BranchTopicTable::entries, unk0C, functor, a_type, a_subtype, a_speaker, a_listener, a_infos, a_checkConditions, a_topic, a_branch, a_functor, a_topics, a_key, a_value, a_current, a_end, a_other, a_start, TopicArray, unk054, unk0E4: GUESS(low)
+// BranchTopicMap, BranchTopicMap::unk00, BranchTopicMap::table, BranchTopicMap::Find, BranchTopicTable, key, current, end, BranchTopicTable::unk00, BranchTopicTable::capacity, BranchTopicTable::unk08, BranchTopicTable::unk0C, BranchTopicTable::sentinel, BranchTopicTable::unk18, BranchTopicTable::entries, unk0C, functor, a_subtype, a_speaker, a_listener, a_infos, a_checkConditions, a_topic, a_branch, a_functor, a_topics, a_key, a_value, a_current, a_end, a_other, a_start, TopicArray, unk054, unk0E4: GUESS(low)
 // Adapted bodies: GetAllMatchingInfos and ForEachTopicFunctor follow the cited sibling; ConstIterator, GetOccupied, BeginImpl and EndImpl follow the merged unit bsscript/SkyrimVM_9e5540.h
 // TESForm, ObjectRefHandle: declared in the included headers
 // TESQuest, BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::lastVisitorID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
@@ -49,7 +49,7 @@ class BranchTopicTable
     {
         BGSDialogueBranch* key;    // 00
         TopicArray*        value;  // 08
-        entry_type*             next;   // 10
+        entry_type*        next;   // 10
     };
 
     struct ConstIterator

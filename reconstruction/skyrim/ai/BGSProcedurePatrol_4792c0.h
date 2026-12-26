@@ -50,7 +50,7 @@ class PatrolActorPackageData
 {
 public:
     bool QHasPatrolPoints();                                                                                                                         // callee at 0x7bc510
-    bool Init(Actor* apActor, ObjectRefHandle ahInitialRef, bool abRepeatable, bool abStartAtNearestPoint, bool abWaitForOccupiedPoints);  // callee at 0x7bc200; InitializePatrol in the merged unit of that address
+    bool Init(Actor* apActor, ObjectRefHandle ahInitialRef, bool abRepeatable, bool abStartAtNearestPoint, bool abWaitForOccupiedPoints);  // callee at 0x7bc200; it takes a copy of the handle; InitializePatrol in the merged unit of that address
 };
 
 // What a running patrol procedure remembers between steps.

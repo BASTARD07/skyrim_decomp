@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140837c90.cpp:169
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4_mbstarray-nipoint3copy-nipoint3.cpp:104 resembles BSPathingAvoidNodeArray::BSPathingAvoidNodeArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatPath::AddAvoidNode, arNode, BSPathingAvoidNode, BSPathingAvoidNode::Point1, BSPathingAvoidNode::Point2, BSPathingAvoidNode::fRadius, BSPathingAvoidNode::fCost, BSPathingAvoidNode::eType, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSIntrusiveRefCounted: CRASHLOGGER_PDB(59818@2026.10.24); the array pointer is a member of BSPathingRestrictions there, at the same place in the request
 // request, nodes, a_size: GUESS(low)
 // MemoryManager: from the included headers, labelled there
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332

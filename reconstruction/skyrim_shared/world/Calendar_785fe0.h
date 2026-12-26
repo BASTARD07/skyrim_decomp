@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
+// Code origin: declarations after the sources labelled below, checked against the pinned image listing
 // Calendar, Calendar::GetHour, Calendar::GetHoursPassed: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_calendar21a05d0: GUESS(low)
 #pragma once

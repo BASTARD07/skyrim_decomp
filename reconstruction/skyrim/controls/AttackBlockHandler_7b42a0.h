@@ -15,7 +15,6 @@
 // Adapted bodies: ButtonEvent::QJustPressed, QHeldDown and QReleased, after f4blk_140f40000_b_f2.cpp
 // PlayerInputHandler, PlayerInputHandler::CanProcess, inputEventHandlingEnabled, HeldStateHandler, heldStateActive, triggerReleaseEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // AttackBlockHandler::string*: GUESS(low); as in the merged AttackBlockHandler_7b19c0.h, which also has the size of the class
-// AttackBlockHandler::string18, AttackBlockHandler::string20, AttackBlockHandler::string28, AttackBlockHandler::string30, AttackBlockHandler::string38, AttackBlockHandler::string40, AttackBlockHandler::string48, AttackBlockHandler::string50, AttackBlockHandler::string60, AttackBlockHandler::string88: GUESS(low)
 #pragma once
 
 #include <cstddef>

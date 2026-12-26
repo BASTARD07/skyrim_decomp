@@ -2,10 +2,9 @@
 // Code origin: declarations after the community headers and the sources labelled below, checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_c_f4.cpp:283
-// MovementInterfaceKey, MovementControllerNPC::Slot*, MovementControllerNPC::QueryInterface, abSprinting: GUESS(low)
+// MovementInterfaceKey, MovementControllerNPC::Slot*, MovementControllerNPC::QueryInterface, abSprinting, a_key: GUESS(low)
 // MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MovementControllerNPC::SetSprinting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_key: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "../../../bscore/BSTSmartPointer_739a40.h"

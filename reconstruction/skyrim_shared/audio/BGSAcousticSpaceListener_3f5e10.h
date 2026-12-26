@@ -10,7 +10,6 @@
 // hkpRootCdPoint, hkContactPoint, hkVector4, position, separatingNormal, contact, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DequeueRemoval, bufferRemovalOperations: GUESS(low); after BGSAcousticSpaceListener_DequeueRemoval and bBufferRemovalOperations of the cited sibling class
-// g_playerCamera31a5478: GUESS(low); the names merged units give them
 // ObjectRefHandleSet, CalcHash, Remove, RemoveEntry, DestructEntry, hkVector4::w, removalQueue, a_collidable, a_key, a_entry, a_previous, a_ref, handle, capacity, freeCount, lastFree, sentinel, entries, spaceRef: GUESS(low)
 // entry_type::key: GUESS(low)
 // entry_type::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -65,8 +64,6 @@ public:
     static TESObjectREFR* FindCollidableRef(const hkpCollidable* a_collidable);  // 0x404740
 };
 
-extern PlayerCamera* g_playerCamera31a5478;
-
 // A hash set of reference handles. Colliding entries are chained; the last entry of a chain points to the sentinel, and a free entry has no next one.
 class ObjectRefHandleSet
 {
@@ -80,9 +77,7 @@ public:
     // The hash the set files a handle under.
     static std::uint32_t CalcHash(const ObjectRefHandle& a_key)
     {
-        std::uint32_t hash;
-        CRC32Calculator::SizeOf32(hash, a_key.handle);
-        return hash;
+        return HashKey(a_key.handle);
     }
 
     // Takes a handle out of the set; tells whether it was there.
