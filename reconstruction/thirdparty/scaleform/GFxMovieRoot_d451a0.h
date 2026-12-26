@@ -32,7 +32,7 @@ struct RefCountObj_d451a0
     void Release();
 
     std::uint64_t         unk00;     // 00
-    // volatile: refcount increments are kept distinct on weak-pointer lock and copy.
+    // volatile: thread-shared reference count accessed through atomic operations elsewhere.
     volatile std::int32_t refCount;  // 08
 };
 

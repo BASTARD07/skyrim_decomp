@@ -21,15 +21,9 @@ void Pose_aa04d0::InitPose(std::int32_t a_mode, void*, void* a_param)
     }
 
     TypedArray_aa04d0<std::uint32_t>& floats = arr40;
-    const std::int32_t                alignedFloats = (skeleton->numFloats + 3) & ~3;
-    floats.ReserveExact(alignedFloats);
+    floats.ReserveExact((skeleton->numFloats + 3) & ~3);
     const std::int32_t numFloats = skeleton->numFloats;
-    const std::int32_t cap = static_cast<std::int32_t>(floats.capacityAndFlags & 0x3FFFFFFFU);
-    if (cap < numFloats) {
-        const std::int32_t doubled = cap * 2;
-        Reserve_aa04d0(g_allocator_aa04d0, reinterpret_cast<ArrayBase_aa04d0*>(&floats),
-            numFloats < doubled ? doubled : numFloats, 4);
-    }
+    floats.EnsureCapacity(numFloats);
     const std::int32_t   oldSize = floats.size;
     const std::int32_t   delta = numFloats - oldSize;
     std::uint32_t* const dst = floats.data + oldSize;

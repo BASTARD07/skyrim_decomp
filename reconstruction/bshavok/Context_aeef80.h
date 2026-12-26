@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NodeMap_aeef80, Graph_aeef80, Character_aeef80, Listener_aeef80, Node_aeef80, Context_aeef80, GetWithDefault, GetClone, OnActivate, SyncBindings, Activate, Helper490, Helper3C0, Helper420, ActivateNode, unk00, nodeMap, unkA8, unk12C, unk12D, unk12E, graph, bindings, unk18, unk30, unk31, unk42, unk43, unk48, character, unk08, listener, Slot00: GUESS(low)
+// NodeMap_aeef80, Graph_aeef80, Character_aeef80, Listener_aeef80, Node_aeef80, Context_aeef80, HkBool_aeef80, GetWithDefault, GetClone, MarkUpdateNeeded, OnActivate, SyncBindings, Activate, Helper490, Helper3C0, Helper420, ActivateNode, unk00, nodeMap, unkA8, unk12C, unk12D, unk12E, value, graph, bindings, unk18, unk30, unk31, unk42, unk43, unk48, character, unk08, listener, Slot00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,16 +15,38 @@ struct NodeMap_aeef80
     std::int32_t GetWithDefault(const void* a_key, std::int64_t a_default) const;
 };
 
+// Havok byte-sized boolean wrapper supporting boolean conversion and assignment.
+struct HkBool_aeef80
+{
+    // Converts stored byte state to a boolean value.
+    operator bool() const { return value != 0; }
+
+    // Stores a boolean flag as a byte.
+    HkBool_aeef80& operator=(bool a_flag)
+    {
+        value = static_cast<std::uint8_t>(a_flag);
+        return *this;
+    }
+
+    std::uint8_t value;  // 00
+};
+
 struct Graph_aeef80
 {
     Node_aeef80* GetClone(Node_aeef80* a_node);
+
+    // Records whether an active-node refresh is required.
+    void MarkUpdateNeeded(bool a_needed)
+    {
+        unk12E = static_cast<bool>(unk12E) | a_needed;
+    }
 
     std::uint8_t    unk00[0xA0];   // 000
     NodeMap_aeef80* nodeMap;       // 0A0
     std::uint8_t    unkA8[0x84];   // 0A8
     bool            unk12C;        // 12C
     std::uint8_t    unk12D;        // 12D
-    std::uint8_t    unk12E;        // 12E
+    HkBool_aeef80   unk12E;        // 12E
 };
 static_assert(offsetof(Graph_aeef80, nodeMap) == 0xA0, "nodeMap offset");
 static_assert(offsetof(Graph_aeef80, unk12C) == 0x12C, "unk12C offset");

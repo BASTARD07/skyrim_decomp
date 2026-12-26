@@ -36,8 +36,7 @@ void HkbBehaviorGraph_acfe90::CheckGlobalTransitions(Context_acfe90* a_ctx, Even
             continue;
         }
 
-        StateMachineData_acfe90* smData = entry->behavior->data;
-        TransitionInfoArray_acfe90* arr = smData != nullptr ? &smData->transitions : nullptr;
+        TransitionInfoArray_acfe90* arr = entry->behavior->GetTransitions();
         TransitionInfo_acfe90* info = &arr->data[transIdx];
 
         a_ctx->currentNode = entry->node != nullptr ? CloneNode(entry->node) : a_ctx->owner->defaultNode;

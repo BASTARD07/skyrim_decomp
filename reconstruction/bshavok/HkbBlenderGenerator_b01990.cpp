@@ -36,8 +36,7 @@ void HkbBlenderGenerator_b01990::Update(const Context_b01990* a_ctx, float a_del
     }
 
     if (UpdateInternal()) {
-        BehaviorGraph_b01990* const targetGraph = a_ctx->character->behaviorGraph;
-        targetGraph->needsSync = static_cast<std::uint8_t>((targetGraph->needsSync != 0) | 1);
+        a_ctx->character->behaviorGraph->MarkNeedsSync(true);
     }
 
     MonitorStream_b01990::AddTimerEvent(g_timerEndName_b01990);

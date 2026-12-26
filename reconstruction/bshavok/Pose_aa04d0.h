@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Allocator_aa04d0, g_allocator_aa04d0, ArrayBase_aa04d0, TypedArray_aa04d0, Transform48_aa04d0, Reserve_aa04d0, Skeleton_aa04d0, Pose_aa04d0, ResizeUninit, ReserveExact, SyncModeA, SyncModeB, InitPose, data, size, capacityAndFlags, numBones, numFloats, skeleton, arr08, arr18, arr28, arr40, unk00, unk08, unk10, unk18, unk20, unk28, unk34, unk38: GUESS(low)
+// Allocator_aa04d0, g_allocator_aa04d0, ArrayBase_aa04d0, TypedArray_aa04d0, Transform48_aa04d0, Reserve_aa04d0, Skeleton_aa04d0, Pose_aa04d0, EnsureCapacity, ResizeUninit, ReserveExact, SyncModeA, SyncModeB, InitPose, data, size, capacityAndFlags, numBones, numFloats, skeleton, arr08, arr18, arr28, arr40, unk00, unk08, unk10, unk18, unk20, unk28, unk34, unk38: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,15 +23,21 @@ void Reserve_aa04d0(Allocator_aa04d0& a_alloc, ArrayBase_aa04d0* a_array, std::i
 template <class T>
 struct TypedArray_aa04d0
 {
+    // Grows capacity using doubling growth when below a_minCap.
+    void EnsureCapacity(std::int32_t a_minCap)
+    {
+        const std::int32_t cap = static_cast<std::int32_t>(capacityAndFlags & 0x3FFFFFFFU);
+        if (cap < a_minCap) {
+            const std::int32_t doubled = cap * 2;
+            Reserve_aa04d0(g_allocator_aa04d0, reinterpret_cast<ArrayBase_aa04d0*>(this),
+                a_minCap < doubled ? doubled : a_minCap, static_cast<std::int32_t>(sizeof(T)));
+        }
+    }
+
     // Grows capacity using doubling growth and updates the element count.
     void ResizeUninit(std::int32_t a_newSize)
     {
-        const std::int32_t cap = static_cast<std::int32_t>(capacityAndFlags & 0x3FFFFFFFU);
-        if (cap < a_newSize) {
-            const std::int32_t doubled = cap * 2;
-            Reserve_aa04d0(g_allocator_aa04d0, reinterpret_cast<ArrayBase_aa04d0*>(this),
-                a_newSize < doubled ? doubled : a_newSize, static_cast<std::int32_t>(sizeof(T)));
-        }
+        EnsureCapacity(a_newSize);
         size = a_newSize;
     }
 

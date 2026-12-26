@@ -14,8 +14,7 @@ void Context_aeef80::ActivateNode(Node_aeef80* a_node, void* a_arg)
         Graph_aeef80* const graph = character->graph;
         if (!graph->unk12C || (reinterpret_cast<void*>(a_node) != reinterpret_cast<void*>(graph) &&
                                graph->nodeMap->GetWithDefault(a_node, -1) == -1)) {
-            Graph_aeef80* const g = character->graph;
-            g->unk12E = static_cast<std::uint8_t>((g->unk12E != 0) | 1);
+            character->graph->MarkUpdateNeeded(true);
             return;
         }
         Graph_aeef80* const g = character->graph;

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HkbBehaviorGraph_acfe90, Condition_acfe90, TransitionInfo_acfe90, TransitionInfoArray_acfe90, StateMachineData_acfe90, StateMachine_acfe90, TransitionEntry_acfe90, GlobalTransitionData_acfe90, IntArray_acfe90, Event_acfe90, ContextOwner_acfe90, Context_acfe90, PtrMapGet_acfe90, CheckGlobalTransitions, CloneNode, TriggerTransition, IsTrue, Unk_00, Unk_01, Unk_02, id, defaultNode, owner, currentNode, condition, transitions, data, behavior, node, eventToTransMap, entries, eventMap, size, activeMap, globalTransitionData, unk00, unk08, unk10, unk18, unk20, unk30, unk40, unk58, unkA0, unkB0, unkB8, unk12C: GUESS(low)
+// HkbBehaviorGraph_acfe90, Condition_acfe90, TransitionInfo_acfe90, TransitionInfoArray_acfe90, StateMachineData_acfe90, StateMachine_acfe90, TransitionEntry_acfe90, GlobalTransitionData_acfe90, IntArray_acfe90, Event_acfe90, ContextOwner_acfe90, Context_acfe90, PtrMapGet_acfe90, CheckGlobalTransitions, CloneNode, TriggerTransition, GetTransitions, IsTrue, Unk_00, Unk_01, Unk_02, id, defaultNode, owner, currentNode, condition, transitions, data, behavior, node, eventToTransMap, entries, eventMap, size, activeMap, globalTransitionData, unk00, unk08, unk10, unk18, unk20, unk30, unk40, unk58, unkA0, unkB0, unkB8, unk12C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,6 +43,12 @@ struct StateMachineData_acfe90
 // State machine exposing its transition table container at offset 0xA0.
 struct StateMachine_acfe90
 {
+    // Returns the state machine's transition array, or null when no data block is attached.
+    TransitionInfoArray_acfe90* GetTransitions() const
+    {
+        return data != nullptr ? &data->transitions : nullptr;
+    }
+
     std::uint64_t            unk00[20];  // 00
     StateMachineData_acfe90* data;       // A0
 };

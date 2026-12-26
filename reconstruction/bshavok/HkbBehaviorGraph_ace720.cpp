@@ -12,12 +12,8 @@ void HkbBehaviorGraph_ace720::ResetActiveNodes()
     PointerMap_ace720 map1;
     PointerMap_ace720 map2;
 
-    if (activeNodes == nullptr) {
-        ActiveData_ace720* const created = new ActiveData_ace720();
-        if (activeNodes != nullptr && activeNodes != created) {
-            activeNodes->RemoveReference();
-        }
-        activeNodes = created;
+    if (activeNodes.ptr == nullptr) {
+        activeNodes.SetAndDontIncrementRefCount(new ActiveData_ace720());
     }
 
     bool flag = false;

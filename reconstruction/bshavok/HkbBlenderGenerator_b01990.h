@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlenderGenerator::update: CRASHLOGGER_PDB(59818@2026.10.24)
-// HkbBlenderGenerator_b01990, MonitorStream_b01990, TimerEvent_b01990, ActiveNodeInfo_b01990, NodeInfoArray_b01990, NodeMap_b01990, BehaviorGraph_b01990, Character_b01990, Context_b01990, g_monitorStreamSlot_b01990, g_timerBeginName_b01990, g_timerEndName_b01990, TlsGetValue, Update, UpdateInternal, AddTimerEvent, GetWithDefault, GetTemplateNode, name, time, start, current, bufferEnd, capacity, syncFreq, localTime, syncMasterIndex, hasSyncMaster, data, activeNodes, nodeToIndexMap, needsSync, behaviorGraph, character, cloneState, unk00, unk40, unk48, unk6C, unk70, unk88, unk8A, unk8C, unkA8, unk128, unk12C: GUESS(low)
+// HkbBlenderGenerator_b01990, HkBool_b01990, MonitorStream_b01990, TimerEvent_b01990, ActiveNodeInfo_b01990, NodeInfoArray_b01990, NodeMap_b01990, BehaviorGraph_b01990, Character_b01990, Context_b01990, g_monitorStreamSlot_b01990, g_timerBeginName_b01990, g_timerEndName_b01990, TlsGetValue, UpdateInternal, AddTimerEvent, GetWithDefault, GetTemplateNode, MarkNeedsSync, value, name, time, start, current, bufferEnd, capacity, syncFreq, localTime, syncMasterIndex, hasSyncMaster, data, activeNodes, nodeToIndexMap, needsSync, behaviorGraph, character, cloneState, unk00, unk40, unk48, unk6C, unk70, unk88, unk8A, unk8C, unkA8, unk128, unk12C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -76,10 +76,32 @@ struct NodeMap_b01990
     std::int32_t GetWithDefault(const void* a_key, std::int64_t a_default);  // callee at 0xaa6960
 };
 
+// Havok byte-sized boolean wrapper supporting boolean conversion and assignment.
+struct HkBool_b01990
+{
+    // Converts stored byte state to a boolean value.
+    operator bool() const { return value != 0; }
+
+    // Stores a boolean flag as a byte.
+    HkBool_b01990& operator=(bool a_flag)
+    {
+        value = static_cast<std::uint8_t>(a_flag);
+        return *this;
+    }
+
+    std::uint8_t value;  // 00
+};
+
 // Behavior graph owning active node table, lookup map, and sync dirty flag.
 struct BehaviorGraph_b01990
 {
     const void* GetTemplateNode(const void* a_clone);  // callee at 0xace660
+
+    // Records whether a resync pass is needed for this graph.
+    void MarkNeedsSync(bool a_needed)
+    {
+        needsSync = static_cast<bool>(needsSync) | a_needed;
+    }
 
     std::uint64_t         unk00[19];       // 00
     NodeInfoArray_b01990* activeNodes;     // 98
@@ -87,7 +109,7 @@ struct BehaviorGraph_b01990
     std::uint64_t         unkA8[16];       // A8
     std::uint32_t         unk128;          // 128
     std::uint16_t         unk12C;          // 12C
-    std::uint8_t          needsSync;       // 12E
+    HkBool_b01990         needsSync;       // 12E
 };
 static_assert(offsetof(BehaviorGraph_b01990, activeNodes) == 0x98, "activeNodes offset");
 static_assert(offsetof(BehaviorGraph_b01990, needsSync) == 0x12E, "needsSync offset");

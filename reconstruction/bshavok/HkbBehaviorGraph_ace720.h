@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TlsGetValue, Allocator_ace720, g_allocator_ace720, g_tlsSlot_ace720, Heap_ace720, MemoryRouter_ace720, ArrayBase_ace720, PointerMap_ace720, MapFields_ace720, RefBase_ace720, ActiveData_ace720, HkbBehaviorGraph_ace720, BlockAlloc, ClearAndDeallocate, DestroyMap, RemoveReference, BuildGraph, ResetActiveNodes, data, size, capacityAndFlags, elem, numElems, hashMod, memSizeAndFlags, referenceCount, arr10, arr20, map30, map40, map50, unk00, heap, rootGenerator, unk88, activeNodes, Slot00: GUESS(low)
+// TlsGetValue, Allocator_ace720, g_allocator_ace720, g_tlsSlot_ace720, Heap_ace720, MemoryRouter_ace720, ArrayBase_ace720, PointerMap_ace720, MapFields_ace720, RefBase_ace720, ActiveData_ace720, ActiveDataRef_ace720, HkbBehaviorGraph_ace720, BlockAlloc, ClearAndDeallocate, DestroyMap, RemoveReference, SetAndDontIncrementRefCount, BuildGraph, ResetActiveNodes, data, size, capacityAndFlags, elem, numElems, hashMod, memSizeAndFlags, referenceCount, arr10, arr20, map30, map40, map50, unk00, heap, rootGenerator, unk88, activeNodes, ptr, Slot00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -115,6 +115,21 @@ public:
 };
 static_assert(sizeof(ActiveData_ace720) == 0x60, "ActiveData_ace720 size");
 
+// Reference-counted smart pointer wrapper for ActiveData_ace720.
+struct ActiveDataRef_ace720
+{
+    // Replaces the stored pointer without incrementing the new target's reference count.
+    void SetAndDontIncrementRefCount(ActiveData_ace720* a_ptr)
+    {
+        if (ptr != nullptr && ptr != a_ptr) {
+            ptr->RemoveReference();
+        }
+        ptr = a_ptr;
+    }
+
+    ActiveData_ace720* ptr;  // 00
+};
+
 class HkbBehaviorGraph_ace720
 {
 public:
@@ -122,10 +137,10 @@ public:
                     PointerMap_ace720* a_map1, bool* a_flag, PointerMap_ace720* a_map2);
     void ResetActiveNodes();
 
-    std::uint8_t       unk00[0x80];    // 00
-    void*              rootGenerator;  // 80
-    std::uint8_t       unk88[0x28];    // 88
-    ActiveData_ace720* activeNodes;    // B0
+    std::uint8_t         unk00[0x80];    // 00
+    void*                rootGenerator;  // 80
+    std::uint8_t         unk88[0x28];    // 88
+    ActiveDataRef_ace720 activeNodes;    // B0
 };
 static_assert(offsetof(HkbBehaviorGraph_ace720, rootGenerator) == 0x80, "rootGenerator offset");
 static_assert(offsetof(HkbBehaviorGraph_ace720, activeNodes) == 0xB0, "activeNodes offset");
