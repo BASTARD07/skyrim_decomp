@@ -96242,6 +96242,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsshader/BSRenderPass_1555390` | `Function1555390` (GUESS) | `sse-steam-1-7-104` / `0x1555390` / 105 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1555390.json` | matched | full | - |
 | `unmapped/leaves/Unk1555400_1555400` | `Function1555400` (GUESS) | `sse-steam-1-7-104` / `0x1555400` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1555400.json` | matched | full | - |
 | `unmapped/leaves/Unk1555420_1555420` | `Function1555420` (GUESS) | `sse-steam-1-7-104` / `0x1555420` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1555420.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1555750` | `Function1555750` (GUESS) | `sse-steam-1-7-104` / `0x1555750` / 156 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1555750.json` | matched | full | - |
 | `unmapped/support/Obj1555800` | `Function1555800` (GUESS) | `sse-steam-1-7-104` / `0x1555800` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1555800.json` | matched | full | - |
 | `bsshader/BSShader_1555820` | `BSShader::Function1555820` (GUESS) | `sse-steam-1-7-104` / `0x1555820` / 249 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1555820.json` | matched | full | - |
 | `bsshader/BSRenderPass_1555920` | `Function1555920` (GUESS) | `sse-steam-1-7-104` / `0x1555920` / 104 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1555920.json` | matched | full | - |
