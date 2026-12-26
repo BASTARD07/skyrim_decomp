@@ -46,7 +46,7 @@ class hkxAttributeGroup
 public:
     ~hkxAttributeGroup();  // compared: 0xc47b40
 
-    hkStringPtr                                                mName;        // 00
-    hkOwnedArraybd85e0<hkxAttribute, hkContainerHeapAllocator> mAttributes;  // 08
+    hkStringPtr           mName;        // 00
+    hkArray<hkxAttribute> mAttributes;  // 08
 };
 static_assert(sizeof(hkxAttributeGroup) == 0x18, "hkxAttributeGroup size");

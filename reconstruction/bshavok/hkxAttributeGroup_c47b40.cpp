@@ -5,10 +5,21 @@
 // 0xc47b40 hkxAttributeGroup::~hkxAttributeGroup
 // CI hash: 0xc47b40 ??1hkxAttributeGroup@@QEAA@XZ
 // Adapted bodies: none here; hkxAttribute::~hkxAttribute in the header
-// Names as labelled in the header.
+// AttributeList: GUESS(low)
+// The other names as labelled in the header.
 #include "hkxAttributeGroup_c47b40.h"
 
-// Gives back every attribute, the list and the name.
+// Gives back every attribute and the list; the name goes with its own destructor. The merged hkArray has none, so the
+// steps of hkOwnedArraybd85e0 are called here.
 hkxAttributeGroup::~hkxAttributeGroup()
 {
+    using AttributeList = hkOwnedArraybd85e0<hkxAttribute, hkContainerHeapAllocator>;
+
+    AttributeList::DestroyElements(mAttributes._data, mAttributes._size);
+    mAttributes._size = 0;
+    if (mAttributes._capacityAndFlags >= 0) {
+        AttributeList::FreeElements(mAttributes._data, mAttributes._capacityAndFlags & hkArrayUtil::kCapacityMask);
+    }
+    mAttributes._data = nullptr;
+    mAttributes._capacityAndFlags = static_cast<std::int32_t>(0x80000000);
 }
