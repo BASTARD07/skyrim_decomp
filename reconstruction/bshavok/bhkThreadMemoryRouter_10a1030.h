@@ -4,8 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_c_f4.cpp:38 resembles bhkThreadMemoryRouter::operator new (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // hkMemorySystem: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkThreadMemoryRouter: CRASHLOGGER_PDB(59818@2026.10.24); the owner is inferred from the neighbour at 0x10a1290
+// MemoryRouter10a1030::userData: CRASHLOGGER_PDB(59818@2026.10.24); the layout spells it with a capital letter
 // MemoryRouter10a1030, RouterFlags10a1030, HasOwnHeap, bits: GUESS(low) STANDIN
-// Initialize, InitializeRouter, threadMemory, router, heap, initFlags, name, unk248, ownerThreadId, initialized, unk000, g_isMemorySystemReady, g_memoryRouterTlsSlot, g_lock33387d0, GetMemorySystemabfb50, a_name, a_stackSize, a_isDelayed, a_flags: GUESS(low)
+// Initialize, InitializeRouter, threadMemory, router, initFlags, name, unk248, ownerThreadId, initialized, unk000, g_isMemorySystemReady, g_memoryRouterTlsSlot, g_lock33387d0, GetMemorySystemabfb50, a_name, a_stackSize, a_isDelayed, a_flags: GUESS(low)
 // TlsGetValue: OBSERVED
 // SlotNN: GUESS(low) STANDIN; the unnamed slots of the table
 // Adapted bodies: the locked part and the class view follow the merged bshavok/bhkThreadMemoryRouter_10a1140.cpp
@@ -23,8 +24,8 @@
 // The allocators of one thread, a partial view.
 struct MemoryRouter10a1030 : hkLifoAllocator
 {
-    std::uint8_t       unk00[0x70];  // 00
-    hkMemoryAllocator* heap;         // 70
+    std::uint8_t unk00[0x70];  // 00
+    void*        userData;     // 70
 };
 static_assert(sizeof(MemoryRouter10a1030) == 0x78, "MemoryRouter10a1030 size");
 

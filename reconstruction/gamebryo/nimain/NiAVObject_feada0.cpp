@@ -13,7 +13,7 @@ inline bool BlendPair(NiAVObject* a_target, NiAVObject* a_source, float a_amount
     BSGeometry* const targetGeometry = a_target->AsGeometry();
     BSGeometry* const sourceGeometry = a_source->AsGeometry();
     if (targetGeometry && sourceGeometry) {
-        BlendProperties(targetGeometry, sourceGeometry, a_amount);
+        BlendVertices(targetGeometry, sourceGeometry, a_amount);
         goesOn = false;
     }
     return goesOn;

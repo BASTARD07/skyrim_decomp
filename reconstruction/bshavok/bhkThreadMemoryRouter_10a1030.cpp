@@ -17,7 +17,7 @@ void bhkThreadMemoryRouter::Initialize()
         {
             BSSpinLockGuard lock(g_lock33387d0);
             if (initFlags.HasOwnHeap()) {
-                router.heap = &threadMemory;
+                router.userData = &threadMemory;
             }
             hkMemorySystem& memorySystem = GetMemorySystemabfb50();
             memorySystem.InitializeRouter(router, name.value, initFlags);

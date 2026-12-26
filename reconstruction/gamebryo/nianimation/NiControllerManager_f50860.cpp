@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf50860 NiControllerManagerView_f50860::DeactivateSequence
-// Adapted bodies: DeactivateSequence: the removal follows the merged NiControllerManager_f52940.cpp
+// Adapted bodies: DeactivateSequence: the removal has the form of RemoveActiveSequence in the merged gamebryo/nianimation/NiControllerManager_f4fe10.h
 #include "NiControllerManager_f50860.h"
 
 // Takes one element out of a set; the last one fills the gap.

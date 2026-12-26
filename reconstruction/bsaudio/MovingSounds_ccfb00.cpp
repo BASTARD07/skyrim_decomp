@@ -12,6 +12,7 @@ void MovingSounds_ccfb00::Forget(std::uint32_t a_soundID)
     NiPointer<NiAVObject> node;
     if (table.Remove(a_soundID, node)) {
         QueueNiRefObjectForDeferredRelease(NiPointer<NiRefObject>(node.get()));
+        // NOTE: a quirk of the original, the reference is given back here although it ends with the function.
         node = nullptr;
     }
 }

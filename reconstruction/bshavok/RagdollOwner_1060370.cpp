@@ -15,13 +15,13 @@ inline bool HasBit(CFilter a_filter, std::uint32_t a_bit)
 // Clears bit 14 of the collision filter of every body of the ragdoll.
 void RagdollOwner_1060370::ClearFilterBit14()
 {
-    constexpr std::uint32_t kFilterBit14 = 1 << 14;
+    constexpr std::uint32_t kFilterBit = 14;
     if (ragdoll) {
         for (int bone = 0; bone < GetBoneCount(); ++bone) {
             if (bhkRigidBody* body = GetBody(bone)) {
                 CFilter filter = body->GetCollisionFilter();
-                if (HasBit(filter, 14)) {
-                    filter.filter &= ~kFilterBit14;
+                if (HasBit(filter, kFilterBit)) {
+                    filter.filter &= ~(1u << kFilterBit);
                     body->SetCollisionFilter(filter);
                 }
             }

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403df920.cpp:592 resembles HasBit (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // hkaRagdollInstance, rigidBodies, boneToRigidBodyMap, skeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RagdollOwner_1060370, ragdoll, unk00, GetBoneCount, GetBody, ClearFilterBit14, kFilterBit14, HasBit: GUESS(low)
+// RagdollOwner_1060370, ragdoll, unk00, GetBoneCount, GetBody, ClearFilterBit14, kFilterBit, HasBit: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

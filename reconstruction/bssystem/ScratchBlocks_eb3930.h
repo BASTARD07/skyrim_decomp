@@ -25,6 +25,7 @@ struct BlockNode_eb3930
         if (second) {
             next = second->next;
             item = second->item;
+            // NOTE: a quirk of the original, the link is cleared although the node is deleted next.
             second->next = nullptr;
             delete second;
         } else {

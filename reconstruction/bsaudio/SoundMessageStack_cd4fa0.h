@@ -25,6 +25,7 @@ public:
     {
         if (spData) {
             QueueNiRefObjectForDeferredRelease(NiPointer<NiRefObject>(spData.get()));
+            // NOTE: a quirk of the original, the reference is given back here although the message ends.
             spData = nullptr;
         }
     }
