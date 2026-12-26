@@ -5,7 +5,7 @@
 // 0x3d2ec0 Function3d2ec0
 // CI hash: 0x3d2ec0 ?Function3d2ec0@@YAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_d_o2.cpp:267
-// Adapted bodies: Function3d2ec0, from src/f4staging/f4blk_1405d0000_d_o2.cpp (0x1405dd490) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Function3d2ec0, from src/f4staging/f4blk_1405d0000_d_o2.cpp (0x1405dd490) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; its inline helper ResetPairClear_3d2ec0 is treated as adapted from the same file.
 #include "FreeFunction_3d2ec0.h"
 
 // Releases the held object and empties both blocks of state.

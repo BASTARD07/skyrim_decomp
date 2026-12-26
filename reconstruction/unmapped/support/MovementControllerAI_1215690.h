@@ -6,14 +6,14 @@
 // BSTSmallArrayHeapAllocatorCore_1215690, IMovementArbiter_1215690, ActiveSmartPtr_1215690, IMovementAgent_1215690: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp, with an address added here
 // BSTSmallArraySecond_1215690, BSTSmallArrayHeapAllocatorSecond_1215690: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // ActiveSmartPtrSecond_1215690: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// MovementControllerAI_1215690: STANDIN GUESS(low); partial view of MovementControllerAI (skyrim/ai/movement/MovementControllerAI_1213070.h): what the code uses
-// IMovementControllerRegisterInterface_1215690: STANDIN GUESS(low); partial view of IMovementControllerRegisterInterface (bssystem/QueuedHelmet_19ba70.h): what the code uses
-// BSIntrusiveRefCounted_1215690: STANDIN GUESS(low); partial view of BSIntrusiveRefCounted (bscore/BSTArray_585690.h): what the code uses
-// BSTArrayBase_1215690: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): what the code uses
-// BSTSmallArray_1215690: STANDIN GUESS(low); partial view of BSTSmallArray (bscore/BSTArray.h): what the code uses
-// BSTSmallArrayHeapAllocator_1215690: STANDIN GUESS(low); partial view of BSTSmallArrayHeapAllocator (bscore/BSTArray.h): what the code uses
+// MovementControllerAI_1215690: STANDIN GUESS(low); partial view of MovementControllerAI (skyrim/ai/movement/MovementControllerAI_1213070.h): the members and functions this unit does not use are left out
+// IMovementControllerRegisterInterface_1215690: STANDIN GUESS(low); partial view of IMovementControllerRegisterInterface (bssystem/QueuedHelmet_19ba70.h): the members and functions this unit does not use are left out
+// BSIntrusiveRefCounted_1215690: STANDIN GUESS(low); partial view of BSIntrusiveRefCounted (bscore/BSTArray_585690.h): the members and functions this unit does not use are left out
+// BSTArrayBase_1215690: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): the members and functions this unit does not use are left out
+// BSTSmallArray_1215690: STANDIN GUESS(low); partial view of BSTSmallArray (bscore/BSTArray.h): the members and functions this unit does not use are left out
+// BSTSmallArrayHeapAllocator_1215690: STANDIN GUESS(low); partial view of BSTSmallArrayHeapAllocator (bscore/BSTArray.h): the members and functions this unit does not use are left out
 // ElementStorage, unk0C, Unk_00 to Unk_11: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
-// ArbiterPointer_1215690: STANDIN GUESS(low); partial view of ArbiterPointer (skyrim/ai/movement/MovementControllerNPC_797dc0.h): what the code uses
+// ArbiterPointer_1215690: STANDIN GUESS(low); partial view of ArbiterPointer (skyrim/ai/movement/MovementControllerNPC_797dc0.h): the members and functions this unit does not use are left out
 // Free: GUESS(low); the name bscore/BSTArray.h gives this callee
 // AgentPointer_1215690, spObject: GUESS(low); own names, by their use
 #pragma once

@@ -5,7 +5,7 @@
 // NiObject, NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // AccumItem, AccumMatrix, entries, time, lastTransform, deltaTransform, deltaRotation, accumTransform, accumItems, unk70, g_identityMatrix20ced98: GUESS(low)
-// CopyMembers, a_dest, a_cloning, a_size: GUESS(low); constructor and CopyMembers are out of line
+// CopyMembers, a_dest, a_cloning, a_size: GUESS(low)
 // NiBlendInterpolator: from gamebryo/nianimation/NiBlendInterpolator.h, labelled there
 // NiQuatTransform, Invalidate, g_unsetTranslate20cf250, g_identityRotation331dde8, g_unsetScale1a53380: from gamebryo/nimain/NiQuatTransform.h, labelled there
 #pragma once

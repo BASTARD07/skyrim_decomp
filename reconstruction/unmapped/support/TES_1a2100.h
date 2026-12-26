@@ -19,5 +19,6 @@ extern SettingT<INIPrefSettingCollection> g_uGridsToLoad_2079ea8;  // address 0x
 
 class TES_1a2100 : public TES {
 public:
+    // Says whether a cell is loaded: it is the current interior cell, or an exterior cell of the current world space inside the grid.
     bool IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued);
 };

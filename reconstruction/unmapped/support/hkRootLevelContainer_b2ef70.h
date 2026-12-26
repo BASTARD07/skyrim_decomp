@@ -16,15 +16,15 @@
 // One object of the container with the name it was stored under.
 struct NamedVariant_b2ef70
 {
-    // The name of the object's class: from the class when there is one, else the stored name. The low bit of a text
-    // pointer is a tag.
+    // The name of the object's class: from the class when there is one, else the stored name.
+    // guess: the low bit of a text pointer is a tag; it is cleared here.
     const char* getTypeName()
     {
         if (variant.getClass()) {
             // The class getter returns a generic pointer.
             return static_cast<const hkClass*>(variant.getClass())->GetName();
         }
-        // RULE-EXCEPTION: R19, the low bit of the pointer is a flag of the string type and has to be cleared as a number.
+        // RULE-EXCEPTION: R19, the low bit of the pointer is cleared, which takes the pointer as a number; guess: the bit is a flag of the string type.
         return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(className) & ~std::uintptr_t{ 1 });
     }
 
