@@ -6,6 +6,25 @@
     {
       "category": "inline-set",
       "tried": [
+        "if/else and inverted condition",
+        "single call with a selected argument",
+        "different receiver types per branch",
+        "19.00 compiler"
+      ],
+      "still_differs": "two virtual name lookups are merged into one call",
+      "suspected_cause": "the two calls go through different classes or slots than modelled; needs a shared NiExtraData model",
+      "best_similarity": 80.39,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
         "a conditional expression",
         "split branches",
         "helper",
