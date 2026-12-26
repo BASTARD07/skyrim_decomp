@@ -1,6 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; the F4 sibling is cited only as a resemblance note and was not opened); FreeFunction_a135b0.h, NativeFunctionBase_a0b3b0.h, IVirtualMachine.h.
-// Code origin: mixed: written from the pinned image listing; the constructors follow this project's bsscript/NativeFunctionBase_a0b3b0.h, the lookup of a script class follows bsscript/IVirtualMachine.h.
-// Adapted bodies: the constructors of NativeFunctionBase and of the classes built on it from this project's reconstruction/bsscript/NativeFunctionBase_a0b3b0.h (written from the pinned image listing; MIT, CommonLibSSE-NG declarations).
+// Code origin: written from the pinned image listing; the constructors follow this project's bsscript/NativeFunctionBase_a0b3b0.h, the lookup of a script class follows bsscript/IVirtualMachine.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::NativeFunction0, BSScript::NativeFunction1, BSScript::NativeFunction2, BSScript::NativeFunction3, BSScript::NativeFunction4, BSScript::NativeFunction5, BSScript::NativeFunction6, BSScript::NativeFunction8, BSScript::NativeFunction9, BSScript::NativeFunction10, BSScript::NativeFunction11, BSScript::NativeLatentFunction0, BSScript::NativeLatentFunction1, BSScript::NativeLatentFunction2, BSScript::NativeLatentFunction3, BSScript::NativeLatentFunction4, BSScript::NativeLatentFunction5, BSScript::NativeLatentFunction9, BSScript::NativeLatentFunction10, BSScript::StaticFunctionTag: EXE_RTTI; the class names of the tables the registrations store
 // ActiveEffect, Actor, BGSAssociationType, BGSBaseAlias, BGSEncounterZone, BGSImpactDataSet, BGSKeyword, BGSListForm, BGSLocation, BGSLocationRefType, BGSMessage, BGSOutfit, BGSPerk, BGSScene, BGSTextureSet, BGSVoiceType, EffectSetting, SpellItem, TESClass, TESFaction, TESForm, TESGlobal, TESIdleForm, TESImageSpaceModifier, TESKey, TESNPC, TESObjectARMO, TESObjectCELL, TESObjectREFR, TESObjectWEAP, TESPackage, TESQuest, TESRace, TESShout, TESTopic, TESWeather, TESWordOfPower, TESWorldSpace: EXE_RTTI; the template arguments of those classes
@@ -8,6 +7,9 @@
 // ObjectTypeInfo, DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NativeFunctionBase_a30a20, ScriptType_a30a20, ScriptParameter_a30a20, ParameterTable_a30a20: STANDIN GUESS(low); views of BSScript::NF_util::NativeFunctionBase, TypeInfo and the parameter table; the merged header that has all of them cannot be included beside the declared script machine
 // returnType, isLatent, ScriptTypeID, ScriptTypeOf, IsStatic, Get, Entry, name, objectName, stateName, parameters, entries, paramCount, totalEntries, type, value, refCount, unk04, unk08, isStatic, isCallableFromTasklets, userFlags, docString, callback, context, scriptClass, kNativeRegistrationContext: GUESS(low)
+// AutoMemContext, ScriptRegistryContext, GetScriptObjectType2: from bsscript/SkyrimVM_9d8e40.h; IFunction: from bsscript/NativeFunctionBase_14aa340.h, labelled there
+// The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
+// Adapted bodies: the constructors of the function classes follow those of reconstruction/bsscript/NativeFunctionBase_a0b3b0.h, and ScriptTypeOf<T>::Get for a form type follows the class lookup in reconstruction/bsscript/IVirtualMachine.h.
 // What the lists of native script commands share: the function classes with their constructors and the script types of their arguments.
 #pragma once
 
@@ -60,9 +62,7 @@ class TESWeather;
 class TESWordOfPower;
 class TESWorldSpace;
 
-// The allocation context that the registration functions in FreeFunction_a1fbf0.cpp, FreeFunction_a37fe0.cpp and
-// FreeFunction_a65770.cpp set for their whole run, so that the function objects are created in it. The constructors
-// below look up their script types in another one, ScriptRegistryContext of main's header.
+// The allocation context the registration of script functions runs in.
 constexpr std::uint32_t kNativeRegistrationContext = 25;
 
 namespace BSScript
@@ -92,6 +92,7 @@ namespace BSScript
     public:
         using TypeInfo::TypeInfo;
 
+        // Copies the whole word of another type: the class pointer or the raw type.
         ScriptType_a30a20& operator=(ScriptType_a30a20 a_other)
         {
             raw = a_other.raw;
@@ -325,6 +326,7 @@ namespace BSScript
     template <class T>
     struct ScriptTypeOf
     {
+        // Asks a_vm for the script class of the form type T.
         static ScriptType_a30a20 Get(IVirtualMachine* a_vm)
         {
             BSTSmartPointer<ObjectTypeInfo> scriptClass = { nullptr };
@@ -332,6 +334,7 @@ namespace BSScript
         }
     };
 
+    // The plain types need no help from the machine: their Get gives the script type at once.
     template <>
     struct ScriptTypeOf<void>
     {
@@ -388,8 +391,10 @@ namespace BSScript
         ScriptType_a30a20 type;  // 08
     };
 
+    // The described parameters of a function and how many there are.
     struct ParameterTable_a30a20
     {
+        // The parameter at a_index.
         ScriptParameter_a30a20& Entry(std::uint32_t a_index) { return entries[a_index]; }
 
         ScriptParameter_a30a20* entries;       // 00
@@ -410,6 +415,7 @@ namespace BSScript
 
         // Names the function and makes room for a_paramCount parameters.
         NativeFunctionBase_a30a20(const char* a_name, const char* a_className, bool a_isStatic, std::uint32_t a_paramCount);  // callee at 0x14aa0f0
+        // This destructor and those of the function classes below are declared only; they are not reconstructed here.
         ~NativeFunctionBase_a30a20() override;
 
         const char*           name;                    // 10
@@ -441,7 +447,7 @@ namespace BSScript
             returnType = ScriptTypeOf<R>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction0() override;  // declared only
+        ~NativeFunction0() override;
 
         void* callback;  // 50
     };
@@ -459,7 +465,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction0() override;  // declared only
+        ~NativeLatentFunction0() override;
     };
 
     // A native function with one parameter.
@@ -477,7 +483,7 @@ namespace BSScript
             parameters.Entry(0).type = ScriptTypeOf<A0>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction1() override;  // declared only
+        ~NativeFunction1() override;
 
         void* callback;  // 50
     };
@@ -495,7 +501,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction1() override;  // declared only
+        ~NativeLatentFunction1() override;
     };
 
     // A native function with two parameters.
@@ -514,7 +520,7 @@ namespace BSScript
             parameters.Entry(1).type = ScriptTypeOf<A1>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction2() override;  // declared only
+        ~NativeFunction2() override;
 
         void* callback;  // 50
     };
@@ -532,7 +538,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction2() override;  // declared only
+        ~NativeLatentFunction2() override;
     };
 
     // A native function with three parameters.
@@ -552,7 +558,7 @@ namespace BSScript
             parameters.Entry(2).type = ScriptTypeOf<A2>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction3() override;  // declared only
+        ~NativeFunction3() override;
 
         void* callback;  // 50
     };
@@ -570,7 +576,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction3() override;  // declared only
+        ~NativeLatentFunction3() override;
     };
 
     // A native function with four parameters.
@@ -591,7 +597,7 @@ namespace BSScript
             parameters.Entry(3).type = ScriptTypeOf<A3>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction4() override;  // declared only
+        ~NativeFunction4() override;
 
         void* callback;  // 50
     };
@@ -609,7 +615,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction4() override;  // declared only
+        ~NativeLatentFunction4() override;
     };
 
     // A native function with five parameters.
@@ -631,7 +637,7 @@ namespace BSScript
             parameters.Entry(4).type = ScriptTypeOf<A4>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction5() override;  // declared only
+        ~NativeFunction5() override;
 
         void* callback;  // 50
     };
@@ -649,7 +655,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction5() override;  // declared only
+        ~NativeLatentFunction5() override;
     };
 
     // A native function with six parameters.
@@ -672,7 +678,7 @@ namespace BSScript
             parameters.Entry(5).type = ScriptTypeOf<A5>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction6() override;  // declared only
+        ~NativeFunction6() override;
 
         void* callback;  // 50
     };
@@ -699,7 +705,7 @@ namespace BSScript
             parameters.Entry(7).type = ScriptTypeOf<A7>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction8() override;  // declared only
+        ~NativeFunction8() override;
 
         void* callback;  // 50
     };
@@ -727,7 +733,7 @@ namespace BSScript
             parameters.Entry(8).type = ScriptTypeOf<A8>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction9() override;  // declared only
+        ~NativeFunction9() override;
 
         void* callback;  // 50
     };
@@ -745,7 +751,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction9() override;  // declared only
+        ~NativeLatentFunction9() override;
     };
 
     // A native function with ten parameters.
@@ -772,7 +778,7 @@ namespace BSScript
             parameters.Entry(9).type = ScriptTypeOf<A9>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction10() override;  // declared only
+        ~NativeFunction10() override;
 
         void* callback;  // 50
     };
@@ -790,7 +796,7 @@ namespace BSScript
             this->isLatent = true;
         }
 
-        ~NativeLatentFunction10() override;  // declared only
+        ~NativeLatentFunction10() override;
     };
 
     // A native function with eleven parameters.
@@ -818,7 +824,7 @@ namespace BSScript
             parameters.Entry(10).type = ScriptTypeOf<A10>::Get(a_vm.ptr);
         }
 
-        ~NativeFunction11() override;  // declared only
+        ~NativeFunction11() override;
 
         void* callback;  // 50
     };
