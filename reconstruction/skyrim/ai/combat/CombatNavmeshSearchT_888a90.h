@@ -5,7 +5,5 @@
 // AddNeighbor: from skyrim/ai/combat/CombatPathingGoalPolicyStandard.h and CombatNavmeshSearchT.h, labelled there
 #pragma once
 
+#include "CombatNavmeshSearchT.h"
 #include "CombatPathingGoalPolicyStandard.h"
-
-template <class GoalPolicy, class SearchPolicy>
-class CombatNavmeshSearchT;
