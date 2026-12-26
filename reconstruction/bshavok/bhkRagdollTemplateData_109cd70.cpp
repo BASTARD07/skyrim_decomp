@@ -4,8 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x109cd70 bhkRagdollTemplateData::~bhkRagdollTemplateData
 // CI hash: 0x109cd70 ??1bhkRagdollTemplateData@@UEAA@XZ
-// 0x109cd70 bhkRagdollTemplateData::~bhkRagdollTemplateData
-// CI hash: 0x109cd70 ??1bhkRagdollTemplateData@@UEAA@XZ
 // kRagdollMemoryContext, context, i, objects: GUESS(low)
 // Adapted bodies: none
 #include "bhkRagdollTemplateData_109cd70.h"

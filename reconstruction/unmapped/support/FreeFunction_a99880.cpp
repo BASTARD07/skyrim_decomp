@@ -4,8 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xa99880 deflatePrime
 // CI hash: 0xa99880 ?deflatePrime@@YAHPEAUz_stream@@HH@Z
-// 0xa99880 deflatePrime
-// CI hash: 0xa99880 ?deflatePrime@@YAHPEAUz_stream_s@@HH@Z
 // Adapted bodies: deflatePrime, from deflate.c at madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib.
 #include "FreeFunction_a99880.h"
 

@@ -11,3 +11,5 @@
 #define Z_BUF_ERROR (-5)
 #define ZFREE(strm, addr) (*((strm)->zfree))((strm)->opaque, (voidpf)(addr))
 #define TRY_FREE(s, p) {if (p) ZFREE(s, p);}
+
+int deflateEnd(z_streamp strm);  // compared: 0xa99250

@@ -1,9 +1,7 @@
-// Source exposure: mixed (public-domain library source: stb_image; the pinned image listing).
+// Source exposure: mixed (public-domain library source: stb_image; the pinned image listing; through FreeFunction_15dc300.h, CommonLibSSE-NG declarations and community declarations).
 // Code origin: adapted from stb_image stbi__init_zdefaults.
 // SPDX-License-Identifier: Unlicense
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x15d88d0 stbi__init_zdefaults
-// CI hash: 0x15d88d0 ?stbi__init_zdefaults@@YAXXZ
 // 0x15d88d0 stbi__init_zdefaults
 // CI hash: 0x15d88d0 ?stbi__init_zdefaults@@YAXXZ
 // Adapted bodies: none

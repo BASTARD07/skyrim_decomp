@@ -4,8 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xa99250 deflateEnd
 // CI hash: 0xa99250 ?deflateEnd@@YAHPEAUz_stream@@@Z
-// 0xa99250 deflateEnd
-// CI hash: 0xa99250 ?deflateEnd@@YAHPEAUz_stream_s@@@Z
 // Adapted bodies: deflateEnd, from deflate.c at madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib.
 #include "FreeFunction_a99250.h"
 

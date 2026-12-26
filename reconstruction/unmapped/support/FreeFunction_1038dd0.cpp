@@ -4,8 +4,6 @@
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // 0x1038dd0 DirectX::D3DXEncodeBC4U
 // CI hash: 0x1038dd0 ?D3DXEncodeBC4U@DirectX@@YAXPEAEPEBT__m128@@I@Z
-// 0x1038dd0 DirectX::D3DXEncodeBC4U
-// CI hash: 0x1038dd0 ?D3DXEncodeBC4U@DirectX@@YAXPEAEPEBU__m128@@I@Z
 // Adapted bodies: DirectX::D3DXEncodeBC4U, from DirectXTex/BC4BC5.cpp at microsoft/DirectXTex@8fe9c87, MIT.
 #include "FreeFunction_1038dd0.h"
 
