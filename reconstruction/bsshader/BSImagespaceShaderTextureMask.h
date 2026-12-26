@@ -4,6 +4,7 @@
 // Unk_0D: GUESS(low)
 // kTextureMaskClassName, kISCopyShaderName, kISCopyTextureMaskShaderName, kRotationMatrixConstant: GUESS(low)
 // BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// effectTextures, SetSize, name, originalShaderName, samplerNames, Add, kImageTexture, vsConstantNames, unk130, CreateShaders: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include "BSImagespaceShader_14f43e0.h"

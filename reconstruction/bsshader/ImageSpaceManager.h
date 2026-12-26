@@ -44,6 +44,8 @@
 // SetRadius, SetBrightPass, SetHDR, unk00, unk38, unk90, unk94, unk95: GUESS(low)
 // viewportLeft, viewportRight, viewportTop, viewportBottom, kCopyScaleBiasClassName, kISCopyShaderName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low)
 // kCopyCustomViewportClassName, kISCopyCustomViewportShaderName: GUESS(low)
+// effectTextures, SetSize, name, originalShaderName, samplerNames, Add, kImageTexture, vsConstantNames, unk130, CreateShaders: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// data, NiTPrimitiveArray: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
 
 #include <cstddef>
