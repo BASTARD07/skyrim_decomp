@@ -64,7 +64,7 @@ public:
 };
 static_assert(sizeof(TESImageSpaceModifiableForm) == 0x10, "TESImageSpaceModifiableForm size");
 
-// What a hazard does. The four references hold form IDs until the form is initialized.
+// The form of a hazard.
 class BGSHazard :
     public TESBoundObject,
     public TESFullName,

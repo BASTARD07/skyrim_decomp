@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included gamebryo/nimain/NiPoint3_edbd10.h; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: the function is written from the pinned image listing; the record follows the community declaration.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EffectShaderData, D3DBLEND, D3DBLENDOP, D3DCMPFUNC, BGSDebris, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,7 +19,9 @@
 // fillTextureEffectColorKeyScaleTimeColorKey3Time, colorScale, birthPositionOffset, birthPositionOffsetVariance, particleShaderAnimatedStartFrame, particleShaderAnimatedStartFrameVariance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // particleShaderAnimatedEndFrame, particleShaderAnimatedLoopStartFrame, particleShaderAnimatedLoopStartVariance, particleShaderAnimatedFrameCount, particleShaderAnimatedFrameCountVariance, fillTextureEffectTextureScaleU: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fillTextureEffectTextureScaleV: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectShaderData::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectShaderData::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared with 32 bits there, but only its first byte is read from the file
+// EffectShaderData::particleShaderInitialVelocity, EffectShaderData::particleShaderAcceleration: GUESS(low); each stands for three numbers that the community headers name separately
+// NiPoint3: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there; that three numbers are a point is a guess
 // EffectShaderData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a plain 32-bit value here, a set of named flags there
 // EffectShaderData::sceneGraphEmitDepthLimit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared with 32 bits there, but only 16 bits are converted here
 // EffectShaderData::unkF4, EffectShaderData::unk13C: GUESS(low); CommonLibSSE-NG treats both as padding
@@ -32,6 +34,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../gamebryo/nimain/NiPoint3_edbd10.h"
 
 class BGSDebris;
 class BGSSoundDescriptorForm;
@@ -106,7 +110,7 @@ struct EffectShaderData
     // Turns the record from the file's byte order into the machine's, or back.
     void SwapEndian();  // compared: 0x26ad90
 
-    std::uint32_t           unk00;                                            // 000
+    std::uint8_t            unk00;                                            // 000; three unused bytes follow
     D3DBLEND                membraneShaderSourceBlendMode;                    // 004
     D3DBLENDOP              membraneShaderBlendOperation;                     // 008
     D3DCMPFUNC              membraneShaderZTestFunction;                      // 00C
@@ -143,12 +147,26 @@ struct EffectShaderData
     float                   particleShaderParticleLifetimeVariance;           // 088
     float                   particleShaderInitialSpeedAlongNormal;            // 08C
     float                   particleShaderAccelerationAlongNormal;            // 090
-    float                   particleShaderInitialVelocity1;                   // 094
-    float                   particleShaderInitialVelocity2;                   // 098
-    float                   particleShaderInitialVelocity3;                   // 09C
-    float                   particleShaderAcceleration1;                      // 0A0
-    float                   particleShaderAcceleration2;                      // 0A4
-    float                   particleShaderAcceleration3;                      // 0A8
+    union
+    {
+        NiPoint3 particleShaderInitialVelocity;  // 094
+        struct
+        {
+            float particleShaderInitialVelocity1;  // 094
+            float particleShaderInitialVelocity2;  // 098
+            float particleShaderInitialVelocity3;  // 09C
+        };
+    };
+    union
+    {
+        NiPoint3 particleShaderAcceleration;  // 0A0
+        struct
+        {
+            float particleShaderAcceleration1;  // 0A0
+            float particleShaderAcceleration2;  // 0A4
+            float particleShaderAcceleration3;  // 0A8
+        };
+    };
     float                   particleShaderScaleKey1;                          // 0AC
     float                   particleShaderScaleKey2;                          // 0B0
     float                   particleShaderScaleKey1Time;                      // 0B4

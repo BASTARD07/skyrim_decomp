@@ -4,7 +4,7 @@
 // The form bases, model and destructible components, texture bases and the CreateImpl body: from TESForm_2636c0.h, ConcreteFormFactory_322f30.h and ConcreteFormFactory.h, labelled there
 // BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because no merged header has them on that base
 // BGSMessageIcon::BGSMessageIcon: GUESS(low); the callee at 0x1d9150
-// TESValueForm::sub_1401A1590: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESValueForm::sub_1401A1590: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim_shared/forms/TESValueForm_1f3610.h; the name keeps the address of the game version that the PDB describes
 // TESWeightForm::TESWeightForm, TESValueForm::TESValueForm, BGSEquipType::BGSEquipType: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls each of them ctor
 // GetEquipSlot, SetEquipSlot, a_slot, icon, weight, value, equipSlot, BGSEquipSlot, BGSLensFlare, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLIGH: STANDIN EXE_RTTI; the product named by the factory's type descriptor, which also gives its bases and their offsets. Declared again because the merged TESObjectLIGH_273a80.h leaves its components out
