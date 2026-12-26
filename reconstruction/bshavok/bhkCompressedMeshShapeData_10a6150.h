@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger layouts, project headers, pinned image listing, sibling resemblances reported after drafting).
+// Source exposure: mixed (CrashLogger layouts, project headers including names from the 2013 TESV sibling symbol map, the pinned image listing, sibling resemblances reported after drafting).
 // Code origin: original reconstruction, using the project's hkArrayUtil and hkContainerHeapAllocator headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none. The origin check reported the following resemblances.
