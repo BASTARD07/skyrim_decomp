@@ -1,0 +1,55 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation).
+// Code origin: declarations after the CrashLogger types; the point and transform classes come from the included shared headers.
+// SPDX-License-Identifier: CC0-1.0
+// NiFrustumPlanes, NiFrustumPlanes::cullingPlanes, activePlanes, basePlaneStates, NiPlane: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFrustumPlanes::Set: GUESS(low); as declared in the accepted gamebryo/nimain/NiFrustumPlanes_ef76f0.h, whose camera overload calls it
+// NiPlane::NiPlane, normal, constant: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kNear, kFar, kLeft, kRight, kTop, kBottom, kPlaneCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// operator- (NiPoint3), a_normal, a_point, a_frustum, a_world, unk68, unk6C: GUESS(low); names chosen here
+#pragma once
+
+#include "../../generated/crashlogger_pdb/types/NiFrustum.h"
+#include "NiAVObject_f23b90.h"
+
+// The point on the other side of the origin.
+inline NiPoint3 operator-(const NiPoint3& a_point)
+{
+    return NiPoint3(-a_point.x, -a_point.y, -a_point.z);
+}
+
+// A plane: its normal and its constant.
+class NiPlane
+{
+public:
+    // The plane with this normal that holds the point.
+    NiPlane(const NiPoint3& a_normal, const NiPoint3& a_point);  // callee at 0xef74a0, declared only; accepted on main under another name
+
+    NiPoint3 normal;    // 00
+    float    constant;  // 0C
+};
+static_assert(sizeof(NiPlane) == 0x10, "NiPlane size");
+
+// The six planes that bound what a camera sees.
+class NiFrustumPlanes
+{
+public:
+    enum
+    {
+        kNear,
+        kFar,
+        kLeft,
+        kRight,
+        kTop,
+        kBottom,
+        kPlaneCount
+    };
+
+    void Set(const NiFrustum& a_frustum, const NiTransform& a_world);  // compared: 0xef7710
+
+    NiPlane       cullingPlanes[kPlaneCount];  // 00
+    std::uint32_t activePlanes;                // 60
+    std::uint32_t basePlaneStates;             // 64
+    std::uint32_t unk68;                       // 68
+    std::uint32_t unk6C;                       // 6C
+};
+static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
