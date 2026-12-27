@@ -113768,6 +113768,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/static/Static17abf80` | `Static17abf80::teardown` (GUESS) | `sse-steam-1-7-104` / `0x17abf80` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17abf80.json` | matched | family | open |
 | `unmapped/static/Static17abfd0` | `Static17abfd0::teardown` (GUESS) | `sse-steam-1-7-104` / `0x17abfd0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17abfd0.json` | matched | family | open |
 | `unmapped/support/Obj17ac020` | `Function17ac020` (GUESS) | `sse-steam-1-7-104` / `0x17ac020` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17ac020.json` | matched | full | - |
+| `unmapped/support/IMapCameraCallbacks_17ac030` | `Function17ac030` (GUESS) | `sse-steam-1-7-104` / `0x17ac030` / 15 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x17ac030.json` | matched | full | - |
 | `unmapped/support/Obj17ac040` | `Function17ac040` (GUESS) | `sse-steam-1-7-104` / `0x17ac040` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17ac040.json` | matched | full | - |
 | `unmapped/static/Static17ac050` | `Static17ac050::teardown` (GUESS) | `sse-steam-1-7-104` / `0x17ac050` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17ac050.json` | matched | family | open |
 | `unmapped/static/Static17ac0a0` | `Static17ac0a0::teardown` (GUESS) | `sse-steam-1-7-104` / `0x17ac0a0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x17ac0a0.json` | matched | family | open |
