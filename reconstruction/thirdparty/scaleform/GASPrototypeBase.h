@@ -4,7 +4,7 @@
 // GASPrototypeBase, GASStringNode, GASStringNode::ReleaseNode, GASStringManager, GASValue, GASValue::~GASValue, GASCFunctionObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // GASString, GASObject, GASObjectInterface, GASObjectInterface::Set__proto__, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASGlobalContext, GASGlobalContext::heap, GASGlobalContext::globalObject, GASGlobalContext::stringManager, GASGlobalContext::unk508, GASObjectInterface::unk08, GASObject::unk38, GASObject::unk50, GASObject::unk58, GASObject::unk60, GASEnvironment, GFxMovieRoot, SDBMHash (SDBM_Hash there): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GASString::node, text, lowercase, size, unk14, AddReferences, StringBased09b20, Intern, Size, kUndefined, kNull, kString, GASValue::string, unk10, ObjectFromd0e3b0, ReadMember0B, CollectedBase, CollectedBase::AddReference, CollectedBase::DropReference, ReleaseNodecf6c80, kCountMask, kKeptBits, refCount, CollectedSlot00, CollectedSlot01, ObjectSlot03 to ObjectSlot08, InterfaceSlot01 to InterfaceSlot14, SetMember0A, AttachPrototype, InitPrototype, prototype, ScriptPtr, ScriptPtr::object, FunctionRef, FunctionRef::function, FunctionRef::localFrame, FunctionRef::flags, FunctionRef::Clear, kWeakFunction, kWeakFrame: GUESS(low) STANDIN
-// MemberFlags, kNone, kReadOnly, kPrototypeSlot, kConstant, kUnset, NameFunction, NameFunction::name, NameFunction::function, AddConstMembersd1d920, PrototypeTable, PrototypeTable::Entry, PrototypeTable::Insertd1bc20, PrototypeTable::Set, builtins, prototypes, movieRoot, geometryPackage, imePackage, externalPackage, bitmapPackage, filterPackage, FindRegisteredd276a0, FindPrototyped27de0, SetPrototype, GlobalObject, BuiltinName, kObjectType, kImeName, kPrototypeName, kBuiltinCount, ScriptPrototype, Attachd13210, AddFunctionsd13360, constructor, type, bits, unk00, CollectedBase::unk08, unk18, unk20, GASPrototypeBase::unk38, unk68: GUESS(low) STANDIN
+// MemberFlags, kNone, kReadOnly, kPrototypeSlot, kConstant, kUnset, NameFunction, NameFunction::name, NameFunction::function, AddConstMembersd1d920, PrototypeTable, PrototypeTable::Entry, PrototypeTable::Insertd1bc20, PrototypeTable::Set, builtins, prototypes, movieRoot, geometryPackage, imePackage, externalPackage, bitmapPackage, filterPackage, FindRegisteredd276a0, FindPrototyped27de0, SetPrototype, GlobalObject, BuiltinName, kObjectType, kImeName, kPrototypeName, kBuiltinCount, ScriptPrototype, Attachd13210, AddFunctionsd13360, constructor, type, bits, unk00, CollectedBase::unk08, unk18, unk20, GASPrototypeBase::unk38, unk68, GASValue::kBoolean, GASValue::kInteger, GASValue::boolean, GASValue::integer, a_boolean, a_integer: GUESS(low) STANDIN
 // ClassMaker, ClassEntry, ClassEntry::maker, ClassEntry::unk08, ClassTable, GASGlobalContext::classes, GASGlobalContext::PopulateGlobals, Functiond35bc0, MemberVisitor, VisitMembers, SetNamedMember, ScriptPtr::Share, GASString::HashF, kClassName, kArrayName, kStringName, kNumberName, kBooleanName, kMovieClipName, kFunctionName, kButtonName, kTextFieldName, kColorName, kTransformName, kMatrixName, kPointName, kRectangleName, kColorTransformName, kCapabilitiesName, kStageName, kAsBroadcasterName, kDateName, kSelectionName, kMathName, kKeyName, kMouseName, kExternalInterfaceName, kMovieClipLoaderName, kBitmapDataName, kLoadVarsName, kTextFormatName, kBitmapFilterName, kDropShadowFilterName, kGlowFilterName, kBlurFilterName, kBevelFilterName, kColorMatrixFilterName, kTextSnapshotName, kSharedObjectName, kAmpName: GUESS(low) STANDIN; each enumerator is named after the class whose name it selects
 // GMemoryHeap, GMemoryHeap::Alloc: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // Adapted bodies: SDBMHash, from GFixedSizeHash::SDBM_Hash in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GFixedSizeHash.h (MIT)
@@ -226,12 +226,22 @@ class GASValue
 public:
     static constexpr std::uint8_t kUndefined = 0;
     static constexpr std::uint8_t kNull = 1;
+    static constexpr std::uint8_t kBoolean = 2;
+    static constexpr std::uint8_t kInteger = 4;
     static constexpr std::uint8_t kString = 5;
     static constexpr std::uint8_t kUnset = 10;
     static constexpr std::uint8_t kClassName = 11;
 
     explicit GASValue(std::uint8_t a_type = kUndefined) :
         type(a_type)
+    {
+    }
+    explicit GASValue(bool a_boolean) :
+        type(kBoolean), boolean(a_boolean)
+    {
+    }
+    explicit GASValue(std::int32_t a_integer) :
+        type(kInteger), integer(a_integer)
     {
     }
     explicit GASValue(const GASString& a_string) :
@@ -252,7 +262,12 @@ public:
     GASObject* ObjectFromd0e3b0(GASEnvironment* a_environment) const;  // callee at 0xd0e3b0
 
     std::uint8_t   type;    // 00
-    GASStringNode* string;  // 08
+    union
+    {
+        GASStringNode* string;   // 08
+        bool           boolean;  // 08
+        std::int32_t   integer;  // 08
+    };
     std::uint64_t  unk10;   // 10
     std::uint64_t  unk18;   // 18
 };
@@ -367,6 +382,7 @@ class GASCFunctionObject : public GASObject
 {
 public:
     GASCFunctionObject(GASStringContext* a_context, void (*a_function)());  // callee at 0xd16080
+    explicit GASCFunctionObject(GASStringContext* a_context);                // callee at 0xd16040
     ~GASCFunctionObject() override;
 
     std::uint64_t unk68;  // 68

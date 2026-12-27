@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e2f47e6618a84f361fa3c9474d0604cc8bcd68f9cef345fbce9e657fad2da0ae",
+        "object_sha256": "a79e79547097f75a2bb10548b709d3ed4c93b2688f84e85343c320294171a510",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -45,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e9127e33c7f15c50c24cb718ce66d2727249de79",
+    "head_sha": "de72ee4cbc779a146d8a8b3ae7d43cf1ad052c40",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +69,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52001446926,
+    "run_id": 52029074826,
     "rva": "0xf1f0a0",
     "schema": 2,
-    "source_sha256": "f32d3c32902c4fd83b8579cab0520a7f9ec5caec449246a3c67b3484d6bded10",
+    "source_sha256": "fa05bcabf3e67a988523b90e3b62e74305d73f46d381b6cf731f27ae07dabb60",
     "status": "pass",
     "symbols": [
       "?CalculateNormals@NiTriShapeData_f1f0a0@@UEAAXXZ"
@@ -108,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "f034e1c8ed1e03f139b3969947cb606929c4d35fd08498e9d6e0ed32f0454534",
           "code_sections": 1,
-          "object_sha256": "e2f47e6618a84f361fa3c9474d0604cc8bcd68f9cef345fbce9e657fad2da0ae"
+          "object_sha256": "a79e79547097f75a2bb10548b709d3ed4c93b2688f84e85343c320294171a510"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/NiTriShapeData_f1f0a0.cpp",
-          "source_revision": "f32d3c32902c4fd83b8579cab0520a7f9ec5caec449246a3c67b3484d6bded10"
+          "source_revision": "fa05bcabf3e67a988523b90e3b62e74305d73f46d381b6cf731f27ae07dabb60"
         },
         "symbol_map_sha256": "8a7625be81d73770d5a75e81054ac590aed19c294b3ecb7242269451fd4b878f",
         "target": {
@@ -186,7 +186,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/NiTriShapeData_f1f0a0.cpp",
-    "digest": "f32d3c32902c4fd83b8579cab0520a7f9ec5caec449246a3c67b3484d6bded10",
+    "digest": "fa05bcabf3e67a988523b90e3b62e74305d73f46d381b6cf731f27ae07dabb60",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

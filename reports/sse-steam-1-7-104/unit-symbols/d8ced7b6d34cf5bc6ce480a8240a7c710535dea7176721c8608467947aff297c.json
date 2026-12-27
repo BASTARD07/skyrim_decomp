@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondde660@@YAXPEAUDeriveddde660@@@Z": {
+      "rva": 14542432,
+      "size": 26
+    },
+    "??_7Deriveddde660@@6BPrimarydde660@@@": {
+      "rva": 27499992,
+      "size": null
+    },
+    "??_7Deriveddde660@@6BSecondarydde660@@@": {
+      "rva": 27500064,
+      "size": null
+    },
+    "??1Primarydde660@@QEAA@XZ": {
+      "rva": 14538576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondde660@@YAXPEAUDeriveddde660@@@Z",
+        "rva": "0xdde660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Deriveddde660@@6BPrimarydde660@@@",
+        "rva": "0x1a39dd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Deriveddde660@@6BSecondarydde660@@@",
+        "rva": "0x1a39e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Primarydde660@@QEAA@XZ",
+        "rva": "0xddd750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

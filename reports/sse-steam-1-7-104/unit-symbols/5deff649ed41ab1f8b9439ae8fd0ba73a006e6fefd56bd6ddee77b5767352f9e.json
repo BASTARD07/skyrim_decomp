@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-dos7xde3-73pf3ac6-jfivryw6-3aunkkzy-qbdm4agn-ffmykjje-mggq": {
+      "rva": 24929968,
+      "size": 30
+    },
+    "??1Entry17c66b0@@QEAA@XZ": {
+      "rva": 22404416,
+      "size": null
+    },
+    "?g_BSBatchRendererAlphaGeometryGroups@@3PAUEntry17c66b0@@A": {
+      "rva": 57227776,
+      "size": null
+    },
+    "??_M@YAXPEAX_K1P6AX0@Z@Z": {
+      "rva": 22707804,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-dos7xde3-73pf3ac6-jfivryw6-3aunkkzy-qbdm4agn-ffmykjje-mggq",
+        "rva": "0x17c66b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Entry17c66b0@@QEAA@XZ",
+        "rva": "0x155dd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_BSBatchRendererAlphaGeometryGroups@@3PAUEntry17c66b0@@A",
+        "rva": "0x3693a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "rva": "0x15a7e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
