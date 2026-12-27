@@ -6,6 +6,7 @@
 // BSTArray::AddUnchecked: SIBLING(fo4-private@1b765c70, author-permission)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11df610 BSNavmesh::RebuildCoverTriangles
+// CI hash: 0x11df610 ?RebuildCoverTriangles@BSNavmesh@@QEAAXXZ
 // Adapted bodies: BSTArray::AddUnchecked from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), standing in bscore/BSTArray_ce0a20.h.
 #include "BSNavmesh_11df610.h"
 

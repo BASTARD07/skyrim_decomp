@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: CC0-1.0
 // BeamProjectile, BeamProjectile::RegisterProceduralGeomSinks, NiAVObject, NiNode, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, GetExtraData, AsNode, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk118, unk120, unk08: GUESS(low)
+// BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, GetExtraData, AsNode, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk118, unk120, unk08, VisitControl, kContinue, kStop, Visitor, a_object, a_visitor, a_node, a_name, operator(): GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,6 +34,13 @@ static_assert(offsetof(BeamGeomExtraData, eventSource48) == 0x48, "BeamGeomExtra
 
 class NiNode;
 
+// What a visitor of a scene graph answers: go on with the walk, or end it.
+enum class VisitControl : std::uint32_t
+{
+    kContinue,
+    kStop
+};
+
 class NiAVObject
 {
 public:
@@ -60,6 +67,9 @@ class BeamProjectile;
 
 struct BeamSinkContext
 {
+    // Adds the beam's event sink to the procedural geometry data of a_node, if it has such data; never ends the walk.
+    VisitControl operator()(NiNode* a_node) const;
+
     BeamProjectile* beam;  // 00
 };
 
@@ -69,9 +79,20 @@ extern const BSFixedString g_proceduralGeomExtraName;  // external: 0x332fe48
 class BeamProjectile
 {
 public:
-    static std::uint32_t RegisterProceduralGeomSinks(NiAVObject* a_object, BeamSinkContext* a_ctx);  // compared: 0x7e0970
+    // Shows every node under a_object, itself included, to a_visitor until the visitor ends the walk.
+    template <class Visitor>
+    static VisitControl RegisterProceduralGeomSinks(NiAVObject* a_object, Visitor& a_visitor);  // compared: 0x7e0970
 
     std::uint8_t  unk00[0x1E0];  // 00
     BeamEventSink sink1E0;       // 1E0
 };
 static_assert(offsetof(BeamProjectile, sink1E0) == 0x1E0, "BeamProjectile::sink1E0 offset");
+
+inline VisitControl BeamSinkContext::operator()(NiNode* a_node) const
+{
+    BeamGeomExtraData* const extra = a_node->GetExtraData(g_proceduralGeomExtraName);
+    if (extra != nullptr) {
+        extra->eventSource48.AddEventSink(beam != nullptr ? &beam->sink1E0 : nullptr);
+    }
+    return VisitControl::kContinue;
+}

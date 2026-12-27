@@ -1,14 +1,16 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// StrCopy_c40b40, g_emptyStr_c40b40, g_slashStr_c40b40, TaggedStr_c40b40, raw, Get, Owner_c40b40, unk00, name38, FixedString_c40b40, Append, buf, unk104, data, len, cap, BuildPath_c40b40, a_dst, a_dstCap, a_src, a_count, a_text, a_owner, a_name, a_out: GUESS(low)
+// g_emptyStr_c40b40, g_slashStr_c40b40, TaggedStr_c40b40, raw, Get, Owner_c40b40, unk00, name38, SetText_c40b40, BuildPath_c40b40, a_string, a_count, a_text, needed, size, a_owner, a_name, a_out: GUESS(low)
+// BSStringT_3bacf0: from unmapped/support/BSStringT_3bacf0.h, labelled there
+// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// Bounded string copy helper.
-void StrCopy_c40b40(char* a_dst, std::uint64_t a_dstCap, const char* a_src, std::uint64_t a_count);  // callee at 0x10c240
+#include "unmapped/support/BSStringT_3bacf0.h"
+#include "unmapped/support/FreeFunction_10c240.h"
 
 extern const char g_emptyStr_c40b40[];  // 0x1b58020
 extern const char g_slashStr_c40b40[];  // 0x190b1c0
@@ -33,20 +35,32 @@ struct Owner_c40b40
 };
 static_assert(offsetof(Owner_c40b40, name38) == 0x38, "name38 offset");
 
-// Fixed-capacity 260-byte inline string buffer with append support.
-struct FixedString_c40b40
+// Replaces the text with the first a_count characters of a_text; a string without storage takes its own buffer.
+inline void SetText_c40b40(BSStringT_3bacf0& a_string, const char* a_text, std::uint16_t a_count)
 {
-    void Append(const char* a_text);  // callee at 0x3bacf0
+    const std::uint16_t needed = static_cast<std::uint16_t>(a_count + 1);
+    std::uint16_t size = needed;
+    char*         data;
+    if (size > a_string._capacity) {
+        a_string._data = a_string.buffer;
+        data = a_string.buffer;
+        size = sizeof(a_string.buffer);
+        a_string._capacity = size;
+    } else {
+        size = a_string._capacity;
+        data = a_string._data;
+    }
 
-    char          buf[0x104];  // 000
-    std::uint32_t unk104;      // 104
-    char*         data;        // 108
-    std::uint16_t len;         // 110
-    std::uint16_t cap;         // 112
-};
-static_assert(offsetof(FixedString_c40b40, data) == 0x108, "data offset");
-static_assert(offsetof(FixedString_c40b40, len) == 0x110, "len offset");
-static_assert(offsetof(FixedString_c40b40, cap) == 0x112, "cap offset");
+    if (data) {
+        if (size >= needed) {
+            if (data != a_text) {
+                Function10c240(data, size, a_text, a_count);
+            }
+            a_string._data[a_count] = 0;
+        }
+        a_string._size = a_count;
+    }
+}
 
 // Resets a_out and formats either "owner/name" or "name" into it.
-void BuildPath_c40b40(const Owner_c40b40* a_owner, const TaggedStr_c40b40& a_name, FixedString_c40b40& a_out);  // compared: 0xc40b40
+void BuildPath_c40b40(const Owner_c40b40* a_owner, const TaggedStr_c40b40& a_name, BSStringT_3bacf0& a_out);  // compared: 0xc40b40

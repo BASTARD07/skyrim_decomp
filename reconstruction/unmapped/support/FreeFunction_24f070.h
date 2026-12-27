@@ -1,11 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and its type information; through bscore/BSSimpleList.h: community headers, FO4 PDB names and the sibling projects that header names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PopFront_24f070, DataList_24f070, PointList_24f070, SimpleList_24f070, TESForm_24f070, TESRegion_24f070: GUESS(low)
+// TESForm_24f070, TESRegion_24f070: EXE_RTTI; the suffix marks this unit's partial declarations
+// DataList_24f070, PointList_24f070, unk00, unk08, unk10, unk18, unk20, unk28, unk30, dataList20, pointLists28, item: GUESS(low)
+// BSSimpleList: from bscore/BSSimpleList.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "bscore/BSSimpleList.h"
 
 struct DataList_24f070
 {
@@ -31,54 +35,6 @@ struct PointList_24f070
 };
 static_assert(sizeof(PointList_24f070) == 0x38, "PointList_24f070 size");
 
-struct SimpleList_24f070
-{
-    using DeallocFn = void (*)(void*, void*);
-
-    // Releases all chained nodes using the default delete path.
-    ~SimpleList_24f070()
-    {
-        RemoveAll(nullptr, nullptr);
-    }
-
-    // Empties the list, handing tail nodes to a_dealloc when supplied or deleting them.
-    void RemoveAll(DeallocFn a_dealloc, void* a_arg)
-    {
-        while (next) {
-            SimpleList_24f070* const nextNext = next->next;
-            next->next = nullptr;
-            if (a_dealloc) {
-                a_dealloc(next, a_arg);
-            } else {
-                delete next;
-            }
-            next = nextNext;
-        }
-        item = nullptr;
-    }
-
-    PointList_24f070*  item;  // 00
-    SimpleList_24f070* next;  // 08
-};
-static_assert(sizeof(SimpleList_24f070) == 0x10, "SimpleList_24f070 size");
-
-inline void PopFront_24f070(SimpleList_24f070* a_list);
-
-// Pops the head element of a_list by pulling up the second node when present.
-inline void PopFront_24f070(SimpleList_24f070* a_list)
-{
-    SimpleList_24f070* const nextNode = a_list->next;
-    if (nextNode) {
-        a_list->next = nextNode->next;
-        a_list->item = nextNode->item;
-        nextNode->next = nullptr;
-        nextNode->item = nullptr;
-        delete nextNode;
-    } else {
-        a_list->item = nullptr;
-    }
-}
-
 struct TESForm_24f070
 {
     virtual ~TESForm_24f070();  // 0x1e3350
@@ -94,7 +50,7 @@ struct TESRegion_24f070 : public TESForm_24f070
     ~TESRegion_24f070() override;  // compared: 0x24f070
 
     DataList_24f070*   dataList20;    // 20
-    SimpleList_24f070* pointLists28;  // 28
+    BSSimpleList<PointList_24f070*>* pointLists28;  // 28
 };
 static_assert(offsetof(TESRegion_24f070, dataList20) == 0x20, "TESRegion_24f070::dataList20 offset");
 static_assert(offsetof(TESRegion_24f070, pointLists28) == 0x28, "TESRegion_24f070::pointLists28 offset");

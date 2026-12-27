@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function1291880, State_1291880, FixedText_1291880, Clear, buffer, data, length, capacity, kCapacity, text, ready, unk39, lock, LockGuard_1291880, EnterLock_1291880, LeaveLock_1291880, CopyText_1291880, Rebuild_1291880, g_emptyText_1291880: GUESS(low)
+// Function1291880, State_1291880, FixedText_1291880, Clear, buffer, data, length, capacity, kCapacity, Set, a_text, a_count, needed, size, a_state, a_output, a_lock, text, ready, unk39, lock, LockGuard_1291880, EnterLock_1291880, LeaveLock_1291880, CopyText_1291880, Rebuild_1291880, g_emptyText_1291880: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,10 +19,11 @@ struct FixedText_1291880
 {
     static constexpr std::uint16_t kCapacity = 0x28;
 
-    // Points an unset string at its own buffer and empties it.
-    void Clear()
+    // Replaces the text with the first a_count characters of a_text; a string without storage takes its own buffer.
+    void Set(const char* a_text, std::uint16_t a_count)
     {
-        std::uint16_t size = 1;
+        const std::uint16_t needed = static_cast<std::uint16_t>(a_count + 1);
+        std::uint16_t size = needed;
         if (size > capacity) {
             data = buffer;
             size = kCapacity;
@@ -31,13 +32,13 @@ struct FixedText_1291880
             size = capacity;
         }
         if (data) {
-            if (size >= 1) {
-                if (data != g_emptyText_1291880) {
-                    CopyText_1291880(data, size, g_emptyText_1291880, 0);
+            if (size >= needed) {
+                if (data != a_text) {
+                    CopyText_1291880(data, size, a_text, a_count);
                 }
-                data[0] = '\0';
+                data[a_count] = '\0';
             }
-            length = 0;
+            length = a_count;
         }
     }
 

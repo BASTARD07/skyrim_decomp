@@ -47,6 +47,13 @@ struct Tree_1280d0 {
     Node_1280d0* head;
     std::size_t count;
 
+    // Empties the tree and frees its head node.
+    inline ~Tree_1280d0()
+    {
+        Clear();
+        ::operator delete(head, sizeof(Node_1280d0));
+    }
+
     void Clear();
 };
 

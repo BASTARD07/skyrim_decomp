@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; one Fallout 4 sibling file named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp resembles Iterator::operator++ (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function810470, NameRef_810470, SaveBuffer_810470, KeyObj_810470, HashMap_810470, Owner_810470: GUESS(low)
 #pragma once
