@@ -45,7 +45,7 @@ static_assert(sizeof(hkbBlenderGeneratorInternalState) == 0x40, "hkbBlenderGener
 class hkbBlenderGenerator : public hkbGenerator
 {
 public:
-    bool isValid(hkStringPtr& a_errorString) const;  // callee at 0xb01cd0
+    bool isValid(hkStringPtr& a_errorString) const;  // compared: 0xb01cd0
 
     void getInternalState(hkReferencedObject& a_state) const;  // compared: 0xb02f20
     void setInternalState(const hkReferencedObject& a_state);  // compared: 0xb030b0
