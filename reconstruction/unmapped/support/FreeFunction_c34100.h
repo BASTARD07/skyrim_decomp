@@ -18,7 +18,7 @@
 // hkVector4_c34100, hkRotation_c34100: STANDIN GUESS(low); hkVector4 and hkRotation for that view; the merged bshavok/hkpMultiSphereAgent_c8e8f0.h declares both again as well and cannot stand beside bshavok/hkVector4_b06940.h, which bshavok/hkpConvexTransformShape_b41c60.h includes
 // hkVector4::quad, hkVector4::a_rhs, hkRotation::col0, hkRotation::col1, hkRotation::col2, hkTransform::rotation, hkTransform::translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetFirstKey, GetNextKey, GetChildShape, a_oldKey, a_key, a_buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk80, ChildInfo::unk18, otherRotation, otherTranslation, a_other, body, capacity, list, listShape, result, shape: GUESS(low)
+// unk80, ChildInfo::unk18, otherRotation, otherTranslation, a_other, body, capacity, list, listShape, result: GUESS(low)
 // hkArrayUtil, hkArrayUtil::_reserve: STANDIN SYMBOLS(tesv-2013-map); declared again because the merged bshavok/hkArrayUtil.h brings its own hkMemoryAllocator, which cannot stand beside the one of bshavok/hkpWorld_b5a190.h
 // hkArray_c34100: STANDIN GUESS(low); hkArrayBase of the shared header with the two steps used here
 // hkArray_c34100::reserve, hkArray_c34100::setSize, a_count, a_allocator, a_array, a_numElements, a_elementSize, a_shapes, a_numShapes, a_policy: GUESS(low)
