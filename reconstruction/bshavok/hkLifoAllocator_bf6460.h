@@ -1,20 +1,27 @@
 // Source exposure: mixed (the pinned image listing; names as in merged headers; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the fields follow the merged header bshavok/hkpSimulationIsland_b7b970.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkLifoAllocator, impl, SlabSize, unk14, Cur, End, FirstNonLifoEnd, AllocateFromNewSlab, BlockFree: GUESS(low); class and member names as in the merged header bshavok/hkLifoAllocator_aa3430.h
-// Allocate, Free, Get, unk00, a_block, a_numBytes, block, next, taken: GUESS(low) STANDIN; the thread's allocator of temporary blocks that are given back in reverse order
+// hkLifoAllocator: EXE_RTTI
+// BlockAlloc, BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// impl, SlabSize, Cur, End, FirstNonLifoEnd: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkLifoAllocator_aa3430.h
+// unk14, AllocateFromNewSlab: GUESS(low)
+// Allocate, Free, Get, a_block, a_numBytes, block, next, taken: GUESS(low) STANDIN; the thread's allocator of temporary blocks that are given back in reverse order
 #pragma once
 
 #include <cstdint>
 
 #include "hkReferencedObject_af3a50.h"
 
-// Partial view of the stack allocator of a thread. Its address is what the thread's router slot holds. The merged views
-// of the class bring their own hkMemoryAllocator, which clashes with the headers used here, so it is declared again with
-// their names and with the inline take and give back that the merged ones do not have.
+// Partial view of the stack allocator of a thread. Its address is what the thread's router slot holds. It is declared here
+// because no merged view has both the inline take and give back and all the fields they read; the views with the most
+// fields, in hkLifoAllocator_aa3430.h and hkLifoAllocator_aa2ed0.h, rest on headers that clash with the ones used here.
 class hkLifoAllocator
 {
 public:
+    virtual ~hkLifoAllocator();                                           // 00
+    virtual void* BlockAlloc(std::int32_t a_numBytes);                    // 01
+    virtual void  BlockFree(void* a_block, std::int32_t a_numBytes);      // 02, callee at 0xaa3430
+
     // The allocator of the calling thread.
     static hkLifoAllocator& Get() { return *static_cast<hkLifoAllocator*>(TlsGetValue(g_hkMemoryRouterTlsSlot)); }
 
@@ -37,14 +44,13 @@ public:
         if (a_numBytes <= SlabSize && static_cast<char*>(a_block) + taken == Cur && FirstNonLifoEnd != a_block) {
             Cur = static_cast<char*>(a_block);
         } else {
-            BlockFree(a_block, taken);
+            // named with the class: a direct call, not one through the table
+            hkLifoAllocator::BlockFree(a_block, taken);
         }
     }
 
-    void* AllocateFromNewSlab(std::int32_t a_numBytes);         // callee at 0xaa31a0
-    void  BlockFree(void* a_block, std::int32_t a_numBytes);    // callee at 0xaa3430
+    void* AllocateFromNewSlab(std::int32_t a_numBytes);  // callee at 0xaa31a0
 
-    std::uint8_t  unk00[0x8];       // 00
     void*         impl;             // 08
     std::int32_t  SlabSize;         // 10
     std::uint32_t unk14;            // 14
