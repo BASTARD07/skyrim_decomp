@@ -117467,7 +117467,9 @@
 {"id":"sse-steam-1-7-104-0xc4ed60","build_id":"sse-steam-1-7-104","rva":12905824,"size":219,"status":"matched","name":"Functionc4ed60","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xc4ed60.json","report":"reports/sse-steam-1-7-104/0xc4ed60.json"},
 {"id":"sse-steam-1-7-104-0x10b30e0","build_id":"sse-steam-1-7-104","rva":17510624,"size":216,"status":"matched","name":"Function10b30e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x10b30e0.json","report":"reports/sse-steam-1-7-104/0x10b30e0.json"},
 {"id":"sse-steam-1-7-104-0x1113470","build_id":"sse-steam-1-7-104","rva":17904752,"size":219,"status":"matched","name":"Function1113470","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1113470.json","report":"reports/sse-steam-1-7-104/0x1113470.json"},
-{"id":"sse-steam-1-7-104-0x14eee10","build_id":"sse-steam-1-7-104","rva":21949968,"size":21170,"status":"matched","name":"Function14eee10","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14eee10.json","report":"reports/sse-steam-1-7-104/0x14eee10.json"}
+{"id":"sse-steam-1-7-104-0x14eee10","build_id":"sse-steam-1-7-104","rva":21949968,"size":21170,"status":"matched","name":"Function14eee10","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14eee10.json","report":"reports/sse-steam-1-7-104/0x14eee10.json"},
+{"id":"sse-steam-1-7-104-0x7544e0","build_id":"sse-steam-1-7-104","rva":7685344,"size":342,"status":"matched","name":"PlayerCharacter::Function7544e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x7544e0.json","report":"reports/sse-steam-1-7-104/0x7544e0.json"},
+{"id":"sse-steam-1-7-104-0x159cb90","build_id":"sse-steam-1-7-104","rva":22662032,"size":323,"status":"matched","name":"BSWin32SaveDataSystemUtility::Function159cb90","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x159cb90.json","report":"reports/sse-steam-1-7-104/0x159cb90.json"}
   ],
   "milestones": [
     {
@@ -117509,7 +117511,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T06:02:27Z",
+  "updated_at": "2026-12-27T06:03:10Z",
   "work_items": [
     {
       "id": "pin-target",
