@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; sibling resemblances declared only, not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xcd8910 ProcessAudio_cd8910
 // Adapted bodies: none
