@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function9cc6d0, EmptyEntry, a_next, a_item, Item_9cc6d0, ItemData_9cc6d0, ItemPtr_9cc6d0, Entry_9cc6d0, ScatterTable_9cc6d0, HashKey_ce2570: GUESS(low)
 // unk00, refCount00, unk04, unk08, data10, ptr00, key00, value08, next10, capacity0C, freeCount10, unk14, sentinel18, unk20, entries28, a_outHash, a_key, a_self: GUESS(low)
-// hash, removed, entries, entry, prev, nextSlot, obj, next: GUESS(low)
+// hash, removed, entries, entry, prev, nextSlot, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
