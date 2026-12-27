@@ -20,6 +20,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // noexcept: same nonthrowing reference increment as NiPointer(T*) in gamebryo/nimain/NiPointer.h.
     NiPointer(T* a_ptr) noexcept : _ptr(a_ptr)
     {
         if (a_ptr) {

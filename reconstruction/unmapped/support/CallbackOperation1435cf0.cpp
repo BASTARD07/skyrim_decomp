@@ -8,7 +8,7 @@
 
 #include <utility>
 
-// Hands the callback to its queue once the connection is done, or with the result when the operation was cancelled.
+// Hands the callback to its queue once the connection is done, or when the operation reports a nonzero result.
 void CallbackOperation1435cf0::Update()
 {
     if (!callback.object) {

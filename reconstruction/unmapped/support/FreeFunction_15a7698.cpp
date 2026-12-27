@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_15a7698.h"
 
-// Starts the parts of the runtime in order; the first is stopped again when the second fails.
+// Starts both runtime components in order and runs the cleanup hook if the second fails.
 bool __cdecl __scrt_initialize_crt(CrtModuleType a_moduleType)
 {
     if (a_moduleType == CrtModuleType::kDll) {

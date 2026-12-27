@@ -5,7 +5,7 @@
 // Actor, PlayerCharacter, TESObjectWEAP: EXE_RTTI STANDIN; partial views, only what the code uses is declared
 // boolBits, flags, flags2, kNonPlayable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNPCsUseAmmo: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function6c8cc0, kPlayerTeammateBit, kNPCsUseAmmoBit, kNonPlayableBit, NPCsUseAmmo, IsPlayable, IsPlayerTeammate, TestBit, TestBitClear, g_player3230778, unk*, a_weapon, a_flags, a_bit: GUESS(low)
+// Actor::Function6c8cc0, kPlayerTeammateBit, kNPCsUseAmmoBit, kNonPlayableBit, NPCsUseAmmo, IsPlayable, IsPlayerTeammate, TestBit, g_player3230778, unk*, a_weapon, a_flags, a_bit: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,12 +17,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// Tells whether a bit of a flag word is not set.
-inline bool TestBitClear(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((~(a_flags >> a_bit)) & 1) != 0;
-}
-
 class TESObjectWEAP
 {
 public:
@@ -30,7 +24,7 @@ public:
     static constexpr std::uint32_t kNonPlayableBit = 7;
 
     bool NPCsUseAmmo() const { return TestBit(flags2, kNPCsUseAmmoBit); }
-    bool IsPlayable() const { return TestBitClear(flags, kNonPlayableBit); }
+    bool IsPlayable() const { return (flags & (1u << kNonPlayableBit)) == 0; }
 
     std::uint8_t  unk000[0x198];  // 000
     std::uint16_t flags2;         // 198

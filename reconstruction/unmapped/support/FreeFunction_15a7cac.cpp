@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/o2-os.json
 // 0x15a7cac _Init_thread_footer
 // 0x15a7d0c _Init_thread_header
+// CI hash: 0x15a7cac _Init_thread_footer
+// CI hash: 0x15a7d0c _Init_thread_header
 // Adapted bodies: none
 #include "FreeFunction_15a7cac.h"
 
