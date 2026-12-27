@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/330555fa62fbf1df4c3c63f108f7e36e71e05f1a9d1f6eee3c7d26f34e5edefb.json",
+  "versions": [
+    {
+      "sha256": "330555fa62fbf1df4c3c63f108f7e36e71e05f1a9d1f6eee3c7d26f34e5edefb",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?CalcDisplayListHitTestMaskArray@DisplayObjContainer@@QEBAXPEAV?$Array@E@@AEBUPoint@@_N@Z",
+        "__security_cookie",
+        "?Reserve@?$Array@E@@QEAAXPEBX_K@Z",
+        "memset",
+        "?TransformByInverse@Matrix2x4@@QEBAXPEAUPoint@@AEBU2@@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}
