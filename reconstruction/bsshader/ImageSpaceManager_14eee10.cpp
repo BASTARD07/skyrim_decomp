@@ -17,7 +17,7 @@ inline void* operator new(std::size_t a_size)
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
-// Makes a blur effect of one radius, for the bright pass or for the whole image.
+// Makes a blur effect with its radius and its bright pass flag.
 inline ImageSpaceEffectBlur* MakeBlur(std::int32_t a_radius, bool a_brightPass)
 {
     ImageSpaceEffectBlur* blur = new ImageSpaceEffectBlur();
