@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141950000_1_o2.cpp:112 (the edge and its helpers)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_3_f2.cpp:7 (the corner order, the edge walk helpers)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14182adb0.cpp:52 resembles Vertex::isOrdered, and :95 Edge::isMaster (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; a comment there credits its edge helpers to the Havok SDK, the blocks adapted here carry no such comment)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14182adb0.cpp:52 resembles Vertex::isOrdered, and :95 Edge::isMaster (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; comments there credit the order of the corners and the edge helpers to the Havok SDK, the blocks adapted here carry no such comment)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141810000_d_o2.cpp:176 resembles Edge::nextIndex (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_9_o2.cpp:78 resembles Edge::next (the block was read while drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141959ee0.cpp:114 resembles Edge::start, and :119 Edge::end (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
