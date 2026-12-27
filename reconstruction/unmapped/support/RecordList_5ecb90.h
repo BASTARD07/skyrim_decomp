@@ -1,10 +1,10 @@
 // Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; skyrim_shared/saveload/SavedFormData_633120.h, unmapped/support/Obj5ecff0.h and unmapped/support/RecordList_5ec1e0.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted; RecordList::Record::Load and LineAt follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp; the rest is original reconstruction from the pinned image listing.
-// RecordList, Record, Input, lines, current, info, topic, quest, speaker, IsEnd, Load, ReadCount, ReadData, kNoSelection, ReadFormID, MemoryManager, BSSimpleList, Append, next, item, Obj5ecff0, TESForm, TESObjectREFR, TESQuest, TESTopic, TESTopicInfo: from unmapped/support/RecordList_5ec1e0.h, skyrim_shared/inventory/InventoryEntryData_227f70.h, unmapped/support/Obj5ecff0.h and skyrim_shared/saveload/SavedFormData_633120.h, labelled there
-// RecordList::Line, LookupFormByID, ReadForm, LineAt, a_head, a_index, a_source, a_formID, a_size, count, line, index, position, choice, formID, node, i: GUESS(low)
+// Code origin: adapted; RecordList::Record::Load, LineAt and NodeOf follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp; the rest is original reconstruction from the pinned image listing.
+// RecordList, Record, Input, lines, current, info, topic, quest, speaker, IsEnd, Load, ReadCount, ReadData, kNoSelection, ReadFormID, MemoryManager, Instance, Allocate, BSSimpleList, Append, next, item, Obj5ecff0, TESForm, TESObjectREFR, TESQuest, TESTopic, TESTopicInfo: from unmapped/support/RecordList_5ec1e0.h, skyrim_shared/inventory/InventoryEntryData_227f70.h, unmapped/support/Obj5ecff0.h and skyrim_shared/saveload/SavedFormData_633120.h, labelled there
+// RecordList::Line, LookupFormByID, ReadForm, LineAt, NodeOf, a_line, a_head, a_index, a_source, a_formID, a_size, count, line, index, position, choice, formID, node, i: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 resembles ReadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: RecordList::Record::Load and LineAt follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to the body named in the Sibling source line (CC0-1.0); ours is a short form written from the pinned image listing.
+// Adapted bodies: RecordList::Record::Load, LineAt and NodeOf follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to the body named in the Sibling source line (CC0-1.0); ours is a short form written from the pinned image listing.
 #pragma once
 
 #include <cstddef>
@@ -19,7 +19,7 @@ TESForm* LookupFormByID(std::uint32_t a_formID);  // callee at 0x1e5860
 // One line of a record, built by the constructor at 0x5ecff0.
 struct RecordList::Line : Obj5ecff0
 {
-    Line();                                    // 0x5ecff0
+    Line();                                    // callee at 0x5ecff0
     void Load(RecordList::Input* a_source);    // callee at 0x5ed270
 
     // A line comes from the game heap.
@@ -39,6 +39,17 @@ inline RecordList::Line* LineAt(BSSimpleList<RecordList::Line*>* a_head, std::in
             return node->item;
         }
         ++position;
+    }
+    return nullptr;
+}
+
+// The node of a list that holds the line, or null.
+inline BSSimpleList<RecordList::Line*>* NodeOf(BSSimpleList<RecordList::Line*>* a_head, const RecordList::Line* a_line)
+{
+    for (BSSimpleList<RecordList::Line*>* node = a_head; node && !RecordList::IsEnd(node); node = node->next) {
+        if (a_line == node->item) {
+            return node;
+        }
     }
     return nullptr;
 }

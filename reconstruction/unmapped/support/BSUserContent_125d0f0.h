@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers through BSUserContent.h; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// BSPlatform::BSUserContent, BSPlatform::TextPair, BSPlatform::ContentObject228, Function125e550: from BSUserContent.h, labelled there
+// BSPlatform::BSUserContent, BSPlatform::TextPair: from BSUserContent.h, labelled there
+// BSPlatform::BSUserContent::Function125e550, BSPlatform::ContentObject228: GUESS(low); the names and labels that BSUserContent.h and bscore/BSUserContent_584ba0.h give them
 // BSTArray: from bscore/BSTArray.h, labelled there; BSStringT_5f8e60: from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClearShared575d80, ClearShared1272350, a_array, a_release: GUESS(low) STANDIN; the two functions empty an array of shared pointers and give the storage back
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_0_f4_mbstarray.cpp:137 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -18,14 +19,14 @@ extern template BSTArray<BSPlatform::TextPair>::~BSTArray();
 void ClearShared575d80(BSTArray<std::shared_ptr<void>>& a_array, bool a_release);  // callee at 0x575d80
 void ClearShared1272350(BSTArray<std::shared_ptr<BSPlatform::ContentObject228>>& a_array, bool a_release);  // callee at 0x1272350
 
-// The two arrays of shared pointers empty themselves before their storage goes.
+// The array at 0x1B0 of the content empties itself before its storage goes.
 template <>
 inline BSTArray<std::shared_ptr<void>>::~BSTArray()
 {
     ClearShared575d80(*this, true);
 }
 
-// The same for the other array, whose elements are of another type.
+// The same for the array at 0x228, whose elements are of another type.
 template <>
 inline BSTArray<std::shared_ptr<BSPlatform::ContentObject228>>::~BSTArray()
 {

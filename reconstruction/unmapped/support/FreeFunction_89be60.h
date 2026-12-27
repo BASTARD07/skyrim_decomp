@@ -1,7 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; unmapped/support/FreeFunction_8c1190.h).
 // Code origin: adapted; Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function89be60, Span89be60, Goal89be60, Request89be60, Where89be60, Destination89be60, FlankDistantPath89be60: GUESS(low) STANDIN
+// FlankDistantPath89be60: EXE_RTTI STANDIN; recorded as CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>
+// Request89be60: EXE_RTTI STANDIN; the base recorded as CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>
+// Destination89be60: EXE_RTTI STANDIN; the base recorded as CombatPathDestinationLocation
+// Function89be60, Span89be60, Goal89be60, Where89be60: GUESS(low) STANDIN
 // a_owner, a_span, a_goal, a_where, a_flag, a_size, target, span, goal, start, end, radius, point, a_request, unk00, unk08, unk10, unk18, where, path: GUESS(low)
 // Path8c1190, Owner8c1190, TargetPtr8c1190, Point8c1190, GetAllocator8c1190: from unmapped/support/FreeFunction_8c1190.h, labelled there
 // Allocate, Function8da190, Function8d95e0: GUESS(low); declared in unmapped/support/FreeFunction_8c1190.h
@@ -19,7 +22,7 @@ struct Span89be60
 };
 static_assert(sizeof(Span89be60) == 0x1C, "Span89be60 size");
 
-// Sixteen bytes that are copied as one block; what they hold is not known.
+// Sixteen bytes whose meaning is not known.
 struct Goal89be60
 {
     std::uint64_t unk00;  // 00
@@ -64,6 +67,7 @@ static_assert(sizeof(Destination89be60) == 0x28, "Destination89be60 size");
 class FlankDistantPath89be60 : public Path8c1190, public Request89be60, public Destination89be60
 {
 public:
+    // A path of the owner with the request and the place.
     FlankDistantPath89be60(Owner8c1190* a_owner, const Request89be60& a_request, const Where89be60& a_where) :
         Path8c1190(a_owner), Request89be60(a_request), Destination89be60(a_where)
     {}
