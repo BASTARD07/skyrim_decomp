@@ -1,7 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; one Fallout 4 sibling file named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp resembles Iterator::operator++ (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function810470, NameRef_810470, SaveBuffer_810470, KeyObj_810470, HashMap_810470, Owner_810470: GUESS(low)
+// a_buf, a_count, a_data, a_end, a_entry, a_flags, a_iter, a_key, a_last, a_name, a_offset, a_rhs, a_self, a_size, found, it, key, offset, table: GUESS(low) STANDIN; placeholder names
+// text, unk00, capacity, freeCount, unk0C, unk10, unk18, entries, Entry, first, second, next, Iterator, entry, last, map08, base30, unk38, tail40: GUESS(low)
+// Begin, Count, End, FirstUsedEntry, GetAt, GetName, IsEmpty, Save, SaveDataEndian, Slot00, Slot01, Slot02, Slot03, WriteCount, WriteName: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,11 +26,11 @@ struct SaveBuffer_810470
 struct KeyObj_810470
 {
     virtual void                  Slot00();                                                    // 00
-    virtual void                  Slot08();                                                    // 08
-    virtual void                  Slot10();                                                    // 10
-    virtual void                  Slot18();                                                    // 18
-    virtual const NameRef_810470* GetName();                                                   // 20
-    virtual void                  Save(SaveBuffer_810470* a_buf, std::uint8_t* a_data);        // 28
+    virtual void                  Slot01();                                                    // 01
+    virtual void                  Slot02();                                                    // 02
+    virtual void                  Slot03();                                                    // 03
+    virtual const NameRef_810470* GetName();                                                   // 04
+    virtual void                  Save(SaveBuffer_810470* a_buf, std::uint8_t* a_data);        // 05
 };
 
 struct HashMap_810470
