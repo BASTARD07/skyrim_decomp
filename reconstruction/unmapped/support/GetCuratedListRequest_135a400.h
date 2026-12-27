@@ -8,6 +8,7 @@
 // CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
 // ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, AsHttpResponse, Function133fbb0, Get, IsError, JsonMessage, JsonState, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
 // kMissingError, FindJson_13e6bd0: from unmapped/support/JsonText.h, labelled there
+// HttpResponse_GetData: from unmapped/support/FreeFunction_13e05f0.h, labelled there
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
 // a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, position, result, state, value: GUESS(low) STANDIN; placeholder names
 #pragma once

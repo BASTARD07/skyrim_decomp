@@ -1,7 +1,6 @@
 // Source exposure: mixed (community headers; this project's units for 0x262530 and 0x28d7f0; sibling sources through those units; the pinned image listing).
 // Code origin: QueueModels is adapted from TESObjectWEAP_28d7f0::QueueModelsImpl of the merged TESObjectWEAP_28d7f0.cpp; the classes are written from the community headers and the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:747 (BGSExplosion::QueueModelsImpl there; reached through BGSHazard_262530.cpp)
-// arQueued, aePriority, apParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: QueueModels follows TESObjectWEAP_28d7f0::QueueModelsImpl of the merged TESObjectWEAP_28d7f0.cpp, which follows a CC0-1.0 sibling.
