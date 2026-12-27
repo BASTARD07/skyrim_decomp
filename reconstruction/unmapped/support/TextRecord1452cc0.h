@@ -23,7 +23,7 @@
 #include "TextRecord13fb1e0.h"
 #include "TextRecord1452890.h"
 
-// noexcept: as the move in the class template of GrowingText.h, which this repeats.
+// noexcept: the terminate state in the exception data of 0x14524f0; the class template says the same.
 template <>
 GrowingText<400>::GrowingText(GrowingText<400>&& other) noexcept;  // callee at 0x14524f0
 
