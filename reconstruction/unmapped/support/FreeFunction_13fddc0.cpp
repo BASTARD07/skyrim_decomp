@@ -9,7 +9,7 @@
 void Function13fddc0(void* context, Container_13fddc0* container, void** outResult, void* userData)
 {
     Visitor_13fddc0 visitor;
-    visitor.vtable = gVisitorVtbl_13fddc0;
+    visitor.name = gVisitorName_13fddc0;
     visitor.context = context;
     visitor.outResult = outResult;
     visitor.userData = userData;

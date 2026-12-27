@@ -58,8 +58,7 @@ struct PlayParams
 {
     std::int32_t unknown00;  // 00
     std::uint8_t unknown04;  // 04
-    std::uint16_t unk05;  // 05
-    std::uint8_t unk07;  // 07
+    std::uint8_t unknown05[3];  // 05
     std::int32_t unknown08;  // 08
     std::uint32_t unk0C;  // 0C
 };

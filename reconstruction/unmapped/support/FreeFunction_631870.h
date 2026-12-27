@@ -42,8 +42,7 @@ struct Slot_631870
     Slot_631870* next;
 };
 
-// C linkage, so that no exception state is tracked for this call.
-extern "C" void DestroyValue_631870(Entry_631870* entry, std::uint32_t* value);
+void DestroyValue_631870(Entry_631870* entry, std::uint32_t* value) noexcept;
 
 struct Object_631870
 {

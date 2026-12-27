@@ -6,8 +6,8 @@
 
 #include "FreeFunction_9bbca0.h"
 
-// Obtains storage from the global memory manager for new-expressions in this unit.
-inline void* operator new(std::size_t size) {
+// Obtains storage for this worker from the global memory manager.
+inline void* WorkerObj_9bbca0::operator new(std::size_t size) throw() {
     if (g_memState_9bbca0 != 2u) {
         InitMem_9bbca0(&g_memMgr_9bbca0, &g_memState_9bbca0);
     }

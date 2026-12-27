@@ -23,6 +23,7 @@ struct WorkerObj_9bbca0;
 void SubmitWork_9bbca0(WorkerObj_9bbca0* worker, void* item, std::uint32_t flags);
 
 struct WorkerObj_9bbca0 {
+    static void* operator new(std::size_t size) throw();
     std::uint8_t unk00[0x58];
 
     WorkerObj_9bbca0(void* arg1, void* arg2, bool flag3, std::uint32_t count4, std::uint32_t cap5);

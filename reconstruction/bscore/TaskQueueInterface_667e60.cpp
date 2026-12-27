@@ -6,30 +6,24 @@
 #include <cstddef>
 #include <intrin.h>
 
-// PackedTaskData, BSPackedTask, data, integer, pointer: STANDIN GUESS(low)
-union PackedTaskData
-{
-    std::uint32_t integer;
-    void* pointer;
-};
-
+// BSPackedTask, kind, target, payload, remaining: STANDIN GUESS(low)
+// Task kind 8 carries one retained target and one newly constructed payload.
+struct Unk_7ef890;
 struct BSPackedTask
 {
-    PackedTaskData data[16];
+    std::uint32_t kind;
+    TaskReference* target;
+    Unk_7ef890* payload;
+    std::uint64_t remaining[13];
 };
+static_assert(sizeof(BSPackedTask) == 0x80, "packed task size");
 
 // TaskReference, unknown, refCount: STANDIN GUESS(low)
 struct TaskReference
 {
     std::uint8_t unknown[0x28];
-    volatile long refCount;
+    volatile long refCount;  // volatile: used by the interlocked retain
 };
-
-// MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low)
-extern std::uint32_t MemMgrGuard_369ac98;
-extern std::uint8_t MemMgrInst_369a810[1];
-void MemMgrEnsure_cde810(void* a_self, std::uint32_t* a_state);
-void* MemMgrAlloc_cde250(void* a_self, std::size_t a_size, std::uint32_t a_align, bool a_alignReq);
 
 // Unk_7ef890, unknown: STANDIN GUESS(low)
 struct Unk_7ef890
@@ -38,9 +32,9 @@ struct Unk_7ef890
     static void* operator new(std::size_t a_size) throw()
     {
         if (MemMgrGuard_369ac98 != 2u) {
-            MemMgrEnsure_cde810(MemMgrInst_369a810, &MemMgrGuard_369ac98);
+            MemMgrEnsure_cde810(&MemMgrInst_369a810, &MemMgrGuard_369ac98);
         }
-        return MemMgrAlloc_cde250(MemMgrInst_369a810, a_size, 0u, false);
+        return MemMgrAlloc_cde250(&MemMgrInst_369a810, a_size, 0u, false);
     }
     Unk_7ef890(void* a_argument);
     std::uint8_t unknown[0x90];
@@ -49,12 +43,12 @@ struct Unk_7ef890
 void TaskQueueInterface::Function667e60(TaskReference* a_target, void* a_argument)
 {
     BSPackedTask task;
-    task.data[0].integer = 8;
-    task.data[1].pointer = a_target;
+    task.kind = 8;
+    task.target = a_target;
     if (a_target) {
         // Retain the target while the queued task owns it.
         _InterlockedIncrement(&a_target->refCount);
     }
-    task.data[2].pointer = new Unk_7ef890(a_argument);
+    task.payload = new Unk_7ef890(a_argument);
     QueueIfActive(task);
 }

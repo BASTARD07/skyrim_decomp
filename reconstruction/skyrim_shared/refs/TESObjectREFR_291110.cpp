@@ -5,25 +5,26 @@
 // Adapted bodies: none
 #include "TESObjectREFR_291110.h"
 
-bool TESObjectREFR::Function291110()
+// Reports whether an attached reference carries the flag of its 0xA5 record; a null reference does not.
+bool TESObjectREFR::Function291110(TESObjectREFR* a_ref)
 {
-    if (!this) {
+    if (!a_ref) {
         return false;
     }
     if (g_loadedGridCount207b628 > g_gridsToLoad2079eb0) {
         return true;
     }
-    if (!parentCell) {
+    if (!a_ref->parentCell) {
         return true;
     }
-    const std::uint8_t attached = static_cast<std::uint8_t>((parentCell->cellFlags >> 13) & 1u);
+    const std::uint8_t attached = static_cast<std::uint8_t>((a_ref->parentCell->cellFlags >> 13) & 1u);
     if (attached == 0) {
         return true;
     }
-    if (vtable->GetFullLODRef(this)) {
+    if (a_ref->GetFullLODRef()) {
         return true;
     }
-    ExtraDataList* extra = static_cast<ExtraDataList*>(extraList.GetByType(0xA5));
+    BSExtraData* extra = a_ref->extraList.GetByType(0xA5);
     if (!extra) {
         return false;
     }
