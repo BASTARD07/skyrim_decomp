@@ -240,7 +240,7 @@ public:
 
 // Gives a shader its own name, the name of its file and the names of its pixel constants. The list gets room for all the names it is given before the first is added.
 template <class Shader, class... Names>
-void SetNames(Shader& a_shader, const char* a_name, const char* a_originalShaderName, const Names&... a_constants)
+inline void SetNames(Shader& a_shader, const char* a_name, const char* a_originalShaderName, const Names&... a_constants)
 {
     a_shader.name = a_name;
     a_shader.originalShaderName = a_originalShaderName;
@@ -254,7 +254,7 @@ void SetNames(Shader& a_shader, const char* a_name, const char* a_originalShader
 
 // Adds the names of a shader's vertex constants in the same way.
 template <class Shader, class... Names>
-void AddVertexConstants(Shader& a_shader, const Names&... a_constants)
+inline void AddVertexConstants(Shader& a_shader, const Names&... a_constants)
 {
     const std::uint32_t used = a_shader.vsConstantNames.iSize;
     const std::uint32_t capacity = a_shader.vsConstantNames.iAllocSize;
@@ -265,7 +265,7 @@ void AddVertexConstants(Shader& a_shader, const Names&... a_constants)
 
 // Sets up a shader that copies an image and takes no constants. The number of texture slots, the file, the texture and the value of unk130 are the same for all of them.
 template <class Shader>
-void SetUpCopy(Shader& a_shader, const char* a_name)
+inline void SetUpCopy(Shader& a_shader, const char* a_name)
 {
     a_shader.effectTextures.SetSize(2);
     a_shader.name = a_name;
