@@ -1187,6 +1187,7 @@ public:
     bool                          Function86b3d0(TESObjectREFR* a_target, float a_distance);  // callee at 0x86b3d0
     bool                          IsOnMount() const;                                      // callee at 0x285a30
     bool                          GetMount(NiPointer<Actor>& a_outMount);                 // compared: 0x6d3890
+    bool                          Function6d32c0(NiPointer<Actor>& a_outActor);           // compared: 0x6d32c0
     bool                          Function6c8d50();                                       // compared: 0x6c8d50
     bool                          CanSkipActorUpdate();                                   // callee at 0x675840
     void                          Process(float a_delta);                                 // callee at 0x679d50
