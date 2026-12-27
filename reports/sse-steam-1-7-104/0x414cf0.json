@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "60d13769f1883caa771e2f6997a2864a1d024a8710e50e8ceff4753dae51a69d",
+        "object_sha256": "218248aec9199622f80482e6bbf15c4a743f917b921983e32f5162e37213be32",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -36,6 +36,7 @@
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BaseFormComponent.h",
           "reconstruction/gamebryo/nimain/NiColor_ef2e80.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/sky/Sky_414cf0.cpp",
           "reconstruction/skyrim_shared/sky/Sky_414cf0.h",
@@ -45,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fe6b0f2c65a86b79c7145209de1cab0a79d2fee2",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "c79e1d69a14c777ba3fe7afafabb184fa2753d20",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52034204784,
+    "run_id": 52058604022,
     "rva": "0x414cf0",
     "schema": 2,
-    "source_sha256": "0b088999d637090430232e5bd5a024708574208c1978a648c5dc22c5c768003f",
+    "source_sha256": "ea9db2e86da32961d460a7dbdc460c660a6a1ab6c39c6a9e369672ff8daad056",
     "status": "pass",
     "symbols": [
       "?SetColor@Sky@@QEBAXAEAUNiColor@@PEAUCOLOR_BLEND@1@M@Z"
@@ -101,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e16a057567e7851219c9f0089c5f3303b3f98cb8d4129f752ce5d4baea6e93d7",
           "code_sections": 1,
-          "object_sha256": "60d13769f1883caa771e2f6997a2864a1d024a8710e50e8ceff4753dae51a69d"
+          "object_sha256": "218248aec9199622f80482e6bbf15c4a743f917b921983e32f5162e37213be32"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/sky/Sky_414cf0.cpp",
-          "source_revision": "0b088999d637090430232e5bd5a024708574208c1978a648c5dc22c5c768003f"
+          "source_revision": "ea9db2e86da32961d460a7dbdc460c660a6a1ab6c39c6a9e369672ff8daad056"
         },
         "symbol_map_sha256": "9e9f0726b8b50e4c06bce0c440dc235a53a01b40f0d8e04ad94756b29b05633b",
         "target": {
@@ -185,7 +186,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/sky/Sky_414cf0.cpp",
-    "digest": "0b088999d637090430232e5bd5a024708574208c1978a648c5dc22c5c768003f",
+    "digest": "ea9db2e86da32961d460a7dbdc460c660a6a1ab6c39c6a9e369672ff8daad056",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -194,6 +195,7 @@
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BaseFormComponent.h",
       "reconstruction/gamebryo/nimain/NiColor_ef2e80.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/sky/Sky_414cf0.cpp",
       "reconstruction/skyrim_shared/sky/Sky_414cf0.h",

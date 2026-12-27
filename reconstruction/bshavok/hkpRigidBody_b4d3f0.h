@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names and sibling declarations through the shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpRigidBody, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpWorld::criticalOperationsLockCount, hkpRigidBody::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// type, SetMotionTypeOperation, body, motionType, preferredActivation, collisionFilterUpdate, QueueOperation, unk010, UpdateSolver, UpdateBody, SetMotionType, SetMotionTypeNow: GUESS(low); offsets and sizes are from the listing
-// WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
+// hkpRigidBody: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpShapeModifier, UpdateShape, hkpRigidBody::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetMotionTypeOperation, body, motionType, preferredActivation, collisionFilterUpdate, UpdateSolver, UpdateBody, SetMotionType, SetMotionTypeNow: GUESS(low); offsets and sizes are from the listing
+// WorldOperation, hkpWorld: declared and labelled in WorldOperation_b65f20.h and hkpWorld_b65f20.h
 // Bases left out: hkpRigidBody (hkpEntity, hkpWorldObject)
-// PrepareBuffer, FinishBuffer_b4b750, a_world, a_shape, dispatcher, unkE0, unk18, buffer, unk88: GUESS(low)
+// PrepareBuffer, FinishBuffer_b4b750, a_world, a_shape, unk18, shape, unk28, buffer, unk88, a_modifier, RefreshShape_b4d4a0, a_bounds: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,11 +16,8 @@
 #include "IndexedVertex_b3b540.h"
 #include "hkpBvTreeStreamAgent_c7f530.h"
 #include "hkpCollisionDispatcher_b361f0.h"
-
-struct WorldOperation
-{
-    std::uint8_t type;  // 00
-};
+#include "WorldOperation_b65f20.h"
+#include "hkpWorld_b65f20.h"
 
 struct SetMotionTypeOperation : public WorldOperation
 {
@@ -31,17 +28,7 @@ struct SetMotionTypeOperation : public WorldOperation
 };
 
 class hkpRigidBody;
-
-class hkpWorld : public hkReferencedObject
-{
-public:
-    void QueueOperation(const WorldOperation& a_operation);  // callee at 0xb5c280
-
-    std::uint8_t unk010[0xC8];                 // 010
-    hkpCollisionDispatcher* dispatcher;           // 0D8
-    std::uint8_t unkE0[0x18];                  // 0E0
-    std::int32_t criticalOperationsLockCount;  // 0F8
-};
+class hkpShapeModifier;
 
 void UpdateSolver(hkpWorld* a_world, hkpRigidBody* a_body);  // callee at 0xb6a420
 void UpdateBody(hkpRigidBody* a_body);                       // callee at 0xb68560
@@ -52,11 +39,15 @@ public:
     void SetMotionType(std::uint8_t a_motionType, std::uint8_t a_preferredActivation, std::uint8_t a_collisionFilterUpdate);
     void SetMotionTypeNow(std::uint8_t a_motionType, std::uint8_t a_preferredActivation, std::uint8_t a_collisionFilterUpdate);  // callee at 0xb60eb0
 
+    int UpdateShape(hkpShapeModifier* a_modifier);
+    void RefreshShape_b4d4a0(hkpShape* a_shape, hkAabb& a_bounds);
     void PrepareBuffer(const hkpWorld* a_world, const CollectionShape* a_shape);
     void FinishBuffer_b4b750();
 
     hkpWorld* world;           // 10
-    std::uint8_t unk18[0x38];  // 18
+    std::uint8_t unk18[0x8];   // 18
+    hkpShape* shape;           // 20
+    std::uint8_t unk28[0x28];  // 28
     VertexIndexBuffer buffer;  // 50
     std::uint8_t unk88[0xD8];  // 88
     std::uint8_t motionType;   // 160

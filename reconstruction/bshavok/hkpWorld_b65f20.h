@@ -4,7 +4,8 @@
 // hkpShapePhantom, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::criticalOperationsLockCount, hkpWorld::blockExecutingPendingOperations, hkpWorld::pendingOperationQueueCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::pendingOperations: CRASHLOGGER_PDB(59818@2026.10.24)
-// UnlockCriticalOperations, Functionb5e5d0, Functionb6a840, Functionb5e430, ExecutePendingBodyOperations, ExecutePendingOperations, QueueOperation, unk010, pendingBodyOperations, unk0FC, unk101: GUESS(low); offsets and sizes are from the listing
+// hkpCollisionDispatcher: declared and labelled in hkpCollisionDispatcher_b361f0.h
+// dispatcher, unkE0, UnlockCriticalOperations, Functionb5e5d0, Functionb6a840, Functionb5e430, ExecutePendingBodyOperations, ExecutePendingOperations, QueueOperation, unk010, pendingBodyOperations, unk0FC, unk101: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -12,7 +13,9 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+#include "WorldOperation_b65f20.h"
 
+class hkpCollisionDispatcher;
 class hkpShapePhantom;
 class hkpWorld : public hkReferencedObject
 {
@@ -40,7 +43,9 @@ public:
     void ExecutePendingOperations();                       // callee at 0xb5c400
     void QueueOperation(const WorldOperation& a_operation);  // callee at 0xb5c280
 
-    std::uint8_t unk010[0xE0];                     // 010
+    std::uint8_t unk010[0xC8];                   // 010
+    hkpCollisionDispatcher* dispatcher;          // 0D8
+    std::uint8_t unkE0[0x10];                    // 0E0
     std::int32_t pendingBodyOperations;            // 0F0
     std::int32_t pendingOperations;                // 0F4
     std::int32_t criticalOperationsLockCount;      // 0F8

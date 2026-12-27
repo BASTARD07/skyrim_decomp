@@ -8,6 +8,7 @@
 // AddConstraint, unk10, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Cleanup, UpdateShapeCollectionFilter: GUESS(low); offsets and sizes are from the listing
 // CollisionDetail: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
+// RemoveConstraint, a_constraint: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,6 +25,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void AddConstraint();
+    virtual void RemoveConstraint(hkReferencedObject* a_constraint);  // 04
 
     void* unk10;  // 10
 };

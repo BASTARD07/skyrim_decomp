@@ -27,7 +27,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9e2979b75b9f6b2898177bfd342655c240a954142e206fe9c661bcf2f99e147f",
+        "object_sha256": "6c07f7cdae2a62c856aa92e7d91b34c7452af713a6e441a6084650b71cabc4d8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/TrackingAllocator_c77070.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ba0676334794de804fe15b5156b3689ac7e77ee2",
+    "base_sha": "3dbc78bcddc10e716e12b75e726248cec5d4c382",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "495d427682199a7526b573e2fb5ae464e3f84d19",
+    "head_sha": "406ef15bf0abfbbe80d38374d7912f888a276303",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52059378606,
+    "run_id": 52063053099,
     "rva": "0xc77a20",
     "schema": 2,
-    "source_sha256": "65c89b7b1a4ff3aaee5f09612217a5f89bb8650853bd8817b6213489714bbffa",
+    "source_sha256": "d19ed6f9c68d46b4b3f9289ec64d86cee8609f9fca42d2fc071b9e91bc3e0239",
     "status": "pass",
     "symbols": [
       "?Record@TrackingAllocator@@QEAAPEBXPEBXH@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "46775adf0d3e08432960eb7b6be623c253c4ef07185689706930104913b0ab3d",
           "code_sections": 1,
-          "object_sha256": "9e2979b75b9f6b2898177bfd342655c240a954142e206fe9c661bcf2f99e147f"
+          "object_sha256": "6c07f7cdae2a62c856aa92e7d91b34c7452af713a6e441a6084650b71cabc4d8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/TrackingAllocator_c77a20.cpp",
-          "source_revision": "65c89b7b1a4ff3aaee5f09612217a5f89bb8650853bd8817b6213489714bbffa"
+          "source_revision": "d19ed6f9c68d46b4b3f9289ec64d86cee8609f9fca42d2fc071b9e91bc3e0239"
         },
         "symbol_map_sha256": "25ddc81591797dedec2d97297800934feff849f9b37f01090f540474192bfced",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/TrackingAllocator_c77a20.cpp",
-    "digest": "65c89b7b1a4ff3aaee5f09612217a5f89bb8650853bd8817b6213489714bbffa",
+    "digest": "d19ed6f9c68d46b4b3f9289ec64d86cee8609f9fca42d2fc071b9e91bc3e0239",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/TrackingAllocator_c77070.h",
