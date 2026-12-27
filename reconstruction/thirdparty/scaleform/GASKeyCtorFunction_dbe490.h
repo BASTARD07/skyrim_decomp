@@ -6,6 +6,7 @@
 // GFxKeyboardState, GFxKeyboardState::IListener, OnKeyDown, OnKeyUp, Update, a_sc, a_code, a_ascii, a_charCode, a_keyboardIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the class is declared again because the views of it on main have no listener
 // GASKeyCtorFunction::LastKey, code, ascii, charCode, GASKeyCtorFunction::kKeyboardCount, GASKeyCtorFunction::lastKeys, GASKeyCtorFunction::movieRoot: GUESS(low); the members by how the class's own Update (0xdbf5b0) fills them
 // Functiondbf350, g_functions1a354c0, the g_text names declared here, a_context, a_movieRoot: GUESS(low)
+// GASCFunctionObject, GASStringContext, NameFunction, MemberFlags, AddConstMembersd1d920: from thirdparty/scaleform/GASPrototypeBase.h; GFxMovieRoot: from thirdparty/scaleform/GFxMovieRoot_d52040.h; labelled there
 // Adapted bodies: GASKeyCtorFunction::GASKeyCtorFunction follows GASStageCtorFunction::GASStageCtorFunction of the merged thirdparty/scaleform/GASStageCtorFunction_daff60.cpp (CC0-1.0)
 #pragma once
 
