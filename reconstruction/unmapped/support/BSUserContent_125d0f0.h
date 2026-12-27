@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers through BSUserContent.h; the pinned image listing; the image's run-time type information; a sibling resemblance found by the origin check).
+// Source exposure: mixed (community headers through BSUserContent.h; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// BSPlatform::BSUserContent, BSPlatform::TextPair, BSPlatform::ContentObject228, Function125e550, BSTArray, BSStringT_5f8e60: from BSUserContent.h, labelled there
+// BSPlatform::BSUserContent, BSPlatform::TextPair, BSPlatform::ContentObject228, Function125e550: from BSUserContent.h, labelled there
+// BSTArray: from bscore/BSTArray.h, labelled there; BSStringT_5f8e60: from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClearShared575d80, ClearShared1272350, a_array, a_release: GUESS(low) STANDIN; the two functions empty an array of shared pointers and give the storage back
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_0_f4_mbstarray.cpp:137 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports BSTArray::~BSTArray as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_0_f4_mbstarray.cpp:137 (CC0-1.0)
