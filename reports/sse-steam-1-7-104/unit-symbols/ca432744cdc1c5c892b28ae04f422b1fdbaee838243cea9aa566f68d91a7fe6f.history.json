@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca432744cdc1c5c892b28ae04f422b1fdbaee838243cea9aa566f68d91a7fe6f.json",
+  "versions": [
+    {
+      "sha256": "ca432744cdc1c5c892b28ae04f422b1fdbaee838243cea9aa566f68d91a7fe6f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSUserContent@BSPlatform@@QEAA@AEBV01@@Z",
+        "??_7BSUserContent@BSPlatform@@6B@",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "??0NumberedText@BSPlatform@@QEAA@AEBU01@@Z",
+        "??0TextPairKey@BSPlatform@@QEAA@AEBU01@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0?$BSTArray@UTextPair@BSPlatform@@VBSTArrayHeapAllocator@@@@QEAA@AEBV0@@Z",
+        "??1BSString@@QEAA@XZ",
+        "??1NumberedText@BSPlatform@@QEAA@XZ",
+        "??1TextPairKey@BSPlatform@@QEAA@XZ",
+        "??1?$shared_ptr@X@std@@QEAA@XZ",
+        "??1?$BSTArray@V?$shared_ptr@VContentObject1B0@BSPlatform@@@std@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@MVBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@VBSString@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@UTextPair@BSPlatform@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@IVBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@V?$shared_ptr@VContentObject228@BSPlatform@@@std@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
