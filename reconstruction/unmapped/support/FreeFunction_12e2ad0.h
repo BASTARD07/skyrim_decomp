@@ -14,9 +14,7 @@
 // Response13cd230, Submit_13485b0, callback, client: GUESS(low) STANDIN; declared in the included FreeFunction_1320610.h and ServiceRequest_13cd230.h
 // Unk_03, Unk_04, a_request, a_result: GUESS(low)
 // a_platforms: GUESS(low)
-// Service_12e8b90, Clone, service, Callback, HttpResponseInfo: from unmapped/support/Callback.h, labelled there
-// UniquePtr: from unmapped/support/UniquePtr.h, labelled there
-// ServiceRequestBase: from unmapped/support/ServiceRequest.h, labelled there
+// Service_12e8b90, Clone, service, Callback, HttpResponseInfo, UniquePtr, ServiceRequestBase: from unmapped/support/Callback.h, unmapped/support/UniquePtr.h and unmapped/support/ServiceRequest.h, labelled there
 // Params: GUESS(low); the parameter block of the callback
 #pragma once
 

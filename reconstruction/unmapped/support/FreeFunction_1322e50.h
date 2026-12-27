@@ -6,7 +6,7 @@
 // EmailCallback: GUESS(low); a short name for the callback type
 // FailRequest_131f630: GUESS(low)
 // EmailSessionRequest13bd280: GUESS(low) STANDIN; this unit's stand-in for the request whose constructor is at 0x13bd280, named by that address
-// g_noSession_3358f98: from unmapped/support/FreeFunction_1320610.h, labelled there
+// g_noSession_3358f98, Service_12e8b90, Clone, service, Callback, HttpResponseInfo, UniquePtr, ServiceRequestBase, IsReady_12fce70, Submit_13485b0, kNotReady, kNoSession, Session, client: from unmapped/support/FreeFunction_1320610.h, unmapped/support/Callback.h, unmapped/support/UniquePtr.h and unmapped/support/ServiceRequest.h, labelled there
 // Function1322e50, a_session, a_service, a_callback, a_result: GUESS(low)
 // ServiceRequest: from the included headers, labelled there
 // MakeRequest, callback, memory, session: GUESS(low); declared in the included FreeFunction_1322c70.h
@@ -14,11 +14,7 @@
 // Unk_03, Unk_04: GUESS(low)
 // CloneForService, FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included FreeFunction_1322c70.h
 // bnet: EXE_RTTI; the namespace of the class names in the image
-// Service_12e8b90, Clone, service, Callback, HttpResponseInfo: from unmapped/support/Callback.h, labelled there
-// UniquePtr: from unmapped/support/UniquePtr.h, labelled there
-// ServiceRequestBase: from unmapped/support/ServiceRequest.h, labelled there
 // Params: GUESS(low); the parameter block of the callback
-// IsReady_12fce70, Submit_13485b0, kNotReady, kNoSession, Session, client: from unmapped/support/FreeFunction_1320610.h, labelled there
 #pragma once
 
 #include <cstddef>
