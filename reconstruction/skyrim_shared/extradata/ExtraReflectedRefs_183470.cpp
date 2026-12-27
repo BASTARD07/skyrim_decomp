@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through ExtraDataList_162c40.h, the sources those headers name).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the included header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x183470 ExtraReflectedRefs::RemoveReference
