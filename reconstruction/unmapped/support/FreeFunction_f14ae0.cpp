@@ -10,40 +10,38 @@
 #include "FreeFunction_f14ae0.h"
 
 // 0xf14ae0
-// Quicksort of the index array by value, largest value first; the pivot leaves a hole that the two scans fill.
-void Functionf14ae0(IndexSorter_f14ae0* sorter, int begin, int end)
+// Quicksort of the index array by value, largest value first: the pivot leaves a hole that the two scans fill in turn,
+// then the parts on both sides of it are sorted.
+void Functionf14ae0(IndexSorter_f14ae0* sorter, int left, int right)
 {
-    std::uint32_t left = begin;
-    std::uint32_t right = end;
-    for (;;) {
-        int lo = left;
-        int hi = right;
-        std::uint16_t pivot = sorter->indexes[left];
-        float pivotValue = sorter->values[pivot];
-        while (static_cast<int>(left) < static_cast<int>(right)) {
-            while (pivotValue >= sorter->values[sorter->indexes[right]] && static_cast<int>(left) < static_cast<int>(right)) {
-                --right;
-            }
-            if (left != right) {
-                sorter->indexes[left] = sorter->indexes[right];
-                ++left;
-            }
-            while (pivotValue <= sorter->values[sorter->indexes[left]] && static_cast<int>(left) < static_cast<int>(right)) {
-                ++left;
-            }
-            if (left != right) {
-                sorter->indexes[right] = sorter->indexes[left];
-                --right;
-            }
+    int firstLeft = left;
+    int firstRight = right;
+    std::uint16_t pivot = sorter->indexes[left];
+    float pivotValue = sorter->values[pivot];
+    while (left < right) {
+        while (pivotValue >= sorter->values[sorter->indexes[right]] && left < right) {
+            --right;
         }
-        sorter->indexes[left] = pivot;
-        right = hi;
-        if (lo < static_cast<int>(left)) {
-            Functionf14ae0(sorter, lo, left - 1);
+        if (left != right) {
+            sorter->indexes[left] = sorter->indexes[right];
+            ++left;
         }
-        if (hi <= static_cast<int>(left)) {
-            return;
+        while (pivotValue <= sorter->values[sorter->indexes[left]] && left < right) {
+            ++left;
         }
-        ++left;
+        if (left != right) {
+            sorter->indexes[right] = sorter->indexes[left];
+            --right;
+        }
+    }
+    sorter->indexes[left] = pivot;
+    int middle = left;
+    left = firstLeft;
+    right = firstRight;
+    if (left < middle) {
+        Functionf14ae0(sorter, left, middle - 1);
+    }
+    if (right > middle) {
+        Functionf14ae0(sorter, middle + 1, right);
     }
 }

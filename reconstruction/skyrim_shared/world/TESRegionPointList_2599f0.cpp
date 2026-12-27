@@ -12,7 +12,7 @@
 
 // 0x2599f0
 // Takes every point off the list, freeing those the list owns, empties the bounds and frees the last result.
-// NOTE: original sets the count to 0 after the loop, which ends only when the count is 0.
+// NOTE: original sets the count to 0 once more after the loop, which has already counted it down.
 TESRegionPointList::~TESRegionPointList()
 {
     while (count > 0) {

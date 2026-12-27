@@ -6,7 +6,7 @@
 // point, dist, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // first: GUESS(low)
 // TESRegionPoint, TESRegionScaleResult, TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count: from skyrim_shared/world/TESRegion_24fc50.h, labelled there
-// NiPoint2, BSSimpleList, RemoveHead: from NiPoint3_2dfa60.h and BSSimpleList_2e6870.h, labelled there
+// NiPoint2, BSSimpleList, GetItem, RemoveHead: from NiPoint3_2dfa60.h and BSSimpleList_2e6870.h, labelled there
 #pragma once
 
 #include "skyrim_shared/world/TESRegion_24fc50.h"
