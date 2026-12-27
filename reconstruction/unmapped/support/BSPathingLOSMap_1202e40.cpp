@@ -50,6 +50,7 @@ bool BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex(std::uint32_t uiInde
 // Finds the navmesh and triangle of the first unseen running index that has one; false when there is none.
 bool BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh_1202e40>& spNavmesh, std::uint16_t& rusTri) const
 {
+    // Without navmeshes no index has a triangle, so the walk over all of them is saved.
     if (navmeshCount == 0) {
         return false;
     }
