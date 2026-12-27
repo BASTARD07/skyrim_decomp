@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation code through hkbBlenderGenerator names; hkbSequence_b1a5e0.h and HavokArrayCopy.h, labelled there; the pinned image listing).
+// Source exposure: mixed (sibling decompilation code through hkbSequence_b1a5e0.h and HavokArrayCopy.h; their CommonLibSSE-NG declarations and CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -7,15 +7,13 @@
 // CI hash: 0xb1a5e0 ?getInternalState@hkbSequence@@QEBAXAEAVhkReferencedObject@@@Z
 // Adapted bodies: none.
 // HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
+// hkbSequence, getInternalState, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4, a_state: from bshavok/hkbSequence_b1a510.h, labelled there
+// hkbSequenceInternalState, nextSampleEvents, nextSampleReals, nextSampleBools, nextSampleInts, time, isEnabled: from bshavok/hkbSequenceInternalState_adf670.h, labelled there
 // state: GUESS(low)
 #include "hkbSequence_b1a5e0.h"
 
 #include "HavokArrayCopy.h"
 
-// Source exposure: mixed (sibling decompilation code through hkbBlenderGenerator names; hkBool.h, hkReferencedObject_aa26b0.h, hkArray.h and HavokArrayCopy.h, labelled there; the pinned image listing).
-// Code origin: original declarations from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbSequence, hkbSequenceInternalState: EXE_RTTI STANDIN; partial views, only what these functions need is declared
 void hkbSequence::getInternalState(hkReferencedObject& a_state) const
 {
     hkbSequenceInternalState& state = static_cast<hkbSequenceInternalState&>(a_state);

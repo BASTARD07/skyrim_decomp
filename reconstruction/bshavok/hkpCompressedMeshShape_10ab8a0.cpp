@@ -1,11 +1,11 @@
-// Source exposure: mixed (hkpCompressedMeshShape_10abb30.h and HavokArrayCopy.h, labelled there; the pinned image listing).
-// Code origin: written from the pinned image listing in the form of the accepted hkpCompressedMeshShape_10abb30.cpp; names as labelled in the header.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (hkpCompressedMeshShape_10ab8a0.h and HavokArrayCopy.h, labelled there; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10ab8a0 hkpCompressedMeshShape::Chunk::operator=
 // CI hash: 0x10ab8a0 ??4Chunk@hkpCompressedMeshShape@@QEAAAEAV01@AEBV01@@Z
-// Adapted bodies: hkpCompressedMeshShape::Chunk::operator= follows ConvexPiece::operator= of hkpCompressedMeshShape_10abb30.cpp
-// Labels: hkpCompressedMeshShape_10abb30.h.
+// Adapted bodies: none.
+// hkpCompressedMeshShape, Chunk, operator=, a_rhs, offset, vertices, indices, stripLengths, weldingInfo, materialInfo, reference, transformIndex: from bshavok/hkpCompressedMeshShape_10d0940.h, labelled there
 // HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
 #include "hkpCompressedMeshShape_10ab8a0.h"
 

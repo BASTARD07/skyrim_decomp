@@ -87,10 +87,6 @@ class hkpSimpleWorldRayCaster : public hkpBroadPhaseCastCollector
 public:
     void castRay(const hkpBroadPhase& a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter,
         hkpRayHitCollector& a_collector);  // compared: 0xc043b0
-    // The same for one ray whose nearby objects the caller collected before. The accepted hkpWorld_b598c0.h declares this function as
-    // sub_140B27C40 of its own declaration of the class.
-    void castRay(const hkpBroadPhase& a_broadPhase, const hkpWorldRayCastInput& a_input, const hkpCollisionFilter* a_filter,
-        const void* a_aabbCache, hkpRayHitCollector& a_collector);  // compared: 0xc046f0
     void castRaysFromSinglePoint(const hkpBroadPhase& a_broadPhase, const hkpWorldRayCastInput* a_inputs, std::int32_t a_numRays,
         const hkpCollisionFilter* a_filter, const void* a_aabbCache, hkpRayHitCollector& a_collector);  // compared: 0xc04820
 

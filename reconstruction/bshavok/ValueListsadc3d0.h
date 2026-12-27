@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through VectorListbf8090.h and ContainerArray.h, community declarations).
 // Code origin: original declarations from the pinned image listing, in the form of the accepted VectorListbf8090.h.
 // SPDX-License-Identifier: CC0-1.0
-// ValueListsadc3d0, words, quads, a_other, unk00: GUESS(low); only the two lists are known
+// ValueListsadc3d0, Assign, words, quads, a_other, unk00: GUESS(low); only the two lists are known
 // ContainerArray, hkVector4_bf8090: from ContainerArray.h and VectorListbf8090.h, labelled there
 #pragma once
 
@@ -10,7 +10,7 @@
 
 #include "VectorListbf8090.h"
 
-// A list of numbers and a list of vectors that are taken over together.
+// Two lists, one of four-byte and one of sixteen-byte elements, that are assigned together.
 class ValueListsadc3d0
 {
 public:

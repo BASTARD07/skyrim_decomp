@@ -21,5 +21,6 @@ static_assert(sizeof(KeyedEntryb67ee0) == 0x8, "KeyedEntryb67ee0 size");
 // Orders entries by their key.
 struct EntryLessb67ee0
 {
+    // The smaller key comes first.
     bool operator()(const KeyedEntryb67ee0& a_left, const KeyedEntryb67ee0& a_right) const { return a_left.key < a_right.key; }
 };

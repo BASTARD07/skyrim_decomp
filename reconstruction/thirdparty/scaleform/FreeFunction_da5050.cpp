@@ -1,10 +1,11 @@
-// Source exposure: mixed (GASFnCall_d0c840.h, labelled there; the pinned image listing).
+// Source exposure: mixed (FreeFunction_da5050.h, GASFnCall_d0c840.h and GASColorTransformTexts.h, labelled there; the pinned image listing).
 // Code origin: written from the pinned image listing in the form of the accepted FreeFunction_da8620.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xda5050 GetColorTransformValuesda5050
 // CI hash: 0xda5050 ?GetColorTransformValuesda5050@@YAXPEAVGASEnvironment@@PEAVGASObject@@PEAVGASValue@@@Z
 // Adapted bodies: GetColorTransformValuesda5050 follows GetRectangleValuesda8620 (thirdparty/scaleform, address 0xda8620).
+// GetColorTransformValuesda5050, a_env, a_object, a_values, GASEnvironment, GASObject, GASValue, GetConstMember, stringContext, g_text1a31680, g_text1a31690, g_text1a316a0, g_text1a316b0, g_text1a316c0, g_text1a316d0, g_text1a316e0, g_text1a316f0: from FreeFunction_da5050.h, labelled there
 #include "FreeFunction_da5050.h"
 
 // Reads the four multipliers and the four offsets of a script color transform; each member is looked up by its name.

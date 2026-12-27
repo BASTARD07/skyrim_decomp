@@ -6,7 +6,7 @@
 // CI hash: 0xe47c00 ??4GFxLineCursor_e47c00@Text@Render@Scaleform@@QEAAAEAV0123@AEBV0123@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142280000_3_o2.cpp:129
 // Adapted bodies: GFxLineCursor_e47c00::operator=, from the accepted GFxLineCursor_e47e10.cpp, which follows the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// Labels: GFxLineCursor_e47c00.h.
+// Scaleform, Render, Text, GFxLineCursor_e47c00, arSrc, pPrevGrec, pLastFont, LastCharCode, LastGlyphIndex, LastAdvance, LastGlyphWidth, FirstGlyphWidth, pComposStr, ComposStrPosition, ComposStrLength, ComposStrCurPos, pDocView, pParagraph, LineWidth, LineWidthWithoutTrailingSpaces, LineLength, MaxFontAscent, MaxFontDescent, MaxFontLeading, CharIter, CharInfoHolder, Indent, LeftMargin, RightMargin, GlyphIns, NumOfSpaces, NumOfTrailingSpaces, FontScaleFactor, LastKerning, LineHasNewLine, NumChars: from thirdparty/scaleform/GFxLineCursor_e47c00.h, labelled there
 #include "GFxLineCursor_e47c00.h"
 
 // Copies the whole state of a cursor, so that the formatter can go back to it.
