@@ -1,75 +1,81 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:26628 resembles TESForm::IsDeleted
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c540.cpp:195 resembles TESForm::IsDeleted
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d3dc10.cpp:618 resembles BSTSmartPointer::BSTSmartPointer
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142743640.cpp:41 resembles BSTSmartPointer::operator=
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4ea40.cpp:162 resembles BSTSmartPointer::Acquire
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f4_mbsscraparray-bstarray.cpp:166 resembles ObjectRefHandle::ObjectRefHandle
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_1_f4_mbsfixedstring.cpp:24 resembles ObjectRefHandle::ObjectRefHandle
-// Acquire, Activate, Actor, Add, AddChange, AddFormToDataHandler, alreadyRun, Array, AsReference1, AsReference2, badForms, BelongsInGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, BSIntrusiveRefCounted, BSTSmartPointer, cellFlags, CheckSaveGame, ClearData, ClearDataComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// clearingData, Copy, CopyComponent, CreateDuplicateForm, CreateGroupData, DecRef, entries, ExtraDataList, extraList, FindInFileFast, FinishLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// flags, FORM, FORM_GROUP, formFlags, FormID, formID, FormType, formType, GameSettingCollection, GetCurrentSubRecordType, GetDangerous: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetDescriptionOwnerFile, GetFormDetailedString, GetFormEditorID, GetFullLODRef, GetHandle, GetHandleForObject, GetIgnoredBySandbox, GetKnown: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetMustUpdate, GetObjectBindPolicy1, GetObjectHandlePolicy1, GetObjectTypeName, GetObstacle, GetOnLocalMap, GetParentCell, GetPlayable, GetRandomAnim: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetRefCount, GetSavedFormType, GetSaveParentCell, GetSingleton, GetTextForParsedSubTag, impl, IncRef, InitializeData, InitializeDataComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InitItemImpl, InitLoadGame, interiorCells, IObjectHandlePolicy, IsBoundObject, IsDeleted, IsFormTypeChild, IsHeadingMarker, IsMagicItem, IsObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsParentForm, IsParentFormTree, IsPersistent, IsWater, IVirtualMachine, Load, LoadEdit, LoadGame, LoadObjectBound, LoadPartial, location, LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NavMesh, NavMeshArray, navMeshes, next, NiTPrimitiveArray, ObjectBindPolicy, objectReference, ObjectRefHandle, parentCell, PlayerCharacter, prev: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessLists, ptr, QAvailableInGame, QHasCurrents, QIsLODLandObject, RemoveChange, Revert, SaveGame, SaveObjectBound, SetAltered, SetDelete: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetFormEditorID, SetFormID, SetOnLocalMap, SetParentCell, SkyrimVM, TESBoundObject, TESDataHandler, TESFile, TESForm, TESObjectCELL, TESObjectLAND: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, TESQuest, TESTopic, TESTopicInfo, TESWorldSpace, topics, worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AttachReference, AutoScrapBuffer, ConstructObject, CreateReference, FixFormIdForThisFile, GetCellByPosition, GetFormType, IsActive, IsDefaultForm: CRASHLOGGER_PDB(59818@2026.10.24)
-// IsESM, QRunning, ReadData, SeekNextSubrecord, SetFile, SetLand, SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
-// AddCell, AutoLoadingForm, bigEndian, chunkSize, Create, CreateFormOfType, DetachReference, Find, Function1489930, Function161ed0, Function1b67a0: GUESS(low) STANDIN
-// Function1e35d0, Function1e36e0, Function1e6b60, Function74aeb0, g_cell21a3670, g_flag_tls_0x5D9, g_flag_tls_0x5DC, g_loadingForm_tls_0x5DB: GUESS(low) STANDIN
-// g_lock31ecc68, g_nullHandle219e55c, g_obj32303b8, g_player3230778, g_processLists219e570, g_skyrimVM21a36e0, g_topic31e0a00, g_topicInfo21a3680: GUESS(low) STANDIN
-// g_worldSpace21a3678, GetCellAt, GetCellX, GetCellY, GetEntry, GetInfoMap, GetLand, GetNavMeshes, GetPersistentCell, GetSingleton1c8530, gFlags_tls_0x670: GUESS(low) STANDIN
-// Grow, HandleManager17e640, head, InsertBefore, IsPersistentCell, IsReloading, LoadSetting, loadState, ReadName, ReferenceList, ReferenceListItem: GUESS(low) STANDIN
-// RemoveReference, ReplaceNavMeshArray, SetAtGrow, SetCell, SetInitialized, SetPersistentFlag, SetTempIDOwnedByFile, ShutDown, tail, unk000, unk04, unk08: GUESS(low) STANDIN
-// unk130, unk18, unk1B, unk20, unk294, unk2A4, unk2EA, unk30, unk34, unk41, unk440, unk448, unk48, unk68, unk6D0, unk730, Unk_00, Unk_01, Unk_02, Unk_03: GUESS(low) STANDIN
-// Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16: GUESS(low) STANDIN
-// Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29: GUESS(low) STANDIN
-// Unk_2A, Unk_2B, Unk_2C, Unk_2E, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49: GUESS(low) STANDIN
-// Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C: GUESS(low) STANDIN
-// Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_67, Unk_68, Unk_69, Unk_6A, Unk_6B, Unk_6C, Unk_6D, Unk_6E, Unk_6F: GUESS(low) STANDIN
-// Unk_70, Unk_71, Unk_72, Unk_73, Unk_74, Unk_75, Unk_76, Unk_77, Unk_78, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82: GUESS(low) STANDIN
-// Unk_83, Unk_84, Unk_85, Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_94, Unk_95: GUESS(low) STANDIN
-// Unk_96, unkD20, unkD50, unkDA3, worldSpaces: GUESS(low) STANDIN
-// a_activatorRef, a_align, a_allowParentGroups, a_arg, a_arg2, a_arg3, a_array, a_buf, a_bufLen, a_cell, a_changeFlags, a_checkExisting, a_createEditorID: GUESS(low)
-// a_currentOnly, a_dialogueType, a_file, a_flag, a_force, a_form, a_group, a_id, a_land, a_mesh, a_mod, a_name, a_obj, a_object, a_pos, a_processType: GUESS(low)
-// a_quest, a_ref, a_set, a_srcData, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_typeID, a_updateFile, a_x, a_y, capacity, current: GUESS(low)
-// growth, held, length, locker, pos, shared, used, value: GUESS(low)
-// count, item, refCount: GUESS(low) STANDIN
-// a_handle, BSHandleRefObject, BSPointerHandle, BSWriteLockGuard, kRefCountMask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_value, BSTArray, IndexOf, InsertAt, Iterator: GUESS(low)
-// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// handle: STANDIN GUESS(low)
-
-// BSTArrayHeapAllocator, Begin: from bscore/BSTArray_ce0a20.h, labelled there
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:26628 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c540.cpp:195 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d3dc10.cpp:618 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142743640.cpp:41 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4ea40.cpp:162 resembles BSTSmartPointer::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f4_mbsscraparray-bstarray.cpp:166 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_1_f4_mbsfixedstring.cpp:24 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports TESForm::IsDeleted, BSTSmartPointer's members, BSIntrusiveRefCounted::DecRef and ObjectRefHandle's constructor as similar to the sibling lines above (CC0-1.0); those files were not opened.
+// a_activatorRef, a_allowParentGroups, a_arg2, a_arg3, a_buf, a_bufLen, a_cell, a_changeFlags, a_createEditorID, a_currentOnly, a_file, a_flag, a_form: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_group, a_handle, a_id, a_mod, a_name, a_object, a_set, a_srcData, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_typeID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_updateFile, Activate, Actor, AddChange, AddFormToDataHandler, alreadyRun, Array, AsReference1, AsReference2, badForms, BelongsInGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// capacity, cellFlags, CheckSaveGame, ClearData, ClearDataComponent, clearingData, Copy, CopyComponent, CreateDuplicateForm, CreateGroupData, DecRef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, extraList, FindInFileFast, FinishLoadGame, flags, FORM, FORM_GROUP, formFlags, formID, FormID, FormType, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GameSettingCollection, GetCurrentSubRecordType, GetDangerous, GetDescriptionOwnerFile, GetFormDetailedString, GetFormEditorID, GetFullLODRef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetHandle, GetHandleForObject, GetIgnoredBySandbox, GetKnown, GetMustUpdate, GetObjectBindPolicy1, GetObjectHandlePolicy1, GetObjectTypeName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetObstacle, GetOnLocalMap, GetPlayable, GetRandomAnim, GetRefCount, GetSavedFormType, GetSaveParentCell, GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetTextForParsedSubTag, impl, IncRef, InitializeData, InitializeDataComponent, InitItemImpl, InitLoadGame, interiorCells, IObjectHandlePolicy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsBoundObject, IsDeleted, IsFormTypeChild, IsHeadingMarker, IsMagicItem, IsObject, IsParentForm, IsParentFormTree, IsWater: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IVirtualMachine, Load, LoadEdit, LoadGame, LoadObjectBound, LoadPartial, LookupByID, NavMesh, NavMeshArray, navMeshes: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTPrimitiveArray, ObjectBindPolicy, parentCell, PlayerCharacter, ProcessLists, QAvailableInGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QHasCurrents, QIsLODLandObject, RemoveChange, Revert, SaveGame, SaveObjectBound, SetAltered, SetDelete, SetFormEditorID, SetFormID, SetOnLocalMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetParentCell, SkyrimVM, TESBoundObject, TESDataHandler, TESFile, TESForm, TESObjectCELL, TESObjectLAND, TESObjectREFR, TESQuest, TESTopic: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTopicInfo, TESWorldSpace, unk2EA, Unk_07, Unk_3B, Unk_67, Unk_68, Unk_69, Unk_6E, Unk_75, Unk_78, Unk_83, Unk_84, Unk_94, Unk_96: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AttachReference, ConstructObject, CreateReference, FixFormIdForThisFile, GetCellByPosition, GetFormType, IsActive, IsDefaultForm, IsESM, QRunning: CRASHLOGGER_PDB(59818@2026.10.24)
+// ReadData, SeekNextSubrecord, SetFile, SetLand, SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_x, a_y, Add, entries, GetLand, GetParentCell, IsPersistent, kFormActorCharacter, kFormActorValueInfo, kFormArmature, kFormArmor, kFormCameraPath, kFormCell, kFormDefaultObject, kFormDialogue, kFormDialogueView, kFormGameSetting, kFormIdle, kFormInfo, kFormLand, kFormNavigation, kFormNavMesh, kFormPlacedHazard, kFormPluginInfo, kFormProjectileArrow, kFormProjectileBarrier, kFormProjectileBeam, kFormProjectileCone, kFormProjectileFlame, kFormProjectileGrenade, kFormProjectileMissile, kFormQuest, kFormReference, kFormWorldSpace, location, next, objectReference, ObjectRefHandle, prev, ptr, topics: GUESS(low) STANDIN
+// AddCell, AutoLoadingForm, bigEndian, chunkSize, count, Create, CreateFormOfType, DetachReference, Find, Function1489930, Function161ed0: GUESS(low) STANDIN
+// Function1b67a0, Function1e35d0, Function1e36e0, Function1e6b60, Function74aeb0, g_cell21a3670, g_flag_tls_0x5D9, g_flag_tls_0x5DC: GUESS(low) STANDIN
+// g_loadingForm_tls_0x5DB, g_lock31ecc68, g_nullHandle219e55c, g_obj32303b8, g_player3230778, g_processLists219e570, g_skyrimVM21a36e0, g_topic31e0a00: GUESS(low) STANDIN
+// g_topicInfo21a3680, g_worldSpace21a3678, GetCellAt, GetCellX, GetCellY, GetEntry, GetInfoMap, GetNavMeshes, GetPersistentCell, GetSingleton1c8530: GUESS(low) STANDIN
+// gFlags_tls_0x670, Grow, handle, HandleManager17e640, head, InsertBefore, IsPersistentCell, IsReloading, item, LoadSetting, loadState, ReadName: GUESS(low) STANDIN
+// refCount, ReferenceList, ReferenceListItem, RemoveReference, ReplaceNavMeshArray, SetAtGrow, SetCell, SetInitialized, SetPersistentFlag: GUESS(low) STANDIN
+// SetTempIDOwnedByFile, ShutDown, tail, unk000, unk04, unk08, unk130, unk18, unk1B, unk20, unk294, unk2A4, unk30, unk34, unk41, unk440, unk448, unk48: GUESS(low) STANDIN
+// unk68, unk6D0, unk730, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10: GUESS(low) STANDIN
+// Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23: GUESS(low) STANDIN
+// Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2E, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44: GUESS(low) STANDIN
+// Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57: GUESS(low) STANDIN
+// Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_6A, Unk_6B, Unk_6C, Unk_6D: GUESS(low) STANDIN
+// Unk_6F, Unk_70, Unk_71, Unk_72, Unk_73, Unk_74, Unk_76, Unk_77, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82, Unk_85: GUESS(low) STANDIN
+// Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_95, unkD20, unkD50, unkDA3: GUESS(low) STANDIN
+// worldSpaces: GUESS(low) STANDIN
+// a_align, a_arg, a_array, a_checkExisting, a_dialogueType, a_force, a_land, a_mesh, a_obj, a_pos, a_processType, a_quest, a_ref, a_value, Acquire: GUESS(low)
+// current, FailsToRead, FormNumber, growth, HasBaseObject, held, kDeletedRecord, kEditorIDChunk, kFormLoadContext: GUESS(low)
+// kInteriorCell, kLandContext, kNavigationContext, kNavMeshContext, kNothingRead, kOwnedFormsChunk, kPartialRecord, kReadingForms, kReadingSettings: GUESS(low)
+// kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
+// length, locker, pos, shared, used, value: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Instance: from bscore/MemoryManager.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator: from bscore/BSTArray_ce0a20.h, labelled there
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// NiPointer, get, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0, GetSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-#include <malloc.h>
 #include <new>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/AutoScrapBuffer_117f070.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bscore/ByteOrder.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
-// STANDIN: the game's classes below are partial views with only what this function uses, as every unit keeps its own.
+// The classes of the game below are partial views of what this function uses. The declarations of the same names in
+// merged headers (skyrim_shared/forms/TESForm.h and others) belong to other units and lack members used here.
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -530,7 +536,7 @@ public:
     virtual std::uint64_t GetHandleForObject(std::uint32_t a_typeID, const void* a_srcData) const;  // 04
 };
 
-// The count of an object that several owners share.
+// The count of an object that several owners share. The class of bscore/BSTSmartPointer.h has no IncRef.
 class BSIntrusiveRefCounted
 {
 public:
@@ -652,15 +658,6 @@ public:
     }
 };
 
-// Memory of the scrap heap that is given back at the end of the block.
-class AutoScrapBuffer
-{
-public:
-    AutoScrapBuffer(std::size_t a_size, std::size_t a_align);
-    ~AutoScrapBuffer();
-    void* ptr;
-};
-
 // The game settings that a plugin file may change.
 class GameSettingCollection
 {
@@ -718,7 +715,7 @@ public:
 
 // Stores a value at a position, lets the array grow if needed and keeps count of the places in use.
 template <class T>
-// noinline: a function of its own in the game, compared as 0x1c96c0 in FreeFunction_1c96c0.cpp
+// noinline: the game calls it out of line; this copy of 0x1c96c0 is compared in unmapped/support/FreeFunction_1c96c0.cpp, not here
 __declspec(noinline) unsigned NiTPrimitiveArray<T>::SetAtGrow(unsigned index, const T& value)
 {
     if (index >= capacity)
@@ -804,6 +801,74 @@ TESForm* CreateFormOfType(std::uint32_t a_type);  // 1c20f0
 
 // Bit 1 of the thread's flags.
 inline bool IsReloading() { return (gFlags_tls_0x670 >> 1) & 1; }
+
+// The numbers of the form types.
+enum FormNumber
+{
+    kFormPluginInfo = 1,
+    kFormGameSetting = 3,
+    kFormArmor = 0x1A,
+    kFormNavigation = 0x3B,
+    kFormCell = 0x3C,
+    kFormReference = 0x3D,
+    kFormActorCharacter = 0x3E,
+    kFormProjectileMissile = 0x3F,
+    kFormProjectileArrow = 0x40,
+    kFormProjectileGrenade = 0x41,
+    kFormProjectileBeam = 0x42,
+    kFormProjectileFlame = 0x43,
+    kFormProjectileCone = 0x44,
+    kFormProjectileBarrier = 0x45,
+    kFormPlacedHazard = 0x46,
+    kFormWorldSpace = 0x47,
+    kFormLand = 0x48,
+    kFormNavMesh = 0x49,
+    kFormDialogue = 0x4B,
+    kFormInfo = 0x4C,
+    kFormQuest = 0x4D,
+    kFormIdle = 0x4E,
+    kFormActorValueInfo = 0x5F,
+    kFormCameraPath = 0x61,
+    kFormArmature = 0x66,
+    kFormDefaultObject = 0x6B,
+    kFormDialogueView = 0x75,
+};
+
+// Flags of a record.
+constexpr std::int32_t kDeletedRecord = 0x20;
+constexpr std::int32_t kPartialRecord = 0x4000;
+
+// Tags of the chunks that are read here: "ONAM" and "EDID".
+constexpr std::uint32_t kOwnedFormsChunk = 'MANO';
+constexpr std::uint32_t kEditorIDChunk = 'DIDE';
+
+// Allocation contexts.
+constexpr std::uint32_t kFormLoadContext = 0x65;
+constexpr std::uint32_t kSettingContext = 0x66;
+constexpr std::uint32_t kReferenceContext = 0x67;
+constexpr std::uint32_t kTopicInfoContext = 0x68;
+constexpr std::uint32_t kWorldContext = 0x6A;
+constexpr std::uint32_t kLandContext = 0x6C;
+constexpr std::uint32_t kTopicContext = 0x75;
+constexpr std::uint32_t kNavMeshContext = 0x4C;
+constexpr std::uint32_t kNavigationContext = 0x4D;
+
+// How far the data handler is with reading the files.
+constexpr std::uint8_t kNothingRead = 0;
+constexpr std::uint8_t kReadingSettings = 1;
+constexpr std::uint8_t kReadingForms = 2;
+
+constexpr std::uint8_t kInteriorCell = 1;  // cell flag
+constexpr std::uint16_t kRefFlag40 = 0x40;
+constexpr std::uint16_t kRefFlag2 = 2;
+constexpr int kRemovalProcessType = 3;
+constexpr std::int32_t kTopicDialogueType = 0;
+
+// Reads the record into a reference. True if there is a reference and the record could not be read.
+inline bool FailsToRead(TESObjectREFR* a_ref, TESFile* a_file) { return a_ref && !a_ref->Function1b67a0(a_file); }
+
+// True if there is a reference and it has a base object.
+inline bool HasBaseObject(const TESObjectREFR* a_ref) { return a_ref && a_ref->objectReference; }
 
 // Holds everything that the plugin files define.
 class TESDataHandler

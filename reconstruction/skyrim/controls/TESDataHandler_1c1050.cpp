@@ -6,12 +6,7 @@
 // added, buffer, cast, cell, cellContext, chunk, context, created, dynamic_cast, form, id, ids, land, landContext, loadFlag, mapContext, mesh, name: GUESS(low)
 // navContext, newReference, object, objectContext, oldCell, other, owner, parent, policy, reattach, ref, refContext, settingContext, target, topic: GUESS(low)
 // topicContext, type, typeID, vm, world, worldContext: GUESS(low)
-// Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ByteOrder: GUESS(low) STANDIN
-// get, GetSmartPointer, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HandleManager17ebe0: STANDIN GUESS(low)
-// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Swap: GUESS(low)
+// Labels: TESDataHandler_1c1050.h.
 
 #include "TESDataHandler_1c1050.h"
 
@@ -20,17 +15,16 @@
 // kept. Returns false for a record that cannot be used.
 bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESForm* a_form, bool a_force)
 {
-    AutoMemContext context(0x65);
+    AutoMemContext context(kFormLoadContext);
     AutoLoadingForm loadFlag;
     bool newReference = true;
     TESForm* form = a_form;
 
     const std::uint32_t type = a_file->GetFormType();
-    // 1 while the game settings are read, 2 from the first other record on
-    if (!loadState && type == 3) {
-        loadState = 1;
-    } else if (loadState == 1 && type != 3) {
-        loadState = 2;
+    if (loadState == kNothingRead && type == kFormGameSetting) {
+        loadState = kReadingSettings;
+    } else if (loadState == kReadingSettings && type != kFormGameSetting) {
+        loadState = kReadingForms;
     }
 
     if (!a_checkExisting || IsDefaultForm(a_file->formID)) {
@@ -39,8 +33,8 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
         }
         if (form) {
             if (form->formType != type) {
-                // a form keeps its type; only 0x1A (Armor) and 0x66 (Armature) may stand for each other
-                if ((type != 0x1A && type != 0x66) || (form->formType != 0x1A && form->formType != 0x66)) {
+                // a form keeps its type; only armor and armature may stand for each other
+                if ((type != kFormArmor && type != kFormArmature) || (form->formType != kFormArmor && form->formType != kFormArmature)) {
                     return false;
                 }
             }
@@ -49,91 +43,87 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
 
     // a parent form that is only read in part stays as it is; the records that follow belong to it
     if ((!a_file->IsESM() || a_file->unk448 || a_file->unk440) && form && form->IsParentForm() &&
-        ((g_flag_tls_0x5D9 && form->formType != 0x3C && form->formType != 0x47) || (a_file->flags & 0x4000))) {
-        {
-            switch (form->formType) {
-            case 0x3C:  // Cell
-                g_cell21a3670 = static_cast<TESObjectCELL*>(form);
-                break;
-            case 0x47:  // WorldSpace
-                g_worldSpace21a3678 = static_cast<TESWorldSpace*>(form);
-                break;
-            case 0x4B:  // Dialogue
-                g_topic31e0a00 = static_cast<TESTopic*>(form);
-                break;
-            }
-            form->LoadPartial(a_file);
-            form->SetFile(a_file);
-            if (!g_flag_tls_0x5D9) {
-                form->SetInitialized(false);
-            }
-            if (a_file->IsActive()) {
-                form->SetAltered(true);
-            }
-            return true;
+        ((g_flag_tls_0x5D9 && form->formType != kFormCell && form->formType != kFormWorldSpace) || (a_file->flags & kPartialRecord))) {
+        switch (form->formType) {
+        case kFormCell:
+            g_cell21a3670 = static_cast<TESObjectCELL*>(form);
+            break;
+        case kFormWorldSpace:
+            g_worldSpace21a3678 = static_cast<TESWorldSpace*>(form);
+            break;
+        case kFormDialogue:
+            g_topic31e0a00 = static_cast<TESTopic*>(form);
+            break;
         }
+        form->LoadPartial(a_file);
+        form->SetFile(a_file);
+        if (!g_flag_tls_0x5D9) {
+            form->SetInitialized(false);
+        }
+        if (a_file->IsActive()) {
+            form->SetAltered(true);
+        }
+        return true;
     }
-    {
-        if (form) {
-            // 0x20: the record deletes the form. Otherwise the form is emptied before it is read again.
-            if (!(a_file->flags & 0x20)) {
-                switch (form->formType) {
-                case 0x3D:  // Reference
-                case 0x3E:  // ActorCharacter
-                case 0x3F:  // ProjectileMissile
-                case 0x40:  // ProjectileArrow
-                case 0x41:  // ProjectileGrenade
-                case 0x42:  // ProjectileBeam
-                case 0x43:  // ProjectileFlame
-                case 0x44:  // ProjectileCone
-                case 0x45:  // ProjectileBarrier
-                case 0x46:  // PlacedHazard
-                    {
-                        NiPointer<TESObjectREFR> ref(static_cast<TESObjectREFR*>(form));
-                        TESObjectCELL* parent = ref->GetSaveParentCell();
-                        if (parent && parent != g_cell21a3670) {
-                            parent->DetachReference(ref.get());
-                        }
+    if (form) {
+        // unless the record deletes the form, the form is emptied before it is read again
+        if (!(a_file->flags & kDeletedRecord)) {
+            switch (form->formType) {
+            case kFormReference:
+            case kFormActorCharacter:
+            case kFormProjectileMissile:
+            case kFormProjectileArrow:
+            case kFormProjectileGrenade:
+            case kFormProjectileBeam:
+            case kFormProjectileFlame:
+            case kFormProjectileCone:
+            case kFormProjectileBarrier:
+            case kFormPlacedHazard:
+                {
+                    NiPointer<TESObjectREFR> ref(static_cast<TESObjectREFR*>(form));
+                    TESObjectCELL* parent = ref->GetSaveParentCell();
+                    if (parent && parent != g_cell21a3670) {
+                        parent->DetachReference(ref.get());
                     }
-                    break;
-                case 0x4D:  // Quest
-                    // a quest that is running is shut down first
-                    if (static_cast<TESQuest*>(form)->alreadyRun && static_cast<TESQuest*>(form)->QRunning()) {
-                        g_player3230778->Function74aeb0(form);
-                        static_cast<TESQuest*>(form)->ShutDown();
-                    }
-                    break;
                 }
-                // guess: the scripts that are bound to the form are taken off
-                BSTSmartPointer<IVirtualMachine> vm;
-                vm = g_skyrimVM21a36e0->impl;
-                IObjectHandlePolicy* const policy = vm->GetObjectHandlePolicy1();
-                const std::uint32_t typeID = form->formType;
-                const std::uint64_t handle = policy->GetHandleForObject(typeID, form);
-                vm->GetObjectBindPolicy1()->Function1489930(handle);
-                Function1e36e0(form);
-                form->ClearData();
-                Function1e35d0(form);
-                form->InitializeData();
+                break;
+            case kFormQuest:
+                // a quest that is running is shut down first
+                if (static_cast<TESQuest*>(form)->alreadyRun && static_cast<TESQuest*>(form)->QRunning()) {
+                    g_player3230778->Function74aeb0(form);
+                    static_cast<TESQuest*>(form)->ShutDown();
+                }
+                break;
             }
-        } else if (a_file->flags & 0x4000) {
-            return false;
+            // guess: the scripts that are bound to the form are taken off
+            BSTSmartPointer<IVirtualMachine> vm;
+            vm = g_skyrimVM21a36e0->impl;
+            IObjectHandlePolicy* const policy = vm->GetObjectHandlePolicy1();
+            const std::uint32_t typeID = form->formType;
+            const std::uint64_t handle = policy->GetHandleForObject(typeID, form);
+            vm->GetObjectBindPolicy1()->Function1489930(handle);
+            Function1e36e0(form);
+            form->ClearData();
+            Function1e35d0(form);
+            form->InitializeData();
         }
+    } else if (a_file->flags & kPartialRecord) {
+        return false;
     }
 
     switch (type) {
-    case 1:  // PluginInfo
+    case kFormPluginInfo:
         do {
             const std::uint32_t chunk = a_file->GetCurrentSubRecordType();
             if (!chunk) {
                 break;
             }
-            // ONAM: a list of form numbers; each of them is noted as owned by this file
-            if (chunk == 'MANO') {
+            // a list of form numbers; each of them is noted as owned by this file
+            if (chunk == kOwnedFormsChunk) {
                 const std::uint32_t size = a_file->chunkSize;
                 const std::uint32_t count = size >> 2;
-                AutoScrapBuffer buffer(count * sizeof(std::uint32_t), 8);
-                std::uint32_t* ids = static_cast<std::uint32_t*>(buffer.ptr);
+                AutoScrapBuffer buffer(count * sizeof(std::uint32_t), kScratchAlignment);
+                std::uint32_t* ids = static_cast<std::uint32_t*>(buffer.QPtr());
                 a_file->ReadData(ids, size);
                 for (std::uint32_t i = 0; i < count; ++i) {
                     std::uint32_t id = ids[i];
@@ -151,15 +141,15 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             }
         } while (a_file->SeekNextSubrecord());
         // falls through: nothing else to load
-    case 0x75:  // DialogueView
+    case kFormDialogueView:
         return true;
-    case 0x6B:  // DefaultObject
+    case kFormDefaultObject:
         // one object holds everything that records of this type say
         GetSingleton1c8530()->Function1b67a0(a_file);
         return true;
-    case 0x3C:  // Cell
+    case kFormCell:
         {
-            AutoMemContext cellContext(0x6A);
+            AutoMemContext cellContext(kWorldContext);
             TESObjectCELL* cell = static_cast<TESObjectCELL*>(form);
             bool created = false;
             if (!cell) {
@@ -174,7 +164,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             if (created) {
                 // A new interior goes to the list of interiors, a new exterior into its world. If the world has a cell
                 // at that place already, that one is used and the new one goes.
-                if (cell->cellFlags & 1) {
+                if (cell->cellFlags & kInteriorCell) {
                     interiorCells.SetAtGrow(interiorCells.length, cell);
                 } else {
                     if (!g_worldSpace21a3678) {
@@ -190,22 +180,22 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             g_cell21a3670 = cell;
         }
         return true;
-    case 0x3D:  // Reference
-    case 0x3E:  // ActorCharacter
-    case 0x3F:  // ProjectileMissile
-    case 0x40:  // ProjectileArrow
-    case 0x41:  // ProjectileGrenade
-    case 0x42:  // ProjectileBeam
-    case 0x43:  // ProjectileFlame
-    case 0x44:  // ProjectileCone
-    case 0x45:  // ProjectileBarrier
-    case 0x46:  // PlacedHazard
+    case kFormReference:
+    case kFormActorCharacter:
+    case kFormProjectileMissile:
+    case kFormProjectileArrow:
+    case kFormProjectileGrenade:
+    case kFormProjectileBeam:
+    case kFormProjectileFlame:
+    case kFormProjectileCone:
+    case kFormProjectileBarrier:
+    case kFormPlacedHazard:
         // a reference belongs to the cell that was read before it
         if (!g_cell21a3670 && !a_force) {
             return false;
         }
         {
-            AutoMemContext refContext(0x67);
+            AutoMemContext refContext(kReferenceContext);
             NiPointer<TESObjectREFR> ref;
             if (form) {
                 ref = static_cast<TESObjectREFR*>(form);
@@ -217,90 +207,88 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
                 ObjectRefHandle handle = CreateReference(static_cast<std::uint8_t>(type), true);
                 HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(handle, ref);
             }
-            {
-                if (ref && !ref->Function1b67a0(a_file)) {
-                    // NOTE: original asks for a handle a second time when the first answer is empty, and does not use it
-                    if (!HandleManager17e640<TESObjectREFR>::GetHandle(ref.get()).handle) {
-                        HandleManager17e640<TESObjectREFR>::GetHandle(ref.get());
-                    }
-                    if (!ref->objectReference) {
-                        ref->formType = static_cast<std::uint8_t>(type);
-                    }
-                    if (g_cell21a3670->IsPersistentCell()) {
-                        ref->extraList.Function161ed0(g_cell21a3670);
+            if (FailsToRead(ref.get(), a_file)) {
+                // NOTE: original asks for a handle a second time when the first answer is empty, and does not use it
+                if (!HandleManager17e640<TESObjectREFR>::GetHandle(ref.get()).handle) {
+                    HandleManager17e640<TESObjectREFR>::GetHandle(ref.get());
+                }
+                if (!ref->objectReference) {
+                    ref->formType = static_cast<std::uint8_t>(type);
+                }
+                if (g_cell21a3670->IsPersistentCell()) {
+                    ref->extraList.Function161ed0(g_cell21a3670);
+                } else {
+                    ref->SetParentCell(g_cell21a3670);
+                }
+                // a reference that could not be read is noted once in the list of bad ones
+                if (!badForms.Find(ref.get())) {
+                    ReferenceListItem* added = static_cast<ReferenceListItem*>(MemoryManager::Instance().Allocate(sizeof(ReferenceListItem), 0, false));
+                    added->item = ref.get();
+                    added->prev = nullptr;
+                    added->next = badForms.head;
+                    if (badForms.head) {
+                        badForms.head->prev = added;
                     } else {
-                        ref->SetParentCell(g_cell21a3670);
+                        badForms.tail = added;
                     }
-                    // a reference that could not be read is noted once in the list of bad ones
-                    if (!badForms.Find(ref.get())) {
-                        ReferenceListItem* added = static_cast<ReferenceListItem*>(MemoryManager::Instance().Allocate(sizeof(ReferenceListItem), 0, false));
-                        added->item = ref.get();
-                        added->prev = nullptr;
-                        added->next = badForms.head;
-                        if (badForms.head) {
-                            badForms.head->prev = added;
-                        } else {
-                            badForms.tail = added;
+                    badForms.head = added;
+                    ++badForms.count;
+                }
+                newReference = false;
+                if (Actor* cast = dynamic_cast<Actor*>(ref.get())) {
+                    ProcessLists::GetSingleton()->RemoveReference(cast->GetHandle(), kRemovalProcessType);
+                }
+            }
+            if (HasBaseObject(ref.get())) {
+                bool reattach = newReference;
+                if (IsReloading()) {
+                    reattach = false;
+                }
+                if (g_flag_tls_0x5DC) {
+                    ref->SetRefPersists(true);
+                    if (!(g_cell21a3670 && (g_cell21a3670->cellFlags & kInteriorCell))) {
+                        if (g_worldSpace21a3678) {
+                            g_cell21a3670 = g_worldSpace21a3678->GetPersistentCell();
                         }
-                        badForms.head = added;
-                        ++badForms.count;
-                    }
-                    newReference = false;
-                    if (Actor* cast = dynamic_cast<Actor*>(ref.get())) {
-                        ProcessLists::GetSingleton()->RemoveReference(cast->GetHandle(), 3);
                     }
                 }
-                if (ref && ref->objectReference) {
-                    bool reattach = newReference;
-                    if (IsReloading()) {
-                        reattach = false;
-                    }
-                    if (g_flag_tls_0x5DC) {
-                        ref->SetRefPersists(true);
-                        if (!(g_cell21a3670 && (g_cell21a3670->cellFlags & 1))) {
-                            if (g_worldSpace21a3678) {
-                                g_cell21a3670 = g_worldSpace21a3678->GetPersistentCell();
-                            }
+                if (reattach) {
+                    if (g_cell21a3670) {
+                        if (g_cell21a3670 != ref->parentCell) {
+                            g_cell21a3670->AttachReference(ref.get(), false);
                         }
-                    }
-                    if (reattach) {
-                        if (g_cell21a3670) {
-                            if (g_cell21a3670 != ref->parentCell) {
-                                g_cell21a3670->AttachReference(ref.get(), false);
-                            }
-                            if (g_cell21a3670->IsPersistentCell()) {
-                                if (TESObjectCELL* oldCell = ref->parentCell) {
-                                    TESWorldSpace* world = (g_cell21a3670->cellFlags & 1) ? nullptr : g_cell21a3670->worldSpace;
-                                    TESObjectCELL* target = world->GetCellByPosition(ref->location);
-                                    if (oldCell != target) {
-                                        if (target) {
-                                            target->AttachReference(ref.get(), false);
-                                        } else if (!ref->GetFullLODRef()) {
-                                            oldCell->DetachReference(ref.get());
-                                        }
+                        if (g_cell21a3670->IsPersistentCell()) {
+                            if (TESObjectCELL* oldCell = ref->parentCell) {
+                                TESWorldSpace* world = (g_cell21a3670->cellFlags & kInteriorCell) ? nullptr : g_cell21a3670->worldSpace;
+                                TESObjectCELL* target = world->GetCellByPosition(ref->location);
+                                if (oldCell != target) {
+                                    if (target) {
+                                        target->AttachReference(ref.get(), false);
+                                    } else if (!ref->GetFullLODRef()) {
+                                        oldCell->DetachReference(ref.get());
                                     }
                                 }
-                            } else if (!a_file->IsESM() && !ref->IsPersistent()) {
-                                ref->SetRefPersists(true);
-                                ref->Function1e6b60(0x40, true);
-                                ref->Function1e6b60(2, true);
                             }
+                        } else if (!a_file->IsESM() && !ref->IsPersistent()) {
+                            ref->SetRefPersists(true);
+                            ref->Function1e6b60(kRefFlag40, true);
+                            ref->Function1e6b60(kRefFlag2, true);
                         }
-                        // the base object counts the references that use it
-                        if (!ref->IsDeleted()) {
-                            ref->objectReference->IncRef();
-                        }
-                    } else if (ref->IsDeleted()) {
-                        ref->objectReference->DecRef();
                     }
+                    // the base object counts the references that use it
+                    if (!ref->IsDeleted()) {
+                        ref->objectReference->IncRef();
+                    }
+                } else if (ref->IsDeleted()) {
+                    ref->objectReference->DecRef();
                 }
             }
         }
         break;
-    case 0x48:  // Land
+    case kFormLand:
         // NOTE: original returns true with and without a cell, from two places
         if (g_cell21a3670) {
-            AutoMemContext landContext(0x6C);
+            AutoMemContext landContext(kLandContext);
             TESObjectLAND* land = g_cell21a3670->GetLand();
             if (!land) {
                 land = new TESObjectLAND;
@@ -311,20 +299,20 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             return true;
         }
         return true;
-    case 3:  // GameSetting
+    case kFormGameSetting:
         {
-            AutoMemContext settingContext(0x66);
-            // EDID: the name of the setting
-            if (a_file->GetCurrentSubRecordType() == 'DIDE') {
+            AutoMemContext settingContext(kSettingContext);
+            // the name of the setting
+            if (a_file->GetCurrentSubRecordType() == kEditorIDChunk) {
                 char* name = static_cast<char*>(_alloca(a_file->chunkSize));
                 a_file->ReadName(name);
                 GameSettingCollection::GetSingleton()->LoadSetting(a_file, name);
             }
             break;
         }
-    case 0x47:  // WorldSpace
+    case kFormWorldSpace:
         {
-            AutoMemContext worldContext(0x6A);
+            AutoMemContext worldContext(kWorldContext);
             if (!form) {
                 TESWorldSpace* world = new TESWorldSpace;
                 world->Function1b67a0(a_file);
@@ -336,11 +324,11 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             }
             break;
         }
-    case 0x4B:  // Dialogue
+    case kFormDialogue:
         {
-            AutoMemContext topicContext(0x75);
+            AutoMemContext topicContext(kTopicContext);
             if (!form) {
-                TESTopic* topic = new TESTopic(0);
+                TESTopic* topic = new TESTopic(kTopicDialogueType);
                 topic->Function1b67a0(a_file);
                 // a new topic goes to the front of the list
                 InsertBefore(topics, topics.Begin(), topic);
@@ -349,26 +337,26 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             }
             break;
         }
-    case 0x4C:  // Info
+    case kFormInfo:
         {
-            AutoMemContext objectContext(0x68);
+            AutoMemContext objectContext(kTopicInfoContext);
             if (!form) {
                 form = new TESTopicInfo;
             }
             g_topicInfo21a3680 = static_cast<TESTopicInfo*>(form);
             return form->Function1b67a0(a_file);
         }
-    case 0x4E:  // Idle
-    case 0x61:  // CameraPath
+    case kFormIdle:
+    case kFormCameraPath:
         if (!form) {
             CreateFormOfType(type)->Function1b67a0(a_file);
         } else {
             form->Function1b67a0(a_file);
         }
         return true;
-    case 0x49:  // NavMesh
+    case kFormNavMesh:
         {
-            AutoMemContext navContext(0x4C);
+            AutoMemContext navContext(kNavMeshContext);
             // a record with the highest flag is left out
             if (a_file->flags >= 0) {
                 if (!form) {
@@ -387,9 +375,9 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             }
         }
         return true;
-    case 0x3B:  // Navigation
+    case kFormNavigation:
         {
-            AutoMemContext mapContext(0x4D);
+            AutoMemContext mapContext(kNavigationContext);
             if (!form) {
                 // without a form the record goes to the one map that the game holds
                 GetInfoMap(g_obj32303b8)->Function1b67a0(a_file);
@@ -398,7 +386,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             }
         }
         return true;
-    case 0x5F:  // ActorValueInfo
+    case kFormActorValueInfo:
         // NOTE: original does not ask whether the form exists
         form->Function1b67a0(a_file);
         return true;
