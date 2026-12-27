@@ -2,8 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // TESObjectREFR, TESObjectREFR::InitInventoryIfRequired: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFRScope::~TESObjectREFRScope, AsActor, TESObjectREFRContext_tls_0x768, TESObjectREFRScope, saved, TESObjectREFRHeap, TESObjectREFRHeapState, TESObjectREFRManager, Start, Allocate, TESObjectREFRItem, TESObjectREFREntry, TESObjectREFRContainer, TESObjectREFRCell, TESObjectREFRTable, TESObjectREFRExtra, TESObjectREFRActor, TESObjectREFRChanges, TESObjectREFRList, TESObjectREFRDefault, operator new, entries, count, unknown, unknown1B, unknown68, item, type, state, Eligible, table, slots, hasKeyword, cell, extra, actorData, cachedWeight, owner, list, head, next, weight, previous, dirty, pending, Container, Prepare, Find, Attach, Populate, Refresh, Finish, ContainerOf, GetOrMakeChanges: GUESS(low)
-// actor, changes, container, entry, i, keyword, ref, required, scope, size, skipRefresh: GUESS(low) STANDIN; placeholder names
+// TESObjectREFRScope::~TESObjectREFRScope, AsActor, TESObjectREFRContext_tls_0x768, TESObjectREFRScope, saved, TESObjectREFRHeap, TESObjectREFRHeapState, TESObjectREFRManager, Start, Allocate, TESObjectREFRItem, TESObjectREFREntry, TESObjectREFRContainer, TESObjectREFRCell, TESObjectREFRTable, TESObjectREFRExtra, TESObjectREFRActor, TESObjectREFRChanges, TESObjectREFRList, TESObjectREFRDefault, operator new, entries, count, unknown, unknown1B, unknown68, item, type, state, Eligible, table, slots, hasKeyword, cell, extra, actorData, cachedWeight, owner, list, head, next, weight, previous, dirty, pending, Container, Prepare, Find, Attach, Populate, Refresh, Finish: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,12 +12,10 @@ extern __declspec(thread) unsigned TESObjectREFRContext_tls_0x768;
 struct TESObjectREFRScope
 {
     unsigned saved;
-    // Sets a tag in a per-thread word for the length of a scope.
     TESObjectREFRScope() : saved(TESObjectREFRContext_tls_0x768)
     {
         TESObjectREFRContext_tls_0x768 = 98;
     }
-    // Puts the earlier tag back.
     ~TESObjectREFRScope() { TESObjectREFRContext_tls_0x768 = saved; }
 };
 
@@ -52,7 +49,6 @@ struct TESObjectREFRCell
     char unknown[0x44];
     unsigned char state;
 
-    // Whether the cell lets an actor get its inventory now.
     bool Eligible() const
     {
         if (state < 2) {
@@ -106,11 +102,9 @@ struct TESObjectREFRActor : TESObjectREFR
 
 struct TESObjectREFRList
 {
-    // A list node of the inventory changes, empty when made.
     TESObjectREFRList() : head(nullptr), next(nullptr) {}
     void* head;
     TESObjectREFRList* next;
-    // Takes its memory from the game heap.
     static void* operator new(std::size_t size)
     {
         if (TESObjectREFRHeapState != 2) {
@@ -130,7 +124,6 @@ struct TESObjectREFRChanges
     bool pending;
 
     static void* operator new(std::size_t);
-    // The reference as an actor, or null when it is not one.
     static inline TESObjectREFRActor* AsActor(TESObjectREFR* ref)
     {
         if (!ref) {
@@ -139,7 +132,6 @@ struct TESObjectREFRChanges
         return ref->type == 62 ? static_cast<TESObjectREFRActor*>(ref) : nullptr;
     }
 
-    // The stored changes to a reference's inventory.
     explicit TESObjectREFRChanges(TESObjectREFR* ref)
     {
         TESObjectREFRScope scope;
