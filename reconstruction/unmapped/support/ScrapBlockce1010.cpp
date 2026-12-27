@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xce1010 ScrapBlockce1010::Initialize
 // CI hash: 0xce1010 ?Initialize@ScrapBlockce1010@@QEAA_NII@Z
-#include "FreeFunction_ce1010.h"
+#include "ScrapBlockce1010.h"
 
 namespace
 {

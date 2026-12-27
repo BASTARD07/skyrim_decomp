@@ -5,7 +5,7 @@
 // Adapted bodies: Derived_590c60::~Derived_590c60, from Derived_5900b0::~Derived_5900b0 (reconstruction/unmapped/support/FreeFunction_5900b0.cpp)
 // 0x590c60 Derived_590c60::`scalar deleting destructor'
 // CI hash: 0x590c60 ??_GDerived_590c60@@UEAAPEAXI@Z
-#include "FreeFunction_590c60.h"
+#include "Derived_590c60.h"
 
 // guess: releases the shared items and both shared pointers.
 Derived_590c60::~Derived_590c60()
