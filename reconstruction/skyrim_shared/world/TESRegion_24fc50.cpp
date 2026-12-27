@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, ../forms/TESFile_262b20.h, ../forms/TESForm_180a90.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, ../forms/TESFile_262b20.h, ../forms/TESForm_180a90.h, skyrim/controls/TESDataHandler.h, TESWorldSpace_1bbc80.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; names are labelled in the header. TESRegion::Load is adapted from the project's earlier draft of 0x24f1a0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,17 +6,19 @@
 // CI hash: 0x24fc50 ??_GTESRegion@@UEAAPEAXI@Z
 // 0x24f1a0 TESRegion::Load
 // CI hash: 0x24f1a0 ?Load@TESRegion@@UEAA_NPEAVTESFile@@@Z
-// Adapted bodies: ~TESRegion from fnv_decomp (CC0-1.0); TESRegion::Load from the project's earlier draft of 0x24f1a0, compared with tesregion.cpp:85 (fnv_decomp, CC0-1.0); RemovePointList from fnv_decomp bssimplelist.cpp:860 (CC0-1.0); the other list members it uses are in the shared bscore/BSSimpleList_2e6870.h.
+// Adapted bodies: ~TESRegion from fnv_decomp (CC0-1.0); TESRegion::Load from the project's earlier draft of 0x24f1a0, compared with tesregion.cpp:85 (fnv_decomp, CC0-1.0); RemovePointList from fnv_decomp bssimplelist.cpp:860 (CC0-1.0); the other list members it uses, AddTail among them, are in the shared bscore/BSSimpleList_2e6870.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/region system/tesregion.cpp:219
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/region system/tesregion.cpp:85
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_a_o2.cpp:872 (TESRegion::~TESRegion, an unnamed function there; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:860 (RemovePointList)
-// AddPointList, a_list: GUESS(low)
+// a_list: GUESS(low)
 // RemovePointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // current, previous, moved: GUESS(low)
 // pointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // RegionChunk, kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are the values the compared function tests
 // AutoMemContext, AutoScrapBuffer, ByteOrder: from the included bscore headers, labelled there
+// kFormTextContext, kEditorIDReadLimit: from the included forms/TESFile_262b20.h, labelled there
+// dataHandler: from skyrim/controls/TESDataHandler.h, labelled there
 #include "TESRegion_24fc50.h"
 
 #include "../../bscore/AutoMemContext.h"
@@ -92,14 +94,6 @@ inline void RemovePointList(BSSimpleList<TESRegionPointList*>* a_list, TESRegion
     }
 }
 
-// Appends an outline; the list takes no null one.
-inline void AddPointList(BSSimpleList<TESRegionPointList*>* a_list, TESRegionPointList* a_item)
-{
-    if (a_item) {
-        a_list->AddTail(a_item);
-    }
-}
-
 // Reads a region from a file and drops every outline that does not hold.
 bool TESRegion::Load(TESFile* a_mod)
 {
@@ -140,7 +134,8 @@ bool TESRegion::Load(TESFile* a_mod)
             }
             pointList = new TESRegionPointList(true);
             pointList->SetCount(count);
-            AddPointList(pointLists, pointList);
+            // NOTE: original appends without a test of pointLists, which the destructor does test
+            pointLists->AddTail(pointList);
             break;
         }
         case kObjectBounds:
@@ -153,9 +148,9 @@ bool TESRegion::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(worldID);
             }
-            // the form ID stands in the pointer until InitItemImpl looks the form up
+            // NOTE: original keeps the form ID in the pointer member; guess: InitItemImpl looks the form up later
             worldSpace = reinterpret_cast<TESWorldSpace*>(worldID);
-            if (worldSpace && IsBorderRegion() && !TESDataHandler::GetSingleton()->loadingFiles) {
+            if (worldSpace && IsBorderRegion() && !dataHandler->loadingFiles) {
                 worldSpace->Function30dc50(true);
             }
             break;
@@ -172,7 +167,7 @@ bool TESRegion::Load(TESFile* a_mod)
         case kDataImage:
         case kDataAmbience:
         case kDataTitle:
-            TESDataHandler::GetSingleton()->regionDataManager->LoadRegionData(a_mod, this);
+            dataHandler->regionDataManager->LoadRegionData(a_mod, this);
             break;
         default:
             break;

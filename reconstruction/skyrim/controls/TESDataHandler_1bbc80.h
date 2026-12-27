@@ -1,19 +1,20 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/world/FlagWord.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/actors/PlayerCharacter_741350.h, skyrim_shared/world/FlagWord.h, skyrim_shared/world/TESWorldSpace_1bbc80.h).
 // Code origin: adapted from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter::singleton, ProcessLists, ProcessLists::RemoveTempEffectsForCell, GrassManager, GrassManager::RemoveCellGrass: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectLAND, TESWorldSpace, PlayerCharacter, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::formFlags, TESForm::formID, TESForm::IsDeleted, TESForm::sourceFiles, TESForm::kDeleted, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessLists, ProcessLists::RemoveTempEffectsForCell, GrassManager, GrassManager::RemoveCellGrass: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectLAND, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::IsDeleted, TESObjectCELL::kDeleted, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::waterObjects, TESObjectCELL::worldSpace, TESObjectCELL::kIsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext, FlagWord, FlagWord::IsBitSet, IsBitSet, HavokArray2d1050, HavokPtr2d1050, hkReferencedObject, Clear, TESDataHandler, dataHandler, clearingData: from bscore/AutoMemContext.h and bscore/HavokPtr2d1050.h and skyrim/controls/TESDataHandler.h and skyrim_shared/world/FlagWord.h, labelled there
 // gBGSSaveLoadGame, BGSSaveLoadGame::flags340, gFlags_tls_0x670, g_processLists, g_grassManager21a05f8, g_cellUnloading: GUESS(low)
 // TESObjectCELL::kUnloaded, TESObjectCELL::IsWorldCell, TESObjectCELL::kFlag13: GUESS(low)
 // TESObjectCELL::Function2bb5d0, TESObjectCELL::Function2c73b0, TESObjectCELL::Function2c1400, TESObjectCELL::Function2c5890, TESObjectCELL::Function2bb2d0, TESObjectCELL::Function2c09a0: GUESS(low)
-// TESWorldSpace::Function30d360, ProcessLists::Function786920, PlayerCharacter::Function741350: GUESS(low)
-// unk000, unk18, unk20, unk42, unk46, unk48, unkD8, unk108, unk120: GUESS(low)
+// ProcessLists::Function786920: GUESS(low)
+// unk000, unk20, unk42, unk46, unk48, unkD8, unk108, unk120: GUESS(low)
 // Adapted bodies: TESDataHandler::UnloadCell, from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104).
-// TESForm, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/world/TESObjectCELL_2be420.h declares both, but its arrays cannot be released and it has no world space, cell state or deleted test
+// TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/world/TESObjectCELL_2be420.h declares it too, but its arrays cannot be released and it has no world space, cell state or deleted test
+// TESForm, PlayerCharacter, TESWorldSpace, formFlags, g_player3230778, Function741350, Function30d360: from skyrim_shared/actors/PlayerCharacter_741350.h and skyrim_shared/world/TESWorldSpace_1bbc80.h, labelled there
 // __declspec, a_cell, a_arg, a_arg1, a_arg2, cell: GUESS(low)
 #pragma once
 
@@ -23,7 +24,9 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/HavokPtr2d1050.h"
 #include "skyrim/controls/TESDataHandler.h"
+#include "skyrim_shared/actors/PlayerCharacter_741350.h"
 #include "skyrim_shared/world/FlagWord.h"
+#include "skyrim_shared/world/TESWorldSpace_1bbc80.h"
 
 // The current thread's flag word.
 extern __declspec(thread) std::uint32_t gFlags_tls_0x670;  // slot 0x670 of the thread block
@@ -50,35 +53,16 @@ public:
     void sub_140256770();  // callee at 0x2ae5d0
 };
 
-class TESWorldSpace
-{
-public:
-    void Function30d360(TESObjectCELL* a_cell);  // callee at 0x30d360
-};
-
-class TESForm
-{
-public:
-    static constexpr std::uint32_t kDeleted = 5;  // bit index
-
-    virtual ~TESForm();
-
-    // Whether the form is marked deleted.
-    bool IsDeleted() const { return FlagWord::IsBitSet(formFlags, kDeleted); }
-
-    void* sourceFiles;        // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint64_t unk18;      // 18
-};
-static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
-
 class TESObjectCELL : public TESForm
 {
 public:
     static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
     static constexpr std::uint32_t kFlag13 = 13;  // bit index
     static constexpr std::uint8_t kUnloaded = 1;
+    static constexpr std::uint32_t kDeleted = 5;  // bit index
+
+    // Whether the form is marked deleted.
+    bool IsDeleted() const { return FlagWord::IsBitSet(formFlags, kDeleted); }
 
     // An exterior cell without record flag 13.
     bool IsWorldCell() const { return !(cellFlags & kIsInteriorCell) && !FlagWord::IsBitSet(formFlags, kFlag13); }
@@ -129,11 +113,3 @@ public:
 };
 
 extern GrassManager* g_grassManager21a05f8;  // data at 0x21a05f8
-
-class PlayerCharacter
-{
-public:
-    static PlayerCharacter* singleton;  // data at 0x3230778
-
-    bool Function741350() const;  // callee at 0x741350
-};

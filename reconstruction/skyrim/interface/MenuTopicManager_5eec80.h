@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information; bscore/BSCriticalSection_5eec80.h, bscore/BSFixedString.h, bscore/BSSimpleList_183090.h, bscore/BSTArray_3ac6e0.h, bscore/BSTEventSink.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_73c5c0.h, skyrim_shared/refs/TESObjectREFR_194880.h).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information; bscore/BSCriticalSection_5eec80.h, bscore/BSFixedString.h, bscore/BSSimpleList_183090.h, bscore/BSTArray_3ac6e0.h, bscore/BSTEventSink.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_73c5c0.h, skyrim_shared/actors/PlayerCharacter_741350.h, skyrim_shared/refs/TESObjectREFR_194880.h).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: DeleteAllItems, after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h; SelectFirstResponse, after the merged unit skyrim/interface/MenuTopicManager_5ee620.cpp; HasResponse, GetSelectedDialogue and ShowNextTopics, after the project's draft drafts/sse-steam-1-7-104/5efe90.cpp
@@ -12,16 +12,17 @@
 // DialogueResponse, DialogueResponse::text, animFaceArchType, percent, voice, speakerIdle, listenIdle, voiceSound, useEmotion, soundLip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString, TESQuest, TESTopic, TESTopicInfo, TESIdleForm, BGSSoundDescriptorForm, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DeleteAllItems: GUESS(low); after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h
-// TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, TOPIC_INFO_DATA::timeUntilReset, kGoodbye, TESTopicInfo::data, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, TOPIC_INFO_DATA::timeUntilReset, kGoodbye, TESTopicInfo::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kEndRunningSceneBit: GUESS(low); the bit number of kEndRunningScene in the community header
 // SelectFirstResponse, DialogueSubtypeInfo, DialogueSubtypeInfo::category, g_dialogueSubtypeTable, TESTopic::subtype: GUESS(low); the names of the merged unit skyrim/interface/MenuTopicManager_5ee620.h
 // Function5f04b0, Function98e4e0, Function98e5a0, a_show: GUESS(low); the names of the merged unit skyrim/interface/MenuTopicManager_5f0820.h
 // TESTopic::Function3ef230, GetSelectedDialogue, ShowNextTopics, HasResponse, IsFirstCategory, EndsRunningScene, IsGoodbye: GUESS(low)
-// g_player3230778, g_dialogueChosen3211afa, g_holdTopics3211af9: GUESS(low)
+// g_dialogueChosen3211afa, g_holdTopics3211af9: GUESS(low)
 // a_quest, a_topic, a_topicInfo, a_speaker, a_neverSaid, a_skipSubtype, a_flag, a_target, a_size, a_unk18, a_unk20, a_unk28, unk04, unk20, unk30, unkB9: GUESS(low)
 // MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
 // parentTopic: GUESS(low); the community header has that name for the member at 38
 // a_list, a_clearGreeting, unk16, unk38, BSString::data, BSString::size, BSString::capacity: GUESS(low)
+// PlayerCharacter, g_player3230778: from skyrim_shared/actors/PlayerCharacter_741350.h, labelled there
 // Actor, BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink, MemoryManager, ObjectRefHandle, RefPtr17ebe0, TESForm, TESObjectREFR, Allocate, Instance, AsActor, Function300c30, Function300c60, UpdateInDialogue: from the included headers, labelled there
 // guard, speakerPointer, ref, chosen, last, topicInfo, response, node, topic, said, list: GUESS(low)
 #pragma once
@@ -35,7 +36,7 @@
 #include "../../bscore/BSTArray_3ac6e0.h"
 #include "../../bscore/BSTEventSink.h"
 #include "../../bscore/MemoryManager.h"
-#include "../../skyrim_shared/actors/Actor_73c5c0.h"
+#include "../../skyrim_shared/actors/PlayerCharacter_741350.h"
 #include "../../skyrim_shared/refs/TESObjectREFR_194880.h"
 
 class BSString
@@ -129,13 +130,6 @@ public:
     std::uint16_t subtype;   // 32
 };
 static_assert(offsetof(TESTopic, subtype) == 0x32, "TESTopic::subtype offset");
-
-// The player. Partial view: none of its own members are declared.
-class PlayerCharacter : public Actor
-{
-};
-
-extern PlayerCharacter* g_player3230778;  // data at 0x3230778
 
 extern bool g_dialogueChosen3211afa;  // data at 0x3211afa, set while a picked line waits for the speaker to begin it
 extern bool g_holdTopics3211af9;      // data at 0x3211af9, keeps the next topics from being listed
