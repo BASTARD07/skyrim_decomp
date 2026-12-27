@@ -11,7 +11,7 @@
 
 namespace BSCurrent {
 
-// Sizes are measured in vectors. The buffer has space for one extra default entry.
+// Append an action if it fits within the vector limit, which allows one extra default entry.
 Action* ActionArray::Add(const DirectX::XMVECTOR& arLinear, const DirectX::XMVECTOR& arAngular,
     const DirectX::XMVECTOR& arSphere)
 {
