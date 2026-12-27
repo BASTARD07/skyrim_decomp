@@ -73,15 +73,15 @@ static_assert(sizeof(Entry_fca5c0) == 0x10, "Entry_fca5c0 size");
 // What differs between the two tables.
 struct Traits_fca5c0
 {
-    // NOTE: original calls an empty function for each item still held by a table that is destroyed. It takes the item and,
-    // by reference, the same item again; guess: a value and its key, which in a set are one and the same.
+    // What the table does with an item it still holds when it is destroyed. The items belong to the owner of the table, which
+    // deletes them itself, so the table leaves them alone (a guess). It gets a value and its key, which in a set are the same.
     static void IgnoreItem(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfcb460
     static void Free(void* a_memory);                                        // callee at 0xfcae50
 };
 
 struct Traits_fd7110
 {
-    // NOTE: original: an empty function too; its two parameters are those of Traits_fca5c0::IgnoreItem.
+    // As in Traits_fca5c0: the items belong to the owner of the table, so the table leaves them alone (a guess).
     static void IgnoreItem(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfd8650
     static void Free(void* a_memory);                                        // callee at 0xfd7d40
 };

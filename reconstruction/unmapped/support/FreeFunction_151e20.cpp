@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (derived from the pinned image listing).
 // Code origin: adapted from the merged twin 0x247c10 (unmapped/support/FreeFunction_247c10) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: Function151e20 and the two structs of the header follow Function247c10 and its header.
+// Adapted bodies: Function151e20 follows Function247c10; RefObj_151e20, SmartPtr_151e20 and Holder_151e20 follow the classes of unmapped/support/FreeFunction_247c10.h.
 // 0x151e20 Function151e20
 // CI hash: 0x151e20 ?Function151e20@@YA_NPEAUHolder_151e20@@AEBUSmartPtr_151e20@@AEAU2@@Z
 #include "FreeFunction_151e20.h"
