@@ -3,9 +3,11 @@
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // BGSEntryPointFunctionDataText, BGSEntryPointFunctionData: EXE_RTTI
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// member, padding: GUESS(low); storage names invented for the measured member offset
 // a_file, context, kFileMemoryContext: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
+// GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BGSEntryPointFunctionData, BGSEntryPointFunctionData::~BGSEntryPointFunctionData,
 // LoadFunctionData, ResolveForms, SetPerk, GetPerk: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class TESFile;

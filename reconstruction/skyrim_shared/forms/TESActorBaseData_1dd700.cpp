@@ -43,10 +43,6 @@ void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
         if (!found) {
             AppendFaction(factions, FACTION_RANK(a_faction, a_rank));
         }
-        // NOTE: original tests the owner for null, although it cannot be null here.
-        TESActorBase* base = static_cast<TESActorBase*>(this);
-        if (base) {
-            base->AddChange(kChangeFactions);
-        }
+        AddFormChange(static_cast<TESActorBase*>(this), kChangeFactions);
     }
 }

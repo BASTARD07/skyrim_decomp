@@ -8,6 +8,7 @@
 // 0x38e7b0 BGSEntryPointFunctionDataText::LoadFunctionData
 // CI hash: 0x38e7b0 ?LoadFunctionData@BGSEntryPointFunctionDataText@@UEAA_NPEAVTESFile@@@Z
 #include "BGSEntryPointFunctionDataText.h"
+// GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // The type number of this kind of function data.
 std::uint32_t BGSEntryPointFunctionDataText::GetType() const
 {

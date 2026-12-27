@@ -4,6 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // AppendFaction: GUESS(low) SIBLING(fo4-private@1b765c70, author-permission); our name, the sibling body, declared in the included TESActorBaseData_1dd700.h
 // BSTArray202ba0: from reconstruction/unmapped/support/FreeFunction_202ba0.h, labelled there
+// BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared and labelled in the included bscore/BSTArray_3aa130.h
 // BeginFaction, EndFaction, FACTION_RANK, TESActorBase, TESFaction, factions, rank: from skyrim_shared/forms/TESActorBaseData_1dd700.h, labelled there
 // ExtraFactionChanges, ExtraFactionChanges::factionChanges, TESNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
 // ExtraFactionChanges::Function185ce0, ExtraFactionChanges::WriteRankEntry, unk00, a_base, a_faction, a_rank: GUESS(low)

@@ -4,12 +4,13 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // AppendFaction: GUESS(low) SIBLING(fo4-private@1b765c70, author-permission); our name, the sibling body
 // BSTArray202ba0, BSTArray202ba0::RemoveAt, BSTArrayIterator202ba0: from reconstruction/unmapped/support/FreeFunction_202ba0.h, labelled there
+// BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared and labelled in the included bscore/BSTArray_3aa130.h
 // pointer: from unmapped/support/FreeFunction_202ba0.h, labelled there
 // AddChange, TESForm: from skyrim_shared/forms/TESValueForm_1f3610.h, labelled there
 // TESActorBaseData, TESActorBaseData::factions, FACTION_RANK, faction, rank, TESFaction, TESActorBase, TESBoundAnimObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
 // TESActorBaseData::AddFaction: GUESS(low); the name the unit reconstruction/bsscript/GameFunctions_3659e0.h uses
 // FACTION_RANK::FACTION_RANK: GUESS(low); both constructors are written here
-// base, found, it, FactionPosition, BeginFaction, EndFaction, unk00, unk08, a_faction, a_rank, a_rhs, a_array, a_entry, index: GUESS(low)
+// AddFormChange, a_form, a_flags, found, it, FactionPosition, BeginFaction, EndFaction, unk00, unk08, a_faction, a_rank, a_rhs, a_array, a_entry, index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -65,6 +66,14 @@ inline void AppendFaction(BSTArray202ba0<FACTION_RANK>& a_array, const FACTION_R
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_array), a_array.QAllocSize(), sizeof(FACTION_RANK));
     if (index != 0xFFFFFFFF) {
         std::uninitialized_fill_n(static_cast<FACTION_RANK*>(a_array.QBuffer()) + index, 1, a_entry);
+    }
+}
+
+// Marks a form as changed; accepts a null pointer.
+inline void AddFormChange(TESForm* a_form, std::uint32_t a_flags)
+{
+    if (a_form) {
+        a_form->AddChange(a_flags);
     }
 }
 
