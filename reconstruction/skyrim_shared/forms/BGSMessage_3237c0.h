@@ -1,273 +1,83 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/ByteOrder.h; F4 sibling bodies named by the origin check only, not opened; F4 sibling bodies named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// BGSMessage, BGSMessage::Load, BGSMessage::MESSAGEBOX_BUTTON, MESSAGEBOX_BUTTON::text, MESSAGEBOX_BUTTON::conditions, BGSMessage::icon, BGSMessage::ownerQuest, BGSMessage::menuButtons, BGSMenuIcon, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESFullName::fullName, TESDescription, BaseFormComponent, TESCondition, TESCondition::head, TESConditionItem, BSSimpleList, BSSimpleList::Node, Node::item, Node::next, BSSimpleList::_listHead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile, TESFile::ReadData, TESFile::SeekNextSubrecord, TESFile::isBigEndian, TESFile::unk2EA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile::GetCurrentSubRecordType, AutoScrapBuffer, TESFullName::LoadFullNameChunk, BGSMessage::flags, BGSMessage::displayTime: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetInitialized, TESForm::Function1e6900, TESForm::Function1e6640, TESDescription::LoadDescription, TESCondition::LoadConditions, BGSLocalizedString::Function20d450, BSSimpleList::push_back, TESFile::chunkSize, TESFile::ReadSwapped, SwapInPlace, TESForm::unk08, TESDescription::unk08, TESFile::unk000, TESFile::unk2A4: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 resembles Node::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSLocalizedString: GUESS(low); the string class of the button text, with its own destructor
-// Allocate, QPtr, Slot01, Slot02, Slot03, Slot04, Slot05, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Swap, T, alignment, buffer, button, buttonCtx, editorID, editorIDCtx, file, form, last, ptr_, set, size, value: GUESS(low) STANDIN; placeholder names
-// kCTDA, kDESC, kDNAM, kEDID, kFULL, kINAM, kITXT, kOBND, kQNAM, kTNAM, kVMAD, chunkId, questID, iconID, data_, following: GUESS(low)
-// ByteOrder, AutoMemContext, Instance, MemoryManager: from bscore/ByteOrder.h and bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there
+// BGSMessage: EXE_RTTI; class name and base list as the image's type descriptors give them
+// MESSAGEBOX_BUTTON, text, conditions, icon, ownerQuest, menuButtons, flags, displayTime, BGSMenuIcon, TESQuest, TESCondition, TESCondition::head, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); text is a plain BSFixedString there
+// BGSMessage::Load: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSLocalizedString, BGSLocalizedString::data, LoadLocalizedString, TESCondition::LoadConditions: GUESS(low); BGSLocalizedString is a string class of its own, with its own constructor and destructor
+// a_mod, a_size, button, buffer, context, editorID, questID, iconID, chunkID: GUESS(low)
+// kCTDA, kDESC, kDNAM, kEDID, kFULL, kINAM, kITXT, kOBND, kQNAM, kTNAM, kVMAD, kButtonContext: GUESS(low)
+// TESFile, kEditorIDReadLimit, kFormTextContext, AutoScrapBuffer, kScratchAlignment, AutoMemContext, ByteOrder: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoScrapBuffer_117f070.h, bscore/AutoMemContext.h and bscore/ByteOrder.h, labelled there
+// BSSimpleList, MemoryManager: from bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
+// TESForm, TESFullName, TESDescription: from skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESFullName_3c8410.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-#include "bscore/ByteOrder.h"
 #include "bscore/AutoMemContext.h"
+#include "bscore/AutoScrapBuffer_117f070.h"
+#include "bscore/BSSimpleList.h"
+#include "bscore/ByteOrder.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim_shared/forms/TESFile_262b20.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
+#include "skyrim_shared/forms/TESFullName_3c8410.h"
 
-// Reverses the byte order of a stored 32-bit word.
-inline void SwapInPlace(std::uint32_t& value)
-{
-    ByteOrder::Swap(value);  // hardware byte swap of the word
-}
+class BGSMenuIcon;
+class TESQuest;
+struct TESConditionItem;
 
-class TESFile
-{
-public:
-    std::uint32_t GetCurrentSubRecordType();          // callee at 0x1cdc10
-    bool SeekNextSubrecord();                         // callee at 0x1cdc60
-    bool ReadData(void* buffer, std::uint32_t size);  // callee at 0x1cdd10
+// guess: the allocation context while a button is read.
+constexpr std::uint32_t kButtonContext = 0x5A;
 
-    // Reads one 32-bit subrecord value, in host byte order.
-    void ReadSwapped(std::uint32_t& value)
-    {
-        ReadData(&value, sizeof(value));
-        if (isBigEndian) {
-            SwapInPlace(value);
-        }
-    }
-
-    // 000
-    std::uint8_t unk000[0x2A0];
-    // 2A0
-    std::uint32_t chunkSize;
-    // 2A4
-    std::uint8_t unk2A4[0x45];
-    // 2E9
-    bool isBigEndian;
-    // 2EA
-    std::uint8_t unk2EA[0x6];
-};
-static_assert(offsetof(TESFile, chunkSize) == 0x2A0, "current chunk size field");
-static_assert(offsetof(TESFile, isBigEndian) == 0x2E9, "byte order flag field");
-
-class AutoScrapBuffer
-{
-public:
-    AutoScrapBuffer(std::size_t size, std::uint32_t alignment);  // callee at 0xcddf40
-    ~AutoScrapBuffer();                                          // callee at 0xcddfd0
-
-    // The scratch block.
-    void* QPtr() const { return ptr_; }
-
-private:
-    void* ptr_;  // 00
-};
-static_assert(sizeof(AutoScrapBuffer) == 8, "scrap buffer holds one pointer");
-
-// The string of a localised text; it releases itself through its own destructor.
+// A text that is kept in the string tables of the game.
 class BGSLocalizedString
 {
 public:
-    BGSLocalizedString();                 // callee at 0x20d030
-    ~BGSLocalizedString();                // callee at 0x14c670
-    void Function20d450(TESFile* file);   // callee at 0x20d450
+    BGSLocalizedString();   // callee at 0x20d030
+    ~BGSLocalizedString();  // callee at 0x14c670
 
-private:
-    const char* data_;  // 00
+    void LoadLocalizedString(TESFile* a_mod);  // callee at 0x20d450
+
+    const char* data;  // 00
 };
-static_assert(sizeof(BGSLocalizedString) == 8, "string handle holds one pointer");
-
-struct TESConditionItem;
+static_assert(sizeof(BGSLocalizedString) == 0x8, "BGSLocalizedString size");
 
 class TESCondition
 {
 public:
-    TESCondition();                     // callee at 0x4a67f0
+    TESCondition();  // callee at 0x4a67f0
     ~TESCondition();
-    void LoadConditions(TESFile* file); // callee at 0x4a6870
 
-    // 00
-    TESConditionItem* head;
+    void LoadConditions(TESFile* a_mod);  // callee at 0x4a6870
+
+    TESConditionItem* head;  // 00
 };
-static_assert(sizeof(TESCondition) == 8, "condition list holds one pointer");
+static_assert(sizeof(TESCondition) == 0x8, "TESCondition size");
 
-template <class T>
-class BSSimpleList
-{
-public:
-    struct Node
-    {
-        // List nodes come from the engine heap; a failed allocation yields null.
-        static void* operator new(std::size_t size) throw()
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        // A node with its item and the node behind it.
-        Node(T value, Node* following) : item(value), next(following) {}
-
-        // 00
-        T item;
-        // 08
-        Node* next;
-    };
-
-    // Appends a non-null item: the head node takes it while it is empty, otherwise a new
-    // node is linked after the last one.
-    void push_back(T value)
-    {
-        if (value) {
-            Node* last = &_listHead;
-            while (last->next) {
-                last = last->next;
-            }
-            if (last->item) {
-                last->next = new Node(value, nullptr);
-            } else {
-                last->item = value;
-            }
-        }
-    }
-
-    // 00
-    Node _listHead;
-};
-
-class BGSMenuIcon;
-class TESQuest;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();                                     // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual bool Load(TESFile* file);                       // 06
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void LoadObjectBound(TESFile* file);            // 26
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual bool SetFormEditorID(const char* editorID);     // 33
-
-    bool Function1e6900(TESFile& file);  // callee at 0x1e6900
-    void Function1e6640(TESFile* file);  // callee at 0x1e6640
-
-    // 08
-    std::uint8_t unk08[0x18];
-};
-static_assert(sizeof(TESForm) == 0x20, "form base size");
-
-void SetInitialized(TESForm* form, bool set);  // callee at 0x1e60b0
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    static void LoadFullNameChunk(TESFullName* fullName, TESFile* file);  // callee at 0x1e83d0
-
-    // 08
-    BGSLocalizedString fullName;
-};
-static_assert(sizeof(TESFullName) == 0x10, "full name component size");
-
-class TESDescription : public BaseFormComponent
-{
-public:
-    void LoadDescription(TESFile* file);  // callee at 0x1e12f0
-
-    // 08
-    std::uint8_t unk08[0x8];
-};
-static_assert(sizeof(TESDescription) == 0x10, "description component size");
-
-class BGSMessage : public TESForm, public TESFullName, public TESDescription
+class BGSMessage :
+    public TESForm,        // 00
+    public TESFullName,    // 20
+    public TESDescription  // 30
 {
 public:
     struct MESSAGEBOX_BUTTON
     {
-        // Buttons come from the engine heap; a failed allocation yields null.
-        static void* operator new(std::size_t size) throw()
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
+        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-        // 00
-        BGSLocalizedString text;
-        // 08
-        TESCondition conditions;
+        BGSLocalizedString text;        // 00
+        TESCondition       conditions;  // 08
     };
-    static_assert(sizeof(MESSAGEBOX_BUTTON) == 0x10, "button size");
+    static_assert(sizeof(MESSAGEBOX_BUTTON) == 0x10, "MESSAGEBOX_BUTTON size");
 
-    bool Load(TESFile* file) override;  // compared: 0x3237c0
+    bool Load(TESFile* a_mod) override;  // compared: 0x3237c0
 
-    // 40
-    BGSMenuIcon* icon;
-    // 48
-    TESQuest* ownerQuest;
-    // 50
-    BSSimpleList<MESSAGEBOX_BUTTON*> menuButtons;
-    // 60
-    std::uint32_t flags;
-    // 64
-    std::uint32_t displayTime;
+    BGSMenuIcon*                     icon;         // 40
+    TESQuest*                        ownerQuest;   // 48
+    BSSimpleList<MESSAGEBOX_BUTTON*> menuButtons;  // 50
+    std::uint32_t                    flags;        // 60
+    std::uint32_t                    displayTime;  // 64
 };
-static_assert(offsetof(BGSMessage, icon) == 0x40, "menu icon field");
-static_assert(offsetof(BGSMessage, menuButtons) == 0x50, "button list field");
-static_assert(offsetof(BGSMessage, displayTime) == 0x64, "display time field");
-static_assert(sizeof(BGSMessage) == 0x68, "message form size");
+static_assert(sizeof(BGSMessage) == 0x68, "BGSMessage size");

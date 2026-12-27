@@ -63,6 +63,22 @@ public:
         }
     }
 
+    // Puts the item behind the last node, or into the last node while that is empty; an empty item is not stored.
+    void AddTail(const T& a_item)
+    {
+        if (a_item) {
+            BSSimpleList* last = this;
+            while (last->m_pkNext) {
+                last = last->m_pkNext;
+            }
+            if (last->m_item) {
+                last->m_pkNext = new BSSimpleList(a_item);
+            } else {
+                last->m_item = a_item;
+            }
+        }
+    }
+
     // Drops the first item; the next node, if any, moves into the list object. The callback, when
     // given, takes that node over.
     void RemoveHead(void (*a_delete)(BSSimpleList*, void*) = nullptr, void* a_data = nullptr)

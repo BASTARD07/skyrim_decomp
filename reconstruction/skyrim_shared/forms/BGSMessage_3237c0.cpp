@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/ByteOrder.h; F4 sibling bodies named by the origin check only, not opened; F4 sibling bodies named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3237c0 BGSMessage::Load
@@ -20,73 +20,83 @@ constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 
 // Reads the message subrecords: bounds, editor ID, scripts, description, name, the buttons
 // with their conditions, the display time, the owner quest, the menu icon and the flags.
-bool BGSMessage::Load(TESFile* file)
+bool BGSMessage::Load(TESFile* a_mod)
 {
-    Function1e6900(*file);
-    SetInitialized(this, false);
+    PrepareLoad(*a_mod);
+    SetInitialized(false);
 
     MESSAGEBOX_BUTTON* button = nullptr;
-    for (std::int32_t chunkId = file->GetCurrentSubRecordType(); chunkId != 0; chunkId = file->GetCurrentSubRecordType()) {
-        switch (chunkId) {
+    for (std::int32_t chunkID = a_mod->GetCurrentSubRecordType(); chunkID != 0; chunkID = a_mod->GetCurrentSubRecordType()) {
+        switch (chunkID) {
         case kOBND:
-            LoadObjectBound(file);
+            LoadObjectBound(a_mod);
             break;
         case kEDID:
         {
-            AutoMemContext editorIDCtx(0x65);
-            AutoScrapBuffer buffer(file->chunkSize, 8);
-            void* editorID = buffer.QPtr();
-            file->ReadData(editorID, 0x200);
-            SetFormEditorID(static_cast<const char*>(editorID));
+            AutoMemContext context(kFormTextContext);
+            AutoScrapBuffer buffer(a_mod->GetChunkSize(), kScratchAlignment);
+            char* editorID = static_cast<char*>(buffer.QPtr());
+            a_mod->ReadData(editorID, kEditorIDReadLimit);
+            SetFormEditorID(editorID);
             break;
         }
         case kVMAD:
-            Function1e6640(file);
+            LoadScriptData(a_mod);
             break;
         case kDESC:
-            static_cast<TESDescription*>(this)->LoadDescription(file);
+            TESDescription::LoadDescriptionChunk(this, a_mod);
             break;
         case kCTDA:
             // Conditions belong to the button read last.
             if (button) {
-                button->conditions.LoadConditions(file);
+                button->conditions.LoadConditions(a_mod);
             }
             break;
         case kFULL:
-            LoadFullNameChunk(this, file);
+            TESFullName::LoadFullNameChunk(this, a_mod);
             break;
         case kITXT:
         {
-            AutoMemContext buttonCtx(0x5A);
+            AutoMemContext context(kButtonContext);
             button = new MESSAGEBOX_BUTTON;
-            button->text.Function20d450(file);
-            menuButtons.push_back(button);
+            button->text.LoadLocalizedString(a_mod);
+            menuButtons.AddTail(button);
             break;
         }
         case kTNAM:
-            file->ReadSwapped(displayTime);
+            a_mod->ReadData(&displayTime, sizeof(displayTime));
+            if (a_mod->isBigEndian) {
+                ByteOrder::Swap(displayTime);  // the file keeps its numbers in the other byte order
+            }
             break;
         case kQNAM:
         {
             std::uint32_t questID = 0;
-            file->ReadSwapped(questID);
-            ownerQuest = reinterpret_cast<TESQuest*>(questID);
+            a_mod->ReadData(&questID, sizeof(questID));
+            if (a_mod->isBigEndian) {
+                ByteOrder::Swap(questID);
+            }
+            ownerQuest = reinterpret_cast<TESQuest*>(static_cast<std::uintptr_t>(questID));  // the form id; the form is looked up later
             break;
         }
         case kINAM:
         {
             std::uint32_t iconID = 0;
-            file->ReadSwapped(iconID);
-            icon = reinterpret_cast<BGSMenuIcon*>(iconID);
+            a_mod->ReadData(&iconID, sizeof(iconID));
+            if (a_mod->isBigEndian) {
+                ByteOrder::Swap(iconID);
+            }
+            icon = reinterpret_cast<BGSMenuIcon*>(static_cast<std::uintptr_t>(iconID));
             break;
         }
         case kDNAM:
-            file->ReadSwapped(flags);
-            break;
-        default:
+            a_mod->ReadData(&flags, sizeof(flags));
+            if (a_mod->isBigEndian) {
+                ByteOrder::Swap(flags);
+            }
             break;
         }
-        if (!file->SeekNextSubrecord()) {
+        if (!a_mod->SeekNextSubrecord()) {
             break;
         }
     }

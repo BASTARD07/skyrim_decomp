@@ -7,6 +7,8 @@
 // OBJ_BOOK, OBJ_BOOK::flags, OBJ_BOOK::type, OBJ_BOOK::Teaches, actorValueToAdvance, spell, teaches, SpellItem, TESObjectSTAT, TESObjectBOOK::data, inventoryModel, itemCardDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // model, textures, addons, numTextures, numAddons, AlternateTexture, alternateTextures, numAlternateTextures, icon, BGSSoundDescriptorForm, pickupSound, putdownSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::unk24, TESModelTextureSwap::unk34, TESValueForm::unk08, TESWeightForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
+// TESModel::LoadSubrecord, a_model, a_file: GUESS(low); as the merged unit unmapped/support/TESModel_1eade0.cpp declares it
+// TESModelTextureSwap::LoadTextureSwaps, BGSMessageIcon::LoadMessageIconChunk, a_icon, a_data, a_size, a_version, a_mod: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -38,6 +40,8 @@ class TESModel : public BaseFormComponent
 public:
     virtual ~TESModel();
 
+    static void LoadSubrecord(TESModel* a_model, TESFile* a_file);  // callee at 0x1eade0
+
     BSFixedString  model;        // 08
     void*          textures;     // 10
     std::uint32_t* addons;       // 18
@@ -53,6 +57,8 @@ public:
     struct AlternateTexture;
 
     virtual ~TESModelTextureSwap();
+
+    static void LoadTextureSwaps(TESModelTextureSwap* a_model, void* a_data, std::uint32_t a_size, std::uint32_t a_version);  // callee at 0x1ecdc0
 
     AlternateTexture* alternateTextures;     // 28
     std::uint32_t     numAlternateTextures;  // 30
@@ -86,6 +92,8 @@ class BGSMessageIcon : public BaseFormComponent
 {
 public:
     virtual ~BGSMessageIcon();
+
+    static void LoadMessageIconChunk(BGSMessageIcon* a_icon, TESFile* a_mod);  // callee at 0x1d9240
 
     TESIcon icon;  // 08
 };

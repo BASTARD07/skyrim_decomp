@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/ByteOrder.h).
-// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x25c640 BGSApparatus::Load
@@ -36,11 +36,11 @@ bool BGSApparatus::Load(TESFile* a_mod)
         switch (chunkID) {
         case kEDID:
         {
-            AutoMemContext context(0x65);
-            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
-            void* editorID = buffer.QPtr();
-            a_mod->ReadData(editorID, 0x200);
-            SetFormEditorID(static_cast<const char*>(editorID));
+            AutoMemContext context(kFormTextContext);
+            AutoScrapBuffer buffer(a_mod->GetChunkSize(), kScratchAlignment);
+            char* editorID = static_cast<char*>(buffer.QPtr());
+            a_mod->ReadData(editorID, kEditorIDReadLimit);
+            SetFormEditorID(editorID);
             break;
         }
         case kVMAD:
@@ -56,64 +56,62 @@ bool BGSApparatus::Load(TESFile* a_mod)
         case kMODT:
         case kMOSD:
         case kMODD:
-            static_cast<TESModel*>(this)->LoadModelChunk(a_mod);
+            TESModel::LoadSubrecord(this, a_mod);
             break;
         case kMODS:
         {
-            std::uint32_t size = a_mod->actualChunkSize;
-            AutoScrapBuffer buffer(size, 8);
+            std::uint32_t size = a_mod->GetChunkSize();
+            AutoScrapBuffer buffer(size, kScratchAlignment);
             void* data = buffer.QPtr();
             a_mod->ReadData(data, size);
-            static_cast<TESModelTextureSwap*>(this)->LoadTextureSwaps(data, size, a_mod->chunkVersion);
+            TESModelTextureSwap::LoadTextureSwaps(this, data, size, a_mod->formVersion);
             break;
         }
         case kICON:
-            static_cast<TESIcon*>(this)->LoadIconChunk(a_mod);
+            TESTexture::ReadTextureData(this, a_mod);
             break;
         case kMICO:
-            static_cast<BGSMessageIcon*>(this)->LoadMessageIconChunk(a_mod);
+            BGSMessageIcon::LoadMessageIconChunk(this, a_mod);
             break;
         case kDEST:
         case kDSTD:
-            static_cast<BGSDestructibleObjectForm*>(this)->LoadDestructibleChunk(a_mod);
+            BGSDestructibleObjectForm::LoadDestructibleChunk(this, a_mod);
             break;
         case kYNAM:
         {
             std::uint32_t soundID = 0;
-            a_mod->ReadData(&soundID, 4);
+            a_mod->ReadData(&soundID, sizeof(soundID));
             if (a_mod->isBigEndian) {
-                ByteOrder::Swap(soundID);  // _byteswap_ulong: the file stores big-endian values
+                ByteOrder::Swap(soundID);  // the file keeps its numbers in the other byte order
             }
-            pickupSound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);
+            pickupSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<std::uintptr_t>(soundID));  // the form id; the form is looked up later
             break;
         }
         case kZNAM:
         {
             std::uint32_t soundID = 0;
-            a_mod->ReadData(&soundID, 4);
+            a_mod->ReadData(&soundID, sizeof(soundID));
             if (a_mod->isBigEndian) {
-                ByteOrder::Swap(soundID);  // _byteswap_ulong: same big-endian conversion as above
+                ByteOrder::Swap(soundID);
             }
-            putdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);
+            putdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<std::uintptr_t>(soundID));
             break;
         }
         case kDATA:
-            ReadObjectData(a_mod, nullptr, 0);
+            LoadData(a_mod, nullptr, 0);
             break;
         case kQUAL:
         {
             std::uint32_t value = 0;
-            a_mod->ReadData(&value, 4);
+            a_mod->ReadData(&value, sizeof(value));
             if (a_mod->isBigEndian) {
-                ByteOrder::Swap(value);  // _byteswap_ulong: same big-endian conversion as above
+                ByteOrder::Swap(value);
             }
             quality = static_cast<Quality>(value);
             break;
         }
         case kDESC:
-            static_cast<TESDescription*>(this)->LoadDescriptionChunk(a_mod);
-            break;
-        default:
+            TESDescription::LoadDescriptionChunk(this, a_mod);
             break;
         }
         if (!a_mod->SeekNextSubrecord()) {
