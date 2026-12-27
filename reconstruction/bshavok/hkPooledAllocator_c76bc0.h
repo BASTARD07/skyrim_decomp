@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB names; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling symbol map names and sibling source similarities).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkPooledAllocator_c76bc0: EXE_RTTI STANDIN; the class hkPooledAllocator, with the fields this function shows
 // LargeBlockMap_c76bc0, FindUsed, GetFirst, GetNext, IsValid, GetBlock, GetSize, ClearAndDeallocate, Entry, block, size, entries, numEntries, hashMod, FreeAll, current, available, allocated, used, peakUsed, arrayAllocator, largeAllocator, blockAllocator, blockSize, largeBlocks, blocks, a_allocator, a_index, allocator, index, i: GUESS(low); offsets and sizes are from the listing
 // hkArray, hkArrayUtil, hkMemoryAllocator, hkContainerHeapAllocator: from bshavok/hkReferencedObject_af3a50.h, labelled there
+// Insert_c78610, a_size: GUESS(low)
+// blockAlloc: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "hkReferencedObject_af3a50.h"
@@ -32,6 +34,7 @@ public:
     void*         GetBlock(std::intptr_t a_index) const { return reinterpret_cast<void*>(entries[static_cast<int>(a_index)].block); }
     int           GetSize(std::intptr_t a_index) const { return static_cast<int>(entries[static_cast<int>(a_index)].size); }
 
+    int Insert_c78610(hkMemoryAllocator&, std::uint64_t, int);
     void ClearAndDeallocate(hkMemoryAllocator& a_allocator);  // callee at 0xc77ea0
 
     Entry*       entries;     // 00
@@ -45,6 +48,7 @@ class hkPooledAllocator_c76bc0
 {
 public:
     virtual ~hkPooledAllocator_c76bc0();
+    virtual void* blockAlloc(std::int32_t a_size);
 
     // Gives every block back and forgets the allocators.
     void FreeAll();  // compared: 0xc76bc0
