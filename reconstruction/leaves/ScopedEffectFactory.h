@@ -10,7 +10,7 @@
 // ActiveEffect, ValueModifierEffect, MagicTarget, MagicItem, Effect, BGSLoadFormBuffer: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
 // EffectAllocation, EffectAllocation::Allocate: from skyrim/magic/EffectAllocation.h, labelled there
 // ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
-// instance, initState, HeapBase, Base_5baa30_90, unk08, Base_5e2bc0_90, Derived_5c4ed0, Derived_5c5b90, ScopedEffectFactory, a, b, c, ScopedEffectFactory::Op5c4ed0, ScopedEffectFactory::Op5c5620, ScopedEffectFactory::Op5c5b90, ScopedEffectFactory::Op5c6520, ScopedEffectFactory::Op5c6d10, ScopedEffectFactory::Op5c7db0, ScopedEffectFactory::Op5c8e70, ScopedEffectFactory::Op5d8b60, ScopedEffectFactory::Op5e2820, ScopedEffectFactory::Op5e2bf0, ctx: GUESS(low)
+// instance, initState, HeapBase, Base_5baa30_90, unk08, Base_5e2bc0_90, Derived_5c4ed0, Derived_5c5b90, ScopedEffectFactory, a, b, c, ScopedEffectFactory::Op5c4ed0, ScopedEffectFactory::Op5c5620, ScopedEffectFactory::Op5c5b90, ScopedEffectFactory::Op5c6520, ScopedEffectFactory::Op5c6d10, ScopedEffectFactory::Op5c7db0, ScopedEffectFactory::Op5c8e70, ScopedEffectFactory::Op5d8b60, ScopedEffectFactory::Op5e2820, ScopedEffectFactory::Op5e2bf0, ctx, state, bytes, alignment, alignmentRequired: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -27,6 +27,7 @@ public:
     void* Allocate(std::size_t bytes, int alignment, bool alignmentRequired);
 };
 struct HeapBase {
+    // Takes the memory from the memory manager, which is set up on first use.
     static void* operator new(std::size_t bytes) {
         if (MemoryManager::initState != 2u) {
             MemoryManager::instance.EnsureInitialized(&MemoryManager::initState);
@@ -48,10 +49,12 @@ struct Base_5e2bc0_90 : ScopedEffectFactoryMem::HeapBase {
     virtual ~Base_5e2bc0_90() = default;
 };
 
+// The class that Op5c4ed0 makes; only its constructor is used.
 struct Derived_5c4ed0 : Base_5baa30_90 {
     Derived_5c4ed0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
 
+// The class that Op5c5b90 makes; only its constructor is used.
 struct Derived_5c5b90 : Base_5e2bc0_90 {
     Derived_5c5b90(void* a, void* b, void* c) : Base_5e2bc0_90(a, b, c) {}
 };
