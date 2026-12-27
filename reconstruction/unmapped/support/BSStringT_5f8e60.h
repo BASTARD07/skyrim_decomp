@@ -5,9 +5,14 @@
 // BSStringT_5f8e60, BSStringT_5f8e60::_data, BSStringT_5f8e60::_size, BSStringT_5f8e60::_capacity, BSStringT_5f8e60::EMPTY, BSStringT_5f8e60::c_str: STANDIN GUESS(low); after BSStringT of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // BSStringT_5f8e60::Set: GUESS(low); the name merged headers give the callee at 0x10d710
 // a_text, a_other, a_length, unk0C: GUESS(low)
+// KnownText_93eb0: from LocalizedText_93eb0.h, labelled there
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
+
+template <std::size_t Size>
+struct KnownText_93eb0;  // unmapped/support/LocalizedText_93eb0.h
 
 // The owning string. The merged declarations of BSStringT have no constructors and no assignment, which these
 // functions use.
@@ -18,6 +23,8 @@ public:
 
     BSStringT_5f8e60() : _data(nullptr), _size(0), _capacity(0) {}
     BSStringT_5f8e60(const char* a_text) : _data(nullptr), _size(0), _capacity(0) { Set(a_text); }
+    template <std::size_t Size>
+    explicit BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text);  // defined in LocalizedText_93eb0.h
     BSStringT_5f8e60(const BSStringT_5f8e60& a_other);  // declared only, so that a copy is not a plain pointer copy
     ~BSStringT_5f8e60();                                // callee at 0x10d6a0
 
