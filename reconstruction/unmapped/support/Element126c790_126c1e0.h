@@ -2,11 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template; the vector of 0x126c1e0 is the model and the other seven are the same template for other items.
 // Adapted bodies: none; the eight copy constructors are instantiations of the standard header template.
-// Element144a1d0, Element1477010, Element12ea460: from Element144a1d0.h, Element1477010.h and Element12ea460.h, labelled there
-// Element13f49d0, Element13f6cf0, GrowthAllocator: from Element13f49d0.h, Element13f6cf0.h and GrowthAllocator.h, labelled there
-// TextRecord126d710: from unmapped/buffers/TextRecord126d710.h, labelled there
-// PairElem_13348a0: from FreeFunction_13348a0.h, labelled there
-// HookedText: from unmapped/buffers/HookedText_1268750.h, labelled there
+// Element144a1d0, Element1477010, Element12ea460, PairElem_13348a0: from Element144a1d0.h, Element1477010.h, Element12ea460.h and FreeFunction_13348a0.h, labelled there
+// Element13f49d0, Element13f6cf0, GrowthAllocator, TextRecord126d710, HookedText: from Element13f49d0.h, Element13f6cf0.h, GrowthAllocator.h, unmapped/buffers/TextRecord126d710.h and unmapped/buffers/HookedText_1268750.h, labelled there
 // _Ucopy, _Xlength: GUESS(low); the names of the standard template's own members
 #pragma once
 

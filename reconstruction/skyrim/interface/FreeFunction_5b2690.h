@@ -6,7 +6,7 @@
 // BNETRequester, BNETRequester::instance_32049c0: from unmapped/support/BNETRequester_5f8e60.h, labelled there
 // Function5f4380, Manager_5f4380, Platform_5f4380, PlatformMethod_5f4380, RequestData_5f4380, AuthCallback_5f4380: from unmapped/support/FreeFunction_5f4380.h, labelled there
 // Platform5b2690, Platform5b2690::Function1254e20, Platform5b2690::Function1254f60, Platform5b2690::Function12550a0, Platform5b2690::Function12551e0: GUESS(low)
-// GetString5b2690, a_request, a_callback, a_value, a_data, contentId, syncing, subscribeSyncing, followSyncing, g_string18eee40, g_string18f4810, g_string18f4828: GUESS(low)
+// GetString5b2690, a_request, a_callback, a_value, a_data, contentId, syncing, g_string18eee40, g_string18f4810, g_string18f4828: GUESS(low)
 // Function5b2690, Function5b2820, Function5b29b0, Function5b2b40: GUESS(low)
 #pragma once
 
