@@ -1,12 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; a sibling body named in the header, found by the origin check after drafting; the pinned image listing; bscore/AutoMemContext.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h, gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h, bscore/MemoryManager.h, skyrim_shared/saveload/BGSSaveLoadGame_617030.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header; 0x2caf40 adds no code: the merged unit already compiles it.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2bd4b0 TESObjectCELL::GetOrCreateCell3D
 // CI hash: 0x2bd4b0 ?GetOrCreateCell3D@TESObjectCELL@@QEAAPEAVNiNode@@XZ
 // 0x2caf40 TESObjectCELL::GetPortalGraph
 // CI hash: 0x2caf40 ?GetPortalGraph@TESObjectCELL@@QEAAPEAVBSPortalGraph@@XZ
-// Adapted bodies: none
+// Adapted bodies: 0x2caf40 is the inline GetPortalGraph that the function of 0x2bd4b0 calls, the body in the merged skyrim_shared/world/TESObjectCELL_2bd4b0.h, unchanged.
 // Labels: TESObjectCELL_2bd4b0.h.
 #include "TESObjectCELL_2bd4b0.h"
 

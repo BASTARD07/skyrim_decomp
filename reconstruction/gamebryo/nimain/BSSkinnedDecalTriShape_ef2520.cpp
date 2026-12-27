@@ -4,8 +4,6 @@
 // 0xef2520 BSSkinnedDecalTriShape::dtor_deleting
 // Adapted bodies: none
 // CI hash: 0xef2520 ??_GBSSkinnedDecalTriShape@@UEAAPEAXI@Z
-// 0xef24d0 BSSkinnedDecalTriShape::~BSSkinnedDecalTriShape
-// CI hash: 0xef24d0 ??1BSSkinnedDecalTriShape@@UEAA@XZ
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BSSkinnedDecalTriShape_ef2520.h"
 

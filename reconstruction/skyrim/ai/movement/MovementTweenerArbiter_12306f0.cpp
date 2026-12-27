@@ -8,8 +8,6 @@
 // CI hash: 0x12306f0 ?Create@?$BSTDerivedCreator@VMovementTweenerArbiter@@VMovementArbiter@@@@UEBAPEAVMovementArbiter@@XZ
 // 0x12313e0 MovementTweenerArbiter::SaveGame
 // CI hash: 0x12313e0 ?SaveGame@MovementTweenerArbiter@@UEAAXAEAVBSPathingStreamWrite@@@Z
-// 0x1230990 MovementTweenerArbiter::MovementTweenerArbiter
-// CI hash: 0x1230990 ??0MovementTweenerArbiter@@QEAA@XZ
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h; TweenerAgentRecord::Save and WritePoint from the merged unit 0x1232b80 (unmapped/support/FreeFunction_1232b80.cpp); NullTweenerTracker and the constructor from the merged unit 0x1224590 (skyrim/ai/movement/MovementPlannerArbiter_1224590.h)
 #include "MovementTweenerArbiter_12306f0.h"
 

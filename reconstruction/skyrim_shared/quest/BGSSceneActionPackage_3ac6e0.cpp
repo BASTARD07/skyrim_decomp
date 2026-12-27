@@ -7,8 +7,6 @@
 // func, pProcess: GUESS(low); other names are labelled in the header
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3ac6e0 BGSSceneActionPackage::CalculateCurrentScenePackage
-// 0x3ac860 BGSSceneActionPackage::CalculateCurrentScenePackageFunctor::operator()
-// CI hash: 0x3ac860 ??RCalculateCurrentScenePackageFunctor@BGSSceneActionPackage@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESPackage@@@Z
 #include "BGSSceneActionPackage_3ac6e0.h"
 
 // Makes a package the actor qualifies for its current one and stops the search; counts a package it does not qualify for.

@@ -7,8 +7,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_9_f4.cpp:268
 // 0x109c100 bhkCharRigidBodyController::~bhkCharRigidBodyController
 // CI hash: 0x109c100 ??_GbhkCharRigidBodyController@@UEAAPEAXI@Z
-// 0x1099af0 bhkCharRigidBodyController::~bhkCharRigidBodyController
-// CI hash: 0x1099af0 ??1bhkCharRigidBodyController@@UEAA@XZ
 #include "bhkCharRigidBodyController_109c100.h"
 
 // While the controller is in a world, takes the listener off its body.

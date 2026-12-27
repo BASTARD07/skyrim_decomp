@@ -5,8 +5,6 @@
 // Adapted bodies: none
 // 0x2b6120 LoadedLandData::`scalar deleting destructor'
 // CI hash: 0x2b6120 ??_GLoadedLandData@@QEAAPEAXI@Z
-// 0x2b4e20 LoadedLandData::~LoadedLandData
-// CI hash: 0x2b4e20 ??1LoadedLandData@@QEAA@XZ
 #include "LoadedLandData_2b6120.h"
 
 // emission helper, not compared: makes the compiler emit the deleting destructor of the merged class.

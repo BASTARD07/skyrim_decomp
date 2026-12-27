@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // 0xf1bc80 NiAdditionalGeometryData::SaveBinary
-// 0xf1c870 NiAGDDataStream::SaveBinary
-// CI hash: 0xf1c870 ?SaveBinary@NiAGDDataStream@@QEBAXAEAVNiStream@@@Z
 // Adapted bodies: none
 #include "NiAdditionalGeometryData_f1bc80.h"
 

@@ -3,8 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x7bb940 Resize_7bb940
 // CI hash: 0x7bb940 ?Resize_7bb940@@YA_NPEAUArray7bb940@@I@Z
-// 0x7bb900 Array7bb940::ConstructInPlace
-// CI hash: 0x7bb900 ?ConstructInPlace@Array7bb940@@QEAAXII@Z
 // Adapted bodies: Resize_772ef0 and Array772ef0::ConstructInPlace, from unmapped/support/FreeFunction_772ef0.cpp and .h
 #include "FreeFunction_7bb940.h"
 
