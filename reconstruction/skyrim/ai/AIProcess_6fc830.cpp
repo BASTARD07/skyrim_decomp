@@ -175,6 +175,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* a_buffer)
                 high->pathLookAtTarget = g_nullHandle219e55c;
                 high->greetTopic.reset();
                 ClearMuzzleFlashes();
+                // literal: OBSERVED; empty string
                 high->voiceSubtitle = "";
                 Function71dc90(&high->unk208);
                 for (std::uint32_t i = 0; i < HighProcessData::kHeadTrackTypes; ++i) {
