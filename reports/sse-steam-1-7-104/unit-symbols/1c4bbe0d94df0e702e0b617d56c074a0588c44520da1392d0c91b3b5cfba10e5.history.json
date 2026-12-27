@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c4bbe0d94df0e702e0b617d56c074a0588c44520da1392d0c91b3b5cfba10e5.json",
+  "versions": [
+    {
+      "sha256": "1c4bbe0d94df0e702e0b617d56c074a0588c44520da1392d0c91b3b5cfba10e5",
+      "base": null,
+      "added": [
+        "?RebuildIndices@Mesh_b4a740@@QEAAXH@Z",
+        "?GetGridInfo@Mesh_b4a740@@QEAAPEAUGridInfo_b4a740@@XZ",
+        "?g_alloc_b4a740@@3PAEA",
+        "?ReserveArr_b4a740@@YAXPEAX0HH@Z"
+      ]
+    }
+  ]
+}
