@@ -41,6 +41,7 @@ public:
     }
 
     // Starts with a copy of the text of a string.
+    // The merged hkStringBuf_aad430.h passes the only member of the string, the address of its text with a mark in the low bit.
     explicit hkStringBuf(const hkStringPtr& a_source);  // callee at 0xaad430
 
     // Gives back the storage if it came from the heap.
@@ -172,8 +173,8 @@ inline void AddNames(NameToIdMap& a_map, const hkArray<hkStringPtr>& a_names)
     }
 }
 
-// The library's own pointer operation that takes over the caller's reference instead of adding one, written out here
-// because the shared hkRefPtr lacks it. It releases the old object only when that is another one than the new, so the
+// The library's own pointer operation that takes over the caller's reference instead of adding one. It has the steps of
+// TakeOver in the merged hkRefPtr.h; it is a free function because the header included here brings an hkRefPtr without it. It releases the old object only when that is another one than the new, so the
 // release can never destroy the object being stored. Both uses here stand where the pointer is known to be null.
 template <class T>
 inline void TakeOver(hkRefPtr<T>& a_pointer, T* a_object)
