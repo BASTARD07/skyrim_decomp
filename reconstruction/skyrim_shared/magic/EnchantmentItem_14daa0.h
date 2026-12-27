@@ -17,7 +17,7 @@ public:
 
     std::uint8_t unknown08[0x12];  // 08
     std::uint8_t formTypeByte;     // 1a
-    std::uint32_t unk1B;  // 1B
+    std::uint8_t unk1B[4];  // 1B
     std::uint8_t unk1F;  // 1F
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
