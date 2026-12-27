@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1a4cc0 TES::Function1a4cc0
 // CI hash: 0x1a4cc0 ?Function1a4cc0@TES@@QEAAXI_N0@Z
-// Labels: TES_1a4cc0.h.
+// Labels: in the header.
 // Adapted bodies: none
 #include "TES_1a4cc0.h"
 
