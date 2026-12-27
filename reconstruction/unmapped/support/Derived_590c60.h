@@ -8,7 +8,8 @@
 
 #include "unmapped/support/FreeFunction_5900b0.h"
 
-// A second class on the same base; only its destructor and its size are used here.
+// guess: another class of the same base, with data of its own behind it. It is declared for its destructor, which releases
+// what the base holds; no other member of it is known.
 class Derived_590c60 : public Base_5900b0
 {
 public:

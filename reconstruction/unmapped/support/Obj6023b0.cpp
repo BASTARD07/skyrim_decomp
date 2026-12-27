@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through BSTArray.h and BSPointerHandleManagerInterface.h, community declarations).
+// Source exposure: mixed (the pinned image listing; through BSTArray_ce0a20.h and BSPointerHandleManagerInterface.h, community and sibling declarations).
 // Code origin: adapted from the unit of the same name in pull request 4233 by CameronGBell (commit a0da967499, withdrawn there before the merge), and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6023b0 Obj6023b0::SetPoints
@@ -20,14 +20,14 @@ void Obj6023b0::SetPoints(const void* key, std::uint32_t slot, const NiPoint3& f
     constexpr std::uint32_t kNoRecord = 0xFFFFFFFF;
     if (key != nullptr) {
         std::uint32_t index = kNoRecord;
-        for (std::uint32_t i = 0; i < records.size && index == kNoRecord; ++i) {
-            if (static_cast<Record*>(records.data)[i].key == key) {
+        for (std::uint32_t i = 0; i < records.QSize() && index == kNoRecord; ++i) {
+            if (records[i].key == key) {
                 index = i;
             }
         }
         if (index != kNoRecord) {
-            CopyPoint6023b0(static_cast<Record*>(records.data)[index].unk50[slot].unk04, first);
-            CopyPoint6023b0(static_cast<Record*>(records.data)[index].unk50[slot].unk10, second);
+            CopyPoint6023b0(records[index].unk50[slot].unk04, first);
+            CopyPoint6023b0(records[index].unk50[slot].unk10, second);
         }
     } else {
         CopyPoint6023b0(defaults[slot].unk04, first);

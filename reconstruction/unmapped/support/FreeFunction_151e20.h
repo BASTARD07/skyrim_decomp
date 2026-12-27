@@ -25,6 +25,7 @@ struct RefObj_151e20
 			expected = current;
 			const std::uint32_t updated = current + 0x1000u;
 			// Atomically increment the upper-bit reference count by one step.
+			// The cast gives the count word the type of the intrinsic's parameter, volatile long*.
 			current = static_cast<std::uint32_t>(_InterlockedCompareExchange(
 				reinterpret_cast<volatile long*>(&refCount10),
 				static_cast<long>(updated),
@@ -42,6 +43,7 @@ struct RefObj_151e20
 			expected = current;
 			updated = current - 0x1000u;
 			// Atomically decrement the upper-bit reference count by one step.
+			// The cast gives the count word the type of the intrinsic's parameter, volatile long*.
 			current = static_cast<std::uint32_t>(_InterlockedCompareExchange(
 				reinterpret_cast<volatile long*>(&refCount10),
 				static_cast<long>(updated),
