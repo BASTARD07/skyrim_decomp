@@ -13,15 +13,15 @@
 
 #include "../../gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h"
 
-// Partial views of the two element classes; only the counted base is used here. NiAVObject is the element of a scene
-// node's children and of a particle emitter's objects, NiControllerSequence that of the controller manager's sequences,
-// as merged units declare these arrays.
 // The two allocation policies that the engine's arrays are written with; only their names are used.
 template <class T>
 class NiTMallocInterface;
 template <class T>
 class NiTNewInterface;
 
+// Partial views of the two element classes; only the counted base is used here. NiAVObject is the element of a scene
+// node's children and of a particle emitter's objects, NiControllerSequence that of the controller manager's sequences,
+// as merged units declare these arrays.
 class NiAVObject : public NiObject
 {
 };

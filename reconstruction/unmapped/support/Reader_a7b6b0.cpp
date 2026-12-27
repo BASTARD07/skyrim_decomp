@@ -697,6 +697,7 @@ __declspec(noinline) inline bool Reader::decodeNumber(Token& token, Value& decod
 }
 
 // Stores the floating-point number of a token in the current value.
+// json_reader.cpp:588
 bool Reader::decodeDouble(Token& token) {
   Value decoded;
   if (!decodeDouble(token, decoded))
@@ -1561,6 +1562,7 @@ __declspec(noinline) inline bool OurReader::decodeNumber(Token& token, Value& de
 }
 
 // Stores the floating-point number of a token in the current value.
+// json_reader.cpp:1551
 bool OurReader::decodeDouble(Token& token) {
   Value decoded;
   if (!decodeDouble(token, decoded))

@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the fo4-private sibling source through BSTDerivedCreator.h; CombatPathT_8e8d90.h, labelled there).
-// Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing
+// Code origin: adapted (BSTDerivedCreator::Create, whose body stands in the merged header bssystem/BSTDerivedCreator.h with this label and this licence line); the class declarations are original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x8e8be0 BSTDerivedCreator<CombatPathT<CombatPathRequestStandard, CombatPathDestinationLocation>, CombatObject>::Create
 // CI hash: 0x8e8be0 ?Create@?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ
