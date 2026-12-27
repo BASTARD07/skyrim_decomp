@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through unmapped/support/BSStringT_3bacf0.h and unmapped/support/FreeFunction_10c240.h: what those headers name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
@@ -8,9 +8,9 @@
 #include "FixedString_c40b40.h"
 
 // Clears a_out to an empty string and appends the optional owner prefix plus a_name.
-void BuildPath_c40b40(const Owner_c40b40* a_owner, const TaggedStr_c40b40& a_name, BSStringT_3bacf0& a_out)
+void BuildPath_c40b40(const Owner_c40b40* a_owner, const TaggedStr_c40b40& a_name, FixedString_c40b40& a_out)
 {
-    SetText_c40b40(a_out, g_emptyStr_c40b40, 0);
+    a_out.SetText(g_emptyStr_c40b40, 0);
 
     if (a_owner) {
         a_out += a_owner->name38.Get();

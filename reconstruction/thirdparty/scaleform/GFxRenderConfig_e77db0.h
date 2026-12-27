@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxRenderConfig, GFxRenderConfig::renderer, maxCurvePixelError, renderFlags, strokerAAWidth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxRenderConfig::rendererCapBits, rendererVtxFmts, RenderFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxRenderConfig::ctor: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class, the body is this constructor
+// GFxRenderConfig::GFxRenderConfig: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class, the body is this constructor
 // GFxState, GFxState::StateType, GFxState::stateType, GRefCountImplCore, GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImpl, GRefCountImpl::AddRef, GRefCountImpl::Release, GPtr, GPtr::~GPtr, GPtr::_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRenderer, GRenderer::RenderCaps, GRenderer::GetRenderCaps, RenderCaps::capBits, vertexFormats, blendModes, maxTextureSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

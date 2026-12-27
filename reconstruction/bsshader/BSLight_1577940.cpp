@@ -6,10 +6,6 @@
 // entry, holder, target, item, next, i: GUESS(low)
 #include "BSLight_1577940.h"
 
-// Functions this unit calls and does not define.
-void sub_1568260(void* a_target, BSLight* a_owner);
-void sub_1568CC0(void* a_field, EntryView* a_entry, void* a_arg);
-
 // Handles the entry the list gives; without one, does the same for every item of the list that has a list of its own.
 // BUG: original goes on to read a_list->count when a_list is null.
 void BSLight::Function1577940(TargetList* a_list)

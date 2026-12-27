@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its type information; through bscore/BSSimpleList.h: community headers, FO4 PDB names and the sibling projects that header names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bscore/BSSimpleList.h: community headers, FO4 PDB names and the sibling projects that header names).
 // Code origin: original reconstruction from the pinned image listing; the list is main's BSSimpleList from bscore/BSSimpleList.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

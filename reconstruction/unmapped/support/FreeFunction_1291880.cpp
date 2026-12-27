@@ -17,5 +17,5 @@ void Function1291880(State_1291880* a_state)
         a_state->text.Set(g_emptyText_1291880, 0);
     }
     a_state->ready = true;
-    Rebuild_1291880(a_state, a_state);
+    Rebuild_12915e0(a_state, a_state);
 }

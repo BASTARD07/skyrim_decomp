@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its type information; through bscore/BSSimpleList.h: community headers, FO4 PDB names and the sibling projects that header names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bscore/BSSimpleList.h: community headers, FO4 PDB names and the sibling projects that header names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TESForm_24f070, TESRegion_24f070: EXE_RTTI; the suffix marks this unit's partial declarations
@@ -34,6 +34,8 @@ struct PointList_24f070
     std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(PointList_24f070) == 0x38, "PointList_24f070 size");
+
+inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* a_list);
 
 // Deletes the points of a_list one by one, taking each off the front, and then the list itself.
 inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* a_list)

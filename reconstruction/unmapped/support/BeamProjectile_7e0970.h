@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: CC0-1.0
 // BeamProjectile, BeamProjectile::RegisterProceduralGeomSinks, NiAVObject, NiNode, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, GetExtraData, AsNode, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk118, unk120, unk08, VisitControl, kContinue, kStop, Visitor, a_object, a_visitor, a_node, a_name, operator(): GUESS(low)
+// BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, GetExtraData, AsNode, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, data, sink1E0, unk120, unk08, VisitControl, kContinue, kStop, Visitor, a_object, a_visitor, a_node, a_name, operator(): GUESS(low)
 // a_sink, child, count, extra, i, node, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 

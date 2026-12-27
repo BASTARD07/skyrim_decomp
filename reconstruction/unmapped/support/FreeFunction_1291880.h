@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function1291880, State_1291880, FixedText_1291880, Clear, buffer, data, length, capacity, kCapacity, Set, a_text, a_count, needed, size, a_state, a_output, a_lock, text, ready, unk39, lock, LockGuard_1291880, EnterLock_1291880, LeaveLock_1291880, CopyText_1291880, Rebuild_1291880, g_emptyText_1291880: GUESS(low)
+// Function1291880, State_1291880, FixedText_1291880,  buffer, data, length, capacity, kCapacity, Set, a_text, a_count, needed, size, a_state, a_output, a_lock, text, ready, unk39, lock, LockGuard_1291880, EnterLock_1291880, LeaveLock_1291880, CopyText_10c240, Rebuild_12915e0, g_emptyText_1291880: GUESS(low)
 // a_capacity, a_destination, a_source: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -13,7 +13,7 @@ extern "C" __declspec(dllimport) void LeaveLock_1291880(void* a_lock);
 
 extern const char g_emptyText_1291880[];  // 0x1b58020; the empty string
 
-extern "C" void CopyText_1291880(void* a_destination, std::size_t a_capacity, const void* a_source, std::size_t a_count);  // external: 0x10c240
+extern "C" void CopyText_10c240(void* a_destination, std::size_t a_capacity, const void* a_source, std::size_t a_count);  // external: 0x10c240
 
 // A string that keeps its characters inside the object.
 struct FixedText_1291880
@@ -35,7 +35,7 @@ struct FixedText_1291880
         if (data) {
             if (size >= needed) {
                 if (data != a_text) {
-                    CopyText_1291880(data, size, a_text, a_count);
+                    CopyText_10c240(data, size, a_text, a_count);
                 }
                 data[a_count] = '\0';
             }
@@ -77,6 +77,6 @@ private:
     void* lock;  // 00
 };
 
-void Rebuild_1291880(State_1291880* a_state, State_1291880* a_output);  // external: 0x12915e0
+void Rebuild_12915e0(State_1291880* a_state, State_1291880* a_output);  // external: 0x12915e0
 
 void Function1291880(State_1291880* a_state);  // compared: 0x1291880
