@@ -8,6 +8,7 @@
 // Read, a_reply, a_json, a_value, a_state, a_message, json, message, result, state, value: GUESS(low)
 // Fail, TakeResponse, SetValue, SetResponseText, LogError, Function133fbb0: from unmapped/support/ReplyRequest.h, labelled there
 // Adapted bodies: none.
+// a_other: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -18,6 +19,7 @@
 #include "../buffers/TextRecord126d710.h"
 
 // noinline: the target calls this instance out of line, at 0x134b6e0.
+// noexcept: the unwind data of 0x134b6e0 marks it as a function that cannot throw.
 template <>
 ServiceText<0x28>& ServiceText<0x28>::operator=(ServiceText<0x28>&& a_other) noexcept;  // callee at 0x134b6e0
 

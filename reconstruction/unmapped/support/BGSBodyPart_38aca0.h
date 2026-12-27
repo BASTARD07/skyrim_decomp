@@ -4,8 +4,8 @@
 // BGSBodyPart_38aca0, BodyPartData_38aca0, BGSDebris_38aca0, BGSExplosion_38aca0, ModelMember_38aca0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); views of BGSBodyPart, its PART_DATA, BGSDebris, BGSExplosion and TESModel
 // nodeName, targetName, hitReactionVariablePrefix, partName, goreObjectName, explosionSpecialDebris, poseMatching, data, damageMult, flags, type, healthPercent, actorValue, toHitChance, explosionChance, explosionGenericDebrisCount, explosionGenericDebris, explosion, trackingMaxAngle, explosionGenericDebrisScale, dismemberGenericDebrisCount, dismemberGenericDebris, dismemberExplosion, dismemberGenericDebrisScale, goreTranslate, goreRotate, dismemberImpactDataSet, explosionImpactDataSet, dismemberDecalCount, explosionDecalCount, explosionSpecialDebrisScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueueModels: GUESS(low)
-// QLength, arString: from bsmain/BSModelDB_fc86e0.h, labelled there; external
-// BSFixedString, TESForm, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, InitializeDataComponent, ClearDataComponent, BGSPreloadable, TESImageSpaceModifiableForm, BGSImpactDataSet, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, arQueued, aePriority, apParent: from the included header, labelled there
+// QLength, arString: GUESS(low); the names that main declares for this function; external
+// BSFixedString, TESForm, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, InitializeDataComponent, ClearDataComponent, BGSPreloadable, TESImageSpaceModifiableForm, BGSImpactDataSet, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, QueueModelsImpl, arQueued, aePriority, apParent: from the included header, labelled there
 #pragma once
 
 #include "skyrim_shared/forms/BGSHazard_262530.h"
@@ -13,7 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The length of the text. The merged BSModelDB_fc86e0.h declares the same function; its other declarations clash with the included header.
+// The length of the text. main declares the same function in a header whose other declarations clash with the included one.
 std::uint32_t QLength(const BSFixedString& arString);  // callee at 0xeb1380
 
 // The debris a body part leaves behind.

@@ -58,6 +58,7 @@ FinishedResponse GetCuratedListRequest_135a400::Read(ServiceReply& a_reply)
         value->entries[next].order = order;
         ++next;
     }
+    // By position, so the entries of the three lists are mixed.
     std::sort(std::begin(value->entries), std::end(value->entries), [](const ListEntry_135a400& a_lhs, const ListEntry_135a400& a_rhs) {
         return a_lhs.order < a_rhs.order;
     });

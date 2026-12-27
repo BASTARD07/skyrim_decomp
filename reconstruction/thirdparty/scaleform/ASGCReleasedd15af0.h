@@ -5,6 +5,7 @@
 // ASGCReleasedd15af0, child68, child70, unk78, table: GUESS(low) STANDIN; the class is not identified, only that it derives from GASObject and holds two child nodes and a member table
 // a_collector, refCount: GUESS(low) STANDIN
 // GASObject: from thirdparty/scaleform/GASObject.h; GCMemberTable: from GCMemberTable.h; GCNode, GASRefCountCollector: from GASRefCountCollector.h; labelled there
+// child: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

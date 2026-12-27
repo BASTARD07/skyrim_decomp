@@ -8,7 +8,7 @@
 // CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50: from unmapped/support/FreeFunction_13ffb50.h, labelled there
 // ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read: from unmapped/support/ReplyRequest.h, labelled there
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
-// Adapted bodies: none.
+// a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, order, result, state, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -55,7 +55,7 @@ class GetCuratedListRequest_135a400 : public ReplyRequest<ObjectOwner<OrderedCur
 public:
     FinishedResponse Read(ServiceReply& a_reply) override;  // 03, compared: 0x135a400
 
-    // Called first with every reply. guess: keeps its codes and its text as the error of the response. Compared as SetError in the
-    // merged FailingRequest_135abf0.cpp, whose class has another response type.
+    // Called first with every reply. guess: keeps its codes and its text as the error of the response. main compares it as SetError of a
+    // request class with another response type.
     void Function135abf0(ServiceReply& a_reply);  // callee at 0x135abf0
 };

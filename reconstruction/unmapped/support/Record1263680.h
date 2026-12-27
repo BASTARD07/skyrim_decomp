@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names in the included headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names in the included headers; unmapped/support/Element144a1d0_126c1e0.h and TextRecord1263460.h, labelled there; the pinned image listing).
 // Code origin: written from the pinned image listing; the texts are from RecordText1263460.h, which follows the merged unmapped/support/FreeFunction_13ecab0.h
 // SPDX-License-Identifier: CC0-1.0
 // Record1263680, RecordList1263680: GUESS(low) STANDIN; what the record describes is unknown
@@ -34,7 +34,7 @@ public:
     RecordList1263680& operator=(const RecordList1263680& a_other);  // callee at 0x126f3f0
 
     std::uint64_t localCount;  // 018
-    alignas(Element1477010) unsigned char localItems[2 * sizeof(Element1477010)];  // 020
+    unsigned char localItems[2 * sizeof(Element1477010)];  // 020
 };
 static_assert(sizeof(RecordList1263680) == 0x720, "RecordList1263680 size");
 

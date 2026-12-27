@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: QueueModels follows TESObjectWEAP_28d7f0::QueueModelsImpl of the merged TESObjectWEAP_28d7f0.cpp, which follows a CC0-1.0 sibling.
 // 0x38aca0 BGSBodyPart_38aca0::QueueModels
+// CI hash: 0x38aca0 ?QueueModels@BGSBodyPart_38aca0@@QEAAXAEAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@IPEAVQueuedFile@@@Z
 #include "BGSBodyPart_38aca0.h"
 
 // Queues the model of the special debris, if it has a name, and the models of the debris, explosions and impact data sets.
