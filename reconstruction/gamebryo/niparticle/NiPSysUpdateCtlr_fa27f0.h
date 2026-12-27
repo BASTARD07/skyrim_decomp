@@ -12,7 +12,7 @@
 // modifier, lifeSpan: GUESS(low); the names the units 0xf9a970 and 0xfe0960 use for these offsets
 // IsKindOf, g_niPSysEmitterCtlrRTTI: GUESS(low)
 // ShouldSkipUpdate, GetBit, GetCycleType, SetCycleType, kActiveBit, kComputeScaledTimeBit, kForceUpdateBit, kCycleTypeShift, kCycleTypeMask: GUESS(low)
-// VFunc03 to VFunc24, VFunc25 to VFunc37, FlagBit, unk0C, unk10, unk12, unk34, unk48, unk50, a_rtti, a_object, a_time, a_target, a_data, a_bit, a_type, computed, emitterCtlr, emitter, controller, skip: GUESS(low)
+// VFunc03 to VFunc24, VFunc25 to VFunc37, FlagBit, unk0C, unk10, unk12, unk34, unk48, a_rtti, a_object, a_time, a_target, a_data, a_bit, a_type, computed, emitterCtlr, emitter, controller, skip, system, FindEmitter, a_emitterCtlr, a_emitter: GUESS(low)
 // Adapted bodies: none known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_3.cpp:308 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
@@ -140,9 +140,14 @@ public:
     virtual bool  IsVertexController() const;        // 2A
     virtual float ComputeScaledTime(float a_time);   // 2B
 
-    bool      GetBit(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1u) != 0; }
+    // Whether the flag word has the bit set.
+    bool GetBit(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1u) != 0; }
+
+    // How the controller goes on at the end of its key range.
     CycleType GetCycleType() const { return static_cast<CycleType>((flags & kCycleTypeMask) >> kCycleTypeShift); }
-    void      SetCycleType(CycleType a_type) { flags = static_cast<std::uint16_t>((flags & ~kCycleTypeMask) | (a_type << kCycleTypeShift)); }
+
+    // Replaces the cycle type and leaves the other flags as they are.
+    void SetCycleType(CycleType a_type) { flags = static_cast<std::uint16_t>((flags & ~kCycleTypeMask) | (a_type << kCycleTypeShift)); }
 
     // Says whether this update would change nothing; if it would, takes over the scaled time and drops the force flag.
     bool ShouldSkipUpdate(float a_time)
@@ -189,9 +194,8 @@ static_assert(offsetof(NiPSysEmitter, lifeSpan) == 0x64, "NiPSysEmitter::lifeSpa
 class NiPSysEmitterCtlr : public NiTimeController
 {
 public:
-    void*          unk48;     // 48
-    void*          unk50;     // 50
-    NiPSysEmitter* modifier;  // 58
+    std::uint8_t   unk48[0x10];  // 48
+    NiPSysEmitter* modifier;     // 58
 };
 static_assert(offsetof(NiPSysEmitterCtlr, modifier) == 0x58, "NiPSysEmitterCtlr::modifier offset");
 
