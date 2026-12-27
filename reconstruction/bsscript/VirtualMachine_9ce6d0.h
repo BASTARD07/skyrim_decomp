@@ -12,7 +12,7 @@
 // a_flags, StreamBase::unk0C, kOpenBits: GUESS(low); the offset of flags and the bits are those of the merged bssystem/BSIStream_fe48a0.h
 // AutoScrapBuffer, QPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim_shared/world/TESImageSpace_2a62b0.h has them
 // ptr_: GUESS(low)
-// Function9ce6d0, Function9cf100, a_vm, a_line, a_path, a_stream, a_writable, a_location, a_size, a_alignment, g_pathFormat17f6b9c, g_folder198cd20, g_file198cd38, g_missingFile198cf80, g_archiveOrderName198cd50: GUESS(low)
+// Function9ce6d0, Function9cf100, a_vm, a_line, a_path, a_stream, a_writable, a_location, a_size, a_alignment, g_pathFormat17f6b9c, g_folder198cd20, g_file198cd38, g_missingFile198cf80: GUESS(low)
 // IVirtualMachine, VirtualMachine, BSTSmartPointer, FormatString: declared in the included header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_5_f4.cpp:706 (StreamBase::SetFlags has the same loop there)
 #pragma once
@@ -129,9 +129,8 @@ extern const char g_pathFormat17f6b9c[];   // rva: 0x17f6b9c
 extern const char g_folder198cd20[];       // rva: 0x198cd20
 extern const char g_file198cd38[];         // rva: 0x198cd38
 extern const char g_missingFile198cf80[];  // rva: 0x198cf80
-extern const char g_archiveOrderName198cd50[];  // rva: 0x198cd50, the name of the script that lists the archives
 
-// guess: has the script loaded that one line of the file names.
-void Function9cf100(const char* a_line, BSScript::IVirtualMachine* a_vm);  // compared: 0x9cf100
+// guess: carries out one line of the file.
+void Function9cf100(const char* a_line, BSScript::IVirtualMachine* a_vm);  // callee at 0x9cf100
 
 void Function9ce6d0(BSScript::IVirtualMachine* a_vm);  // compared: 0x9ce6d0
