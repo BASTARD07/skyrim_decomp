@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing; bscore/MemoryContextScope.h, labelled there).
 // Code origin: original, from the pinned image listing.
+// Adapted bodies: none.
 // SPDX-License-Identifier: CC0-1.0
 // Function1091970, Function1091a10, Object1091970, Data1091970, Owner1091970, AddReference, RemoveReference: GUESS(low) STANDIN
 // unk00, data10, first28, second30, a_owner, a_object: GUESS(low)
