@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/13aeb305226ca88f5de7379f0dcd617896ef7a28a8a489fa332e0345c897d27e.json",
+  "versions": [
+    {
+      "sha256": "13aeb305226ca88f5de7379f0dcd617896ef7a28a8a489fa332e0345c897d27e",
+      "base": null,
+      "added": [
+        "?GetExtraDataUnsafe@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?t_cacheOwner_tls_0x18@@3PEBVExtraDataList@@EB",
+        "?t_cacheSlots_tls_0x20@@3PAPEAVBSExtraData@@A",
+        "?t_cacheGeneration_tls_0x10@@3HA",
+        "?g_extraCacheGeneration1571c0@@3HA",
+        "memset"
+      ]
+    }
+  ]
+}

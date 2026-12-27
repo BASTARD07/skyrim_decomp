@@ -1,0 +1,208 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "4cb1990e5011e605562f858063aaa6b6da379655649484996fbdc4106a3cf0ba",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.cpp",
+          "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "8bc50d58b948e96dc7eab03e568614ec16f6d3bf",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "cba2c222c3e670a77b9d8efc3175494c4b4f5d5b1cb96c8c1a8a662c28fc5603",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "74e1559687aa520f0e37e107d99de24513872800b86f098cba88b979b6c4d5c6",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52007395494,
+    "rva": "0x5c6950",
+    "schema": 2,
+    "source_sha256": "e6ba168fb5b1e1cd0ddf52ac493ed99c24aea1c64f800bd4729fd7b675559230",
+    "status": "pass",
+    "symbols": [
+      "?LoadGame@DualValueModifierEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "cba2c222c3e670a77b9d8efc3175494c4b4f5d5b1cb96c8c1a8a662c28fc5603",
+      "normalized_sha256": "74e1559687aa520f0e37e107d99de24513872800b86f098cba88b979b6c4d5c6",
+      "rva": 6056272,
+      "size": 132
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x5c6950",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "8b3b7ffeebbd798e10ab7dbce11bc755b9720288179b19e262db76953134ff4e",
+          "code_sections": 2,
+          "object_sha256": "4cb1990e5011e605562f858063aaa6b6da379655649484996fbdc4106a3cf0ba"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 116,
+          "code_bytes_total": 132,
+          "eh": {
+            "bytes": 92,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23601356,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 4,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 6056272,
+          "size": 132,
+          "symbol": "?LoadGame@DualValueModifierEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.cpp",
+          "source_revision": "e6ba168fb5b1e1cd0ddf52ac493ed99c24aea1c64f800bd4729fd7b675559230"
+        },
+        "symbol_map_sha256": "7c6e6e710c592b478949f0efe835ac1768efab91c6e50ba4a4733a5c7711526e",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x5c6950"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.cpp",
+    "digest": "e6ba168fb5b1e1cd0ddf52ac493ed99c24aea1c64f800bd4729fd7b675559230",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.cpp",
+      "reconstruction/skyrim/magic/DualValueModifierEffect_5c6950.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7c6e6e710c592b478949f0efe835ac1768efab91c6e50ba4a4733a5c7711526e.json",
+    "sha256": "7c6e6e710c592b478949f0efe835ac1768efab91c6e50ba4a4733a5c7711526e"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

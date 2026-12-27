@@ -21,6 +21,7 @@ public:
     ~BSFixedString();
 
 private:
+    // A member with its own copy and clean-up: the target's unwind data has a step for it inside this class.
     struct EntryRef
     {
         EntryRef() = default;
@@ -34,7 +35,9 @@ private:
 
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
+// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
+// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
 class ScriptEventName :
     public BSFixedString
 {
@@ -195,3 +198,6 @@ public:
     std::uint8_t unk000[0x210];  // 000
     BSScript::IVirtualMachine* impl;  // 210
 };
+
+// g_text_1992270: GUESS(low) STANDIN
+extern const char g_text_1992270[];

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Functionf60d00@NiFloatData@@QEAAXPEAUFloatKeyLeaf@@IH@Z": {
+      "rva": 16125184,
+      "size": 138
+    },
+    "?gFloatKeyReleasers@@3PAP6AXPEAUFloatKeyLeaf@@@ZA": {
+      "rva": 53602048,
+      "size": null
+    },
+    "?gFloatKeySizes@@3PAEA": {
+      "rva": 53603200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf60d00@NiFloatData@@QEAAXPEAUFloatKeyLeaf@@IH@Z",
+        "rva": "0xf60d00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gFloatKeyReleasers@@3PAP6AXPEAUFloatKeyLeaf@@@ZA",
+        "rva": "0x331e700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gFloatKeySizes@@3PAEA",
+        "rva": "0x331eb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
