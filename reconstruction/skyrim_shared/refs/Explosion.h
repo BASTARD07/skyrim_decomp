@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the image's run-time type information; the pinned image listing; the included bscore/MemoryManager.h and skyrim_shared/forms/TESForm.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, LoadDataEndian, MemoryManager, Allocate, Instance: from skyrim_shared/forms/TESForm.h and bscore/MemoryManager.h, labelled there
+// TESForm, LoadDataEndian, Actor, BGSLoadFormBuffer, BGSLoadGameBuffer, MemoryManager, Allocate, Instance: from skyrim_shared/forms/TESForm.h and bscore/MemoryManager.h, labelled there
 // Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectREFR: STANDIN EXE_RTTI
 // Explosion::GetMagicCaster, Explosion::SetActorCause, Explosion::~Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its Explosion.h declares them
