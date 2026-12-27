@@ -2,18 +2,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
 // CombatBehaviorTreeFlee: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeRanged_912d0.h, where it has a constructor and no BuildTree
-// CombatBehaviorFleeThroughDoor, CombatBehaviorFleeToAlly: EXE_RTTI
+// CombatBehaviorExpression, CombatBehaviorFleeThroughDoor, CombatBehaviorFleeToAlly: EXE_RTTI
 // CreateEvaluateNode, ARG0, ARG1, a_function, a_arg0, a_arg1, kFaceAngleTurn, kText_184e274, kText_195de50, kText_195ef70, kText_195ef80, kText_195ef90, kText_195efa0, kText_195efb0, kText_195efc0, kText_195efd0, kText_195efe8, kText_195eff8, kText_195f010, kText_195f028, kText_195f038, kText_195f048, kText_195f058: GUESS(low)
 // CombatBehaviorTreeNodeEvaluateFunction, CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h and skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, labelled there
 // CombatState::BoostConfidence: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
-// CombatBehaviorExpression: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
 // CombatBehaviorContextFlee, CombatBehaviorContextFlee::StartFlee, CombatBehaviorContextFlee::Function89edc0: from skyrim/ai/combat/CombatBehaviorContextFlee_89ef40.h, labelled there
 // CombatState, CombatBehaviorFaceAngle, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorFlee, CombatBehaviorFleeToCover, CombatBehaviorHide, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorTrackTarget: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorContextFlee_89ef40.h"
-#include "CombatBehaviorExpression.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTreeActionEquipmentSelector_87a740.h"
 #include "CombatBehaviorTreeNodeObject2_8d4770.h"
