@@ -5,7 +5,7 @@
 // Type, FlagValues and their enumerators: OBSERVED; the game describes both enums of hkClassMember by name
 // hkbPoseMatchingGeneratorMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbPoseMatchingGeneratorModeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
-// hkbPoseMatchingGeneratorAnotherBoneIndexAttributes, hkbPoseMatchingGeneratorBlendSpeedAttributes, hkbPoseMatchingGeneratorMinSpeedToSwitchAttributes, hkbPoseMatchingGeneratorMinSwitchTimeFullErrorAttributes, hkbPoseMatchingGeneratorMinSwitchTimeNoErrorAttributes, hkbPoseMatchingGeneratorModeAttributes, hkbPoseMatchingGeneratorOtherBoneIndexAttributes, hkbPoseMatchingGeneratorPelvisIndexAttributes, hkbPoseMatchingGeneratorRootBoneIndexAttributes, hkbPoseMatchingGeneratorStartMatchingEventIdAttributes, hkbPoseMatchingGeneratorStartPlayingEventIdAttributes, hkbPoseMatchingGeneratorWorldFromModelRotationAttributes: GUESS(low); named after the class and member they describe
+// hkbPoseMatchingGeneratorAnotherBoneIndexAttributes, hkbPoseMatchingGeneratorBlendSpeedAttributes, hkbPoseMatchingGeneratorMinSpeedToSwitchAttributes, hkbPoseMatchingGeneratorMinSwitchTimeFullErrorAttributes, hkbPoseMatchingGeneratorMinSwitchTimeNoErrorAttributes, hkbPoseMatchingGeneratorModeAttributes, hkbPoseMatchingGeneratorOtherBoneIndexAttributes, hkbPoseMatchingGeneratorPelvisIndexAttributes, hkbPoseMatchingGeneratorRootBoneIndexAttributes, hkbPoseMatchingGeneratorStartMatchingEventIdAttributes, hkbPoseMatchingGeneratorStartPlayingEventIdAttributes, hkbPoseMatchingGeneratorWorldFromModelRotationAttributes, Functioncc930: GUESS(low); named after the class and member they describe
 // kMemberAnotherBoneIndex, kMemberBestMatch, kMemberBlendSpeed, kMemberCurrentMatch, kMemberError, kMemberMinSpeedToSwitch, kMemberMinSwitchTimeFullError, kMemberMinSwitchTimeNoError, kMemberMode, kMemberOtherBoneIndex, kMemberPelvisIndex, kMemberPoseMatchingUtility, kMemberResetCurrentMatchLocalTime, kMemberRootBoneIndex, kMemberStartMatchingEventId, kMemberStartPlayingEventId, kMemberTimeSinceBetterMatch, kMemberWorldFromModelRotation: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
@@ -77,6 +77,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc930();
 
 extern const char kMemberAnotherBoneIndex[];  // data at 0x19d0968
 extern const char kMemberBestMatch[];  // data at 0x19d0ae8

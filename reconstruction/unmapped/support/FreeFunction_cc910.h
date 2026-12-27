@@ -6,7 +6,7 @@
 // hkbFootIkModifierMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbFootIkModifierAlignModeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkbFootIkGainsClass, hkbFootIkModifierInternalLegDataClass, hkbFootIkModifierLegClass: GUESS(medium); the game names the class, the suffix is a guess
-// hkbFootIkModifierAlignModeAttributes, hkbFootIkModifierAlignWithGroundRotationAttributes, hkbFootIkModifierCollisionFilterInfoAttributes, hkbFootIkModifierErrorOutAttributes, hkbFootIkModifierErrorOutTranslationAttributes, hkbFootIkModifierForwardAlignFractionAttributes, hkbFootIkModifierGainsAttributes, hkbFootIkModifierLegsAttributes, hkbFootIkModifierLockFeetWhenPlantedAttributes, hkbFootIkModifierOriginalGroundHeightMSAttributes, hkbFootIkModifierRaycastDistanceDownAttributes, hkbFootIkModifierRaycastDistanceUpAttributes, hkbFootIkModifierSidewaysAlignFractionAttributes, hkbFootIkModifierSidewaysSampleWidthAttributes, hkbFootIkModifierUseCharacterUpVectorAttributes, hkbFootIkModifierUseTrackDataAttributes, hkbFootIkModifierVerticalOffsetAttributes: GUESS(low); named after the class and member they describe
+// hkbFootIkModifierAlignModeAttributes, hkbFootIkModifierAlignWithGroundRotationAttributes, hkbFootIkModifierCollisionFilterInfoAttributes, hkbFootIkModifierErrorOutAttributes, hkbFootIkModifierErrorOutTranslationAttributes, hkbFootIkModifierForwardAlignFractionAttributes, hkbFootIkModifierGainsAttributes, hkbFootIkModifierLegsAttributes, hkbFootIkModifierLockFeetWhenPlantedAttributes, hkbFootIkModifierOriginalGroundHeightMSAttributes, hkbFootIkModifierRaycastDistanceDownAttributes, hkbFootIkModifierRaycastDistanceUpAttributes, hkbFootIkModifierSidewaysAlignFractionAttributes, hkbFootIkModifierSidewaysSampleWidthAttributes, hkbFootIkModifierUseCharacterUpVectorAttributes, hkbFootIkModifierUseTrackDataAttributes, hkbFootIkModifierVerticalOffsetAttributes, Functioncc910: GUESS(low); named after the class and member they describe
 // kMemberAlignMode, kMemberAlignWithGroundRotation, kMemberCollisionFilterInfo, kMemberErrorOut, kMemberErrorOutTranslation, kMemberForwardAlignFraction, kMemberGains, kMemberInternalLegData, kMemberIsGroundPositionValid, kMemberIsSetUp, kMemberLegs, kMemberLockFeetWhenPlanted, kMemberOriginalGroundHeightMS, kMemberPrevIsFootIkEnabled, kMemberRaycastDistanceDown, kMemberRaycastDistanceUp, kMemberSidewaysAlignFraction, kMemberSidewaysSampleWidth, kMemberTimeStep, kMemberUseCharacterUpVector, kMemberUseTrackData, kMemberVerticalOffset: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
@@ -78,6 +78,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc910();
 
 extern const char kMemberAlignMode[];  // data at 0x19d6f50
 extern const char kMemberAlignWithGroundRotation[];  // data at 0x19dba70

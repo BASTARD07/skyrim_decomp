@@ -5,7 +5,7 @@
 // Type, FlagValues and their enumerators: OBSERVED; the game describes both enums of hkClassMember by name
 // hkbEventInfoMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbEventInfoFlagsEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
-// kMemberFlags: GUESS(low); the texts that name the members, called after what they say
+// kMemberFlags, Functioncf670: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
 #include <cstdint>
@@ -76,6 +76,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncf670();
 
 extern const char kMemberFlags[];  // data at 0x19bd3dc
 

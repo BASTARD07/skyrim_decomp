@@ -6,7 +6,7 @@
 // hkbSenseHandleModifierMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbSenseHandleModifierSensingModeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkbHandleClass, hkbSenseHandleModifierRangeClass: GUESS(medium); the game names the class, the suffix is a guess
-// hkbSenseHandleModifierCollisionFilterInfoAttributes, hkbSenseHandleModifierDistanceOutAttributes, hkbSenseHandleModifierExtrapolateSensorPositionAttributes, hkbSenseHandleModifierFoundHandleOutAttributes, hkbSenseHandleModifierHandleInAttributes, hkbSenseHandleModifierHandleOutAttributes, hkbSenseHandleModifierKeepFirstSensedHandleAttributes, hkbSenseHandleModifierLocalFrameNameAttributes, hkbSenseHandleModifierMaxDistanceAttributes, hkbSenseHandleModifierMinDistanceAttributes, hkbSenseHandleModifierRangesAttributes, hkbSenseHandleModifierSensingModeAttributes, hkbSenseHandleModifierSensorAnimationBoneIndexAttributes, hkbSenseHandleModifierSensorLocalFrameNameAttributes, hkbSenseHandleModifierSensorLocalOffsetAttributes, hkbSenseHandleModifierSensorRagdollBoneIndexAttributes: GUESS(low); named after the class and member they describe
+// hkbSenseHandleModifierCollisionFilterInfoAttributes, hkbSenseHandleModifierDistanceOutAttributes, hkbSenseHandleModifierExtrapolateSensorPositionAttributes, hkbSenseHandleModifierFoundHandleOutAttributes, hkbSenseHandleModifierHandleInAttributes, hkbSenseHandleModifierHandleOutAttributes, hkbSenseHandleModifierKeepFirstSensedHandleAttributes, hkbSenseHandleModifierLocalFrameNameAttributes, hkbSenseHandleModifierMaxDistanceAttributes, hkbSenseHandleModifierMinDistanceAttributes, hkbSenseHandleModifierRangesAttributes, hkbSenseHandleModifierSensingModeAttributes, hkbSenseHandleModifierSensorAnimationBoneIndexAttributes, hkbSenseHandleModifierSensorLocalFrameNameAttributes, hkbSenseHandleModifierSensorLocalOffsetAttributes, hkbSenseHandleModifierSensorRagdollBoneIndexAttributes, Functioncc960: GUESS(low); named after the class and member they describe
 // kMemberCollisionFilterInfo, kMemberDistanceOut, kMemberExtrapolateSensorPosition, kMemberFoundHandleOut, kMemberHandle, kMemberHandleIn, kMemberHandleOut, kMemberKeepFirstSensedHandle, kMemberLocalFrameName, kMemberMaxDistance, kMemberMinDistance, kMemberRangeIndexForEventToSendNextUpdate, kMemberRanges, kMemberSensingMode, kMemberSensorAnimationBoneIndex, kMemberSensorLocalFrameName, kMemberSensorLocalOffset, kMemberSensorRagdollBoneIndex, kMemberTimeSinceLastModify: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
@@ -78,6 +78,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc960();
 
 extern const char kMemberCollisionFilterInfo[];  // data at 0x19d97e0
 extern const char kMemberDistanceOut[];  // data at 0x19d6530

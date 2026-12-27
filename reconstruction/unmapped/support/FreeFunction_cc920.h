@@ -6,7 +6,7 @@
 // hkbHandIkModifierMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbHandIkModifierBlendCurveEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkbHandIkModifierHandClass: GUESS(medium); the game names the class, the suffix is a guess
-// hkbHandIkModifierFadeInOutCurveAttributes: GUESS(low); named after the class and member they describe
+// hkbHandIkModifierFadeInOutCurveAttributes, Functioncc920: GUESS(low); named after the class and member they describe
 // kMemberFadeInOutCurve, kMemberHands, kMemberInternalHandData: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
@@ -78,6 +78,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc920();
 
 extern const char kMemberFadeInOutCurve[];  // data at 0x19daeb8
 extern const char kMemberHands[];  // data at 0x19dae78
