@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db1561b69ec813039a232dc726b1033c53ffd70f07020027ebcbf7a9a1da1fa2.json",
+  "versions": [
+    {
+      "sha256": "db1561b69ec813039a232dc726b1033c53ffd70f07020027ebcbf7a9a1da1fa2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSAsyncRequest@@QEAA@$$QEAUAsyncOp@@$$QEAV?$function@$$A6AXXZ@std@@@Z",
+        "??0BSAsyncRequestBase@@QEAA@$$QEAUAsyncOp@@@Z",
+        "??_7BSAsyncRequest@@6B@",
+        "??1BSAsyncRequestBase@@UEAA@XZ",
+        "??1?$_Func_class@X$$V@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

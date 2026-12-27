@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0f7f785986c050bd1e3f8e557272f611dca899ad7df4f04c6723d3e60eb6ae6e.json",
+  "versions": [
+    {
+      "sha256": "0f7f785986c050bd1e3f8e557272f611dca899ad7df4f04c6723d3e60eb6ae6e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function917a90@@YA?AW4ForEachResult@BSContainer@@PEBVBGSConstructibleObject@@PEAUItemCountList917a90@@@Z",
+        "??_7QuestItemFilter@InventoryUtils@@6B@",
+        "?Function239600@InventoryChanges@@QEAAHPEAVTESBoundObject@@PEAVItemFilter@InventoryUtils@@@Z",
+        "?GetFormName@TESForm@@QEBAPEBDXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1ItemFilter@InventoryUtils@@UEAA@XZ",
+        "??1QuestItemFilter@InventoryUtils@@UEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

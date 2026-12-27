@@ -27,19 +27,24 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6b827c4c6b575901e443ec76e23d43e3f40618f5f08f62572af1781b529ec17f",
+        "object_sha256": "3862a90ecb40a2f71f115be3c0853c37e49d0bb37b3882571648de5a6e9f6c05",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/IndexedVertex_b3b540.h",
+          "reconstruction/bshavok/WorldOperation_b65f20.h",
           "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkpBvTreeStreamAgent_c7f530.h",
           "reconstruction/bshavok/hkpCdBody_b3fce0.h",
+          "reconstruction/bshavok/hkpCollisionDispatcher_b361f0.h",
           "reconstruction/bshavok/hkpRigidBody_b4d3f0.cpp",
-          "reconstruction/bshavok/hkpRigidBody_b4d3f0.h"
+          "reconstruction/bshavok/hkpRigidBody_b4d3f0.h",
+          "reconstruction/bshavok/hkpWorld_b65f20.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ff2f3cdbbb0f9e14a7246bec4a1b557e0aea77da",
+    "base_sha": "7ad38440edb30080643d6526e9e5b9e3e489eac1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -50,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "9e3f075ff15cc316d7df62d4d88ba550243b46b6",
+    "head_sha": "683a938febf316298a8895afc7232710bf9c6f51",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +68,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52011564160,
+    "run_id": 52066646493,
     "rva": "0xb4d3f0",
     "schema": 2,
-    "source_sha256": "80c885e7ca81a7811010b16a7cbd9406dba2802680aebe2647fd5b186133b8b0",
+    "source_sha256": "966ab745938254f77251727cfafb430d3dce4138930f129b3f9c1b5baabfbb80",
     "status": "pass",
     "symbols": [
       "?SetMotionType@hkpRigidBody@@QEAAXEEE@Z"
@@ -102,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "99f00be7640d3e0299092cd3f57a4d964c4eec846f27e9121aef2052a269f59a",
           "code_sections": 1,
-          "object_sha256": "6b827c4c6b575901e443ec76e23d43e3f40618f5f08f62572af1781b529ec17f"
+          "object_sha256": "3862a90ecb40a2f71f115be3c0853c37e49d0bb37b3882571648de5a6e9f6c05"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpRigidBody_b4d3f0.cpp",
-          "source_revision": "80c885e7ca81a7811010b16a7cbd9406dba2802680aebe2647fd5b186133b8b0"
+          "source_revision": "966ab745938254f77251727cfafb430d3dce4138930f129b3f9c1b5baabfbb80"
         },
         "symbol_map_sha256": "1bf71b7aa7ce0d40cfde7e547c504396b562dd9294e7ae85669667c68ba95f56",
         "target": {
@@ -179,13 +184,18 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpRigidBody_b4d3f0.cpp",
-    "digest": "80c885e7ca81a7811010b16a7cbd9406dba2802680aebe2647fd5b186133b8b0",
+    "digest": "966ab745938254f77251727cfafb430d3dce4138930f129b3f9c1b5baabfbb80",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/IndexedVertex_b3b540.h",
+      "reconstruction/bshavok/WorldOperation_b65f20.h",
       "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkpBvTreeStreamAgent_c7f530.h",
       "reconstruction/bshavok/hkpCdBody_b3fce0.h",
+      "reconstruction/bshavok/hkpCollisionDispatcher_b361f0.h",
       "reconstruction/bshavok/hkpRigidBody_b4d3f0.cpp",
-      "reconstruction/bshavok/hkpRigidBody_b4d3f0.h"
+      "reconstruction/bshavok/hkpRigidBody_b4d3f0.h",
+      "reconstruction/bshavok/hkpWorld_b65f20.h"
     ]
   },
   "submitter": "nathanhikarov",
