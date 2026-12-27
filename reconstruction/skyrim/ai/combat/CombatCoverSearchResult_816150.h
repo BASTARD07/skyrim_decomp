@@ -6,11 +6,18 @@
 // BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::~BSSpinLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor's null test is as the listing has it
 // BSSpinLockGuard::_lock, CombatCoverSearch::result, CombatCoverSearch::unk10, CombatCoverSearch::unk70, CombatCoverSearch::lock, CombatCoverSearchResult::search, CombatCoverSearchResult::unk18: GUESS(low)
 // NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer, NiPointer::_ptr, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::NiRefObject, NiRefObject::ms_objectCount: GUESS(low)
 // NiRefObject::m_uiRefCount, NiRefObject::unk0C: GUESS(low); the NiPointer release and assignment follow TESWaterForm_306300.h in this repository
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:56 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// The counting constructor of NiRefObject comes from pull request 4233 by CameronGBell (commit a0da967499).
 #pragma once
 
 #include <cstdint>
@@ -23,6 +30,12 @@ class NiRefObject
 public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
+
+    // Starts with no references and counts the new object.
+    NiRefObject() : m_uiRefCount(0)
+    {
+        _InterlockedIncrement(&ms_objectCount);  // the engine counts live objects atomically
+    }
 
     void IncRefCount()
     {
@@ -41,6 +54,8 @@ public:
     // volatile: the count is changed atomically with interlocked operations
     volatile long m_uiRefCount;  // 08
     std::uint32_t unk0C;         // 0C
+
+    static long ms_objectCount;  // 0x331c620
 };
 
 template <class T>
