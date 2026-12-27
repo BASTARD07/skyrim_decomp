@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbSequence: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // hkbSequence::Clone: GUESS(low); the body copies the object
-// unk50, unk60, unk90, unk94, unk98, unkA0, unkA8, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
+// unk50, unk60, unk90, unk94, unk98, unkA0, unkA8, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy); the element type of the arrays is not seen here, std::int32_t stands in for it
 // unk70: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
 // hkbSequence::hkbSequence (copy constructor): GUESS(low); not reconstructed here
 // getInternalState: GUESS(low); the name bshavok/hkbBlenderGenerator_b02f20.h gives the matching function of its class
-// setInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as bshavok/hkbBlenderGenerator_b02f20.h has it
+// setInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the same label as in bshavok/hkbBlenderGenerator_b02f20.h
 // a_state: GUESS(low)
 #pragma once
 
