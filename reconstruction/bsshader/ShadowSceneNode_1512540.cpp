@@ -1,16 +1,14 @@
-// Source exposure: mixed (community headers; FNV, Fallout 3 and Fallout 4 sibling declarations; the pinned image listing)
+// Source exposure: mixed (community headers; FNV and Fallout 3 sibling declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, with adapted container and smart-pointer helpers credited in the header.
+// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiTPointerList::GetNext, NiPoint3::operator=, MemoryContextScope::~MemoryContextScope (sibling CC0-1.0 helpers cited in ShadowSceneNode_1512540.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Code origin: original; the listing and community declarations
-// Adapted bodies: none
-// 0x1512540 ShadowSceneNode::AccumulateLight_se99752_ae106400
-// CI hash: 0x1512540 ?ShadowSceneNode_AccumulateLight_1@@YAXPEAVShadowSceneNode@@PEAVBSLight@@PEAUShadowObjectArray@@_N@Z
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// 0x1512540 ShadowSceneNode::AccumulateLight
 #include "ShadowSceneNode_1512540.h"
 
-// ShadowSceneNode_AccumulateLight_1: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name is ShadowSceneNode::AccumulateLight_se99752_ae106400
-// Attaches the geometry a light reaches: through the rooms and portals of the portal graph when there is one, else the children of the scene.
-// A caller that passes a list collects the objects there instead of attaching them to the light.
-void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_light, ShadowObjectArray* a_list, bool a_flag)
+// Accumulate the geometry reached by a light through the scene's portal graph rooms and portals, or through scene children when no rooms are present.
+// When a_list is provided, reachable objects are collected into it instead of being attached directly to the light.
+void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_list, bool a_flag)
 {
     bool portalStrict = a_light->portalStrict;
     if (!a_light->Unk_03()) {
@@ -23,8 +21,7 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
         MemoryContextScope scope(0x20);
         BSParabolicCullingProcess* created = new BSParabolicCullingProcess(0);
         BSPortalGraphEntry* entry = new BSPortalGraphEntry;
-        NiCameraObject* created_camera = new NiCameraObject;
-        camera = created_camera;
+        camera = new NiCamera;
         camera->world.translate = a_light->light->world.translate;
         created->UpdateLightPlanes(camera, a_light->light->radius.x, true);
         created->SetPortalGraphEntry(entry);
@@ -40,14 +37,15 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
         }
     }
 
-    std::uint32_t i = 0;
+    // RULE-EXCEPTION: R30, original initializes the non-main child-loop index before the objectNode/portalGraph branches and relies on that zeroed register in the else branch.
+    std::uint32_t childIndex = 0;
     if (a_light->objectNode) {
         if (a_list) {
             a_list->Append(a_light->objectNode);
         } else {
             AttachObjectToLight(a_light, a_light->objectNode, process, a_flag);
         }
-    } else if (a_scene->portalGraph && a_scene->portalGraph->rooms.iSize > 0) {
+    } else if (portalGraph && portalGraph->rooms.iSize > 0) {
         camera->world.translate = a_light->light->world.translate;
         camera->world.rotate = a_light->light->world.rotate;
         process->GetPortalGraphEntry()->ClearRoomAccumList();
@@ -59,39 +57,43 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
                 room = nullptr;
                 BSPortalGraph* mainGraph2 = g_mainShadowSceneNode->portalGraph;
                 process->GetPortalGraphEntry()->SetPortalGraph(mainGraph2);
-                std::uint32_t ver = static_cast<BSPortalGraphEx*>(g_mainShadowSceneNode->portalGraph)->version;
+                std::uint32_t ver = g_mainShadowSceneNode->portalGraph->version;
                 process->GetPortalGraphEntry()->version = ver;
             }
             float nearPlane = camera->frustum.nearPlane;
             float dz = nearPlane * camera->world.rotate.entry[6];
             float dy = nearPlane * camera->world.rotate.entry[3];
-            NiPoint3 point(nearPlane * camera->world.rotate.entry[0] + camera->world.translate.x, dy + camera->world.translate.y, dz + camera->world.translate.z);
+            NiPoint3 point(
+                nearPlane * camera->world.rotate.entry[0] + camera->world.translate.x,
+                dy + camera->world.translate.y,
+                dz + camera->world.translate.z);
             if (room) {
-                if (!static_cast<BSMultiBoundRoomEx*>(room.m_pObject)->ContainsPoint(&point)) {
+                if (!room->ContainsPoint(&point)) {
                     room = nullptr;
                 } else {
-                    a_scene->PropagateRoomVisibility(room, process, &process->planes, true, !a_light->Unk_03());
+                    PropagateRoomVisibility(room, process, &process->planes, true, !a_light->Unk_03());
                 }
             }
-            BSPortalGraph* graph = a_scene->portalGraph;
+            BSPortalGraph* graph = portalGraph;
+            // Guarded against an empty room list; start at element 0 rather than repeating begin()'s empty check.
             if (graph->rooms.iSize > 0) {
-                for (auto it = BSTArrayIterator<BSMultiBoundRoom*>(static_cast<BSMultiBoundRoom**>(graph->rooms.QBuffer())); it != graph->rooms.end();) {
+                for (auto it = BSTArrayIterator<BSMultiBoundRoom*>(&graph->rooms[0]); it != graph->rooms.end();) {
                     BSMultiBoundRoom* other = *it;
                     ++it;
                     if (!other || other == room) {
                         continue;
                     }
-                    if (!static_cast<BSMultiBoundRoomEx*>(other)->ContainsPoint(&point)) {
+                    if (!other->ContainsPoint(&point)) {
                         continue;
                     }
-                    a_scene->PropagateRoomVisibility(other, process, &process->planes, true, !a_light->Unk_03());
+                    PropagateRoomVisibility(other, process, &process->planes, true, !a_light->Unk_03());
                     if (!room) {
                         room = other;
-                        }
-            }
+                    }
+                }
             }
             if (!room) {
-                a_scene->PropagateRoomVisibility(nullptr, process, &process->planes, true, !a_light->Unk_03());
+                PropagateRoomVisibility(nullptr, process, &process->planes, true, !a_light->Unk_03());
             }
             process->GetPortalGraphEntry()->SetRoomRoot(room);
             for (auto it = graph->rooms.begin(); it != graph->rooms.end();) {
@@ -103,19 +105,19 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
             }
         } else {
             process->GetPortalGraphEntry()->openAllowed = true;
-            process->GetPortalGraphEntry()->SetPortalGraph(a_scene->portalGraph);
+            process->GetPortalGraphEntry()->SetPortalGraph(portalGraph);
             float radius = a_light->light->radius.x;
             BoundView bound;
             bound.center = a_light->light->world.translate;
             bound.radius = radius;
-            BSPortalGraph* graph = a_scene->portalGraph;
+            BSPortalGraph* graph = portalGraph;
             for (auto it = graph->rooms.begin(); it != graph->rooms.end();) {
                 BSMultiBoundRoom* other = *it;
                 ++it;
                 if (!other) {
                     continue;
                 }
-                if (static_cast<BSMultiBoundRoomEx*>(other)->IntersectsBound(&bound)) {
+                if (other->IntersectsBound(&bound)) {
                     AddLightRoom(a_light, process->GetPortalGraphEntry(), other, true);
                 } else {
                     RemoveLightRoom(a_light, process->GetPortalGraphEntry(), other);
@@ -132,14 +134,14 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
             }
             if (!portalStrict) {
                 if (!a_list) {
-                    AttachObjectToLight(a_light, ObjectOf(room), process, a_flag);
+                    AttachObjectToLight(a_light, room, process, a_flag);
                 }
             } else {
                 if (!process->GetPortalGraphEntry()->FindVisibility(room)) {
                     continue;
                 }
                 if (!a_list) {
-                    AttachCulledChildren(a_light, ObjectOf(room), process, a_flag);
+                    AttachCulledChildren(a_light, room, process, a_flag);
                 }
             }
             if (FindArrayIndex(a_light->rooms, room) == 0xFFFFFFFF) {
@@ -173,9 +175,9 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
                     BSPortalSharedNode* shared = portal->portalSharedNode;
                     if (FindArrayIndex(a_light->portalSharedNodes, shared) == 0xFFFFFFFF) {
                         if (!portalStrict) {
-                            AttachObjectToLight(a_light, ObjectOf(shared), process, a_flag);
+                            AttachObjectToLight(a_light, shared, process, a_flag);
                         } else {
-                            AttachCulledChildren(a_light, ObjectOf(shared), process, a_flag);
+                            AttachCulledChildren(a_light, shared, process, a_flag);
                         }
                         AppendLightSharedNode(&a_light->portalSharedNodes, portal->portalSharedNode);
                     }
@@ -184,38 +186,39 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
         }
 
         if (process->GetPortalGraphEntry()->openAllowed) {
-            BSPortalGraphEx* graph = process->GetPortalGraphEntry()->portalGraph;
+            BSPortalGraph* graph = process->GetPortalGraphEntry()->portalGraph;
             if (graph) {
                 AttachAlwaysRenderList(a_list, graph->alwaysRender, a_light, process, a_flag);
             }
-            NiNodeChildren& kids = static_cast<NiNodeView*>(static_cast<NiAVObject*>(a_scene))->children;
+            NiNodeChildren& kids = children;
             NiNode* node = (kids.emptyRunStart > 6 && kids.data[6]) ? kids.data[6]->AsNode() : nullptr;
             if (node) {
                 AttachOrAppend(a_list, node, a_light, process, a_flag);
             }
         }
-        for (std::uint32_t i = 0; i < a_scene->portalGraph->GetAlwaysRenderCount(); ++i) {
-            CullableObject* object = a_scene->portalGraph->GetAlwaysRenderAt(i);
+        for (std::uint32_t i = 0; i < portalGraph->GetAlwaysRenderCount(); ++i) {
+            NiAVObject* object = portalGraph->GetAlwaysRenderAt(i);
             if (!object) {
                 continue;
             }
             if (a_list) {
-                a_list->Append(ObjectOf(object));
+                a_list->Append(object);
             } else {
-                AttachObjectToLight(a_light, ObjectOf(object), process, a_flag);
+                AttachObjectToLight(a_light, object, process, a_flag);
             }
         }
     } else {
         if (a_list) {
             a_list->Clear(false);
         }
-        NiNodeChildren& kids = static_cast<NiNodeView*>(static_cast<NiAVObject*>(a_scene))->children;
-        if (a_scene != g_mainShadowSceneNode) {
-            for (; i < kids.emptyRunStart; ++i) {
-                NiAVObject* child = kids.data[i];
+        NiNodeChildren& kids = children;
+        if (this != g_mainShadowSceneNode) {
+            for (; childIndex < kids.emptyRunStart; ++childIndex) {
+                NiAVObject* child = kids.data[childIndex];
                 if (child) {
                     NiNode* node = child->AsNode();
                     if (node) {
+                        // NOTE: original guards a_list before Clear(false) above, then appends to a_list directly on non-main scenes.
                         a_list->Add(node);
                     }
                 }
@@ -230,11 +233,12 @@ void ShadowSceneNode_AccumulateLight_1(ShadowSceneNode* a_scene, BSLight* a_ligh
                 }
             }
         }
-        if (a_scene->portalGraph) {
-            for (std::uint32_t i = 0; i < a_scene->portalGraph->GetAlwaysRenderCount(); ++i) {
-                CullableObject* object = a_scene->portalGraph->GetAlwaysRenderAt(i);
+        if (portalGraph) {
+            for (std::uint32_t i = 0; i < portalGraph->GetAlwaysRenderCount(); ++i) {
+                NiAVObject* object = portalGraph->GetAlwaysRenderAt(i);
                 if (object && !object->parent) {
-                    a_list->Add(ObjectOf(object));
+                    // NOTE: original appends root-less always-render objects directly to a_list without re-testing a_list.
+                    a_list->Add(object);
                 }
             }
         }

@@ -1,16 +1,22 @@
-// Source exposure: mixed (project reconstructions with community and sibling ancestry, pinned listing and CrashLogger names).
-// Code origin: original queue and object walks from the listing with project helpers credited in the unit.
+// Source exposure: mixed (project reconstructions with community and FNV/Fallout 3 sibling ancestry, pinned listing and CrashLogger names).
+// Code origin: original queue and object walks from the listing with adapted lock, array and counted-pointer helpers credited below.
+// Adapted bodies: UnlinkLight from ShadowSceneNode_R5A4, array and pointer helpers from ShadowSceneNode_R5D (skyrim_decomp@2ad7c883, MIT declarations).
+// Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock via BSShaderAccumulator_15215b0 (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
+// Adapted bodies: NiPointer::NiPointer and NiPointer::~NiPointer via ShadowSceneNode_R5D (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (NiRefObject::IncRefCount, standard interlocked increment; not opened).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33 (NiPointer::NiPointer constructor).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:375 (NiPointer::NiPointer constructor).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 (NiPointer::~NiPointer destructor).
-// ShadowSceneNode, RemoveLightAssociations, UnlinkLight, UnlinkChildLights, BSLight, BSShadowLight, BSShaderPropertyLightData, RemoveGeometryFromLights, BSSpinLock, BSPortalGraph: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, NiLight, BSLensFlareSpriteRenderData, BSTArray, BSTArrayBase, BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// NiRefObject, NiAVObject, NiNode, AsNode, AsGeometry, GetRTTI, FlushAlwaysRenderChildAdds, RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
-// particleNodes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QueueIterator, LensFlareView, LightQueueGuard, ObjectLockGuard, GeometryView, ShaderPropertyView, RemoveAt, RemoveFast: GUESS(low) STANDIN
+// ShadowSceneNode, RemoveLightAssociations, UnlinkLight, UnlinkChildLights, BSLight, BSShadowLight, BSShaderPropertyLightData, RemoveGeometryFromLights, BSPortalGraph, BSCullingProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiLight, BSLensFlareSpriteRenderData, BSTArray, BSTArrayBase, BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// NiRefObject, NiAVObject, NiNode, NiSwitchNode, BSFadeNode, BSMultiBoundNode, BSGeometry, NiRTTI, AsNode, AsGeometry, GetRTTI, FlushAlwaysRenderChildAdds, RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock, particleNodes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, m_pObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
+// QueueIterator, LensFlareView, LightQueueGuard, ObjectLockGuard, RemoveAt, RemoveFast: GUESS(low) STANDIN
+// BSShaderProperty, lightData, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // queuedRemove, lightQueueRemove, lightQueueLock, alwaysRenderObjects, objectListLock, owningThread, lockCount, partial layouts: GUESS(low)
 #pragma once
 
@@ -30,8 +36,9 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    // Shared references are counted atomically. Only the last release deletes the object.
+    // Increment the intrusive reference count atomically.
     void IncRefCount() { _InterlockedIncrement(&refCount); }
+    // Decrement the intrusive reference count and destroy on zero.
     void DecRefCount()
     {
         // Only the final atomic release destroys the object.
@@ -80,6 +87,7 @@ class BSTArrayHeapAllocator
 public:
     void* pBuffer;
     unsigned iAllocSize;
+    // Return the backing heap buffer pointer.
     void* QBuffer() { return pBuffer; }
     void Deallocate();
 };
@@ -88,11 +96,17 @@ template <class T>
 class QueueIterator
 {
 public:
+    // Initialize the iterator from an element pointer.
     QueueIterator(T* a_current) : pCurrent(a_current) {}
+    // Copy an iterator position.
     QueueIterator(const QueueIterator& a_other) : pCurrent(a_other.pCurrent) {}
+    // Destroy the iterator.
     ~QueueIterator() {}
+    // Dereference the current element.
     T& operator*() const { return *pCurrent; }
+    // Advance to the next element.
     QueueIterator& operator++() { ++pCurrent; return *this; }
+    // Compare two iterators for inequality.
     bool operator!=(QueueIterator a_rhs) const { return pCurrent != a_rhs.pCurrent; }
 
     T* pCurrent;
@@ -102,7 +116,9 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
+    // Destroy all elements and release the backing buffer.
     ~BSTArray() { Clear(true); }
+    // Return an iterator to the first element, or null when empty.
     QueueIterator<T> begin()
     {
         if (!this->iSize) {
@@ -110,6 +126,7 @@ public:
         }
         return QueueIterator<T>(static_cast<T*>(A::QBuffer()));
     }
+    // Return an iterator past the last element, or null when empty.
     QueueIterator<T> end()
     {
         if (!this->iSize) {
@@ -117,9 +134,11 @@ public:
         }
         return QueueIterator<T>(static_cast<T*>(A::QBuffer()) + this->iSize);
     }
+    // Return the number of elements in the array.
     unsigned size() const { return this->iSize; }
+    // Access an element by index.
     T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
-    // Compute the source index after releasing the erased entries.
+    // Destroy count elements at index and shift tail entries into the gap.
     void RemoveAt(unsigned index, unsigned count, unsigned move)
     {
         T* first = &(*this)[index];
@@ -129,6 +148,7 @@ public:
         this->RemoveElements(A::QBuffer(), index, this->iSize - move, move, sizeof(T));
         this->iSize -= count;
     }
+    // Remove count elements at index by moving trailing elements into the hole.
     void RemoveFast(unsigned index, unsigned count)
     {
         unsigned move = this->iSize - index - count;
@@ -137,6 +157,7 @@ public:
         }
         RemoveAt(index, count, move);
     }
+    // Erase the element at a_pos and return an iterator to the replacement slot.
     QueueIterator<T> erase(QueueIterator<T> a_pos)
     {
         const std::uint32_t index = static_cast<std::uint32_t>(a_pos.pCurrent - &(*this)[0]);
@@ -147,6 +168,7 @@ public:
         }
         return QueueIterator<T>(&(*this)[index]);
     }
+    // Destroy all elements and optionally free the buffer.
     void Clear(bool abFree)
     {
         if (A::QBuffer()) {
@@ -179,6 +201,7 @@ class LightQueueGuard
 {
 public:
     explicit LightQueueGuard(BSSpinLock* a_lock) noexcept;
+    // Release the guarded spin lock on scope exit.
     ~LightQueueGuard()
     {
         if (lock) {
@@ -193,8 +216,11 @@ template <class T>
 class NiPointer
 {
 public:
+    // Copy an intrusive pointer and increment the reference count.
     NiPointer(const NiPointer& ptr) : m_pObject(Acquire(ptr.m_pObject)) {}
+    // Initialize an empty intrusive pointer.
     NiPointer() : m_pObject(0) {}
+    // Wrap a raw counted pointer and take a reference.
     NiPointer(T* pObject)
     {
         m_pObject = pObject;
@@ -202,9 +228,13 @@ public:
             m_pObject->IncRefCount();
         }
     }
+    // Release the owned reference on destruction.
     ~NiPointer() { Release(m_pObject); }
+    // Implicitly convert to the underlying raw pointer.
     operator T*() const { return m_pObject; }
+    // Dereference the managed object.
     T* operator->() const { return m_pObject; }
+    // Replace the managed pointer while preserving reference counts.
     NiPointer& operator=(T* pObject)
     {
         if (m_pObject != pObject) {
@@ -215,6 +245,7 @@ public:
         return *this;
     }
 
+    // Increment the target object's reference count when non-null.
     T* Acquire(T* pObject)
     {
         if (pObject) {
@@ -222,6 +253,7 @@ public:
         }
         return pObject;
     }
+    // Decrement the target object's reference count when non-null.
     void Release(T* pObject)
     {
         if (pObject) {
@@ -277,16 +309,18 @@ struct BSShaderPropertyLightData
     void RemoveGeometryFromLights(NiAVObject* a_geometry);
 };
 
-struct ShaderPropertyView
+class BSShaderProperty
 {
+public:
     std::uint8_t unknown00[0x70];
     BSShaderPropertyLightData* lightData;  // 70
 };
 
-struct GeometryView : public NiAVObject
+class BSGeometry : public NiAVObject
 {
+public:
     std::uint8_t unknown110[0x128 - 0x110];
-    ShaderPropertyView* shaderProperty;  // 128
+    BSShaderProperty* shaderProperty;  // 128
 };
 
 class ShadowSceneNode : public NiNode
@@ -312,6 +346,7 @@ public:
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+// Acquire the recursive spin lock, pausing and yielding when contended.
 inline void BSSpinLock::Lock(std::uint32_t pauseAttempts)
 {
     std::uint32_t myThreadID = GetCurrentThreadId();
@@ -371,6 +406,7 @@ inline void BSSpinLock::Unlock()
     }
 }
 
+// Unlink a single light from active/shadow lists, portal graph, and lens flare sprites.
 // noinline: ShadowSceneNode::UnlinkLight (0x150d240, matched in ShadowSceneNode_R5A4.cpp) is called out of line in the same translation unit.
 __declspec(noinline) inline void ShadowSceneNode::UnlinkLight(const NiPointer<BSLight>& a_light)
 {
@@ -407,7 +443,9 @@ __declspec(noinline) inline void ShadowSceneNode::UnlinkLight(const NiPointer<BS
 struct ObjectLockGuard
 {
     BSSpinLock* lock;
+    // Acquire the spin lock on scope entry.
     explicit ObjectLockGuard(BSSpinLock* value) noexcept : lock(value) { lock->Lock(); }
+    // Release the spin lock on scope exit.
     ~ObjectLockGuard()
     {
         if (lock) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (project declarations, CrashLogger names, FNV and Fallout 3 siblings, and the pinned image listing).
+// Source exposure: mixed (project declarations, CrashLogger names, and the pinned image listing; sibling resemblance lines below were added by the origin check after drafting and those files were not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none (NiPoint3::operator-, NiPoint3::operator*, NiPoint3::Length were written independently; upstream bodies in src/RE/N/NiPoint3.cpp were not opened).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (resemblance only; NiPoint3::operator- written independently, not opened)
@@ -21,11 +21,17 @@
 struct NiPoint3
 {
     float x, y, z;
+    // Copy coordinates from another 3D point.
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+    // Subtract two 3D points component-wise.
     NiPoint3 operator-(const NiPoint3& rhs) const { return { x - rhs.x, y - rhs.y, z - rhs.z }; }
+    // Scale a 3D point by a scalar factor.
     NiPoint3 operator*(float s) const { return { x * s, y * s, z * s }; }
+    // Divide a 3D point by a scalar factor using its reciprocal.
     NiPoint3 operator/(float s) const { return *this * (1.0f / s); }
+    // Return the Euclidean length of the vector.
     float Length() const { return sqrtf(x * x + y * y + z * z); }
+    // Initialize a 3D point from coordinates.
     NiPoint3(float a = 0.0f, float b = 0.0f, float c = 0.0f) : x(a), y(b), z(c) {}
 };
 
@@ -33,19 +39,22 @@ struct NiBound
 {
     NiPoint3 center;
     float radius;
+    // Initialize a bounding sphere from center and radius.
     NiBound(const NiPoint3& c, float r) : center(c), radius(r) {}
 };
 
-struct NiLight
+class NiLight
 {
+public:
     unsigned char unknown00[0xA0];
     NiPoint3 position;
     unsigned char unknownAC[0x128 - 0xAC];
     float radius;
 };
 
-struct NiCamera
+class NiCamera
 {
+public:
     unsigned char unknown00[0xA0];
     NiPoint3 position;
     unsigned char unknownAC[0x160 - 0xAC];
@@ -58,8 +67,9 @@ struct NiRect
     int left, right, top, bottom;
 };
 
-struct BSShadowLight
+class BSShadowLight
 {
+public:
     virtual ~BSShadowLight();
     virtual void DeleteThis();
     virtual bool Unk_02(NiLight*);
@@ -86,8 +96,9 @@ struct BSShadowLight
     NiRect projectedBoundingBox;
 };
 
-struct ShadowSceneNode
+class ShadowSceneNode
 {
+public:
     unsigned char unknown00[0x158];
     unsigned short casterCount;
     void ClearShadowCasterArray();

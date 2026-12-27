@@ -1,5 +1,5 @@
-// Source exposure: mixed (project reconstructions with community and sibling ancestry, pinned listing and CrashLogger names).
-// Code origin: original queue and object walks from the listing with project helpers credited in the unit.
+// Source exposure: mixed (project reconstructions with community and FNV/Fallout 3 sibling ancestry, pinned listing and CrashLogger names).
+// Code origin: original queue and object walks from the listing with adapted lock, array and counted-pointer helpers credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: UnlinkLight from ShadowSceneNode_R5A4, array and pointer helpers from ShadowSceneNode_R5D (skyrim_decomp@2ad7c883, MIT declarations).
@@ -33,7 +33,7 @@ void ShadowSceneNode::RemoveLightAssociations(NiAVObject* filter)
             NiAVObject* object = alwaysRenderObjects[i];
             if (object && (!filter || filter == object)) {
                 if (object->AsGeometry()) {
-                    ShaderPropertyView* property = static_cast<GeometryView*>(object)->shaderProperty;
+                    BSShaderProperty* property = static_cast<BSGeometry*>(object)->shaderProperty;
                     if (property && property->lightData) {
                         property->lightData->RemoveGeometryFromLights(object);
                     }

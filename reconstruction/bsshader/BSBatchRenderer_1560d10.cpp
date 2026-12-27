@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, sibling allocation-context pattern, CrashLogger PDB names, and the pinned image listing).
+// Source exposure: mixed (community headers, FNV and Fallout 3 sibling patterns, CrashLogger PDB names, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing with adapted lock-release and allocation-context helpers credited below.
 // Adapted bodies: BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install).
@@ -28,6 +28,30 @@ void BSBatchRenderer::GetOrCreateRenderPassIndex(int* slot, unsigned int* groupI
     }
     PassGroup* data = static_cast<PassGroup*>(renderPass.data);
     if (!data[*groupIndex].validPassBits) {
-        activePassIndexList.InsertSorted(technique);
+        PassIndexNode* list = &activePassIndexList;
+        if (technique) {
+            PassIndexNode* node = list;
+            PassIndexNode* previous = nullptr;
+            bool inserted = false;
+            while (node && !inserted) {
+                if (!node->value) {
+                    node->value = technique;
+                    inserted = true;
+                } else if (technique < node->value && !previous) {
+                    list->PushFront(technique);
+                    inserted = true;
+                } else if (technique < node->value) {
+                    PassIndexNode* entry = PassIndexNode::CreateNode(technique);
+                    previous->next = entry;
+                    entry->next = node;
+                    inserted = true;
+                } else if (!node->next) {
+                    node->next = PassIndexNode::CreateNode(technique);
+                    inserted = true;
+                }
+                previous = node;
+                node = node->next;
+            }
+        }
     }
 }

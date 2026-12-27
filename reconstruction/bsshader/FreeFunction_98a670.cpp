@@ -1,4 +1,4 @@
-// Source exposure: mixed (project declarations, CrashLogger names and the pinned image listing).
+// Source exposure: mixed (project declarations, CrashLogger names, and the pinned image listing; sibling resemblance lines in the header were added by the origin check after drafting and those files were not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
