@@ -1,16 +1,18 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5e4330 SummonCreatureEffect::LoadGame
-// ReferenceEffect, BGSLoadGameBuffer, controller: from skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there
-// MemoryManager: from MemoryManager.h, labelled there
-// AutoMemContext: from AutoMemContext.h, labelled there
+// ReferenceEffect, controller: from skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there
+// BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
+// MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // SummonCreatureEffect, SummonCreatureEffect::LoadGame, ActiveEffect, ActiveEffect::LoadGame, location, rotation, commandedActor, summonPlacementEffect, unkAC, unkB8, unkB9, hitEffectController, BSHandleRefObject, kRefCountMask, TESForm, TESObjectREFR, Actor, SummonPlacementEffect, SimpleAnimationGraphManagerHolder, ReferenceEffectController, ActiveEffectReferenceEffectController, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink_BSAnimationGraphEvent: GUESS(low); stands for one instance of the community sink template
 // SummonPlacementEffect::SummonPlacementEffect, SummonPlacementEffect::operator new, unk08, unk10, unk68, unkBA, refCount, g_invalidHandle219e55c, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, kLoadContext, LoadValue, ReadFormAs, HandleOf, AssignCounted, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_size, a_slot, formID, old: GUESS(low)
+// a_buf, effect, handle, hasEffect: GUESS(low)
 #pragma once
 
 #include <cstddef>

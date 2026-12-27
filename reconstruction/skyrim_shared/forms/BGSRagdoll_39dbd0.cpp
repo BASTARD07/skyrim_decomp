@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included header; the pinned image listing).
+// Source exposure: mixed (community declarations through the included header; the pinned image listing; the included skyrim_shared/forms/BGSRagdoll_39d8d0.h, bscore/MemoryManager.h, labelled there).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
@@ -7,7 +7,7 @@
 // Adapted bodies: none known. The origin check reports ClearArray as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_a_f5.cpp:275 (CC0-1.0); FreeBlock as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 (CC0-1.0)
 // 0x39dbd0 BGSRagdoll::InitializeData
 // CI hash: 0x39dbd0 ?InitializeData@BGSRagdoll@@UEAAXXZ
-// Labels: BGSRagdoll_39dbd0.h.
+// Labels: in the header of this unit.
 #include "BGSRagdoll_39dbd0.h"
 
 // 0x39dbd0

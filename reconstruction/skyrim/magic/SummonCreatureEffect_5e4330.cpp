@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5e4330 SummonCreatureEffect::LoadGame
 // CI hash: 0x5e4330 ?LoadGame@SummonCreatureEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z
-// Labels: SummonCreatureEffect_5e4330.h.
+// Labels: in the header of this unit.
 #include "SummonCreatureEffect_5e4330.h"
 
 // 0x5e4330

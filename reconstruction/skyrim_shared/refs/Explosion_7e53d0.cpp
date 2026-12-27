@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, skyrim_shared/refs/Explosion.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7e53d0 Explosion::LoadGame
 // CI hash: 0x7e53d0 ?LoadGame@Explosion@@UEAAXPEAVBGSLoadFormBuffer@@@Z
-// Labels: Explosion_7e53d0.h.
+// Labels: in the header of this unit.
 #include "Explosion_7e53d0.h"
 
 // 0x7e53d0
