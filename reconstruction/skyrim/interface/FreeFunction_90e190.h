@@ -10,8 +10,7 @@
 // kMaxWordLength, kWordSize, kMaxArguments, kForEachRefLength, kNotFound: GUESS(low)
 // g_wordDelimiters20ba870, g_textForEachRef1970bc8, g_textSemicolon1970bd4, g_textSpaceSemicolon1970bd8, g_textPercent17e0428, g_textCloseParen1b5a664: GUESS(low); data named after its use, with its address
 // g_array_3256038: GUESS(low); the name that unmapped/support/Elementb46d0.cpp gives to the same array
-// BSString, _data: from bscore/BSString.h, labelled there
-// BSTArray_ce0cb0: from bscore/BSTArray_ce0cb0.h, labelled there
+// BSString, _data, BSTArray_ce0cb0: from bscore/BSString.h, bscore/BSTArray_ce0cb0.h, labelled there
 // Elementb46d0, argumentCount, isCommand, lineCount, name: from unmapped/support/Elementb46d0.h, labelled there
 // RecordUpdates: from leaves/RecordUpdates.h, labelled there
 // IsWhitespace_ce7660: GUESS(low)
