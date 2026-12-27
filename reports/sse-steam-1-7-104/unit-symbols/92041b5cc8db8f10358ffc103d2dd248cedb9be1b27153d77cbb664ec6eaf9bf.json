@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$quickSortRecursive@PEAUSnapshotBlock@@P6A?AUhkBool@@PEBU1@0@Z@hkAlgorithm@@YAXPEAPEAUSnapshotBlock@@HHP6A?AUhkBool@@PEBU1@1@Z@Z": {
+      "rva": 11245216,
+      "size": 435
+    },
+    "??$quickSortRecursive@PEBUSnapshotBlock@@P6A?AUhkBool@@PEBU1@0@Z@hkAlgorithm@@YAXPEAPEBUSnapshotBlock@@HHP6A?AUhkBool@@PEBU1@1@Z@Z": {
+      "rva": 11245664,
+      "size": 435
+    },
+    "??$quickSortRecursive@PEAUFreeListElement@@P6A?AUhkBool@@PEBU1@0@Z@hkAlgorithm@@YAXPEAPEAUFreeListElement@@HHP6A?AUhkBool@@PEBU1@1@Z@Z": {
+      "rva": 11257712,
+      "size": 435
+    },
+    "??$quickSortRecursive@PEAVhkpSimulationIsland@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpSimulationIsland@@HHP6A?AUhkBool@@PEBV1@1@Z@Z": {
+      "rva": 11935648,
+      "size": 435
+    },
+    "??$quickSortRecursive@PEAVhkpRigidBody@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpRigidBody@@HHP6A?AUhkBool@@PEBV1@1@Z@Z": {
+      "rva": 12207184,
+      "size": 435
+    },
+    "??$quickSortRecursive@PEAVhkpConstraintInstance@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpConstraintInstance@@HHP6A?AUhkBool@@PEBV1@1@Z@Z": {
+      "rva": 17668496,
+      "size": 435
+    },
+    "??$quickSortRecursive@PEAVhkpEntity@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpEntity@@HHP6A?AUhkBool@@PEBV1@1@Z@Z": {
+      "rva": 17668944,
+      "size": 435
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$quickSortRecursive@PEAUSnapshotBlock@@P6A?AUhkBool@@PEBU1@0@Z@hkAlgorithm@@YAXPEAPEAUSnapshotBlock@@HHP6A?AUhkBool@@PEBU1@1@Z@Z",
+        "rva": "0xab96a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$quickSortRecursive@PEBUSnapshotBlock@@P6A?AUhkBool@@PEBU1@0@Z@hkAlgorithm@@YAXPEAPEBUSnapshotBlock@@HHP6A?AUhkBool@@PEBU1@1@Z@Z",
+        "rva": "0xab9860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$quickSortRecursive@PEAUFreeListElement@@P6A?AUhkBool@@PEBU1@0@Z@hkAlgorithm@@YAXPEAPEAUFreeListElement@@HHP6A?AUhkBool@@PEBU1@1@Z@Z",
+        "rva": "0xabc770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$quickSortRecursive@PEAVhkpSimulationIsland@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpSimulationIsland@@HHP6A?AUhkBool@@PEBV1@1@Z@Z",
+        "rva": "0xb61fa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$quickSortRecursive@PEAVhkpRigidBody@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpRigidBody@@HHP6A?AUhkBool@@PEBV1@1@Z@Z",
+        "rva": "0xba4450",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$quickSortRecursive@PEAVhkpConstraintInstance@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpConstraintInstance@@HHP6A?AUhkBool@@PEBV1@1@Z@Z",
+        "rva": "0x10d9990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$quickSortRecursive@PEAVhkpEntity@@P6A?AUhkBool@@PEBV1@0@Z@hkAlgorithm@@YAXPEAPEAVhkpEntity@@HHP6A?AUhkBool@@PEBV1@1@Z@Z",
+        "rva": "0x10d9b50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

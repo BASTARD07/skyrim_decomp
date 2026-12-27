@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Matrixbf6c30, Matrixbf6c30::IsSymmetric, Matrixbf6c30::elements, Matrixbf6c30::numRows, Matrixbf6c30::numColumns, CopyMatrixbf8300, VectorArraybf8170: GUESS(low) STANDIN; the class is not identified
 // a_numRows, a_numColumns, a_values, a_tolerance, a_from, a_to: GUESS(low)
+// IsValid: GUESS(low); checks the matrix columns
 // hkArray, hkBool, hkVector4, SetArraySize: declared in bshavok/hkpCdBody_b3fce0.h and bshavok/hkBool.h
 #pragma once
 
@@ -33,6 +34,7 @@ public:
 
     // Whether the matrix is square and mirrored values differ by no more than the tolerance.
     hkBool IsSymmetric(float a_tolerance) const;
+    hkBool IsValid() const;
 
     VectorArraybf8170 elements;    // 00
     std::int32_t      numRows;     // 10

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e215b16b8527485d214dc04454c49f98b6343ba659afc17a41d33ad5ce2b3406.json",
+  "versions": [
+    {
+      "sha256": "e215b16b8527485d214dc04454c49f98b6343ba659afc17a41d33ad5ce2b3406",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?precompute@hkbEvaluateExpressionModifier@@QEAAXAEBVhkbContext@@@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??0hkbCompiledExpressionSet@@QEAA@XZ",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
+        "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
+        "??0hkStringBuf@@QEAA@AEBVhkStringPtr@@@Z",
+        "?PrepareExpression@@YA_NAEAVhkStringBuf@@0AEAH1PEBVhkbContext@@PEBV?$hkStringMap@HUhkContainerHeapAllocator@@@@@Z",
+        "?addExpression@hkbCompiledExpressionSet@@QEAA_NPEBDPEAV?$hkStringMap@HUhkContainerHeapAllocator@@@@1AEAVhkStringBuf@@@Z",
+        "?g_tempAllocator20bce00@@3VhkMemoryAllocator@@A",
+        "??1?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

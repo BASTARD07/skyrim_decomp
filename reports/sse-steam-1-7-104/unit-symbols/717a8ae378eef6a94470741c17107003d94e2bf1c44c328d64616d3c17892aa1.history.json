@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/717a8ae378eef6a94470741c17107003d94e2bf1c44c328d64616d3c17892aa1.json",
+  "versions": [
+    {
+      "sha256": "717a8ae378eef6a94470741c17107003d94e2bf1c44c328d64616d3c17892aa1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$_Ucopy@PEBV?$HookedText@$0CI@@@@?$vector@V?$HookedText@$0CI@@@V?$HookAllocator1268750@V?$HookedText@$0CI@@@@@@std@@AEAAPEAV?$HookedText@$0CI@@@PEBV2@0PEAV2@@Z",
+        "??$_Ucopy@PEBV?$HookedText@$0EA@@@@?$vector@V?$HookedText@$0EA@@@V?$HookAllocator1268750@V?$HookedText@$0EA@@@@@@std@@AEAAPEAV?$HookedText@$0EA@@@PEBV2@0PEAV2@@Z",
+        "??$_Ucopy@PEBV?$HookedText@$0IA@@@@?$vector@V?$HookedText@$0IA@@@V?$HookAllocator1268750@V?$HookedText@$0IA@@@@@@std@@AEAAPEAV?$HookedText@$0IA@@@PEBV2@0PEAV2@@Z",
+        "?Append@?$HookedText@$0CI@@@QEAAXPEBD_K@Z",
+        "??$_Destroy_range@V?$HookAllocator1268750@V?$HookedText@$0CI@@@@@@std@@YAXPEAV?$HookedText@$0CI@@@0AEAV?$HookAllocator1268750@V?$HookedText@$0CI@@@@@@Z",
+        "??1?$_Uninitialized_backout_al@PEAV?$HookedText@$0CI@@@V?$HookAllocator1268750@V?$HookedText@$0CI@@@@@@std@@QEAA@XZ",
+        "??1?$vector@DV?$HookAllocator1268750@D@@@std@@QEAA@XZ",
+        "?Append@?$HookedText@$0EA@@@QEAAXPEBD_K@Z",
+        "??$_Destroy_range@V?$HookAllocator1268750@V?$HookedText@$0EA@@@@@@std@@YAXPEAV?$HookedText@$0EA@@@0AEAV?$HookAllocator1268750@V?$HookedText@$0EA@@@@@@Z",
+        "??1?$_Uninitialized_backout_al@PEAV?$HookedText@$0EA@@@V?$HookAllocator1268750@V?$HookedText@$0EA@@@@@@std@@QEAA@XZ",
+        "?Append@?$HookedText@$0IA@@@QEAAXPEBD_K@Z",
+        "??$_Destroy_range@V?$HookAllocator1268750@V?$HookedText@$0IA@@@@@@std@@YAXPEAV?$HookedText@$0IA@@@0AEAV?$HookAllocator1268750@V?$HookedText@$0IA@@@@@@Z",
+        "??1?$_Uninitialized_backout_al@PEAV?$HookedText@$0IA@@@V?$HookAllocator1268750@V?$HookedText@$0IA@@@@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

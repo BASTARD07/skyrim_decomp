@@ -11,8 +11,12 @@
 // 0xa7fb70 Json::Reader::addComment
 // 0xa7fca0 Json::OurReader::addError
 // 0xa7fd90 Json::Reader::addError
+// 0xa81c80 Json::OurReader::decodeDouble
 // 0xa81d70 Json::OurReader::decodeDouble
+// 0xa82110 Json::Reader::decodeDouble
 // 0xa82200 Json::Reader::decodeDouble
+// 0xa825a0 Json::OurReader::decodeNumber
+// 0xa827c0 Json::Reader::decodeNumber
 // 0xa829e0 Json::OurReader::decodeString
 // 0xa82b60 Json::OurReader::decodeString
 // 0xa83050 Json::Reader::decodeString
@@ -57,8 +61,12 @@
 // CI hash: 0xa7fb70 ?addComment@Reader@Json@@AEAAXPEBD0W4CommentPlacement@2@@Z
 // CI hash: 0xa7fca0 ?addError@OurReader@Json@@AEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVToken@12@PEBD@Z
 // CI hash: 0xa7fd90 ?addError@Reader@Json@@AEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVToken@12@PEBD@Z
+// CI hash: 0xa81c80 ?decodeDouble@OurReader@Json@@AEAA_NAEAVToken@12@@Z
 // CI hash: 0xa81d70 ?decodeDouble@OurReader@Json@@AEAA_NAEAVToken@12@AEAVValue@2@@Z
+// CI hash: 0xa82110 ?decodeDouble@Reader@Json@@AEAA_NAEAVToken@12@@Z
 // CI hash: 0xa82200 ?decodeDouble@Reader@Json@@AEAA_NAEAVToken@12@AEAVValue@2@@Z
+// CI hash: 0xa825a0 ?decodeNumber@OurReader@Json@@AEAA_NAEAVToken@12@@Z
+// CI hash: 0xa827c0 ?decodeNumber@Reader@Json@@AEAA_NAEAVToken@12@@Z
 // CI hash: 0xa829e0 ?decodeString@OurReader@Json@@AEAA_NAEAVToken@12@@Z
 // CI hash: 0xa82b60 ?decodeString@OurReader@Json@@AEAA_NAEAVToken@12@AEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 // CI hash: 0xa83050 ?decodeString@Reader@Json@@AEAA_NAEAVToken@12@@Z
@@ -636,7 +644,7 @@ bool Reader::readArray(Token& tokenStart) {
 
 // Stores the number of a token in the current value.
 // json_reader.cpp:538
-inline bool Reader::decodeNumber(Token& token) {
+bool Reader::decodeNumber(Token& token) {
   Value decoded;
   if (!decodeNumber(token, decoded))
     return false;
@@ -685,6 +693,18 @@ __declspec(noinline) inline bool Reader::decodeNumber(Token& token, Value& decod
     decoded = Value::LargestInt(value);
   else
     decoded = value;
+  return true;
+}
+
+// Stores the floating-point number of a token in the current value.
+// json_reader.cpp:588
+bool Reader::decodeDouble(Token& token) {
+  Value decoded;
+  if (!decodeDouble(token, decoded))
+    return false;
+  currentValue().swapPayload(decoded);
+  currentValue().setOffsetStart(token.start_ - begin_);
+  currentValue().setOffsetLimit(token.end_ - begin_);
   return true;
 }
 
@@ -1489,7 +1509,7 @@ bool OurReader::readArray(Token& tokenStart) {
 
 // Stores the number of a token in the current value.
 // json_reader.cpp:1501
-inline bool OurReader::decodeNumber(Token& token) {
+bool OurReader::decodeNumber(Token& token) {
   Value decoded;
   if (!decodeNumber(token, decoded))
     return false;
@@ -1538,6 +1558,18 @@ __declspec(noinline) inline bool OurReader::decodeNumber(Token& token, Value& de
     decoded = Value::LargestInt(value);
   else
     decoded = value;
+  return true;
+}
+
+// Stores the floating-point number of a token in the current value.
+// json_reader.cpp:1551
+bool OurReader::decodeDouble(Token& token) {
+  Value decoded;
+  if (!decodeDouble(token, decoded))
+    return false;
+  currentValue().swapPayload(decoded);
+  currentValue().setOffsetStart(token.start_ - begin_);
+  currentValue().setOffsetLimit(token.end_ - begin_);
   return true;
 }
 
