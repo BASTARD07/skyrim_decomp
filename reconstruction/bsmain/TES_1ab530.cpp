@@ -24,16 +24,6 @@ void TES::Function1ab530(TESObjectCELL* cell)
         return;
     }
 
-    const std::int32_t last = static_cast<std::int32_t>(g_interiorBufferSize2077750) - 1;
-    for (std::int32_t i = last; i >= 0; --i) {
-        if (i == last && interiorBuffer[i]) {
-            TESDataHandler::singleton->UnloadCell(interiorBuffer[i]);
-        }
-        if (i != 0) {
-            interiorBuffer[i] = interiorBuffer[i - 1];
-        } else {
-            interiorBuffer[i] = nullptr;
-        }
-    }
+    MakeRoomInInteriorBuffer();
     interiorBuffer[0] = cell;
 }

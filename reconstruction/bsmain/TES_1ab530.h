@@ -5,7 +5,7 @@
 // Labels: v2
 // TES, TES::interiorBuffer, TESObjectCELL, TESDataHandler, ICellAttachDetachEventSource, BSTEventSink, ArchiveStreamOpenedEvent, PositionPlayerEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::singleton, TESDataHandler::UnloadCell, TES::unk070: CRASHLOGGER_PDB(59818@2026.10.24)
-// TES::Function1ab530, TES::IsInteriorCellInBuffer, g_interiorBufferSize2077750, ICellAttachDetachEventSource::unk08, TES::unk078, last: GUESS(low); IsInteriorCellInBuffer is the name the merged unit bsmain/TES_1ab080 gives the same search
+// TES::Function1ab530, TES::IsInteriorCellInBuffer, g_interiorBufferSize2077750, ICellAttachDetachEventSource::unk08, TES::unk078, TES::MakeRoomInInteriorBuffer, last: GUESS(low); IsInteriorCellInBuffer is the name the merged unit bsmain/TES_1ab080 gives the same search
 #pragma once
 
 #include <cstddef>
@@ -65,6 +65,23 @@ public:
             }
         }
         return false;
+    }
+
+    // Unloads the oldest interior cell, moves every other entry back one place and leaves the
+    // front slot empty. An inlined helper; not compared on its own.
+    void MakeRoomInInteriorBuffer()
+    {
+        const std::int32_t last = static_cast<std::int32_t>(g_interiorBufferSize2077750) - 1;
+        for (std::int32_t i = last; i >= 0; --i) {
+            if (i == last && interiorBuffer[i]) {
+                TESDataHandler::singleton->UnloadCell(interiorBuffer[i]);
+            }
+            if (i != 0) {
+                interiorBuffer[i] = interiorBuffer[i - 1];
+            } else {
+                interiorBuffer[i] = nullptr;
+            }
+        }
     }
 
     std::uint64_t   unk070;
