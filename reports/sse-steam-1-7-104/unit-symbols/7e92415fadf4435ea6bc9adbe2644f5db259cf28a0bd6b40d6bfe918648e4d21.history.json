@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7e92415fadf4435ea6bc9adbe2644f5db259cf28a0bd6b40d6bfe918648e4d21.json",
+  "versions": [
+    {
+      "sha256": "7e92415fadf4435ea6bc9adbe2644f5db259cf28a0bd6b40d6bfe918648e4d21",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@4HA",
+        "?$TSS1@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@4HA",
+        "?$TSS2@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@4HA",
+        "?EmptyFixedString@@YAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?sPackageStartEventC@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@4VScriptEventName@@A",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "?GetPackageBeginFragment@FragmentSystem@SkyrimScript@@QEBA_NIAEAVBSFixedString@@0@Z",
+        "?sPackageEndEventC@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@4VScriptEventName@@A",
+        "?GetPackageEndFragment@FragmentSystem@SkyrimScript@@QEBA_NIAEAVBSFixedString@@0@Z",
+        "?sPackageChangeEventC@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@4VScriptEventName@@A",
+        "?GetPackageChangeFragment@FragmentSystem@SkyrimScript@@QEBA_NIAEAVBSFixedString@@0@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_7SingleActorArgument@@6B@",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "??_7SinglePackageArgument@@6B@",
+        "?SendEventToRelated@SkyrimVM@@QEBAX_KAEBVBSFixedString@@AEBVIFunctionArguments@BSScript@@PEBVISendEventFilter@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "_Init_thread_header",
+        "?g_text_1845be0@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FsPackageChangeEventC@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "?g_text_1845b68@@3QBDB",
+        "??__FsPackageStartEventC@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@YAXXZ",
+        "?g_text_1845b88@@3QBDB",
+        "??__FsPackageEndEventC@?1??ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z@YAXXZ",
+        "_Init_thread_abort",
+        "??1PackageEventString@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$IntrusivePtr@VIStackCallbackFunctor@@@@QEAA@XZ",
+        "??1SingleActorArgument@@UEAA@XZ",
+        "??1SinglePackageArgument@@UEAA@XZ"
+      ]
+    }
+  ]
+}

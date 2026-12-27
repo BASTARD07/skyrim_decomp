@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a01a924511a8865044029e42dd561cf6378c2897e216500198eb0bcc0fc2d60.json",
+  "versions": [
+    {
+      "sha256": "6a01a924511a8865044029e42dd561cf6378c2897e216500198eb0bcc0fc2d60",
+      "base": null,
+      "added": [
+        "__imp_GetKeyState",
+        "__ImageBase",
+        "?RemapNumpadKey@BSWin32KeyboardDevice@@QEAAII@Z"
+      ]
+    }
+  ]
+}

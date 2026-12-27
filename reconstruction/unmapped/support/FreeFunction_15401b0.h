@@ -2,6 +2,9 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function15401b0, RefObj_15401b0, RefPtr_15401b0, Slot_15401b0, Owner_15401b0, g_texPathA_1b44e00, g_texPathB_1b44e20, GetTexture_14ec0a0, SetMode_1555120, SetFilter_1555130, SetTexture_1554fe0: GUESS(low) STANDIN
+// LensFlareSampleShader_158aea0, LensFlareLightsShader_158afe0, blurShader, sampleShader, computeShader, lightsShader, enabled, unk10, unk20, Render, a_sourceTarget, a_destTarget: GUESS(low)
+// BSImagespaceShader: EXE_RTTI
+// BSImagespaceShaderISBlur: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none.
 #pragma once
 
@@ -89,15 +92,30 @@ struct Slot_15401b0
 };
 static_assert(sizeof(Slot_15401b0) == 0x20, "Slot_15401b0 size");
 
+class BSImagespaceShaderISBlur;
+class LensFlareSampleShader_158aea0;
+class LensFlareLightsShader_158afe0;
+class BSImagespaceShader;
+
+// The image based lens flares: their shaders, whether they are switched on, and the two textures loaded here.
 struct Owner_15401b0
 {
-    std::uint8_t   unk00[0x31];  // 00
+    std::int32_t Render(std::int32_t a_sourceTarget, std::int32_t a_destTarget);  // compared: 0x153e620
+
+    BSImagespaceShaderISBlur*      blurShader;     // 00
+    LensFlareSampleShader_158aea0* sampleShader;   // 08
+    void*                          unk10;          // 10
+    BSImagespaceShader*            computeShader;  // 18
+    void*                          unk20;          // 20
+    LensFlareLightsShader_158afe0* lightsShader;   // 28
+    bool                           enabled;        // 30
     bool           ready31;      // 31
     RefPtr_15401b0 tex38;        // 38
     Slot_15401b0   slot40;       // 40
     RefPtr_15401b0 tex60;        // 60
     Slot_15401b0   slot68;       // 68
 };
+static_assert(offsetof(Owner_15401b0, lightsShader) == 0x28, "Owner_15401b0 lightsShader offset");
 static_assert(offsetof(Owner_15401b0, ready31) == 0x31, "Owner_15401b0 ready31 offset");
 static_assert(offsetof(Owner_15401b0, tex38) == 0x38, "Owner_15401b0 tex38 offset");
 static_assert(offsetof(Owner_15401b0, slot40) == 0x40, "Owner_15401b0 slot40 offset");

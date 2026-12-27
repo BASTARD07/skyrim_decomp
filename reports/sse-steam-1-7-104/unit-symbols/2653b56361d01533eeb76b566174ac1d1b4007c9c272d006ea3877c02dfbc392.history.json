@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2653b56361d01533eeb76b566174ac1d1b4007c9c272d006ea3877c02dfbc392.json",
+  "versions": [
+    {
+      "sha256": "2653b56361d01533eeb76b566174ac1d1b4007c9c272d006ea3877c02dfbc392",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateDefaultImpactDataSet@BGSImpactDataSet@@SAXXZ",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVBGSImpactDataSet@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_defaultImpactDataSet31df608@@3PEAVBGSImpactDataSet@@EA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BGSImpactDataSet@@QEAA@XZ",
+        "?g_text1831b40@@3QBDB",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?AddFormToDataHandler@@YA_NPEAVTESDataHandler@@PEAVTESForm@@@Z",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

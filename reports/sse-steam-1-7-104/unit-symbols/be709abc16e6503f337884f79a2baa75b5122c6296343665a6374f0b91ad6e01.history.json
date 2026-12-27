@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be709abc16e6503f337884f79a2baa75b5122c6296343665a6374f0b91ad6e01.json",
+  "versions": [
+    {
+      "sha256": "be709abc16e6503f337884f79a2baa75b5122c6296343665a6374f0b91ad6e01",
+      "base": null,
+      "added": [
+        "?Function724430@ActorProcess_724430@@QEAAX_N@Z",
+        "?Function734340@@YAXPEAUProcessData@ActorProcess@@_N@Z"
+      ]
+    }
+  ]
+}

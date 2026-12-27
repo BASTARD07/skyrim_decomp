@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cba20335b4087eb7265b564cdf9f8696516c6293ce18c7b633ffba05fe2f8bb6.json",
+  "versions": [
+    {
+      "sha256": "cba20335b4087eb7265b564cdf9f8696516c6293ce18c7b633ffba05fe2f8bb6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadData@TESForm@@QEAAXPEAVTESFile@@PEAXG@Z",
+        "__chkstk",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "memcpy",
+        "??0ChunkReader@@QEAA@PEBX_K@Z",
+        "?ReadPoint@ChunkReader@@QEAAXAEAVNiPoint3@@@Z",
+        "??1ChunkReader@@QEAA@XZ",
+        "??_R0?AVTESValueForm@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESHealthForm@@@8",
+        "??_R0?AVTESWeightForm@@@8",
+        "??_R0?AVTESAttackDamageForm@@@8",
+        "?sub_1401A1590@TESValueForm@@QEAAXH@Z",
+        "?Function1df190@TESAttackDamageForm@@QEAAXG@Z"
+      ]
+    }
+  ]
+}
