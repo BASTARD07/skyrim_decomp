@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; merged units of this project: the included headers and skyrim_shared/forms/TESContainer_1e0450.h; the pinned image listing).
 // Code origin: ContainerItemExtra follows skyrim_shared/forms/TESContainer_1e0450.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: ContainerItemExtra::operator new, from the merged skyrim_shared/forms/TESContainer_1e0450.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4.cpp:175 resembles ContainerItemExtra::operator new (operatornew) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ContainerItemExtra, owner, conditional, global, rank, healthMult, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ContainerItemExtra::Load, g_lastContainerObject31a5438: GUESS(low)
 // Every other name comes from an included header and is labelled there.
