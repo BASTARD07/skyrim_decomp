@@ -1,19 +1,17 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image)
 // Code origin: original reconstruction from the pinned image listing; the declarations follow the headers named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RaceSexMenu, RaceSexMenu::headParts, RaceSexMenu::sliderData, RaceComponent, RaceComponent::race: CRASHLOGGER_PDB(59818@2026.10.24)
-// RaceSexMenu::LoadSliders: from bscore/BSTArray_973210.h, labelled there
+// RaceSexMenu, headParts, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
+// LoadSliders: from bscore/BSTArray_973210.h, labelled there
 // TESRace, FaceRelatedData, faceRelatedData, numFlagsSet, tintMasks, faceDetailsTextureSets, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor: from skyrim_shared/actors/TESRace_3e6980.h, labelled there
-// BGSColorForm, BGSColorForm::color, TESTexture, TESTexture::textureName, TintAsset, TintAsset::TintLayer, TintAsset::Presets, index, skinTone, file, presetDefault, colors, defaultValues, indices, texture, presets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TintMask, TintMask::texture, TintMask::color, TintMask::alpha, TintMask::type, HeadRelatedData, HeadRelatedData::hairColor, HeadRelatedData::faceDetails, TESNPC::Layer, tintColor, tintIndex, preset, interpolationValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESNPC, TESNPC::race, TESNPC::headRelatedData, TESNPC::weight, TESNPC::headParts, TESNPC::numHeadParts, TESNPC::GetBaseOverlays, PlayerCharacter, PlayerCharacter::race, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSHeadPart, BGSHeadPart::flags, BGSHeadPart::type, BGSHeadPart::sub: from skyrim_shared/actors/BGSHeadPart_390a20.h, labelled there; BGSHeadPart::Function3909e0: from skyrim_shared/actors/BGSHeadPart.h, labelled there
-// TESNPC::IsFemale, TESNPC::HasOverlays: from skyrim_shared/actors/TESNPC.h, labelled there; TESNPC::GetFaceMorph, TESNPC::GetFacePart: from skyrim_shared/actors/TESNPC_276cc0.h, labelled there; TESNPC::GetNumBaseOverlays: from skyrim_shared/refs/TESObjectREFR_2f60c0.h, labelled there
-// Function3c86b0, Function675bc0, Function75cdb0, Function75cae0: from skyrim_shared/actors/Character_75cdb0.h, labelled there; GetActorBase: from bsscript/GameFunctions_3659e0.h, labelled there; GetNumTints: from skyrim_shared/actors/PlayerCharacter_69f950.h, labelled there
-// GetTintMask: from skyrim_shared/actors/PlayerCharacter_75ceb0.h, labelled there; Function43d430: from skyrim_shared/actors/PlayerCharacter_43d430.h, labelled there
-// ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, SelectPreset, sexIndex: from the units RaceSexMenu_96c230, 96c340, 96c830, 96cbd0 and 96cf10 in unmapped/support, labelled there
+// BGSColorForm, color, TESTexture, textureName, TintAsset, TintLayer, Presets, index, skinTone, file, presetDefault, colors, defaultValues, indices, texture, presets, TintMask, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HeadRelatedData, hairColor, faceDetails, Layer, tintColor, tintIndex, preset, interpolationValue, TESNPC, headRelatedData, weight, numHeadParts, PlayerCharacter, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HasOverlays, GetBaseOverlays, GetNumBaseOverlays, GetActorBase, GetNumTints, GetTintMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// BGSHeadPart, flags, type, sub: from skyrim_shared/actors/BGSHeadPart_390a20.h, labelled there
+// GetFaceMorph, GetFacePart, Function3909e0, Function43d430, Function3c86b0, Function675bc0, Function75cdb0, Function75cae0: GUESS(low)
+// ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, SelectPreset, sexIndex: from unmapped/support/RaceSexMenu_96c230.h, RaceSexMenu_96c340.h, RaceSexMenu_96c830.h, RaceSexMenu_96cbd0.h and RaceSexMenu_96cf10.h, labelled there
 // g_player, g_dataHandler, NiColor3: STANDIN
-// g_flag3258470: GUESS(low)
 // DestructItems, Iterator, pItem, Begin, End, PositionOf, position, AddUninitialized, Add, Clear, unk00, vtable, pad03, pad04, GetDefaultColor, GetDefaultValue, GetTintAsset, matchCount, result: GUESS(low)
 // face, assets, asset, CountTints, CountPresets, GetTintAssetIndex, GetHairColors, GetNumFaceDetails, GetDefaultHairColor, GetDefaultFaceDetail, GetFaceDetailIndex, Function3bfe40, GetMorph, value: GUESS(low)
 // GetHairColor, npcRace, GetFaceDetail, unk000, unk160, unk1D0, unk200, Function73f650, kText197ee40, kText197ef18, kText197ef28, kText197ef38, kText197ef60, kText197ef78, kText197ef88, kText197efa0: GUESS(low)
@@ -119,7 +117,7 @@ using RaceMenuSliders = BSTArray<RaceMenuSlider, BSTArrayHeapAllocator>;
 class BGSColorForm
 {
 public:
-    std::uint8_t  unk00[0x30];
+    std::uint8_t  unk00[0x30];  // 00
     std::uint32_t color;  // 30
 };
 
@@ -166,7 +164,7 @@ struct TintMask
 
 struct FaceRelatedData
 {
-    std::uint8_t            unk00[0x80];
+    std::uint8_t            unk00[0x80];  // 00
     std::uint32_t           numFlagsSet[4];   // 80
     BSTArray<TintAsset*, BSTArrayHeapAllocator>*   tintMasks;           // 90
     BSTArray<const void*, BSTArrayHeapAllocator>*  faceDetailsTextureSets;  // 98
@@ -232,7 +230,7 @@ public:
     const void* GetDefaultHairColor(std::int32_t a_sex) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->defaultHairColor : nullptr; }
     const void* GetDefaultFaceDetail(std::int32_t a_sex) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->defaultFaceDetailsTextureSet : nullptr; }
     std::uint32_t GetFaceDetailIndex(std::int32_t a_sex, const void* a_detail) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->faceDetailsTextureSets->Find(a_detail) : 0; }
-    std::uint8_t unk00[0x4A8];
+    std::uint8_t unk00[0x4A8];  // 00
     FaceRelatedData*    faceRelatedData[2];
 };
 
@@ -277,13 +275,13 @@ public:
         return color;
     }
     const void* GetFaceDetail() const { return headRelatedData ? headRelatedData->faceDetails : nullptr; }
-    std::uint8_t     unk000[0x158];
+    std::uint8_t     unk000[0x158];  // 000
     TESRace*         race;             // 158
-    std::uint8_t     unk160[0x68];
+    std::uint8_t     unk160[0x68];  // 160
     HeadRelatedData* headRelatedData;  // 1C8
-    std::uint8_t     unk1D0[0x2C];
+    std::uint8_t     unk1D0[0x2C];  // 1D0
     float            weight;           // 1FC
-    std::uint8_t     unk200[0x38];
+    std::uint8_t     unk200[0x38];  // 200
     BGSHeadPart**    headParts;        // 238
     std::int8_t      numHeadParts;     // 240
 };
@@ -293,7 +291,7 @@ class BGSHeadPart
 public:
     bool Function3909e0() const;
     bool sub(TESRace* a_race);
-    std::uint8_t unk00[0x68];
+    std::uint8_t unk00[0x68];  // 00
     std::int8_t  flags;  // 68
     std::int32_t type;   // 6C
 };
@@ -316,7 +314,7 @@ public:
 
     std::uint8_t unk00[0x1F8];  // 000
     TESRace*     race;          // 1F8
-    std::uint8_t  unk200[0x920];
+    std::uint8_t  unk200[0x920];  // 200
     TintMaskLists tintMasks;  // B20
 };
 
@@ -439,12 +437,12 @@ public:
 
     std::uint8_t             unk030[0x10];   // 030
     HeadPartArray            headParts[7];   // 040
-    std::uint8_t             unk0E8[0x58];
+    std::uint8_t             unk0E8[0x58];  // 0E8
     BSTArray<RaceComponent, BSTArrayHeapAllocator>  sliderData[2];  // 140
-    std::uint8_t             unk170[0x18];
+    std::uint8_t             unk170[0x18];  // 170
     std::uint32_t            raceIndex;      // 188
     std::uint32_t            lastSlider;     // 18C
-    std::uint8_t             unk190[8];
+    std::uint8_t             unk190[8];  // 190
     std::uint32_t            sexIndex;       // 198
 };
 
