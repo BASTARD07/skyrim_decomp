@@ -13,7 +13,7 @@
 // Adapted bodies: hkgpMeshBase::Vertex::isOrdered and Edge::nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, uid, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkgpMesh, hkgpMeshBase, Vertex, Triangle, Edge, isOrdered, nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, bind, uid, bindEdgeList, bindEdge, m_vertices, m_triangles, m_next, m_prev, m_source, m_position, m_vertices, m_links, m_triangle, m_index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerArray, RemoveAt, hkVector4, quad: from bshavok/ContainerArray.h and bshavok/hkVector4.h, labelled there
-// RemoveElements, unk00, a_other, a_onlyToNaked, a_mustMatch, a_edge, a_array, a_index, a_count, a_edges, a_first, a_second, a_triangle, i: GUESS(low)
+// unk00, a_other, a_onlyToNaked, a_mustMatch, a_edge, a_edges, a_first, a_second, a_triangle, i: GUESS(low)
 // MeshList, m_firstPage, m_last, m_count, kIndexMask: GUESS(low)
 #pragma once
 
@@ -104,15 +104,6 @@ struct hkgpMeshBase
     };
 };
 static_assert(offsetof(hkgpMeshBase::Triangle, m_links) == 0x28, "Triangle::m_links offset");
-
-// Takes a number of elements out of an array, one after the other from the same place; each time the last one moves there.
-template <class T>
-inline void RemoveElements(ContainerArray<T>& a_array, std::int32_t a_index, std::int32_t a_count)
-{
-    for (std::int32_t i = 0; i < a_count; ++i) {
-        a_array.RemoveAt(a_index);
-    }
-}
 
 // The elements of one type of a mesh, linked with each other; declared as in bshavok/hkgpMesh_1147d10.h.
 template <class T>
