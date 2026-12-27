@@ -25,7 +25,7 @@ class SummonPlacementEffect;
 
 // Startup registers each factory. Its exit callback relinquishes the same slot.
 template <class T, int Type>
-ConcreteTempEffectFactory<T, Type>::~ConcreteTempEffectFactory()
+inline ConcreteTempEffectFactory<T, Type>::~ConcreteTempEffectFactory()
 {
     UnregisterFactory(Type);
 }

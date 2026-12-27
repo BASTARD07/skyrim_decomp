@@ -10,6 +10,3 @@
 
 // Emits the virtual tables for the deleting destructor.
 Obj5d48b0::Obj5d48b0() {}
-
-// Both bases have their own virtual destructor.
-Obj5d48b0::~Obj5d48b0() {}

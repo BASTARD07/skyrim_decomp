@@ -57,7 +57,7 @@ public:
     virtual void ClearData() ;  // 05
     virtual bool Load(TESFile* a_mod) ;  // 06
     virtual void InitItemImpl() ;  // 13
-    void* Function27cf80(TESObjectREFR* a_ref);  // compared: 0x27cf80
+    static void* Function27cf80(TESForm* a_candidate, TESObjectREFR* a_ref);  // compared: 0x27cf80
 
     std::uint8_t unknown20[0x30];
     Model27cf80 models[2];  // 50

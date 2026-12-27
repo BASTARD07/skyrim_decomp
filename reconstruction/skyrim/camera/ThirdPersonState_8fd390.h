@@ -47,6 +47,7 @@ public:
 
     void FromEulerAnglesXYZ(float a_pitch, float a_roll, float a_yaw);
 
+    // Multiply this rotation by the right operand before replacing its components.
     NiQuaternion& operator*=(const NiQuaternion& a_rhs)
     {
         float nw = w * a_rhs.w - x * a_rhs.x - y * a_rhs.y - z * a_rhs.z;
@@ -57,6 +58,7 @@ public:
         return *this;
     }
 
+    // Return the product in left-to-right operand order without changing this rotation.
     NiQuaternion operator*(const NiQuaternion& a_rhs) const
     {
         NiQuaternion result = *this;

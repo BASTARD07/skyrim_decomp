@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x27cf80 TESObjectARMA::Function27cf80
+// CI hash: 0x27cf80 ?Function27cf80@TESObjectARMA@@SAPEAXPEAVTESForm@@PEAVTESObjectREFR@@@Z
 // Adapted bodies: none
 #include "TESObjectARMA_27cf80.h"
 
@@ -11,9 +12,9 @@ TESForm*      TESObjectARMAGetOwner(TESObjectREFR* a_ref);                      
 std::int32_t  TESObjectARMAGetIndex(TESForm* a_form);                            // RVA 0x3afeb0
 std::int32_t  TESObjectARMAHasValue(void* a_string);                     // RVA 0xeb1380
 
-void* TESObjectARMA::Function27cf80(TESObjectREFR* a_ref)
+void* TESObjectARMA::Function27cf80(TESForm* a_candidate, TESObjectREFR* a_ref)
 {
-    auto* obj = dynamic_cast<TESObjectARMA*>(static_cast<TESForm*>(this));
+    auto* obj = dynamic_cast<TESObjectARMA*>(a_candidate);
     if (obj == nullptr) {
         return nullptr;
     }

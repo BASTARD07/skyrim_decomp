@@ -78,7 +78,7 @@ struct Key14fa20
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void DestroyKey14fa20(KeyTable<Key14fa20>::KeyEntry& a_entry, const Key14fa20& a_key) noexcept;  // callee at 0x14fd80
 
@@ -87,7 +87,7 @@ struct Key29c8f0
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void DestroyKey29c8f0(KeyTable<Key29c8f0>::KeyEntry& a_entry, const Key29c8f0& a_key) noexcept;  // callee at 0x29d020
 
@@ -96,7 +96,7 @@ struct Key535020
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void DestroyKey535020(KeyTable<Key535020>::KeyEntry& a_entry, const Key535020& a_key) noexcept;  // callee at 0x5353c0
 
@@ -105,7 +105,7 @@ struct Key640f70
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void DestroyKey640f70(KeyTable<Key640f70>::KeyEntry& a_entry, const Key640f70& a_key) noexcept;  // callee at 0x641130
 
@@ -114,6 +114,6 @@ struct Key82b620
     std::uint64_t raw;  // 00
 };
 
-// The caller passes the key twice, once as the value.
+// The visitor receives the entry and a reference to the key it contains.
 // noexcept: the compared cleanup opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void DestroyKey82b620(KeyTable<Key82b620>::KeyEntry& a_entry, const Key82b620& a_key) noexcept;  // callee at 0x82bff0

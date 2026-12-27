@@ -21,7 +21,7 @@ class Obj5d48b0 : public Primary5d48b0, public Secondary5d48b0
 {
 public:
     Obj5d48b0();
-    ~Obj5d48b0() override;
+    ~Obj5d48b0() override = default;
 
     std::uint8_t unk10[0x20];  // 10
 };
