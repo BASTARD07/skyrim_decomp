@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; one name from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSSimpleList.h, bscore/BSSpinLock.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSTArray.h, bscore/BSTSmartPointer.h, gamebryo/nimain/NiPointer.h, skyrim_shared/pathfinding/BSPathingNode.h, unmapped/support/CachedValues_738870.h, unmapped/support/FreeFunction_246fe0.h, unmapped/support/FreeFunction_71dc90.h and unmapped/wrappers/BSTArrayRelease.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; names from the symbol files of sibling builds; one name from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSSimpleList.h, bscore/BSSpinLock.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSTArray.h, bscore/BSTSmartPointer.h, gamebryo/nimain/NiPointer.h, skyrim_shared/pathfinding/BSPathingNode.h, unmapped/support/CachedValues_738870.h, unmapped/support/FreeFunction_246fe0.h, unmapped/support/FreeFunction_71dc90.h and unmapped/wrappers/BSTArrayRelease.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: two adapted bodies from merged units, see Adapted bodies; the rest written from the pinned image listing; names as labelled in the header
 // AIProcess, middleHigh, high, currentPackage, cachedValues, numberItemsActivate, savedAcquireObject, essentialDownTimer, deathTime, trackedDamage, followTarget, lowProcessFlags, ignoringCombat, endAlarmOnActor, escortingPlayer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the data records of the merged definitions lack most members used here
@@ -29,13 +29,13 @@
 // RemoveAll: SIBLING(fo4-private@1b765c70, author-permission); from bscore/BSSimpleList.h, labelled there
 // BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSSpinLock.h, labelled there
 // BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSSpinLockGuard_199fa0.h, labelled there
-// BSTArray, data, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray.h, labelled there
-// BSTArray::Clear, Free: GUESS(low); from bscore/BSTArray.h, labelled there
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray.h, labelled there
+// Free: GUESS(low); from bscore/BSTArray.h, labelled there
 // BSIntrusiveRefCounted, DecRef, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTSmartPointer.h, labelled there
 // NiPointer, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nimain/NiPointer.h, labelled there
 // BSPathingLocation: CRASHLOGGER_PDB(59818@2026.10.24); from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
-// CachedValues, CachedValues::Revert: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/CachedValues_738870.h, labelled there
+// CachedValues: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/CachedValues_738870.h, labelled there
 // Entry246fe0, Function246fe0: GUESS(low) STANDIN; from unmapped/support/FreeFunction_246fe0.h, labelled there
 // Function71dc90, Node71dc90: GUESS(low); from unmapped/support/FreeFunction_71dc90.h, labelled there
 // BSTArrayHeap, BSTArrayRelease, Op733fc0: GUESS(low) STANDIN; from unmapped/wrappers/BSTArrayRelease.h, labelled there
