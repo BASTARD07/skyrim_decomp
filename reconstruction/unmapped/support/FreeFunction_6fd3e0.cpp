@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; FreeFunction_6fd590.h and through it its includes).
+// Source exposure: mixed (the pinned image listing; a CrashLogger PDB name through FreeFunction_6fd590.h; that header and through it its includes).
 // Code origin: original reconstruction from the pinned image listing; the form and the types follow FreeFunction_6fd590.h.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in the unit's header.

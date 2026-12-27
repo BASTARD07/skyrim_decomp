@@ -1,12 +1,10 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; this project's skyrim/ai/combat/AutoRegisterCombatPathingRequestGeneric.h, its _860230.h, _17a23a0.h, _17a2760.h and _17a2850.h, labelled there).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; this project's skyrim/ai/combat headers AutoRegisterCombatPathingRequestGeneric.h, AutoRegisterCombatPathingRequestGeneric_860230.h, AutoRegisterCombatPathingRequestGeneric_17a23a0.h, AutoRegisterCombatPathingRequestGeneric_17a2760.h and AutoRegisterCombatPathingRequestGeneric_17a2850.h, labelled there).
 // Code origin: original; the static objects have the type of the last class tables their initialisers store, as the run-time type information names it
 // SPDX-License-Identifier: CC0-1.0
 // g_CombatPathingGoalPolicyFleeRegistration, g_CombatPathingGoalPolicyReturnToCombatAreaRegistration, g_CombatPathingGoalPolicySearchRegistration: GUESS(low); the names the merged units of their cleanups use
 // AutoRegisterCombatPathingRequestGeneric, CombatPathRequestGeneric: from AutoRegisterCombatPathingRequestGeneric.h, labelled there
 // CombatPathingRequestGeneric, CombatPathT, GetRegisteredType: from AutoRegisterCombatPathingRequestGeneric_860230.h, labelled there
-// CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard, CombatPathDestinationNone: from AutoRegisterCombatPathingRequestGeneric_17a23a0.h, labelled there
-// CombatPathingGoalPolicyReturnToCombatArea, CombatPathDestinationLocation: from AutoRegisterCombatPathingRequestGeneric_17a2760.h, labelled there
-// CombatPathingGoalPolicySearch: from AutoRegisterCombatPathingRequestGeneric_17a2850.h, labelled there
+// CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard, CombatPathDestinationNone, CombatPathDestinationLocation: from AutoRegisterCombatPathingRequestGeneric_17a23a0.h, AutoRegisterCombatPathingRequestGeneric_17a2760.h and AutoRegisterCombatPathingRequestGeneric_17a2850.h, labelled there
 #pragma once
 
 #include <cstdint>
