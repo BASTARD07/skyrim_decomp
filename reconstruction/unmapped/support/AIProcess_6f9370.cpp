@@ -222,7 +222,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk2C4);
         buffer->Load(high->unk2C8);
         buffer->Load(high->unk44F);
-        // NOTE: original reads unk44E three times (pinned image listing); the last value stays.
+        // NOTE: original reads unk44E three times; the last value stays.
         buffer->Load(high->unk44E);
         buffer->Load(high->unk2CC);
         buffer->Load(high->voiceTimer);
@@ -245,8 +245,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk466);
         buffer->Load(high->unk465);
         buffer->Load(high->clearTalkToListTimer);
-        // NOTE: original reads this value of the save and does not use it (pinned image listing); the same holds for
-        // unusedHandle and unused2.
+        // NOTE: original reads this value of the save and does not use it; the same holds for unusedHandle and unused2.
         bool unused;
         buffer->Load(unused);
         bool hadLipSynch = false;
