@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the pinned image; community declarations (CommonLibSSE-NG); the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; its run-time type information; community declarations (CommonLibSSE-NG); the sources of skyrim_shared/forms/FormChunkReader29ec80.h and skyrim_shared/forms/BGSExplosion.h, labelled there).
 // Code origin: the bodies follow the accepted reader in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp, with the members from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -9,8 +9,8 @@
 // CI hash: 0x260630 ?Function260630@@YAXAEAUBGSExplosionData@@PEAVTESFile@@@Z
 // CI hash: 0x2618f0 ?Read2618f0@BGSExplosionData_2618f0@@QEAAXPEAVTESFile@@@Z
 // CI hash: 0x261700 ?Read261700@BGSExplosionData_261700@@QEAAXPEAVTESFile@@@Z
-// Labels: BGSExplosionData_260630.h.
-#include "BGSExplosionData_260630.h"
+// Labels: FreeFunction_260630.h.
+#include "FreeFunction_260630.h"
 
 // 0x260630
 // Reads this form of the record, leaving what the chunk is too short for.

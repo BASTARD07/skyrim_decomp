@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing; this project's header of 0x913fe0).
+// Source exposure: mixed (the pinned image listing; this project's header of 0x913fe0; the sources the included headers name).
 // Code origin: adapted from this project's reconstruction of 0x913fe0 (unmapped/support/FreeFunction_913fe0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function946110, Function940d00: GUESS(low)
 // ItemList_913fe0, InventoryChanges_913fe0, InventoryEntry_913fe0, EntryArray_913fe0, Handle_913fe0, ListItem_913fe0, SetupEntry_913fe0, g_nullHandle_913fe0: from unmapped/support/FreeFunction_913fe0.h, labelled there
+// a_arg, a_changes, a_entry, a_list, entries, handle, it, item, rawHandle: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include "FreeFunction_913fe0.h"

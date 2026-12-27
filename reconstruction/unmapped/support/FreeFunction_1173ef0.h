@@ -2,7 +2,8 @@
 // Code origin: adapted from this project's reconstructions of 0x9b2150 (unmapped/support/FreeFunction_9b2150) and 0x9f6180 and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function1173ef0, SharedObject_1173ef0, SharedValue_1173ef0, SharedEntry_1173ef0, SharedTable_1173ef0: GUESS(low)
-// Release, DestroyPlace, refCount, unk10, unk18, unk00, capacity, freeCount, sentinel, entries, key, value, next, object: GUESS(low)
+// Release, refCount, unk10, unk18, unk00, capacity, freeCount, sentinel, entries, key, value, next, object: GUESS(low)
+// a_key, a_table, entry, found, hash, link, previous, removed: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -18,6 +19,7 @@ class SharedObject_1173ef0
 public:
     virtual ~SharedObject_1173ef0();  // 00
 
+    // Gives up one reference; the last owner deletes the object.
     void Release()
     {
         // Atomically drops one reference and tests for the last owner.

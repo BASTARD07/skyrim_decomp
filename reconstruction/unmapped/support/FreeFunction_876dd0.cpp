@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only; no community or external headers).
+// Source exposure: mixed (the pinned image listing; the sources the included headers name).
 // Code origin: original reconstruction from the pinned image listing; types from FreeFunction_87a240.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x876dd0 Function876dd0

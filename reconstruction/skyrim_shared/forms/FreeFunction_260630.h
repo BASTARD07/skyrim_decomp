@@ -1,12 +1,15 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the pinned image; community declarations (CommonLibSSE-NG); the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; its run-time type information; community declarations (CommonLibSSE-NG); the sources of skyrim_shared/forms/FormChunkReader29ec80.h and skyrim_shared/forms/BGSExplosion.h, labelled there).
 // Code origin: the bodies follow the accepted reader in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp, with the members from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // light, sound1, sound2, impactDataSet, impactPlacedObject, spawnProjectile, force, damage, radius, imageSpaceRadius, verticalOffsetMult, flags, eSoundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSExplosionData: from skyrim_shared/forms/BGSExplosion.h, labelled there
+// BGSExplosionData, TESFile, TESForm: from skyrim_shared/forms/BGSExplosion.h, labelled there
+// FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
 // BGSExplosionData_2618f0, BGSExplosionData_261700: GUESS(low); older layouts that the loader of the explosion reads
 // Function260630, a_data, Read2618f0, Read261700, a_file, stream, unk00, unk04, unk08, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk40: GUESS(low)
 #pragma once
+
+#include <cstddef>
 
 #include "FormChunkReader29ec80.h"
 #include "BGSExplosion.h"

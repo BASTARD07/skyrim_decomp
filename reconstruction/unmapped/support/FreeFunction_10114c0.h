@@ -1,11 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing; this project's header of 0x1011620).
+// Source exposure: mixed (the pinned image listing; the sources the included headers name).
 // Code origin: adapted from this project's reconstruction of 0x1011620 (unmapped/support/FreeFunction_1011620) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // VertexShader10114c0, Function10114c0, FindBuffer10114c0: GUESS(low)
 // g_constantBuffers3331ab0, g_constantBuffers3331b50, g_constantBuffers3331ba0: GUESS(low) STANDIN
 // id, shader, byteCodeSize, constantBuffers, vertexDesc, constantTable, byteCode: GUESS(low)
 // ConstantGroup1011620, ShaderFile1011620, kBufferGroupCount: from unmapped/support/FreeFunction_1011620.h, labelled there
+// a_buffer, a_file, a_group, a_position, a_shader, buffers, count, group, i, padding, position, stream: GUESS(low) STANDIN; placeholder names
 #pragma once
+
+#include <cstddef>
 
 #include "FreeFunction_1011620.h"
 

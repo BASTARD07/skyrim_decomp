@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; the sources of skyrim_shared/forms/FormChunkReader29ec80.h and skyrim/ai/combat/BGSAttackDataMap_44a880.h, labelled there).
 // Code origin: the body follows the accepted reader in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp, with the members from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: BGSReferenceEffect_29ec80::Data::ReadFromStream29ec80 in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp
 // 0x449bb0 Function449bb0
+// CI hash: 0x449bb0 ?Function449bb0@@YAXAEAUAttackData@@PEAVTESFile@@@Z
 // Labels: FreeFunction_449bb0.h.
 #include "FreeFunction_449bb0.h"
 

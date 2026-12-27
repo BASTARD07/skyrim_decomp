@@ -1,8 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing; this project's BSTScatterTable header).
 // Code origin: adapted from this project's reconstruction of 0x9f6180 (unmapped/support/FreeFunction_9f6180) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function9b2150, Function9b1ff0, Function11f82d0, CountedObject_9b2150, CountedObject_11f82d0, RefEntry, RefTable, EraseByKey: GUESS(low)
-// refCount, unk0C, unk10, unk00, capacity, freeCount, unk14, sentinel, unk20, entries, key, value, next, DestroyPlace: GUESS(low)
+// Function9b2150, Function9b1ff0, Function11f82d0, CountedObject_11f82d0, DecRef, RefEntry, RefTable, EraseByKey: GUESS(low)
+// refCount, unk08, unk00, capacity, freeCount, unk14, sentinel, unk20, entries, key, value, next, DestroyPlace: GUESS(low)
+// a_entry, a_key, a_next, a_table, entry, found, hash, link, object, previous, removed: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,7 @@ class CountedObject_11f82d0
 public:
     virtual ~CountedObject_11f82d0();  // 00
 
+    // Gives up one reference and returns how many are left.
     std::uint32_t DecRef()
     {
         // Counts are updated atomically across engine threads.
