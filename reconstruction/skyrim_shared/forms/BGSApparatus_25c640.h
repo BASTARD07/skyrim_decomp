@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectBOOK_280760.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectBOOK_280760.h; the project's earlier draft; the pinned image listing).
+// Code origin: adapted from the project's earlier draft of 0x25c640 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: BGSApparatus::Load, from the project's earlier draft of 0x25c640 (drafts/sse-steam-1-7-104).
 // TESObjectMISC, TESQualityForm, BGSApparatus: EXE_RTTI; class names and base lists as the image's type descriptors give them
 // BGSApparatus::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // Quality, kNovice, kApprentice, kJourneyman, kExpert, kMaster, quality: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

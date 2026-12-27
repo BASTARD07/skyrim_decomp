@@ -10,7 +10,7 @@
 // TESContainer::GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/forms/TESContainer
 // InventoryChanges::GetObjectInList: GUESS(low); merged as a function of its own in unmapped/support/FreeFunction_234120.cpp (0x234120)
 // BSSimpleList, MemoryManager, AutoMemContext, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, m_item, m_pkNext, Instance, handle: from the headers of the same names in bscore/ and skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
-// TESAmmo::IsBoltAmmo, TESAmmo::kAmmoFormType, TESAmmo::kNonBoltBit, TESAmmo::IsKind, InventoryChanges::GetOwnerContainer, ExtraDataList::IsExtraDefaultforContainer, ContainerOf: GUESS(low)
+// TESAmmo::IsBoltAmmo, TESAmmo::kAmmoFormType, TESAmmo::kNonBoltBit, TESAmmo::IsKind, InventoryChanges::GetOwnerContainer, ExtraDataList::IsExtraDefaultforContainer, ContainerOf, a_leveled: GUESS(low)
 // ObjectRefHandle: GUESS(low); the community headers have this name as an alias of BSPointerHandle<TESObjectREFR>
 // unk00, unk08, unk10, unk18, unk1B, unk20: GUESS(low)
 // Adapted bodies: InventoryChanges::GetWorstAmmo, from the project's earlier draft of 0x2351b0 (drafts/sse-steam-1-7-104); InventoryChanges::GetObjectInList, after FindInventoryEntryByRefFormID_234120 of the merged unit unmapped/support/FreeFunction_234120.cpp

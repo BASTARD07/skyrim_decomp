@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h; the pinned image listing).
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
+// Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSVolumetricLighting: EXE_RTTI; run-time type information of the table that holds 0x2638c0 in slot 6
 // Load, CustomColor, Density, PhaseFunction, SamplingRepartition, intensity, customColor, red, green, blue, density, phaseFunction, samplingRepartition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,8 +8,7 @@
 // a_file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, PrepareLoad, LoadScriptData, SetInitialized, LoadObjectBound, SetFormEditorID: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, ReadValue, GetChunkSize, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h, labelled there
 // kCNAM, kDNAM, kEDID, kENAM, kFNAM, kGNAM, kHNAM, kINAM, kJNAM, kKNAM, kLNAM, kMNAM, kNNAM, kOBND, kVMAD, buffer, chunk, context, editorID: GUESS(low)
 #pragma once
 
