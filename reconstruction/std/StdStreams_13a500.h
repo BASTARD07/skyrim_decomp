@@ -8,13 +8,11 @@
 #include <fstream>
 #include <sstream>
 
-template <>
-// noexcept: as the standard headers <sstream> and <fstream> have it.
-std::basic_stringbuf<char>::~basic_stringbuf() noexcept;  // callee at 0x13ab60, declared only
+// noinline: the game has this destructor of the standard library out of line at 0x13ab60, and the destructors of the two string streams call it there.
+template <> std::basic_stringbuf<char>::~basic_stringbuf();  // callee at 0x13ab60, declared only
 
-template <>
-// noexcept: as the standard headers <sstream> and <fstream> have it.
-std::basic_filebuf<char>::~basic_filebuf() noexcept;  // callee at 0xa74560, declared only
+// noinline: the game has this destructor of the standard library out of line at 0xa74560, and the destructor of the file stream calls it there.
+template <> std::basic_filebuf<char>::~basic_filebuf();  // callee at 0xa74560, declared only
 
 // Names the unit and holds nothing: the three streams are classes of the standard library.
 struct StdStreams_13a500
