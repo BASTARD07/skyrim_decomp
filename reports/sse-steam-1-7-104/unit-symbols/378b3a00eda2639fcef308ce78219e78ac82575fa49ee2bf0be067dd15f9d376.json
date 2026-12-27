@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSImagespaceShaderISLightingComposite@@QEAA@XZ": {
+      "rva": 22011824,
+      "size": 794
+    },
+    "??0BSImagespaceShaderISLightingCompositeMenu@@QEAA@XZ": {
+      "rva": 22012624,
+      "size": 794
+    },
+    "??0BSImagespaceShaderISLightingCompositeNoDirectionalLight@@QEAA@XZ": {
+      "rva": 22013424,
+      "size": 794
+    },
+    "?kISLightingCompositeShaderName@@3QBDB": {
+      "rva": 28551176,
+      "size": null
+    },
+    "??0BSImagespaceShader@@QEAA@PEBD@Z": {
+      "rva": 22431360,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingComposite@@6BNiRefObject@@@": {
+      "rva": 28550928,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingComposite@@6BNiBoneMatrixSetterI@@@": {
+      "rva": 28551056,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingComposite@@6BBSReloadShaderI@@@": {
+      "rva": 28551080,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingComposite@@6B@": {
+      "rva": 28551096,
+      "size": null
+    },
+    "?SetSize@?$NiTPrimitiveArray@PEAVImageSpaceTexture@@@@QEAAXI@Z": {
+      "rva": 22067440,
+      "size": null
+    },
+    "?kISLightingCompositeClassName@@3QBDB": {
+      "rva": 28551200,
+      "size": null
+    },
+    "?kISLigthingCompositeShaderName@@3QBDB": {
+      "rva": 28551240,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?Reserve@BSTArrayBase@@QEAAXAEBVIAllocatorFunctor@1@III@Z": {
+      "rva": 13503504,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?kFogParamConstant@@3QBDB": {
+      "rva": 28551264,
+      "size": null
+    },
+    "?kFogNearColorConstant@@3QBDB": {
+      "rva": 28551280,
+      "size": null
+    },
+    "?kAlbedoTexture@@3QBDB": {
+      "rva": 28551296,
+      "size": null
+    },
+    "?kDiffuseTexture@@3QBDB": {
+      "rva": 27630768,
+      "size": null
+    },
+    "?kSpecularTexture@@3QBDB": {
+      "rva": 28551304,
+      "size": null
+    },
+    "?kSAOTexture@@3QBDB": {
+      "rva": 25428448,
+      "size": null
+    },
+    "?kFogTexture@@3QBDB": {
+      "rva": 25049484,
+      "size": null
+    },
+    "?kDirDiffuseTexture@@3QBDB": {
+      "rva": 28551320,
+      "size": null
+    },
+    "?kDirSpecularTexture@@3QBDB": {
+      "rva": 28551336,
+      "size": null
+    },
+    "?kShadowMaskBufferTexture@@3QBDB": {
+      "rva": 28551352,
+      "size": null
+    },
+    "?CreateShaders@BSImagespaceShader@@QEAAXXZ": {
+      "rva": 22434304,
+      "size": null
+    },
+    "??1BSImagespaceShader@@UEAA@XZ": {
+      "rva": 22431728,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    },
+    "?kISLightingCompositeMenuShaderName@@3QBDB": {
+      "rva": 28552000,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeMenu@@6BNiRefObject@@@": {
+      "rva": 28551752,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeMenu@@6BNiBoneMatrixSetterI@@@": {
+      "rva": 28551880,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeMenu@@6BBSReloadShaderI@@@": {
+      "rva": 28551904,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeMenu@@6B@": {
+      "rva": 28551920,
+      "size": null
+    },
+    "?kISLightingCompositeMenuClassName@@3QBDB": {
+      "rva": 28552024,
+      "size": null
+    },
+    "?kISLightingCompositeNoDirectionalLightShaderName@@3QBDB": {
+      "rva": 28551648,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BNiRefObject@@@": {
+      "rva": 28551400,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BNiBoneMatrixSetterI@@@": {
+      "rva": 28551528,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BBSReloadShaderI@@@": {
+      "rva": 28551552,
+      "size": null
+    },
+    "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6B@": {
+      "rva": 28551568,
+      "size": null
+    },
+    "?kISLightingCompositeNoDirectionalLightClassName@@3QBDB": {
+      "rva": 28551688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSImagespaceShaderISLightingComposite@@QEAA@XZ",
+        "rva": "0x14fdfb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSImagespaceShaderISLightingCompositeMenu@@QEAA@XZ",
+        "rva": "0x14fe2d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSImagespaceShaderISLightingCompositeNoDirectionalLight@@QEAA@XZ",
+        "rva": "0x14fe5f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLightingCompositeShaderName@@3QBDB",
+        "rva": "0x1b3a808",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSImagespaceShader@@QEAA@PEBD@Z",
+        "rva": "0x1564680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingComposite@@6BNiRefObject@@@",
+        "rva": "0x1b3a710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingComposite@@6BNiBoneMatrixSetterI@@@",
+        "rva": "0x1b3a790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingComposite@@6BBSReloadShaderI@@@",
+        "rva": "0x1b3a7a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingComposite@@6B@",
+        "rva": "0x1b3a7b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSize@?$NiTPrimitiveArray@PEAVImageSpaceTexture@@@@QEAAXI@Z",
+        "rva": "0x150b8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLightingCompositeClassName@@3QBDB",
+        "rva": "0x1b3a820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLigthingCompositeShaderName@@3QBDB",
+        "rva": "0x1b3a848",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@BSTArrayBase@@QEAAXAEBVIAllocatorFunctor@1@III@Z",
+        "rva": "0xce0c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFogParamConstant@@3QBDB",
+        "rva": "0x1b3a860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFogNearColorConstant@@3QBDB",
+        "rva": "0x1b3a870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAlbedoTexture@@3QBDB",
+        "rva": "0x1b3a880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDiffuseTexture@@3QBDB",
+        "rva": "0x1a59cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSpecularTexture@@3QBDB",
+        "rva": "0x1b3a888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSAOTexture@@3QBDB",
+        "rva": "0x18401e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFogTexture@@3QBDB",
+        "rva": "0x17e398c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDirDiffuseTexture@@3QBDB",
+        "rva": "0x1b3a898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDirSpecularTexture@@3QBDB",
+        "rva": "0x1b3a8a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kShadowMaskBufferTexture@@3QBDB",
+        "rva": "0x1b3a8b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateShaders@BSImagespaceShader@@QEAAXXZ",
+        "rva": "0x1565200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSImagespaceShader@@UEAA@XZ",
+        "rva": "0x15647f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLightingCompositeMenuShaderName@@3QBDB",
+        "rva": "0x1b3ab40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeMenu@@6BNiRefObject@@@",
+        "rva": "0x1b3aa48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeMenu@@6BNiBoneMatrixSetterI@@@",
+        "rva": "0x1b3aac8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeMenu@@6BBSReloadShaderI@@@",
+        "rva": "0x1b3aae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeMenu@@6B@",
+        "rva": "0x1b3aaf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLightingCompositeMenuClassName@@3QBDB",
+        "rva": "0x1b3ab58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLightingCompositeNoDirectionalLightShaderName@@3QBDB",
+        "rva": "0x1b3a9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BNiRefObject@@@",
+        "rva": "0x1b3a8e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BNiBoneMatrixSetterI@@@",
+        "rva": "0x1b3a968",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BBSReloadShaderI@@@",
+        "rva": "0x1b3a980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6B@",
+        "rva": "0x1b3a990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kISLightingCompositeNoDirectionalLightClassName@@3QBDB",
+        "rva": "0x1b3aa08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

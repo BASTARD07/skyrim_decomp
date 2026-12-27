@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "028a70bba7ea10974166aea441451d960e9953bcbd10f1a106e505ed59eb2cad",
+        "object_sha256": "4cddcb728ad1294b8df53d0aa9562c1cb2d51b769ace9d74b859e86dac353a10",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/skyrim/interface/CallbackProcessor.h",
           "reconstruction/skyrim/interface/Console_909ad0.h",
           "reconstruction/skyrim/interface/IMenu.h",
           "reconstruction/skyrim/interface/SafeZoneMenu_974b60.cpp",
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bfa14c4b34887100fcb79a8ea4292c2a75627be1",
+    "base_sha": "823f9bfddcb52ef25f49f3a9f27636b36e42a821",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "a17430b7d0aea0d35733ae73d7515a1788015101",
+    "head_sha": "777ef38aedb6391fc0d54ee351f9df726eafa187",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52023678198,
+    "run_id": 52044269318,
     "rva": "0x974b60",
     "schema": 2,
-    "source_sha256": "daf364c6e55070af15fcf13afb3b574c8beffb7f8ef9c2404f6d1beb4a54c56f",
+    "source_sha256": "b6a2f2ce7176203cf29aa9fb56fc077b05e6bfc210aeb0655ae8b1270dfb88ed",
     "status": "pass",
     "symbols": [
       "??$CreateMenu@VSafeZoneMenu@@@@YAPEAVSafeZoneMenu@@XZ"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a3c745e051cec8a7ce23e43b5db3d27593e475fbb2e8b5e216fed7e01b430e14",
           "code_sections": 4,
-          "object_sha256": "028a70bba7ea10974166aea441451d960e9953bcbd10f1a106e505ed59eb2cad"
+          "object_sha256": "4cddcb728ad1294b8df53d0aa9562c1cb2d51b769ace9d74b859e86dac353a10"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/SafeZoneMenu_974b60.cpp",
-          "source_revision": "daf364c6e55070af15fcf13afb3b574c8beffb7f8ef9c2404f6d1beb4a54c56f"
+          "source_revision": "b6a2f2ce7176203cf29aa9fb56fc077b05e6bfc210aeb0655ae8b1270dfb88ed"
         },
         "symbol_map_sha256": "c08713272b1e26be45f292f57b2149153cf08cca17a6e795f06cfb969aa7235f",
         "target": {
@@ -203,10 +204,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/SafeZoneMenu_974b60.cpp",
-    "digest": "daf364c6e55070af15fcf13afb3b574c8beffb7f8ef9c2404f6d1beb4a54c56f",
+    "digest": "b6a2f2ce7176203cf29aa9fb56fc077b05e6bfc210aeb0655ae8b1270dfb88ed",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/skyrim/interface/CallbackProcessor.h",
       "reconstruction/skyrim/interface/Console_909ad0.h",
       "reconstruction/skyrim/interface/IMenu.h",
       "reconstruction/skyrim/interface/SafeZoneMenu_974b60.cpp",

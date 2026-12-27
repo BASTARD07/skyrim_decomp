@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CreateButtonEvent@BSInputDevice@@IEAAXHMMM@Z": {
+      "rva": 14087472,
+      "size": 249
+    },
+    "?GenerateCRC@BSCRC32@@YAXAEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    },
+    "?g_inputEventQueue325a7d8@@3PEAVBSInputEventQueue@@EA": {
+      "rva": 52799448,
+      "size": null
+    },
+    "?AddButtonEvent@BSInputEventQueue@@QEAAXW4INPUT_DEVICE@@HMM@Z": {
+      "rva": 13611840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CreateButtonEvent@BSInputDevice@@IEAAXHMMM@Z",
+        "rva": "0xd6f530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenerateCRC@BSCRC32@@YAXAEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_inputEventQueue325a7d8@@3PEAVBSInputEventQueue@@EA",
+        "rva": "0x325a7d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddButtonEvent@BSInputEventQueue@@QEAAXW4INPUT_DEVICE@@HMM@Z",
+        "rva": "0xcfb340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
