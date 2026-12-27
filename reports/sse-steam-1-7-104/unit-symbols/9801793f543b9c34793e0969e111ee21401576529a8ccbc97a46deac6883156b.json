@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$Add@V?$GPtr@VGRefCountImpl@@@@@?$GHashSetBase@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@@@@@QEAAXPEAXAEBV?$GPtr@VGRefCountImpl@@@@_K@Z": {
+      "rva": 13882928,
+      "size": 443
+    },
+    "?SetRawCapacity@?$GHashSetBase@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@@@@@QEAAXPEAX_K@Z": {
+      "rva": 13982176,
+      "size": null
+    },
+    "?AddRef@GRefCountImpl@@QEAAHXZ": {
+      "rva": 13578720,
+      "size": null
+    },
+    "??0?$GHashsetCachedEntry@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@@@QEAA@AEBV0@@Z": {
+      "rva": 13883376,
+      "size": null
+    },
+    "?Release@GRefCountImpl@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$Add@V?$GPtr@VGRefCountImpl@@@@@?$GHashSetBase@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@@@@@QEAAXPEAXAEBV?$GPtr@VGRefCountImpl@@@@_K@Z",
+        "rva": "0xd3d630",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$GHashSetBase@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@@@@@QEAAXPEAX_K@Z",
+        "rva": "0xd559e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRef@GRefCountImpl@@QEAAHXZ",
+        "rva": "0xcf31e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$GHashsetCachedEntry@V?$GPtr@VGRefCountImpl@@@@UHashF@HashTypes_d3d630@@@@QEAA@AEBV0@@Z",
+        "rva": "0xd3d7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountImpl@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

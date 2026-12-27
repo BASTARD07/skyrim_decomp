@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb33fded39c06338d53336e037ccc76e271fe45fc110902300ce69c132720016.json",
+  "versions": [
+    {
+      "sha256": "cb33fded39c06338d53336e037ccc76e271fe45fc110902300ce69c132720016",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSNote@@UEAA@XZ",
+        "??_GBGSNote@@UEAAPEAXI@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7BGSNote@@6BTESBoundObject@@@",
+        "??_7BGSNote@@6BTESModel@@@",
+        "??_7BGSNote@@6BTESFullName@@@",
+        "??_7BGSNote@@6BTESIcon@@@",
+        "??_7BGSNote@@6BBGSPickupPutdownSounds@@@",
+        "??1?$BSSimpleList@VTESQuest@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BGSPickupPutdownSounds@@UEAA@XZ",
+        "??1TESTexture@@UEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_7BaseFormComponent@@6B@",
+        "??1TESModel@@UEAA@XZ",
+        "??1TESBoundObject@@UEAA@XZ"
+      ]
+    }
+  ]
+}

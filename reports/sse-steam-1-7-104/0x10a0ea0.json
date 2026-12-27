@@ -1,0 +1,218 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "44dfbe21f6c18fbf992a691107f8e4dd1f6393189cf010469dd69dc742061cd5",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSSpinLockGuard_2b4ad0.h",
+          "reconstruction/bscore/ZeroOverheadHeap.h",
+          "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.cpp",
+          "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.h",
+          "reconstruction/bshavok/hkThreadMemory_10a1a00.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "1bb9d43581454ab08f5b697db22b8f34556f904f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "d1cc08ce3dd557054346c9e81ae387e655c487fe",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "dc0f2021eaa66ab9dcefb21515a32d6f4cdb7a98c2b5f09b7c8f9583e2d24747",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "79d24fb87dc20adc0f884f2a39dcb9f160cadc31b07e75e5e6c00ac5db340d4a",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52048440944,
+    "rva": "0x10a0ea0",
+    "schema": 2,
+    "source_sha256": "d1653206fb499078ef6ec1d17f76d7108c0c3472aec61b2191b5f68f707592d3",
+    "status": "pass",
+    "symbols": [
+      "??1bhkThreadMemoryRouter@@QEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "dc0f2021eaa66ab9dcefb21515a32d6f4cdb7a98c2b5f09b7c8f9583e2d24747",
+      "normalized_sha256": "79d24fb87dc20adc0f884f2a39dcb9f160cadc31b07e75e5e6c00ac5db340d4a",
+      "rva": 17436320,
+      "size": 391
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "not stated",
+  "function_id": "sse-steam-1-7-104-0x10a0ea0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "0d5441130f216f31a856581e6c04bcd8c60a318a3fe0c88f9085efdc4b2e6bab",
+          "code_sections": 1,
+          "object_sha256": "44dfbe21f6c18fbf992a691107f8e4dd1f6393189cf010469dd69dc742061cd5"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 88,
+          "code_bytes_exact": 303,
+          "code_bytes_total": 391,
+          "eh": {
+            "bytes": 100,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 22
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 17436320,
+          "size": 391,
+          "symbol": "??1bhkThreadMemoryRouter@@QEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.cpp",
+          "source_revision": "d1653206fb499078ef6ec1d17f76d7108c0c3472aec61b2191b5f68f707592d3"
+        },
+        "symbol_map_sha256": "3456bc459123eb725344712547f4615150fec17b9f5dfff5d599e4a217c4afeb",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x10a0ea0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.cpp",
+    "digest": "d1653206fb499078ef6ec1d17f76d7108c0c3472aec61b2191b5f68f707592d3",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSSpinLockGuard_2b4ad0.h",
+      "reconstruction/bscore/ZeroOverheadHeap.h",
+      "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.cpp",
+      "reconstruction/bshavok/bhkThreadMemoryRouter_10a0ea0.h",
+      "reconstruction/bshavok/hkThreadMemory_10a1a00.h"
+    ]
+  },
+  "submitter": "struggle387",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/3456bc459123eb725344712547f4615150fec17b9f5dfff5d599e4a217c4afeb.json",
+    "sha256": "3456bc459123eb725344712547f4615150fec17b9f5dfff5d599e4a217c4afeb"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

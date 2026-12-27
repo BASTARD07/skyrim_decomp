@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5787942baa3494dbef360428a56c535d4479a9a1f7d24021456ae10734c303f1.json",
+  "versions": [
+    {
+      "sha256": "5787942baa3494dbef360428a56c535d4479a9a1f7d24021456ae10734c303f1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@BGSProcedureDialogueActivateExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?ReadBSFixedString637c30@@YAXPEAVBGSLoadGameBuffer@@PEAVBSFixedString@@@Z",
+        "?Get449860@LocationFactories@@SAPEAV1@XZ",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?ReadSavedFormID637ab0@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z",
+        "?Function3ae8c0@BSTimeStampedPointer@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ",
+        "?g_unk31ec6c8@Obj178b4b0@@2VBSFixedString@@A",
+        "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBVBSFixedString@@@Z",
+        "??0PathingStreamLoadGame@@QEAA@PEAVBGSLoadGameBuffer@@@Z",
+        "??1PathingStreamLoadGame@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
