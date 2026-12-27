@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCompressedMeshShape, ConvexPiece: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // offset, vertices, faceVertices, faceOffsets, reference, transformIndex: OBSERVED; the member names in the image's reflection data
+// Chunk, indices, stripLengths, weldingInfo, materialInfo: from hkpCompressedMeshShape_10d0940.h, labelled there
 // a_rhs: GUESS(low)
 #pragma once
 
@@ -28,4 +29,21 @@ public:
         std::uint16_t          transformIndex;  // 42
     };
     static_assert(sizeof(ConvexPiece) == 0x50, "ConvexPiece size");
+
+    // One chunk of the mesh. hkpCompressedMeshShape_10d0940.h declares it for the destructor, with arrays that cannot be copied.
+    class Chunk
+    {
+    public:
+        Chunk& operator=(const Chunk& a_rhs);  // compared: 0x10ab8a0
+
+        hkVector4              offset;          // 00
+        hkArray<std::uint16_t> vertices;        // 10
+        hkArray<std::uint16_t> indices;         // 20
+        hkArray<std::uint16_t> stripLengths;    // 30
+        hkArray<std::uint16_t> weldingInfo;     // 40
+        std::uint32_t          materialInfo;    // 50
+        std::uint16_t          reference;       // 54
+        std::uint16_t          transformIndex;  // 56
+    };
+    static_assert(sizeof(Chunk) == 0x60, "Chunk size");
 };
