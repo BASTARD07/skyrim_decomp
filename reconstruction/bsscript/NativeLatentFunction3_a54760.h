@@ -26,6 +26,7 @@ namespace BSScript
     public:
         using Stub = void*;
 
+        // Records the name, the callback and the script types of the result and of the three arguments.
         NativeFunction3(const char* a_fnName, const char* a_className, Stub a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunctionBase(a_fnName, a_className, IsStatic<Base>::value, 3),
             _stub(a_callback)
@@ -48,6 +49,7 @@ namespace BSScript
     class NativeLatentFunction3 : public NativeFunction3<Base, bool, A0, A1, A2>
     {
     public:
+        // Makes the binding of a bool callback, then records R as the result and marks the function as latent.
         NativeLatentFunction3(const char* a_fnName, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction3<Base, bool, A0, A1, A2>(a_fnName, a_className, a_callback, a_vm)
         {
