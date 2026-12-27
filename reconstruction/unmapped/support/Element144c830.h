@@ -22,6 +22,6 @@ struct Element144c830
 };
 static_assert(sizeof(Element144c830) == 0x60, "Element144c830 size");
 
-// noinline: own body at its own RVA 0x144b070 (125 bytes, a function of its own in the project's list); emplace_back calls it there.
+// noinline: own body at its own RVA 0x144b070 (a function of its own in the project's list); emplace_back calls it there.
 template <>
 void bnet::impl::FixedVector<Element144c830, 3, 1, 1, GrowthAllocator<Element144c830>>::destroyLocal();  // callee at 0x144b070
