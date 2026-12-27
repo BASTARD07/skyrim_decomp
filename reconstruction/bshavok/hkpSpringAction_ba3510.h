@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpAction_ba29d0.h and hkpCdBody_b3fce0.h, community declarations and CrashLogger PDB names; the public Fallout 3 sibling decompilation, the public New Vegas sibling decompilation through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpSpringAction_ba3510, hkpRigidBody_ba3510: EXE_RTTI STANDIN; hkpSpringAction and hkpRigidBody there, only what this function needs is declared
-// hkpBinaryAction, hkpEntity: declared and labelled in bshavok/hkpAction_ba29d0.h
+// hkpSpringAction_ba3510: EXE_RTTI STANDIN; hkpSpringAction there, only what this function needs is declared
+// hkpBinaryAction, hkpEntity, hkpRigidBody, transform: declared and labelled in bshavok/hkpAction_ba29d0.h
 // SetTransformedPosition: GUESS(low); as in bshavok/hkpLinearParametricCurve_b73440.h
-// DotProduct, SquareRoot, ToFloat, SetPositionsInBodies, unk10, transform, unk40, positionInA, positionInB, restLength, unk74, unk78, unk7C, unk7D: GUESS(low); offsets and sizes are from the listing
+// DotProduct, SquareRoot, ToFloat, SetPositionsInBodies, hkpRigidBody_ba3510, unk40, positionInA, positionInB, restLength, unk74, unk78, unk7C, unk7D: GUESS(low); offsets and sizes are from the listing
 // hkVector4, hkTransform, hkBool: declared and labelled in bshavok/hkpCdBody_b3fce0.h
 #pragma once
 
@@ -42,15 +42,8 @@ inline float ToFloat(const __m128& a_number)
     return value;
 }
 
-// The accepted hkpRigidBody has no members; the place of the body is needed here.
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class hkpRigidBody_ba3510 : public hkpEntity
-{
-public:
-    std::uint64_t unk10[0x2C];  // 010
-    hkTransform   transform;    // 170
-};
-static_assert(offsetof(hkpRigidBody_ba3510, transform) == 0x170, "transform offset");
+// The spring uses the transform in the shared entity layout.
+using hkpRigidBody_ba3510 = hkpRigidBody;
 
 // A spring between two bodies.
 // RULE-EXCEPTION: R1, bshavok/hkpSpringAction_ba3820.h declares this class without SetPositionsInBodies and with unnamed members.
