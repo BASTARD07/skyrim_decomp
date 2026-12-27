@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0111337a01f2f0e157b878968a3fdec94e732d8b15a889986d37bad1fdb8029a.json",
+  "versions": [
+    {
+      "sha256": "0111337a01f2f0e157b878968a3fdec94e732d8b15a889986d37bad1fdb8029a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsPlayerFollower@PlayerCharacter@@QEAA_NPEAVActor@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetFollowerExtra@ExtraDataList@@QEAAPEAVExtraFollower@@XZ",
+        "?Function687400@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,11 +28,14 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "cb277bdc532f07f0f73f73884b77bd3e1493a5831115c032776ec6d4ce01c5ce",
+        "object_sha256": "76965841aff45ab9acf7fb66fe2522514ac8d215f279ac086e74b6869bfb4844",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HeldReference.h",
           "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7590.cpp",
@@ -42,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8bc50d58b948e96dc7eab03e568614ec16f6d3bf",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52007395494,
+    "run_id": 52058604022,
     "rva": "0x4b7590",
     "schema": 2,
-    "source_sha256": "be46522a0efea3524cd76c8cc25b911fb44edcad7105aee48bbe2fd6e5ea981f",
+    "source_sha256": "a1a48c7da41c204abab43c4642898ca151181c0b9aa4cf515d8c9bf52329c4bf",
     "status": "pass",
     "symbols": [
       "?SetFollowNode@BSTerrainEffect@@QEAAXPEAVNiAVObject@@@Z"
@@ -98,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "90286343fd257ecdecf2899d8c2bf2e55ed731e7baf9dfa023e36e8bf49665d5",
           "code_sections": 4,
-          "object_sha256": "cb277bdc532f07f0f73f73884b77bd3e1493a5831115c032776ec6d4ce01c5ce"
+          "object_sha256": "76965841aff45ab9acf7fb66fe2522514ac8d215f279ac086e74b6869bfb4844"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7590.cpp",
-          "source_revision": "be46522a0efea3524cd76c8cc25b911fb44edcad7105aee48bbe2fd6e5ea981f"
+          "source_revision": "a1a48c7da41c204abab43c4642898ca151181c0b9aa4cf515d8c9bf52329c4bf"
         },
         "symbol_map_sha256": "26866dd61f1e39057e8ca74b29fff36f94a0639c8150952a8deb90c8a1133c09",
         "target": {
@@ -215,11 +218,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7590.cpp",
-    "digest": "be46522a0efea3524cd76c8cc25b911fb44edcad7105aee48bbe2fd6e5ea981f",
+    "digest": "a1a48c7da41c204abab43c4642898ca151181c0b9aa4cf515d8c9bf52329c4bf",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HeldReference.h",
       "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7590.cpp",

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0QueuedReference@@QEAA@AEBV?$BSPointerHandle@VTESObjectREFR@@@@I@Z": {
+      "rva": 1650752,
+      "size": 146
+    },
+    "??0QueuedModel@@QEAA@I@Z": {
+      "rva": 1650544,
+      "size": null
+    },
+    "??_7QueuedReference@@6BQueuedFile@@@": {
+      "rva": 25096936,
+      "size": null
+    },
+    "??_7QueuedReference@@6BPostFlushNotify@@@": {
+      "rva": 25097152,
+      "size": null
+    },
+    "??1?$BSStaticStringT@$0BAE@@@QEAA@XZ": {
+      "rva": 1681936,
+      "size": null
+    },
+    "??0?$BSStaticStringT@$0BAE@@@QEAA@XZ": {
+      "rva": 1679456,
+      "size": null
+    },
+    "??_L@YAXPEAX_K1P6AX0@Z2@Z": {
+      "rva": 22708164,
+      "size": null
+    },
+    "??1QueuedModel@@UEAA@XZ": {
+      "rva": 1650400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedReference@@QEAA@AEBV?$BSPointerHandle@VTESObjectREFR@@@@I@Z",
+        "rva": "0x193040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedModel@@QEAA@I@Z",
+        "rva": "0x192f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7QueuedReference@@6BQueuedFile@@@",
+        "rva": "0x17ef2e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7QueuedReference@@6BPostFlushNotify@@@",
+        "rva": "0x17ef3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSStaticStringT@$0BAE@@@QEAA@XZ",
+        "rva": "0x19aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$BSStaticStringT@$0BAE@@@QEAA@XZ",
+        "rva": "0x19a060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "rva": "0x15a7fc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1QueuedModel@@UEAA@XZ",
+        "rva": "0x192ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

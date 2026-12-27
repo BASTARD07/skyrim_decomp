@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,29 +27,30 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bf170c6d48c2f8265f7925a2fc0070fe04856a760615718dce493f1c4713d487",
+        "object_sha256": "8f2aa3d3286f901b156502f18f01ff4b003a4f581eb3ea5f8942355904dfd5bc",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/AIProcess_6ecc80.cpp",
           "reconstruction/skyrim/ai/AIProcess_6ecc80.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "74c4ca4e4a43bf1f275b0e11293a70121aebad68",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8af6a9d76ab60fe31cbc9a8287b4530988f62168",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52051455181,
+    "run_id": 52058604022,
     "rva": "0x6ecc80",
     "schema": 2,
-    "source_sha256": "078b20f3020a95d261507aeffea6086d0e22bdbcb02b6c47a857b53a1b4907af",
+    "source_sha256": "b679a649c49ded86c6c0df2a49f71e54de8dde587b3a8b3b1e1b5cea4c70caba",
     "status": "pass",
     "symbols": [
       "?ProcessFollow@AIProcess@@QEAAXPEAVActor@@H@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "589dfb11f330348b9f1a0daa2827227d00871e36ae14dba7b1c1c970fe69eaf1",
           "code_sections": 3,
-          "object_sha256": "bf170c6d48c2f8265f7925a2fc0070fe04856a760615718dce493f1c4713d487"
+          "object_sha256": "8f2aa3d3286f901b156502f18f01ff4b003a4f581eb3ea5f8942355904dfd5bc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/AIProcess_6ecc80.cpp",
-          "source_revision": "078b20f3020a95d261507aeffea6086d0e22bdbcb02b6c47a857b53a1b4907af"
+          "source_revision": "b679a649c49ded86c6c0df2a49f71e54de8dde587b3a8b3b1e1b5cea4c70caba"
         },
         "symbol_map_sha256": "f69be08532680904ce75b5414b3a1541f1531179224eeaf012523eeb30487ea5",
         "target": {
@@ -206,11 +207,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/AIProcess_6ecc80.cpp",
-    "digest": "078b20f3020a95d261507aeffea6086d0e22bdbcb02b6c47a857b53a1b4907af",
+    "digest": "b679a649c49ded86c6c0df2a49f71e54de8dde587b3a8b3b1e1b5cea4c70caba",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/AIProcess_6ecc80.cpp",
       "reconstruction/skyrim/ai/AIProcess_6ecc80.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },

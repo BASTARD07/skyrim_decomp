@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb4919b68229c9cca368ad9d2fd27f6d227285f19c85b72cfba2ae3f5fa1e71d.json",
+  "versions": [
+    {
+      "sha256": "fb4919b68229c9cca368ad9d2fd27f6d227285f19c85b72cfba2ae3f5fa1e71d",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?compile@hkbExpressionCondition@@QEAAXAEBVhkbContext@@@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??0hkbCompiledExpressionSet@@QEAA@XZ",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
+        "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
+        "??0hkStringBuf@@QEAA@AEBVhkStringPtr@@@Z",
+        "?g_text19bfc31@@3QBDB",
+        "?g_text19e41a0@@3QBDB",
+        "?replace@hkStringBuf@@QEAAXPEBD0H@Z",
+        "?g_text19c0018@@3QBDB",
+        "?addExpression@hkbCompiledExpressionSet@@QEAA_NPEBDPEAV?$hkStringMap@HUhkContainerHeapAllocator@@@@1AEAVhkStringBuf@@@Z",
+        "?g_tempAllocator20bce00@@3VhkMemoryAllocator@@A",
+        "??1?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
