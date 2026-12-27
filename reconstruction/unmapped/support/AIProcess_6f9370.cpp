@@ -12,7 +12,7 @@
 void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
 {
     {
-        MemoryContextScope memoryContext(0x72);
+        MemoryContextScope memoryContext(kProcessMemoryContext);
         buffer->Load(hourLastProcessed);
         buffer->Load(dateLastProcessed);
         bool hasCachedValues = false;
@@ -26,7 +26,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         currentPackage.LoadGame(buffer);
         buffer->Load(lowProcessFlags);
         buffer->Load(essentialDownTimer);
-        // a timer that is not a number is reset as well
+        // a timer above the limit starts again at zero, and so does one that is not a number
         if (!(essentialDownTimer <= g_essentialDownTime20a9aa0)) {
             essentialDownTimer = 0.0f;
         }
@@ -63,7 +63,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     if (!middleHigh) {
         return;
     }
-    MemoryContextScope middleContext(0x71);
+    MemoryContextScope middleContext(kMiddleHighMemoryContext);
     Actor* loadedActor = buffer->GetActor();
     buffer->Load(middleHigh->alphaMult);
     buffer->Load(middleHigh->scriptRefractPower);
@@ -107,10 +107,10 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     }
     middleHigh->runOncePackage.LoadGame(buffer);
     middleHigh->update3DModel |= 1;
-    if (buffer->HasChange(0x8000020)) {
+    if (buffer->HasChange(TESObjectREFR::kInventory | TESObjectREFR::kLeveledInventory)) {
         InventoryChanges* inventory = loadedActor->extraList.GetInventoryChanges();
         if (inventory) {
-            InventoryEntryData* rightEntry = inventory->Function236bb0(0x20, 0, false, false);
+            InventoryEntryData* rightEntry = inventory->Function236bb0(kMiscFormType, 0, false, false);
             SetEquippedHandItem(rightEntry, false, loadedActor->Get3D2());
             if (middleHigh->rightHand) {
                 TESForm* object = middleHigh->rightHand->object;
@@ -120,7 +120,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                     middleHigh->bothHands->Function22a560(bothHandsValue);
                 }
             }
-            InventoryEntryData* leftEntry = inventory->Function236bb0(0x20, 0, false, true);
+            InventoryEntryData* leftEntry = inventory->Function236bb0(kMiscFormType, 0, false, true);
             if (leftEntry && leftEntry->object && leftEntry->object->formType == kWeaponFormType) {
                 SetEquippedHandItem(leftEntry, true, loadedActor->Get3D2());
                 if (middleHigh->leftHand) {
@@ -182,7 +182,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(middleHigh->unk32E);
     }
     if (high) {
-        MemoryContextScope highContext(0x70);
+        MemoryContextScope highContext(kHighMemoryContext);
         Actor* attacker = buffer->GetActor();
         buffer->Load(high->greetingPlayer);
         buffer->Load(high->unk45A);
@@ -222,7 +222,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk2C4);
         buffer->Load(high->unk2C8);
         buffer->Load(high->unk44F);
-        // NOTE: original reads unk44E three times; the last value stays.
+        // NOTE: original reads unk44E three times (pinned image listing); the last value stays.
         buffer->Load(high->unk44E);
         buffer->Load(high->unk2CC);
         buffer->Load(high->voiceTimer);
@@ -245,7 +245,8 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk466);
         buffer->Load(high->unk465);
         buffer->Load(high->clearTalkToListTimer);
-        // NOTE: original reads this value of the save and does not use it; the same holds for unusedHandle and unused2.
+        // NOTE: original reads this value of the save and does not use it (pinned image listing); the same holds for
+        // unusedHandle and unused2.
         bool unused;
         buffer->Load(unused);
         bool hadLipSynch = false;
@@ -341,7 +342,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             high->unk430 = nullptr;
             middleHigh->weaponSetCallback = nullptr;
             middleHigh->unk230 = nullptr;
-            bool hasCallback = false;
+            bool hasCallback = false;  // whether the save holds the callback that comes next
             buffer->Load(hasCallback);
             if (hasCallback) {
                 middleHigh->weaponSetCallback = new WeaponAnimationLoadedCallback(this, &actor, &middleHigh->animationSets[1]);
@@ -377,7 +378,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             }
             if (high->currentProcessIdle) {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> target(GetIdleTarget());
-                SetupSpecialIdle(&actor, 0x40, high->currentProcessIdle, true, true, target.get());
+                SetupSpecialIdle(&actor, kActionIdle, high->currentProcessIdle, true, true, target.get());
             }
             buffer->Load(high->unk3F8);
             buffer->Load(high->unk3FA);
