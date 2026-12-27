@@ -62,7 +62,7 @@ void hkbBlenderGenerator::computeEndInterval()
             endIntervalWeight = (value - last) / ((first - minCyclicBlendParameter) + (maxCyclicBlendParameter - last));
             end = 0;
         } else {
-            // The last place, in the 16-bit type that sortedChildren numbers the children with.
+            // The last place, in the 16-bit type that sortedChildren numbers the children with. The sibling narrows it here too.
             const std::int16_t lastPlace = numChildren - 1;
             end = lastPlace;
             endIntervalWeight = 1.0f;

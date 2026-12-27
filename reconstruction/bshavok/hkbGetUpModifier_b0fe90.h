@@ -32,7 +32,8 @@ extern const __m128 g_tolerance17f4250;                // external: 0x17f4250
 
 // A node that brings a character that lies on the ground back to its feet.
 // bshavok/hkbGetUpModifier_b0fd50.h and bshavok/hkbGetUpModifier_b0fdf0.h view the same class for its constructors and destructor
-// and name these members by offset; this view has only what the check reads.
+// and name these members by offset, and bshavok/hkbGetUpModifier_ade870.h has a view for the copy; this one has only what the
+// check reads.
 class hkbGetUpModifier : public hkbModifier
 {
 public:

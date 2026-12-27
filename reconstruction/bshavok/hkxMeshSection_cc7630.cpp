@@ -35,7 +35,8 @@ void hkxMeshSection::collectVertexPositions(hkArray<hkVector4>& a_verticesInOut)
     const int oldSize = a_verticesInOut._size;
     const std::uint32_t byteStride = positionDecl->byteStride;
     const int newSize = oldSize + numVerts;
-    // The steps of hkArrayResize::SetSize: make room, then set the new size.
+    // The steps of hkArrayResize::SetSize: make room, then set the new size. The original has them in the function, while a
+    // call of the shared template stays a call.
     hkArrayResize::Reserve(a_verticesInOut, newSize);
     a_verticesInOut._size = newSize;
     for (std::int64_t i = 0; i < numVerts; ++i) {

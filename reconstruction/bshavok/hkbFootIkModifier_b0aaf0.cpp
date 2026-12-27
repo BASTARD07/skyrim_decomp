@@ -10,6 +10,7 @@
 #include "hkbFootIkModifier_b0aaf0.h"
 
 // The copy shares the settings; its running state starts over.
+// NOTE: original leaves isGroundPositionValid out: it is neither copied nor reset.
 hkbFootIkModifier_b0aaf0::hkbFootIkModifier_b0aaf0(const hkbFootIkModifier_b0aaf0& a_other) :
     hkbModifier(a_other),
     // The gains and this rotation first hold what a new modifier holds (the gains by their default constructor, the rotation the

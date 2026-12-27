@@ -21,8 +21,8 @@ public:
     public:
         // Empty, as the merged view in hkaNURBS_cb6eb0.h declares it.
         ~Point() {}
-        Point operator-(const Point& a_other) const;  // callee at 0xcb1fc0
-        float mag() const;                            // callee at 0xcb20b0
+        Point operator-(const Point& a_other) const;  // callee at 0xcb1fc0, compared on main as Objcb1fc0::Functioncb1fc0
+        float mag() const;                            // callee at 0xcb20b0, compared on main as Functioncb20b0
 
         float x;  // 00
         float y;  // 04
@@ -35,7 +35,7 @@ public:
     static float ClosestPoint(int a_count, int a_degree, const hkArray<float>& a_knots, const hkArray<Point>& a_points, const Point& a_point,
         int a_maximumIterations, int a_refinementSteps, float a_parameterTolerance, float a_distanceTolerance);  // callee at 0xcb7f20
     static Point CurvePoint(int a_count, int a_degree, const hkArray<float>& a_knots, const hkArray<Point>& a_points,
-        float a_parameter);  // callee at 0xcb3070
+        float a_parameter);  // callee at 0xcb3070, compared on main as Nurbs_cb7b90::CurvePoint
     static void UpdateFit(int a_last, const hkArray<Point>& a_samples, int a_count, int a_degree, const hkArray<float>& a_knots,
         const hkArray<Point>& a_points, hkArray<float>& a_errors, hkArray<float>& a_parameters, int a_maximumIterations, int a_refinementSteps,
         float a_parameterTolerance, float a_distanceTolerance, hkBool a_project);  // compared: 0xcb7d60

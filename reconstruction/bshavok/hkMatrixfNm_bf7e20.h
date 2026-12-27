@@ -12,14 +12,15 @@
 
 // Partial view of hkMatrixfNm: a matrix of any size, stored by columns that are padded to whole vectors.
 // The class is declared a second time: the merged hkMatrixfNm_bf6da0.h has it under an address name, with no setFpuMul.
-// Stride is spelled with a shift here, because with the merged (rowCount + 3) & ~3 this function does not match.
+// The callee at 0xbf6b10 is compared on main as Functionbf6b10.
 class hkMatrixfNm
 {
 public:
     void setFpuMul(const hkMatrixfNm& a_a, const hkMatrixfNm& a_b);  // compared: 0xbf7e20
     void SetSize(int a_rows, int a_columns);                         // callee at 0xbf6b10, declared by the merged header on hkMatrixfNm_bf6da0
 
-    // Numbers from one column to the next: the row count rounded up to whole vectors.
+    // Numbers from one column to the next: the whole vectors of a column, times the four numbers of each. The merged header
+    // writes the same value as (rowCount + 3) & ~3.
     int Stride() const { return ((rowCount + 3) >> 2) * 4; }
 
     // One number of the matrix. The elements are read as one run of floats.
