@@ -71,7 +71,7 @@ struct Owner1284e80
 };
 static_assert(offsetof(Owner1284e80, mutex) == 0x08, "Owner1284e80::mutex offset");
 
-// Destroys the object and returns its memory to the engine; a null pointer is left alone, as by delete.
+// Destroys the object and frees its memory with the engine's free function; a null pointer is left alone, as by delete.
 inline void DeleteRefMutex1284e80(RefMutex1284e80* a_object)
 {
     if (a_object != nullptr) {
