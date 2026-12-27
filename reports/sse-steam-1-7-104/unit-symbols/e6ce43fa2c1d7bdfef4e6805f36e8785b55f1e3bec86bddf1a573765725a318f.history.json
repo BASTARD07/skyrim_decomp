@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e6ce43fa2c1d7bdfef4e6805f36e8785b55f1e3bec86bddf1a573765725a318f.json",
+  "versions": [
+    {
+      "sha256": "e6ce43fa2c1d7bdfef4e6805f36e8785b55f1e3bec86bddf1a573765725a318f",
+      "base": null,
+      "added": [
+        "?AddCollisionPair@hkpEntityEntityBroadPhaseListener@@UEAAXAEAUhkpBroadPhaseHandlePair@@@Z",
+        "?AddAgent@@YAXAEBUEntityCollidable@@0AEAUProcessCollisionInput@@@Z"
+      ]
+    }
+  ]
+}
