@@ -14,7 +14,7 @@ bool Function813b70(const Limits813b70& a_limits, const Level813b70& a_level)
     bool result = false;
     if (a_level.level || a_level.always) {
         switch (a_limits.mode) {
-        case kWithinRange:
+        case kOutsideBounds:
             if (a_level.always) {
                 result = true;
             } else if (a_level.level > a_limits.upper) {

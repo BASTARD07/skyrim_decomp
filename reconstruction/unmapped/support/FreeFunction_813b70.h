@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function813b70, Limits813b70, Level813b70, Mode813b70, kWithinRange, kAtLeastUpper, mode, lower, upper, level, unk00, unk01, unk02, unk08, always, a_limits, a_level: GUESS(low)
+// Function813b70, Limits813b70, Level813b70, Mode813b70, kOutsideBounds, kAtLeastUpper, mode, lower, upper, level, unk00, unk01, unk02, unk08, always, a_limits, a_level: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,7 +10,7 @@
 // How a level is tested.
 enum Mode813b70 : std::uint32_t
 {
-    kWithinRange = 0,
+    kOutsideBounds = 0,
     kAtLeastUpper = 1
 };
 

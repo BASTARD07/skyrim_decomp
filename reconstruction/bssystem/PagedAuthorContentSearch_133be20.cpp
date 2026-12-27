@@ -8,5 +8,6 @@
 // Adapted bodies: RequestSettings1336dd0::~RequestSettings1336dd0, from unmapped/support/RequestSettings1336dd0.cpp
 #include "PagedAuthorContentSearch_133be20.h"
 
-// The object that std::make_shared makes for a search; the compared function destroys the search in it.
-template class std::_Ref_count_obj<BSPlatform::pagedAuthorContentSearch>;
+// The object that std::make_shared makes for a search; the compared function destroys the search in it. noexcept: as <memory>
+// declares it.
+template void std::_Ref_count_obj<BSPlatform::pagedAuthorContentSearch>::_Destroy() noexcept;

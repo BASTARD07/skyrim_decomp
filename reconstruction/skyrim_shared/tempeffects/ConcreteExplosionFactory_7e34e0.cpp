@@ -9,8 +9,8 @@
 
 constexpr std::uint8_t kNumKinds = 2;
 
-// The table and its flag belong to this file: the compiler drops the first store of the table pointer in the compared
-// function, which it does only when it knows that nothing else can reach them.
+// The table of the registered factories and the flag that says it was cleared.
+// guess: private to the file that defines the factories, with 0x7e35d0 in the same file.
 static IExplosionFactory* s_factories[kNumKinds];  // data at 0x3252948
 static bool               s_initialized;           // data at 0x3252940
 

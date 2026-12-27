@@ -3,18 +3,23 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x10df090 bhkCharacterRigidBody::~bhkCharacterRigidBody
-// world, lock: GUESS(low)
+// GetGameWorld, a_object, world, lock: GUESS(low)
 // WorldWriteLockGuard, ahkpWorld: from bhkWorld_109b0c0.h, labelled there
 // Adapted bodies: none
 #include "bhkCharacterRigidBody_10df090.h"
 
 #include "bhkWorld_109b0c0.h"
 
+// The world a wrapped object is in. The game's worlds are all of the class derived from Havok's.
+static inline ahkpWorld* GetGameWorld(bhkSerializable& a_object)
+{
+    return reinterpret_cast<ahkpWorld*>(a_object.GetWorld1());
+}
+
 // Lets go of the Havok object while the world it is in is locked, and counts one instance less.
 bhkCharacterRigidBody::~bhkCharacterRigidBody()
 {
-    // The game's worlds are all of the class derived from Havok's.
-    ahkpWorld* world = reinterpret_cast<ahkpWorld*>(static_cast<bhkSerializable*>(this)->GetWorld1());
+    ahkpWorld* world = GetGameWorld(*this);
     WorldWriteLockGuard lock(world);
     Unk_30();
     --instanceCount;
