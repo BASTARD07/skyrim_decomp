@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectMISC::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectMISC: from skyrim_shared/forms/BGSApparatus_25c640.h, labelled there
-// kDATA, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kYNAM, kZNAM, a_mod, chunkID, soundID, size, data, buffer, context, editorID: GUESS(low)
+// kDATA, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kYNAM, kZNAM, a_mod, chunkID, soundID, size, swapData, buffer, context, editorID: GUESS(low)
 #pragma once
 
 #include "BGSApparatus_25c640.h"

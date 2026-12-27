@@ -6,7 +6,6 @@
 // CI hash: 0x268b00 ?Load@TESAmmo@@UEAA_NPEAVTESFile@@@Z
 // Labels: the header of this unit.
 // Adapted bodies: skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load), the form of the subrecord loop.
-// kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kONAM, kVMAD, kYNAM, kZNAM, kAmmoForm, kBoltFormVersion, chunkID, soundID, size, swapData, buffer, context, editorID: GUESS(low)
 #include "TESAmmo_268b00.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest

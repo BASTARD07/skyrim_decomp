@@ -4,7 +4,7 @@
 // TESAmmo: EXE_RTTI; this view adds the function compared here
 // AMMO_DATA, Flag, BGSProjectile, projectile, flags, damage, kNonBolt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESAmmo::Load, data, shortDesc, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk09: GUESS(low)
+// unk09, kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kONAM, kVMAD, kYNAM, kZNAM, kAmmoForm, kBoltFormVersion, chunkID, soundID, size, swapData, buffer, context, editorID: GUESS(low)
 // BGSMessageIcon, BGSPickupPutdownSounds, BGSSoundDescriptorForm, LoadMessageIconChunk, LoadSubrecord, LoadTextureSwaps, TESIcon, TESModel, TESModelTextureSwap, TESValueForm, TESWeightForm, BGSLocalizedString, LoadLocalizedString, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESObjectBOOK_280760.h and skyrim_shared/forms/BGSMessage_3237c0.h and bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
