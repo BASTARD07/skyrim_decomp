@@ -6,6 +6,8 @@
 // type, materialIndexStridingType, materialStriding, materialIndexBase, materialIndexStriding, numMaterials, materialBase, userData, numTriangleShapes, vertexBase, numVertices, indexBase, vertexStriding, triangleOffset, indexStriding, stridingType, flipAlternateTriangles, extrusion, transform, childShapes, rotation, translation, embeddedTrianglesSubpart, padding: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // aabbHalfExtents, aabbCenter, materialClass, numBitsForSubpartIndex, trianglesSubparts, shapesSubparts, weldingInfo, weldingType, defaultCollisionFilterInfo, cachedNumChildShapes, triangleRadius: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
+// hkTransform: declared and labelled in hkTransform_aa42b0.h
+// a_shapes, a_count, a_type, a_transform: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,6 +16,7 @@
 #include "bshavok/hkpShape_c56dc0.h"
 
 class hkClass;
+struct hkTransform;
 
 // Triangles and shapes that keep their data elsewhere.
 class hkpExtendedMeshShape : public hkpShapeCollection
@@ -21,8 +24,8 @@ class hkpExtendedMeshShape : public hkpShapeCollection
 public:
     struct Subpart
     {
-        Subpart() :
-            type(0),
+        explicit Subpart(std::int8_t a_type = 0) :
+            type(a_type),
             materialIndexStridingType(1),
             materialStriding(0),
             materialIndexStriding(0),
@@ -70,6 +73,8 @@ public:
 
     struct ShapesSubpart : Subpart
     {
+        ShapesSubpart() = default;
+        ShapesSubpart(hkReferencedObject* const* a_shapes, int a_count, const hkTransform& a_transform);
         ShapesSubpart& operator=(const ShapesSubpart& a_rhs);
         ~ShapesSubpart();  // callee at 0xc56d20
 

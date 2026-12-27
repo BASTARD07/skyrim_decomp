@@ -1,20 +1,15 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkQuaternion::vec, hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkQuaternion: declared and labelled in hkQuaternion_aa49c0.h
 // hkQTransform, rotation, translation, SetFromQuaternion, columns, g_firstThreeLanes, g_ones, ClearLast, SetLast, hkMatrixTransform, SetFromQTransform: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
-
-struct hkQuaternion
-{
-    hkVector4 vec;  // 00
-};
+#include "hkQuaternion_aa49c0.h"
 
 struct hkQTransform
 {
@@ -22,9 +17,8 @@ struct hkQTransform
     hkVector4    translation;  // 10
 };
 
-class hkRotation
+struct hkRotation
 {
-public:
     void SetFromQuaternion(const hkQuaternion& a_quaternion);  // callee at 0xaa3f40
 
     hkVector4 columns[3];  // 00
