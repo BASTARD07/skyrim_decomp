@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e3de381cad5e1b0b07ce9bda58d4ff6e86a4b41fa0bc67b8eb15312a63cda5e.json",
+  "versions": [
+    {
+      "sha256": "0e3de381cad5e1b0b07ce9bda58d4ff6e86a4b41fa0bc67b8eb15312a63cda5e",
+      "base": null,
+      "added": [
+        "??0BSScaleformMovieLoadTask@@QEAA@XZ",
+        "??0Sub30_11805c0@@QEAA@XZ",
+        "??0Sub348_11805c0@@QEAA@XZ",
+        "?g_defaultLabel_11805c0@@3QBDB",
+        "??4Sub348_11805c0@@QEAAAEAU0@PEBD@Z",
+        "?g_globalHeap_11805c0@@3PEAVGlobalHeap_11805c0@@EA",
+        "?ConstructObj_11805c0@@YAPEAXPEAX@Z",
+        "?ReleaseRef_11805c0@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}
