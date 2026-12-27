@@ -5,7 +5,7 @@
 // TESObjectREFR::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the world space of the parent cell.
 // TESObjectREFR::sub_140586440: CRASHLOGGER_PDB(59818@2026.10.24)
-// ReportProblem21fe70, g_noParentCellFormat, unk08, unk18, formFlags, formID, parentCell, a_flags, a_bit, a_ref, format, result, cell: GUESS(low); Slot01 to Slot31
+// ReportProblem21fe70, g_noParentCellFormat, unk08, unk18, TestBit, formFlags, formID, parentCell, a_flags, a_bit, a_ref, format, result, cell: GUESS(low); Slot01 to Slot31
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422; TestBit resembles that helper, found by the similarity scan after drafting (the upstream body was not opened while drafting and nothing was adapted from it).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0); TestBit resembles that helper, found the same way; nothing was adapted from it.
 #pragma once
@@ -20,7 +20,7 @@ void ReportProblem21fe70(const char* format, ...);
 // world space.
 extern const char g_noParentCellFormat[];
 
-// TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value.
+// A flag-word bit test by bit index, taking the word by value.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
