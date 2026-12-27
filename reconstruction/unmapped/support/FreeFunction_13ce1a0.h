@@ -2,7 +2,7 @@
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from this project's reconstruction of 0x13e8b80 (unmapped/support/FreeFunction_13e8b80.h, FreeFunction_13e8b80.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// Function13ce1a0, HeapStore13ce1a0, OneInPlace13ce1a0, Items13ce1a0, Records13ce1a0, Convert13ce1a0, heap, size, local, capacity, Append_13d0740: GUESS(low)
+// Function13ce1a0, HeapStore13ce1a0, OneInPlace13ce1a0, Items13ce1a0, Records13ce1a0, Convert13ce1a0, InHeap, heap, size, local, capacity, Append_13d0740: GUESS(low)
 // a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType, a_records, a_item, a_state, a_message: GUESS(low)
 // Element13ced80, HookAllocator1268750, JsonFieldExtractors1, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, ServiceRequest, StdAllocator13d09b0, begin, end, gLogChannel_20d5040, text: GUESS(low) STANDIN; declared in the included HookedText_1268750.h, JsonFieldExtractors1.h, Owner13ced80_13ced80.h, ServiceRequest.h and StdAllocator13d09b0.h
 // Back_13d06f0, ConfigNode, Function139e5c0, a_path, a_root, clear: GUESS(low)
@@ -37,23 +37,30 @@ struct OneInPlace13ce1a0 : HeapStore13ce1a0<T, Alloc>
     // Forgets the elements; the heap block gives its memory back afterwards.
     ~OneInPlace13ce1a0() { clear(); }
 
-    // Forgets the elements.
+    // Tells whether the elements are in the heap block rather than in place.
+    bool InHeap() const { return !this->heap.empty(); }
+
+    // Forgets the elements: the heap block is emptied, or the elements in place are destroyed.
     void clear()
     {
-        if (!this->heap.empty()) {
+        if (InHeap()) {
             this->heap.clear();
+        } else {
+            for (T* element = local; element != local + size; ++element) {
+                element->~T();
+            }
         }
         size = 0;
     }
 
     // Gives the first element.
-    T* begin() { return !this->heap.empty() ? this->heap.data() : local; }
+    T* begin() { return InHeap() ? this->heap.data() : local; }
 
     // Gives the place behind the last element.
-    T* end() { return !this->heap.empty() ? this->heap.data() + size : local + size; }
+    T* end() { return InHeap() ? this->heap.data() + size : local + size; }
 
     // Returns how many elements fit without another block.
-    std::size_t capacity() const { return !this->heap.empty() ? this->heap.capacity() : 1; }
+    std::size_t capacity() const { return InHeap() ? this->heap.capacity() : 1; }
 
     std::size_t size = 0;  // 18
     T           local[1];  // 20, the element in place
@@ -67,9 +74,9 @@ using Records13ce1a0 = OneInPlace13ce1a0<Element13ced80, StdAllocator13d09b0<Ele
 static_assert(offsetof(Records13ce1a0, size) == 0x18, "Records13ce1a0 size");
 static_assert(offsetof(Records13ce1a0, local) == 0x20, "Records13ce1a0 local");
 
-// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. A merged header
-// declares it with its own list type and includes a declaration of the error formatter that cannot stand beside the
-// JSON reader types; Items13ce1a0 is a view of that list.
+// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. The unit
+// declares it with its own list type: unmapped/support/FreeFunction_139e5c0.h reaches a declaration of the error
+// formatter that cannot stand beside the JSON reader types.
 int Function139e5c0(const ConfigNode* a_root, const char* a_path, Items13ce1a0& a_out);  // callee at 0x139e5c0
 
 // Converts one array item into a record and reports a failure in the state.

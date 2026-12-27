@@ -14,6 +14,11 @@
 // Unk_03, Unk_04: GUESS(low)
 // CloneForService, FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included FreeFunction_1322c70.h
 // bnet: EXE_RTTI; the namespace of the class names in the image
+// Service_12e8b90, Clone, service, Callback, HttpResponseInfo: from unmapped/support/Callback.h, labelled there
+// UniquePtr: from unmapped/support/UniquePtr.h, labelled there
+// ServiceRequestBase: from unmapped/support/ServiceRequest.h, labelled there
+// Params: GUESS(low); the parameter block of the callback
+// IsReady_12fce70, Submit_13485b0, kNotReady, kNoSession, Session, client: from unmapped/support/FreeFunction_1320610.h, labelled there
 #pragma once
 
 #include <cstddef>

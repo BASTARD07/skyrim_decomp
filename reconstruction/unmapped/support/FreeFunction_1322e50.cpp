@@ -7,6 +7,8 @@
 // Labels: the header of this file.
 #include "FreeFunction_1322e50.h"
 
+#include <utility>
+
 // 0x1322e50: asks for the address of the account that is logged in (a guess from what the request sends). Returns the
 // proxy for the request. The callback gets an error instead when the service is not ready or has no session.
 bnet::AsyncOperationProxy Function1322e50(Service_12e8b90* a_service, const EmailCallback& a_callback)

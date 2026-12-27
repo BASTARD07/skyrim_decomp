@@ -12,8 +12,12 @@
 // CloneForService, CuratedListInfo, FindSession_13050d0, Function1305bc0, GetContext_12fc5f0, IsReady_12fce70, MakeUnique, Session, ids, kNoSession, kNotReady, memory, session: GUESS(low); declared in the included CuratedListInfo.h, FreeFunction_1305bc0.h and FreeFunction_1320610.h
 // bnet::AsyncOperationProxy: EXE_RTTI STANDIN; declared in the included FreeFunction_1320610.h
 // Response13cd230, Submit_13485b0, callback, client: GUESS(low) STANDIN; declared in the included FreeFunction_1320610.h and ServiceRequest_13cd230.h
-// Callback, Unk_03, Unk_04, a_request, a_result: GUESS(low)
+// Unk_03, Unk_04, a_request, a_result: GUESS(low)
 // a_platforms: GUESS(low)
+// Service_12e8b90, Clone, service, Callback, HttpResponseInfo: from unmapped/support/Callback.h, labelled there
+// UniquePtr: from unmapped/support/UniquePtr.h, labelled there
+// ServiceRequestBase: from unmapped/support/ServiceRequest.h, labelled there
+// Params: GUESS(low); the parameter block of the callback
 #pragma once
 
 #include <cstddef>

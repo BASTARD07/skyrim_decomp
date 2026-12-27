@@ -5,7 +5,7 @@
 // 0xd085d0 GHashSetBase<GFxResource*>::SetRawCapacity
 // CI hash: 0xd085d0 ?SetRawCapacity@?$GHashSetBase@PEAVGFxResource@@U?$PointerHash@VGFxResource@@@@U?$GlobalHashAllocator@$01@@V?$GHashsetEntry@PEAVGFxResource@@U?$PointerHash@VGFxResource@@@@@@@@QEAAXPEAX_K@Z
 // Labels: HashTypes_d085d0.h.
-// Adapted bodies: GHashSetBase::SetRawCapacity, as adapted in GHashSetBase.h.
+// Adapted bodies: GHashSetBase::SetRawCapacity from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 #include "HashTypes_d085d0.h"
 
 // The table grows or is emptied.
