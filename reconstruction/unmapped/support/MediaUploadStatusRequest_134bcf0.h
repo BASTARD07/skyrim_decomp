@@ -17,7 +17,7 @@
 #include "SessionUpgradeRequest_1415180.h"
 #include "../buffers/TextRecord126d710.h"
 
-// noinline: the target calls this instance out of line.
+// noinline: the target calls this instance out of line, at 0x134b6e0.
 template <>
 ServiceText<0x28>& ServiceText<0x28>::operator=(ServiceText<0x28>&& a_other) noexcept;  // callee at 0x134b6e0
 
@@ -26,7 +26,7 @@ class MediaUploadStatus_134bcf0
 {
 public:
     // Starts empty.
-    // noinline: the target calls this constructor out of line.
+    // noinline: the target calls this constructor out of line, at 0x134b500.
     __declspec(noinline) MediaUploadStatus_134bcf0() = default;
 
     TextRecord126d710 record;  // 000

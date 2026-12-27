@@ -25,7 +25,7 @@ FinishedResponse GetCuratedListRequest_135a400::Read(ServiceReply& a_reply)
         LogError(Text_1af52a0);
         return Fail(kMissingError);
     }
-    ObjectOwner<OrderedCuratedList_135a400> value = MakeOwned<OrderedCuratedList_135a400>(&Function1358cc0);
+    ObjectOwner<OrderedCuratedList_135a400> value = MakeOwned<OrderedCuratedList_135a400>(&GuardedDestroyCallbacks::Destroy1358cc0);
     JsonFieldExtractors1JsonErrorState state;
     JsonMessage message;
     ConvertGetCuratedListResponse_13ffb50(json, value.data, &state, message.Get());

@@ -15,6 +15,7 @@
 #include "Owner9b5c20_9b5c20.h"
 
 // Hands out the object stored under a key in one of the tables that an object of the owner holds; says whether there is one.
+// NOTE: the same lookup as FindShared9b40a0, repeated because that one takes a SharedTable9b5c20 and these tables are a Map9b5c20.
 template <class T, class Tag>
 inline bool FindShared9b4500(const Map9b5c20<Tag>& a_table, std::uint32_t a_key, SharedPtr9b5c20<T>& a_value)
 {

@@ -19,7 +19,7 @@ class MediaUploadStatus_134cec0
 {
 public:
     // Starts empty.
-    // noinline: the target calls this constructor out of line.
+    // noinline: the target calls this constructor out of line, at 0x134cac0.
     __declspec(noinline) MediaUploadStatus_134cec0() = default;
 
     TextRecord126d710 record;  // 000

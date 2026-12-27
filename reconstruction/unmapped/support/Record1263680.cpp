@@ -4,13 +4,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: Function1263680 follows Function1263540 of the merged TextRecord1263460.cpp.
 // 0x1263680 Function1263680
-// CI hash: 0x1263680 ?Function1263680@@YAPEAUSessionAuthResult_1263680@@PEAXAEBU1@@Z
-#include "SessionAuthResult_1263680.h"
+// CI hash: 0x1263680 ?Function1263680@@YAPEAURecord1263680@@PEAXAEBU1@@Z
+#include "Record1263680.h"
 
 #include <new>
 
 // Makes a copy of a record in the memory it is given.
-SessionAuthResult_1263680* Function1263680(void* a_memory, const SessionAuthResult_1263680& a_source)
+Record1263680* Function1263680(void* a_memory, const Record1263680& a_source)
 {
-    return new (a_memory) SessionAuthResult_1263680(a_source);
+    return new (a_memory) Record1263680(a_source);
 }

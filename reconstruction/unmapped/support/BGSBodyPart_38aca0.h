@@ -13,7 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The length of the text. The merged BSModelDB_fc86e0.h declares the same function.
+// The length of the text. The merged BSModelDB_fc86e0.h declares the same function; its other declarations clash with the included header.
 std::uint32_t QLength(const BSFixedString& arString);  // callee at 0xeb1380
 
 // The debris a body part leaves behind.

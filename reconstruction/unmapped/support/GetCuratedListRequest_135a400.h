@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // GetCuratedListRequest_135a400: GUESS(low); after the message that Read logs, which names a GetCuratedListRequest
 // ListEntryKind_135a400, Content, Bundle, Collection, ListEntry_135a400, ListEntry_135a400::kind, ListEntry_135a400::order, OrderedCuratedList_135a400, entries: GUESS(low)
-// Function135abf0, Function1358cc0, Text_1af52a0: GUESS(low) STANDIN; named by address
+// Function135abf0, Text_1af52a0: GUESS(low) STANDIN; named by address
+// GuardedDestroyCallbacks, Destroy1358cc0: from leaves/GuardedDestroyCallbacks.h, labelled there
 // CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50: from unmapped/support/FreeFunction_13ffb50.h, labelled there
 // ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read: from unmapped/support/ReplyRequest.h, labelled there
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
@@ -14,6 +15,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "../../leaves/GuardedDestroyCallbacks.h"
 #include "FreeFunction_13ffb50.h"
 #include "ReplyRequest.h"
 #include "StdAllocator.h"
@@ -42,9 +44,6 @@ public:
     std::vector<ListEntry_135a400, bnet::impl::StdAllocator<ListEntry_135a400>> entries;  // CE0
 };
 static_assert(sizeof(OrderedCuratedList_135a400) == 0xCF8, "OrderedCuratedList_135a400 size");
-
-// Releases the value. The merged GuardedDestroyCallbacks.h (Destroy1358cc0) declares the same function with another name.
-void Function1358cc0(void* a_value);
 
 extern "C" {
 extern const char Text_1af52a0[];  // the error line for a reply without the answer

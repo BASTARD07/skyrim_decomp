@@ -9,7 +9,7 @@
 // SetStrings9b3640, SetStrings9b37f0, SetStrings9b48c0, SetStrings9b4a70, SetStrings9b4c20: GUESS(low)
 // GetStrings9b4500, GetStrings9b46e0, Value9b8f50, a_subKey: GUESS(low)
 // Labelled in the header each comes from: MemoryManager: from bscore/MemoryManager.h; MemoryContextScope: from bscore/MemoryContextScope.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSFixedString: from bscore/BSFixedString.h; BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h.
-// Entry9b5c20 and Value9b9000 are partial views beside Item_9b9000 and Node_9b9000 (FreeFunction_9b9000.h): those describe the objects for their release, with raw pointers and declared destructors; storing into them needs shared pointers and strings built from BSFixedString.
+// Entry9b5c20 and Value9b9000 are partial views beside Item_9b9000 and Node_9b9000 (FreeFunction_9b9000.h): those describe the objects for their release, with raw pointers and declared destructors; storing into them needs shared pointers and strings built from BSFixedString. Value9b8f50 is such a view beside SharedPairs9b8f50 (FreeFunction_9b8f50.h).
 #pragma once
 
 #include <cstddef>

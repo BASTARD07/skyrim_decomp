@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names in the included headers; the pinned image listing).
 // Code origin: written from the pinned image listing; the texts are from RecordText1263460.h, which follows the merged unmapped/support/FreeFunction_13ecab0.h
 // SPDX-License-Identifier: CC0-1.0
-// SessionAuthResult_1263680, RecordList1263680: GUESS(low) STANDIN; what the record describes is unknown
+// Record1263680, RecordList1263680: GUESS(low) STANDIN; what the record describes is unknown
 // Function1263680, a_memory, a_source, a_other: GUESS(low)
 // localCount, localItems, list000, unk720, unk724, unk728, unk730, text738, unk798, text7A0: GUESS(low); a list, texts and values of unknown meaning
 // Element1477010, GrowthAllocator: from Element144a1d0_126c1e0.h; RecordText1263460: from TextRecord1263460.h; InlineText1270a00: from InlineText1270a00.h; labelled there
@@ -38,7 +38,7 @@ public:
 };
 static_assert(sizeof(RecordList1263680) == 0x720, "RecordList1263680 size");
 
-struct SessionAuthResult_1263680
+struct Record1263680
 {
     RecordList1263680                    list000;  // 000
     std::uint8_t                         unk720;   // 720
@@ -49,9 +49,9 @@ struct SessionAuthResult_1263680
     std::uint64_t                        unk798;   // 798
     RecordText1263460<InlineText1270a00> text7A0;  // 7A0 (size 0x60)
 };
-static_assert(offsetof(SessionAuthResult_1263680, text738) == 0x738, "SessionAuthResult_1263680::text738 offset");
-static_assert(offsetof(SessionAuthResult_1263680, text7A0) == 0x7A0, "SessionAuthResult_1263680::text7A0 offset");
-static_assert(sizeof(SessionAuthResult_1263680) == 0x800, "SessionAuthResult_1263680 size");
+static_assert(offsetof(Record1263680, text738) == 0x738, "Record1263680::text738 offset");
+static_assert(offsetof(Record1263680, text7A0) == 0x7A0, "Record1263680::text7A0 offset");
+static_assert(sizeof(Record1263680) == 0x800, "Record1263680 size");
 
 // Makes a copy of a record in the memory it is given.
-SessionAuthResult_1263680* Function1263680(void* a_memory, const SessionAuthResult_1263680& a_source);
+Record1263680* Function1263680(void* a_memory, const Record1263680& a_source);
