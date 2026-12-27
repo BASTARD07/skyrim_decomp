@@ -6,7 +6,7 @@
 // 0x136a5e0 Function136a5e0
 #include "FreeFunction_136a5e0.h"
 
-// Puts the address of a request for a list together: the common part, whether the game asks, and the platforms that are wanted.
+// Puts the address of a request for a list together: the common part, a mark (guess: that the game asks), and the platforms that are wanted.
 bnet::Url Function136a5e0(const ListParams136a5e0& a_params)
 {
     bnet::Url url = MakeListUrl13d20b0(g_path1af8588, a_params);

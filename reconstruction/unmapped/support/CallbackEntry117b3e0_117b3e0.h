@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // CallbackDefn117b3e0, CallbackNode117b3e0, CallbackEntry117b3e0: GUESS(low) STANDIN
-// object, name, definition, node: GUESS(low)
+// function, object, name, definition, node: GUESS(low)
 // GPtr, GRefCountImpl, StringHandle, kEmpty, Clear, next, hash: from the included headers, labelled there
 #pragma once
 
@@ -10,21 +10,21 @@
 #include "../../bsscaleform/GPtr_cf3250.h"
 #include "../../bsscaleform/BSScaleformMovieLoadTask_117f570.h"
 
-// A callback: the object it is called on and the function.
+// guess: a callback, with the object it is called on and the function. The compared code only drops the object.
 struct CallbackDefn117b3e0
 {
     GPtr<GRefCountImpl> object;    // 00
     void*               function;  // 08
 };
 
-// A callback under the name of its method.
+// guess: a callback under the name of its method
 struct CallbackNode117b3e0
 {
     StringHandle        name;        // 00
     CallbackDefn117b3e0 definition;  // 08
 };
 
-// One slot of the table of callbacks.
+// One slot of a table; guess: the callbacks by name.
 struct CallbackEntry117b3e0
 {
     static constexpr std::ptrdiff_t kEmpty = -2;

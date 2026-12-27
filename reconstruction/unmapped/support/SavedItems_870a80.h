@@ -11,7 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// The object that the merged Function870740 loads, with one more value. guess: a class derived from it.
+// The object that the merged Function870740 loads, with one more value. guess: a class derived from it. The merged
+// skyrim/ai/combat/CombatBehaviorSavedData.h names 0x870740 CombatBehaviorParallel::LoadGame, over types of its own.
 struct SavedItems_870a80 : public Owner_870740
 {
     void LoadGame(LoadBuffer_870740* a_buffer);  // compared: 0x870a80

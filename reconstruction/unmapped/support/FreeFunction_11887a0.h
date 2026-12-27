@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function11887a0, a_self, a_transform, kScale, constants: GUESS(low)
-// Cxform, matrix, RendererState_1188340, deviceContext498, UpdateSubresource, resource3B0: from the included headers, labelled there
+// RendererState_1188340, deviceContext498, UpdateSubresource, resource3B0: GUESS(low); the merged unmapped/support/FreeFunction_1188340.h declares them without a label
+// Cxform, matrix: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_1188340.h"

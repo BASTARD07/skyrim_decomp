@@ -17,7 +17,7 @@ extern const char g_value1aed6dc[];    // data at 0x1aed6dc
 extern const char g_name1af2d08[];     // data at 0x1af2d08
 extern const char g_separator1b0fde6;  // data at 0x1b0fde6
 
-// What the caller asks for. The merged ContentsParams1360ce0 (bssystem/CollectionContentsRequest1360ce0.h) has the same start for
+// What the caller asks for. The first part has the fields of the merged ListFilters13671e0; this function does not read them. The merged ContentsParams1360ce0 (bssystem/CollectionContentsRequest1360ce0.h) has the same start for
 // another request, with other values after it.
 struct ListParams136a5e0
 {
@@ -27,7 +27,9 @@ struct ListParams136a5e0
 };
 static_assert(offsetof(ListParams136a5e0, platforms) == 0x168, "ListParams136a5e0::platforms offset");
 
-// Writes the values that all list requests have into the path.
+// Writes the values that all list requests have into the path. The merged bssystem/CollectionContentsRequest1360ce0.h declares it as
+// Function13d20b0 for the parameters of another request.
 bnet::Url MakeListUrl13d20b0(const char* a_path, const ListParams136a5e0& a_params);  // callee at 0x13d20b0
 
+// The merged unmapped/support/Request1369db0.h declares this function as MakePath136a5e0, over placeholders for the parameters and the result.
 bnet::Url Function136a5e0(const ListParams136a5e0& a_params);  // compared: 0x136a5e0

@@ -2,12 +2,12 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: none
+// Adapted bodies: the last statement repeats that of Function1188340 of the merged unmapped/support/FreeFunction_1188340.cpp.
 // 0x11887a0 Function11887a0
 #include "FreeFunction_11887a0.h"
 
-// Hands a colour transform to the shaders: first the factors of red, green, blue and alpha, then what is added to them. The added
-// numbers go from 0 to 255 in the transform and from 0 to 1 in the shaders.
+// guess: hands a colour transform to the shaders. First the factors of red, green, blue and alpha are written, then what is added to them.
+// guess: the added numbers go from 0 to 255 in the transform and from 0 to 1 in the buffer.
 void Function11887a0(RendererState_1188340* a_self, const Cxform* a_transform)
 {
     constexpr float kScale = 1.0f / 255.0f;

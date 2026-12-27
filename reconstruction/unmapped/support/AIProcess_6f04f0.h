@@ -1,9 +1,8 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community names; CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // AIProcess, AIProcess::SetProcessLevelMiddleHigh: CRASHLOGGER_PDB(59818@2026.10.24)
-// AIProcess::high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AIProcessHeap, Initialize, Allocate, g_AIProcessHeap, g_AIProcessHeapState, AIProcessAllocation, operator new, AIProcessLow, flags, AIProcessMiddle, AIProcessHigh, AIProcessAuxiliary, storage, low, middle, unknown18, auxiliary, unknown58, level: GUESS(low)
+// AIProcessHeap, Initialize, Allocate, g_AIProcessHeap, g_AIProcessHeapState, AIProcessAllocation, operator new, AIProcessLow, flags, AIProcessMiddle, AIProcessHigh, AIProcessAuxiliary, storage, low, middle, high, unknown18, auxiliary, unknown58, level: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -46,7 +45,6 @@ struct AIProcessMiddle : AIProcessAllocation
 
 struct AIProcessHigh : AIProcessAllocation
 {
-    AIProcessHigh();  // callee at 0x71b5f0
     ~AIProcessHigh();
     unsigned char storage[0x478];
 };
@@ -61,7 +59,6 @@ class AIProcess
 {
 public:
     void SetProcessLevelMiddleHigh();  // compared: 0x6f04f0
-    void SetProcessLevelHigh();        // compared: 0x6f0370
 
 private:
     AIProcessLow* low;

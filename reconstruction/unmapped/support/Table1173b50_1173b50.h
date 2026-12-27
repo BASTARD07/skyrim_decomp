@@ -1,11 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; engine names through the included headers).
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
-// Resource1173b50, ResourcePtr1173b50, Value1173b50, Entry1173b50, Table1173b50: GUESS(low) STANDIN
-// AddRef, refCount, Release, a_other, object, resource, unk08, unk10, key, value, next, Hash1173b50, a_hash, a_key, Find, a_value, unk00, capacity, last, unk20, entries, hash, found, entry: GUESS(low)
+// Resource1173b50, ResourcePtr1173b50, Value1173b50, Table1173b50: GUESS(low) STANDIN
+// AddRef, refCount, Release, a_other, object, resource, unk08, unk10, Find, a_key, a_value, hash, found, entry, key: GUESS(low)
+// BSTHashMap, BSTScatterTableKernel, Entry, value, next, table, entries, capacity, sentinel, HashKey: from the included header, labelled there
 #pragma once
 
-#include <cstddef>
+#include "../../bscore/BSTScatterTableKernel_640b30.h"
+
 #include <cstdint>
 #include <intrin.h>
 
@@ -50,7 +52,8 @@ public:
     Resource1173b50* object;  // 00
 };
 
-// What the table keeps under a number.
+// What the table keeps under a number. The merged Value_11736b0 (unmapped/support/ScatterTableTraits_11736b0.h) has the same layout; its
+// assignment is a function that is only declared, and here the assignment is part of the compared code.
 struct Value1173b50
 {
     ResourcePtr1173b50 resource;  // 00
@@ -58,28 +61,11 @@ struct Value1173b50
     std::uint32_t      unk10;     // 10
 };
 
-// One place of the table.
-struct Entry1173b50
-{
-    std::uint32_t key;    // 00
-    Value1173b50  value;  // 08
-    Entry1173b50* next;   // 20
-};
-static_assert(sizeof(Entry1173b50) == 0x28, "Entry1173b50 size");
-
-void Hash1173b50(std::uint32_t* a_hash, std::uint32_t a_key);  // callee at 0xce2570
-
-// A table of those values. Partial view.
-class Table1173b50
+// A table of those values. It adds only this lookup: the merged GetAt finds the entry first and copies its value afterwards, this
+// function copies while it walks the chain.
+class Table1173b50 : public BSTHashMap<std::uint32_t, Value1173b50>
 {
 public:
     bool Find(const std::uint32_t& a_key, Value1173b50& a_value) const;  // compared: 0x1173b50
-
-    std::uint8_t  unk00[0xC];  // 00
-    std::uint32_t capacity;    // 0C, a power of two
-    std::uint64_t unk10;  // 10
-    Entry1173b50* last;        // 18, ends every chain
-    std::uint64_t unk20;    // 20
-    Entry1173b50* entries;  // 28
 };
-static_assert(offsetof(Table1173b50, entries) == 0x28, "Table1173b50::entries offset");
+static_assert(sizeof(BSTScatterTableKernel<std::uint32_t, Value1173b50>::Entry) == 0x28, "table entry size");

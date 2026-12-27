@@ -6,7 +6,8 @@
 // 0x815db0 ObstacleTime815db0::ObstacleTime815db0
 #include "ObstacleTime815db0_815db0.h"
 
-// Looks up the obstacle on the triangle and turns its time stamp into the time of the game.
+// Looks up the obstacle on the triangle and turns the time it last moved into the time of the game. guess: the one clock counts
+// milliseconds, the other one seconds.
 ObstacleTime815db0::ObstacleTime815db0(const BSNavmesh4f4bf0& a_mesh, std::uint16_t a_triangle) :
     time(-FLT_MAX)
 {

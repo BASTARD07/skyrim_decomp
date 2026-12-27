@@ -2,16 +2,16 @@
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: the part after the first call repeats Job_Face_morphing of the merged unmapped/support/FreeFunction_6e6250.cpp.
+// Adapted bodies: the lookup of the list, the scope and the last three calls repeat Job_Face_morphing of the merged unmapped/support/FreeFunction_6e6250.cpp.
 // 0x6e58a0 Function6e58a0
 #include "FreeFunction_6e58a0.h"
 
-// Lets the script machine put its jobs on their job list, then submits the list, finishes it and clears it.
+// Empties a queue of the script machine, lets the machine put its jobs on their job list, then submits the list, finishes it and clears it.
 void Function6e58a0(void*)
 {
-    g_21a36e0->Function9d8520(0.5f);
+    g_21a36e0->DrainPostRenderQueue(kQueueBudget);
     BSTSmartPointer<BSScript::IVirtualMachine> machine;
-    machine = g_21a36e0->impl;
+    machine = g_21a36e0->impl;  // assigned, because the merged pointer class has no counting copy constructor
     JobList* const list = GetJobListByIndex(kScriptJobList);
     {
         JobScope scope(list);

@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: the function repeats Function5f4380 of the merged unmapped/support/FreeFunction_5f4380.cpp, with one more number for the platform.
+// Adapted bodies: the function repeats Function5f4380 of the merged unmapped/support/FreeFunction_5f4380.cpp, with one more number for the platform; it records the request through Function5f7140 and not through Register_5f72e0.
 // 0x5f4500 SendRequest_5f4500
 #include "FreeFunction_5f4500.h"
 
@@ -16,7 +16,8 @@ std::int64_t SendRequest_5f4500(Manager_5f4380* a_self, std::uint32_t a_code, co
     const RequestData_5f4380 data(a_input);
     const std::int64_t       handle = (g_platform_31e0138->*a_method)(data, a_number, &OnResult_5f9ea0);
     if (handle != -1) {
-        Function5f7140(&a_self->sub08, a_code, a_input, handle);
+        // the merged callee names its parameters by their size only: the last one is the number of the request
+        Function5f7140(reinterpret_cast<Queue5f7140*>(&a_self->sub08), a_code, const_cast<void*>(a_input), reinterpret_cast<void*>(handle));
     } else {
         OnError_5f6f50(a_self, a_code, a_input, 2);
     }
