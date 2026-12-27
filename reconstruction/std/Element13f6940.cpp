@@ -13,11 +13,15 @@
 #include "Element13f6940.h"
 
 // Moves a full vector to a larger block when an element is added without arguments.
-template class std::vector<Element13f6940, StdAllocator12dba20<Element13f6940>>;
+// noinline: the game has this member of the standard library out of line at 0x1402670, and _Emplace_reallocate calls it there.
+extern template void std::vector<Element13f6940, StdAllocator12dba20<Element13f6940>>::_Change_array(Element13f6940* const, const std::size_t, const std::size_t);
 template Element13f6940* std::vector<Element13f6940, StdAllocator12dba20<Element13f6940>>::_Emplace_reallocate<>(Element13f6940* const);
-template class std::vector<Element140f910, StdAllocator12dba20<Element140f910>>;
+// noinline: the game has this member of the standard library out of line at 0x1411bd0, and _Emplace_reallocate calls it there.
+extern template void std::vector<Element140f910, StdAllocator12dba20<Element140f910>>::_Change_array(Element140f910* const, const std::size_t, const std::size_t);
 template Element140f910* std::vector<Element140f910, StdAllocator12dba20<Element140f910>>::_Emplace_reallocate<>(Element140f910* const);
-template class std::vector<Element14508d0, StdAllocator12dba20<Element14508d0>>;
+// noinline: the game has this member of the standard library out of line at 0x14555f0, and _Emplace_reallocate calls it there.
+extern template void std::vector<Element14508d0, StdAllocator12dba20<Element14508d0>>::_Change_array(Element14508d0* const, const std::size_t, const std::size_t);
 template Element14508d0* std::vector<Element14508d0, StdAllocator12dba20<Element14508d0>>::_Emplace_reallocate<>(Element14508d0* const);
-template class std::vector<Element1450fd0, StdAllocator12dba20<Element1450fd0>>;
+// noinline: the game has this member of the standard library out of line at 0x1455800, and _Emplace_reallocate calls it there.
+extern template void std::vector<Element1450fd0, StdAllocator12dba20<Element1450fd0>>::_Change_array(Element1450fd0* const, const std::size_t, const std::size_t);
 template Element1450fd0* std::vector<Element1450fd0, StdAllocator12dba20<Element1450fd0>>::_Emplace_reallocate<>(Element1450fd0* const);

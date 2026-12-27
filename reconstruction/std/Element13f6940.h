@@ -19,14 +19,14 @@
 // The merged item of this size, with a constructor of its own.
 struct Part13f6940 : Item5A8
 {
-    // noexcept: the callee at 0x134ddb0 calls nothing and has no exception data, so it cannot fail; there is no terminate state to name
+    // noexcept: a guess; the constructor only gives the members of this item their first values, which cannot fail
     Part13f6940() noexcept;  // callee at 0x134ddb0, declared only
 };
 
 // The merged item of this size, with a constructor of its own.
 struct Part14508d0 : Item5618
 {
-    // noexcept: the callee at 0x12a1310 calls nothing and has no exception data, so it cannot fail; there is no terminate state to name
+    // noexcept: a guess; the constructor only gives the members of this item their first values, which cannot fail
     Part14508d0() noexcept;  // callee at 0x12a1310, declared only
 };
 
