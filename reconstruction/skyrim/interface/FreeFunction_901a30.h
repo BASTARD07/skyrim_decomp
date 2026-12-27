@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information and strings; community declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (the image's RTTI and strings; community declarations and CrashLogger PDB names through skyrim/interface/IMenu.h, FxDelegateArgs_924f20.h, GFxValue_918c30.h and unmapped/support/Inventory3DManager_93d7b0.h, labelled there; the pinned image listing).
 // Code origin: written from the pinned image listing; Function901a30 is the model, and Function911ac0, Function92fd90 and Function944b60 repeat its body for other menus.
 // Adapted bodies: Function911ac0, Function92fd90 and Function944b60, after Function901a30 of this unit.
 // SPDX-License-Identifier: CC0-1.0

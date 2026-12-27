@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers, CrashLogger and sibling symbol names through the included header).
+// Source exposure: mixed (the pinned image listing; community headers, CrashLogger and sibling symbol names through skyrim/ai/SweptShape_56b580.h, labelled there).
 // Code origin: written from the pinned image listing over the shapes and shape support functions of skyrim/ai/SweptShape_56b580.h; Function56a600 is the model, and Function56a730, Function56acc0 and Function56adf0 repeat its body for other pairs of shapes.
 // Adapted bodies: Function56a730, Function56acc0 and Function56adf0, after Function56a600 of this unit.
 // SPDX-License-Identifier: CC0-1.0
