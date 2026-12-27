@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original clean-room reconstruction from the pinned image listing; no third-party body adapted.
 // SPDX-License-Identifier: CC0-1.0
 // Function101d5d0: GUESS(low)
