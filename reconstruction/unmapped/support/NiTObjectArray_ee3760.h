@@ -12,8 +12,8 @@
 #include "../../gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h"
 
 // The four arrays hold counted objects of different classes, which are not known; each class below stands in for one.
-// gamebryo/nimain/NiNode_ee1f20.h has a template for such an array whose RemoveAt it marks as external at 0xee3760; with that
-// body the four functions do not come out equal, so the array is declared here.
+// A merged header has a template for such an array and marks its RemoveAt as external at 0xee3760; with that body the
+// four functions do not come out equal, so the array is declared here.
 class Elementee3760 : public NiRefObject
 {
 };

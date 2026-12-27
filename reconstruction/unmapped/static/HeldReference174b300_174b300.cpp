@@ -18,8 +18,8 @@
 // Counted references released when the process ends.
 HeldReference174b300 g_reference31e0208;  // 0x31e0208
 HeldReference174b300 g_reference31e0778;  // 0x31e0778
-// NOTE: merged headers such as bsmain/Main_656c50.h declare this data as the pointer to the player character.
+// NOTE: merged headers declare this data as the pointer to the player character.
 HeldReference174b300 g_player3230778;     // 0x3230778
 HeldReference174b300 g_reference3255c68;  // 0x3255c68
-// NOTE: unmapped/static/ResolvedReference_a6360.h declares this data with a type of its own.
+// NOTE: a merged header declares this data with a type of its own.
 NiPointer<TESObjectREFR> g_reference3244c88;  // 0x3244c88
