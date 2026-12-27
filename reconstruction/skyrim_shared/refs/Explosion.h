@@ -21,7 +21,7 @@
 // ExplosionCasterHolder::ExplosionCasterHolder, ExplosionCasterHolder::operator new, ExplosionCasterHolder::unk00, ExplosionCasterHolder::unk18, a_owner, a_size: GUESS(low)
 // Explosion::hitKeyTime, Explosion::radius, Explosion::imodRadius, Explosion::unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject, TESObjectWEAP: STANDIN EXE_RTTI
-// ReadSavedFormID637ab0, LoadReferenceHandle17a940, LookupByID1e5860, a_buffer, a_formID, a_handle, a_causeID: GUESS(low); callees that are only declared
+// ReadSavedFormID637ab0, LoadReferenceHandle17a940, LookupFormByID, a_buffer, a_formID, a_handle, a_causeID: GUESS(low); callees that are only declared
 // FreeFunction_441fb0: GUESS(low); the name the merged skyrim_shared/actors/FreeFunction_441fb0.h gives it
 // TESObjectREFR::LoadGame, Explosion::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_arg2, a_blameActor, a_cause, a_depleteEnergy, a_doCast, a_dualCast, a_effectStrength, a_effectiveness, a_explosion, a_hostileEffectivenessOnly, a_magnitudeOverride, a_manager, a_noHitEffectArt, a_outCaster, a_reason, a_set, a_source, a_spell, a_target, a_useBaseValueForCost, previous: GUESS(low) STANDIN; placeholder names
@@ -123,7 +123,7 @@ class TESObjectWEAP : public TESBoundObject
 // Callees that are only declared.
 bool        ReadSavedFormID637ab0(BGSLoadGameBuffer* a_buffer, std::uint32_t& a_formID);      // callee at 0x637ab0
 bool        LoadReferenceHandle17a940(BGSLoadGameBuffer* a_buffer, std::uint32_t* a_handle);  // callee at 0x17a940
-TESForm*    LookupByID1e5860(std::uint32_t a_formID);                                         // callee at 0x1e5860
+TESForm*    LookupFormByID(std::uint32_t a_formID);                                         // callee at 0x1e5860
 ActorCause* FreeFunction_441fb0(std::int32_t a_causeID);                                      // callee at 0x441fb0
 
 class TESObjectREFR : public TESForm

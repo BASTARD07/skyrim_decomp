@@ -25,7 +25,7 @@ inline TESObjectWEAP* ReadWeapon(BGSLoadGameBuffer* a_buffer)
 {
     std::uint32_t formID = 0;
     ReadSavedFormID637ab0(a_buffer, formID);
-    return dynamic_cast<TESObjectWEAP*>(LookupByID1e5860(formID));
+    return dynamic_cast<TESObjectWEAP*>(LookupFormByID(formID));
 }
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
