@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c6b8273e1979048235a5d1005664eda063e25b3c0b63f473b93f02f32399af8c",
+        "object_sha256": "17e52298d6ae2d6ee1b28fe3a90cb31d7908b7b61774375db357c0aa1d2ff23d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/unmapped/support/Account_12a3ca0.h",
+          "reconstruction/unmapped/support/BSStringT_5f8e60.h",
           "reconstruction/unmapped/support/BSUserContent.h",
           "reconstruction/unmapped/support/Obj12bdab0_12bdab0.h",
           "reconstruction/unmapped/support/Obj12bdab0_12c02c0.cpp",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cc594233a5ddd7cd6f1419396eb31edd68b85779",
+    "base_sha": "5b41e49f0f0578e0176d6d0cc45d24e0d5a39580",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "a98462583cf8c14c42e889f1802b71ab68f19bb8",
+    "head_sha": "aa34954e035e4067382b55b40f5b07e025c1568c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52127031439,
+    "run_id": 52142457201,
     "rva": "0x12c02c0",
     "schema": 2,
-    "source_sha256": "4c9b2173287ddd291453e717e1d6c07ca0dc38949b09b31f44c80933078e4c92",
+    "source_sha256": "1a9bcd19ffb4704b86640fdc38be5d7825381db8fb2014affc71ef3b37ba326a",
     "status": "pass",
     "symbols": [
       "?Start12c02c0@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "057e41d13eeaaed0e8902fa6672de0fc00a26be51974f12c16a870e206febc8b",
           "code_sections": 5,
-          "object_sha256": "c6b8273e1979048235a5d1005664eda063e25b3c0b63f473b93f02f32399af8c"
+          "object_sha256": "17e52298d6ae2d6ee1b28fe3a90cb31d7908b7b61774375db357c0aa1d2ff23d"
         },
         "comparator": {
           "source_sha256": "9d3c835aa1492d8cb67a8ae3cd953413c1063b91b2b3f4a3d457e94e41afc413",
@@ -195,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Obj12bdab0_12c02c0.cpp",
-          "source_revision": "4c9b2173287ddd291453e717e1d6c07ca0dc38949b09b31f44c80933078e4c92"
+          "source_revision": "1a9bcd19ffb4704b86640fdc38be5d7825381db8fb2014affc71ef3b37ba326a"
         },
         "symbol_map_sha256": "2a0f041c09cb71f9b2bc42f6a83cc2ede759233c379f166894122a67ae1edac0",
         "target": {
@@ -208,11 +209,12 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Obj12bdab0_12c02c0.cpp",
-    "digest": "4c9b2173287ddd291453e717e1d6c07ca0dc38949b09b31f44c80933078e4c92",
+    "digest": "1a9bcd19ffb4704b86640fdc38be5d7825381db8fb2014affc71ef3b37ba326a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/unmapped/support/Account_12a3ca0.h",
+      "reconstruction/unmapped/support/BSStringT_5f8e60.h",
       "reconstruction/unmapped/support/BSUserContent.h",
       "reconstruction/unmapped/support/Obj12bdab0_12bdab0.h",
       "reconstruction/unmapped/support/Obj12bdab0_12c02c0.cpp",
