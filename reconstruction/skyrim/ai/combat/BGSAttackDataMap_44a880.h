@@ -1,12 +1,13 @@
 // Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTScatterTable.h; the pinned image listing; through gamebryo/nimain/NiPointer_4cb130.h).
-// Code origin: original declarations from the pinned image listing; BGSAttackData::operator new adapted in part from the sibling body cited below; names as labelled below.
+// Code origin: original declarations from the pinned image listing; BGSAttackData::operator new and AttackDataTable::GetAt adapted from the sibling bodies cited below; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 (similar body: Iterator::operator++, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_4_f4.cpp:287 BGSAttackData::operator new (operatornew in the origin check; CC0-1.0)
-// Adapted bodies: BGSAttackData::operator new
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:800 AttackDataTable::GetAt, through the merged bscore/BSTHashMap_3dad50.h (CC0-1.0)
+// Adapted bodies: BGSAttackData::operator new and AttackDataTable::GetAt (in this header), BGSAttackDataMap::Copy (in the .cpp)
 // TESRace, SpellItem, BGSKeyword, AttackData, damageMult, attackChance, attackSpell, attackAngle, strikeAngle, staggerOffset, attackType, knockDown, recoveryTime, staminaMult, BGSAttackData, event, BGSAttackDataMap, attackDataMap, defaultDataRace, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Iterator, entry, Begin, SetAt, Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// found, it, previous, unk10, unk34, a_rhs, a_size, AttackDataTableTraits, AttackDataTable, last, FindUsed, a_first, a_last, End, a_key, a_value, a_other: GUESS(low)
+// Iterator, entry, Begin, GetAt, SetAt, Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// found, it, a_iter, previous, unk10, unk34, a_rhs, a_size, AttackDataTableTraits, AttackDataTable, last, FindUsed, a_first, a_last, End, a_key, a_value, a_other: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 // data: GUESS(low)
 // Allocate, BSTScatterTable, NoOpPreviousValueFunctor, ScatterTableCRCHash, ScatterTableEntry, ScatterTableHeapStorage, Value, pNext, pTable: from bscore/BSTScatterTable.h, labelled there
@@ -116,6 +117,14 @@ public:
             it.entry = FindUsed(kStorage.pTable, it.last);
         }
         return it;
+    }
+
+    // Copies the value an iterator stands at. Without an entry nothing is copied.
+    void GetAt(const Iterator& a_iter, NiPointer<BGSAttackData>& a_value) const
+    {
+        if (a_iter.entry) {
+            a_value = a_iter.entry->Value;
+        }
     }
 
     void SetAt(const BSFixedString& a_key, const NiPointer<BGSAttackData>& a_value)
