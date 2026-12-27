@@ -16,6 +16,7 @@ public:
     {
         unsigned ReadCount();  // 0x637e10
         void ReadData(void* dest, unsigned size, unsigned swapSize);  // 0x637e70
+        bool ReadFormID(std::uint32_t& a_formID);  // 0x637ab0
     };
 
     struct Record : Obj5ec460
