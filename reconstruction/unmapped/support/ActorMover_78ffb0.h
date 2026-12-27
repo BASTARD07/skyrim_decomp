@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; TESObjectREFR_785fe0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // ActorMover::sub_1406E7860: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorMover, ActorMover::Function78fd60: GUESS(low)
 // a_actor, a_speed, a_arg, a_pos, a_cell, a_world, cell: GUESS(low)

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; TESObjectREFR_785fe0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x78ffb0 ActorMover::sub_1406E7860
 // CI hash: 0x78ffb0 ?sub_1406E7860@ActorMover@@QEAAXPEAVTESObjectREFR@@MPEAX@Z
