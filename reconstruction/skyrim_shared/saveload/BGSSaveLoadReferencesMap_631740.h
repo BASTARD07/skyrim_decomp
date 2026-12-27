@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_c_o2.cpp:481
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_c_f4.cpp:169 resembles BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiPoint3::NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace, BGSSaveLoadReferencesMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // TESWorldSpace::GetKeyForWorldCoord: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESWorldSpace::GetCellByPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESForm: from skyrim_shared/forms/TESForm.h, labelled there
 // BGSCellFormIDArrayMap::AddReference, BGSSaveLoadReferencesMap::AddReference, BGSSaveLoadReferencesMap::AddMovedReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FormIDArray, FormIDArray::QItems, FormIDArray::Find, FormIDArray::RemoveFast, FormIDTableTraits, FormIDTableTraits::KeyType, FormIDTableTraits::ValueType, FormIDTableTraits::EntryType, FormIDTableTraits::HashPolicy, FormIDTableTraits::StorageType, DestroyFormIDEntry, FormIDTable, Clear, FormIDArrayTable: GUESS(low)
 // BGSCellFormIDArrayMap, BGSCellFormIDArrayMap::Clear, BGSCellFormIDArrayMap::RemoveReference, BGSCellFormIDArrayMap::table, CellMapTable, BGSSaveLoadReferencesMap::RemoveReference, BGSSaveLoadReferencesMap::CollectCellReferences, BGSSaveLoadReferencesMap::Clear, BGSSaveLoadReferencesMap::interiors, BGSSaveLoadReferencesMap::worldspaces: GUESS(low)
@@ -18,6 +19,7 @@
 #pragma once
 
 #include "BGSSaveLoadChangesMap_613570.h"
+#include "../forms/TESForm.h"
 #include "../../bscore/BSTArray_ce0a20.h"
 
 #include <cstddef>
@@ -37,7 +39,7 @@ struct NiPoint3
 class TESObjectCELL;
 class BGSConstructFormsInAllFilesMap;
 
-class TESWorldSpace
+class TESWorldSpace : public TESForm
 {
 public:
     // Packs the grid coordinates of the cell at a position into one number.

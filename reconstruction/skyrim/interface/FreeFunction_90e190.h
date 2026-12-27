@@ -10,7 +10,8 @@
 // kMaxWordLength, kWordSize, kMaxArguments, kForEachRefLength, kNotFound: GUESS(low)
 // g_wordDelimiters20ba870, g_textForEachRef1970bc8, g_textSemicolon1970bd4, g_textSpaceSemicolon1970bd8, g_textPercent17e0428, g_textCloseParen1b5a664: GUESS(low); data named after its use, with its address
 // g_array_3256038: GUESS(low); the name that unmapped/support/Elementb46d0.cpp gives to the same array
-// BSString, _data, BSTArray_ce0cb0: from bscore/BSString.h, bscore/BSTArray_ce0cb0.h, labelled there
+// BSString, _data: from bscore/BSString.h, labelled there
+// BSTArray_ce0cb0: from bscore/BSTArray_ce0cb0.h, labelled there
 // Elementb46d0, argumentCount, isCommand, lineCount, name: from unmapped/support/Elementb46d0.h, labelled there
 // RecordUpdates: from leaves/RecordUpdates.h, labelled there
 // IsWhitespace_ce7660: GUESS(low)
@@ -31,7 +32,7 @@ constexpr int           kMaxArguments = 9;
 constexpr std::size_t   kForEachRefLength = 11;
 constexpr std::uint32_t kNotFound = 0xFFFFFFFF;
 
-extern BSTArray_ce0cb0<Elementb46d0> g_array_3256038;  // data at 0x3256038; the macros of the console
+extern BSTArray_ce0cb0<Elementb46d0> g_array_3256038;  // data at 0x3256038; guess: the macros of the console
 
 extern const char* g_wordDelimiters20ba870;        // data at 0x20ba870
 extern const char  g_textForEachRef1970bc8[];      // data at 0x1970bc8
@@ -97,5 +98,5 @@ inline std::uint32_t FindMacro(const char* a_name, bool a_findCommands)
     });
 }
 
-// Expands the macros of the console in the input into the output; returns how many it has expanded.
+// guess: expands the macros of the console in the input into the output; returns how many it has expanded.
 std::uint32_t ProcessMacros(const char* a_input, char* a_output, std::uint32_t a_outputSize);  // compared: 0x90e190

@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Elementb46d0, Elementb46d0::~Elementb46d0, Elementb46d0::name: GUESS(low)
 // Elementb46d0::text, Elementb46d0::argumentCount, Elementb46d0::lineCount, Elementb46d0::isCommand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the names with a prefix for the type
+// BSString: from bscore/BSString.h, labelled there
+// BSTArray_ce0cb0: from bscore/BSTArray_ce0cb0.h, labelled there
 // Adapted bodies: only in the .cpp (the definition of the static array, from its twin 0x7870); this header defines no function.
 #pragma once
 
@@ -11,7 +13,7 @@
 
 #include <cstdint>
 
-// A macro of the console. The teardown at 0x17a4dc0 destroys the elements; it releases the two strings through 0x10d6a0.
+// A macro of the console. guess: the teardown releases the two strings at 0 and 10 through 0x10d6a0. The teardown at 0x17a4dc0 destroys the elements.
 struct Elementb46d0
 {
     ~Elementb46d0();  // declared only

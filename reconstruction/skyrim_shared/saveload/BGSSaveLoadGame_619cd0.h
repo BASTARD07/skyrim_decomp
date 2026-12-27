@@ -16,15 +16,19 @@
 // kCellFormType, kWorldSpaceFormType, kRefPromotedBit, kPersistent, ReferenceInitialData::originalLocationID, ReferenceInitialData::referenceFlags: GUESS(low)
 // FormType, SetFormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Win32FileType: CRASHLOGGER_PDB(59818@2026.10.24)
-// kEmptyBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a mask with the name kEmpty there
+// TESObjectCELL::kEmpty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the mask TESForm::RecordFlags::kEmpty there
 // TESObjectCELL::IsEmpty: GUESS(low)
 // BGSLoadFormData::unk0C, TESObjectCELL::unk20, TESObjectREFR::Slot3B, TESObjectREFR::Slot3C, TESObjectREFR::unk30: GUESS(low); placeholders, purpose unknown
 // g_tes32303b8, g_player3230778, g_zeroPoint331c458, g_format19085a0, g_textCreated1908588, g_textMoved1908590: GUESS(low); data named after its use, with its address
 // uiResult, pForm, eDataType, refData, pRef, bHasLocation, bPersistent, pNewForm, unloadedFormBuffer, apFile, apLoadFormData, apOldFormIDMap, apRef, apCell, abIncludeBuffer, arpCell, arpWorld, auiFormID, auiFormType, aChangeFlags, aeType, arBuffer, apData, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_outPos, a_outRot, a_outWorldOrCell, a_fallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiFormType, uiFormID, newChanges, oldChanges, pCell, pWorld, pSpace, editorLocation, editorAngle, unrevertible, a_rhs, auiCompressedSize: GUESS(low)
-// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, AddMovedReference, a_referenceID, unk08, TESWorldSpace, GetCellByPosition, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
-// AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton, BSHandleRefObject, Function632d80: from skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
+// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, labelled there
+// BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert: from skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, labelled there
+// BGSSaveLoadReferencesMap, AddMovedReference, a_referenceID, unk08, TESWorldSpace, GetCellByPosition, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton: from skyrim_shared/forms/TESForm.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// Function632d80: from unmapped/support/FreeFunction_632d80.h, labelled there
 // Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
 #pragma once
 
@@ -67,12 +71,12 @@ class TESObjectCELL : public TESForm
 {
 public:
     static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
-    static constexpr std::uint32_t kEmptyBit = 13;
+    static constexpr std::uint32_t kEmpty = 1 << 13;
 
     // An indoor cell, which has no worldspace.
     bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
     // The record flag for a cell without content is set.
-    bool IsEmpty() const { return ((formFlags >> kEmptyBit) & 1) != 0; }
+    bool IsEmpty() const { return (formFlags & kEmpty) != 0; }
 
     void RemoveReference(TESObjectREFR* apRef);  // callee at 0x2bfe20
 
@@ -91,7 +95,7 @@ public:
     static bool IsReferenceFormType(std::uint32_t auiFormType);  // callee at 0x2e3a80
 
     bool     GetPermanentlyPersistent() const;  // callee at 0x2e4b10
-    TESForm* Function2f0b40();                  // callee at 0x2f0b40; the base form, or the one a levelled list has picked
+    TESForm* Function2f0b40();                  // callee at 0x2f0b40; guess: the base form, or the one a levelled list has picked
 
     std::uint8_t   unk30[0x30];  // 30
     TESObjectCELL* parentCell;   // 60
@@ -154,6 +158,13 @@ public:
 };
 
 TESForm* CreateFormOfType(std::uint32_t auiFormType);  // callee at 0x1c20f0
+
+extern TES* g_tes32303b8;                  // data at 0x32303b8
+extern PlayerCharacter* g_player3230778;   // data at 0x3230778
+extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
+extern const char g_format19085a0[];       // data at 0x19085a0
+extern const char g_textCreated1908588[];  // data at 0x1908588
+extern const char g_textMoved1908590[];    // data at 0x1908590
 
 // Defined here and not beside the class: of the units that share that header only this one notes moved references.
 inline void BGSSaveLoadReferencesMap::AddMovedReference(std::uint32_t a_referenceID)

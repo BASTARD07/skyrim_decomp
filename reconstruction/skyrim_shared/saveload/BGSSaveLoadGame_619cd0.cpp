@@ -7,20 +7,13 @@
 // Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
 #include "BGSSaveLoadGame_619cd0.h"
 
-extern TES* g_tes32303b8;                  // data at 0x32303b8
-extern PlayerCharacter* g_player3230778;   // data at 0x3230778
-extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
-extern const char g_format19085a0[];       // data at 0x19085a0
-extern const char g_textCreated1908588[];  // data at 0x1908588
-extern const char g_textMoved1908590[];    // data at 0x1908590
-
 constexpr std::uint32_t kCellFormType = 0x3C;
 constexpr FormType      kWorldSpaceFormType = static_cast<FormType>(0x47);
 constexpr std::uint32_t kRefPromotedBit = 25;
 
 // Deals with the initial data of one saved form, before the form itself is loaded. A reference in a loaded cell, or one that
 // is always there, is made at once or left to be built from its plugin file; any other is only noted for its cell or
-// worldspace. A form that does not fit the record is taken away. Returns the size of the initial data in the file.
+// worldspace. A form that does not fit the record is taken away. Returns how many bytes of initial data were read from the file.
 std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFormData* apLoadFormData, BGSSaveLoadFormIDMap* apOldFormIDMap)
 {
     std::uint32_t        uiResult = 0;
@@ -130,10 +123,10 @@ std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFo
                     TESForm*       pSpace = nullptr;
                     TESObjectCELL* pCell = nullptr;
                     if (pRef->GetEditorLocation2(editorLocation, editorAngle, pSpace, nullptr)) {
-                        pCell = static_cast<TESObjectCELL*>(pSpace);
                         if (pSpace->formType == kWorldSpaceFormType) {
-                            // The shared view of TESWorldSpace has no base class, so only this cast reaches it.
-                            pCell = reinterpret_cast<TESWorldSpace*>(pSpace)->GetCellByPosition(editorLocation);
+                            pCell = static_cast<TESWorldSpace*>(pSpace)->GetCellByPosition(editorLocation);
+                        } else {
+                            pCell = static_cast<TESObjectCELL*>(pSpace);
                         }
                     }
                     if (!pCell || !g_tes32303b8->IsCellLoaded(pCell, false)) {
