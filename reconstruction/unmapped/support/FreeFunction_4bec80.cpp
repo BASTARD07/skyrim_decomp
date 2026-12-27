@@ -1,13 +1,12 @@
-// Source exposure: mixed (f4_decomp sibling decompilation; the pinned image listing; through FreeFunction_4bec80.h, labelled there).
-// Code origin: adapted from those units, for the scratch-heap array.
+// Source exposure: mixed (this project's units for 0x11ddf30 and 0x4bebd0, which follow the public Fallout 4 sibling decompilation; the pinned image listing; through FreeFunction_4bec80.h, labelled there).
+// Code origin: adapted from those two units, for the scratch-heap array.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:15
-// CI hash: 0x4bec80 ?ArrayQuickSortRecursive@@YAXAEAUScrapIndexArray4bebd0@@AEBUArrayQuickSortFunctor@@II@Z
-// Adapted bodies: ArrayQuickSortRecursive follows the function of that name in skyrim_shared/pathfinding/FreeFunction_11ddf30.cpp, and ArrayPartitionRecursive, Swap and At follow FreeFunction_4bebd0.cpp (from momusdigital/f4_decomp@ac7151ed, CC0-1.0).
-// 0x4bec80 ArrayQuickSortRecursive
-// Adapted bodies: ArrayQuickSortRecursive is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_9_f4.cpp:136
+// CI hash: 0x4bec80 ?ArrayQuickSortRecursive@@YAXAEAUScrapIndexArray4bebd0@@AEBUArrayQuickSortFunctor@@II@Z
+// Adapted bodies: ArrayQuickSortRecursive, from skyrim_shared/pathfinding/FreeFunction_11ddf30.cpp, and ArrayPartitionRecursive, Swap and At, from unmapped/support/FreeFunction_4bebd0.cpp. Both units took them from the two cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// 0x4bec80 ArrayQuickSortRecursive
 #include "FreeFunction_4bec80.h"
 
 // The number at a place of the array.

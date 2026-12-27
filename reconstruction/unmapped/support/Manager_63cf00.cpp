@@ -53,6 +53,7 @@ inline const char* NormalizePath(const char* a_name, char* a_buffer)
 class CacheESMOp : public BSResource::CacheDrive::Op
 {
 public:
+    // Hands the path and the place of the file to the operation it is based on.
     CacheESMOp(const BSFixedString& a_path, BSResource::Location& a_location) :
         Op(a_path, a_location)
     {}
