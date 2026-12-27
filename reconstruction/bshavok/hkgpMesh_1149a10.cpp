@@ -12,7 +12,6 @@
 // An edge that is already linked counts as bound.
 bool hkgpMesh::bindEdge(hkgpMeshBase::Edge a_edge, bool a_onlyToNaked, bool a_mustMatch)
 {
-    constexpr std::int32_t kBufferSize = 512;
     constexpr std::int32_t kAssertSeverity = 3;
     constexpr std::int32_t kUnmatchedEdgeId = 0x1fb636c8;
     constexpr std::int32_t kSourceLine = 2365;
@@ -23,7 +22,7 @@ bool hkgpMesh::bindEdge(hkgpMeshBase::Edge a_edge, bool a_onlyToNaked, bool a_mu
         for (hkgpMeshBase::Triangle* triangle = m_triangles.m_last; triangle; triangle = triangle->m_next) {
             for (int i = 0; i < 3; ++i) {
                 const hkgpMeshBase::Edge opposite(triangle, i);
-                // NOTE: original reads the links and the corners here without the helpers of the edge.
+                // guess: the library spells these reads out here instead of calling the helpers of the edge.
                 if ((!a_onlyToNaked || (opposite.m_triangle->m_links[opposite.m_index] & ~hkgpMeshBase::Edge::kIndexMask) == 0) &&
                     opposite.m_triangle->m_vertices[hkgpMeshBase::Edge::nextIndex(opposite.m_index)] == start &&
                     opposite.m_triangle->m_vertices[opposite.m_index] == end) {

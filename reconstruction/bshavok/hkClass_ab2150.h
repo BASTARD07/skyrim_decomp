@@ -2,8 +2,11 @@
 // Code origin: declarations follow the cited sibling; offsets and sizes come from the pinned image listing and the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // hkOArchive: EXE_RTTI
-// hkClass, hkClassMember, hkClassEnum, hkClassEnum::Item, hkFlags, hkClassMemberTypeProperties, m_name, m_parent, m_objectSize, m_numImplementedInterfaces, m_declaredEnums, m_numDeclaredEnums, m_declaredMembers, m_numDeclaredMembers, m_class, m_enum, m_type, m_subtype, m_cArraySize, m_flags, m_offset, m_attributes, m_items, m_numItems: CRASHLOGGER_PDB(59818@2026.10.24)
-// getClassMemberTypeProperties, getParent: CRASHLOGGER_PDB(59818@2026.10.24); declared in the merged units of those functions
+// hkClass, hkClassMember, hkClassEnum, hkClassEnum::Item, m_name, m_parent, m_objectSize, m_numImplementedInterfaces, m_declaredEnums, m_numDeclaredEnums, m_declaredMembers, m_numDeclaredMembers, m_class, m_enum, m_type, m_subtype, m_cArraySize, m_flags, m_offset, m_attributes, m_items, m_numItems: CRASHLOGGER_PDB(59818@2026.10.24)
+// getClassMemberTypeProperties: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkClassMemberTypeProperties: GUESS(low); as bshavok/hkClassMember_ab1570.h labels it
+// getParent: GUESS(low); as bshavok/hkClass.h names it
+// Bases left out: hkOArchive (hkReferencedObject)
 // writeSignature, getClass, hasClass, hasEnumClass, TYPE_VOID, TYPE_ZERO, TYPE_POINTER, TYPE_ENUM, TYPE_FLAGS, SERIALIZE_IGNORED, m_size, m_writer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Write32, WriteRaw, WriteSignature: GUESS(low); as declared in bshavok/hkClassEnum_ab7660.h
 // Write16, getEnumClass, Type, FlagValues, m_swapBytes, memSizeAndFlags, referenceCount, unk0C, unk12, unk00, a_writer, a_swapBytes, a_value, a_data, a_size, a_index: GUESS(low)
@@ -112,7 +115,7 @@ public:
     // Writes everything about the layout of the class that decides whether saved data still fits it.
     void writeSignature(hkStreamWriter* a_writer) const;  // compared: 0xab2150
 
-    hkClass* getParent() const;  // callee at 0xab16d0
+    hkClass* getParent() const;  // callee at 0xab16d0, merged as FieldLeafab16d0::Read
 
     const char*          m_name;                      // 00
     const hkClass*       m_parent;                    // 08

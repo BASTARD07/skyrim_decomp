@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkgpMesh, hkgpMeshBase, Edge: from bshavok/hkgpMesh_1149b70.h, labelled there
 // hkErrStream, hkError, g_hkError, Message, hkOstream: from bshavok/Objcc6720_cc6720.h, labelled there
-// kUnmatchedEdgeId, kAssertSeverity, kSourceLine, kBufferSize, g_text1a99250, g_text1a992e8: GUESS(low)
+// kUnmatchedEdgeId, kAssertSeverity, kSourceLine, g_text1a99250, g_text1a992e8: GUESS(low)
 #pragma once
 
 #include "bshavok/Objcc6720_cc6720.h"

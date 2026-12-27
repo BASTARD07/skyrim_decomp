@@ -32,6 +32,7 @@ void hkgpAbstractMesh<EDGE, VERTEX, TRIANGLE, ALLOCATOR>::EdgeIterator::next()
         do {
             m_edge = m_edge.next();
         } while (m_edge.index() && !m_edge.isMaster());
+        // NOTE: original tests the master edge again although the loop above has settled it; the sibling has the same test.
         if (m_edge.index() == 0 || !m_edge.isMaster()) {
             m_edge = EDGE(m_edge.triangle()->m_next, 0);
             if (m_edge.isValid() && m_edge.isMaster()) {

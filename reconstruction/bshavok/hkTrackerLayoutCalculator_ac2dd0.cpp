@@ -2,10 +2,10 @@
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
-// 0xac2dd0 hkTrackerLayoutCalculator_ac2dd0::calcMembers
-// CI hash: 0xac2dd0 ?calcMembers@hkTrackerLayoutCalculator_ac2dd0@@QEAAXPEBVhkTrackerTypeTreeNode@@_KAEAU?$hkTrackerArray@UhkTrackerMember@@@@HH@Z
-// 0xac3ee0 hkTrackerLayoutCalculator_ac2dd0::_calcMemberNames
-// CI hash: 0xac3ee0 ?_calcMemberNames@hkTrackerLayoutCalculator_ac2dd0@@QEAAXPEBVhkTrackerTypeTreeNode@@AEAVhkStringBuf@@AEAU?$hkArray@D@@AEAU?$hkArray@H@@@Z
+// 0xac2dd0 hkTrackerLayoutCalculator::calcMembers
+// CI hash: 0xac2dd0 ?calcMembers@hkTrackerLayoutCalculator@@QEAAXPEBVhkTrackerTypeTreeNode@@_KAEAU?$hkTrackerArray@UhkTrackerMember@@@@HH@Z
+// 0xac3ee0 hkTrackerLayoutCalculator::_calcMemberNames
+// CI hash: 0xac3ee0 ?_calcMemberNames@hkTrackerLayoutCalculator@@QEAAXPEBVhkTrackerTypeTreeNode@@AEAVhkStringBuf@@AEAU?$hkArray@D@@AEAU?$hkArray@H@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_d_o2.cpp:322
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_e_o2.cpp:183
 // Adapted bodies: calcMembers and _calcMemberNames follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
@@ -13,8 +13,10 @@
 // Other labels: hkTrackerLayoutCalculator_ac2dd0.h.
 #include "hkTrackerLayoutCalculator_ac2dd0.h"
 
+// New members are added with the free, forced inline ExpandOne of hkArray_bb1150.h; with the member of hkTrackerArray,
+// which is left to the compiler, the listing walk does not compare exact.
 // A type that is not known is one member; classes and arrays are walked, pointers are listed as they are.
-void hkTrackerLayoutCalculator_ac2dd0::calcMembers(const hkTrackerTypeTreeNode* type, std::size_t size,
+void hkTrackerLayoutCalculator::calcMembers(const hkTrackerTypeTreeNode* type, std::size_t size,
     hkTrackerArray<hkTrackerMember>& membersOut, std::int32_t baseIndex, std::int32_t flags)
 {
     if (!type) {
@@ -65,7 +67,7 @@ void hkTrackerLayoutCalculator_ac2dd0::calcMembers(const hkTrackerTypeTreeNode* 
 }
 
 // The path grows by a member name or an index on the way down and is cut back afterwards.
-void hkTrackerLayoutCalculator_ac2dd0::_calcMemberNames(const hkTrackerTypeTreeNode* type, hkStringBuf& baseName, hkArray<char>& buffer,
+void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* type, hkStringBuf& baseName, hkArray<char>& buffer,
     hkArray<std::int32_t>& namesOffset)
 {
     if (!type) {

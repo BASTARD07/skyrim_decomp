@@ -8,7 +8,7 @@
 // i: GUESS(low)
 #include "hkgpJobQueue_1162590.h"
 
-// Sends every extra thread a job that tells it to end, waits for the threads and frees what the queue owns.
+// Sends one end job for each thread in the list, waits for the threads and frees what the queue owns.
 hkgpJobQueue::~hkgpJobQueue()
 {
     if (m_threads._size > 1) {

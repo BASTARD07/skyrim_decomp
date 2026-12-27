@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkVersionPatchManager, UidFromClassVersion, PatchType, PATCH_DEPENDS, DependsPatch, ComponentPatch, PatchInfo, oldName, newName, oldVersion, newVersion, component, numComponent, name, version, type, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // getClassVersion, m_uidFromClassVersion, m_patches, m_patchIndexFromUid, UidMap, UidItem, uid, index, HeapArray, m_items, insert, hkDataWorld, hkDataClassImpl, newClass, newObject, newArray, getType, getContents, findAllClasses, findClass, getWorld, getName, getVersion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkPointerMap, getWithDefault, setAllDependeciesToDo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkPointerMap, getWithDefault, setAllDependeciesToDo, UidItem::operator==, rhs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkPointerMapStorage, m_map, a_key, a_default, a_item, a_name, a_version: GUESS(low)
 // GetWithDefault, data, numElems, hashMod: GUESS(low); as in hkPointerMap_acaf10.h
 // hkArray, hkReferencedObject: from the included headers, labelled there
@@ -50,7 +50,7 @@ struct UidItem
     std::int32_t  index;  // 08
 
     // Two items are the same when they are about the same class and version.
-    bool operator==(UidItem a_item) const { return uid == a_item.uid; }
+    bool operator==(UidItem rhs) const { return uid == rhs.uid; }
 };
 static_assert(sizeof(UidItem) == 0x10, "UidItem size");
 
@@ -119,7 +119,8 @@ public:
         std::int32_t          numComponent;  // 20
     };
 
-    // The number of a class in one version.
+    // The number of a class in one version. The merged Ownerc73700 declares the function at this address without
+    // parameters.
     std::uint64_t getClassVersion(const char* a_name, std::int32_t a_version) const;  // callee at 0xc73700
 
     UidFromClassVersion*      m_uidFromClassVersion;  // 10

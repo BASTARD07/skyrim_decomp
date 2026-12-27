@@ -6,37 +6,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414b0000_a_f4_mhkdisablemathconstructors.cpp:207 resembles hkCriticalSection::~hkCriticalSection (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkgpJobQueue, waitForCompletion, hkCriticalSection, hkSemaphore, hkThread, m_threads, m_jobsLock, m_newJobEvent, m_endJobEvent, m_endThreadEvent, m_jobs, IJob: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // section, m_semaphore, m_thread: from the merged headers named at the classes, labelled there
-// hkQueueArray1162590, T, acquire, kEndThreadJob, a_count, a_block, m_storage, unk08, EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection, a_section: GUESS(low)
+// hkOwningArray: from bshavok/hkOwningArray.h, labelled there
+// acquire, kEndThreadJob, a_count, a_block, m_storage, unk08, EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection, a_section: GUESS(low)
 // release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/ContainerArray.h"
+#include "bshavok/hkOwningArray.h"
 #include "bshavok/hkMemoryRouter_c467a0.h"
 #include "generated/crashlogger_pdb/types/RTL_CRITICAL_SECTION.h"
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(RTL_CRITICAL_SECTION* a_section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(RTL_CRITICAL_SECTION* a_section);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(RTL_CRITICAL_SECTION* a_section);
-
-// An array that gives its storage back when it is destroyed and is left empty.
-// NOTE: bshavok/hkgpConvexHull_10f1130.h has HeapArray with this destructor, but it declares its own partial hkgpConvexHull,
-// which clashes with the one of bshavok/hkgpConvexHull_10f3e00.h, and it has no PushBack.
-template <class T>
-struct hkQueueArray1162590 : public ContainerArray<T>
-{
-    ~hkQueueArray1162590()
-    {
-        this->_size = 0;
-        if (this->_capacityAndFlags >= 0) {
-            this->FreeStorage();
-        }
-        this->_data = nullptr;
-        this->_capacityAndFlags = ContainerArray<T>::kNotOwned;
-    }
-};
 
 // The library's lock object, taken from the heap; bshavok/hkReferencedObjectLock_aa2d00.h declares it with its constructor.
 class hkCriticalSection
@@ -77,7 +61,8 @@ public:
     std::uint8_t unk08[8];  // 08
 };
 
-// A queue of jobs that are worked off by its own threads.
+// Partial view: a queue of jobs that are worked off by its own threads. unmapped/support/FreeFunction_11627f0.h reads a member
+// at 0x80, behind the last one declared here.
 class hkgpJobQueue
 {
 public:
@@ -89,12 +74,12 @@ public:
     ~hkgpJobQueue();
     void waitForCompletion();  // callee at 0x11627f0; unmapped/support/FreeFunction_11627f0.h declares it as Function11627f0
 
-    hkQueueArray1162590<hkThread*> m_threads;       // 00, the first eight places are in the object
+    hkOwningArray<hkThread*> m_threads;       // 00, the first eight places are in the object
     hkThread*                      m_storage[8];    // 10
     hkCriticalSection*             m_jobsLock;      // 50
     hkSemaphore*                   m_newJobEvent;   // 58
     hkSemaphore*                   m_endJobEvent;   // 60
     hkSemaphore*                   m_endThreadEvent;  // 68
-    hkQueueArray1162590<IJob*>     m_jobs;          // 70
+    hkOwningArray<IJob*>     m_jobs;          // 70
 };
 static_assert(offsetof(hkgpJobQueue, m_jobs) == 0x70, "m_jobs offset");

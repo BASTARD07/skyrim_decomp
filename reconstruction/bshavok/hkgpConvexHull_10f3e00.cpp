@@ -15,7 +15,7 @@ void hkgpConvexHull::getSupportingVertex(const hkVector4f& a_direction, hkVector
 {
     hkgpConvexHullImpl* data = impl;
     if (data->m_transposed._size == 0) {
-        hkOwningArray1129160<hkVector4f> vertices;
+        hkOwningArray<hkVector4f> vertices;
         const std::int32_t numVertices = data->m_mesh.m_vertices.m_numUsed;
         vertices.Reserve(numVertices);
         hkVector4f* destination = vertices._data;

@@ -16,7 +16,7 @@ void hkPlaneEquationUtil::walkAlongEdge(VisitedEdge& a_edge, const hkArray<hkVec
         return;
     }
     a_visitedEdges.Append(a_edge);
-    hkOwningArray1129160<IntersectionPoint> nextPoints;
+    hkOwningArray<IntersectionPoint> nextPoints;
     if (isNextIntersectionPoint(a_edge.m_intersectionLineDir, a_planeEquations, a_edge.m_planeA, a_edge.m_planeB,
             a_edge.m_fromPoint->m_location, nextPoints)) {
         hkPushBack(a_vertexCloud, nextPoints._data[0].m_location);

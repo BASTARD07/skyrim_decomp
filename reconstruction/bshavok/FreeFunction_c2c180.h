@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkPackfileHeader, hkPackfileSectionHeader, hkPackfileObject, m_magic, m_userTag, m_fileVersion, m_layoutRules, m_numSections, m_sectionTag, m_dataStart, m_dataSize, m_padding, m_signature, m_type, m_name, strCmp, getClass, getSectionHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetClassByName: GUESS(low); as in hkClassNameRegistry_b2e110.h
-// hkClassNameRegistry, hkBuiltinTypeRegistry, getClassNameRegistry, a_first, a_second, a_name, a_data, a_index, g_typeRegistry3260f70, g_typesSection20c8bd8, FreeFunction_c2c180: GUESS(low)
+// hkClassNameRegistry, hkBuiltinTypeRegistry, getClassNameRegistry, kClassRecordType, kRecordOverhead, a_first, a_second, a_name, a_data, a_index, g_typeRegistry3260f70, g_typesSection20c8bd8, FreeFunction_c2c180: GUESS(low)
 // hkBool, hkString, hkClass: from the included headers, labelled there
 #pragma once
 
@@ -79,6 +79,11 @@ struct hkPackfileObject
     unsigned char m_type;       // 04
     unsigned char m_name[1];    // 05
 };
+
+// The kind of record in that part that describes a class.
+constexpr unsigned char kClassRecordType = 9;
+// The bytes of a record besides its name: the signature, the kind and the end mark of the name.
+constexpr int kRecordOverhead = 6;
 
 // Whether every class that the packfile lists is known here with the same signature.
 hkBool FreeFunction_c2c180(const void* data);  // compared: 0xc2c180

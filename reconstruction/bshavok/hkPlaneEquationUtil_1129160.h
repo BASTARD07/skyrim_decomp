@@ -2,10 +2,13 @@
 // Code origin: adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_2_f4.cpp:175 (the edges, corners and the walk)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:11226 (the search over a range; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141980b60.cpp:19 (the vector assignment; CC0-1.0)
 // Adapted bodies: hkPlaneEquationUtil::VisitedEdge::operator==, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkPlaneEquationUtil, IntersectionPoint, VisitedEdge, operator==, isNextIntersectionPoint, calculateIntersectionLine, walkAlongEdge, m_location, m_planeA, m_planeB, m_planeC, m_fromPoint, m_intersectionLineDir: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerArray, hkVector4f, m_quad, hkBool, hkArray, PointSet_11290c0: from the included headers and bshavok/PointSet_11290c0.h, labelled there
-// hkOwningArray1129160, hkIndexOf, hkPushBack, a_array, a_value, a_first, a_last, a_other, a_direction, a_planeEquations, a_planeA, a_planeB, a_planeC, a_location, a_nextPoints, a_edge, a_visitedEdges, a_vertexCloud, i: GUESS(low)
+// hkOwningArray: from bshavok/hkOwningArray.h, labelled there
+// hkIndexOf, hkPushBack, a_array, a_value, a_first, a_last, a_other, a_direction, a_planeEquations, a_planeA, a_planeB, a_planeC, a_location, a_nextPoints, a_edge, a_visitedEdges, a_vertexCloud, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,42 +17,21 @@
 #include "bshavok/ContainerArray.h"
 #include "bshavok/hkBool.h"
 #include "bshavok/hkMatrix3f_aab170.h"
+#include "bshavok/hkOwningArray.h"
 
-// Adds a vector at the end of an array.
-// NOTE: ContainerArray::PushBack copies by assignment, which gives other code for a vector.
+// Adds a vector at the end of an array and copies it as one register, as the vector assignment of
+// momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141980b60.cpp:19 does. The merged hkVector4f declares no assignment of its own.
 inline void hkPushBack(ContainerArray<hkVector4f>& a_array, const hkVector4f& a_value)
 {
     a_array.ReserveOne();
-    // the new element is written as one vector
+    // one aligned store of the whole vector
     _mm_store_ps(a_array._data[a_array._size].m_quad.m128_f32, a_value.m_quad);
     ++a_array._size;
 }
 
-// An array that gives its storage back when it is destroyed.
-// NOTE: bshavok/hkgpConvexHull_10f1130.h has HeapArray for this, but it declares its own partial hkgpConvexHull, which clashes
-// with the one of bshavok/hkgpConvexHull_10f3e00.h.
-template <class T>
-class hkOwningArray1129160 : public ContainerArray<T>
-{
-public:
-    hkOwningArray1129160()
-    {
-        this->_data = nullptr;
-        this->_size = 0;
-        this->_capacityAndFlags = ContainerArray<T>::kNotOwned;
-    }
-
-    ~hkOwningArray1129160()
-    {
-        this->_size = 0;
-        if (this->_capacityAndFlags >= 0) {
-            this->FreeStorage();
-        }
-    }
-};
-
 // The place of the first element equal to a value between two places, or -1; a negative end means the end of the array.
-// NOTE: ContainerArray::IndexOf has no range and gives other code here.
+// The library's own search takes such a range (momusdigital/fnv_decomp@2b07cb3e
+// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:11226); the merged ContainerArray::IndexOf has none.
 template <class T>
 inline std::int32_t hkIndexOf(const ContainerArray<T>& a_array, const T& a_value, std::int32_t a_first = 0, std::int32_t a_last = -1)
 {

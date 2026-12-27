@@ -26,7 +26,8 @@ void setAllDependeciesToDo(HeapArray<UidItem>& todo, const char* classname, std:
         index = man.m_patchIndexFromUid.getWithDefault(uid, -1);
     }
 
-    // The item is only needed while it is added to the list; a class in state 2 is left out.
+    // A class in state 2 is left out.
+    // NOTE: original builds the item in a block of its own, also when state 2 leaves it unused.
     {
         const UidItem item = { uid, index };
         if (state != 2) {

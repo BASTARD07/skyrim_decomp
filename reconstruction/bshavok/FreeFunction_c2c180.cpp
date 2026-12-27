@@ -22,14 +22,14 @@ hkBool FreeFunction_c2c180(const void* data)
     for (int i = 0; i < header->m_numSections; ++i, ++section) {
         if (strCmp(section->m_sectionTag, g_typesSection20c8bd8) == 0) {
             // The list ends with filling that is shorter than a record.
-            while (offset < section->m_dataSize - 6) {
+            while (offset < section->m_dataSize - kRecordOverhead) {
                 const int               position = section->m_dataStart + offset;
                 const hkPackfileObject* object = reinterpret_cast<const hkPackfileObject*>(static_cast<const char*>(data) + position);
                 const unsigned int      signature = object->m_signature;
                 if (object->m_name[0] == 0xFF) {
                     break;
                 }
-                if (object->m_type != 9) {
+                if (object->m_type != kClassRecordType) {
                     return false;
                 }
                 const hkClass* klass = registry->GetClassByName(reinterpret_cast<const char*>(object->m_name));
@@ -39,7 +39,7 @@ hkBool FreeFunction_c2c180(const void* data)
                 if (signature != klass->getSignature(0)) {
                     return false;
                 }
-                offset += hkString::strLen(reinterpret_cast<const char*>(object->m_name)) + 6;
+                offset += hkString::strLen(reinterpret_cast<const char*>(object->m_name)) + kRecordOverhead;
             }
             return true;
         }

@@ -25,7 +25,8 @@
 
 class hkFourTransposedPointsf;
 
-// Gives one item back to its pool; a pool without items goes back to the heap.
+// Lowers the count of the item's pool; an empty pool goes back to the heap.
+// NOTE: original does not put the item back on the free list of its pool; the sibling release does the same.
 template <class T, int PoolSize>
 inline void hkReleaseItem(hkgpAbstractMeshDefinitions::PoolAllocator<T, PoolSize>& a_allocator, T* a_item)
 {
