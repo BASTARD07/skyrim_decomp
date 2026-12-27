@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from fo4-private through BSTDerivedCreator.h; CombatPathT_8e8d90.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the fo4-private sibling source through BSTDerivedCreator.h; CombatPathT_8e8d90.h, labelled there).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathDestinationLocation, CombatPathRequestStraightPath, CombatPathRequestRotatePath: EXE_RTTI
