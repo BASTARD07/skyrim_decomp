@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorMover::sub_1406E7860: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorMover, ActorMover::Function78fd60: GUESS(low)
-// a_actor, a_speed, a_arg, a_pos, a_cell, a_world: GUESS(low)
-// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::GetWorldSpace, OBJ_REFR::location, NiPoint3, TESObjectCELL, TESWorldSpace: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
+// a_actor, a_speed, a_arg, a_pos, a_cell, a_world, cell: GUESS(low)
+// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::GetWorldSpace, OBJ_REFR::location, TESObjectCELL, TESWorldSpace: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiPoint3_7ab700.h, labelled there
 #pragma once
 
 #include "../../skyrim_shared/refs/TESObjectREFR_785fe0.h"

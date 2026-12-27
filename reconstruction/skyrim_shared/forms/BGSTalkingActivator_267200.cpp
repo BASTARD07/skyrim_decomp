@@ -10,14 +10,14 @@
 
 #include "../../bscore/ByteOrder.h"
 
-// Reads every subrecord of the record, keeping the VNAM value.
+// Reads every subrecord of the record, keeping the value of the kVNAM subrecord.
 bool BGSTalkingActivator::ReadFromFileStream_140212B20(TESFile* a_file)
 {
     InitBase267200(a_file);
     SetInitialized(this, false);
     std::uint32_t type = a_file->GetCurrentSubRecordType();
     while (type != 0) {
-        if (type != 0x4D414E56) {  // not VNAM
+        if (type != kVNAM) {
             LoadChunk279900(a_file);
         } else {
             std::uint32_t value = 0;
