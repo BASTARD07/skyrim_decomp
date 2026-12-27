@@ -6,12 +6,11 @@
 // CI hash: 0xaa49c0 ?SetAndNormalize@hkQuaternion@@QEAAXAEBUhkRotation@@@Z
 // Adapted bodies: none
 #include "hkQuaternion_aa49c0.h"
-#include "hkMatrixTransform_ab6ac0.h"
 
 // Takes the turn of a matrix and scales it to length one.
 void hkQuaternion::SetAndNormalize(const hkRotation& a_rotation)
 {
-    Set(a_rotation.columns);
+    Set(a_rotation);
     const __m128 value = vec.quad;
     vec.quad = _mm_mul_ps(InverseLength(SumOfLanes(_mm_mul_ps(value, value))), value);  // multiplies all lanes at once
 }
