@@ -395,6 +395,7 @@ public:
     std::uint8_t  unkA0[0x58];     // A0
     ActorProcess* currentProcess;  // F8
 };
+static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

@@ -30,7 +30,6 @@
 // BGSLoadGameBuffer, BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSReadWriteLock.h"
@@ -120,7 +119,6 @@ public:
     BaseExtraList           _extraData;  // 00
     mutable BSReadWriteLock _lock;       // 18
 };
-static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESForm : public BaseFormComponent {
