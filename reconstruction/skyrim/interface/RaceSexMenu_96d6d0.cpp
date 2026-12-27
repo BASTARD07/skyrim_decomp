@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x96d6d0 RaceSexMenu::LoadSliders
 // CI hash: 0x96d6d0 ?LoadSliders@RaceSexMenu@@QEAAXPEAVTESNPC@@_N@Z
+// args, npc, list, count, part, collector, all, order, current, first, playerRace, last, lastDetail, detail, maxColor, selected, hair, morph, total, oldPart, newPart, base, skin, found, number, mask: GUESS(low)
+// details, layer: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Recipe reason: the comparisons of floats match only under the fast floating point model; the headers are included from the root of the reconstruction
 // Adapted bodies: none

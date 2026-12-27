@@ -12,7 +12,19 @@
 // Function3c86b0, Function675bc0, Function75cdb0, Function75cae0: from skyrim_shared/actors/Character_75cdb0.h, labelled there; GetActorBase: from bsscript/GameFunctions_3659e0.h, labelled there; GetNumTints: from skyrim_shared/actors/PlayerCharacter_69f950.h, labelled there
 // GetTintMask: from skyrim_shared/actors/PlayerCharacter_75ceb0.h, labelled there; Function43d430: from skyrim_shared/actors/PlayerCharacter_43d430.h, labelled there
 // ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, SelectPreset, sexIndex: from the units RaceSexMenu_96c230, 96c340, 96c830, 96cbd0 and 96cf10 in unmapped/support, labelled there
-// g_player, g_dataHandler, NiColor3: STANDIN; g_flag3258470 and the other names, parameters and locals: GUESS(low)
+// g_player, g_dataHandler, NiColor3: STANDIN
+// g_flag3258470: GUESS(low)
+// DestructItems, Iterator, pItem, Begin, End, PositionOf, position, AddUninitialized, Add, Clear, unk00, vtable, pad03, pad04, GetDefaultColor, GetDefaultValue, GetTintAsset, matchCount, result: GUESS(low)
+// face, assets, asset, CountTints, CountPresets, GetTintAssetIndex, GetHairColors, GetNumFaceDetails, GetDefaultHairColor, GetDefaultFaceDetail, GetFaceDetailIndex, Function3bfe40, GetMorph, value: GUESS(low)
+// GetHairColor, npcRace, GetFaceDetail, unk000, unk160, unk1D0, unk200, Function73f650, kText197ee40, kText197ef18, kText197ef28, kText197ef38, kText197ef60, kText197ef78, kText197ef88, kText197efa0: GUESS(low)
+// kText197efb8, kText197efd0, kText197efe0, kText197f0b8, g_setting20ade18, g_setting20ade30, g_setting20ade60, g_setting20ade90, g_setting20adea8, g_setting20adec0, g_setting20aded8, g_setting20adef0: GUESS(low)
+// g_setting20adf08, g_setting20adf20, g_setting20adf38, g_setting20adf68, g_setting20adf80, g_setting20adf98, g_setting20adfb0, g_setting20adfc8, g_setting20adfe0, g_setting20adff8, g_setting20ae010: GUESS(low)
+// g_setting20ae028, g_setting20ae040, g_setting20ae058, g_setting20ae070, g_setting20ae088, g_setting20ae0a0, g_setting20ae0b8, g_setting20ae0d0, g_setting20ae0e8, g_setting20ae100, g_setting20ae118: GUESS(low)
+// g_setting20ae130, g_setting20ae148, g_setting20ae160, g_setting20ae178, g_setting20ae190, g_setting20ae1a8, g_setting20ae1c0, g_setting20af150, g_setting20af168, g_setting20af198, g_setting20af1b0: GUESS(low)
+// g_setting20af1c8, g_setting20af1e0, g_setting20af1f8, g_setting20af210, g_setting20af228, g_setting20af240, g_flag3258470, sliders, loaded, unk21, SortHeadParts, Function96c470, Function96c5e0: GUESS(low)
+// Function96ca90, Function96cdc0, Function96be70, GetTintValues, Current, Sliders, FindPart, MaxPlayerColor, unk030, unk0E8, unk170, raceIndex, lastSlider, unk190, IsForSex, sex, parts, a_items: GUESS(low)
+// a_count, A, a_item, a_other, a_deallocate, a_sex, a_type, a_index, a_kind, a_asset, a_detail, a_tint, a_color, a_mask, a_first, a_second, a_race, a_npc, a_left, a_right, a_parts, a_order, a_low: GUESS(low)
+// a_high, a_reset, a_slider, a_old, a_new, a_value, a_menu, a_part, i, it, RaceMenuArray, TintMaskLists, HeadPartOrder, HeadPartCollector, HeadPartArray, ScrapHeadParts, RaceMenuSliders: GUESS(low)
 #pragma once
 #include <cfloat>
 #include <cstddef>
