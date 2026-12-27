@@ -12,6 +12,9 @@
 // BGSSaveLoadFormIDMap::formIDToIndex, BGSSaveLoadFormIDMap::indexToFormID, BGSSaveLoadFormIDMap::nextIndex, BGSSaveLoadGame::savedFiles, BGSSaveLoadGame::queuedInitPackageLocations, BGSSaveLoadGame::references, BGSSaveLoadGame::changedFormIDs, BGSSaveLoadGame::history, BGSSaveLoadGame::oldChangesMap, BGSSaveLoadGame::globalFlags, LogLoadGameError: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameSubBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSConstructFormsInFileMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named in declarations
+// BGSSaveLoadFormIDMap::Swap, BGSConstructFormsInAllFilesMap::AddReference, BGSSaveLoadGame::CheckInitialData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSaveLoadGame::ClearForm: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSLoadFormData: CRASHLOGGER_PDB(59818@2026.10.24); only named in declarations
 // BGSLoadGameSubBuffer::buffer, BGSConstructFormsInAllFilesMap::files: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedSubBufferTraits, QueuedSubBufferTraits::KeyType, QueuedSubBufferTraits::ValueType, QueuedSubBufferTraits::EntryType, QueuedSubBufferTraits::HashPolicy, QueuedSubBufferTraits::StorageType, ConstructFormsTraits, ConstructFormsTraits::KeyType, ConstructFormsTraits::ValueType, ConstructFormsTraits::EntryType, ConstructFormsTraits::HashPolicy, ConstructFormsTraits::StorageType: GUESS(low)
 // TESFileCollection::files, TESFileCollection::smallFiles, BGSSaveLoadGame::worldspaceFormIDMap, BGSSaveLoadQueuedSubBufferMap::queuedSubBuffers, BGSSaveLoadGame::queuedSubBuffers, BGSSaveLoadGame::formIDMap, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadGame::currentMinorVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -46,6 +49,7 @@ public:
 
     std::uint32_t AddFormID(std::uint32_t auiFormID);  // callee at 0x614cf0; returns the short number
     void Load(Win32FileType* apFile);                  // compared: 0x614f40
+    void Swap(BGSSaveLoadFormIDMap& arMap);            // callee at 0x615110
     void Clear();
 
     FormIDMap formIDToIndex;  // 00
@@ -60,6 +64,7 @@ class TESForm;
 class Actor;
 class TESObjectCELL;
 class BGSLoadFormBuffer;
+class BGSLoadFormData;
 
 // A form that was built from a file.
 struct ConstructedForm
@@ -102,6 +107,10 @@ public:
     ~BGSConstructFormsInAllFilesMap();  // callee at 0x612e60
 
     void ConstructForms(bool a_unk);  // callee at 0x612e70
+
+    // Notes a reference that is to be built from its plugin file, in a cell or at a place of a worldspace.
+    void AddReference(TESObjectCELL* apCell, std::uint32_t auiFormID, std::uint32_t auiFlags);  // callee at 0x1fb910
+    void AddReference(TESWorldSpace* apWorld, std::int32_t aiX, std::int32_t aiY, std::uint32_t auiFormID, std::uint32_t auiFlags);  // callee at 0x1fba60
 
     SaveLoadMap<ConstructFormsTraits> files;  // 00
     ConstructedFormArray forms[3];            // 30
@@ -212,6 +221,9 @@ public:
     void LoadCellReferences(TESObjectCELL* apCell, BGSLoadFormBuffer* apBuffer);  // compared: 0x6167c0
     bool LoadForm(TESForm* apForm, BGSLoadFormBuffer* apBuffer);  // callee at 0x616160
     void DeleteForm(TESForm* apForm);  // callee at 0x617f50
+    void ClearForm(TESForm* apForm);   // callee at 0x617df0
+
+    std::uint32_t CheckInitialData(Win32FileType* apFile, BGSLoadFormData* apLoadFormData, BGSSaveLoadFormIDMap* apOldFormIDMap);  // compared: 0x619cd0
     void QueueInitPackageLocations(Actor* apActor);
 
     // The number that a form of the save has in the plugins of now; zero without its plugin.

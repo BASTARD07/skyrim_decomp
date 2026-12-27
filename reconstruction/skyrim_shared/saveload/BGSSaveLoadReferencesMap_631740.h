@@ -6,10 +6,12 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace, BGSSaveLoadReferencesMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // TESWorldSpace::GetKeyForWorldCoord: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESWorldSpace::GetCellByPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// BGSCellFormIDArrayMap::AddReference, BGSSaveLoadReferencesMap::AddReference, BGSSaveLoadReferencesMap::AddMovedReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FormIDArray, FormIDArray::QItems, FormIDArray::Find, FormIDArray::RemoveFast, FormIDTableTraits, FormIDTableTraits::KeyType, FormIDTableTraits::ValueType, FormIDTableTraits::EntryType, FormIDTableTraits::HashPolicy, FormIDTableTraits::StorageType, DestroyFormIDEntry, FormIDTable, Clear, FormIDArrayTable: GUESS(low)
 // BGSCellFormIDArrayMap, BGSCellFormIDArrayMap::Clear, BGSCellFormIDArrayMap::RemoveReference, BGSCellFormIDArrayMap::table, CellMapTable, BGSSaveLoadReferencesMap::RemoveReference, BGSSaveLoadReferencesMap::CollectCellReferences, BGSSaveLoadReferencesMap::Clear, BGSSaveLoadReferencesMap::interiors, BGSSaveLoadReferencesMap::worldspaces: GUESS(low)
 // BGSCellFormIDArrayMap::unk00, BGSSaveLoadReferencesMap::unk00, BGSSaveLoadReferencesMap::unk08, BGSSaveLoadReferencesMap::unk60: GUESS(low); placeholders, purpose unknown
-// a_position, a_formID, a_index, a_entry, a_value, a_cell, a_referenceID, a_worldspaceID, a_forms: GUESS(low)
+// a_rhs, a_position, a_formID, a_index, a_entry, a_value, a_cell, a_referenceID, a_worldspaceID, a_forms: GUESS(low)
 // BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // BGSSaveLoadReferencesMap::RemoveReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body; the name is a guess
 // Adapted bodies: the steps of the inlined BGSCellFormIDArrayMap::RemoveReference, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_c_o2.cpp:481 (CC0-1.0)
@@ -23,6 +25,10 @@
 
 struct NiPoint3
 {
+    // The origin.
+    NiPoint3() : x(0.0F), y(0.0F), z(0.0F) {}
+    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
+
     float x;
     float y;
     float z;
@@ -36,6 +42,9 @@ class TESWorldSpace
 public:
     // Packs the grid coordinates of the cell at a position into one number.
     static std::uint32_t GetKeyForWorldCoord(const NiPoint3& a_position);  // callee at 0x30e860
+
+    // The cell at a position.
+    TESObjectCELL* GetCellByPosition(const NiPoint3& a_position) const;  // callee at 0x30e8d0
 };
 
 // The form numbers of references.
@@ -103,6 +112,8 @@ public:
 
     void Clear();  // callee at 0x6313e0
 
+    void AddReference(std::uint32_t a_cell, std::uint32_t a_referenceID);  // callee at 0x6314b0
+
     void RemoveReference(std::uint32_t a_cell, std::uint32_t a_referenceID)
     {
         FormIDArray* references;
@@ -132,6 +143,11 @@ public:
     BGSSaveLoadReferencesMap();  // callee at 0x6316e0
     ~BGSSaveLoadReferencesMap();                                                                                 // compared: 0x631740
     void RemoveReference(std::uint32_t a_worldspaceID, std::uint32_t a_referenceID, const NiPoint3& a_position);  // compared: 0x631b90
+
+    // Notes a reference for its cell, for its place in a worldspace, or as moved out of its cell.
+    void AddReference(std::uint32_t a_cell, std::uint32_t a_referenceID) { interiors.AddReference(a_cell, a_referenceID); }
+    void AddReference(std::uint32_t a_worldspaceID, std::uint32_t a_referenceID, const NiPoint3& a_position);  // callee at 0x631970
+    void AddMovedReference(std::uint32_t a_referenceID) { unk08.Insert(a_referenceID, a_referenceID); }
 
     // Lists the forms the save has in a cell, to be built from the plugin files.
     void CollectCellReferences(TESObjectCELL* a_cell, BGSConstructFormsInAllFilesMap& a_forms);  // callee at 0x631ce0
