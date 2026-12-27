@@ -18,8 +18,8 @@ enum JoinedPlaneType
 };
 }
 
-// Adds the view through a portal to the test program.
-// A portal on its own must contain the tested object. For two portals joined at a side, the object may also lie across the shared edge.
+// Adds a portal to the test program as a plane that hides what lies behind it.
+// On its own it hides an object that is wholly inside the volume behind it. Two portals joined at a side also hide an object that lies across the edge they share.
 void BSCompoundFrustum::AddPortal(BSPortal* a_portal)
 {
     const int joinedType = a_portal->GetJoinedPlaneType();
@@ -45,8 +45,7 @@ void BSCompoundFrustum::AddPortal(BSPortal* a_portal)
     if ((joined && joined->visibilityState != BSOcclusionPlane::kVisible) || !sameSide) {
         Reserve(2, 10, 1);
         AddInsideTest();
-        a_portal->CopyFrustumPlanes(viewPosition, planes[freePlane]);
-        ++freePlane;
+        AddPlanes(a_portal);
         return;
     }
 
@@ -54,13 +53,15 @@ void BSCompoundFrustum::AddPortal(BSPortal* a_portal)
     // NOTE: original adds nothing for two visible portals that are joined at an end.
     switch (joinedType) {
     case kNotJoined:
+        // NOTE: original never gets here: a portal of this kind has no neighbour, so it was added above already.
         Reserve(2, 10, 1);
         AddInsideTest();
-        a_portal->CopyFrustumPlanes(viewPosition, planes[freePlane]);
-        ++freePlane;
+        AddPlanes(a_portal);
         break;
     case kJoinedAtSide: {
-        // Inside both portals, or inside both without the edge they share.
+        // Every member of an intersection group must pass, and one member of a union group is enough. A test fails for an object wholly inside its planes.
+        // So the object is hidden when it is wholly behind the first portal, wholly behind the second one,
+        // or wholly inside both reduced volumes, the ones without the plane at the shared edge.
         Reserve(12, 12, 4);  // twelve operators and four sets of planes follow
         functionOperators[freeOp++].type = BSCompoundFrustumOperatorType::kGroupIntersection;
         functionOperators[freeOp++].type = BSCompoundFrustumOperatorType::kTestInside;

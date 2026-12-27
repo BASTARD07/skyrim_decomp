@@ -4,6 +4,7 @@
 // CombatRayCastPath, RAYCASTPATH_RESULT, RAYCASTPATH_RESULT::kNone, RAYCASTPATH_RESULT::kSuccess, request, startLocation, endLocation, result, pathNodes, kNotOnMesh, PathNodes, CopyNodes4f3240, BSPathManager, Get4d45c0, GetRayCastPathToNavMesh11f36e0: from skyrim/ai/combat/CombatRayCastPath_8de880.h, labelled there
 // BSRayCastPathRequest, eType, spInitialPathRequest, StartLocation, GoalLocation, Edges, BSNavmeshEdgeLocation, BSTaskletManager, BSWin32TaskletManager, GetSingleton, Slot01, Slot02, Slot03, BSPathManagerUtils, QIsTaskletThread, GetCurrentThreadId: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmeshEdgeLocation::mesh, triangle, edge, point, unk0A, unk0C, unk14, unk24: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // kToEnd, kFromStart, ShareRequest, CopyEdges8e2eb0, unk00, aTarget, aSource, aEdges, aEnd, aStart, aRequest, aThreadID: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -15,11 +16,19 @@
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-// A point on an edge of a navigation mesh's triangle. Only its size is used here.
+// A point on an edge of a navigation mesh's triangle.
 struct BSNavmeshEdgeLocation
 {
-    std::uint8_t unk00[0x28];  // 00
+    void*         mesh;      // 00
+    std::uint16_t triangle;  // 08
+    std::uint16_t unk0A;     // 0A
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t edge;      // 10
+    std::uint32_t unk14;     // 14
+    NiPoint3      point;     // 18
+    std::uint32_t unk24;     // 24
 };
+static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
 // The request below owns a list of edges and destroys it in place: the elements first, then the storage.
 template <>
@@ -93,6 +102,8 @@ void CopyNodes4f3240(const BSScrapArray<BSPathingLocation>& aSource, PathNodes& 
 void CopyEdges8e2eb0(const BSScrapArray<BSNavmeshEdgeLocation>& aSource, BSTArray<BSNavmeshEdgeLocation>& aTarget);  // external: 0x8e2eb0
 
 // Lets one pointer share the request of another; the new holder is counted before the old one is let go.
+// The assignment operator of the merged BSTSmartPointer does not serve here: it first tests whether both already hold the
+// same object, which the original does not do here.
 inline void ShareRequest(BSTSmartPointer<BSPathingRequest>& aTarget, const BSTSmartPointer<BSPathingRequest>& aSource)
 {
     BSPathingRequest* const old = aTarget._ptr;

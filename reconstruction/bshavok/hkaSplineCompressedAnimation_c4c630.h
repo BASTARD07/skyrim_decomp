@@ -24,16 +24,15 @@ extern const char g_sourceFile1a15e50[];
 class hkaSplineCompressedAnimation
 {
 public:
-    // How far the compressed tracks may stray from the source, and how they are stored.
-    // How one kind of track may be compressed.
+    // How far the compressed tracks of each kind may stray from the source, and how they are stored.
     class TrackCompressionParams
     {
     public:
         // Whether a translation, scale or float track can be quantized in this way. Main holds the callee as
-        // Objc4c610::Functionc4c610, a view that names neither the class nor the meaning.
-        static hkBool validQuantization(std::int32_t a_type);  // callee at 0xc4c610
+        // Objc4c610::Functionc4c610, a placeholder class whose comments give this class and function name.
+        static hkBool validQuantization(std::uint32_t a_type);  // callee at 0xc4c610
         // The same for a rotation track, which knows more ways. Main holds it as Objc4c5f0::Functionc4c5f0.
-        static hkBool validRotationQuantization(std::int32_t a_type);  // callee at 0xc4c5f0
+        static hkBool validRotationQuantization(std::uint32_t a_type);  // callee at 0xc4c5f0
 
         hkBool isOk() const;  // compared: 0xc4c630
 

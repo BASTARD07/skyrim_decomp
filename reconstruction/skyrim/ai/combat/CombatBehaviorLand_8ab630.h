@@ -15,6 +15,10 @@ class CombatDisableActionController;
 class CombatBehaviorLand
 {
 public:
+    // The fly states of an actor that is not in the air. The merged FLY_STATE that the actor's accessor returns lacks them.
+    static constexpr FLY_STATE kNone = static_cast<FLY_STATE>(0);
+    static constexpr FLY_STATE kPerching = static_cast<FLY_STATE>(5);
+
     void Update();  // compared: 0x8ab630
 
     NiPointer<CombatPath>                    spPath;                     // 00

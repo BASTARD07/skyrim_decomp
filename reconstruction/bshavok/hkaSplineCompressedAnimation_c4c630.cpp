@@ -41,7 +41,8 @@ hkBool hkaSplineCompressedAnimation::TrackCompressionParams::isOk() const
                               validRotationQuantization(m_rotationQuantizationType) &&
                               validQuantization(m_scaleQuantizationType) &&
                               validQuantization(m_floatQuantizationType);
-    // NOTE: original, a translation tolerance that is not a number is refused and warned about; for the other three it is not.
+    // NOTE: original treats the translation apart from the rest: a translation tolerance that is not a number is refused
+    // and warned about; for the other three it is not.
     const float translationTolerance = m_translationTolerance;
     const bool tolerances = translationTolerance >= 0 && !(m_rotationTolerance < 0) &&
                             !(m_scaleTolerance < 0) && !(m_floatingTolerance < 0);

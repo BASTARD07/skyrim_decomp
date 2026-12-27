@@ -7,7 +7,7 @@
 // a_portal, a_point, a_point0, a_point1, a_point2, a_other, a_corners, a_position, a_result, a_plane, a_index: GUESS(low)
 // planeIndex, Resize, SignedDistance: GUESS(low); as in the merged gamebryo/nimain/BSCompoundFrustum_ff7df0.h
 // Side, kOnPlane, kPositiveSide, kNegativeSide, WhichSide, distance, kAllPlanes, DisablePlane: GUESS(low); names chosen here
-// joinedPlanes, kVisible, AddInsideTest, Reserve, a_operators, a_operatorGrowth, a_planes, planeGrowth: GUESS(low); names chosen here
+// joinedPlanes, kVisible, AddInsideTest, AddPlanes, Reserve, a_operators, a_operatorGrowth, a_planes, planeGrowth: GUESS(low); names chosen here
 // SideIndex, EndIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -146,7 +146,7 @@ struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 static_assert(sizeof(BSTArray<NiFrustumPlanes>) == 0x18, "BSTArray size");
 
-// A rectangle that hides what is behind it, or that lets the view through when it is a portal.
+// A rectangle that takes part in the visibility tests, such as a portal or a plane that hides what is behind it.
 struct BSOcclusionPlane
 {
     // The value of visibilityState for a plane that can be seen.
@@ -196,13 +196,20 @@ private:
         }
     }
 
-    // Adds the test against the next free frustum planes.
+    // Adds the test against the next free planes. An object that lies wholly inside them does not pass; it is hidden.
     void AddInsideTest()
     {
         functionOperators[freeOp].type = BSCompoundFrustumOperatorType::kTestInside;
         ++freeOp;
         functionOperators[freeOp].planeIndex = freePlane;
         ++freeOp;
+    }
+
+    // Fills the next free planes with the volume that lies behind the portal, as seen from the view position.
+    void AddPlanes(BSPortal* a_portal)
+    {
+        a_portal->CopyFrustumPlanes(viewPosition, planes[freePlane]);
+        ++freePlane;
     }
 
     BSTArray<NiFrustumPlanes>           planes;             // 00

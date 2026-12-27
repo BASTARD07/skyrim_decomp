@@ -5,8 +5,19 @@
 // 0x11d6800 GetMovementSpeedPercents
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_b_f2.cpp:8
 // Adapted bodies: GetMovementSpeedPercents, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// WrapAngle, arAngle, aLower, aUpper: GUESS(low); names chosen here
 // speeds, angles, speed, direction, walk, run, runShare, walkShare: GUESS(low); names chosen here or labelled in the header
 #include "IMovementState_11d6800.h"
+
+// Brings an angle that lies outside a range of one full turn back into it.
+inline void WrapAngle(float& arAngle, float aLower, float aUpper)
+{
+    if (arAngle > aUpper) {
+        arAngle = fmodf(arAngle - aLower, kTwoPi) + aLower;
+    } else if (arAngle < aLower) {
+        arAngle = fmodf(arAngle - aLower, kTwoPi) + aUpper;
+    }
+}
 
 // Tells how far between walking and running the current movement is, by the direction it takes.
 bool GetMovementSpeedPercents(IMovementState* apState, float& arWalkPercent, float& arRunPercent)
@@ -17,11 +28,7 @@ bool GetMovementSpeedPercents(IMovementState* apState, float& arWalkPercent, flo
     if (apState->DoGetCurrentMaxSpeeds(speeds)) {
         NiPoint3 angles(0.0f, 0.0f, 0.0f);
         apState->DoGetEulerAngles(angles);
-        if (angles.z > kSevenQuarterPi) {
-            angles.z = fmodf(angles.z - -kQuarterPi, kTwoPi) - kQuarterPi;
-        } else if (angles.z < -kQuarterPi) {
-            angles.z = fmodf(angles.z - -kQuarterPi, kTwoPi) + kSevenQuarterPi;
-        }
+        WrapAngle(angles.z, -kQuarterPi, kSevenQuarterPi);
         float speed = apState->DoGetMovementSpeed();
         std::uint32_t direction;
         if (angles.z < kQuarterPi) {

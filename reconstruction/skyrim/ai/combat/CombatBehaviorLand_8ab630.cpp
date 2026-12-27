@@ -22,10 +22,6 @@ void CombatBehaviorLand::Update()
             spPath = nullptr;
         }
     } else {
-        // The fly states of an actor that is not in the air.
-        constexpr FLY_STATE kNone = static_cast<FLY_STATE>(0);
-        constexpr FLY_STATE kPerching = static_cast<FLY_STATE>(5);
-
         const CombatActorLock attacker(CurrentController()->GetAttacker());
         const FLY_STATE       uiFlyState = attacker.actor->GetFlyState();
         if (uiFlyState == kNone || uiFlyState == kPerching) {

@@ -39,14 +39,15 @@ inline float MinFloat(float a_left, float a_right) { return a_left < a_right ? a
 // The larger of two numbers.
 inline float MaxFloat(float a_left, float a_right) { return a_left > a_right ? a_left : a_right; }
 
-// Gives a bound a new centre and radius.
+// Gives a bound a new centre and radius in one step. Where the function works on the bounds of single updates, it sets the two members itself.
 inline void SetCenterAndRadius(NiBound& a_bound, const NiPoint3& a_center, float a_radius)
 {
     a_bound.m_kCenter = a_center;
     a_bound.m_fRadius = a_radius;
 }
 
-// Whether an object is of a type or of one derived from it.
+// Whether an object is of a type or of one derived from it. The object must be there:
+// unlike NiIsKindOf of the included header, which also takes an absent object, the original does not ask for that here.
 inline bool IsKindOf(const NiObject* a_object, const NiRTTI* a_type)
 {
     for (const NiRTTI* type = a_object->GetRTTI(); type; type = type->GetBaseRTTI()) {
@@ -64,8 +65,7 @@ bool NiPSysBoundUpdateModifier::Update(float a_time, NiPSysData* a_particleData,
 {
     const std::uint16_t activeCount = a_particleData->numVertices;
     if (!activeCount) {
-        a_particleData->bound.m_kCenter = g_pointOrigin331c458;
-        a_particleData->bound.m_fRadius = 0.0f;
+        SetCenterAndRadius(a_particleData->bound, g_pointOrigin331c458, 0.0f);
         updateIndex = 0;
     } else if (IsKindOf(a_particleData, &g_rtti331f1f8)) {
         UpdateMeshBounds(a_time, static_cast<NiMeshPSysData*>(a_particleData));

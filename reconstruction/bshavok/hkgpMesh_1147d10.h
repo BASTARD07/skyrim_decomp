@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_9_f4.cpp:65 resembles Edge::link (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkgpMesh, removeTriangle: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what this function needs is declared
 // hkgpMeshBase, Triangle, Edge, m_prev, m_next, m_vertices, m_links, m_triangle, m_index, m_triangles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MeshList, unk00, Release, link, isBound, twin, unbind, kIndexMask, a_triangle, a_index, a_link: GUESS(low); names chosen here
+// MeshList, m_firstPage, m_last, m_count: GUESS(low); the layout is in the merged hkgpMesh_113fef0.h and unmapped/support/FreeFunction_1157e20.h
+// unk00, Release, a_element, link, isBound, twin, unbind, kIndexMask, a_triangle, a_index, a_link: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -58,13 +59,18 @@ struct hkgpMeshBase
 };
 static_assert(offsetof(hkgpMeshBase::Triangle, m_links) == 0x28, "Triangle::m_links offset");
 
-// Keeps the elements of one type of a mesh.
+// The elements of one type of a mesh, linked with each other. They lie in pages that are given back when they are empty.
+template <class T>
 struct MeshList
 {
-    void Release(hkgpMeshBase::Triangle* a_triangle);  // callee at 0x1157e20
+    // Takes an element out of the list and gives its place back. Merged as Function1157e20, with the element untyped.
+    void Release(T* a_element);  // callee at 0x1157e20 for triangles
 
-    void* unk00[5];  // 00
+    void*        m_firstPage;  // 00
+    T*           m_last;       // 08
+    std::int32_t m_count;      // 10
 };
+static_assert(sizeof(MeshList<hkgpMeshBase::Triangle>) == 0x18, "MeshList size");
 
 class hkgpMesh
 {
@@ -72,7 +78,8 @@ public:
     // Takes a triangle out of the mesh.
     void removeTriangle(hkgpMeshBase::Triangle* a_triangle);
 
-    std::uint8_t unk00[0x28];  // 00, the vertices
-    MeshList     m_triangles;  // 28
+    std::uint8_t                     unk00[0x10];  // 00, the reference counted base object
+    MeshList<hkgpMeshBase::Vertex>   m_vertices;   // 10
+    MeshList<hkgpMeshBase::Triangle> m_triangles;  // 28
 };
 static_assert(offsetof(hkgpMesh, m_triangles) == 0x28, "hkgpMesh::m_triangles offset");

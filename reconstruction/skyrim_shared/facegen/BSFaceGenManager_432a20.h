@@ -11,7 +11,8 @@
 // BGSHeadPart, MorphIndex, kRaceMorph, kDefaultMorph, kChargenMorph, kTotal, flags, type, textureSet, morphs, color, validRaces, formEditorID, BGSTextureSet, BGSColorForm, BGSListForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGeometry, BSTriShape, BSFaceGenNiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // a_face, a_part, a_morphName, a_weight, a_flag: GUESS(low); the first four as in the merged skyrim_shared/actors/TESNPC_3c03e0.h, the last two as in the merged unmapped/support/BSFaceGenModel_435600.h
-// TESModel::HasModel, HasModelFile, BGSHeadPart::GetMorphModel, BGSHeadPart::unk070, a_index, a_morphModel, a_shape: GUESS(low); names chosen here
+// TESModel::HasModel, BGSHeadPart::GetMorphModel, BGSHeadPart::unk070, a_index, a_morphModel, a_shape: GUESS(low); names chosen here
+// HasModelPath: GUESS(low); as in the merged skyrim_shared/actors/TESRace_3e35f0.h, whose own TESModel cannot stand beside the one used here
 // BSFixedString: from bscore/BSFixedString.h; BaseFormComponent, TESForm: from declarations/TESForm.h; NiRefObject, NiAVObject, NiNode: from gamebryo/nimain/NiAVObject_193770.h; NiPointer: from gamebryo/nimain/NiPointer_194880.h; labelled there
 #pragma once
 
@@ -75,10 +76,10 @@ public:
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
-// Tells whether there is a model part and a file named in it.
-inline bool HasModelFile(const TESModel* a_model)
+// Whether an optional model has a path set; an absent model has none.
+inline std::int32_t HasModelPath(const TESModel* a_model)
 {
-    return a_model && a_model->HasModel();
+    return a_model ? a_model->model.HasValue() : 0;
 }
 
 // A file with the morphs of a model.

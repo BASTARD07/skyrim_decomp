@@ -26,7 +26,9 @@ void BSFaceGenManager::ApplyMorphByPart(BSFaceGenNiNode* a_face, BGSHeadPart* a_
     GetFaceGenModel(a_part->GetModel(), nullptr, model, true, false);
     if (model) {
         TESModelTri* morphModel = a_part->GetMorphModel(BGSHeadPart::kChargenMorph);
-        if (HasModelFile(morphModel)) {
+        // NOTE: original asks here whether the morph model is absent, too. It is a member of the part, so that test has no effect.
+        // The question belongs to the general helper, which also serves models that may be absent.
+        if (HasModelPath(morphModel)) {
             model->ApplyRaceMorph(a_morphName, morphModel, shape, a_weight, true);
         }
     }

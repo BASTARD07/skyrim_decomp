@@ -8,6 +8,7 @@
 // edge, i: GUESS(low)
 #include "hkgpMesh_1147d10.h"
 
+// Takes a triangle out of the mesh: its three edges become open edges of the neighbours, and its place is given back.
 void hkgpMesh::removeTriangle(hkgpMeshBase::Triangle* a_triangle)
 {
     // The neighbours forget the triangle before it goes.

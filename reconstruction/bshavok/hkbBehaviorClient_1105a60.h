@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacterSteppedInfo, hkbClientCharacterState, hkbBehaviorClientListener, hkbBehaviorClient, OnCharacterStepped, handleCharacterSteppedInfo, info: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_characterId, m_deltaTime, m_worldFromModel, m_poseModelSpace, m_rigidAttachmentTransforms: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// elapsedSimulationTime, listeners: OBSERVED; as in bshavok/hkbBehaviorClient_1105bd0.h
+// elapsedSimulationTime: OBSERVED; as in bshavok/hkbBehaviorClient_1105bd0.h
+// listeners: GUESS(low); as in bshavok/hkbBehaviorClient_1105bd0.h
 // Function1104fb0, a_characterId, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, unk10, unkB0, a_client, a_deltaTime: GUESS(low); the first is the name main has for the callee
 // hkReferencedObject, hkArray, hkQsTransform, hkString, memCpy: from the included headers, labelled there
 #pragma once

@@ -16,7 +16,7 @@ class hkpEntity;
 class hkpRigidBody;
 class hkpSimulationIsland;
 struct FreeListElement;  // a free element of a free list (caller at 0xabc590), sorted by its address
-struct SnapshotBlock;    // a block of used memory in a snapshot, sorted by its start and then by its size
+struct SnapshotBlock;    // a block of used memory in a snapshot, sorted by its start; of two that start together the larger one comes first
 
 // Whether the first object belongs before the second one.
 template <class T>
@@ -24,7 +24,7 @@ using PointerLess = hkBool (*)(const T* a_left, const T* a_right);
 
 namespace hkAlgorithm
 {
-    // Sorts the pointers from a_first to a_last, both included. The template and its body are in the included header.
+    // Sorts the elements from a_first to a_last, both included. This only names the function for a reader of this unit; its body is in the included header.
     template <class T, class Less>
     void quickSortRecursive(T* a_elements, std::int32_t a_first, std::int32_t a_last, Less a_less);
 }
