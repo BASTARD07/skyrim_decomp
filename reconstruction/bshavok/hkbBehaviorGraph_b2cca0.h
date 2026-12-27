@@ -7,10 +7,10 @@
 // hkArray, hkBool, hkOwningArray: from the included headers, labelled there
 // getTransitionsFromAnyState, TransitionInfo, TransitionInfoArray, StateInfo, hkbNodeInfo, hkClass, hkVtableClassRegistry, getClassFromVirtualInstance, hkBuiltinTypeRegistry, getVtableClassRegistry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // isSuperClass: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkClass_ab1720.h
-// g_typeRegistry3260f70: GUESS(low); as in bshavok/FreeFunction_c2c180.h
+// g_typeRegistry3260f70, getClassNameRegistry, hkClassNameRegistry: GUESS(low); as in bshavok/FreeFunction_c2c180.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141704c80.cpp:399 (getTransitionsFromAnyState and the classes of the state machine)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141882810.cpp:20 (the class registry and the type registry)
-// compileExpressions, compileTransitionExpressions, collectNodes, getClassTypes, Slot0A, a_allStates, node, unk00, unk58, unk68, nodeInfos, context, numNodes, stateMachine, wildcards, kCollectAllStates, kCollectFewerStates: GUESS(low)
+// compileExpressions, compileTransitionExpressions, collectNodes, Slot0A, a_allStates, node, unk00, unk58, unk68, nodeInfos, context, numNodes, stateMachine, wildcards, kCollectAllStates, kCollectFewerStates: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,7 +29,8 @@ public:
     hkBool isSuperClass(const hkClass& a_other) const;  // external: 0xab1720
 };
 
-// Finds the class description of an object from its table of virtual functions.
+// Finds the class description of an object from its table of virtual functions. bshavok/hkObjectSerialize_1159930.h calls
+// slot 04 getClass, after its own cited sibling block; it is the same function.
 class hkVtableClassRegistry
 {
 public:
@@ -47,7 +48,7 @@ public:
     virtual void                   Slot01();
     virtual void                   Slot02();
     virtual void                   Slot03();
-    virtual void                   getClassTypes();
+    virtual class hkClassNameRegistry* getClassNameRegistry();
     virtual hkVtableClassRegistry* getVtableClassRegistry();  // 05
 };
 
@@ -84,28 +85,24 @@ public:
     std::uint8_t unk10[0x40];  // 10
 };
 
-// One transition; only its size is used here. bshavok/hkbStateMachine_adf9e0.h has members of it.
-struct TransitionInfo
-{
-    std::uint8_t unk00[0x48];  // 00
-};
-static_assert(sizeof(TransitionInfo) == 0x48, "TransitionInfo size");
-
-struct TransitionInfoArray
-{
-    std::uint8_t            unk00[0x10];  // 00
-    hkArray<TransitionInfo> transitions;  // 10
-};
-
-struct StateInfo
-{
-    std::uint8_t         unk00[0x50];  // 00
-    TransitionInfoArray* transitions;  // 50
-};
-
 class hkbStateMachine : public hkbNode
 {
 public:
+    // One transition; this unit only passes lists of them on. bshavok/hkbStateMachine_af82d0.h declares its members.
+    struct TransitionInfo;
+
+    struct TransitionInfoArray
+    {
+        std::uint8_t            unk00[0x10];  // 00
+        hkArray<TransitionInfo> transitions;  // 10
+    };
+
+    struct StateInfo
+    {
+        std::uint8_t         unk00[0x50];  // 00
+        TransitionInfoArray* transitions;  // 50
+    };
+
     // The transitions that can start in every state; null when the machine has none.
     hkArray<TransitionInfo>* getTransitionsFromAnyState() const
     {
@@ -122,7 +119,7 @@ public:
 static_assert(offsetof(hkbStateMachine, wildcardTransitions) == 0xA0, "wildcardTransitions offset");
 
 // guess: prepares the conditions of a list of transitions.
-void compileTransitionExpressions(const hkbContext& a_context, hkArray<TransitionInfo>& a_transitions);  // external: 0xb2d810
+void compileTransitionExpressions(const hkbContext& a_context, hkArray<hkbStateMachine::TransitionInfo>& a_transitions);  // external: 0xb2d810
 
 // What the graph records about one of its nodes.
 struct hkbNodeInfo

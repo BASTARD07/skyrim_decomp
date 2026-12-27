@@ -31,6 +31,6 @@ void hkbBehaviorGraph::activateWithInternalState(const hkbContext& a_context, co
     activeNodeTemplateToIndexMap = new hkPointerMap;
     activeNodesChildrenIndices = new hkbNodeIndexArray;
     isActive = true;
-    activateNodes(a_context, nodeStates);
+    doUpdateActiveNodes(a_context, &nodeStates);
     a_context.behavior = nullptr;
 }

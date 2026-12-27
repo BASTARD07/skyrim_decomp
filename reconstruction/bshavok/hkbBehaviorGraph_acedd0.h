@@ -6,11 +6,14 @@
 // character, behavior: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // activateWithInternalState, hkLocalBuffer, hkLocalPointerMap, hkbContext, hkbBehaviorGraphInternalState, hkbNodeInternalStateInfo, nodeInternalStateInfo, nodeId, fastBlockAlloc, fastBlockFree, getAllocationSize, context, state, nodeStates, nodeState, numNodes, buffer, UNINITIALIZED, hkLifoAllocator, hkPointerMap, getSizeInBytesFor, init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there the members carry the prefix m_
 // hkbBehaviorGraphData, variableInfos, hkbVariableValueSet, Copy, hkArray, hkRefPtr, hkContainerHeapAllocator, getAllocator, hkbGenerator, hkMemoryRouter, g_hkMemoryRouterTlsSlot, hkBool: from the included headers, labelled there
-// Cur, End, FirstNonLifoEnd: CRASHLOGGER_PDB(59818@2026.10.24); as bshavok/hkLifoAllocator_aa2ed0.h names them
-// SlabSize, AllocateFromNewSlab, BlockFreeSlow, Insert, ClearAndDeallocate: GUESS(low); as merged units for the same allocator and map name them
-// Uninitialized, destroy, activateNodes, unk00, unk10, elements, numElements, hashModulus, hkbNodeInfoArray, hkbNodeIndexArray, numBytes, block, next, aligned, router, allocateUncounted, a_size: GUESS(low)
+// SlabSize, Cur, End, FirstNonLifoEnd: CRASHLOGGER_PDB(59818@2026.10.24); as in its layout of hkLifoAllocator
+// doUpdateActiveNodes: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkbBehaviorGraph_accb40.h
+// AllocateFromNewSlab, BlockFreeSlow, Insert, ClearAndDeallocate: GUESS(low); as merged units for the same allocator and map name them
+// hkbNodeInfoArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141730000_d_o2.cpp:185 (hkbNodeInfoArray)
+// Uninitialized, destroy, unk00, unk10, elements, numElements, hashModulus, hkbNodeIndexArray, numBytes, block, next, aligned, router, allocateUncounted, a_size: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_8_f4.cpp:326 resembles hkLifoAllocator::fastBlockAlloc (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140230000_7_o2.cpp:339 resembles hkLifoAllocator::fastBlockFree (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140230000_7_o2.cpp:339 resembles hkLifoAllocator::fastBlockFree (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; comments there credit both helpers to Havok headers; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -189,8 +192,8 @@ class hkbBehaviorGraph : public hkbGenerator
 public:
     // Makes the graph active with the node states and variable values that were saved before.
     void activateWithInternalState(const hkbContext& a_context, const hkbBehaviorGraphInternalState& a_state);  // compared: 0xacedd0
-    // Builds the list of the active nodes and hands each node its saved state.
-    void activateNodes(const hkbContext& a_context, hkPointerMap& a_nodeStates);  // external: 0xb29f40
+    // Brings the list of the active nodes up to date; a_nodeStates, which may be null, holds the saved states by node number.
+    void doUpdateActiveNodes(const hkbContext& a_context, hkPointerMap* a_nodeStates);  // external: 0xb29f40
 
     std::uint8_t                   unk48[0x38];                   // 48
     hkRefPtr<hkReferencedObject>   rootGenerator;                 // 80

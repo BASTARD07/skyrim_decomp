@@ -5,6 +5,7 @@
 // hkbCompiledExpressionSet, getNextToken, getNextOperatorToken, getNextNumberToken, getNextFunctionOperatorToken, isNextCharacterOperand, getWithDefault, Token, VARIABLE, OPEN_PAREN, CLOSE_PAREN, COMMA, CHARACTER_PROPERTY, hkStringBuf, hkStringMap, getLength, cString, printf, expression, token, currIndex, varNameToIdMap, characterPropertyNameToIdMap, previousToken, c, scanned, length, name, id, message, strStr, data, type, hkError, kMessageWarning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there the members carry the prefix m_ and kMessageWarning is MESSAGE_WARNING
 // TextBufferaad4d0, hkContainerTempAllocator, getAllocator: from bshavok/hkStringBuf_aad4d0.h, labelled there
 // hkArrayUtil, kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
+// Find: GUESS(low); as in bshavok/NameTable_c5cd90.h
 // operation, g_operatorCharacters, g_numberCharacters, g_invalidTokenFormat, g_expressionSetSource, g_hkError, a_key, a_default, a_format, a_text, a_part, kInvalidTokenId, kInvalidTokenLine: GUESS(low)
 #pragma once
 
@@ -13,7 +14,7 @@
 
 #include "hkStringBuf_aad4d0.h"
 
-// guess: the place where a_part first stands in a_text, or null.
+// The C library's strstr, by the CrashLogger PDB's name for the callee; strStr is the sibling's spelling.
 const char* strStr(const char* a_text, const char* a_part);  // external: 0xaa5af0
 
 // A string that starts out in storage of its own. The bodies of the constructor and the destructor are written here.
@@ -49,7 +50,13 @@ public:
 class hkStringMap
 {
 public:
-    std::int32_t getWithDefault(const char* a_key, std::int64_t a_default) const;  // external: 0xab5ab0
+    // The value stored under a_key, or a_default. The merged headers that use this callee declare it with 64 bits.
+    std::uint64_t Find(const char* a_key, std::uint64_t a_default) const;  // external: 0xab5ab0
+    // The same, for numbers of 32 bits, as the sibling's inline lookup converts them.
+    std::int32_t getWithDefault(const char* a_key, std::int32_t a_default) const
+    {
+        return static_cast<std::int32_t>(Find(a_key, a_default));
+    }
 };
 
 class hkError

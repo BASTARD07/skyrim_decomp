@@ -59,6 +59,7 @@ __forceinline hkgpTriangulatorType::Location hkgpTriangulatorType::locateVertex(
                 root = med.link();
             } else {
                 const unsigned int zeros = (last == 0 ? kOnRoot : 0) + (dir[0] == 0 ? kOnNext : 0) + (dir[1] == 0 ? kOnPrevious : 0);
+                // The mask changes nothing, as the sum is at most seven; both cited sibling bodies have it.
                 switch (zeros & (kOnRoot | kOnNext | kOnPrevious)) {
                 case 0:
                     return Location(Location::IN_TRIANGLE, root);

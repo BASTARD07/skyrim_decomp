@@ -33,12 +33,12 @@ void hkbBehaviorGraph::compileExpressions(bool a_allStates)
             hkbStateMachine*   stateMachine = static_cast<hkbStateMachine*>(node);
             const std::int32_t numStates = stateMachine->states._size;
             for (std::int32_t j = 0; j < numStates; ++j) {
-                TransitionInfoArray* transitions = stateMachine->states._data[j]->transitions;
+                hkbStateMachine::TransitionInfoArray* transitions = stateMachine->states._data[j]->transitions;
                 if (transitions) {
                     compileTransitionExpressions(context, transitions->transitions);
                 }
             }
-            hkArray<TransitionInfo>* wildcards = stateMachine->getTransitionsFromAnyState();
+            hkArray<hkbStateMachine::TransitionInfo>* wildcards = stateMachine->getTransitionsFromAnyState();
             if (wildcards) {
                 compileTransitionExpressions(context, *wildcards);
             }

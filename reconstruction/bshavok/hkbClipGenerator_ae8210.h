@@ -2,15 +2,15 @@
 // Code origin: adapted from the sibling body cited in the .cpp; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbClipGenerator: EXE_RTTI STANDIN; only the members and the functions used here are declared
-// animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
+// animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd, ignoreStartTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
 // userData, hkbContext, character, eventQueue, kModeSinglePlay, kModeUserControlled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pingPongBackward: CRASHLOGGER_PDB(59818@2026.10.24)
 // update, activate, activateInternal, checkAtEnd, computeBeginAndEndLocalTime, computeMotion, processCyclicTriggers, processAcyclicTriggers, removeAtAndCopy, timestep, beginLocalTime, endLocalTime, loops, endOfClip, motion, eventQueue, context, Echo, offsetLocalTime, weight, dwdt, scaledTimestep, i, echo, hkMonitorStream, isActivationAllowed, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
 // hkArray, hkBool, hkRefPtr, hkQsTransform, hkReferencedObject, hkStringPtr, hkbGenerator, TlsGetValue: from bshavok/hkReferencedObject_af3a50.h and the hkBool.h it includes, labelled there
-// hkaDefaultAnimationControl, hkbEventQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkbEventQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NodeListener325bb90, g_nodeListener325bb90: from bshavok/hkbClipGeneratorView_ae85b0.h, labelled there
 // hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
-// g_timerUpdateClip, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, triggerBeginLocalTime, kMinimumPlaybackSpeed, kUserDataActivationPending, unk00, unk08, unk10, unk14, unk0C, unk105: GUESS(low)
+// g_timerUpdateClip, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, triggerBeginLocalTime, kMinimumPlaybackSpeed, kUserDataActivationPending, unk00, unk08, unk10, unk14, unk0C, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +28,8 @@ class hkbClipGenerator;
 
 extern const char g_timerUpdateClip[];  // external: 0x19e3638
 
-// Asked before a clip that was marked for it becomes active.
+// Asked before a clip that was marked for it becomes active. Declared again here: bshavok/hkbClipGeneratorView_ae85b0.h
+// names nothing at slot 02 and calls slot 03, while this function calls slot 02.
 class NodeListener325bb90
 {
 public:
@@ -146,7 +147,7 @@ public:
     std::uint32_t                 bufferSize;                          // FC
     std::uint32_t                 echoBufferSize;                      // 100
     hkBool                        atEnd;                               // 104
-    std::uint8_t                  unk105;                              // 105
+    hkBool                        ignoreStartTime;                     // 105
     hkBool                        pingPongBackward;                    // 106
 };
 static_assert(offsetof(hkbClipGenerator, playbackSpeed) == 0x64, "hkbClipGenerator::playbackSpeed offset");

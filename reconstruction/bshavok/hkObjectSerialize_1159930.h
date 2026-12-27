@@ -6,7 +6,8 @@
 // outStream, preObjectToken, writtenObjects, writePacketSize, recur, writeClass, classRegistry, cache, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here, as do data and klass
 // m_elem, m_numElems, m_hashMod: CRASHLOGGER_PDB(59818@2026.10.24); the members of hkMapBase, as bshavok/hkMapBase_b71400.h has them
 // hkArrayStreamWriter, hkStreamWriter, hkMemoryAllocator, hkArray, hkBool: from the included headers, labelled there
-// g_vtableClasses3270910, registerVtable, Write8u, Write32, writeRaw, g_class325b1b0: GUESS(low); as bshavok/hkBuiltinTypeRegistry_b2e7a0.h, hkRemoteObjectProcess_11241f0.h, hkObjectCopierFixup_b31c20.h and ClassCache_cb9f30.h name them
+// registerVtable, writeRaw: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as bshavok/hkBuiltinTypeRegistry_b2e7a0.h and hkObjectCopierFixup_b31c20.h label them
+// g_vtableClasses3270910, Write8u, Write32, g_class325b1b0: GUESS(low); as bshavok/hkBuiltinTypeRegistry_b2e7a0.h, hkRemoteObjectProcess_11241f0.h and ClassCache_cb9f30.h name them
 // findKey, Pair, key, value: from bshavok/hkMapBase_b71400.h; m_storage: from bshavok/hkClass_ab1660.h, labelled there
 // g_win32Rules19e62c0, Unk01, Unk02, Bits, Storage, K, V, a_rules, a_value, a_size, a_vtable, a_class, a_object, a_key, a_allocator, a_stream, a_layout, a_dataId, a_fixups: GUESS(low)
 #pragma once
@@ -126,6 +127,8 @@ public:
     };
 
     // Writes one object to a stream and lists its pointers to other objects; answers the number of bytes.
+    // The CrashLogger PDB lists this callee under a placeholder of another class, hkCrc32StreamWriter::sub_140EAE280; the
+    // name here is the sibling's.
     static int writeObject(hkStreamWriter* a_stream, const hkStructureLayout& a_layout, std::uint64_t a_dataId, const void* a_data, const hkClass& a_klass,
         hkArray<GlobalFixup>& a_fixups, hkPlatformObjectWriter::Cache* a_cache, CopierFlags a_flags);  // callee at 0x1159280
 

@@ -13,14 +13,16 @@
 #include "bshavok/hkArrayResize.h"
 #include "bshavok/hkOwningArray.h"
 
-// One row of numbers. The merged hkOwningArray releases it and ContainerArray::Assign assigns it; neither has a copy
-// constructor.
+// One row of numbers. The merged hkOwningArray releases it and ContainerArray::Assign assigns it; neither makes a copy
+// of its own.
 struct IntRow_bfa150 : hkOwningArray<std::int32_t>
 {
     // The body is written here; no source has it.
     // forced inline: hot path: a small constructor that runs once for every row the table gains
     __forceinline IntRow_bfa150(const IntRow_bfa150& a_other)
     {
+        // The capacity asked for is one element for each of the other row; the allocator may hand back more, so numElements
+        // keeps the number to copy.
         std::int32_t       capacity = a_other._size;
         const std::int32_t numElements = capacity;
         std::int32_t*      elements;
@@ -79,7 +81,7 @@ struct RowTable_bfa150 : hkArray<IntRow_bfa150>
     }
 
     // Assigns over the rows both tables have, then destroys the rows left over or constructs the missing ones.
-    // forced inline: hot path: it is the body of the class assignment, split off to keep that readable
+    // forced inline: hot path: the whole work of the class assignment, which would otherwise only add a call to it
     __forceinline void assign(const RowTable_bfa150& a_other)
     {
         const std::int32_t newSize = a_other._size;

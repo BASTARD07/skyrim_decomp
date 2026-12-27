@@ -6,7 +6,8 @@
 // hkgpMeshBase, Triangle, Edge: from bshavok/hkgpMeshBase.h, labelled there
 // ContainerArray: from bshavok/ContainerArray.h, labelled there
 // m_firstPool, m_used, m_numUsed, m_uid: from bshavok/hkgpAbstractMeshDefinitions_1152240.h, labelled there
-// ElementList, m_triangles, unk00, unk40, a_id, a_edges: GUESS(low)
+// m_triangles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkgpMesh_1147d10.h
+// ElementList, unk00, unk40, a_id, a_edges: GUESS(low)
 #pragma once
 
 #include <cstddef>

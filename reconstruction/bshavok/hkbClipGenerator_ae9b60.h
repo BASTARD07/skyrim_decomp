@@ -2,13 +2,13 @@
 // Code origin: adapted from the sibling body cited in the .cpp; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbClipGenerator: EXE_RTTI STANDIN; only the members and the functions used here are declared
-// animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
+// animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd, ignoreStartTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
 // kModePingPong: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pingPongBackward: CRASHLOGGER_PDB(59818@2026.10.24)
 // processCyclicTriggers, processCyclicTriggersNoLoop, beginLocalTime, endLocalTime, loops, eventQueue, context, endInclusive, endTime, hkbEventQueue, hkbContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
 // GetHkaDefaultAnimationControl_140A0D770, Functionaea5c0: from bshavok/hkbClipGenerator_ae9710.h, labelled there
 // hkbGenerator, hkBool, hkRefPtr, hkArray, hkbClipTriggerArray: from the included headers, labelled there
-// wasBackward, roundStartTime, unk105: GUESS(low)
+// wasBackward, roundStartTime: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -69,7 +69,7 @@ public:
     std::uint32_t                bufferSize;                          // FC
     std::uint32_t                echoBufferSize;                      // 100
     hkBool                       atEnd;                               // 104
-    std::uint8_t                 unk105;                              // 105
+    hkBool                       ignoreStartTime;                     // 105
     hkBool                       pingPongBackward;                    // 106
 };
 static_assert(sizeof(hkbClipGenerator) == 0x110, "hkbClipGenerator size");
