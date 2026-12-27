@@ -6,6 +6,6 @@
 // CI hash: 0x17b05e0 ??__Fg_builtinClassList3260f78@@YAXXZ
 #include "FreeFunction_17b05e0.h"
 
-hkBaseObject::~hkBaseObject() {}
+inline hkBaseObject::~hkBaseObject() {}
 
 hkBaseObject g_builtinClassList3260f78(nullptr, false);

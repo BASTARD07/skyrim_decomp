@@ -6,6 +6,6 @@
 // CI hash: 0x17b16b0 ??__Fg_imageResource20cdfe8@@YAXXZ
 #include "FreeFunction_17b16b0.h"
 
-GRefCountNTSImpl::~GRefCountNTSImpl() {}
+inline GRefCountNTSImpl::~GRefCountNTSImpl() {}
 
 GFxImageResource g_imageResource20cdfe8;
