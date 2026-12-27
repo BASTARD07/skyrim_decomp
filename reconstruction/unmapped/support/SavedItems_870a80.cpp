@@ -1,0 +1,39 @@
+// Source exposure: mixed (this project's unit for 0x870740; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows that unit.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// Adapted bodies: none
+// 0x870a80 SavedItems_870a80::LoadGame
+#include "SavedItems_870a80.h"
+
+// Reads the head and the items, as Function870740 does.
+static inline void LoadItems(Owner_870740* a_self, LoadBuffer_870740* a_buffer)
+{
+    a_buffer->LoadDataEndian(&a_self->header18, sizeof(a_self->header18), sizeof(a_self->header18));
+    ThreadContext_870740* const context = g_tlsContext_870740;
+    const std::uint32_t         count = a_buffer->LoadCount();
+    bool                        ready = true;
+    if (count != 0 && count != a_self->size10 && count > a_self->cap08) {
+        if (a_self->cap08 == 0) {
+            ready = a_self->Allocate(count, sizeof(Item_870740*));
+        } else {
+            ready = a_self->Grow(count, a_self->size10, 0, 0, sizeof(Item_870740*));
+        }
+    }
+    if (ready) {
+        a_self->size10 = count;
+    }
+    for (std::uint32_t i = 0; i < count; ++i) {
+        Item_870740*& slot = a_self->data00[i];
+        slot = new Item_870740(context->subB158, context);
+        slot->Init(context->subA138);
+        LoadItem_870740(a_buffer, slot);
+    }
+}
+
+// Reads the object from a saved game.
+void SavedItems_870a80::LoadGame(LoadBuffer_870740* a_buffer)
+{
+    LoadItems(this, a_buffer);
+    a_buffer->LoadDataEndian(&unk20, sizeof(unk20), sizeof(unk20));
+}
