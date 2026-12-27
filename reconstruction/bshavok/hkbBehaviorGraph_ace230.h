@@ -1,0 +1,104 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkLifoAllocator_ace230.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
+// NodeIndexMap, GraphNode, NodeInfo: GUESS(low) STANDIN; only what these functions need is declared
+// GetWithDefault, FillMemory, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, SetTime, unk10, cloneState, unk00, frequency, localTime, unk48, node, unk60, otherIndex, unk6C, numParents, firstParent, unk78, isGenerator, unk86, usesOtherIndex, unk8A, PropagateToParents, GetNodeTemplate, GetNodeInfo, nodeInfos, nodeToIndex, parents: GUESS(low); offsets and sizes are from the listing
+// Adapted bodies: none
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkLifoAllocator_ace230.h"
+
+// Finds the index of a node in the lists of a graph.
+class NodeIndexMap
+{
+public:
+    std::uint64_t GetWithDefault(std::uint64_t a_key, std::uint64_t a_default) const;  // callee at 0xaa6960
+};
+
+void FillMemory(void* a_memory, std::int32_t a_value, std::int32_t a_numBytes);  // callee at 0xaa5f90
+
+class GraphNode : public hkReferencedObject
+{
+public:
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void SetTime(float a_time);  // 1B
+
+    std::uint8_t unk10[0x32];  // 10
+    std::int8_t  cloneState;   // 42
+};
+
+// What a graph keeps about one of its nodes.
+struct NodeInfo
+{
+    std::uint8_t unk00[0x40];     // 00
+    float        frequency;       // 40
+    float        localTime;       // 44
+    std::uint8_t unk48[0x10];     // 48
+    GraphNode*   node;            // 58
+    std::uint8_t unk60[0x8];      // 60
+    std::int32_t otherIndex;      // 68
+    std::uint8_t unk6C[0x4];      // 6C
+    std::int32_t numParents;      // 70
+    std::int32_t firstParent;     // 74
+    std::uint8_t unk78[0xD];      // 78
+    hkBool       isGenerator;     // 85
+    std::uint8_t unk86[0x3];      // 86
+    hkBool       usesOtherIndex;  // 89
+    std::uint8_t unk8A[0x6];      // 8A
+};
+static_assert(sizeof(NodeInfo) == 0x90, "NodeInfo size");
+
+class hkbBehaviorGraph
+{
+public:
+    void       PropagateToParents(float a_time, const GraphNode* a_node);
+    GraphNode* GetNodeTemplate(GraphNode* a_node);  // callee at 0xace660
+    // The running copy of a node is listed under the node that it was made of.
+    NodeInfo& GetNodeInfo(GraphNode* a_node)
+    {
+        GraphNode* node = a_node;
+        if (a_node->cloneState == 2) {
+            node = GetNodeTemplate(a_node);
+        }
+        const std::int32_t index = static_cast<std::int32_t>(nodeToIndex->GetWithDefault(reinterpret_cast<std::uint64_t>(node), 0));
+        NodeInfo*          info = &nodeInfos->_data[index];
+        if (info->usesOtherIndex) {
+            info = &nodeInfos->_data[info->otherIndex];
+        }
+        return *info;
+    }
+
+    std::uint8_t           unk00[0x98];  // 00
+    hkArray<NodeInfo>*     nodeInfos;    // 98
+    NodeIndexMap*          nodeToIndex;  // A0
+    hkArray<std::int32_t>* parents;      // A8
+};
