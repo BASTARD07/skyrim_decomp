@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; this project's header of 0x913fe0; the sources the included headers name).
+// Source exposure: mixed (the pinned image listing; this project's header of 0x913fe0; the sources of skyrim/interface/InventoryMenu_9457b0.h, labelled there; the sources the included headers name).
 // Code origin: adapted from this project's reconstruction of 0x913fe0 (unmapped/support/FreeFunction_913fe0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x946110 Function946110
