@@ -1,5 +1,5 @@
-// Source exposure: mixed (sibling decompilation, community names, CrashLogger PDB names; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6f9370 AIProcess::LoadGame
@@ -26,6 +26,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         currentPackage.LoadGame(buffer);
         buffer->Load(lowProcessFlags);
         buffer->Load(essentialDownTimer);
+        // a timer that is not a number is reset as well
         if (!(essentialDownTimer <= g_essentialDownTime20a9aa0)) {
             essentialDownTimer = 0.0f;
         }
@@ -37,15 +38,13 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(unk134);
         unk108.LoadGame(buffer);
         LoadForm(buffer, unk120);
-        std::uint32_t locationCount = buffer->LoadCount();
+        std::uint32_t locationCount = buffer->LoadVariableSizedValue();
         for (std::uint32_t i = 0; i < locationCount; ++i) {
             TESObjectREFR* reference = ReadForm<TESObjectREFR>(buffer);
-            if (reference) {
-                genericLocations.push_front(reference);
-            }
+            genericLocations.AddHead(reference);
         }
         std::uint32_t equippedCount = 0;
-        equippedForms.clear();
+        FreeArray(equippedForms);
         buffer->Load(equippedCount);
         for (std::uint32_t i = 0; i < equippedCount; ++i) {
             TESForm* object = ReadForm<TESForm>(buffer);
@@ -101,8 +100,8 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     buffer->Load(middleHigh->unk2C0);
     std::uint32_t bothHandsValue = 0;
     buffer->Load(bothHandsValue);
-    std::uint32_t deadCount = buffer->LoadCount();
-    middleHigh->deadDetectList.resize(deadCount);
+    std::uint32_t deadCount = buffer->LoadVariableSizedValue();
+    middleHigh->deadDetectList.SetSize(deadCount);
     for (std::uint32_t i = 0; i < deadCount; ++i) {
         LoadHandleItem(buffer, middleHigh->deadDetectList[i]);
     }
@@ -112,7 +111,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         InventoryChanges* inventory = loadedActor->extraList.GetInventoryChanges();
         if (inventory) {
             InventoryEntryData* rightEntry = inventory->Function236bb0(0x20, 0, false, false);
-            Function720740(rightEntry, false, loadedActor->Unk_70());
+            SetEquippedHandItem(rightEntry, false, loadedActor->Get3D2());
             if (middleHigh->rightHand) {
                 TESForm* object = middleHigh->rightHand->object;
                 loadedActor->Function2ef830(object, false);
@@ -123,7 +122,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             }
             InventoryEntryData* leftEntry = inventory->Function236bb0(0x20, 0, false, true);
             if (leftEntry && leftEntry->object && leftEntry->object->formType == kWeaponFormType) {
-                Function720740(leftEntry, true, loadedActor->Unk_70());
+                SetEquippedHandItem(leftEntry, true, loadedActor->Get3D2());
                 if (middleHigh->leftHand) {
                     TESForm* object = middleHigh->leftHand->object;
                     loadedActor->Function2ef830(object, true);
@@ -137,7 +136,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             if (wornEntry) {
                 TESForm* object = wornEntry->object;
                 if (object && object->formType == kWeaponFormType) {
-                    Function720740(wornEntry, false, loadedActor->Unk_70());
+                    SetEquippedHandItem(wornEntry, false, loadedActor->Get3D2());
                     loadedActor->Function2ef830(object, false);
                     loadedActor->Unk_D1(object);
                 }
@@ -161,7 +160,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     }
     LoadActiveEffects5bc3e0(buffer, middleHigh->activeEffects);
     LoadForm(buffer, middleHigh->currentPackageSpell);
-    std::uint32_t queuedCount = buffer->LoadCount();
+    std::uint32_t queuedCount = buffer->LoadVariableSizedValue();
     LoadQueuedItems7340e0(&middleHigh->itemstoEquipUnequip, queuedCount, buffer);
     buffer->Load(middleHigh->bleedoutRate);
     buffer->Load(middleHigh->unk2B0);
@@ -223,6 +222,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk2C4);
         buffer->Load(high->unk2C8);
         buffer->Load(high->unk44F);
+        // NOTE: original reads unk44E three times; the last value stays.
         buffer->Load(high->unk44E);
         buffer->Load(high->unk2CC);
         buffer->Load(high->voiceTimer);
@@ -245,12 +245,13 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk466);
         buffer->Load(high->unk465);
         buffer->Load(high->clearTalkToListTimer);
+        // NOTE: original reads this value of the save and does not use it; the same holds for unusedHandle and unused2.
         bool unused;
         buffer->Load(unused);
         bool hadLipSynch = false;
         buffer->Load(hadLipSynch);
         if (IsLipSynching() || hadLipSynch) {
-            StopLipSynch(nullptr);
+            ClearLipAnim(nullptr);
         }
         LoadHandle(buffer, high->greetActor);
         ObjectRefHandle unusedHandle;
@@ -271,7 +272,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             high->greetTopic = BSTSmartPointer<DialogueItem>(new DialogueItem());
             high->greetTopic->LoadGame(buffer);
         }
-        std::uint32_t avoidCount = buffer->LoadCount();
+        std::uint32_t avoidCount = buffer->LoadVariableSizedValue();
         high->unk208 = nullptr;
         for (; avoidCount > 0; --avoidCount) {
             Data208* place = new Data208();
@@ -291,20 +292,19 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->isDualCasting);
         bool unused2;
         buffer->Load(unused2);
-        std::uint32_t greetingCount = buffer->LoadCount();
-        high->queueofGreetings.resize(greetingCount);
+        std::uint32_t greetingCount = buffer->LoadVariableSizedValue();
+        high->queueofGreetings.SetSize(greetingCount);
         for (std::uint32_t i = 0; i < greetingCount; ++i) {
             QueuedDialogueType*& greeting = high->queueofGreetings[i];
             greeting = new QueuedDialogueType();
             greeting->LoadGame(buffer);
         }
-        std::uint32_t knowledgeCount = buffer->LoadCount();
-        ResizeKnowledge71fb50(&high->knowledgeArray, knowledgeCount);
+        std::uint32_t knowledgeCount = buffer->LoadVariableSizedValue();
+        high->knowledgeArray.SetSize(knowledgeCount);
         for (std::uint32_t i = 0; i < knowledgeCount; ++i) {
             KnowledgeEntry& entry = high->knowledgeArray[i];
             buffer->ReadFormID(entry.formID);
-            ActorKnowledge* const knowledge = new ActorKnowledge();
-            entry.knowledge = knowledge;
+            entry.knowledge = new ActorKnowledge();
             entry.knowledge->LoadGame(buffer);
             if (entry.knowledge->HasListener()) {
                 DetectionListener* const listener = high->detectionListener;
@@ -329,7 +329,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         LoadHandle(buffer, high->lastExtDoorActivated);
         BSFixedString attackEvent(EmptyString17eed0());
         buffer->LoadString(attackEvent);
-        if (attackEvent.data != NoAttackEvent545380().data) {
+        if (attackEvent != NoAttackEvent545380()) {
             BGSAttackDataMap* const attackMap = attacker->objectReference->attackDataMap;
             attackMap->GetAttackData(attackEvent, high->attackData);
         }
@@ -338,9 +338,9 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         if (restoreIdle) {
             middleHigh->Function7338f0();
             BSSpinLockGuard guard(middleHigh->animationSetLock);
-            high->unk430.reset();
-            middleHigh->weaponSetCallback.reset();
-            middleHigh->unk230.reset();
+            high->unk430 = nullptr;
+            middleHigh->weaponSetCallback = nullptr;
+            middleHigh->unk230 = nullptr;
             bool hasCallback = false;
             buffer->Load(hasCallback);
             if (hasCallback) {
@@ -353,9 +353,9 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                 buffer->LoadString(event);
                 std::uint32_t actionIndex;
                 buffer->Load(actionIndex);
-                TESActionData action(2, &actor, GetDefaultAction154440(actionIndex), nullptr);
+                TESActionData action(ActionInput::kTry, &actor, GetDefaultAction154440(actionIndex), nullptr);
                 action.animEvent = event;
-                high->unk430 = new ActionSetCallback(this, action, &middleHigh->animationSets[0], actionIndex, &high->unk455);
+                high->unk430 = new ActionSetCallback(this, action, middleHigh->animationSets.QItems(), actionIndex, &high->unk455);
             }
             if (buffer->GetVersion() >= 0x32) {
                 bool hasEvent = false;
@@ -366,8 +366,9 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                     middleHigh->unk230 = new EventSetCallback(&actor, event);
                 }
             }
-            for (std::uint32_t i = 3; i < middleHigh->animationSets.count; ++i) {
+            for (std::uint32_t i = 3; i < middleHigh->animationSets.QSize(); ++i) {
                 IAnimationSetCallbackFunctor* callback = nullptr;
+                // NOTE: original asks for set 2 too, which a loop from 3 on never reaches.
                 if (i == 2) {
                     callback = middleHigh->weaponSetCallback.get();
                 } else if (i == 3) {
@@ -376,9 +377,10 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                     callback = middleHigh->unk230.get();
                 }
                 if (callback) {
-                    LoadAnimationSet7dac80(buffer, i, callback, &middleHigh->animationSetLock, &middleHigh->animationSets[i], false);
+                    buffer->LoadScriptObject(i, callback, &middleHigh->animationSetLock, &middleHigh->animationSets[i].object, false);
                 } else {
-                    LoadAnimationSet7dada0(buffer, i, &AnimationSetLoaded72bae0, this, &middleHigh->animationSetLock, &middleHigh->animationSets[i], false);
+                    buffer->LoadScriptObjectEx(
+                        i, &Owner72bae0::Function72bae0, this, &middleHigh->animationSetLock, &middleHigh->animationSets[i].object, false);
                 }
             }
             if (high->currentProcessIdle) {

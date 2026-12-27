@@ -1,6 +1,30 @@
-// Source exposure: mixed (sibling decompilation, community names, CrashLogger PDB names; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
+// AIProcess, HighProcessData, MiddleHighProcessData, MiddleLowProcessData, ActorPackage, CachedValues, DialogueItem, DetectionEvent, DetectionListener, QueuedDialogueType, QueuedItem, EquippedObject, Data208, ActorKnowledge, BGSAttackData, BGSAttackDataMap, BGSSaveLoadGame, BGSLoadFormBuffer, BGSLoadFormData, BGSLoadGameBuffer, ActionOutput, BGSActionData, TESActionData, IAnimationSetCallbackFunctor, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent, InventoryEntryData, InventoryChanges, ExtraDataList, TESForm, TESBoundObject, BGSListForm, BGSEquipSlot, TESTopic, TESTopicInfo, TESIdleForm, MagicItem, TESShout, TESPackage, BGSAction, TESActorBase, TESRace, TESObjectREFR, Actor, NiAVObject, BSFixedString, NiPoint3, AITimer, AITimeStamp, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what this function uses
+// x, y, z, AITimeStamp::timeStamp, DetectionEvent::timeStamp, AITimer::aiTimer, AITimer::timer, sourceFiles, formFlags, TESForm::formID, inGameFormFlags, formType, LookupByID, phonemeTargets, TESRace::flags, ActorKnowledge::flags, BGSActionData::flags, SetGraphVariableFloat, InventoryEntryData::object, extraList, objectReference, Get3D2, race, changeFlags, GetVersion, next, actionValue, location, ref, ActionOutput::animEvent, ActionOutput::targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, ActionInput, hourPackageEvaluated, runOncePackage, deadDetectList, furniturePathPoint, lastSeenPosition, bleedoutAttacker, wardState, itemstoEquipUnequip, activeEffects, occupiedFurniture, commandingActor, leftHand, furnitureIdle, currentPackageSpell, rightHand, bothHands, lastIdlePlayed, currentFurnitureSubgraphID, bleedoutRate, maximumWardPower, alphaMult, scriptRefractPower, currentFurnitureMarkerID, update3DModel, pickPocketed, summonedCreature, beenAttacked, doNoDamage, soulTrapped, preventCombat, isFleeing, hostileGuard, inDeferredKill, voiceState, currentShout, currentShoutVariation, voiceTimeElapsed, voiceRecoveryTime, healthRegenDelay, staminaRegenDelay, magickaRegenDelay, lastExtDoorActivated, fadeState, fadeAlpha, fadeTrigger, headTracked, headTrackTargetTimer, lastTarget, pathLookAtTarget, bumpTimer, bumpedState, takeBackTimer, knowledgeArray, queueofGreetings, attackData, clearTalkToListTimer, maxAlpha, checkToTalkTimer, leftWeaponLastPos, rightWeaponLastPos, greetActor, soundDelay, greetingTimer, exclusiveTimer, idleTimer, detectGreetTimer, breathTimer, voiceTimer, dyingTimer, awarePlayerTimer, currentProcessIdle, greetTopic, numberGuardsPursuing, reEquipArmorTimer, detectionModifier, detectionModifierTimer, lightLevel, actorsGeneratedDetectionEvent, detectionListener, greetingPlayer, detectAlert, inCommandState, isDualCasting, getPlantedExplosive, approachingAutoTeleportDoor, arrested, deathDialogue, fistsDrawn, doorActivated, aggroRadiusStarted, headTrackTarget, middleLow, middleHigh, high, currentPackage, cachedValues, numberItemsActivate, genericLocations, essentialDownTimer, deathTime, trackedDamage, equippedForms, equippedObjects, lowProcessFlags, skippedTimeStampForPathing, ignoringCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::LoadGame, AIProcess::SetEquippedHandItem, AIProcess::SetEquippedHandItemEntry, AIProcess::SetupSpecialIdle, AITimer::LoadGame, AITimeStamp::LoadGame, BGSLoadGameBuffer::LoadDataEndian, ExtraDataList::GetInventoryChanges, reservationSlot, avoidWaitTimer, allowRotation, hourLastProcessed, dateLastProcessed, WeaponAnimationLoadedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
+// PathingStreamLoadGame: EXE_RTTI
+// ClearLipAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim_shared/refs/TESObjectREFR_2e0660.h labels it
+// GetAttackData, AddListener, LoadScriptObject, LoadScriptObjectEx, LoadVariableSizedValue, AddEquippedObject6eb1a0, ReadFormID, GetActor: GUESS(low); as merged units name them
+// data, CachedValues::LoadGame, ActorPackage::LoadGame, DialogueItem::LoadGame, Data208::LoadGame, DetectionEvent::LoadGame, QueuedDialogueType::LoadGame, ActorKnowledge::LoadGame, ReanimateData::LoadGame, KnowledgeEntry::formID, BGSAttackData::IncRefCount, ActorKnowledge::IncRefCount, BGSAttackData::DecRefCount, ActorKnowledge::DecRefCount, attackDataMap, HasFaceGenHead, AnimationSetEntry::object, Function22a560, Function236bb0, QRefCount, Function2ef830, HasChange, LoadString, Load, first, second, expiration, reference, Read11fe7f0, type, priority, topic, topicInfo, refCount, DeleteThis, HasListener, knowledge, ActionSetCallback::animEvent, EventSetCallback::animEvent, ActionSetCallback::targetAnimEvent, ptr, process, source, target, idle, entry, actionIndex, finished, actor, caster, spell, Function617dd0, animationSets, animationSetLock, weaponSetCallback, Function7338f0, reanimateData, idleTarget, lipSynchAnim, Function720cd0, IsLipSynching, GetIdleTarget, HeapObject, StringEntry, EmptyActorHandle, KnowledgeEntry, KnowledgeOrder, AnimationSetEntry, ActionReference, ActionSetCallback, EventSetCallback, ReanimateData, HeapArray, EquippedObjectArray, BSSimpleListActiveEffect, FreeArray, ReadForm, LoadForm, GetHandle, LoadHandle, LoadHandleItem, IsWaiting, SwapKnowledge, PartitionKnowledge, SortKnowledge71a980, SortKnowledge, kWeaponFormType, EmptyString17eed0, NoAttackEvent545380, CreateRefHandle, LoadActorHandle442b40, LoadObjectHandle17a940, LoadActiveEffects5bc3e0, LoadQueuedItems7340e0, SwapItemsce0f40, GetDefaultAction154440, gBGSSaveLoadGame, g_nullHandle219e55c, g_zeroPoint331c458, g_essentialDownTime20a9aa0, g_deltaTime3275608: GUESS(low); read from the listing
+// a_size, Event, HasFlag, Order, T, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, Unk_35, Unk_36, Unk_37, Unk_38, Unk_39, Unk_3A, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_67, Unk_68, Unk_69, Unk_6A, Unk_6B, Unk_6C, Unk_6D, Unk_6E, Unk_6F, Unk_71, Unk_72, Unk_73, Unk_74, Unk_75, Unk_76, Unk_77, Unk_78, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82, Unk_83, Unk_84, Unk_85, Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_94, Unk_95, Unk_96, Unk_97, Unk_98, Unk_99, Unk_9A, Unk_9B, Unk_9C, Unk_9D, Unk_9E, Unk_9F, Unk_A0, Unk_A1, Unk_A2, Unk_A3, Unk_A4, Unk_A5, Unk_A6, Unk_A7, Unk_A8, Unk_A9, Unk_AA, Unk_AB, Unk_AC, Unk_AD, Unk_AE, Unk_AF, Unk_B0, Unk_B1, Unk_B2, Unk_B3, Unk_B4, Unk_B5, Unk_B6, Unk_B7, Unk_B8, Unk_B9, Unk_BA, Unk_BB, Unk_BC, Unk_BD, Unk_BE, Unk_BF, Unk_C0, Unk_C1, Unk_C2, Unk_C3, Unk_C4, Unk_C5, Unk_C6, Unk_C7, Unk_C8, Unk_C9, Unk_CA, Unk_CB, Unk_CC, Unk_CD, Unk_CE, Unk_CF, Unk_D0, Unk_D1, action, alignment, ammoEntry, anim, array, attackEvent, attackMap, attacker, avoidCount, bothHandsValue, buffer, callback, checkConditions, count, created, deadCount, done, effects, entries, equippedCount, event, flag, form, formID, get, greeting, greetingCount, guard, hadLipSynch, handle, hasCachedValues, hasCallback, hasDetectionEvent, hasEvent, hasGreetTopic, held, highContext, i, inLeftHand, index, inventory, isAfter, item, items, kind, knowledgeCount, last, leftEntry, leftItem, listener, loadedActor, locationCount, lock, low, memoryContext, middle, middleContext, model, name, object, order, other, owner, pad000, pad004, pad028, pad05C, pad080, pad09C, pad0A0, pad0B8, pad0DC, pad0F0, pad0F4, pad110, pad130, pad137, pad13A, pad15E, pad164, pad180, pad190, pad1A8, pad1B, pad1D0, pad1E4, pad1F8, pad204, pad20C, pad214, pad21C, pad238, pad248, pad260, pad270, pad278, pad288, pad2A8, pad2B8, pad2C4, pad2D0, pad2EC, pad2FC, pad304, pad30A, pad316, pad31D, pad323, pad326, pad328, pad32C, pad330, pad331, pad333, pad344, pad354, pad370, pad37C, pad398, pad3AC, pad3B4, pad3C4, pad3D4, pad3F0, pad3FC, pad438, pad452, pad456, pad458, pad45E, pad468, pad473, pivot, place, queuedCount, restoreIdle, rightEntry, rightItem, size, skip, skipCreate, skipLoad, skipStop, slot, state, stream, text, unk00, unk04, unk08, unk0C, unk10, unk100, unk108, unk10C, unk120, unk128, unk134, unk14, unk18, unk1E0, unk1F8, unk20, unk200, unk208, unk210, unk230, unk270, unk290, unk294, unk298, unk29C, unk2A0, unk2A4, unk2A8, unk2AC, unk2B0, unk2B4, unk2B8, unk2C, unk2C0, unk2C4, unk2C8, unk2CC, unk2DA, unk2E0, unk2F8, unk300, unk308, unk310, unk312, unk313, unk314, unk315, unk31E, unk31F, unk320, unk321, unk327, unk32A, unk32E, unk32F, unk330, unk358, unk368, unk36C, unk378, unk3B0, unk3C0, unk3D0, unk3E8, unk3F8, unk3FA, unk430, unk44, unk448, unk44A, unk44C, unk44E, unk44F, unk450, unk451, unk455, unk45A, unk45B, unk45C, unk45D, unk463, unk464, unk465, unk466, unk467, unk469, unk46A, unk46D, unk46E, unk471, unk48, unk5C, unk88, unknown, unused, unused2, unusedHandle, value, worn, wornEntry: GUESS(low) STANDIN; placeholder names
+// BSIntrusiveRefCounted, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in an included header
+// BSTArray, BSTArrayHeapAllocator: EXE_RTTI; declared in an included header
+// FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there
+// QItems, QSize, SetSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
+// AddHead: from bscore/BSSimpleList.h, labelled there
+// Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// ACTIONPRIORITY, kTry: from skyrim/ai/ActionInput_6a4840.h, labelled there
+// Function246fe0: from unmapped/support/FreeFunction_246fe0.h, labelled there
+// MemoryContextScope, Owner72bae0, Owner72bae0::Function72bae0: GUESS(low); declared in the included header
+// Entry246fe0: GUESS(low) STANDIN; declared in the included header
+// BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared in the included header
+// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the included header
 #pragma once
 
 #include <cfloat>
@@ -9,12 +33,17 @@
 #include <intrin.h>
 #include <utility>
 
-#include "bscore/BSSpinLock.h"
+#include "bscore/BSSimpleList.h"
+#include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/OwningArray5b6ed0.h"
+#include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryContextScope.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim/ai/ActionInput_6a4840.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "unmapped/support/Owner72bae0_72bae0.h"
+#include "unmapped/support/FreeFunction_246fe0.h"
 
-// The game's heap.
 // Base of the classes that live on the game's heap.
 struct HeapObject
 {
@@ -39,174 +68,64 @@ struct NiPoint3
 };
 extern const NiPoint3 g_zeroPoint331c458;
 
+// The counted text behind a fixed string.
 class StringEntry
 {
 public:
-    StringEntry(const StringEntry& other);             // external: 0xeb1040
-    ~StringEntry() { Release(); }
-    StringEntry& operator=(const StringEntry& other);  // external: 0xeb11e0
-    void Release() noexcept;                           // external: 0xeb1100
+    StringEntry(const StringEntry& other);             // callee at 0xeb1040
+    ~StringEntry();                                    // callee at 0xeb1100
+    StringEntry& operator=(const StringEntry& other);  // callee at 0xeb11e0
 
     const char* data;  // 00
 };
+// A string whose text lies in the game's string pool: equal strings share one text.
 class BSFixedString : public StringEntry
 {
+public:
+    bool operator!=(const BSFixedString& other) const { return data != other.data; }
 };
 // The empty string every fixed string starts from.
 const BSFixedString& EmptyString17eed0();   // external: 0x17eed0
 const BSFixedString& NoAttackEvent545380();  // external: 0x545380
 
-// The counter of an object shared through BSTSmartPointer.
-class IAnimationSetCallbackFunctor : public HeapObject
+// Told when an animation set is loaded; shared through BSTSmartPointer.
+class IAnimationSetCallbackFunctor : public HeapObject, public BSIntrusiveRefCounted
 {
 public:
-    IAnimationSetCallbackFunctor() : refCount(0) {}
+    IAnimationSetCallbackFunctor() {}
     virtual ~IAnimationSetCallbackFunctor();  // 00, external: 0x6bad70
     virtual void Unk_01();                    // 01
-
-    void IncRef() { _InterlockedIncrement(&refCount); }                // the count is shared across threads
-    long DecRef() { return _InterlockedDecrement(&refCount); }         // the count is shared across threads
-
-    long refCount;  // 08
 };
 
 template <class T>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : ptr(nullptr) {}
-    explicit BSTSmartPointer(T* object) : ptr(object) { TryAttach(); }
-    ~BSTSmartPointer() { TryDetach(); }
+using HeapArray = BSTArray<T, BSTArrayHeapAllocator>;
 
-    BSTSmartPointer& operator=(const BSTSmartPointer& other)
-    {
-        *this = other.ptr;
-        return *this;
-    }
-    BSTSmartPointer& operator=(T* object)
-    {
-        T* const old = ptr;
-        if (object != old) {
-            if (object) {
-                object->IncRef();
-            }
-            ptr = object;
-            if (old && old->DecRef() == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
-    void reset()
-    {
-        T* const old = ptr;
-        if (old) {
-            ptr = nullptr;
-            if (old->DecRef() == 0) {
-                delete old;
-            }
-        }
-    }
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-
-private:
-    void TryAttach()
-    {
-        if (ptr) {
-            ptr->IncRef();
-        }
-    }
-    void TryDetach()
-    {
-        if (ptr && ptr->DecRef() == 0) {
-            delete ptr;
-        }
-    }
-
-    T* ptr;  // 00
-};
-
-// Growth and release of an array's block.
-struct BSTArrayHeap
-{
-    bool Allocate(std::uint32_t count, std::uint32_t itemSize);  // external: 0xce0cd0
-    bool Reallocate(std::uint32_t newCount, std::uint32_t oldCount, std::uint32_t first, std::uint32_t gap, std::uint32_t itemSize);  // external: 0xce0d50
-    void Free();  // external: 0xce0ed0
-
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
+// Gives the storage of an array of plain elements back.
 template <class T>
-class BSTArray : public BSTArrayHeap
+void FreeArray(HeapArray<T>& array)
 {
-public:
-    T* begin() const { return static_cast<T*>(data); }
-    T& operator[](std::uint32_t index) const { return begin()[index]; }
-
-    void clear()
-    {
-        if (begin()) {
-            Free();
-            count = 0;
-        }
+    T* const items = array.QItems();
+    if (items) {
+        FreeStorage(array);
+        array.iSize = 0;
     }
-    bool resize(std::uint32_t newSize)
-    {
-        bool done = true;
-        if (newSize != 0) {
-            const std::uint32_t oldSize = count;
-            if (newSize != oldSize) {
-                if (newSize > capacity) {
-                    if (capacity == 0) {
-                        done = Allocate(newSize, sizeof(T));
-                    } else {
-                        done = Reallocate(newSize, oldSize, 0, 0, sizeof(T));
-                    }
-                    if (done) {
-                        Construct(count, newSize - count);
-                    }
-                } else if (newSize >= oldSize) {
-                    Construct(oldSize, newSize - oldSize);
-                }
-            }
-        }
-        if (done) {
-            count = newSize;
-        }
-        return done;
-    }
-    void Construct(std::uint32_t start, std::uint32_t number)
-    {
-        T* const items = begin() + start;
-        if (number != 0) {
-            for (std::uint32_t i = 0; i != number; ++i) {
-                new (items + i) T;
-            }
-        }
-    }
-
-    std::uint32_t count;  // 10
-    std::uint32_t pad14;  // 14
-};
+}
 
 class BGSLoadFormBuffer;
 class Actor;
 struct AITimeStamp
 {
-    AITimeStamp() : value(-FLT_MAX) {}
+    AITimeStamp() : timeStamp(-FLT_MAX) {}
     void LoadGame(BGSLoadFormBuffer* buffer);  // external: 0x736ff0
 
-    float value;  // 0
+    float timeStamp;  // 0
 };
 struct AITimer
 {
     void LoadGame(BGSLoadFormBuffer* buffer);  // external: 0x736f20
 
-    float start;  // 0
-    float delay;  // 4
+    float aiTimer;  // 0
+    float timer;    // 4
 };
 
 class TESForm : public HeapObject
@@ -223,7 +142,7 @@ public:
     void*         sourceFiles;  // 08
     std::uint32_t formFlags;    // 10
     std::uint32_t formID;       // 14
-    std::uint16_t inGameFlags;  // 18
+    std::uint16_t inGameFormFlags;  // 18
     std::uint8_t  formType;     // 1A
     std::uint8_t  pad1B[0x5];   // 1B
 };
@@ -240,7 +159,7 @@ class MagicItem : public TESForm {};
 class TESShout : public TESForm {};
 class TESPackage : public TESForm {};
 class BGSAction : public TESForm {};
-struct QueuedItem;
+class QueuedItem;
 struct BSSimpleListActiveEffect;
 class DetectionListener;
 
@@ -270,13 +189,22 @@ public:
     std::uint8_t            unk20[0xE8];      // 20
     std::uint32_t           flags;            // 108
     std::uint8_t            unk10C[0x354];    // 10C
-    BSTArray<BSFixedString> phonemeTargets;   // 460
+    HeapArray<BSFixedString> phonemeTargets;   // 460
 };
 static_assert(offsetof(TESRace, phonemeTargets) == 0x460, "phoneme targets offset");
-struct AnimationGraphHolder
+template <class Event>
+class BSTEventSink
 {
-    virtual ~AnimationGraphHolder();
-    bool SetGraphVariableFloat5535a0(const BSFixedString& name, float value);  // external: 0x5535a0
+public:
+    virtual ~BSTEventSink();  // 00
+};
+struct BSAnimationGraphEvent;
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();  // 00
+
+    bool SetGraphVariableFloat(const BSFixedString& name, float value);  // callee at 0x5535a0
 };
 
 class InventoryEntryData
@@ -299,7 +227,12 @@ public:
     std::uint8_t unk00[0x18];  // 00
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+class NiAVObject;
+class TESObjectREFR :
+    public TESForm,
+    public BSHandleRefObject,
+    public BSTEventSink<BSAnimationGraphEvent>,
+    public IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03(); virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06();
@@ -321,7 +254,7 @@ public:
     virtual void Unk_61(); virtual void Unk_62(); virtual void Unk_63(); virtual void Unk_64(); virtual void Unk_65(); virtual void Unk_66();
     virtual void Unk_67(); virtual void Unk_68(); virtual void Unk_69(); virtual void Unk_6A(); virtual void Unk_6B(); virtual void Unk_6C();
     virtual void Unk_6D(); virtual void Unk_6E(); virtual void Unk_6F();
-    virtual void* Unk_70();  // the call at slot 0x380
+    virtual NiAVObject* Get3D2() const;  // 70
     virtual void Unk_71(); virtual void Unk_72(); virtual void Unk_73(); virtual void Unk_74(); virtual void Unk_75(); virtual void Unk_76();
     virtual void Unk_77(); virtual void Unk_78(); virtual void Unk_79(); virtual void Unk_7A(); virtual void Unk_7B(); virtual void Unk_7C();
     virtual void Unk_7D(); virtual void Unk_7E(); virtual void Unk_7F(); virtual void Unk_80(); virtual void Unk_81(); virtual void Unk_82();
@@ -334,8 +267,6 @@ public:
 
     std::uint32_t QRefCount() const { return refCount & kRefCountMask; }
 
-    std::uint8_t  unk30[8];         // 30
-    AnimationGraphHolder animationGraphHolder;  // 38
     TESActorBase* objectReference;  // 40
     std::uint8_t  unk48[0x28];      // 48
     ExtraDataList extraList;        // 70
@@ -343,7 +274,7 @@ public:
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "extra list offset");
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ActorHandle = BSPointerHandle<Actor>;
-extern std::uint32_t g_nullHandle219e55c;
+extern const ObjectRefHandle g_nullHandle219e55c;  // data at 0x219e55c
 void CreateRefHandle(ObjectRefHandle& handle, TESObjectREFR* reference);  // external: 0x17e640
 void CreateRefHandle(ActorHandle& handle, Actor* actor);                  // external: 0x17e4b0
 
@@ -359,7 +290,7 @@ public:
     virtual void Unk_C0(); virtual void Unk_C1(); virtual void Unk_C2(); virtual void Unk_C3(); virtual void Unk_C4(); virtual void Unk_C5();
     virtual void Unk_C6(); virtual void Unk_C7(); virtual void Unk_C8(); virtual void Unk_C9(); virtual void Unk_CA(); virtual void Unk_CB();
     virtual void Unk_CC(); virtual void Unk_CD(); virtual void Unk_CE(); virtual void Unk_CF(); virtual void Unk_D0();
-    virtual void Unk_D1(TESForm* object);  // the call at slot 0x688
+    virtual void Unk_D1(TESForm* object);  // D1
 
     std::uint8_t unk88[0x170];  // 88
     TESRace*     race;          // 1F8
@@ -384,15 +315,14 @@ public:
 
     void LoadDataEndian(void* data, std::uint32_t size, std::uint32_t alignment);  // external: 0x637e70
     bool ReadFormID(std::uint32_t& formID);                                       // external: 0x637ab0
-    std::uint32_t LoadCount();                                                    // external: 0x637e10
+    std::uint32_t LoadVariableSizedValue();                                                    // external: 0x637e10
     void LoadString(BSFixedString& text);                                         // external: 0x637d20
 
     // Reads one plain value in the byte order of the save.
     template <class T>
     void Load(T& value)
     {
-        const std::uint32_t size = sizeof(T);
-        LoadDataEndian(&value, size, size);
+        LoadDataEndian(&value, sizeof(T), sizeof(T));
     }
     void Load(NiPoint3& value) { LoadDataEndian(&value, sizeof(NiPoint3), sizeof(float)); }
 
@@ -400,6 +330,10 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
+public:
+    // Reads an object of the save into *object; the callback is told when it is there.
+    bool LoadScriptObject(std::uint32_t index, IAnimationSetCallbackFunctor* callback, BSSpinLock* lock, void** object, bool skipLoad);  // callee at 0x7dac80
+    bool LoadScriptObjectEx(std::uint32_t index, void (*callback)(std::uint32_t, void*, void*), void* data, BSSpinLock* lock, void** object, bool skipCreate);  // callee at 0x7dada0
 };
 static_assert(offsetof(BGSLoadFormBuffer, changeFlags) == 0x40, "change flags offset");
 
@@ -421,8 +355,7 @@ T* ReadForm(BGSLoadFormBuffer* buffer)
 template <class T>
 void LoadForm(BGSLoadFormBuffer* buffer, T*& form)
 {
-    T* const loaded = ReadForm<T>(buffer);
-    form = loaded;
+    form = ReadForm<T>(buffer);
 }
 
 // The handle of a reference; a reference nobody holds has none.
@@ -431,7 +364,7 @@ BSPointerHandle<T> GetHandle(T* reference)
 {
     BSPointerHandle<T> handle;
     if (reference && reference->QRefCount() == 0) {
-        handle.handle = g_nullHandle219e55c;
+        handle.handle = g_nullHandle219e55c.handle;
     } else {
         CreateRefHandle(handle, reference);
     }
@@ -442,8 +375,7 @@ BSPointerHandle<T> GetHandle(T* reference)
 template <class T>
 void LoadHandleItem(BGSLoadFormBuffer* buffer, BSPointerHandle<T>& item)
 {
-    T* const reference = ReadForm<T>(buffer);
-    item = GetHandle(reference);
+    item = GetHandle(ReadForm<T>(buffer));
 }
 
 // Reads a form id into the handle of that reference.
@@ -453,7 +385,7 @@ void LoadHandle(BGSLoadFormBuffer* buffer, BSPointerHandle<T>& handle)
     T*            reference = ReadForm<T>(buffer);
     std::uint32_t value;
     if (reference && reference->QRefCount() == 0) {
-        value = g_nullHandle219e55c;
+        value = g_nullHandle219e55c.handle;
     } else {
         BSPointerHandle<T> created;
         CreateRefHandle(created, reference);
@@ -483,36 +415,16 @@ struct ActorPackage
     std::uint8_t unk00[0x30];  // 00
 };
 
-// A list of references whose first item lives in the head.
-struct ReferenceList : public HeapObject
-{
-    ReferenceList(TESObjectREFR* reference, ReferenceList* following) : item(reference), next(following) {}
-    void push_front(TESObjectREFR* reference)
-    {
-        if (item) {
-            ReferenceList* node = new ReferenceList(item, nullptr);
-            node->next = next;
-            next = node;
-        }
-        item = reference;
-    }
-
-    TESObjectREFR* item;  // 00
-    ReferenceList* next;  // 08
-};
 struct EquippedObject;
-using EquippedObjectArray = BSTArray<EquippedObject*>;
+using EquippedObjectArray = HeapArray<EquippedObject*>;
 
-class DialogueItem : public HeapObject
+class DialogueItem : public BSIntrusiveRefCounted, public HeapObject
 {
 public:
     DialogueItem();                            // external: 0x5ec460
     ~DialogueItem();                           // external: 0x5ec640
     void LoadGame(BGSLoadFormBuffer* buffer);  // external: 0x5ecb90
-    void IncRef() { _InterlockedIncrement(&refCount); }         // the count is shared across threads
-    long DecRef() { return _InterlockedDecrement(&refCount); }  // the count is shared across threads
 
-    long         refCount;     // 00
     std::uint8_t unk04[0x44];  // 04
 };
 static_assert(sizeof(DialogueItem) == 0x48, "DialogueItem size");
@@ -549,26 +461,28 @@ static_assert(sizeof(Data208) == 0x38, "Data208 size");
 
 struct DetectionEvent : public HeapObject
 {
+    // NOTE: original stores the reference twice, zero first and then the null handle, and sets the time and the place
+    // again that their own constructors have set.
     DetectionEvent()
     {
-        actor.handle = 0;
-        level = 0;
-        position = g_zeroPoint331c458;
-        time.value = -FLT_MAX;
-        actor.handle = g_nullHandle219e55c;
+        ref.handle = 0;
+        actionValue = 0;
+        location = g_zeroPoint331c458;
+        timeStamp.timeStamp = -FLT_MAX;
+        ref.handle = g_nullHandle219e55c.handle;
     }
     void LoadGame(BGSLoadFormBuffer* buffer)
     {
-        buffer->LoadDataEndian(&level, 4, 4);
-        buffer->LoadDataEndian(&position, 12, 4);
-        time.LoadGame(buffer);
-        LoadHandle(buffer, actor);
+        buffer->LoadDataEndian(&actionValue, 4, 4);
+        buffer->LoadDataEndian(&location, 12, 4);
+        timeStamp.LoadGame(buffer);
+        LoadHandle(buffer, ref);
     }
 
-    std::uint32_t   level;     // 00
-    NiPoint3        position;  // 04
-    AITimeStamp     time;      // 10
-    ObjectRefHandle actor;     // 14
+    std::uint32_t   actionValue;  // 00
+    NiPoint3        location;     // 04
+    AITimeStamp     timeStamp;    // 10
+    ObjectRefHandle ref;          // 14
 };
 static_assert(sizeof(DetectionEvent) == 0x18, "DetectionEvent size");
 
@@ -597,7 +511,8 @@ public:
     virtual void DeleteThis();                             // 01
     void LoadGame(BGSLoadFormBuffer* buffer);              // external: 0x7c4190
     void AddListener(DetectionListener* listener);         // external: 0x7c42d0
-    bool HasListener() const { return (flags & 2) != 0; }
+    bool HasFlag(std::uint32_t flag) const { return (flags & flag) != 0; }
+    bool HasListener() const { return HasFlag(2); }
     void IncRefCount() { _InterlockedIncrement(&refCount); }  // the count is shared across threads
     void DecRefCount()
     {
@@ -624,53 +539,18 @@ struct KnowledgeOrder
 {
     bool operator()(const KnowledgeEntry& value, const KnowledgeEntry& pivot) const { return value.formID > pivot.formID; }
 };
-void ResizeKnowledge71fb50(BSTArray<KnowledgeEntry>* entries, std::uint32_t count);                                                    // external: 0x71fb50
+template <>
+bool HeapArray<KnowledgeEntry>::SetSize(std::uint32_t a_size);  // callee at 0x71fb50
 void SwapItemsce0f40(void* first, void* second, void* buffer, std::uint32_t size);                                                     // external: 0xce0f40
 
-struct LipSynchAnim
-{
-    std::uint8_t unk00[0xC];  // 00
-    // volatile: the state word is changed by the locked compare-exchange of the merged release function 0x246fe0
-    volatile std::uint32_t flags;  // 0C
-    bool IsWaiting() const
-    {
-        std::uint32_t state = flags & 0x70000000;
-        return state == 0x10000000 || state == 0x20000000;
-    }
-};
-void ReleaseLipSynchAnim246fe0(LipSynchAnim* anim);  // external: 0x246fe0
 
 struct AnimationSetEntry
 {
-    std::uint8_t unk00[0x20];  // 00
+    void*        object;       // 00
+    std::uint8_t unk08[0x18];  // 08
 };
 class AIProcess;
-class BSSpinLockGuard
-{
-public:
-    explicit BSSpinLockGuard(BSSpinLock& spinLock);  // external: 0x199fa0
-    ~BSSpinLockGuard()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;  // 00
-};
-
-class ActionInput
-{
-public:
-    ActionInput(std::uint32_t priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target);  // external: 0x1f3a20
-    virtual ~ActionInput();  // 00, external: 0x1f3900
-
-    TESObjectREFR* source;    // 08
-    TESObjectREFR* target;    // 10
-    BGSAction*     action;    // 18
-    std::uint32_t  priority;  // 20
-    std::uint32_t  unk24;     // 24
-};
 struct ActionOutput
 {
     ActionOutput();  // external: 0x23fea0
@@ -687,7 +567,7 @@ struct ActionOutput
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
-    BGSActionData(std::uint32_t priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target) :
+    BGSActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target) :
         ActionInput(priority, source, action, target),
         flags(0)
     {}
@@ -699,7 +579,7 @@ public:
 class TESActionData : public BGSActionData
 {
 public:
-    TESActionData(std::uint32_t priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target) :
+    TESActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target) :
         BGSActionData(priority, source, action, target)
     {}
 };
@@ -707,6 +587,7 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 BGSAction* GetDefaultAction154440(std::uint32_t index);  // external: 0x154440
 
 // A counted reference as the callback below stores it.
+// NOTE: original stores the pointer, reads the source again to count the use, and stores the pointer a second time.
 class ActionReference
 {
 public:
@@ -772,9 +653,6 @@ public:
 };
 static_assert(sizeof(WeaponAnimationLoadedCallback) == 0x28, "WeaponAnimationLoadedCallback size");
 
-void LoadAnimationSet7dac80(BGSLoadFormBuffer* buffer, std::uint32_t index, IAnimationSetCallbackFunctor* callback, BSSpinLock* lock, AnimationSetEntry* entry, bool unknown);  // external: 0x7dac80
-void LoadAnimationSet7dada0(BGSLoadFormBuffer* buffer, std::uint32_t index, void (*callback)(), AIProcess* process, BSSpinLock* lock, AnimationSetEntry* entry, bool unknown);  // external: 0x7dada0
-void AnimationSetLoaded72bae0();  // external: 0x72bae0
 
 struct ReanimateData
 {
@@ -787,7 +665,6 @@ struct ReanimateData
     ActorHandle caster;  // 0
     MagicItem*  spell;   // 8
 };
-using AITimeStampPair = AITimer;
 
 class BGSSaveLoadGame
 {
@@ -809,7 +686,7 @@ struct MiddleHighProcessData
 
     std::uint8_t pad000[0x58];  // 000
     ActorPackage runOncePackage;  // 058
-    BSTArray<EmptyActorHandle> deadDetectList;  // 088
+    HeapArray<EmptyActorHandle> deadDetectList;  // 088
     std::uint8_t pad0A0[0x34];  // 0A0
     NiPoint3 furniturePathPoint;  // 0D4
     NiPoint3 lastSeenPosition;  // 0E0
@@ -820,7 +697,7 @@ struct MiddleHighProcessData
     std::uint8_t pad190[0x10];  // 190
     BSSimpleListActiveEffect* activeEffects;  // 1A0
     std::uint8_t pad1A8[0x10];  // 1A8
-    BSTArray<AnimationSetEntry> animationSets;  // 1B8
+    HeapArray<AnimationSetEntry> animationSets;  // 1B8
     std::uint8_t pad1D0[0x18];  // 1D0
     BSSpinLock animationSetLock;  // 1E8
     BSTSmartPointer<IAnimationSetCallbackFunctor> weaponSetCallback;  // 1F0
@@ -941,9 +818,9 @@ struct HighProcessData
     Data208* unk208;  // 208
     float avoidWaitTimer;  // 210
     std::uint8_t pad214[0xC];  // 214
-    BSTArray<KnowledgeEntry> knowledgeArray;  // 220
+    HeapArray<KnowledgeEntry> knowledgeArray;  // 220
     std::uint8_t pad238[0x8];  // 238
-    BSTArray<QueuedDialogueType*> queueofGreetings;  // 240
+    HeapArray<QueuedDialogueType*> queueofGreetings;  // 240
     NiPointer<BGSAttackData> attackData;  // 258
     std::uint8_t pad260[0x10];  // 260
     TESTopicInfo* unk270;  // 270
@@ -999,14 +876,14 @@ struct HighProcessData
     std::uint8_t pad3AC[0x4];  // 3AC
     AITimeStamp unk3B0;  // 3B0
     std::uint8_t pad3B4[0x4];  // 3B4
-    LipSynchAnim* lipSynchAnim;  // 3B8
+    Entry246fe0* lipSynchAnim;  // 3B8
     float unk3C0;  // 3C0
     std::uint8_t pad3C4[0xC];  // 3C4
     std::uint32_t unk3D0;  // 3D0
     std::uint8_t pad3D4[0x4];  // 3D4
     DetectionEvent* actorsGeneratedDetectionEvent;  // 3D8
     DetectionListener* detectionListener;  // 3E0
-    AITimeStampPair unk3E8;  // 3E8
+    AITimer unk3E8;  // 3E8
     std::uint8_t pad3F0[0x8];  // 3F0
     std::uint16_t unk3F8;  // 3F8
     std::uint16_t unk3FA;  // 3FA
@@ -1063,38 +940,43 @@ public:
     void LoadGame(Actor& actor, BGSLoadFormBuffer* buffer);  // compared: 0x6f9370
     void AddEquippedObject6eb1a0(TESForm* object, BGSEquipSlot* slot);  // external: 0x6eb1a0
     bool SetEquippedHandItemEntry(InventoryEntryData* entry, bool inLeftHand);  // external: 0x720ba0
-    void Function720740(InventoryEntryData* entry, bool leftHand, void* biped);  // external: 0x720740
+    void SetEquippedHandItem(InventoryEntryData* entry, bool leftHand, NiAVObject* model);  // external: 0x720740
     void Function720cd0(InventoryEntryData* entry);  // external: 0x720cd0
     bool SetupSpecialIdle(Actor* actor, std::uint32_t action, TESIdleForm* idle, bool checkConditions, bool skipStop, TESObjectREFR* idleTarget);  // external: 0x6f0a20
 
-    bool IsLipSynching() const
+    // Whether the animation still waits in a queue.
+    static bool IsWaiting(const Entry246fe0* anim)
     {
-        return high && high->lipSynchAnim && high->lipSynchAnim->IsWaiting();
+        const std::uint32_t state = anim->state & 0x70000000;
+        return state == 0x10000000 || state == 0x20000000;
     }
-    void StopLipSynch(Actor* actor)
+    bool IsLipSynching() const { return high && high->lipSynchAnim && IsWaiting(high->lipSynchAnim); }
+    // Ends the lip animation. The game has this function at 0x6f6130 too, where other callers pass the actor: then the
+    // lip targets of a race without a face of its own are set back as well. NOTE: original LoadGame passes no actor.
+    void ClearLipAnim(Actor* actor)
     {
         if (high) {
             if (high->lipSynchAnim && actor) {
                 TESRace* race = actor->race;
                 if (!race->HasFaceGenHead()) {
                     high->unk3C0 += g_deltaTime3275608;
-                    for (std::uint32_t i = race->phonemeTargets.count; i > 0; --i) {
+                    for (std::uint32_t i = race->phonemeTargets.QSize(); i > 0; --i) {
                         BSFixedString name(race->phonemeTargets[i - 1]);
-                        actor->animationGraphHolder.SetGraphVariableFloat5535a0(name, 0.0f);
+                        actor->SetGraphVariableFloat(name, 0.0f);
                     }
                 }
             }
             if (high->lipSynchAnim) {
-                LipSynchAnim* anim = high->lipSynchAnim;
+                Entry246fe0* anim = high->lipSynchAnim;
                 high->lipSynchAnim = nullptr;
-                ReleaseLipSynchAnim246fe0(anim);
+                Function246fe0(anim);
             }
         }
     }
     // The handle of the idle's target, or the empty handle without a high process.
     ObjectRefHandle GetIdleTarget() const
     {
-        return high ? high->idleTarget : reinterpret_cast<const ObjectRefHandle&>(g_nullHandle219e55c);
+        return high ? high->idleTarget : g_nullHandle219e55c;
     }
 
     MiddleLowProcessData* middleLow;  // 000
@@ -1106,7 +988,7 @@ public:
     CachedValues* cachedValues;  // 050
     std::uint32_t numberItemsActivate;  // 058
     std::uint8_t pad05C[0x14];  // 05C
-    ReferenceList genericLocations;  // 070
+    BSSimpleList<TESObjectREFR*> genericLocations;  // 070
     std::uint8_t pad080[0x10];  // 080
     float essentialDownTimer;  // 090
     float deathTime;  // 094
@@ -1130,16 +1012,18 @@ public:
 };
 static_assert(sizeof(AIProcess) == 0x140, "AIProcess size");
 
+// The sort takes the steps of the merged sorts at 0x1c5400 and 0x71a980, which work on another array class.
 // Exchanges two entries.
 inline void SwapKnowledge(KnowledgeEntry& first, KnowledgeEntry& second)
 {
-    alignas(8) std::uint8_t buffer[sizeof(KnowledgeEntry)];
-    SwapItemsce0f40(&first, &second, buffer, sizeof(KnowledgeEntry));
+    const std::uint32_t size = sizeof(KnowledgeEntry);
+    std::uint8_t        buffer[size];
+    SwapItemsce0f40(&first, &second, buffer, size);
 }
 
 // Splits the range around its first entry and returns where that entry ends up.
 template <class Order>
-std::uint32_t PartitionKnowledge(BSTArray<KnowledgeEntry>& entries, Order&& isAfter, std::uint32_t first, std::uint32_t last)
+std::uint32_t PartitionKnowledge(HeapArray<KnowledgeEntry>& entries, Order&& isAfter, std::uint32_t first, std::uint32_t last)
 {
     std::uint32_t         low = first;
     std::uint32_t         high = last;
@@ -1159,24 +1043,24 @@ std::uint32_t PartitionKnowledge(BSTArray<KnowledgeEntry>& entries, Order&& isAf
     return high;
 }
 
-// Orders the entries from first to last by form id.
+// Orders the entries from first to last by form id; own body at 0x71a980.
 template <class Order>
-void SortKnowledge71a980(BSTArray<KnowledgeEntry>& entries, Order&& order, std::uint32_t first, std::uint32_t last)
+void SortKnowledge71a980(HeapArray<KnowledgeEntry>& entries, Order&& order, std::uint32_t first, std::uint32_t last)
 {
     if (first < last) {
         const std::uint32_t middle = PartitionKnowledge(entries, std::forward<Order>(order), first, last);
         if (middle > 0) {
             SortKnowledge71a980(entries, order, first, middle - 1);
         }
-        if (middle < entries.count - 1) {
+        if (middle < entries.iSize - 1) {
             SortKnowledge71a980(entries, order, middle + 1, last);
         }
     }
 }
 
-inline void SortKnowledge(BSTArray<KnowledgeEntry>& entries)
+inline void SortKnowledge(HeapArray<KnowledgeEntry>& entries)
 {
-    if (entries.count > 1) {
-        SortKnowledge71a980(entries, KnowledgeOrder(), 0, entries.count - 1);
+    if (entries.iSize > 1) {
+        SortKnowledge71a980(entries, KnowledgeOrder(), 0, entries.iSize - 1);
     }
 }
