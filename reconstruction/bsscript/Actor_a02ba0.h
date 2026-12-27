@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class and member names adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor, BSFixedString, BSAnimationGraphManager, IAnimationGraphManagerHolder, BSTSmartPointer, IVirtualMachine: EXE_RTTI
 // WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
 // IAnimationGraphManagerHolder::GetAnimationGraphManager, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

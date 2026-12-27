@@ -7,6 +7,7 @@
 #include "Actor_a02ba0.h"
 
 // Calls Functiona0b040 with a request when GetAnimationGraphManager succeeds, otherwise calls WritePapyrusLog with kText19957d8 and severity 2.
+// Placed as static Actor::SetSubGraphFloatVariable (matching Actor_a01990) rather than free namespace papyrus::Actor::SetSubGraphFloatVariable.
 void Actor::SetSubGraphFloatVariable(
     BSScript::IVirtualMachine* a_vm,
     std::uint32_t              a_stackId,
