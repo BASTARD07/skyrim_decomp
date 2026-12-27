@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and one body from momusdigital/f4_decomp@ac7151ed; community headers and CrashLogger PDB names through GFxMovieRoot.h; the pinned image listing).
+// Source exposure: mixed (names and one body from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community headers and CrashLogger PDB names through GFxMovieRoot.h; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in this unit's header and in the header it includes.

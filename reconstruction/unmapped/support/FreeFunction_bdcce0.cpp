@@ -1,4 +1,4 @@
-// Source exposure: mixed (one body from momusdigital/f4_decomp@ac7151ed; the pinned image listing; FreeFunction_ce7820.h, labelled there).
+// Source exposure: mixed (one body from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; FreeFunction_ce7820.h, labelled there).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in this unit's header.

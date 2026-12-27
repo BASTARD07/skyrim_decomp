@@ -19,7 +19,7 @@ void StateNotifierd81810::CancelAndNotify()
     if ((state & 0xF) <= 1) {
         canceled = true;
     }
-    SyncOwnerd81810* const target = owner->target;
-    const StateLockHolderd82720 held(target->sync->lock);
-    target->sync->changed.NotifyAll();
+    SyncOwnerd81810* const syncOwner = owner->target;
+    const StateLockHolderd82720 held(syncOwner->sync->lock);
+    syncOwner->sync->changed.NotifyAll();
 }

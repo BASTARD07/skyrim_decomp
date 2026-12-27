@@ -5,7 +5,7 @@
 // StateNotifierd81810::unk28, StateNotifierd81810::lockA, StateNotifierd81810::unk70, StateNotifierd81810::pendingA, StateNotifierd81810::unk80: GUESS(low) STANDIN
 // StateNotifierd81810::lockB, StateNotifierd81810::unkC0, StateNotifierd81810::state, StateNotifierd81810::unkDC, StateNotifierd81810::canceled: GUESS(low) STANDIN
 // SyncOwnerd81810, SyncOwnerd81810::unk00, SyncOwnerd81810::sync, SyncOwnerHolderd81810, SyncOwnerHolderd81810::unk00, SyncOwnerHolderd81810::target: GUESS(low) STANDIN
-// target: GUESS(low)
+// syncOwner: GUESS(low)
 // RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection, lock: from bscore/BSCriticalSection_5eec80.h, labelled there
 // StateSyncd82720, StateLockHolderd82720, lock, changed, NotifyAll: from thirdparty/scaleform/LoadStateOwnerd82720.h, labelled there
 #pragma once

@@ -1,11 +1,10 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
 // Code origin: original reconstruction from the pinned image listing; the element and its text class come from the included headers.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x58ef50 Element58f0e0::operator=
 // CI hash: 0x58ef50 ??4Element58f0e0@@QEAAAEAU0@AEBU0@@Z
 // Labels: in this unit's header and in the header it includes.
-// BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSString_10d710.h
 // Adapted bodies: none in this file; BSString::operator= is expanded from BSString_10d710.h, named there.
 #include "Element58f0e0_58ef50.h"
 
