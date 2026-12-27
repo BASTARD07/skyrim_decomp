@@ -9,7 +9,7 @@
 // CI hash: 0x2b4e20 ??1LoadedLandData@@QEAA@XZ
 #include "LoadedLandData_2b6120.h"
 
-// emission helper, not compared: makes the compiler emit the destructor and the deleting destructor of the merged class.
+// emission helper, not compared: deletes the data with the destructor of the merged class.
 void DeleteLandData_2b6120(LoadedLandData* a_data)
 {
     delete a_data;
