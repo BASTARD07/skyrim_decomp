@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67d5396c0e58aa791251de8565314d28a74ddf0ba162faa8297aff6fe58b2637.json",
+  "versions": [
+    {
+      "sha256": "67d5396c0e58aa791251de8565314d28a74ddf0ba162faa8297aff6fe58b2637",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Functione4030@@YAXXZ",
+        "__imp_QueryFreq_ce4380",
+        "?kScale_ce4380@@3MB",
+        "?gScale_ce4380@@3MA",
+        "?gInvScale_ce4380@@3MA"
+      ]
+    }
+  ]
+}

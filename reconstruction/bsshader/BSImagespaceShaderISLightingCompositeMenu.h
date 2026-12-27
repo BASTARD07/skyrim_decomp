@@ -2,13 +2,13 @@
 // Code origin: original; reconstructed from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // BSImagespaceShaderISLightingCompositeMenu, BSImagespaceShaderISLightingCompositeMenu::Unk_0D: GUESS(low)
-// BSImagespaceShader: from reconstruction/bsshader/BSImagespaceShader_14f43e0.h, labelled there
+// BSImagespaceShader: from BSImagespaceShader_14f43e0.h, labelled there
 #pragma once
-
-#include "BSImagespaceShader_14f43e0.h"
 
 #include <cstdint>
 #include <cstddef>
+
+#include "BSImagespaceShader_14f43e0.h"
 
 struct Unk0DInfo
 {
@@ -24,7 +24,7 @@ static_assert(sizeof(Unk0DInfo) == 0x30, "Unk0DInfo size");
 class BSImagespaceShaderISLightingCompositeMenu : public BSImagespaceShader
 {
 public:
-    BSImagespaceShaderISLightingCompositeMenu();  // callee at 0x14fe2d0, declared only
+    BSImagespaceShaderISLightingCompositeMenu();  // compared: 0x14fe2d0
 
     Unk0DInfo* Unk_0D(Unk0DInfo* a_out);
 };

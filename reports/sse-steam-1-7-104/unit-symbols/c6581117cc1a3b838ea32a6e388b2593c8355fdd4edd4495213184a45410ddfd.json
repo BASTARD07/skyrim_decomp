@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function696a60@PlayerCharacter@@QEAA_NXZ": {
+      "rva": 6908512,
+      "size": 306
+    },
+    "?g_form31df300@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?g_flag20b71d0@@3_NA": {
+      "rva": 34304464,
+      "size": null
+    },
+    "?Function2ffba0@PlayerCharacter@@QEAAMXZ": {
+      "rva": 3144608,
+      "size": null
+    },
+    "?g_singleton3230740@@3PEAVSingleton696a60@@EA": {
+      "rva": 52627264,
+      "size": null
+    },
+    "?g_table331c4c8@@3PAEA": {
+      "rva": 53593288,
+      "size": null
+    },
+    "?Function2163f0@@YAPEAXPEAX0@Z": {
+      "rva": 2188272,
+      "size": null
+    },
+    "?Function224640@@YA_NPEAX0@Z": {
+      "rva": 2246208,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetDistanceBetweenSquared@PlayerCharacter@@QEAAMPEAV1@_N1@Z": {
+      "rva": 3097056,
+      "size": null
+    },
+    "?g_float191c7c8@@3MB": {
+      "rva": 26331080,
+      "size": null
+    },
+    "?Function6a32c0@PlayerCharacter@@QEAAMPEBUPos696a60@@@Z": {
+      "rva": 6959808,
+      "size": null
+    },
+    "?g_float1b5be30@@3MB": {
+      "rva": 28687920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function696a60@PlayerCharacter@@QEAA_NXZ",
+        "rva": "0x696a60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_form31df300@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag20b71d0@@3_NA",
+        "rva": "0x20b71d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2ffba0@PlayerCharacter@@QEAAMXZ",
+        "rva": "0x2ffba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_singleton3230740@@3PEAVSingleton696a60@@EA",
+        "rva": "0x3230740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table331c4c8@@3PAEA",
+        "rva": "0x331c4c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2163f0@@YAPEAXPEAX0@Z",
+        "rva": "0x2163f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function224640@@YA_NPEAX0@Z",
+        "rva": "0x224640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDistanceBetweenSquared@PlayerCharacter@@QEAAMPEAV1@_N1@Z",
+        "rva": "0x2f41e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_float191c7c8@@3MB",
+        "rva": "0x191c7c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a32c0@PlayerCharacter@@QEAAMPEBUPos696a60@@@Z",
+        "rva": "0x6a32c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_float1b5be30@@3MB",
+        "rva": "0x1b5be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

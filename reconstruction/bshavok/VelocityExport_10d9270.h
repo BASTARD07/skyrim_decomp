@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // VelocityExport_10d9270: STANDIN GUESS(low); the owner of the function is not known
 // RigidBody_10d9270, Accumulator_10d9270, solverData, linearVelocity, angularVelocity: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views of hkpEntity with its motion and of hkpVelocityAccumulator. bhkRigidBody.h has the members of the first, but its vectors are arrays of floats, not the packed ones this function copies; the merged declarations of the second miss these members; the two velocities of the second are named after those of the first
-// StoreVelocities, accumulators, rotations, RotationColumns_10d9270, columns, Rotate, kAccumulatorShift, a_bodies, a_direction, body, accumulator: GUESS(low)
+// StoreVelocities, accumulators, rotations, RotationColumns_10d9270, columnX, columnY, columnZ, Rotate, kAccumulatorShift, a_bodies, a_direction, body, accumulator: GUESS(low)
 // hkVector4, hkTransform, hkArray: from bshavok/hkpCdBody_b3fce0.h, labelled there
+// weight, rotation, unk70: GUESS(low); the paired angular terms use the weight and the rotation of each body
 #pragma once
 
 #include <cstddef>
@@ -24,30 +25,34 @@ struct RigidBody_10d9270
 static_assert(offsetof(RigidBody_10d9270, solverData) == 0xF8, "solverData offset");
 static_assert(offsetof(RigidBody_10d9270, linearVelocity) == 0x230, "linearVelocity offset");
 
-// What the solver works on for one body.
-struct Accumulator_10d9270
-{
-    std::uint64_t unk00[2];         // 00
-    hkVector4     linearVelocity;   // 10
-    hkVector4     angularVelocity;  // 20
-    std::uint64_t unk30[10];        // 30
-};
-static_assert(sizeof(Accumulator_10d9270) == 0x80, "Accumulator_10d9270 size");
-
 struct RotationColumns_10d9270
 {
     // Turns a direction.
     __m128 Rotate(const __m128& a_direction) const
     {
-        const __m128 y = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, _MM_SHUFFLE(1, 1, 1, 1)), columns[1].quad);  // y times its column
-        const __m128 x = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, _MM_SHUFFLE(0, 0, 0, 0)), columns[0].quad);  // x times its column
-        const __m128 z = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, _MM_SHUFFLE(2, 2, 2, 2)), columns[2].quad);  // z times its column
+        const __m128 y = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, _MM_SHUFFLE(1, 1, 1, 1)), columnY.quad);  // y times its column
+        const __m128 x = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, _MM_SHUFFLE(0, 0, 0, 0)), columnX.quad);  // x times its column
+        const __m128 z = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, _MM_SHUFFLE(2, 2, 2, 2)), columnZ.quad);  // z times its column
         return _mm_add_ps(_mm_add_ps(y, x), z);  // the sum of the three
     }
 
-    hkVector4 columns[3];  // 00
+    hkVector4 columnX;  // 00
+    hkVector4 columnY;  // 10
+    hkVector4 columnZ;  // 20
 };
 static_assert(sizeof(RotationColumns_10d9270) == 0x30, "RotationColumns_10d9270 size");
+
+// What the solver works on for one body.
+struct Accumulator_10d9270
+{
+    std::uint64_t            unk00[2];         // 00
+    hkVector4                linearVelocity;   // 10
+    hkVector4                angularVelocity;  // 20
+    hkVector4                weight;           // 30
+    RotationColumns_10d9270  rotation;         // 40
+    hkVector4                unk70;            // 70
+};
+static_assert(sizeof(Accumulator_10d9270) == 0x80, "Accumulator_10d9270 size");
 
 class VelocityExport_10d9270
 {

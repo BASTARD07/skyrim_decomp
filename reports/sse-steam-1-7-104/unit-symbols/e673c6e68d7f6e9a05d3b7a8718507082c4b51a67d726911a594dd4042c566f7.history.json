@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e673c6e68d7f6e9a05d3b7a8718507082c4b51a67d726911a594dd4042c566f7.json",
+  "versions": [
+    {
+      "sha256": "e673c6e68d7f6e9a05d3b7a8718507082c4b51a67d726911a594dd4042c566f7",
+      "base": null,
+      "added": [
+        "?LoadGame@?$CombatPathingRequestGeneric_85eef0@VCombatPathingGoalPolicy_8d5d10@@VCombatPathingSearchPolicyStandard_85eef0@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadGame@CombatPathingRequest_85eef0@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadObject@BGSLoadGameBuffer@@QEAAPEAVCombatObject@@XZ",
+        "?LoadGame@CombatPathingSearchPolicyStandard_85eef0@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
+      ]
+    }
+  ]
+}

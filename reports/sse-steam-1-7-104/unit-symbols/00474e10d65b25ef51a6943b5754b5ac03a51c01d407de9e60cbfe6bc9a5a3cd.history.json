@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00474e10d65b25ef51a6943b5754b5ac03a51c01d407de9e60cbfe6bc9a5a3cd.json",
+  "versions": [
+    {
+      "sha256": "00474e10d65b25ef51a6943b5754b5ac03a51c01d407de9e60cbfe6bc9a5a3cd",
+      "base": null,
+      "added": [
+        "??4GFxLineCursor@Text@Render@Scaleform@@QEAAAEAV0123@AEBV0123@@Z",
+        "?Release@GFxNamedFont@@QEAAXXZ",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "??4?$ScriptBinding_e47b20@$01@@QEAAAEAV0@AEBV0@@Z"
+      ]
+    }
+  ]
+}

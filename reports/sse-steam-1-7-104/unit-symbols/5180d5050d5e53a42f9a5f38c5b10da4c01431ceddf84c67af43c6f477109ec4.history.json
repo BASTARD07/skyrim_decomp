@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5180d5050d5e53a42f9a5f38c5b10da4c01431ceddf84c67af43c6f477109ec4.json",
+  "versions": [
+    {
+      "sha256": "5180d5050d5e53a42f9a5f38c5b10da4c01431ceddf84c67af43c6f477109ec4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@QEAA@XZ",
+        "_Init_thread_epoch",
+        "?TypeId@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@SAIXZ",
+        "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@6B@",
+        "?$TSS0@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV2@XZ@4HA",
+        "?instance@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV2@XZ@4V2@A",
+        "?Insert@?$FactoryTable860230@U?$IBSTCreator@VBSPathingRequest@@@@$0EA@@@QEAA_NAEBIAEBQEBU?$IBSTCreator@VBSPathingRequest@@@@PEA_N@Z",
+        "??_7?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@6B@",
+        "??_7?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@6B@",
+        "?$TSS0@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV2@XZ@4HA",
+        "?instance@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV2@XZ@4V2@A",
+        "?Insert@?$FactoryTable860230@VIPathBuilderFactoryBase@@$0CA@@@QEAA_NAEBIAEBQEBVIPathBuilderFactoryBase@@PEA_N@Z",
+        "?TypeId@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@SAIXZ",
+        "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@",
+        "?$TSS0@?1??GetSingleton@?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@SAPEAV2@XZ@4HA",
+        "?instance@?1??GetSingleton@?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@SAPEAV2@XZ@4V2@A",
+        "?Insert@?$FactoryTable860230@U?$IBSTCreator@VCombatObject@@@@$0BAA@@@QEAA_NAEBIAEBQEBU?$IBSTCreator@VCombatObject@@@@PEA_N@Z",
+        "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@@",
+        "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@@",
+        "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterCombatObject@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@@@@",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_20b96b0@@3PAPEAXA",
+        "??__Finstance@?1??GetSingleton@?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "?Sentinel_20b32b8@@3PAPEAXA",
+        "??__Finstance@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV1@XZ@YAXXZ",
+        "?Sentinel_20b32e4@@3PAPEAXA",
+        "??__Finstance@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV1@XZ@YAXXZ",
+        "??1?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@UEAA@XZ",
+        "??1?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UEAA@XZ",
+        "??1?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@UEAA@XZ",
+        "??1CombatPathingRequestBuilder@@UEAA@XZ",
+        "??1?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@VCombatObject@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
