@@ -1,0 +1,46 @@
+// Source exposure: mixed (the pinned image listing; FreeFunction_6fd590.h and through it its includes).
+// Code origin: original reconstruction from the pinned image listing; the form and the types follow FreeFunction_6fd590.h.
+// SPDX-License-Identifier: CC0-1.0
+// Labels: FreeFunction_6fd3e0.h.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// 0x6fd3e0 Function6fd3e0
+// Adapted bodies: none.
+#include "FreeFunction_6fd3e0.h"
+
+// Sends a package event for the actor, starts any package idle, speaks a package topic and updates the actor's cached values.
+void Function6fd3e0(AIProcess_6fd590* a_process, Actor_6fd590* a_actor, Package_6fd590* a_package)
+{
+    if (a_package) {
+        {
+            BSPointerHandle<Actor_6fd590> handle;
+            ActorSmartPtr_6fd590          ref(a_actor->CreateRefHandle(handle));
+
+            const std::uint32_t       packageID = a_package->formID14;
+            EventSourceHolder_6fd590* holder = GetEventSourceHolder_6fd590();
+            const PackageEvent_6fd590 event{ ref, packageID, 0u };
+            holder->packageEventSource948.SendEvent(&event);
+        }
+
+        bool hasHigh = false;
+        if (a_process->high10) {
+            hasHigh = true;
+            IdleForm_6fd590* const idle = a_package->idle78;
+            if (idle) {
+                a_process->SetupSpecialIdle(a_actor, 0x40u, idle, true, false, nullptr);
+                a_process->Function727020(true);
+            } else {
+                a_process->middleHigh08->flag314 = true;
+            }
+        }
+
+        Topic_6fd590* const topic = a_package->GetTopic(a_actor);
+        if (topic) {
+            a_process->SayTopic(a_actor, topic->field20, topic, false, true, hasHigh, false);
+        }
+        a_process->Function6eaa30(a_actor, a_package);
+    }
+
+    if (a_actor) {
+        a_actor->Function692580();
+    }
+}
