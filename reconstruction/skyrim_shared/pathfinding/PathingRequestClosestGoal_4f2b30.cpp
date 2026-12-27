@@ -6,7 +6,7 @@
 // 0x4f2b30 PathingRequestClosestGoal::PathBuilder::BuildPath
 // CI hash: 0x4f2b30 ?BuildPath@PathBuilder@PathingRequestClosestGoal@@QEBA_NAEBV?$BSTSmartPointer4f2b30@VPathingRequestClosestGoal@@@@AEAV?$BSTSmartPointer4f2b30@VBSPathingSolution@@@@@Z
 // 0x4f2790 ClosestGoalPathBuilderFactory4f2790::BuildPath
-// Adapted bodies: PathingRequestClosestGoal::PathBuilder::BuildPath from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: PathingRequestClosestGoal::PathBuilder::BuildPath from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0). ClosestGoalPathBuilderFactory4f2790::BuildPath and the counting constructors of BSTSmartPointer4f2b30 follow AutoRegisterPathBuilderFactory::Slot01 and PathingPointer of the merged AutoRegisterPathBuilderFactory_4fa260.h, which are written from the image; no declaration that its header takes from CommonLibSSE is used.
 #include "PathingRequestClosestGoal_4f2b30.h"
 
 #include <cfloat>

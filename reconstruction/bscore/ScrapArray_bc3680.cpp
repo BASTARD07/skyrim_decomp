@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the headers of merged units, which draw on community declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the headers of merged units, which draw on community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbc3680 ArrayGroupbc3680::ArrayGroupbc3680

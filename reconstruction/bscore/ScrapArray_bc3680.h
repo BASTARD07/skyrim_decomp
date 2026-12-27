@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; names from the headers of merged units, which draw on community declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the headers of merged units, which draw on community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScrapStoragebc3680, ElementCountbc3680, ScrapArray_bc3680, heap, data, capacity, size, Free, At, Data, Reserve, Add, kNoRoom, a_room, a_count, a_elementSize, a_item, a_other, a_index, a_allocator, a_place, a_memory: GUESS(low) STANDIN; the engine's scrap array, whose merged header bscore/BSScrapArray.h has no copy constructor and none that makes elements
-// InitialReserve, AddUninitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSScrapArray.h
-// Elementbc3680, Elementbd7050, ArrayGroupbc3680, PlainArraybd7050, unk00, unk08: GUESS(low) STANDIN; only the sizes are known
+// InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
+// AppendIndex: GUESS(low); the name the merged bscore/BSTArrayAppendBase.h gives 0xce0a20
+// Elementbc3680, Elementbd7050, ArrayGroupbc3680, PlainArraybd7050, unk00, unk08: GUESS(low) STANDIN; the size of Elementbd7050 is known, that of Elementbc3680 is not (0xbc3680 only makes empty arrays of it)
 // IAllocatorFunctor, BSTArrayAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
 #pragma once
 
@@ -35,7 +36,7 @@ public:
     // callee at 0xce09f0
     bool InitialReserve(const array_reserve::IAllocatorFunctor& a_allocator, std::uint32_t a_count, std::uint32_t a_elementSize);
     // callee at 0xce0a20
-    std::uint32_t AddUninitialized(const array_reserve::IAllocatorFunctor& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
+    std::uint32_t AppendIndex(const array_reserve::IAllocatorFunctor& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
 
     std::uint32_t size;  // 00
 };
@@ -69,6 +70,7 @@ public:
     ScrapArray_bc3680(const ScrapArray_bc3680& a_other)
     {
         Reserve(a_other.size);
+        // NOTE: original has this test although the loop would not run for an empty array either
         if (a_other.size != 0) {
             const T*       item = a_other.Data();
             const T* const last = item + a_other.size;
@@ -88,7 +90,7 @@ public:
     // Appends a copy; returns its index, or kNoRoom when the array cannot grow.
     std::uint32_t Add(const T& a_item)
     {
-        const std::uint32_t index = AddUninitialized(array_reserve::BSTArrayAllocatorFunctor<ScrapStoragebc3680>(*this), capacity, sizeof(T));
+        const std::uint32_t index = AppendIndex(array_reserve::BSTArrayAllocatorFunctor<ScrapStoragebc3680>(*this), capacity, sizeof(T));
         if (index != kNoRoom) {
             T* const element = &At(index);
             *element = a_item;
@@ -103,7 +105,7 @@ private:
     }
 };
 
-// What the inner arrays of 0xbc3680 hold.
+// What the inner arrays of 0xbc3680 hold. guess: nothing in that function shows its size.
 struct Elementbc3680
 {
     std::uint64_t unk00;  // 00

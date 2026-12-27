@@ -12,6 +12,7 @@
 void hkTrackerStringPtrLayoutHandler::AppendBlocks(const hkTrackerTypeLayout& a_layout, hkTrackerLayoutCalculator& a_calculator, void* a_tracker, const void* a_object, hkTrackerArray<hkTrackerBlock>& a_blocks)
 {
     const hkStringPtr* const string = static_cast<const hkStringPtr*>(a_object);
+    // NOTE: original tests the pointer first, although a null pointer has no owner bit either
     if (!string->stringAndFlag || !string->IsOwned()) {
         return;
     }

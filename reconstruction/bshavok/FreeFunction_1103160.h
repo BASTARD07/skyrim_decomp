@@ -29,11 +29,12 @@ static_assert(sizeof(Pair1103160) == 0x18, "Pair1103160 size");
 class PairArray1103160 : public ContainerArray<Pair1103160>
 {
 public:
-    // Takes out a run of pairs; the last pairs of the array move into their places.
+    // Takes out a run of pairs, the last one first; each time the last pair of the array moves into the free place.
+    // guess: the image has the step once, but starts it at an aligned address, as the compiler does for the body of a loop.
     void RemoveRange(std::int32_t a_index, std::int32_t a_count)
     {
-        for (std::int32_t i = 0; i < a_count; i++) {
-            RemoveAt(a_index);
+        for (std::int32_t i = a_count - 1; i >= 0; i--) {
+            RemoveAt(a_index + i);
         }
     }
 };
