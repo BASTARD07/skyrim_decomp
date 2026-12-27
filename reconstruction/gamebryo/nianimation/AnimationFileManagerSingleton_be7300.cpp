@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xbe7300 AnimationFileManagerSingleton::~AnimationFileManagerSingleton
 // CI hash: 0xbe7300 ??1AnimationFileManagerSingleton@@UEAA@XZ
+// 0xbeb220 AnimationFileManagerSingleton::~AnimationFileManagerSingleton
+// CI hash: 0xbeb220 ??_GAnimationFileManagerSingleton@@UEAAPEAXI@Z
 // Adapted bodies: AnimationHandle::~AnimationHandle, from QueuedEntryHandle::~QueuedEntryHandle (unmapped/support/QueuedEntryHandle_beaf00.h).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "AnimationFileManagerSingleton_be7300.h"
