@@ -1,17 +1,19 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bsscript/SkyrimVMGlobals.h, bscore/BSFixedString.h).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bsscript/SkyrimVMGlobals.h, bscore/BSFixedString.h and bscore/MemoryContextScope.h).
 // Code origin: original reconstruction with the labelled declarations below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESPlayerBowShotEvent, BSScript::PlayerBowShotArguments: EXE_RTTI
-// ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, event, vm, previous, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, event, vm, ScriptEventName, ReportMissingEventName: GUESS(low)
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk000, unk198: GUESS(low) STANDIN; placeholder names
 // g_player: from bsscript/SkyrimVMGlobals.h, labelled there
 #pragma once
 
 
+#include "../bscore/MemoryContextScope.h"
 #include "SkyrimVMGlobals.h"
 #include <cstdint>
 
@@ -36,23 +38,7 @@ public:
     }
 };
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
 constexpr std::uint32_t kScriptMemoryContext = 20;
-
-class ScriptMemoryContext
-{
-public:
-    ScriptMemoryContext() : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = kScriptMemoryContext;
-    }
-
-    ~ScriptMemoryContext() { g_memoryContext_tls_0x768 = previous; }
-
-private:
-    std::uint32_t previous;
-};
 
 class TESObjectREFR
 {

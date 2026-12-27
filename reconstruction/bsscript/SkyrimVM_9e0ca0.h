@@ -1,6 +1,9 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSSpinLock.h).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSSpinLock.h; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original reconstruction with the labelled declarations below.
+// Adapted bodies: none known. The origin check reports SpinLockGuard::SpinLockGuard and SpinLockGuard::~SpinLockGuard as similar to the sibling; ours are short forms written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:192 resembles SpinLockGuard::SpinLockGuard
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_3_f4.cpp:100 resembles SpinLockGuard::~SpinLockGuard
 // SkyrimVM, BSScript::StatsEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::debugInterface, SkyrimVM::logger, SkyrimVM::memoryPagePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, UpdateTasklets, SetOverstressed, IVMDebugInterface, DumpRunningStacksToLog, suspendedStacksCount, SimpleAllocMemoryPagePolicy, ignoreMemoryLimit, currentVMOverstressTimeLock, currentVMOverstressTime, lastVMStackDumpTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

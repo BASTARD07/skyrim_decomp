@@ -36,7 +36,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(const TESTrapHitEvent* a_event, BSTE
     static ScriptEventName start(g_text_19921e8);
     static ScriptEventName stop(g_text_19921f8);
 
-    ScriptMemoryContext memoryContext;
+    MemoryContextScope memoryContext(kScriptMemoryContext);
     const auto* policy = impl->GetObjectHandlePolicy();
     const auto* object = a_event->trap;
     const std::uint32_t formType = object->formType;

@@ -1,7 +1,8 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h and bscore/MemoryContextScope.h; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original declaration view; name sources are labelled below.
-// Adapted bodies: BSSpinLock::Unlock has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// Adapted bodies: BSSpinLock::Unlock has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT). From the sibling, none known. The origin check reports Iterator::operator++ as similar to the sibling; ours are short forms written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles Iterator::operator++
 // SkyrimVM::impl, SkyrimVM::registeredSleepEventsLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, TESSleepStartEvent, BSTEventSink, BSTEventSource, ProcessEvent, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredSleepEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepStartEventFunctor: EXE_RTTI
@@ -9,11 +10,13 @@
 // ScriptEventName, ReportMissingEventName: GUESS(low)
 // begin, end, Iterator::operator++: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the table iterator
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// a_args, a_arguments, a_context, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start, ScriptMemoryScope, previous, lock, RegisteredHandles, unk000, unk010, next, entry, startTime, desiredWakeTime, EarlierVMSinks, unk008, unk130, unk218, unk76C, vm, Send, VariableArray, eventName, memory: GUESS(low) STANDIN; placeholder names
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
+// a_args, a_arguments, a_context, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start, lock, RegisteredHandles, unk000, unk010, next, entry, startTime, desiredWakeTime, EarlierVMSinks, unk008, unk130, unk218, unk76C, vm, Send, VariableArray, eventName, memory: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
 
+#include "../bscore/MemoryContextScope.h"
 #include "../bscore/BSFixedString.h"
 #include <intrin.h>
 
@@ -49,25 +52,6 @@ namespace BSScript
         virtual bool operator()(VariableArray& a_arguments) const = 0;
     };
 }
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    explicit ScriptMemoryScope(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
 
 constexpr std::uint32_t kScriptMemoryContext = 20;
 
@@ -286,7 +270,7 @@ private:
         void Send(VMHandle a_handle)
         {
             static ScriptEventName eventName(g_text_1992998);
-            ScriptMemoryScope memory(kScriptMemoryContext);
+            MemoryContextScope memory(kScriptMemoryContext);
             vm->impl->SendEvent(a_handle, eventName, this);
         }
 

@@ -17,7 +17,7 @@ std::uint32_t SkyrimVM::ProcessEvent(const TESTopicInfoEvent* a_event, BSTEventS
     bool dispatched = false;
     if (found && fragmentSystem.FindTopicClass(a_event->formID, className)) {
         if (const auto* form = LookupFormByID(a_event->formID)) {
-            ScriptMemoryScope memory(kScriptMemoryContext);
+            MemoryContextScope memory(kScriptMemoryContext);
             CallbackPtr callback(new SkyrimScript::EventCallbackAdapter(objectBindPolicy, a_event->finishedCallback));
             auto* policy = impl->GetObjectHandlePolicy1();
             const std::uint32_t formType = form->formType;

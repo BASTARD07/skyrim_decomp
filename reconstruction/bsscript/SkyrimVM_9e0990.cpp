@@ -21,7 +21,7 @@ inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_even
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESAmiiboTouchEvent* a_event, BSTEventSource<TESAmiiboTouchEvent>*)
 {
     static ScriptEventName eventName(g_text_184c8e0);
-    ScriptMemoryContext memoryContext;
+    MemoryContextScope memoryContext(kScriptMemoryContext);
     const auto* handlePolicy = impl->GetObjectHandlePolicy();
     const auto* object = g_player;
     const std::uint32_t formType = object->formType;

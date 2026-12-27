@@ -25,7 +25,7 @@ namespace
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESUniqueIDChangeEvent* a_event,
     BSTEventSource<TESUniqueIDChangeEvent>*)
 {
-    ScriptMemoryContext memoryContext;
+    MemoryContextScope memoryContext(kScriptMemoryContext);
 
     VMHandle oldHandle = handlePolicy.EmptyHandle();
     VMHandle newHandle = handlePolicy.EmptyHandle();

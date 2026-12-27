@@ -21,7 +21,7 @@ inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_even
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESTriggerEnterEvent* a_event, BSTEventSource<TESTriggerEnterEvent>*)
 {
     static ScriptEventName eventName(g_text_1845c38);
-    ScriptMemoryContext memoryContext;
+    MemoryContextScope memoryContext(kScriptMemoryContext);
     const auto* handlePolicy = impl->GetObjectHandlePolicy();
     const auto* object = a_event->target;
     const std::uint32_t formType = object->formType;

@@ -1,17 +1,22 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h and bscore/MemoryContextScope.h; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original reconstruction with the labelled declarations below.
+// Adapted bodies: none known. The origin check reports BSHandleRefObject::AddRef and BSHandleRefObject::Release as similar to the sibling; ours are short forms written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fad200.cpp:217 resembles BSHandleRefObject::AddRef
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_0_f4.cpp:574 resembles BSHandleRefObject::Release
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESTriggerLeaveEvent, BSScript::SingleObjectRefrHandleArgument: EXE_RTTI
-// ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, target, activator, vm, previous, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, target, activator, vm, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_ptr, a_reference, a_rhs, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk0C, ptr, unk000, unk01B, unk170: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
 
+#include "../bscore/MemoryContextScope.h"
 #include "../bscore/BSFixedString.h"
 #include <intrin.h>
 
@@ -34,23 +39,7 @@ public:
     }
 };
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
 constexpr std::uint32_t kScriptMemoryContext = 20;
-
-class ScriptMemoryContext
-{
-public:
-    ScriptMemoryContext() : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = kScriptMemoryContext;
-    }
-
-    ~ScriptMemoryContext() { g_memoryContext_tls_0x768 = previous; }
-
-private:
-    std::uint32_t previous;
-};
 
 class BSHandleRefObject
 {
