@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67e1fbcf4e94fbb5e7bd53a427dd067e1bd5781a608364858c4000c82e22be81.json",
+  "versions": [
+    {
+      "sha256": "67e1fbcf4e94fbb5e7bd53a427dd067e1bd5781a608364858c4000c82e22be81",
+      "base": null,
+      "added": [
+        "?RemoveOverlappingCollidable@hkpSimpleShapePhantom@@UEAAXPEAUhkpCollidable@@@Z"
+      ]
+    }
+  ]
+}

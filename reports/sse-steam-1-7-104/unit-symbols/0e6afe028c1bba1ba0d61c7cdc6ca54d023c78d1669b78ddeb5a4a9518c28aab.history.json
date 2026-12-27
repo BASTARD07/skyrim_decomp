@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e6afe028c1bba1ba0d61c7cdc6ca54d023c78d1669b78ddeb5a4a9518c28aab.json",
+  "versions": [
+    {
+      "sha256": "0e6afe028c1bba1ba0d61c7cdc6ca54d023c78d1669b78ddeb5a4a9518c28aab",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5b2690@@YAXAEAVGFxValue@@@Z",
+        "?Function5b2820@@YAXAEAVGFxValue@@@Z",
+        "?Function5b29b0@@YAXAEAVGFxValue@@@Z",
+        "?Function5b2b40@@YAXAEAVGFxValue@@@Z",
+        "?g_string18eee40@@3QBDB",
+        "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "?g_string18f4810@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?Function1254e20@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "?instance_32049c0@BNETRequester@@2PEAV1@EA",
+        "?Function5f4380@@YA_JPEAUManager_5f4380@@IPEBXP8Platform_5f4380@@EAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "?Function1254f60@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "?g_string18f4828@@3QBDB",
+        "?Function12550a0@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "?Function12551e0@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z"
+      ]
+    }
+  ]
+}

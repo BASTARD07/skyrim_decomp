@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d0aba22a7b2192ef5ac918290a082121fc8aee22fd998425076cdf4f88dac046.json",
+  "versions": [
+    {
+      "sha256": "d0aba22a7b2192ef5ac918290a082121fc8aee22fd998425076cdf4f88dac046",
+      "base": null,
+      "added": [
+        "?ApplyImpulse@ImpulseResponse_c27bc0@@QEBAXAEBUhkVector4@@AEAUVelocityPairb704c0@@1@Z",
+        "?g_xyzMask19bb0f0@@3T__m128@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b8e8da9c49ae1191fc5e8b183d2ef8bc52948bf6f76f449a368dddc35e95a7f.json",
+  "versions": [
+    {
+      "sha256": "3b8e8da9c49ae1191fc5e8b183d2ef8bc52948bf6f76f449a368dddc35e95a7f",
+      "base": null,
+      "added": [
+        "?GetContactVelocity@hkpRigidBody@@SAMAEBV1@0AEBUVector4b670d0@@1AEBUhkContactPoint@@@Z"
+      ]
+    }
+  ]
+}
