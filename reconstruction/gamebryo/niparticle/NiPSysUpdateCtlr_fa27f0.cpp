@@ -28,6 +28,7 @@ void NiPSysUpdateCtlr::Update(NiUpdateData& a_data)
 
     NiPSysEmitterCtlr* emitterCtlr = nullptr;
     NiPSysEmitter*     emitter = nullptr;
+    // NOTE: original looks through the target's controllers without asking whether there is a target.
     FindEmitter(target, emitterCtlr, emitter);
 
     // A looping emitter that was not updated for longer than its particles live has nothing to catch up on.
@@ -40,7 +41,8 @@ void NiPSysUpdateCtlr::Update(NiUpdateData& a_data)
     loKeyTime = 0.0f;
     hiKeyTime = 0.0f;
 
-    // The scaled time comes from a virtual function of this controller, so the target is read again and tested here.
+    // ShouldSkipUpdate calls the virtual ComputeScaledTime, in which a derived controller may change the target: it is read
+    // again and tested here.
     NiParticleSystem* const system = static_cast<NiParticleSystem*>(target);
     if (system && !skip) {
         system->UpdateSystem(scaledTime);

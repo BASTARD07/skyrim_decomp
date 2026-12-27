@@ -21,7 +21,7 @@ public:
 
     int           quantity;      // 00
     float         values[4];     // 04
-    std::uint32_t lastTimeBits;  // 14
+    std::uint32_t lastTimeBits;  // 14, the time the last weights are for, kept as a whole number
     int           lastMinIndex;  // 18
     int           lastMaxIndex;  // 1C
 };

@@ -5,7 +5,7 @@
 // NiPSysEmitterCtlr, NiPSysEmitter: STANDIN EXE_RTTI; partial views
 // NiRTTI, NiObject, NiObjectNET, NiTimeController, NiParticleSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // name, baseRTTI, DeleteThis, GetRTTI, controllers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, UpdateSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTimeController::Update, Start, Stop, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, UpdateSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CycleType, kLoop, kReverse, kClamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, NiUpdateData, time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view

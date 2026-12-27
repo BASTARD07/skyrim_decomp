@@ -13,7 +13,8 @@
 // outer control points. Up to six control points every span has a formula of its own.
 void CubicSplineBasis_f77110::ComputeBasisWeights(float t, int& minIndex, int& maxIndex)
 {
-    // The weights of the time asked for last are still there; the times are compared by their bits.
+    // The weights of the time asked for last are still there. Only the very same time counts, so the two are compared as
+    // whole numbers; guess: that was cheaper than comparing floats on the processors this library was written for.
     const std::uint32_t timeBits = reinterpret_cast<const std::uint32_t&>(t);
     if (timeBits == lastTimeBits) {
         minIndex = lastMinIndex;
