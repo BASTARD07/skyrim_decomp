@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fce50.cpp:874 resembles Iterator::operator* (CC0-1.0, not opened while drafting; short helper, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b19c80.cpp:163 resembles Iterator::operator++ (CC0-1.0, not opened while drafting; short helper, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:446 resembles TESRace::GetHairColors (CC0-1.0, not opened while drafting; short helper, nothing adapted)
-// RaceSexMenu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because none of the merged partial views (skyrim/interface/RaceSexMenu_96af50.h, RaceSexMenu_96b7d0.h, RaceSexMenu_9718d0.h, RaceSexMenu_972e08.h, unmapped/support/RaceSexMenu_96c230.h, RaceSexMenu_96c340.h, RaceSexMenu_96c830.h, RaceSexMenu_96cbd0.h, RaceSexMenu_96cf10.h, RaceSexMenu_972f20.h) has the typed arrays of head parts and sliders that are filled here; offsets as there
+// RaceSexMenu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because none of the merged partial views (skyrim/interface/RaceSexMenu_96af50.h, RaceSexMenu_96b7d0.h, RaceSexMenu_9718d0.h, RaceSexMenu_972e08.h, unmapped/support/RaceSexMenu_96c230.h, RaceSexMenu_96c340.h, RaceSexMenu_96c830.h, RaceSexMenu_96cbd0.h, RaceSexMenu_96cf10.h, RaceSexMenu_972f20.h) has arrays of head parts and sliders that can be filled: RaceSexMenu_96c230.h has them as plain structures, RaceSexMenu_9718d0.h as arrays of void pointers; offsets as there
 // LoadSliders, ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, sub_14036C5A0, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
 // headParts: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the menu's lists in the first, those of the actor and of the data handler in the second
 // sliders, raceIndex, sexIndex, SelectPreset: GUESS(low); the names of the merged views of RaceSexMenu named above
@@ -19,7 +19,7 @@
 // HasOverlays, GetBaseOverlays, GetNumBaseOverlays, GetActorBase, GetNumTints, GetTintMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Type, kFrekles, kLips, kCheeks, kEyeliner, kUpperEyeSocket, kLowerEyeSocket, kSkinTone, kWarPaint, kFrownLines, kLowerCheeks, kNose, kChin, kNeck, kForehead, kDirt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the kinds of TintMask
 // HeadPartType, kMisc, kFace, kEyes, kHair, kFacialHair, kScar, kEyebrows, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kMaleBit, kFemaleBit: GUESS(low); the places of the two flags that CommonLibSSE-NG gives as masks
+// kMaleBit, kFemaleBit: GUESS(low); the place of the flag of each sex in the flags of a part
 // FaceData, Morphs, Parts, kNose_LongShort, kNose_UpDown, kJaw_UpDown, kJaw_NarrowWide, kJaw_ForwardBack, kCheeks_UpDown, kCheeks_ForwardBack, kEyes_UpDown, kEyes_InOut, kBrows_UpDown, kBrows_InOut, kBrows_ForwardBack, kLips_UpDown, kLips_InOut, kChin_NarrowWide, kChin_UpDown, kChin_UnderbiteOverbite, kEyes_ForwardBack, kUnknown, kMouth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsFemale, sub: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetFaceMorph, GetFacePart, Function3909e0, Function43d430, Function3c86b0, Function675bc0, Function73f650, Function75cdb0, Function75cae0, g_player3230778, g_dataHandler219ded8: GUESS(low); the names that merged headers use for them
