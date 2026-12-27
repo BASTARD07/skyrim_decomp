@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_180a90.h, skyrim/controls/TESDataHandler.h, TESWorldSpace_1bbc80.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h; the member names of unmapped/support/TESRegion_24f6a0.h).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_180a90.h, skyrim/controls/TESDataHandler.h, TESWorldSpace_1bbc80.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; names are labelled in the header. TESRegion::Load is adapted from the project's earlier draft of 0x24f1a0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -14,7 +14,7 @@
 // RemovePointList, a_list, current, previous, moved: GUESS(low)
 // pointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are the values the compared function tests
-// AutoMemContext, AutoScrapBuffer, ByteOrder, kFormTextContext, kEditorIDReadLimit, dataHandler: from the included bscore headers, forms/TESFile_262b20.h and skyrim/controls/TESDataHandler.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, ByteOrder, kFormTextContext, kEditorIDReadLimit, dataHandler: from the included bscore headers, forms/TESFile_262b20.h and skyrim/controls/TESDataHandler.h, labelled there
 #include "TESRegion_24fc50.h"
 
 #include "../../bscore/AutoMemContext.h"

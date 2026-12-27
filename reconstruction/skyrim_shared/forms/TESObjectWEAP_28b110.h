@@ -12,7 +12,7 @@
 // SpellItem, TESEffectShader, TESObjectSTAT, BGSImpactDataSet: EXE_RTTI; run-time type descriptors passed to the cast
 // TESFile, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSEquipSlot, BGSMaterialType, BGSKeyword, DestructibleObjectData, EnchantmentItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSoundDescriptorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, because the TESForm behind the class of skyrim_shared/audio/BGSSoundDescriptorForm.h cannot stand beside the one of this unit
-// GetFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled as a free function
+// GetFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled as a function outside the class here
 // AddCompileIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name of that source, signature as read here
 // LookupFormByID, SetInitialized, InitEnchantableForm, InitDestructibleForm: GUESS(low)
 // Function559a10, Function1ed110, Function1db770, ResolveEquipSlot1d7240, Function1d2270, Function1d89d0: GUESS(low); spelled as merged units of this project declare them

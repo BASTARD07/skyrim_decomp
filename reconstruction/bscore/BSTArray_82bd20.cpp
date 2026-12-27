@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x82bd20 BSTArray<BSTTuple<float, CombatInventoryItem*>, BSTSmallArrayHeapAllocator<2048>>::Insert
 // CI hash: 0x82bd20 ?Insert@?$BSTArray@U?$BSTTuple@MPEAVCombatInventoryItem@@@@V?$BSTSmallArrayHeapAllocator@$0IAA@@@@@QEAA_NIAEBU?$BSTTuple@MPEAVCombatInventoryItem@@@@@Z
-// Labels: BSTArray_82bd20.h.
+// Labels: in the header.
 // Adapted bodies: none here; the included header has the body of Insert and names its source.
 #include "BSTArray_82bd20.h"
 

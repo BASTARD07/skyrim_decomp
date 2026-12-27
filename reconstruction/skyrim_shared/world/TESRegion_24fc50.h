@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_180a90.h, skyrim/controls/TESDataHandler.h, TESWorldSpace_1bbc80.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h; the member names of unmapped/support/TESRegion_24f6a0.h).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_180a90.h, skyrim/controls/TESDataHandler.h, TESWorldSpace_1bbc80.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; sizes and offsets are read from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ~TESRegion from fnv_decomp (CC0-1.0); the shared headers name theirs
@@ -6,15 +6,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_a_o2.cpp:872 (TESRegion::~TESRegion, an unnamed function there; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_7_o2.cpp:191 resembles TESRegion::IsBorderRegion (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESRegion, TESRegion::ClearData, TESRegion::Load, TESRegion::InitItemImpl, TESRegion::Validate, a_mod, dataList, pointLists, worldSpace, currentWeather, emittanceColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// worldSpaceID: from unmapped/support/TESRegion_24f6a0.h, labelled there
 // TESRegionDataManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataManager::LoadRegionData, a_count, a_region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, TESRegion::NotifyWorldSpace, kBorderRegionBit: GUESS(low)
 // TESRegionPointList::TESRegionPointList: GUESS(low)
-// a_ownsPointMemory, a_rebuild, a_size, Slot*: GUESS(low)
-// TESForm, FormID, FormType, Region: from skyrim_shared/forms/TESForm_180a90.h, labelled there
-// TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// a_ownsPointMemory, a_rebuild, a_size, worldSpaceID, Slot*: GUESS(low)
+// TESForm, FormID, FormType, Region, TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESForm_180a90.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESDataHandler, TESWorldSpace, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
+// BSSimpleList, AddTail, GetItem, IsEmpty, RemoveHead, item, next, NiPoint2: from bscore/BSSimpleList_2e6870.h and gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 // a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
 // TESRegionDataList, TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
