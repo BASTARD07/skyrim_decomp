@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c5fd7dc5bbbe2c485f6569c9674e7b290aeda8a33223507bbebe67f8a9cd463e.json",
+  "versions": [
+    {
+      "sha256": "c5fd7dc5bbbe2c485f6569c9674e7b290aeda8a33223507bbebe67f8a9cd463e",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__imp_strcat_s",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DumpDebugInfo@Stack@BSScript@@QEBAXAEBV?$BSTSmartPointer@VIFuncCallQuery@Internal@BSScript@@@@AEAVErrorLogger@2@@Z",
+        "?DumpBaseDebugInfo@Stack@BSScript@@AEBAXAEAVErrorLogger@2@@Z",
+        "?QClassType@BSFixedStringCS@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?AsObjectReference@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "?IncRef@Object@BSScript@@QEAAXXZ",
+        "?pHandlePolicy@Object@BSScript@@2PEAVIObjectHandlePolicy@2@EA",
+        "?GetHandle@Object@BSScript@@QEBA_KXZ",
+        "?g_selfFormat1b24de0@@3QBDB",
+        "?BSsprintf@@YAHPEAD_KPEBDZZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?DecRef@Object@BSScript@@QEAAIXZ",
+        "??1Object@BSScript@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_unknownSelf1b24de8@@3QBDB",
+        "?g_nameSeparator17f5da0@@3QBDB",
+        "?g_unknownObject1b24b18@@3QBDB",
+        "?g_requestedCall1b24e00@@3QBDB",
+        "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z",
+        "?CastToString@Variable@BSScript@@QEBAXPEADI_N1@Z",
+        "?g_paramFormat1b24e18@@3QBDB",
+        "?Cleanup@Variable@BSScript@@AEAAXXZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "??1BSFixedStringCS@@QEAA@XZ",
+        "??1Variable@BSScript@@QEAA@XZ",
+        "??1?$BSScrapArray@VVariable@BSScript@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
