@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers through the included header; the pinned image listing).
+// Source exposure: mixed (community headers, directly and through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, TESObjectCELL, GridCellArray, TESWorldSpace, formID, cellState, gridCells, interiorCell, worldSpace, length, Get_227120, GetSkyCell_311640, gTES_32303b8, ForEachResult, kStop, kContinue: from bsmain/TES_1a73e0.h, labelled there
-// Function2cd550, Function2cd350, Object2cd550, TableEntry2cd550, IsInTable2cd550, FindInTable2cd550, g_table18215b0, active, value, unk00, a_index, index, a_object, a_cell, a_formID, a_enable, a_value: GUESS(low)
+// CellState, kAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function2cd550, Function2cd350, Object2cd550, TableEntry2cd550, IsInTable2cd550, FindInTable2cd550, g_table18215b0, active, value, unk00, a_index, index, a_object, a_cell, a_formID, a_enable, a_value, IsAttached2cd550, a_checked: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,6 +37,18 @@ inline bool IsInTable2cd550(std::uint32_t a_formID)
 {
     std::size_t index;
     return FindInTable2cd550(a_formID, index);
+}
+
+// Where a cell stands in being attached to the world; the community header names only this value.
+enum class CellState : std::uint8_t
+{
+    kAttached = 7
+};
+
+// Tells whether the cell is attached.
+inline bool IsAttached2cd550(const TESObjectCELL* a_checked)
+{
+    return static_cast<CellState>(a_checked->cellState) == CellState::kAttached;
 }
 
 // The object that is switched on for the cells of the table. Partial view.

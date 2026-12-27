@@ -8,10 +8,11 @@
 // REFREventCallbacks, IEventCallback, IEventCallbackFactory: EXE_RTTI
 // LoadAndCreate: SYMBOLS(tesv-2013-map); as in the merged bsscript/SkyrimVM_9d7250.h
 // Load, Save, Create, GetFactory, GetName, GetNext, factory, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTSmartPointer, BSIntrusiveRefCounted, Storage_a2ea70: from the included headers, labelled there
+// BSTSmartPointer, BSIntrusiveRefCounted, BSFixedString, Storage_a2ea70: from the included headers, labelled there
 // SetNext: from skyrim_shared/refs/ConcreteEventCallbackFactory_174b6f0.h, labelled there
 // a_storage: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// g_firstFactory31df420, IsNamed, kMaxNameLength, Unk_01, Unk_03, a_callback, a_name, a_next: GUESS(low)
+// operator(), GetType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); slots 01 and 03 of IEventCallback
+// g_firstFactory31df420, IsNamed, kMaxNameLength, a_callback, a_name, a_next: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,9 +30,9 @@ namespace REFREventCallbacks
     {
     public:
         virtual ~IEventCallback();                       // 00
-        virtual void Unk_01();                           // 01
+        virtual void operator()();                       // 01
         virtual bool Save(Storage_a2ea70& a_storage) const;  // 02
-        virtual void Unk_03();                           // 03
+        virtual const BSFixedString* GetType();          // 03
         virtual bool Load(Storage_a2ea70& a_storage);    // 04
 
         // Makes the callback that was saved in a_storage; false, or no callback, when that fails. Its merged caller
@@ -39,7 +40,9 @@ namespace REFREventCallbacks
         static bool LoadAndCreate(Storage_a2ea70& a_storage, BSTSmartPointer<IEventCallback>& a_callback);  // compared: 0x2fe8a0
     };
 
-    // Makes one kind of callback. The factories form a linked list.
+    // Makes one kind of callback. The factories form a linked list. The merged
+    // skyrim_shared/refs/ConcreteEventCallbackFactory_174b6f0.h declares this class too, but cannot be included here:
+    // its slot 01 has no parameter and its slot 02 no name, and this unit uses both.
     class IEventCallbackFactory
     {
     public:

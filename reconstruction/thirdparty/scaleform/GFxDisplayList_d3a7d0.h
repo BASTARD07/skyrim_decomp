@@ -1,12 +1,13 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxDisplayList, GFxDisplayList::Display, GFxDisplayContext, cxform, matrix, has3DWorld, renderConfig, maskDrawDepth, maskStackSize, clipDepth, clipObjects, BeginClipLayer, EndClipLayer: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxDisplayList, GFxDisplayList::Display, GFxDisplayContext, cxform, matrix, has3DWorld, renderConfig, maskDrawDepth, maskStackSize, GFxDisplayContext::clipDepth, clipObjects, BeginClipLayer, EndClipLayer: CRASHLOGGER_PDB(59818@2026.10.24)
 // DisplayObjectBase, HasMatrix3D, GetWorldMatrix, GFxRenderConfig, renderer: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRenderer, PushBlendMode, PopBlendMode, BeginSubmitMask, EndSubmitMask, SubmitMaskMode, kDecrement, a_mode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GRenderer as in bsscaleform/BSScaleformRenderer_117bc50.h
 // GFxCharacter, Unk_01, Unk_02, Unk_03, Unk_04, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxCharacter::parentClip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here in DisplayObjectBase
 // GMatrix2D, SetIdentity: from thirdparty/scaleform/GMatrix2D.h, labelled there
-// GetBlendMode, Display, Unk_1C, depth, parent, clipDepth, displayFlags, kIsMask, kNotDrawn, kFirstDrawnDepth, kMaxClipObjects, entries, size, TopClipObject, EraseClosedMasks, IsMask, g_identityMatrix20cce50: GUESS(low)
+// GetBlendMode, Display, Unk_1C, depth, GFxCharacter::clipDepth, displayFlags, kIsMask, kNotDrawn, kFirstDrawnDepth, kMaxClipObjects, entries, size, TopClipObject, EraseClosedMasks, IsMask, g_identityMatrix20cce50: GUESS(low)
 // Unk_00, Unk_05, Unk_1D, unk00, unk08, unk10, unk28, unk29, unk38, unk70, unkF4, a_context, a_character, a_renderer, a_checkParents, a_out: GUESS(low)
 #pragma once
 
@@ -95,10 +96,10 @@ public:
     std::uint8_t       unk08[0x1C];  // 08
     std::int32_t       depth;        // 24
     std::uint8_t       unk28[0x8];   // 28
-    DisplayObjectBase* parent;       // 30
+    DisplayObjectBase* parentClip;   // 30; a sprite in CommonLibSSE-NG, used here only as a display object
 };
 static_assert(offsetof(DisplayObjectBase, depth) == 0x24, "DisplayObjectBase::depth offset");
-static_assert(offsetof(DisplayObjectBase, parent) == 0x30, "DisplayObjectBase::parent offset");
+static_assert(offsetof(DisplayObjectBase, parentClip) == 0x30, "DisplayObjectBase::parentClip offset");
 
 // Anything that a movie clip can hold. Partial view: thirdparty/scaleform/GFxCharacter.h declares the slots called
 // here without results or arguments.
@@ -159,14 +160,16 @@ public:
     bool IsMask() const { return (displayFlags & kIsMask) != 0; }
 
     std::uint8_t  unk38[0x5C];     // 38
-    std::uint16_t clipDepth;  // 94
+    std::uint16_t clipDepth;       // 94
     std::uint16_t displayFlags;    // 96
 };
 static_assert(offsetof(GFxCharacter, clipDepth) == 0x94, "GFxCharacter::clipDepth offset");
 static_assert(offsetof(GFxCharacter, displayFlags) == 0x96, "GFxCharacter::displayFlags offset");
 
-// What drawing a movie carries along: the current transforms and the masks. Partial view: the merged views in
-// unmapped/support each hold what one function uses, and the two cannot be included together.
+// What drawing a movie carries along: the current transforms and the masks. Partial view. The merged
+// unmapped/support/GFxDisplayContext_df09b0.h, _df09f0.h and _df0e00.h each hold what one function uses, and all
+// define this class, so they cannot be included together. The fuller thirdparty/scaleform/GFxDisplayContext_def990.h
+// does not serve either: the mask stack is among its unnamed bytes.
 class GFxDisplayContext
 {
 public:
@@ -180,7 +183,7 @@ public:
     GFxCharacter*& TopClipObject() { return clipObjects[maskStackSize - 1]; }
 
     // Takes the masks of closed clip layers out of the mask buffer again, the last one first. A mask is drawn with
-    // the identity when its parent has a 3D transform or the world is 3D, else with its parent's world matrix.
+    // the identity when its parent clip has a 3D transform or the world is 3D, else with that clip's world matrix.
     void EraseClosedMasks(GRenderer* a_renderer)
     {
         if (maskStackSize > clipDepth && maskDrawDepth == 0) {
@@ -189,13 +192,13 @@ public:
             maskDrawDepth = 1;
             do {
                 if (maskStackSize <= kMaxClipObjects) {
-                    DisplayObjectBase* const parent = TopClipObject()->parent;
+                    DisplayObjectBase* const parentClip = TopClipObject()->parentClip;
                     GMatrix2D                localMatrix;
                     localMatrix.SetIdentity();
-                    if (parent->HasMatrix3D(false) || has3DWorld) {
+                    if (parentClip->HasMatrix3D(false) || has3DWorld) {
                         matrix = &g_identityMatrix20cce50;
                     } else {
-                        parent->GetWorldMatrix(&localMatrix);
+                        parentClip->GetWorldMatrix(&localMatrix);
                         matrix = &localMatrix;
                     }
                     a_renderer->BeginSubmitMask(GRenderer::SubmitMaskMode::kDecrement);

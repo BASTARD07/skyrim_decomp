@@ -26,6 +26,8 @@ inline REFREventCallbacks::IEventCallbackFactory* REFREventCallbacks::IEventCall
 {
     IEventCallbackFactory* result = nullptr;
     IEventCallbackFactory* factory = g_firstFactory31df420;
+    // NOTE: original ends the search by clearing the pointer that walks the list, where the cited sibling body leaves
+    // the loop.
     while (factory) {
         if (factory->IsNamed(a_name)) {
             result = factory;

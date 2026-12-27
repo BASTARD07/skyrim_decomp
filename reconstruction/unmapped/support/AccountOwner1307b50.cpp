@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1307b50 AccountOwner1307b50::AccountOwner1307b50
 // CI hash: 0x1307b50 ??0AccountOwner1307b50@@QEAA@XZ
-// Adapted bodies: none
+// Adapted bodies: Touch, in the header, from LockedTime_13092b0::Touch in unmapped/support/LockedTime_13092b0.cpp (this project, CC0-1.0)
 #include "AccountOwner1307b50.h"
 
 // Starts without a session or user record, makes the session that downloads for this account and notes the time.

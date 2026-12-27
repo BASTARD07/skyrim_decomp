@@ -14,8 +14,8 @@
 #include "FreeFunction_14261c0.h"
 
 // Tells what kind of value a_node is. The merged FreeFunction_142acc0.h declares it as Function142acc0 with its own view of the node.
-// extern "C": the exception data of the constructor below takes the function as one that does not throw, as the compiler does for a C function.
-extern "C" int GetKind_142acc0(const ConfigNode* a_node);  // callee at 0x142acc0
+// noexcept: the exception data of the constructor below takes the function as one that does not throw, and the merged body calls nothing.
+int GetKind_142acc0(const ConfigNode* a_node) noexcept;  // callee at 0x142acc0
 
 // Destroys an object and gives its memory back. The merged HandleOwner_1425f80.cpp has it as Delete_1425f80<2>, with another view of the object.
 void DeleteObject_14260b0(Object14277a0* a_object);  // callee at 0x14260b0

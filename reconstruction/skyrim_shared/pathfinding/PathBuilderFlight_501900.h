@@ -83,7 +83,8 @@ struct BSPathingStart
 };
 static_assert(sizeof(BSPathingStart) == 0x38, "BSPathingStart size");
 
-// A request for a flight path. Partial view: its base classes are not shown and the members end with the start.
+// A request for a flight path. Partial view: the classes between it and the counted base are left out, and the
+// members end with the start.
 class PathingRequestFly : public BSIntrusiveRefCounted
 {
 public:

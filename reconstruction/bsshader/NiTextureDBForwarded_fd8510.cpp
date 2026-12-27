@@ -1,6 +1,7 @@
-// Source exposure: mixed (the executable's run-time type information; sibling sources; the pinned image listing; community headers through the included headers).
+// Source exposure: mixed (the executable's run-time type information; sibling sources; the pinned image listing; community headers through the included headers and the merged bssystem/EntryDBBase_20bd20.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xfd6400 LookupTexture

@@ -1,18 +1,16 @@
-// Source exposure: mixed (community headers through the included header; the pinned image listing).
+// Source exposure: mixed (community headers, directly and through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x2cd550 Function2cd550
-// Function2cd550, a_object, a_cell, index, tes, grid, result, x, y, cell, skyCell, kAttached: GUESS(low)
+// Function2cd550, a_object, a_cell, index, tes, grid, result, x, y, cell, skyCell: GUESS(low)
 #include "FreeFunction_2cd550.h"
 
 // Switches the object on, with the cell's value, when the given cell is in the table. Otherwise switches it off once
 // neither the interior cell nor, outdoors, an attached cell of the world is in the table.
 void Function2cd550(Object2cd550* a_object, TESObjectCELL* a_cell)
 {
-    constexpr std::uint8_t kAttached = 7;
-
     if (!a_object || !a_cell) {
         return;
     }
@@ -37,7 +35,7 @@ void Function2cd550(Object2cd550* a_object, TESObjectCELL* a_cell)
         for (std::uint32_t x = 0; x < grid->length; ++x) {
             for (std::uint32_t y = 0; y < grid->length && result == ForEachResult::kContinue; ++y) {
                 TESObjectCELL* cell = grid->Get_227120(x, y);
-                if (cell && cell->cellState == kAttached) {
+                if (cell && IsAttached2cd550(cell)) {
                     result = IsInTable2cd550(cell->formID) ? ForEachResult::kStop : ForEachResult::kContinue;
                 }
             }
@@ -47,7 +45,7 @@ void Function2cd550(Object2cd550* a_object, TESObjectCELL* a_cell)
         }
         if (tes->worldSpace) {
             TESObjectCELL* skyCell = tes->worldSpace->GetSkyCell_311640();
-            if (skyCell && skyCell->cellState == kAttached && IsInTable2cd550(skyCell->formID)) {
+            if (skyCell && IsAttached2cd550(skyCell) && IsInTable2cd550(skyCell->formID)) {
                 return;
             }
         }

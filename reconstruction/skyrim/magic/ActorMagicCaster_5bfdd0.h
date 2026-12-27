@@ -14,7 +14,7 @@
 // EffectSetting::imageSpaceMod, TESWordOfPower, Variation, word, Variation::spell, recoveryTime, variations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetSpellType, GetDelivery, IsFood, RestoreActorValue, a_modifier, a_akValue, a_value, GetCurrentShout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the cited sibling file calls IsFood IgnoresResourceCost
 // TESSpellCastEvent::object, TESSpellCastEvent::spell, SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CalculateCost, GetCostActorValue, HasEffect, AddCastPower, DispelAlteredStates, RemoveCastScroll, ApplyFromMagic, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); HasEffect and AddCastPower without the address suffix they have there
+// CalculateCost, GetCostActorValue, HasEffect, AddCastPower, DispelAlteredStates, RemoveCastScroll, ApplyFromMagic, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); HasEffect, AddCastPower and RemoveCastScroll without the address suffix they have there
 // GetAVEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim/magic/ActiveEffect_5c3d60.h
 // a_strength, a_target, a_exception, a_power, a_archetype, a_source, a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_targetCount, a_imod, a_item, a_cost, a_object, a_formID: GUESS(low); the first is auiTargetCount in the cited sibling file
@@ -330,8 +330,8 @@ class ScriptEventSourceHolder :
     public BSTEventSource<TESWaitStopEvent>,
     public BSTEventSource<TESSwitchRaceCompleteEvent>,
     public BSTEventSource<TESFastTravelEndEvent>,
-    BSTEventSource<ScriptEvent1290>,
-    BSTEventSource<ScriptEvent12E8>
+    public BSTEventSource<ScriptEvent1290>,
+    public BSTEventSource<ScriptEvent12E8>
 {
 public:
     ScriptEventSourceHolder();   // callee at 0x1acfc0

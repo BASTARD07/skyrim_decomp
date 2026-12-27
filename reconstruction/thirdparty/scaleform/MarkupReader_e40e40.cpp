@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xe40e40 MarkupReader_e40e40::GetNextAttribute
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_3_o2.cpp:1416
-// Adapted bodies: MarkupReader_e40e40::GetNextAttribute.
+// Adapted bodies: MarkupReader_e40e40::GetNextAttribute; SkipSpacesInline, named in the header.
 // GetNextAttribute, name, nameSz: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // found: GUESS(low)
 #include "MarkupReader_e40e40.h"
@@ -22,9 +22,7 @@ bool MarkupReader_e40e40::GetNextAttribute(const wchar_t** name, std::size_t* na
     while (state == kAttribute && !chars.IsFinished()) {
         ParseName(name, nameSz);
         // NOTE: original has the steps of MarkupReader_e46b90::SkipSpaces expanded here and calls it below.
-        while (!chars.IsFinished() && IsSpace_e46b90(static_cast<wchar_t>(chars.GetChar()))) {
-            ++chars;
-        }
+        SkipSpacesInline();
         if (!chars.IsFinished()) {
             if (chars.GetChar() == '=') {
                 ++chars;

@@ -4,7 +4,8 @@
 // CombatGroup, groupID, groupIndex, targets, members, CombatTarget, targetHandle, detectLevel, stealthPoints, CombatTarget::unk0C, attackedMember, attackerCount, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatMember, memberHandle, groupStrengthUpdateTimer, threatValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // UpdateAttackerCounts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_5_f5.cpp:103 declares CombatGroup::UpdateAttackerCounts, which CombatGroup::Update calls there; its body is not in that file
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_5_f5.cpp:103 declares CombatGroup::UpdateAttackerCounts, which CombatGroup::Update calls there (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_0_o2.cpp:698 resembles CombatGroup::UpdateAttackerCounts (found by the review after drafting; not opened while drafting; nothing was adapted from it; a comment in that block credits Gamebryo for another declaration)
 // TESForm, TESObjectREFR, Actor, ActorHandle, PlayerCharacter, currentCombatTarget, BSTArray, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetCurrentCombatTarget: from skyrim/ai/Actor.h, labelled there
 // gPlayerCharacter: from skyrim_shared/actors/Character_6a01c0.h, labelled there
