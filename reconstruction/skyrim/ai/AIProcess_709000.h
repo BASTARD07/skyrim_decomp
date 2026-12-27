@@ -23,6 +23,7 @@
 // Setting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fAISocialTimerToWaitForEvent, iNumberActorsAllowedToFollowPlayer, fAIMoveDistanceToRecalcFollowPath, fAmbushOverRideRadiusforPlayerDetection: GUESS(low); the name that each setting holds in the image
+// bhkCharacterController::deltaPos: CRASHLOGGER_PDB(59818@2026.10.24); the merged skyrim_shared/actors/Actor_677190.h calls the place linearVelocity
 // GetLocationWorld, GetLocationCell, IsOwner, uiIndex: GUESS(low); other merged units use these names for the same addresses
 // RequestLOS, bAmbushing, bBlocksSleepInterrupt, bUsesCover, PTYPE_FOLLOW, DETECTION_PRIORITY_3, kFlag0, kFlag9, GetInt, fValue, iValue, pName: GUESS(low)
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
@@ -538,8 +539,8 @@ public:
     hkVector4 unk0B0[6];                  // 0B0
     hkVector4 supportNorm;                // 110
     hkVector4 unk120[6];                  // 120
-    float unk180[3];                      // 180
-    std::uint32_t unk18C[29];             // 18C
+    hkVector4 deltaPos;                   // 180: three parts of it are saved
+    std::uint32_t unk190[28];             // 190
     hkpCharacterStateType currentState;   // 200
     std::uint32_t unk204[5];              // 204
     CHARACTER_FLAGS flags;                // 218
