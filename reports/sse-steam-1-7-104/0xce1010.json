@@ -1,0 +1,199 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "688cccc0ea63221ec0668eca1bb799be265e20f9348a3a44cbd0538d7c324ec5",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/ScrapHeapAllocator1d04c0.h",
+          "reconstruction/unmapped/support/ScrapBlockce1010.cpp",
+          "reconstruction/unmapped/support/ScrapBlockce1010.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "bfd894fde2ae42b8101cbf822a2924374f4bcbe9",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "9905c1bf1862f255fe4c482f294a7ff6d1d5a703",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "45bb453a3b85bc70c9ec970565d3b9ef78a8d913559530d7d1abe021a370bbca",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "509217a80ee44752cb654093d8526abb3d26d429cb3e008c3ba0fbcf280cad25",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52073583879,
+    "rva": "0xce1010",
+    "schema": 2,
+    "source_sha256": "15e9344918aa9f4b5166e7f8b8ecd2d718c512e310146a6c2781255049761335",
+    "status": "pass",
+    "symbols": [
+      "?Initialize@ScrapBlockce1010@@QEAA_NII@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "45bb453a3b85bc70c9ec970565d3b9ef78a8d913559530d7d1abe021a370bbca",
+      "normalized_sha256": "509217a80ee44752cb654093d8526abb3d26d429cb3e008c3ba0fbcf280cad25",
+      "rva": 13504528,
+      "size": 133
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/ScrapBlockce1010.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0xce1010",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "06775a48b51fcb190e8d8970a420563bf8d1d0b5d31abe7ba6333f3fc86a05bf",
+          "code_sections": 1,
+          "object_sha256": "688cccc0ea63221ec0668eca1bb799be265e20f9348a3a44cbd0538d7c324ec5"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 28,
+          "code_bytes_exact": 105,
+          "code_bytes_total": 133,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 6,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 13504528,
+          "size": 133,
+          "symbol": "?Initialize@ScrapBlockce1010@@QEAA_NII@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/ScrapBlockce1010.cpp",
+          "source_revision": "15e9344918aa9f4b5166e7f8b8ecd2d718c512e310146a6c2781255049761335"
+        },
+        "symbol_map_sha256": "071d08130ea5cd20cc74d45a57cfd25f402061fd598b09d68238cfb733ae6456",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xce1010"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/ScrapBlockce1010.cpp",
+    "digest": "15e9344918aa9f4b5166e7f8b8ecd2d718c512e310146a6c2781255049761335",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/ScrapHeapAllocator1d04c0.h",
+      "reconstruction/unmapped/support/ScrapBlockce1010.cpp",
+      "reconstruction/unmapped/support/ScrapBlockce1010.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/071d08130ea5cd20cc74d45a57cfd25f402061fd598b09d68238cfb733ae6456.json",
+    "sha256": "071d08130ea5cd20cc74d45a57cfd25f402061fd598b09d68238cfb733ae6456"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

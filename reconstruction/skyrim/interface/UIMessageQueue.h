@@ -9,7 +9,7 @@
 // BSString::BSString, BSString::length, InterfaceStrings::hudData, InterfaceStrings::bsUIMessageData, InterfaceStrings::inventoryUpdateData, InterfaceStrings::refHandleUIData, InterfaceStrings::tesFormUIData, InterfaceStrings::loadingMenuData, InterfaceStrings::kinectStateData, InterfaceStrings::kinectUserEventData, InterfaceStrings::dialogueMenu, InterfaceStrings::hudMenu, InterfaceStrings::topMenu, InterfaceStrings::loadingMenu, InterfaceStrings::trainingMenu, InterfaceStrings::kinectMenu, InterfaceStrings::showText, InterfaceStrings::hideText, InterfaceStrings::showList, MenuManager::numItemMenus, UI_MESSAGE_TYPE::kUpdate, UI_MESSAGE_TYPE::kShow, UI_MESSAGE_TYPE::kInventoryUpdate, UI_MESSAGE_TYPE::kUpdateController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuManager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, other headers declare their own
 // UIMessageQueue::CreateUIMessageData, UIMessageQueue::AddMessage, MessageDataFactoryManager, MenuManager::IsMenuOpen: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSString::Set, BSString::text, BSString::capacity, IUIMessageData::unk08, IUIMessageData::unk0A, InterfaceStrings::unk00, InterfaceStrings::unk18, InterfaceStrings::unk50, InterfaceStrings::unk88, InterfaceStrings::unkA8, InterfaceStrings::unkD8, InterfaceStrings::unkF0, InterfaceStrings::unk178, InterfaceStrings::unk1C8, MessageDataFactoryManager::Create, MenuManager::unk000, g_menuManager219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, kMessageMemoryContext: GUESS(low)
+// BSString::Set, BSString::text, BSString::capacity, IUIMessageData::unk08, IUIMessageData::unk0A, InterfaceStrings::unk00, InterfaceStrings::unk18, InterfaceStrings::unk50, InterfaceStrings::unk88, InterfaceStrings::unkA8, InterfaceStrings::unkD8, InterfaceStrings::unkF0, InterfaceStrings::unk168, InterfaceStrings::unk178, InterfaceStrings::unk1C8, MessageDataFactoryManager::Create, MenuManager::unk000, g_menuManager219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, kMessageMemoryContext: GUESS(low)
 // a_text, a_size, a_length, a_name, a_menuName, a_type, a_data: GUESS(low)
 #pragma once
 
@@ -82,7 +82,8 @@ public:
     BSFixedString topMenu;              // D0
     std::uint8_t  unkD8[0x10];          // D8
     BSFixedString loadingMenu;          // E8
-    std::uint8_t  unkF0[0x80];          // F0
+    std::uint8_t  unkF0[0x78];          // F0
+    BSFixedString unk168;               // 168
     BSFixedString trainingMenu;         // 170
     std::uint8_t  unk178[0x48];         // 178
     BSFixedString kinectMenu;           // 1C0
@@ -92,6 +93,7 @@ public:
     BSFixedString showList;             // 218
 };
 static_assert(offsetof(InterfaceStrings, hudMenu) == 0xA0, "InterfaceStrings::hudMenu offset");
+static_assert(offsetof(InterfaceStrings, unk168) == 0x168, "InterfaceStrings::unk168 offset");
 static_assert(offsetof(InterfaceStrings, kinectMenu) == 0x1C0, "InterfaceStrings::kinectMenu offset");
 static_assert(offsetof(InterfaceStrings, showList) == 0x218, "InterfaceStrings::showList offset");
 

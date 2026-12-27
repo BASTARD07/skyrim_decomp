@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/721dc5cdd46b9b9db31549ae8f8786a1bef9416ddff533b13da1a9845d66bfa6.json",
+  "versions": [
+    {
+      "sha256": "721dc5cdd46b9b9db31549ae8f8786a1bef9416ddff533b13da1a9845d66bfa6",
+      "base": null,
+      "added": [
+        "?RemoveConstraintFromIsland@@YAXPEAVhkpConstraintInstance@@@Z",
+        "?MoveMemoryBlock@@YAXPEAXPEBXH@Z",
+        "?removeReference@hkpConstraintInstance@@QEAAXXZ"
+      ]
+    }
+  ]
+}
