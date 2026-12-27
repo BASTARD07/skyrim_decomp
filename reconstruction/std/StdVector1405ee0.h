@@ -2,18 +2,23 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // Item1402ee0, HookAllocator1273970: from unmapped/support/Item1273970.h, labelled there
-// StdVector1405ee0: GUESS(low); names the unit and holds nothing
+// StdVector1405ee0, unk00: GUESS(low) STANDIN; a record of this size, used by merged units
 // Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
+#include <vector>
 
 #include "../unmapped/support/Item1273970.h"
 
 // Steps of this vector that the image has as functions of their own. They are declared here so that they are called, and are
 // not written in this unit; the first is compared in unmapped/support/Item1273970.
-// Names the unit and holds nothing: the element is a class of another header.
-struct StdVector1405ee0 {};
+// Kept as it was for the merged units that include this header; it is not the element of the vector below.
+struct StdVector1405ee0
+{
+    std::uint8_t unk00[0xA0];  // 00
+};
 
 template <>
 void std::vector<Item1402ee0, HookAllocator1273970<Item1402ee0>>::_Reallocate_exactly(const std::size_t);  // callee at 0x1402ee0
