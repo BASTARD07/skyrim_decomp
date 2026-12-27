@@ -86,7 +86,7 @@ public:
     Obj79cfc0();
 
     SetupBuffer79db30 typeNameBuffer;  // 520
-    SetupValue79e930  valueBuffer;      // 620
+    SetupValue79e930  valueBuffer;  // 620
     SetupValue79e930  secondValueBuffer;  // 628
     SetupValue79e930  thirdValueBuffer;  // 630
 };
@@ -103,7 +103,7 @@ public:
     Obj79e1e0();
 
     SetupBuffer79db30 typeNameBuffer;  // 520
-    SetupValue79e930  valueBuffer;      // 620
+    SetupValue79e930  valueBuffer;  // 620
 };
 static_assert(offsetof(Obj79e1e0, typeNameBuffer) == 0x520, "Obj79e1e0::typeNameBuffer offset");
 static_assert(offsetof(Obj79e1e0, valueBuffer) == 0x620, "Obj79e1e0::valueBuffer offset");
@@ -116,7 +116,7 @@ public:
     Obj79eda0();
 
     SetupBuffer79db30 typeNameBuffer;  // 520
-    SetupValue79e930  valueBuffer;      // 620
+    SetupValue79e930  valueBuffer;  // 620
 };
 static_assert(offsetof(Obj79eda0, typeNameBuffer) == 0x520, "Obj79eda0::typeNameBuffer offset");
 static_assert(offsetof(Obj79eda0, valueBuffer) == 0x620, "Obj79eda0::valueBuffer offset");
@@ -129,7 +129,7 @@ public:
     Obj79f450();
 
     SetupBuffer79db30 typeNameBuffer;  // 520
-    SetupValue79e930  valueBuffer;      // 620
+    SetupValue79e930  valueBuffer;  // 620
     SetupValue79e930  secondValueBuffer;  // 628
     SetupValue79e930  thirdValueBuffer;  // 630
     SetupValue79e930  fourthValueBuffer;  // 638
@@ -148,7 +148,7 @@ public:
     Obj7a07d0();
 
     SetupBuffer79db30 typeNameBuffer;  // 520
-    SetupValue79e930  valueBuffer;      // 620
+    SetupValue79e930  valueBuffer;  // 620
 };
 static_assert(offsetof(Obj7a07d0, typeNameBuffer) == 0x520, "Obj7a07d0::typeNameBuffer offset");
 static_assert(offsetof(Obj7a07d0, valueBuffer) == 0x620, "Obj7a07d0::valueBuffer offset");
