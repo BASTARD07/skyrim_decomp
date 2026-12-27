@@ -5,6 +5,7 @@
  "functions": [
   {"rva": "0x157900", "size": 9655, "basis": "unwind"},
   {"rva": "0x175910", "size": 13905, "basis": "unwind"},
+  {"rva": "0x295900", "size": 6, "basis": "decode"},
   {"rva": "0x32e960", "size": 2968, "basis": "unwind"},
   {"rva": "0x36cbf0", "size": 668, "basis": "unwind"},
   {"rva": "0x3755d0", "size": 392, "basis": "unwind-and-decode"},
@@ -62,6 +63,7 @@
   {"rva": "0x757eb0", "size": 18, "basis": "decode"},
   {"rva": "0x757ed0", "size": 18, "basis": "decode"},
   {"rva": "0x7b3fe0", "size": 524, "basis": "unwind"},
+  {"rva": "0x8f5410", "size": 11, "basis": "decode"},
   {"rva": "0x8f8e70", "size": 17, "basis": "decode"},
   {"rva": "0x942b80", "size": 3204, "basis": "unwind"},
   {"rva": "0xa66fd0", "size": 3, "basis": "decode"},
