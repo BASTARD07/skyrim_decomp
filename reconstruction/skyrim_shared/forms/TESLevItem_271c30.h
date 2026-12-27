@@ -1,4 +1,4 @@
-// Source exposure: mixed (symbol files; binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (2013 linker map; binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none

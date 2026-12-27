@@ -1,4 +1,4 @@
-// Source exposure: mixed (symbol files; community headers; CrashLogger PDB names and layouts; sibling symbol map; merged units of this project; the pinned image listing).
+// Source exposure: mixed (2013 linker map; community headers; CrashLogger PDB names and layouts; sibling symbol map; merged units of this project; the pinned image listing).
 // Code origin: adapted from the project's earlier draft of 0x2351b0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges::GetWorstAmmo, TESAmmo::data, AMMO_DATA, AMMO_DATA::flags, AMMO_DATA::pa09, TESContainer::HasItem, ContainerObject, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra: CRASHLOGGER_PDB(59818@2026.10.24)
