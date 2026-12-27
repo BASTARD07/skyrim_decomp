@@ -1,0 +1,827 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; placeholder names.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:26628 resembles TESForm::IsDeleted
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c540.cpp:195 resembles TESForm::IsDeleted
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d3dc10.cpp:618 resembles BSTSmartPointer::BSTSmartPointer
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142743640.cpp:41 resembles BSTSmartPointer::operator=
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4ea40.cpp:162 resembles BSTSmartPointer::Acquire
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f4_mbsscraparray-bstarray.cpp:166 resembles ObjectRefHandle::ObjectRefHandle
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_1_f4_mbsfixedstring.cpp:24 resembles ObjectRefHandle::ObjectRefHandle
+// Acquire, Activate, Actor, Add, AddChange, AddFormToDataHandler, alreadyRun, Array, AsReference1, AsReference2, badForms, BelongsInGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, BSIntrusiveRefCounted, BSTSmartPointer, cellFlags, CheckSaveGame, ClearData, ClearDataComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// clearingData, Copy, CopyComponent, CreateDuplicateForm, CreateGroupData, DecRef, entries, ExtraDataList, extraList, FindInFileFast, FinishLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// flags, FORM, FORM_GROUP, formFlags, FormID, formID, FormType, formType, GameSettingCollection, GetCurrentSubRecordType, GetDangerous: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetDescriptionOwnerFile, GetFormDetailedString, GetFormEditorID, GetFullLODRef, GetHandle, GetHandleForObject, GetIgnoredBySandbox, GetKnown: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetMustUpdate, GetObjectBindPolicy1, GetObjectHandlePolicy1, GetObjectTypeName, GetObstacle, GetOnLocalMap, GetParentCell, GetPlayable, GetRandomAnim: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRefCount, GetSavedFormType, GetSaveParentCell, GetSingleton, GetTextForParsedSubTag, impl, IncRef, InitializeData, InitializeDataComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InitItemImpl, InitLoadGame, interiorCells, IObjectHandlePolicy, IsBoundObject, IsDeleted, IsFormTypeChild, IsHeadingMarker, IsMagicItem, IsObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsParentForm, IsParentFormTree, IsPersistent, IsWater, IVirtualMachine, Load, LoadEdit, LoadGame, LoadObjectBound, LoadPartial, location, LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NavMesh, NavMeshArray, navMeshes, next, NiTPrimitiveArray, ObjectBindPolicy, objectReference, ObjectRefHandle, parentCell, PlayerCharacter, prev: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessLists, ptr, QAvailableInGame, QHasCurrents, QIsLODLandObject, RemoveChange, Revert, SaveGame, SaveObjectBound, SetAltered, SetDelete: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetFormEditorID, SetFormID, SetOnLocalMap, SetParentCell, SkyrimVM, TESBoundObject, TESDataHandler, TESFile, TESForm, TESObjectCELL, TESObjectLAND: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESQuest, TESTopic, TESTopicInfo, TESWorldSpace, topics, worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AttachReference, AutoScrapBuffer, ConstructObject, CreateReference, FixFormIdForThisFile, GetCellByPosition, GetFormType, IsActive, IsDefaultForm: CRASHLOGGER_PDB(59818@2026.10.24)
+// IsESM, QRunning, ReadData, SeekNextSubrecord, SetFile, SetLand, SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
+// AddCell, AutoLoadingForm, bigEndian, chunkSize, Create, CreateFormOfType, DetachReference, Find, Function1489930, Function161ed0, Function1b67a0: GUESS(low) STANDIN
+// Function1e35d0, Function1e36e0, Function1e6b60, Function74aeb0, g_cell21a3670, g_flag_tls_0x5D9, g_flag_tls_0x5DC, g_loadingForm_tls_0x5DB: GUESS(low) STANDIN
+// g_lock31ecc68, g_nullHandle219e55c, g_obj32303b8, g_player3230778, g_processLists219e570, g_skyrimVM21a36e0, g_topic31e0a00, g_topicInfo21a3680: GUESS(low) STANDIN
+// g_worldSpace21a3678, GetCellAt, GetCellX, GetCellY, GetEntry, GetInfoMap, GetLand, GetNavMeshes, GetPersistentCell, GetSingleton1c8530, gFlags_tls_0x670: GUESS(low) STANDIN
+// Grow, HandleManager17e640, head, InsertBefore, IsPersistentCell, IsReloading, LoadSetting, loadState, ReadName, ReferenceList, ReferenceListItem: GUESS(low) STANDIN
+// RemoveReference, ReplaceNavMeshArray, SetAtGrow, SetCell, SetInitialized, SetPersistentFlag, SetTempIDOwnedByFile, ShutDown, tail, unk000, unk04, unk08: GUESS(low) STANDIN
+// unk130, unk18, unk1B, unk20, unk294, unk2A4, unk2EA, unk30, unk34, unk41, unk440, unk448, unk48, unk68, unk6D0, unk730, Unk_00, Unk_01, Unk_02, Unk_03: GUESS(low) STANDIN
+// Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16: GUESS(low) STANDIN
+// Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29: GUESS(low) STANDIN
+// Unk_2A, Unk_2B, Unk_2C, Unk_2E, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49: GUESS(low) STANDIN
+// Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C: GUESS(low) STANDIN
+// Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_67, Unk_68, Unk_69, Unk_6A, Unk_6B, Unk_6C, Unk_6D, Unk_6E, Unk_6F: GUESS(low) STANDIN
+// Unk_70, Unk_71, Unk_72, Unk_73, Unk_74, Unk_75, Unk_76, Unk_77, Unk_78, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82: GUESS(low) STANDIN
+// Unk_83, Unk_84, Unk_85, Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_94, Unk_95: GUESS(low) STANDIN
+// Unk_96, unkD20, unkD50, unkDA3, worldSpaces: GUESS(low) STANDIN
+// a_activatorRef, a_align, a_allowParentGroups, a_arg, a_arg2, a_arg3, a_array, a_buf, a_bufLen, a_cell, a_changeFlags, a_checkExisting, a_createEditorID: GUESS(low)
+// a_currentOnly, a_dialogueType, a_file, a_flag, a_force, a_form, a_group, a_id, a_land, a_mesh, a_mod, a_name, a_obj, a_object, a_pos, a_processType: GUESS(low)
+// a_quest, a_ref, a_set, a_srcData, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_typeID, a_updateFile, a_x, a_y, capacity, current: GUESS(low)
+// growth, held, length, locker, pos, shared, used, value: GUESS(low)
+// count, item, refCount: GUESS(low) STANDIN
+// a_handle, BSHandleRefObject, BSPointerHandle, BSWriteLockGuard, kRefCountMask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_value, BSTArray, IndexOf, InsertAt, Iterator: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// handle: STANDIN GUESS(low)
+
+// BSTArrayHeapAllocator, Begin: from bscore/BSTArray_ce0a20.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// Instance: from bscore/MemoryManager.h, labelled there
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <intrin.h>
+#include <malloc.h>
+#include <new>
+
+#include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTArray_ce0a20.h"
+#include "../../bscore/ByteOrder.h"
+#include "../../bscore/MemoryManager.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+
+// STANDIN: the game's classes below are partial views with only what this function uses, as every unit keeps its own.
+
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class BSFixedString;
+class FORM;
+class FORM_GROUP;
+class ObjectBindPolicy;
+class PlayerCharacter;
+class TESBoundObject;
+class TESFile;
+class TESForm;
+class TESObjectCELL;
+class TESObjectREFR;
+class TESTopic;
+class TESTopicInfo;
+enum class FormType : std::uint8_t;
+using FormID = std::uint32_t;
+
+extern __declspec(thread) bool g_loadingForm_tls_0x5DB;
+
+extern __declspec(thread) bool g_flag_tls_0x5D9;
+
+extern __declspec(thread) bool g_flag_tls_0x5DC;
+
+extern __declspec(thread) std::uint32_t gFlags_tls_0x670;
+
+// Marks the thread as one that is loading a form, for as long as the object lives.
+class AutoLoadingForm
+{
+public:
+    AutoLoadingForm() { g_loadingForm_tls_0x5DB = true; }
+    ~AutoLoadingForm() { g_loadingForm_tls_0x5DB = false; }
+};
+
+// A plugin file that is read record by record.
+class TESFile
+{
+public:
+    std::uint32_t GetFormType();
+    bool IsESM();
+    bool IsActive();
+    std::uint32_t GetCurrentSubRecordType();
+    bool SeekNextSubrecord();
+    bool ReadData(void* a_buf, std::uint32_t a_size);
+    void ReadName(char* a_buf);
+    void FixFormIdForThisFile(std::uint32_t* a_id);
+    static void SetTempIDOwnedByFile(std::uint32_t a_id, TESFile* a_file);
+    TESFile* GetEntry(std::uint32_t a_index);
+
+    std::uint8_t unk000[0x28C];
+    std::int32_t flags;  // 28C
+    std::uint32_t formID;  // 290
+    std::uint8_t unk294[0x2A0 - 0x294];
+    std::uint32_t chunkSize;  // 2A0
+    std::uint8_t unk2A4[0x2E9 - 0x2A4];
+    bool bigEndian;  // 2E9
+    std::uint8_t unk2EA[0x440 - 0x2EA];
+    void* unk440;  // 440
+    void* unk448;  // 448
+};
+
+// Base class of everything that a plugin file defines. The class of skyrim_shared/forms/TESForm.h has no SetFile, SetInitialized, SetPersistentFlag, Function1b67a0.
+class TESForm
+{
+public:
+    virtual ~TESForm();  // 00
+    virtual void InitializeDataComponent();  // 01
+    virtual void ClearDataComponent();  // 02
+    virtual void CopyComponent(TESForm* a_rhs);  // 03
+    virtual void InitializeData();  // 04
+    virtual void ClearData();  // 05
+    virtual bool Load(TESFile* a_mod);  // 06
+    virtual bool LoadPartial(TESFile* a_mod);  // 07
+    virtual bool LoadEdit(TESFile* a_mod);  // 08
+    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, void* a_arg2);  // 09
+    virtual bool AddChange(std::uint32_t a_changeFlags);  // 0A
+    virtual void RemoveChange(std::uint32_t a_changeFlags);  // 0B
+    virtual bool FindInFileFast(TESFile* a_mod);  // 0C
+    virtual bool CheckSaveGame(BGSSaveFormBuffer* a_buf);  // 0D
+    virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // 0E
+    virtual void LoadGame(BGSLoadFormBuffer* a_buf);  // 0F
+    virtual void InitLoadGame(BGSLoadFormBuffer* a_buf);  // 10
+    virtual void FinishLoadGame(BGSLoadFormBuffer* a_buf);  // 11
+    virtual void Revert(BGSLoadFormBuffer* a_buf);  // 12
+    virtual void InitItemImpl();  // 13
+    virtual TESFile* GetDescriptionOwnerFile() const;  // 14
+    virtual FormType GetSavedFormType() const;  // 15
+    virtual void GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen);  // 16
+    virtual bool GetKnown() const;  // 17
+    virtual bool GetRandomAnim() const;  // 18
+    virtual bool GetPlayable() const;  // 19
+    virtual bool IsHeadingMarker() const;  // 1A
+    virtual bool GetDangerous() const;  // 1B
+    virtual bool QHasCurrents() const;  // 1C
+    virtual bool GetObstacle() const;  // 1D
+    virtual bool QIsLODLandObject() const;  // 1E
+    virtual bool GetOnLocalMap() const;  // 1F
+    virtual bool GetMustUpdate() const;  // 20
+    virtual void SetOnLocalMap(bool a_set);  // 21
+    virtual bool GetIgnoredBySandbox() const;  // 22
+    virtual void SetDelete(bool a_set);  // 23
+    virtual void SetAltered(bool a_set);  // 24
+    virtual void SaveObjectBound();  // 25
+    virtual void LoadObjectBound(TESFile* a_mod);  // 26
+    virtual bool IsBoundObject() const;  // 27
+    virtual bool IsObject() const;  // 28
+    virtual bool IsMagicItem() const;  // 29
+    virtual bool IsWater() const;  // 2A
+    virtual TESObjectREFR* AsReference1();  // 2B
+    virtual const TESObjectREFR* AsReference2() const;  // 2C
+    virtual std::uint32_t GetRefCount() const;  // 2D
+    virtual const char* GetTextForParsedSubTag(const BSFixedString& a_tag) const;  // 2E
+    virtual void Copy(TESForm* a_srcForm);  // 2F
+    virtual bool BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly);  // 30
+    virtual void CreateGroupData(FORM* a_form, FORM_GROUP* a_group);  // 31
+    virtual const char* GetFormEditorID() const;  // 32
+    virtual bool SetFormEditorID(const char* a_str);  // 33
+    virtual bool IsParentForm();  // 34
+    virtual bool IsParentFormTree();  // 35
+    virtual bool IsFormTypeChild(FormType a_type);  // 36
+    virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);  // 37
+    virtual void SetFormID(FormID a_id, bool a_updateFile);  // 38
+    virtual const char* GetObjectTypeName() const;  // 39
+    virtual bool QAvailableInGame() const;  // 3A
+    void SetFile(TESFile* a_file);
+    void SetInitialized(bool a_set);
+    void SetPersistentFlag(bool a_set);
+    bool Function1b67a0(TESFile* a_file);  // 1b67a0
+    bool IsPersistent() const;
+    bool IsDeleted() const { return (formFlags >> 5) & 1; }
+
+    std::uint8_t unk08[0x10 - 8];
+    std::uint32_t formFlags;  // 10
+    std::uint32_t formID;  // 14
+    std::uint16_t unk18;
+    std::uint8_t formType;  // 1A
+    std::uint8_t unk1B[5];
+};
+
+class TESObjectCELL;
+
+class TESWorldSpace;
+
+class TESObjectREFR;
+
+// A form that can be placed in the world. It counts the references that use it.
+class TESBoundObject : public TESForm
+{
+public:
+    virtual void Unk_3B();  // 3B
+    virtual void Unk_3C();  // 3C
+    virtual void Unk_3D();  // 3D
+    virtual void Unk_3E();  // 3E
+    virtual void Unk_3F();  // 3F
+    virtual void Unk_40();  // 40
+    virtual void Unk_41();  // 41
+    virtual void Unk_42();  // 42
+    virtual void Unk_43();  // 43
+    virtual void Unk_44();  // 44
+    virtual std::uint32_t IncRef();  // 45
+    virtual std::uint32_t DecRef();  // 46
+};
+
+// The optional data of a reference.
+class ExtraDataList
+{
+public:
+    void Function161ed0(TESObjectCELL* a_cell);
+};
+
+// An object placed in a cell.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void Unk_3B();  // 3B
+    virtual void Unk_3C();  // 3C
+    virtual void Unk_3D();  // 3D
+    virtual void Unk_3E();  // 3E
+    virtual void Unk_3F();  // 3F
+    virtual void Unk_40();  // 40
+    virtual void Unk_41();  // 41
+    virtual void Unk_42();  // 42
+    virtual bool GetFullLODRef() const;  // 43
+    virtual void Unk_44();  // 44
+    virtual void Unk_45();  // 45
+    virtual void Unk_46();  // 46
+    virtual void Unk_47();  // 47
+    virtual void Unk_48();  // 48
+    virtual void Unk_49();  // 49
+    virtual void Unk_4A();  // 4A
+    virtual void Unk_4B();  // 4B
+    virtual void Unk_4C();  // 4C
+    virtual void Unk_4D();  // 4D
+    virtual void Unk_4E();  // 4E
+    virtual void Unk_4F();  // 4F
+    virtual void Unk_50();  // 50
+    virtual void Unk_51();  // 51
+    virtual void Unk_52();  // 52
+    virtual void Unk_53();  // 53
+    virtual void Unk_54();  // 54
+    virtual void Unk_55();  // 55
+    virtual void Unk_56();  // 56
+    virtual void Unk_57();  // 57
+    virtual void Unk_58();  // 58
+    virtual void Unk_59();  // 59
+    virtual void Unk_5A();  // 5A
+    virtual void Unk_5B();  // 5B
+    virtual void Unk_5C();  // 5C
+    virtual void Unk_5D();  // 5D
+    virtual void Unk_5E();  // 5E
+    virtual void Unk_5F();  // 5F
+    virtual void Unk_60();  // 60
+    virtual void Unk_61();  // 61
+    virtual void Unk_62();  // 62
+    virtual void Unk_63();  // 63
+    virtual void Unk_64();  // 64
+    virtual void Unk_65();  // 65
+    virtual void Unk_66();  // 66
+    virtual void Unk_67();  // 67
+    virtual void Unk_68();  // 68
+    virtual void Unk_69();  // 69
+    virtual void Unk_6A();  // 6A
+    virtual void Unk_6B();  // 6B
+    virtual void Unk_6C();  // 6C
+    virtual void Unk_6D();  // 6D
+    virtual void Unk_6E();  // 6E
+    virtual void Unk_6F();  // 6F
+    virtual void Unk_70();  // 70
+    virtual void Unk_71();  // 71
+    virtual void Unk_72();  // 72
+    virtual void Unk_73();  // 73
+    virtual void Unk_74();  // 74
+    virtual void Unk_75();  // 75
+    virtual void Unk_76();  // 76
+    virtual void Unk_77();  // 77
+    virtual void Unk_78();  // 78
+    virtual void Unk_79();  // 79
+    virtual void Unk_7A();  // 7A
+    virtual void Unk_7B();  // 7B
+    virtual void Unk_7C();  // 7C
+    virtual void Unk_7D();  // 7D
+    virtual void Unk_7E();  // 7E
+    virtual void Unk_7F();  // 7F
+    virtual void Unk_80();  // 80
+    virtual void Unk_81();  // 81
+    virtual void Unk_82();  // 82
+    virtual void Unk_83();  // 83
+    virtual void Unk_84();  // 84
+    virtual void Unk_85();  // 85
+    virtual void Unk_86();  // 86
+    virtual void Unk_87();  // 87
+    virtual void Unk_88();  // 88
+    virtual void Unk_89();  // 89
+    virtual void Unk_8A();  // 8A
+    virtual void Unk_8B();  // 8B
+    virtual void Unk_8C();  // 8C
+    virtual void Unk_8D();  // 8D
+    virtual void Unk_8E();  // 8E
+    virtual void Unk_8F();  // 8F
+    virtual void Unk_90();  // 90
+    virtual void Unk_91();  // 91
+    virtual void Unk_92();  // 92
+    virtual void Unk_93();  // 93
+    virtual void Unk_94();  // 94
+    virtual void Unk_95();  // 95
+    virtual void Unk_96();  // 96
+    virtual TESObjectCELL* GetSaveParentCell() const;  // 97
+    virtual void SetParentCell(TESObjectCELL* a_cell);  // 98
+    std::uint8_t unk30[0x40 - 0x30];
+    TESBoundObject* objectReference;  // 40
+    std::uint8_t unk48[0x54 - 0x48];
+    float location[3];  // 54
+    TESObjectCELL* parentCell;  // 60
+    std::uint32_t unk68[2];
+    ExtraDataList extraList;  // 70
+
+    void SetRefPersists(bool a_set);
+    void Function1e6b60(std::uint16_t a_flag, bool a_set);
+};
+
+class NavMeshArray;
+
+class TESObjectLAND;
+
+// An interior, or one square of a world space.
+class TESObjectCELL : public TESForm
+{
+public:
+    TESObjectCELL();
+    static void* operator new(std::size_t a_size);
+    bool IsPersistentCell();
+    std::int16_t GetCellX();
+    std::int16_t GetCellY();
+    TESObjectLAND* GetLand();
+    void SetLand(TESObjectLAND* a_land);
+    NavMeshArray* GetNavMeshes();
+    void ReplaceNavMeshArray(NavMeshArray* a_array);
+    void AttachReference(TESObjectREFR* a_ref, bool a_arg);
+    void DetachReference(TESObjectREFR* a_ref);
+
+    std::uint8_t unk20[0x40 - 0x20];
+    std::uint8_t cellFlags;  // 40
+    std::uint8_t unk41[0x128 - 0x41];
+    TESWorldSpace* worldSpace;  // 128
+    std::uint8_t unk130[0x148 - 0x130];
+};
+
+// An outdoor world made of cells.
+class TESWorldSpace : public TESForm
+{
+public:
+    TESWorldSpace();
+    static void* operator new(std::size_t a_size);
+    TESObjectCELL* GetPersistentCell();
+    TESObjectCELL* GetCellByPosition(const float* a_pos);
+    bool AddCell(TESObjectCELL* a_cell);
+    TESObjectCELL* GetCellAt(std::int32_t a_x, std::int32_t a_y);
+    std::uint8_t unk20[0x358 - 0x20];
+};
+
+// The ground of an exterior cell.
+class TESObjectLAND : public TESForm
+{
+public:
+    TESObjectLAND();
+    static void* operator new(std::size_t a_size);
+    void SetCell(TESObjectCELL* a_cell);
+    std::uint8_t unk20[0x48 - 0x20];
+};
+
+// A topic of the dialogue.
+class TESTopic : public TESForm
+{
+public:
+    explicit TESTopic(std::int32_t a_dialogueType);
+    static void* operator new(std::size_t a_size);
+    std::uint8_t unk20[0x60 - 0x20];
+};
+
+// One line of a topic.
+class TESTopicInfo : public TESForm
+{
+public:
+    TESTopicInfo();
+    static void* operator new(std::size_t a_size);
+    std::uint8_t unk20[0x50 - 0x20];
+};
+
+class NavMesh;
+
+class NavMeshArray;
+
+// A navigation mesh. It counts its users.
+class NavMesh : public TESForm
+{
+public:
+    NavMesh();
+    static void* operator new(std::size_t a_size);
+    TESObjectCELL* GetParentCell();
+    std::uint32_t IncRef()
+    {
+        // every thread may take a reference
+        return static_cast<std::uint32_t>(_InterlockedIncrement(&refCount));
+    }
+    std::uint32_t DecRef()
+    {
+        // every thread may give one back
+        return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));
+    }
+    std::uint8_t unk20[0x30 - 0x20];
+    long refCount;  // 30
+    std::uint8_t unk34[0x140 - 0x34];
+};
+
+template <class T>
+using Array = BSTArray<T, BSTArrayHeapAllocator>;
+
+// Puts an item in front of a position of the array.
+template <class T>
+inline void InsertBefore(Array<T>& a_array, typename Array<T>::Iterator a_position, const T& a_item)
+{
+    a_array.InsertAt(a_array.IndexOf(a_position), a_item);
+}
+
+class NavMeshArray;
+
+extern BSReadWriteLock g_lock31ecc68;
+
+// Holds an object that counts its own users. The class of bscore/BSTSmartPointer.h has neither a constructor nor an assignment.
+template <class T>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : ptr(nullptr) {}
+    explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
+    {
+        if (ptr) {
+            ptr->IncRef();
+        }
+    }
+    BSTSmartPointer(const BSTSmartPointer& a_other) : ptr(a_other.ptr) { Acquire(a_other.ptr); }
+    ~BSTSmartPointer()
+    {
+        T* const held = ptr;
+        if (held && held->DecRef() == 0) {
+            delete held;
+        }
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs)
+    {
+        if (ptr != a_rhs.ptr) {
+            T* const old = ptr;
+            T* const shared = a_rhs.ptr;
+            if (shared) {
+                shared->IncRef();
+            }
+            ptr = shared;
+            if (old && old->DecRef() == 0) {
+                delete old;
+            }
+        }
+        return *this;
+    }
+    T* operator->() const { return ptr; }
+
+    T* ptr;  // 00
+
+private:
+    static void Acquire(T* a_ptr)
+    {
+        if (a_ptr) {
+            a_ptr->IncRef();
+        }
+    }
+};
+
+// The navigation meshes of a cell.
+class NavMeshArray
+{
+public:
+    Array<BSTSmartPointer<NavMesh>> navMeshes;
+    static void* operator new(std::size_t a_size);
+    std::uint32_t Add(BSTSmartPointer<NavMesh> a_mesh)
+    {
+        BSWriteLockGuard locker(g_lock31ecc68);
+        return navMeshes.Add(a_mesh);
+    }
+};
+
+// Gives game objects the handles by which scripts know them.
+class IObjectHandlePolicy
+{
+public:
+    virtual void Unk_00();  // 00
+    virtual void Unk_01();  // 01
+    virtual void Unk_02();  // 02
+    virtual void Unk_03();  // 03
+    virtual std::uint64_t GetHandleForObject(std::uint32_t a_typeID, const void* a_srcData) const;  // 04
+};
+
+// The count of an object that several owners share.
+class BSIntrusiveRefCounted
+{
+public:
+    std::uint32_t IncRef()
+    {
+        // every thread may take a reference
+        return static_cast<std::uint32_t>(_InterlockedIncrement(&refCount));
+    }
+    std::uint32_t DecRef()
+    {
+        // every thread may give one back
+        return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));
+    }
+
+    long refCount;  // 00
+    std::uint32_t unk04;  // 04
+};
+
+// The script machine as the game sees it.
+class IVirtualMachine : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~IVirtualMachine();  // 00
+    virtual void Unk_01();  // 01
+    virtual void Unk_02();  // 02
+    virtual void Unk_03();  // 03
+    virtual void Unk_04();  // 04
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06
+    virtual void Unk_07();  // 07
+    virtual void Unk_08();  // 08
+    virtual void Unk_09();  // 09
+    virtual void Unk_0A();  // 0A
+    virtual void Unk_0B();  // 0B
+    virtual void Unk_0C();  // 0C
+    virtual void Unk_0D();  // 0D
+    virtual void Unk_0E();  // 0E
+    virtual void Unk_0F();  // 0F
+    virtual void Unk_10();  // 10
+    virtual void Unk_11();  // 11
+    virtual void Unk_12();  // 12
+    virtual void Unk_13();  // 13
+    virtual void Unk_14();  // 14
+    virtual void Unk_15();  // 15
+    virtual void Unk_16();  // 16
+    virtual void Unk_17();  // 17
+    virtual void Unk_18();  // 18
+    virtual void Unk_19();  // 19
+    virtual void Unk_1A();  // 1A
+    virtual void Unk_1B();  // 1B
+    virtual void Unk_1C();  // 1C
+    virtual void Unk_1D();  // 1D
+    virtual void Unk_1E();  // 1E
+    virtual void Unk_1F();  // 1F
+    virtual void Unk_20();  // 20
+    virtual void Unk_21();  // 21
+    virtual void Unk_22();  // 22
+    virtual void Unk_23();  // 23
+    virtual void Unk_24();  // 24
+    virtual void Unk_25();  // 25
+    virtual void Unk_26();  // 26
+    virtual void Unk_27();  // 27
+    virtual void Unk_28();  // 28
+    virtual void Unk_29();  // 29
+    virtual void Unk_2A();  // 2A
+    virtual void Unk_2B();  // 2B
+    virtual void Unk_2C();  // 2C
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy1();  // 2D
+    virtual void Unk_2E();  // 2E
+    virtual ObjectBindPolicy* GetObjectBindPolicy1();  // 2F
+};
+
+// The side of the script machine that belongs to the game.
+class SkyrimVM
+{
+public:
+    std::uint8_t unk000[0x210];  // 000
+    BSTSmartPointer<IVirtualMachine> impl;  // 210
+};
+
+// A quest.
+class TESQuest : public TESForm
+{
+public:
+    bool QRunning();  // callee at 0x1c85c0
+    void ShutDown();  // callee at 0x3d3b20, compared in QueuedPromoteQuestTask_3e0a50.cpp
+    std::uint8_t unk20[0x22A - 0x20];  // 020
+    bool alreadyRun;  // 22A
+};
+
+// One entry of the list below.
+class ReferenceListItem
+{
+public:
+    ReferenceListItem* next;
+    ReferenceListItem* prev;
+    TESObjectREFR* item;
+};
+
+// Doubly linked list of references.
+class ReferenceList
+{
+public:
+    ReferenceListItem* head;
+    ReferenceListItem* tail;
+    std::uint32_t count;
+    ReferenceListItem* Find(TESObjectREFR* a_item) const
+    {
+        ReferenceListItem* pos = head;
+        while (pos) {
+            ReferenceListItem* const current = pos;
+            TESObjectREFR* const* const item = &pos->item;
+            pos = pos->next;
+            if (a_item == *item) {
+                return current;
+            }
+        }
+        return nullptr;
+    }
+};
+
+// Memory of the scrap heap that is given back at the end of the block.
+class AutoScrapBuffer
+{
+public:
+    AutoScrapBuffer(std::size_t a_size, std::size_t a_align);
+    ~AutoScrapBuffer();
+    void* ptr;
+};
+
+// The game settings that a plugin file may change.
+class GameSettingCollection
+{
+public:
+    static GameSettingCollection* GetSingleton();
+    virtual void Unk_00();  // 00
+    virtual void Unk_01();  // 01
+    virtual void Unk_02();  // 02
+    virtual void Unk_03();  // 03
+    virtual void Unk_04();  // 04
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06
+    virtual void Unk_07();  // 07
+    virtual void Unk_08();  // 08
+    virtual void Unk_09();  // 09
+    virtual void LoadSetting(TESFile* a_file, const char* a_name);  // 0A
+};
+
+// A handle of a reference that is empty at first. The class of BSPointerHandleLookup.h has no constructor.
+class ObjectRefHandle : public BSPointerHandle<TESObjectREFR>
+{
+public:
+    ObjectRefHandle() { handle = 0; }
+    explicit ObjectRefHandle(std::uint32_t a_handle) { handle = a_handle; }
+};
+
+extern const std::uint32_t g_nullHandle219e55c;  // 219E55C
+
+// Gives the handle of an object. An object without one gets one, unless nobody holds the object any more.
+template <class T>
+class HandleManager17e640
+{
+public:
+    static ObjectRefHandle GetHandle(T* a_object)
+    {
+        if ((static_cast<std::uint32_t>(static_cast<BSHandleRefObject*>(a_object)->refCount) & BSHandleRefObject::kRefCountMask) == 0) {
+            return ObjectRefHandle(g_nullHandle219e55c);
+        }
+        return Create(a_object);
+    }
+    static ObjectRefHandle Create(T* a_object);  // 17e640
+};
+
+// Growing array of plain values that counts the places in use.
+template <class T>
+class NiTPrimitiveArray
+{
+public:
+    virtual ~NiTPrimitiveArray();
+    void Grow(unsigned a_size);
+    unsigned SetAtGrow(unsigned a_index, const T& a_value);
+    T* entries;
+    unsigned short capacity, length, used, growth;
+};
+
+// Stores a value at a position, lets the array grow if needed and keeps count of the places in use.
+template <class T>
+// noinline: a function of its own in the game, compared as 0x1c96c0 in FreeFunction_1c96c0.cpp
+__declspec(noinline) unsigned NiTPrimitiveArray<T>::SetAtGrow(unsigned index, const T& value)
+{
+    if (index >= capacity)
+        Grow(index + growth);
+    if (index >= length) {
+        length = static_cast<unsigned short>(index + 1);
+        if (value)
+            ++used;
+    } else if (value) {
+        if (!entries[index])
+            ++used;
+    } else if (entries[index]) {
+        --used;
+    }
+    entries[index] = value;
+    return index;
+}
+
+ObjectRefHandle CreateReference(std::uint8_t a_type, bool a_arg);  // 2e3780
+
+extern TESObjectCELL* g_cell21a3670;  // 21A3670
+
+extern TESWorldSpace* g_worldSpace21a3678;  // 21A3678
+
+extern TESTopic* g_topic31e0a00;  // 31E0A00
+
+extern TESTopicInfo* g_topicInfo21a3680;  // 21A3680
+
+extern SkyrimVM* g_skyrimVM21a36e0;
+
+extern PlayerCharacter* g_player3230778;
+
+class ProcessLists;
+
+extern ProcessLists* g_processLists219e570;
+
+extern BSReadWriteLock g_lock31ecc68;  // 31ECC68
+
+extern void* g_obj32303b8;
+
+// A reference that can act by itself.
+class Actor : public TESObjectREFR
+{
+public:
+    ObjectRefHandle GetHandle() const;  // callee at 0x687400
+};
+
+// Keeps the references that take part in the game at the moment.
+class ProcessLists
+{
+public:
+    static ProcessLists* GetSingleton() { return g_processLists219e570; }
+    void RemoveReference(const ObjectRefHandle& a_handle, int a_processType);  // 77a940
+};
+
+// Binds scripts to game objects.
+class ObjectBindPolicy
+{
+public:
+    void Function1489930(std::uint64_t a_handle);
+};
+
+void Function1e36e0(TESForm* a_form);
+
+void Function1e35d0(TESForm* a_form);
+
+// The player.
+class PlayerCharacter
+{
+public:
+    void Function74aeb0(TESForm* a_quest);
+};
+
+bool IsDefaultForm(std::uint32_t a_id);  // 1e6600
+
+TESForm* LookupByID(std::uint32_t a_id);  // 1e5860
+
+TESForm* GetSingleton1c8530();
+
+TESForm* GetInfoMap(void* a_obj);
+
+TESForm* CreateFormOfType(std::uint32_t a_type);  // 1c20f0
+
+// Bit 1 of the thread's flags.
+inline bool IsReloading() { return (gFlags_tls_0x670 >> 1) & 1; }
+
+// Holds everything that the plugin files define.
+class TESDataHandler
+{
+public:
+    bool ConstructObject(TESFile* a_file, bool a_checkExisting, TESForm* a_form, bool a_force);
+    void AddFormToDataHandler(TESForm* a_form);  // 1b6a70
+
+    std::uint8_t unk000[0x6B8];
+    Array<TESWorldSpace*> worldSpaces;  // 6B8
+    std::uint8_t unk6D0[0x718 - 0x6D0];
+    Array<TESTopic*> topics;  // 718
+    std::uint8_t unk730[0xD08 - 0x730];
+    NiTPrimitiveArray<TESObjectCELL*> interiorCells;  // D08
+    std::uint8_t unkD20[0xD38 - 0xD20];
+    ReferenceList badForms;  // D38
+    std::uint8_t unkD50[0xDA2 - 0xD50];
+    bool clearingData;  // DA2
+    std::uint8_t unkDA3[0xDAA - 0xDA3];
+    std::uint8_t loadState;  // DAA
+};
