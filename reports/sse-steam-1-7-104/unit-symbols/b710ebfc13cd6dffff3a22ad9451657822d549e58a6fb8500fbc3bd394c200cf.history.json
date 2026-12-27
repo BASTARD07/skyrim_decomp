@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b710ebfc13cd6dffff3a22ad9451657822d549e58a6fb8500fbc3bd394c200cf.json",
+  "versions": [
+    {
+      "sha256": "b710ebfc13cd6dffff3a22ad9451657822d549e58a6fb8500fbc3bd394c200cf",
+      "base": null,
+      "added": [
+        "?remove@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAX_J@Z"
+      ]
+    }
+  ]
+}

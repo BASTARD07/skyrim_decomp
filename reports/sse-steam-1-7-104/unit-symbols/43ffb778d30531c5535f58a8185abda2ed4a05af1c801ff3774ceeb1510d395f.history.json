@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/43ffb778d30531c5535f58a8185abda2ed4a05af1c801ff3774ceeb1510d395f.json",
+  "versions": [
+    {
+      "sha256": "43ffb778d30531c5535f58a8185abda2ed4a05af1c801ff3774ceeb1510d395f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SaveGame@BGSProcedureFleeExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z",
+        "?LoadGame@BGSProcedureFleeExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?Function639b90@@YAXPEAVBGSSaveGameBuffer@@PEBDI@Z",
+        "?SaveVariable639cd0@@YAXPEAVBGSSaveGameBuffer@@I@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SaveForm@BGSSaveGameBuffer@@QEAAXPEAVTESForm@@I@Z",
+        "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z",
+        "??1PathingStreamSaveGame@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?ReadBSFixedString637c30@@YAXPEAVBGSLoadGameBuffer@@PEAVBSFixedString@@@Z",
+        "?Get449860@LocationFactories@@SAPEAV1@XZ",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ",
+        "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A",
+        "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBVBSFixedString@@@Z",
+        "?LoadVariable637e10@@YAIPEAVBGSLoadGameBuffer@@@Z",
+        "?Reserve@HeapStorage_79b410@@QEAA_NII@Z",
+        "?Grow@HeapStorage_79b410@@QEAA_NIIIII@Z",
+        "?LoadReferenceHandle17a940@@YA_NPEAVBGSLoadGameBuffer@@PEAV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "??0PathingStreamLoadGame@@QEAA@PEAVBGSLoadGameBuffer@@@Z",
+        "??1PathingStreamLoadGame@@QEAA@XZ"
+      ]
+    }
+  ]
+}

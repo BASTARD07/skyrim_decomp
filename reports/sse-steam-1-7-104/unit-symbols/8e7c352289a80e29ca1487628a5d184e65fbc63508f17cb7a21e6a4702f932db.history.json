@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e7c352289a80e29ca1487628a5d184e65fbc63508f17cb7a21e6a4702f932db.json",
+  "versions": [
+    {
+      "sha256": "8e7c352289a80e29ca1487628a5d184e65fbc63508f17cb7a21e6a4702f932db",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@4HA",
+        "?$TSS1@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@4HA",
+        "?$TSS2@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@4HA",
+        "?chairEvent@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@4VBSFixedStringCI@@A",
+        "?Function547c60@GraphHolder675930@@QEAA_NAEBVBSFixedString@@@Z",
+        "?bedEvent@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@4VBSFixedStringCI@@A",
+        "?sleepEvent@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@4VBSFixedStringCI@@A",
+        "_Init_thread_header",
+        "?Text_1922910@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FsleepEvent@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "?Text_19228f0@@3QBDB",
+        "??__FchairEvent@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@YAXXZ",
+        "?Text_1922900@@3QBDB",
+        "??__FbedEvent@?1??Function722bf0@ActorProcess@@QEAAXPEAVActor@@@Z@YAXXZ",
+        "_Init_thread_abort",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}
