@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; unmapped/support/FixedVector_1404890.h and unmapped/support/GrowingText.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
+// Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element144c830: GUESS(low) STANDIN; only what the listed functions show of an item is known
 // text00, destroyLocal: GUESS(low)
