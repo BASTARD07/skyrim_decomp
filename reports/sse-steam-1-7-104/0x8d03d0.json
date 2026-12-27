@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2c427713baad81d982f462ef5ce4a580599b3117f27b61850d85e48685be93e5",
+        "object_sha256": "bfaa77104614ae37aef0a52e3b7b311316dbca836c3345553adedf0e331ec3f1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -51,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
+    "base_sha": "fd0eac8cc4788b0500a4ade99df0303180a647e5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
+    "head_sha": "1084826a99bbfa3e5e880825dd3e7a796e37addd",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +75,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52028955822,
+    "run_id": 52070875233,
     "rva": "0x8d03d0",
     "schema": 2,
-    "source_sha256": "4381e46e27ee0f95c486f310fda67b1dd92c7599a090c315e8b8b79059744bb1",
+    "source_sha256": "554215a766100519f09d0a597cbbcdfde0688a0dadf33d20da14711f9c14859b",
     "status": "pass",
     "symbols": [
       "?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSearchInvestigateDoor@@@@UEAAXPEAVCombatBehaviorThread@@PEAVBGSLoadGameBuffer@@@Z"
@@ -114,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "f939a71abca3f0cfaf5b67d0cda1f2c22cc9688527da147ef746dfe6edc829a3",
           "code_sections": 1,
-          "object_sha256": "2c427713baad81d982f462ef5ce4a580599b3117f27b61850d85e48685be93e5"
+          "object_sha256": "bfaa77104614ae37aef0a52e3b7b311316dbca836c3345553adedf0e331ec3f1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_8d03d0.cpp",
-          "source_revision": "4381e46e27ee0f95c486f310fda67b1dd92c7599a090c315e8b8b79059744bb1"
+          "source_revision": "554215a766100519f09d0a597cbbcdfde0688a0dadf33d20da14711f9c14859b"
         },
         "symbol_map_sha256": "2011bfec4620ff40fe281319bc049eaec5fd7c3a8627f5267dff9e6d55cfa105",
         "target": {
@@ -190,7 +190,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_8d03d0.cpp",
-    "digest": "4381e46e27ee0f95c486f310fda67b1dd92c7599a090c315e8b8b79059744bb1",
+    "digest": "554215a766100519f09d0a597cbbcdfde0688a0dadf33d20da14711f9c14859b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

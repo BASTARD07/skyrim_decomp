@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?BuildTree@bhkMoppBvTreeShape@@QEAAXPEBVbhkShapeCollection@@_N@Z": {
+      "rva": 17510624,
+      "size": 216
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "??0Owner10ec5f0@@QEAA@XZ": {
+      "rva": 17745392,
+      "size": null
+    },
+    "?BuildCode_10ec6c0@@YAPEBVhkpMoppCode@@PEBVhkpShapeContainer@@AEBVOwner10ec5f0@@PEAX@Z": {
+      "rva": 17745600,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??0bhkMoppBvTreeShape@@QEAA@PEBVbhkShapeCollection@@_N@Z": {
+      "rva": 17508464,
+      "size": 291
+    },
+    "??0bhkRefObject@@QEAA@XZ": {
+      "rva": 17310992,
+      "size": null
+    },
+    "??_7bhkShape@@6B@": {
+      "rva": 25325256,
+      "size": null
+    },
+    "?objectCount@bhkShape@@2IA": {
+      "rva": 53704792,
+      "size": null
+    },
+    "??_7bhkBvTreeShape@@6B@": {
+      "rva": 25583280,
+      "size": null
+    },
+    "?objectCount@bhkBvTreeShape@@2IA": {
+      "rva": 53705104,
+      "size": null
+    },
+    "??_7bhkMoppBvTreeShape@@6B@": {
+      "rva": 27843008,
+      "size": null
+    },
+    "?objectCount@bhkMoppBvTreeShape@@2IA": {
+      "rva": 53709064,
+      "size": null
+    },
+    "??1bhkBvTreeShape@@UEAA@XZ": {
+      "rva": 17342624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildTree@bhkMoppBvTreeShape@@QEAAXPEBVbhkShapeCollection@@_N@Z",
+        "rva": "0x10b30e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Owner10ec5f0@@QEAA@XZ",
+        "rva": "0x10ec5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildCode_10ec6c0@@YAPEBVhkpMoppCode@@PEBVhkpShapeContainer@@AEBVOwner10ec5f0@@PEAX@Z",
+        "rva": "0x10ec6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0bhkMoppBvTreeShape@@QEAA@PEBVbhkShapeCollection@@_N@Z",
+        "rva": "0x10b2870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0bhkRefObject@@QEAA@XZ",
+        "rva": "0x1082510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7bhkShape@@6B@",
+        "rva": "0x1826ec8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?objectCount@bhkShape@@2IA",
+        "rva": "0x3337858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7bhkBvTreeShape@@6B@",
+        "rva": "0x1865eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?objectCount@bhkBvTreeShape@@2IA",
+        "rva": "0x3337990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7bhkMoppBvTreeShape@@6B@",
+        "rva": "0x1a8d9c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?objectCount@bhkMoppBvTreeShape@@2IA",
+        "rva": "0x3338908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1bhkBvTreeShape@@UEAA@XZ",
+        "rva": "0x108a0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
