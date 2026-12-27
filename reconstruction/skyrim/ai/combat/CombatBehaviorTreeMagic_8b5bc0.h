@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCloseMovement_885fa0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h and CombatBehaviorTreeActionEquipmentSelector_87a740.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCloseMovement_885fa0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and Obj55fc90.h, labelled there; the form of the tree from CombatBehaviorTreeRangedMovement_8c4bd0.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeMagic: EXE_RTTI STANDIN; the class of CombatBehaviorTreeLowCombat_afad0.h, which declares only its constructor there and not BuildTree
@@ -11,7 +11,8 @@
 // CombatBehaviorChildSelector, CombatBehaviorTreeCloseMovement, CombatBehaviorTreeCloseMovement::RandomNode: from skyrim/ai/combat/CombatBehaviorTreeCloseMovement_885fa0.h, labelled there
 // CombatBehaviorTreeHeapNode, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
 // MagicSystem, MagicSystem::CastingType, CombatBehaviorExpression, CombatBehaviorMemberFunc: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
-// CombatBehaviorEquipContext, CombatBehaviorFallbackSelector, NextChildSelector, ValueChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatInventoryItem, Function55fc90: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorFallbackSelector, NextChildSelector, ValueChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
@@ -19,12 +20,14 @@
 #include "CombatBehaviorTreeActionEquipmentSelector_87a740.h"
 #include "CombatBehaviorTreeCloseMovement_885fa0.h"
 #include "CombatBehaviorTree_8c4bd0.h"
+#include "../../../unmapped/support/Obj55fc90.h"
 
 class CombatBehaviorCastConcentrationSpell;
 class CombatBehaviorCastImmediateSpell;
 class CombatBehaviorPrepareDualCast;
 
 // The context of the behaviors that cast a spell, as far as the tree names its functions.
+// main compares 0x8b4840 as Obj8b4840::Function8b4840, declared void there; this node reads a casting type from it.
 class CombatBehaviorContextMagic
 {
 public:

@@ -10,6 +10,7 @@
 
 // 0x733f00
 // Empties the arrays of the block and frees it.
+// NOTE: original empties each array first, though the destructor that delete runs empties it too.
 void Obj733f00::Function733f00()
 {
     if (lists288) {

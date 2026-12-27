@@ -34,6 +34,8 @@ void Explosion::LoadGame(BGSLoadFormBuffer* a_buf)
     std::int32_t causeID = -1;
     LoadValue(a_buf, causeID);
     ActorCause* cause = FreeFunction_441fb0(causeID);
+    // NOTE: what follows is Explosion::SetActorCause (0x64cea0), which skyrim_shared/refs/Explosion.cpp compares; it is repeated
+    // here because that unit keeps the body in its .cpp.
     ActorCause* previous = cause108;
     if (previous != cause) {
         if (cause) {

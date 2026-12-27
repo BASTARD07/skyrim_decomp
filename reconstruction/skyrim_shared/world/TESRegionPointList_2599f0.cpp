@@ -12,12 +12,14 @@
 
 // 0x2599f0
 // Takes every point off the list, freeing those the list owns, empties the bounds and frees the last result.
+// NOTE: original sets the count to 0 after the loop, which ends only when the count is 0.
 TESRegionPointList::~TESRegionPointList()
 {
     while (count > 0) {
         TESRegionPoint* point = GetItem();
         RemoveHead(nullptr, nullptr);
         --count;
+        // NOTE: original tests the point before delete, which would accept a null pointer itself.
         if (point && ownsPointMemory) {
             delete point;
         }

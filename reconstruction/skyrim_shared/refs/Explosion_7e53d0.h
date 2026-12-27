@@ -8,7 +8,7 @@
 // Explosion, TESObjectREFR, ExplosionCasterHolder, MagicCaster, ActorCause, ReleaseActorCause, caster, refCount: from skyrim_shared/refs/Explosion.h, labelled there
 // TESForm, BGSLoadGameBuffer, BGSLoadFormBuffer: from TESForm.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// TESBoundObject, TESObjectWEAP: EXE_RTTI
+// TESBoundObject, TESObjectWEAP: EXE_RTTI STANDIN
 // ReadSavedFormID637ab0, LoadReferenceHandle17a940, LookupByID1e5860, FreeFunction_441fb0, kLoadContext, LoadValue, ReadFormAs, a_buffer, a_value, a_formID, a_handle, a_causeID, formID: GUESS(low)
 // a_buf, cause, causeID, hasCaster, previous: GUESS(low)
 #pragma once
@@ -20,7 +20,8 @@
 #include "../../bscore/AutoMemContext.h"
 #include "Explosion.h"
 
-// The types a saved form identifier is checked against.
+// The types a saved form identifier is checked against. Partial views: the run-time type check needs only their names and
+// base, and the merged headers of these classes declare TESForm again.
 class TESBoundObject : public TESForm
 {
 };

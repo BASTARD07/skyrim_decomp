@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included headers; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included headers; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, skyrim_shared/saveload/FreeFunction_614100.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_6_f4_mbsuntypedpointerhandle.cpp:92 resembles ModelReferenceEffect::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -22,7 +22,7 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer* a_buf)
     caster = HandleOf(ReadFormAs<Actor>(a_buf));
     std::uint32_t targetID = 0;
     ReadSavedFormID637ab0(a_buf, targetID);
-    target = LookupMagicTarget5d2e80(targetID);
+    target = MagicTarget::GetMagicTargetByNumericID(targetID);
     displacementSpell = ReadFormAs<MagicItem>(a_buf);
     source = ReadFormAs<TESBoundObject>(a_buf);
     const std::uint32_t count = LoadVariable637e10(a_buf);
@@ -38,7 +38,7 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer* a_buf)
             effect = new ShaderReferenceEffect(&hitEffectController);
             break;
         default:
-            LogError614100(kText_18f5c90, kind);
+            LogLoadGameError(kText_18f5c90, kind);
             break;
         }
         if (effect) {
@@ -51,7 +51,7 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer* a_buf)
         }
     }
     LoadValue(a_buf, conditionStatus);
-    LoadValue(a_buf, uniqueID);
+    LoadValue(a_buf, usUniqueID);
     hitEffectController.LoadGame(a_buf);
     LoadValue(a_buf, castingSource);
 }

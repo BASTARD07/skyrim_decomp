@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included headers; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included headers; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, skyrim_shared/saveload/FreeFunction_614100.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_6_f4_mbsuntypedpointerhandle.cpp:92 resembles ModelReferenceEffect::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,10 +10,12 @@
 // BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 // ActiveEffectReferenceEffectController, ReferenceEffectController: from skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, labelled there
 // BSSimpleList, AddHead: from bscore/BSSimpleList_183cb0.h, labelled there
+// LogLoadGameError: from skyrim_shared/saveload/FreeFunction_614100.h, labelled there
 // MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// ActiveEffect, ActiveEffect::LoadGame, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, TESForm, TESObjectREFR, Actor, BSHandleRefObject, kRefCountMask, TESBoundObject, MagicItem, MagicTarget, ShaderReferenceEffect, ModelReferenceEffect, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, uniqueID, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LookupMagicTarget5d2e80, LoadVariable637e10, LogError614100, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_format, a_controller, a_size, formID: GUESS(low)
+// MagicTarget::GetMagicTargetByNumericID: from skyrim_shared/magic/MagicTarget_5d2e80.h, labelled there
+// ActiveEffect, ActiveEffect::LoadGame, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, TESForm, TESObjectREFR, Actor, BSHandleRefObject, kRefCountMask, TESBoundObject, MagicItem, MagicTarget, usUniqueID, ShaderReferenceEffect, ModelReferenceEffect, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadVariable637e10, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_format, a_controller, a_size, formID: GUESS(low)
 // a_buf, count, effect, handle, i, kind, targetID: GUESS(low)
 #pragma once
 
@@ -25,6 +27,7 @@
 #include "../../bscore/MemoryManager.h"
 #include "skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h"
 #include "../../skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h"
+#include "../../skyrim_shared/saveload/FreeFunction_614100.h"
 
 class TESForm
 {
@@ -61,7 +64,12 @@ class MagicItem : public TESForm
 {
 };
 
-class MagicTarget;
+// Partial view: only the lookup.
+class MagicTarget
+{
+public:
+    static MagicTarget* GetMagicTargetByNumericID(std::uint32_t a_formID);  // callee at 0x5d2e80
+};
 
 // The handle that names no reference.
 extern std::uint32_t g_invalidHandle219e55c;
@@ -72,15 +80,15 @@ extern const char kText_18f5c90[];
 void          CreateRefHandle17e4b0(std::uint32_t* a_outHandle, TESObjectREFR* a_ref);      // callee at 0x17e4b0
 bool          ReadSavedFormID637ab0(BGSLoadGameBuffer* a_buffer, std::uint32_t& a_formID);  // callee at 0x637ab0
 TESForm*      LookupByID1e5860(std::uint32_t a_formID);                                     // callee at 0x1e5860
-MagicTarget*  LookupMagicTarget5d2e80(std::uint32_t a_formID);                              // callee at 0x5d2e80
 std::uint32_t LoadVariable637e10(BGSLoadGameBuffer* a_buffer);                              // callee at 0x637e10
-void          LogError614100(const char* a_format, ...);                                    // callee at 0x614100
 
 // The buffer of one saved form.
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
+// Partial views of the two hit effects: the merged ShaderReferenceEffect.h and ModelReferenceEffect.h declare no constructor
+// that takes a controller.
 class ShaderReferenceEffect : public ReferenceEffect
 {
 public:
@@ -111,6 +119,8 @@ public:
 };
 static_assert(sizeof(ModelReferenceEffect) == 0xD8, "ModelReferenceEffect size");
 
+// The merged skyrim/magic/ActiveEffect_5bd8f0.h declares the whole class, but its BSPointerHandle template clashes with the
+// BSPointerHandle of ReferenceEffect_5dafd0.h, which the hit effects need here.
 class ActiveEffect
 {
 public:
@@ -128,8 +138,8 @@ public:
     float                                 duration;             // 74
     float                                 magnitude;            // 78
     std::uint32_t                         flags;                // 7C
-    std::uint32_t                         conditionStatus;      // 80
-    std::uint16_t                         uniqueID;             // 84
+    std::int32_t                          conditionStatus;      // 80
+    std::uint16_t                         usUniqueID;           // 84
     std::uint32_t                         castingSource;        // 88
 };
 static_assert(offsetof(ActiveEffect, hitEffects) == 0x60, "ActiveEffect::hitEffects offset");
