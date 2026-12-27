@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,17 +26,28 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "275657ab185bd5b708688f295b41a46c9ce659f1c5c24c38c7164b77ce4995e1",
+        "object_sha256": "47523cecfc0634b9bec9f66a90923722c3c81f0f50c217854ae670e3f8ff0808",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/std/HookAllocator12655f0.h",
           "reconstruction/std/StdVector1412d20.h",
           "reconstruction/unmapped/buffers/InlineVector127af60.h",
           "reconstruction/unmapped/support/Allocator3356368.h",
+          "reconstruction/unmapped/support/FixedString_1349f30.h",
           "reconstruction/unmapped/support/FreeFunction_13e9750.h",
           "reconstruction/unmapped/support/FreeFunction_140d220.cpp",
           "reconstruction/unmapped/support/FreeFunction_140d220.h",
+          "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+          "reconstruction/unmapped/support/HookAllocator1382db0.h",
+          "reconstruction/unmapped/support/HookAllocator139b460.h",
+          "reconstruction/unmapped/support/HookedVector_12735a0.h",
+          "reconstruction/unmapped/support/ItemRow_137e1f0.h",
+          "reconstruction/unmapped/support/MovedText.h",
+          "reconstruction/unmapped/support/Part137ce20.h",
           "reconstruction/unmapped/support/ReaderRecords139e130.h",
+          "reconstruction/unmapped/support/StdAllocator.h",
+          "reconstruction/unmapped/support/TextRecord13f24a0.h",
+          "reconstruction/unmapped/support/UniquePtr.h",
           "reconstruction/unmapped/support/WarningLog12586a0.h",
           "reconstruction/unmapped/wrappers/JsonFieldExtractors1.h",
           "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
@@ -45,18 +56,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3ef1eb3f2f9a1a109f2e6e6db55a43597a53b072",
+    "base_sha": "910d2e8f2335c1c9348c67411c557ce8fc8c6bb1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "a56e2a5c82165feca26a5eab6fceabdef9f0de5c",
+    "head_sha": "a0cd40b407eb04ac3de9b70de4cef6758a2ac95c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +80,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52027429466,
+    "run_id": 52077480021,
     "rva": "0x140d220",
     "schema": 2,
-    "source_sha256": "a4316c80955db781778cd4690453effdbf44d2d386ec8fc106f749e96260c45d",
+    "source_sha256": "4d10f9761d502af0615c6fb6da09a5913908f61c1269226034de8c495abca473",
     "status": "pass",
     "symbols": [
       "?Function140d220@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAUStdVector1412d20@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAU?$ReaderRecords139e130@V?$vector@UStdVector1412d20@@V?$allocator@UStdVector1412d20@@@std@@@std@@$00@@_N8@Z"
@@ -101,14 +112,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7491f855ddc7ddf846c31502df15c5b4076ab41d9e6d147f8122222be0693356",
           "code_sections": 2,
-          "object_sha256": "275657ab185bd5b708688f295b41a46c9ce659f1c5c24c38c7164b77ce4995e1"
+          "object_sha256": "47523cecfc0634b9bec9f66a90923722c3c81f0f50c217854ae670e3f8ff0808"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_140d220.cpp",
-          "source_revision": "a4316c80955db781778cd4690453effdbf44d2d386ec8fc106f749e96260c45d"
+          "source_revision": "4d10f9761d502af0615c6fb6da09a5913908f61c1269226034de8c495abca473"
         },
         "symbol_map_sha256": "5ab93141bee1137e1d62f56aef409efa355976d6ba98acf7baa63939356d65ce",
         "target": {
@@ -209,17 +220,28 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_140d220.cpp",
-    "digest": "a4316c80955db781778cd4690453effdbf44d2d386ec8fc106f749e96260c45d",
+    "digest": "4d10f9761d502af0615c6fb6da09a5913908f61c1269226034de8c495abca473",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/std/HookAllocator12655f0.h",
       "reconstruction/std/StdVector1412d20.h",
       "reconstruction/unmapped/buffers/InlineVector127af60.h",
       "reconstruction/unmapped/support/Allocator3356368.h",
+      "reconstruction/unmapped/support/FixedString_1349f30.h",
       "reconstruction/unmapped/support/FreeFunction_13e9750.h",
       "reconstruction/unmapped/support/FreeFunction_140d220.cpp",
       "reconstruction/unmapped/support/FreeFunction_140d220.h",
+      "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+      "reconstruction/unmapped/support/HookAllocator1382db0.h",
+      "reconstruction/unmapped/support/HookAllocator139b460.h",
+      "reconstruction/unmapped/support/HookedVector_12735a0.h",
+      "reconstruction/unmapped/support/ItemRow_137e1f0.h",
+      "reconstruction/unmapped/support/MovedText.h",
+      "reconstruction/unmapped/support/Part137ce20.h",
       "reconstruction/unmapped/support/ReaderRecords139e130.h",
+      "reconstruction/unmapped/support/StdAllocator.h",
+      "reconstruction/unmapped/support/TextRecord13f24a0.h",
+      "reconstruction/unmapped/support/UniquePtr.h",
       "reconstruction/unmapped/support/WarningLog12586a0.h",
       "reconstruction/unmapped/wrappers/JsonFieldExtractors1.h",
       "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
