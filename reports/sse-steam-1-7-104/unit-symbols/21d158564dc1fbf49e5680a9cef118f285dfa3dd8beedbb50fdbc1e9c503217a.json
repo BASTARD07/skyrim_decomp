@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$TraverseScenegraphObjects@UHideMarkersVisitor226510@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUHideMarkersVisitor226510@@@Z": {
+      "rva": 2254096,
+      "size": 274
+    },
+    "?g_markerText1803838@@3QBDB": {
+      "rva": 25180216,
+      "size": null
+    },
+    "?FindText226a70@@YAPEBDPEBD0@Z": {
+      "rva": 2255472,
+      "size": null
+    },
+    "?g_markerText1803860@@3QBDB": {
+      "rva": 25180256,
+      "size": null
+    },
+    "?g_markerText1802330@@3QBDB": {
+      "rva": 25174832,
+      "size": null
+    },
+    "?g_markerText1802320@@3QBDB": {
+      "rva": 25174816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$TraverseScenegraphObjects@UHideMarkersVisitor226510@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUHideMarkersVisitor226510@@@Z",
+        "rva": "0x226510",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_markerText1803838@@3QBDB",
+        "rva": "0x1803838",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindText226a70@@YAPEBDPEBD0@Z",
+        "rva": "0x226a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_markerText1803860@@3QBDB",
+        "rva": "0x1803860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_markerText1802330@@3QBDB",
+        "rva": "0x1802330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_markerText1802320@@3QBDB",
+        "rva": "0x1802320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

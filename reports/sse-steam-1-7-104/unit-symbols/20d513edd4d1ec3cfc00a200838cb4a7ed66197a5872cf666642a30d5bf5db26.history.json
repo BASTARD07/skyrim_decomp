@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/20d513edd4d1ec3cfc00a200838cb4a7ed66197a5872cf666642a30d5bf5db26.json",
+  "versions": [
+    {
+      "sha256": "20d513edd4d1ec3cfc00a200838cb4a7ed66197a5872cf666642a30d5bf5db26",
+      "base": null,
+      "added": [
+        "?Function14261e0@@YAHPEBUConfigNode@@PEBDAEAV?$FixedVector@_N$07$00$00U?$HookAllocator_12740b0@_N@@@impl@bnet@@@Z",
+        "?clear@?$vector@_NU?$HookAllocator_12740b0@_N@@@std@@QEAAXXZ",
+        "?Function13e6be0@@YAHPEBUConfigNode@@PEBDPEAPEBU1@I@Z",
+        "?_Reallocate_exactly@?$vector@IU?$HookAllocator_12740b0@I@@@std@@AEAAX_K@Z",
+        "?kText_1836cb8@@3QBDB",
+        "?CountCharacters_128eb90@RecordUpdates@@SA_KPEBD@Z",
+        "?CompareBytes128ec60@@YAHPEBX0_K@Z",
+        "?push_back@?$vector@_NU?$HookAllocator_12740b0@_N@@@std@@QEAAXAEB_N@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?g_capacityExceeded_1acf9a0@@3QBDB",
+        "?g_fixedVectorWarning_1acf9f0@@3QBDB",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "?moveToHeap@?$FixedVector@_N$07$00$00U?$HookAllocator_12740b0@_N@@@impl@bnet@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

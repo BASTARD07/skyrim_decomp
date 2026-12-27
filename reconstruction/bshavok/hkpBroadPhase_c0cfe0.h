@@ -7,6 +7,7 @@
 // hkp3AxisSweep: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with all virtual functions, parameters and members
 // BpInt, hkpBpMarker, hkpBpNode, hkpBpEndPoint, hkpBpAxis, a_class, aabb, axis, endPoints, handle, intToFloatFloorCorrection, ld2NumMarkers, markers, maxX, maxY, maxZ, minX, minY, minZ, nodeIndex, nodes, numMarkers, offsetHigh, offsetHigh32bit, offsetLow, offsetLow32bit, scale, scale32bit, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_vector19ba680, g_signBits1864da0, kMaxCoordinate, boxes, first, second, outside, divisor, YZ, SetNegated, SetWithOne, SetReciprocal, Scale, estimate, a_y, a_out, a_value, a_vector, a_factor: GUESS(low)
+// InsertPair, a_nodes, a_index, a_low, a_high, a_lower, a_upper: GUESS(low); pair of endpoints
 #pragma once
 
 #include <cstddef>
@@ -150,6 +151,8 @@ public:
     class hkpBpAxis
     {
     public:
+        void InsertPair(hkpBpNode* a_nodes, std::uint32_t a_index, BpInt a_low, BpInt a_high, BpInt& a_lower, BpInt& a_upper);
+
         hkArray<hkpBpEndPoint> endPoints;  // 00
     };
 

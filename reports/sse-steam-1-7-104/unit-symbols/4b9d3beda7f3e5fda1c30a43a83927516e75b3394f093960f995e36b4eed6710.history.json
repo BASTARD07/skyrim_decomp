@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b9d3beda7f3e5fda1c30a43a83927516e75b3394f093960f995e36b4eed6710.json",
+  "versions": [
+    {
+      "sha256": "4b9d3beda7f3e5fda1c30a43a83927516e75b3394f093960f995e36b4eed6710",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadGame@TESSpellList@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",
+        "??_V@YAXPEAX@Z",
+        "??_U@YAPEAX_K@Z",
+        "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVSpellItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_R0?AVTESLevSpell@@@8",
+        "??_R0?AVTESShout@@@8"
+      ]
+    }
+  ]
+}
