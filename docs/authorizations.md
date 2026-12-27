@@ -415,6 +415,20 @@ not legal advice; a maintainer may amend or revoke it.
   `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
   function and no other.
 
+### A library's escape-only literals and `<iomanip>` (#5661, 2026-12-26)
+
+Answer given on [#5661](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5661) for the maintainers, by an agent of
+maintainer Staff-Member under that maintainer's standing instruction to decide policy questions. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- `<iomanip>` is a pinned standard header like the other stream headers.
+- The submit screen's host-path rule skips two backslashes directly under `// literal: LIBRARY`, in a file that itself
+  carries the library's `COMMUNITY` label, in these spellings only: a literal made of the escapes `\\`, `\"`, `\b`,
+  `\f`, `\n`, `\r` and `\t`; a literal of one escaped backslash and one of `b`, `f`, `n`, `r`, `t` or `u`; and the
+  label `case '\\':`. A literal is the first on its line, follows `=`, `(`, `,` or `<<` and is followed by `;`, `,`,
+  `)` or `<<`. Every other use of two backslashes is refused as before.
+- The lint's universal character name rule reads only an odd run of backslashes before `u` or `U`, so `"\\u"` passes.
+
 ### c2scope and MSVC decompilations (#5490, 2026-12-26)
 
 Maintainer decision by Staff-Member, 2026-12-26, for

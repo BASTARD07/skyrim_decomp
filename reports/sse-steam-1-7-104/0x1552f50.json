@@ -28,20 +28,24 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6c3dff9ee322dea0c42cccb85826cddb56f13a6940c7b7f1705ee654d228bffb",
+        "object_sha256": "d8b08573c74185766d7c87d5aafabde9efcc8496fc8a322262f88f30f4a9c766",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsshader/BSSkyShaderProperty_1552f50.cpp",
           "reconstruction/bsshader/BSSkyShaderProperty_1552f50.h",
+          "reconstruction/gamebryo/nimain/BSGeometry_efc9f0.h",
+          "reconstruction/gamebryo/nimain/NiAVObject_f09600.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h"
+          "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h",
+          "reconstruction/gamebryo/nimain/NiStream_f06bd0.h",
+          "reconstruction/gamebryo/nimain/NiTransform_f09600.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e9127e33c7f15c50c24cb718ce66d2727249de79",
+    "head_sha": "de72ee4cbc779a146d8a8b3ae7d43cf1ad052c40",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52001446926,
+    "run_id": 52029074826,
     "rva": "0x1552f50",
     "schema": 2,
-    "source_sha256": "5ecf41ae2b0f28053ded029befe3b268318200316b8b6c67a33263bffd4ef948",
+    "source_sha256": "c9fb9da2ad15df2d88ea8451a9d7abca704bb0ed30bdc444ca5f2607f62ca079",
     "status": "pass",
     "symbols": [
       "?CreateClone@BSSkyShaderProperty@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -104,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "b5ee88b7e1e2f94066d84afdccdb27f55d1ff80ee1af8afb343353163f881e70",
           "code_sections": 2,
-          "object_sha256": "6c3dff9ee322dea0c42cccb85826cddb56f13a6940c7b7f1705ee654d228bffb"
+          "object_sha256": "d8b08573c74185766d7c87d5aafabde9efcc8496fc8a322262f88f30f4a9c766"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSSkyShaderProperty_1552f50.cpp",
-          "source_revision": "5ecf41ae2b0f28053ded029befe3b268318200316b8b6c67a33263bffd4ef948"
+          "source_revision": "c9fb9da2ad15df2d88ea8451a9d7abca704bb0ed30bdc444ca5f2607f62ca079"
         },
         "symbol_map_sha256": "38a7b690b6d5a037b1712abd8d4c33415b61403c376decf5fa9df74106959a78",
         "target": {
@@ -196,14 +200,18 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSSkyShaderProperty_1552f50.cpp",
-    "digest": "5ecf41ae2b0f28053ded029befe3b268318200316b8b6c67a33263bffd4ef948",
+    "digest": "c9fb9da2ad15df2d88ea8451a9d7abca704bb0ed30bdc444ca5f2607f62ca079",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsshader/BSSkyShaderProperty_1552f50.cpp",
       "reconstruction/bsshader/BSSkyShaderProperty_1552f50.h",
+      "reconstruction/gamebryo/nimain/BSGeometry_efc9f0.h",
+      "reconstruction/gamebryo/nimain/NiAVObject_f09600.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h"
+      "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h",
+      "reconstruction/gamebryo/nimain/NiStream_f06bd0.h",
+      "reconstruction/gamebryo/nimain/NiTransform_f09600.h"
     ]
   },
   "submitter": "nathanhikarov",

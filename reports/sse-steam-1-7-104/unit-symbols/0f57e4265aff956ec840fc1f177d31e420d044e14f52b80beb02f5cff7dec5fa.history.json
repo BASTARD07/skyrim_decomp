@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0f57e4265aff956ec840fc1f177d31e420d044e14f52b80beb02f5cff7dec5fa.json",
+  "versions": [
+    {
+      "sha256": "0f57e4265aff956ec840fc1f177d31e420d044e14f52b80beb02f5cff7dec5fa",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ResolveString_20d920@@YAXPEBUKeySlot_20d920@@PEBUSourceInfo_20d920@@PEAPEADI@Z",
+        "?MemContext_tls_0x768@@3IA",
+        "??0BufferSlot_20d920@@QEAA@II@Z",
+        "??1BufferSlot_20d920@@QEAA@XZ",
+        "??0FixedString_20d920@@QEAA@PEBD@Z",
+        "?g_flag_20795b0@@3_NA",
+        "?g_arg_2079528@@3PEAXEA",
+        "?g_tableMgr_2079548@@3UTableMgr_20d920@@A",
+        "?ResolveTable_2102a0@@YAPEAVTableObj_20d920@@PEAXPEBUFixedString_20d920@@0_N@Z",
+        "?FormatValue@TableObj_20d920@@QEAAXIPEAPEADI@Z",
+        "??1FixedString_20d920@@QEAA@XZ",
+        "??1MemContextGuard_20d920@@QEAA@XZ"
+      ]
+    }
+  ]
+}

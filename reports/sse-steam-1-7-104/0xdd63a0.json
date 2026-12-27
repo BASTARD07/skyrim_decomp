@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1023e580671d82ed4079a46e198d630190c7240329968c938ee6a3c6d90b1b6b",
+        "object_sha256": "c8783d54b05e645c6783b78f8b28414a6caa6754d9fdbd5e257de0e4ec509aa9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASButtonProto_dd63a0.cpp",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xdd63a0",
     "schema": 2,
-    "source_sha256": "56a7775b2993bf3b8687f8ebbdce4e9ae3e6e070ee45a5994f1e278521fe2fce",
+    "source_sha256": "70e501f7466e4250164159a8a0bd190360ba5f9277630a4aacf2647ecf60b9de",
     "status": "pass",
     "symbols": [
       "??0GASButtonProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "820927fced7793ebdbb51a66738d28944104c4ac05b67a8edb00652a97dbf411",
           "code_sections": 1,
-          "object_sha256": "1023e580671d82ed4079a46e198d630190c7240329968c938ee6a3c6d90b1b6b"
+          "object_sha256": "c8783d54b05e645c6783b78f8b28414a6caa6754d9fdbd5e257de0e4ec509aa9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASButtonProto_dd63a0.cpp",
-          "source_revision": "56a7775b2993bf3b8687f8ebbdce4e9ae3e6e070ee45a5994f1e278521fe2fce"
+          "source_revision": "70e501f7466e4250164159a8a0bd190360ba5f9277630a4aacf2647ecf60b9de"
         },
         "symbol_map_sha256": "ac957b24a55f61de1c8b195d337826b2707d6e2580299c83ce8ff4804b35abcf",
         "target": {
@@ -178,7 +178,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASButtonProto_dd63a0.cpp",
-    "digest": "56a7775b2993bf3b8687f8ebbdce4e9ae3e6e070ee45a5994f1e278521fe2fce",
+    "digest": "70e501f7466e4250164159a8a0bd190360ba5f9277630a4aacf2647ecf60b9de",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASButtonProto_dd63a0.cpp",

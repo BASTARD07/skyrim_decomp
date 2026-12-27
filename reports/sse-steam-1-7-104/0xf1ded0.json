@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "47681f08e732221bf51bb725e1f1be76e1f49add74bb9ef933accc28e83dd190",
+        "object_sha256": "70d2bab4eec6cc8a6666833d32c6c443a31fbcaa4045f8996f855e65fee382d7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -53,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -64,7 +64,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e9127e33c7f15c50c24cb718ce66d2727249de79",
+    "head_sha": "de72ee4cbc779a146d8a8b3ae7d43cf1ad052c40",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +77,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52001446926,
+    "run_id": 52029074826,
     "rva": "0xf1ded0",
     "schema": 2,
-    "source_sha256": "037d68a69e123fd6dfd3252a9ad3a747c45ee56e24a51d3a36b3e1708f6232e8",
+    "source_sha256": "6feb0db4ff85c6ebe1e6f28753e6aa19bc80f3161107212ba221e468d8ac866a",
     "status": "pass",
     "symbols": [
       "??0BSSegmentedTriShape@@QEAA@GU?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0U?$TPtrAllocation@UNiColorA@@@2@U?$TPtrAllocation@VNiPoint2@@@2@IIGPEAGI@Z"
@@ -116,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "29a2af2846916eccfe74f95615f6a8e34bc823d2285767f47406b1c956c53542",
           "code_sections": 2,
-          "object_sha256": "47681f08e732221bf51bb725e1f1be76e1f49add74bb9ef933accc28e83dd190"
+          "object_sha256": "70d2bab4eec6cc8a6666833d32c6c443a31fbcaa4045f8996f855e65fee382d7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSSegmentedTriShape_f1ded0.cpp",
-          "source_revision": "037d68a69e123fd6dfd3252a9ad3a747c45ee56e24a51d3a36b3e1708f6232e8"
+          "source_revision": "6feb0db4ff85c6ebe1e6f28753e6aa19bc80f3161107212ba221e468d8ac866a"
         },
         "symbol_map_sha256": "c1937a801e720a4e875e1ad6915afc7ad43ad614d0e10be5eb104eb97b44983f",
         "target": {
@@ -207,7 +207,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSSegmentedTriShape_f1ded0.cpp",
-    "digest": "037d68a69e123fd6dfd3252a9ad3a747c45ee56e24a51d3a36b3e1708f6232e8",
+    "digest": "6feb0db4ff85c6ebe1e6f28753e6aa19bc80f3161107212ba221e468d8ac866a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
