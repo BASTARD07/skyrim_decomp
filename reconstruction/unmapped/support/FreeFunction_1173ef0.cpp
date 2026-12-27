@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; this project's BSTScatterTable header).
+// Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header).
 // Code origin: adapted from this project's reconstructions of 0x9b2150 (unmapped/support/FreeFunction_9b2150) and 0x9f6180 and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1173ef0 Function1173ef0

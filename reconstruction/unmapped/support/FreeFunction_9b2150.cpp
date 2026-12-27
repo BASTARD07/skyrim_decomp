@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; this project's BSTScatterTable header; the sources of bscore/BSTSmartPointer.h, labelled there).
+// Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header; the sources of bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x9f6180 (unmapped/support/FreeFunction_9f6180) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b2150 Function9b2150

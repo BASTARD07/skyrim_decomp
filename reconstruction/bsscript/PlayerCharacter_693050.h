@@ -8,10 +8,9 @@
 // SetRotationXInline: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body is the accepted one of Actor::SetRotationX, adapted there from the siblings
 // a_angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bsscript/Actor_692eb0.h
 // a_actor, a_delta, current: GUESS(low)
-// maxAngle, minAngle, rider, the settings and the constants: from bsscript/Actor_692eb0.h, labelled there
+// maxAngle, minAngle, rider, the settings and the constants, fHorseMaxUpwardPitch, fMountedMaxLookingDown, fSittingMaxLookingDown, g_setting20a0470, g_setting20b3ec8, kDegreesToRadians, kQuarterTurn: from bsscript/Actor_692eb0.h, labelled there
 // Actor, PlayerCharacter, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 // Function723430, GetMountedBy, IsFlying, IsOnFlyingMount, IsSittingDownOrUp, IsWeaponDrawn, SetRotationX, angle, currentProcess, data, g_actor31df300, g_player3230778, x: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
-// fHorseMaxUpwardPitch, fMountedMaxLookingDown, fSittingMaxLookingDown, g_setting20a0470, g_setting20b3ec8, kDegreesToRadians, kQuarterTurn: from bsscript/Actor_692eb0.h, labelled there
 #pragma once
 
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
