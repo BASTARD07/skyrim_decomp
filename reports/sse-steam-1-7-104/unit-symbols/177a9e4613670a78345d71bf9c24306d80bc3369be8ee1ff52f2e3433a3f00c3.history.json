@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/177a9e4613670a78345d71bf9c24306d80bc3369be8ee1ff52f2e3433a3f00c3.json",
+  "versions": [
+    {
+      "sha256": "177a9e4613670a78345d71bf9c24306d80bc3369be8ee1ff52f2e3433a3f00c3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Insert@NiBezPosKey@@SA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
+        "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1NiBezPosKey@@QEAA@XZ",
+        "??0NiBezPosKey@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "memcpy",
+        "?GenInterpDefault@NiPosKey@@SA?AVNiPoint3@@MPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?AdjustBezier@NiInterpScalar@@SAXMMAEAMMM0MM00@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "?FillDerivedVals@NiBezPosKey@@SAXPEAVNiAnimationKey@@IE@Z"
+      ]
+    }
+  ]
+}
