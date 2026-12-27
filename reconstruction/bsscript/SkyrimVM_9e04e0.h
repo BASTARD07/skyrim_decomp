@@ -7,13 +7,12 @@
 // SkyrimVM, TESUniqueIDChangeEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::handlePolicy, SkyrimVM::objectBindPolicy, SkyrimVM::profiler, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, GetHandleForFormID: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, kContinue, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, FreeUpdateEvent, SlotNN, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
+// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, SlotNN, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSSpinLock, Lock: from bscore/BSSpinLock.h, labelled there
-// a_baseID, a_entry, a_event, a_formID, a_found, a_handle, a_index, a_lock, a_missing, a_new, a_object, a_old, a_other, a_size, a_uniqueID, baseID, data, found, i, incoming, index, kScriptMemoryContext, memoryContext, newHandle, newMissing, old, oldHandle, oldMissing, lock, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk04, unk14, unk178, unk218, unk3A9, unk5A1, unk72C: GUESS(low) STANDIN; placeholder names
+// a_baseID, a_entry, a_event, a_formID, a_found, a_handle, a_index, a_lock, a_missing, a_new, a_object, a_old, a_other, a_uniqueID, baseID, data, found, i, incoming, index, kScriptMemoryContext, memoryContext, newHandle, newMissing, old, oldHandle, oldMissing, lock, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk04, unk14, unk178, unk218, unk3A9, unk5A1, unk72C: GUESS(low) STANDIN; placeholder names
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "../bscore/MemoryContextScope.h"
@@ -166,9 +165,6 @@ struct UpdateDataEvent
     VMHandle handle;         // 10
 };
 
-// noexcept: the compared exception data opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md); it only frees memory, and a destructor calls it.
-void FreeUpdateEvent(UpdateDataEvent* a_event, std::size_t a_size) noexcept;
-
 class UpdateEventPtr
 {
 public:
@@ -203,7 +199,7 @@ private:
     {
         // The final atomic release owns destruction.
         if (a_entry && _InterlockedExchangeAdd(&a_entry->refCount, -1) == 1) {
-            FreeUpdateEvent(a_entry, sizeof(*a_entry));
+            delete a_entry;
         }
     }
 
