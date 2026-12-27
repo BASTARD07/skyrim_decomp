@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the Fallout New Vegas sibling source through bscore/ByteOrder.h).
+// Source exposure: mixed (the pinned image listing; the Fallout New Vegas sibling source through unmapped/support/FreeFunction_3ec750.h).
 // Code origin: adapted from the merged twin 0x3ec750 (unmapped/support/FreeFunction_3ec750) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
