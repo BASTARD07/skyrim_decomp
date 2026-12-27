@@ -10,6 +10,7 @@
 // loadFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled after its LoadFlags
 // currentByte, unusedBits, fileName, fileNameHeap, tagEndPositions, tagCount, bufferPosition, bufferedSize, filePosition, buffer, bufferSize, ownBuffer: GUESS(low); names chosen here
 // unk<offset>, importInfoLast, GetFontCacheManager, GetRenderConfig, GetJpegSupport, GetPNGSupport, a_other, a_states, a_bindStates, a_impl, a_movieData, a_loadStates, a_loadFlags, a_heap, a_file, a_log, a_parseControl, a_id, a_size, a_block, a_type, a_state, a_started, a_object, T, Derived: GUESS(low)
+// Adopt, Reset: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -27,8 +28,13 @@ public:
     // Holds nothing yet.
     GPtr() : pObject(nullptr) {}
 
-    // Takes over the reference that the object already counts for the caller.
-    GPtr(T& a_object) : pObject(&a_object) {}
+    // Makes a holder for a reference that the caller already has; the pointer may be null.
+    static GPtr Adopt(T* a_object)
+    {
+        GPtr result;
+        result.pObject = a_object;
+        return result;
+    }
 
     // Shares the object of another holder.
     GPtr(const GPtr& a_other)
@@ -60,14 +66,13 @@ public:
         return *this;
     }
 
-    // Gives the old reference back and takes over the one that the object already counts for the caller.
-    GPtr& operator=(T& a_object)
+    // Gives the old reference back and takes over one that the caller already has; the pointer may be null.
+    void Reset(T* a_object)
     {
         if (pObject) {
             pObject->Release();
         }
-        pObject = &a_object;
-        return *this;
+        pObject = a_object;
     }
 
     // Changes to an object and counts a reference of its own.
@@ -118,18 +123,18 @@ public:
     virtual GFxState* GetStateAddRef(GFxState::StateType a_type) const;         // 03
 
     // Each of these hands out one state of the set with a reference that the caller owns.
-    GPtr<GFxState> GetLogState() const { return *GetStateAddRef(GFxState::StateType::kLog); }
+    GPtr<GFxState> GetLogState() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kLog)); }
     GPtr<GFxParseControl> GetParseControl() const
     {
-        return *static_cast<GFxParseControl*>(GetStateAddRef(GFxState::StateType::kParseControl));
+        return GPtr<GFxParseControl>::Adopt(static_cast<GFxParseControl*>(GetStateAddRef(GFxState::StateType::kParseControl)));
     }
-    GPtr<GFxState> GetProgressHandler() const { return *GetStateAddRef(GFxState::StateType::kProgressHandler); }
-    GPtr<GFxState> GetFontCacheManager() const { return *GetStateAddRef(GFxState::StateType::kFontCacheManager); }
-    GPtr<GFxState> GetTaskManager() const { return *GetStateAddRef(GFxState::StateType::kTaskManager); }
-    GPtr<GFxState> GetRenderConfig() const { return *GetStateAddRef(GFxState::StateType::kRenderConfig); }
-    GPtr<GFxState> GetJpegSupport() const { return *GetStateAddRef(GFxState::StateType::kJpegSupport); }
-    GPtr<GFxState> GetZlibSupport() const { return *GetStateAddRef(GFxState::StateType::kZlibSupport); }
-    GPtr<GFxState> GetPNGSupport() const { return *GetStateAddRef(GFxState::StateType::kPNGSupport); }
+    GPtr<GFxState> GetProgressHandler() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kProgressHandler)); }
+    GPtr<GFxState> GetFontCacheManager() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kFontCacheManager)); }
+    GPtr<GFxState> GetTaskManager() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kTaskManager)); }
+    GPtr<GFxState> GetRenderConfig() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kRenderConfig)); }
+    GPtr<GFxState> GetJpegSupport() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kJpegSupport)); }
+    GPtr<GFxState> GetZlibSupport() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kZlibSupport)); }
+    GPtr<GFxState> GetPNGSupport() const { return GPtr<GFxState>::Adopt(GetStateAddRef(GFxState::StateType::kPNGSupport)); }
 };
 
 // The object behind a loader; a partial view.
@@ -151,7 +156,7 @@ public:
     GFxMovieDefBindStates(GFxMovieDefBindStates* a_other);  // external: 0xdf75d0
     GFxMovieDefBindStates(GFxStateBag* a_states);           // external: 0xdf7780
 
-    // noexcept: the caller tests the block for null before it makes the object
+    // noexcept: the heap returns null when it is full, so a new expression has to test the result before it makes the object
     static void* operator new(std::size_t a_size) noexcept { return g_scaleformHeap3275ae0->Alloc(a_size, nullptr); }
 
     // Nine shared states, each with a reference of its own; which one is which is not known.

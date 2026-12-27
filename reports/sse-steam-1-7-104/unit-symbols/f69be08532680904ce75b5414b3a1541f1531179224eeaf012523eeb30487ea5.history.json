@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f69be08532680904ce75b5414b3a1541f1531179224eeaf012523eeb30487ea5.json",
+  "versions": [
+    {
+      "sha256": "f69be08532680904ce75b5414b3a1541f1531179224eeaf012523eeb30487ea5",
+      "base": null,
+      "added": [
+        "__real@471c4000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessFollow@AIProcess@@QEAAXPEAVActor@@H@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SetTargetForPackage@AIProcess@@QEAA_NPEAVActor@@@Z",
+        "?Function675680@Actor@@QEAAXXZ",
+        "?GetCurrentProcessType@Actor@@QEBAHXZ",
+        "?IsAlarmed@Actor@@QEBA_NXZ",
+        "?AddToProcedureIndexRunning@AIProcess@@QEAAXPEAVActor@@H@Z",
+        "?RemoveFleeTarget@Actor@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "?ProcessFollow_High@AIProcess@@QEAAXPEAVActor@@_NH1@Z",
+        "?ProcessFollow_MiddleHigh@AIProcess@@QEAAXPEAVActor@@_NH@Z",
+        "?ProcessFollow_Low@AIProcess@@QEAAXPEAVActor@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

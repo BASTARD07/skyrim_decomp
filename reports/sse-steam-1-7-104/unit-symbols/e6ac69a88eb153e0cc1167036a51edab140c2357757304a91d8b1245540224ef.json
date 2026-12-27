@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?TestSecondTriangleFaceContact@@YA_NPEAUTriangleSweep@@@Z": {
+      "rva": 15898064,
+      "size": 826
+    },
+    "?TestSecondTriangleNormalCrossEdge0@@YA_NPEAUTriangleSweep@@@Z": {
+      "rva": 15903872,
+      "size": 889
+    },
+    "?TestSecondTriangleNormalCrossEdge1@@YA_NPEAUTriangleSweep@@@Z": {
+      "rva": 15904768,
+      "size": 835
+    },
+    "?FindFaceContactPoint@@YAXPEAUTriangleSweep@@AEBVNiPoint3@@1@Z": {
+      "rva": 15909520,
+      "size": 1424
+    },
+    "?g_number20cf200@@3MA": {
+      "rva": 34402816,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?TestSecondTriangleFaceContact@@YA_NPEAUTriangleSweep@@@Z",
+        "rva": "0xf295d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestSecondTriangleNormalCrossEdge0@@YA_NPEAUTriangleSweep@@@Z",
+        "rva": "0xf2ac80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestSecondTriangleNormalCrossEdge1@@YA_NPEAUTriangleSweep@@@Z",
+        "rva": "0xf2b000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindFaceContactPoint@@YAXPEAUTriangleSweep@@AEBVNiPoint3@@1@Z",
+        "rva": "0xf2c290",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_number20cf200@@3MA",
+        "rva": "0x20cf200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
