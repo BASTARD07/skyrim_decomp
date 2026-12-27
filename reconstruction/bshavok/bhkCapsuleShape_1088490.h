@@ -212,6 +212,7 @@ public:
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
+    void CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloning) override;  // 32
 
     void CopyCinfo(bhkPlaneShapeCinfo* a_info);
 

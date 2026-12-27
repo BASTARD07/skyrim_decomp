@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__real@3ff0000000000000": {
+      "rva": 28687928,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function917de0@AlchemyMenu@CraftingSubMenus@@QEAAXAEAV?$BSTArrayWithPositions@VMenuIngredientEntry@AlchemyMenu@CraftingSubMenus@@@@@Z": {
+      "rva": 9534944,
+      "size": 744
+    },
+    "?Function91e7c0@CraftingSubMenu@CraftingSubMenus@@QEAAXAEAVGFxValue@@PEBDII@Z": {
+      "rva": 9562048,
+      "size": 442
+    },
+    "?Function927e40@AlchemyMenu@CraftingSubMenus@@QEAAXXZ": {
+      "rva": 9600576,
+      "size": 672
+    },
+    "?Function9280e0@EnchantConstructMenu@CraftingSubMenus@@QEAAXXZ": {
+      "rva": 9601248,
+      "size": 749
+    },
+    "?g_string196f628@@3QBDB": {
+      "rva": 26670632,
+      "size": null
+    },
+    "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z": {
+      "rva": 13589056,
+      "size": null
+    },
+    "?SetArraySize@ObjectInterface@GFxValue@@QEAA_NPEAXI@Z": {
+      "rva": 13595312,
+      "size": null
+    },
+    "?GetFullName@TESForm@@QEBAPEBDXZ": {
+      "rva": 1999968,
+      "size": null
+    },
+    "?g_string18eecd4@@3QBDB": {
+      "rva": 26143956,
+      "size": null
+    },
+    "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z": {
+      "rva": 13599568,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?GetCountDelta228e80@InventoryEntryData@@QEBAHXZ": {
+      "rva": 2264704,
+      "size": null
+    },
+    "?g_string196f660@@3QBDB": {
+      "rva": 26670688,
+      "size": null
+    },
+    "?g_string1842800@@3QBDB": {
+      "rva": 25438208,
+      "size": null
+    },
+    "?g_string196f618@@3QBDB": {
+      "rva": 26670616,
+      "size": null
+    },
+    "?g_string196f668@@3QBDB": {
+      "rva": 26670696,
+      "size": null
+    },
+    "?PushBack@ObjectInterface@GFxValue@@QEAA_NPEAXAEBV2@@Z": {
+      "rva": 13593264,
+      "size": null
+    },
+    "??1GFxValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    },
+    "?g_string18a7a4c@@3QBDB": {
+      "rva": 25852492,
+      "size": null
+    },
+    "?g_string19739f8@@3QBDB": {
+      "rva": 26687992,
+      "size": null
+    },
+    "?g_string1973a08@@3QBDB": {
+      "rva": 26688008,
+      "size": null
+    },
+    "?g_setting20b0128@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34275624,
+      "size": null
+    },
+    "?g_setting20b0140@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34275648,
+      "size": null
+    },
+    "?g_setting20af060@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34271328,
+      "size": null
+    },
+    "?Function927d50@CraftingSubMenu@CraftingSubMenus@@QEAAXPEBDAEBVGFxValue@@_N@Z": {
+      "rva": 9600336,
+      "size": null
+    },
+    "?g_setting20afee8@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34275048,
+      "size": null
+    },
+    "?g_setting20aff00@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34275072,
+      "size": null
+    },
+    "?g_setting20aff18@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34275096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3ff0000000000000",
+        "rva": "0x1b5be38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function917de0@AlchemyMenu@CraftingSubMenus@@QEAAXAEAV?$BSTArrayWithPositions@VMenuIngredientEntry@AlchemyMenu@CraftingSubMenus@@@@@Z",
+        "rva": "0x917de0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function91e7c0@CraftingSubMenu@CraftingSubMenus@@QEAAXAEAVGFxValue@@PEBDII@Z",
+        "rva": "0x91e7c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function927e40@AlchemyMenu@CraftingSubMenus@@QEAAXXZ",
+        "rva": "0x927e40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9280e0@EnchantConstructMenu@CraftingSubMenus@@QEAAXXZ",
+        "rva": "0x9280e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string196f628@@3QBDB",
+        "rva": "0x196f628",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "rva": "0xcf5a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetArraySize@ObjectInterface@GFxValue@@QEAA_NPEAXI@Z",
+        "rva": "0xcf72b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFullName@TESForm@@QEBAPEBDXZ",
+        "rva": "0x1e8460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string18eecd4@@3QBDB",
+        "rva": "0x18eecd4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "rva": "0xcf8350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCountDelta228e80@InventoryEntryData@@QEBAHXZ",
+        "rva": "0x228e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string196f660@@3QBDB",
+        "rva": "0x196f660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string1842800@@3QBDB",
+        "rva": "0x1842800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string196f618@@3QBDB",
+        "rva": "0x196f618",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string196f668@@3QBDB",
+        "rva": "0x196f668",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushBack@ObjectInterface@GFxValue@@QEAA_NPEAXAEBV2@@Z",
+        "rva": "0xcf6ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string18a7a4c@@3QBDB",
+        "rva": "0x18a7a4c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string19739f8@@3QBDB",
+        "rva": "0x19739f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string1973a08@@3QBDB",
+        "rva": "0x1973a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20b0128@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20b0128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20b0140@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20b0140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20af060@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20af060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function927d50@CraftingSubMenu@CraftingSubMenus@@QEAAXPEBDAEBVGFxValue@@_N@Z",
+        "rva": "0x927d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20afee8@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20afee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20aff00@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20aff00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20aff18@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20aff18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

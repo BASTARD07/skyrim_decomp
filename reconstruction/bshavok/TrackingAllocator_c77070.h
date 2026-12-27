@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CreateTracker, g_tracker, RemoveReferenceLockUnchecked, SetTracker, Initialize, TraceTree, Add, unk00, allocator, unk18, AllocationRecord, time, trace, size, AllocationMap, Insert, Record, parent, traces, tracker, blocks, unk90, unk98: GUESS(low); offsets and sizes are from the listing
 // TrackingAllocator: GUESS(low) STANDIN; only what these functions need is declared
+// TraceNode, nodes: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,13 +23,14 @@ inline void SetTracker(hkReferencedObject* a_tracker)
     g_tracker = a_tracker;
 }
 // The traces that blocks were made with.
+struct TraceNode;
 struct TraceTree
 {
     std::int32_t Add(hkReferencedObject* a_tracker);  // callee at 0xab2850
 
-    std::uint8_t unk00[0x10];  // 00
-    void*        allocator;    // 10
-    std::uint8_t unk18[0x8];   // 18
+    hkArray<TraceNode> nodes;      // 00
+    void*              allocator;  // 10
+    std::int64_t       unk18;      // 18
 };
 
 // What is known about one block.
