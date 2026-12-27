@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/59dd4cd7dad82520232d2a5ac760df13e3eb62517701844ab01904d75f711955.json",
+  "versions": [
+    {
+      "sha256": "59dd4cd7dad82520232d2a5ac760df13e3eb62517701844ab01904d75f711955",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$ForEachForm@VNamedFormCollector_9a7b90@@@BGSListForm@@QEAAXAEAVNamedFormCollector_9a7b90@@@Z",
+        "??$ForEachForm@VNamedFormCollector_9a7d60@@@BGSListForm@@QEAAXAEAVNamedFormCollector_9a7d60@@@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_string18eecd4@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?g_string1975258@@3QBDB",
+        "?PushBack@ObjectInterface@GFxValue@@QEAA_NPEAXAEBV2@@Z",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

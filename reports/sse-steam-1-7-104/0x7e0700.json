@@ -27,10 +27,15 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c0504f711840ff89f897ba3e6efc3ac7df08afd1a7715d91990a8dabf3b622e6",
+        "object_sha256": "137a04eaad7d8ffe71f8d57094187fcd4ae86a5229c6e7546f30b7093d84491c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESContainer.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.h",
           "reconstruction/skyrim_shared/refs/TESObjectREFR.h"
@@ -39,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dd32de720b1f82318f2964543aad61b6f75149b7",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1c7a2ad94c04dce098e03c05939d6513c55fbfc2",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52032218979,
+    "run_id": 52058604022,
     "rva": "0x7e0700",
     "schema": 2,
-    "source_sha256": "3f5e145b413afd3f1d5e3980af887261435c384b31862877e58bb26c0e0f5f5b",
+    "source_sha256": "cebe1ca09991d5c438fb7cfbd6c0f00455a4f5ed9f40c8ef4ee4ef06093e7f95",
     "status": "pass",
     "symbols": [
       "?OnProceduralGeomEvent@BeamProjectile@@QEAAXPEAVNiAVObject@@@Z"
@@ -102,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "2cb30ab217ccfe3dd6a03b86d47f1f88699403b424e44595481f56d48ac06fd6",
           "code_sections": 2,
-          "object_sha256": "c0504f711840ff89f897ba3e6efc3ac7df08afd1a7715d91990a8dabf3b622e6"
+          "object_sha256": "137a04eaad7d8ffe71f8d57094187fcd4ae86a5229c6e7546f30b7093d84491c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
-          "source_revision": "3f5e145b413afd3f1d5e3980af887261435c384b31862877e58bb26c0e0f5f5b"
+          "source_revision": "cebe1ca09991d5c438fb7cfbd6c0f00455a4f5ed9f40c8ef4ee4ef06093e7f95"
         },
         "symbol_map_sha256": "4224b7a7e110962b880ad8f97318dcd83da042ec04358a89d0cdd7fb3ee54fe5",
         "target": {
@@ -194,10 +199,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
-    "digest": "3f5e145b413afd3f1d5e3980af887261435c384b31862877e58bb26c0e0f5f5b",
+    "digest": "cebe1ca09991d5c438fb7cfbd6c0f00455a4f5ed9f40c8ef4ee4ef06093e7f95",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESContainer.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.h",
       "reconstruction/skyrim_shared/refs/TESObjectREFR.h"

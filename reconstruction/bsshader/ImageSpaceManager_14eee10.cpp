@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the constructor bodies in the header follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled in this unit's header
 // SPDX-License-Identifier: CC0-1.0
 // Labels: ImageSpaceManager_14eee10.h.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (short helper, reported by the origin check; CC0-1.0)
 // Adapted bodies: none
 // 0x14eee10 ImageSpaceManager::InitEffects
 // CI hash: 0x14eee10 ?InitEffects@ImageSpaceManager@@QEAAXXZ
@@ -11,25 +11,19 @@
 #include <cstddef>
 #include <cstdint>
 
-// Runs the allocator's one-time setup while it is still open.
-inline void SetUpMemoryManager()
-{
-    if (g_memoryManagerState != 2) {
-        g_memoryManager.SetUpOnce(&g_memoryManagerState);
-    }
-}
-
-// Hands out the allocator, ready for use.
-inline MemoryManager& GetMemoryManager()
-{
-    SetUpMemoryManager();
-    return g_memoryManager;
-}
-
-// Objects made in this unit are allocated with the allocator above.
+// Objects made in this unit come from the game's allocator.
 inline void* operator new(std::size_t a_size)
 {
-    return GetMemoryManager().Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
+
+// Makes a blur effect with its radius and its bright pass flag.
+inline ImageSpaceEffectBlur* MakeBlur(std::int32_t a_radius, bool a_brightPass)
+{
+    ImageSpaceEffectBlur* blur = new ImageSpaceEffectBlur();
+    blur->SetRadius(a_radius);
+    blur->SetBrightPass(a_brightPass);
+    return blur;
 }
 
 // Puts an effect or a shader under its number in the list.
@@ -64,17 +58,11 @@ void ImageSpaceManager::InitEffects()
 
     // Seven sizes of blur, each in three kinds; the names of their numbers call the second and third bright pass and non-HDR.
     for (int i = 0; i < 7; ++i) {
-        ImageSpaceEffectBlur* blur = new ImageSpaceEffectBlur();
-        blur->SetRadius(i + 1);
-        blur->SetBrightPass(false);
+        ImageSpaceEffectBlur* blur = MakeBlur(i + 1, false);
         effects.SetAt(Blur3 + i, blur);
-        blur = new ImageSpaceEffectBlur();
-        blur->SetRadius(i + 1);
-        blur->SetBrightPass(true);
+        blur = MakeBlur(i + 1, true);
         effects.SetAt(BlurBrightPass3 + i, blur);
-        blur = new ImageSpaceEffectBlur();
-        blur->SetRadius(i + 1);
-        blur->SetBrightPass(false);
+        blur = MakeBlur(i + 1, false);
         blur->SetHDR(false);
         effects.SetAt(BlurNonHDR3 + i, blur);
     }

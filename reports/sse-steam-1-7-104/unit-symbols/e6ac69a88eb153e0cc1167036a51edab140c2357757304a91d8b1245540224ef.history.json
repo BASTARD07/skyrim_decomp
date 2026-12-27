@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e6ac69a88eb153e0cc1167036a51edab140c2357757304a91d8b1245540224ef.json",
+  "versions": [
+    {
+      "sha256": "e6ac69a88eb153e0cc1167036a51edab140c2357757304a91d8b1245540224ef",
+      "base": null,
+      "added": [
+        "?TestSecondTriangleFaceContact@@YA_NPEAUTriangleSweep@@@Z",
+        "?TestSecondTriangleNormalCrossEdge0@@YA_NPEAUTriangleSweep@@@Z",
+        "?TestSecondTriangleNormalCrossEdge1@@YA_NPEAUTriangleSweep@@@Z",
+        "?FindFaceContactPoint@@YAXPEAUTriangleSweep@@AEBVNiPoint3@@1@Z",
+        "?g_number20cf200@@3MA",
+        "__xmm@80000000800000008000000080000000"
+      ]
+    }
+  ]
+}

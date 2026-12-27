@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1425b52cfdc81777ca148c06462369f62e649d51d8d24e906c5067c1ac0b05bd.json",
+  "versions": [
+    {
+      "sha256": "1425b52cfdc81777ca148c06462369f62e649d51d8d24e906c5067c1ac0b05bd",
+      "base": null,
+      "added": [
+        "?GetSupportingVertex@hkpConvexTransformShape@@UEBAXAEBUhkVector4@@AEAU2@@Z"
+      ]
+    }
+  ]
+}

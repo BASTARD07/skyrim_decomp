@@ -4,6 +4,7 @@
 // hkaSplineCompressedAnimation: EXE_RTTI
 // numFrames, numBlocks, maxFramesPerBlock, maskAndQuantizationSize, blockDuration, blockInverseDuration, frameDuration, blockOffsets, floatBlockOffsets, transformOffsets, floatOffsets, data, endian: CRASHLOGGER_PDB(59818@2026.10.24)
 // largest, previous, offset, i, Max, a_left, a_right, a_dataChunks, a_delta, a_frame, a_numDataChunks: GUESS(low)
+// Write16, a_value, a_buffer, WriteKnots, a_count, a_degree, a_knots: GUESS(low)
 #pragma once
 
 #include "hkaAnimation_bfba70.h"
@@ -12,6 +13,8 @@
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
 public:
+    static void Write16(std::uint16_t a_value, hkArray<std::uint8_t>& a_buffer);  // callee at 0xc4eba0
+    void WriteKnots(std::int32_t a_count, std::int32_t a_degree, const hkArray<float>& a_knots);
     void getDataChunks(std::uint32_t a_frame, float a_delta, DataChunk* a_dataChunks, std::int32_t a_numDataChunks) const override;  // 0A, at 0xc4d200, declared only
     std::int32_t GetMaxSizeOfCombinedDataChunks() const override;                                                                   // 0B, compared: 0xc4d290
 

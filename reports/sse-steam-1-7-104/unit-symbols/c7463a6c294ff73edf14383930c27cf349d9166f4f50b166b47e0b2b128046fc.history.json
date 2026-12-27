@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7463a6c294ff73edf14383930c27cf349d9166f4f50b166b47e0b2b128046fc.json",
+  "versions": [
+    {
+      "sha256": "c7463a6c294ff73edf14383930c27cf349d9166f4f50b166b47e0b2b128046fc",
+      "base": null,
+      "added": [
+        "??$quickSortRecursive@UIndexPair_c12350@@UPairOrder_c12350@@@hkAlgorithm@@YAXPEAUIndexPair_c12350@@HHUPairOrder_c12350@@@Z"
+      ]
+    }
+  ]
+}

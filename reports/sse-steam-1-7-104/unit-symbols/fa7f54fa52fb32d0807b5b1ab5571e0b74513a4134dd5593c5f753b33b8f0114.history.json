@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa7f54fa52fb32d0807b5b1ab5571e0b74513a4134dd5593c5f753b33b8f0114.json",
+  "versions": [
+    {
+      "sha256": "fa7f54fa52fb32d0807b5b1ab5571e0b74513a4134dd5593c5f753b33b8f0114",
+      "base": null,
+      "added": [
+        "__imp__strnicmp",
+        "__imp__stricmp",
+        "?Function159a0a0@@YA_NPEBD@Z",
+        "?Function159a260@@YA_NPEBD@Z",
+        "?gNamePrefixes@@3VNamePrefixList@@A",
+        "??_C@_00CNPNBAHC@@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?g_listedNames3699bd0@@3VPooledNameList159a0a0@@A",
+        "??1BSFixedString@@QEAA@XZ",
+        "?gOfficialPluginNames@@3PAPEBDA"
+      ]
+    }
+  ]
+}

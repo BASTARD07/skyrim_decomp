@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names; a Fallout 4 sibling declaration through hkbEventQueue.h).
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names; the sibling declarations through hkbEventQueue.h and hkBool.h).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbSenseHandleModifier: EXE_RTTI; the RTTI name of the vtable that holds this Clone
@@ -9,9 +9,13 @@
 // Update, a_context, a_timestep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 5 of hkbNode
 // hkbEventProperty, hkbContext: from hkbEventQueue.h, labelled there
 // hkbSenseHandleModifier::hkbSenseHandleModifier (copy constructor): GUESS(low); not reconstructed here
+// UpdateOutput: GUESS(low); as declared in hkbSenseHandleModifier_b17b70.h
+// ClearOutput: GUESS(low); resets the output when no handle should be reported
+// hkBool: declared and labelled in hkBool.h
 #pragma once
 
 #include "hkbModifier.h"
+#include "hkBool.h"
 #include "hkArray.h"
 #include "hkbEventQueue.h"
 #include "hkVector4.h"
@@ -48,6 +52,8 @@ public:
     hkbSenseHandleModifier(const hkbSenseHandleModifier& a_rhs) noexcept;
 
     hkbSenseHandleModifier* Clone() const;
+    inline void ClearOutput();
+    void UpdateOutput();  // compared: 0xb18b80
     void Update(const hkbContext& a_context, float a_timestep);  // virtual, slot 5; compared: 0xb17860
 
     hkbHandle                            handle;                              // 50
@@ -66,7 +72,7 @@ public:
     std::int8_t                          sensingMode;                         // D4
     bool                                 extrapolateSensorPosition;           // D5
     bool                                 keepFirstSensedHandle;               // D6
-    bool                                 foundHandleOut;                      // D7
+    hkBool                               foundHandleOut;                      // D7
     float                                timeSinceLastModify;                 // D8
     std::int32_t                         rangeIndexForEventToSendNextUpdate;  // DC
 };
