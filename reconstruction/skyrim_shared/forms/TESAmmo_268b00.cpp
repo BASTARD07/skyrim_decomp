@@ -98,7 +98,7 @@ bool TESAmmo::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);  // the file keeps its numbers in the other byte order
             }
-            StoreFormID(pickupSound, soundID);
+            FormIDStorage::Store(pickupSound, soundID);
             break;
         }
         case kZNAM:
@@ -108,7 +108,7 @@ bool TESAmmo::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);
             }
-            StoreFormID(putdownSound, soundID);
+            FormIDStorage::Store(putdownSound, soundID);
             break;
         }
         case kDESC:
