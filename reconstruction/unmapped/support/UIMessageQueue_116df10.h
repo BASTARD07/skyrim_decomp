@@ -4,9 +4,12 @@
 // UIMessageQueue_116df10, UIMessage116df10, StaticQueue116df10: STANDIN GUESS(low); for UIMessageQueue, UIMessage and BSTCommonStaticMessageQueue.
 // UIMessageQueue, UIMessage, BSTCommonStaticMessageQueue, menu, type, data, isPooled, messages, messagePool, poolUsed, IUIMessageData, numEntries, pushIdx, popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTMessageQueue: EXE_RTTI
+// PoolTable116df10::ClearEach (traversal): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_2_f4.cpp:164 via BSPathEventManager_1211750.cpp
+// Adapted bodies: ClearEach follows that unit and its traversal of occupied entries.
 // MessageQueueBase116df10: STANDIN GUESS(low); the view in KinectMenu_5b83f0.h declares an out-of-line destructor, but the queue here needs no separate cleanup.
 // Push, TryPush, Pop, TryPop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots follow skyrim/interface/KinectMenu_5b83f0.h
-// MessageDataPool116df10, dataPools, queueSlots, lockWords, unk348, T, entry, remaining, PoolTable116df10, ClearEach, visit, a_pool, Visitor: GUESS(low)
+// MessageDataPool116df10, dataPools, queueSlots, lockWords, unk348, T, entry, remaining, PoolTable116df10, visit, a_pool, Visitor: GUESS(low)
 // BSTArray, BSFixedString, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTScatterTableBase: declared and labelled in the included headers
 #pragma once
 

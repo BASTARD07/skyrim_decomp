@@ -26,7 +26,7 @@ PlainText13768e0 EscapedText13768e0::Unescape() const
             }
             escaped = false;
             plain = ResolveEscape(character);
-        } else if (character == 0x5C) {
+        } else if (character == '\\') {
             escaped = true;
             continue;
         } else {

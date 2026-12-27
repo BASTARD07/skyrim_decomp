@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject, NiNode, NiRTTI, GetRTTI, AsNode, children: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceNode197aa0, Model197aa0, Form197aa0, FormTable197aa0, Function197aa0, Functionfc8fe0, g_rtti3327880, g_formTable219ded8, IsKind, GetPath, formID, model, flags, unk*: GUESS(low)
-// QueuedEntryHandle, ModelArgs_25f240: from the included headers, labelled there
+// NiRefObject, QueuedEntryHandle, ModelArgs_25f240: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../gamebryo/nimain/NiPointer.h"
 #include "../../skyrim_shared/forms/ModelArgs_25f240.h"
 #include "QueuedEntryHandle_beaf00.h"
 
@@ -20,11 +21,10 @@ struct NiRTTI
 
 class NiNode;
 
-class NiAVObject
+class NiAVObject : public NiRefObject
 {
 public:
-    virtual ~NiAVObject();                  // 00
-    virtual void          DeleteThis();     // 01
+    // Slots 00 and 01 are inherited from NiRefObject.
     virtual const NiRTTI* GetRTTI() const;  // 02
     virtual NiNode*       AsNode();         // 03
 
@@ -39,7 +39,7 @@ public:
         return false;
     }
 
-    std::uint8_t unk008[0x108];  // 008
+    std::uint8_t unk010[0x100];  // 010
 };
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
