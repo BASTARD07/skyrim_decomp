@@ -2,7 +2,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function1179d20, Type1179d20, name1179d20, parent1179d20, g_type1179d20, Object1179d20, UnknownA1179d20, UnknownB1179d20, GetType1179d20, unknown1179d20, related1179d20, HasType1179d20, FindType1179d20: GUESS(low)
-// type: GUESS(low)
 #pragma once
 
 #include <cstdint>
