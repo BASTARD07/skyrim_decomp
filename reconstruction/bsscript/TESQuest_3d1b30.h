@@ -19,7 +19,7 @@
 // Slot01 to Slot0D, unk*: GUESS(low)
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
 // GetItem, SaveEach: GUESS(low)
-// unk18, unk1A, unk1F, unk20, form, unk00, unk08, unk10, unk1E, unk14, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_flags, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_bit, a_array, a_size, a_index, a_data, a_elemSize, a_form, a_count, a_position, a_functor, a_start, a_last, a_current, a_other, count: GUESS(low)
+// unk18, unk1A, unk1F, unk20, form, unk00, unk08, unk10, unk1E, unk14, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_flags, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_bit, a_array, a_size, a_index, a_data, a_elemSize, a_form, a_count, a_position, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state: GUESS(low)
 // BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList_183cb0.h, labelled there
 // BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
