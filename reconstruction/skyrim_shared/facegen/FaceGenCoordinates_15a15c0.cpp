@@ -25,6 +25,7 @@ extern template void std::vector<char>::resize(std::size_t);
 // noinline: 0x15a1ad0 calls the library's function at 0x10d1b0 for the characters of the message
 extern template std::string& std::string::assign(const char*, std::size_t);
 
+// Gives a matrix its two sizes and room for all elements.
 inline void ResizeMatrix(FR2MatrixVTC<float>& a_matrix, int a_rows, int a_columns)
 {
     a_matrix.numRows = a_rows;
@@ -32,6 +33,7 @@ inline void ResizeMatrix(FR2MatrixVTC<float>& a_matrix, int a_rows, int a_column
     a_matrix.m_data.resize(a_rows * a_columns);
 }
 
+// The element in a row and column; the rows stand one after the other.
 inline float& Element(FR2MatrixVTC<float>& a_matrix, std::size_t a_row, std::size_t a_column)
 {
     const std::size_t index = a_row * a_matrix.numCols + a_column;

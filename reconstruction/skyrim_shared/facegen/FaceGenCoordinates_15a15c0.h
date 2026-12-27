@@ -3,12 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // fanReadFgFromBuffer, egmKey, egtKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FaceGenCoordinates: STANDIN GUESS(low); FaceGenCoordinateFile_15a1240.h declares the class without its members
-// coefficients, details, image, BufferCursor, SumOfSquares, a_matrix, a_buffer, a_coordinates, kBufferTooShort, StrCompare15a990c, a_left, a_right: GUESS(low); the last four as in the matched units of 0x15a4240 and 0x593320
+// row, column, sum, value, coefficients, details, image, BufferCursor, SumOfSquares, a_matrix, a_buffer, a_coordinates, kBufferTooShort, StrCompare15a990c, a_left, a_right: GUESS(low); the last four as in the matched units of 0x15a4240 and 0x593320
 // Function15a15c0, kCoordinateMark: from FaceGenCoordinateFile_15a1240.h, labelled there
 // FaceGenDetail, scale, inverseLength: from FaceGenDetail_15a36f0.h, labelled there
 // Function15a42f0: from FreeFunction_15a1470.h, labelled there
 // FR2MatrixVTC, FR2MatrixVTC::At, numRows, numCols: from FR2MatrixVTC_15a4970.h, labelled there
-// row, column, sum, value: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp and src/f4global/f4g_14292fa90.cpp hold the same two functions (CC0-1.0)
 // Adapted bodies: Function15a15c0, fanReadFgFromBuffer, ReadFromBuffer, ResizeMatrix, Element from these two files; SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
 #pragma once
