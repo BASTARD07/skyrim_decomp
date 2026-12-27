@@ -74594,6 +74594,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `gamebryo/nimain/NiCamera_ef0df0` | `NiCamera::Functionef0df0` (GUESS) | `sse-steam-1-7-104` / `0xef0df0` / 437 | `o2-fpfast` | `reports/sse-steam-1-7-104/0xef0df0.json` | matched | full | - |
 | `gamebryo/nimain/NiCamera_ef0fb0` | `NiCamera::Functionef0fb0` (GUESS) | `sse-steam-1-7-104` / `0xef0fb0` / 448 | `o2-fpfast` | `reports/sse-steam-1-7-104/0xef0fb0.json` | matched | full | - |
 | `gamebryo/nimain/NiCamera_ef1180` | `NiCamera::Functionef1180` (GUESS) | `sse-steam-1-7-104` / `0xef1180` / 380 | `o2-fpfast` | `reports/sse-steam-1-7-104/0xef1180.json` | matched | full | - |
+| `gamebryo/nimain/NiCamera_ef1310` | `NiCamera::Functionef1310` (GUESS) | `sse-steam-1-7-104` / `0xef1310` / 1100 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0xef1310.json` | matched | full | - |
 | `gamebryo/nimain/NiCamera` | `NiCamera::UpdateWorldData` (COMMUNITY) | `sse-steam-1-7-104` / `0xef1770` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xef1770.json` | matched | full | open |
 | `gamebryo/nimain/NiCamera_ef17a0` | `NiCamera::Functionef17a0` (GUESS) | `sse-steam-1-7-104` / `0xef17a0` / 420 | `o2-fpfast` | `reports/sse-steam-1-7-104/0xef17a0.json` | matched | full | - |
 | `gamebryo/nimain/NiCamera` | `NiCamera::UpdateWorldBound` (COMMUNITY) | `sse-steam-1-7-104` / `0xef1950` / 37 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xef1950.json` | matched | full | open |
