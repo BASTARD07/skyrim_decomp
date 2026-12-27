@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the sibling).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the sibling).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -9,13 +9,14 @@
 
 #include <string.h>
 
+// Lists the model files in the folder of the named file below the mesh folder; gives nothing when the name has no folder.
 BSSimpleList<const char*>* ModelLoader::BuildNIFFileList(const char* a_baseFilename)
 {
     char searchName[260];
 
     strcpy_s(searchName, 0x104u, g_meshesFolder);
     strcat_s(searchName, 0x104u, a_baseFilename);
-    char* result = strrchr(searchName, '\\');
+    char* result = strrchr(searchName, kPathSeparator);
     if (!result)
         return nullptr;
 

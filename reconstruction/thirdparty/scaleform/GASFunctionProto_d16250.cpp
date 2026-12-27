@@ -5,7 +5,7 @@
 // 0xd16250 GASFunctionProto::GASFunctionProto
 // CI hash: 0xd16250 ??0GASFunctionProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@_N@Z
 // Adapted bodies: none
-#include "FreeFunction_d16250.h"
+#include "GASFunctionProto_d16250.h"
 
 // Builds the object part and links the constructor function, then adds the prototype's functions as read-only members
 // when the caller asks for them.

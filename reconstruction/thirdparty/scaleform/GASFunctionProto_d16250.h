@@ -6,7 +6,7 @@
 // NameFunction, MemberFlags, AddFunctionsd13360, kReadOnly: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
 #pragma once
 
-#include "../../thirdparty/scaleform/GASGlobalContext_d28d60.h"
+#include "GASGlobalContext_d28d60.h"
 
 // The functions of the function class's prototype object.
 extern const NameFunction g_functions1a283d0[];

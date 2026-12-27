@@ -1,13 +1,13 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; EXE_RTTI; the pinned image listing; FO3 and FO4 sibling resemblances named in the header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace: EXE_RTTI
 // TESObjectREFR::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the world space of the parent cell.
 // TESObjectREFR::sub_140586440: CRASHLOGGER_PDB(59818@2026.10.24)
-// ReportProblem21fe70, g_noParentCellFormat, unk08, unk18, TestBit: GUESS(low); Slot01 to Slot31
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422; TestBit resembles that helper, found by the similarity scan after drafting (the upstream body was not opened while drafting and nothing was adapted from it).
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0); TestBit resembles that helper, found the same way; nothing was adapted from it.
+// ReportProblem21fe70, g_noParentCellFormat, unk08, unk18, formFlags, formID, parentCell, a_flags, a_bit, a_ref, format, result, cell: GUESS(low); Slot01 to Slot31
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422; TestBit resembles that helper, found by the similarity scan after drafting (the upstream body was not opened while drafting and nothing was adapted from it).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0); TestBit resembles that helper, found the same way; nothing was adapted from it.
 #pragma once
 
 #include <cstddef>

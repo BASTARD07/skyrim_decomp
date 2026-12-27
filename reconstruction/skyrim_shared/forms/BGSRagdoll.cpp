@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community declarations; EXE_RTTI; the pinned image listing; FO3 sibling helper named in the .cpp; labelled there: skyrim_shared/forms/TESForm.h).
 // 0x39e610 BGSRagdoll::InitItemImpl
 // CI hash: 0x39e610 ?InitItemImpl@BGSRagdoll@@UEAAXXZ
 // Code origin: original body from the pinned image listing; names and declarations follow CommonLibSSE-NG, except TestBit, which is close to the sibling helper named below
@@ -13,12 +13,14 @@
 
 namespace
 {
+    // Tells whether the bit of this index is set in the flag word.
     inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     {
         return ((a_flags >> a_bit) & 1) != 0;
     }
 }
 
+// Once per form: turns the two stored form ids into the body part data and the actor base they name.
 void BGSRagdoll::InitItemImpl()
 {
     if (!TestBit(formFlags, 3)) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary analysis of the pinned image listing; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; EXE_RTTI; the pinned image listing; FO3 and FO4 sibling resemblances named in the header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,7 +10,7 @@
 // Guess: the parent a reference is saved under. It prefers the world space, falls back to the
 // parent cell, and warns when neither is available.
 // BUG: original reads the form id and calls the editor-id virtual through a_ref also when a_ref is null.
-// NOTE: original differs from the CrashLogger prototype (a thiscall returning nothing): the code takes the reference in
+// NOTE: original differs from the published prototype (a thiscall returning nothing): the code takes the reference in
 // the first argument register and hands the parent back to its caller, so it is declared static and returns a form.
 TESForm* TESObjectREFR::sub_140586440(TESObjectREFR* a_ref)
 {

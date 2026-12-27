@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; labelled there: unmapped/support/FreeFunction_6e54d0.h, FreeFunction_ec1d30.h, FreeFunction_ec1dd0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Job_Ragdoll_post_physics: CRASHLOGGER_PDB(59818@2026.10.24)
