@@ -5,6 +5,7 @@
 // hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveEntity, hkQueue, Dequeue, _data, _capacity, _head, _tail, _elementsInUse, hkpGunListener, Unk00, Unk01, Unk02, Unk03, BodyRemoved, QuitGun, unk10, listeners, unk38, addedBodies: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpBallGun (hkpFirstPersonGun)
+// Notify, a_position, a_target: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,6 +56,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void BodyRemoved(hkpEntity* a_body);
+    virtual void Notify(const hkVector4& a_position, const hkVector4* a_target);
 };
 
 class hkpBallGun : public hkReferencedObject
