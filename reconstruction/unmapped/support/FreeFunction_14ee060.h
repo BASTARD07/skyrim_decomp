@@ -1,22 +1,22 @@
-// Source exposure: mixed (pinned image listing; bscore/AutoMemContext.h).
-// Code origin: original reconstruction from the pinned image listing; uses AutoMemContext from bscore/AutoMemContext.h.
+// Source exposure: mixed (pinned image listing; bscore/AutoMemContext.h; unmapped/support/FreeFunction_1554fe0.h).
+// Code origin: original reconstruction from the pinned image listing; uses AutoMemContext from bscore/AutoMemContext.h and the texture slot from unmapped/support/FreeFunction_1554fe0.h.
 // SPDX-License-Identifier: CC0-1.0
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// TextureSlot1554fe0: from unmapped/support/FreeFunction_1554fe0.h, labelled there
 // Function14ee060, ImageSpaceTexture_14ee060, ImageSpaceEffect_14ee060, RenderParam_14ee060, EffectManager_14ee060: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "FreeFunction_1554fe0.h"
 #include "bscore/AutoMemContext.h"
 
 struct ImageSpaceTexture_14ee060
 {
     // Initializes an unbound image-space texture handle with default filter settings.
     inline ImageSpaceTexture_14ee060() :
-        texture00(nullptr),
-        index08(-1),
-        field0C(0u),
+        slot00{nullptr, -1, 0},
         field10(0u),
         field14(0u),
         flag18(false)
@@ -27,13 +27,12 @@ struct ImageSpaceTexture_14ee060
 
     void Init_1554f40(std::uint32_t a_id);  // callee: 0x1554f40
 
-    void*        texture00;  // 00
-    std::int32_t index08;    // 08
-    std::int32_t field0C;    // 0C
-    std::int32_t field10;    // 10
-    std::int32_t field14;    // 14
-    bool         flag18;     // 18
+    TextureSlot1554fe0 slot00;   // 00
+    std::int32_t       field10;  // 10
+    std::int32_t       field14;  // 14
+    bool               flag18;   // 18
 };
+static_assert(offsetof(ImageSpaceTexture_14ee060, field10) == 0x10, "ImageSpaceTexture_14ee060::field10 offset");
 static_assert(offsetof(ImageSpaceTexture_14ee060, flag18) == 0x18, "ImageSpaceTexture_14ee060::flag18 offset");
 static_assert(sizeof(ImageSpaceTexture_14ee060) == 0x20, "ImageSpaceTexture_14ee060 size");
 

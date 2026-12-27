@@ -16,9 +16,8 @@ void Function14ee6d0(EffectManager_14ee060* a_self, std::uint32_t a_effectIndex,
     ImageSpaceTexture_14ee060 texA;
     ImageSpaceTexture_14ee060 texB;
     ImageSpaceTexture_14ee060 texC;
-    // The texture handle begins with the reference and the two numbers of the slot that the setter takes.
-    Function1554fe0(reinterpret_cast<TextureSlot1554fe0*>(&texA), a_sourceA);
-    Function1554fe0(reinterpret_cast<TextureSlot1554fe0*>(&texB), a_sourceB);
+    Function1554fe0(&texA.slot00, a_sourceA);
+    Function1554fe0(&texB.slot00, a_sourceB);
     texC.Init_1554f40(a_texIdC);
     if (effect) {
         effect->SetTexture_1554640(0u, &texC, 0u);

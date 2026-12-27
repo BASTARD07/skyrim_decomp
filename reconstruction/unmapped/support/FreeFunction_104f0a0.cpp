@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; FreeFunction_104e760.h).
+// Source exposure: mixed (the pinned image listing; FreeFunction_104e760.h; bshavok/hkConstraintCinfo.h for one constant, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the form and the types follow FreeFunction_104e760.h.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in the unit's header.
@@ -10,10 +10,12 @@
 
 #include <cstring>
 
-// Under a TLS and a write-lock guard, adds each queued item that has no world yet and whose bodies are set up to the world, releases every queued item and empties the queue.
+#include "../../bshavok/hkConstraintCinfo.h"
+
+// Under a TLS and a write-lock guard, adds to the world each queued item that has no world yet and whose two bodies, where present, have unk130 set, releases every queued item and empties the queue.
 void Function104f0a0(Self_104e760* a_self)
 {
-    TlsScopeGuard_104e760 tlsGuard(0x32);
+    TlsScopeGuard_104e760 tlsGuard(kConstraintMemoryContext);
 
     const std::uint32_t initialCount = a_self->countC6EC;
     if (initialCount == 0 || a_self->countC6F4 != 0) {
