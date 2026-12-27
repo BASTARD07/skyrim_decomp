@@ -8,10 +8,8 @@
 // g_quitToDesktopName197b878, UISaveLoadManager, UISaveLoadManager::RegisterCallbacks, g_uiSaveLoadManager31e0140: from skyrim/interface/UISaveLoadManager_9908a0.h, labelled there
 // TutorialMenu, TutorialMenu::GetButtonFromUserEvent: from skyrim/interface/Console_909ad0.h, labelled there
 // ModManagerData, ModManagerData::Request: from skyrim/interface/ModManagerData_9a7610.h, labelled there
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// Journal_SystemTab, Journal_SystemTab::Accept, Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: from skyrim/interface/Journal_SystemTab_9a74a0.h, labelled there
+// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there; Journal_SystemTab, Journal_SystemTab::Accept, Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: from skyrim/interface/Journal_SystemTab_9a74a0.h, labelled there
 // a_processor: GUESS(low)
-// Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
 #include "CallbackProcessor.h"

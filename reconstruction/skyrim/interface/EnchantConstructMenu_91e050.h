@@ -12,7 +12,6 @@
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // FxDelegateHandler: from skyrim/interface/IMenu.h, labelled there
 // CraftingSubMenus::EnchantConstructMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
 #include "CallbackProcessor.h"
