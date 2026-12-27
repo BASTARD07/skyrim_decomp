@@ -26,18 +26,19 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "30163846c21edae01c5c18cc891cf7d96385d1dd5e33e7b48cbf5babe60650f8",
+        "object_sha256": "b59a4cbfa977c5b2fe8451768c1c558b3fb1ba26c0d8a512ad7ae8f57bac52d3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkHeightFieldRayForwardingCollector_10d3820.cpp",
           "reconstruction/bshavok/hkHeightFieldRayForwardingCollector_10d3820.h",
-          "reconstruction/bshavok/hkVector4_b06940.h"
+          "reconstruction/bshavok/hkVector4_b06940.h",
+          "reconstruction/bshavok/hkpCdPoint.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "9faa4f620d98a5ba97f6c03aca1e6ecc6bc0b8c9",
+    "base_sha": "2c65817f5ce0a8d8060d2f1b11035f3c15f800a6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c409d690508225fb6e460447cff309dc3348f64e",
+    "head_sha": "f98a4d16d4327ee2a21f1c8a933834410d6eb081",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52006206830,
+    "run_id": 52082168725,
     "rva": "0x10d3820",
     "schema": 2,
-    "source_sha256": "2e70af8c3eadc17601f4f307be45106792d64251693a301b51a44f740e618b81",
+    "source_sha256": "ad785d940f816407f575b56fe323efe1cfcd3198e06ded23da80824918bf2326",
     "status": "pass",
     "symbols": [
       "?addRayHit@hkHeightFieldRayForwardingCollector@@UEAAXAEBUhkpCdBody@@AEBUhkpShapeRayCastCollectorOutput@@@Z"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "f3af0181fac066ab15ee78073bf751ecd133ad80426a488d4d60db70e1d633fa",
           "code_sections": 1,
-          "object_sha256": "30163846c21edae01c5c18cc891cf7d96385d1dd5e33e7b48cbf5babe60650f8"
+          "object_sha256": "b59a4cbfa977c5b2fe8451768c1c558b3fb1ba26c0d8a512ad7ae8f57bac52d3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkHeightFieldRayForwardingCollector_10d3820.cpp",
-          "source_revision": "2e70af8c3eadc17601f4f307be45106792d64251693a301b51a44f740e618b81"
+          "source_revision": "ad785d940f816407f575b56fe323efe1cfcd3198e06ded23da80824918bf2326"
         },
         "symbol_map_sha256": "aa55f75ecdc57fcd18ef6082bbaea7960bfbe23cf3cf64dda5cc4d8399a146b7",
         "target": {
@@ -176,12 +177,13 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkHeightFieldRayForwardingCollector_10d3820.cpp",
-    "digest": "2e70af8c3eadc17601f4f307be45106792d64251693a301b51a44f740e618b81",
+    "digest": "ad785d940f816407f575b56fe323efe1cfcd3198e06ded23da80824918bf2326",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkHeightFieldRayForwardingCollector_10d3820.cpp",
       "reconstruction/bshavok/hkHeightFieldRayForwardingCollector_10d3820.h",
-      "reconstruction/bshavok/hkVector4_b06940.h"
+      "reconstruction/bshavok/hkVector4_b06940.h",
+      "reconstruction/bshavok/hkpCdPoint.h"
     ]
   },
   "submitter": "awarebayes",
