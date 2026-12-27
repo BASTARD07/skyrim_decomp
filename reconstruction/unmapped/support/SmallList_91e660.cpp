@@ -5,7 +5,7 @@
 // 0x91e660 List6b7650<std::uint32_t,SmallStorage6b7650<12>>::Add
 // CI hash: 0x91e660 ?Add@?$List6b7650@IV?$SmallStorage6b7650@$0M@@@@@QEAAIAEBI@Z
 // Adapted bodies: none
-#include "List6b7650_91e660.h"
+#include "SmallList_91e660.h"
 
 // Appends a copy of a_value and returns its index, or kNoIndex6b7650 when the list has no room for it.
-template std::uint32_t List6b7650<std::uint32_t, SmallStorage6b7650<kInPlaceBytes91e660>>::Add(const std::uint32_t& a_value);
+template std::uint32_t SmallList::List::Add(const std::uint32_t& a_value);

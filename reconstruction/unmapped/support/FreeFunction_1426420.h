@@ -5,8 +5,7 @@
 // ConfigNode, childCount, children, textLength, type, Function13e6be0: from unmapped/support/FreeFunction_13f2020.h, labelled there
 // bnet, impl, FixedVector, clear, reserve, emplace_back: from unmapped/support/FixedVector_1404890.h, labelled there
 // FixedString, append, data: from unmapped/support/FixedString_1349f30.h, labelled there
-// HookAllocator12655f0: from std/HookAllocator12655f0.h, labelled there
-// GrowthAllocator: from unmapped/support/GrowthAllocator.h, labelled there
+// HookAllocator12655f0, GrowthAllocator: from std/HookAllocator12655f0.h and unmapped/support/GrowthAllocator.h, labelled there
 #pragma once
 
 #include <cstddef>
