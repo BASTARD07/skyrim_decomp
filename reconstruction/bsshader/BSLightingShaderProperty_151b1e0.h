@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; sibling decompilation code through NiNode_ee1330.h).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; sibling decompilation code through NiNode_ee1330.h; sibling symbol file fo4-pdb, names only; executable strings).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLightingShaderProperty, BSShaderProperty, NiAlphaProperty, BSGeometry, ShaderFlag value names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRenderPasses_ShadowMapOrMask, GetRenderPasses, RENDER_MODE, BSRenderPass, RenderPassArray, Clear, TrimAfter, MoveHeadToOtherArray, AppendNew, ReinitOrAppendNew, SetLights, BSShaderPropertyLightData, BSEffectShaderData, BSFadeNode, BSShaderAccumulator, ShadowSceneNode, GetShadowCasterLightArrayEntry, BSLight, IsShadowLight, BSShadowLight, GetIsFrustumLight, GetIsParabolicLight, GetIsOmniLight, GetPassExtraParam, BSLightingShaderMaterialBase: CRASHLOGGER_PDB(59818@2026.10.24)
-// IsHairDecal, SetLight, GetLights, GetCurrentFade, GetLandFade, GetShadowMapCount, GetUtilityTechnique, HasFlag27, AutoMemContext, depthPasses, currentDepthPasses, previousDepthPasses, g_* globals, AccumulationHint and Technique value names, kUnk*, Slot*, Unk_*, unk*: GUESS(low)
+// AutoMemContext: SYMBOLS(fo4-pdb)
+// IsHairDecal, SetLight, GetLights, GetCurrentFade, GetLandFade, GetShadowMapCount, GetUtilityTechnique, HasFlag27, depthPasses, currentDepthPasses, previousDepthPasses, g_* globals, AccumulationHint and Technique value names, kUnk*, Slot*, Unk_*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

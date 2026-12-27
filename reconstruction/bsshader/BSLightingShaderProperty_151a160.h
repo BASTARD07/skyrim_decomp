@@ -1,9 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; sibling decompilation code through NiNode_ee1330.h).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; sibling decompilation code through NiNode_ee1330.h; sibling symbol file fo4-pdb, names only; executable strings).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLightingShaderProperty, BSLightingShaderProperty::GetRenderPasses, BSShaderProperty, NiAlphaProperty, BSGeometry, ShaderFlagBit names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RENDER_MODE, kBloodDecalPass, BSRenderPass, RenderPassArray, Clear, TrimAfter, ReinitOrAppendNew, SetLights, CalculateActiveNonShadowCasterLights, BSShaderPropertyLightData, BSEffectShaderData, BSFadeNode, BSShaderAccumulator, ShadowSceneNode, BSShadowLight, BSLightingShaderMaterialBase, BSLightingShaderMaterialLandscape: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function14e7dd0, Function14e8420, Function14e8480, CountActiveShadowLights, GetUtilityTechnique, GetActiveLightMask, GetLightData, HasSnow, AutoMemContext, g_* globals, kUnk1B, a_isBloodDecalPass, AccumulationHint and Technique value names, Unk_*, unk*: GUESS(low)
+// AutoMemContext: SYMBOLS(fo4-pdb)
+// g_improvedSnow: OBSERVED; after the setting name in the executable
+// Function14e7dd0, Function14e8420, Function14e8480, CountActiveShadowLights, GetUtilityTechnique, GetActiveLightMask, GetLightData, HasSnow, g_* globals, kUnk1B, a_isBloodDecalPass, AccumulationHint and Technique value names, Unk_*, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

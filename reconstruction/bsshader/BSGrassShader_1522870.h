@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the executable's own strings; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiPoint3, NiColor, NiMatrix3, D3DXMATRIX, BSGrassShaderProperty, wavePeriod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGrassShader, SetupGeometry, BSRenderPass, shaderProperty, geometry, BSMultiStreamInstanceTriShape, instanceGroups, NiAVObject, NiTransform, NiLight, NiDirectionalLight, worldDir, BSLight, ShadowSceneNode, sunLight, Setting, D3DX functions: CRASHLOGGER_PDB(59818@2026.10.24)
 // GrassConstants members except shadowClampValue, g_windGrassMultiplier, g_shadowClampValue: OBSERVED; after the constant and setting names in the executable
 // BSGrassShaderProperty: EXE_RTTI
-// SetTransforms, EnsureScaleCount, scales, InstanceGroupArray, wavePeriod, previousWindTimer, GrassConstants, shadowClampValue, FloatArray, ConstantGroup, constantGroups, VertexShader, PixelShader, DeviceContext, MappedBuffer, Renderer, Allocate, Function15170c0, flag names, slot names, other g_* globals, unk*: GUESS(low)
+// SetTransforms, EnsureScaleCount, scales, InstanceGroupArray, previousWindTimer, GrassConstants, shadowClampValue, FloatArray, ConstantGroup, constantGroups, VertexShader, PixelShader, DeviceContext, MappedBuffer, Renderer, Allocate, Function15170c0, flag names, slot names, other g_* globals, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
