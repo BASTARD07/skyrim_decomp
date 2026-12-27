@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xb4a740 Mesh_b4a740::RebuildIndices
 // CI hash: 0xb4a740 ?RebuildIndices@Mesh_b4a740@@QEAAXH@Z
+// CrashLogger names 0xb4a740 with a generic Func11_ slot label; using Mesh_b4a740::RebuildIndices pending layout verification.
 #include "Mesh_b4a740.h"
 
 // Resizes indices based on grid dimensions, or clears and frees when mode is 6.
