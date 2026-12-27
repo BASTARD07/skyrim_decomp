@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; the creating statement follows the accepted CreatePathBuilder, names as labelled in the header.
 // CombatPathingGoalPolicyFlankDistant: EXE_RTTI
 // NewCombatPathBuilder: GUESS(low)
-// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
+// BSTSmartPointer: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
 // CombatPathBuilder, CombatPathBuilderT, CombatPathBuilderStandard, CombatPathBuilderOpen, CombatPathingRequest, CombatPathingRequestGeneric, CombatPathingRequestMultiGoal, CombatPathingSearchPolicyStandard: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
 // CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicySearch, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyLocation, CombatPathingGoalPolicyStandard: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
 // CombatPathBuilderContext, Builder, Goal, Search, Request, a_request, a_context: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there

@@ -16,6 +16,7 @@ class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingGoalPolicyReturnToCombatArea;
 
+// Its own members, if it has any, are unknown; only a pointer to it is passed here.
 class CombatPathingRequestStandard : public CombatPathingRequest
 {
 };
