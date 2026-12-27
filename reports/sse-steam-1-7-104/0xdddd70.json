@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "02d8df384794071fdf85a850b986c88763e54522f6f6dd8702b852acf864d12f",
+        "object_sha256": "706a92cb19dce7d0a01fc17ed2b90bdadbbd289627ebfc0a06ab6f75afec0f89",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/FilterClassSetup.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xdddd70",
     "schema": 2,
-    "source_sha256": "7635578f91e55c503fa4550dbacea89e011b17018898160720aefd3a0862251c",
+    "source_sha256": "88c7cc7a5fa66c126f865be1718500e70db1002f630c2add342ad2b4a66c7c31",
     "status": "pass",
     "symbols": [
       "?RegisterBitmapFilterdddd70@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "6e70f28b58ee3f5a37a1e264b9523fe7d1334aa556bc52920b2ccb0330d36db1",
           "code_sections": 1,
-          "object_sha256": "02d8df384794071fdf85a850b986c88763e54522f6f6dd8702b852acf864d12f"
+          "object_sha256": "706a92cb19dce7d0a01fc17ed2b90bdadbbd289627ebfc0a06ab6f75afec0f89"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASBitmapFilterCtorFunction_dddd70.cpp",
-          "source_revision": "7635578f91e55c503fa4550dbacea89e011b17018898160720aefd3a0862251c"
+          "source_revision": "88c7cc7a5fa66c126f865be1718500e70db1002f630c2add342ad2b4a66c7c31"
         },
         "symbol_map_sha256": "afe2e6d4093137cadd3c684d8bba4da3f7b76d71d19aa6a238de1cdfbb30495c",
         "target": {
@@ -178,7 +178,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASBitmapFilterCtorFunction_dddd70.cpp",
-    "digest": "7635578f91e55c503fa4550dbacea89e011b17018898160720aefd3a0862251c",
+    "digest": "88c7cc7a5fa66c126f865be1718500e70db1002f630c2add342ad2b4a66c7c31",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/FilterClassSetup.h",

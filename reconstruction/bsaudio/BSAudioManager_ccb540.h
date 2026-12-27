@@ -15,6 +15,7 @@
 // ActiveSoundTable, capacity, freeCount, CountUsed: GUESS(low) STANDIN; a partial view of the table of active sounds, with only its two counters declared
 // NewMessage, kFlagRunning, kMaxDelay, kMaxAttenuation, kThousandths, g_audioLock3273958: GUESS(low)
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
+// SOUND_MSG::Unk5, SOUND_MSG::Unk6, SOUND_MSG::Unk7, SOUND_MSG::Unk26, SOUND_MSG::Unk30, SOUND_MSG::Unk48, BSAudioManager::Functionccb7e0, BSAudioManager::Functionccb8b0, BSAudioManager::Functionccb900, BSAudioManager::Functionccb950, BSAudioManager::Functionccc670, BSAudioManager::Functionccc830, BSAudioManager::Functionccca50: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,6 +42,9 @@ enum class SOUND_MSG
     Init = 1,
     Shutdown = 2,
     Play = 4,
+    Unk5 = 5,
+    Unk6 = 6,
+    Unk7 = 7,
     PlayAfter = 8,
     FadeIn = 10,
     SetVolume = 13,
@@ -51,9 +55,11 @@ enum class SOUND_MSG
     Unk22 = 22,
     Unk23 = 23,
     LoadForPlayback = 25,
+    Unk26 = 26,
     KillAll = 27,
     ReleaseSound = 28,
     RegisterMovingSound = 29,
+    Unk30 = 30,
     StopMovingSoundOnTarget = 31,
     Unk32 = 32,
     SetListenerPosition = 40,
@@ -63,6 +69,7 @@ enum class SOUND_MSG
     Unk45 = 45,
     Unk46 = 46,
     Unk47 = 47,
+    Unk48 = 48,
     Unk49 = 49,
     SetOutputModel = 50
 };
@@ -168,6 +175,15 @@ public:
 
     // Tells the audio thread which way the listener faces and which way is up.
     void SetListenerOrientation(const NiPoint3& a_front, const NiPoint3& a_top);  // compared: 0xcccea0
+
+    // Each sends one message about a sound, without a number or a payload.
+    void Functionccb7e0(std::uint32_t a_soundID);  // compared: 0xccb7e0
+    void Functionccb8b0(std::uint32_t a_soundID);  // compared: 0xccb8b0
+    void Functionccb900(std::uint32_t a_soundID);  // compared: 0xccb900
+    void Functionccb950(std::uint32_t a_soundID);  // compared: 0xccb950
+    void Functionccc670(std::uint32_t a_soundID);  // compared: 0xccc670
+    void Functionccc830(std::uint32_t a_soundID);  // compared: 0xccc830
+    void Functionccca50(std::uint32_t a_soundID);  // compared: 0xccca50
 
     // Plays a sound after a_delay milliseconds, at most ten seconds.
     void PlayAfter(std::uint32_t a_soundID, std::uint32_t a_delay);  // compared: 0xccb830

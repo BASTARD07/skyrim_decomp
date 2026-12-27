@@ -172,7 +172,8 @@ BANNED = (
     (re.compile(r"(?<![A-Za-z0-9_.])\.?\d[0-9A-Za-z_.]*'[0-9A-Za-z]"), "digit separator (')"),
     # A universal character name can spell any character of an identifier or literal in a way the
     # other rules do not read; nothing in a reconstruction needs one.
-    (re.compile(r'\\[uU]'), 'universal character name (\\u or \\U escape)'),
+    # An even run of backslashes before the `u` is escaped backslashes and a plain letter, as in "\\u".
+    (re.compile(r'(?<!\\)(?:\\\\)*\\[uU]'), 'universal character name (\\u or \\U escape)'),
 )
 # Allowed only with a justification comment on the same or the previous line, because they steer
 # code generation without changing what the code means; the Reviewer judges the justification.
