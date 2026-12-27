@@ -1,27 +1,28 @@
-// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
-// AIProcess, HighProcessData, MiddleHighProcessData, MiddleLowProcessData, ActorPackage, CachedValues, CachedValueData, DialogueResponse, ExtraSayToTopicInfo, TESQuest, DialogueItem, DetectionEvent, DetectionListener, QueuedDialogueType, QueuedItem, EquippedObject, Data208, ActorKnowledge, BGSAttackData, BGSAttackDataMap, BGSSaveLoadGame, BGSLoadFormBuffer, BGSLoadFormData, BGSLoadGameBuffer, ActionOutput, BGSActionData, TESActionData, IAnimationSetCallbackFunctor, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent, InventoryEntryData, InventoryChanges, ExtraDataList, TESForm, TESBoundObject, BGSListForm, BGSEquipSlot, TESTopic, TESTopicInfo, TESIdleForm, MagicItem, TESShout, TESPackage, BGSAction, TESActorBase, TESRace, TESObjectREFR, Actor, NiAVObject, BSFixedString, NiPoint3, AITimer, AITimeStamp, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what this function uses
-// x, y, z, timeStamp, aiTimer, timer, sourceFiles, formFlags, TESForm::formID, inGameFormFlags, formType, CachedValues::flags, ActorKnowledge::flags, BGSActionData::flags, phonemeTargets, InventoryEntryData::object, objectReference, extraList, race, changeFlags, cachedRadius, cachedWidth, cachedLength, cachedForwardLength, cachedDPS, cachedEyeLevel, cachedWalkSpeed, cachedRunSpeed, cachedJogSpeed, cachedFastWalkSpeed, booleanValues, actorValueCache, maxActorValueCache, responses, currentResponse, info, DialogueItem::topic, quest, speaker, extraData, unk18, next, actionValue, location, ref, ActionOutput::animEvent, ActionOutput::targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, hourPackageEvaluated, unk000, runOncePackage, deadDetectList, furniturePathPoint, lastSeenPosition, bleedoutAttacker, wardState, itemstoEquipUnequip, activeEffects, unk1D0, unk1F8, unk200, occupiedFurniture, unk20C, unk210, commandingActor, leftHand, furnitureIdle, unk230, currentPackageSpell, unk248, rightHand, bothHands, HighProcessData::unk270, lastIdlePlayed, unk290, currentFurnitureSubgraphID, unk298, unk29C, unk2A0, unk2A4, HighProcessData::unk2A8, unk2B0, bleedoutRate, unk2B8, maximumWardPower, unk2C0, alphaMult, scriptRefractPower, unk2D0, unk2E0, currentFurnitureMarkerID, unk2EC, unk2F8, MiddleHighProcessData::unk2FC, unk300, unk304, unk308, unk310, update3DModel, unk312, unk314, unk316, pickPocketed, summonedCreature, unk31E, unk31F, unk320, unk321, beenAttacked, doNoDamage, soulTrapped, unk326, unk327, unk328, preventCombat, unk32A, isFleeing, unk32C, hostileGuard, unk32E, unk32F, MiddleHighProcessData::unk330, inDeferredKill, voiceState, currentShout, currentShoutVariation, voiceTimeElapsed, voiceRecoveryTime, healthRegenDelay, staminaRegenDelay, magickaRegenDelay, unk028, lastExtDoorActivated, fadeState, fadeAlpha, fadeTrigger, headTrackTarget, headTracked, unk15E, headTrackTargetTimer, lastTarget, pathLookAtTarget, unk180, unk1E0, bumpTimer, bumpedState, takeBackTimer, unk208, knowledgeArray, queueofGreetings, attackData, unk278, unk294, clearTalkToListTimer, maxAlpha, checkToTalkTimer, unk2B4, unk2C8, leftWeaponLastPos, rightWeaponLastPos, greetActor, soundDelay, greetingTimer, exclusiveTimer, idleTimer, detectGreetTimer, breathTimer, voiceTimer, dyingTimer, awarePlayerTimer, unk344, currentProcessIdle, unk354, unk358, greetTopic, unk368, unk36C, unk370, unk378, numberGuardsPursuing, reEquipArmorTimer, detectionModifier, detectionModifierTimer, lightLevel, unk3C0, unk3D0, actorsGeneratedDetectionEvent, detectionListener, unk3E8, unk3F0, unk3F8, unk430, unk448, unk450, unk451, unk452, greetingPlayer, unk455, unk456, detectAlert, inCommandState, unk45A, unk45B, unk45C, unk45D, unk45E, isDualCasting, getPlantedExplosive, approachingAutoTeleportDoor, arrested, unk463, unk464, unk465, unk466, unk467, unk469, unk46A, deathDialogue, fistsDrawn, unk46D, unk46E, doorActivated, unk471, aggroRadiusStarted, middleLow, middleHigh, high, currentPackage, cachedValues, numberItemsActivate, genericLocations, essentialDownTimer, deathTime, trackedDamage, equippedForms, unk0B8, equippedObjects, unk100, unk108, unk120, unk128, unk130, unk134, lowProcessFlags, skippedTimeStampForPathing, ignoringCombat, LookupByID, SetGraphVariableFloat, Get3D2, GetVersion, ActionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess, HighProcessData, MiddleHighProcessData, MiddleLowProcessData, ActorPackage, ActorPackageData, BSExtraData, BaseExtraList, CachedValues, CachedValueData, DialogueResponse, ExtraSayToTopicInfo, TESQuest, DialogueItem, DetectionEvent, DetectionListener, QueuedDialogueType, QueuedItem, EquippedObject, Data208, ActorKnowledge, BGSAttackData, BGSAttackDataMap, BGSSaveLoadGame, BGSLoadFormBuffer, BGSLoadFormData, BGSLoadGameBuffer, ActionOutput, BGSActionData, TESActionData, IAnimationSetCallbackFunctor, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent, InventoryEntryData, InventoryChanges, ExtraDataList, TESForm, TESBoundObject, BGSListForm, BGSEquipSlot, TESTopic, TESTopicInfo, TESIdleForm, MagicItem, TESShout, TESPackage, BGSAction, TESActorBase, TESRace, TESObjectREFR, Actor, NiAVObject, BSFixedString, NiPoint3, AITimer, AITimeStamp, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what this function uses
+// x, y, z, packageLock, package, ActorPackage::data, ActorPackage::target, currentProcedureIndex, packageStartTime, modifiedPackageFlag, modifiedInterruptFlag, actorPackageFlags, preferredSpeed, BaseExtraList::data, presence, _extraData, bufferPosition, timeStamp, aiTimer, timer, sourceFiles, formFlags, TESForm::formID, inGameFormFlags, formType, CachedValues::flags, ActorKnowledge::flags, BGSActionData::flags, phonemeTargets, InventoryEntryData::object, objectReference, extraList, race, changeFlags, cachedRadius, cachedWidth, cachedLength, cachedForwardLength, cachedDPS, cachedEyeLevel, cachedWalkSpeed, cachedRunSpeed, cachedJogSpeed, cachedFastWalkSpeed, booleanValues, actorValueCache, maxActorValueCache, responses, currentResponse, info, DialogueItem::topic, quest, speaker, extraData, unk18, next, actionValue, location, ref, ActionOutput::animEvent, ActionOutput::targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, hourPackageEvaluated, unk000, runOncePackage, deadDetectList, furniturePathPoint, lastSeenPosition, bleedoutAttacker, wardState, itemstoEquipUnequip, activeEffects, unk1D0, unk1F8, unk200, occupiedFurniture, unk20C, unk210, commandingActor, leftHand, furnitureIdle, unk230, currentPackageSpell, unk248, rightHand, bothHands, HighProcessData::unk270, lastIdlePlayed, unk290, currentFurnitureSubgraphID, unk298, unk29C, unk2A0, unk2A4, HighProcessData::unk2A8, unk2B0, bleedoutRate, unk2B8, maximumWardPower, unk2C0, alphaMult, scriptRefractPower, unk2D0, unk2E0, currentFurnitureMarkerID, unk2EC, unk2F8, MiddleHighProcessData::unk2FC, unk300, unk304, unk308, unk310, update3DModel, unk312, unk314, unk316, pickPocketed, summonedCreature, unk31E, unk31F, unk320, unk321, beenAttacked, doNoDamage, soulTrapped, unk326, unk327, unk328, preventCombat, unk32A, isFleeing, unk32C, hostileGuard, unk32E, unk32F, MiddleHighProcessData::unk330, inDeferredKill, voiceState, currentShout, currentShoutVariation, voiceTimeElapsed, voiceRecoveryTime, healthRegenDelay, staminaRegenDelay, magickaRegenDelay, unk028, lastExtDoorActivated, fadeState, fadeAlpha, fadeTrigger, headTrackTarget, headTracked, unk15E, headTrackTargetTimer, lastTarget, pathLookAtTarget, unk180, unk1E0, bumpTimer, bumpedState, takeBackTimer, unk208, knowledgeArray, queueofGreetings, attackData, unk278, unk294, clearTalkToListTimer, maxAlpha, checkToTalkTimer, unk2B4, unk2C8, leftWeaponLastPos, rightWeaponLastPos, greetActor, soundDelay, greetingTimer, exclusiveTimer, idleTimer, detectGreetTimer, breathTimer, voiceTimer, dyingTimer, awarePlayerTimer, unk344, currentProcessIdle, unk354, unk358, greetTopic, unk368, unk36C, unk370, unk378, numberGuardsPursuing, reEquipArmorTimer, detectionModifier, detectionModifierTimer, lightLevel, unk3C0, unk3D0, actorsGeneratedDetectionEvent, detectionListener, unk3E8, unk3F0, unk3F8, unk430, unk448, unk450, unk451, unk452, greetingPlayer, unk455, unk456, detectAlert, inCommandState, unk45A, unk45B, unk45C, unk45D, unk45E, isDualCasting, getPlantedExplosive, approachingAutoTeleportDoor, arrested, unk463, unk464, unk465, unk466, unk467, unk469, unk46A, deathDialogue, fistsDrawn, unk46D, unk46E, doorActivated, unk471, aggroRadiusStarted, middleLow, middleHigh, high, currentPackage, cachedValues, numberItemsActivate, genericLocations, essentialDownTimer, deathTime, trackedDamage, equippedForms, unk0B8, equippedObjects, unk100, unk108, unk120, unk128, unk130, unk134, lowProcessFlags, skippedTimeStampForPathing, ignoringCombat, LookupByID, SetGraphVariableFloat, Get3D2, GetVersion, ActionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::LoadGame, AIProcess::SetEquippedHandItem, AIProcess::SetEquippedHandItemEntry, AIProcess::SetupSpecialIdle, AITimer::LoadGame, AITimeStamp::LoadGame, BGSLoadGameBuffer::LoadDataEndian, ExtraDataList::GetInventoryChanges, reservationSlot, avoidWaitTimer, allowRotation, hourLastProcessed, dateLastProcessed, WeaponAnimationLoadedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingStreamLoadGame: EXE_RTTI
 // ClearLipAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim_shared/refs/TESObjectREFR_2e0660.h labels it
-// GetAttackData, AddListener, LoadScriptObject, LoadScriptObjectEx, LoadVariableSizedValue, AddEquippedObject6eb1a0, ReadFormID, GetActor: GUESS(low); as merged units name them
-// data, KnowledgeEntry::formID, unk1B, unk20, attackDataMap, TESRace::flags, unk10C, AnimationSetEntry::object, unk00, unk48, unk88, unk08, unk04, QueuedDialogueType::topic, buffer, first, second, expiration, reference, type, priority, topicInfo, refCount, unk0C, unk44, knowledge, ActionSetCallback::animEvent, EventSetCallback::animEvent, ActionSetCallback::targetAnimEvent, unk14, unk2C, unk5C, ptr, process, source, target, idle, entry, actionIndex, finished, actor, unk10, caster, spell, unk0A0, unk0F4, unk190, unk1A8, animationSets, animationSetLock, weaponSetCallback, unk204, unk21C, unk238, MiddleHighProcessData::unk270, unk288, MiddleHighProcessData::unk2A8, unk2C4, HighProcessData::unk2FC, unk30A, unk313, unk315, unk31D, unk323, HighProcessData::unk330, unk331, unk333, unk004, unk0DC, reanimateData, unk0F0, unk164, unk1E4, unk214, unk260, unk2AC, unk2CC, unk2DA, idleTarget, unk37C, unk398, unk3AC, unk3B0, unk3B4, lipSynchAnim, unk3C4, unk3D4, unk3FA, unk3FC, unk438, unk44A, unk44C, unk44E, unk44F, unk458, unk468, unk473, unk05C, unk080, unk09C, unk110, unk137, unk13A, CachedValues::LoadGame, ActorPackage::LoadGame, DialogueItem::LoadGame, Data208::LoadGame, DetectionEvent::LoadGame, QueuedDialogueType::LoadGame, ActorKnowledge::LoadGame, ReanimateData::LoadGame, BGSAttackData::IncRefCount, ActorKnowledge::IncRefCount, BGSAttackData::DecRefCount, ActorKnowledge::DecRefCount, HasFaceGenHead, Function22a560, Function236bb0, QRefCount, Function2ef830, HasChange, LoadString, Load, Read11fe7f0, DeleteThis, HasListener, Function617dd0, Function7338f0, Function720cd0, IsLipSynching, GetIdleTarget, HeapObject, StringEntry, EmptyActorHandle, KnowledgeEntry, KnowledgeOrder, AnimationSetEntry, ActionReference, ActionSetCallback, EventSetCallback, ReanimateData, HeapArray, EquippedObjectArray, BSSimpleListActiveEffect, FreeArray, ReadForm, LoadForm, GetHandle, LoadHandle, LoadHandleItem, IsWaiting, SwapKnowledge, PartitionKnowledge, SortKnowledge71a980, SortKnowledge, kWeaponFormType, EmptyString17eed0, NoAttackEvent545380, CreateRefHandle, LoadActorHandle442b40, LoadObjectHandle17a940, LoadActiveEffects5bc3e0, LoadQueuedItems7340e0, SwapItemsce0f40, GetDefaultAction154440, gBGSSaveLoadGame, g_nullHandle219e55c, g_zeroPoint331c458, g_essentialDownTime20a9aa0, g_deltaTime3275608: GUESS(low)
-// a_size, Event, HasFlag, Order, T, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, Unk_35, Unk_36, Unk_37, Unk_38, Unk_39, Unk_3A, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_67, Unk_68, Unk_69, Unk_6A, Unk_6B, Unk_6C, Unk_6D, Unk_6E, Unk_6F, Unk_71, Unk_72, Unk_73, Unk_74, Unk_75, Unk_76, Unk_77, Unk_78, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82, Unk_83, Unk_84, Unk_85, Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_94, Unk_95, Unk_96, Unk_97, Unk_98, Unk_99, Unk_9A, Unk_9B, Unk_9C, Unk_9D, Unk_9E, Unk_9F, Unk_A0, Unk_A1, Unk_A2, Unk_A3, Unk_A4, Unk_A5, Unk_A6, Unk_A7, Unk_A8, Unk_A9, Unk_AA, Unk_AB, Unk_AC, Unk_AD, Unk_AE, Unk_AF, Unk_B0, Unk_B1, Unk_B2, Unk_B3, Unk_B4, Unk_B5, Unk_B6, Unk_B7, Unk_B8, Unk_B9, Unk_BA, Unk_BB, Unk_BC, Unk_BD, Unk_BE, Unk_BF, Unk_C0, Unk_C1, Unk_C2, Unk_C3, Unk_C4, Unk_C5, Unk_C6, Unk_C7, Unk_C8, Unk_C9, Unk_CA, Unk_CB, Unk_CC, Unk_CD, Unk_CE, Unk_CF, Unk_D0, Unk_D1, action, alignment, ammoEntry, anim, array, attackEvent, attackMap, attacker, avoidCount, bothHandsValue, callback, checkConditions, count, created, deadCount, done, effects, entries, equippedCount, event, flag, form, get, greeting, greetingCount, guard, hadLipSynch, handle, hasCachedValues, hasCallback, hasDetectionEvent, hasEvent, hasGreetTopic, held, highContext, i, inLeftHand, index, inventory, isAfter, item, items, kind, knowledgeCount, last, leftEntry, leftItem, listener, loadedActor, locationCount, lock, low, memoryContext, middle, middleContext, model, name, order, other, owner, pivot, place, queuedCount, restoreIdle, rightEntry, rightItem, size, skip, skipCreate, skipLoad, skipStop, slot, state, stream, text, unknown, unused, unused2, unusedHandle, value, worn, wornEntry: GUESS(low) STANDIN; placeholder names
-// BSIntrusiveRefCounted, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// GetAttackData, AddListener, LoadScriptObject, LoadScriptObjectEx, LoadVariableSizedValue, AddEquippedObject6eb1a0, ReadFormID, GetActor, Function22a560, Function617dd0, EmptyString17eed0, LoadActorHandle442b40, LoadReferenceHandle17a940: GUESS(low); as merged units name them; their headers declare TESForm, BGSLoadGameBuffer or BSFixedString anew and cannot stand beside this one
+// data, node, weaponEntry, BGSLoadGameBuffer::unk18, unk1C, ReferencePtr, Acquire, GetSetCallback, EmptyHandle, Clear, KnowledgeEntry::formID, unk1B, unk20, attackDataMap, TESRace::flags, unk10C, AnimationSetEntry::object, unk00, unk48, unk88, unk08, unk04, QueuedDialogueType::topic, buffer, first, second, expiration, reference, type, priority, topicInfo, refCount, unk0C, unk44, knowledge, ActionSetCallback::animEvent, EventSetCallback::animEvent, ActionSetCallback::targetAnimEvent, unk14, unk2C, unk5C, ptr, process, source, target, idle, entry, actionIndex, finished, actor, unk10, caster, spell, unk0A0, unk0F4, unk190, unk1A8, animationSets, animationSetLock, weaponSetCallback, unk204, unk21C, unk238, MiddleHighProcessData::unk270, unk288, MiddleHighProcessData::unk2A8, unk2C4, HighProcessData::unk2FC, unk30A, unk313, unk315, unk31D, unk323, HighProcessData::unk330, unk331, unk333, unk004, unk0DC, reanimateData, unk0F0, unk164, unk1E4, unk214, unk260, unk2AC, unk2CC, unk2DA, idleTarget, unk37C, unk398, unk3AC, unk3B0, unk3B4, lipSynchAnim, unk3C4, unk3D4, unk3FA, unk3FC, unk438, unk44A, unk44C, unk44E, unk44F, unk458, unk468, unk473, unk05C, unk080, unk09C, unk110, unk137, unk13A, CachedValues::LoadGame, ActorPackage::LoadGame, DialogueItem::LoadGame, Data208::LoadGame, DetectionEvent::LoadGame, QueuedDialogueType::LoadGame, ActorKnowledge::LoadGame, ReanimateData::LoadGame, BGSAttackData::IncRefCount, ActorKnowledge::IncRefCount, BGSAttackData::DecRefCount, ActorKnowledge::DecRefCount, HasFaceGenHead, Function236bb0, QRefCount, Function2ef830, HasChange, LoadString, Load, DeleteThis, HasListener, Function7338f0, Function720cd0, IsLipSynching, GetIdleTarget, HeapObject, StringEntry, KnowledgeEntry, KnowledgeOrder, AnimationSetEntry, ActionSetCallback, EventSetCallback, ReanimateData, HeapArray, EquippedObjectArray, BSSimpleListActiveEffect, FreeArray, ReadForm, LoadForm, GetHandle, LoadHandle, LoadHandleItem, IsWaiting, SwapKnowledge, PartitionKnowledge, SortKnowledge71a980, SortKnowledge, kWeaponFormType, NoAttackEvent545380, CreateRefHandle, LoadActiveEffects5bc3e0, LoadQueuedItems7340e0, GetDefaultAction154440, gBGSSaveLoadGame, g_nullHandle219e55c, g_zeroPoint331c458, g_essentialDownTime20a9aa0, g_deltaTime3275608: GUESS(low)
+// a_ptr, a_rhs, a_size, set, Event, HasFlag, Order, T, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, Unk_35, Unk_36, Unk_37, Unk_38, Unk_39, Unk_3A, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_67, Unk_68, Unk_69, Unk_6A, Unk_6B, Unk_6C, Unk_6D, Unk_6E, Unk_6F, Unk_71, Unk_72, Unk_73, Unk_74, Unk_75, Unk_76, Unk_77, Unk_78, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82, Unk_83, Unk_84, Unk_85, Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_94, Unk_95, Unk_96, Unk_97, Unk_98, Unk_99, Unk_9A, Unk_9B, Unk_9C, Unk_9D, Unk_9E, Unk_9F, Unk_A0, Unk_A1, Unk_A2, Unk_A3, Unk_A4, Unk_A5, Unk_A6, Unk_A7, Unk_A8, Unk_A9, Unk_AA, Unk_AB, Unk_AC, Unk_AD, Unk_AE, Unk_AF, Unk_B0, Unk_B1, Unk_B2, Unk_B3, Unk_B4, Unk_B5, Unk_B6, Unk_B7, Unk_B8, Unk_B9, Unk_BA, Unk_BB, Unk_BC, Unk_BD, Unk_BE, Unk_BF, Unk_C0, Unk_C1, Unk_C2, Unk_C3, Unk_C4, Unk_C5, Unk_C6, Unk_C7, Unk_C8, Unk_C9, Unk_CA, Unk_CB, Unk_CC, Unk_CD, Unk_CE, Unk_CF, Unk_D0, Unk_D1, action, alignment, anim, array, attackEvent, attackMap, attacker, avoidCount, bothHandsValue, callback, checkConditions, count, created, deadCount, done, effects, entries, equippedCount, event, flag, form, get, greeting, greetingCount, guard, hadLipSynch, handle, hasCachedValues, hasCallback, hasDetectionEvent, hasEvent, hasGreetTopic, highContext, i, inLeftHand, index, inventory, isAfter, item, items, kind, knowledgeCount, last, leftEntry, leftItem, listener, loadedActor, locationCount, lock, low, memoryContext, middle, middleContext, model, name, order, other, owner, pivot, place, queuedCount, restoreIdle, rightEntry, rightItem, size, skip, skipCreate, skipLoad, skipStop, slot, state, stream, text, unknown, unused, unused2, unusedHandle, value, worn, wornEntry: GUESS(low) STANDIN; placeholder names
+// BSIntrusiveRefCounted, BSSpinLock, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in an included header
 // BSTArray, BSTArrayHeapAllocator: EXE_RTTI; declared in an included header
 // FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there; QItems, QSize, SetSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
 // AddHead: from bscore/BSSimpleList.h, labelled there
 // Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // ACTIONPRIORITY, kTry: from skyrim/ai/ActionInput_6a4840.h, labelled there
-// MemoryContextScope, Owner72bae0, Owner72bae0::Function72bae0: GUESS(low); declared in the included header
-// Entry246fe0, Function246fe0: GUESS(low) STANDIN; declared in the included header
+// MemoryContextScope, Functionce0f40, Owner72bae0, Owner72bae0::Function72bae0, point1, point2: GUESS(low); declared in the included header
+// BSPathingAvoidNode, BSPathingAvoidNode::Read: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
+// Entry246fe0, Function246fe0, PathingReadStream, Unlockce0f40: GUESS(low) STANDIN; declared in the included header
 // BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared in the included header
-// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer, kRefCountMask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the included header
 #pragma once
 
@@ -34,13 +35,16 @@
 #include "bscore/BSSimpleList.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/OwningArray5b6ed0.h"
+#include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryContextScope.h"
 #include "bscore/MemoryManager.h"
+#include "bscore/Unlockce0f40.h"
 #include "skyrim/ai/ActionInput_6a4840.h"
+#include "skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
-#include "unmapped/support/Owner72bae0_72bae0.h"
 #include "unmapped/support/FreeFunction_246fe0.h"
+#include "unmapped/support/Owner72bae0_72bae0.h"
 
 // Base of the classes that live on the game's heap.
 struct HeapObject
@@ -103,7 +107,7 @@ using HeapArray = BSTArray<T, BSTArrayHeapAllocator>;
 
 // Gives the storage of an array of plain elements back.
 template <class T>
-void FreeArray(HeapArray<T>& array)
+inline void FreeArray(HeapArray<T>& array)
 {
     T* const items = array.QItems();
     if (items) {
@@ -221,12 +225,20 @@ class InventoryChanges
 public:
     InventoryEntryData* Function236bb0(std::int32_t formType, std::uint32_t skip, bool worn, bool leftHand);  // external: 0x236bb0
 };
+class BSExtraData;
+struct BaseExtraList
+{
+    BSExtraData*  data;      // 00
+    std::uint8_t* presence;  // 08
+    void*         unk10;     // 10
+};
+// The extra data of a reference. The lock behind the list is not declared here.
 class ExtraDataList
 {
 public:
     InventoryChanges* GetInventoryChanges();  // external: 0x164c20
 
-    std::uint8_t unk00[0x18];  // 00
+    BaseExtraList _extraData;  // 00
 };
 
 class NiAVObject;
@@ -328,8 +340,14 @@ public:
     }
     void Load(NiPoint3& value) { LoadDataEndian(&value, sizeof(NiPoint3), sizeof(float)); }
 
-    std::uint8_t unk08[0x20];  // 08
+    void*         buffer;          // 08
+    std::uint64_t unk10;           // 10
+    std::uint32_t unk18;           // 18
+    std::uint32_t unk1C;           // 1C
+    std::uint32_t unk20;           // 20
+    std::uint32_t bufferPosition;  // 24
 };
+static_assert(sizeof(BGSLoadGameBuffer) == 0x28, "BGSLoadGameBuffer size");
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 public:
@@ -340,13 +358,13 @@ public:
 static_assert(offsetof(BGSLoadFormBuffer, changeFlags) == 0x40, "change flags offset");
 
 bool LoadActorHandle442b40(BGSLoadFormBuffer* buffer, ActorHandle& handle);      // external: 0x442b40
-bool LoadObjectHandle17a940(BGSLoadFormBuffer* buffer, ObjectRefHandle& handle);  // external: 0x17a940
+bool LoadReferenceHandle17a940(BGSLoadFormBuffer* buffer, ObjectRefHandle& handle);  // external: 0x17a940
 void LoadActiveEffects5bc3e0(BGSLoadFormBuffer* buffer, BSSimpleListActiveEffect* effects);  // external: 0x5bc3e0
 void LoadQueuedItems7340e0(QueuedItem** items, std::uint32_t count, BGSLoadFormBuffer* buffer);  // external: 0x7340e0
 
 // Reads a form id and looks the form up as the wanted class.
 template <class T>
-T* ReadForm(BGSLoadFormBuffer* buffer)
+inline T* ReadForm(BGSLoadFormBuffer* buffer)
 {
     std::uint32_t formID = 0;
     buffer->ReadFormID(formID);
@@ -355,14 +373,16 @@ T* ReadForm(BGSLoadFormBuffer* buffer)
 
 // Reads a form id into a pointer to that form.
 template <class T>
-void LoadForm(BGSLoadFormBuffer* buffer, T*& form)
+inline void LoadForm(BGSLoadFormBuffer* buffer, T*& form)
 {
-    form = ReadForm<T>(buffer);
+    std::uint32_t formID = 0;
+    buffer->ReadFormID(formID);
+    form = TESForm::LookupByID<T>(formID);
 }
 
 // The handle of a reference; a reference nobody holds has none.
 template <class T>
-BSPointerHandle<T> GetHandle(T* reference)
+inline BSPointerHandle<T> GetHandle(T* reference)
 {
     BSPointerHandle<T> handle;
     if (reference && reference->QRefCount() == 0) {
@@ -375,16 +395,19 @@ BSPointerHandle<T> GetHandle(T* reference)
 
 // Reads a form id into one handle of an array.
 template <class T>
-void LoadHandleItem(BGSLoadFormBuffer* buffer, BSPointerHandle<T>& item)
+inline void LoadHandleItem(BGSLoadFormBuffer* buffer, BSPointerHandle<T>& item)
 {
     item = GetHandle(ReadForm<T>(buffer));
 }
 
-// Reads a form id into the handle of that reference.
+// Reads a form id into the handle of that reference. The game's own copies stand at 0x17a940 for a reference and at
+// 0x442b40 for an actor.
 template <class T>
 void LoadHandle(BGSLoadFormBuffer* buffer, BSPointerHandle<T>& handle)
 {
-    T*            reference = ReadForm<T>(buffer);
+    std::uint32_t formID = 0;
+    buffer->ReadFormID(formID);
+    T* const      reference = TESForm::LookupByID<T>(formID);
     std::uint32_t value;
     if (reference && reference->QRefCount() == 0) {
         value = g_nullHandle219e55c.handle;
@@ -396,11 +419,12 @@ void LoadHandle(BGSLoadFormBuffer* buffer, BSPointerHandle<T>& handle)
     handle.handle = value;
 }
 
-// An element that starts out as the empty handle.
-struct EmptyActorHandle : public ActorHandle
+// A handle that stands for nobody until it is set.
+template <class T>
+struct EmptyHandle : public BSPointerHandle<T>
 {
     // Stands for nobody.
-    EmptyActorHandle() { handle = 0; }
+    EmptyHandle() { this->handle = 0; }
 };
 
 struct CachedValueData;
@@ -426,12 +450,25 @@ public:
     HeapArray<CachedValueData> maxActorValueCache;  // 48
 };
 static_assert(sizeof(CachedValues) == 0x60, "CachedValues size");
+class ActorPackageData;
+class TESPackage;
+// What the actor is to do, and since when.
 struct ActorPackage
 {
     void LoadGame(BGSLoadFormBuffer* buffer);  // external: 0x6e08a0
 
-    std::uint8_t unk00[0x30];  // 00
+    BSSpinLock        packageLock;            // 00
+    TESPackage*       package;                // 08
+    ActorPackageData* data;                   // 10
+    ObjectRefHandle   target;                 // 18
+    std::int32_t      currentProcedureIndex;  // 1C
+    float             packageStartTime;       // 20
+    std::uint32_t     modifiedPackageFlag;    // 24
+    std::uint16_t     modifiedInterruptFlag;  // 28
+    std::int8_t       actorPackageFlags;      // 2A
+    std::int8_t       preferredSpeed;         // 2B
 };
+static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 
 struct EquippedObject;
 using EquippedObjectArray = HeapArray<EquippedObject*>;
@@ -457,47 +494,58 @@ public:
 };
 static_assert(sizeof(DialogueItem) == 0x48, "DialogueItem size");
 
-class PathingStreamLoadGame
+// Reads parts of a path from a saved game.
+class PathingStreamLoadGame : public PathingReadStream
 {
 public:
     explicit PathingStreamLoadGame(BGSLoadFormBuffer* buffer);  // external: 0x7abae0
-    virtual ~PathingStreamLoadGame();                           // 00, external: 0x7abb00
+    ~PathingStreamLoadGame();                                   // external: 0x7abb00
 
     BGSLoadFormBuffer* buffer;  // 08
 };
+static_assert(sizeof(PathingStreamLoadGame) == 0x10, "PathingStreamLoadGame size");
 // A place the actor keeps away from for a while.
 struct Data208 : public HeapObject
 {
-    // Never expires and stands for no reference yet.
-    Data208() : expiration(FLT_MAX), reference(nullptr), next(nullptr) {}
-    void Read11fe7f0(PathingStreamLoadGame* stream);  // external: 0x11fe7f0
+    // Lies at the origin, never expires and stands for no reference yet.
+    Data208()
+    {
+        node.point1.x = 0.0f;
+        node.point1.y = 0.0f;
+        node.point1.z = 0.0f;
+        node.point2.x = 0.0f;
+        node.point2.y = 0.0f;
+        node.point2.z = 0.0f;
+        expiration = FLT_MAX;
+        reference = nullptr;
+        next = nullptr;
+    }
     void LoadGame(BGSLoadFormBuffer* buffer)
     {
         PathingStreamLoadGame stream(buffer);
-        Read11fe7f0(&stream);
+        node.Read(&stream);
         buffer->LoadDataEndian(&expiration, 4, 4);
         LoadForm(buffer, reference);
     }
 
-    NiPoint3       first;       // 00
-    NiPoint3       second;      // 0C
-    std::uint8_t   unk18[0xC];  // 18
-    float          expiration;  // 24
-    TESObjectREFR* reference;   // 28
-    Data208*       next;        // 30
+    BSPathingAvoidNode node;        // 00
+    float              expiration;  // 24
+    TESObjectREFR*     reference;   // 28
+    Data208*           next;        // 30
 };
 static_assert(sizeof(Data208) == 0x38, "Data208 size");
 
 struct DetectionEvent : public HeapObject
 {
-    // NOTE: original stores the reference twice, zero first and then the null handle, and sets the time and the place
-    // again that their own constructors have set.
-    DetectionEvent()
+    // Starts out as an event that never happened.
+    DetectionEvent() { Clear(); }
+
+    // Forgets the event.
+    void Clear()
     {
-        ref.handle = 0;
         actionValue = 0;
         location = g_zeroPoint331c458;
-        timeStamp.timeStamp = -FLT_MAX;
+        timeStamp = AITimeStamp();
         ref.handle = g_nullHandle219e55c.handle;
     }
     void LoadGame(BGSLoadFormBuffer* buffer)
@@ -511,7 +559,7 @@ struct DetectionEvent : public HeapObject
     std::uint32_t   actionValue;  // 00
     NiPoint3        location;     // 04
     AITimeStamp     timeStamp;    // 10
-    ObjectRefHandle ref;          // 14
+    EmptyHandle<TESObjectREFR> ref;  // 14
 };
 static_assert(sizeof(DetectionEvent) == 0x18, "DetectionEvent size");
 
@@ -571,7 +619,6 @@ struct KnowledgeOrder
 };
 template <>
 bool HeapArray<KnowledgeEntry>::SetSize(std::uint32_t a_size);  // callee at 0x71fb50
-void SwapItemsce0f40(void* first, void* second, void* buffer, std::uint32_t size);                                                     // external: 0xce0f40
 
 
 struct AnimationSetEntry
@@ -617,27 +664,32 @@ public:
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 BGSAction* GetDefaultAction154440(std::uint32_t index);  // external: 0x154440
 
-// A counted reference as the callback below stores it.
-// NOTE: original stores the pointer, reads the source again to count the use, and stores the pointer a second time.
-class ActionReference
+// Holds one reference to a game object, as the class of that name in the merged bsscript/SkyrimVM_9dfc80.h does.
+template <class T>
+class ReferencePtr
 {
 public:
-    explicit ActionReference(TESObjectREFR* const& reference) : ptr(reference)
-    {
-        TESObjectREFR* const held = reference;
-        if (held) {
-            held->IncRefCount();
-        }
-        ptr = held;
-    }
-    ~ActionReference()
+    // Takes a reference of its own to the object of another holder, which the merged ActionInput declares as a plain pointer.
+    explicit ReferencePtr(T* const& a_rhs) : ptr(a_rhs) { ptr = Acquire(a_rhs); }
+    // Gives the reference back.
+    ~ReferencePtr()
     {
         if (ptr) {
             ptr->DecRefCount();
         }
     }
 
-    TESObjectREFR* ptr;  // 00
+private:
+    // Counts one more holder of the object.
+    static T* Acquire(T* a_ptr)
+    {
+        if (a_ptr) {
+            a_ptr->IncRefCount();
+        }
+        return a_ptr;
+    }
+
+    T* ptr;  // 00
 };
 // Runs a stored action once the animation set is loaded.
 class ActionSetCallback : public IAnimationSetCallbackFunctor
@@ -651,8 +703,8 @@ public:
     void Unk_01() override;
 
     AIProcess*         process;          // 10
-    ActionReference    source;           // 18
-    ActionReference    target;           // 20
+    ReferencePtr<TESObjectREFR> source;           // 18
+    ReferencePtr<TESObjectREFR> target;           // 20
     BSFixedString      animEvent;        // 28
     BSFixedString      targetAnimEvent;  // 30
     const TESIdleForm* idle;             // 38
@@ -681,7 +733,9 @@ public:
     ~WeaponAnimationLoadedCallback() override;
     void Unk_01() override;
 
-    void* unk10[3];  // 10
+    AIProcess*         process;  // 10
+    Actor*             actor;    // 18
+    AnimationSetEntry* entry;    // 20
 };
 static_assert(sizeof(WeaponAnimationLoadedCallback) == 0x28, "WeaponAnimationLoadedCallback size");
 
@@ -718,7 +772,7 @@ struct MiddleHighProcessData
 
     std::uint8_t unk000[0x58];  // 000
     ActorPackage runOncePackage;  // 058
-    HeapArray<EmptyActorHandle> deadDetectList;  // 088
+    HeapArray<EmptyHandle<Actor>> deadDetectList;  // 088
     std::uint8_t unk0A0[0x34];  // 0A0
     NiPoint3 furniturePathPoint;  // 0D4
     NiPoint3 lastSeenPosition;  // 0E0
@@ -983,8 +1037,8 @@ public:
         return state == 0x10000000 || state == 0x20000000;
     }
     bool IsLipSynching() const { return high && high->lipSynchAnim && IsWaiting(high->lipSynchAnim); }
-    // Ends the lip animation. The game has this function at 0x6f6130 too, where other callers pass the actor: then the
-    // lip targets of a race without a face of its own are set back as well. NOTE: original LoadGame passes no actor.
+    // Ends the lip animation. With an actor the lip targets of a race without a face of its own are set back as well;
+    // LoadGame passes none. The game's own copy is at 0x6f6130.
     void ClearLipAnim(Actor* actor)
     {
         if (high) {
@@ -1004,6 +1058,20 @@ public:
                 Function246fe0(anim);
             }
         }
+    }
+    // The callback that waits for an animation set, or nothing when nobody waits for that set.
+    IAnimationSetCallbackFunctor* GetSetCallback(std::uint32_t set) const
+    {
+        if (set == 2) {
+            return middleHigh->weaponSetCallback.get();
+        }
+        if (set == 3) {
+            return high->unk430.get();
+        }
+        if (set == 4) {
+            return middleHigh->unk230.get();
+        }
+        return nullptr;
     }
     // The handle of the idle's target, or the empty handle without a high process.
     ObjectRefHandle GetIdleTarget() const
@@ -1044,18 +1112,17 @@ public:
 };
 static_assert(sizeof(AIProcess) == 0x140, "AIProcess size");
 
-// The sort takes the steps of the merged sorts at 0x1c5400 and 0x71a980, which work on another array class.
 // Exchanges two entries.
 inline void SwapKnowledge(KnowledgeEntry& first, KnowledgeEntry& second)
 {
     const std::uint32_t size = sizeof(KnowledgeEntry);
     std::uint8_t        buffer[size];
-    SwapItemsce0f40(&first, &second, buffer, size);
+    Unlockce0f40::Functionce0f40(&first, &second, buffer, size);
 }
 
 // Splits the range around its first entry and returns where that entry ends up.
 template <class Order>
-std::uint32_t PartitionKnowledge(HeapArray<KnowledgeEntry>& entries, Order&& isAfter, std::uint32_t first, std::uint32_t last)
+inline std::uint32_t PartitionKnowledge(HeapArray<KnowledgeEntry>& entries, Order&& isAfter, std::uint32_t first, std::uint32_t last)
 {
     std::uint32_t         low = first;
     std::uint32_t         high = last;
@@ -1075,9 +1142,10 @@ std::uint32_t PartitionKnowledge(HeapArray<KnowledgeEntry>& entries, Order&& isA
     return high;
 }
 
-// Orders the entries from first to last by form id; own body at 0x71a980.
+// Orders the entries from first to last by form id. The game keeps a copy at 0x71a980; the body stands here because
+// LoadGame does the first round itself and calls that copy for the two parts.
 template <class Order>
-void SortKnowledge71a980(HeapArray<KnowledgeEntry>& entries, Order&& order, std::uint32_t first, std::uint32_t last)
+inline void SortKnowledge71a980(HeapArray<KnowledgeEntry>& entries, Order&& order, std::uint32_t first, std::uint32_t last)
 {
     if (first < last) {
         const std::uint32_t middle = PartitionKnowledge(entries, std::forward<Order>(order), first, last);

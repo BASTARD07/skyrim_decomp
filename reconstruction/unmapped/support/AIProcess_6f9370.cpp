@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -92,7 +92,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     LoadForm(buffer, middleHigh->lastIdlePlayed);
     LoadForm(buffer, middleHigh->unk210);
     LoadActorHandle442b40(buffer, middleHigh->commandingActor);
-    LoadObjectHandle17a940(buffer, middleHigh->occupiedFurniture);
+    LoadReferenceHandle17a940(buffer, middleHigh->occupiedFurniture);
     LoadForm(buffer, middleHigh->furnitureIdle);
     buffer->Load(middleHigh->furniturePathPoint);
     buffer->Load(middleHigh->currentFurnitureSubgraphID);
@@ -141,9 +141,9 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                     loadedActor->Unk_D1(object);
                 }
             }
-            InventoryEntryData* ammoEntry = inventory->Function236bb0(0x29, 0, false, false);
-            if (ammoEntry) {
-                Function720cd0(ammoEntry);
+            InventoryEntryData* weaponEntry = inventory->Function236bb0(kWeaponFormType, 0, false, false);
+            if (weaponEntry) {
+                Function720cd0(weaponEntry);
                 if (middleHigh->bothHands) {
                     middleHigh->bothHands->Function22a560(bothHandsValue);
                 }
@@ -229,7 +229,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk44E);
         buffer->Load(high->unk44E);
         buffer->Load(high->unk3D0);
-        high->unk3D0 %= 12;
+        high->unk3D0 %= 12;  // only the remainder is kept
         buffer->Load(high->takeBackTimer);
         buffer->Load(high->unk450);
         buffer->Load(high->maxAlpha);
@@ -367,15 +367,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                 }
             }
             for (std::uint32_t i = 3; i < middleHigh->animationSets.QSize(); ++i) {
-                IAnimationSetCallbackFunctor* callback = nullptr;
-                // NOTE: original asks for set 2 too, which a loop from 3 on never reaches.
-                if (i == 2) {
-                    callback = middleHigh->weaponSetCallback.get();
-                } else if (i == 3) {
-                    callback = high->unk430.get();
-                } else if (i == 4) {
-                    callback = middleHigh->unk230.get();
-                }
+                IAnimationSetCallbackFunctor* const callback = GetSetCallback(i);
                 if (callback) {
                     buffer->LoadScriptObject(i, callback, &middleHigh->animationSetLock, &middleHigh->animationSets[i].object, false);
                 } else {
