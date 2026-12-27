@@ -16,6 +16,7 @@ struct RefObj_151e20
 	std::uint64_t field08;
 	std::uint32_t refCount10;
 
+	// Takes one reference.
 	void IncRef()
 	{
 		std::uint32_t current = refCount10;
@@ -31,6 +32,7 @@ struct RefObj_151e20
 		} while (current != expected);
 	}
 
+	// Drops one reference and returns the word that holds the count.
 	std::uint32_t DecRefCount()
 	{
 		std::uint32_t current = refCount10;

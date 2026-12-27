@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing; the counted base through the included NiPointer.h).
+// Source exposure: mixed (pinned image listing; the counted base through the included NiPointer.h).
 // Code origin: adapted from the merged twin 0x42a910 (unmapped/support/FreeFunction_42a910) and written from the pinned image listing.
 // Adapted bodies: the classes and Function42a910 of unmapped/support/FreeFunction_42a910; NiRefObject::DecRefCount through the included header.
 // SPDX-License-Identifier: CC0-1.0
@@ -24,6 +24,7 @@ class RefObj_fca5c0
 public:
     virtual ~RefObj_fca5c0();  // +0x00
 
+    // Drops one reference and deletes the object when it was the last.
     void Release()
     {
         long observed = bits10;
@@ -48,6 +49,7 @@ static_assert(offsetof(RefObj_fca5c0, bits10) == 0x10, "RefObj_fca5c0::bits10 of
 
 struct Item_fca5c0
 {
+    // Releases what the item holds.
     ~Item_fca5c0()
     {
         if (held28) {
@@ -75,6 +77,7 @@ static_assert(sizeof(Entry_fca5c0) == 0x10, "Entry_fca5c0 size");
 
 struct BaseTable_fca5c0
 {
+    // Hands every item to the functor, then frees the entries if asked to.
     template <class F>
     void ClearEach(F a_functor, bool a_freeMemory)
     {
@@ -115,6 +118,7 @@ static_assert(offsetof(BaseTable_fca5c0, entries) == 0x28, "BaseTable_fca5c0::en
 
 struct Table_fca5c0 : BaseTable_fca5c0
 {
+    // Deletes every item the table owns.
     void ClearItems()
     {
         ClearEach([](Item_fca5c0* a_item) { delete a_item; }, false);
@@ -140,6 +144,7 @@ void Functionfca5c0(Table_fca5c0* a_self) noexcept;  // compared: 0xfca5c0
 
 struct Item_fd7110
 {
+    // Releases what the item holds.
     ~Item_fd7110()
     {
         if (held28) {
@@ -167,6 +172,7 @@ static_assert(sizeof(Entry_fd7110) == 0x10, "Entry_fd7110 size");
 
 struct BaseTable_fd7110
 {
+    // Hands every item to the functor, then frees the entries if asked to.
     template <class F>
     void ClearEach(F a_functor, bool a_freeMemory)
     {
@@ -207,6 +213,7 @@ static_assert(offsetof(BaseTable_fd7110, entries) == 0x28, "BaseTable_fd7110::en
 
 struct Table_fd7110 : BaseTable_fd7110
 {
+    // Deletes every item the table owns.
     void ClearItems()
     {
         ClearEach([](Item_fd7110* a_item) { delete a_item; }, false);

@@ -6,8 +6,7 @@
 // BSHandleRefObject: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class the counted references name
 // g_foundDoor31ec7b0, g_foundDoor3250790: GUESS(low); the names under which other units declare these pointers
-// g_reference32307f0: GUESS(low); named after its address; it is a reference because the game fills it from a form's AsReference call
-// AsReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the call meant here
+// g_reference32307f0: GUESS(low); named after its address; it is a reference because the game fills it from what a form's virtual call for its reference returns
 #pragma once
 
 #include "gamebryo/nimain/NiPointer.h"

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing; the counted base through the included NiPointer.h).
+// Source exposure: mixed (pinned image listing; the counted base through the included NiPointer.h).
 // Code origin: adapted from the merged twin 0x42a910 (unmapped/support/FreeFunction_42a910) and written from the pinned image listing.
 // Adapted bodies: the classes and Function42a910 of unmapped/support/FreeFunction_42a910; NiRefObject::DecRefCount through the included header.
 // SPDX-License-Identifier: CC0-1.0

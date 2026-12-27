@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; skyrim/ai/QueryProcess.h, skyrim_shared/actors/Actor_679a00.h, skyrim_shared/actors/Character_868df0.h, skyrim_shared/magic/MagicItem_146680.h and skyrim_shared/magic/MagicTarget_5d1230.h, labelled there).
 // Code origin: adapted from the unit of the same name in pull request 4233 by CameronGBell (commit 5150c5534d, withdrawn there before the merge), and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Effect, MagicItem, MagicTarget, MagicTarget::CheckResistance, baseEffect, resistVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Effect, MagicItem, MagicTarget::CheckResistance, baseEffect, resistVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // the values of kMagickaValue838670 and kStaminaValue838670, kMagicka and kStamina there: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, Actor::Function679a00, Character, Character::IsWieldingMeleeOrUnarmed, P2071, QueryActor, QueryProcessFlag1: from the included headers, labelled there
 // IsHostile1489c0, kMagickaValue838670, kStaminaValue838670: GUESS(low)

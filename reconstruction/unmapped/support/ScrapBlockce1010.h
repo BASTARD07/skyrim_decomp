@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing; bscore/ScrapHeapAllocator1d04c0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; bscore/ScrapHeapAllocator1d04c0.h, labelled there).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Functionce1010, ScrapBlockce1010, Initialize: GUESS(low) STANDIN
+// ScrapBlockce1010, Initialize: GUESS(low) STANDIN
 // TakeArray, a_heap, heap, data, count, a_count, a_size: GUESS(low)
 // ScrapHeap, CurrentScrapHeap, Allocate: from bscore/ScrapHeapAllocator1d04c0.h, labelled there
 #pragma once

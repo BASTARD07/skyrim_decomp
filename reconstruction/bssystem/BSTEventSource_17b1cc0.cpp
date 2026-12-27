@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the listing of the pinned image), all through FreeFunction_1ef160.h.
 // Code origin: original; the instance is the one the image holds
 // Adapted bodies: none.
-// g_eventSource331c3c0: GUESS(low) STANDIN
+// Labels: BSTEventSource_17b1cc0.h.
 // 0x17b1cc0 g_eventSource331c3c0 (teardown)
 // CI hash: 0x17b1cc0 ??__Fg_eventSource331c3c0@@YAXXZ
 #include "BSTEventSource_17b1cc0.h"

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (this project's unit for 0xa2ea70; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0xa2ea70; the pinned image listing).
 // Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_a2ea70.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
