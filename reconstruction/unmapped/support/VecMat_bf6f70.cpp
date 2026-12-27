@@ -21,7 +21,7 @@ BoolResult_bf6f70 VecMat_bf6f70::Equals(const VecMat_bf6f70& other, float eps) c
         alignas(16) static const std::uint32_t kAbsMask[4] = {
             0x7FFFFFFFu, 0x7FFFFFFFu, 0x7FFFFFFFu, 0x7FFFFFFFu
         };
-        // Load 16-byte aligned sign-bit mask to match movaps.
+        // Load 16-byte aligned sign-bit mask for elementwise magnitude.
         const __m128 absMask = _mm_load_ps(reinterpret_cast<const float*>(kAbsMask));
         // Broadcast scalar epsilon across all four SIMD lanes.
         const __m128 tol = _mm_set1_ps(eps);
