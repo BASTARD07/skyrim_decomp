@@ -22,7 +22,7 @@ extern const char g_string18eee40[];  // external: 0x18eee40
 extern const char g_string18f4810[];  // external: 0x18f4810
 extern const char g_string18f4828[];  // external: 0x18f4828
 
-// The online services of unmapped/support/FreeFunction_5f4380.h, with the requests whose addresses are handed over here.
+// The online services, with the requests whose addresses are handed over here.
 struct Platform5b2690 : Platform_5f4380
 {
     std::int64_t Function1254e20(RequestData_5f4380 a_request, AuthCallback_5f4380 a_callback);  // address taken: 0x1254e20
