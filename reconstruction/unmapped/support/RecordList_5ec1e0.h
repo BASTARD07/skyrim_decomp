@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing and community, sibling and symbol declarations through project headers, among them FO4 PDB names).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: IsEnd follows unmapped/support/Obj5ec010.h (CC0-1.0), via ProcessLists_7828c0 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
 // MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
