@@ -7,7 +7,8 @@
 // TESRegion, TESRegion::ClearData, TESRegion::Load, TESRegion::InitItemImpl, TESRegion::Validate, a_mod, dataList, pointLists, worldSpace, currentWeather, emittanceColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataList, TESRegionPointList, TESWorldSpace, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, unk4C: GUESS(low)
+// unk10, unk4C, TESRegionPointList::Clear: GUESS(low)
+// TESRegionScaleResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ScaleResult of TESRegionPointList there
 #pragma once
 
 #include <cstddef>
@@ -29,14 +30,16 @@ struct TESRegionDataList
 static_assert(sizeof(TESRegionDataList) == 0x18, "TESRegionDataList size");
 
 struct TESRegionPoint;
+struct TESRegionScaleResult;
 
 // One outline of the region.
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*>
 {
 public:
     ~TESRegionPointList();  // callee at 0x2599f0
+    void Clear();           // the same steps as the function at 0x25a220
 
-    void*         lastScaleResult;      // 10
+    TESRegionScaleResult* lastScaleResult;  // 10
     bool          ownsPointMemory;      // 18
     NiPoint2      minimums;             // 1C
     NiPoint2      maximums;             // 24
