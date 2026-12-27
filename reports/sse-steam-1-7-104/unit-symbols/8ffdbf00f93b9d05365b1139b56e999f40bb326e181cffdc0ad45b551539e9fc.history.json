@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ffdbf00f93b9d05365b1139b56e999f40bb326e181cffdc0ad45b551539e9fc.json",
+  "versions": [
+    {
+      "sha256": "8ffdbf00f93b9d05365b1139b56e999f40bb326e181cffdc0ad45b551539e9fc",
+      "base": null,
+      "added": [
+        "?Function108da10@@YAXPEAUPhantom_108da10@@PEAUCollidable_108da10@@@Z",
+        "?g_alloc_108da10@@3UAllocator_108da10@@A",
+        "?ReserveMore_108da10@@YAXPEAUAllocator_108da10@@PEAXH@Z",
+        "?g_filterFn_108da10@@3P6A_NPEAUPhantom_108da10@@PEAUCollidable_108da10@@H@ZEA"
+      ]
+    }
+  ]
+}
