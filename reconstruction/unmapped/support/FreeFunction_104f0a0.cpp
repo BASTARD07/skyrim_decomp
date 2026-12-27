@@ -8,6 +8,8 @@
 // Adapted bodies: none.
 #include "FreeFunction_104f0a0.h"
 
+#include <cstring>
+
 // Under a TLS and a write-lock guard, adds each queued item that has no world yet and whose bodies are set up to the world, releases every queued item and empties the queue.
 void Function104f0a0(Self_104e760* a_self)
 {

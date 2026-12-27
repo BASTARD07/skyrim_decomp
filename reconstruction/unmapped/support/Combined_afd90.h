@@ -12,8 +12,8 @@
 #include "FreeFunction_af2a0.h"
 #include "Obj8c2100.h"
 
-// guess: the type key of the third registration. The body at 0x8c1f10 is compared on main as a virtual
-// CombatPathT::GetClassType, which a registration has no object to call on.
+// guess: the type key of a combat path class, asked without an object. The class also has a virtual getter for the same
+// key; it uses nothing of its object, and the game holds one body for the two, at 0x8C1F10.
 std::uint32_t GetType3_8c1f10();
 
 // Files itself with the first manager under the given type.

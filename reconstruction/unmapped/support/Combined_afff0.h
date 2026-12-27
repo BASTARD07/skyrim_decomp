@@ -14,7 +14,7 @@
 #include "FreeFunction_af2a0.h"
 #include "Obj8cf910.h"
 
-// The merged id functions instantiate this one.
+// noinline: the game has this instance out of line at 0x8CF710, and the initialiser at 0xAFFF0 calls it there.
 extern template std::uint32_t TypeId_8a7a60<TypeId_8cfa70>();
 
 // Files itself with the first manager under the given type.
