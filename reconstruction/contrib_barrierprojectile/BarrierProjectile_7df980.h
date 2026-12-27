@@ -44,7 +44,7 @@ public:
     {
         std::uint32_t index = kNotFound;
         for (std::uint32_t i = 0; i < collisionData.size && index == kNotFound; ++i) {
-            index = static_cast<const CollisionData*>(collisionData.data)[i].ref == a_ref ? i : index;
+            index = static_cast<const CollisionData*>(collisionData.data)[i].ref == a_ref ? i : kNotFound;
         }
         return index;
     }

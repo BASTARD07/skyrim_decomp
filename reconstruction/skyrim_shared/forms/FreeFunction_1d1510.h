@@ -24,7 +24,8 @@ struct AlternateTexture
 };
 static_assert(sizeof(AlternateTexture) == 0x18, "AlternateTexture size");
 
-// The priority inside the key of a task, which the task keeps in taskData.
+// The priority inside the key of a task, which the task keeps in taskData. The key counts as signed, as in the merged
+// skyrim_shared/magic/MagicItem_150b80.h; the header included above declares it unsigned.
 inline std::uint8_t GetPriority(std::int64_t a_key)
 {
     return static_cast<std::uint8_t>(a_key >> 16);

@@ -12,6 +12,6 @@ Settings12f2510::Settings12f2510() :
     unkA8(kNone),
     unkE0(TimerOptions12f2510()),
     unk128(false),
-    unk148()
+    counts()
 {
 }

@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; through CheckedOptional.h, the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Settings12f2510, Text12f2510, TimerOptions12f2510, Timer12f2510, List12f2510, Word12f2510: GUESS(low) STANDIN; the classes are not identified
-// characters, length, interval, count, first, last, end, value, kNone, a_options, unk00, unk04, unk08, unk10, unk18, unk38, unk58, unk78, unk88, unkA8, unkB0, unkC0, unkD0, unkE0, unkF8, unk110, unk128, unk130, unk148: GUESS(low)
+// Settings12f2510, Text12f2510, TimerOptions12f2510, Timer12f2510, List12f2510: GUESS(low) STANDIN; the classes are not identified
+// characters, length, interval, count, first, last, end, kNone, kKinds, counts, a_options, unk00, unk04, unk08, unk10, unk18, unk38, unk58, unk78, unk88, unkA8, unkB0, unkC0, unkD0, unkE0, records, unk110, unk128, unk130: GUESS(low)
+// records, counts: as in the merged FreeFunction_12f2640.h, which adds a record and counts its kind; the merged FreeFunction_12f2410.h reads the counts
 // CheckedOptional: from CheckedOptional.h, labelled there
 #pragma once
 
@@ -64,18 +65,12 @@ public:
 };
 static_assert(sizeof(List12f2510) == 0x18, "List12f2510 size");
 
-// One number in a struct of its own. guess: that it is a type of its own; the constructor clears it like a member of class type,
-// after the list before it, and nothing else is known about it.
-struct Word12f2510
-{
-    std::uint32_t value;  // 00
-};
-
 // guess: the settings and texts of a service; nothing says what they are for.
 class Settings12f2510
 {
 public:
     static constexpr std::int32_t kNone = -1;
+    static constexpr std::size_t  kKinds = 1;  // the merged Function12f2410 accepts no higher kind
 
     Settings12f2510();  // compared: 0x12f2510
     ~Settings12f2510();
@@ -92,11 +87,11 @@ public:
     Text12f2510   unkC0;   // 0C0
     Text12f2510   unkD0;   // 0D0
     Timer12f2510  unkE0;   // 0E0
-    List12f2510   unkF8;   // 0F8
+    List12f2510   records;  // 0F8, its elements are the StdElement12f4850 of the merged FreeFunction_12f2640.h
     List12f2510   unk110;  // 110
     bool          unk128;  // 128
     List12f2510   unk130;  // 130
-    Word12f2510   unk148;  // 148
+    std::uint32_t counts[kKinds];  // 148, one for each kind of record
 };
 static_assert(offsetof(Settings12f2510, unk18) == 0x18, "Settings12f2510::unk18 offset");
 static_assert(offsetof(Settings12f2510, unkB0) == 0xB0, "Settings12f2510::unkB0 offset");
