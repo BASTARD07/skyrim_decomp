@@ -8,8 +8,6 @@
 // Labels: in the header of this unit.
 #include "SavedState7c05b0_7c05b0.h"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-
 // 0x7c05b0
 // Writes the record to a saved game; of the start time it writes how long ago it was.
 void SavedState7c05b0::SaveGame(BGSSaveGameBuffer* a_buf)

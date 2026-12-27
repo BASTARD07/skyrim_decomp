@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbSequence: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // hkbSequence::Clone: GUESS(low); the body copies the object
-// unk50, unk60, unk90, unk94, unk98, unkA0, unkA8, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy); the element type of the arrays is not seen here, std::int32_t stands in for it
+// unk50, unk60, unk90, unk94, unk98, unkA0, unkA8, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy; unkF0 and unkF4 are float and hkBool, as the state functions copy them into time and isEnabled); the element type of the arrays is not seen here, std::int32_t stands in for it
 // unk70: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
 // hkbSequence::hkbSequence (copy constructor): GUESS(low); not reconstructed here
 // getInternalState: GUESS(low); the name bshavok/hkbBlenderGenerator_b02f20.h gives the matching function of its class
@@ -31,8 +31,8 @@ public:
     // Takes over where the sequence had got to from the state object.
     void setInternalState(const hkReferencedObject& a_state);  // compared: 0xb1a8a0
 
-    hkArray<void>                unk50;        // 50
-    hkArray<void>                unk60;        // 60
+    hkArray<std::int32_t>        unk50;        // 50
+    hkArray<std::int32_t>        unk60;        // 60
     std::uint8_t                 unk70[0x20];  // 70
     std::uint32_t                unk90;        // 90
     std::uint32_t                unk94;        // 94

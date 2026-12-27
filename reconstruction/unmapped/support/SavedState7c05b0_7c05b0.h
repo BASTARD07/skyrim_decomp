@@ -14,6 +14,8 @@
 #include "gamebryo/nimain/NiPoint3_edbd10.h"
 #include "skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
+
 // A record of the saved game; its class is not known.
 class SavedState7c05b0
 {
