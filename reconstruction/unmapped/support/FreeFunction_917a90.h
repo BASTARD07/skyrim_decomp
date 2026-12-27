@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names through the inventory header; through the included array header: sibling game-code names and bodies, 2013 map names, type information of the image).
 // Code origin: original reconstruction from the pinned image listing; the form, container, inventory, filter, array and visitor-result types come from shared headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSConstructibleObject, requiredItems, ContainerObject, containerObjects, numContainerObjects, count, obj, InventoryChanges, Function239600, TESBoundObject, InventoryUtils, QuestItemFilter, GetFormName, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, Add, kNoIndex, operator[], BSContainer, ForEachResult, kContinue: declared and labelled in the included shared headers and the form, container and filter headers they include

@@ -307,7 +307,7 @@ public:
     // is passed, so it is declared as a parameter.
     InventoryChanges* GetInventoryChanges(FormType a_baseType) const;
     // TESObjectREFR::GetInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same callee at RVA 0x22b2c0, declared
-    // as NG declares it, without parameters, for the callers that pass nothing in the second argument register.
+    // as NG declares it, without parameters, for the callers that name no form type. One callee has one signature, so which of the two is right is open.
     InventoryChanges* GetInventoryChanges() const;
 
     // GetAllowPromoteToPersistent: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RVA 0x2e4f80. Not virtual here: no vtable slot is known for it, and a new virtual would move the slots after it.
@@ -331,6 +331,8 @@ public:
     TESObjectCELL* parentCell;   // 60
     LoadedRefData* loadedData;   // 68
     ExtraDataList  extraList;    // 70
+    // unk90: GUESS(low); the eight bytes between the list and the scale, not used by the compared functions
+    std::uint64_t  unk90;        // 90
     std::uint16_t  refScale;     // 98
 
     // As: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the checked downcast on references.
@@ -393,6 +395,8 @@ public:
     std::uint8_t  unkA0[0x58];     // A0
     ActorProcess* currentProcess;  // F8
 };
+static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
+static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 template <class T>

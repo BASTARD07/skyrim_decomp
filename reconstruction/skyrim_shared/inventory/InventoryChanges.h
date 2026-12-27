@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names; through the included array header: sibling game-code names and bodies, 2013 map names, type information of the image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
@@ -96,7 +96,8 @@ public:
     // GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24); the callee at RVA 0x2395c0, the count of an object in the inventory
     // a_object: GUESS(low); its parameter
     // The CrashLogger prototype and the unit inventory/InventoryChanges_2395c0.h (which defines it on its own copy of
-    // the class) give a 16-bit result; it is declared 32-bit here because its callers use the whole result register.
+    // the class) give a 16-bit result; it is declared 32-bit here because its caller 0x6efd80
+    // stores a 32-bit count. Which width is right is open.
     std::int32_t GetItemCount(TESBoundObject* a_object);
 
     BSSimpleList<InventoryEntryData*>* entryList;  // 0x00

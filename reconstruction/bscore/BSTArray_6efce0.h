@@ -11,7 +11,8 @@
 // TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared here
 class TESBoundObject;
 
-// Eight values of unknown meaning.
+// One found object: 0x6efd80 stores a reference handle in unk00, the object in unk08, how many there are in unk10 and its
+// caller's value in unk18. What the other four mean is unknown.
 // The copy constructor is written out: the image copies the members one by one, not in blocks.
 struct Element6efce0
 {

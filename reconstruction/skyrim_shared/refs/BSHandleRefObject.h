@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the FO4 sibling; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. Moved unchanged out of skyrim_shared/refs/BSPointerHandleLookup.h so that refs/TESObjectREFR.h can share it.
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C: STANDIN GUESS(low)

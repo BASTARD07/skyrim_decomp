@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent, TESForm: declared and labelled in the included BaseFormComponent.h and TESForm.h
 // TESContainer, ContainerObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain, slot order and sizes are claimed.
-// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); moved unchanged out of refs/TESObjectREFR.h
+// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_3B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placeholder name NG gives that slot
 // Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41: GUESS(low); placeholders that keep IsMarker at its slot
 // IsMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it on TESObject at slot 0x42

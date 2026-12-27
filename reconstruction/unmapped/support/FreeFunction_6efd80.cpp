@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included TESObjectREFR.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through the included shared headers; the pinned image listing; through the included array header: sibling game-code names and bodies, 2013 map names, type information of the image).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // 0x6efd80 FreeFunction_6efd80::Function6efd80

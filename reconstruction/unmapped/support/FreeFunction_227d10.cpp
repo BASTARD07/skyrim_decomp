@@ -13,7 +13,7 @@ void Function227d10()
     BSReadLockGuard guard(g_handleSlotsLock);
     for (std::uint32_t i = 0; i < kHandleSlotCount; ++i)
     {
-        const HandleSlot227d10& slot = g_handleSlots227d10[i];
+        const HandleEntry& slot = g_handleTable[i];
         if (slot.flags & kHandleInUseBit)
         {
             TESObjectREFR* ref = static_cast<TESObjectREFR*>(slot.ptr);

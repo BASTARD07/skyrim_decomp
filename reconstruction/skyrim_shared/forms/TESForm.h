@@ -17,7 +17,9 @@
 // ExtraDataList, ExtraDataList::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraDataList::GetTeleportData, ExtraDataList::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callees at RVA 0x1644b0 (id 11688) and 0x164c20 (id 11717)
 // ExtraDataList::IsWorn: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); Address Library id 11696, the callee at RVA 0x164630 takes two flags and decides whether the list marks the item as worn
-// ExtraDataList::GetExtraLocation, ExtraDataList::Unk15eb00, ExtraDataList::Unk166af0, ExtraDataList::Function16c9f0, ExtraDataList::Function16cb90, ExtraDataList::unk00, a_eitherHand, a_noLeft: GUESS(low); the two IsWorn parameter names are placeholders; the callees at RVA 0x16a1f0, 0x15eb00, 0x166af0, 0x16c9f0 and 0x16cb90
+// ExtraDataList::GetExtraLocation, ExtraDataList::Unk15eb00, ExtraDataList::Unk166af0, ExtraDataList::Function16c9f0, ExtraDataList::Function16cb90, a_eitherHand, a_noLeft: GUESS(low); the two IsWorn parameter names are placeholders; the callees at RVA 0x16a1f0, 0x15eb00, 0x166af0, 0x16c9f0 and 0x16cb90
+// BSExtraData, BaseExtraList, BaseExtraList::~BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSExtraData and PresenceBitfield are only declared here
+// BSReadWriteLock: declared and labelled in the included bscore/BSReadWriteLock.h
 // DoorTeleportData, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here
 // FormType::Armor, FormType::Container, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::Weapon, FormType::Ammo, FormType::NPC, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
 // TESForm::GetFormName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1e8460 (id 14720)
@@ -28,8 +30,10 @@
 // BGSLoadGameBuffer, BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSReadWriteLock.h"
 #include "../forms/BaseFormComponent.h"
 
 enum class FormType : std::uint8_t {
@@ -77,6 +81,20 @@ public:
     TESFileArray* array;  // 0
 };
 
+class BSExtraData;
+struct PresenceBitfield;
+
+// The records of a list and the bits that say which kinds it has.
+class BaseExtraList {
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
+// The extra data of one object with its lock.
 class ExtraDataList {
 public:
     EnchantmentItem* GetEnchantment();
@@ -99,8 +117,11 @@ public:
     // whether the list marks its item as worn
     bool IsWorn(bool a_eitherHand, bool a_noLeft);
 
-    std::uint8_t unk00[0x28];
+    BaseExtraList           _extraData;  // 00
+    mutable BSReadWriteLock _lock;       // 18
 };
+static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESForm : public BaseFormComponent {
 public:

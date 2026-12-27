@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included TESObjectREFR.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through the included shared headers; the pinned image listing; through the included array header: sibling game-code names and bodies, 2013 map names, type information of the image).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // TESObjectREFR, TESObjectREFR::Function2f3d30, TESObjectREFR::GetContainer, TESObjectREFR::GetInventoryChanges, TESBoundObject, TESForm, BSPointerHandle, BSHandleRefObject, BSHandleRefObject::refCount, BSHandleRefObject::kRefCountMask, InventoryChanges, InventoryChanges::GetItemCount, BSTArray, BSTArray::Add, BSScrapArrayAllocator, Element6efce0: declared and labelled in the included shared headers and the form and handle headers they include
 // FreeFunction_6efd80, Function6efd80, unk00, unk08, unk10, unk18, unk20, unk28, a_object, a_ref, a_value, a_out, space, entry, changes, accepted, handle, HasValue_49dca0, CreateRefHandle17e640, HandleOf: GUESS(low) STANDIN
