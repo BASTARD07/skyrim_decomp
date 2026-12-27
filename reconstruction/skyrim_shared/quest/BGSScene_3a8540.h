@@ -6,8 +6,6 @@
 // BGSScene: from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
 // TESObjectREFR, GetCurrentScene: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
 // ObjectRefHandle, ObjectRefHandlePtr: from skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there
-// FormType: from skyrim_shared/forms/TESForm_6b3a20.h, labelled there
-// Obj1b5300, Function1b5300: from unmapped/support/Obj1b5300.h, labelled there
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared again because skyrim_shared/actors/Actor_785fe0.h leaves slot D8 unnamed and has a point where this function takes a lock
 // AIProcess, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the functions called here are declared
 // PackageLocation, Actor::InitiateDialogue, Actor::currentProcess, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -24,6 +22,7 @@
 
 #include <intrin.h>
 
+// Obj1b5300, Function1b5300: from unmapped/support/Obj1b5300.h, labelled there
 #include "../../unmapped/support/Obj1b5300.h"
 #include "../refs/TESObjectREFR_785fe0.h"
 #include "BGSScene_3a7de0.h"
@@ -122,6 +121,7 @@ public:
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, lock280) == 0x280, "Actor::lock280 offset");
 
+// FormType: from skyrim_shared/forms/TESForm_6b3a20.h, labelled there
 inline Actor* TESObjectREFR::AsActor()
 {
     return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;
