@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // Adapted bodies: none
-// OptionRows, MoveNext, SetID, SetValue, SetDefault, GameplayOption, kInvertY, kLookSensitivity, kVibration, kGamepad, kGameplayOption4, kGameplayOption5, kDifficulty, kFloatingQuestMarkers, kSaveOnRest, kSaveOnWait, kSaveOnTravel, kSaveOnPause, kText_1978594: from unmapped/support/FreeFunction_9aa0f0.h, labelled there
+// FxDelegateArgs, GFxValue, IsArray, SetMember, OptionRows, MoveNext, SetID, SetValue, SetDefault, GameplayOption, kInvertY, kLookSensitivity, kVibration, kGamepad, kGameplayOption4, kGameplayOption5, kDifficulty, kFloatingQuestMarkers, kSaveOnRest, kSaveOnWait, kSaveOnTravel, kSaveOnPause, kText_1978594: from unmapped/support/FreeFunction_9aa0f0.h, labelled there
 // INISettingCollection: EXE_RTTI; forward-declared in FreeFunction_9aa0f0.h
 // g_prefSetting20b83c8, g_prefSetting20b83b0, g_prefSetting20bc770, g_prefSetting20bc788, g_prefSetting20bc7a0, g_prefSetting20bc7b8, g_prefSetting20bc7d0, g_prefSettingDefault18a6e14, g_prefSettingDefault18a6e20, g_prefSettingDefault18a6e34, g_prefSettingDefault18a6e38, g_prefSettingDefault18a6e3c, g_prefSettingDefault18a6e40, g_prefSettingDefault18a6e44, Item9924d0, value34, Function154440, Function9924d0, Helper_623d80, BSInputDeviceManager, Functioncf97b0: from bsmain/SettingT_a9ce0.h, bsmain/SettingT_a9fb0.h, bsmain/SettingT_c32f0.h, bsmain/SettingT_c3390.h, bsmain/SettingT_c3430.h, bsmain/SettingT_c34d0.h, bsmain/SettingT_c3570.h, unmapped/support/FreeFunction_9924d0.h, unmapped/support/FreeFunction_581ba0.h and bsinput/BSInputDeviceManager_cf97b0.h, labelled there
 // g_inputDeviceManager3204b30: GUESS(low); named as in skyrim/controls/PlayerControls_7aea30.h
