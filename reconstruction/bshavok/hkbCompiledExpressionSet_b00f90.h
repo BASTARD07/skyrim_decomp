@@ -79,14 +79,15 @@ struct hkContainerHeapAllocator
 {
 };
 
-// A hash map from one 64-bit word to another, with open addressing. A word may be the address of a text, which the
-// insertion then hashes. The members are those of the merged FreeFunction_ab59d0.h, which declares no destructor.
+// A hash map with open addressing. Its keys are 64-bit words that hold the addresses of texts. The members are
+// those of the merged FreeFunction_ab59d0.h, which declares no destructor.
 template <typename Operations, typename Allocator>
 class hkCachedHashMap
 {
 public:
     explicit hkCachedHashMap(Operations a_operations);                // callee at 0xab5560
     ~hkCachedHashMap();                                               // callee at 0xab55b0
+    // Files a value. The key is the address of a text, and it is the text that is hashed.
     void insert(std::uint64_t a_key, std::uint64_t a_value);          // callee at 0xab5b10
 
     struct Entry;  // one slot; only the callees look inside
