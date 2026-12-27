@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names; the sibling decompilation momusdigital/f4_decomp).
-// Code origin: original, from the pinned image listing; names from the CrashLogger PDB.
+// Code origin: original, from the pinned image listing; names from the CrashLogger PDB and, where labelled, from the sibling.
 // SPDX-License-Identifier: CC0-1.0
 // TESParameters, TESParameters::GetParamIsReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESParameters::GetParamIsTESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit unmapped/support/FreeFunction_4a8d60 has it as a free function on placeholder types

@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes StatsMenu.h, FreeFunction_443070.h, FreeFunction_1237c60.h, bscore/BSString.h, bsscaleform/ShaderManager_223650.h, skyrim_shared/actors/ActorValueInfo.h, skyrim_shared/forms/BGSSkillPerkTreeNode.h and skyrim_shared/perks/BGSPerk.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: written from the pinned image listing; the step that appends a text has the body of the merged FxResponseArgs::Add
+// Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is read from the pinned image listing.
 // 0x97a2e0 StatsMenu::Function97a2e0
 // CI hash: 0x97a2e0 ?Function97a2e0@StatsMenu@@QEAAXXZ
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -27,7 +27,7 @@ extern const char kText_1980630[];
 namespace
 {
     constexpr std::uint32_t kDefaultSkill = 11;
-    constexpr std::uint32_t kBeastSkill = 0x9E;  // the first of the two actor values of the beast trees
+    constexpr std::uint32_t kBeastSkill = 0x9E;  // kWerewolfPerks in the community list of actor values; kVampirePerks is the next one
     constexpr float         kSkillCap = 100.0f;
     constexpr std::uint32_t kDescriptionField = 0x43534544;  // 'DESC'
     constexpr std::uint32_t kTextSize = 0x200;
@@ -128,7 +128,7 @@ void StatsMenu::Function97a2e0()
                             GFxValue value;
                             uiMovie->CreateString(&value, rank);
                             arguments.Add(value);
-                            value.SetNull();  // NOTE: the original gives the text back by hand before the value goes out of scope
+                            value.SetNull();  // the card holds a reference of its own now, so the movie gets this one back at once
                         } else if (previous && total > 1 && owned < total) {
                             previous->GetDescription(description, nullptr, kDescriptionField);
                             arguments.Add(description.c_str());

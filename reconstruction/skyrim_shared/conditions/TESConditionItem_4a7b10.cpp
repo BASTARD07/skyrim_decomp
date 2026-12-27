@@ -56,18 +56,14 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
         subject = nullptr;
         target = nullptr;
         if (a_params.packageDataList && packageRef) {
-            IPackageData* packageData = a_params.packageDataList->GetByUID(static_cast<std::uint8_t>(data.dataID));
-            if (packageData) {
-                IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(packageData);
-                // NOTE: original tests the converted pointer again, although it comes from one that is not null.
-                if (packageTarget) {
-                    // NOTE: original makes a counted copy of either reference and gives it back at once; only the plain pointer is used.
-                    TESObjectREFR* contextRef = a_params.scopeActor ? NiPointer<TESObjectREFR>(a_params.scopeActor) : packageRef;
-                    AITargetContext context(contextRef, a_params.quest);
-                    BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
-                    BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, reference);
-                    subject = reference;
-                }
+            // guess: a condition names only values that hold a reference here, so the type of the value is not looked at.
+            IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(a_params.packageDataList->GetByUID(static_cast<std::uint8_t>(data.dataID)));
+            if (packageTarget) {
+                TESObjectREFR* contextRef = a_params.scopeActor ? a_params.scopeActor : packageRef;
+                AITargetContext context(contextRef, a_params.quest);
+                BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
+                BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, reference);
+                subject = reference;
             }
         }
     } break;
@@ -114,17 +110,13 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
         BGSPackageDataList* const list = a_params.packageDataList;
         if (list) {
             if (functionData.function.GetParamIsReference(0)) {
-                IPackageData* packageData = list->GetByUID(uid0);
-                if (packageData) {
-                    IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(packageData);
-                    // NOTE: original tests the converted pointer again, although it comes from one that is not null.
-                    if (packageTarget) {
-                        AITargetContext context(a_params.actionRef, a_params.quest);
-                        BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
-                        NiPointer<TESObjectREFR> packageRef;
-                        BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, packageRef);
-                        param0 = packageRef;
-                    }
+                IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(list->GetByUID(uid0));
+                if (packageTarget) {
+                    AITargetContext context(a_params.actionRef, a_params.quest);
+                    BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
+                    NiPointer<TESObjectREFR> packageRef;
+                    BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, packageRef);
+                    param0 = packageRef;
                 }
             } else if (!functionData.function.GetParamIsTESForm(0)) {
                 IPackageData* packageData = list->GetByUID(uid0);
@@ -141,17 +133,13 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
                 }
             }
             if (functionData.function.GetParamIsReference(1)) {
-                IPackageData* packageData = list->GetByUID(uid1);
-                if (packageData) {
-                    IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(packageData);
-                    // NOTE: original tests the converted pointer again, although it comes from one that is not null.
-                    if (packageTarget) {
-                        AITargetContext context(a_params.actionRef, a_params.quest);
-                        BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
-                        NiPointer<TESObjectREFR> packageRef;
-                        BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, packageRef);
-                        param1 = packageRef;
-                    }
+                IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(list->GetByUID(uid1));
+                if (packageTarget) {
+                    AITargetContext context(a_params.actionRef, a_params.quest);
+                    BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
+                    NiPointer<TESObjectREFR> packageRef;
+                    BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, packageRef);
+                    param1 = packageRef;
                 }
             } else if (!functionData.function.GetParamIsTESForm(1)) {
                 IPackageData* packageData = list->GetByUID(uid1);

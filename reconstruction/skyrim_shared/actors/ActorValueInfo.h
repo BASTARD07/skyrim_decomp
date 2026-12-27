@@ -6,7 +6,7 @@
 // ActorValueInfo::sub_1403E3BD0: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk20, unkB0, unkB4, unkB8, unk108: GUESS(low)
 // TESFullName: from skyrim_shared/perks/BGSPerk.h, labelled there
-// ActorValueInfo::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has it as a base class
+// ActorValueInfo::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base class in the community header, a member here, because the class of this header has TESForm as its only base
 // TESFile: from declarations/TESForm.h, labelled there
 // unk30, a_count, a_mod, args: GUESS(low)
 #pragma once

@@ -8,7 +8,8 @@
 // FUNCTION_DATA, FUNCTION_DATA::function, FUNCTION_DATA::params, TESGlobal, TESGlobal::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConditionCheckParams, actionRef, targetRef, quest, questStartEvent, unk28, packageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConditionCheckParams::scopeActor, IAITarget, IAITarget::GetRef, AITargetContext, BGSPackageDataList::GetByUID, BGSPackageDataInt, BGSPackageDataFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the names with a prefix for the type
-// TESObjectREFR, TESObjectREFR::GetLinkedRef, Actor, Actor::currentCombatTarget, BGSKeyword, TESQuest, TESQuest::CreateRefHandleByAliasID, BGSStoryEvent, BGSStoryEvent::index, BGSStoryEventManager, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::GetLinkedRef, Actor, Actor::currentCombatTarget, BGSKeyword, TESQuest, TESQuest::CreateRefHandleByAliasID, BGSStoryEvent, BGSStoryEvent::index, BGSStoryEventManager, GetSingleton, registeredEvents, registeredEventIDs, events, eventArrayLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StoryEventArray, StoryEventIdTable, StoryEventLock, values, capacity, unk0C, size, unk14, freeCount, freeIndex, sentinel, unk20, entries, owningThread, lockCount: GUESS(low); the layout is the one of the merged header skyrim_shared/quest/BGSStoryEventManager_36dc90.h
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, BGSPackageDataList, BGSPackageDataBool, IPackageData, InitPackage, LoadPackage, Assign, IsNotEqual, LoadBuffer, GetDataAsString, GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_05, Unk_06, Unk_07, Unk_09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/refs/BSPointerHandleLookup.h
@@ -87,7 +88,7 @@ public:
     std::uint32_t handle;  // 00
 };
 
-// Finds the object that a handle names; a_out is empty when there is none. The second form empties such a handle as well.
+// Finds the object that a handle names; a_out is empty when there is none. guess: the second form empties such a handle as well.
 template <class T>
 class BSPointerHandleManagerInterface
 {
@@ -125,6 +126,7 @@ inline Actor* AsActor(TESObjectREFR* a_ref)
     return a_ref->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_ref) : nullptr;
 }
 
+// A quest; of its functions only the one that a condition calls is declared.
 class TESQuest
 {
 public:
@@ -140,9 +142,37 @@ public:
     std::uint32_t index;  // 04
 };
 
+// Knows each kind of story event and keeps the events that wait to be handled.
 class BGSStoryEventManager
 {
 public:
+    struct StoryEventArray
+    {
+        void*         values;    // 00
+        std::uint32_t capacity;  // 08
+        std::uint32_t unk0C;     // 0C
+        std::uint32_t size;      // 10
+        std::uint32_t unk14;     // 14
+    };
+
+    struct StoryEventIdTable
+    {
+        std::uint64_t unk00;      // 00
+        std::uint32_t unk08;      // 08
+        std::uint32_t capacity;   // 0C
+        std::uint32_t freeCount;  // 10
+        std::uint32_t freeIndex;  // 14
+        const void*   sentinel;   // 18
+        std::uint64_t unk20;      // 20
+        void*         entries;    // 28
+    };
+
+    struct StoryEventLock
+    {
+        std::uint32_t owningThread;  // 00
+        std::uint32_t lockCount;     // 04
+    };
+
     BGSStoryEventManager();   // callee at 0x532f90
     ~BGSStoryEventManager();  // declared only
 
@@ -156,7 +186,10 @@ public:
     // The position of the member in events of the given kind, or kNoMember.
     std::uint32_t FindMember_533280(std::uint32_t a_event, std::uint32_t a_member) const;  // callee at 0x533280
 
-    std::uint8_t unk00[0x68];  // 00
+    StoryEventArray   registeredEvents;    // 00
+    StoryEventIdTable registeredEventIDs;  // 18
+    StoryEventArray   events;              // 48
+    StoryEventLock    eventArrayLock;      // 60
 };
 constexpr std::uint32_t kNoMember = 0xFFFFFFFF;
 
@@ -223,6 +256,7 @@ public:
 class BGSPackageDataRef : public IAITarget, public IPackageData
 {};
 
+// The values of an AI package; only the look-up is declared.
 class BGSPackageDataList
 {
 public:

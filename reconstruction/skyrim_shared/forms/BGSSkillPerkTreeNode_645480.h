@@ -17,7 +17,7 @@ class ActorValueInfo;
 class BGSPerk;
 
 // One node of a skill perk tree. The layout is that of BGSSkillPerkTreeNode.h, whose own array class
-// has no elements of a type of their own.
+// does not say what its elements are.
 class BGSSkillPerkTreeNode
 {
 public:
