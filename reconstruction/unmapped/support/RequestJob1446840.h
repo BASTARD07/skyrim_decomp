@@ -21,8 +21,8 @@ class Session : public State1305850
 {
 };
 
-// The job that sends a request. The merged FreeFunction_1446840.h has its constructor, 0x1446840, for a class with bases of its own; here it
-// is only what a composite keeps.
+// The job that sends a request, only as far as a composite uses it. FreeFunction_1446840.h has its constructor, 0x1446840, for a class with
+// bases of its own.
 class RequestJob1446840 : public PrimaryBase130a390
 {
 public:
@@ -36,7 +36,7 @@ public:
 // Makes the job for a_request and takes the request over. guess: a_queues refers to nothing when the job's callbacks need no queue.
 bnet::UniquePtr<RequestJob1446840> MakeRequestJob_13e55a0(bnet::UniquePtr<ServiceRequestBase>&& a_request, CallbackQueues a_queues);  // callee at 0x13e55a0
 
-// Destroys a callback and frees it. The merged FreeFunction_130b4b0.h declares it as Release130b720, for an untyped pointer.
+// Destroys a callback and frees it. FreeFunction_130b4b0.h declares it as Release130b720, for an untyped pointer.
 void DeleteReplyCallback_130b720(bnet::BaseCallback* a_callback);  // callee at 0x130b720
 
 // What a callback keeps of the function that it calls.
@@ -50,8 +50,8 @@ inline ResponseHolder MakeLoginReply(const Handler& a_handler, void (*a_deleter)
     return ResponseHolder(new (memory) LoginReplyCallback(a_handler, a_deleter), &DeleteReplyCallback_130b720);
 }
 
-// Makes a login request. The function that deletes it goes with it. The merged constructors take the reply's callback, which they take over,
-// as a plain reference.
+// Makes a login request. The function that deletes it goes with it. The requests take over the reply's callback, although their
+// constructors take it as a plain reference.
 template <class Request, class... Args>
 inline bnet::UniquePtr<Request> MakeLoginRequest(void (*a_release)(Request*), ResponseHolder&& a_callback, Args&&... a_args)
 {

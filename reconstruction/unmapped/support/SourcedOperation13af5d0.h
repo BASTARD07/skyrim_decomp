@@ -21,12 +21,12 @@ struct LoginReply1434090;
 // Receives the reply to a login request.
 using LoginReplyCallback = bnet::Callback<bnet::UniquePtr<LoginReply1434090>, bnet::HttpResponseInfo>;
 
-// An operation that takes on jobs only as long as the object it works for exists. The merged CompositeJob1431d60.h has the constructor of
+// An operation that takes on jobs only as long as the object it works for exists. CompositeJob1431d60.h has the constructor of
 // this layer, at 0x1431d60, over views of the two bases that take no jobs.
 class SourcedOperation13af5d0 : public BufferedComposite130a390, public Node130a390
 {
 public:
-    // Adds a_child, or releases it when the object is gone. The image also has it as a function of its own, 0x13af5d0, which the merged
+    // Adds a_child, or releases it when the object is gone. The image also has it as a function of its own, 0x13af5d0, which
     // FreeFunction_13af5d0.h declares for views of the operation and the job.
     void Slot00(bnet::UniquePtr<PrimaryBase130a390> a_child) override  // for the base at 0x18
     {

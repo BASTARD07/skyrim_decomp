@@ -207,7 +207,7 @@ bnet::UniquePtr<T> MakeUnique(void (*a_release)(T*), Args&&... a_args)
 class Login1431f40 : public SourcedOperation13af5d0
 {
 public:
-    // a_unk1B1 adds one to the steps that the progress is counted in.
+    // guess: a_unk1B1 adds one to the steps that the progress is counted in.
     Login1431f40(std::shared_ptr<Session> a_session, ClientBase08* a_client, const CallbackQueues& a_queues, bnet::UniquePtr<AuthCallback>&& a_callback, bool a_unk1B1);  // callee at 0x1431f40
     ~Login1431f40() override;
     void HandleReply_1434090(LoginReplyCallback::Params a_params);  // callee at 0x1434090
