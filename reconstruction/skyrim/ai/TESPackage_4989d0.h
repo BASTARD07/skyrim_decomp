@@ -5,15 +5,15 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: TESPackage::Load, its list of subrecords with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999 (CC0-1.0); SetPackageSchedule, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195 (CC0-1.0)
+// Adapted bodies: TESPackage::Load, its list of subrecords with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999 (CC0-1.0); SetPackageSchedule, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195 (CC0-1.0). The name TESPackage::Load is the one that TESPackage_680db0.h labels
 // TESDialoguePackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseWeaponPackageData, pTargetLocation, useWeaponData, Endian: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // PACK_DIALOGUE_DATA, fFov, iTopicID, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType: GUESS(low); the names the merged header for 0x4a0030 gives this record
 // PACK_USE_WEAPON_DATA_PKW3, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, iWeapon: GUESS(low); the names the merged header for 0x4a1770 gives this record
 // PackageLocationRecord, PackageTargetRecord, ShortPackageTargetRecord, PackageCustomRecord, PackageEscortRecord, PackageFollowRecord, PackagePatrolRecord, OldPackageRecord: GUESS(low)
 // type, value, radius, amount, flags, interruptOverride, behaviorFlags, specificFlags, pAttackTarget, kOldPackageVersion, kDefaultMaxSpeed, kPackageForm, unk00, unk04, unk08, unk0A, unk0C, unk10, unk18, unk20, unk28, unk30, unk38: GUESS(low)
-// ChunkID, PackageChunk, kEDID, kVMAD, kOBND, kPKDT, kPLDT, kPKDD, kPKFD, kPKE2, kPKW3, kPKPT, kPKCU, kPLD2, kPTD2, kPT2A, kPSDT, kPTDT, kPTDA, kCNAM, kQNAM, kCTDA, kIDLA, kIDLB, kIDLC, kIDLF, kIDLN, kIDLT, kPOBA, kPOEA, kPOCA: GUESS(low); after the four letters of the subrecords
-// ReadRecord, ReadTargetRecord, Record, a_name, a_size, a_file, a_record, a_location, a_target, a_schedule: GUESS(low)
+// PackageChunk, kEDID, kVMAD, kOBND, kPKDT, kPLDT, kPKDD, kPKFD, kPKE2, kPKW3, kPKPT, kPKCU, kPLD2, kPTD2, kPT2A, kPSDT, kPTDT, kPTDA, kCNAM, kQNAM, kCTDA, kIDLA, kIDLB, kIDLC, kIDLF, kIDLN, kIDLT, kPOBA, kPOEA, kPOCA: GUESS(low); after the four letters of the subrecords
+// ReadRecord, ReadTargetRecord, Record, a_size, a_file, a_record, a_location, a_target, a_schedule: GUESS(low)
 // context, buffer, editorID, record, location, dialogueData, schedule, target, formID, empty: GUESS(low)
 // AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Swap, MemoryManager, Instance, Allocate: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h and bscore/MemoryManager.h, labelled there
 // FormIDStorage, Store, TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
@@ -37,44 +37,38 @@ inline void* operator new(std::size_t a_size)
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
-// The number of a subrecord with this name: its first letter is in the low byte.
-constexpr std::int32_t ChunkID(const char (&a_name)[5])
-{
-    return a_name[0] | (a_name[1] << 8) | (a_name[2] << 16) | (a_name[3] << 24);
-}
-
-// The subrecords of a package.
+// The subrecords of a package: the four letters of the name as one number, the first letter in the low byte.
 enum PackageChunk : std::int32_t
 {
-    kEDID = ChunkID("EDID"),
-    kVMAD = ChunkID("VMAD"),
-    kOBND = ChunkID("OBND"),
-    kPKDT = ChunkID("PKDT"),
-    kPLDT = ChunkID("PLDT"),
-    kPKDD = ChunkID("PKDD"),
-    kPKFD = ChunkID("PKFD"),
-    kPKE2 = ChunkID("PKE2"),
-    kPKW3 = ChunkID("PKW3"),
-    kPKPT = ChunkID("PKPT"),
-    kPKCU = ChunkID("PKCU"),
-    kPLD2 = ChunkID("PLD2"),
-    kPTD2 = ChunkID("PTD2"),
-    kPT2A = ChunkID("PT2A"),
-    kPSDT = ChunkID("PSDT"),
-    kPTDT = ChunkID("PTDT"),
-    kPTDA = ChunkID("PTDA"),
-    kCNAM = ChunkID("CNAM"),
-    kQNAM = ChunkID("QNAM"),
-    kCTDA = ChunkID("CTDA"),
-    kIDLA = ChunkID("IDLA"),
-    kIDLB = ChunkID("IDLB"),
-    kIDLC = ChunkID("IDLC"),
-    kIDLF = ChunkID("IDLF"),
-    kIDLN = ChunkID("IDLN"),
-    kIDLT = ChunkID("IDLT"),
-    kPOBA = ChunkID("POBA"),
-    kPOEA = ChunkID("POEA"),
-    kPOCA = ChunkID("POCA"),
+    kEDID = 0x44494445,
+    kVMAD = 0x44414D56,
+    kOBND = 0x444E424F,
+    kPKDT = 0x54444B50,
+    kPLDT = 0x54444C50,
+    kPKDD = 0x44444B50,
+    kPKFD = 0x44464B50,
+    kPKE2 = 0x32454B50,
+    kPKW3 = 0x33574B50,
+    kPKPT = 0x54504B50,
+    kPKCU = 0x55434B50,
+    kPLD2 = 0x32444C50,
+    kPTD2 = 0x32445450,
+    kPT2A = 0x41325450,
+    kPSDT = 0x54445350,
+    kPTDT = 0x54445450,
+    kPTDA = 0x41445450,
+    kCNAM = 0x4D414E43,
+    kQNAM = 0x4D414E51,
+    kCTDA = 0x41445443,
+    kIDLA = 0x414C4449,
+    kIDLB = 0x424C4449,
+    kIDLC = 0x434C4449,
+    kIDLF = 0x464C4449,
+    kIDLN = 0x4E4C4449,
+    kIDLT = 0x544C4449,
+    kPOBA = 0x41424F50,
+    kPOEA = 0x41454F50,
+    kPOCA = 0x41434F50,
 };
 
 // Reads a record from the current subrecord and puts its numbers in the machine's order.
@@ -87,9 +81,10 @@ inline void ReadRecord(TESFile* a_file, Record& a_record)
     }
 }
 
-// Does the same for the record of a package target.
-// NOTE: original quirk: when a file of the other byte order has less data than the record, the record is
-// swapped before the read as well, so that the part that is not read keeps its value.
+// Does the same for the record of a package target, as the merged PackageTarget44e470.h does: a file of the other byte
+// order may hold less data than the record, and the default values of the rest have to come through the swap unchanged,
+// so they are swapped before the read as well.
+// NOTE: original quirk: the defaults here are all zero, so the first swap changes nothing.
 template <class Record>
 inline void ReadTargetRecord(TESFile* a_file, Record& a_record)
 {
@@ -163,6 +158,7 @@ struct PackageCustomRecord
     std::uint32_t unk04;  // 04
     std::uint32_t unk08;  // 08
 };
+static_assert(sizeof(PackageCustomRecord) == 0xC, "PackageCustomRecord size");
 
 struct PackageEscortRecord
 {
@@ -170,6 +166,7 @@ struct PackageEscortRecord
 
     std::int32_t radius;  // 00
 };
+static_assert(sizeof(PackageEscortRecord) == 0x4, "PackageEscortRecord size");
 
 struct PackageFollowRecord
 {
@@ -177,6 +174,7 @@ struct PackageFollowRecord
 
     std::int32_t radius;  // 00
 };
+static_assert(sizeof(PackageFollowRecord) == 0x4, "PackageFollowRecord size");
 
 struct PackagePatrolRecord
 {
@@ -184,6 +182,7 @@ struct PackagePatrolRecord
 
     std::uint16_t flags;  // 00
 };
+static_assert(sizeof(PackagePatrolRecord) == 0x2, "PackagePatrolRecord size");
 
 struct PACK_USE_WEAPON_DATA_PKW3
 {
