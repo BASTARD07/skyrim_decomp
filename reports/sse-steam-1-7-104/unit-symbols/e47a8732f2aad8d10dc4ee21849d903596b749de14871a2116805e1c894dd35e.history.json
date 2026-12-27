@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e47a8732f2aad8d10dc4ee21849d903596b749de14871a2116805e1c894dd35e.json",
+  "versions": [
+    {
+      "sha256": "e47a8732f2aad8d10dc4ee21849d903596b749de14871a2116805e1c894dd35e",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?CreateDefault@NiPSysSphericalCollider@@SAPEAV1@XZ",
+        "?CreateObject@NiPSysSphericalCollider@@SAPEAV1@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiPSysSphericalCollider@@QEAA@M_N0PEAX1M@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

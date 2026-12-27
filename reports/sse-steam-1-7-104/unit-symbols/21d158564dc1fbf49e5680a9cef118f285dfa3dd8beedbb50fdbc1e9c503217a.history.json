@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/21d158564dc1fbf49e5680a9cef118f285dfa3dd8beedbb50fdbc1e9c503217a.json",
+  "versions": [
+    {
+      "sha256": "21d158564dc1fbf49e5680a9cef118f285dfa3dd8beedbb50fdbc1e9c503217a",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@UHideMarkersVisitor226510@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUHideMarkersVisitor226510@@@Z",
+        "?g_markerText1803838@@3QBDB",
+        "?FindText226a70@@YAPEBDPEBD0@Z",
+        "?g_markerText1803860@@3QBDB",
+        "?g_markerText1802330@@3QBDB",
+        "?g_markerText1802320@@3QBDB"
+      ]
+    }
+  ]
+}
