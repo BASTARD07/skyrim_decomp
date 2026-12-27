@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkbNode_b06940.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkbNode_b06940.h and hkArray.h, the sources named there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0xbb8750 (bshavok/BSLimbIKModifier_bb8750.cpp) and written from the pinned image listing.
 // BSLookAtModifier: EXE_RTTI

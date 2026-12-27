@@ -53,11 +53,9 @@
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, shared, used, value: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Begin, IndexOf, InsertAt, Iterator, Swap: GUESS(low) STANDIN
+// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap: GUESS(low) STANDIN
 // T, a_position, a_item, index, a_size, a_index, a_rhs, a_ptr, a_other, old, get, GetSmartPointer, size: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
-// ByteOrder: from bscore/ByteOrder.h, labelled there
 // AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
 // NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
