@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x71f500",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Reorder local declarations and temporaries",
+        "Inline and extract state-check branches",
+        "Adjust smart-pointer scopes"
+      ],
+      "still_differs": "Non-volatile register spill slots in the frame prologue skip the first home slot, causing an unwind-info mismatch.",
+      "suspected_cause": "Frame home-slot spilling heuristic (rule 29 shape) did not match with current helper/parameter structure.",
+      "best_similarity": 97.03,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

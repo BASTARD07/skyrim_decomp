@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x679330",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Restructure sit/sleep state checks",
+        "Adjust switch and branch ordering",
+        "Test helper split"
+      ],
+      "still_differs": "Candidate is two bytes longer with major control-flow divergence around sit/sleep state handling.",
+      "suspected_cause": "Likely matches the sit/sleep state fold wall pattern (rule 41).",
+      "best_similarity": 32.88,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
