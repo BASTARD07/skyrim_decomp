@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/03cee9288ad5de70811f19aca53a0d3cb3116c7496eb3c2ad27476903ff6df8d.json",
+  "versions": [
+    {
+      "sha256": "03cee9288ad5de70811f19aca53a0d3cb3116c7496eb3c2ad27476903ff6df8d",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__xmm@80000000800000008000000080000000",
+        "__xmm@3f80000000000000000000003f800000",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "?Init@Sun@@UEAAXPEAVNiNode@@@Z",
+        "?Init@SkyObject@@UEAAXPEAVNiNode@@@Z",
+        "?AllocateVertices@NiGeometryData@@SA?AU?$TPtrAllocation@VNiPoint3@@@1@II_N@Z",
+        "?fSunBaseSize@@3VSetting@@A",
+        "?AllocateNormals@NiGeometryData@@SA?AU?$TPtrAllocation@VNiPoint3@@@1@II_N@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?fSunGlareSize@@3VSetting@@A",
+        "?AllocateColors@NiGeometryData@@SA?AU?$TPtrAllocation@UNiColorA@@@1@II_N@Z",
+        "?AllocateTextures@NiGeometryData@@SA?AU?$TPtrAllocation@VNiPoint2@@@1@II_N@Z",
+        "?Functioneac790@Unlockeac790@@SAPEAX_K@Z",
+        "?CreateTriShape@@YAPEAVBSGeometry@@IPEBGIPEBVNiPoint3@@PEBVNiPoint2@@PEBX133PEBUNiColorA@@33333@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiNode@@QEAA@I@Z",
+        "??_7NiBillboardNode@@6B@",
+        "?Clone@NiAVObject@@QEAAPEAV1@XZ",
+        "??0NiDirectionalLight@@QEAA@XZ",
+        "?defaultMaterialColor@@3UNiColor@@A",
+        "??0BSSkyShaderProperty@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9065ef24bbc8e944bb5ce20ade593837329895b46b82d9df9ce6e16d16ab4eaf.json",
+  "versions": [
+    {
+      "sha256": "9065ef24bbc8e944bb5ce20ade593837329895b46b82d9df9ce6e16d16ab4eaf",
+      "base": null,
+      "added": [
+        "?SwapEndian@EffectShaderData@@QEAAXXZ"
+      ]
+    }
+  ]
+}

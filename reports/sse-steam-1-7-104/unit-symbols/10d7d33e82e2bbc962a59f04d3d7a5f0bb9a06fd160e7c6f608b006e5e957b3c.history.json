@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10d7d33e82e2bbc962a59f04d3d7a5f0bb9a06fd160e7c6f608b006e5e957b3c.json",
+  "versions": [
+    {
+      "sha256": "10d7d33e82e2bbc962a59f04d3d7a5f0bb9a06fd160e7c6f608b006e5e957b3c",
+      "base": null,
+      "added": [
+        "__xmm@000000003f8000003f8000003f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadBinary@bhkCompressedMeshShapeData@@QEAAXAEAUNiStream@@@Z",
+        "?meshTag_tls_0x768@@3IA",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?ReadShorts@@YAXAEAUNiStream@@AEAU?$hkArray@G@@@Z",
+        "?ReadBytes@@YAXAEAUNiStream@@AEAU?$hkArray@E@@@Z",
+        "??1MeshString@@QEAA@XZ",
+        "?defaultMaterialName@@3QBDB",
+        "??0MeshString@@QEAA@PEBD@Z",
+        "?ReadName@NiStream@@QEAAXAEAPEBD@Z",
+        "??4MeshString@@QEAAAEAU0@AEBU0@@Z",
+        "?Set@MeshQuaternion@@QEAAXAEBUMeshRotation@@@Z",
+        "?ReadVertices@@YAXAEAUNiStream@@AEAU?$hkArray@UhkVector4@@@@@Z",
+        "??1MeshContext@@QEAA@XZ",
+        "??3hkpNamedMeshMaterial@@SAXPEAX0@Z"
+      ]
+    }
+  ]
+}
