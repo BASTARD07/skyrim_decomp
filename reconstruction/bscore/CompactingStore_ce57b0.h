@@ -58,7 +58,7 @@ class CompactingStore_ce57b0
 public:
     void Functionce57b0();  // compared: 0xce57b0
 
-    std::uint64_t    unk000;            // 000
+    std::uint64_t    unk000;            // 000: the virtual table pointer in CompactingStore_ce5c10
     StoreLock_ce57b0 lock;              // 008
     std::uint32_t    unk00C;            // 00C
     std::uintptr_t   unk010;            // 010

@@ -7,10 +7,13 @@
 // Adapted bodies: IExplosionFactory::UnregisterFactory, from skyrim_shared/tempeffects/IExplosionFactory_7e35d0.cpp
 #include "ConcreteExplosionFactory_7e34e0.h"
 
+#include <cstring>
+
 constexpr std::uint8_t kNumKinds = 2;
 
 // The table of the registered factories and the flag that says it was cleared.
-// guess: private to the file that defines the factories, with 0x7e35d0 in the same file.
+// guess: private to the file that defines the factories, with 0x7e35d0 in the same file. The merged unit of 0x7e35d0
+// declares both as extern globals.
 static IExplosionFactory* s_factories[kNumKinds];  // data at 0x3252948
 static bool               s_initialized;           // data at 0x3252940
 
@@ -19,8 +22,7 @@ static bool               s_initialized;           // data at 0x3252940
 inline void IExplosionFactory::UnregisterFactory(std::uint8_t a_kind)
 {
     if (!s_initialized) {
-        s_factories[0] = nullptr;
-        s_factories[1] = nullptr;
+        std::memset(s_factories, 0, sizeof(s_factories));
         s_initialized = true;
     }
     if (a_kind < kNumKinds) {

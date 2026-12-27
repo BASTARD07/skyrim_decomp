@@ -10,7 +10,11 @@
 // A text that may be missing.
 struct Text1260f20
 {
-    const char* c_str() const { return text ? text : ""; }
+    const char* c_str() const
+    {
+        // literal: OBSERVED; empty string
+        return text ? text : "";
+    }
 
     const char* text;  // 00
 };

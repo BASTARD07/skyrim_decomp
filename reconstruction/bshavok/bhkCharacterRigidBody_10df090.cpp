@@ -10,7 +10,7 @@
 
 #include "bhkWorld_109b0c0.h"
 
-// The world a wrapped object is in. The game's worlds are all of the class derived from Havok's.
+// The world a wrapped object is in. guess: the game's worlds are all of the class derived from Havok's.
 static inline ahkpWorld* GetGameWorld(bhkSerializable& a_object)
 {
     return reinterpret_cast<ahkpWorld*>(a_object.GetWorld1());
