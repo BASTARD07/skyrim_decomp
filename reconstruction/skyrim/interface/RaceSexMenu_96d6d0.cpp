@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image)
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the included headers
 // 0x96d6d0 RaceSexMenu::LoadSliders
 // CI hash: 0x96d6d0 ?LoadSliders@RaceSexMenu@@QEAAXPEAVTESNPC@@_N@Z
 // args, npc, list, count, part, collector, all, order, current, first, playerRace, last, lastDetail, detail, maxColor, selected, hair, morph, total, oldPart, newPart, base, skin, found, number, mask: GUESS(low)
@@ -311,24 +311,6 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
     Current().loaded = true;
     if (g_flag3258470) Current().unk21 = true;
     FxDelegate::Invoke(uiMovie.get(), kText197f0b8, args);
-}
-
-// The place of the actor's part of one kind among the parts that the menu offers.
-std::uint32_t RaceSexMenu::FindPart(std::int32_t a_type, const ScrapHeadParts& a_parts)
-{
-    std::uint32_t result = 0;
-    BGSHeadPart* part;  // BUG: never set when no part has the type; the original tests it all the same
-    for (auto it = a_parts.Begin(), end = a_parts.End(); it != end; ++it) {
-        if ((*it)->type == a_type) {
-            part = *it;
-            break;
-        }
-    }
-    if (part) {
-        const std::uint32_t position = headParts[a_type].PositionOf(part);
-        if (position < headParts[a_type].QSize()) result = position;
-    }
-    return result;
 }
 
 // Callee at 0x9713a0, not compared here: which mask of a kind the actor wears and which of its colours, both 0 or more; -1 and 0 when none fits.

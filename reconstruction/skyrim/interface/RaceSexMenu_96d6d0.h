@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image)
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the headers named below
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RaceSexMenu, headParts, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadSliders: from bscore/BSTArray_973210.h, labelled there
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the headers named below
+// RaceSexMenu, LoadSliders, headParts, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESRace, FaceRelatedData, faceRelatedData, numFlagsSet, tintMasks, faceDetailsTextureSets, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor: from skyrim_shared/actors/TESRace_3e6980.h, labelled there
 // BGSColorForm, color, TESTexture, textureName, TintAsset, TintLayer, Presets, index, skinTone, file, presetDefault, colors, defaultValues, indices, texture, presets, TintMask, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HeadRelatedData, hairColor, faceDetails, Layer, tintColor, tintIndex, preset, interpolationValue, TESNPC, headRelatedData, weight, numHeadParts, PlayerCharacter, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -55,25 +54,36 @@ public:
     class Iterator
     {
     public:
+        // Points at one element.
         explicit Iterator(T* a_item) : pItem(a_item) {}
+        // A copy points at the same element.
         Iterator(const Iterator& a_other) : pItem(a_other.pItem) {}
+        // Nothing to give back.
         ~Iterator() {}
+        // The element itself.
         T& operator*() const { return *pItem; }
+        // Goes on to the next element.
         Iterator& operator++()
         {
             ++pItem;
             return *this;
         }
+        // Whether the two places differ.
         bool operator!=(Iterator a_other) const { return pItem != a_other.pItem; }
 
         T* pItem;
     };
 
+    // The first element; null when the array is empty.
     Iterator Begin() { return Iterator(this->QSize() == 0 ? nullptr : this->QItems()); }
+    // The place behind the last element; null when the array is empty.
     Iterator End() { return Iterator(this->QSize() == 0 ? nullptr : this->QItems() + this->QSize()); }
+    // The first element; null when the array is empty.
     BSTArrayConstIterator<T> Begin() const { return BSTArrayConstIterator<T>(this->QSize() == 0 ? nullptr : this->QItems()); }
+    // The place behind the last element; null when the array is empty.
     BSTArrayConstIterator<T> End() const { return BSTArrayConstIterator<T>(this->QSize() == 0 ? nullptr : this->QItems() + this->QSize()); }
 
+    // The place of a_item, or the number of elements when it is not in the array.
     std::uint32_t PositionOf(const T& a_item)
     {
         std::uint32_t position = 0;
@@ -144,7 +154,9 @@ struct TintAsset
         BSTArray<float, BSTArrayHeapAllocator>         defaultValues;  // 18
         BSTArray<std::uint16_t, BSTArrayHeapAllocator> indices;        // 30
     };
+    // The colour that a new face starts with; all bits set when there is none.
     std::uint32_t GetDefaultColor() const { return texture.presetDefault ? texture.presetDefault->color : 0xFFFFFFFF; }
+    // The strength that belongs to the default colour; 0 when there is none.
     float GetDefaultValue() const
     {
         const std::uint32_t index = presets.colors.Find(texture.presetDefault);
@@ -177,6 +189,7 @@ struct FaceRelatedData
 class TESRace
 {
 public:
+    // The a_index-th tint of a kind, counted in list order; null when there are fewer. Worded like the accepted 0x973930.
     TintAsset* GetTintAsset(std::int32_t a_sex, std::uint32_t a_type, std::uint32_t a_index) const
     {
         std::uint32_t matchCount = 0;
@@ -199,16 +212,19 @@ public:
         }
         return result;
     }
+    // How many colours the first tint of a kind offers.
     std::uint32_t CountTints(std::int32_t a_sex, std::uint32_t a_type) const
     {
         TintAsset* asset = GetTintAsset(a_sex, a_type, 0);
         return asset ? asset->presets.colors.QSize() : 0;
     }
+    // How many presets one part of the face has.
     std::uint32_t CountPresets(std::int32_t a_sex, std::uint32_t a_kind) const
     {
         const FaceRelatedData* face = faceRelatedData[a_sex];
         return face ? face->numFlagsSet[a_kind] : 0;
     }
+    // The place of a tint in the list of its sex; all bits set when it is not there.
     std::uint32_t GetTintAssetIndex(std::int32_t a_sex, TintAsset* a_asset) const
     {
         std::uint32_t index = 0xFFFFFFFF;
@@ -220,15 +236,20 @@ public:
         }
         return index;
     }
+    // The hair colours that the race offers to one sex.
     BSTArray<const void*, BSTArrayHeapAllocator>* GetHairColors(std::int32_t a_sex) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->availableHairColors : nullptr; }
+    // How many detail textures the race offers to one sex.
     std::uint32_t GetNumFaceDetails(std::int32_t a_sex) const
     {
         const FaceRelatedData* face = faceRelatedData[a_sex];
         if (!face || !face->faceDetailsTextureSets) return 0;
         return face->faceDetailsTextureSets->QSize();
     }
+    // The hair colour that a new face starts with.
     const void* GetDefaultHairColor(std::int32_t a_sex) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->defaultHairColor : nullptr; }
+    // The detail texture that a new face starts with.
     const void* GetDefaultFaceDetail(std::int32_t a_sex) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->defaultFaceDetailsTextureSet : nullptr; }
+    // The place of a detail texture among those of one sex.
     std::uint32_t GetFaceDetailIndex(std::int32_t a_sex, const void* a_detail) const { return faceRelatedData[a_sex] ? faceRelatedData[a_sex]->faceDetailsTextureSets->Find(a_detail) : 0; }
     std::uint8_t unk00[0x4A8];  // 00
     FaceRelatedData*    faceRelatedData[2];
@@ -259,11 +280,13 @@ public:
     std::int32_t GetFacePart(std::int32_t a_index) const;
     void Function3bfe40(void* a_color, TintMask* a_mask, bool a_first, bool a_second);
 
+    // One morph of the face; 0 when it was never set.
     float GetMorph(std::uint32_t a_index) const
     {
         const float value = GetFaceMorph(a_index);
         return value == FLT_MAX ? 0.0f : value;
     }
+    // The actor's own hair colour, else the default of the race.
     const void* GetHairColor()
     {
         const void* color = nullptr;
@@ -274,6 +297,7 @@ public:
         }
         return color;
     }
+    // The actor's own detail texture; null when there is none.
     const void* GetFaceDetail() const { return headRelatedData ? headRelatedData->faceDetails : nullptr; }
     std::uint8_t     unk000[0x158];  // 000
     TESRace*         race;             // 158
@@ -398,6 +422,7 @@ struct RaceComponent
 
 struct NiColor3
 {
+    // Starts black.
     NiColor3() : r(0.0f), g(0.0f), b(0.0f) {}
     float r, g, b;
 };
@@ -424,10 +449,13 @@ public:
     void Function96be70();
     void GetTintValues(TESNPC* a_npc, std::uint32_t a_type, float* a_value, float* a_color);
 
+    // The state of the selected race and sex.
     RaceComponent& Current() { return sliderData[sexIndex][raceIndex]; }
+    // The sliders of the selected race and sex.
     RaceMenuSliders& Sliders() { return sliderData[sexIndex][raceIndex].sliders; }
 
     std::uint32_t FindPart(std::int32_t a_type, const ScrapHeadParts& a_parts);
+    // The last colour that the player's race offers for a kind of tint.
     static float MaxPlayerColor(std::uint32_t a_kind)
     {
         TESRace* race = g_player->race;
@@ -448,12 +476,14 @@ public:
 
 struct HeadPartCollector
 {
+    // Takes the menu's lists, one for each kind.
     HeadPartCollector(TESRace* a_race, std::int32_t a_sex, RaceSexMenu* a_menu) :
         race(a_race), sex(a_sex), parts{ &a_menu->headParts[0], &a_menu->headParts[1], &a_menu->headParts[2], &a_menu->headParts[3], &a_menu->headParts[4], &a_menu->headParts[5], &a_menu->headParts[6] }
     {
     }
     bool IsForSex(const BGSHeadPart* a_part) const { const std::uint32_t flags = a_part->flags;
         return !((sex == 0 ? flags >> 2 : flags >> 1) & 1); }
+    // Keeps a part that the race and the sex may use.
     void operator()(BGSHeadPart* a_part)
     {
         if (a_part->sub(race) && IsForSex(a_part) && a_part->Function3909e0()) parts[a_part->type]->Add(a_part);
@@ -463,6 +493,7 @@ struct HeadPartCollector
     HeadPartArray* parts[7];
 };
 
+// Whether the list already has a part of the kind.
 inline bool HasPartOfType(const ScrapHeadParts& a_parts, std::int32_t a_type)
 {
     for (auto it = a_parts.Begin(), end = a_parts.End(); it != end; ++it) {
@@ -471,3 +502,20 @@ inline bool HasPartOfType(const ScrapHeadParts& a_parts, std::int32_t a_type)
     return false;
 }
 
+// The place of the actor's part of one kind among the parts that the menu offers.
+inline std::uint32_t RaceSexMenu::FindPart(std::int32_t a_type, const ScrapHeadParts& a_parts)
+{
+    std::uint32_t result = 0;
+    BGSHeadPart* part;  // BUG: never set when no part has the type; the original tests it all the same
+    for (auto it = a_parts.Begin(), end = a_parts.End(); it != end; ++it) {
+        if ((*it)->type == a_type) {
+            part = *it;
+            break;
+        }
+    }
+    if (part) {
+        const std::uint32_t position = headParts[a_type].PositionOf(part);
+        if (position < headParts[a_type].QSize()) result = position;
+    }
+    return result;
+}
