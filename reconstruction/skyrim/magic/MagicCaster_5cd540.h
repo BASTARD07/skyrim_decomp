@@ -1,15 +1,14 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; sibling decompilation code; the pinned image listing; the included skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h, skyrim_shared/refs/TESObjectREFR.h, labelled there).
+// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the included skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h, skyrim_shared/refs/TESObjectREFR.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
+// Adapted bodies: none known
 // 0x5cd540 MagicCaster::LoadGame
 // BGSLoadGameBuffer, LoadDataEndian, TESForm, MagicItem: from skyrim_shared/forms/TESForm.h, labelled there
 // BSHandleRefObject, refCount, kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 // TESObjectREFR: from skyrim_shared/refs/TESObjectREFR.h, labelled there
 // MagicCaster, MagicCaster::LoadGame, sounds, desiredTarget, currentSpell, state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot00 to Slot18: GUESS(low); placeholders, as skyrim/magic/ActorMagicCaster_5c1480.h declares them
-// g_invalidHandle219e55c, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, formID, handle: GUESS(low)
+// g_invalidHandle219e55c, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_formID, formID, handle: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -68,13 +67,6 @@ public:
     float         projectileTimer;    // 44
 };
 static_assert(sizeof(MagicCaster) == 0x48, "MagicCaster size");
-
-// Reads one plain value in the save's byte order.
-template <class T>
-inline void LoadValue(BGSLoadGameBuffer* a_buffer, T& a_value)
-{
-    a_buffer->LoadDataEndian(&a_value, sizeof(T), sizeof(T));
-}
 
 // Reads a saved form identifier and returns the form it names now when it is of the wanted type.
 template <class T>

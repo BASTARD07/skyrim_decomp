@@ -8,7 +8,7 @@
 // Adapted bodies: GFxLineCursor_e47c00::operator=, from the accepted GFxLineCursor_e47e10.cpp, which follows the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 #include "GFxLineCursor_e47c00.h"
 
-// Copies the whole state of a cursor, so that the formatter can go back to it.
+// Copies the whole state of a cursor.
 Scaleform::Render::Text::GFxLineCursor_e47c00& Scaleform::Render::Text::GFxLineCursor_e47c00::operator=(const GFxLineCursor_e47c00& arSrc)
 {
     pPrevGrec = arSrc.pPrevGrec;

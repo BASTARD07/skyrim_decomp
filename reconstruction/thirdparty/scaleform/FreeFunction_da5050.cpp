@@ -7,7 +7,7 @@
 // Adapted bodies: GetColorTransformValuesda5050 follows GetRectangleValuesda8620 (thirdparty/scaleform, address 0xda8620).
 #include "FreeFunction_da5050.h"
 
-// Reads the four multipliers and the four offsets of a script color transform; each member is looked up by its name.
+// Reads eight members of a script color transform, each looked up by its name. guess: four multipliers and four offsets
 void GetColorTransformValuesda5050(GASEnvironment* a_env, GASObject* a_object, GASValue* a_values)
 {
     a_object->GetConstMember(&a_env->stringContext, g_text1a31680, sizeof(g_text1a31680) - 1, &a_values[0]);
