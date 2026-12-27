@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/56d0fecf827dc12e8004a353ae4a9e31beefc337f1f32fe74292ca934ebb7f79.json",
+  "versions": [
+    {
+      "sha256": "56d0fecf827dc12e8004a353ae4a9e31beefc337f1f32fe74292ca934ebb7f79",
+      "base": null,
+      "added": [
+        "??1ScriptObject2A@@UEAA@XZ",
+        "??_7ScriptObject2A@@6B?$GASRefCountBase@VGASObject@@@@@",
+        "??_7ScriptObject2A@@6BGASObjectInterface@@@",
+        "??1ScriptObject25@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e95a0c88afac466015ae696d168fb889858872778af9158679f9214640ae2645.json",
+  "versions": [
+    {
+      "sha256": "e95a0c88afac466015ae696d168fb889858872778af9158679f9214640ae2645",
+      "base": null,
+      "added": [
+        "?Function692100@Character@@QEAAXUBipedSmartPtr692100@@_N@Z",
+        "??1BipedAnim692100@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

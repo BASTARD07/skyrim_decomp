@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/49ec7b1f42cd4b930603863469e1b091dd97b1c322f38dbab734e923d38e257c.json",
+  "versions": [
+    {
+      "sha256": "49ec7b1f42cd4b930603863469e1b091dd97b1c322f38dbab734e923d38e257c",
+      "base": null,
+      "added": [
+        "local-mntwglug-bmalg7vz-2dp6j7os-cert6nbd-lgh2jaq6-gr6maxl4-ejeq",
+        "??1GpuTimerFrame_e9650@@QEAA@XZ",
+        "?g_gpuTimerFrames_3334780@@3PAVGpuTimerFrame_e9650@@A",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z"
+      ]
+    }
+  ]
+}

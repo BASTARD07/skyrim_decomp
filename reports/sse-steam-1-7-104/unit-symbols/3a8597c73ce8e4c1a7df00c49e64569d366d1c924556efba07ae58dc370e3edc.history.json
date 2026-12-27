@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a8597c73ce8e4c1a7df00c49e64569d366d1c924556efba07ae58dc370e3edc.json",
+  "versions": [
+    {
+      "sha256": "3a8597c73ce8e4c1a7df00c49e64569d366d1c924556efba07ae58dc370e3edc",
+      "base": null,
+      "added": [
+        "?DoNothing@Objc58990@@QEAAXXZ"
+      ]
+    }
+  ]
+}

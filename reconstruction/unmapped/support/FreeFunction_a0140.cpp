@@ -4,10 +4,11 @@
 // 0xa0140 Functiona0140
 // Adapted bodies: none
 #include "FreeFunction_a0140.h"
+#include <new>
 
-// Publish g_vtableA0140 to g_singletonA0140 and register FnDtorA0140 for exit cleanup.
+// Construct the singleton and register its exit handler.
 int Functiona0140()
 {
-    g_singletonA0140 = &g_vtableA0140;
+    new (&g_singletonA0140) Singletona0140;
     return FnRegisterExitA0140(&FnDtorA0140);
 }

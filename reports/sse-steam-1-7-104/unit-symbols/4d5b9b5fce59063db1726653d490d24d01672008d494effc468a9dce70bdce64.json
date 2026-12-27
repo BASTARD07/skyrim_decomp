@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-qq4pcadz-j33pvbin-y2qbahfr-r2tuzygi-iuhrfunu-4hosvgk4-jjcq": {
+      "rva": 598512,
+      "size": 47
+    },
+    "?CheckTarget@ValueModifierEffect@@SA_NPEAUTarget@@@Z": {
+      "rva": 6188992,
+      "size": null
+    },
+    "?CreateAbsorbEffect@@YAPEAVAbsorbEffect@@PEAX00@Z": {
+      "rva": 6004112,
+      "size": null
+    },
+    "?g_absorbEffect@@3URegistrar921f0@ActiveEffectFactory@@A": {
+      "rva": 52499441,
+      "size": null
+    },
+    "??0Registrar921f0@ActiveEffectFactory@@QEAA@HP6APEAVAbsorbEffect@@PEAX00@Z1P6A_NPEAUTarget@@@Z@Z": {
+      "rva": 6097024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-qq4pcadz-j33pvbin-y2qbahfr-r2tuzygi-iuhrfunu-4hosvgk4-jjcq",
+        "rva": "0x921f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckTarget@ValueModifierEffect@@SA_NPEAUTarget@@@Z",
+        "rva": "0x5e6fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateAbsorbEffect@@YAPEAVAbsorbEffect@@PEAX00@Z",
+        "rva": "0x5b9d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_absorbEffect@@3URegistrar921f0@ActiveEffectFactory@@A",
+        "rva": "0x32113f1",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Registrar921f0@ActiveEffectFactory@@QEAA@HP6APEAVAbsorbEffect@@PEAX00@Z1P6A_NPEAUTarget@@@Z@Z",
+        "rva": "0x5d0880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

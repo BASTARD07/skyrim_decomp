@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17a78cb61487f0f3ea52ccf20db55429db6f276a47c3ce6d7f0c9040bb2cf528.json",
+  "versions": [
+    {
+      "sha256": "17a78cb61487f0f3ea52ccf20db55429db6f276a47c3ce6d7f0c9040bb2cf528",
+      "base": null,
+      "added": [
+        "?Reset@BSPCOrbisGamepadDevice@@QEAAXXZ",
+        "memset"
+      ]
+    }
+  ]
+}

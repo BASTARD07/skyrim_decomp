@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e76b19c6f5aada639f623cd51dafb7ca0aabb557005b6d6f4927c150a133d672.json",
+  "versions": [
+    {
+      "sha256": "e76b19c6f5aada639f623cd51dafb7ca0aabb557005b6d6f4927c150a133d672",
+      "base": null,
+      "added": [
+        "local-ytcfvh6r-uhnawgaz-kdurer6w-vidbdtwr-mbtbveag-2676ve2c-lpxa",
+        "??_7IConvexOverlap@hkgpMesh@@6B@",
+        "?g_obj17b5250@@3UIConvexOverlapImpl@@A"
+      ]
+    }
+  ]
+}
