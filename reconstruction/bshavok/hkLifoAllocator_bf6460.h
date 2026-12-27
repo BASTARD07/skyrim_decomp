@@ -14,8 +14,9 @@
 
 // Partial view of the stack allocator of a thread. Its address is what the thread's router slot holds.
 // The merged StackMemory in bshavok/hkpSimulationIsland_b7b970.h and LifoAllocator_b02b90 in bshavok/NodeBatch_b02b90.h are
-// views of the same class with the same inline take and give back. This one has the class's own name and its virtual slots;
-// joining the views is open work.
+// views of the same class with the same inline take and give back; bshavok/hkLifoAllocator_aa3430.h and
+// bshavok/hkLifoAllocator_aa2ed0.h declare it under this name with all its fields, without the two inline functions. This one
+// has both; joining the views is open work.
 class hkLifoAllocator
 {
 public:
