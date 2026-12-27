@@ -5,12 +5,14 @@
 // 0x14daa0 EnchantmentItem::EnchantmentItem
 // Adapted bodies: none
 #include "EnchantmentItem_14daa0.h"
+#include <utility>
 
 EnchantmentItem::EnchantmentItem() :
     field90(-1)
 {
-    formTypeByte = 0x15;
-    field90.store(-1, std::memory_order_relaxed);
+    std::int32_t old = field90;
+    formTypeByte = static_cast<std::uint8_t>(old & 0x15);
+    std::exchange(field90, -1);
     field94 = 0;
     field9c = -1;
     fieldA4 = 6;
