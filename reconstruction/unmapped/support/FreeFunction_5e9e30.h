@@ -5,7 +5,7 @@
 // BSTScatterTableBase, ClearEach: from bscore/BSTScatterTableBase_1f9120.h, labelled there
 // BSSoundHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundHandle::FadeOutAndRelease: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function5e9e30, Key5e9e30, Object5eb1e0, Get5eb1e0, Function7375e0, FadeOutRegionSound, kFadeMilliseconds, a_milliseconds, a_sound, unk00: GUESS(low)
+// Function5e9e30, Key5e9e30, Object5eb1e0, Get5eb1e0, Function7375e0, FadeOutRegionSound, kFadeMilliseconds, a_sound: GUESS(low)
 // g_regionSounds20b4a00, g_scriptedMusicState31dfd80: GUESS(low); the first is named as in skyrim_shared/audio/FreeFunction_5e8720.h
 #pragma once
 
@@ -14,18 +14,7 @@
 #include "../../bsaudio/ScriptedMusicState_5ea2e0.h"
 #include "../../bscore/BSTScatterTableBase_1f9120.h"
 
-// A sound that is playing.
-class BSSoundHandle
-{
-public:
-    // NOTE: original: the class has a destructor of its own that does nothing.
-    ~BSSoundHandle() {}
-
-    bool FadeOutAndRelease(std::uint32_t a_milliseconds);  // callee at 0xcc9ee0
-
-    std::uint32_t unk00[3];  // 00
-};
-static_assert(sizeof(BSSoundHandle) == 0x0C, "BSSoundHandle size");
+#include "../../bsaudio/BSSoundHandle_cc9ee0.h"
 
 struct Key5e9e30;
 

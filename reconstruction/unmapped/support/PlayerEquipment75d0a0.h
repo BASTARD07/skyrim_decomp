@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing, with the community layout and sibling references in ExtraDataListBase.h; community headers).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -6,6 +6,8 @@
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // PlayerEquipment75d0a0, Function75d0a0, SavedEquipment75d0a0, InventoryChanges75d0a0, Function2381a0, savedEquipment, slots, voiceSlot, extraSlots, selectedSpells, selectedPower and all unk members: GUESS(low); the saved block is the one of the merged Actor_75d1d0.h
 #pragma once
+
+#include "../../skyrim_shared/extradata/ExtraDataListBase.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,12 +22,10 @@ public:
     void Function2381a0();  // callee at 0x2381a0
 };
 
-class ExtraDataList
+class ExtraDataList : public ExtraDataListBase
 {
 public:
     InventoryChanges75d0a0* GetInventoryChanges();  // callee at 0x164c20
-
-    std::uint64_t unk00[4];  // 00
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 

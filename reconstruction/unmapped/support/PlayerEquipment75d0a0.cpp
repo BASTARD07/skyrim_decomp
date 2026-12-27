@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing, with the community layout and sibling references in ExtraDataListBase.h; community headers).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x75d0a0 PlayerEquipment75d0a0::Function75d0a0

@@ -11,19 +11,14 @@
 #include <cstdint>
 
 #include "../leaves/Unked3d40_ed3d40.h"
+#include "FreeFunction_ec7e70.h"
 #include "FreeFunction_ec8360.h"
 
 extern std::uint32_t g_recordTag21a3e68;  // data at 0x21a3e68
 
-// Is handed each record that is still queued.
-class RecordContext20b090
-{
-public:
-    RecordContext20b090();   // callee at 0xec7e70
-    ~RecordContext20b090();  // callee at 0xec7ee0
-
-    std::uint8_t unk00[0xC0];  // 00; guess: the size, from the room on the caller's stack
-};
+// The queue uses the context constructed at 0xec7e70. Its last member follows the payload.
+using RecordContext20b090 = Functionec7e70;
+static_assert(sizeof(RecordContext20b090) == 0xC0, "record context size");
 
 // Says where a record comes from.
 struct RecordSource20b090

@@ -5,6 +5,7 @@
 // Function5108c0, unk00, worldSpace, manager, node, cellX, cellY, diffuse, normal, old, entry, kLoaded, result, found: GUESS(low) STANDIN
 // database, kMaxPath5108c0, kFolderLength5108c0, kFailed, kPending, a_node, a_level, a_cellX, a_cellY, a_path, a_id, a_entry, a_wait, a_out: GUESS(low) STANDIN
 // a_priority, a_args: GUESS(low) STANDIN
+// file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in BSResource::ID in bssystem/EntryDBBase_20bd20.h
 #pragma once
 
 #include <cstddef>
@@ -62,7 +63,9 @@ class ResourceID5108c0
 public:
     explicit ResourceID5108c0(const char* a_path);  // callee at 0xed3e80
 
-    std::uint32_t unk00[3];  // 00
+    std::uint32_t file;  // 00
+    std::uint32_t ext;   // 04
+    std::uint32_t dir;   // 08
 };
 static_assert(sizeof(ResourceID5108c0) == 0x0C, "ResourceID5108c0 size");
 

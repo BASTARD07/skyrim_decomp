@@ -25,7 +25,7 @@ inline void TESAudio::ScriptedMusicState::RemoveAll()
 // Fades one sound of the region table out and lets it go.
 static inline void FadeOutRegionSound(BSSoundHandle* a_sound)
 {
-    constexpr std::uint32_t kFadeMilliseconds = 300;
+    constexpr std::uint16_t kFadeMilliseconds = 300;
 
     if (a_sound) {
         a_sound->FadeOutAndRelease(kFadeMilliseconds);

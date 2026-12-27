@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
+// Source exposure: mixed (community declarations through skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing, with the community layout and sibling references in ExtraDataListBase.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "TargetSelector7bce20.h"
 
-// Makes a reference the current one; when the actor is to use it at once, false if it is not free for the actor.
+// Stores the clamped index for an inactive list or after a successful use check.
 bool TargetSelector7bce20::Select(std::int32_t a_index, bool a_use)
 {
     const BSPointerHandleSmartPointer<HandleManager18ff80<Actor7bce20>> user(actor);

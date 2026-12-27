@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Settingsc45170, IsValid, IsFraction, fractions, amounts: GUESS(low) STANDIN
+// Settingsc45170, IsValid, fraction00, fraction04, fraction08, fraction0C, fraction10, amount14, amount18, amount1C, amount20, amount24, amount28, amount2C: GUESS(low) STANDIN
 // hkBool: from bshavok/hkBool.h, labelled there
 #pragma once
 

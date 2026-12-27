@@ -1,9 +1,11 @@
-// Source exposure: mixed (community declarations through skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
+// Source exposure: mixed (community declarations through skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing, with the community layout and sibling references in ExtraDataListBase.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Form7bce20, Actor7bce20, ExtraDataList7bce20, Reference7bce20, TargetSelector7bce20, Function16e240, Function16e140, GetExtraList, GetReference, elements, Select, Function7bcda0, ClampIndex, unk08, unk00, extraList: GUESS(low) STANDIN
 // unk30, last, a_index, actor, unk14, references, unk20, count, unk2C, active, current, a_actor, a_use: GUESS(low) STANDIN
 #pragma once
+
+#include "../../skyrim_shared/extradata/ExtraDataListBase.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -23,13 +25,11 @@ class Actor7bce20 : public Form7bce20, public BSHandleRefObject
 {
 };
 
-class ExtraDataList7bce20
+class ExtraDataList7bce20 : public ExtraDataListBase
 {
 public:
     bool Function16e240(const Actor7bce20* a_actor) const;  // callee at 0x16e240
     void Function16e140(Actor7bce20* a_actor);              // callee at 0x16e140
-
-    std::uint64_t unk00[3];  // 00
 };
 
 class Reference7bce20 : public Form7bce20, public BSHandleRefObject
