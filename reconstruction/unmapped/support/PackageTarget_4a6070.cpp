@@ -1,11 +1,12 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the declarations of PackageTarget_4a6070.h; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the FO4 sibling momusdigital/f4_decomp@ac7151ed; the declarations of PackageTarget_4a6070.h; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; names as labelled in the header.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x4a6070 PackageTarget::GetDescription
 // CI hash: 0x4a6070 ?GetDescription@PackageTarget@@QEAAXAEAVBSString@@PEAVTESForm@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:374
 // Adapted bodies: PackageTarget::GetDescription, from src/f4global/f4g_140729bc0.cpp (0x140729bc0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// reference, valueText, formID, countText, aliasName, alias: GUESS(low)
 #include "PackageTarget_4a6070.h"
 
 // Writes a short text about this target for the editor and the console.

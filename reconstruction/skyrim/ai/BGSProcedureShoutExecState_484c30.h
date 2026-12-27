@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included skyrim_shared/refs/BSPointerHandle_484c30.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
+// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included skyrim_shared/refs/BSPointerHandle_484c30.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there; declarations compared with skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.h, skyrim/ai/IAIWorldLocation.h and skyrim_shared/refs/BSPointerHandleLookup.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; the body follows the project's unit skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (same class family, MIT)
 // 0x484c30 BGSProcedureShoutExecState::SaveGame
 // BGSProcedureShoutExecState: EXE_RTTI
-// BGSSaveGameBuffer, SaveForm, SaveValue, TESForm, ActorHandle, ObjectRefHandle, RefrPointer17ebe0, ActorPointer18ff80: declared and labelled in the included headers
+// ActorHandle, ActorPointer18ff80, ObjectRefHandle, RefrPointer17ebe0, TESForm, get: from skyrim_shared/refs/BSPointerHandle_484c30.h, labelled there
+// BGSSaveGameBuffer, SaveForm, SaveValue: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
 // IProcedureTreeExecState: EXE_RTTI STANDIN; declared again because skyrim/ai/BGSProcedureAcquireExecState_45e700.h, which has the same slots, brings the handle classes of skyrim_shared/refs/BSPointerHandleLookup.h, and these clash with those of skyrim_shared/refs/BSPointerHandle_484c30.h
 // IProcedureTreeExecState::Unk01 to IProcedureTreeExecState::Unk05: GUESS(low)
 // IAIWorldLocation: EXE_RTTI STANDIN; declared again because skyrim/ai/IAIWorldLocation.h has none of the slots used here and skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.h, which has them, brings the other handle classes
@@ -16,7 +17,7 @@
 #include "../../skyrim_shared/refs/BSPointerHandle_484c30.h"
 #include "../../skyrim_shared/saveload/BGSSaveGameBuffer.h"
 
-// Presumably writes a text to the save.
+// guess: writes a text to the save
 void Function639b90(BGSSaveGameBuffer* a_buffer, const char* a_text, std::uint32_t a_flags);  // callee at 0x639b90
 
 class IProcedureTreeExecState

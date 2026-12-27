@@ -1,22 +1,19 @@
-// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; community declarations and CrashLogger PDB types through bhkThreadMemorySource_10e28a0.h; the pinned image listing).
+// Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; community declarations and CrashLogger PDB types through bhkThreadMemorySource_10e2ac0.h; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed with the member names of CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10e2ac0 bhkThreadMemorySource::ConstructTables
 // CI hash: 0x10e2ac0 ?ConstructTables@bhkThreadMemorySource@@QEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e20000_2_o2.cpp:626
-// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount, SmallBlockSize, LargeBlockSize, AddRow, a_size, a_source, a_blockSize, alignment, cursor, remaining, lastUnits, index, blockSize, units: GUESS(low); the counts are those of the listing
+// bhkThreadMemorySource::ConstructTables: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in bhkThreadMemorySource_10e28a0.h
+// SmallBlockSize, LargeBlockSize, AddRow, a_size, a_source, a_blockSize, alignment, cursor, remaining, lastUnits, index, blockSize, units: GUESS(low)
 // Adapted bodies: bhkThreadMemorySource::ConstructTables, from src/f4staging/f4blk_141e20000_2_o2.cpp (0x141e22bf0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-#include "bhkThreadMemorySource_10e28a0.h"
+#include "bhkThreadMemorySource_10e2ac0.h"
 
 #include <cstring>
 
 namespace
 {
-constexpr std::uint32_t kSmallSizeCount = 41;  // sizes from 0 to 640 bytes in steps of 16
-constexpr std::uint32_t kLargeSizeCount = 8;   // sizes from 1 KB to 8 KB in steps of 1 KB
-constexpr std::uint32_t kLargeTreeCount = 32;
-
 // The size of the blocks that serve a small request: larger blocks come in coarser steps, and above 512 bytes there is one size.
 inline std::size_t SmallBlockSize(std::size_t a_size)
 {
