@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_ec7e70.h and Obj129a0.h, the sources those headers name).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xecf090 FindFile_ecf090
+// CI hash: 0xecf090 ?FindFile_ecf090@@YA_NPEBDPEAX@Z
 // 0xecf170 FindFile_ecf170
 // CI hash: 0xecf170 ?FindFile_ecf170@@YAXPEBDPEAX@Z
 #include "FreeFunction_ecf090.h"

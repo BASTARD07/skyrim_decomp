@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_ec7e70.h and Obj129a0.h, the sources those headers name).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ArchiveSearch_ecf090: GUESS(low) STANDIN
@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-// guess: looks files with one extension up. The merged FreeFunction_ed2250.h has the table and its search as Tableed2250 and Functioned2250.
+// guess: looks files with one extension up.
 struct ExtensionIndex_ecf090;
 
 struct ExtensionTable_ecf090;
