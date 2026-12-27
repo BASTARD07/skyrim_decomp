@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations and sibling source through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function91f0a0, InventoryItem91f0a0, GetName, kind, entry, unk08, kSoulGemKind, a_left, a_right: GUESS(low) STANDIN; the item class is not known
+// Function91f0a0, InventoryItem91f0a0, GetName, Unk_00, Unk_01, Unk_02, kind, entry, unk08, unk10, kSoulGemKind, a_left, a_right: GUESS(low) STANDIN; the item class is not known
 #pragma once
 
 #include <cstddef>

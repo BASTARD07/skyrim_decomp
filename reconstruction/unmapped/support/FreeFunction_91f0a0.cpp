@@ -27,6 +27,7 @@ std::int32_t Function91f0a0(InventoryItem91f0a0* const* a_left, InventoryItem91f
     if (left->kind > right->kind) {
         return 1;
     }
+    // NOTE: original tests both kinds here, although they are equal after the two returns above.
     if (left->kind == InventoryItem91f0a0::kSoulGemKind && right->kind == InventoryItem91f0a0::kSoulGemKind) {
         return CompareSoulValue(left->entry, right->entry);
     }

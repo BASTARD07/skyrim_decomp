@@ -16,7 +16,7 @@ struct Resource11f2a40;
 // The merged unmapped/support/FreeFunction_11f2a40.h declares the copy of these entries as a plain function.
 struct QueueEntry11f2c00
 {
-    // noexcept: the exception data of the compared function gives this call no state, although the lock is held.
+    // noexcept: guess: the exception data of the compared function gives this call no state, although the lock is held.
     QueueEntry11f2c00& operator=(const QueueEntry11f2c00& a_other) noexcept;  // callee at 0x11f2a40
 
     std::uint32_t    tag;       // 00

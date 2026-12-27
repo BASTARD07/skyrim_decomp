@@ -21,7 +21,7 @@ public:
     std::uint32_t* Elements() { return static_cast<std::uint32_t*>(Slots()); }
 
 private:
-    // Builds a_count copies of a value one after the other.
+    // Builds a_count copies of a value one after the other; ConstructItems of BSTArray14ad560.h has the same form.
     static void ConstructRange(std::uint32_t* a_first, std::uint32_t a_count, const std::uint32_t& a_value)
     {
         for (std::uint32_t i = 0; i < a_count; ++i) {

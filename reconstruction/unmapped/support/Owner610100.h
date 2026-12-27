@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner610100, Singleton610100, Items610100, Clear, unk00, items, text20, callback, unk70, buffer, g_instance3220e70: GUESS(low) STANDIN; the owning class is not known
+// Owner610100, Singleton610100, Items610100, Clear, unk00, items, text20, unk28, callback, unk70, buffer, g_instance3220e70: GUESS(low) STANDIN; the owning class is not known
+// g_instance3220e70: the pointer that skyrim/interface/MainMenu_957fd0.h calls g_object3220e70, with a class of its own
 // Buffer610100: GUESS(low) STANDIN; Bufferce3e00 with a destructor
 #pragma once
 

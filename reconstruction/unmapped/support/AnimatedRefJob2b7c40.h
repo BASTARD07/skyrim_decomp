@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and sibling source through the included headers).
+// Source exposure: mixed (the pinned image listing; a CrashLogger PDB name; community declarations and sibling source through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UpdateAnimatedRefsJob: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -61,6 +61,5 @@ static_assert(offsetof(AnimatedRefJobs2b7c40, size) == 0x10, "AnimatedRefJobs2b7
 extern AnimatedRefJobs2b7c40 g_array31df168;  // data at 0x31df168
 extern float                 g_updateTime219e5f0;  // data at 0x219e5f0
 
-// Does the piece of work with the number a_index; the job system hands the number over as a 64-bit value.
-// Updates one entry of the list; the job system calls this once for each index.
+// Updates the entry with the number a_index. guess: a job system calls this once for each entry, with the number as a 64-bit value.
 void UpdateAnimatedRefsJob(std::uint64_t a_index);  // compared: 0x2b7c40

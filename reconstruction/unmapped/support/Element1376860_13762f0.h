@@ -48,10 +48,6 @@ public:
     std::size_t Length() const { return this->length; }
 };
 
-// Both are merged: 0x12ddcc0 and 0x12ddef0.
-extern template void InlineWideText12ddcc0<0x2F, Parts12ddcc0>::Append(const wchar_t* a_text, std::size_t a_count);
-extern template void InlineWideText12ddcc0<0xFCF, Parts12ddef0>::Append(const wchar_t* a_text, std::size_t a_count);
-
 // Two texts; copying it copies both.
 struct Element1376860
 {
