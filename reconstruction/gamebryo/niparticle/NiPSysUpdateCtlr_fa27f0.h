@@ -12,7 +12,7 @@
 // modifier, lifeSpan: GUESS(low); the names the units 0xf9a970 and 0xfe0960 use for these offsets
 // IsKindOf, g_niPSysEmitterCtlrRTTI: GUESS(low)
 // ShouldSkipUpdate, GetBit, GetCycleType, SetCycleType, kActiveBit, kComputeScaledTimeBit, kForceUpdateBit, kCycleTypeShift, kCycleTypeMask: GUESS(low)
-// VFunc03 to VFunc24, VFunc25 to VFunc37, FlagBit, unk0C, unk10, unk12, unk34, unk48, unk50, a_rtti, a_object, a_time, a_target, a_data, a_bit, a_type, computed: GUESS(low)
+// VFunc03 to VFunc24, VFunc25 to VFunc37, FlagBit, unk0C, unk10, unk12, unk34, unk48, unk50, a_rtti, a_object, a_time, a_target, a_data, a_bit, a_type, computed, emitterCtlr, emitter, controller, skip: GUESS(low)
 // Adapted bodies: none known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_3.cpp:308 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
