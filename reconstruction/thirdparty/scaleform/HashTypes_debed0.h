@@ -2,7 +2,7 @@
 // Code origin: adapted from 0xe2e1c0 (reconstruction/thirdparty/scaleform/HashTypes_e2e1c0.cpp): original stand-in types from the pinned image listing; the tables themselves are adapted in GHashSetBase.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashTypes_debed0, Table, Value, unk00, unk08: STANDIN GUESS(low); the game's own names for these types are not known
-// AutoHashAllocator, CheckExpand, Clear, GFixedSizeHash, GHash: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// AutoHashAllocator, CheckExpand, Clear, GFixedSizeHash, GHash, SetRawCapacity: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // Key_de78e0: from thirdparty/scaleform/Key_de78e0.h, labelled there
 // a_data, a_memAddr, a_newSize: GUESS(low)
 #pragma once
@@ -34,7 +34,7 @@ UPInt GFixedSizeHash<Key_de78e0>::operator()(const Key_de78e0& a_data) const;
 template <>
 void HashTypes_debed0::Table::Container::BaseType::Clear();
 
-// noinline: the target calls this out of line, at 0xde81e0, from the compared SetRawCapacity; that function is matched on
-// main in unmapped/support/Objde81e0.cpp.
+// noinline: the target calls this out of line, at 0xde81e0, from the compared SetRawCapacity; that function is already matched
+// on main.
 template <>
 void HashTypes_debed0::Table::Container::BaseType::CheckExpand(void* a_memAddr);
