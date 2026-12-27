@@ -56,7 +56,7 @@ std::uint32_t ProcessMacros(const char* a_input, char* a_output, std::uint32_t a
                     const int argument = IsEmpty(text) ? 0 : *text++ - '0';
                     strcat_s(a_output, a_outputSize, word);
                     if (text[0] != '=' || text[1] != '(' || !GetNextWord(text += 2, word, g_textCloseParen1b5a664, nullptr, true)) {
-                        word[0] = '\0';
+                        word[0] = 0;
                     }
                     strcat_s(a_output, a_outputSize,
                         (argument >= 1 && argument <= kMaxArguments && !IsEmpty(arguments[argument - 1])) ? arguments[argument - 1] : word);
