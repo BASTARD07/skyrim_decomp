@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none.
 // 0x2599f0 TESRegionPointList::~TESRegionPointList
