@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b67ba6121c340e3090f4c5ecedbc7059ff61483839a3e3d0908dbd93eb3456c7.json",
+  "versions": [
+    {
+      "sha256": "b67ba6121c340e3090f4c5ecedbc7059ff61483839a3e3d0908dbd93eb3456c7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function11d0380@MovementAgentPathFollowerStandard@@QEAAXPEAX@Z",
+        "?Init@PathFollowerStatePlayIdle@@QEAAXPEAX0AEBV?$BSTSmartPointer@VIMovementPlayIdleResult@@@@@Z",
+        "??1?$BSTSmartPointer@VIMovementPlayIdleResult@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

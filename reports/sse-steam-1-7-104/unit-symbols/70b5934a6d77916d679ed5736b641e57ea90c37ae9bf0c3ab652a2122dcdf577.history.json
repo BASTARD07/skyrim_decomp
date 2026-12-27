@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70b5934a6d77916d679ed5736b641e57ea90c37ae9bf0c3ab652a2122dcdf577.json",
+  "versions": [
+    {
+      "sha256": "70b5934a6d77916d679ed5736b641e57ea90c37ae9bf0c3ab652a2122dcdf577",
+      "base": null,
+      "added": [
+        "?Function825400@@YA_NPEAUCombatInventory_825400@@@Z",
+        "?g_time_825400@@3MA",
+        "?GetThreshold_825400@@YAMPEAUCombatInventoryItem_825400@@@Z"
+      ]
+    }
+  ]
+}

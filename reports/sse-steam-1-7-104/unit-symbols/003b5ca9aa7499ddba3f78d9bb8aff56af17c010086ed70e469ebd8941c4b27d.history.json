@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/003b5ca9aa7499ddba3f78d9bb8aff56af17c010086ed70e469ebd8941c4b27d.json",
+  "versions": [
+    {
+      "sha256": "003b5ca9aa7499ddba3f78d9bb8aff56af17c010086ed70e469ebd8941c4b27d",
+      "base": null,
+      "added": [
+        "?HasMaxSpeeds11d69f0@IMovementState@@QEAA_NXZ",
+        "?AnyNonZero120eb60@MaxSpeeds@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

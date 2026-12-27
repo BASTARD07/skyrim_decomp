@@ -93,8 +93,8 @@ public:
     ~BeamProjectile() override;
 
     std::uint8_t unk240;    // 240
-    std::uint32_t unkAD241;  // AD241
-    std::uint16_t unkAD245;  // AD245
+    std::uint8_t unkAD241[4];  // AD241
+    std::uint8_t unkAD245[2];  // AD245
     std::uint8_t unkAD247;  // AD247
 };
 static_assert(offsetof(BeamProjectile, unk240) == 0x240, "beam projectile tail");

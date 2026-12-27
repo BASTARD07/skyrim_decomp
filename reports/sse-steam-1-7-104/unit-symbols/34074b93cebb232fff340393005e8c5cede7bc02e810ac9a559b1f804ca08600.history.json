@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34074b93cebb232fff340393005e8c5cede7bc02e810ac9a559b1f804ca08600.json",
+  "versions": [
+    {
+      "sha256": "34074b93cebb232fff340393005e8c5cede7bc02e810ac9a559b1f804ca08600",
+      "base": null,
+      "added": [
+        "?Function3e7220@@YAPEAXC@Z",
+        "__ImageBase",
+        "?gEntry3e7220_0@@3UEntry3e7220@@A",
+        "?gEntry3e7220_1@@3UEntry3e7220@@A",
+        "?gEntry3e7220_2@@3UEntry3e7220@@A",
+        "?gEntry3e7220_3@@3UEntry3e7220@@A",
+        "?gEntry3e7220_4@@3UEntry3e7220@@A",
+        "?gEntry3e7220_5@@3UEntry3e7220@@A",
+        "?gEntry3e7220_6@@3UEntry3e7220@@A",
+        "?gEntry3e7220_7@@3UEntry3e7220@@A",
+        "?gEntry3e7220_8@@3UEntry3e7220@@A",
+        "?gEntry3e7220_9@@3UEntry3e7220@@A",
+        "?gEntry3e7220_10@@3UEntry3e7220@@A",
+        "?gEntry3e7220_11@@3UEntry3e7220@@A",
+        "?gEntry3e7220_12@@3UEntry3e7220@@A",
+        "?gEntry3e7220_13@@3UEntry3e7220@@A",
+        "?gEntry3e7220_14@@3UEntry3e7220@@A",
+        "?gEntry3e7220_15@@3UEntry3e7220@@A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/991012d1a87d369b25b86a8c73fca3623908081e3f227ce60114ef63802bd0ac.json",
+  "versions": [
+    {
+      "sha256": "991012d1a87d369b25b86a8c73fca3623908081e3f227ce60114ef63802bd0ac",
+      "base": null,
+      "added": [
+        "?AddInterpInfo@NiBlendInterpolator@@UEAAEPEAVNiInterpolator@@MCM@Z",
+        "?RemoveInterpInfo@NiBlendInterpolator@@UEAAXE@Z"
+      ]
+    }
+  ]
+}

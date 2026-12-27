@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9c7f94b870ecfb7924ebe0c29f1663dc53b119e6d164b01e5584ff22df726f9.json",
+  "versions": [
+    {
+      "sha256": "e9c7f94b870ecfb7924ebe0c29f1663dc53b119e6d164b01e5584ff22df726f9",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?MakePath@PathRequest143f230@@QEAA?AVQueryUrl1424430@@AEBUInput143f230@@@Z",
+        "?MakePath@PathRequest1443cb0@@QEAA?AVQueryUrl1424430@@UInput1443cb0@@@Z",
+        "__security_cookie",
+        "?g_path1b17a38@@3QBDB",
+        "??0QueryUrl1424430@@QEAA@PEBD@Z",
+        "?g_name1b179c0@@3QBDB",
+        "?AddParameter@QueryUrl1424430@@QEAAXPEBD0@Z",
+        "?g_format1af4438@@3QBDB",
+        "?SetFormatted@?$InlineText1424430@$0CA@@@QEAAAEAU1@PEBDZZ",
+        "?g_name1b179b0@@3QBDB",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "?g_format1b58508@@3QBDB",
+        "?g_name1b17b80@@3QBDB",
+        "__security_check_cookie",
+        "??1QueryUrl1424430@@QEAA@XZ",
+        "??1?$InlineText1424430@$0CA@@@QEAA@XZ",
+        "?g_path1b187a0@@3QBDB",
+        "?g_name1afa860@@3QBDB",
+        "?g_name1afa870@@3QBDB",
+        "?g_name1b0fb60@@3QBDB",
+        "?g_name1afa898@@3QBDB",
+        "?g_string1836cb8@@3QBDB",
+        "?g_string1836cb0@@3QBDB",
+        "?g_name1b18738@@3QBDB",
+        "??1Input1443cb0@@QEAA@XZ"
+      ]
+    }
+  ]
+}
