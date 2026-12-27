@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; FreeFunction_104e760.h).
+// Source exposure: mixed (the pinned image listing; FreeFunction_104e760.h; bshavok/hkConstraintCinfo.h for one constant, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the form and the types follow FreeFunction_104e760.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function104f0a0, a_self: GUESS(low)
