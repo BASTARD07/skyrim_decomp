@@ -68729,6 +68729,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/HeapRouter_cde6a0` | `ThreadScrapHeap::Functioncde6a0` (GUESS) | `sse-steam-1-7-104` / `0xcde6a0` / 276 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcde6a0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_cde7c0` | `Functioncde7c0` (GUESS) | `sse-steam-1-7-104` / `0xcde7c0` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcde7c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_cde7f0` | `Functioncde7f0` (GUESS) | `sse-steam-1-7-104` / `0xcde7f0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcde7f0.json` | matched | full | - |
+| `bscore/MemoryManager_0cde810` | `Functioncde810` (GUESS) | `sse-steam-1-7-104` / `0xcde810` / 423 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcde810.json` | matched | full | - |
 | `unmapped/leaves/TableStoreLeafcde9c0` | `TableStoreLeafcde9c0::~TableStoreLeafcde9c0` (GUESS) | `sse-steam-1-7-104` / `0xcde9c0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcde9c0.json` | matched | family | open |
 | `unmapped/support/Objcde9e0` | `Functioncde9e0` (GUESS) | `sse-steam-1-7-104` / `0xcde9e0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcde9e0.json` | matched | full | - |
 | `unmapped/support/Objcdea00` | `Functioncdea00` (GUESS) | `sse-steam-1-7-104` / `0xcdea00` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdea00.json` | matched | full | - |
