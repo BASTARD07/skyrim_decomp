@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through BSStringT_5f8e60.h, community declarations labelled there, of which no text stands in this file; through TextTarget_125ac30.h, names labelled there).
+// Source exposure: mixed (the pinned image listing; through BSUserContent.h and BSStringT_5f8e60.h, community declarations labelled there, of which no text stands in this file; through TextTarget_125ac30.h, names labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LocalizedText_1792af0, unk00, unk28, unk50, unk78, unk88, g_localizedTexts3211bb0, a_file, a_title: GUESS(low)
@@ -7,7 +7,7 @@
 
 #include <cstddef>
 
-#include "BSStringT_5f8e60.h"
+#include "BSUserContent.h"
 #include "TextTarget_125ac30.h"
 
 // One text key for each group of languages. The merged unmapped/support/Obj6050d0.h is a view of the same class.
