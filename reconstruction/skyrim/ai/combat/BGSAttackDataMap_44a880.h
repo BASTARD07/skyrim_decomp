@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTScatterTable.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTScatterTable.h; the pinned image listing; through gamebryo/nimain/NiPointer_4cb130.h).
 // Code origin: original declarations from the pinned image listing; BGSAttackData::operator new adapted in part from the sibling body cited below; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 (similar body: Iterator::operator++, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
@@ -8,6 +8,9 @@
 // Iterator, entry, Begin, SetAt, Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // found, it, previous, unk10, unk34, a_rhs, a_size, AttackDataTableTraits, AttackDataTable, last, FindUsed, a_first, a_last, End, a_key, a_value, a_other: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// data: GUESS(low)
+// Allocate, BSTScatterTable, NoOpPreviousValueFunctor, ScatterTableCRCHash, ScatterTableEntry, ScatterTableHeapStorage, Value, pNext, pTable: from bscore/BSTScatterTable.h, labelled there
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer_4cb130.h, labelled there
 #pragma once
 
 #include <cstdint>

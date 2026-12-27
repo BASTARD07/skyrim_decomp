@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and one name of the anonymous Fallout 4 sibling through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and one name of the anonymous Fallout 4 sibling through the included headers; through skyrim_shared/saveload/HandleManager18ff80_442be0.h; through unmapped/support/ArrayCount9af0d0.h).
 // Code origin: declarations adapted from the cited sibling; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141026a60.cpp:119
@@ -7,9 +7,11 @@
 // ActorSlots8195c0, Slot01 to SlotE4, CombatActor8195c0, ScrapArray8195c0, Add, MemberHandle8195c0, MemberArray8195c0, GetData, a_other, a_reserve, a_item, a_index: GUESS(low) STANDIN
 // Actor::StopCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual at slot 0xE5
 // ActorPointer8195c0, unk00, unk04, unk08: GUESS(low)
-// ScrapStorage9af0d0, HeapStorage9af0d0, ArrayCount9af0d0, AllocatorFunctor9af0d0: declared in unmapped/support/ArrayCount9af0d0.h
-// HandleManager18ff80: declared in skyrim_shared/saveload/HandleManager18ff80_442be0.h
-// BSPointerHandle, BSPointerHandleSmartPointer, BSHandleRefObject: declared in skyrim_shared/refs/BSPointerHandleLookup.h
+// size, ScrapStorage9af0d0, HeapStorage9af0d0, ArrayCount9af0d0, AllocatorFunctor9af0d0: from unmapped/support/ArrayCount9af0d0.h, labelled there
+// HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h, labelled there
+// BSPointerHandle, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// i, index: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

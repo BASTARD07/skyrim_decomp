@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing; the executable's run-time type information).
 // Code origin: adapted from the cited sibling; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5dad0.cpp:366 Archive::GetFile (CC0-1.0)
 // Adapted bodies: Archive::GetFile from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // kCompressedFlagBit, kCompressionToggleBit, kSizeMask, kOffsetMask, IsUsableEntry, a_archive, a_entry: GUESS(low)
+// a_dirIndex, a_fileIndex, file, entry, offset: GUESS(low)
 #include "Archive_eb8720.h"
 
 namespace

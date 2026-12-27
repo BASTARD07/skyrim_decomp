@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; the pinned image listing; through gamebryo/nimain/NiPointer_4cb130.h).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatObject, GetObjectType, SaveGame, LoadGame, BGSSaveGameBuffer, BGSLoadGameBuffer, TESForm, CombatInventoryItem, CATEGORY, kTotal, GetMinRange, GetMaxRange, GetOptimalRange, GetEquipRange, GetType, GetEquipType, GetCategory, item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,6 +6,9 @@
 // AddItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk00, unk1C, unk0B0, a_equipSlot, g_currentTime324430c, a_item, GetHands_825340, a_inventory, CompareItems_82a100, a_right, RemoveItems_82c610, a_items, a_first: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// AddUninitialized, BSTArray, BSTArrayAllocatorFunctor, BSTArrayBase, BSTArrayHeapAllocator, InsertAt, QAllocSize, QSize, kNoIndex: from bscore/BSTArray_ce0a20.h, labelled there
+// NiPointer, NiRefObject, get: from gamebryo/nimain/NiPointer_4cb130.h, labelled there
+// i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; the pinned image listing; through bscore/BSTScatterTable.h; through gamebryo/nimain/NiPointer_4cb130.h; through skyrim_shared/world/SpinLock6437f0.h).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NavMeshObstacleManager: EXE_RTTI
@@ -6,6 +6,12 @@
 // GetAt, _entries, _capacity, _sentinel, ProcessActivatedObstacles, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ColObjToObstacleMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SpinLockScope4cb130, a_lock, a_key, a_value, hash, key, unk08, _free, _good, unk20, unkA0, g_lock31ecc88: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// unk00, value: GUESS(low)
+// AddUnique, BSTArray, BSTArrayHeapAllocator, Clear, QSize: from bscore/BSTArray_ce0a20.h, labelled there
+// CRC32Calculator, SizeOf64: from bscore/BSTScatterTable.h, labelled there
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer_4cb130.h, labelled there
+// Lock, SpinLock6437f0: from skyrim_shared/world/SpinLock6437f0.h, labelled there
+// i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
