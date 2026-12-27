@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c97404098c51360966302ffa3e816498bd5c1b720eca76b7945ef009cf81ca3.json",
+  "versions": [
+    {
+      "sha256": "3c97404098c51360966302ffa3e816498bd5c1b720eca76b7945ef009cf81ca3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function576bc0@@YAXPEAUQueue_576bc0@@@Z",
+        "?LockForWrite@ReadWriteLock_576bc0@@QEAAXXZ",
+        "?GetContext@Queue_576bc0@@QEAAPEAXXZ",
+        "?Execute@Entry_576bc0@@QEAAXPEAX0@Z",
+        "??1String_576bc0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?FreeBuffer@EntryArray_576bc0@@QEAAXXZ",
+        "?UnlockForWrite@ReadWriteLock_576bc0@@QEAAXXZ",
+        "??1WriteLockGuard_576bc0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

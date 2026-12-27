@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/60b8fd81097f6e410b41aed240dace9bbb388c8fd1c6641d5d5282b800291a84.json",
+  "versions": [
+    {
+      "sha256": "60b8fd81097f6e410b41aed240dace9bbb388c8fd1c6641d5d5282b800291a84",
+      "base": null,
+      "added": [
+        "?UpdateMouseCursorType@GFxMovieRoot_d451a0@@QEAAXIPEAVCursorTarget_d451a0@@@Z",
+        "?Release@RefCountObj_d451a0@@QEAAXXZ",
+        "?g_globalHeap_d451a0@@3PEAVMemoryHeap_d451a0@@EA",
+        "?ChangeMouseCursorType@GFxMovieRoot_d451a0@@QEAAXII@Z"
+      ]
+    }
+  ]
+}

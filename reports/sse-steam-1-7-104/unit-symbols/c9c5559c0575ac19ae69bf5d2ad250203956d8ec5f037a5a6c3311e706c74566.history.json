@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9c5559c0575ac19ae69bf5d2ad250203956d8ec5f037a5a6c3311e706c74566.json",
+  "versions": [
+    {
+      "sha256": "c9c5559c0575ac19ae69bf5d2ad250203956d8ec5f037a5a6c3311e706c74566",
+      "base": null,
+      "added": [
+        "?Functiondfc3a0@@YAXPEAUTableOwner_dfc3a0@@PEAUEntryKey_dfc3a0@@@Z",
+        "?HashString_dfc3a0@@YA_KPEBD_KI@Z",
+        "?EqualsEntry_dfc3a0@@YA_NPEBQEAUEntryKey_dfc3a0@@0@Z"
+      ]
+    }
+  ]
+}

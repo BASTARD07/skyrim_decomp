@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/43c21717afe1c27e327155129b1198bb8332f0c1040b01f4330b960d0bf024f3.json",
+  "versions": [
+    {
+      "sha256": "43c21717afe1c27e327155129b1198bb8332f0c1040b01f4330b960d0bf024f3",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@41a00000",
+        "__real@461c4000",
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessDialogueActivate_High@AIProcess@@AEAA_NPEAVActor@@@Z",
+        "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SetTargetForPackage@AIProcess@@QEAA_NPEAVActor@@@Z",
+        "?GetPackageSetAsPcurrent@Actor@@QEAAPEAVTESPackage@@XZ",
+        "?SetNeverRun@TESPackage@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?SetSceneGenerated@DialoguePackage@@QEAAX_N@Z",
+        "?GetTargetOfConversation@DialoguePackage@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetActorStartedConversation@DialoguePackage@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?GetTargValue@PackageTarget@@QEBAHXZ",
+        "?fAIDialogueDistance@@3VSetting@@A",
+        "?GetLocationOnActor@Actor@@QEBAAEBVNiPoint3@@XZ",
+        "?IsPathing@Actor@@QEBA_NXZ",
+        "?DidPathingFail@Actor@@QEBA_NXZ",
+        "?INFINITY_POINT3@NiPoint3@@2V1@B",
+        "?GetCurrentPathfindingGoal@Actor@@QEAA_NAEAVNiPoint3@@@Z",
+        "?GetDistanceSqFromReference@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "??2PathingRequest@@SAPEAX_K@Z",
+        "??0PathingRequest@@QEAA@XZ",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?MakePathingLocation@Pathing@@QEAA?AVBSPathingLocation@@PEBVActor@@@Z",
+        "?BuildRequest@Actor@@QEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEAVBSPathingLocation@@MPEAX@Z",
+        "?SetActorAvoidanceParametersIgnoreOneActor@BSPathingRequest@@QEAAXI@Z",
+        "?SetPathfindingGoal@Actor@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingRequest@@@@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?RequestRotate@Actor@@QEAA_NVNiPoint3@@M@Z",
+        "?AddToProcedureIndexRunning@AIProcess@@QEAAXPEAVActor@@H@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VPathingRequest@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2d8c4587d603e05276420bceada43136ccb080a967315b51adafae0c74c7cf2c.json",
+  "versions": [
+    {
+      "sha256": "2d8c4587d603e05276420bceada43136ccb080a967315b51adafae0c74c7cf2c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InitItemImpl@BGSLensFlare@@UEAAXXZ",
+        "?MemoryTLS@@3IA",
+        "?MarkLensFlare@@YAXPEAVTESForm@@_N@Z",
+        "??1MemoryScope@@QEAA@XZ"
+      ]
+    }
+  ]
+}

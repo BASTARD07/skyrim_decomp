@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1bc0e0e2813cad1d924eda9f6b3833d0ff7ff540c756a25c3264b83b3d1a3189.json",
+  "versions": [
+    {
+      "sha256": "1bc0e0e2813cad1d924eda9f6b3833d0ff7ff540c756a25c3264b83b3d1a3189",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Slot01@hkgpMeshInternals__TriangleOverlap@@UEAAMPEBUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+        "?Overlap_1120070@@YAHAEBUTriangle1151f60@@0@Z"
+      ]
+    }
+  ]
+}

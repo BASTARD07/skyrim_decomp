@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function574b00@@YAXPEAUSelf_574b00@@V?$shared_ptr@UEvent_574b00@@@std@@PEA_N@Z": {
+      "rva": 5720832,
+      "size": 377
+    },
+    "?g_flag_574b00@@3_NA": {
+      "rva": 34291580,
+      "size": null
+    },
+    "??_C@_00CNPNBAHC@@": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?SetText@TextTarget_574b00@@QEAAXPEBD@Z": {
+      "rva": 5730912,
+      "size": null
+    },
+    "?GetMember@ObjectInterface_574b00@@QEBA_NPEAXPEBDPEAUScriptValue_574b00@@_N@Z": {
+      "rva": 13589056,
+      "size": null
+    },
+    "?ProcessValue@Self_574b00@@QEAAXPEAUScriptValue_574b00@@@Z": {
+      "rva": 5704432,
+      "size": null
+    },
+    "?g_invokeName_574b00@@3QBDB": {
+      "rva": 26144512,
+      "size": null
+    },
+    "?Invoke@ObjectInterface_574b00@@QEAA_NPEAXPEAUScriptValue_574b00@@PEBDPEBU2@_K_N@Z": {
+      "rva": 13590880,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface_574b00@@QEAAXPEAUScriptValue_574b00@@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??1?$shared_ptr@UEvent_574b00@@@std@@QEAA@XZ": {
+      "rva": 5724160,
+      "size": null
+    },
+    "??1ScriptValue_574b00@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function574b00@@YAXPEAUSelf_574b00@@V?$shared_ptr@UEvent_574b00@@@std@@PEA_N@Z",
+        "rva": "0x574b00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag_574b00@@3_NA",
+        "rva": "0x20b3f7c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_00CNPNBAHC@@",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetText@TextTarget_574b00@@QEAAXPEBD@Z",
+        "rva": "0x577260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMember@ObjectInterface_574b00@@QEBA_NPEAXPEBDPEAUScriptValue_574b00@@_N@Z",
+        "rva": "0xcf5a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessValue@Self_574b00@@QEAAXPEAUScriptValue_574b00@@@Z",
+        "rva": "0x570af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invokeName_574b00@@3QBDB",
+        "rva": "0x18eef00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke@ObjectInterface_574b00@@QEAA_NPEAXPEAUScriptValue_574b00@@PEBDPEBU2@_K_N@Z",
+        "rva": "0xcf6160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface_574b00@@QEAAXPEAUScriptValue_574b00@@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$shared_ptr@UEvent_574b00@@@std@@QEAA@XZ",
+        "rva": "0x575800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScriptValue_574b00@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

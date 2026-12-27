@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50eaf6b477afbc5c3f0098bf97d415bb31dedfdb134b322f9dd7f21354fe7d2e.json",
+  "versions": [
+    {
+      "sha256": "50eaf6b477afbc5c3f0098bf97d415bb31dedfdb134b322f9dd7f21354fe7d2e",
+      "base": null,
+      "added": [
+        "?Functionc7e390@@YAXAEBUhkpCdBody@@0AEBUhkpLinearCastCollisionInput@@AEAUhkAabb@@@Z",
+        "?SetMulInverseMul@hkTransform@@QEAAXAEBV1@0@Z"
+      ]
+    }
+  ]
+}

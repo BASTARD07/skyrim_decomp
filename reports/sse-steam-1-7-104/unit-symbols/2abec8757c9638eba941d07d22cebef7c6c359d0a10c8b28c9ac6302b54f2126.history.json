@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2abec8757c9638eba941d07d22cebef7c6c359d0a10c8b28c9ac6302b54f2126.json",
+  "versions": [
+    {
+      "sha256": "2abec8757c9638eba941d07d22cebef7c6c359d0a10c8b28c9ac6302b54f2126",
+      "base": null,
+      "added": [
+        "??DNiMatrix3@@QEBA?AU0@AEBU0@@Z",
+        "?TransposedProduct@NiMatrix3@@QEBA?AU1@AEBU1@@Z"
+      ]
+    }
+  ]
+}

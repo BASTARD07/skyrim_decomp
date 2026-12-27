@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@40490fdb": {
+      "rva": 28687972,
+      "size": null
+    },
+    "__real@3e567750": {
+      "rva": 27160660,
+      "size": null
+    },
+    "?FindSector@AngleTable@@QEBAHXZ": {
+      "rva": 11768384,
+      "size": 100
+    },
+    "?GetAngle@AngleTable@@QEBAMAEAM0@Z": {
+      "rva": 11768496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@40490fdb",
+        "rva": "0x1b5be64",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3e567750",
+        "rva": "0x19e7054",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindSector@AngleTable@@QEBAHXZ",
+        "rva": "0xb39240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAngle@AngleTable@@QEBAMAEAM0@Z",
+        "rva": "0xb392b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

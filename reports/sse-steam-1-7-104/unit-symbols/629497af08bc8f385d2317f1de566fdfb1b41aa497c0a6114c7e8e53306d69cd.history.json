@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/629497af08bc8f385d2317f1de566fdfb1b41aa497c0a6114c7e8e53306d69cd.json",
+  "versions": [
+    {
+      "sha256": "629497af08bc8f385d2317f1de566fdfb1b41aa497c0a6114c7e8e53306d69cd",
+      "base": null,
+      "added": [
+        "?DestroyBackout@@YAXPEAV?$_Uninitialized_backout_al@PEAUElement146f4f0@@V?$StdAllocator@UElement146f4f0@@@impl@bnet@@@std@@@Z",
+        "??1Text146f4f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

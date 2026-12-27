@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?BuildJacobian@hkpMalleableConstraintData@@QEAAXAEBUJacobianInput@@PEAX@Z": {
+      "rva": 12033056,
+      "size": 201
+    },
+    "?BuildJacobianOfBridge@@YAXPEBUConstraintAtom@@AEBUJacobianInput@@_NPEAX@Z": {
+      "rva": 12731328,
+      "size": null
+    },
+    "?BuildJacobianOfAtoms@@YAXPEBUConstraintAtom@@HAEBUJacobianInput@@PEAX@Z": {
+      "rva": 12710000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?BuildJacobian@hkpMalleableConstraintData@@QEAAXAEBUJacobianInput@@PEAX@Z",
+        "rva": "0xb79c20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildJacobianOfBridge@@YAXPEBUConstraintAtom@@AEBUJacobianInput@@_NPEAX@Z",
+        "rva": "0xc243c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildJacobianOfAtoms@@YAXPEBUConstraintAtom@@HAEBUJacobianInput@@PEAX@Z",
+        "rva": "0xc1f070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

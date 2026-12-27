@@ -124,6 +124,71 @@ class ClaimsTests(unittest.TestCase):
         self.assertFalse(claims.live(issue, now))
         self.assertIn('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); anyone may then take it over.', issue['body'])
 
+    def test_an_idle_draft_holds_nothing(self):
+        issue = claims.parse_issue(dict(raw(old=True), pull_request={'url': 'u'}, draft=True))
+        self.assertFalse(claims.live(issue))
+        self.assertEqual(claims.live_entries(issue), [])
+        issue['updated_at'] = NOW
+        self.assertTrue(claims.live(issue))
+
+    def test_a_draft_does_not_renew_its_claim(self):
+        claim = raw(1)
+        pull = dict(pull_request={}, state='open', user=claim['user'], body='Claim: #1')
+        claim['assignees'] = []
+        self.assertTrue(claims.holds_claim(pull, claim))
+        self.assertFalse(claims.holds_claim(dict(pull, draft=True), claim))
+
+    def test_idle_drafts_close_only_when_every_linked_claim_has_closed(self):
+        old = raw(old=True)['updated_at']
+        pulls = [dict(number=n, draft=draft, updated_at=when, body=body) for n, draft, when, body in (
+            (11, True, old, 'Claim: #1'), (12, True, old, 'Claim: #1, #2'), (13, True, old, ''),
+            (14, True, NOW, 'Claim: #1'), (15, False, old, 'Claim: #1'))]
+        states = {'1': 'closed', '2': 'open'}
+        calls = []
+
+        class Gh:
+            def api(self, path):
+                return pulls if '/pulls?' in path else {'state': states[path.rsplit('/', 1)[1]], 'title': 'claim: x'}
+
+            def run(self, *args):
+                calls.append(args[:3])
+
+        self.assertEqual(claims.close_idle_drafts(Gh()), [11])
+        self.assertEqual(calls, [('pr', 'close', 11)])
+
+    def test_a_closed_claim_does_not_cover_what_another_author_has_claimed_since(self):
+        claim = dict(raw(1), state='closed', closed_at=NOW)
+        login = claim['assignees'][0]['login'] if claim['assignees'] else claim['user']['login']
+        claim['title'] = 'claim: ' + claim['title'].split(' ', 1)[-1]
+        claim['created_at'] = raw(old=True)['updated_at']
+        build = claims.parse_issue(claim)['build_id']
+        start = claims.parse_issue(claim)['entries'][0][0]
+
+        def check(taken):
+            return claims.prior_claim_problems([start], build, login, 'Claim: #1', {1: claim},
+                                               opened_at=claim['created_at'].replace('+00:00', '+00:00'),
+                                               min_age=timedelta(0), taken=taken)
+        claim['created_at'] = (datetime.now(timezone.utc) - timedelta(hours=40)).isoformat()
+        self.assertEqual(check([]), [])
+        self.assertIn('another contributor has claimed', check([(start, start + 1)])[0])
+
+    def test_one_unreadable_claim_does_not_stop_the_idle_draft_pass(self):
+        old = raw(old=True)['updated_at']
+        pulls = [dict(number=n, draft=True, updated_at=old, body=f'Claim: #{n}') for n in (11, 12)]
+
+        class Gh:
+            def api(self, path):
+                if '/pulls?' in path:
+                    return pulls
+                if path.endswith('/11'):
+                    raise RuntimeError('not found')
+                return {'state': 'closed', 'title': 'claim: x'}
+
+            def run(self, *args):
+                pass
+
+        self.assertEqual(claims.close_idle_drafts(Gh()), [12])
+
     def test_open_pull_request_never_lapses(self):
         issue = claims.parse_issue(raw(old=True))
         issue['pull_request'] = True
@@ -454,6 +519,21 @@ class ClaimsTests(unittest.TestCase):
         item, = gh.open_claims(with_activity=True)
         self.assertEqual(claims.live_entries(item), item['entries'])
 
+    def test_sweep_reads_the_timeline_only_of_claims_that_look_lapsed(self):
+        rows = [raw(1, old=True), raw(2, entries=((0x2000, 0x2001),)), raw(3, entries=((0x1020, 0x1021),), old=True)]
+        gh = self.timeline_gh(rows, [])
+        read, api = [], gh.api
+
+        def counting(path):
+            if '/timeline' in path:
+                read.append(path)
+            return api(path)
+
+        gh.api = counting
+        self.assertEqual(claims.sweep(gh, self.matched_public(0x1000)), ([1], [3]))
+        self.assertEqual(len(read), 1)
+        self.assertIn('/issues/3/timeline', read[0])
+
     def test_sweep_command_prints_both_groups(self):
         fake = FakeGh([raw(1, old=True), raw(2, entries=((0x1020, 0x1021),))])
         out = io.StringIO()
@@ -463,7 +543,8 @@ class ClaimsTests(unittest.TestCase):
             self.assertEqual(claims.main(['--root', str(self.root), 'sweep', '--dry-run']), 0)
         read.assert_called_once_with(self.root, 'origin/main')
         self.assertEqual(out.getvalue().splitlines(),
-                         ['would close (matched): #2', 'would close (lapsed): #1'])
+                         ['would close (matched): #2', 'would close (lapsed): #1',
+                          'would close (idle drafts): none'])
 
     def test_sync_failure_is_nonfatal(self):
         with patch.object(claims, 'sync', side_effect=RuntimeError('offline')), contextlib.redirect_stderr(io.StringIO()) as err:

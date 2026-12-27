@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/38837922e28528617d10d86aecc374381d9277ac89c7fb30e00b644f79b3cd4c.json",
+  "versions": [
+    {
+      "sha256": "38837922e28528617d10d86aecc374381d9277ac89c7fb30e00b644f79b3cd4c",
+      "base": null,
+      "added": [
+        "__real@3fc00000",
+        "__real@3f000000",
+        "__real@3f800000",
+        "__real@40c00000",
+        "?Function154c400@@YAXPEAUConstantGroup_154c400@@PEBURenderPass_154c400@@@Z",
+        "?g_shaderDesc_20cff48@@3PEAUShaderDesc_154c400@@EA",
+        "?g_excludedGeom_33d3ca0@@3PEAVGeometry_154c400@@EA",
+        "?g_shadowScene_20d68b0@@3PEAUShadowScene_154c400@@EA",
+        "?g_minDist_20d6950@@3MA",
+        "?g_maxDist_20d6954@@3MA"
+      ]
+    }
+  ]
+}

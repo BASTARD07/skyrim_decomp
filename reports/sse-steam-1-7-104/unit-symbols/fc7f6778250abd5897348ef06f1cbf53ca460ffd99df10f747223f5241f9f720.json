@@ -1,0 +1,992 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@30490fdb": {
+      "rva": 28598288,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@34000000": {
+      "rva": 25334784,
+      "size": null
+    },
+    "__real@c0000000": {
+      "rva": 25556180,
+      "size": null
+    },
+    "__real@42c80000": {
+      "rva": 28688148,
+      "size": null
+    },
+    "__real@40c00000": {
+      "rva": 28687988,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "__real@358637bd": {
+      "rva": 28687792,
+      "size": null
+    },
+    "__real@bf000000": {
+      "rva": 28688536,
+      "size": null
+    },
+    "__real@3f4ccccd": {
+      "rva": 28687904,
+      "size": null
+    },
+    "__xmm@000000003f8000003dcccccd4a989680": {
+      "rva": 28593824,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z": {
+      "rva": 22290240,
+      "size": 5188
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?composite@Occlusion@@3_NA": {
+      "rva": 54748060,
+      "size": null
+    },
+    "?camera@Occlusion@@3PEAUCamera@1@EA": {
+      "rva": 54345000,
+      "size": null
+    },
+    "?targets@Occlusion@@3UTargets@1@A": {
+      "rva": 53696000,
+      "size": null
+    },
+    "?$TSS0@?4??Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z@4HA": {
+      "rva": 35254748,
+      "size": null
+    },
+    "?generator@?4??Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z@4VGenerator_ce4400@@A": {
+      "rva": 35252240,
+      "size": null
+    },
+    "?Functionce44e0@Generator_ce4400@@QEAAII@Z": {
+      "rva": 13518048,
+      "size": null
+    },
+    "?SetDepth_1015670@Targets@Occlusion@@QEAAXHII_N@Z": {
+      "rva": 16864880,
+      "size": null
+    },
+    "?renderer@Occlusion@@3URenderer@1@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?Apply_100a050@Renderer@Occlusion@@QEAAXI@Z": {
+      "rva": 16818256,
+      "size": null
+    },
+    "?SetColour_10155b0@Targets@Occlusion@@QEAAXIHI_N@Z": {
+      "rva": 16864688,
+      "size": null
+    },
+    "?state@Occlusion@@3UState@1@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?maxDepth@Occlusion@@3MA": {
+      "rva": 54748052,
+      "size": null
+    },
+    "?SetDepth_158ba20@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22592032,
+      "size": null
+    },
+    "?Draw_1565090@ImagePass@Occlusion@@QEAAXI@Z": {
+      "rva": 22433936,
+      "size": null
+    },
+    "?Flush_1010de0@Occlusion@@YAXI@Z": {
+      "rva": 16846304,
+      "size": null
+    },
+    "?MipCount_153c8f0@Occlusion@@YAIXZ": {
+      "rva": 22268144,
+      "size": null
+    },
+    "?weightCentre@Occlusion@@3_NA": {
+      "rva": 54748058,
+      "size": null
+    },
+    "?SetMip_158bec0@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22593216,
+      "size": null
+    },
+    "?Viewport_1009960@Renderer@Occlusion@@QEAAXII_N@Z": {
+      "rva": 16816480,
+      "size": null
+    },
+    "?centreWeight@Occlusion@@3MA": {
+      "rva": 54748048,
+      "size": null
+    },
+    "?SetContrast_158bfb0@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22593456,
+      "size": null
+    },
+    "?halfSize@Occlusion@@3_NA": {
+      "rva": 54748056,
+      "size": null
+    },
+    "?radius@Occlusion@@3MA": {
+      "rva": 54748036,
+      "size": null
+    },
+    "?bias@Occlusion@@3MA": {
+      "rva": 54748032,
+      "size": null
+    },
+    "powf": {
+      "rva": 22714570,
+      "size": null
+    },
+    "?intensity@Occlusion@@3MA": {
+      "rva": 54748028,
+      "size": null
+    },
+    "?exponent@Occlusion@@3MA": {
+      "rva": 54748040,
+      "size": null
+    },
+    "?historyDifference@Occlusion@@3MA": {
+      "rva": 54748044,
+      "size": null
+    },
+    "?Mask_153c900@Occlusion@@YAHXZ": {
+      "rva": 22268160,
+      "size": null
+    },
+    "?temporal@Occlusion@@3_NA": {
+      "rva": 34441112,
+      "size": null
+    },
+    "?SetTemporal_158c0a0@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22593696,
+      "size": null
+    },
+    "?SetRaw_158c1a0@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22593952,
+      "size": null
+    },
+    "?SetHorizontal_158b880@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22591616,
+      "size": null
+    },
+    "?SetVertical_158b950@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22591824,
+      "size": null
+    },
+    "?filterReflections@Occlusion@@3_NA": {
+      "rva": 54748024,
+      "size": null
+    },
+    "?sceneIndex@Occlusion@@3EA": {
+      "rva": 34433392,
+      "size": null
+    },
+    "?GetFog_14ec040@Occlusion@@YAPEAUFog@1@I@Z": {
+      "rva": 21938240,
+      "size": null
+    },
+    "?SetClearColour_100a3f0@Renderer@Occlusion@@QEAAXMMMM@Z": {
+      "rva": 16819184,
+      "size": null
+    },
+    "?RestoreClearColour_100a460@Renderer@Occlusion@@QEAAXXZ": {
+      "rva": 16819296,
+      "size": null
+    },
+    "?applyFog@Occlusion@@3_NA": {
+      "rva": 54748059,
+      "size": null
+    },
+    "?scene@Occlusion@@3PEAUScene@1@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?snow@Occlusion@@3_NA": {
+      "rva": 34434280,
+      "size": null
+    },
+    "?sparkleE@Occlusion@@3MA": {
+      "rva": 34441464,
+      "size": null
+    },
+    "?sparkleD@Occlusion@@3MA": {
+      "rva": 34441416,
+      "size": null
+    },
+    "?colourMode@Occlusion@@3HA": {
+      "rva": 34441632,
+      "size": null
+    },
+    "?red@Occlusion@@3MA": {
+      "rva": 34441656,
+      "size": null
+    },
+    "?green@Occlusion@@3MA": {
+      "rva": 34441680,
+      "size": null
+    },
+    "?blue@Occlusion@@3MA": {
+      "rva": 34441704,
+      "size": null
+    },
+    "?sparkleEnabled@Occlusion@@3_NA": {
+      "rva": 34441584,
+      "size": null
+    },
+    "?sparkleA@Occlusion@@3MA": {
+      "rva": 34441392,
+      "size": null
+    },
+    "?sparkleB@Occlusion@@3MA": {
+      "rva": 34441512,
+      "size": null
+    },
+    "?sparkleC@Occlusion@@3MA": {
+      "rva": 34441440,
+      "size": null
+    },
+    "?sparkleFlag1@Occlusion@@3_NA": {
+      "rva": 34441368,
+      "size": null
+    },
+    "?sparkleFlag0@Occlusion@@3_NA": {
+      "rva": 34441344,
+      "size": null
+    },
+    "?sparkleF@Occlusion@@3MA": {
+      "rva": 34441488,
+      "size": null
+    },
+    "?sparkleFlag2@Occlusion@@3_NA": {
+      "rva": 34441536,
+      "size": null
+    },
+    "?sparkleG@Occlusion@@3MA": {
+      "rva": 34441560,
+      "size": null
+    },
+    "?sparkleH@Occlusion@@3MA": {
+      "rva": 34441608,
+      "size": null
+    },
+    "?reflectionScale@Occlusion@@3MA": {
+      "rva": 34440904,
+      "size": null
+    },
+    "?clampScale@Occlusion@@3MA": {
+      "rva": 34441072,
+      "size": null
+    },
+    "?reflections@Occlusion@@3_NA": {
+      "rva": 54748061,
+      "size": null
+    },
+    "?colourScale@Occlusion@@3MA": {
+      "rva": 34433356,
+      "size": null
+    },
+    "?SetCombined_158bd80@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22592896,
+      "size": null
+    },
+    "?SetOcclusion_158bb00@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22592256,
+      "size": null
+    },
+    "?SetFog_158bc40@ImagePass@Occlusion@@QEAAXPEBX@Z": {
+      "rva": 22592576,
+      "size": null
+    },
+    "?effects@Occlusion@@3PEAUEffects@1@EA": {
+      "rva": 54345888,
+      "size": null
+    },
+    "?Draw_14ee060@Effects@Occlusion@@QEAAXIHHPEAX@Z": {
+      "rva": 21946464,
+      "size": null
+    },
+    "?GetDepth_1015790@Targets@Occlusion@@QEAAHXZ": {
+      "rva": 16865168,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "??0Generator_ce4400@@QEAA@XZ": {
+      "rva": 13517824,
+      "size": null
+    },
+    "??__Fgenerator@?4??Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z@YAXXZ": {
+      "rva": 24376896,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "_Init_thread_abort": {
+      "rva": 22707324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@30490fdb",
+        "rva": "0x1b46010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@34000000",
+        "rva": "0x1829400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@c0000000",
+        "rva": "0x185f4d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@42c80000",
+        "rva": "0x1b5bf14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40c00000",
+        "rva": "0x1b5be74",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@358637bd",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@bf000000",
+        "rva": "0x1b5c098",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f4ccccd",
+        "rva": "0x1b5be20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@000000003f8000003dcccccd4a989680",
+        "rva": "0x1b44ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z",
+        "rva": "0x1541f40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?composite@Occlusion@@3_NA",
+        "rva": "0x343639c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?camera@Occlusion@@3PEAUCamera@1@EA",
+        "rva": "0x33d3d28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?targets@Occlusion@@3UTargets@1@A",
+        "rva": "0x3335600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?4??Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z@4HA",
+        "rva": "0x219f1dc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?generator@?4??Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z@4VGenerator_ce4400@@A",
+        "rva": "0x219e810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce44e0@Generator_ce4400@@QEAAII@Z",
+        "rva": "0xce44e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDepth_1015670@Targets@Occlusion@@QEAAXHII_N@Z",
+        "rva": "0x1015670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?renderer@Occlusion@@3URenderer@1@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply_100a050@Renderer@Occlusion@@QEAAXI@Z",
+        "rva": "0x100a050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetColour_10155b0@Targets@Occlusion@@QEAAXIHI_N@Z",
+        "rva": "0x10155b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?state@Occlusion@@3UState@1@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?maxDepth@Occlusion@@3MA",
+        "rva": "0x3436394",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDepth_158ba20@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158ba20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Draw_1565090@ImagePass@Occlusion@@QEAAXI@Z",
+        "rva": "0x1565090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Flush_1010de0@Occlusion@@YAXI@Z",
+        "rva": "0x1010de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MipCount_153c8f0@Occlusion@@YAIXZ",
+        "rva": "0x153c8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?weightCentre@Occlusion@@3_NA",
+        "rva": "0x343639a",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMip_158bec0@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158bec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Viewport_1009960@Renderer@Occlusion@@QEAAXII_N@Z",
+        "rva": "0x1009960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?centreWeight@Occlusion@@3MA",
+        "rva": "0x3436390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetContrast_158bfb0@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158bfb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?halfSize@Occlusion@@3_NA",
+        "rva": "0x3436398",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?radius@Occlusion@@3MA",
+        "rva": "0x3436384",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?bias@Occlusion@@3MA",
+        "rva": "0x3436380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "powf",
+        "rva": "0x15a98ca",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?intensity@Occlusion@@3MA",
+        "rva": "0x343637c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?exponent@Occlusion@@3MA",
+        "rva": "0x3436388",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?historyDifference@Occlusion@@3MA",
+        "rva": "0x343638c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Mask_153c900@Occlusion@@YAHXZ",
+        "rva": "0x153c900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?temporal@Occlusion@@3_NA",
+        "rva": "0x20d8798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTemporal_158c0a0@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158c0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRaw_158c1a0@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158c1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetHorizontal_158b880@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158b880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVertical_158b950@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158b950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?filterReflections@Occlusion@@3_NA",
+        "rva": "0x3436378",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sceneIndex@Occlusion@@3EA",
+        "rva": "0x20d6970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFog_14ec040@Occlusion@@YAPEAUFog@1@I@Z",
+        "rva": "0x14ec040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetClearColour_100a3f0@Renderer@Occlusion@@QEAAXMMMM@Z",
+        "rva": "0x100a3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RestoreClearColour_100a460@Renderer@Occlusion@@QEAAXXZ",
+        "rva": "0x100a460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?applyFog@Occlusion@@3_NA",
+        "rva": "0x343639b",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?scene@Occlusion@@3PEAUScene@1@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?snow@Occlusion@@3_NA",
+        "rva": "0x20d6ce8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleE@Occlusion@@3MA",
+        "rva": "0x20d88f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleD@Occlusion@@3MA",
+        "rva": "0x20d88c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?colourMode@Occlusion@@3HA",
+        "rva": "0x20d89a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?red@Occlusion@@3MA",
+        "rva": "0x20d89b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?green@Occlusion@@3MA",
+        "rva": "0x20d89d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?blue@Occlusion@@3MA",
+        "rva": "0x20d89e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleEnabled@Occlusion@@3_NA",
+        "rva": "0x20d8970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleA@Occlusion@@3MA",
+        "rva": "0x20d88b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleB@Occlusion@@3MA",
+        "rva": "0x20d8928",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleC@Occlusion@@3MA",
+        "rva": "0x20d88e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleFlag1@Occlusion@@3_NA",
+        "rva": "0x20d8898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleFlag0@Occlusion@@3_NA",
+        "rva": "0x20d8880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleF@Occlusion@@3MA",
+        "rva": "0x20d8910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleFlag2@Occlusion@@3_NA",
+        "rva": "0x20d8940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleG@Occlusion@@3MA",
+        "rva": "0x20d8958",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sparkleH@Occlusion@@3MA",
+        "rva": "0x20d8988",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?reflectionScale@Occlusion@@3MA",
+        "rva": "0x20d86c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?clampScale@Occlusion@@3MA",
+        "rva": "0x20d8770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?reflections@Occlusion@@3_NA",
+        "rva": "0x343639d",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?colourScale@Occlusion@@3MA",
+        "rva": "0x20d694c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCombined_158bd80@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158bd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetOcclusion_158bb00@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158bb00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFog_158bc40@ImagePass@Occlusion@@QEAAXPEBX@Z",
+        "rva": "0x158bc40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?effects@Occlusion@@3PEAUEffects@1@EA",
+        "rva": "0x33d40a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Draw_14ee060@Effects@Occlusion@@QEAAXIHHPEAX@Z",
+        "rva": "0x14ee060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDepth_1015790@Targets@Occlusion@@QEAAHXZ",
+        "rva": "0x1015790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Generator_ce4400@@QEAA@XZ",
+        "rva": "0xce4400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Fgenerator@?4??Function1541f40@@YAHPEAUOcclusionPasses@Occlusion@@HH@Z@YAXXZ",
+        "rva": "0x173f640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_abort",
+        "rva": "0x15a7c7c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

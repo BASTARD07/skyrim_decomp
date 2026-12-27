@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/22e69801fab99135179a62b7a8bade22f602fb02cd6a426a839642cf3be78496.json",
+  "versions": [
+    {
+      "sha256": "22e69801fab99135179a62b7a8bade22f602fb02cd6a426a839642cf3be78496",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function7db1c0@@YA_NPEAXPEBHPEAVFixedString_7db1c0@@@Z",
+        "_Init_thread_epoch",
+        "?table@?1??GetDefaultObject@?A0x262fa97c@@YAPEAXH@Z@4VDefaultObjects_7db1c0@@A",
+        "?$TSS0@?1??GetDefaultObject@?A0x262fa97c@@YAPEAXH@Z@4HA",
+        "??0ActionInput_7db1c0@@QEAA@IPEAX00@Z",
+        "??0FixedString_7db1c0@@QEAA@XZ",
+        "??_7DerivedActionData_7db1c0@@6B@",
+        "?g_actionMgr_7db1c0@@3PEAVActionManager_7db1c0@@EA",
+        "?Process_66f700@ActionManager_7db1c0@@QEAA_NPEAVActionData_7db1c0@@@Z",
+        "?Copy_eb11e0@FixedString_7db1c0@@QEAAAEAV1@AEBV1@@Z",
+        "??_7ActionData_7db1c0@@6B@",
+        "??1StringStorage_7db1c0@@QEAA@XZ",
+        "??1ActionInput_7db1c0@@UEAA@XZ",
+        "_Init_thread_header",
+        "??0DefaultObjects_7db1c0@@QEAA@XZ",
+        "??__Ftable@?1??GetDefaultObject@?A0x262fa97c@@YAPEAXH@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1DerivedActionData_7db1c0@@UEAA@XZ",
+        "_Init_thread_abort",
+        "??1FixedString_7db1c0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

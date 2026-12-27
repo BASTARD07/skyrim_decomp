@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fba650cee144d9a4e5a3f359babfd1431d46ebc5131902c8469547fb26610a12.json",
+  "versions": [
+    {
+      "sha256": "fba650cee144d9a4e5a3f359babfd1431d46ebc5131902c8469547fb26610a12",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InitDefaultForm_14d550@@YAXXZ",
+        "?FindForm_1e5860@@YAPEAXI@Z",
+        "?g_defaultForm_219dee0@@3PEAVFormObj_14d550@@EA",
+        "?g_poolState_369ac98@@3IA",
+        "?g_pool_369a810@@3UPool_369a810@@A",
+        "?InitPool_cde810@@YAXPEAXPEAI@Z",
+        "?Alloc_cde250@@YAPEAXPEAX_KI_N@Z",
+        "??0FormObj_14d550@@QEAA@XZ",
+        "?g_strA_17e1870@@3QBDB",
+        "?g_strB_17e1858@@3QBDB",
+        "?InitSub@FormObj_14d550@@QEAAXPEBD@Z",
+        "?g_dataHandler_219ded8@@3PEAVDataHandler_14d550@@EA",
+        "?RegisterForm@DataHandler_14d550@@QEAAXPEAVFormObj_14d550@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

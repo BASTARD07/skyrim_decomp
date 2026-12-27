@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e71d957810954beefbe4c2c431f5d41408671d6c274fdabadc9d16fc3088920a.json",
+  "versions": [
+    {
+      "sha256": "e71d957810954beefbe4c2c431f5d41408671d6c274fdabadc9d16fc3088920a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Create@DBTraits@BSModelDB@@SAXAEAV?$BSTSmartPointer@VStream@BSResource@@@@PEBDAEBUArgsType@12@AEAV?$NiPointer@VNiNode@@@@AEAI@Z",
+        "?g_eMemContext_tls_0x768@@3W4MEM_CONTEXT@@A",
+        "?g_uiLoadLevel_tls_0x9e0@@3IA",
+        "??0BSResourceNiBinaryStream@@QEAA@AEBV?$BSTSmartPointer@VStream@BSResource@@@@_N1@Z",
+        "??0NiStream@@QEAA@XZ",
+        "??_7BSStream@@6B@",
+        "?Load@BSStream@@QEAA_NPEBDPEAVNiBinaryStream@@@Z",
+        "?ErrorObjectName@BSModelDB@@2VBSFixedString@@A",
+        "?QLength@@YAIAEBVBSFixedString@@@Z",
+        "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "?FreeAllObjects@BSStream@@QEAAXXZ",
+        "??1BSResourceNiBinaryStream@@UEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiNode@@QEAA@I@Z",
+        "?g_pModelProcessor@@3PEAVBSModelProcessor@BSModelDB@@EA",
+        "?g_pShaderResourceManager@@3PEAVBSShaderResourceManager@@EA",
+        "??1ObjectRefTable@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1NiStream@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSStream@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

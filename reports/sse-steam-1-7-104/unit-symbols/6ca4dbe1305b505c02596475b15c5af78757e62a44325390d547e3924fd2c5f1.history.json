@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ca4dbe1305b505c02596475b15c5af78757e62a44325390d547e3924fd2c5f1.json",
+  "versions": [
+    {
+      "sha256": "6ca4dbe1305b505c02596475b15c5af78757e62a44325390d547e3924fd2c5f1",
+      "base": null,
+      "added": [
+        "?CountOverlaps@hkgpMesh@@QEBAHAEBUhkVector4@@00@Z",
+        "??_7TriangleOverlap@@6B@",
+        "?ComputeAabb@@YAXPEBUhkVector4@@HAEAUhkAabb@@@Z",
+        "?Query@hkgpMeshTree@@QEBAXAEBUhkAabb@@PEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/323a7ba36130f09f7211795b88878e4574eb8cdc3776566510132d488d10066a.json",
+  "versions": [
+    {
+      "sha256": "323a7ba36130f09f7211795b88878e4574eb8cdc3776566510132d488d10066a",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??0hkVersionPatchManager@@QEAA@XZ",
+        "??_7hkVersionPatchManager@@6B@",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??0hkStringMap@@QEAA@UNoInit@@@Z"
+      ]
+    }
+  ]
+}

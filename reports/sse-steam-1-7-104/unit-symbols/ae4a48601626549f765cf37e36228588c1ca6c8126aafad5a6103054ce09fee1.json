@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpEaseConstraintsAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@_K@Z": {
+      "rva": 12848512,
+      "size": 155
+    },
+    "??0hkpArrayAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@_K@Z": {
+      "rva": 13244416,
+      "size": null
+    },
+    "??_7hkpEaseConstraintsAction@@6B@": {
+      "rva": 27338456,
+      "size": null
+    },
+    "??_7CollectSupportedConstraints@@6B@": {
+      "rva": 27338432,
+      "size": null
+    },
+    "?CollectConstraints@@YAXAEBU?$hkArray@PEAVhkpEntity@@@@AEAU?$hkArray@PEAVhkpConstraintInstance@@@@AEAVConstraintFilter@@@Z": {
+      "rva": 12243904,
+      "size": null
+    },
+    "?SaveOriginalValues@@YAXAEAU?$hkArray@M@@AEBU?$hkArray@PEAVhkpConstraintInstance@@@@@Z": {
+      "rva": 12849152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpEaseConstraintsAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@_K@Z",
+        "rva": "0xc40d80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpArrayAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@_K@Z",
+        "rva": "0xca1800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpEaseConstraintsAction@@6B@",
+        "rva": "0x1a126d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CollectSupportedConstraints@@6B@",
+        "rva": "0x1a126c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectConstraints@@YAXAEBU?$hkArray@PEAVhkpEntity@@@@AEAU?$hkArray@PEAVhkpConstraintInstance@@@@AEAVConstraintFilter@@@Z",
+        "rva": "0xbad3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveOriginalValues@@YAXAEAU?$hkArray@M@@AEBU?$hkArray@PEAVhkpConstraintInstance@@@@@Z",
+        "rva": "0xc41000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

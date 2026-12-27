@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-cfgm2q4v-256bh4wh-2nvb5nl6-e5fvdwsv-avfa6rkw-ia24pnrz-5mzq": {
+      "rva": 24859200,
+      "size": 15
+    },
+    "??_7?$IFunction@VhkVector4@@M@hkGeometryProcessing@@6B@": {
+      "rva": 27886840,
+      "size": null
+    },
+    "?g_object333ae18@@3V?$IFunction@VhkVector4@@M@hkGeometryProcessing@@A": {
+      "rva": 53718552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-cfgm2q4v-256bh4wh-2nvb5nl6-e5fvdwsv-avfa6rkw-ia24pnrz-5mzq",
+        "rva": "0x17b5240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$IFunction@VhkVector4@@M@hkGeometryProcessing@@6B@",
+        "rva": "0x1a984f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object333ae18@@3V?$IFunction@VhkVector4@@M@hkGeometryProcessing@@A",
+        "rva": "0x333ae18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

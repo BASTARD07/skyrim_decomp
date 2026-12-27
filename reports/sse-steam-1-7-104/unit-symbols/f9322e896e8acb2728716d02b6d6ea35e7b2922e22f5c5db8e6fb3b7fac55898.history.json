@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9322e896e8acb2728716d02b6d6ea35e7b2922e22f5c5db8e6fb3b7fac55898.json",
+  "versions": [
+    {
+      "sha256": "f9322e896e8acb2728716d02b6d6ea35e7b2922e22f5c5db8e6fb3b7fac55898",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function69dce0@Actor@@QEAAXPEAVTESForm@@PEAX@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?g_ui219e5c0@@3PEAUUI219e5c0@@EA",
+        "?g_state3223e18@@3PEAUState3223e18@@EA",
+        "?Function720f80@ActorProcess@@QEAAXPEAVActor@@_NPEAVTESForm@@PEAX@Z",
+        "?Function6b2570@Actor@@QEAAXPEAVTESForm@@PEAX@Z"
+      ]
+    }
+  ]
+}

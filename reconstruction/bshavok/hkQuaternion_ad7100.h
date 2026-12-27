@@ -1,0 +1,27 @@
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkQuaternion::vec: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// Arccosine, GetAngle: GUESS(low); offsets and sizes are from the listing
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <cmath>
+
+#include "hkpCdBody_b3fce0.h"
+
+// The arc cosine; numbers a little outside its range are allowed.
+inline float Arccosine(float a_value)
+{
+    if (std::fabs(a_value) >= 1.0f) {
+        return a_value > 0.0f ? 0.0f : 3.14159265f;
+    }
+    return std::acos(a_value);
+}
+struct hkQuaternion
+{
+    float GetAngle() const;
+    hkVector4 vec;  // 00
+};

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db564b128de788938ea0b8f7671be1c8c104ed7eb827a520da868c3e4710494f.json",
+  "versions": [
+    {
+      "sha256": "db564b128de788938ea0b8f7671be1c8c104ed7eb827a520da868c3e4710494f",
+      "base": null,
+      "added": [
+        "local-ggr4iam7-5rzta7eu-5l72ggkp-uufvqurj-eqdjjhr2-mk5uest4-swsq",
+        "??_7IMapCameraCallbacks@@6B@",
+        "?g_object20bc368@@3VIMapCameraCallbacks@@A"
+      ]
+    }
+  ]
+}

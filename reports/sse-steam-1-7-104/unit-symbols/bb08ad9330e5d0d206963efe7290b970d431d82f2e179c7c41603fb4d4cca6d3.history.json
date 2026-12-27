@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb08ad9330e5d0d206963efe7290b970d431d82f2e179c7c41603fb4d4cca6d3.json",
+  "versions": [
+    {
+      "sha256": "bb08ad9330e5d0d206963efe7290b970d431d82f2e179c7c41603fb4d4cca6d3",
+      "base": null,
+      "added": [
+        "?Load@bhkRigidBodyCinfoUpto100@@QEAAXAEAVNiStream@@@Z",
+        "?Function105ba80@@YAXAEAVNiStream@@AEAU?$bhkCinfoArray@UbhkCinfoProperty@@@@@Z"
+      ]
+    }
+  ]
+}

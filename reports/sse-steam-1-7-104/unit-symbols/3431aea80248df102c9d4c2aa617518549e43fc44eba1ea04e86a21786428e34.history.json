@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3431aea80248df102c9d4c2aa617518549e43fc44eba1ea04e86a21786428e34.json",
+  "versions": [
+    {
+      "sha256": "3431aea80248df102c9d4c2aa617518549e43fc44eba1ea04e86a21786428e34",
+      "base": null,
+      "added": [
+        "??0hkbTransformVectorModifier@@QEAA@AEBV0@@Z",
+        "??0hkbNode@@QEAA@AEBV0@@Z",
+        "??_7hkbModifier@@6B@",
+        "??_7hkbTransformVectorModifier@@6B@",
+        "?memCpy@hkString@@YAXPEAXPEBXH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5dd678c2a093dcafa6ff148e625330948feb6d2bf6b51d0929ccf8e68335aaa.json",
+  "versions": [
+    {
+      "sha256": "e5dd678c2a093dcafa6ff148e625330948feb6d2bf6b51d0929ccf8e68335aaa",
+      "base": null,
+      "added": [
+        "?Find@TransitionTable@@QEBA_NAEBUTransitionEntry@@AEAH@Z"
+      ]
+    }
+  ]
+}
