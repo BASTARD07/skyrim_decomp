@@ -7,7 +7,7 @@
 // hkCachedHashMap, Functionab5ab0: from the included headers, labelled there
 // DataObject_c6d670: STANDIN GUESS(low); hkDataObject with the two functions the merged hkDataObjectImpl_c5bbc0.h leaves out
 // DataObject_c6d670::GetHandle, DataObject_c6d670::IsEmpty, impl, a_impl, a_other: GUESS(low)
-// hkDataObjectImpl: EXE_RTTI STANDIN; declared only
+// hkDataClassImpl, hkDataObjectImpl: EXE_RTTI STANDIN; declared only
 // PairMapc6bf10, StreamWriterAb7940, WriteSigned_c6d4a0: from the included headers, labelled there
 #pragma once
 
@@ -18,6 +18,7 @@
 #include "unmapped/support/PairMapc6bf10.h"
 #include "bshavok/Objada4e0.h"
 
+class hkDataClassImpl;
 class hkDataObjectImpl;
 
 // The class of a data object.
@@ -27,7 +28,7 @@ public:
     ~DataClass_c6d670();          // callee at 0xc5b3e0
     const char* GetName() const;  // callee at 0xc5b400
 
-    void* impl;  // 00
+    hkDataClassImpl* impl;  // 00
 };
 
 // Holds one reference to the implementation of a data object.

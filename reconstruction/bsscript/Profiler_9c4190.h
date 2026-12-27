@@ -2,7 +2,7 @@
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_3_o2.cpp:361
-// SkyrimScript::Profiler::StackFramePushed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted, name not taken from it
+// SkyrimScript::Profiler::StackFramePushed: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot of BSScript::IProfilePolicy
 // RawProfileCallQuery: from bsscript/Profiler_9c42c0.h, labelled there
 // kText198c3b4: GUESS(low)
 // a_stackID, a_depth, a_self, a_script, a_state, a_function: GUESS(low)
