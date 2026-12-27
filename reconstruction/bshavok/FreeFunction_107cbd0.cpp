@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; the included FreeFunction_107ca60.h and FreeFunction_107cb70.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; the included hkpCollidable_109bec0.h, FreeFunction_107ca60.h and FreeFunction_107cb70.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original, from the pinned image listing; names as labelled below
+// Code origin: original, from the pinned image listing, except Function107ca60, repeated from the merged unit bshavok/FreeFunction_107ca60.cpp; names as labelled below
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x107cbd0 Function107cbd0
 // CI hash: 0x107cbd0 ?Function107cbd0@@YAXPEAVbhkCollisionFilter@@@Z
-// Adapted bodies: none
+// Adapted bodies: Function107ca60, the body of 0x107ca60 from the merged bshavok/FreeFunction_107ca60.cpp (CC0-1.0); no other
 // Labels: in the header beside this file
 // 3, 4, 2: OBSERVED; the collision groups of three layers
 #include "FreeFunction_107cbd0.h"
