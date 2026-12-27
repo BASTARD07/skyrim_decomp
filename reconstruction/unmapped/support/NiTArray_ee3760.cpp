@@ -13,7 +13,8 @@
 // Adapted bodies: none.
 #include "NiTArray_ee3760.h"
 
-// Which policy: the particle emitter's array is the one that uses NiTMallocInterface (NiTArray_fe2070.cpp).
+// Which policy: the particle emitter's array is the one that uses NiTMallocInterface, as the merged unit of its SetSize
+// has it.
 template NiPointer<NiAVObject> NiTArray_ee3760<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::RemoveAt(std::uint32_t a_index);
 template NiPointer<NiRefObject> NiTArray_ee3760<NiPointer<NiRefObject>, NiTNewInterface<NiPointer<NiRefObject>>>::RemoveAt(std::uint32_t a_index);
 template NiPointer<NiControllerSequence> NiTArray_ee3760<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::RemoveAt(std::uint32_t a_index);

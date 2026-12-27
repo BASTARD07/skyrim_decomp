@@ -13,9 +13,9 @@
 
 #include "../../gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h"
 
-// Partial views of the two element classes; only the counted base is used here. NiAVObject is the element of NiNode's
-// children in gamebryo/nimain/NiNode_ee1f20.h and of the emitter objects in gamebryo/niparticle/BSPSysArrayEmitter_fe1390.h;
-// NiControllerSequence is the element of NiControllerManager::sequenceArray in gamebryo/nianimation/NiControllerManager_f4f100.h.
+// Partial views of the two element classes; only the counted base is used here. NiAVObject is the element of a scene
+// node's children and of a particle emitter's objects, NiControllerSequence that of the controller manager's sequences,
+// as merged units declare these arrays.
 // The two allocation policies that the engine's arrays are written with; only their names are used.
 template <class T>
 class NiTMallocInterface;
@@ -30,8 +30,8 @@ class NiControllerSequence : public NiObject
 {
 };
 
-// NiNode_ee1f20.h has this array, with RemoveAt marked external at 0xee3760, beside a counted pointer of its own that
-// differs from the one of NiTStringTemplateMap_f7e1e0.h, which is used here.
+// A merged header has this array with RemoveAt marked external at 0xee3760, beside a counted pointer of its own that
+// differs from the one used here.
 //
 // An array of counted pointers that keeps the number of entries in use apart from the entries that hold an object.
 template <class T, class TAlloc>
