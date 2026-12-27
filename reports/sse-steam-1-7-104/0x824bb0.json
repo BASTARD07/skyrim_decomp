@@ -27,18 +27,19 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "30d2b6a7fbdc85afe20fcedeb21629c86296d4f384ee9fce90e13b4ae7957adf",
+        "object_sha256": "de675fd4600e4ef3ebea0df959024bbd84359c1f2f18eff20d42bdd1cbba3719",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatInventory_824bb0.cpp",
           "reconstruction/skyrim/ai/combat/CombatInventory_824bb0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ff2f3cdbbb0f9e14a7246bec4a1b557e0aea77da",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "5501868201b1e37b788f2f50a13dd3a708501a0b",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52019670668,
+    "run_id": 52058604022,
     "rva": "0x824bb0",
     "schema": 2,
-    "source_sha256": "89071e71b087817f65054bb2c0113b4854a8c2f0b4d8b152badd958ef6e2a010",
+    "source_sha256": "b899e8fc37874f4626c21687e53dac67956f800297eaf4c3276a5c770441848d",
     "status": "pass",
     "symbols": [
       "?FindCurrentMaximumRangeItem@CombatInventory@@QEBAPEAVCombatInventoryItem@@W4CATEGORY@2@@Z"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "32d20d446b291415e9496c6925601029f1651fdbe9dd9c96da1db8b8204a1992",
           "code_sections": 6,
-          "object_sha256": "30d2b6a7fbdc85afe20fcedeb21629c86296d4f384ee9fce90e13b4ae7957adf"
+          "object_sha256": "de675fd4600e4ef3ebea0df959024bbd84359c1f2f18eff20d42bdd1cbba3719"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatInventory_824bb0.cpp",
-          "source_revision": "89071e71b087817f65054bb2c0113b4854a8c2f0b4d8b152badd958ef6e2a010"
+          "source_revision": "b899e8fc37874f4626c21687e53dac67956f800297eaf4c3276a5c770441848d"
         },
         "symbol_map_sha256": "403dc2223cc1286b8b4e011328a7e747f6d5b4def686a9bcb73fdbaf04699bdb",
         "target": {
@@ -218,11 +219,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatInventory_824bb0.cpp",
-    "digest": "89071e71b087817f65054bb2c0113b4854a8c2f0b4d8b152badd958ef6e2a010",
+    "digest": "b899e8fc37874f4626c21687e53dac67956f800297eaf4c3276a5c770441848d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatInventory_824bb0.cpp",
       "reconstruction/skyrim/ai/combat/CombatInventory_824bb0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },

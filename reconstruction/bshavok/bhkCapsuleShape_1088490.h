@@ -7,6 +7,7 @@
 // CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
 // Unk_2E, Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the base declarations
 // bhkShapeCinfo, bhkConvexShapeCinfo, bhkCapsuleShapeCinfo, bhkBoxShapeCinfo, bhkConvexTransformShapeCinfo, bhkConvexTranslateShapeCinfo, bhkConvexVerticesShapeCinfo, bhkCylinderShapeCinfo, bhkTriangleShapeCinfo, bhkPlaneShapeCinfo, bhkBvTreeShapeCinfo, bhkMoppBvTreeShapeCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
+// BuildTree, a_collection, a_option: GUESS(low)
 #pragma once
 
 #include "bhkRigidBody_10568d0.h"
@@ -228,6 +229,7 @@ public:
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
 
+    void BuildTree(const bhkShapeCollection* a_collection, bool a_option);
     void CopyCinfo(bhkMoppBvTreeShapeCinfo* a_info);
 
     static std::uint32_t objectCount;
