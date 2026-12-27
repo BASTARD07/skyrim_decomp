@@ -4,8 +4,8 @@
 // Labels: in the unit's header.
 // 0xafd90 g_reg_afd90 (initialiser)
 // CI hash: 0xafd90 ??__Eg_reg_afd90@@YAXXZ
-// Adapted bodies: none; the classes in the header follow unmapped/support/FreeFunction_af2a0.h.
-#include "FreeFunction_afd90.h"
+// Adapted bodies: the registration classes of the header follow those of unmapped/support/FreeFunction_af2a0.h.
+#include "Combined_afd90.h"
 
 // Constructs the static multi-factory registration object and registers its exit cleanup.
 static Combined_afd90 g_reg_afd90;

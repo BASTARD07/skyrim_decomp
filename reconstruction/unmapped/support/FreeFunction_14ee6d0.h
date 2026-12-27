@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's unit for 0x14ee060; unmapped/support/FreeFunction_1554fe0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows FreeFunction_14ee060.cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Function14ee6d0, a_self, a_effectIndex, effect, a_sourceA, a_sourceB, a_texIdC, a_param, context, target: GUESS(low)
+// Function14ee6d0, a_self, a_effectIndex, effect, a_sourceA, a_sourceB, a_texIdC, a_param, context, target, texA, texB, texC: GUESS(low)
 // EffectManager_14ee060, ImageSpaceEffect_14ee060, RenderParam_14ee060, ImageSpaceTexture_14ee060, Init_1554f40, SetTexture_1554640, GetTarget, Render_08, effects28: from FreeFunction_14ee060.h, labelled there
 // Function1554fe0, RefObject1554fe0, TextureSlot1554fe0: from FreeFunction_1554fe0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there

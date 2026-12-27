@@ -4,8 +4,8 @@
 // Labels: in the unit's header.
 // 0xaf860 g_reg_af860 (initialiser)
 // CI hash: 0xaf860 ??__Eg_reg_af860@@YAXXZ
-// Adapted bodies: none; the classes in the header follow unmapped/support/FreeFunction_af2a0.h.
-#include "FreeFunction_af860.h"
+// Adapted bodies: the registration classes of the header follow those of unmapped/support/FreeFunction_af2a0.h.
+#include "Combined_af860.h"
 
 // Constructs the static multi-factory registration object and registers its exit cleanup.
 static Combined_af860 g_reg_af860;
