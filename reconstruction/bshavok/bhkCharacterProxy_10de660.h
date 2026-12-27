@@ -26,7 +26,7 @@ public:
     float                       earlyOutDistance;  // 008
     std::uint32_t               unk0C;             // 00C
     hkArray<void*>              hits;              // 010
-    std::uint64_t               storage[0x40];     // 020, room for the first contacts
+    std::uint64_t               storage[0x40];     // 020, taken to be room for the first contacts (a guess)
     bhkCharacterPointCollector* other;             // 220
     void*                       arrayData;         // 228
     std::uint32_t               arrayCapacity;     // 230

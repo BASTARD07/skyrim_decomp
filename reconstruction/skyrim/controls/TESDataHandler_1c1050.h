@@ -52,11 +52,29 @@
 // kInteriorCell, kLandContext, kNavigationContext, kNavMeshContext, kNothingRead, kOwnedFormsChunk, kPartialRecord, kReadingForms, kReadingSettings: GUESS(low)
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, shared, used, value: GUESS(low)
+// BGSDialogueBranch, BGSEncounterZone, BGSLargeRefData, BGSLightingTemplate, BGSLocation, BGSMusicType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPortalGraph, BGSTerrainManager, BSString, BSTHashMap, CameraData, CellID, DIALOGUE_DATA, Flag, FavorLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LoadedLandData, NiNode, NiPoint2, NiTPointerMap, BSSimpleList, OBJ_LAND, ParentUseFlag, QueuedFile, ShortPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESChildCell, TESClimate, TESCondition, TESConditionItem, TESFullName, TESModel, TESTexture, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TOPIC_INFO_DATA, UnkKey, UnkValue, WORLD_MAP_DATA, WORLD_MAP_OFFSET_DATA, addons, canopyShadowTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// cameraData, cellFormIDMap, cellFormIDMapFiltered, cellMap, climate, data, dataInfo, defaultLandHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// defaultWaterHeight, distantLODMult, editorID, encounterZone, favorLevel, fileOffset, firstFileOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// fixedCenter, fixedPersistentRefMap, flags, formEditorID, formIDCellMap, fullName, good, infoIndex, initialPitch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// largeRefData, lightingTemplate, loadedData, location, locationMap, lodWater, lodWaterHeight, mapOffsetX: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// mapOffsetY, mapOffsetZ, mapScale, maxHeight, maxHeightData, maximumCoords, minHeight, minimumCoords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// mobilePersistentRefs, model, multiBoundNode, musicType, northRotation, numAddons, numTextures, numTopicInfos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// nwCellX, nwCellY, objConditions, overlappedMultiboundMap, ownerBranch, ownerQuest, parentTopic, parentUseFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parentWorld, persistentCell, portalGraph, portalSharedNode, priorityAndJournalIndex, queuedTextures, saidOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// seCellX, seCellY, skyCell, terrainManager, textureName, textures, timeUntilReset, topicFlags, topicInfos, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk0A1, unk138, unk140, unk180, unk1D0, unk2E0, unk2E8, unk318, usableHeight, usableWidth, waterEnvMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// worldMapData, worldMapOffsetData, worldWater, x, y, pad17C, pad1B4, pad21C, pad24, pad2C, pad34C, pad44: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// pad00, pad08, capacity, free, sentinel, allocatorPad00, entries, size, pad0C, unk48, HasHandle, CreateHandle: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap: GUESS(low) STANDIN
 // T, a_position, a_item, index, a_size, a_index, a_rhs, a_ptr, a_other, old, get, GetSmartPointer, i: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap: from bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 // NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -67,6 +85,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/AutoScrapBuffer_117f070.h"
+#include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bscore/ByteOrder.h"
@@ -78,7 +97,6 @@
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSFixedString;
 class FORM;
 class FORM_GROUP;
 class ObjectBindPolicy;
@@ -353,6 +371,11 @@ public:
     std::uint32_t unk68[2];
     ExtraDataList extraList;  // 70
 
+    // Whether the reference has a handle: asks the handle manager and says whether the answer is one.
+    bool HasHandle();
+    // Gives the reference a handle: the handle manager makes one for an object that is asked about.
+    void CreateHandle();
+
     void SetRefPersists(bool a_set);
     void Function1e6b60(std::uint16_t a_flag, bool a_set);
 };
@@ -384,46 +407,296 @@ public:
     std::uint8_t unk130[0x148 - 0x130];
 };
 
-// An outdoor world made of cells.
-class TESWorldSpace : public TESForm
+// Members of the classes below, their types, names and offsets follow CommonLibSSE-NG.
+
+class BGSDialogueBranch;
+class BGSEncounterZone;
+class BGSLightingTemplate;
+class BGSLocation;
+class BGSMusicType;
+class BGSPortalGraph;
+class BGSTerrainManager;
+class NiNode;
+class QueuedFile;
+class TESClimate;
+class TESConditionItem;
+class TESQuest;
+class TESWaterForm;
+struct LoadedLandData;
+
+template <class T>
+class BSSimpleList;
+
+template <class Key, class T>
+class NiTPointerMap;
+
+// The hash map of the game, as its fields only.
+template <class Key, class T>
+struct BSTHashMap
+{
+    std::uint64_t pad00;
+    std::uint32_t pad08;
+    std::uint32_t capacity;  // 0C
+    std::uint32_t free;  // 10
+    std::uint32_t good;  // 14
+    const void* sentinel;  // 18
+    std::uint64_t allocatorPad00;  // 20
+    void* entries;  // 28
+};
+
+// A text of the game, as its fields only.
+struct BSString
+{
+    char* data;
+    std::uint16_t size;  // 08
+    std::uint16_t capacity;  // 0A
+    std::uint32_t pad0C;
+};
+
+struct NiPoint2
+{
+    float x;
+    float y;
+};
+
+// The name of a form.
+class TESFullName
 {
 public:
+    virtual ~TESFullName();
+    BSFixedString fullName;  // 08
+};
+
+// The model of a form.
+class TESModel
+{
+public:
+    virtual ~TESModel();
+    BSFixedString model;  // 08
+    void* textures;  // 10
+    std::uint32_t* addons;  // 18
+    std::uint16_t numTextures;  // 20
+    std::uint16_t numAddons;  // 22
+    std::uint32_t pad24;
+};
+
+// A texture of a form.
+class TESTexture
+{
+public:
+    virtual ~TESTexture();
+    BSFixedString textureName;  // 08
+};
+
+// A thing that stands in a cell.
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();
+    virtual TESObjectCELL* GetSaveParentCell() = 0;
+};
+
+// The conditions under which something applies.
+struct TESCondition
+{
+    TESConditionItem* head;
+};
+
+// The place of a cell in its world.
+struct CellID
+{
+    std::int16_t y;
+    std::int16_t x;  // 02
+};
+
+// The map of a world.
+struct WORLD_MAP_DATA
+{
+    struct CameraData
+    {
+        float minHeight;
+        float maxHeight;  // 04
+        float initialPitch;  // 08
+    };
+
+    std::uint32_t usableWidth;
+    std::uint32_t usableHeight;  // 04
+    std::int16_t nwCellX;  // 08
+    std::int16_t nwCellY;  // 0A
+    std::int16_t seCellX;  // 0C
+    std::int16_t seCellY;  // 0E
+    CameraData cameraData;  // 10
+};
+
+// Where a world lies on the map of its parent.
+struct WORLD_MAP_OFFSET_DATA
+{
+    float mapScale;
+    float mapOffsetX;  // 04
+    float mapOffsetY;  // 08
+    float mapOffsetZ;  // 0C
+};
+
+// The references of a world that are seen from far away.
+class BGSLargeRefData
+{
+public:
+    BSTHashMap<CellID, FormID*> cellFormIDMap;  // 00
+    BSTHashMap<FormID, CellID> formIDCellMap;  // 30
+    BSTHashMap<CellID, FormID*> cellFormIDMapFiltered;  // 60
+};
+
+// An outdoor world made of cells.
+class TESWorldSpace : public TESForm, public TESFullName, public TESModel
+{
+public:
+    enum class Flag : std::uint8_t;
+    enum class ParentUseFlag : std::uint16_t;
+    struct ShortPoint
+    {
+        std::int16_t x;
+        std::int16_t y;  // 02
+    };
+    struct UnkKey;
+    struct UnkValue;
+
     TESWorldSpace();
     static void* operator new(std::size_t a_size);
     TESObjectCELL* GetPersistentCell();
     TESObjectCELL* GetCellByPosition(const float* a_pos);
     bool AddCell(TESObjectCELL* a_cell);
     TESObjectCELL* GetCellAt(std::int32_t a_x, std::int32_t a_y);
-    std::uint8_t unk20[0x358 - 0x20];
+
+    BSTHashMap<CellID, TESObjectCELL*> cellMap;  // 058
+    TESObjectCELL* persistentCell;  // 088
+    BGSTerrainManager* terrainManager;  // 090
+    TESClimate* climate;  // 098
+    Flag flags;  // 0A0
+    std::uint8_t unk0A1;
+    ParentUseFlag parentUseFlags;  // 0A2
+    ShortPoint fixedCenter;  // 0A4
+    BSTHashMap<std::uint32_t, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>> fixedPersistentRefMap;  // 0A8
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> mobilePersistentRefs;  // 0D8
+    NiTPointerMap<std::uint32_t, BSSimpleList<TESObjectREFR*>*>* overlappedMultiboundMap;  // 0F0
+    TESObjectCELL* skyCell;  // 0F8
+    BSTHashMap<FormID, BGSLocation*> locationMap;  // 100
+    NiPointer<BGSPortalGraph> portalGraph;  // 130
+    void* unk138;
+    void* unk140;
+    NiPointer<NiNode> multiBoundNode;  // 148
+    NiPointer<NiNode> portalSharedNode;  // 150
+    TESWorldSpace* parentWorld;  // 158
+    BGSLightingTemplate* lightingTemplate;  // 160
+    TESWaterForm* worldWater;  // 168
+    TESWaterForm* lodWater;  // 170
+    float lodWaterHeight;  // 178
+    std::uint32_t pad17C;
+    std::uint64_t unk180;
+    WORLD_MAP_DATA worldMapData;  // 188
+    WORLD_MAP_OFFSET_DATA worldMapOffsetData;  // 1A4
+    std::uint32_t pad1B4;
+    BGSMusicType* musicType;  // 1B8
+    NiPoint2 minimumCoords;  // 1C0
+    NiPoint2 maximumCoords;  // 1C8
+    BSTHashMap<UnkKey, UnkValue> unk1D0;
+    BSString editorID;  // 200
+    float defaultLandHeight;  // 210
+    float defaultWaterHeight;  // 214
+    float distantLODMult;  // 218
+    std::uint32_t pad21C;
+    BGSEncounterZone* encounterZone;  // 220
+    BGSLocation* location;  // 228
+    TESTexture canopyShadowTexture;  // 230
+    TESTexture waterEnvMap;  // 240
+    BGSLargeRefData largeRefData;  // 250
+    std::uint64_t unk2E0;
+    BSTHashMap<UnkKey, UnkValue> unk2E8;
+    BSTHashMap<UnkKey, UnkValue> unk318;
+    float northRotation;  // 348
+    std::uint32_t pad34C;
+    std::int8_t* maxHeightData;  // 350
 };
+static_assert(sizeof(TESWorldSpace) == 0x358, "TESWorldSpace is 0x358 bytes");
 
 // The ground of an exterior cell.
-class TESObjectLAND : public TESForm
+class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
+    struct OBJ_LAND
+    {
+        std::uint32_t flags;
+    };
+
     TESObjectLAND();
     static void* operator new(std::size_t a_size);
     void SetCell(TESObjectCELL* a_cell);
-    std::uint8_t unk20[0x48 - 0x20];
+    TESObjectCELL* GetSaveParentCell() override;
+
+    OBJ_LAND data;  // 28
+    std::uint32_t pad2C;
+    TESObjectCELL* parentCell;  // 30
+    NiPointer<QueuedFile> queuedTextures;  // 38
+    LoadedLandData* loadedData;  // 40
+};
+static_assert(sizeof(TESObjectLAND) == 0x48, "TESObjectLAND is 0x48 bytes");
+
+class TESTopicInfo;
+
+// What a topic is used for.
+struct DIALOGUE_DATA
+{
+    std::uint8_t topicFlags;
+    std::uint8_t type;  // 01
+    std::uint16_t subtype;  // 02
 };
 
 // A topic of the dialogue.
-class TESTopic : public TESForm
+class TESTopic : public TESForm, public TESFullName
 {
 public:
     explicit TESTopic(std::int32_t a_dialogueType);
     static void* operator new(std::size_t a_size);
-    std::uint8_t unk20[0x60 - 0x20];
+
+    DIALOGUE_DATA data;  // 30
+    std::uint32_t priorityAndJournalIndex;  // 34
+    BGSDialogueBranch* ownerBranch;  // 38
+    TESQuest* ownerQuest;  // 40
+    TESTopicInfo** topicInfos;  // 48
+    std::uint32_t numTopicInfos;  // 50
+    std::uint32_t firstFileOffset;  // 54
+    BSFixedString formEditorID;  // 58
+};
+static_assert(sizeof(TESTopic) == 0x60, "TESTopic is 0x60 bytes");
+
+// How a line of a topic is chosen and repeated.
+struct TOPIC_INFO_DATA
+{
+    std::uint16_t flags;
+    std::uint16_t timeUntilReset;  // 02
 };
 
 // One line of a topic.
 class TESTopicInfo : public TESForm
 {
 public:
+    enum class FavorLevel : std::uint8_t;
+
     TESTopicInfo();
     static void* operator new(std::size_t a_size);
-    std::uint8_t unk20[0x50 - 0x20];
+
+    TESTopic* parentTopic;  // 20
+    TESTopicInfo* dataInfo;  // 28
+    TESCondition objConditions;  // 30
+    std::uint16_t infoIndex;  // 38
+    bool saidOnce;  // 3A
+    FavorLevel favorLevel;  // 3B
+    TOPIC_INFO_DATA data;  // 3C
+    std::uint32_t fileOffset;  // 40
+    std::uint32_t pad44;
+    // The program asks for 0x50 bytes; the declarations used here end at 0x48. What the rest holds is not known.
+    std::uint8_t unk48[0x50 - 0x48];
 };
+static_assert(sizeof(TESTopicInfo) == 0x50, "TESTopicInfo is 0x50 bytes");
 
 class NavMesh;
 
@@ -465,7 +738,7 @@ inline void InsertBefore(Array<T>& a_array, typename Array<T>::Iterator a_positi
 
 class NavMeshArray;
 
-extern BSReadWriteLock g_lock31ecc68;
+extern BSReadWriteLock g_lock31ecc68;  // 31ECC68
 
 // Holds an object that counts its own users. The class of bscore/BSTSmartPointer.h has neither a constructor nor an assignment.
 template <class T>
@@ -719,6 +992,16 @@ public:
     static ObjectRefHandle Create(T* a_object);  // 17e640
 };
 
+inline bool TESObjectREFR::HasHandle()
+{
+    return HandleManager17e640<TESObjectREFR>::GetHandle(this).handle != 0;
+}
+
+inline void TESObjectREFR::CreateHandle()
+{
+    HandleManager17e640<TESObjectREFR>::GetHandle(this);
+}
+
 // Growing array of plain values that counts the places in use.
 template <class T>
 class NiTPrimitiveArray
@@ -769,8 +1052,6 @@ extern PlayerCharacter* g_player3230778;
 class ProcessLists;
 
 extern ProcessLists* g_processLists219e570;
-
-extern BSReadWriteLock g_lock31ecc68;  // 31ECC68
 
 extern void* g_obj32303b8;
 
@@ -856,7 +1137,7 @@ enum FormNumber
 constexpr std::int32_t kDeletedRecord = 0x20;
 constexpr std::int32_t kPartialRecord = 0x4000;
 
-// Tags of the chunks that are read here: "ONAM" and "EDID".
+// Tags of the chunks that are read here.
 constexpr std::uint32_t kOwnedFormsChunk = 'MANO';
 constexpr std::uint32_t kEditorIDChunk = 'DIDE';
 

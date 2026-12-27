@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through bssystem/DBData_bc4510.h and bscore/BSTArray_ce0a20.h, the sources named there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: written from the pinned image listing; the loader base and the database record are main's (bssystem/DBData_bc4510.h).
+// Code origin: written from the pinned image listing, except the inline BShkbHkxDB::DBData::DBData, repeated from the merged unit bssystem/DBData_bc4510.cpp; the loader base and the database record are main's (bssystem/DBData_bc4510.h).
+// Adapted bodies: BShkbHkxDB::DBData::DBData, the body of 0xbc4510 from the merged bssystem/DBData_bc4510.cpp (that file carries the MIT line for its CommonLibSSE-NG declarations; the body is the project's reconstruction); no other
 // BShkbHkxDB, ProjectDBData: EXE_RTTI STANDIN; the members are guessed from what the constructor sets
 // CountedPointer_bc49c0, Text_bc49c0, EventText_bc49c0, Kind28_bc49c0, Kind40_bc49c0, Kind58_bc49c0, Kind70_bc49c0, KindD0_bc49c0: GUESS(low) STANDIN
 // KindE8_bc49c0, Kind100_bc49c0, Kind130_bc49c0: GUESS(low) STANDIN
@@ -37,7 +38,7 @@ struct CountedPointer_bc49c0
 };
 #pragma pack(pop)
 
-// A text that starts as the game's first empty text; the string class is not identified.
+// A text that starts with the constant at 0x20c5a54, taken to be an empty text (a guess); the string class is not identified.
 struct Text_bc49c0
 {
     Text_bc49c0() :
@@ -47,7 +48,7 @@ struct Text_bc49c0
     const char* text;  // 00
 };
 
-// A text that starts as the game's second empty text.
+// A text that starts with the constant at 0x207e580, taken to be an empty text (a guess).
 struct EventText_bc49c0
 {
     EventText_bc49c0() :

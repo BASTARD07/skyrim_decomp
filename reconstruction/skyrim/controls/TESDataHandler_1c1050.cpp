@@ -208,9 +208,9 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
                 HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(handle, ref);
             }
             if (FailsToRead(ref.get(), a_file)) {
-                // NOTE: original asks for a handle a second time when the first answer is empty, and does not use it
-                if (!HandleManager17e640<TESObjectREFR>::GetHandle(ref.get()).handle) {
-                    HandleManager17e640<TESObjectREFR>::GetHandle(ref.get());
+                // a new reference must have a handle before it is put into the cell
+                if (!ref->HasHandle()) {
+                    ref->CreateHandle();
                 }
                 if (!ref->objectReference) {
                     ref->formType = static_cast<std::uint8_t>(type);
@@ -286,7 +286,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
         }
         break;
     case kFormLand:
-        // NOTE: original returns true with and without a cell, from two places
+        // NOTE: original takes the record as read even without a cell to put the ground in (read from the program)
         if (g_cell21a3670) {
             AutoMemContext landContext(kLandContext);
             TESObjectLAND* land = g_cell21a3670->GetLand();
@@ -387,7 +387,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
         }
         return true;
     case kFormActorValueInfo:
-        // NOTE: original does not ask whether the form exists
+        // NOTE: original takes it that the form exists (read from the program)
         form->Function1b67a0(a_file);
         return true;
     default:
