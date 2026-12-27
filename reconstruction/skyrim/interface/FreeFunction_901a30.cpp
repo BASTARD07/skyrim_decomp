@@ -13,8 +13,8 @@
 // CI hash: 0x944b60 ?Function944b60@@YAXAEBVFxDelegateArgs@@@Z
 #include "FreeFunction_901a30.h"
 
-// Script callback that the function at 0x901060 of the BarterMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
-// when the item model changes its zoom, the movie is told to fade the menu.
+// guess: the movie of the BarterMenu calls this for a step of the zoom (-1 back, 1 closer);
+// guess: it is told to fade the menu when the item model changes its zoom.
 void Function901a30(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
@@ -28,8 +28,8 @@ void Function901a30(const FxDelegateArgs& a_callArgs)
     }
 }
 
-// Script callback that the function at 0x910e90 of the ContainerMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
-// when the item model changes its zoom, the movie is told to fade the menu.
+// guess: the movie of the ContainerMenu calls this for a step of the zoom (-1 back, 1 closer);
+// guess: it is told to fade the menu when the item model changes its zoom.
 void Function911ac0(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
@@ -43,8 +43,8 @@ void Function911ac0(const FxDelegateArgs& a_callArgs)
     }
 }
 
-// Script callback that the function at 0x92f6b0 of the GiftMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
-// when the item model changes its zoom, the movie is told to fade the menu.
+// guess: the movie of the GiftMenu calls this for a step of the zoom (-1 back, 1 closer);
+// guess: it is told to fade the menu when the item model changes its zoom.
 void Function92fd90(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
@@ -58,8 +58,8 @@ void Function92fd90(const FxDelegateArgs& a_callArgs)
     }
 }
 
-// Script callback that the function at 0x943850 of the InventoryMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
-// when the item model changes its zoom, the movie is told to fade the menu.
+// guess: the movie of the InventoryMenu calls this for a step of the zoom (-1 back, 1 closer);
+// guess: it is told to fade the menu when the item model changes its zoom.
 void Function944b60(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
