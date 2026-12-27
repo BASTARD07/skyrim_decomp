@@ -4,9 +4,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5b2690 Function5b2690
+// CI hash: 0x5b2690 ?Function5b2690@@YAXAEAVGFxValue@@@Z
 // 0x5b2820 Function5b2820
+// CI hash: 0x5b2820 ?Function5b2820@@YAXAEAVGFxValue@@@Z
 // 0x5b29b0 Function5b29b0
+// CI hash: 0x5b29b0 ?Function5b29b0@@YAXAEAVGFxValue@@@Z
 // 0x5b2b40 Function5b2b40
+// CI hash: 0x5b2b40 ?Function5b2b40@@YAXAEAVGFxValue@@@Z
 #include "FreeFunction_5b2690.h"
 
 // Sends request 1 for the content that a_data names with its contentId, unless its subscribeSyncing is already true; subscribeSyncing is set true first.

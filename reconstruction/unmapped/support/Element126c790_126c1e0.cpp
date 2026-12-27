@@ -4,13 +4,21 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x126c1e0 std::vector<Element144a1d0, GrowthAllocator<Element144a1d0>>::vector
+// CI hash: 0x126c1e0 ??0?$vector@UElement144a1d0@@V?$GrowthAllocator@UElement144a1d0@@@@@std@@QEAA@AEBV01@@Z
 // 0x126c790 std::vector<Element126c790, GrowthAllocator<Element126c790>>::vector
+// CI hash: 0x126c790 ??0?$vector@UElement126c790@@V?$GrowthAllocator@UElement126c790@@@@@std@@QEAA@AEBV01@@Z
 // 0x126c850 std::vector<Element1477010, GrowthAllocator<Element1477010>>::vector
+// CI hash: 0x126c850 ??0?$vector@UElement1477010@@V?$GrowthAllocator@UElement1477010@@@@@std@@QEAA@AEBV01@@Z
 // 0x13350d0 std::vector<Element13350d0, GrowthAllocator<Element13350d0>>::vector
+// CI hash: 0x13350d0 ??0?$vector@UElement13350d0@@V?$GrowthAllocator@UElement13350d0@@@@@std@@QEAA@AEBV01@@Z
 // 0x1377e20 std::vector<Element12ea460, GrowthAllocator<Element12ea460>>::vector
+// CI hash: 0x1377e20 ??0?$vector@UElement12ea460@@V?$GrowthAllocator@UElement12ea460@@@@@std@@QEAA@AEBV01@@Z
 // 0x126bfa0 std::vector<Element126bfa0, GrowthAllocator<Element126bfa0>>::vector
+// CI hash: 0x126bfa0 ??0?$vector@UElement126bfa0@@V?$GrowthAllocator@UElement126bfa0@@@@@std@@QEAA@AEBV01@@Z
 // 0x126c060 std::vector<Element13f49d0, GrowthAllocator<Element13f49d0>>::vector
+// CI hash: 0x126c060 ??0?$vector@VElement13f49d0@@V?$GrowthAllocator@VElement13f49d0@@@@@std@@QEAA@AEBV01@@Z
 // 0x126cad0 std::vector<Element13f6cf0, GrowthAllocator<Element13f6cf0>>::vector
+// CI hash: 0x126cad0 ??0?$vector@UElement13f6cf0@@V?$GrowthAllocator@UElement13f6cf0@@@@@std@@QEAA@AEBV01@@Z
 #include "Element126c790_126c1e0.h"
 
 // Copies the other vector: a block for as many items as it has, then a copy of each.

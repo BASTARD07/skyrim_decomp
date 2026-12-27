@@ -4,9 +4,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x56a600 Function56a600
+// CI hash: 0x56a600 ?Function56a600@@YA?AVNiPoint3@@AEBVCapsule@CombatMathUtilities@@AEBV?$SweptShape@VCapsule@CombatMathUtilities@@@3@AEBV1@@Z
 // 0x56a730 Function56a730
+// CI hash: 0x56a730 ?Function56a730@@YA?AVNiPoint3@@AEBVCapsule@CombatMathUtilities@@AEBV?$SweptShape@VCone@CombatMathUtilities@@@3@AEBV1@@Z
 // 0x56acc0 Function56acc0
+// CI hash: 0x56acc0 ?Function56acc0@@YA?AVNiPoint3@@AEBVCone@CombatMathUtilities@@AEBV?$SweptShape@VCapsule@CombatMathUtilities@@@3@AEBV1@@Z
 // 0x56adf0 Function56adf0
+// CI hash: 0x56adf0 ?Function56adf0@@YA?AVNiPoint3@@AEBVCone@CombatMathUtilities@@AEBV?$SweptShape@VCone@CombatMathUtilities@@@3@AEBV1@@Z
 #include "SweptShape_56a600.h"
 
 // The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction.

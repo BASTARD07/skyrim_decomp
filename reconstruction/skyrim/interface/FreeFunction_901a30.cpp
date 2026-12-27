@@ -4,9 +4,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x901a30 Function901a30
+// CI hash: 0x901a30 ?Function901a30@@YAXAEBVFxDelegateArgs@@@Z
 // 0x911ac0 Function911ac0
+// CI hash: 0x911ac0 ?Function911ac0@@YAXAEBVFxDelegateArgs@@@Z
 // 0x92fd90 Function92fd90
+// CI hash: 0x92fd90 ?Function92fd90@@YAXAEBVFxDelegateArgs@@@Z
 // 0x944b60 Function944b60
+// CI hash: 0x944b60 ?Function944b60@@YAXAEBVFxDelegateArgs@@@Z
 #include "FreeFunction_901a30.h"
 
 // Script callback that the function at 0x901060 of the BarterMenu registers: the movie asks for a step of the zoom (-1 back, 1 closer);
