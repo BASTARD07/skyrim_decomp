@@ -16,6 +16,7 @@
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the BSStringT of the community header
+// kText_17e3854, kText_17f6b9c, kText_18c5708, kText_18d6248, kText_18d6260, kText_18d64b8, kText_18d64c8, kText_18d64d8, kText_18d64e0, kText_18d64f0, kText_18d6500, kText_18d6510, kText_18d6528: GUESS(low); named after their place in the image
 #pragma once
 
 #include <cstddef>
@@ -23,7 +24,8 @@
 
 #include "PackageLocation_4a48c0.h"
 
-// The game's array delete: it gives the block back to the process heap.
+// The game's array delete: it gives the block back to the process heap. It stands here because the destructor of the string
+// below uses it.
 inline void operator delete[](void* a_block)
 {
     MemoryManager::Instance().Deallocate(a_block, false);
@@ -50,7 +52,11 @@ public:
     }
 
     // Returns the text, or an empty one while the string holds none.
-    const char* c_str() const { return _data ? _data : ""; }
+    const char* c_str() const
+    {
+        // literal: OBSERVED; empty string
+        return _data ? _data : "";
+    }
 };
 
 // The kinds of thing that a package can act on.
@@ -101,6 +107,21 @@ public:
 };
 static_assert(offsetof(PackageTarget, target) == 0x08, "PackageTarget::target offset");
 static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
+
+// The texts and formats of the description, which stay in the program's data.
+extern const char kText_17e3854[];
+extern const char kText_17f6b9c[];
+extern const char kText_18c5708[];
+extern const char kText_18d6248[];
+extern const char kText_18d6260[];
+extern const char kText_18d64b8[];
+extern const char kText_18d64c8[];
+extern const char kText_18d64d8[];
+extern const char kText_18d64e0[];
+extern const char kText_18d64f0[];
+extern const char kText_18d6500[];
+extern const char kText_18d6510[];
+extern const char kText_18d6528[];
 
 // The names of the kinds of object.
 extern const char* g_packageObjectTypeNames[];

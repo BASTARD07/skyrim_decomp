@@ -4,11 +4,10 @@
 // Adapted bodies: bhkThreadMemorySource::ConstructTables, from src/f4staging/f4blk_141e20000_2_o2.cpp (0x141e22bf0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e20000_2_o2.cpp:626
 // bhkThreadMemorySource, Row, elemSize, rows, usedRows: from bshavok/bhkThreadMemorySource_10e28a0.h, labelled there
-// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount: GUESS(low); the counts are the ends of the three loops
+// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount: GUESS(low); the lengths of the two size index tables, one loop each, and the number of free tree heads
 // SmallBlockSize, LargeBlockSize, AddRow, a_size, a_source, a_blockSize, alignment, cursor, remaining, lastUnits, index, blockSize, units: GUESS(low)
 // allocBase, allocEnd, blockStart, largeFreeTrees, largeRowIndexes, lists, smallRowIndexes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bshavok/bhkThreadMemorySource_10e28a0.h, labelled there
 // HeapBlock, HeapBlockFreeHead: from generated/crashlogger_pdb/types, labelled there
-// 0x10e2ac0 bhkThreadMemorySource::ConstructTables
 #pragma once
 
 #include <cstddef>

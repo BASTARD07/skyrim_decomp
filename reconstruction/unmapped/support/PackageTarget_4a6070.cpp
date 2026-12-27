@@ -16,45 +16,45 @@ void PackageTarget::GetDescription(BSString& a_description, TESForm* a_parent)
     case PTT_REFERENCE: {
         ObjectRefHandlePtr reference(GetTargReference());
         if (value > 0) {
-            valueText.Function127190("%d units from ", value);
+            valueText.Function127190(kText_18d64b8, value);
         }
-        a_description.Function127190("%s'%s' in '%s'", valueText.c_str(), reference ? reference->GetFormEditorID() : "(none)",
-                                     reference ? (reference->parentCell ? reference->parentCell->GetFormEditorID() : "(none)") : "(none)");
+        a_description.Function127190(kText_18d64c8, valueText.c_str(), reference ? reference->GetFormEditorID() : kText_18c5708,
+                                     reference ? (reference->parentCell ? reference->parentCell->GetFormEditorID() : kText_18c5708) : kText_18c5708);
     } break;
     case PTT_OBJECT:
         if (value > 0) {
-            valueText.Function127190("%d x ", value);
+            valueText.Function127190(kText_18d64d8, value);
         }
         if (GetTargObject()) {
             std::uint32_t formID = GetTargObject()->formID;
             const char*   countText = valueText.c_str();
-            a_description.Function127190("%s%s (%08X)", countText, GetTargObject()->GetFormEditorID(), formID);
+            a_description.Function127190(kText_18d64e0, countText, GetTargObject()->GetFormEditorID(), formID);
         } else {
-            a_description.Function127190("(no object)");
+            a_description.Function127190(kText_18d64f0);
         }
         break;
     case PTT_TYPE:
         if (value > 0 && GetTargObjectType() != 0) {
-            valueText.Function127190(" of value %d", value);
+            valueText.Function127190(kText_18d6500, value);
         }
-        a_description.Function127190("%s%s", g_packageObjectTypeNames[static_cast<std::int32_t>(GetTargObjectType())], valueText.c_str());
+        a_description.Function127190(kText_17f6b9c, g_packageObjectTypeNames[static_cast<std::int32_t>(GetTargObjectType())], valueText.c_str());
         break;
     case PTT_LINKEDREF:
-        a_description.Function127190("Linked Reference");
+        a_description.Function127190(kText_18d6510);
         break;
     case PTT_REF_ALIAS: {
-        const char* aliasName = "<error! non-quest pkg>";
+        const char* aliasName = kText_18d6248;
         if (a_parent && a_parent->GetFormType() == FormType::Package && static_cast<TESPackage*>(a_parent)->ownerQuest) {
             BGSBaseAlias* alias = static_cast<TESPackage*>(a_parent)->ownerQuest->GetAlias(target.aliasID);
-            aliasName = alias ? alias->aliasName : "<NONE>";
+            aliasName = alias ? alias->aliasName : kText_18d6260;
         }
-        a_description.Function127190("Alias: %s", aliasName);
+        a_description.Function127190(kText_18d6528, aliasName);
     } break;
     case PTT_INTERRUPT_DATA:
         a_description.Set(g_interruptTargetNames[target.interruptTarg], 0);
         break;
     case PTT_SELF:
-        a_description.Function127190("Self");
+        a_description.Function127190(kText_17e3854);
         break;
     }
 }

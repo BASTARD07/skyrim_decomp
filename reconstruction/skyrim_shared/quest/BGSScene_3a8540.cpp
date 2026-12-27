@@ -7,9 +7,9 @@
 // CI hash: 0x3a8540 ?Function3a8540@BGSScene@@QEAAXXZ
 #include "BGSScene_3a8540.h"
 
-// Starts a conversation between the first two actors the scene's aliases hold. It needs both actors, no alias may hold a
-// reference that is not an actor, and the shared delay must have run out. An actor that is in another scene
-// puts the delay back to one second.
+// Starts a conversation between the first two actors the scene's aliases hold. The search stops at the first alias that holds
+// a reference which is not an actor; the talk starts when two actors were found by then and the shared delay has run out. An
+// actor that is in another scene puts the delay back to one second.
 void BGSScene::Function3a8540()
 {
     if (!unkB5) {

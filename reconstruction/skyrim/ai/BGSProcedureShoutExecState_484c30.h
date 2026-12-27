@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included skyrim_shared/refs/BSPointerHandle_484c30.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there; declarations compared with skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.h, skyrim/ai/IAIWorldLocation.h and skyrim_shared/refs/BSPointerHandleLookup.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: written from the pinned image listing; the body follows the project's unit skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (same class family, MIT)
+// Code origin: adapted from the merged unit skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (same class family, MIT); what differs is read from the pinned image listing
 // Adapted bodies: BGSProcedureShoutExecState::SaveGame follows BGSProcedureDialogueActivateExecState::SaveGame in skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.cpp (this project, MIT)
 // BGSProcedureShoutExecState: EXE_RTTI
 // ActorHandle, ObjectRefHandle, TESForm, get: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSPointerHandle_484c30.h, labelled there
