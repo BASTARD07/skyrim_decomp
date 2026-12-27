@@ -6,10 +6,8 @@
 // CombatBehaviorCastShout: EXE_RTTI
 // arg0, a_arg0, CreateContextNode, kRandomNodeFormat_18ed420, kText_19662b8, kText_19662c8, kText_19662e0, kText_19662f8, kText_1966310, kText_1966320, kText_1966330: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ConditionalNode, Func, MemberFunc, CombatBehaviorExpression, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
-// CombatBehaviorContextShout, Function8d0fa0: from skyrim/ai/combat/CombatBehaviorContextMagic.h, labelled there
-// Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
-// Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
+// CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence: from skyrim/ai/combat/CombatBehaviorSavedData.h; CombatBehaviorContextShout, Function8d0fa0: from skyrim/ai/combat/CombatBehaviorContextMagic.h, labelled there
+// Function4270d0: from unmapped/support/FreeFunction_4270d0.h; Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
 // Adapted bodies: the form of the compared body, from the merged unit 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp); its nodes are from the pinned image listing
 #pragma once
 
