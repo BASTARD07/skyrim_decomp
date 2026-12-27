@@ -6989,7 +6989,7 @@
 {"id":"sse-steam-1-7-104-0x264670","build_id":"sse-steam-1-7-104","rva":2508400,"size":6,"status":"matched","named":false,"name":"Leaf264670::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x264670.json"},
 {"id":"sse-steam-1-7-104-0x264680","build_id":"sse-steam-1-7-104","rva":2508416,"size":6,"status":"matched","named":false,"name":"Leaf264680::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x264680.json"},
 {"id":"sse-steam-1-7-104-0x264820","build_id":"sse-steam-1-7-104","rva":2508832,"size":108,"status":"matched","named":false,"name":"BGSOutfit::ClearData","name_origin":"COMMUNITY","name_source":"@0c33cf2d","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x264820.json","report":"reports/sse-steam-1-7-104/0x264820.json"},
-{"id":"sse-steam-1-7-104-0x264d80","build_id":"sse-steam-1-7-104","rva":2510208,"size":223,"status":"mapped","name":"BGSOutfit::~BGSOutfit","name_origin":"COMMUNITY","name_source":"@61249f2b","owner":"awarebayes","evidence":"findings/p92-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x264d80","build_id":"sse-steam-1-7-104","rva":2510208,"size":223,"status":"matched","name":"BGSOutfit::~BGSOutfit","name_origin":"COMMUNITY","name_source":"@61249f2b","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x264d80.json","report":"reports/sse-steam-1-7-104/0x264d80.json"},
 {"id":"sse-steam-1-7-104-0x2650e0","build_id":"sse-steam-1-7-104","rva":2511072,"size":6,"status":"matched","named":false,"name":"Leaf2650e0::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x2650e0.json"},
 {"id":"sse-steam-1-7-104-0x265160","build_id":"sse-steam-1-7-104","rva":2511200,"size":6,"status":"matched","named":false,"name":"Leaf265160::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x265160.json"},
 {"id":"sse-steam-1-7-104-0x265170","build_id":"sse-steam-1-7-104","rva":2511216,"size":6,"status":"matched","named":false,"name":"Leaf265170::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x265170.json"},
@@ -119048,7 +119048,10 @@
 {"id":"sse-steam-1-7-104-0x7a61e0","build_id":"sse-steam-1-7-104","rva":8020448,"size":448,"status":"matched","name":"MovementHandlerAgentSprintActionTrigger::Function7a61e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x7a61e0.json","report":"reports/sse-steam-1-7-104/0x7a61e0.json"},
 {"id":"sse-steam-1-7-104-0x8fbf00","build_id":"sse-steam-1-7-104","rva":9420544,"size":496,"status":"matched","name":"PlayerCamera::Function8fbf00","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x8fbf00.json","report":"reports/sse-steam-1-7-104/0x8fbf00.json"},
 {"id":"sse-steam-1-7-104-0x951d30","build_id":"sse-steam-1-7-104","rva":9772336,"size":264,"status":"matched","name":"MagicItemData::Function951d30","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x951d30.json","report":"reports/sse-steam-1-7-104/0x951d30.json"},
-{"id":"sse-steam-1-7-104-0xe12020","build_id":"sse-steam-1-7-104","rva":14753824,"size":426,"status":"matched","name":"BSPCGamepadDeviceHandler::Functione12020","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xe12020.json","report":"reports/sse-steam-1-7-104/0xe12020.json"}
+{"id":"sse-steam-1-7-104-0xe12020","build_id":"sse-steam-1-7-104","rva":14753824,"size":426,"status":"matched","name":"BSPCGamepadDeviceHandler::Functione12020","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xe12020.json","report":"reports/sse-steam-1-7-104/0xe12020.json"},
+{"id":"sse-steam-1-7-104-0x9df670","build_id":"sse-steam-1-7-104","rva":10352240,"size":346,"status":"matched","name":"SkyrimVM::Function9df670","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9df670.json","report":"reports/sse-steam-1-7-104/0x9df670.json"},
+{"id":"sse-steam-1-7-104-0x9e0840","build_id":"sse-steam-1-7-104","rva":10356800,"size":325,"status":"matched","name":"SkyrimVM::Function9e0840","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0840.json","report":"reports/sse-steam-1-7-104/0x9e0840.json"},
+{"id":"sse-steam-1-7-104-0x9e0b20","build_id":"sse-steam-1-7-104","rva":10357536,"size":325,"status":"matched","name":"SkyrimVM::Function9e0b20","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0b20.json","report":"reports/sse-steam-1-7-104/0x9e0b20.json"}
   ],
   "milestones": [
     {
@@ -119090,7 +119093,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T19:46:24Z",
+  "updated_at": "2026-12-27T20:43:00Z",
   "work_items": [
     {
       "id": "pin-target",
