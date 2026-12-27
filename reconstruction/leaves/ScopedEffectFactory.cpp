@@ -24,6 +24,8 @@
 // CI hash: 0x5e2820 ?Op5e2820@ScopedEffectFactory@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // 0x5e2bf0 ScopedEffectFactory::Op5e2bf0
 // CI hash: 0x5e2bf0 ?Op5e2bf0@ScopedEffectFactory@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
+// Adapted bodies: none.
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
 #include "ScopedEffectFactory.h"
 
 // Allocate 0x90-byte derived object under TLS memory context 0x5f.
