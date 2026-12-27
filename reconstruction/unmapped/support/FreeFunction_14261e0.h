@@ -7,8 +7,7 @@
 // std::vector::clear: OBSERVED; the function at 0x142b9a0, compiled in std/HookAllocator_12740b0.cpp; the name is the standard header's
 // std::vector::push_back: OBSERVED; the function at 0x142c180, on main as Function142c180 in unmapped/support/FreeFunction_142c180.cpp; the name is the standard header's
 // std::vector::_Reallocate_exactly: OBSERVED; the function at 0x1318b90, compiled in std/StdVector1318b90.cpp for another item type; the name is the standard header's
-// FlagList14261e0::moveToHeap: OBSERVED; the function at 0x1428f60, which no merged unit has yet; the name is that of FixedVector_1404890.h
-// bnet::impl::FixedVector, clear, push_back, reserve, HookAllocator_12740b0: from FixedVector_1404890.h and HookAllocator_12740b0.h, labelled there
+// bnet::impl::FixedVector, clear, push_back, reserve, moveToHeap, HookAllocator_12740b0: from FixedVector_1404890.h and HookAllocator_12740b0.h, labelled there
 // ConfigNode, type, text, textLength, childCount, children, ConfigText, length, Function13e6be0: from FreeFunction_13f2020.h, labelled there
 // CompareBytes128ec60, RecordUpdates, CountCharacters_128eb90: from TextOrder141a1e0.h and RecordUpdates.h, labelled there
 #pragma once
@@ -37,7 +36,7 @@ template <> void std::vector<bool, HookAllocator_12740b0<bool>>::clear() noexcep
 // noinline: the game has this member of the standard library out of line at 0x142c180, compiled in unmapped/support/FreeFunction_142c180.cpp, and FixedVector::push_back calls it there.
 template <> void std::vector<bool, HookAllocator_12740b0<bool>>::push_back(const bool&);  // callee at 0x142c180, declared only
 
-// noinline: the game has this member of the standard library out of line at 0x1318b90, compiled in std/StdVector1318b90.cpp, and FixedVector::reserve calls it there through the vector's reserve.
+// noinline: a vector of bool keeps its bits in a vector of unsigned int, whose member the game has out of line at 0x1318b90 (compiled in std/StdVector1318b90.cpp); FixedVector::reserve calls it there through the reserve of the vector of bool.
 template <> void std::vector<unsigned int, HookAllocator_12740b0<unsigned int>>::_Reallocate_exactly(const std::size_t);  // callee at 0x1318b90, declared only
 
 // noinline: the game has this member of the list as a function of its own at 0x1428f60, and FixedVector::push_back calls it there.

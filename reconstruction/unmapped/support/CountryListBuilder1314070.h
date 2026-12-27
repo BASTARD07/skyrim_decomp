@@ -16,7 +16,7 @@
 #include "GrowthAllocator.h"
 
 // The countries, each a two-letter code and a number (Name_f84b0). The number of places is that of NameTable_f84b0 in
-// unmapped/static/NameTable_f84b0.h, one more than there are countries; the list may not grow. That header declares this list as a
+// unmapped/static/NameTable_f84b0.h, one more than there are countries; the list may not grow (a guess). That header declares this list as a
 // plain table and MakeList below as NameTableBuilder_f84b0::Build1314070; here it is written as the list that it is filled as.
 using CountryList1314070 = bnet::impl::FixedVector<Name_f84b0, NameTable_f84b0::kNameCount, 0, 0, GrowthAllocator<Name_f84b0>>;
 static_assert(sizeof(CountryList1314070) == sizeof(NameTable_f84b0), "CountryList1314070 size");
