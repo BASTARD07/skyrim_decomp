@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x741df0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Test fpfast root-includes recipe",
+        "Reorder radius local calculation",
+        "Adjust float temporary scope"
+      ],
+      "still_differs": "Candidate is 13 bytes longer; the radius value stays in a floating-point register instead of spilling to a stack slot.",
+      "suspected_cause": "Floating-point versus general-purpose register allocation across calls.",
+      "best_similarity": 65.62,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
