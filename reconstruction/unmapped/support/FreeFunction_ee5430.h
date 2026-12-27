@@ -5,7 +5,7 @@
 // t_array_ee5430, AddToThreadArray_ee5430, a_unused, a_value: GUESS(low) STANDIN
 #pragma once
 
-#include "BSTArray_ce0a20.h"
+#include "../../bscore/BSTArray_ce0a20.h"
 
 #include <cstdint>
 

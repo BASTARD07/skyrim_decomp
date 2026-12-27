@@ -4,9 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xee5430 AddToThreadArray_ee5430
 // CI hash: 0xee5430 ?AddToThreadArray_ee5430@@YAXPEAXI@Z
-// Labels: BSScrapArray_ee5430.h.
+// Labels: FreeFunction_ee5430.h.
 // Adapted bodies: none
-#include "BSScrapArray_ee5430.h"
+#include "FreeFunction_ee5430.h"
 
 // Appends a value to the array of the thread. The first argument is not used; its type is not known.
 void AddToThreadArray_ee5430(void*, std::uint32_t a_value)
