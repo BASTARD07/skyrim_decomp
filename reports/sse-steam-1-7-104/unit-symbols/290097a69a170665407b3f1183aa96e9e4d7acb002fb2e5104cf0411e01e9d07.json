@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?InitCheckTracking@@YAXPEAX@Z": {
+      "rva": 11179776,
+      "size": 203
+    },
+    "?g_memoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkCriticalSection@@QEAA@H@Z": {
+      "rva": 11180928,
+      "size": null
+    },
+    "?g_threadCheckSection@@3PEAXEA": {
+      "rva": 52799736,
+      "size": null
+    },
+    "?g_tracker@@3PEAVhkReferencedObject@@EA": {
+      "rva": 52804016,
+      "size": null
+    },
+    "?CreateTracker@@YAPEAVhkReferencedObject@@XZ": {
+      "rva": 11218560,
+      "size": null
+    },
+    "?RemoveReferenceLockUnchecked@@YAXPEAVhkReferencedObject@@@Z": {
+      "rva": 11151504,
+      "size": null
+    },
+    "?g_traceTree_325a900@@3UTraceTree@@A": {
+      "rva": 52799744,
+      "size": null
+    },
+    "?g_checkTracker_325a8e8@@3PEAVhkReferencedObject@@EA": {
+      "rva": 52799720,
+      "size": null
+    },
+    "?g_checkTree_325a8f0@@3PEAUTraceTree@@EA": {
+      "rva": 52799728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitCheckTracking@@YAXPEAX@Z",
+        "rva": "0xaa9700",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkCriticalSection@@QEAA@H@Z",
+        "rva": "0xaa9b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadCheckSection@@3PEAXEA",
+        "rva": "0x325a8f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tracker@@3PEAVhkReferencedObject@@EA",
+        "rva": "0x325b9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateTracker@@YAPEAVhkReferencedObject@@XZ",
+        "rva": "0xab2e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReferenceLockUnchecked@@YAXPEAVhkReferencedObject@@@Z",
+        "rva": "0xaa2890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_traceTree_325a900@@3UTraceTree@@A",
+        "rva": "0x325a900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_checkTracker_325a8e8@@3PEAVhkReferencedObject@@EA",
+        "rva": "0x325a8e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_checkTree_325a8f0@@3PEAUTraceTree@@EA",
+        "rva": "0x325a8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
