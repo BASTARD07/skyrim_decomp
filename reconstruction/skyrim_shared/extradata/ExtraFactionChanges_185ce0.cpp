@@ -33,6 +33,16 @@ inline void ExtraFactionChanges::WriteRankEntry(TESFaction* a_faction, std::int8
     }
 }
 
+// Gives a_faction the rank in the change list; a missing faction is skipped. guess: a general helper, so it sets the memory
+// context itself, whatever its caller has set.
+inline void ExtraFactionChanges::SetRank(TESFaction* a_faction, std::int8_t a_rank)
+{
+    MemoryContextScope scope(kFactionMemoryContext);
+    if (a_faction) {
+        WriteRankEntry(a_faction, a_rank);
+    }
+}
+
 // Gives each non-null faction of the actor base rank -1 in the change list, adding an entry when it has none, then sets
 // the rank of every change entry to -1. The call, each faction of the actor base and each entry written for one run
 // in a memory context scope.
@@ -40,12 +50,7 @@ void ExtraFactionChanges::Function185ce0(TESNPC* a_base)
 {
     MemoryContextScope scope(kFactionMemoryContext);
     for (auto it = BeginFaction(a_base->factions); EndFaction(a_base->factions).pointer != it.pointer; ++it.pointer) {
-        TESFaction* faction = it.pointer->faction;
-        // NOTE: original sets the same context again for each faction, although the call's own scope still holds it.
-        MemoryContextScope entryScope(kFactionMemoryContext);
-        if (faction) {
-            WriteRankEntry(faction, kFactionRemoved);
-        }
+        SetRank(it.pointer->faction, kFactionRemoved);
     }
     for (auto it = BeginFaction(factionChanges); EndFaction(factionChanges).pointer != it.pointer; ++it.pointer) {
         it.pointer->rank = kFactionRemoved;

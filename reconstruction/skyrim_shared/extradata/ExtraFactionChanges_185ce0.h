@@ -7,7 +7,7 @@
 // BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared and labelled in the included bscore/BSTArray_3aa130.h
 // BeginFaction, EndFaction, FACTION_RANK, TESActorBase, TESFaction, factions, rank: from skyrim_shared/forms/TESActorBaseData_1dd700.h, labelled there
 // ExtraFactionChanges, ExtraFactionChanges::factionChanges, TESNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
-// ExtraFactionChanges::Function185ce0, ExtraFactionChanges::WriteRankEntry, unk00, a_base, a_faction, a_rank: GUESS(low)
+// ExtraFactionChanges::Function185ce0, ExtraFactionChanges::WriteRankEntry, ExtraFactionChanges::SetRank, unk00, a_base, a_faction, a_rank: GUESS(low)
 // faction, found, it: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -27,6 +27,7 @@ class ExtraFactionChanges
 public:
     void Function185ce0(TESNPC* a_base);  // compared: 0x185ce0
     void WriteRankEntry(TESFaction* a_faction, std::int8_t a_rank);
+    void SetRank(TESFaction* a_faction, std::int8_t a_rank);
 
     std::uint8_t unk00[0x10];                    // 00
     BSTArray202ba0<FACTION_RANK> factionChanges;  // 10

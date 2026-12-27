@@ -10,7 +10,7 @@
 // IncRefCount, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorProcess::CreateActorKnowledge, GetActorKnowledge: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after the cited sibling, which has the first in AIProcess
 // high: GUESS(low); the community header declares a member of this name and offset in AIProcess
-// kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00, unk10, unk08: GUESS(low) STANDIN
+// kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, FindPlace, Insert, InsertAt, Items, kNoPlace, refCount, ptr, unk000, unk00, unk10, unk08: GUESS(low) STANDIN
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Acquire, InsertUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, Acquire are treated as adapted; the sources below have bodies of the same shape.
@@ -179,10 +179,13 @@ class KnowledgeArray6ff550 : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     KnowledgeEntry6ff550* Items() { return static_cast<KnowledgeEntry6ff550*>(data); }
 
-    // Puts a copy of the entry where it belongs, or in front of an entry with the same id.
-    void Insert(const KnowledgeEntry6ff550& a_entry)
+    // The index that stands for no place.
+    static constexpr std::uint32_t kNoPlace = static_cast<std::uint32_t>(-1);
+
+    // Finds the place that keeps the order: in front of an entry with the same id, if there is one.
+    std::uint32_t FindPlace(const KnowledgeEntry6ff550& a_entry)
     {
-        std::uint32_t index = static_cast<std::uint32_t>(-1);
+        std::uint32_t index = kNoPlace;
         std::int32_t  low = 0;
         if (!size)
         {
@@ -191,7 +194,7 @@ public:
         else
         {
             std::int32_t high = size - 1;
-            while (low <= high && index == static_cast<std::uint32_t>(-1))
+            while (low <= high && index == kNoPlace)
             {
                 const std::uint32_t middle = low + ((high - low) >> 1);
                 const std::int32_t  order = Items()[middle].Compare(a_entry);
@@ -208,22 +211,30 @@ public:
                     index = middle;
                 }
             }
-            if (index == static_cast<std::uint32_t>(-1))
+            if (index == kNoPlace)
             {
                 index = low;
             }
         }
-        // NOTE: original tests for the "not found" value here, although every path above has set a place.
-        if (index != static_cast<std::uint32_t>(-1))
+        return index;
+    }
+
+    // Puts a copy of the entry at a place; kNoPlace adds nothing.
+    void InsertAt(std::uint32_t a_index, const KnowledgeEntry6ff550& a_entry)
+    {
+        if (a_index != kNoPlace)
         {
-            if (InsertUninitialized(HeapFunctor6ff550(*this), data, capacity, index, sizeof(KnowledgeEntry6ff550)))
+            if (InsertUninitialized(HeapFunctor6ff550(*this), data, capacity, a_index, sizeof(KnowledgeEntry6ff550)))
             {
-                KnowledgeEntry6ff550* slot = &Items()[index];
+                KnowledgeEntry6ff550* slot = &Items()[a_index];
                 slot->first = a_entry.first;
                 new (&slot->second) NiPointer<ActorKnowledge>(a_entry.second);
             }
         }
     }
+
+    // Puts a copy of the entry where it belongs.
+    void Insert(const KnowledgeEntry6ff550& a_entry) { InsertAt(FindPlace(a_entry), a_entry); }
 };
 static_assert(sizeof(KnowledgeArray6ff550) == 0x18, "KnowledgeArray6ff550 size");
 

@@ -47,6 +47,8 @@ class BSStringT : private Pol<T, N>
 public:
     // Starts empty.
     BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
+    // Starts with a text.
+    explicit BSStringT(const T* a_text) : pString(nullptr), sLen(0), sMaxLen(0) { Set(a_text, 0); }
     // Copies the text.
     BSStringT(const BSStringT& a_other) : pString(nullptr), sLen(0), sMaxLen(0) { Set(a_other.QString(), 0); }
     // Gives the storage back.
@@ -116,5 +118,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* a_text, std::uint32_t a_maxLength
 template <std::uint32_t N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol>
 {
+public:
+    // Starts empty or with a text, as its base does.
+    using BSStringT<char, N, ::FixedLengthMemoryManagementPol>::BSStringT;
 };
 static_assert(sizeof(BSStaticStringT<260>) == 0x118, "BSStaticStringT size");
