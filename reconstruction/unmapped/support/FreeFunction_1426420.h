@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through unmapped/support/FreeFunction_13f2020.h, unmapped/support/FixedVector_1404890.h, unmapped/support/FixedString_1349f30.h, unmapped/support/GrowthAllocator.h and std/HookAllocator12655f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the walk over the children is adapted from 0x13f2020 (unmapped/support/FreeFunction_13f2020), the same function for a list of texts.
-// Function1426420, NumberList1426420, NumberText1426420, GetNumber1426420, kListNode1426420, kNumberNode1426420, kNotANumber1426420, a_root, a_path, a_out, a_node, a_value, a_text, a_count, node, child, result, value, text: GUESS(low)
-// ConfigNode, childCount, children, textLength, type, Function13e6be0: from unmapped/support/FreeFunction_13f2020.h, labelled there
+// Function1426420, NumberList1426420, NumberText1426420, GetNumber1426420, kListNode1426420, kNumberNode1426420, kNotANumber1426420, a_root, a_path, a_out, a_node, a_value, a_text, a_count, node, child, result, value, digits: GUESS(low)
+// ConfigNode, childCount, children, text, textLength, type, Function13e6be0: from unmapped/support/FreeFunction_13f2020.h, labelled there
 // bnet, impl, FixedVector, clear, reserve, emplace_back: from unmapped/support/FixedVector_1404890.h, labelled there
 // FixedString, append, data: from unmapped/support/FixedString_1349f30.h, labelled there
 // HookAllocator12655f0, GrowthAllocator: from std/HookAllocator12655f0.h and unmapped/support/GrowthAllocator.h, labelled there
@@ -36,9 +36,6 @@ template <> void std::vector<double, HookAllocator12655f0<double>>::_Xlength();
 
 // noinline: the game has this member of the standard library out of line at 0x142b440, and Function1426420 calls it there.
 template <> void std::vector<double, HookAllocator12655f0<double>>::_Reallocate_exactly(const std::size_t);
-
-// noinline: the game has this member of the standard library out of line at 0x1427440, and Function1426420 calls it there.
-template <> template <> double* std::vector<double, HookAllocator12655f0<double>>::_Emplace_reallocate<const double&>(double* const, const double&);
 
 // noinline: the game has this member of the standard library out of line at 0x14275f0, and Function1426420 calls it there.
 template <> template <> double* std::vector<double, HookAllocator12655f0<double>>::_Emplace_reallocate<double>(double* const, double&&);

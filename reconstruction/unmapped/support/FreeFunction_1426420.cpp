@@ -20,8 +20,8 @@ inline NumberText1426420::FixedString(const char* a_text, std::size_t a_count)
 // Reads the number that a node holds as text.
 static inline void GetNumber1426420(const ConfigNode& a_node, double& a_value)
 {
-    const NumberText1426420 text(a_node.text, a_node.textLength);
-    a_value = std::strtod(text.data(), nullptr);
+    const NumberText1426420 digits(a_node.text, a_node.textLength);
+    a_value = std::strtod(digits.data(), nullptr);
 }
 
 // Collects the number of every child of the list node at a path. Fails if a child is not a number.

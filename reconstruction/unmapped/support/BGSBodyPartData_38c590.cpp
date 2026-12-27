@@ -12,6 +12,7 @@ BGSBodyPartData::~BGSBodyPartData()
 {
     for (std::size_t i = 0; i < 6; ++i) {
         delete parts[i];
+        // NOTE: original also empties each slot, although the form is being destroyed.
         parts[i] = nullptr;
     }
 }
