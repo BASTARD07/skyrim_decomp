@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; run-time type names of the pinned image; the pinned image listing; declarations of bsscript/IVirtualMachine.h, bsscript/NativeFunction1_a17610.h and bsscript/NativeFunctionBase.h, labelled there).
 // Code origin: adapted from the merged twin 0xa17610 (bsscript/NativeFunction1_a17610) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESNPC, TESObjectCELL, NativeFunction1: EXE_RTTI
+// BSScript, TESNPC, TESObjectCELL, NativeFunction1: EXE_RTTI
 // Variable, IVirtualMachine, StackFrame, MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsscript/NativeFunctionBase.h, labelled there
 // ResolveNPC, kNPCType, result, handle, object: GUESS(low) STANDIN; follows ResolveLocation of the merged bsscript/NativeFunction1_a17610.h
 // UnpackArgument: from bsscript/NativeFunction1_a17610.h, labelled there

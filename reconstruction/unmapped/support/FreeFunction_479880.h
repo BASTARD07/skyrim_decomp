@@ -6,7 +6,7 @@
 // RegisterBGSProcedurePatrol_479880, g_procedureName_31ec8c0, g_procedureName_18c88c4: GUESS(low) STANDIN; named after their addresses
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSFixedString.h, labelled there
 // GetSingleton, table: from unmapped/support/FreeFunction_46d710.h, labelled there
-// manager, previousValue: GUESS(low)
+// manager, previousValue, registration: GUESS(low)
 // Adapted bodies: the compared body is adapted from the merged twin 0x46d710 (unmapped/support/FreeFunction_46d710).
 #pragma once
 
