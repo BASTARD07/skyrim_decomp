@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; leaves/GuardedDestroyCallbacks.h, unmapped/support/FreeFunction_13ffb50.h, ReplyRequest.h and StdAllocator.h, which carry their own credits).
-// Code origin: original reconstruction written from the pinned image listing; the request, response and owner classes are those of ReplyRequest.h.
+// Code origin: written from the pinned image listing; the start and the end of Read are adapted, the rest is original. The request, response and owner classes are those of ReplyRequest.h.
 // SPDX-License-Identifier: CC0-1.0
 // GetCuratedListRequest_135a400: GUESS(low); after the message that Read logs, which names a GetCuratedListRequest
 // ListEntryKind_135a400, Content, Bundle, Collection, ListEntry_135a400, ListEntry_135a400::kind, ListEntry_135a400::order, OrderedCuratedList_135a400, entries: GUESS(low)
