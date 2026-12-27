@@ -23,7 +23,8 @@
 // uiResult, pForm, eDataType, refData, pRef, bHasLocation, bPersistent, pNewForm, unloadedFormBuffer, apFile, apLoadFormData, apOldFormIDMap, apRef, apCell, abIncludeBuffer, arpCell, arpWorld, auiFormID, auiFormType, aChangeFlags, aeType, arBuffer, apData, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_outPos, a_outRot, a_outWorldOrCell, a_fallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiFormType, uiFormID, newChanges, oldChanges, pCell, pWorld, pSpace, editorLocation, editorAngle, unrevertible, a_rhs, auiCompressedSize: GUESS(low)
-// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, BGSSaveLoadReferencesMap, AddMovedReference, a_referenceID, unk08, TESWorldSpace, GetCellByPosition, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, BGSSaveLoadReferencesMap, AddMovedReference, a_referenceID, unk08, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// TESWorldSpace, GetCellByPosition: from skyrim_shared/saveload/TESWorldSpace_30e860.h, labelled there
 // AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton: from skyrim_shared/forms/TESForm.h, labelled there
 // BSHandleRefObject, Function632d80: from skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
 // Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
@@ -31,6 +32,7 @@
 
 #include "BGSSaveLoadGame_618000.h"
 #include "../forms/TESForm.h"
+#include "TESWorldSpace_30e860.h"
 #include "../refs/BSHandleRefObject.h"
 #include "../../unmapped/support/FreeFunction_632d80.h"
 
