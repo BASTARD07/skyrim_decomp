@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through SendUIMessage_98df90.h, the sources those headers name).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // SendUIMessageString, SendUIMessageString::Send, a_menuName, a_type, a_string, context, data: GUESS(low)
 // BSUIMessageData, fixedStr: from skyrim/interface/SendUIMessage_98df90.h, labelled there
