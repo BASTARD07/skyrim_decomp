@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee7ff863b7631968385d6b2b8fea11daf25e5f5a69236d953a75e4fef6bff0c1.json",
+  "versions": [
+    {
+      "sha256": "ee7ff863b7631968385d6b2b8fea11daf25e5f5a69236d953a75e4fef6bff0c1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessStaticPath@BGSProcedurePatrol@@QEBAXAEAVBGSProcessContext@@@Z",
+        "?GetPathingRequest6a5bc0@Actor@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@@@@Z",
+        "?IsPathingComplete@Actor@@QEAA_NXZ",
+        "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?GetActorMover@Actor@@QEAAPEAVActorMover@@XZ",
+        "?QHasPatrolPoints@PatrolActorPackageData@@QEBA_NXZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?SetNodeSucceeded@BGSProcessContext@@QEAAXXZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?MakePathingLocation@Pathing@@QEAA?AVBSPathingLocation@@PEBVActor@@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??0BSPathingLocation@@QEAA@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Function47c5d0@@YAXAEAV?$BSTArray@V?$BSPointerHandle@VTESObjectREFR@@@@@@AEAUBuildPathingLocationArrayFromRefs@@@Z",
+        "?g_pathing31ec8d8@@3PEAVBSPathing@@EA",
+        "?MakeSimplePathFromPoints@BSPathing@@QEBA_NAEBV?$BSScrapArray@VBSPathingLocation@@@@AEAV?$BSTSmartPointer@VBSPathingSolution@@@@@Z",
+        "?SetStaticPath@ActorMover@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@@@@Z",
+        "?Function467bc0@Function_467bc0@@QEAAAEAV1@PEAVBSPathingRequest@@@Z",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?SetNodeFailed@BGSProcessContext@@QEAAXXZ",
+        "?SetMovementSpeed@ActorProcess@@QEAAXPEAVActor@@I_N@Z",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSScrapArray@VBSPathingLocation@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingSolution@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
