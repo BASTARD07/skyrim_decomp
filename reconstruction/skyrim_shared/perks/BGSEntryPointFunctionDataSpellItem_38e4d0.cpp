@@ -8,16 +8,15 @@
 // a_file, value: GUESS(low)
 #include "BGSEntryPointFunctionDataSpellItem_38e4d0.h"
 
-#include <intrin.h>
-
 bool BGSEntryPointFunctionDataSpellItem::Function38e4d0(TESFileView38e4d0* a_file)
 {
     if (a_file->field2A0 != 4)
         return false;
     std::uint32_t value = 0;
     Func1cdd10_38e4d0(a_file, &value, 4);
-    if (a_file->flag2E9 != 0)
-        ByteOrder::Swap(value);
+    if (a_file->flag2E9 != 0) {
+        ByteOrder::Swap(value);  // the file flag marks payloads of the other byte order
+    }
     field08 = value;
     return true;
 }

@@ -5,6 +5,7 @@
 // papyrus::Actor::SetForcedLandingMarker, ObjectRefHandle, TESObjectREFR::MakeHandle, kNullRefHandle, refCount, VM, Actor: GUESS(low)
 // native, ExtraDataList, TESObjectREFR, unk08, unk2C, a_native, a_rhs, a_handle, a_changeFlags, a_ref, a_vm, a_stackId, a_self, a_marker, a_out: GUESS(low)
 // made: GUESS(low)
+// TESObjectREFR::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

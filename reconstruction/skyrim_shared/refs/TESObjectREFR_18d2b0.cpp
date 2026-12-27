@@ -8,7 +8,7 @@
 // a_ref, a_list: GUESS(low)
 #include "TESObjectREFR_18d2b0.h"
 
-// The entry of a_list whose handle names a_ref, or null when a_list holds none.
+// The entry of a_list whose handle names a_ref, or null when a_ref is null or a_list holds none.
 RefHandleEntry* TESObjectREFR::Function18d2b0(TESObjectREFR* a_ref, RefHandleNode* a_list)
 {
     if (a_ref) {

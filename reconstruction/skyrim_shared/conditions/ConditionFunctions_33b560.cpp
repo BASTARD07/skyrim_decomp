@@ -8,7 +8,6 @@
 
 // Sets the result to the calling actor's current shout variation, or to minus one when it has no process.
 // In console mode the result is printed with the actor's name. Always succeeds.
-// The PDB names it GameFunc::native::GetCurrentShoutVariation; here it keeps the name of the unit's other condition functions.
 bool ConditionFunctions::GetCurrentShoutVariation(TESObjectREFR* a_thisObj, void*, void*, double& a_result)
 {
     a_result = -1.0;

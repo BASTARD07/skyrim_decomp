@@ -6,7 +6,7 @@
 // BGSEntryPointFunctionDataSpellItem, BGSEntryPointFunctionDataSpellItem::Function38e4d0, BGSEntryPointFunctionDataSpellItem::GetType, BGSEntryPointFunctionDataSpellItem::LoadFunctionData, BGSEntryPointFunctionDataSpellItem::ResolveForms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFileView38e4d0, field2A0, flag2E9, Func1cdd10_38e4d0, FunctionType38e4d0, field08: GUESS(low); offsets as the code uses them
-// ByteOrder: from bscore/ByteOrder.h, labelled there
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
 // BGSEntryPointFunctionData: from skyrim_shared/perks/BGSEntryPointFunctionData.h, labelled there
 // unk00, unk2A4, a_mod, a_form, a_file, a_out, a_size: GUESS(low)
 #pragma once

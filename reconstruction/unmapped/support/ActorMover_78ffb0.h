@@ -4,6 +4,7 @@
 // ActorMover::sub_1406E7860: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorMover, TESObjectREFR_78ffb0, Function78fd60: GUESS(low)
 // unk00, field54, field60, a_actor, a_speed, a_arg, a_self, a_pos, a_field60, a_world: GUESS(low)
+// TESObjectREFR_78ffb0::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); the PDB lists it as TESObjectREFR::GetWorldSpace_140299750
 #pragma once
 
 #include <cstddef>
@@ -15,7 +16,7 @@ public:
     void* GetWorldSpace();
 
     std::uint8_t unk00[0x54];  // 00
-    float field54[3];   // 54
+    float field54[3];          // 54, the type is a guess
     void* field60;             // 60
 };
 static_assert(offsetof(TESObjectREFR_78ffb0, field54) == 0x54, "TESObjectREFR_78ffb0::field54 offset");

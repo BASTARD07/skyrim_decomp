@@ -6,6 +6,7 @@
 // Function93ec80, ModelNode, SmallModelArray, capacity, local, data, heap, localData, size, GetData, Empty, Back: GUESS(low); offsets as the code uses them
 // TESForm, formType, FormType, ExtraDataList, TESObjectREFR, tempRef, originalExtra, UpdateItem3D, SetOriginal, SetCount: GUESS(low); stand-in views of engine types
 // unk00, itemBase, modelObj, unknown18, unk04, loadedModels, unk150, a_count, a_original, a_model, a_form, a_extra: GUESS(low)
+// FormType::MagicEffect, FormType::Spell, FormType::Shout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>

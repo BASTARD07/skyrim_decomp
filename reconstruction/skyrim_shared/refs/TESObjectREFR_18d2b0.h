@@ -44,7 +44,7 @@ struct RefHandleNode
 class TESObjectREFR : public TESForm
 {
 public:
-    // The entry of a_list whose handle names a_ref, or null when a_list holds none.
+    // The entry of a_list whose handle names a_ref, or null when a_ref is null or a_list holds none.
     static RefHandleEntry* Function18d2b0(TESObjectREFR* a_ref, RefHandleNode* a_list);  // compared: 0x18d2b0
 
     // 20

@@ -5,7 +5,7 @@
 // JobList, JobList::QueueJob: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0xebb070 JobList::QueueJob
 // CI hash: 0xebb070 ?QueueJob@JobList@@QEAAXPEAX0@Z
-// target, index, entry: GUESS(low)
+// target, index, entry, scope: GUESS(low)
 #include "JobList_ebb070.h"
 
 void JobList::QueueJob(void* fn, void* data)

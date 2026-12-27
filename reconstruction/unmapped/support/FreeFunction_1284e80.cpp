@@ -4,7 +4,7 @@
 // 0x1284e80 Function1284e80
 // CI hash: 0x1284e80 ?Function1284e80@@YAXPEAUOwner1284e80@@@Z
 // Adapted bodies: none
-// a_self: GUESS(low)
+// a_self, guard: GUESS(low)
 #include "FreeFunction_1284e80.h"
 
 // Invokes the target cleanup virtual slot under the mutex, clears the target pointer, and releases the mutex.

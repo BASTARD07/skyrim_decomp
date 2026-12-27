@@ -5,7 +5,7 @@
 // BGSTalkingActivator, BGSTalkingActivator::~BGSTalkingActivator, BGSTalkingActivator::InitializeData, BGSTalkingActivator::Load, BGSTalkingActivator::SaveGame, BGSTalkingActivator::LoadGame, BGSTalkingActivator::Revert, BGSTalkingActivator::InitItemImpl, BGSTalkingActivator::GetDangerous, BGSTalkingActivator::Activate, BGSTalkingActivator::SetObjectVoiceType, BGSTalkingActivator::GetObjectVoiceType, BGSTalkingActivator::GetReflectedByAutoWater, TESObjectACTI::~TESObjectACTI, TESObjectACTI::InitializeData, TESObjectACTI::ClearData, TESObjectACTI::Load, TESObjectACTI::SaveGame, TESObjectACTI::LoadGame, TESObjectACTI::InitItemImpl, TESObjectACTI::GetIgnoredBySandbox, TESObjectACTI::IsWater, TESObjectACTI::Activate, TESObjectACTI::GetWaterType, TESObjectACTI::GetActivateText, TESObjectACTI::CalculateDoFavor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectACTI, BGSVoiceType, TESWaterForm, BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSTalkingActivator::ReadFromFileStream_140212B20: CRASHLOGGER_PDB(59818@2026.10.24)
-// ByteOrder: from bscore/ByteOrder.h, labelled there
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
 // unknown30, unknownC8, unkD0, unk2E9: GUESS(low)
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the three methods and the flag byte the body reads are declared
 // TESFile::GetCurrentSubRecordType, TESFile::ReadData, TESFile::SeekNextSubrecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
