@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
+// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included skyrim_shared/refs/BSPointerHandle_484c30.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there; declarations compared with skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.h, skyrim/ai/IAIWorldLocation.h and skyrim_shared/refs/BSPointerHandleLookup.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; the body follows the project's unit skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (same class family, MIT)
 // Adapted bodies: BGSProcedureShoutExecState::SaveGame follows BGSProcedureDialogueActivateExecState::SaveGame in skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.cpp (this project, MIT)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x484c30 BGSProcedureShoutExecState::SaveGame
 // CI hash: 0x484c30 ?SaveGame@BGSProcedureShoutExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z
-// handle, reference, pointer: GUESS(low); the other labels are in the header of this unit
 #include "BGSProcedureShoutExecState_484c30.h"
 
 // 0x484c30

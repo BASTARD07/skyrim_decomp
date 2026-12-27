@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the header of this unit).
+// Source exposure: mixed (community declarations; the pinned image listing; the executable's run-time type information; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: none known
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3a8540 BGSScene::Function3a8540
 // CI hash: 0x3a8540 ?Function3a8540@BGSScene@@QEAAXXZ
-// first, second, allActors, aliasID, ref, actor, secondLocked: GUESS(low)
 #include "BGSScene_3a8540.h"
 
 // Starts a conversation between the first two actors the scene's aliases hold. It needs both actors, no alias may hold a

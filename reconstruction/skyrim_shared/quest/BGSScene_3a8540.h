@@ -1,20 +1,29 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community declarations; the pinned image listing; the executable's run-time type information; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Adapted bodies: none known
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (named by the origin check; CC0-1.0, comparison only, nothing adapted in this revision)
-// 0x3a8540 BGSScene::Function3a8540
-// BGSScene: from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
-// TESObjectREFR, GetCurrentScene: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
+// BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
+// GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
 // ObjectRefHandle, ObjectRefHandlePtr: from skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared again because skyrim_shared/actors/Actor_785fe0.h leaves slot D8 unnamed and has a point where this function takes a lock
 // AIProcess, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the functions called here are declared
+// g_sceneFloat: GUESS(low); the global float skyrim_shared/quest/BGSScene.h gives this name
+// g_flag31e02a8, g_float3275608, g_float209f950, kText_18594d0, kText_18594f8: GUESS(low); named after their place in the image
+// first, second, allActors, aliasID, ref, actor, secondLocked: GUESS(low)
+// actors, parentQuest, BGSScene::unkB2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
+// BGSScene::unkB5, Function3a8540, kNoAlias: GUESS(low); from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
+// SetSceneActive, fRandomSceneTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
+// TESObjectREFR::AsActor: GUESS(low); from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
+// formType, GetFormEditorID, FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESForm_6b3a20.h, labelled there
+// Obj1b5300, Function1b5300: GUESS(low) STANDIN; from unmapped/support/Obj1b5300.h, labelled there
+// 0x3a8540 BGSScene::Function3a8540
 // PackageLocation, Actor::InitiateDialogue, Actor::currentProcess, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::CreateRefHandleByAliasID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::SlotA*, Actor::SlotB*, Actor::SlotC*, Actor::SlotD*, Actor::unkA0, Actor::unk100: GUESS(low); slots and gaps that are not used here
 // Actor::lock280, Actor::TryLock, Actor::Unlock, locked: GUESS(medium); an atomic exchange of 0 against 1 with a fence takes it, a store of 0 with a fence frees it
 // AIProcess::Function6f3610, AIProcess::Function6f7280, a_actor, a_other, a_arg: GUESS(low)
-// g_sceneFloat: GUESS(low); the global float skyrim_shared/quest/BGSScene.h gives this name
-// g_flag31e02a8, g_float3275608, g_float209f950, kText_18594d0, kText_18594f8: GUESS(low); named after their place in the image
 #pragma once
 
 #include <cstddef>
@@ -22,7 +31,6 @@
 
 #include <intrin.h>
 
-// Obj1b5300, Function1b5300: from unmapped/support/Obj1b5300.h, labelled there
 #include "../../unmapped/support/Obj1b5300.h"
 #include "../refs/TESObjectREFR_785fe0.h"
 #include "BGSScene_3a7de0.h"
@@ -121,7 +129,7 @@ public:
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, lock280) == 0x280, "Actor::lock280 offset");
 
-// FormType: from skyrim_shared/forms/TESForm_6b3a20.h, labelled there
+// The reference as an actor, or none when it is something else.
 inline Actor* TESObjectREFR::AsActor()
 {
     return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;

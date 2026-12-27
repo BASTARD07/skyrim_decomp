@@ -1,18 +1,20 @@
-// Source exposure: mixed (community declarations; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the included unmapped/support/PackageLocation_4a48c0.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the included unmapped/support/PackageLocation_4a48c0.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: declarations as labelled below; three small bodies are adapted from the sibling decompilation.
-// Adapted bodies: PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Code origin: GetDescription and three small bodies are adapted from the sibling decompilation; the declarations are as labelled below.
+// Adapted bodies: PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject and PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:328
-// 0x4a6070 PackageTarget::GetDescription
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:374
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view; declared again because the merged views of the class have none of its functions used here
-// PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSString, Function127190, Set, _data, _size, _capacity: from unmapped/support/PackageLocation_4a48c0.h, labelled there
+// BSString, Function127190, Set, _data, _size, _capacity, Package, TESForm, TESPackage, GetFormType, GetFormEditorID, parentCell, BGSBaseAlias, GetAlias, FormType, ownerQuest, ObjectRefHandlePtr, ObjectRefHandle, kNullHandle, formID, aliasName, MemoryManager, Instance, Deallocate: from unmapped/support/PackageLocation_4a48c0.h, labelled there
 // LocalBSString: STANDIN GUESS(low); BSString has this constructor, destructor and c_str in the community header, but the merged class is declared without them and other merged units make arrays of it, so they stand in a class of their own here
-// LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the BSStringT of the community header
 // operator delete[], a_block: GUESS(low); the array delete that the string uses, as in bscore/BSString.h
 // a_description, a_parent, g_packageObjectTypeNames, g_interruptTargetNames: GUESS(low)
+// reference, valueText, formID, countText, aliasName, alias: GUESS(low)
+// 0x4a6070 PackageTarget::GetDescription
+// PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the BSStringT of the community header
 #pragma once
 
 #include <cstddef>
@@ -37,6 +39,7 @@ public:
         _capacity = 0;
     }
 
+    // Gives the block of the text back.
     ~LocalBSString()
     {
         if (_data) {
