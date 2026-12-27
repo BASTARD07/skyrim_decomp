@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3454469ef75a06fa9af61264ad7d373e688ed3ff68937e4776b1ab49310e0213.json",
+  "versions": [
+    {
+      "sha256": "3454469ef75a06fa9af61264ad7d373e688ed3ff68937e4776b1ab49310e0213",
+      "base": null,
+      "added": [
+        "?DestructItemRange@@YAXAEAV?$BSTArray@UElement5adbb0@@VHeapStorage_5adbb0@@@@II@Z",
+        "??1Owner125ad10@@QEAA@XZ"
+      ]
+    }
+  ]
+}

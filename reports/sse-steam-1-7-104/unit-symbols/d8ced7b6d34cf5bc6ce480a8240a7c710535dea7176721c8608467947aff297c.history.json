@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d8ced7b6d34cf5bc6ce480a8240a7c710535dea7176721c8608467947aff297c.json",
+  "versions": [
+    {
+      "sha256": "d8ced7b6d34cf5bc6ce480a8240a7c710535dea7176721c8608467947aff297c",
+      "base": null,
+      "added": [
+        "?Functiondde660@@YAXPEAUDeriveddde660@@@Z",
+        "??_7Deriveddde660@@6BPrimarydde660@@@",
+        "??_7Deriveddde660@@6BSecondarydde660@@@",
+        "??1Primarydde660@@QEAA@XZ"
+      ]
+    }
+  ]
+}
