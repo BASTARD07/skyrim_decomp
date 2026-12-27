@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none; the filters are written from the pinned image listing
 // TriangleFlag, TriangleFlag::kNoLargeCreatures, TriangleFlag::kPreferred: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kWater, IsClosedToLargeCreatures, IsWater, IsLedgeUp, CrossingOptions120c9e0, isLarge, canSwim, canWalk, CanEnter, CrossingFilter120c9e0, neighbour, isOpen, options, a_triangle, a_info: GUESS(low)
+// kWater, IsClosedToLargeCreatures, IsWater, IsLedgeUp, CrossingOptions120c9e0, isLarge, canSwim, canWalk, CanEnter, CrossingFilter120c9e0, neighbour, options, a_triangle, a_info: GUESS(low)
+// isOpen: GUESS(low)
 // BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, GetTriangle, info, kLedgeUp, matchEdge, navmesh, result, to, triangle, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 #pragma once
 

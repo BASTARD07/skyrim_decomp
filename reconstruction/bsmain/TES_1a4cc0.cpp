@@ -111,7 +111,7 @@ void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_attachedOnly
         }
     }
     const std::int32_t interiorCount = a_attachedOnly ? 0 : g_unk2077750;
-    // Index -1 stands for the current interior cell, ahead of the buffered ones.
+    // Index -1 stands for the current interior cell, so that one loop body handles it first and then the buffered ones.
     for (std::int32_t i = -1; i < interiorCount; ++i) {
         if (TESObjectCELL* cell = i == -1 ? interiorCell : interiorBuffer[i]) {
             ShowCellLayer(cell, a_layer, a_show, true);

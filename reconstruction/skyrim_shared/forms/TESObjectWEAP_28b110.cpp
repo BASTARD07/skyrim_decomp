@@ -16,9 +16,7 @@ void TESObjectWEAP::InitItemImpl()
     InitEnchantableForm(this, this);
 
     // The template is linked first and has to be initialized before anything is taken from it.
-    if (templateWeapon) {
-        ResolveFormPointer(templateWeapon);
-    }
+    LinkTemplate();
     if (templateWeapon) {
         if (!templateWeapon->HasInitializedFlag()) {
             templateWeapon->InitItemImpl();

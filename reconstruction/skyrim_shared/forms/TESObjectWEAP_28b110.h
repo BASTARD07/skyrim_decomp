@@ -18,7 +18,7 @@
 // Function559a10, Function1ed110, Function1db770, ResolveEquipSlot1d7240, Function1d2270, Function1d89d0: GUESS(low); spelled as merged units of this project declare them
 // gWeaponFlagSetting, a_component, a_owner, a_form, a_index, a_file, a_set: GUESS(low)
 // a_slot, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names of that source, signatures as read here
-// StoredFormID, ImpactEffectData, impactEffectData, effectShader, CopyFromTemplateWeapon, CopyTemplateComponents, AttachImpactShader, HasInitializedFlag, ResolveFormPointer, ResolveSound, ResolveEffectShader, a_template, a_shader, a_pointer: GUESS(low)
+// StoredFormID, ImpactEffectData, impactEffectData, effectShader, CopyFromTemplateWeapon, CopyTemplateComponents, LinkTemplate, AttachImpactShader, HasInitializedFlag, ResolveFormPointer, ResolveSound, ResolveEffectShader, a_template, a_shader, a_pointer: GUESS(low)
 // BaseFormComponent: from reconstruction/declarations/BaseFormComponent.h, labelled there
 // TESForm, TESBoundObject, TESModel, TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/TESForm.h has no component bases, which this unit needs in order
 // a_arg2, a_buf, a_changeFlags, a_createEditorID, a_mod, a_rhs, pad04, pad13, pad14, pad2C, unk1C, unk37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -390,7 +390,18 @@ private:
         }
     }
 
+    // Links the template. Most weapons have none.
+    void LinkTemplate()
+    {
+        if (!templateWeapon) {
+            return;
+        }
+        ResolveFormPointer(templateWeapon);
+    }
+
     // Takes over the components of the template, when the weapon has one. The image also has this function on its own, at 0x28b920.
+    // The template is tested again here: between the caller's test and this one stands templateWeapon->InitItemImpl(), a virtual
+    // call that runs another form's code, so the member has to be read and tested again.
     void CopyTemplateComponents()
     {
         if (templateWeapon) {

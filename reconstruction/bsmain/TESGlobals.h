@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing; community headers).
 // Code origin: original declaration header; names as labelled in the including units.
 // SPDX-License-Identifier: CC0-1.0
-// g_uGridsToLoad, g_landFlags: GUESS(low)
+// g_uGridsToLoad: GUESS(low)
+// g_landFlags: GUESS(low)
 #pragma once
 
 #include <cstdint>

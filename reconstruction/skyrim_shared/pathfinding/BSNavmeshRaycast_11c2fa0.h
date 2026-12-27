@@ -40,7 +40,8 @@ inline bool AreDry(const BSNavmeshTriangle* a_start, const BSNavmeshTriangle* a_
     return !IsWater(*a_start) && !IsWater(*a_end);
 }
 
-// The test of a straight way along a path: the callback, if there is one, has to agree, and no ledge may lead up.
+// The test of a straight way along a path: the callback, if there is one, has to agree, and the line of sight of a path
+// has to pass the edge.
 // The ray at 0x11c2030 crosses its edges with this test alone.
 class StraightWayFilter11c2fa0
 {

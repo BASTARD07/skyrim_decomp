@@ -6,8 +6,10 @@
 // TESDataHandler::UnloadCell, TESDataHandler::CreateCellAt, TESDataHandler::IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESDataHandler::NewCell: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // TESDataHandler::Function1c2280, dataHandler: GUESS(low)
-// TESDataHandler::clearingData, TESDataHandler::loadingFiles, TESDataHandler::regionDataManager, TESRegionDataManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk000, unkDA6, unkDA9: GUESS(low)
+// TESDataHandler::clearingData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk000: GUESS(low)
+// TESDataHandler::loadingFiles, TESDataHandler::regionDataManager, TESRegionDataManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unkDA6, unkDA9: GUESS(low)
 #pragma once
 
 #include <cstddef>
