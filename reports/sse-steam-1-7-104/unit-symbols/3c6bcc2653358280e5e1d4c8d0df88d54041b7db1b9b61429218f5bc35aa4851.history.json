@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c6bcc2653358280e5e1d4c8d0df88d54041b7db1b9b61429218f5bc35aa4851.json",
+  "versions": [
+    {
+      "sha256": "3c6bcc2653358280e5e1d4c8d0df88d54041b7db1b9b61429218f5bc35aa4851",
+      "base": null,
+      "added": [
+        "?Unk_0D@BSImagespaceShaderISLightingCompositeMenu@@QEAAPEAUUnk0DInfo@@PEAU2@@Z",
+        "?gUnk0D_0@@3PADA",
+        "?gUnk0D_1@@3PADA",
+        "?gUnk0D_2@@3PADA"
+      ]
+    }
+  ]
+}

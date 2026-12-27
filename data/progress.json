@@ -32989,7 +32989,7 @@
 {"id":"sse-steam-1-7-104-0x150a790","build_id":"sse-steam-1-7-104","rva":22062992,"size":13,"status":"matched","name":"BSImagespaceShaderISExp::Unk_0D","name_origin":"GUESS","name_source":"@0cddf214","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a790.json","report":"reports/sse-steam-1-7-104/0x150a790.json"},
 {"id":"sse-steam-1-7-104-0x150a7a0","build_id":"sse-steam-1-7-104","rva":22063008,"size":13,"status":"matched","name":"BSImagespaceShaderISIBLensFlares::Unk_0D","name_origin":"GUESS","name_source":"@2153571a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a7a0.json","report":"reports/sse-steam-1-7-104/0x150a7a0.json"},
 {"id":"sse-steam-1-7-104-0x150a7b0","build_id":"sse-steam-1-7-104","rva":22063024,"size":35,"status":"matched","name":"BSImagespaceShaderISLightingComposite::Unk_0D","name_origin":"GUESS","name_source":"@c9e622b6","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a7b0.json","report":"reports/sse-steam-1-7-104/0x150a7b0.json"},
-{"id":"sse-steam-1-7-104-0x150a7e0","build_id":"sse-steam-1-7-104","rva":22063072,"size":50,"status":"mapped","name":"BSImagespaceShaderISLightingCompositeMenu::Unk_0D","name_origin":"GUESS","name_source":"@261d127a","owner":"awarebayes","evidence":"findings/e7-mapping-selection.md"},
+{"id":"sse-steam-1-7-104-0x150a7e0","build_id":"sse-steam-1-7-104","rva":22063072,"size":50,"status":"matched","name":"BSImagespaceShaderISLightingCompositeMenu::Unk_0D","name_origin":"GUESS","name_source":"@261d127a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a7e0.json","report":"reports/sse-steam-1-7-104/0x150a7e0.json"},
 {"id":"sse-steam-1-7-104-0x150a820","build_id":"sse-steam-1-7-104","rva":22063136,"size":13,"status":"matched","name":"BSImagespaceShaderISLightingCompositeNoDirectionalLight::Unk_0D","name_origin":"GUESS","name_source":"@dd66fbd8","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a820.json","report":"reports/sse-steam-1-7-104/0x150a820.json"},
 {"id":"sse-steam-1-7-104-0x150a830","build_id":"sse-steam-1-7-104","rva":22063152,"size":13,"status":"matched","name":"BSImagespaceShaderISMinify::Unk_0D","name_origin":"GUESS","name_source":"@35faab43","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a830.json","report":"reports/sse-steam-1-7-104/0x150a830.json"},
 {"id":"sse-steam-1-7-104-0x150a840","build_id":"sse-steam-1-7-104","rva":22063168,"size":35,"status":"matched","name":"BSImagespaceShaderISMinifyContrast::Unk_0D","name_origin":"GUESS","name_source":"@b5d62e6a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x150a840.json","report":"reports/sse-steam-1-7-104/0x150a840.json"},
@@ -116723,7 +116723,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T01:09:03Z",
+  "updated_at": "2026-12-27T01:12:53Z",
   "work_items": [
     {
       "id": "pin-target",
