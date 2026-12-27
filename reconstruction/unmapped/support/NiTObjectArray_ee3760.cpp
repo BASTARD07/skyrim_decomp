@@ -2,18 +2,19 @@
 // Code origin: explicit instantiation of the member in NiTObjectArray_ee3760.h, written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xee3760 NiTObjectArray_ee3760<NiPointer<Elementee3760>>::RemoveAt
-// CI hash: 0xee3760 ?RemoveAt@?$NiTObjectArray_ee3760@V?$NiPointer@VElementee3760@@@@@@QEAA?AV?$NiPointer@VElementee3760@@@@I@Z
-// 0xeecad0 NiTObjectArray_ee3760<NiPointer<Elementeecad0>>::RemoveAt
-// CI hash: 0xeecad0 ?RemoveAt@?$NiTObjectArray_ee3760@V?$NiPointer@VElementeecad0@@@@@@QEAA?AV?$NiPointer@VElementeecad0@@@@I@Z
-// 0xf53ca0 NiTObjectArray_ee3760<NiPointer<Elementf53ca0>>::RemoveAt
-// CI hash: 0xf53ca0 ?RemoveAt@?$NiTObjectArray_ee3760@V?$NiPointer@VElementf53ca0@@@@@@QEAA?AV?$NiPointer@VElementf53ca0@@@@I@Z
-// 0xfe1e70 NiTObjectArray_ee3760<NiPointer<Elementfe1e70>>::RemoveAt
-// CI hash: 0xfe1e70 ?RemoveAt@?$NiTObjectArray_ee3760@V?$NiPointer@VElementfe1e70@@@@@@QEAA?AV?$NiPointer@VElementfe1e70@@@@I@Z
+// 0xee3760 NiTArray_ee3760<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::RemoveAt
+// CI hash: 0xee3760 ?RemoveAt@?$NiTArray_ee3760@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAA?AV?$NiPointer@VNiAVObject@@@@I@Z
+// 0xeecad0 NiTArray_ee3760<NiPointer<NiRefObject>, NiTNewInterface<NiPointer<NiRefObject>>>::RemoveAt
+// CI hash: 0xeecad0 ?RemoveAt@?$NiTArray_ee3760@V?$NiPointer@VNiRefObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiRefObject@@@@@@@@QEAA?AV?$NiPointer@VNiRefObject@@@@I@Z
+// 0xf53ca0 NiTArray_ee3760<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::RemoveAt
+// CI hash: 0xf53ca0 ?RemoveAt@?$NiTArray_ee3760@V?$NiPointer@VNiControllerSequence@@@@V?$NiTNewInterface@V?$NiPointer@VNiControllerSequence@@@@@@@@QEAA?AV?$NiPointer@VNiControllerSequence@@@@I@Z
+// 0xfe1e70 NiTArray_ee3760<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::RemoveAt
+// CI hash: 0xfe1e70 ?RemoveAt@?$NiTArray_ee3760@V?$NiPointer@VNiAVObject@@@@V?$NiTMallocInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAA?AV?$NiPointer@VNiAVObject@@@@I@Z
 // Adapted bodies: none.
 #include "NiTObjectArray_ee3760.h"
 
-template NiPointer<Elementee3760> NiTObjectArray_ee3760<NiPointer<Elementee3760>>::RemoveAt(std::uint32_t a_index);
-template NiPointer<Elementeecad0> NiTObjectArray_ee3760<NiPointer<Elementeecad0>>::RemoveAt(std::uint32_t a_index);
-template NiPointer<Elementf53ca0> NiTObjectArray_ee3760<NiPointer<Elementf53ca0>>::RemoveAt(std::uint32_t a_index);
-template NiPointer<Elementfe1e70> NiTObjectArray_ee3760<NiPointer<Elementfe1e70>>::RemoveAt(std::uint32_t a_index);
+// Which policy: the particle emitter's array is the one that uses NiTMallocInterface (NiTArray_fe2070.cpp).
+template NiPointer<NiAVObject> NiTArray_ee3760<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::RemoveAt(std::uint32_t a_index);
+template NiPointer<NiRefObject> NiTArray_ee3760<NiPointer<NiRefObject>, NiTNewInterface<NiPointer<NiRefObject>>>::RemoveAt(std::uint32_t a_index);
+template NiPointer<NiControllerSequence> NiTArray_ee3760<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::RemoveAt(std::uint32_t a_index);
+template NiPointer<NiAVObject> NiTArray_ee3760<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::RemoveAt(std::uint32_t a_index);
