@@ -6,8 +6,7 @@
 // CI hash: 0xc78d10 ?resizeTable@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:804
 // hkMapBase: CRASHLOGGER_PDB(59818@2026.10.24)
-// TempTraceTotals, IntegerKeyOperations: GUESS(low) STANDIN; labelled in the included header
-// Adapted bodies: resizeTable of the included template; its label stands in hkMapBase_c78d10.h.
+// Adapted bodies: resizeTable of the included template; its label and those of the two stand-in classes stand in hkMapBase_c78d10.h.
 #include "hkMapBase_c78d10.h"
 
 // The totals of each call stack, by its number.
