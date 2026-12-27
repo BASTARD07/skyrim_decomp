@@ -24,8 +24,11 @@ class NoHeap1314070
 {
 public:
     bool empty() const { return true; }
+    // No elements are ever held here.
     std::size_t size() const { return 0; }
+    // There is no block.
     T* data() { return nullptr; }
+    // Nothing to destroy.
     void clear() {}
 
     // A list that may not grow has no room to give, so asking it for room is an error.
@@ -37,6 +40,7 @@ public:
         }
     }
 
+    // Takes nothing; reserve has already refused.
     template <class... Args>
     void emplace_back(Args&&...)
     {
@@ -59,6 +63,7 @@ public:
     {
     }
 
+    // Ends the lives of the elements.
     ~FixedVector1314070() { clear(); }
 
     // Appends an element built from a_args.
@@ -96,7 +101,9 @@ public:
         count = 0;
     }
 
+    // The first element, in place or in the heap block.
     T* begin() { return Heap::empty() ? items : Heap::data(); }
+    // Past the last element.
     T* end() { return Heap::empty() ? items + count : Heap::data() + Heap::size(); }
 
 private:

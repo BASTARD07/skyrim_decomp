@@ -36,12 +36,14 @@ static inline void AddCountry1314070(CountryList1314070& a_list, const Name_f84b
 // Orders two countries by their codes.
 struct CodeBefore1314070
 {
+    // True when the left code sorts before the right one.
     bool operator()(const Name_f84b0& a_left, const Name_f84b0& a_right) const { return CompareText128ec10(a_left.text, a_right.text) < 0; }
 };
 
 // Puts the countries into the order of their codes.
 struct SortByCode1314070
 {
+    // Sorts the whole list.
     void operator()(CountryList1314070& a_list) const { std::sort(a_list.begin(), a_list.end(), CodeBefore1314070()); }
 };
 
