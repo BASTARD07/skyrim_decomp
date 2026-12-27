@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // BGSRagdoll, BGSRagdoll::~BGSRagdoll, BGSRagdoll::InitializeData, BGSRagdoll::ClearData, BGSRagdoll::Load, BGSRagdoll::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModelStandIn, unknown08, unknown40, unk1A8Id, unk1B0Id, a_mod, id: GUESS(low)
+// TESModelStandIn, unknown08, unknown40, unk1A8Id, unk1B0Id, a_mod, id, a_flags, a_bit: GUESS(low)
 // TESForm, TESFile: from skyrim_shared/forms/TESForm.h, labelled there
 // unk1A8, unk1B0: GUESS(low); the two follow the community member names, typed as the classes the cast targets name
 // BGSBodyPartData, TESActorBase: STANDIN EXE_RTTI; only their base is declared
