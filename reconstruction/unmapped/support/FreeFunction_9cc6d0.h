@@ -1,0 +1,61 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: adapted from unmapped/support/FreeFunction_14ccc00.cpp; offsets and the release from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Function9cc6d0, Item_9cc6d0, ItemData_9cc6d0, ItemPtr_9cc6d0, Entry_9cc6d0, ScatterTable_9cc6d0, HashKey_ce2570: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+// The part of a counted object that has its own destructor.
+struct ItemData_9cc6d0
+{
+    ~ItemData_9cc6d0();  // callee at 0x9cae60
+
+    std::uint8_t unk00[0x28];  // 00
+};
+
+struct Item_9cc6d0
+{
+    long            refCount00;  // 00
+    std::uint32_t   unk04;       // 04
+    std::uint64_t   unk08;       // 08
+    ItemData_9cc6d0 data10;      // 10
+};
+static_assert(sizeof(Item_9cc6d0) == 0x38, "Item_9cc6d0 size");
+
+struct ItemPtr_9cc6d0
+{
+    Item_9cc6d0* ptr00;  // 00
+};
+static_assert(sizeof(ItemPtr_9cc6d0) == 0x8, "ItemPtr_9cc6d0 size");
+
+struct Entry_9cc6d0
+{
+    std::uint32_t   key00;    // 00
+    std::uint32_t   unk04;    // 04
+    ItemPtr_9cc6d0 value08;  // 08
+    Entry_9cc6d0*  next10;   // 10
+};
+static_assert(offsetof(Entry_9cc6d0, value08) == 0x08, "Entry_9cc6d0::value08 offset");
+static_assert(offsetof(Entry_9cc6d0, next10) == 0x10, "Entry_9cc6d0::next10 offset");
+static_assert(sizeof(Entry_9cc6d0) == 0x18, "Entry_9cc6d0 size");
+
+struct ScatterTable_9cc6d0
+{
+    std::uint8_t   unk00[0x0C];  // 00
+    std::uint32_t  capacity0C;   // 0C
+    std::uint32_t  freeCount10;  // 10
+    std::uint32_t  unk14;        // 14
+    Entry_9cc6d0* sentinel18;   // 18
+    std::uint64_t  unk20;        // 20
+    Entry_9cc6d0* entries28;    // 28
+};
+static_assert(offsetof(ScatterTable_9cc6d0, capacity0C) == 0x0C, "ScatterTable_9cc6d0::capacity0C offset");
+static_assert(offsetof(ScatterTable_9cc6d0, freeCount10) == 0x10, "ScatterTable_9cc6d0::freeCount10 offset");
+static_assert(offsetof(ScatterTable_9cc6d0, sentinel18) == 0x18, "ScatterTable_9cc6d0::sentinel18 offset");
+static_assert(offsetof(ScatterTable_9cc6d0, entries28) == 0x28, "ScatterTable_9cc6d0::entries28 offset");
+
+void HashKey_ce2570(std::uint32_t& a_outHash, std::uint32_t a_key);
+
+bool Function9cc6d0(ScatterTable_9cc6d0* a_self, const std::uint32_t& a_key);
