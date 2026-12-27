@@ -6,8 +6,11 @@
 // hkStringMapOperations, hkCachedHashMap, hkStringMap, insert, m_map, hkbCompiledExpressionSet, addExpression, hkbBehaviorGraphStringData, hkbBehaviorGraphData, hkbBehaviorGraph, hkbContext, cString, hkContainerHeapAllocator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // variableNames, characterPropertyNames, stringData, data, behavior: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStringBuf: CRASHLOGGER_PDB(59818@2026.10.24)
+// m_elem: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged FreeFunction_ab59d0.h
+// m_numElems, m_hashMod, m_ops: SYMBOLS(fo4-pdb); as in the merged FreeFunction_ab59d0.h
+// m_rpn, m_expressionToRpnIndex, m_numExpressions: from unmapped/support/hkbCompiledExpressionSet_b1f8e0.h, labelled there
 // size, capacityAndFlags, inlineChars, replace, AddNames, TakeOver, NameToIdMap, kInlineCapacity, kCapacityMask, kOwnStorage, g_tempAllocator20bce00: GUESS(low); offsets and sizes are from the listing
-// unk00, unk10, a_operations, a_key, a_value, a_source, a_from, a_to, a_type, a_expression, a_variableNames, a_propertyNames, a_errors, a_map, a_names, a_pointer, a_object, Value, Operations, Allocator, T, i, count: GUESS(low)
+// unk00, Entry, a_operations, a_key, a_value, a_source, a_from, a_to, a_type, a_expression, a_variableNames, a_propertyNames, a_errors, a_map, a_names, a_pointer, a_object, Value, Operations, Allocator, T, i, count: GUESS(low)
 // hkReferencedObject, hkRefPtr, hkStringPtr, hkArray, hkMemoryAllocator, FreeBuffer: from the included header, labelled there
 #pragma once
 
@@ -18,8 +21,9 @@
 
 extern hkMemoryAllocator g_tempAllocator20bce00;  // external: 0x20bce00
 
-// A text that starts in its own characters and may move to the temporary heap. None of the views main has of this class
-// declares both the empty start and the release.
+// A text that starts in its own characters and may move to the temporary heap. The views of TypeParser_ac3020.h,
+// hkNativeFileSystem_aa6330.h and unmapped/support/FreeFunction_b329d0.h have the empty start and a release, but not
+// the copy of a string or the replacement, and their releases do not clear the pointer and the capacity as this one does.
 class hkStringBuf
 {
 public:
@@ -74,7 +78,8 @@ struct hkContainerHeapAllocator
 {
 };
 
-// A hash map from one 64-bit word to another.
+// A hash map from one 64-bit word to another, with open addressing. A word may be the address of a text, which the
+// insertion then hashes. The members are those of the merged FreeFunction_ab59d0.h, which declares no destructor.
 template <typename Operations, typename Allocator>
 class hkCachedHashMap
 {
@@ -83,7 +88,12 @@ public:
     ~hkCachedHashMap();                                               // callee at 0xab55b0
     void insert(std::uint64_t a_key, std::uint64_t a_value);          // callee at 0xab5b10
 
-    std::uint8_t unk00[0x18];  // 00
+    struct Entry;  // one slot; only the callees look inside
+
+    Entry*       m_elem;      // 00
+    std::int32_t m_numElems;  // 08
+    std::int32_t m_hashMod;   // 0C; the number of slots less one
+    Operations   m_ops;       // 10
 };
 
 // A map from a text to a value.
@@ -93,7 +103,7 @@ class hkStringMap
 public:
     hkStringMap() : m_map(hkStringMapOperations()) {}
 
-    // Files a value under a text.
+    // Files a value under a text. The map keeps the address of the text as its key.
     void insert(const char* a_key, Value a_value)
     {
         m_map.insert(reinterpret_cast<std::uint64_t>(a_key), static_cast<std::uint64_t>(a_value));
@@ -103,6 +113,7 @@ public:
 };
 
 using NameToIdMap = hkStringMap<int, hkContainerHeapAllocator>;
+static_assert(sizeof(NameToIdMap) == 0x18, "map size");
 
 // The expressions of one owner, compiled.
 class hkbCompiledExpressionSet : public hkReferencedObject
@@ -113,7 +124,10 @@ public:
     bool addExpression(const char* a_expression, NameToIdMap* a_variableNames, NameToIdMap* a_propertyNames,
         hkStringBuf& a_errors);  // callee at 0xb1f920
 
-    std::uint8_t unk10[0x28];  // 10
+    // The element types of the two arrays are not modelled.
+    hkArray<void> m_rpn;                   // 10
+    hkArray<void> m_expressionToRpnIndex;  // 20
+    std::uint8_t  m_numExpressions;        // 30
 };
 static_assert(sizeof(hkbCompiledExpressionSet) == 0x38, "hkbCompiledExpressionSet size");
 
@@ -158,7 +172,9 @@ inline void AddNames(NameToIdMap& a_map, const hkArray<hkStringPtr>& a_names)
     }
 }
 
-// Takes over the caller's reference on an object and gives up the old one.
+// The library's own pointer operation that takes over the caller's reference instead of adding one, written out here
+// because the shared hkRefPtr lacks it. It releases the old object only when that is another one than the new, so the
+// release can never destroy the object being stored. Both uses here stand where the pointer is known to be null.
 template <class T>
 inline void TakeOver(hkRefPtr<T>& a_pointer, T* a_object)
 {
