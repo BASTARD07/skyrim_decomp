@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/87dc037363dc888b0abdc98a3827ad99bd09c2429e9394ca71521f1c00d29433.json",
+  "versions": [
+    {
+      "sha256": "87dc037363dc888b0abdc98a3827ad99bd09c2429e9394ca71521f1c00d29433",
+      "base": null,
+      "added": [
+        "?Functiond996a0@GFxEditTextCharacter@@QEAAXAEBUIMEStyled996a0@@@Z",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

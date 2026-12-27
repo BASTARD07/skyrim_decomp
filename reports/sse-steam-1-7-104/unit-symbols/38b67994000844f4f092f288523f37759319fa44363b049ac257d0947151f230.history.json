@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/38b67994000844f4f092f288523f37759319fa44363b049ac257d0947151f230.json",
+  "versions": [
+    {
+      "sha256": "38b67994000844f4f092f288523f37759319fa44363b049ac257d0947151f230",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?FinishAccumulatingAppendLitPasses@BSShaderAccumulator@@QEAA_NPEAUBSShaderLitGeometry@@PEAUBSShaderLitProperty@@PEAX@Z",
+        "?g_bsShaderExcludedType@@3QBEB",
+        "?AppendSpecial@BSShaderLitQueue@@QEAAXPEAUBSShaderLitPass@@PEAX@Z",
+        "?Append@BSShaderLitQueue@@QEAAXPEAUBSShaderLitPass@@I_N@Z"
+      ]
+    }
+  ]
+}

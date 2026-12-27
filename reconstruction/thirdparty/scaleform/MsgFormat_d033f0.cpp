@@ -9,7 +9,9 @@
 // 0xd033f0 MsgFormat_d033f0::FormatValue<DoubleFormatterd033f0, float>
 // CI hash: 0xd033f0 ??$FormatValue@VDoubleFormatterd033f0@@M@MsgFormat_d033f0@@QEAAXAEBM@Z
 // 0xe16400 MsgFormat_d033f0::FormatValue<NumberTextd6fef0, std::uint16_t>
+// CI hash: 0xe16400 ??$FormatValue@VNumberTextd6fef0@@G@MsgFormat_d033f0@@QEAAXAEBG@Z
 // 0xe37d90 MsgFormat_d033f0::FormatValue<BoolFormattere37d90, bool>
+// CI hash: 0xe37d90 ??$FormatValue@VBoolFormattere37d90@@_N@MsgFormat_d033f0@@QEAAXAEB_N@Z
 // Adapted bodies: FormatValue follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "MsgFormat_d033f0.h"
 

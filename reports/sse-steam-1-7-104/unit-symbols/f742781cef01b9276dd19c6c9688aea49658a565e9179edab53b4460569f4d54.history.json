@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f742781cef01b9276dd19c6c9688aea49658a565e9179edab53b4460569f4d54.json",
+  "versions": [
+    {
+      "sha256": "f742781cef01b9276dd19c6c9688aea49658a565e9179edab53b4460569f4d54",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0ArrowProjectile@@QEAA@PEAVTESObjectREFR@@@Z",
+        "??0MissileProjectile@@QEAA@PEAVTESObjectREFR@@@Z",
+        "??_7ArrowProjectile@@6BTESForm@@@",
+        "??_7ArrowProjectile@@6BBSHandleRefObject@@@",
+        "??_7ArrowProjectile@@6BEventSink@@@",
+        "??_7ArrowProjectile@@6BAnimationHolder@@@",
+        "?IsTemporaryFormID@TESForm@@QEBA_NXZ",
+        "?gBGSSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA",
+        "?g_unk219e588@@3PEAXEA",
+        "?NotifySaveLoad@@YAXPEAX0@Z",
+        "??1MissileProjectile@@UEAA@XZ"
+      ]
+    }
+  ]
+}
