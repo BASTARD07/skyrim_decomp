@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function104e760, g_tlsContext_104e760_tls_0x768, g_lockEnabled_104e760, TlsScopeGuard_104e760, ReadWriteLock_104e760, LockContainer_104e760, LockOwner_104e760, QueuedItem_104e760, PhysicsWorld_104e760, Self_104e760, WriteLockGuard_104e760: GUESS(low)
-// Body_104e760, unk130, bodyA28, bodyB30, AddConstraint, GetWorld, RemoveReference, items340, countC6EC, unkC6F0, countC6F4: GUESS(low)
+// Body_104e760, unk130, bodyA28, bodyB30, AddConstraint, GetWorld, RemoveReference, items340, kQueue340Size, countC6EC, unkC6F0, countC6F4: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -80,6 +80,8 @@ struct PhysicsWorld_104e760
     void AddConstraint(QueuedItem_104e760* a_item);     // callee at 0xb55940
 };
 
+constexpr std::uint32_t kQueue340Size = 200;  // room in items340
+
 struct Self_104e760
 {
     virtual void Vfunc00() = 0;
@@ -126,7 +128,7 @@ struct Self_104e760
 
     std::uint8_t        unk08[0x18];     // 0008
     QueuedItem_104e760* items20[100];    // 0020
-    QueuedItem_104e760* items340[200];   // 0340
+    QueuedItem_104e760* items340[kQueue340Size];  // 0340
     std::uint8_t        unk980[0xBD68];  // 0980
     std::uint32_t       countC6E8;       // C6E8
     std::uint32_t       countC6EC;       // C6EC
@@ -134,7 +136,10 @@ struct Self_104e760
     std::uint32_t       countC6F4;       // C6F4
 };
 static_assert(offsetof(Self_104e760, items20) == 0x20, "Self_104e760::items20 offset");
+static_assert(offsetof(Self_104e760, items340) == 0x340, "Self_104e760::items340 offset");
 static_assert(offsetof(Self_104e760, countC6E8) == 0xC6E8, "Self_104e760::countC6E8 offset");
+static_assert(offsetof(Self_104e760, countC6EC) == 0xC6EC, "Self_104e760::countC6EC offset");
+static_assert(offsetof(Self_104e760, countC6F4) == 0xC6F4, "Self_104e760::countC6F4 offset");
 
 struct WriteLockGuard_104e760
 {

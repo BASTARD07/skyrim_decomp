@@ -21,9 +21,9 @@ void Function104f0a0(Self_104e760* a_self)
     if (initialCount == 0 || a_self->countC6F4 != 0) {
         return;
     }
-    // NOTE: original stores 200 also when the count already is 200.
-    if (initialCount >= 200) {
-        a_self->countC6EC = 200;
+    // Never walk past the end of the queue, which holds kQueue340Size items.
+    if (initialCount >= kQueue340Size) {
+        a_self->countC6EC = kQueue340Size;
     }
 
     PhysicsWorld_104e760* world = a_self->GetWorld();
