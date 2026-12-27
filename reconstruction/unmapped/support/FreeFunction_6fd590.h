@@ -5,7 +5,7 @@
 // Function6fd590, FormBase_6fd590, Actor_6fd590, ActorSmartPtr_6fd590, PackageEvent_6fd590, PackageEventSource_6fd590, EventSourceHolder_6fd590, GetEventSourceHolder_6fd590, IdleForm_6fd590, Topic_6fd590, Package_6fd590, HighProcessData_6fd590, AIProcess_6fd590: GUESS(low)
 // MiddleHighData_6fd590, flag314, middleHigh08, high10, idle78, unk80, idleB8, formID14, actor00, packageID08, eventType0C, packageEventSource948, field20, GetTopic, SayTopic, Function727020, UpdateState139: GUESS(low)
 // CreateRefHandle, SendEvent, SetupSpecialIdle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UpdateCachedValueData_1405ED420: CRASHLOGGER_PDB(59818@2026.10.24)
+// UpdateCachedValueData_1405ED420: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has this name, number included, for 0x692580, there as a member of Character
 #pragma once
 
 #include <cstddef>
@@ -32,7 +32,7 @@ public:
     ~Actor_6fd590() override;
 
     BSPointerHandle<Actor_6fd590>& CreateRefHandle(BSPointerHandle<Actor_6fd590>& a_out);
-    void                           UpdateCachedValueData_1405ED420();  // callee at 0x692580; the number in the name is part of the symbol, not an address of this image
+    void                           UpdateCachedValueData_1405ED420();  // callee at 0x692580
 };
 static_assert(offsetof(Actor_6fd590, refCount) == 0x28, "Actor_6fd590::refCount offset");
 
