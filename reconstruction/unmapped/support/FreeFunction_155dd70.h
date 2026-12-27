@@ -3,11 +3,15 @@
 // Adapted bodies: none.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (AutoMemContext::AutoMemContext; resemblance only, written independently, not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (AutoMemContext::~AutoMemContext; resemblance only, written independently, not opened).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 (AutoMemContext::AutoMemContext; resemblance only, written independently, not opened).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 (AutoMemContext::~AutoMemContext; resemblance only, written independently, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // MemoryManager, Allocate, unk100: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSBatchRenderer, GeometryGroup, BSRenderPass, AutoMemContext, batchRenderer, passGroupNext, renderPass, renderPassMap, activePassIndexList, currentFirstPass, currentLastPass, groupingAlphasCount, autoClearPasses, geometryGroups, alphaGroup: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// Function155dd70, EnsureInitialized, g_memoryContext, g_memoryManagerState, g_memoryManagerInstance, AddPass, Unk01, passListHead, passListTail, passCount, flags, field18, previous, unk00, unk18, unk1C, unk20, unk27, unk48, unkF8: GUESS(low) STANDIN
+// renderMemoryContext, Function155dd70, EnsureInitialized, g_memoryContext, g_memoryManagerState, g_memoryManagerInstance, AddPass, Unk01, passListHead, passListTail, passCount, flags, field18, previous, unk00, unk18, unk1C, unk20, unk27, unk48, unkF8: GUESS(low) STANDIN
+// align, alignReq, group, head, maxPass, pass, size, state, technique: GUESS(low) STANDIN; placeholder names
+// context: GUESS(low)
 #pragma once
 
 #include <cstddef>

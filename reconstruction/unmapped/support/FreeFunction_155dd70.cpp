@@ -3,6 +3,7 @@
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x155dd70 Function155dd70
+// CI hash: 0x155dd70 ?Function155dd70@@YAXPEAUGeometryGroup@@PEAUBSRenderPass@@E@Z
 #include "FreeFunction_155dd70.h"
 
 // Queue a render pass into a geometry group's direct pass list or lazily create and submit it to the group's batch renderer.
