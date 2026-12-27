@@ -16,9 +16,7 @@
 // current, previous, moved: GUESS(low)
 // pointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // RegionChunk, kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are the values the compared function tests
-// AutoMemContext, AutoScrapBuffer, ByteOrder: from the included bscore headers, labelled there
-// kFormTextContext, kEditorIDReadLimit: from the included forms/TESFile_262b20.h, labelled there
-// dataHandler: from skyrim/controls/TESDataHandler.h, labelled there
+// AutoMemContext, AutoScrapBuffer, ByteOrder, kFormTextContext, kEditorIDReadLimit, dataHandler: from the included bscore headers, forms/TESFile_262b20.h and skyrim/controls/TESDataHandler.h, labelled there
 #include "TESRegion_24fc50.h"
 
 #include "../../bscore/AutoMemContext.h"
@@ -122,7 +120,7 @@ bool TESRegion::Load(TESFile* a_mod)
             break;
         case kPoints:
             if (pointList) {
-                pointList->Load(a_mod);
+                pointList->LoadPoints(a_mod);
             }
             break;
         case kPointCount:
@@ -178,7 +176,7 @@ bool TESRegion::Load(TESFile* a_mod)
     }
 
     for (BSSimpleList<TESRegionPointList*>* node = pointLists; node && node->GetItem();) {
-        if (!node->GetItem()->Validate(true)) {
+        if (!node->GetItem()->ValidateOutline(true)) {
             TESRegionPointList* const invalid = node->GetItem();
             RemovePointList(pointLists, invalid);
             delete invalid;

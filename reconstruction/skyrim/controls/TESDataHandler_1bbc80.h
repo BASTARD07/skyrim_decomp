@@ -14,7 +14,8 @@
 // unk000, unk20, unk42, unk46, unk48, unkD8, unk108, unk120: GUESS(low)
 // Adapted bodies: TESDataHandler::UnloadCell, from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104).
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/world/TESObjectCELL_2be420.h declares it too, but its arrays cannot be released and it has no world space, cell state or deleted test
-// TESForm, PlayerCharacter, TESWorldSpace, formFlags, g_player3230778, Function741350, Function30d360: from skyrim_shared/actors/PlayerCharacter_741350.h and skyrim_shared/world/TESWorldSpace_1bbc80.h, labelled there
+// TESForm, formFlags: from skyrim_shared/forms/TESForm_2e1810.h, labelled there
+// PlayerCharacter, TESWorldSpace, g_player3230778, Function741350, Function30d360: from skyrim_shared/actors/PlayerCharacter_741350.h and skyrim_shared/world/TESWorldSpace_1bbc80.h, labelled there
 // __declspec, a_cell, a_arg, a_arg1, a_arg2, cell: GUESS(low)
 #pragma once
 

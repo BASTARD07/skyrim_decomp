@@ -21,7 +21,8 @@
 // a_quest, a_topic, a_topicInfo, a_speaker, a_neverSaid, a_skipSubtype, a_flag, a_target, a_size, a_unk18, a_unk20, a_unk28, unk04, unk20, unk30, unkB9: GUESS(low)
 // MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
 // parentTopic: GUESS(low); the community header has that name for the member at 38
-// a_list, a_clearGreeting, unk16, unk38, BSString::data, BSString::size, BSString::capacity: GUESS(low)
+// a_list, a_clearGreeting, unk16, unk38: GUESS(low)
+// BSString::_data, BSString::_size, BSString::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, g_player3230778: from skyrim_shared/actors/PlayerCharacter_741350.h, labelled there
 // Actor, BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink, MemoryManager, ObjectRefHandle, RefPtr17ebe0, TESForm, TESObjectREFR, Allocate, Instance, AsActor, Function300c30, Function300c60, UpdateInDialogue: from the included headers, labelled there
 // guard, speakerPointer, ref, chosen, last, topicInfo, response, node, topic, said, list: GUESS(low)
@@ -44,9 +45,9 @@ class BSString
 public:
     ~BSString();  // callee at 0x10d6a0
 
-    char*         data;      // 00
-    std::uint16_t size;      // 08
-    std::uint16_t capacity;  // 0A
+    char*         _data;      // 00
+    std::uint16_t _size;      // 08
+    std::uint16_t _capacity;  // 0A
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 

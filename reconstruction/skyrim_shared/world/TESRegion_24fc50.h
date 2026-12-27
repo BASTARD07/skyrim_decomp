@@ -10,12 +10,12 @@
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk4C: GUESS(low)
 // TESRegionDataManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataManager::LoadRegionData, TESRegionPointList::Load, TESRegionPointList::SetCount, TESRegionPointList::Validate, TESRegion::IsBorderRegion, kBorderRegionBit: GUESS(low)
+// TESRegionDataManager::LoadRegionData, TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, kBorderRegionBit: GUESS(low)
 // TESRegionPointList::TESRegionPointList: GUESS(low)
 // a_ownsPointMemory, a_count, a_rebuild, a_region, a_size, Slot*: GUESS(low)
-// TESFile: from the included forms/TESFile_262b20.h, labelled there
+// TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESDataHandler, TESWorldSpace, dataHandler, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
-// a_item, type, chunk, context, buffer, editorID, worldID, node, a_set: GUESS(low)
+// a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -50,9 +50,9 @@ public:
 
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
-    void Load(TESFile* a_mod);              // callee at 0x259ae0
+    void LoadPoints(TESFile* a_mod);        // callee at 0x259ae0
     void SetCount(std::uint32_t a_count);   // callee at 0x259d50
-    bool Validate(bool a_rebuild);          // callee at 0x25ab40
+    bool ValidateOutline(bool a_rebuild);   // callee at 0x25ab40
 
     void*         lastScaleResult;      // 10
     bool          ownsPointMemory;      // 18
