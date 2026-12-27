@@ -5,10 +5,10 @@
 // 0x9b46e0 Owner9b5c20::GetStrings9b46e0
 // CI hash: 0x9b4500 ?GetStrings9b4500@Owner9b5c20@@QEAA_NIIAEAVBSFixedString@@0@Z
 // CI hash: 0x9b46e0 ?GetStrings9b46e0@Owner9b5c20@@QEAA_NIIAEAVBSFixedString@@0@Z
-// inner, hasValue, found, guard: GUESS(low)
+// inner, value, hasValue, found, guard: GUESS(low)
 // BSSpinLockGuard, BSFixedString, Copy, ClassTypeLeaf545380, QClassType: from bscore/BSSpinLockGuard_14b8dd0.h, bscore/BSFixedString.h and unmapped/leaves/ClassTypeLeaf545380.h, labelled there
-// Owner9b5c20, Value9b7a00, Value9b8f50, table70, lockA0, first, second, a_key, a_subKey, a_first, a_second, value, unk08, unk10: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
-// FindShared9b40a0, FindShared9b4500: from unmapped/support/Owner9b5c20_9b40a0.h and Owner9b5c20_9b4500.h, labelled there
+// Owner9b5c20, Value9b7a00, Value9b8f50, table70, lockA0, first, second, a_key, a_subKey, a_first, a_second, unk08, unk10: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
+// FindShared9b40a0: from unmapped/support/Owner9b5c20_9b40a0.h, labelled there
 // Adapted bodies: Owner9b5c20::GetStrings9b4500 and Owner9b5c20::GetStrings9b46e0, from 0x9b40a0 (Owner9b5c20::GetStrings9b40a0).
 #include "Owner9b5c20_9b4500.h"
 

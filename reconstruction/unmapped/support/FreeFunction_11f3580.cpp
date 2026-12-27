@@ -6,7 +6,6 @@
 // CI hash: 0x11f3580 ?Function11f3580@@YAIPEAPEAUOwner_11f5e60@@PEB_KPEAX22@Z
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // obj, guard, scope, result: GUESS(low)
-// Labels: FreeFunction_11f3580.h.
 // Adapted bodies: Function11f3580, from 0x11f5e60 (Function11f5e60).
 #include "FreeFunction_11f3580.h"
 

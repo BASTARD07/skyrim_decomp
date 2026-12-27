@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: written from the pinned image listing; the start and the end of Read are adapted, the rest is original.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x135a400 GetCuratedListRequest_135a400::Read

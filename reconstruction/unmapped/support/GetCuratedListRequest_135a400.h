@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
+// Source exposure: mixed (the pinned image listing; leaves/GuardedDestroyCallbacks.h, unmapped/support/FreeFunction_13ffb50.h, ReplyRequest.h and StdAllocator.h, which carry their own credits).
 // Code origin: original reconstruction written from the pinned image listing; the request, response and owner classes are those of ReplyRequest.h.
 // SPDX-License-Identifier: CC0-1.0
 // GetCuratedListRequest_135a400: GUESS(low); after the message that Read logs, which names a GetCuratedListRequest
 // ListEntryKind_135a400, Content, Bundle, Collection, ListEntry_135a400, ListEntry_135a400::kind, ListEntry_135a400::order, OrderedCuratedList_135a400, entries: GUESS(low)
 // Function135abf0, Text_1af52a0: GUESS(low) STANDIN; named by address
 // GuardedDestroyCallbacks, Destroy1358cc0: from leaves/GuardedDestroyCallbacks.h, labelled there
-// CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50: from unmapped/support/FreeFunction_13ffb50.h, labelled there
-// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read: from unmapped/support/ReplyRequest.h, labelled there
+// CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
+// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, AsHttpResponse, Function133fbb0, Get, IsError, JsonMessage, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
-// a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, order, result, state, value: GUESS(low) STANDIN; placeholder names
+// a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, result, state, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
