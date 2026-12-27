@@ -6,6 +6,8 @@
 // BSAudioManager_cca730::Shutdown, BSAudioManager_cca730::~BSAudioManager_cca730, SoundRecord_cca730, MessagePool_cca730, SoundTable_cca730, TableBody_cd2420, TableBody_cd24e0, TableBody_cd1a50, TableBody_cd25a0, SoundList_cd2320, AudioService_cca730, Clear_cd1a50, DestroyEntry_cd34f0, StopAudio_cd6840, g_audioManager_3273930, g_audioService_3273938, g_messagePool_3273928, head, next, record, a_destroy, a_release, a_entry, unk00, unkF8, unk108, unk110, unk140, unk148, i, Body, body: GUESS(low)
 // TableBody_cd1a50::capacity, TableBody_cd1a50::freeCount, TableBody_cd1a50::goodCount, TableBody_cd1a50::sentinel, TableBody_cd1a50::entries, TableBody_cd1a50::unk18: GUESS(low); after the record's BSTScatterTable fields from its offset 8 (_capacity, _free, _good, _sentinel, the allocator's _entries)
 // AutoMemContext, BSFixedString: declared and labelled in the included bscore/AutoMemContext.h and bscore/BSFixedString.h
+// BSSoundMessage, RemoveHead, SwapContents, size, bottomless, top, lastUpdateTime: CRASHLOGGER_PDB(59818@2026.10.24)
+// DrainMessages, DispatchMessage, FinishMessage, Empty, Push, Pop, tail, a_other, a_message: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -38,20 +40,34 @@ struct MessagePool_cca730
     SoundRecord_cca730* head;  // 00
 };
 
+class BSSoundMessage;
+
 class SoundMessageList_cca730
 {
 public:
+    // Starts with no queued messages.
+    SoundMessageList_cca730() : head(nullptr), tail(nullptr) {}
     ~SoundMessageList_cca730();  // callee at 0xcd4c50, declared only
 
-    std::uint64_t unk00[2];  // 00
+    bool Empty() const;  // callee at 0xcd34b0
+    BSSoundMessage* RemoveHead();  // callee at 0xcd4d50
+    void SwapContents(SoundMessageList_cca730& a_other);  // callee at 0xcd4e70
+
+    BSSoundMessage* head;  // 00
+    BSSoundMessage* tail;  // 08
 };
 
 class SoundMessageStack_cca730
 {
 public:
+    void Push(BSSoundMessage*& a_message);  // callee at 0xcd50a0
+    BSSoundMessage* Pop();  // callee at 0xcd5130
     ~SoundMessageStack_cca730();  // callee at 0xcd4fa0, declared only
 
-    std::uint64_t unk00[3];  // 00
+    std::uint32_t size;  // 00
+    bool bottomless;  // 04
+    BSSoundMessage* top;  // 08
+    std::uint32_t lastUpdateTime;  // 10
 };
 
 // The table bodies; each destructor gives the entries and the storage back.
@@ -119,6 +135,9 @@ class BSAudioManager_cca730
 {
 public:
     static void Shutdown();
+    void DrainMessages();
+    int DispatchMessage(BSSoundMessage* a_message);  // callee at 0xccdc90
+    void FinishMessage(BSSoundMessage* a_message);  // callee at 0xccff00
 
     ~BSAudioManager_cca730()
     {
@@ -131,7 +150,7 @@ public:
     }
 
     std::uint32_t frontQueue;  // 000
-    std::uint32_t backQueue;  // 004
+    std::int32_t backQueue;  // 004
     SoundMessageList_cca730* messageQueues[2];  // 008
     SoundMessageStack_cca730* freeMessages;  // 018
     SoundMessageStack_cca730* processedMessages;  // 020

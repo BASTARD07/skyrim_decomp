@@ -9,6 +9,8 @@
 // bhkShapeCinfo, bhkConvexShapeCinfo, bhkCapsuleShapeCinfo, bhkBoxShapeCinfo, bhkConvexTransformShapeCinfo, bhkConvexTranslateShapeCinfo, bhkConvexVerticesShapeCinfo, bhkCylinderShapeCinfo, bhkTriangleShapeCinfo, bhkPlaneShapeCinfo, bhkBvTreeShapeCinfo, bhkMoppBvTreeShapeCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BuildTree, a_collection, a_option: GUESS(low)
 // a_first, a_second, a_radius: GUESS(low)
+// SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); old address suffix omitted
+// a_stream: GUESS(low)
 #pragma once
 
 #include "bhkRigidBody_10568d0.h"
@@ -56,6 +58,8 @@ public:
 class bhkConvexShape : public bhkSphereRepShape
 {
 public:
+    void SaveBinary(NiStream& a_stream) override;  // 1B, callee at 0x1083c90
+
     // Count the new convex wrapper.
     bhkConvexShape() { ++objectCount; }
     ~bhkConvexShape() override;
@@ -152,6 +156,8 @@ public:
 class bhkConvexVerticesShape : public bhkConvexShape
 {
 public:
+    void SaveBinary(NiStream& a_stream) override;  // 1B, compared at 0x10ae9a0
+
     bhkConvexVerticesShape();  // callee at 0x10af580
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
