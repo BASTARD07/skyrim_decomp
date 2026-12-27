@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSShaderResourceManager, IRendererResourceManager: EXE_RTTI
 // IRendererResourceManager::~IRendererResourceManager, BSShaderResourceManager::~BSShaderResourceManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// 1582090, 1582070, 1582100, 1582120, 1582140, 1582180, 1582160, 15821c0, 15821a0, 1582250, 1582270, 1582290, 15822b0, 1582390, 1582470, 15824b0, 15824c0, 15824d0, 15824e0, 1582570, 1582550, 1582600, 1582620, 1582640, 1582660, 1582680, 15826f0, 1582710, 1582730, 1582760, 15827a0, 15827c0, 1582870, 1582890, 15828b0, 15828c0, 15828d0, 15829a0, 15829c0, IndexRecord15822b0, IndexRecord1582390, ResourceRequest1582680, LookupSource, BSShaderProperty, g_obj17c70f0: GUESS(low)
+// 1582090, 1582070, 1582100, 1582120, 1582140, 1582180, 1582160, 15821c0, 15821a0, 1582250, 1582270, 1582290, 15822b0, 1582390, 1582470, 15824b0, 15824c0, 15824d0, 15824e0, 1582570, 1582550, 1582600, 1582620, 1582640, 1582660, 1582680, 15826f0, 1582710, 1582730, 1582760, 15827a0, 15827c0, 1582870, 1582890, 15828b0, 15828c0, 15828d0, 15829a0, 15829c0, IndexRecord15822b0, IndexRecord1582390, ResourceRequest1582680, LookupSource, BSShaderProperty, g_obj17c70f0, Function17c70f0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -103,5 +103,7 @@ public:
     void Function15829a0() override;
     void Function15829c0() override;
 };
+
+void Function17c70f0();
 
 extern BSShaderResourceManager g_obj17c70f0;

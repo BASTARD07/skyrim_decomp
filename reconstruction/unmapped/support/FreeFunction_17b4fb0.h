@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpConstraintListener, bhkConstraintDisabler: EXE_RTTI
 // hkpConstraintListener, hkpConstraintListener__VFTable, hkpConstraintInstance, hkpConstraintBrokenEvent, hkpConstraintRepairedEvent, constraintAddedCallback, constraintRemovedCallback, constraintDeletedCallback, constraintViolatedCallback, constraintBreakingCallback, constraintRepairedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpConstraintListener::~hkpConstraintListener, bhkConstraintDisabler::~bhkConstraintDisabler, bhkConstraintDisabler::constraintAddedCallback, g_obj17b4fb0: GUESS(low)
+// hkpConstraintListener::~hkpConstraintListener, bhkConstraintDisabler::~bhkConstraintDisabler, bhkConstraintDisabler::constraintAddedCallback, g_obj17b4fb0, Function17b4fb0: GUESS(low)
 #pragma once
 
 struct hkpConstraintInstance;
@@ -32,5 +32,7 @@ public:
     void constraintAddedCallback(hkpConstraintInstance* a_constraint) override;
 };
 }
+
+void Function17b4fb0();
 
 extern bhkConstraintDisabler g_obj17b4fb0;

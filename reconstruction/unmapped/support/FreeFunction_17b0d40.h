@@ -4,7 +4,7 @@
 // hkBaseObject, hkReferencedObject, InternedStringRefCounted: EXE_RTTI
 // hkReferencedObject, hkClass, hkStatisticsCollector, memSizeAndFlags, referenceCount, unknown0C, GetClassType, CalcContentStatistics: CRASHLOGGER_PDB(59818@2026.10.24)
 // InternedStringRefCounted::~InternedStringRefCounted: CRASHLOGGER_PDB(59818@2026.10.24)
-// unknown10, g_obj17b0d40: GUESS(low)
+// unknown10, g_obj17b0d40, Function17b0d40: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -42,5 +42,7 @@ public:
 };
 }
 static_assert(sizeof(InternedStringRefCounted) == 0x18, "InternedStringRefCounted size");
+
+void Function17b0d40();
 
 extern InternedStringRefCounted g_obj17b0d40;

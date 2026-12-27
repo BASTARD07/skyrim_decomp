@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CompactingStore::MoveCallback, CompactingStore::NoopMoveCallback: EXE_RTTI
 // CompactingStore::NoopMoveCallback::~NoopMoveCallback: CRASHLOGGER_PDB(59818@2026.10.24)
-// CompactingStore::MoveCallback::Move, CompactingStore::NoopMoveCallback::Move, g_obj17b10a0: GUESS(low)
+// CompactingStore::MoveCallback::Move, CompactingStore::NoopMoveCallback::Move, g_obj17b10a0, Function17b10a0: GUESS(low)
 #pragma once
 
 namespace CompactingStore
@@ -22,5 +22,7 @@ public:
     ~NoopMoveCallback() override {}
 };
 }
+
+void Function17b10a0();
 
 extern CompactingStore::NoopMoveCallback g_obj17b10a0;
