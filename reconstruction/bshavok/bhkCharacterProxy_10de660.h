@@ -4,7 +4,7 @@
 // bhkCharacterProxy: EXE_RTTI STANDIN; the declaration of bhkCharProxyController_1098e90.h lacks the constructor and the clone
 // instanceCount: GUESS(low)
 // ignoredCollisionStartCollector: GUESS(low); as named in bhkCharProxyController_1098e90.h
-// bhkCharacterPointCollector: EXE_RTTI STANDIN; bshavok/bhkCharacterPointCollector_10dd3d0.h cannot be included here, it and NiObject.h both define NiRefObject
+// bhkCharacterPointCollector: EXE_RTTI STANDIN; the class of bshavok/bhkCharacterPointCollector_10dd3d0.h, which cannot be included here: it and NiObject.h both define NiRefObject
 // other, earlyOutDistance, hits, a_other: GUESS(low); as in bshavok/bhkCharacterPointCollector_10dd3d0.h
 // table, unk0C, storage, arrayData, arrayCapacity, unk234, arraySize, unk23C: GUESS(low)
 // hkArray: from bshavok/hkArray.h, labelled there
@@ -26,7 +26,7 @@ public:
     float                       earlyOutDistance;  // 008
     std::uint32_t               unk0C;             // 00C
     hkArray<void*>              hits;              // 010
-    std::uint64_t               storage[0x40];     // 020, taken to be room for the first contacts (a guess)
+    std::uint64_t               storage[0x40];     // 020, the storage of the first contacts, as in the merged header
     bhkCharacterPointCollector* other;             // 220
     void*                       arrayData;         // 228
     std::uint32_t               arrayCapacity;     // 230

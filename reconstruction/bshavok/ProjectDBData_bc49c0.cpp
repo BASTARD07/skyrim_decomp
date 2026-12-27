@@ -8,7 +8,8 @@
 // Adapted bodies: BShkbHkxDB::DBData::DBData, the body of 0xbc4510 from the merged bssystem/DBData_bc4510.cpp (that file carries the MIT line for its CommonLibSSE-NG declarations; the body is the project's reconstruction); no other
 #include "ProjectDBData_bc49c0.h"
 
-// Starts the record of a project with empty lists and texts.
+// Starts the record of a project. The lists and the texts start through their own constructors; the plain pointers and
+// one number are set to zero here.
 BShkbHkxDB::ProjectDBData::ProjectDBData() :
     unk98(nullptr),
     unkC8(nullptr),

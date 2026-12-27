@@ -68,7 +68,9 @@ struct KindD0_bc49c0;
 struct KindE8_bc49c0;
 struct Kind130_bc49c0;
 
-// The body of the merged constructor (bssystem/DBData_bc4510.cpp), inline here because this constructor contains it.
+// Starts the loader part; the pointer that the record adds to it is empty.
+// NOTE: this is 0xbc4510, which bssystem/DBData_bc4510.cpp compares; it is repeated here because that unit keeps the
+// body in its .cpp.
 inline BShkbHkxDB::DBData::DBData() :
     hkLoader(),
     unk20(nullptr)

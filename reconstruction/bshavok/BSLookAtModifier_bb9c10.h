@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "hkbNode_b06940.h"
 

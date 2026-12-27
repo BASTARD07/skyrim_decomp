@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through NativeFunctionBase_a0b3b0.h, CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted from the merged bsscript/NativeFunctionBase_a0b3b0.h and checked against the pinned image listing.
+// Adapted bodies: the constructors of NativeFunction3 and NativeLatentFunction3, from NativeFunction2 and NativeLatentFunction1 of the merged bsscript/NativeFunctionBase_a0b3b0.h (the project's own reconstruction there; its MIT line is for CommonLibSSE-NG declarations); no other
 // SPDX-License-Identifier: CC0-1.0
-// BSScript, NativeFunction3, NativeLatentFunction3: EXE_RTTI
+// BSScript, NativeLatentFunction3: EXE_RTTI
+// NativeFunction3: EXE_RTTI STANDIN; the class of bsscript/NativeFunction3.h stands on another base and has no constructor
 // TESObjectREFR: EXE_RTTI; the template arguments of the owning class, as its RTTI records them
-// AutoMemContext: GUESS(low)
-// Stub, _stub: GUESS(low); as in NativeFunctionBase_a0b3b0.h
-// a_fnName, a_className, a_callback, a_vm: GUESS(low)
-// NativeFunctionBase, NF_util, IsStatic, GetRawType, kNativeFunctionContext, BSTSmartPointer, IVirtualMachine, _isLatent, _retType, entries, get, type, value: from bsscript/NativeFunctionBase_a0b3b0.h, labelled there
-// Base, R, A0, A1, A2, context: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// Stub, _stub, a_fnName, a_className, a_callback, a_vm, Base, R, A0, A1, A2, context: GUESS(low); as in bsscript/NativeFunctionBase_a0b3b0.h
+// NativeFunctionBase, NF_util, IsStatic, GetRawType, kNativeFunctionContext, BSTSmartPointer, IVirtualMachine, _isLatent, _retType, _descTable, entries, get, type, value: from bsscript/NativeFunctionBase_a0b3b0.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -18,7 +18,8 @@ class TESObjectREFR;
 
 namespace BSScript
 {
-    // The three-argument member of the family of NativeFunctionBase_a0b3b0.h.
+    // Binds a native callback with three arguments, as NativeFunction1 and NativeFunction2 of NativeFunctionBase_a0b3b0.h
+    // do for one and two.
     template <class Base, class R, class A0, class A1, class A2>
     class NativeFunction3 : public NF_util::NativeFunctionBase
     {
@@ -40,7 +41,9 @@ namespace BSScript
         Stub _stub;  // 50
     };
 
-    // The same for a function that returns to the script later.
+    // The same for a function that returns to the script later. Its callback returns bool, whether the work was started,
+    // so the class is made from the binding of a callback that returns bool (as NativeLatentFunction1 of
+    // NativeFunctionBase_a0b3b0.h is).
     template <class Base, class R, class A0, class A1, class A2>
     class NativeLatentFunction3 : public NativeFunction3<Base, bool, A0, A1, A2>
     {
@@ -48,6 +51,7 @@ namespace BSScript
         NativeLatentFunction3(const char* a_fnName, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
             NativeFunction3<Base, bool, A0, A1, A2>(a_fnName, a_className, a_callback, a_vm)
         {
+            // what the script gets in the end is not the bool of the callback but an R
             this->_retType = GetRawType<R>(a_vm.get());
             this->_isLatent = true;
         }
