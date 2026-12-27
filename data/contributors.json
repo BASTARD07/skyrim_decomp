@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8000,
-      "matched_bytes": 538587
+      "verified_matches": 8019,
+      "matched_bytes": 546828
     },
     "bastard07": {
       "handle": "bastard07",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4838,
-      "matched_bytes": 1556876
+      "verified_matches": 4880,
+      "matched_bytes": 1577042
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -493,8 +493,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 190,
-      "matched_bytes": 2695
+      "verified_matches": 238,
+      "matched_bytes": 3857
     }
   }
 }

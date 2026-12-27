@@ -23,6 +23,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/3e6b80/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached the count, widened the index, hoisted the entries and tried a while loop. Moved the count reset inside the storage check."
+      ],
+      "still_differs": "The search keeps a second offset instead of using the index directly. Cleanup agrees after alignment.",
+      "suspected_cause": "Different loop strength reduction. Look for a shared array search definition.",
+      "best_similarity": 75.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

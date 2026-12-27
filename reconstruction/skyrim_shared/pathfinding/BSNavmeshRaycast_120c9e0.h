@@ -4,6 +4,7 @@
 // Adapted bodies: none; the filters are written from the pinned image listing
 // TriangleFlag, TriangleFlag::kNoLargeCreatures, TriangleFlag::kPreferred: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kWater, IsClosedToLargeCreatures, IsWater, IsLedgeUp, CrossingOptions120c9e0, isLarge, canSwim, canWalk, CanEnter, CrossingFilter120c9e0, neighbour, options, a_triangle, a_info: GUESS(low)
+// isOpen: GUESS(low)
 // BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, canTraverse, Cast, EDGE_EXTRA_INFO_TYPE, FindMatchingEdgeFunctorUseHandles, flags, GetTriangle, info, kLedgeUp, matchEdge, navmesh, result, to, triangle, type: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 #pragma once
 
@@ -62,13 +63,8 @@ public:
     bool operator()(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeHandle& to, const BSNavmeshEdgeExtraInfo* info) const
     {
         const BSNavmeshTriangle* neighbour = to.navmesh->GetTriangle(to.triangle);
-        if (!neighbour) {
-            return false;
-        }
-        if (IsLedgeUp(info)) {
-            return false;
-        }
-        return options.CanEnter(*neighbour);
+        const bool isOpen = neighbour && !IsLedgeUp(info);
+        return isOpen && options.CanEnter(*neighbour);
     }
 
     CrossingOptions120c9e0 options;  // 0
