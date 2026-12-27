@@ -12,7 +12,35 @@
 void ASGCReleasedd15af0::ReleaseChildren(GASRefCountCollector* a_collector)
 {
     GASObject::ReleaseChildren(a_collector);
-    ReleaseChildd15af0(child68, a_collector);
-    ReleaseChildd15af0(child70, a_collector);
+    if (GCNode* const child = child68) {
+        --child->refCount;
+        if ((child->refCount & GCNode::kCountMask) == 0) {
+            a_collector->Finalizecf6f90(child);
+            const std::uint32_t refCount = child->refCount | GCNode::kVisited;
+            child->refCount = refCount;
+            if (!child->InRing(refCount)) {
+                child->LinkBeforeRoot(a_collector);
+                a_collector->root = child;
+                child->refCount |= GCNode::kInRing;
+            }
+        } else {
+            child->Releasecf6c80();
+        }
+    }
+    if (GCNode* const child = child70) {
+        --child->refCount;
+        if ((child->refCount & GCNode::kCountMask) == 0) {
+            a_collector->Finalizecf6f90(child);
+            const std::uint32_t refCount = child->refCount | GCNode::kVisited;
+            child->refCount = refCount;
+            if (!child->InRing(refCount)) {
+                child->LinkBeforeRoot(a_collector);
+                a_collector->root = child;
+                child->refCount |= GCNode::kInRing;
+            }
+        } else {
+            child->Releasecf6c80();
+        }
+    }
     table.Released159d0(a_collector);
 }
