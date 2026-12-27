@@ -1,22 +1,27 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_aac9a0.h and skyrim_shared/pathfinding/PathingTaskData_11f3fc0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bssystem/DBData_bc4510.h and bscore/BSTArray_ce0a20.h, the sources named there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: written from the pinned image listing; the two parts of the array members are those of the merged unit 0x11f3fc0 (skyrim_shared/pathfinding/PathingTaskData_11f3fc0.h).
-// BShkbHkxDB, DBData, ProjectDBData: EXE_RTTI
-// Bases left out: DBData (hkLoader); its list of loaded objects stands in DBData here
-// CountedPointer_bc49c0, Array_bc49c0, Tag28_bc49c0, Tag40_bc49c0, Tag58_bc49c0, Tag70_bc49c0, TagD0_bc49c0, TagE8_bc49c0, Tag100_bc49c0, Tag130_bc49c0, Zero_bc49c0, Tag, Lead, unk00, unk70, unkD0, value, Text_bc49c0, EventText_bc49c0, Pointer_bc49c0, kText_20c5a54, kText_207e580, loadedData, unk20, unk28, unk40, unk58, unk60, unk6C, unk88, unk90, unk98, unkA0, unkA8, unkAC, unkB8, unkC0, unkC8, unkD0, unkE8, unk100, unk118, unk120, unk128, unk130, unk148, unk150, unk158, unk160, unk168, unk16C, unk170, unk178, data, size, text, ptr: GUESS(low); offsets are from the listing
+// Code origin: written from the pinned image listing; the loader base and the database record are main's (bssystem/DBData_bc4510.h).
+// BShkbHkxDB, ProjectDBData: EXE_RTTI STANDIN; the members are guessed from what the constructor sets
+// CountedPointer_bc49c0, Text_bc49c0, EventText_bc49c0, Item28_bc49c0, Item40_bc49c0, Item58_bc49c0, Item70_bc49c0, ItemD0_bc49c0: GUESS(low) STANDIN
+// ItemE8_bc49c0, Item100_bc49c0, Item130_bc49c0: GUESS(low) STANDIN
+// kText_20c5a54, kText_207e580, Lead, Element, data, size, text, unk00, unk28, unk40, unk58, unk6C, unk70, unk88, unk90, unk98, unkA0, unkB8: GUESS(low)
+// unkC0, unkC8, unkD0, unkE8, unk100, unk118, unk120, unk128, unk130, unk148, unk150, unk158, unk160, unk168, unk16C, unk170, unk178: GUESS(low)
+// BShkbHkxDB::DBData, hkLoader, DBData, unk20: from bssystem/DBData_bc4510.h, labelled there
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include <cstdint>
 
-#include "hkReferencedObject_aac9a0.h"
-#include "skyrim_shared/pathfinding/PathingTaskData_11f3fc0.h"
+#include "bscore/BSTArray_ce0a20.h"
+#include "bssystem/DBData_bc4510.h"
 
 extern const char kText_20c5a54[];
 extern const char kText_207e580[];
 
-// An array of the game with a pointer and a count behind a lead that the constructor leaves alone; the lead and the tag differ per member.
+// An array whose kind is not identified: a pointer and a count behind some words that the constructor leaves alone.
+// Lead is the number of those words; the element type only tells one kind of array from another.
 #pragma pack(push, 4)
-template <class Tag, std::size_t Lead>
+template <std::size_t Lead, class Element>
 struct CountedPointer_bc49c0
 {
     CountedPointer_bc49c0() :
@@ -26,23 +31,12 @@ struct CountedPointer_bc49c0
     ~CountedPointer_bc49c0();
 
     std::uint32_t unk00[Lead];  // 00
-    void*         data;         // after the lead
+    Element*      data;         // after the lead
     std::uint32_t size;         // after data
 };
 #pragma pack(pop)
 
-// An engine array whose two parts have constructors of their own; the tag tells the members apart.
-template <class Tag>
-struct Array_bc49c0 : TaskArrayHeap, TaskArrayCount
-{
-    Array_bc49c0() :
-        TaskArrayHeap(),
-        TaskArrayCount()
-    {}
-    ~Array_bc49c0();
-};
-
-// A text member that starts as the game's first empty text.
+// A text that starts as the game's first empty text; the string class is not identified.
 struct Text_bc49c0
 {
     Text_bc49c0() :
@@ -52,7 +46,7 @@ struct Text_bc49c0
     const char* text;  // 00
 };
 
-// A text member that starts as the game's second empty text.
+// A text that starts as the game's second empty text.
 struct EventText_bc49c0
 {
     EventText_bc49c0() :
@@ -62,66 +56,57 @@ struct EventText_bc49c0
     const char* text;  // 00
 };
 
-struct Pointer_bc49c0
-{
-    Pointer_bc49c0() :
-        ptr(nullptr)
-    {}
+// The elements of the arrays are not identified; each array has its own.
+struct Item28_bc49c0;
+struct Item40_bc49c0;
+struct Item58_bc49c0;
+struct Item70_bc49c0;
+struct Item100_bc49c0;
+struct ItemD0_bc49c0;
+struct ItemE8_bc49c0;
+struct Item130_bc49c0;
 
-    void* ptr;  // 00
-};
-
-struct Zero_bc49c0
-{
-    Zero_bc49c0() :
-        value(0)
-    {}
-
-    std::uint32_t value;  // 00
-};
+// The body of the merged constructor (bssystem/DBData_bc4510.cpp), inline here because this constructor contains it.
+inline BShkbHkxDB::DBData::DBData() :
+    hkLoader(),
+    unk20(nullptr)
+{}
 
 namespace BShkbHkxDB
 {
-    class DBData : public hkReferencedObject
-    {
-    public:
-        hkArray<void*> loadedData;  // 10
-        Pointer_bc49c0 unk20;       // 20
-    };
-
     class ProjectDBData : public DBData
     {
     public:
         ProjectDBData();  // compared: 0xbc49c0
         ~ProjectDBData() override;
 
-        Array_bc49c0<struct Tag28_bc49c0>              unk28;   // 28
-        Array_bc49c0<struct Tag40_bc49c0>              unk40;   // 40
-        CountedPointer_bc49c0<struct Tag58_bc49c0, 2>  unk58;   // 58
-        std::uint32_t                                  unk6C;   // 6C
-        CountedPointer_bc49c0<struct Tag70_bc49c0, 3>  unk70;   // 70
-        Text_bc49c0                                    unk88;   // 88
-        std::uint64_t                                  unk90;   // 90
-        Pointer_bc49c0                                 unk98;   // 98
-        CountedPointer_bc49c0<struct Tag70_bc49c0, 3>  unkA0;   // A0
-        Text_bc49c0                                    unkB8;   // B8
-        std::uint64_t                                  unkC0;   // C0
-        Pointer_bc49c0                                 unkC8;   // C8
-        Array_bc49c0<struct TagD0_bc49c0>              unkD0;   // D0
-        Array_bc49c0<struct TagE8_bc49c0>              unkE8;   // E8
-        CountedPointer_bc49c0<struct Tag100_bc49c0, 3> unk100;  // 100
-        EventText_bc49c0                               unk118;  // 118
-        std::uint64_t                                  unk120;  // 120
-        Pointer_bc49c0                                 unk128;  // 128
-        Array_bc49c0<struct Tag130_bc49c0>             unk130;  // 130
-        Pointer_bc49c0                                 unk148;  // 148
-        Pointer_bc49c0                                 unk150;  // 150
-        Pointer_bc49c0                                 unk158;  // 158
-        Pointer_bc49c0                                 unk160;  // 160
-        Zero_bc49c0                                    unk168;  // 168
-        std::uint32_t                                  unk16C;  // 16C
-        Pointer_bc49c0                                 unk170;  // 170
-        Pointer_bc49c0                                 unk178;  // 178
+        BSTArray<Item28_bc49c0*, BSTArrayHeapAllocator> unk28;  // 28
+        BSTArray<Item40_bc49c0*, BSTArrayHeapAllocator> unk40;  // 40
+        CountedPointer_bc49c0<2, Item58_bc49c0>         unk58;  // 58
+        std::uint32_t                                   unk6C;  // 6C
+        CountedPointer_bc49c0<3, Item70_bc49c0>         unk70;  // 70
+        Text_bc49c0                                     unk88;  // 88
+        std::uint64_t                                   unk90;  // 90
+        void*                                           unk98;  // 98
+        CountedPointer_bc49c0<3, Item70_bc49c0>         unkA0;  // A0
+        Text_bc49c0                                     unkB8;  // B8
+        std::uint64_t                                   unkC0;  // C0
+        void*                                           unkC8;  // C8
+        BSTArray<ItemD0_bc49c0*, BSTArrayHeapAllocator> unkD0;  // D0
+        BSTArray<ItemE8_bc49c0*, BSTArrayHeapAllocator> unkE8;  // E8
+        CountedPointer_bc49c0<3, Item100_bc49c0>        unk100;  // 100
+        EventText_bc49c0                                unk118;  // 118
+        std::uint64_t                                   unk120;  // 120
+        void*                                           unk128;  // 128
+        BSTArray<Item130_bc49c0*, BSTArrayHeapAllocator> unk130;  // 130
+        void*                                           unk148;  // 148
+        void*                                           unk150;  // 150
+        void*                                           unk158;  // 158
+        void*                                           unk160;  // 160
+        std::uint32_t                                   unk168;  // 168
+        std::uint32_t                                   unk16C;  // 16C
+        void*                                           unk170;  // 170
+        void*                                           unk178;  // 178
     };
     static_assert(sizeof(ProjectDBData) == 0x180, "BShkbHkxDB::ProjectDBData size");
 }

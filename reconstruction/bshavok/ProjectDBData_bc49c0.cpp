@@ -10,6 +10,15 @@
 
 // Starts the record of a project with empty lists and texts.
 BShkbHkxDB::ProjectDBData::ProjectDBData() :
-    DBData()
+    unk98(nullptr),
+    unkC8(nullptr),
+    unk128(nullptr),
+    unk148(nullptr),
+    unk150(nullptr),
+    unk158(nullptr),
+    unk160(nullptr),
+    unk168(0),
+    unk170(nullptr),
+    unk178(nullptr)
 {
 }

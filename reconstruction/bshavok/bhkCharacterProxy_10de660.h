@@ -1,29 +1,46 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through bhkAngularDashpotAction_10bc980.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bhkAngularDashpotAction_10bc980.h and hkArray.h, the sources named there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x10df110 (bshavok/bhkCharacterRigidBody_10df110.cpp) and written from the pinned image listing.
-// bhkCharacterProxy: EXE_RTTI STANDIN; only what this function needs is declared
-// ProxyState_10de660, unk00, unk20, a_owner, instanceCount: GUESS(low); offsets and sizes are from the listing
+// bhkCharacterProxy: EXE_RTTI STANDIN; the declaration of bhkCharProxyController_1098e90.h lacks the constructor and the clone
+// instanceCount: GUESS(low)
+// ignoredCollisionStartCollector: GUESS(low); as named in bhkCharProxyController_1098e90.h
+// bhkCharacterPointCollector: EXE_RTTI STANDIN; bshavok/bhkCharacterPointCollector_10dd3d0.h cannot be included here, it and NiObject.h both define NiRefObject
+// other, earlyOutDistance, hits, a_other: GUESS(low); as in bshavok/bhkCharacterPointCollector_10dd3d0.h
+// table, unk0C, storage, arrayData, arrayCapacity, unk234, arraySize, unk23C: GUESS(low)
+// hkArray: from bshavok/hkArray.h, labelled there
 // bhkSerializable: from bshavok/bhkAngularDashpotAction_10bc980.h, labelled there
 // Adapted bodies: the form of the compared body, from the merged unit 0x10df110 (bshavok/bhkCharacterRigidBody_10df110.cpp)
 #pragma once
 
 #include "bhkAngularDashpotAction_10bc980.h"
+#include "hkArray.h"
 
-// The part of the proxy behind the settings record; only its constructor is called here.
-class ProxyState_10de660
+// The collector the proxy keeps; only its constructor is called here.
+class bhkCharacterPointCollector
 {
 public:
-    explicit ProxyState_10de660(void* a_owner);  // callee at 0x10dd3d0
+    explicit bhkCharacterPointCollector(bhkCharacterPointCollector* a_other);  // callee at 0x10dd3d0
 
-    std::uint8_t unk00[0x240];  // 00
+    void*                       table;             // 000
+    float                       earlyOutDistance;  // 008
+    std::uint32_t               unk0C;             // 00C
+    hkArray<void*>              hits;              // 010
+    std::uint64_t               storage[0x40];     // 020, room for the first contacts
+    bhkCharacterPointCollector* other;             // 220
+    void*                       arrayData;         // 228
+    std::uint32_t               arrayCapacity;     // 230
+    std::uint32_t               unk234;            // 234
+    std::uint32_t               arraySize;         // 238
+    std::uint32_t               unk23C;            // 23C
 };
+static_assert(sizeof(bhkCharacterPointCollector) == 0x240, "bhkCharacterPointCollector size");
 
 class bhkCharacterProxy : public bhkSerializable
 {
 public:
     // Counts one more instance.
     bhkCharacterProxy() :
-        unk20(nullptr)
+        ignoredCollisionStartCollector(nullptr)
     {
         ++instanceCount;
     }
@@ -32,7 +49,7 @@ public:
     void      Unk_2E(bhkCinfo* a_cinfo) override;                 // 2E
     bhkCinfo* Unk_2F(bool& a_created) override;                   // 2F
 
-    ProxyState_10de660 unk20;  // 20
+    bhkCharacterPointCollector ignoredCollisionStartCollector;  // 20
 
     static std::uint32_t instanceCount;
 };
