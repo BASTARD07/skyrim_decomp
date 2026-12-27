@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through FreeFunction_4bec80.h, labelled there).
+// Source exposure: mixed (f4_decomp sibling decompilation; the pinned image listing; through FreeFunction_4bec80.h, labelled there).
 // Code origin: adapted from those units, for the scratch-heap array.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

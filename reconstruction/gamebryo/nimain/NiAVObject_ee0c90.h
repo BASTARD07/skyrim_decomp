@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through gamebryo/nimain/NiNode.h, labelled there).
+// Source exposure: mixed (New Vegas sibling decompilation; the pinned image listing; through gamebryo/nimain/NiNode.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niavobject.cpp:1137

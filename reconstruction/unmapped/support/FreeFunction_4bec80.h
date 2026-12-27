@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through FreeFunction_4bebd0.h, labelled there).
+// Source exposure: mixed (f4_decomp sibling decompilation; the pinned image listing; through FreeFunction_4bebd0.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:15
