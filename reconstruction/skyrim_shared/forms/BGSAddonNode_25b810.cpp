@@ -25,6 +25,7 @@ bool BGSAddonNode::Load(TESFile* a_mod)
             AutoMemContext context(kFormTextContext);
             AutoScrapBuffer buffer(a_mod->GetChunkSize(), kScratchAlignment);
             char* const editorID = static_cast<char*>(buffer.QPtr());
+            // ReadData copies no more than the chunk holds; a chunk longer than the limit is cut off and ends in a zero.
             a_mod->ReadData(editorID, kEditorIDReadLimit);
             SetFormEditorID(editorID);
             break;
@@ -58,7 +59,7 @@ bool BGSAddonNode::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);
             }
-            soundFormID = soundID;  // the form id; the form is looked up later
+            soundFormID = soundID;  // the sound as the file names it
             break;
         }
         case kDNAM:
