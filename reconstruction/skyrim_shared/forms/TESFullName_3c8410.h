@@ -83,6 +83,7 @@ public:
     void InitializeDataComponent() override;                // 01
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    void LoadKeywords(TESFile* a_mod);                     // callee at 0x1d87b0
 
     BGSKeyword**  keywords;     // 08
     std::uint32_t numKeywords;  // 10
