@@ -13,15 +13,14 @@
 
 #include "StdVector1471500.h"
 
-// Steps of this vector that the image has as functions of their own. They are declared here so that they are called, and are
-// not written in this unit; the first is compared in std/StdVector1471500.
 // Kept as it was for the merged units that include this header; it is not the element of the vector below.
 struct StdVector1472650
 {
     std::uint8_t unk00[0x948];  // 00
 };
 
-template <>
-void std::vector<StdVector1471500, StdAllocator12dba20<StdVector1471500>>::_Reallocate_exactly(const std::size_t);  // callee at 0x1472300
-template <>
-void std::vector<StdVector1471500, StdAllocator12dba20<StdVector1471500>>::_Xlength();  // callee at 0x14723c0
+// Two steps of the vector below, which are not written in this unit; the first is compared in std/StdVector1471500.
+// noinline: the game has this member of the standard library out of line at 0x1472300, and reserve calls it there.
+template <> void std::vector<StdVector1471500, StdAllocator12dba20<StdVector1471500>>::_Reallocate_exactly(const std::size_t);  // callee at 0x1472300, declared only
+// noinline: the game has this member of the standard library out of line at 0x14723c0, and reserve calls it there.
+template <> void std::vector<StdVector1471500, StdAllocator12dba20<StdVector1471500>>::_Xlength();  // callee at 0x14723c0, declared only
