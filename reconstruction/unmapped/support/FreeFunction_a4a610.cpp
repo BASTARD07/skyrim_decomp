@@ -1,20 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, BGSLocation_a52050.h, IVirtualMachine.h, FreeFunction_a45d70.h, FreeFunction_a45d80.h, FreeFunction_a45d90.h, FreeFunction_a5d6d0.h, FreeFunction_a5d6e0.h, FreeFunction_a5d730.h, ObjectReference_a45f90.h, PapyrusObjectReference_a446e0.h, FreeFunction_a44e20.h, Ownera4f440_a4f440.h, FreeFunction_a45810.h, FreeFunction_a45830.h, FreeFunction_a45850.h, FreeFunction_a45870.h, FreeFunction_a45ca0.h, FreeFunction_a49760.h, FreeFunction_a5d6a0.h, FreeFunction_a5d710.h: labelled there.
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, FreeFunction_a45d70.h, FreeFunction_a45d80.h, FreeFunction_a45d90.h, FreeFunction_a5d6d0.h, FreeFunction_a5d6e0.h, FreeFunction_a5d730.h, ObjectReference_a45f90.h, PapyrusObjectReference_a446e0.h, FreeFunction_a44e20.h, Ownera4f440_a4f440.h, FreeFunction_a45810.h, FreeFunction_a45830.h, FreeFunction_a45850.h, FreeFunction_a45870.h, FreeFunction_a45ca0.h, FreeFunction_a49760.h, FreeFunction_a5d6a0.h, FreeFunction_a5d710.h: labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists.
+// Code origin: the registration is an original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; the three getters in the header are adapted from the units named in the Adapted bodies line.
 // 0xa4a610 RegisterObjectReferenceNatives
 // CI hash: 0xa4a610 ?RegisterObjectReferenceNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
-// Adapted bodies: none; Functiona45d70, Functiona45d80 and Functiona45d90 repeat the bodies of this project's bsscript/FreeFunction_a45d70.cpp, bsscript/FreeFunction_a45d80.cpp, bsscript/FreeFunction_a45d90.cpp.
+// Adapted bodies: Functiona45d70, Functiona45d80 and Functiona45d90, in the header, from the sources named there
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a4a610.h"
-
-// The packer of the locations that the commands of this script return: the instance that is matched at 0xa52050. It is compared in its own unit, not here.
-template BSScript::Variable BSScript::PackObject<BGSLocation>(BGSLocation* a_src, BSScript::IVirtualMachine& a_vm);
-// Where the reference stands: its first coordinate. It is compared in its own unit, not here.
-float Functiona45d70(NativeVMa45d70*, std::uint32_t, const NativeTargeta45d70* a_target) { return a_target->value54; }
-// Where the reference stands: its second coordinate. It is compared in its own unit, not here.
-float Functiona45d80(NativeVMa45d80*, std::uint32_t, const NativeTargeta45d80* a_target) { return a_target->value58; }
-// Where the reference stands: its third coordinate. It is compared in its own unit, not here.
-float Functiona45d90(NativeVMa45d90*, std::uint32_t, const NativeTargeta45d90* a_target) { return a_target->value5c; }
 
 // Binds 121 native functions and lets 9 of them run from tasklets.
 void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)

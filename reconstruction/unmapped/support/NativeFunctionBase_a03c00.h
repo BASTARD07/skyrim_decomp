@@ -10,7 +10,7 @@
 // Stub, stub, stack, base, success, result, a_base, a_baseValue, a_stackID, a_resultValue, a_frame: GUESS(low); names as in bsscript/NativeFunction0.h
 // AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h, labelled there
 // ScriptRegistryContext: GUESS(low); the number is the one the image stores
-// NativeMemoryContext, NativeMemoryContext::Slot, NativeMemoryContext::Current, NativeMemoryContext::Set, NativeMemoryContext::Leave, NativeMemoryContext::previous: GUESS(low); names chosen here
+// NativeMemoryContext, MemoryContextScope_a03c00, MemoryContextScope_a03c00::Slot, MemoryContextScope_a03c00::Set, MemoryContextScope_a03c00::previous: GUESS(low); names chosen here
 // NativeFunctionBase_a03c00::Memory: GUESS(low); name chosen here
 // NativeFunctionBase_a03c00::SetReturnType: GUESS(low); name chosen here
 // The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
@@ -84,30 +84,31 @@ namespace BSScript
 namespace BSScript
 {
     // Switches the memory context of the thread and puts the former one back at the end of the scope.
-    class NativeMemoryContext
+    class MemoryContextScope_a03c00
     {
     public:
-        explicit NativeMemoryContext(std::uint32_t a_context)
+        explicit MemoryContextScope_a03c00(std::uint32_t a_context)
         {
-            previous = Current();
+            previous = Slot();
             Set(a_context);
         }
 
-        ~NativeMemoryContext() { Leave(); }
+        ~MemoryContextScope_a03c00() { Slot() = previous; }
 
         // The place where the thread keeps its memory context.
         static std::uint32_t& Slot() { return g_memoryContext_tls_0x768; }
 
-        // The context that is in use now.
-        static std::uint32_t Current() { return Slot(); }
-
         // Makes a_context the one in use.
         static void Set(std::uint32_t a_context) { Slot() = a_context; }
 
-        // Puts the former context back.
-        void Leave() { Set(previous); }
-
         std::uint32_t previous;  // 00
+    };
+
+    // The scope the native functions are registered in.
+    class NativeMemoryContext : public MemoryContextScope_a03c00
+    {
+    public:
+        explicit NativeMemoryContext(std::uint32_t a_context) : MemoryContextScope_a03c00(a_context) {}
     };
 
     // A script type that is copied as a whole. The TypeInfo of bsscript/NativeFunctionBase.h does not declare its assignment.
