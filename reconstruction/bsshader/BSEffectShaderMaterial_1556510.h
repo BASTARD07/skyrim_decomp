@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the pinned image listing; one Fallout 4 sibling file named by the origin check only).
+// Source exposure: mixed (community declarations and the pinned image listing; a sibling resemblance line in the header was added after drafting and that file was not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_8_f4.cpp resembles NiPointer::NiPointer (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none.

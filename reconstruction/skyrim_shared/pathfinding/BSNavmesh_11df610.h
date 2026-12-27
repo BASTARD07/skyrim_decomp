@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; through BSTArray_ce0a20.h: sibling game-code names and bodies, 2013 map names, type information of the image).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; through BSTArray_ce0a20.h: sibling game-code names and bodies, 2013 map names, run-time type information of the image; BSIntrusiveRefCounted.h as labelled there).
 // Code origin: original reconstruction written from the pinned image listing; array template from bscore/BSTArray_ce0a20.h and community declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmesh, BSNavmeshTriangle, BSNavmesh::~BSNavmesh, BSNavmesh::QNavmeshID, vertices, triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; one packed word spans NG's two flag halves.
 // BSIntrusiveRefCounted: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayHeapAllocator: EXE_RTTI; declared in bscore/BSTArray_ce0a20.h
+// Clear, QSize, AddUnchecked: from bscore/BSTArray_ce0a20.h, labelled there
 // BSNavmesh::RebuildCoverTriangles, coverTriangles, unk0C, unk10, unk40, unkA0, kOverlappingBit11df610, TestFlagBit11df610, a_flags, a_bit: GUESS(low)
 // count, flags, i: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -41,7 +42,7 @@ public:
     virtual ~BSNavmesh();                  // 00
     virtual std::uint32_t QNavmeshID() = 0;  // 01
 
-    // Clears coverTriangles and appends every triangle index that has cover flags and is not marked excluded.
+    // Rebuilds the list of triangle indices that carry cover data and are not excluded.
     void RebuildCoverTriangles();  // compared: 0x11df610
 
     std::uint32_t                                        unk0C;           // 0C

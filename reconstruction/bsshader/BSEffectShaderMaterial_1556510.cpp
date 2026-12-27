@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the pinned image listing; one Fallout 4 sibling file named by the origin check only).
+// Source exposure: mixed (community declarations and the pinned image listing; a sibling resemblance line in the header was added after drafting and that file was not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

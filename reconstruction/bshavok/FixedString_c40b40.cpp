@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xc40b40 BuildPath_c40b40
-// CI hash: 0xc40b40 ?BuildPath_c40b40@@YAXPEBUOwner_c40b40@@AEBUTaggedStr_c40b40@@AEAVBSStringT_3bacf0@@@Z
+// CI hash: 0xc40b40 ?BuildPath_c40b40@@YAXPEBUOwner_c40b40@@AEBUTaggedStr_c40b40@@AEAVFixedString_c40b40@@@Z
 // Adapted bodies: none
 #include "FixedString_c40b40.h"
 
