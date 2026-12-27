@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xff91e0 clear_entries_range_a_ff91e0
 // Adapted bodies: none

@@ -1,28 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// serialize::bs_core_14d64b0: GUESS(low)
-// bs_core_14d64b0: GUESS(low)
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// RawType, TypeInfo, Value, Variable, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bs_core_14d64b0, BSScriptFormRef_set, _rawType, varType, value, unk04, _data: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
-#include <cmath>
 
 enum class RawType : int {
     kNone = 0,
-    kObject = 1,
     kString = 2,
-    kInt = 3,
-    kFloat = 4,
-    kBool = 5,
-    kNoneArray = 10,
-    kObjectArray = 11,
-    kStringArray = 12,
-    kIntArray = 13,
-    kFloatArray = 14,
-    kBoolArray = 15,
-    kArraysEnd = 16,
 };
 
 struct TypeInfo {
@@ -45,7 +33,6 @@ struct Variable {
     ~Variable();
 };
 
-// BSFixedString: GUESS(medium); fixed string object with out-of-line constructor and destructor
 struct BSFixedString {
     void* _data;
 
@@ -53,4 +40,5 @@ struct BSFixedString {
     ~BSFixedString();
 };
 
+void BSScriptFormRef_set(Variable* out, const BSFixedString& name);
 Variable bs_core_14d64b0(const void* a_first, const void* a_second);

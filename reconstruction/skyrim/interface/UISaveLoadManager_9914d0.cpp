@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9914d0 save_data_set_state_word_9914d0
 // Adapted bodies: none
 #include "UISaveLoadManager_9914d0.h"

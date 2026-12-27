@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// MonitorAPO::ProcessAudio_cd8910: GUESS(low)
+// GuidData, Guid, IUnknown, IXAPO, CXAPOBase, MonitorAPO, ProcessAudio_cd8910, g_ixapoGuid, g_iunknownGuid, IsEqualGuid: GUESS(low)
 #pragma once
 
 #include <cstddef>

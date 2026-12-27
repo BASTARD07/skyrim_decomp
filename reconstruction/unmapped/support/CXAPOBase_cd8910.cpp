@@ -1,11 +1,11 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xcd8910 MonitorAPO::ProcessAudio_cd8910
+// 0xcd8910 ProcessAudio_cd8910
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_8_o2.cpp:993 resembles operator== (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "CXAPOBase_cd8910.h"
 
-// Implements MonitorAPO::ProcessAudio_cd8910 matching the pinned binary behavior.
+// Implements COM QueryInterface for IXAPO and IUnknown.
 extern "C" const GuidData g_ixapoGuid;
 
 extern "C" const GuidData g_iunknownGuid;

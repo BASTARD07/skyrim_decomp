@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Json_Value::resolveReference_key_end_resolve_a7d4f0: GUESS(low)
+// JsonValue, resolveReference_key_end: GUESS(low)
 // resolveReference_key_end_resolve_a7d4f0: GUESS(low)
 #pragma once
 

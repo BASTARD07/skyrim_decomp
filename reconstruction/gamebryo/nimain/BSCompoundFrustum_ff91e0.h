@@ -1,6 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// clear_entries_range_a_ff91e0: GUESS(low)
+// BSCompoundFrustum, BSCompoundFrustumOperator, NiFrustumPlanes, NiCamera, planes, functionOperators, viewFrustum, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded, activePlanes, basePlaneStates: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArray_BSCompoundFrustumOperator_c332d121, BSTArray_RE__NiFrustumPlanes_3b460d56, ActivePlane, cullingPlanes_raw, viewPosition_raw, clear_entries_range_a_ff91e0, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -8,7 +9,6 @@
 #include <cstring>
 #include <cmath>
 
-// BSCompoundFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 struct BSCompoundFrustumOperator;
 
 struct NiFrustumPlanes;
