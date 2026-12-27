@@ -6,7 +6,7 @@
 // NiPoint2, x, y, NiNode, TESLandTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpMoppCode: STANDIN EXE_RTTI
 // hkpMoppCode::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject, declared here as in the merged bshavok/bhkPlaneShape_10b1450.h
-// unk10, i, context, havokContext, lock, kLandMemoryContext, kMoppMemoryContext, kMaxLandData, g_freeCount31dee80, g_usedCount31dee84, g_defaultLandTexture31def00, g_lock31def18, g_freeTail207b800: GUESS(low); the meaning of the globals follows from this function
+// unk10, a_data, i, context, havokContext, lock, kLandMemoryContext, kMoppMemoryContext, kMaxLandData, g_freeCount31dee80, g_usedCount31dee84, g_defaultLandTexture31def00, g_lock31def18, g_freeTail207b800: GUESS(low); the meaning of the globals follows from this function
 // AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock and BSSpinLockGuard: from bscore/ZeroOverheadHeap.h and bscore/BSSpinLockGuard_2b4ad0.h; hkReferencedObject: from bshavok/hkReferencedObject.h; NiRefObject and NiPointer: from gamebryo/nimain/NiPointer.h; BSTriShape: from bsshader/BSTriShape_1093b0.h, labelled there
 // Adapted bodies: none in this file; the included headers disclose the pointer, lock and memory context bodies.
 #pragma once
@@ -69,7 +69,8 @@ struct LoadedLandData
         }
     }
 
-    void FreeData();  // compared: 0x2b4ad0
+    // Static, because it accepts a missing record; the merged TESObjectLAND_2ae5d0.h declares it as a plain member.
+    static void FreeData(LoadedLandData* a_data);  // compared: 0x2b4ad0
 
     NiNode*                mesh[4];              // 0000
     float                  heights[4][289];      // 0020

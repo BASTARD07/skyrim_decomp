@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the public Fallout 4 sibling decompilation and the sibling symbol map through BSTList_cd2320.h).
 // Code origin: drafted from the pinned image listing; the message layout follows the merged unit bsaudio/BSAudioManager_ccb540.h, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:632
@@ -15,12 +15,15 @@
 // QueueNiRefObjectForDeferredRelease: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_zeroPoint331c458: GUESS(low); the name most merged units give this global
 // Functionccc3d0, SOUND_MSG::Unk24, kMaxCurveValue, a_type, a_target, a_number, a_payload, a_object, a_vector, a_rhs, a_data, a_message, a_source, a_soundID, a_value1, a_value2, a_value3, a_value4, a_value5, unkNN: GUESS(low)
+// audioCache, audioCacheSize: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetCaching, a_enabled, unk0F4: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/BSTList_cd2320.h"
 #include "bscore/BSSpinLockGuard_ccc3d0.h"
 #include "gamebryo/nimain/NiAVObject_f23b90.h"
 #include "gamebryo/nimain/NiPointer.h"
@@ -133,10 +136,15 @@ public:
     // Whether the audio thread takes messages.
     bool IsRunning() const { return (flags & kFlagRunning) != 0; }
 
+    void SetCaching(bool a_enabled);
+
     std::int32_t      frontQueue;        // 000
     std::uint32_t     unk004;            // 004
     SoundMessageList* messageQueues[2];  // 008
-    std::uint64_t     unk018[42];        // 018
+    std::uint8_t      unk018[0xD0];     // 018
+    BSTList<BSGameSound*, BSTListHeapAllocator> audioCache;  // 0E8
+    std::uint32_t     audioCacheSize;    // 0F0
+    std::uint8_t      unk0F4[0x74];      // 0F4
     std::uint32_t     unk168;            // 168
     std::uint32_t     flags;             // 16C
 };

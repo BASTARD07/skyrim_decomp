@@ -153,9 +153,7 @@ public:
     KeywordFormComponent1507d0 keywordForm;  // 40
     EffectArray1507d0 effects;  // 58
     std::int32_t hostileCount;  // 70
-    std::uint64_t unk74;  // 74
-    std::uint64_t unk7C;  // 7C
-    std::uint64_t unk84;  // 84
+    std::uint8_t unk74[0x18];  // 74
     std::uint32_t unk8C;  // 8C
 };
 static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");

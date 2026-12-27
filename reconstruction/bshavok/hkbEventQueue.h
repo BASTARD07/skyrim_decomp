@@ -4,7 +4,7 @@
 // hkbEventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an opaque class there, the members are from the listing
 // hkbEvent, sender: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbEventProperty, hkbEventPayload, hkbContext, hkbCharacter, hkbBehaviorGraph, hkbNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only the members the compared code reads
-// character, eventQueue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// character, eventQueue, footIkDriver: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // id, payload, setup, animationSkeleton: OBSERVED; member names and offsets in the image's reflection data
 // behaviorGraph, pseudoRandomGenerator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterSetup, hkaSkeleton: OBSERVED STANDIN; class names in the image's reflection data
@@ -16,7 +16,8 @@
 // GetNodeClone: GUESS(low); as in the merged hkbNode_ae7260.h; the merged Objace660::Functionace660 holds the callee at 0xace660
 // a_event, a_sender, a_id, a_capacity, a_node, newEvent: GUESS(low)
 // events: GUESS(low); as in the merged hkbEventSequencedData_b1ade0.h
-// unk00, unk08, unk60: GUESS(low); placeholders for what is not used here
+// hkbFootIkDriver: EXE_RTTI STANDIN; forward declaration as in hkbContext_b0a8d0.h
+// unk00, unk08, unk48, unk60: GUESS(low); placeholders for what is not used here
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,7 @@
 #include "hkbSymbolIdMap.h"
 
 class hkbNode;
+class hkbFootIkDriver;
 class hkPseudoRandomGenerator;
 class hkbEventPayload;
 class hkaSkeleton;
@@ -144,12 +146,15 @@ static_assert(offsetof(hkbCharacterSetup, animationSkeleton) == 0x20, "hkbCharac
 class hkbCharacter
 {
 public:
-    std::uint8_t       unk00[0x50];    // 00
+    std::uint8_t       unk00[0x40];    // 00
+    hkbFootIkDriver*   footIkDriver;   // 40
+    std::uint8_t       unk48[8];       // 48
     hkbCharacterSetup* setup;          // 50
     hkbBehaviorGraph*  behaviorGraph;  // 58
     std::uint8_t       unk60[0x20];    // 60
     hkbEventQueue*     eventQueue;     // 80
 };
+static_assert(offsetof(hkbCharacter, footIkDriver) == 0x40, "hkbCharacter::footIkDriver offset");
 static_assert(offsetof(hkbCharacter, setup) == 0x50, "hkbCharacter::setup offset");
 static_assert(offsetof(hkbCharacter, behaviorGraph) == 0x58, "hkbCharacter::behaviorGraph offset");
 static_assert(offsetof(hkbCharacter, eventQueue) == 0x80, "hkbCharacter::eventQueue offset");
