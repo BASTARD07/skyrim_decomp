@@ -46,7 +46,7 @@
 // kInteriorCell, kLandContext, kNavigationContext, kNavMeshContext, kNothingRead, kPartialRecord, kReadingForms, kReadingSettings: GUESS(low)
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, used, value: GUESS(low)
-// kOwnedFormsChunk, kEditorIDChunk: GUESS(low) OBSERVED; the names are guesses, the values are the numbers in the image
+// kOwnedFormsChunk, kEditorIDChunk: GUESS(low) OBSERVED; the names are guesses; the values are subrecord types of the plugin format, as the image has them
 // CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // subtype, BGSDialogueBranch, BGSEncounterZone, BGSLargeRefData, BGSLightingTemplate, BGSLocation, BGSMusicType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPortalGraph, BGSTerrainManager, BSString, BSTHashMap, CameraData, CellID, DIALOGUE_DATA, Flag, FavorLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -367,7 +367,7 @@ public:
 
     // The handle of the reference.
     ObjectRefHandle GetHandle();
-    // Sees to it that the reference has a handle.
+    // The handle of the reference, as GetHandle gives it.
     ObjectRefHandle CreateRefHandle();
 
     void SetRefPersists(bool a_set);
@@ -921,8 +921,7 @@ public:
 
 // Stores a value at a position, lets the array grow if needed and keeps count of the places in use.
 template <class T>
-// noinline: the game calls NiTPrimitiveArray<TESObjectCELL*>::SetAtGrow out of line, at 0x1c96c0, which main compares in a
-// unit of its own, not here
+// noinline: the game calls NiTPrimitiveArray<TESObjectCELL*>::SetAtGrow out of line, at 0x1c96c0; main compares it in a unit of its own
 __declspec(noinline) unsigned NiTPrimitiveArray<T>::SetAtGrow(unsigned index, const T& value)
 {
     if (index >= capacity) {
@@ -975,6 +974,7 @@ public:
 class ProcessLists
 {
 public:
+    // the one set of process lists (a guess)
     static ProcessLists* GetSingleton() { return g_processLists219e570; }
     void RemoveReference(const ObjectRefHandle& a_handle, int a_processType);  // 77a940
 };

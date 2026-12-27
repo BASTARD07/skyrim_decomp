@@ -41,7 +41,7 @@ namespace BSScript
         Stub _stub;  // 50
     };
 
-    // The same for a function that returns to the script later. Its callback returns bool, whether the work was started,
+    // The same for a function that returns to the script later. Its callback returns bool (taken to say whether the work was started),
     // so the class is made from the binding of a callback that returns bool (as NativeLatentFunction1 of
     // NativeFunctionBase_a0b3b0.h is).
     template <class Base, class R, class A0, class A1, class A2>
