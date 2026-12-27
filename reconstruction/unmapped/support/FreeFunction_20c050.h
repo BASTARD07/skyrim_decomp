@@ -1,10 +1,11 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; declarations from reconstruction/unmapped/support/FreeFunction_20b8d0.h, reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp); layout from the pinned image listing.
-// Entry20b8d0, Function20b8d0, Pool20b8d0, Release: from unmapped/support/FreeFunction_20b8d0.h, labelled there
-// ResourceEntry50ee90, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/FreeFunction_50ee90.h, labelled there
-// Append, CASCtrl, Node20c320, Obj20c320, Pending, Push, args, ctrl, queuePair: from unmapped/support/Obj20c320.h, labelled there
-// Function20c050, EntryDB20c050, unk160, releaseQueues, argsPool, a_args, a_db, a_entry, a_name, a_state, current, error, expected, locked, old, refs, state, unlocked: GUESS(low)
+// Entry20b8d0, Function20b8d0, Functioneb1100, Pool20b8d0, entries, freeIndex, freeList, slot, spinCount, unk10: from unmapped/support/FreeFunction_20b8d0.h, labelled there
+// ResourceEntry50ee90, ReleaseArgs: from unmapped/support/FreeFunction_50ee90.h, labelled there
+// kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: GUESS(low); states and masks of the control word of that type
+// Append, Node20c320, Obj20c320, Pending, Push, Sleep, args, ctrl, queuePair: from unmapped/support/Obj20c320.h, labelled there
+// Function20c050, CASCtrl, EntryDB20c050, unk160, releaseQueues, argsPool, a_args, a_db, a_entry, a_name, a_new, a_old, a_pool, a_state, current, error, expected, locked, old, refs, state, unlocked: GUESS(low)
 // LoadEntry_20bed0: GUESS(low); it loads the entry that a request names
 // LipSynchAnimDB::ProcessStatus: CRASHLOGGER_PDB(59818@2026.10.24); the name of the function at 0x246c20, which takes the same steps for another database; not a name of this function
 #pragma once
