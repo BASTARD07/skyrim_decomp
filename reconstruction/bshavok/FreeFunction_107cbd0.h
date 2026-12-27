@@ -4,7 +4,7 @@
 // bhkCollisionFilter, bipedBitfields, layerBitfields, layerCollisionGroups, Function107cb70: from bshavok/FreeFunction_107cb70.h, labelled there
 // Function107ca60: from bshavok/FreeFunction_107ca60.h, labelled there
 // SetLayerPairCollisionEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
-// COL_LAYER, kCharController, kCameraSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), declared here by bshavok/hkpCollidable_109bec0.h; every kLayer and kPart enumerator below has the value and, behind its prefix, the name of an enumerator of this enumeration or of BIPED_PART beside it
+// COL_LAYER, kCharController, kCameraSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here by bshavok/hkpCollidable_109bec0.h; every kLayer and kPart enumerator below has the value and, behind its prefix, the name of an enumerator of this enumeration or of BIPED_PART beside it
 // CollisionFilterLayer, CollisionFilterPart, the prefixes kLayer and kPart: GUESS(low)
 // Function107cbd0, FillTable, T, N, a_filter, a_part, a_otherPart, a_layer, a_otherLayer, a_collide, a_table, a_value: GUESS(low)
 #pragma once
