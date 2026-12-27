@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through GArrayDataBase_e5f480.h, more of them, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the string and the processor stood in Console_909ad0.h and, a second time, in SleepWaitMenu_975190.h before.
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_methodName, a_method, capacity, refCount, Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params, a_methodName, a_method, capacity, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MethodName, MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc: GUESS(low) STANDIN; Scaleform's string by its layout; GString in bsscaleform/FreeFunction_1178880.h has that layout too and no constructor from a text
-// SharedCounter, SharedCounter::ExchangeAdd, a_counter, a_change, bits, typed, raw, a_text, a_params, Callback: GUESS(low)
-// Adapted bodies: none known.
+// MethodName::DataDesc::Release, SharedCount, SharedCount::count, a_count, a_text, Callback: GUESS(low)
+// Adapted bodies: none; CommonLibSSE-NG declares Release of the string without a body, the body here is original.
 #pragma once
 
 #include "../../thirdparty/scaleform/GArrayDataBase_e5f480.h"
@@ -12,31 +12,20 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-#include <type_traits>
 
-// One atomic step for every counter that threads share and that is four bytes wide: counts, words of flags, enumerations.
-template <class T>
-struct SharedCounter
+// A count that threads share: it changes in one atomic step.
+class SharedCount
 {
-    static_assert(sizeof(T) == sizeof(long), "the interlocked intrinsic works on a long");
-    static_assert(std::is_trivially_copyable<T>::value, "the value is carried over to the intrinsic as it is");
+public:
+    explicit SharedCount(long a_count) : count(a_count) {}
 
-    // Adds to the counter and gives back what it held before.
-    // volatile: changed only through the interlocked intrinsic
-    static inline T ExchangeAdd(volatile T* a_counter, T a_change)
-    {
-        // The intrinsic takes a long. The union carries a T over to it and back without a conversion,
-        // which a flag word or an enumeration would otherwise need in both directions.
-        union
-        {
-            T    typed;
-            long raw;
-        } bits;
-        bits.typed = a_change;
-        // Other threads change the counter too, so the step has to be atomic.
-        bits.raw = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(a_counter), bits.raw);
-        return bits.typed;
-    }
+    // Takes one off and returns the count as it was before.
+    SharedCount operator--(int) { return SharedCount(_InterlockedExchangeAdd(&count, -1)); }
+
+    bool operator==(long a_count) const { return count == a_count; }
+
+private:
+    long count;  // 00
 };
 
 // A shared Scaleform string.
@@ -51,14 +40,13 @@ public:
         // The last string to let go frees the descriptor.
         void Release()
         {
-            if (SharedCounter<std::int32_t>::ExchangeAdd(&refCount, -1) == 1) {
+            if (refCount-- == 1) {
                 GMemory::pGlobalHeap->Free(this);
             }
         }
 
-        std::size_t capacity;            // 00
-        // volatile: strings are shared between threads, the count changes only through SharedCounter
-        volatile std::int32_t refCount;  // 08
+        std::size_t capacity;  // 00
+        SharedCount refCount;  // 08
     };
 
     MethodName(const char* a_text);  // callee at 0xcfc860

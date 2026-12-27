@@ -13,7 +13,7 @@
 // spare24, delegate28, dataBytes, sourceBytes, gap00, gap04, gap0C: GUESS(low)
 // BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueMenu::Accept, CallbackProcessor, a_processor, FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DialogueMenu::SkipTextCallback, DialogueMenu::TopicClickedCallback, DialogueMenu::Function92ac00, DialogueMenu::Function92ac70: GUESS(low); named after the text each callback is registered under
+// DialogueMenu::SkipTextCallback, DialogueMenu::TopicClickedCallback, DialogueMenu::Function92ac00, DialogueMenu::Function92ac70: GUESS(low); the first two are named after the text they are registered under, the other two as in the merged units DialogueMenu_92ac00 and DialogueMenu_92ac70
 #pragma once
 
 #include <cstddef>
