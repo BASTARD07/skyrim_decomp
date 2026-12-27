@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 resembles FreeBlock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Owner1294680, OwnedObject1294680: GUESS(low) STANDIN
-// owned, table08, unk10, vertexData, unk20, table28: GUESS(low)
+// owned, table08, unk10, vertexData, unk20, table28, unk30, a_block: GUESS(low)
 #pragma once
 #include "../../bscore/MemoryManager.h"
 #include "../../unmapped/support/Function_10d6a0.h"
