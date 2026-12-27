@@ -2,6 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TagfileWriter_c6d670, WriteObjectIndex, Resolve, objectIndices, objects, unk88, replacedIndices, replacements, unk18, unk68, unk80, ObjectEntry, unk00, index, a_object, handle, resolved, slot, kNotFound: GUESS(low); CrashLogger names the callee Writer::writeInt
+// DataClass_c6d670: STANDIN GUESS(low); hkDataClass with the two functions this unit calls
+// DataClass_c6d670::GetName, DataObject_c6d670::GetClass, WriteObjectNow, WriteObjectData, classNames, unk50, a_entry: GUESS(low)
+// hkCachedHashMap, Functionab5ab0: from the included headers, labelled there
 // DataObject_c6d670: STANDIN GUESS(low); hkDataObject with the two functions the merged hkDataObjectImpl_c5bbc0.h leaves out
 // DataObject_c6d670::GetHandle, DataObject_c6d670::IsEmpty, impl, a_impl, a_other: GUESS(low)
 // hkDataObjectImpl: EXE_RTTI STANDIN; declared only
@@ -13,8 +16,19 @@
 
 #include "unmapped/support/FreeFunction_c6d4a0.h"
 #include "unmapped/support/PairMapc6bf10.h"
+#include "bshavok/Objada4e0.h"
 
 class hkDataObjectImpl;
+
+// The class of a data object.
+class DataClass_c6d670
+{
+public:
+    ~DataClass_c6d670();          // callee at 0xc5b3e0
+    const char* GetName() const;  // callee at 0xc5b400
+
+    void* impl;  // 00
+};
 
 // Holds one reference to the implementation of a data object.
 class DataObject_c6d670
@@ -26,6 +40,7 @@ public:
 
     PairMapc6bf10::Key GetHandle() const;  // callee at 0xc5adb0, compared as DataObject_c5adb0::GetHandle
     int                IsEmpty() const;    // callee at 0xc5ae30, compared as StateQueries::IsEmpty_c5ae30
+    DataClass_c6d670   GetClass() const;   // callee at 0xc5ae00
 
     hkDataObjectImpl* impl;  // 00
 };
@@ -41,6 +56,9 @@ public:
     };
 
     void WriteObjectIndex(const DataObject_c6d670& a_object);  // compared: 0xc6d670
+    // Writes the tag of an object, the number of its class name and then its members.
+    void WriteObjectNow(const DataObject_c6d670& a_object);                         // compared: 0xc6d530
+    void WriteObjectData(const DataObject_c6d670& a_object, ObjectEntry& a_entry);  // callee at 0xc6b6c0
 
     // The object that is written in the place of the given one, or the given one itself.
     inline DataObject_c6d670 Resolve(const DataObject_c6d670& a_object) const
@@ -57,7 +75,9 @@ public:
 
     static constexpr std::uint32_t kNotFound = 0xFFFFFFFF;
 
-    std::uint64_t       unk18[8];         // 18
+    std::uint64_t       unk18[4];         // 18
+    hkCachedHashMap     classNames;       // 38, the number of each class name
+    std::uint64_t       unk50;            // 50
     PairMapc6bf10       objectIndices;    // 58
     std::uint64_t       unk68[2];         // 68
     ObjectEntry*        objects;          // 78
