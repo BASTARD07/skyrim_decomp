@@ -14,6 +14,7 @@
 #include "declarations/TESForm.h"
 
 class BGSPerkEntry;
+class BSString;
 class TESConditionItem;
 class TESForm;
 
@@ -58,6 +59,9 @@ public:
     void InitializeDataComponent() override;  // 01
     void ClearDataComponent() override;  // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+
+    // TESDescription::GetDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    void GetDescription(BSString& a_out, TESForm* a_owner, std::uint32_t a_field);  // compared: 0x1e1380
 
     std::uint32_t fileOffset;  // 08
     std::uint32_t descriptionText;  // 0C, NG: BGSLocalizedStringDL (one 32-bit id)
@@ -112,6 +116,9 @@ public:
     void ClearData() override;  // 05
     bool Load(TESFile* a_mod) override;  // 06
     void InitItemImpl() override;  // 13
+
+    // BGSPerk::Function397900, a_dest, a_size, a_open, a_close: GUESS(low)
+    void Function397900(char* a_dest, std::uint32_t a_size, const char* a_open, const char* a_close);  // callee at 0x397900, declared only
 
     PerkData data;  // 50
     std::uint8_t pad55;  // 55

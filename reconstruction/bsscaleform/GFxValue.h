@@ -80,7 +80,7 @@ public:
     {}
 
     // Holds a string that the caller keeps alive.
-    explicit GFxValue(const char* a_string) :
+    GFxValue(const char* a_string) :
         objectInterface(nullptr),
         type(kString),
         string(a_string)

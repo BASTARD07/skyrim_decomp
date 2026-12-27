@@ -29,7 +29,8 @@ public:
     FxResponseArgs() { _size = 1; }
 
     // Appends a value; one that does not fit is left out.
-    void Add(const GFxValue& a_value)
+    // __forceinline: a thin layer over the copy of a value, a call of its own should not be paid here.
+    __forceinline void Add(const GFxValue& a_value)
     {
         if (_size <= SIZE) {
             _values[_size++] = a_value;

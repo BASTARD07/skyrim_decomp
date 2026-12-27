@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names and the member layout come from CommonLibSSE-NG (MIT); no external implementation body is copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSkillPerkTreeNode, BGSSkillPerkTreeNode::~BGSSkillPerkTreeNode, index, children, parents, perk, perkGridX, perkGridY, associatedSkill, horizontalPosition, verticalPosition, unk0C, unk48, unk54, ActorValueInfo, BGSPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayAllocator, BSTArraySize, BSTArray: GUESS(low); the two halves of an array header, named after their callees
+// BSTArrayAllocator, BSTArraySize, SkillPerkNodeArray: GUESS(low); the two halves of an array header, named after their callees
 #pragma once
 
 #include <cstdint>
@@ -29,16 +29,16 @@ public:
     std::uint32_t unk04;
 };
 
-class BSTArray : public BSTArrayAllocator, public BSTArraySize {
+class SkillPerkNodeArray : public BSTArrayAllocator, public BSTArraySize {
 public:
-    ~BSTArray() {
+    ~SkillPerkNodeArray() {
         if (data) {
             Deallocate();
             size = 0;
         }
     }
 };
-static_assert(sizeof(BSTArray) == 0x18, "BSTArray size");
+static_assert(sizeof(SkillPerkNodeArray) == 0x18, "SkillPerkNodeArray size");
 
 class BGSSkillPerkTreeNode {
 public:
@@ -48,8 +48,8 @@ public:
 
     std::uint32_t index;             // 08
     std::uint32_t unk0C;             // 0C
-    BSTArray children;               // 10
-    BSTArray parents;                // 28
+    SkillPerkNodeArray children;               // 10
+    SkillPerkNodeArray parents;                // 28
     BGSPerk* perk;                   // 40
     std::uint32_t unk48;             // 48
     std::uint32_t perkGridX;         // 4C

@@ -34,6 +34,9 @@ public:
         }
     }
 
+    // BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    const char* c_str() const { return _data ? _data : ""; }
+
     char* _data;              // 00
     std::uint16_t _size;      // 08
     std::uint16_t _capacity;  // 0A

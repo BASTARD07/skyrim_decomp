@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "declarations/TESForm.h"
+#include "../perks/BGSPerk.h"
 
 class ActorValueInfo : public TESForm
 {
@@ -21,7 +22,8 @@ public:
     virtual void InitItemImpl();  // 13
     void sub_1403E3BD0(std::int32_t a_count, ...);  // compared: 0x445c30
 
-    std::uint8_t unk20[0x90];   // 20
+    TESFullName fullName;       // 20
+    std::uint8_t unk30[0x80];   // 30
     std::int32_t unkB0;         // B0
     std::uint32_t unkB4;        // B4
     void* unkB8[10];            // B8

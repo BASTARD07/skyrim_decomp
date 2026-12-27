@@ -347,6 +347,9 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(unsigned int);
+    // ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    virtual float GetPermanentActorValue(unsigned int);
+    virtual float GetBaseActorValue(unsigned int);
 };
 
 enum class ACTOR_LIFE_STATE : std::uint32_t {
@@ -422,6 +425,8 @@ public:
     std::uint16_t GetLevel() const;
     bool          IsAttacking() const;
     bool          HasShout(TESShout* a_shout) const;
+    // Actor::Function69f920: GUESS(low)
+    std::uint8_t Function69f920(BGSPerk* a_perk);  // compared: 0x69f920
     float         GetMoveDirectionRelativeToFacing();
     float         GetVoiceRecoveryTime();
     bool          IsInRagdollState() const;
