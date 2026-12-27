@@ -35,17 +35,16 @@ struct PointList_24f070
 };
 static_assert(sizeof(PointList_24f070) == 0x38, "PointList_24f070 size");
 
-inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* a_list);
+inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* const& a_list);
 
-// Deletes the points of a_list one by one, taking each off the front, and then the list itself.
-inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* a_list)
+// Deletes the points of a_list one by one, taking each off the front.
+inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* const& a_list)
 {
     while (a_list->m_item) {
         PointList_24f070* const item = a_list->m_item;
         a_list->RemoveHead();
         delete item;
     }
-    delete a_list;
 }
 
 struct TESForm_24f070

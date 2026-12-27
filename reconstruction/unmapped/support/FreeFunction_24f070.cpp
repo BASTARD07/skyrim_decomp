@@ -13,5 +13,6 @@ TESRegion_24f070::~TESRegion_24f070()
     delete dataList20;
     if (pointLists28) {
         DeletePointList_24f070(pointLists28);
+        delete pointLists28;
     }
 }
