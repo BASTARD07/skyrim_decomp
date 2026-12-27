@@ -11,25 +11,19 @@
 #include <cstddef>
 #include <cstdint>
 
-// Runs the allocator's one-time setup while it is still open.
-inline void SetUpMemoryManager()
-{
-    if (g_memoryManagerState != 2) {
-        g_memoryManager.SetUpOnce(&g_memoryManagerState);
-    }
-}
-
-// Hands out the allocator, ready for use.
-inline MemoryManager& GetMemoryManager()
-{
-    SetUpMemoryManager();
-    return g_memoryManager;
-}
-
-// Objects made in this unit are allocated with the allocator above.
+// Objects made in this unit come from the game's allocator.
 inline void* operator new(std::size_t a_size)
 {
-    return GetMemoryManager().Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
+
+// Makes a blur effect of one radius, for the bright pass or for the whole image.
+inline ImageSpaceEffectBlur* MakeBlur(std::int32_t a_radius, bool a_brightPass)
+{
+    ImageSpaceEffectBlur* blur = new ImageSpaceEffectBlur();
+    blur->SetRadius(a_radius);
+    blur->SetBrightPass(a_brightPass);
+    return blur;
 }
 
 // Puts an effect or a shader under its number in the list.
@@ -64,17 +58,11 @@ void ImageSpaceManager::InitEffects()
 
     // Seven sizes of blur, each in three kinds; the names of their numbers call the second and third bright pass and non-HDR.
     for (int i = 0; i < 7; ++i) {
-        ImageSpaceEffectBlur* blur = new ImageSpaceEffectBlur();
-        blur->SetRadius(i + 1);
-        blur->SetBrightPass(false);
+        ImageSpaceEffectBlur* blur = MakeBlur(i + 1, false);
         effects.SetAt(Blur3 + i, blur);
-        blur = new ImageSpaceEffectBlur();
-        blur->SetRadius(i + 1);
-        blur->SetBrightPass(true);
+        blur = MakeBlur(i + 1, true);
         effects.SetAt(BlurBrightPass3 + i, blur);
-        blur = new ImageSpaceEffectBlur();
-        blur->SetRadius(i + 1);
-        blur->SetBrightPass(false);
+        blur = MakeBlur(i + 1, false);
         blur->SetHDR(false);
         effects.SetAt(BlurNonHDR3 + i, blur);
     }

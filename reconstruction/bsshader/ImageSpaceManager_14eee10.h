@@ -13,7 +13,7 @@
 // ImageSpaceEffectBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectBlur_15832e0.h and _1584af0.h define ImageSpaceEffect a second time, _1583400.h NiTPrimitiveArray
 // BSImagespaceShaderCopyScaleBias: STANDIN EXE_RTTI; main's BSImagespaceShaderCopyScaleBias.h cannot be used here: its class has a member of its own at 0xD8, inside the base class, and the accepted source names it
 // RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24); that it is a template is a guess; its instance is compared as 0x14edaa0 in reconstruction/unmapped/support/FreeFunction_14edaa0.cpp
-// SetUpMemoryManager, GetMemoryManager, operator new: GUESS(low); small helpers of this unit: the accessor of the allocator in two steps and the allocation that uses it, forms that no header of main has; operator new counts for the new expressions of this unit only
+// operator new: GUESS(low); a small helper of this unit that asks the allocator of reconstruction/bscore/MemoryManager.h; it counts for the new expressions of this unit only
 // ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, ImageBasedLensFlarePass, SeparableBlurPass, LightEffectCompositePass, CopySubRegionPass, DebugSnowPass, ExpPass, LightingCompositePass, PerlinNoisePass: GUESS(low)
 // ReflectionsRayTracingPass, AmbientOcclusionPass, AmbientOcclusionComputePass, IndirectLightingPass, SimpleColorPass, SnowSubsurfacePass, TemporalAntiAliasingPass, UpsampleDynamicResolutionPass, WaterBlendPass, UnderwaterMaskPass: GUESS(low)
 // SetRadius, SetBrightPass, SetHDR, unk90, unk94, unk95, unk98, unkA0, unkA4, unkA8, unkAC, entries, texture, g_volumetricLightingEnabled, context, blur, i, kCopyScaleBiasClassName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low); the members of the effects have the types and offsets of reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h, reconstruction/bsshader/ImageSpaceEffectFullScreenBlur_1583e00.h, reconstruction/bsshader/ImageSpaceEffectWaterDisplacement_155c090.h
@@ -23,7 +23,7 @@
 // ShaderPass, shader, unk08, unk09, unk0C, unk10, unk11, unk14, unk18, unk20, unk24, unk28, unk2C, unk30, unk34, unk35, unk36, unk38, unk40, unk54, unk58, unk60, unk68, items, active, counters, values, threshold, scale, enableSAO, enabled, x, y, scaleX, scaleY, count, mask, offsets, mode: GUESS(low); the members of the passes have the types and offsets of the units for the same constructors: reconstruction/unmapped/support/Obj1540d80.h, reconstruction/unmapped/support/Owner1541850_1541850.h, reconstruction/bsshader/ImageSpaceManager_1541e20.h, reconstruction/unmapped/support/Obj15434c0.h, reconstruction/leaves/ItemQueries.h, reconstruction/unmapped/support/State1544a80.h, reconstruction/unmapped/support/FreeFunction_1544d30.h, reconstruction/unmapped/support/Obj15466c0.h
 // applyVolumetricLighting, downsample, downsampleIgnoreBrightest, downsampleCS, downsampleIgnoreBrightestCS, iblensFlares, volumetricLightingBlurHCS, volumetricLightingBlurVCS, reflectionBlurHCS, reflectionBlurVCS, parallaxMaskBlurHCS, parallaxMaskBlurVCS, depthOfFieldBlurHCS, depthOfFieldBlurVCS, compositeVolumetricLighting, compositeLensFlare, compositeLensFlareVolumetricLighting: GUESS(low)
 // copySubRegionCS, exp, lightingComposite, lightingCompositeNoDirectionalLight, lightingCompositeMenu, perlinNoiseCS, perlinNoise2DCS, reflectionsRayTracing, reflectionsDebugSpecMask, saoBlurH, saoBlurV, saoCameraZ, saoCompositeSAO, saoCompositeFog, saoCompositeSAOFog, minify, minifyContrast, saoRawAO, saoRawAONoTemporal, saoBlurHCS, saoBlurVCS, saoCameraZAndMipsCS, saoRawAOCS: GUESS(low)
-// RoomFor, a_capacity, a_count, wanted, kCopyClassName, kISCopyShaderName, kCopyCustomViewportClassName, kISCopyCustomViewportShaderName, kCopyDynamicFetchDisabledClassName, kISCopyDynamicFetchDisabledShaderName, kGreyScaleClassName, kISCopyGreyScaleShaderName, kColorSelectConstant, kTextureMaskClassName, kISCopyTextureMaskShaderName, kRotationMatrixConstant, kMapClassName, kISMapShaderName, kCameraPosConstant, kLocalMapClassName, kISLocalMapShaderName, kWaterDisplacementClearSimulationClassName, kISWaterDisplacementClearSimulationShaderName, kWaterDisplacementRainRippleClassName, kISWaterDisplacementRainRippleShaderName, kWaterDisplacementWadingRippleClassName, kISWaterDisplacementWadingRippleShaderName, kTranslationMatrix0Constant, kTranslationMatrix1Constant, kISBasicCopyClassName, kISBasicCopyShaderName, kISDebugSnowClassName, kISDebugSnowShaderName, kSnowAlphaSpecTexture, kSceneTexture, kISExpClassName, kISExpShaderName, kOriginalTexture, kISPerlinNoiseCSClassName, kISPerlinNoiseCSShaderName, kTex3DSizeConstant, kOutDensityTextureTexture, kISPerlinNoise2DCSClassName, kISPerlinNoise2DCSShaderName, kISSAOBlurHClassName, kISSAOBlurShaderName, kISSAOBlurHShaderName, kScreenInfosConstant, kISSAOBlurVClassName, kISSAOBlurVShaderName, kISSILCompositeClassName, kISSILCompositeShaderName, kIndLightingTexture, kISUpsampleDynamicResolutionClassName, kISUpsampleDynamicResolutionShaderName, kUpsampleParametersConstant, kISUnderwaterMaskClassName, kWaterShaderName, kISUnderwaterMaskShaderName: GUESS(low)
+// SetNames, AddVertexConstants, SetUpCopy, MakeBlur, Shader, Names, a_shader, a_name, a_originalShaderName, a_constants, used, capacity, wanted, added, kCopyClassName, kISCopyShaderName, kCopyCustomViewportClassName, kISCopyCustomViewportShaderName, kCopyDynamicFetchDisabledClassName, kISCopyDynamicFetchDisabledShaderName, kGreyScaleClassName, kISCopyGreyScaleShaderName, kColorSelectConstant, kTextureMaskClassName, kISCopyTextureMaskShaderName, kRotationMatrixConstant, kMapClassName, kISMapShaderName, kCameraPosConstant, kLocalMapClassName, kISLocalMapShaderName, kWaterDisplacementClearSimulationClassName, kISWaterDisplacementClearSimulationShaderName, kWaterDisplacementRainRippleClassName, kISWaterDisplacementRainRippleShaderName, kWaterDisplacementWadingRippleClassName, kISWaterDisplacementWadingRippleShaderName, kTranslationMatrix0Constant, kTranslationMatrix1Constant, kISBasicCopyClassName, kISBasicCopyShaderName, kISDebugSnowClassName, kISDebugSnowShaderName, kSnowAlphaSpecTexture, kSceneTexture, kISExpClassName, kISExpShaderName, kOriginalTexture, kISPerlinNoiseCSClassName, kISPerlinNoiseCSShaderName, kTex3DSizeConstant, kOutDensityTextureTexture, kISPerlinNoise2DCSClassName, kISPerlinNoise2DCSShaderName, kISSAOBlurHClassName, kISSAOBlurShaderName, kISSAOBlurHShaderName, kScreenInfosConstant, kISSAOBlurVClassName, kISSAOBlurVShaderName, kISSILCompositeClassName, kISSILCompositeShaderName, kIndLightingTexture, kISUpsampleDynamicResolutionClassName, kISUpsampleDynamicResolutionShaderName, kUpsampleParametersConstant, kISUnderwaterMaskClassName, kWaterShaderName, kISUnderwaterMaskShaderName: GUESS(low)
 // silComposite, silRawInd, simpleColor, displayDepth, snowSSS, temporalAA, temporalAA_UI, temporalAA_Water, waterBlend: GUESS(low)
 // ImageSpaceTexture, BSImagespaceShaderCopyCustomViewport, BSImagespaceShaderCopyDynamicFetchDisabled, BSImagespaceShaderGreyScale, BSImagespaceShaderTextureMask, ImageSpaceManager, ImageSpaceEffectEnum, InitEffects, GetShader, effects, NiRefObject, BSTArray, BSImagespaceShader, ImageSpaceEffect, SetAt, SetSize, Add, CreateShaders, kImageTexture, kSrc0Texture, kParamsConstant, kTexelSizeConstant, kISWaterDisplacementShaderName, kSourceLowerCaseTexture, viewport, z, w: from reconstruction/bsshader/BSImagespaceShaderLensFlare_152e670.h, reconstruction/bsshader/BSImagespaceShaderCopyCustomViewport_150b7c0.h, reconstruction/bsshader/BSImagespaceShaderCopyDynamicFetchDisabled.h, reconstruction/bsshader/BSImagespaceShaderGreyScale.h, reconstruction/bsshader/BSImagespaceShaderTextureMask.h, reconstruction/bsshader/ImageSpaceManager.h, reconstruction/bsshader/BSImagespaceShader_14f43e0.h, reconstruction/bsshader/BSImagespaceShaderISApplyVolumetricLighting_14fbd30.h, labelled there
 #pragma once
@@ -234,13 +234,42 @@ public:
     ~BSImagespaceShaderCopyScaleBias() override;  // declared only
 };
 
-// InitEffects is the function that makes these shaders, so their constructors stand in this header, behind the helper that some of them share.
+// InitEffects is the function that makes these shaders, so their constructors stand in this header, behind the helpers that some of them share.
 
-// The room a list needs before a_count more names are added: never less than it has.
-inline std::uint32_t RoomFor(std::uint32_t a_capacity, std::uint32_t a_size, std::uint32_t a_count)
+// Gives a shader its own name, the name of its file and the names of its pixel constants; the list gets room for all of them before the first is added.
+template <class Shader, class... Names>
+void SetNames(Shader& a_shader, const char* a_name, const char* a_originalShaderName, const Names&... a_constants)
 {
-    const std::uint32_t wanted = a_size + a_count;
-    return a_capacity > wanted ? a_capacity : wanted;
+    a_shader.name = a_name;
+    a_shader.originalShaderName = a_originalShaderName;
+    const std::uint32_t used = a_shader.psConstantNames.iSize;
+    const std::uint32_t capacity = a_shader.psConstantNames.iAllocSize;
+    const std::uint32_t wanted = used + sizeof...(Names);
+    a_shader.psConstantNames.Reserve(capacity > wanted ? capacity : wanted);
+    // The names are added in order; the 0 keeps the list valid for a shader without constants.
+    const std::uint32_t added[] = { 0, a_shader.psConstantNames.Add(a_constants)... };
+}
+
+// Adds the names of a shader's vertex constants in the same way.
+template <class Shader, class... Names>
+void AddVertexConstants(Shader& a_shader, const Names&... a_constants)
+{
+    const std::uint32_t used = a_shader.vsConstantNames.iSize;
+    const std::uint32_t capacity = a_shader.vsConstantNames.iAllocSize;
+    const std::uint32_t wanted = used + sizeof...(Names);
+    a_shader.vsConstantNames.Reserve(capacity > wanted ? capacity : wanted);
+    const std::uint32_t added[] = { 0, a_shader.vsConstantNames.Add(a_constants)... };
+}
+
+// Sets up a shader that copies an image and takes no constants: slots, names, texture and kind are the same for all of them.
+template <class Shader>
+void SetUpCopy(Shader& a_shader, const char* a_name)
+{
+    a_shader.effectTextures.SetSize(2);
+    a_shader.name = a_name;
+    a_shader.originalShaderName = kISCopyShaderName;
+    a_shader.samplerNames.Add(kImageTexture);
+    a_shader.unk130 = kUnk130Copy;
 }
 
 // Names the shader, its file, its constants and its textures, then loads it.
@@ -258,22 +287,14 @@ inline BSImagespaceShaderCopyScaleBias::BSImagespaceShaderCopyScaleBias() : BSIm
 // Names the shader, its file and its textures, then loads it.
 inline BSImagespaceShaderCopy::BSImagespaceShaderCopy() : BSImagespaceShader(kISCopyShaderName)
 {
-    effectTextures.SetSize(2);
-    name = kCopyClassName;
-    originalShaderName = kISCopyShaderName;
-    samplerNames.Add(kImageTexture);
-    unk130 = kUnk130Copy;
+    SetUpCopy(*this, kCopyClassName);
     CreateShaders();
 }
 
 // Names the shader, its file and its textures, sets its viewport, then loads it.
 inline BSImagespaceShaderCopyCustomViewport::BSImagespaceShaderCopyCustomViewport() : BSImagespaceShader(kISCopyCustomViewportShaderName)
 {
-    effectTextures.SetSize(2);
-    name = kCopyCustomViewportClassName;
-    originalShaderName = kISCopyShaderName;
-    samplerNames.Add(kImageTexture);
-    unk130 = kUnk130Copy;
+    SetUpCopy(*this, kCopyCustomViewportClassName);
     viewport.x = 0.0f;
     viewport.y = 1.0f;
     viewport.z = 1.0f;
@@ -284,11 +305,7 @@ inline BSImagespaceShaderCopyCustomViewport::BSImagespaceShaderCopyCustomViewpor
 // Names the shader, its file and its textures, then loads it.
 inline BSImagespaceShaderCopyDynamicFetchDisabled::BSImagespaceShaderCopyDynamicFetchDisabled() : BSImagespaceShader(kISCopyDynamicFetchDisabledShaderName)
 {
-    effectTextures.SetSize(2);
-    name = kCopyDynamicFetchDisabledClassName;
-    originalShaderName = kISCopyShaderName;
-    samplerNames.Add(kImageTexture);
-    unk130 = kUnk130Copy;
+    SetUpCopy(*this, kCopyDynamicFetchDisabledClassName);
     CreateShaders();
 }
 
@@ -320,10 +337,7 @@ inline BSImagespaceShaderTextureMask::BSImagespaceShaderTextureMask() : BSImages
 inline BSImagespaceShaderMap::BSImagespaceShaderMap() : BSImagespaceShader(kISMapShaderName)
 {
     effectTextures.SetSize(2);
-    name = kMapClassName;
-    originalShaderName = kISMapShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kCameraPosConstant);
+    SetNames(*this, kMapClassName, kISMapShaderName, kCameraPosConstant);
     samplerNames.Add(kSrc0Texture);
     CreateShaders();
 }
@@ -332,10 +346,7 @@ inline BSImagespaceShaderMap::BSImagespaceShaderMap() : BSImagespaceShader(kISMa
 inline BSImagespaceShaderLocalMap::BSImagespaceShaderLocalMap() : BSImagespaceShader(kISLocalMapShaderName)
 {
     effectTextures.SetSize(2);
-    name = kLocalMapClassName;
-    originalShaderName = kISLocalMapShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kTexelSizeConstant);
+    SetNames(*this, kLocalMapClassName, kISLocalMapShaderName, kTexelSizeConstant);
     samplerNames.Add(kImageTexture);
     unk130 = kUnk130LocalMap;
     CreateShaders();
@@ -367,9 +378,7 @@ inline BSImagespaceShaderWaterDisplacementWadingRipple::BSImagespaceShaderWaterD
     effectTextures.SetSize(1);
     name = kWaterDisplacementWadingRippleClassName;
     originalShaderName = kISWaterDisplacementShaderName;
-    vsConstantNames.Reserve(RoomFor(vsConstantNames.QAllocSize(), vsConstantNames.QSize(), 2));
-    vsConstantNames.Add(kTranslationMatrix0Constant);
-    vsConstantNames.Add(kTranslationMatrix1Constant);
+    AddVertexConstants(*this, kTranslationMatrix0Constant, kTranslationMatrix1Constant);
     unk88 = false;
     CreateShaders();
 }
@@ -378,10 +387,7 @@ inline BSImagespaceShaderWaterDisplacementWadingRipple::BSImagespaceShaderWaterD
 inline BSImagespaceShaderISBasicCopy::BSImagespaceShaderISBasicCopy() : BSImagespaceShader(kISBasicCopyShaderName)
 {
     effectTextures.SetSize(2);
-    name = kISBasicCopyClassName;
-    originalShaderName = kISBasicCopyShaderName;
-    // The same step as in the other shaders that make room first; this one has no constant names to add.
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 0));
+    SetNames(*this, kISBasicCopyClassName, kISBasicCopyShaderName);
     samplerNames.Add(kSourceLowerCaseTexture);
     unk1A0 = true;
     isComputeShader = false;
@@ -392,10 +398,7 @@ inline BSImagespaceShaderISBasicCopy::BSImagespaceShaderISBasicCopy() : BSImages
 inline BSImagespaceShaderISDebugSnow::BSImagespaceShaderISDebugSnow() : BSImagespaceShader(kISDebugSnowShaderName)
 {
     effectTextures.SetSize(3);
-    name = kISDebugSnowClassName;
-    originalShaderName = kISDebugSnowShaderName;
-    // The same step as in the other shaders that make room first; this one has no constant names to add.
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 0));
+    SetNames(*this, kISDebugSnowClassName, kISDebugSnowShaderName);
     samplerNames.Add(kSnowAlphaSpecTexture);
     samplerNames.Add(kSceneTexture);
     unk1A0 = true;
@@ -407,10 +410,7 @@ inline BSImagespaceShaderISDebugSnow::BSImagespaceShaderISDebugSnow() : BSImages
 inline BSImagespaceShaderISExp::BSImagespaceShaderISExp() : BSImagespaceShader(kISExpShaderName)
 {
     effectTextures.SetSize(2);
-    name = kISExpClassName;
-    originalShaderName = kISExpShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kParamsConstant);
+    SetNames(*this, kISExpClassName, kISExpShaderName, kParamsConstant);
     samplerNames.Add(kOriginalTexture);
     unk1A0 = true;
     isComputeShader = false;
@@ -421,10 +421,7 @@ inline BSImagespaceShaderISExp::BSImagespaceShaderISExp() : BSImagespaceShader(k
 inline BSImagespaceShaderISPerlinNoiseCS::BSImagespaceShaderISPerlinNoiseCS() : BSImagespaceShader(kISPerlinNoiseCSShaderName)
 {
     effectTextures.SetSize(1);
-    name = kISPerlinNoiseCSClassName;
-    originalShaderName = kISPerlinNoiseCSShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kTex3DSizeConstant);
+    SetNames(*this, kISPerlinNoiseCSClassName, kISPerlinNoiseCSShaderName, kTex3DSizeConstant);
     uavNames.Add(kOutDensityTextureTexture);
     unk1A0 = true;
     isComputeShader = true;
@@ -435,10 +432,7 @@ inline BSImagespaceShaderISPerlinNoiseCS::BSImagespaceShaderISPerlinNoiseCS() : 
 inline BSImagespaceShaderISPerlinNoise2DCS::BSImagespaceShaderISPerlinNoise2DCS() : BSImagespaceShader(kISPerlinNoise2DCSShaderName)
 {
     effectTextures.SetSize(1);
-    name = kISPerlinNoise2DCSClassName;
-    originalShaderName = kISPerlinNoiseCSShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kTex3DSizeConstant);
+    SetNames(*this, kISPerlinNoise2DCSClassName, kISPerlinNoiseCSShaderName, kTex3DSizeConstant);
     uavNames.Add(kOutDensityTextureTexture);
     unk1A0 = true;
     isComputeShader = true;
@@ -449,10 +443,7 @@ inline BSImagespaceShaderISPerlinNoise2DCS::BSImagespaceShaderISPerlinNoise2DCS(
 inline BSImagespaceShaderISSAOBlurH::BSImagespaceShaderISSAOBlurH() : BSImagespaceShader(kISSAOBlurHShaderName)
 {
     effectTextures.SetSize(2);
-    name = kISSAOBlurHClassName;
-    originalShaderName = kISSAOBlurShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kScreenInfosConstant);
+    SetNames(*this, kISSAOBlurHClassName, kISSAOBlurShaderName, kScreenInfosConstant);
     samplerNames.Add(kSourceLowerCaseTexture);
     unk1A0 = true;
     isComputeShader = false;
@@ -463,10 +454,7 @@ inline BSImagespaceShaderISSAOBlurH::BSImagespaceShaderISSAOBlurH() : BSImagespa
 inline BSImagespaceShaderISSAOBlurV::BSImagespaceShaderISSAOBlurV() : BSImagespaceShader(kISSAOBlurVShaderName)
 {
     effectTextures.SetSize(2);
-    name = kISSAOBlurVClassName;
-    originalShaderName = kISSAOBlurShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kScreenInfosConstant);
+    SetNames(*this, kISSAOBlurVClassName, kISSAOBlurShaderName, kScreenInfosConstant);
     samplerNames.Add(kSourceLowerCaseTexture);
     unk1A0 = true;
     isComputeShader = false;
@@ -477,10 +465,7 @@ inline BSImagespaceShaderISSAOBlurV::BSImagespaceShaderISSAOBlurV() : BSImagespa
 inline BSImagespaceShaderISSILComposite::BSImagespaceShaderISSILComposite() : BSImagespaceShader(kISSILCompositeShaderName)
 {
     effectTextures.SetSize(3);
-    name = kISSILCompositeClassName;
-    originalShaderName = kISSILCompositeShaderName;
-    // The same step as in the other shaders that make room first; this one has no constant names to add.
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 0));
+    SetNames(*this, kISSILCompositeClassName, kISSILCompositeShaderName);
     samplerNames.Add(kSourceLowerCaseTexture);
     samplerNames.Add(kIndLightingTexture);
     unk1A0 = true;
@@ -492,10 +477,7 @@ inline BSImagespaceShaderISSILComposite::BSImagespaceShaderISSILComposite() : BS
 inline BSImagespaceShaderISUpsampleDynamicResolution::BSImagespaceShaderISUpsampleDynamicResolution() : BSImagespaceShader(kISUpsampleDynamicResolutionShaderName)
 {
     effectTextures.SetSize(2);
-    name = kISUpsampleDynamicResolutionClassName;
-    originalShaderName = kISUpsampleDynamicResolutionShaderName;
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 1));
-    psConstantNames.Add(kUpsampleParametersConstant);
+    SetNames(*this, kISUpsampleDynamicResolutionClassName, kISUpsampleDynamicResolutionShaderName, kUpsampleParametersConstant);
     samplerNames.Add(kSourceLowerCaseTexture);
     unk1A0 = true;
     isComputeShader = false;
@@ -506,10 +488,7 @@ inline BSImagespaceShaderISUpsampleDynamicResolution::BSImagespaceShaderISUpsamp
 inline BSImagespaceShaderISUnderwaterMask::BSImagespaceShaderISUnderwaterMask() : BSImagespaceShader(kISUnderwaterMaskShaderName)
 {
     effectTextures.SetSize(1);
-    name = kISUnderwaterMaskClassName;
-    originalShaderName = kWaterShaderName;
-    // The same step as in the other shaders that make room first; this one has no constant names to add.
-    psConstantNames.Reserve(RoomFor(psConstantNames.QAllocSize(), psConstantNames.QSize(), 0));
+    SetNames(*this, kISUnderwaterMaskClassName, kWaterShaderName);
     unk1A0 = true;
     isComputeShader = false;
     CreateShaders();
