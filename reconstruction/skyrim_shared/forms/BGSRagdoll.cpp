@@ -34,6 +34,6 @@ void BGSRagdoll::InitItemImpl()
             AddCompileIndexTo(id, GetFileForForm(this, -1));
             unk1B0 = dynamic_cast<TESActorBase*>(LookupFormByID(id));
         }
-        SetFormFlag(true);
+        SetFormFlag(this, true);
     }
 }

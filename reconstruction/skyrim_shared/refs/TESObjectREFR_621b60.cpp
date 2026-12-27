@@ -10,8 +10,8 @@
 // Guess: the parent a reference is saved under. It prefers the world space, falls back to the
 // parent cell, and warns when neither is available.
 // BUG: original reads the form id and calls the editor-id virtual through a_ref also when a_ref is null.
-// NOTE: original differs from the published prototype (a thiscall returning nothing): the code takes the reference in
-// the first argument register and hands the parent back to its caller, so it is declared static and returns a form.
+// NOTE: the published prototype is a member function that returns nothing. The game's callers pass the reference and use
+// the parent form that comes back, so the function is declared static here and returns a form.
 TESForm* TESObjectREFR::sub_140586440(TESObjectREFR* a_ref)
 {
     TESForm* result = nullptr;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the sibling).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Code origin: adapted from the sibling body named in the header, checked against the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1971c0 ModelLoader::BuildNIFFileList

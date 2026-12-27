@@ -6,8 +6,7 @@
 // Adapted bodies: none
 #include "ConsoleFunctions_36e740.h"
 
-// CrashLogger names this address ConsoleFunc__handler::ToggleCollision_140311250; the unit groups the handler under
-// ConsoleFunctions, as the merged console command units do, and leaves out the old-build address suffix.
+// The handler stands under ConsoleFunctions, as in the merged console command units; the header names the source of its name.
 // With a calling reference, flips that reference's collisions-disabled flag. Without one, flips world collision and,
 // in console mode, prints the off word when the toggle flag is now set and the on word otherwise. Always returns true.
 bool ConsoleFunctions::ToggleCollision(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
