@@ -108,7 +108,7 @@ struct Element13f2d00
 {
     Element13f2d00(Element13f2d00&& a_other);  // callee at 0x13f2d00, declared only
     ~Element13f2d00();                         // its deleting form is at 0x126fe60, declared only
-    // The deleting form, called by name where the memory of the element stays.
+    // The deleting form under its own name, for a call with a flag of 0: the element is destroyed, its memory is not freed.
     void Release126fe60(std::int32_t a_flags);  // callee at 0x126fe60, declared only
 
     FixedVector13fa000<Element13fb6b0, 2> list;     // 000

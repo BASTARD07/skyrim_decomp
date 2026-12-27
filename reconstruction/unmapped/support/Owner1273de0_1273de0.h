@@ -17,7 +17,7 @@
 class Owner1273de0
 {
 public:
-    // Releases every element, gives the block back through the global function when its acquire and release are both
+    // Destroys every element, gives the block back through the global function when its acquire and release are both
     // set, then empties the owner.
     void Clear();
 
