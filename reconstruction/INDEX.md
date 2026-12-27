@@ -81995,6 +81995,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj10a6120` | `Function10a6120` (GUESS) | `sse-steam-1-7-104` / `0x10a6120` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a6120.json` | matched | full | - |
 | `unmapped/support/Obj10a6130` | `Function10a6130` (GUESS) | `sse-steam-1-7-104` / `0x10a6130` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a6130.json` | matched | full | - |
 | `unmapped/support/Obj10a6140` | `Function10a6140` (GUESS) | `sse-steam-1-7-104` / `0x10a6140` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a6140.json` | matched | full | - |
+| `bshavok/bhkCompressedMeshShapeData_10a6150` | `Function10a6150` (GUESS) | `sse-steam-1-7-104` / `0x10a6150` / 4244 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a6150.json` | matched | full | - |
 | `unmapped/leaves/LeafForward10a71f0` | `LeafForward10a71f0::Forward` (GUESS) | `sse-steam-1-7-104` / `0x10a71f0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a71f0.json` | matched | family | open |
 | `unmapped/leaves/LeafForward10a7200` | `LeafForward10a7200::Forward` (GUESS) | `sse-steam-1-7-104` / `0x10a7200` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a7200.json` | matched | family | open |
 | `leaves/TableQueries` | `Function10a7b70` (GUESS) | `sse-steam-1-7-104` / `0x10a7b70` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10a7b70.json` | matched | full | - |

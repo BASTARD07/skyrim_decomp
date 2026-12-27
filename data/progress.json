@@ -116619,7 +116619,8 @@
 {"id":"sse-steam-1-7-104-0x20d920","build_id":"sse-steam-1-7-104","rva":2152736,"size":239,"status":"matched","name":"Function20d920","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x20d920.json","report":"reports/sse-steam-1-7-104/0x20d920.json"},
 {"id":"sse-steam-1-7-104-0x5814f0","build_id":"sse-steam-1-7-104","rva":5772528,"size":250,"status":"matched","name":"Function5814f0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x5814f0.json","report":"reports/sse-steam-1-7-104/0x5814f0.json"},
 {"id":"sse-steam-1-7-104-0x605370","build_id":"sse-steam-1-7-104","rva":6312816,"size":152,"status":"matched","name":"Function605370","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x605370.json","report":"reports/sse-steam-1-7-104/0x605370.json"},
-{"id":"sse-steam-1-7-104-0x6147a0","build_id":"sse-steam-1-7-104","rva":6375328,"size":181,"status":"matched","name":"Function6147a0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x6147a0.json","report":"reports/sse-steam-1-7-104/0x6147a0.json"}
+{"id":"sse-steam-1-7-104-0x6147a0","build_id":"sse-steam-1-7-104","rva":6375328,"size":181,"status":"matched","name":"Function6147a0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x6147a0.json","report":"reports/sse-steam-1-7-104/0x6147a0.json"},
+{"id":"sse-steam-1-7-104-0x10a6150","build_id":"sse-steam-1-7-104","rva":17457488,"size":4244,"status":"matched","name":"Function10a6150","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x10a6150.json","report":"reports/sse-steam-1-7-104/0x10a6150.json"}
   ],
   "milestones": [
     {
@@ -116661,7 +116662,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T00:17:55Z",
+  "updated_at": "2026-12-27T00:18:56Z",
   "work_items": [
     {
       "id": "pin-target",
