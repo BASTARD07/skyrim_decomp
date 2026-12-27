@@ -16,7 +16,7 @@ inline std::uint32_t CASCtrl(Node20c320* a_entry, std::uint32_t a_new, std::uint
     return _InterlockedCompareExchange(&a_entry->ctrl, a_new, a_old);
 }
 
-// Returns a load request to the pool. It does the same as Function20b8d0 and serves an entry whose load is cancelled.
+// Gives a load request back to the pool. It does the same as Function20b8d0 and serves an entry whose load is cancelled.
 inline void ReleaseArgs(Pool20b8d0* a_pool, Entry20b8d0* a_args)
 {
     if (a_args == nullptr) {
