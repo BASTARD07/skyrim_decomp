@@ -43,6 +43,7 @@ extern const char  g_textCloseParen1b5a664[];      // data at 0x1b5a664
 // The text of a string, or an empty one when the string has none.
 inline const char* GetText(const BSString& a_string)
 {
+    // literal: OBSERVED; empty string
     return a_string._data ? a_string._data : "";
 }
 

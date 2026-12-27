@@ -33,7 +33,9 @@ std::uint32_t ProcessMacros(const char* a_input, char* a_output, std::uint32_t a
                 const char* line = GetText(macro.text);
                 while (GetNextWord(line, word, g_textSemicolon1970bd4, nullptr, true)) {
                     strcat_s(macroText, sizeof(macroText), word);
+                    // literal: OBSERVED; empty string
                     strcat_s(macroText, sizeof(macroText), IsEmpty(line) ? "" : g_textSemicolon1970bd4);
+                    // literal: OBSERVED; empty string
                     strcat_s(macroText, sizeof(macroText), IsEmpty(line) ? "" : object);
                 }
             } else {
