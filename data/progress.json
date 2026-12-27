@@ -118356,7 +118356,19 @@
 {"id":"sse-steam-1-7-104-0x8809c0","build_id":"sse-steam-1-7-104","rva":8915392,"size":1520,"status":"matched","name":"Function8809c0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x8809c0.json","report":"reports/sse-steam-1-7-104/0x8809c0.json"},
 {"id":"sse-steam-1-7-104-0xbc4f40","build_id":"sse-steam-1-7-104","rva":12341056,"size":438,"status":"matched","name":"Functionbc4f40","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xbc4f40.json","report":"reports/sse-steam-1-7-104/0xbc4f40.json"},
 {"id":"sse-steam-1-7-104-0x1207fd0","build_id":"sse-steam-1-7-104","rva":18907088,"size":517,"status":"matched","name":"BSPathBuilder::Function1207fd0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1207fd0.json","report":"reports/sse-steam-1-7-104/0x1207fd0.json"},
-{"id":"sse-steam-1-7-104-0x13034e0","build_id":"sse-steam-1-7-104","rva":19936480,"size":380,"status":"matched","name":"Function13034e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x13034e0.json","report":"reports/sse-steam-1-7-104/0x13034e0.json"}
+{"id":"sse-steam-1-7-104-0x13034e0","build_id":"sse-steam-1-7-104","rva":19936480,"size":380,"status":"matched","name":"Function13034e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x13034e0.json","report":"reports/sse-steam-1-7-104/0x13034e0.json"},
+{"id":"sse-steam-1-7-104-0x9d8910","build_id":"sse-steam-1-7-104","rva":10324240,"size":527,"status":"matched","name":"SkyrimVM::Function9d8910","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9d8910.json","report":"reports/sse-steam-1-7-104/0x9d8910.json"},
+{"id":"sse-steam-1-7-104-0x9df260","build_id":"sse-steam-1-7-104","rva":10351200,"size":512,"status":"matched","name":"SkyrimVM::Function9df260","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9df260.json","report":"reports/sse-steam-1-7-104/0x9df260.json"},
+{"id":"sse-steam-1-7-104-0x9df7d0","build_id":"sse-steam-1-7-104","rva":10352592,"size":613,"status":"matched","name":"SkyrimVM::Function9df7d0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9df7d0.json","report":"reports/sse-steam-1-7-104/0x9df7d0.json"},
+{"id":"sse-steam-1-7-104-0x9dfc80","build_id":"sse-steam-1-7-104","rva":10353792,"size":880,"status":"matched","name":"SkyrimVM::Function9dfc80","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9dfc80.json","report":"reports/sse-steam-1-7-104/0x9dfc80.json"},
+{"id":"sse-steam-1-7-104-0x9e0000","build_id":"sse-steam-1-7-104","rva":10354688,"size":405,"status":"matched","name":"SkyrimVM::Function9e0000","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0000.json","report":"reports/sse-steam-1-7-104/0x9e0000.json"},
+{"id":"sse-steam-1-7-104-0x9e01a0","build_id":"sse-steam-1-7-104","rva":10355104,"size":405,"status":"matched","name":"SkyrimVM::Function9e01a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e01a0.json","report":"reports/sse-steam-1-7-104/0x9e01a0.json"},
+{"id":"sse-steam-1-7-104-0x9e0340","build_id":"sse-steam-1-7-104","rva":10355520,"size":405,"status":"matched","name":"SkyrimVM::Function9e0340","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0340.json","report":"reports/sse-steam-1-7-104/0x9e0340.json"},
+{"id":"sse-steam-1-7-104-0x9e04e0","build_id":"sse-steam-1-7-104","rva":10355936,"size":849,"status":"matched","name":"SkyrimVM::Function9e04e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e04e0.json","report":"reports/sse-steam-1-7-104/0x9e04e0.json"},
+{"id":"sse-steam-1-7-104-0x9e0990","build_id":"sse-steam-1-7-104","rva":10357136,"size":383,"status":"matched","name":"SkyrimVM::Function9e0990","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0990.json","report":"reports/sse-steam-1-7-104/0x9e0990.json"},
+{"id":"sse-steam-1-7-104-0x9e0ca0","build_id":"sse-steam-1-7-104","rva":10357920,"size":460,"status":"matched","name":"SkyrimVM::Function9e0ca0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0ca0.json","report":"reports/sse-steam-1-7-104/0x9e0ca0.json"},
+{"id":"sse-steam-1-7-104-0x9e0e80","build_id":"sse-steam-1-7-104","rva":10358400,"size":350,"status":"matched","name":"SkyrimVM::Function9e0e80","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0e80.json","report":"reports/sse-steam-1-7-104/0x9e0e80.json"},
+{"id":"sse-steam-1-7-104-0x9e0ff0","build_id":"sse-steam-1-7-104","rva":10358768,"size":350,"status":"matched","name":"SkyrimVM::Function9e0ff0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9e0ff0.json","report":"reports/sse-steam-1-7-104/0x9e0ff0.json"}
   ],
   "milestones": [
     {
@@ -118398,7 +118410,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T15:51:11Z",
+  "updated_at": "2026-12-27T15:58:10Z",
   "work_items": [
     {
       "id": "pin-target",
