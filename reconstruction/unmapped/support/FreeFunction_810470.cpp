@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; one Fallout 4 sibling file named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x810470 Function810470
+// CI hash: 0x810470 ?Function810470@@YAXPEAUOwner_810470@@PEAUSaveBuffer_810470@@@Z
 // Adapted bodies: none
 #include "FreeFunction_810470.h"
 
