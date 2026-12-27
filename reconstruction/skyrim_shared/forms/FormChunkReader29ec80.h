@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and the New Vegas sibling reference through bscore/ByteOrder.h).
 // Code origin: adapted from the chunk readers in drafts/sse-steam-1-7-104/include/29ec80 and 388220 in this repository.
 // SPDX-License-Identifier: CC0-1.0
-// FormChunkReader29ec80, ReadReference, ReadWord, begin, cursor, length, unk18, swapped, a_file, a_slot, a_word: GUESS(low); inferred chunk layout, reading one word at a time
+// FormChunkReader29ec80, ReadReference, ReadWord, begin, cursor, length, unk18, swapped, a_file, a_slot, a_word, a_number: GUESS(low); inferred chunk layout, reading one word at a time
 // TESFile: GUESS(low) STANDIN; file passed through to the reader constructor
 #pragma once
 
@@ -34,6 +34,22 @@ public:
         }
     }
 
+    // The same for a pointer of another type.
+    template <class T>
+    void ReadReference(T*& a_slot)
+    {
+        const auto next = reinterpret_cast<std::uintptr_t>(cursor) + sizeof(std::uint32_t);
+        if (next <= reinterpret_cast<std::uintptr_t>(begin) + length) {
+            std::uint32_t id;
+            std::memcpy(&id, cursor, sizeof(id));
+            if (swapped) {
+                ByteOrder::Swap(id);
+            }
+            a_slot = reinterpret_cast<T*>(static_cast<std::uintptr_t>(id));
+            cursor += sizeof(std::uint32_t);
+        }
+    }
+
     // Leave the destination unchanged if the last word is missing.
     void ReadWord(std::uint32_t& a_word)
     {
@@ -44,6 +60,19 @@ public:
                 ByteOrder::Swap(a_word);
             }
             cursor += sizeof(std::uint32_t);
+        }
+    }
+
+    // The same for a number with a fraction.
+    void ReadWord(float& a_number)
+    {
+        const auto next = reinterpret_cast<std::uintptr_t>(cursor) + sizeof(a_number);
+        if (next <= reinterpret_cast<std::uintptr_t>(begin) + length) {
+            std::memcpy(&a_number, cursor, sizeof(a_number));
+            if (swapped) {
+                ByteOrder::Swap(a_number);
+            }
+            cursor += sizeof(a_number);
         }
     }
 

@@ -4,12 +4,15 @@
 // hkpBoxBoxAgent: EXE_RTTI STANDIN; only what these functions need is declared
 // BoxBoxContactPoint, featureId, contactPointId, Cleanup, unk18, contactPoints, unk40, numContactPoints: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpBoxBoxAgent (hkpIterativeLinearCastAgent)
+// ProcessBoxes, a_a, a_b, a_input, a_out: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpContactMgr_c7a200.h"
+
+struct CollisionInput;
 
 struct BoxBoxContactPoint
 {
@@ -21,6 +24,7 @@ class hkpBoxBoxAgent : public hkpCollisionAgent
 {
 public:
     void Cleanup(void* a_constraintOwner) override;
+    void ProcessBoxes(const hkpCdBody& a_a, const hkpCdBody& a_b, const CollisionInput& a_input, void* a_out);
 
     std::uint8_t       unk18[0x8];        // 18
     BoxBoxContactPoint contactPoints[8];  // 20
