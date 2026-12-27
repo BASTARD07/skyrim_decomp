@@ -25,31 +25,37 @@ void Function9b380()
     Calleef9eb80(&g_unk3230738);
 }
 
+// Hands its global to its function.
 void Functione59a0()
 {
     Calleef25640(&g_unk331dcb4);
 }
 
+// Hands its global to its function.
 void Functione75d0()
 {
     Calleef9eb80(&g_unk331f1c4);
 }
 
+// Hands its global to its function.
 void Function10b7e8()
 {
     Callee15a7930(&g_unk17c74dc);
 }
 
+// Hands its global to its function.
 void Function17480f0()
 {
     Callee2a6d30(&g_unk31a5840);
 }
 
+// Hands its global to its function.
 void Function17c1730()
 {
     Calleeff72a0(&g_unk33d4110);
 }
 
+// Hands its global to its function.
 void Function17c67d0()
 {
     Callee152aeb0(&g_unk3698ab0);

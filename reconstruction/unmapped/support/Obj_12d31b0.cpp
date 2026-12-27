@@ -15,6 +15,7 @@ void Obj_12d31b0::Invoke(Payload_12d31b0&& a_value)
     target(std::move(a_value));
 }
 
+// Calls its stored callable with the moved value.
 void Obj_14222c0::Invoke(Payload_14222c0&& a_value)
 {
     target(std::move(a_value));

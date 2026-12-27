@@ -36,6 +36,7 @@ class Obj_1051470 : public Base_1051470
 {
 public:
     Obj_1051470();
+    // Has nothing of its own to release.
     ~Obj_1051470() override {}
 
     std::uint64_t unk10[0x86];  // 10

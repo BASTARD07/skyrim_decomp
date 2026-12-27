@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; std/HookAllocator12ffca0.h, labelled there).
 // Code origin: adapted from the merged twin 0x1334750 (unmapped/support/FreeFunction_1334750) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

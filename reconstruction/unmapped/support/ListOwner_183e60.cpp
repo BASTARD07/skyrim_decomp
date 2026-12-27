@@ -16,6 +16,7 @@ void ListOwner_183e60::Clear()
     unk10.RemoveAll(nullptr, nullptr);
 }
 
+// Empties the list under the same allocation context.
 void ListOwner_1846c0::Clear()
 {
     MemoryContextScope scope(0x61);

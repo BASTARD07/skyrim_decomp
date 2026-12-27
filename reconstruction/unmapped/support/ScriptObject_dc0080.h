@@ -18,6 +18,7 @@ struct ScriptBase_dc0080
 // A member with a virtual table of its own and nothing to release.
 struct ScriptSink_dc0080
 {
+    // Has nothing to release.
     ~ScriptSink_dc0080() {}
     virtual void Slot00();  // 00, declared only
 };

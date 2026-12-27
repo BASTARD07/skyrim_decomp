@@ -6,6 +6,8 @@
 // Adapted bodies: the compared body is adapted from the merged twin 0x3ec750 (unmapped/support/FreeFunction_3ec750).
 #pragma once
 
+#include <cstddef>
+
 #include "unmapped/support/FreeFunction_3ec750.h"
 
 struct Out_179d90
