@@ -1,0 +1,66 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// HeapStorage62b820, ElementCount62b820, SaveEntryArrayBase62b820, SaveEntryArray62b820: GUESS(low) STANDIN
+// buffer, capacity, InitialReserve, array_reserve, IAllocatorFunctor, a_allocator, a_count, a_elementSize, size, a_capacity, a_size, room, Reserve, BSSaveDataSystemUtility, Entry, entry, i, BSTArrayAllocatorFunctor: GUESS(low)
+#pragma once
+
+#include "../represented/BSTArrayReserve.h"
+#include "../../bssystem/BSSaveDataSystemUtility_159acc0.h"
+
+#include <new>
+
+// The memory of an array.
+class HeapStorage62b820
+{
+public:
+    HeapStorage62b820();   // callee at 0xce0cb0
+    ~HeapStorage62b820();  // callee at 0xce0f30
+
+    void*         buffer;    // 00
+    std::uint32_t capacity;  // 08
+};
+
+// The number of its elements.
+class ElementCount62b820
+{
+public:
+    ElementCount62b820();   // callee at 0xce0970
+    ~ElementCount62b820();  // callee at 0xce0ca0
+
+    // Makes the first room; false without memory. Callee at 0xce09f0.
+    bool InitialReserve(const array_reserve::IAllocatorFunctor& a_allocator, std::uint32_t a_count, std::uint32_t a_elementSize);
+
+    std::uint32_t size;  // 00
+};
+
+// The array of the descriptions of the saves.
+class SaveEntryArrayBase62b820 : public HeapStorage62b820, public ElementCount62b820
+{
+public:
+    // Makes the room and then the entries.
+    SaveEntryArrayBase62b820(std::uint32_t a_capacity, std::uint32_t a_size)
+    {
+        size = 0;
+        const std::uint32_t room = a_capacity > a_size ? a_capacity : a_size;
+        if (Reserve(room) && a_size) {
+            BSSaveDataSystemUtility::Entry* entry = static_cast<BSSaveDataSystemUtility::Entry*>(buffer);
+            for (std::uint32_t i = 0; i < a_size; ++i) {
+                new (entry) BSSaveDataSystemUtility::Entry();
+                ++entry;
+            }
+            size = a_size;
+        }
+    }
+
+    bool Reserve(std::uint32_t a_count)
+    {
+        return InitialReserve(array_reserve::BSTArrayAllocatorFunctor<HeapStorage62b820>(*this), a_count, sizeof(BSSaveDataSystemUtility::Entry));
+    }
+};
+class SaveEntryArray62b820 : public SaveEntryArrayBase62b820
+{
+public:
+    // Makes a_size entries, with room for a_capacity if that is more.
+    SaveEntryArray62b820(std::uint32_t a_capacity, std::uint32_t a_size);  // compared: 0x62b820
+};

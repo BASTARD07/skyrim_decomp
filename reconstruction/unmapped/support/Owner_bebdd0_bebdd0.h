@@ -1,0 +1,51 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Item_bebdd0, ItemArray_bebdd0, Owner_bebdd0: GUESS(low) STANDIN
+// unk00, unk08, static_assert, BSTArrayHeapAllocator, BSTArrayBase, Clear, item, data, count, size, i, Free, items, unk18, unk20, BSTSmartPointer, CountedObject, unk28, Reset: GUESS(low)
+#pragma once
+
+#include "../../bscore/BSTArray.h"
+#include "../../bscore/BSTSmartPointer.h"
+
+// An entry that begins with a counted text.
+struct Item_bebdd0
+{
+    ~Item_bebdd0();  // callee at 0xeb1100
+
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+};
+static_assert(sizeof(Item_bebdd0) == 0x10, "Item_bebdd0 size");
+
+// The entries.
+class ItemArray_bebdd0 : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    ~ItemArray_bebdd0();  // callee at 0xbec720
+
+    // Destroys the entries and gives their memory back.
+    void Clear()
+    {
+        Item_bebdd0* item = static_cast<Item_bebdd0*>(data);
+        if (item) {
+            const std::uint32_t count = size;
+            for (std::uint32_t i = 0; i < count; ++i, ++item) {
+                item->~Item_bebdd0();
+            }
+            Free();
+            size = 0;
+        }
+    }
+};
+
+class Owner_bebdd0
+{
+public:
+    ~Owner_bebdd0();  // compared: 0xbebdd0
+
+    ItemArray_bebdd0               items;  // 00
+    std::uint64_t                  unk18;  // 18
+    std::uint64_t                  unk20;  // 20
+    BSTSmartPointer<CountedObject> unk28;  // 28
+};

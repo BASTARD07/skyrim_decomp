@@ -82,9 +82,11 @@ public:
     virtual void Slot2B();  // 2B
     virtual const TESObjectREFR* AsReference2() const;  // 2C
 
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
+    std::uint8_t  unk08[0xC];   // 08
+    std::uint32_t formID;       // 14
+    std::uint16_t unk18;        // 18
+    FormType      formType;     // 1A
+    std::uint8_t  unk1B[0x05];  // 1B
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");

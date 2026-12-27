@@ -1,0 +1,31 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// ListParams136a5e0: GUESS(low) STANDIN
+// g_path1af8588, g_name1af2d58, g_value1aed6dc, g_name1af2d08, g_separator1b0fde6, unk000, fromGame, RangeList, platforms, static_assert, offsetof, bnet, Url, MakeListUrl13d20b0, a_path, a_params, Function136a5e0, url, AppendQuery, count, QueryArray1406210, list, Open, platform, AddText, GetPlatformName, Close, AsString: GUESS(low)
+#pragma once
+
+#include "../../bssystem/QueryArray1406210.h"
+
+#include <cstddef>
+#include <cstdint>
+
+extern const char g_path1af8588[];     // data at 0x1af8588
+extern const char g_name1af2d58[];     // data at 0x1af2d58
+extern const char g_value1aed6dc[];    // data at 0x1aed6dc
+extern const char g_name1af2d08[];     // data at 0x1af2d08
+extern const char g_separator1b0fde6;  // data at 0x1b0fde6
+
+// What the caller asks for. It starts like the parameters of the other list requests, whose merged view has 0x160 unnamed bytes there.
+struct ListParams136a5e0
+{
+    std::uint8_t                unk000[0x160];  // 000
+    bool                        fromGame;       // 160
+    RangeList<std::uint64_t, 1> platforms;      // 168
+};
+static_assert(offsetof(ListParams136a5e0, platforms) == 0x168, "ListParams136a5e0::platforms offset");
+
+// Writes the values that all list requests have into the path.
+bnet::Url MakeListUrl13d20b0(const char* a_path, const ListParams136a5e0& a_params);  // callee at 0x13d20b0
+
+bnet::Url Function136a5e0(const ListParams136a5e0& a_params);  // compared: 0x136a5e0

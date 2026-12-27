@@ -1,0 +1,22 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// ObstacleTime815db0: GUESS(low) STANDIN
+// g_counterValue3275610, g_currentTime324430c, BSNavmesh4f4bf0, a_mesh, a_triangle, time, FLT_MAX, NiPointer, BSNavmeshObstacleData, obstacle, GetObstacleForTriangle, moved, lastMovedTime: GUESS(low)
+#pragma once
+
+#include "../../skyrim_shared/pathfinding/PathingCoverLocation_4f4bf0.h"
+
+#include <cfloat>
+
+extern std::uint32_t g_counterValue3275610;  // data at 0x3275610, guess: a clock in thousandths of a second
+extern float         g_currentTime324430c;   // data at 0x324430c
+
+// The time at which an obstacle on a navigation mesh was last moved.
+struct ObstacleTime815db0
+{
+    // Looks the time up for a triangle; the lowest number stands for "never".
+    ObstacleTime815db0(const BSNavmesh4f4bf0& a_mesh, std::uint16_t a_triangle);  // compared: 0x815db0
+
+    float time;  // 00
+};

@@ -87,7 +87,8 @@ struct Queue_11f2cc0
 static_assert(offsetof(Queue_11f2cc0, arr08) == 0x8, "Queue_11f2cc0::arr08");
 static_assert(offsetof(Queue_11f2cc0, lock28) == 0x28, "Queue_11f2cc0::lock28");
 
-void CopyOut_11f2a40(Item_11f2cc0* a_dst, const Item_11f2cc0* a_src);                           // callee: 0x11f2a40
+// noexcept: it copies a number and a counted pointer, and the exception data of 0x11f2c00 has no state for this call; a guess
+void CopyOut_11f2a40(Item_11f2cc0* a_dst, const Item_11f2cc0* a_src) noexcept;                  // callee: 0x11f2a40
 void Erase_11f81d0(SmallArr_11f2cc0* a_arr, std::uint32_t a_index, std::uint32_t a_count);      // callee: 0x11f81d0
 
 bool Function11f2cc0(Queue_11f2cc0* a_self, Item_11f2cc0* a_out);  // compared: 0x11f2cc0

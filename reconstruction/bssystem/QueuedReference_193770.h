@@ -41,6 +41,7 @@ namespace TESModelDB
 class QueuedModel : public TESModelDB::TESQueuedHandles
 {
 public:
+    explicit QueuedModel(std::uint32_t a_priority);  // callee at 0x192f70
     ~QueuedModel() override;         // 00
     virtual void QueueModels() = 0;  // 13
     virtual void Unk14() = 0;        // 14
@@ -53,10 +54,24 @@ protected:
 };
 static_assert(sizeof(QueuedModel) == 0x90, "QueuedModel size");
 
+// guess: the name of an animation project that has to be loaded. The merged QueuedReference_194880.h has a text of 260 characters here;
+// the merged IAnimationGraphManagerLoadingTask_555dc0.h has the class as Element19aa10, with a destructor only.
+class AnimationProject
+{
+public:
+    AnimationProject();   // callee at 0x19a060
+    ~AnimationProject();  // callee at 0x19aa10
+
+    std::uint64_t unk00[35];  // 00
+};
+static_assert(sizeof(AnimationProject) == 0x118, "AnimationProject size");
+
 // A reference whose model is loaded in the background.
 class QueuedReference : public QueuedModel
 {
 public:
+    // Queues nothing yet.
+    QueuedReference(const ObjectRefHandle& a_ref, std::uint32_t a_priority);  // compared: 0x193040
     ~QueuedReference() override;       // 00
     void DoRequestHandles() override;  // 0E, compared: 0x1938b0
     void QueueModels() override;       // 13
@@ -74,11 +89,11 @@ protected:
     void CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHolder);                      // callee at 0x194880
     bool PopulateProjectToLoadArray(const TESObjectREFR& arRef, const NiAVObject* apObject);  // callee at 0x1942d0
 
-    std::uint64_t         unk90[70];           // 090
+    AnimationProject      projects[2];         // 090
     ObjectRefHandle       hRef;                // 2C0
     std::uint32_t         unk2C4;              // 2C4
     NiPointer<NiAVObject> spCloned3D;          // 2C8
-    std::uint64_t         unk2D0;              // 2D0
-    std::uint64_t         unk2D8;              // 2D8
+    void*                 unk2D0;              // 2D0
+    bool                  unk2D8;              // 2D8
 };
 static_assert(sizeof(QueuedReference) == 0x2E0, "QueuedReference size");
