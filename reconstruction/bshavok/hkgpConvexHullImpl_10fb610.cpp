@@ -7,7 +7,7 @@
 // CI hash: 0x10fb610 ?clearHorizon@hkgpConvexHullImpl@@QEAAXAEBUVertex@1@AEBUEdge@1@AEAU31@@Z
 // Adapted bodies: hkgpConvexHullImpl::clearHorizon, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // face, i, vertex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_vertex, a_root, a_horizon: GUESS(low)
+// a_vertex, a_root, a_horizon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's words in the spelling used here
 #include "hkgpConvexHullImpl_10fb610.h"
 
 // Faces that see the new corner are taken off the hull, and with them every corner that no face uses any more.

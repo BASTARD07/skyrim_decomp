@@ -14,9 +14,10 @@
 // hkgpAbstractMeshDefinitions, PoolAllocator, Pool, Item, List, m_data, m_pool, m_items, m_free, m_prev, m_next, m_used, m_firstPool, m_allocator, m_numUsed, m_uid, hkVector4f, m_quad: from bshavok/hkgpAbstractMeshDefinitions_1152240.h, labelled there
 // hkgpConvexHullImpl, clearHorizon, Vertex, Triangle, Edge, isOrdered, nextIndex, next, prev, triangle, index, isValid, isNaked, isMaster, m_source, m_x, m_vertices, m_links, m_triangle, m_index, hkFourTransposedPointsf, HullPlane, distance, m_c, m_d, m_plane, Mesh, m_mesh, m_pid, m_scratch, m_refs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_transposed: from bshavok/hkgpConvexHull_10f3e00.h, labelled there
-// prevIndex, twin, unlink, m_triangles, m_planeIndex, hkReleaseItem, hkReleaseElement, PoolSize: GUESS(low)
+// unlink, m_triangles, a_vertex, a_root, a_horizon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling's words in the spelling used here
+// prevIndex, twin, m_planeIndex, hkReleaseItem, hkReleaseElement, PoolSize: GUESS(low)
 // other, pool, next, previous, T, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_first, a_second, a_triangle, a_index, a_link, a_vertex, a_root, a_horizon, a_allocator, a_list, a_item, unk00, unk50, unk80: GUESS(low)
+// a_first, a_second, a_triangle, a_index, a_link, a_allocator, a_list, a_item, unk00, unk50, unk80: GUESS(low)
 #pragma once
 
 #include <cstddef>
