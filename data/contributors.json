@@ -127,6 +127,15 @@
       "verified_matches": 1,
       "matched_bytes": 1440
     },
+    "dunwich": {
+      "handle": "dunwich",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 388
+    },
     "durakstoneeater": {
       "handle": "durakstoneeater",
       "false_claims": 0,
