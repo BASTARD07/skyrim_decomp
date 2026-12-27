@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14070f300.cpp:913 BGSProcedureTreeExecStateFactory::Create (Create has the same steps; CC0-1.0)
 // BGSProcessContext, BGSProcessParams, BGSProcedureTreeExecStateFactory, Create, SetNodeFailed, SetNodeSucceeded, rParams, rExecState, pActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocation, MovementControllerNPC: EXE_RTTI STANDIN; partial views
+// BGSPackageDataList: GUESS(low) STANDIN; only pointers to it are handled
 // BGSProcedureTravelExecState: from BGSProcedureTravelExecState.h, labelled there
 // IsInSameSpaceAs, IsValid, GetProcessLevel, currentProcess, parentCell, IsFurniture, PutActorInChairBedQuick, SetSprinting, GetMount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetNodeFailed and SetNodeSucceeded are the merged Unlock496600::Function496600 and Unlock4965e0::Function4965e0, GetProcessLevel the merged Character::Function6af250, IsFurniture the merged TESObjectREFR::Function2ffa40
