@@ -98,11 +98,11 @@ void Explosion::LoadGame(BGSLoadFormBuffer* a_buf)
     LoadReferenceHandle17a940(a_buf, &unk100);
     weapon118 = ReadWeapon(a_buf);
     a_buf->LoadDataEndian(&unk140, sizeof(unk140), sizeof(unk140));
-    std::int32_t causeID = -1;
+    std::int32_t causeID = -1;  // no cause, unless the save names one
     a_buf->LoadDataEndian(&causeID, sizeof(causeID), sizeof(causeID));
     // The explosion's own version is meant here, so the call names the class.
     Explosion::SetActorCause(FreeFunction_441fb0(causeID));
-    bool hasCaster = true;
+    bool hasCaster = true;  // a caster's record follows, unless the save says there is none
     a_buf->LoadDataEndian(&hasCaster, sizeof(hasCaster), sizeof(hasCaster));
     if (hasCaster) {
         if (!holder110) {
