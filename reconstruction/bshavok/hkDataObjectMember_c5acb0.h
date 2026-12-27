@@ -5,6 +5,8 @@
 // name, owner, type, unk18, size, unk28, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, GetMemberInfo, FindMember, GetClass, hkDataObjectMember, GetType, object: GUESS(low); offsets and sizes are from the listing
 // MemberInfo: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkDataClassImpl (hkDataRefCounted); hkDataObjectImpl (hkDataRefCounted)
+// AsInt, AsReal, AsVec, AsObject, AsString, SetInt, SetReal, SetVector, SetObject, SetString: GUESS(low)
+// Node_cbd1f0: from ClassResolver_cbd1f0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -51,10 +53,23 @@ public:
     virtual void Unk01();
     virtual const hkDataClassImpl* GetClass() const;
 };
+struct Node_cbd1f0;
+
 class hkDataObjectMember
 {
 public:
     std::int32_t GetType() const;
+    std::int32_t AsInt() const;                         // callee at 0xc5abd0
+    float        AsReal() const;                        // callee at 0xc5abf0
+    const float* AsVec(std::int32_t) const;             // callee at 0xc5ac90
+    Node_cbd1f0  AsObject() const;                      // callee at 0xc5ac60
+    const char*  AsString() const;                      // callee at 0xc5ac10
+    void         SetInt(std::int32_t);                  // callee at 0xc5aa80
+    void         SetReal(float);                        // callee at 0xc5aac0
+    void         SetVector(const float*, std::int32_t);  // callee at 0xc5ad30
+    void         SetObject(const Node_cbd1f0&);         // callee at 0xc5ab70
+    void         SetString(const char*);                // callee at 0xc5ab30
+
     const hkDataObjectImpl* object;  // 00
     const char*             name;    // 08
 };
