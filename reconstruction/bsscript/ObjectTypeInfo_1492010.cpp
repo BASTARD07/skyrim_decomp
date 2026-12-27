@@ -7,16 +7,18 @@
 // Adapted bodies: BSScript::ObjectTypeInfo::{GetVariableUserFlags, QVariables, QInitialValues, QProperties, QStaticFunctions, QEmptyStateMemberFunctions, QNamedStates, QVariableUserFlags}, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // result, variable, index, flagWords, bit, words, shift, value, width: GUESS(low); chosen here, some after similar names of the sibling
 // a_name, a_checkValid: GUESS(low); names chosen here
+// kLinkedInvalid, kLinkedValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #include "ObjectTypeInfo_1492010.h"
 
 // The user flags of one variable. Each variable has the same number of bits, packed one after another into 64-bit words.
 std::uint32_t BSScript::ObjectTypeInfo::GetVariableUserFlags(const BSFixedString& a_name, bool a_checkValid) const
 {
-    constexpr std::uint32_t kLinked = 3;
+    // The values of linkedValid once the type is linked.
     constexpr std::uint32_t kLinkedInvalid = 2;
+    constexpr std::uint32_t kLinkedValid = 3;
 
     std::uint32_t result = 0;
-    if (variableUserFlagCount && (linkedValid == kLinked || (!a_checkValid && linkedValid == kLinkedInvalid))) {
+    if (variableUserFlagCount && (linkedValid == kLinkedValid || (!a_checkValid && linkedValid == kLinkedInvalid))) {
         const VariableInfo* variable = FindLinkedVariable(a_name.value);
         if (variable) {
             const std::uint32_t index = static_cast<std::uint32_t>(variable - QVariables());

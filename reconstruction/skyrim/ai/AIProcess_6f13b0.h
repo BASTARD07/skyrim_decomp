@@ -13,11 +13,13 @@
 // GetWorldSpace, GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ClearTarget, hourLastProcessed, dateLastProcessed, CachedValues, packageLock, ActorPackage::data, ActorPackageData, currentProcedureIndex, packageStartTime, modifiedInterruptFlag, actorPackageFlags, preferredSpeed: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCurrentProcessType: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/Actor.h
-// IsPathingComplete, DidPathingFail, SetTargetActivated: GUESS(low); the sibling has these names in comments only
+// IsPathingComplete, DidPathingFail, SetTargetActivated: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetPackageThatIsRunning, IsActor, GetPackType, EnterCombat, iAmount, SIT_SLEEP_STATE, SIT_SLEEP_NORMAL, BlocksSleepInterrupt, bBlocksSleepInterrupt, kActorType, kDeletedBit: GUESS(low); as in the merged skyrim/ai/AIProcess_6ed650.h
 // StopInteractingIfAllowed722280, Function3010a0, g_minLocationRadius20a0280, g_player3230778: GUESS(low); the names of merged units
 // a_activated, a_arg2, a_avoid, a_bit, a_cell, a_delta, a_group, a_location, a_neverRun, a_radius, a_ref, a_secondTarget, a_target, a_worldSpace, HasPackFlag, kDisabledBit, unk<offset>, Unk<number>, Slot<number>: GUESS(low)
 // NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h; BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:765
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e36910.cpp:483
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_o2.cpp:854 resembles TESObjectREFR::IsDeleted (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_5_o2.cpp:46 resembles TESObjectREFR::IsDisabled (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e30a70.cpp:683 resembles TESForm::IsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -31,6 +33,8 @@
 #include "gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
+// These are partial views of the classes in the merged skyrim/ai/AIProcess_6ed650.h: the offsets agree, but that
+// header uses the sibling's member names and this one the community's. The two views should be joined later.
 class AIProcess;
 class Actor;
 class BSPathingAvoidNodeArray;

@@ -21,6 +21,7 @@ inline void WrapToUnit(float& a_value)
     }
 }
 
+// Gives every quarter of the cell the distant land's textures until it has its own.
 void TESObjectLAND::Function2b2c60()
 {
     NiPoint3 center = g_zeroPoint331c458;
@@ -70,7 +71,7 @@ void TESObjectLAND::Function2b2c60()
             BGSTerrainNode* terrain = block->node;
             float cellX = static_cast<float>(loadedData->cellX);
             float cellY = static_cast<float>(loadedData->cellY);
-            float scale = 1.0f / ((terrain->nodeState >> 21) & 0x3fc);
+            float scale = 1.0f / terrain->GetLevel();
             blend.red = (cellX - terrain->baseCellX + offset.x) * scale;
             blend.green = (cellY - terrain->baseCellY + offset.y) * scale;
             WrapToUnit(blend.red);

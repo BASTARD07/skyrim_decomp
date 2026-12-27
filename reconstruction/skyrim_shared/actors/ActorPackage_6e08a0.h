@@ -11,8 +11,10 @@
 // LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorPackageData: EXE_RTTI STANDIN; declared again because the merged headers of the class leave out slots or callees
-// ActorPackage::Clear, ActorPackage::LoadGame, ToPackage, SetData, CreateData, CreateDataOfType, ActorPackageData::GetType, ActorPackageData::SaveGame, ActorPackageData::LoadGame, SetChangedFormID, LoadValue, HandleOf, LoadReferenceHandle, CreateRefHandle17e640, kNoType: GUESS(low)
+// ActorPackage::Clear, ActorPackage::LoadGame, ToPackage, SetData, CreateData, CreateDataOfType, ActorPackageData::GetType, SetChangedFormID, LoadValue, HandleOf, LoadReferenceHandle, CreateRefHandle17e640, kNoType: GUESS(low)
+// ActorPackageData::SaveGame, ActorPackageData::LoadGame: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Slot02, Slot03, Slot04, unk000, unk20, unk2C, gBGSSaveLoadGame, kNullHandle, a_buffer, a_form, a_newFormID, a_out, a_package, a_ref, a_swapSize, a_value, formID, handle: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/ActorPackageData.h:16
 #pragma once
 
 #include <cstddef>

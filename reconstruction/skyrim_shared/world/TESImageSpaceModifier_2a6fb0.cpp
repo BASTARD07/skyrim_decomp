@@ -147,6 +147,7 @@ void TESImageSpaceModifier::Function2a6fb0(float a_age, float a_strength, NiAVOb
     effects.radialBlurDownStart = downStart;
     effects.radialBlurCenter = center;
 
+    // The same pair then holds the depth of field focus, as in the cited sibling.
     center.x = focusDistance;
     center.y = focusRange;
     if (data.useTargetForDepthOfField) {

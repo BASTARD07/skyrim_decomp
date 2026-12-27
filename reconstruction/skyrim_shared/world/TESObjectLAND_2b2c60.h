@@ -5,12 +5,12 @@
 // TESObjectLAND, TESWorldSpace, TES, NiAVObject, NiNode, BSGeometry, BSShaderProperty, BSLightingShaderMaterialLandscape, NiSourceTexture: EXE_RTTI
 // LoadedLandData, mesh, loadedData, terrainOverlayTexture, terrainNoiseTexture, landBlendParams, material, AsGeometry, x, y, z, red, green, blue, alpha, BGSTerrainManager, NiPoint2, NiPoint3, NiColorA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSTerrainBlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSTerrainNode, BGSTerrainNode::nodeState, BGSTerrainNode::baseCellX, BGSTerrainNode::baseCellY: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) STANDIN; as the merged BGSQueuedObjectUpgrade_51ae70.h
+// BGSTerrainNode, nodeState, baseCellX, baseCellY, GetLevel: from skyrim_shared/world/BGSQueuedObjectUpgrade_51ae70.h, labelled there
 // childrenSize: from the merged gamebryo/nimain/NiAVObject.h
 // cellX, cellY, node, children: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetWorldSpace, Function30db20, GetChunkMaterialTexture, Function511890, g_tes32303b8, g_defaultTexture3336448, g_zeroPoint331c458, g_neutralInput331c658, g_opaqueBlack20ceee0: from the merged units that use them
 // GetChunkForPoint: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as the merged BGSTerrainManager_9976d0.h names it
-// TESObjectLAND::Function2b2c60, GetAt, shaderProperty, unk120, a_index, a_x, a_y, a_point, a_flag, a_useNormal, unk00, unk20, unk44, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06: GUESS(low); names chosen here
+// TESObjectLAND::Function2b2c60, GetAt, shaderProperty, unk120, a_index, a_x, a_y, a_point, a_flag, a_useNormal, unk00, unk20, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06: GUESS(low); names chosen here
 // Merged units declare 0x5166e0 as returning a chunk and 0x511520 on a block; both are one object here.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56886 resembles NiNode::GetAt (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -19,6 +19,7 @@
 #include <cstdint>
 
 #include "gamebryo/nimain/NiPointer.h"
+#include "skyrim_shared/world/BGSQueuedObjectUpgrade_51ae70.h"
 
 class BSGeometry;
 class TESWorldSpace;
@@ -127,17 +128,6 @@ struct LoadedLandData
     std::int32_t cellY;           // 49BC
 };
 static_assert(offsetof(LoadedLandData, cellX) == 0x49B8, "cell position offset");
-
-// A partial view of a node of the distant land: its detail level and its cell.
-class BGSTerrainNode
-{
-public:
-    std::uint8_t unk00[0x40];  // 00
-    std::uint32_t nodeState;   // 40
-    std::uint32_t unk44;       // 44
-    std::int16_t baseCellX;    // 48
-    std::int16_t baseCellY;    // 4A
-};
 
 // A partial view of one block of the distant land.
 class BGSTerrainBlock

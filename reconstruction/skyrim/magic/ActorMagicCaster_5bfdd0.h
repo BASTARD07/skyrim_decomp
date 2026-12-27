@@ -163,7 +163,8 @@ public:
     void            DispelAlteredStates(EffectArchetypes::ArchetypeID a_exception);          // callee at 0x6d9880
     TESShout*       GetCurrentShout() const;                                                 // callee at 0x6d9270
     void            RemoveCastScroll(MagicItem* a_spell, MagicSystem::CastingSource a_source);  // callee at 0x6d5950
-    // guess: whether the shout in use has this spell and counts its spells as powers
+    // guess: whether the shout in use has this spell and counts its spells as powers.
+    // The merged Actor_6d9340.h declares the parameter as an actor; this caller passes the spell.
     bool            Function6d9340(MagicItem* a_spell);                                      // callee at 0x6d9340
 };
 static_assert(sizeof(Actor) == 0xC0, "Actor partial size");
@@ -200,7 +201,9 @@ public:
 };
 static_assert(sizeof(BSTEventSource<TESSpellCastEvent>) == 0x58, "BSTEventSource size");
 
-// The events scripts can listen to. Partial view: only one of the event sources, which are base classes in the image, is named.
+// The events scripts can listen to. Partial view: the event sources are base classes and only one is named, as a member.
+// The merged bsscript/ScriptEventSourceHolder_1b2da0.h lists all of them, this one at the same offset, but with
+// stand-in event types and no constructor, so it cannot make the holder or send the event here.
 class ScriptEventSourceHolder
 {
 public:

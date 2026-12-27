@@ -8,7 +8,7 @@
 // BSTSingletonSDM, NiTMapBase, NiTPointerMap, NiTListItem, NiTPointerList, RemoveAll, DeleteItem, NiFree, hashSize, hashTable, count, next, element, data, capacity, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESWaterSystem::Function52d2d0, waterVisible, unk0D0, shape, flags, g_waterEnableRequested, g_waterAudio3203fe0, g_waterSystem21a05e8: from the merged units that use them
 // Clear, head, tail, previous, a_free, a_block, a_item, a_release, a_hide, i, item, current, unk00, unk0C, unk10, unk14, unk80, unk98, unkB1, unkBB, unk0D4, unk110: GUESS(low); names chosen here
-// NOTE: original The inline Function52d2d0 repeats the merged skyrim_shared/world/TESWaterSystem_52d2d0.cpp, which the destructor contains in place.
+// The inline Function52d2d0 repeats the steps of the merged skyrim_shared/world/TESWaterSystem_52d2d0.cpp, which the destructor runs.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00e80000_o2.cpp:180 resembles NiTMapBase::~NiTMapBase (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:961 resembles NiTMapBase::~NiTMapBase (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:604 resembles NiTMapBase::~NiTMapBase (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
