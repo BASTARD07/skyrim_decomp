@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the removal and the position type come from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1dd700 TESActorBaseData::AddFaction
 // CI hash: 0x1dd700 ?AddFaction@TESActorBaseData@@QEAAXPEAVTESFaction@@C@Z
 // Adapted bodies: AppendFaction adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the included header.

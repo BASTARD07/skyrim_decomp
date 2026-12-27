@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing and community declarations and names; CrashLogger PDB names).
 // Code origin: original reconstruction; declaration views and names as labelled.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x9eac20 CellLoadSubscribers::Notify
 // CI hash: 0x9eac20 ?Notify@CellLoadSubscribers@@QEBA?AW4VisitResult@@AEBUCellLoadDispatch@@@Z
 // Adapted bodies: none
