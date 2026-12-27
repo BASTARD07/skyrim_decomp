@@ -1,25 +1,23 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling files cited for resemblance only, not opened; the pinned image listing; F4 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the included gamebryo/nimain/NiPoint3_2dfa60.h, labelled there).
 // Code origin: adapted from the project's earlier draft of 0x93e9d0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Inventory3DManager::FitDisplayModel, from the project's earlier draft of 0x93e9d0 (drafts/sse-steam-1-7-104). The header's NiPoint3::operator- is this unit's own member-wise difference; it reads like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:32 (MIT), which was compared only after drafting. The origin check reports NiPoint3::operator= and NiPoint3::operator- as similar to the momusdigital/f3_decomp@f5bac1b5 and momusdigital/fnv_decomp@2b07cb3e files cited in the Sibling source lines (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Inventory3DManager, Inventory3DManager::itemPosCopy, Inventory3DManager::itemPos, Inventory3DManager::itemScaleCopy, Inventory3DManager::itemScale, Inventory3DManager::tempRef, TESObjectREFR, NiCollisionObject, NiNode, NiTimeController, _refCount, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiObjectNET::GetExtraData, NiExtraData, x, y, z, NiMatrix3::entry, rotate, translate, scale, center, radius, time, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: Inventory3DManager::FitDisplayModel, from the project's earlier draft of 0x93e9d0 (drafts/sse-steam-1-7-104).
+// Inventory3DManager, Inventory3DManager::itemPosCopy, Inventory3DManager::itemPos, Inventory3DManager::itemScaleCopy, Inventory3DManager::itemScale, Inventory3DManager::tempRef, TESObjectREFR, NiCollisionObject, NiNode, NiTimeController, _refCount, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiObjectNET::GetExtraData, NiExtraData, NiMatrix3::entry, rotate, translate, scale, center, radius, time, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
 // Inventory3DManager::FitDisplayModel, Inventory3DManager::scaleToBound, BSInvMarker, BSInvMarker::displayScale: GUESS(low); BSInvMarker is an extra data type whose float at 0x18 scales the model
 // g_invMarkerName332fe68, g_boundTargetRadius20bae98, g_unitScale1b5be28, g_maxAspectRatio1b5be34, g_displayWidth20d02b8, g_displayHeight20d02d0, g_zeroPoint331c458: GUESS(low)
 // unk00, unk0C, unk2C, unk34, unk3C, unk40: GUESS(low); unrecovered storage
-// NiPointer, NiAVObject, NiObjectNET, NiPoint3, NiMatrix3, NiTransform, NiBound, NiUpdateData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); gamebryo/nimain/NiAVObject.h declares them, but its NiPoint3 has neither the written copy constructor nor the difference used here, and its NiTransform and NiBound are made of that NiPoint3
+// NiPointer, NiAVObject, NiObjectNET, NiMatrix3, NiTransform, NiBound, NiUpdateData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, whose places and directions are the NiPoint3 of the included header
 // T, abs, boundRadius, get, key, model, ptr, updateData: GUESS(low) STANDIN; placeholder names
-// scaleData, aspect, object, offset, data, px, py, pz, other: GUESS(low)
+// scaleData, aspect, object, offset, data: GUESS(low)
+// NiPoint3, x, y, z: from gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiCollisionObject;
 class NiNode;
@@ -30,33 +28,6 @@ class BSFixedString
 {
 public:
     const char* data;
-};
-
-struct NiPoint3
-{
-    // Leaves the coordinates unset.
-    NiPoint3() = default;
-    // Takes the three coordinates.
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-
-    // Copies the three coordinates.
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    // copies the three coordinates
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    // the component-wise difference of two points
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-
-    float x;
-    float y;
-    float z;
 };
 
 struct NiMatrix3

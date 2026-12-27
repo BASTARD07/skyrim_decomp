@@ -12,8 +12,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14048f420.cpp:54 resembles BSSimpleList::AddTail (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; partial views, other headers declare their own
 // BSSimpleList::BSSimpleList, BSSimpleList::~BSSimpleList, BSSimpleList::AddHead, BSSimpleList::RemoveAll, BSSimpleList::m_item, BSSimpleList::m_pkNext: SIBLING(fo4-private@1b765c70, author-permission)
-// BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_size, a_ptr, a_item, a_create, a_data, node, a_delete, next, previous, last, BSSimpleList::AddTail: GUESS(low)
+// BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove, BSSimpleList::AddTail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// a_size, a_ptr, a_item, a_create, a_data, node, a_delete, next, previous, last: GUESS(low)
 #pragma once
 
 #include <cstddef>
