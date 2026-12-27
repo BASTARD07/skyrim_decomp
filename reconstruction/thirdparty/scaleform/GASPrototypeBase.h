@@ -8,6 +8,7 @@
 // ClassMaker, ClassEntry, ClassEntry::maker, ClassEntry::unk08, ClassTable, GASGlobalContext::classes, GASGlobalContext::PopulateGlobals, Functiond35bc0, MemberVisitor, VisitMembers, SetNamedMember, ScriptPtr::Share, GASString::HashF, kClassName, kArrayName, kStringName, kNumberName, kBooleanName, kMovieClipName, kFunctionName, kButtonName, kTextFieldName, kColorName, kTransformName, kMatrixName, kPointName, kRectangleName, kColorTransformName, kCapabilitiesName, kStageName, kAsBroadcasterName, kDateName, kSelectionName, kMathName, kKeyName, kMouseName, kExternalInterfaceName, kMovieClipLoaderName, kBitmapDataName, kLoadVarsName, kTextFormatName, kBitmapFilterName, kDropShadowFilterName, kGlowFilterName, kBlurFilterName, kBevelFilterName, kColorMatrixFilterName, kTextSnapshotName, kSharedObjectName, kAmpName: GUESS(low) STANDIN; each enumerator is named after the class whose name it selects
 // GMemoryHeap, GMemoryHeap::Alloc: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // Adapted bodies: SDBMHash, from GFixedSizeHash::SDBM_Hash in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GFixedSizeHash.h (MIT)
+// GASValue::kNumber, GASValue::number, a_number: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -227,6 +228,7 @@ public:
     static constexpr std::uint8_t kUndefined = 0;
     static constexpr std::uint8_t kNull = 1;
     static constexpr std::uint8_t kBoolean = 2;
+    static constexpr std::uint8_t kNumber = 3;
     static constexpr std::uint8_t kInteger = 4;
     static constexpr std::uint8_t kString = 5;
     static constexpr std::uint8_t kUnset = 10;
@@ -238,6 +240,10 @@ public:
     }
     explicit GASValue(bool a_boolean) :
         type(kBoolean), boolean(a_boolean)
+    {
+    }
+    explicit GASValue(double a_number) :
+        type(kNumber), number(a_number)
     {
     }
     explicit GASValue(std::int32_t a_integer) :
@@ -267,6 +273,7 @@ public:
         GASStringNode* string;   // 08
         bool           boolean;  // 08
         std::int32_t   integer;  // 08
+        double         number;   // 08
     };
     std::uint64_t  unk10;   // 10
     std::uint64_t  unk18;   // 18

@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TlsGetValue, gMonitorTlsIndex_bf9b90, gTimerBegin_bf9b90, gTimerEnd_bf9b90, MonitorEvent_bf9b90, command, timestamp, unk0C, MonitorStream_bf9b90, unk00, current, unk10, end, MonitorTimer_bf9b90, QueueSlot_bf9b90, PushBack, PushFront, data, capacity, head, tail, elementsInUse, QueueData_bf9b90, counts, slots, JobQueue_bf9b90, AcquireData, GetQueueIndex, PopNext, GetNextJob: GUESS(low)
+// JobHeader: declared and labelled in JobHandlerQueue_bf9f90.h
+// JobCreation_bf9980, JobEntry_bf9980, Reserve, FinishAndPop, a_previous, a_capacity, finish: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -57,12 +59,17 @@ struct MonitorTimer_bf9b90
     }
 };
 
+struct JobHeader;
+struct JobCreation_bf9980;
+struct JobEntry_bf9980;
+
 struct QueueSlot_bf9b90
 {
     void PushBack(void* a_job);
     void PushFront(void* a_job);
+    void Reserve(int a_capacity);
 
-    void*        data;           // 00
+    JobEntry_bf9980* data;           // 00
     std::int32_t capacity;       // 08
     std::int32_t head;           // 0C
     std::int32_t tail;           // 10
@@ -77,6 +84,10 @@ struct QueueData_bf9b90
 
 struct JobQueue_bf9b90
 {
+    std::uint8_t unk00[0x38];                                                          // 00
+    int (*finish)(JobQueue_bf9b90*, QueueData_bf9b90*, JobHeader*, JobCreation_bf9980*);  // 38
+
+    int FinishAndPop(JobHeader* a_previous, void* a_jobOut, int a_waitMode);
     QueueData_bf9b90* AcquireData(QueueData_bf9b90* a_localBuf);
     std::int32_t      GetQueueIndex(void* a_job);
     std::int32_t      PopNext(std::int32_t a_queueIdx, QueueData_bf9b90* a_data, std::int32_t a_waitMode, void* a_jobOut);
