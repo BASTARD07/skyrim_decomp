@@ -3,7 +3,7 @@
 // Adapted bodies: none in this header; see bsscript/CodeTasklet_14d2110.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // CodeTasklet_14d1e60, g_str_1b2c060, ReportError, CompareValues: from bsscript/CodeTasklet_14d1e60.h, labelled there
-// CodeTasklet, InstructionReader, Operand, Variable, TypeInfo, ReadOperand, LoadOperand, StoreValue, IsArray, RawType, kNone, kBool, kObject, varType: declared and labelled in headers that bsscript/CodeTasklet_14d1e60.h includes
+// BSScript, Internal, CodeTasklet, InstructionReader, Operand, Variable, TypeInfo, ReadOperand, LoadOperand, StoreValue, IsArray, RawType, kNone, kBool, kObject, varType: declared and labelled in headers that bsscript/CodeTasklet_14d1e60.h includes
 // CodeTasklet_14d2110: GUESS(low) STANDIN; a view of the shared CodeTasklet that adds the handlers of this unit
 // CodeTasklet_14d2110::ExecuteCompareLess, CodeTasklet_14d2110::ExecuteCompareLessEqual, CodeTasklet_14d2110::ExecuteCompareGreater, CodeTasklet_14d2110::ExecuteCompareGreaterEqual: GUESS(low)
 // g_str_1b2c088, g_str_1b2c0b0, g_str_1b2c0e0, g_str_1b2c110, g_str_1b2c138, g_str_1b2c168: GUESS(low)
