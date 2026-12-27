@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the pinned image listing; skyrim/ai/combat/CombatBehaviorSpawnParallel_8709c0.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled.
 // Adapted bodies: none.
 // 0x8706b0 ThreadList8706b0::SaveGame

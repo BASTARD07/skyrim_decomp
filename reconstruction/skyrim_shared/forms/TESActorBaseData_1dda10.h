@@ -9,7 +9,7 @@
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveVariable: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
 // BGSSaveGameBuffer::SaveDataEndian, ::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetChangedFlags, HasFlagBit, unk20, a_flags, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::Function1dda10, changedFlags, a_buf, count, entry, i, unk00, unk08: GUESS(low)
+// GetChangedFlags, HasFlagBit, unk20, a_flags, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::Function1dda10, changedFlags, a_buf, count, entry, i, unk00, unk08, a_array, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
