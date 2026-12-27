@@ -224,6 +224,7 @@ class bhkMoppBvTreeShape : public bhkBvTreeShape
 {
 public:
     bhkMoppBvTreeShape() { ++objectCount; }
+    bhkMoppBvTreeShape(const bhkShapeCollection* a_collection, bool a_option);
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17
     void Unk_2E(bhkCinfo* a_cinfo) override;                      // 2E
