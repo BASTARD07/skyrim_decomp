@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations through the included header; the pinned image listing; the included skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7c05b0 SavedState7c05b0::SaveGame
 // CI hash: 0x7c05b0 ?SaveGame@SavedState7c05b0@@QEAAXPEAVBGSSaveGameBuffer@@@Z

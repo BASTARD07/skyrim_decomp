@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
 // 0x5cd540 MagicCaster::LoadGame
-// BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
+// BGSLoadGameBuffer, LoadDataEndian: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 // MagicCaster, MagicCaster::LoadGame, sounds, desiredTarget, currentSpell, state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer, TESForm, TESObjectREFR, BSHandleRefObject, kRefCountMask, MagicItem, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk08, refCount, g_invalidHandle219e55c, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, formID, handle: GUESS(low)
 #pragma once

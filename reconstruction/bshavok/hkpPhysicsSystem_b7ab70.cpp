@@ -1,4 +1,4 @@
-// Source exposure: mixed (hkpPhysicsSystemWithContacts_ba65d0.h and HavokArrayCopy.h, labelled there; the pinned image listing).
+// Source exposure: mixed (hkpPhysicsSystemWithContacts_ba65d0.h and HavokArrayCopy.h, labelled there; through them the executable's run-time type information and CrashLogger PDB names; the pinned image listing).
 // Code origin: written from the pinned image listing; names as labelled in hkpPhysicsSystemWithContacts_ba65d0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

@@ -2,7 +2,6 @@
 // Code origin: adapted from the accepted PartitionSort10f8a80.h; the adapted body is named below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
-// Recipe reason: the function lies among code of the older compiler.
 // 0xb4f0a0 Ownerb4f050::SortRangeb4f0a0
 // CI hash: 0xb4f0a0 ?SortRangeb4f0a0@Ownerb4f050@@SAXPEAXHHULessb4f050@@@Z
 // Adapted bodies: Ownerb4f050::SortRangeb4f0a0, from PartitionSort10f8a80<T, Less>::Sort of bshavok/PartitionSort10f8a80.h

@@ -4,7 +4,7 @@
 // 0x7c05b0 SavedState7c05b0::SaveGame
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveGameBuffer::SaveActorReference, BGSSaveGameBuffer::SaveValue, ActorHandle, Actor: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SavedState7c05b0, SavedState7c05b0::SaveGame, firstActor, secondActor, unk08, unk0C, startTime, unk14, unk18, point1C, point28, unk34, unk35, SaveHandle, a_buf, a_handle: GUESS(low)
+// SavedState7c05b0, SavedState7c05b0::SaveGame, firstActor, secondActor, unk08, unk0C, startTime, unk14, unk18, point1C, point28, unk34, unk35, SaveHandle, a_buf, a_handle, age: GUESS(low)
 #pragma once
 
 #include <cstddef>

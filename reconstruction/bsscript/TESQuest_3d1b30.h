@@ -19,7 +19,7 @@
 // Slot01 to Slot0D, unk*: GUESS(low)
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
 // GetItem, SaveEach: GUESS(low)
-// BSTArray, operator[]: from bscore/BSTArray_301750.h, labelled there
+// BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList_183cb0.h, labelled there
 // BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
 #pragma once
@@ -52,6 +52,7 @@ public:
 };
 static_assert(sizeof(BGSSaveGameBuffer) == 0x18, "save buffer size");
 
+// Packed as CommonLibSSE-NG declares the save buffers: the changed flags follow the base without a gap.
 #pragma pack(push, 1)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:

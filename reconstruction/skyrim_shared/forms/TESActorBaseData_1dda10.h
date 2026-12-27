@@ -7,7 +7,7 @@
 // BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // TESActorBaseData, ACTOR_BASE_DATA, actorData, factions, FACTION_RANK, faction, rank, TESForm, TESFaction, BGSSaveFormBuffer, BGSSaveGameBuffer, SaveDataEndian, unk18, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
-// SaveForm, WriteCount639cd0, GetChangedFlags, HasFlagBit, unk00, unk28, a_elemSize, a_flags, a_form, a_count, a_array, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::SaveGame, changedFlags, a_buf, count, entry, i: GUESS(low)
+// SaveForm, WriteCount639cd0, GetChangedFlags, HasFlagBit, unk00, unk28, a_elemSize, a_flags, a_form, a_count, a_array, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::SaveGame, changedFlags, a_buf, count, entry, i, unk08, unk20: GUESS(low)
 #pragma once
 
 #include <cstddef>
