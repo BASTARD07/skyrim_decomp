@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TESForm_24f070, TESRegion_24f070: EXE_RTTI; the suffix marks this unit's partial declarations
-// DataList_24f070, PointList_24f070, unk00, unk08, unk10, unk18, unk20, unk28, unk30, dataList20, pointLists28, item, DeletePointLists: GUESS(low)
+// DataList_24f070, PointList_24f070, unk00, unk08, unk10, unk18, unk20, unk28, unk30, dataList20, pointLists28, item, DeletePointLists_24f070, a_region: GUESS(low)
 // BSSimpleList, RemoveHead, m_item: from bscore/BSSimpleList.h, labelled there
 #pragma once
 
@@ -51,16 +51,16 @@ struct TESRegion_24f070 : public TESForm_24f070
 
     DataList_24f070*   dataList20;    // 20
     BSSimpleList<PointList_24f070*>* pointLists28;  // 28
-
-    // Deletes the point lists one by one, taking each off the front.
-    void DeletePointLists()
-    {
-        while (pointLists28->m_item) {
-            PointList_24f070* const item = pointLists28->m_item;
-            pointLists28->RemoveHead();
-            delete item;
-        }
-    }
 };
 static_assert(offsetof(TESRegion_24f070, dataList20) == 0x20, "TESRegion_24f070::dataList20 offset");
 static_assert(offsetof(TESRegion_24f070, pointLists28) == 0x28, "TESRegion_24f070::pointLists28 offset");
+
+// Deletes the point lists of a_region one by one, taking each off the front.
+inline void DeletePointLists_24f070(TESRegion_24f070& a_region)
+{
+    while (a_region.pointLists28->m_item) {
+        PointList_24f070* const item = a_region.pointLists28->m_item;
+        a_region.pointLists28->RemoveHead();
+        delete item;
+    }
+}
