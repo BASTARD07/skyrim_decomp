@@ -17,12 +17,14 @@
 // a_params, instance, answer, ptr, handle, ref, id, unused, number, flag, unk00, unk08, unk30, a_rhs, a_handle, a_out, a_ref, a_flag, a_keyword, a_aliasID, a_index, a_event, a_member, a_uid, a_context, a_quest: GUESS(low)
 // value, subject, target, reference, isTrue, actor, packageRef, packageData, packageTarget, contextRef, context, eventIndex, member, oldSubject, param0, param1, uid0, uid1, list, typeName, aliasRef, condition, comparison: GUESS(low)
 // g_typeNameInt31e91a8, g_typeNameFloat31e9198, g_typeNameBool31e91a0: GUESS(low); the type names of package data, with their addresses
-// BSFixedString: from bscore/BSFixedString.h, labelled there; CompareOperation4a6eb0, CompareValues4a6eb0: from unmapped/support/FreeFunction_4a6eb0.h, labelled there
-// ActorCharacter, FormType, TESForm, formType: from skyrim_shared/forms/TESForm.h, labelled there; ConditionFunction, GetParamIsReference, GetParamIsTESForm, TESParameters, functionIndex, g_scriptFunctions, needsReference: from skyrim_shared/forms/TESParameters_4a8dc0.h, labelled there
-// BSHandleRefObject, DecRefCount, IncRefCount: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 // Adapted bodies: TESConditionItem::IsTrue, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11 (CC0-1.0)
 #pragma once
 
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// CompareOperation4a6eb0, CompareValues4a6eb0: from unmapped/support/FreeFunction_4a6eb0.h, labelled there
+// ActorCharacter, FormType, TESForm, formType: from skyrim_shared/forms/TESForm.h, labelled there
+// ConditionFunction, GetParamIsReference, GetParamIsTESForm, TESParameters, functionIndex, g_scriptFunctions, needsReference: from skyrim_shared/forms/TESParameters_4a8dc0.h, labelled there
+// BSHandleRefObject, DecRefCount, IncRefCount: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #include "../../bscore/BSFixedString.h"
 #include "../../unmapped/support/FreeFunction_4a6eb0.h"
 #include "../forms/TESForm.h"
