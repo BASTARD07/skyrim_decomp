@@ -7,7 +7,7 @@
 // CI hash: 0xb7ab70 ?copy@hkpPhysicsSystem@@QEAAXAEBV1@@Z
 // Adapted bodies: none.
 // a_other: GUESS(low)
-// HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
+// HavokArrayCopy, Copy: from bshavok/HavokArrayCopy.h, labelled there
 #include "hkpPhysicsSystem_b7ab70.h"
 
 #include "HavokArrayCopy.h"

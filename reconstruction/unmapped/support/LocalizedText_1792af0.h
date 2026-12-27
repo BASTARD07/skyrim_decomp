@@ -14,8 +14,7 @@
 class LocalizedText_1792af0
 {
 public:
-    // Starts with empty texts.
-    LocalizedText_1792af0() = default;
+    LocalizedText_1792af0();  // for the array below; not compared here
 
     // Of the nine keys only the first of each group of three is read.
     LocalizedText_1792af0(const char* a_file, const char* a_title, const char* a_key0, const char* a_key1, const char* a_key2,
