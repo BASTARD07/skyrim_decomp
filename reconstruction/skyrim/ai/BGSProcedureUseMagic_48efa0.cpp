@@ -7,7 +7,7 @@
 // Adapted bodies: ProcessLow of the sibling, which the image has inside Process
 // actor, state, location: GUESS(low)
 // ProcessLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcedureUseMagicExecState, IAIWorldLocation, pLocation: from skyrim/ai/BGSProcedureUseMagicExecState.h, labelled there
+// BGSProcedureUseMagicExecState, pLocation: from skyrim/ai/BGSProcedureUseMagicExecState.h, labelled there
 // Actor, BGSProcessContext, GetActor, GetProcessLevel, IAIWorldLocation, IsInSameSpaceAs, IsValid, MoveTo, SetNodeFailed, currentProcess, rExecState: from skyrim/ai/BGSProcessContext.h, labelled there
 // a_context: GUESS(low)
 #include "BGSProcedureUseMagic_48efa0.h"
