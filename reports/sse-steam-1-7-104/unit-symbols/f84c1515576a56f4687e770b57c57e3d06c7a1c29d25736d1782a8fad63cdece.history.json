@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f84c1515576a56f4687e770b57c57e3d06c7a1c29d25736d1782a8fad63cdece.json",
+  "versions": [
+    {
+      "sha256": "f84c1515576a56f4687e770b57c57e3d06c7a1c29d25736d1782a8fad63cdece",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13e4150@@YAXPEAUManager_13e4150@@@Z",
+        "?AcquireLock_13e4150@@YAXPEAPEAX@Z",
+        "?Cleanup_13e4150@Manager_13e4150@@QEAAXXZ",
+        "?ReleaseLock_13e4150@@YAXPEAPEAX@Z",
+        "??1LockGuard_13e4150@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5bf337c4867406cf33183c431465f20af730c3fffe27a758206ee05d6bb65cc6",
+        "object_sha256": "cbf2640ba2f4dcd1a6fe6bdbc70262ac3f1395e24d413bade874d94673de86f3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xdb2eb0",
     "schema": 2,
-    "source_sha256": "5b2965eed2ef71892198a4415138de9fb447e911617900613f0b9171c08112c6",
+    "source_sha256": "f72db3560a81f9aab791784b4f660aeb899031b36b5422711085c34cc843cdd2",
     "status": "pass",
     "symbols": [
       "??0GASStringProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "c2eec80e2c6a6ad04914fa5bc3918af7e1e9a2e1e5d6ef147f3e1abf90ea5971",
           "code_sections": 1,
-          "object_sha256": "5bf337c4867406cf33183c431465f20af730c3fffe27a758206ee05d6bb65cc6"
+          "object_sha256": "cbf2640ba2f4dcd1a6fe6bdbc70262ac3f1395e24d413bade874d94673de86f3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASStringProto_db2eb0.cpp",
-          "source_revision": "5b2965eed2ef71892198a4415138de9fb447e911617900613f0b9171c08112c6"
+          "source_revision": "f72db3560a81f9aab791784b4f660aeb899031b36b5422711085c34cc843cdd2"
         },
         "symbol_map_sha256": "96ef6785c95ba9ddeb8f37dc19221550fb1f6234139be965f999cbcb9fcf2765",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASStringProto_db2eb0.cpp",
-    "digest": "5b2965eed2ef71892198a4415138de9fb447e911617900613f0b9171c08112c6",
+    "digest": "f72db3560a81f9aab791784b4f660aeb899031b36b5422711085c34cc843cdd2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
