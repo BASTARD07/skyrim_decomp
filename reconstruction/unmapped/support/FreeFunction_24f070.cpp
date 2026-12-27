@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x24f070 TESRegion_24f070::~TESRegion_24f070
 // CI hash: 0x24f070 ??1TESRegion_24f070@@UEAA@XZ
-// Adapted bodies: BSSimpleList::RemoveHead, RemoveAll and ~BSSimpleList from bscore/BSSimpleList.h, inlined.
+// Adapted bodies: none in this unit; the list is emptied and destroyed by the members of the included bscore/BSSimpleList.h.
 #include "FreeFunction_24f070.h"
 
 // Destroys dataList20, empties and deletes pointLists28, and destroys the TESForm_24f070 base.
