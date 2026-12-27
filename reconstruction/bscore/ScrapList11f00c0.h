@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x502800 (bscore/ScrapList502800.cpp) and written from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14055d170.cpp:1
-// Clear, Free, Node, pNext, pPrev, pSentinel: GUESS(medium) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in ScrapList502800.h, which labels them
+// ScrapList502800, Clear, Free, Node, pNext, pPrev, pSentinel: from bscore/ScrapList502800.h, labelled there
+// node, next: GUESS(low)
 // ScrapList11f00c0, payload, a_block: GUESS(low) STANDIN; the element type is not known
 // MemoryManager, ScrapHeap: declared in bscore/ScrapHeapAllocator1d04c0.h
 // Adapted bodies: Clear, Free and the destructor, from the merged unit 0x502800 (bscore/ScrapList502800.h and .cpp)
 #pragma once
 
 #include "ScrapHeapAllocator1d04c0.h"
+#include "ScrapList502800.h"
 
 // A ring of nodes from the thread's scrap heap; the sentinel closes the ring.
 class ScrapList11f00c0

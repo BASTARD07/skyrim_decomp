@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through BSPointerHandleManagerInterface_17ed00.h, the sources named there).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged twin 0x17ed00 (bscore/BSPointerHandleManagerInterface_17ed00.cpp) and written from the pinned image listing.
 // Labels: Projectile_5d0510.h.
 // 0x5d0510 BSPointerHandleManagerInterface_17ed00<Projectile_5d0510, BSPointerHandleManager>::GetSmartPointer

@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged twin 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
-// Adapted bodies: none.
+// Adapted bodies: the form of the compared initialiser, from the merged unit 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp)
 // MovementHandlerAgentPlayerControls: EXE_RTTI
 // GetMovementHandlerAgentPlayerControlsName_7a3f10: GUESS(low)
 #pragma once

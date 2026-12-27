@@ -1,7 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h and CombatBlackboardFlag_af5f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp) and written from the pinned image listing.
-// CombatBehaviorTreeHide: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeRanged_912d0.h, where it has a constructor and no BuildTree
+// CombatBehaviorTreeHide: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeRanged_912d0.h, kept apart because that one stands on the other declaration of the tree base and has no BuildTree
 // CombatBehaviorContextHide, CombatBehaviorForceSuccess: EXE_RTTI
 // kText_195de50, kText_195f028, kText_195f038, kText_195f058, kText_195f068, kText_195f078, kText_195f090, kText_195f0a0, kText_195f0b0, kText_195f0c8, kText_195f0e0: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there

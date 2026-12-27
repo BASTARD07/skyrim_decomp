@@ -7,14 +7,14 @@
 // Adapted bodies: the partition and recursion of the compared body, from the merged unit 0x326aa0 (skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp)
 #include "FreeFunction_be21e0.h"
 
-// Exchanges two elements of the array.
+// Exchanges two elements of the array, each as one 64-bit number.
 static void SwapEntries_be21e0(SortArray_be21e0& a_array, std::uint32_t a_first, std::uint32_t a_second)
 {
-    SortEntry_be21e0& first = a_array[a_first];
-    SortEntry_be21e0& second = a_array[a_second];
-    const std::uint64_t temp = first.whole;
-    first.whole = second.whole;
-    second.whole = temp;
+    std::uint64_t& first = reinterpret_cast<std::uint64_t&>(a_array[a_first]);
+    std::uint64_t& second = reinterpret_cast<std::uint64_t&>(a_array[a_second]);
+    const std::uint64_t temp = first;
+    first = second;
+    second = temp;
 }
 
 // Sorts the elements from a_low to a_high around the first of them, then each side.

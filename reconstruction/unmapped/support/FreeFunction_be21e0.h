@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x326aa0 (skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp) and written from the pinned image listing.
 // QuickSort_be21e0, SortEntry_be21e0, SortArray_be21e0, SortCompare_be21e0, key, value, data, capacity, unk0C, size: GUESS(low); offsets are from the listing
-// a_array, a_compare, a_low, a_high, a_lhs, a_rhs, a_first, a_second, SwapEntries_be21e0, i, j, pivot, temp, first, second: GUESS(low)
+// a_index, a_array, a_compare, a_low, a_high, a_lhs, a_rhs, a_first, a_second, SwapEntries_be21e0, i, j, pivot, temp, first, second: GUESS(low)
 // Adapted bodies: the partition and recursion of the compared body, from the merged unit 0x326aa0 (skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp)
 #pragma once
 
@@ -10,11 +10,12 @@
 #include <cstdint>
 
 // One element: the number it is ordered by and what belongs to it.
-union SortEntry_be21e0
+struct SortEntry_be21e0
 {
     float         key;    // 00; the number the element is ordered by
-    std::uint64_t whole;  // 00; all of the element, as it is exchanged
+    std::uint32_t value;  // 04
 };
+static_assert(sizeof(SortEntry_be21e0) == sizeof(std::uint64_t), "SortEntry_be21e0 size");
 
 struct SortArray_be21e0
 {

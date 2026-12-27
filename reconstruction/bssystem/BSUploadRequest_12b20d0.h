@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x12b2560 (bssystem/BSUploadRequest_12b21b0.cpp) and written from the pinned image listing.
 // BSPlatform::BSUploadRequest: EXE_RTTI
-// RequestResult12b3440, UploadCallback: from bssystem/BSUploadRequest_12b21b0.h, labelled there
+// RequestResult12b3440, UploadCallback, a_result, a_callback: from bssystem/BSUploadRequest_12b21b0.h, labelled there
 // Adapted bodies: the form of the compared constructor, from the merged unit 0x12b2560 (bssystem/BSUploadRequest_12b21b0.cpp)
 #pragma once
 

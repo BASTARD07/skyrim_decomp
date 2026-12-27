@@ -1,29 +1,25 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h and FreeFunction_4270d0.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorContextMagic.h, FreeFunction_4270d0.h and Obj55fc90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp) and written from the pinned image listing.
-// CombatBehaviorTreeShout: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeLowCombat_afad0.h, where it has a constructor and no BuildTree
-// CombatBehaviorContextShout: EXE_RTTI STANDIN; a view of the class of the same name in CombatBehaviorContextMagic.h; only the function this tree asks is declared here
-// CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; a view of the class of CombatBehaviorTreeCreateContextNode1_55f2f0.h on the node base of the tree headers, with the constructor that class does not declare
+// CombatBehaviorTreeShout: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeLowCombat_afad0.h, kept apart because that one stands on the other declaration of the tree base and has no BuildTree
+// CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; kept apart from the class of CombatBehaviorTreeCreateContextNode1_55f2f0.h, whose base headers declare CombatBehaviorTreeNode again beside CombatBehaviorTreeNode_8752f0.h
 // CombatBehaviorCastShout: EXE_RTTI
-// CombatBehaviorContextShout::Function8d0fa0, arg0, a_arg0, CreateContextNode, kRandomNodeFormat_18ed420, kText_19662b8, kText_19662c8, kText_19662e0, kText_19662f8, kText_1966310, kText_1966320, kText_1966330: GUESS(low)
+// arg0, a_arg0, CreateContextNode, kRandomNodeFormat_18ed420, kText_19662b8, kText_19662c8, kText_19662e0, kText_19662f8, kText_1966310, kText_1966320, kText_1966330: GUESS(low)
 // CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ConditionalNode, Func, MemberFunc, CombatBehaviorExpression, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// CombatBehaviorEquipContext, Function55fc90, CombatInventoryItem, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatBehaviorSequence: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorContextShout, Function8d0fa0: from skyrim/ai/combat/CombatBehaviorContextMagic.h, labelled there
 // Function4270d0: from unmapped/support/FreeFunction_4270d0.h, labelled there
+// Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
 // Adapted bodies: the form of the compared body, from the merged unit 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp); its nodes are from the pinned image listing
 #pragma once
 
+#include "CombatBehaviorContextMagic.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTree_8c4bd0.h"
 #include "../../../unmapped/support/FreeFunction_4270d0.h"
+#include "../../../unmapped/support/Obj55fc90.h"
 
 class CombatBehaviorCastShout;
-
-// The context of the behaviors that shout.
-class CombatBehaviorContextShout
-{
-public:
-    float Function8d0fa0() const;  // callee at 0x8d0fa0, declared only
-};
 
 // A node that makes the context its children work in from one argument.
 template <class T, class ARG0>
