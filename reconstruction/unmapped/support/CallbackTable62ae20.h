@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_8_o2.cpp:702
 // CallbackTable62ae20::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body has the form of the cited function, the name is ours
-// Item62ae20, Item14c4f10, Item14c4ff0, TableSlot62ae20, CallbackTable62ae20: GUESS(low) STANDIN
+// Item62ae20, Item14c4f10, Item14c4ff0, Item27a770, Item3f37e0, TableSlot62ae20, CallbackTable62ae20: GUESS(low) STANDIN
 // unk00, key, data, next, Callback, a_slot, a_data, a_callback, a_freeStorage, capacity, freeCount, freeIndex, unk10, unk18, slots, slot, left, storage: GUESS(low)
 #pragma once
 
@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-// What the three tables hold: something of eight bytes each, whose destructor is out of line.
+// What the tables hold: something of eight bytes each, whose destructor is out of line.
 struct Item62ae20
 {
     ~Item62ae20();  // callee at 0xeb1100
@@ -29,6 +29,20 @@ struct Item14c4f10
 struct Item14c4ff0
 {
     ~Item14c4ff0();  // callee at 0x383b70
+
+    std::uint64_t unk00;  // 00
+};
+
+struct Item27a770
+{
+    ~Item27a770();  // callee at 0xeb1100
+
+    std::uint64_t unk00;  // 00
+};
+
+struct Item3f37e0
+{
+    ~Item3f37e0();  // callee at 0xeb1100
 
     std::uint64_t unk00;  // 00
 };
