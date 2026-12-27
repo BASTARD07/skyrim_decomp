@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; executable strings; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSUtilityShader, BSUtilityShader::SetupTechnique, NiCamera, viewFrustum: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSUtilityShader, BSUtilityShader::SetupTechnique, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, BSShadowDirectionalLight, startSplitDistances, endSplitDistances, ShadowSceneNode, sunShadowDirLight, shadowMapCount, NiFrustum, viewFrustum, currentTechnique, currentTechniqueMask: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_shadowDepthBias, g_shadowSlopeScaledDepthBias, g_shadowBiasScale: OBSERVED; after the setting names in the executable
+// g_poissonRadiusScale, g_focusFadeStart, g_maxFocusShadowMapDistance: OBSERVED; after the setting names in the executable
 // RendererShadowState, VertexShader, PixelShader, ConstantGroup, constantTable, BeginTechnique, Function158ea10, ReduceUtilityTechnique, DeviceContext, MappedBuffer, RenderTargetManager, GetWidth, GetHeight, GetMainDepthStencil, Renderer, DepthStencilTexture, FocusLight, FocusLightArray, InverseTargetSize, SplitDistances, ShaderColor, WorldOffset, Technique value names, g_* globals, unk*, unrecovered*: GUESS(low)
 #pragma once
 
