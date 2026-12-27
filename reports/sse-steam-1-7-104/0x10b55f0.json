@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5f1b8c11d10fff0ce7a7c95c31f540c5910fa18a2c34ba57831ad7a48331faf3",
+        "object_sha256": "2f70723918f352c098bfab5ebbcfcdbbbdaf13e53df04d764dff828ee2fa19ae",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -60,7 +60,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "4aee6ab9f10a44abb52d8bf6b9a1041a68e12f00",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -71,7 +71,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e9127e33c7f15c50c24cb718ce66d2727249de79",
+    "head_sha": "3515ed864432f4460ba428064a7b2cb11e107f44",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -84,10 +84,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52001446926,
+    "run_id": 52055975201,
     "rva": "0x10b55f0",
     "schema": 2,
-    "source_sha256": "316e01c51a07e81301a39c8703e1d1c04e4ffa0ccd88ed81baeefcc9e50bed4f",
+    "source_sha256": "a3743bb27470d58b760188d626bff9fa66ce001388bda858ba51c552fa3aa9b6",
     "status": "pass",
     "symbols": [
       "?AdjustRefCount@bhkListShape@@UEAAX_N@Z"
@@ -123,7 +123,7 @@
         "candidate": {
           "code_section_sha256": "65370d035351fbcd4c3548fe8b5872ab85821e510f5079fb58787cbd75361575",
           "code_sections": 2,
-          "object_sha256": "5f1b8c11d10fff0ce7a7c95c31f540c5910fa18a2c34ba57831ad7a48331faf3"
+          "object_sha256": "2f70723918f352c098bfab5ebbcfcdbbbdaf13e53df04d764dff828ee2fa19ae"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkListShape_10b4580.cpp",
-          "source_revision": "316e01c51a07e81301a39c8703e1d1c04e4ffa0ccd88ed81baeefcc9e50bed4f"
+          "source_revision": "a3743bb27470d58b760188d626bff9fa66ce001388bda858ba51c552fa3aa9b6"
         },
         "symbol_map_sha256": "ea2d46002c49afd7b92ed07a97146f7a4383f2374650da46e5ed1addc31de9dc",
         "target": {
@@ -214,7 +214,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkListShape_10b4580.cpp",
-    "digest": "316e01c51a07e81301a39c8703e1d1c04e4ffa0ccd88ed81baeefcc9e50bed4f",
+    "digest": "a3743bb27470d58b760188d626bff9fa66ce001388bda858ba51c552fa3aa9b6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

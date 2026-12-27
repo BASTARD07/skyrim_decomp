@@ -3,7 +3,9 @@
 // Code origin: adapted from this project's reconstruction of 0x26d350 (skyrim_shared/forms/TESEffectShader_26d350.cpp).
 // Adapted bodies: SpectatorPackage::~SpectatorPackage, adapted from this project's reconstruction of 0x26d350 (skyrim_shared/forms/TESEffectShader_26d350.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x7c0990 SpectatorPackage::~SpectatorPackage
 // 0x7c2a50 SpectatorPackage::~SpectatorPackage
+// CI hash: 0x7c0990 ??1SpectatorPackage@@UEAA@XZ
 // CI hash: 0x7c2a50 ??_GSpectatorPackage@@UEAAPEAXI@Z
 // Labels: SpectatorPackage_7c2a50.h.
 #include "SpectatorPackage_7c2a50.h"
