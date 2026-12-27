@@ -1,38 +1,29 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0x101e300 check_threshold_with_flag_101e300
+// 0x101e300 BSGraphics::State::UpdateDynamicResolutionRequest
 // Adapted bodies: none
 #include "FreeFunction_101e300.h"
 
-// Implements check_threshold_with_flag_101e300 matching the pinned binary behavior.
-// check_threshold_with_flag_101e300: GUESS(low)
-// Shared threshold globals and the object's state pair used by the check.
-float g_thresholdScale;
+// The frame duration that a setting allows, or half of it.
+inline float BSGraphics::GetFrameLimit(const Setting& a_setting, bool a_half)
+{
+    return a_half ? a_setting.GetFloat() * 0.5f : a_setting.GetFloat();
+}
 
-float g_thresholdHigh;
-
-float g_thresholdLow;
-
-extern "C" void check_threshold_with_flag_101e300(ThresholdObject* obj, float threshold) {
-    unsigned char flag = obj->hasFlag;
-    float scale = g_thresholdScale;
-    float limit = g_thresholdHigh;
-    if (flag) {
-        limit = limit * scale;
-    }
-    if (!(threshold >= limit)) {
-        obj->stateLow = 1;
-        obj->active = 0;
+// Asks for a larger resolution after a short frame and for a smaller one after a long frame.
+void BSGraphics::State::UpdateDynamicResolutionRequest(float a_frameMilliseconds)
+{
+    if (!(a_frameMilliseconds >= GetFrameLimit(g_fIncreaseDRMilliseconds, unk67))) {
+        increaseDynamicResolution = true;
+        decreaseDynamicResolution = false;
         return;
     }
-    limit = g_thresholdLow;
-    if (flag) {
-        limit = limit * scale;
-    }
-    obj->stateLow = 0;
-    if (limit < threshold) {
-        obj->active = 1;
+
+    const float decreaseLimit = GetFrameLimit(g_fDecreaseDRMilliseconds, unk67);
+    increaseDynamicResolution = false;
+    if (a_frameMilliseconds > decreaseLimit) {
+        decreaseDynamicResolution = true;
     } else {
-        obj->active = 0;
+        decreaseDynamicResolution = false;
     }
 }

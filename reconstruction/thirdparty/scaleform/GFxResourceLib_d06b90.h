@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxResourceLib::ResourceSlot: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_rhs, GFxResourceWeakLib, GFxResourceLib, GFxResourceKey, KeyInterface, AddRef, Release, kNone, GetKeyType, GetHashCode, KeyEquals, GetFileURL, KeyType, ResolveState, lib, state, resource, key, errorMessage, resolveComplete, GPtr, GEvent, temporary, stateMutex, stateWaitCondition, GWaitable, HandlerArray, handlers, GAcquireInterface, CanAcquire, TryAcquire, TryAcquireCommit, TryAcquireCancel, GMutex, GMutexImpl, impl, GWaitCondition, GWaitConditionImpl, a_data, a_other, GFxResource, KeyHandle, _keyData, _keyInterface, _ptr, kFail, kFile, kGradient, kInProgress, kSubImage, kSuccess, kUnique: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GEvent::ResetEvent, GMutex::Unlock: CRASHLOGGER_PDB(59818@2026.10.24); the names there are Scaleform::Event::ResetEvent and Scaleform::Mutex::Unlock
+// GMutex::Lock, GMutex::Locker, Locker::mutex, a_mutex, GEvent::Wait, a_milliseconds, ResourceSlot::WaitForResolve: GUESS(low)
+// Adapted bodies: GMutex::Locker follows reconstruction/thirdparty/scaleform/GMutex_d7dbe0.h
 // a_lib, a_key, a_signaled, a_manualReset, a_object: GUESS(low)
 // GEvent::GEvent is the function at 0xd74770, recovered as GRefCountImplCore::GRefCountImplCore in unmapped/support/GRefCountImplCore_d74770.h; its table and its use here say event.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:66 resembles GPtr::operator= (not opened while drafting; nothing was adapted from it; the sibling marks its class as taken from the vendor SDK, which stays excluded)
@@ -121,6 +124,19 @@ class GWaitConditionImpl;
 class GMutex : public GWaitable, public GAcquireInterface
 {
 public:
+    // Holds the mutex for as long as the object lives.
+    class Locker
+    {
+    public:
+        explicit Locker(GMutex* a_mutex) : mutex(a_mutex) { mutex->Lock(); }
+        ~Locker() { mutex->Unlock(); }
+
+        GMutex* mutex;  // 00
+    };
+
+    void Lock();    // callee at 0xe14600
+    void Unlock();  // callee at 0xe14e40
+
     GMutexImpl* impl;  // 20
 };
 static_assert(sizeof(GMutex) == 0x28, "GMutex size");
@@ -137,8 +153,13 @@ class GEvent : public GWaitable, public GAcquireInterface
 public:
     GEvent(bool a_signaled, bool a_manualReset);  // 0xd74770
 
-    volatile bool  state;               // volatile: waiting threads read what the signalling thread sets
-    volatile bool  temporary;           // volatile: CommonLibSSE-NG declares it so, like the state
+    void ResetEvent();                        // compared: 0xd76700
+    bool Wait(std::uint32_t a_milliseconds);  // callee at 0xd769d0
+
+    // volatile: Scaleform event flag shared between threads; waiting threads read what the signalling thread sets
+    volatile bool  state;               // 20
+    // volatile: Scaleform event flag shared between threads like the state; CommonLibSSE-NG declares it so
+    volatile bool  temporary;           // 21
     GMutex         stateMutex;          // 28
     GWaitCondition stateWaitCondition;  // 50
 };
@@ -170,10 +191,13 @@ public:
     ResourceSlot(GFxResourceWeakLib* a_lib, const GFxResourceKey& a_key);  // compared: 0xd06b90
     ~ResourceSlot() override;                                              // 00
 
+    GFxResource* WaitForResolve();  // compared: 0xd08590
+
     GPtr<GFxResourceWeakLib> lib;  // 10
     // volatile: waiting threads read the state that the loading thread sets
     volatile ResolveState state;   // 18
-    GFxResource* volatile resource;  // volatile: CommonLibSSE-NG declares it so; the loading thread sets it together with the state
+    // volatile: Scaleform pointer shared between threads; the loading thread sets it together with the state, and CommonLibSSE-NG declares it so
+    GFxResource* volatile resource;  // 20
     GFxResourceKey key;              // 28
     GString errorMessage;            // 38
     GEvent resolveComplete;          // 40
