@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the constructor bodies in the header follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled in this unit's header
 // SPDX-License-Identifier: CC0-1.0
 // Labels: ImageSpaceManager_14eee10.h.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (short helper, reported by the origin check; CC0-1.0)
 // Adapted bodies: none
 // 0x14eee10 ImageSpaceManager::InitEffects
 // CI hash: 0x14eee10 ?InitEffects@ImageSpaceManager@@QEAAXXZ

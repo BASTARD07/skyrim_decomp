@@ -1,7 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; the executable's run-time type information; community names by way of the included ImageSpaceManager.h; the origin check reports one short helper as similar to a FO4 sibling source; the classes, functions and globals of the included headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the constructor bodies in the header follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled in this unit's header
 // SPDX-License-Identifier: CC0-1.0
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (short helper, reported by the origin check; CC0-1.0)
 // Adapted bodies: none
 // ImageSpaceEffectRefraction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectRefraction_15654b0.h, _15655b0.h, _1565920.h and _1565a70.h define ImageSpaceEffect a second time; the class in _1565a20.h has a member of its own at 0x30, inside the base class
 // ImageSpaceEffectFullScreenBlur: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); main's headers of this class cannot be used here: ImageSpaceEffectFullScreenBlur_1583e00.h, _15849a0.h and _1584bd0.h define ImageSpaceEffect a second time, _121d7b0.h BSTArray
@@ -14,6 +14,7 @@
 // BSImagespaceShaderCopyScaleBias: STANDIN EXE_RTTI; main's BSImagespaceShaderCopyScaleBias.h cannot be used here: its class has a member of its own at 0xD8, inside the base class, and the accepted source names it
 // RegisterEffect: CRASHLOGGER_PDB(59818@2026.10.24); that it is a template is a guess; its instance is compared as 0x14edaa0 in reconstruction/unmapped/support/FreeFunction_14edaa0.cpp
 // operator new: GUESS(low); a small helper of this unit that asks the allocator of reconstruction/bscore/MemoryManager.h; it counts for the new expressions of this unit only
+// Allocate, Instance, MemoryManager: from reconstruction/bscore/MemoryManager.h, labelled there
 // ApplyReflectionsPass, ApplyVolumetricLightingPass, BasicCopyPass, ImageBasedLensFlarePass, SeparableBlurPass, LightEffectCompositePass, CopySubRegionPass, DebugSnowPass, ExpPass, LightingCompositePass, PerlinNoisePass: GUESS(low)
 // ReflectionsRayTracingPass, AmbientOcclusionPass, AmbientOcclusionComputePass, IndirectLightingPass, SimpleColorPass, SnowSubsurfacePass, TemporalAntiAliasingPass, UpsampleDynamicResolutionPass, WaterBlendPass, UnderwaterMaskPass: GUESS(low)
 // SetRadius, SetBrightPass, SetHDR, unk90, unk94, unk95, unk98, unkA0, unkA4, unkA8, unkAC, entries, texture, g_volumetricLightingEnabled, context, blur, i, kCopyScaleBiasClassName, kISCopyScaleBiasShaderName, kScaleBiasConstant: GUESS(low); the members of the effects have the types and offsets of reconstruction/bsshader/ImageSpaceEffectRefraction_15655b0.h, reconstruction/bsshader/ImageSpaceEffectFullScreenBlur_1583e00.h, reconstruction/bsshader/ImageSpaceEffectWaterDisplacement_155c090.h
@@ -236,7 +237,7 @@ public:
 
 // InitEffects is the function that makes these shaders, so their constructors stand in this header, behind the helpers that some of them share.
 
-// Gives a shader its own name, the name of its file and the names of its pixel constants; the list gets room for all of them before the first is added.
+// Gives a shader its own name, the name of its file and the names of its pixel constants. The list gets room for all the names it is given before the first is added.
 template <class Shader, class... Names>
 void SetNames(Shader& a_shader, const char* a_name, const char* a_originalShaderName, const Names&... a_constants)
 {
