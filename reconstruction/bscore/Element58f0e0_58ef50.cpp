@@ -5,6 +5,7 @@
 // 0x58ef50 Element58f0e0::operator=
 // CI hash: 0x58ef50 ??4Element58f0e0@@QEAAAEAU0@AEBU0@@Z
 // Labels: in this unit's header and in the header it includes.
+// BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSString_10d710.h
 // Adapted bodies: none in this file; BSString::operator= is expanded from BSString_10d710.h, named there.
 #include "Element58f0e0_58ef50.h"
 
