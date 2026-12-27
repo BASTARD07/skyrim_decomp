@@ -23,19 +23,22 @@
 // a_buffer, a_effects, a_other, a_item, a_left, a_force, a_entry, a_inLeftHand, a_state, a_furniture, a_marker, old, empty, entries, count, i, guard, context, middleHighContext, highContext, actor, furniture, controller: GUESS(low)
 // unk00, unk01, unk02, unk03, unk04, unk0C, unk3C, unk000, unk028, unk048, unk04C, unk100, unk108, unk180, unk1A0, unk1D0, unk1D8, unk1E0, unk1E8, unk1F8, unk208, unk210, unk230, unk248, unk270, unk278, unk290, unk294, unk298, unk29C, unk2A0, unk2A4, unk2A8, unk2B0, unk2B4, unk2B8, unk2C0, unk2C8, unk2D0, unk2E0, unk2E4, unk2EC, unk2F8, unk2FC, unk300, unk304, unk308, unk312, unk314, unk316, unk317, unk318, unk319, unk31A, unk31E, unk31F, unk320, unk321, unk326, unk327, unk328, unk32A, unk32C, unk32E, unk32F, unk330, unk350, unk358, unk368, unk378, unk388, unk38C, unk3B8, unk3C0, unk3D0, unk430, unk448, unk450, unk451, unk452, unk455, unk45A, unk45B, unk45C, unk45D, unk45E, unk463, unk464, unk465, unk466, unk467, unk469, unk46A, unk46D, unk471: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named by offset there too, some with another width
 // unk22, unk030, unk05C, unk09C, unk0B0, unk0DC, unk0E0, unk0F0, unk0F4, unk10C, unk114, unk118, unk137, unk164, unk178, unk1A8, unk21C, unk238, unk250, unk260, unk288, unk2AC, unk2C4, unk2CC, unk2D4, unk2DA, unk30A, unk313, unk315, unk31C, unk323, unk332, unk37C, unk380, unk398, unk3AC, unk3E0, unk44A, unk44C, unk44E, unk44F, unk459, unk473: GUESS(low); members whose meaning is not known, and bytes that this function does not touch
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// BSSimpleList, RemoveAll: from bscore/BSSimpleList.h, labelled there
-// BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// BSSpinLockGuard: from bscore/BSSpinLockGuard_199fa0.h, labelled there
-// BSTArray, BSTArray::Clear, data, size, Free: from bscore/BSTArray.h, labelled there
-// BSIntrusiveRefCounted, DecRef, BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
-// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
-// BSPathingLocation, NiPoint3: from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
-// CachedValues, CachedValues::Revert: from unmapped/support/CachedValues_738870.h, labelled there
-// Entry246fe0, Function246fe0: from unmapped/support/FreeFunction_246fe0.h, labelled there
-// Function71dc90, Node71dc90: from unmapped/support/FreeFunction_71dc90.h, labelled there
-// BSTArrayHeap, BSTArrayRelease, Op733fc0: from unmapped/wrappers/BSTArrayRelease.h, labelled there
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h, labelled there
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSFixedString.h, labelled there
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; from bscore/BSSimpleList.h, labelled there
+// RemoveAll: SIBLING(fo4-private@1b765c70, author-permission); from bscore/BSSimpleList.h, labelled there
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSSpinLock.h, labelled there
+// BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSSpinLockGuard_199fa0.h, labelled there
+// BSTArray, data, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray.h, labelled there
+// BSTArray::Clear, Free: GUESS(low); from bscore/BSTArray.h, labelled there
+// BSIntrusiveRefCounted, DecRef, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTSmartPointer.h, labelled there
+// NiPointer, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nimain/NiPointer.h, labelled there
+// BSPathingLocation: CRASHLOGGER_PDB(59818@2026.10.24); from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
+// CachedValues, CachedValues::Revert: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/CachedValues_738870.h, labelled there
+// Entry246fe0, Function246fe0: GUESS(low) STANDIN; from unmapped/support/FreeFunction_246fe0.h, labelled there
+// Function71dc90, Node71dc90: GUESS(low); from unmapped/support/FreeFunction_71dc90.h, labelled there
+// BSTArrayHeap, BSTArrayRelease, Op733fc0: GUESS(low) STANDIN; from unmapped/wrappers/BSTArrayRelease.h, labelled there
 // Adapted bodies: AIProcess::ClearMuzzleFlashes and AIProcess::Function703260, from the merged units skyrim/ai/AIProcess.cpp and skyrim/ai/ActorProcess_6f1190.cpp
 #pragma once
 
@@ -90,6 +93,7 @@ constexpr std::uint32_t kNoFurnitureMarker = 0xFFFFFFFF;
 class ObjectRefHandle
 {
 public:
+    // Makes it name no object.
     void reset() { handle = 0; }
 
     std::uint32_t handle;  // 00

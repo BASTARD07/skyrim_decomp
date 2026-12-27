@@ -11,7 +11,7 @@
 // to the one of actors close to the player, as far as they exist.
 void AIProcess::Revert(BGSLoadFormBuffer* a_buffer)
 {
-        // What every process has.
+    // What every process has.
     const AutoMemContext context(kLowProcessContext);
     unk048 = -1.0f;
     unk04C = 0;
@@ -37,7 +37,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* a_buffer)
     if (middleLow) {
         middleLow->hourPackageEvaluated = -1;
         if (middleHigh) {
-                        // What actors near the player have on top.
+            // What actors near the player have on top.
             const AutoMemContext middleHighContext(kMiddleHighProcessContext);
             if (a_buffer->formData.oldChangeFlags & BGSLoadFormData::kInventoryChanges) {
                 SetEquippedHandItem(nullptr, false, false);
@@ -117,7 +117,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* a_buffer)
                 controller->rollAngle = 0.0f;
             }
             if (high) {
-                                // What actors close to the player have on top.
+                // What actors close to the player have on top.
                 const AutoMemContext highContext(kHighProcessContext);
                 high->talkingToPC = false;
                 high->unk3C0 = 0;
