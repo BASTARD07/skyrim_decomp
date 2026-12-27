@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a165337da001533970018b80c30b797b59e4e9aec2484f85b0e0b8da07bdad8b.json",
+  "versions": [
+    {
+      "sha256": "a165337da001533970018b80c30b797b59e4e9aec2484f85b0e0b8da07bdad8b",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Function117c620@@YAXXZ",
+        "?g_globalGranulator_117c620@@3PEAXEA",
+        "?g_heapRoot_117c620@@3PEAVHeapRoot_117c620@@EA",
+        "?DestroyArena_117ce90@HeapRoot_117c620@@QEAAH_K@Z",
+        "?FreeArenaArray_1192b60@@YAXPEAX0_K@Z",
+        "??1LockSafe_117c620@@QEAA@XZ",
+        "??_7SysAllocBase_117c620@@6B@"
+      ]
+    }
+  ]
+}

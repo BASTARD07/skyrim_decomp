@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f3307638452af080c5cee53bb4b7a998474a04c39645022a9696723042814040.json",
+  "versions": [
+    {
+      "sha256": "f3307638452af080c5cee53bb4b7a998474a04c39645022a9696723042814040",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function741370@PlayerCharacter@@QEAAXH@Z",
+        "?g_unk20bc790@@3EA",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?Function623160@BGSSaveLoadManager@@QEAAXXZ",
+        "?g_unk3244c85@@3_NA",
+        "?Function725300@AIProcess741370@@QEAAPEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV2@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function6d6c50@Actor@@QEAAXPEAXPEAV1@PEAUExtraData741370@@@Z",
+        "?g_calendar21a05d0@@3PEAVCalendar741370@@EA",
+        "?Function646020@Calendar741370@@QEAAMXZ",
+        "?g_waitScale186a100@@3MA",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?Function76dfb0@WaitEventSource741370@@QEAAXAEBUWaitEvent741370@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

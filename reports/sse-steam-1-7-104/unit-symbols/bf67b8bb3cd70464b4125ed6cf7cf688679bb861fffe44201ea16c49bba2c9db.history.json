@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf67b8bb3cd70464b4125ed6cf7cf688679bb861fffe44201ea16c49bba2c9db.json",
+  "versions": [
+    {
+      "sha256": "bf67b8bb3cd70464b4125ed6cf7cf688679bb861fffe44201ea16c49bba2c9db",
+      "base": null,
+      "added": [
+        "local-gxdmdgu7-6dcuscyb-vlecunaa-jc4diu74-dlln7ta7-xj72fxsn-weka",
+        "__real@3f800000",
+        "?gSphereDefault@@3USphereCtorPoint@@A",
+        "?ms_kSphereABV@NiCollisionConvert@@2VNiSphereBV_17b2080@@A",
+        "??0NiSphereBV_17b2080@@QEAA@MAEBUSphereCtorPoint@@@Z",
+        "local-lvs2ght4-5zaatz42-xsvtyt4y-o475vdl7-ct2caqoa-xmzvmy5n-kisa",
+        "atexit"
+      ]
+    }
+  ]
+}

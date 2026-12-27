@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab13132bcb5a6a2a61581bdc8de076ea8cde0ab576687416050313f0929c2c59.json",
+  "versions": [
+    {
+      "sha256": "ab13132bcb5a6a2a61581bdc8de076ea8cde0ab576687416050313f0929c2c59",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function73d270@MountInteraction@@QEAAXPEAVRefrInteraction@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SetInteractionData@ExtraDataList@@QEAAXPEAVRefrInteraction@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

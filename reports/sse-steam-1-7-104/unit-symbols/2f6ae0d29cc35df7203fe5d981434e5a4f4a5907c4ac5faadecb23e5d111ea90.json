@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function13fddc0@@YAXPEAXPEAUContainer_13fddc0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z": {
+      "rva": 20962752,
+      "size": 188
+    },
+    "?gReaderName_13fddc0@@3QBDB": {
+      "rva": 28375368,
+      "size": null
+    },
+    "?ReadBase_13fddc0@@YAXPEAXPEAUContainer_13fddc0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z": {
+      "rva": 20962944,
+      "size": null
+    },
+    "?gTagA_13fddc0@@3QBDB": {
+      "rva": 28375128,
+      "size": null
+    },
+    "?FindEntry_13fddc0@@YAHPEAXPEBDPEA_K@Z": {
+      "rva": 20868048,
+      "size": null
+    },
+    "?ProcessEntry_13fddc0@@YAX_KPEAVElement1404420@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z": {
+      "rva": 20974176,
+      "size": null
+    },
+    "?gTagB_13fddc0@@3QBDB": {
+      "rva": 28375144,
+      "size": null
+    },
+    "?Function13e8b80@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAVElement1404420@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords13e8b80@@_N8@Z": {
+      "rva": 20876160,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function13fddc0@@YAXPEAXPEAUContainer_13fddc0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z",
+        "rva": "0x13fddc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gReaderName_13fddc0@@3QBDB",
+        "rva": "0x1b0f948",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadBase_13fddc0@@YAXPEAXPEAUContainer_13fddc0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z",
+        "rva": "0x13fde80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTagA_13fddc0@@3QBDB",
+        "rva": "0x1b0f858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindEntry_13fddc0@@YAHPEAXPEBDPEA_K@Z",
+        "rva": "0x13e6bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessEntry_13fddc0@@YAX_KPEAVElement1404420@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z",
+        "rva": "0x1400a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTagB_13fddc0@@3QBDB",
+        "rva": "0x1b0f868",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13e8b80@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAVElement1404420@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords13e8b80@@_N8@Z",
+        "rva": "0x13e8b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
