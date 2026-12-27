@@ -64,7 +64,8 @@ public:
 };
 static_assert(sizeof(List12f2510) == 0x18, "List12f2510 size");
 
-// One number in a struct of its own.
+// One number in a struct of its own. guess: that it is a type of its own; the constructor clears it like a member of class type,
+// after the list before it, and nothing else is known about it.
 struct Word12f2510
 {
     std::uint32_t value;  // 00

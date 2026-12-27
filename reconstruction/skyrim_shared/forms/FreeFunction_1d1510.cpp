@@ -20,7 +20,7 @@ void QueueModelTextureSets1d1510(TESModel* a_model, QueuedFile* a_task)
                 const BGSTextureSet* textureSet = static_cast<const AlternateTexture*>(swap->alternateTextures)[i].textureSet;
                 if (textureSet) {
                     textureSet->QueueTextureSet(priority, a_task, false);
-                    count = swap->numAlternateTextures;  // queueing may run other code, so the count is read again
+                    count = swap->numAlternateTextures;  // guess: read again because queueing may change the model
                 }
             }
         }

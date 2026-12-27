@@ -11,7 +11,7 @@
 // Counts down the contacts of the collidable's object; when the last one ends, the object has left the barrier.
 void BarrierProjectile_7df980::OnCollidableLeft(const hkpCollidable& a_collidable)
 {
-    const BSUntypedPointerHandle ref = GetHandleNumber(TESHavokUtilities::FindCollidableRef(a_collidable));
+    const BSUntypedPointerHandle ref = GetHandleNumber(TESHavokUtilities::FindCollidableRef(&a_collidable));
     const std::uint32_t          index = FindCollision(ref);
     if (index < ArraySize(collisionData)) {
         if (--ArrayItem(collisionData, index).count == 0) {

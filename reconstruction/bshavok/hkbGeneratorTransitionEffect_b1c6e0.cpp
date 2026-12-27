@@ -12,7 +12,7 @@
 namespace
 {
 constexpr std::int32_t kWarning = 1;  // guess: the kind of message
-constexpr std::int32_t kLine = 0x58;
+constexpr std::int32_t kLine = 88;
 }
 
 // Makes an effect without generators and reports that this kind of effect is not supported.

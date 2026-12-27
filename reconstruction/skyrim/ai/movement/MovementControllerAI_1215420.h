@@ -41,19 +41,20 @@ inline void AssignPointer(Pointer& a_pointer, Object* a_object)
     }
 }
 
-// Reads an array of active pointers that belongs to somebody else.
+// Reads an array of active pointers that belongs to somebody else. guess: that such an object exists; it is inferred from how the
+// three lookups reach the array, and no name for it is known.
 template <class Array>
 class ArrayRef1215420
 {
 public:
     static constexpr std::uint32_t kNotFound = 0xFFFFFFFF;  // no index
 
-    explicit ArrayRef1215420(Array& a_array) : array(&a_array) {}
+    explicit ArrayRef1215420(Array& a_array) : array(a_array) {}
 
-    std::uint32_t GetSize() const { return array->size; }
+    std::uint32_t GetSize() const { return array.size; }
 
     // The object at the index, without its flag bit.
-    auto operator[](std::uint32_t a_index) const { return (*array)[a_index].GetPointer(); }
+    auto operator[](std::uint32_t a_index) const { return array[a_index].GetPointer(); }
 
     // Puts the first object that Matches accepts into the pointer and says whether there is one.
     template <class Object, bool (*Matches)(Object*, const BSFixedString&), class Pointer>
@@ -74,7 +75,7 @@ public:
     }
 
 private:
-    Array* array;  // 00
+    Array& array;  // 00
 };
 
 // MovementControllerAI keeps the arbiters and the agents that steer and move an actor.

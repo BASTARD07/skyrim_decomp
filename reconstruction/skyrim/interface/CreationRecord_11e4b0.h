@@ -77,9 +77,3 @@ static_assert(offsetof(CreationRecord, contentId) == 0x80, "CreationRecord::cont
 static_assert(offsetof(CreationRecord, unkD4) == 0xD4, "CreationRecord::unkD4 offset");
 static_assert(offsetof(CreationRecord, unk110) == 0x110, "CreationRecord::unk110 offset");
 static_assert(sizeof(CreationRecord) == 0x170, "CreationRecord size");
-
-// Declared only here: these copy constructors are compared in units of their own, except that of the list of texts at 0x119be0.
-extern template std::basic_string<char>::basic_string(const std::basic_string<char>&);
-extern template std::vector<ListItem11eff0*>::vector(const std::vector<ListItem11eff0*>&);
-extern template std::vector<std::string>::vector(const std::vector<std::string>&);
-extern template BSTArray<Element11f300, BSTArrayHeapAllocator>::BSTArray(const BSTArray<Element11f300, BSTArrayHeapAllocator>&);

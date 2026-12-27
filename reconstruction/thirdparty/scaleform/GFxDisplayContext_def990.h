@@ -78,7 +78,7 @@ class GRenderer;
 extern const Cxform    g_identityCxform20cd868;  // data at 0x20cd868, guess: the color change that changes nothing
 extern const GMatrix2D g_identityMatrix20cce50;  // data at 0x20cce50
 
-// What the parents of an object add to it. The constructor starts at the top, where nothing is added.
+// What the parents of an object add to it. guess: that these members form a struct; the CrashLogger layout lists them flat. The constructor starts at the top, where nothing is added.
 struct ParentTransformsdef7d0
 {
     ParentTransformsdef7d0()
@@ -100,7 +100,7 @@ struct ParentTransformsdef7d0
 };
 static_assert(sizeof(ParentTransformsdef7d0) == 0x30, "ParentTransformsdef7d0 size");
 
-// The part of the context that starts with the flag; its other members are empty at first.
+// The part of the context that starts with the flag. guess: that it is a struct; the CrashLogger layout lists the members flat. Its other members are empty at first.
 struct SharedPartdef7d0
 {
     explicit SharedPartdef7d0(bool a_flag) : flag30(a_flag)

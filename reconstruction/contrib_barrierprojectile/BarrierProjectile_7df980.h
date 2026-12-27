@@ -13,11 +13,12 @@
 
 struct hkpCollidable;
 
+// The merged header of this class cannot be included here: it defines NiRefObject once more.
 class TESHavokUtilities
 {
 public:
     // The reference that owns the collidable, or null.
-    static TESObjectREFR* FindCollidableRef(const hkpCollidable& a_collidable);  // callee at 0x404740
+    static TESObjectREFR* FindCollidableRef(const hkpCollidable* a_collidable);  // callee at 0x404740
 };
 
 class BarrierProjectile_7df980 : public BarrierProjectile
