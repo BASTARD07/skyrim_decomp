@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling symbol map names and reported sibling source similarities).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkPackfileWriter_c768d0: GUESS(low) STANDIN; the class is unknown, the functions around this one belong to a packfile writer
-// PackfileOptions_c768d0, PackfileHeader_c768d0, PackfileSections_c768d0, userTag, layoutRules, unk08, contentsVersion, magic, fileVersion, numSections, unk18, flags, unk3C, unk00, unk10, unk20, unk30, unk40, SetMemory, CopyString, GetVersionText, g_sectionData, WriteHeader, Unk01, Unk02, WriteSections, a_target, a_value, a_numBytes, a_source, a_maxBytes, a_out, a_header, a_data, a_sections, a_options, a_numSections, header, sections: GUESS(low) STANDIN; offsets and sizes are from the listing
+// PackfileHeader_c768d0, PackfileSections_c768d0, userTag, layoutRules, contentsVersion, magic, fileVersion, numSections, unk18, flags, unk3C, unk00, unk10, unk20, unk30, unk40, SetMemory, CopyString, GetVersionText, g_sectionData, WriteHeader, Unk01, Unk02, WriteSections, a_target, a_value, a_numBytes, a_source, a_maxBytes, a_out, a_header, a_data, a_sections, a_options, a_numSections, header, sections: GUESS(low) STANDIN; offsets and sizes are from the listing
 // hkArray, hkString: from bshavok/hkReferencedObject_af3a50.h, labelled there
 #pragma once
+
+#include "PackfileOptions_c768d0.h"
 
 #include "hkReferencedObject_af3a50.h"
 
@@ -12,16 +14,6 @@ void SetMemory(void* a_target, int a_value, int a_numBytes);                    
 void CopyString(char* a_target, const char* a_source, int a_maxBytes);          // callee at 0xaa5a70
 void GetVersionText(char* a_target, int a_maxBytes);                            // callee at 0xc59210
 extern const std::uint8_t g_sectionData;                                        // 0x3260fa0, only passed on
-
-// What the caller chooses for a file.
-struct PackfileOptions_c768d0
-{
-    std::int32_t  userTag;          // 00
-    std::uint8_t  layoutRules[4];   // 04
-    std::uint64_t unk08;            // 08
-    const char*   contentsVersion;  // 10, null for the version of this library
-};
-static_assert(offsetof(PackfileOptions_c768d0, contentsVersion) == 0x10, "contentsVersion offset");
 
 // The first bytes of a file. Everything that is not set stays all ones.
 struct PackfileHeader_c768d0

@@ -7,7 +7,7 @@
 // ObjectOwner, ObjectOwner::data, ObjectOwner::release, Release, Reset, Detach, MakeOwned, RequestResponse, FinishedResponse: GUESS(low) STANDIN; original names are unknown
 // ServiceReply, IsError, AsHttpResponse, message, text, document, isParsed, bodyLength, ReplyHeader, nameLength, value, valueLength, JsonMessage, JsonMessage::Get, JsonState, LogError: GUESS(low) STANDIN; original names are unknown
 // kNullTextLevel, LogNullText, SetText, ServiceText, ServiceText::Append, ServiceText::MoveFrom, ServiceText::Set, ServiceText::Clear, ServiceText::Get, ServiceText::Length, Kind, heap, length, local, count: GUESS(low) STANDIN; original names are unknown
-// Function134ae70, Function1351b60, Function13b8d30, Function13b9d00, Function143e530, Function133fbb0, Function13401a0, Function13406c0, Function1309e30, FindBool_13e6660: GUESS(low) STANDIN; named by address
+// Function134ae70, Function1351b60, Function135abf0, Function13b8d30, Function13b9d00, Function143e530, Function133fbb0, Function13401a0, Function13406c0, Function1309e30, FindBool_13e6660: GUESS(low) STANDIN; named by address
 // Text_1af2d60, Text_1af2d78, Text_1afcd38: GUESS(low) STANDIN; named by address, not defined in this repository yet
 // Adapted bodies: LogNullText and ServiceText's Append of a text, from NullCheckedLogForwarders::Wrap1270950 (reconstruction/unmapped/wrappers/NullCheckedLogForwarders.cpp:78); LogError, from JsonFieldExtractors1::Wrap13ed8a0 (reconstruction/unmapped/wrappers/JsonFieldExtractors1.cpp); ServiceText's move, Clear, Get and Length, from FixedString (reconstruction/unmapped/support/FixedString_1349f30.h); ObjectOwner's constructors, destructor and Detach, from OwningPointer13528f0 (reconstruction/unmapped/support/Request13528f0.h).
 #pragma once
@@ -430,9 +430,11 @@ public:
     virtual const char* GetResponseText() const;                // 05
     virtual void SetResponseText(const char* a_text) = 0;       // 06
 
-    // Called first with every reply. guess: they write it to the log.
+    // Called first with every reply. guess: each keeps the reply's codes and its text as the error of the response, going by the name
+    // of their merged code, SetError of FailingRequest (FailingRequest_134ae70.h), a partial view of the same requests.
     void Function134ae70(ServiceReply& a_reply);
     void Function1351b60(ServiceReply& a_reply);
+    void Function135abf0(ServiceReply& a_reply);
     void Function13b8d30(ServiceReply& a_reply);
     void Function13b9d00(ServiceReply& a_reply);
     void Function143e530(ServiceReply& a_reply);
