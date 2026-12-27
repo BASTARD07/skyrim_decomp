@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/BSTSmartPointer_739a40.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/BSTSmartPointer_739a40.h, bscore/BSFixedString.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/refs/BSHandleRefObject.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
 // Code origin: the bodies are written from the pinned image listing, except TESObjectREFR::CreateRefHandle, which follows CommonLibSSE-NG; the class declarations follow CommonLibSSE-NG where the lines below say so; the other names are placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; TESDataHandler_1c1050.h has TESObjectREFR::CreateRefHandle after CommonLibSSE-NG.
@@ -209,7 +209,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
                 HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(handle, ref);
             }
             if (FailsToRead(ref.get(), a_file)) {
-                // guess: the reference must have a handle before it goes into the cell
+                // guess: makes the entry in the table of handles, which the reference must have before it goes into the cell; the handle itself is not needed here
                 if (ref->GetHandle().handle == 0) {
                     ref->CreateRefHandle();
                 }
@@ -288,7 +288,6 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
         }
         break;
     case kFormLand:
-        // NOTE: original takes the record as read even without a cell to put the ground in (read from the program)
         if (g_cell21a3670) {
             AutoMemContext landContext(kLandContext);
             TESObjectLAND* land = g_cell21a3670->GetLand();
@@ -299,8 +298,10 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
             }
             land->Function1b67a0(a_file);
             return true;
+        } else {
+            // NOTE: original reports success here too, though there is no cell to put the ground in and the record stays unread (read from the program)
+            return true;
         }
-        return true;
     case kFormGameSetting:
         {
             AutoMemContext settingContext(kSettingContext);

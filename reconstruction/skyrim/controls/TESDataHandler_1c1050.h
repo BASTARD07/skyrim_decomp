@@ -72,7 +72,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 #include <new>
 
 #include "../../bscore/AutoMemContext.h"
