@@ -8,6 +8,8 @@
 // hkpSimpleContactConstraintDataInfo, flags, index, internalData0, internalData1, rollingFrictionMultiplier, data, numContactPoints, numReservedContactPoints, numUserDatasForBodyA, numUserDatasForBodyB, contactPointPropertiesStriding, maxNumContactPoints, info: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkHalf: declared and labelled in hkHalf.h
 // Initialize: GUESS(low)
+// hkpConstraintOwner: EXE_RTTI; as in hkpConstraintOwner_b660e0.h
+// RemovePoint, a_owner, a_id: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,6 +17,8 @@
 
 #include "hkReferencedObject_aac9a0.h"
 #include "hkHalf.h"
+
+class hkpConstraintOwner;
 
 struct hkpSimpleContactConstraintDataInfo
 {
@@ -62,6 +66,7 @@ class hkpSimpleContactConstraintData : public hkReferencedObject
 {
 public:
     virtual ~hkpSimpleContactConstraintData();
+    int RemovePoint(hkpConstraintOwner& a_owner, std::uint16_t a_id);  // callee at 0xb7d010
 
     std::uint8_t          unk10[0x8];   // 10
     hkArray<std::uint8_t> pointIds;     // 18

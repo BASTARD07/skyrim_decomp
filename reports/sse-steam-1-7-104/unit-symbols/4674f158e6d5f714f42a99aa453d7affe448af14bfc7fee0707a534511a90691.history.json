@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4674f158e6d5f714f42a99aa453d7affe448af14bfc7fee0707a534511a90691.json",
+  "versions": [
+    {
+      "sha256": "4674f158e6d5f714f42a99aa453d7affe448af14bfc7fee0707a534511a90691",
+      "base": null,
+      "added": [
+        "?RemoveContactPoint@hkpSimpleConstraintContactMgr@@QEAAXGAEAVhkpConstraintOwner@@@Z",
+        "?Functionb6c9a0@@YAXPEAVhkpWorld@@AEAUhkpContactPointRemovedEvent@@@Z",
+        "?Functionb68c30@@YAXPEAVhkpEntity@@AEAUhkpContactPointRemovedEvent@@@Z",
+        "?RemovePoint@hkpSimpleContactConstraintData@@QEAAHAEAVhkpConstraintOwner@@G@Z"
+      ]
+    }
+  ]
+}
