@@ -169,22 +169,15 @@ public:
 	WriteFn*      _writeFn;             // 18
 };
 
-// BSStreamHeader, BSStreamHeader::version, NiStream::header: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct BSStreamHeader
-{
-	std::uint32_t version;  // 00
-};
-
 // NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::iStr, ::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk0C: GUESS(low); members between the header and the two stream pointers
+// unk08: GUESS(low); members before the two stream pointers, sized so they land at 0x298 and 0x2A0
 class NiStream
 {
 public:
 	virtual ~NiStream();  // 00
 
-	BSStreamHeader  header;        // 08
-	std::uint8_t    unk0C[0x28C];  // 0C
+	std::uint8_t    unk08[0x290];  // 08
 	NiBinaryStream* iStr;          // 298
 	NiBinaryStream* oStr;          // 2A0
 };

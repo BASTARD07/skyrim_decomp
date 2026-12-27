@@ -164,6 +164,12 @@ void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream& a_stream)
 	a_stream.oStr->write(&m_fC8, 1);
 }
 
+// StreamVersion: GUESS(low); the stream word at +0x08 that LoadBinary compares with 0x4A
+static std::uint32_t StreamVersion(const NiStream& a_stream)
+{
+	return *reinterpret_cast<const std::uint32_t*>(a_stream.unk08);
+}
+
 void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream& a_stream)
 {
 	BSLightingShaderMaterialBase::LoadBinary(a_stream);
@@ -171,7 +177,7 @@ void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream& a_stream)
 	a_stream.iStr->read(&m_fBC, 1);
 	a_stream.iStr->read(&m_fC0, 1);
 	a_stream.iStr->read(&m_fC4, 1);
-	if (a_stream.header.version > 0x4A) {
+	if (StreamVersion(a_stream) > 0x4A) {
 		a_stream.iStr->read(&m_fC8, 1);
 	}
 	else {
