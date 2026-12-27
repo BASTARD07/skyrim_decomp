@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; declarations of unmapped/support/Function_10d6a0.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (pinned image listing; declarations of unmapped/support/Function_10d6a0.h and bscore/MemoryManager.h, labelled there; a similar body in momusdigital/f4_decomp@ac7151ed found by a scan after drafting, not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 resembles FreeBlock (not opened while drafting; nothing was adapted from it; CC0-1.0)
