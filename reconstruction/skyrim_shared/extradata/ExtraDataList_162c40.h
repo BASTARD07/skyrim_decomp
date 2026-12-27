@@ -58,6 +58,8 @@ public:
 
     ExtraReflectedRefs();  // callee at 0x17b3e0
 
+    void RemoveReference(TESObjectREFR* a_ref);  // compared: 0x183470
+
     ExtraDataArray<ObjectRefHandle> refs;  // 10
 };
 
