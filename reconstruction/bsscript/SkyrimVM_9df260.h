@@ -11,7 +11,7 @@
 // begin, end, Iterator::operator++: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the table iterator
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
-// a_args, a_arguments, a_context, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start, lock, RegisteredHandles, unk000, unk010, next, entry, startTime, desiredWakeTime, EarlierVMSinks, unk008, unk130, unk218, unk76C, vm, Send, VariableArray, eventName, memory: GUESS(low) STANDIN; placeholder names
+// a_args, a_arguments, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start, lock, RegisteredHandles, unk000, unk010, next, entry, startTime, desiredWakeTime, EarlierVMSinks, unk008, unk130, unk218, unk76C, vm, Send, VariableArray, eventName, memory: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

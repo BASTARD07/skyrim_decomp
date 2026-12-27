@@ -5,7 +5,7 @@
 // Adapted bodies: the unlock in SpinLockGuard's destructor has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpinLockGuard: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor has the branches of the community Unlock
-// lock, previous, guard: GUESS(low) STANDIN; placeholder names
+// lock, previous, guard, scriptLogAllocation: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9d8910.h"
 
 #include <intrin.h>
