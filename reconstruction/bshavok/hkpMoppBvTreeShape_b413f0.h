@@ -1,0 +1,153 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; powerof3/CommonLibSSE declarations; CommonLibSSE-NG declarations; through hkMonitorStream_b413f0.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing; the two helpers named under "Adapted bodies" are adapted from CommonLibSSE-NG.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkpShapeCollection, hkpMoppCode, hkpSingleShapeContainer, hkpMoppBvTreeShape: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpShapeRayBundleCastOutput, hkVector4Comparison, hkpShapeRayCastInput, hkpMoppRayMachine: GUESS(low) STANDIN; only what these functions need is declared
+// hkpShapeRayCastInput::from, hkpShapeRayCastInput::to, hkpShapeRayCastInput::rayShapeCollectionFilter: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// hkpShapeRayCastOutput::extraInfo, hkpShapeRayCastOutput::shapeKeys, hkpShapeRayCastOutput::shapeKeyIndex, hkVector4Comparison::mask, hkpMoppCode::buildType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpShapeRayCastOutput::normal, hkpShapeRayCastOutput::hitFraction, hkpMoppCode::offset, hkpMoppCode::data: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_timerMopp, g_timerBundleMopp, unk18, unk44, outputs, g_laneBits, IsSet, child, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector, CastRayBundle, unk20, codeData, codeSize, codeOffset, container, SetData, BuildCode, filterInfo, QueryRay, QueryRayWithCollector, unk00, code, inverseScale, input, hasHit, earlyOut, output, collector, body, unk88: GUESS(low); offsets and sizes are from the listing
+// hkpShapeRayCastOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// hkpShapeRayCastOutput::ChangeLevel, hkpShapeRayCastOutput::SetKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: hkpShapeRayCastOutput::ChangeLevel and hkpShapeRayCastOutput::SetKey are similar to CommonLibSSE-NG@b93280e include/RE/H/hkpShapeRayCastOutput.h:17-25 (MIT).
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkMonitorStream_b413f0.h"
+
+class hkpRayHitCollector;
+extern const char g_timerMopp[];        // data at 0x19eb1b0
+extern const char g_timerBundleMopp[];  // data at 0x19eb1c0
+
+class hkpShapeCollection : public hkpShape, public hkpShapeContainer {};
+
+// What a cast hit, with the keys of the shapes on the way down.
+struct hkpShapeRayCastOutput
+{
+    void ChangeLevel(std::int32_t a_delta) { shapeKeyIndex += a_delta; }
+    void SetKey(std::uint32_t a_key) { shapeKeys[shapeKeyIndex] = a_key; }
+
+    hkVector4     normal;         // 00
+    float         hitFraction;    // 10
+    std::int32_t  extraInfo;      // 14
+    std::uint8_t  unk18[8];       // 18
+    std::uint32_t shapeKeys[8];   // 20
+    std::int32_t  shapeKeyIndex;  // 40
+    std::uint8_t  unk44[0xC];     // 44
+};
+
+struct hkpShapeRayBundleCastOutput
+{
+    void ChangeLevel(std::int32_t a_delta)
+    {
+        for (std::int32_t i = 0; i < 4; i++) {
+            outputs[i].ChangeLevel(a_delta);
+        }
+    }
+
+    hkpShapeRayCastOutput outputs[4];  // 000
+};
+
+struct hkpShapeRayBundleCastInput;
+
+extern const std::int32_t g_laneBits[4];  // data at 0x19bee50
+
+// One bit pattern per lane.
+struct hkVector4Comparison
+{
+    hkVector4Comparison() {}
+    // collects the sign bits of the four lanes
+    bool IsSet(std::int32_t a_lane) const { return (g_laneBits[a_lane] & _mm_movemask_ps(mask)) != 0; }
+
+    __m128 mask;  // 00
+};
+
+// The program that finds the triangles a query can touch.
+class hkpMoppCode : public hkReferencedObject
+{
+public:
+    hkVector4             offset;  // 10
+    hkArray<std::uint8_t> data;    // 20
+    std::uint8_t          buildType;  // 30, 2 in every code object made here
+};
+
+// A container with one child.
+class hkpSingleShapeContainer : public hkpShapeContainer
+{
+public:
+    const hkpShapeCollection* child;  // 08
+};
+
+class hkpMoppBvTreeShape : public hkpShape
+{
+public:
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual hkBool              CastRay(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const;                                                       // 08
+    virtual void                CastRayWithCollector(const hkpShapeRayCastInput& a_input, const hkpCdBody& a_body, hkpRayHitCollector& a_collector) const;                 // 09
+    virtual hkVector4Comparison CastRayBundle(const hkpShapeRayBundleCastInput& a_input, hkpShapeRayBundleCastOutput& a_output, const hkVector4Comparison& a_mask) const;  // 0A
+
+    std::uint8_t              unk20[0x10];  // 20
+    std::uint8_t*             codeData;     // 30
+    std::int32_t              codeSize;     // 38
+    hkVector4                 codeOffset;   // 40
+    hkpSingleShapeContainer   container;    // 50
+};
+
+inline void SetData(hkArray<std::uint8_t>& a_array, std::uint8_t* a_data, std::int32_t a_size, std::int32_t a_capacity)
+{
+    a_array._data = a_data;
+    a_array._size = a_size;
+    a_array._capacityAndFlags = a_capacity;
+}
+
+// Builds the code object that the machine wants from what the shape keeps. The buffer is a local of the caller,
+// larger than the object, and is aligned here by hand.
+inline const hkpMoppCode* BuildCode(void* a_buffer, const hkpMoppBvTreeShape& a_shape)
+{
+    hkpMoppCode* code = reinterpret_cast<hkpMoppCode*>((reinterpret_cast<std::uintptr_t>(a_buffer) + 15) & ~static_cast<std::uintptr_t>(15));
+    const std::int32_t size = a_shape.codeSize;
+    code->offset = a_shape.codeOffset;
+    SetData(code->data, a_shape.codeData, size, size);
+    code->buildType = 2;
+    return code;
+}
+
+struct hkpShapeRayCastInput
+{
+    hkpShapeRayCastInput() : filterInfo(0), rayShapeCollectionFilter(nullptr) {}
+
+    hkVector4                          from;                      // 00
+    hkVector4                          to;                        // 10
+    std::uint32_t                      filterInfo;                // 20
+    const hkpRayShapeCollectionFilter* rayShapeCollectionFilter;  // 28
+};
+
+// Runs the code of a tree with one ray. The members are named after what the two callees store in them.
+class hkpMoppRayMachine
+{
+public:
+    hkBool QueryRay(const hkpShapeContainer* a_container, const hkpMoppCode* a_code, const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output);                                        // callee at 0xb91060
+    void   QueryRayWithCollector(const hkpShapeContainer* a_container, const hkpMoppCode* a_code, const hkpShapeRayCastInput& a_input, const hkpCdBody& a_body, hkpRayHitCollector& a_collector);  // callee at 0xb91170
+
+    std::uint8_t             unk00[0x18];   // 00
+    const hkpMoppCode*       code;          // 18
+    float                    inverseScale;  // 20
+    hkpShapeRayCastInput     input;         // 30
+    hkBool                   hasHit;        // 60
+    float                    earlyOut;      // 64
+    hkpShapeRayCastOutput*   output;        // 68
+    hkpRayHitCollector*      collector;     // 70
+    const hkpCdBody*         body;          // 78
+    const hkpShapeContainer* container;     // 80
+    std::int32_t             unk88;         // 88
+};
+static_assert(sizeof(hkpMoppRayMachine) == 0x90, "hkpMoppRayMachine size");
