@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// _byteswap_ulong: OBSERVED; the compiler's byte order intrinsic
 // BGSSoundDescriptorForm, BGSSoundDescriptorForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSoundDescriptorFormContext_tls_0x768, BGSSoundDescriptorFormContext, BGSSoundDescriptorFormBuffer, BGSSoundDescriptorFormFile, BGSSoundDescriptorFormData, BGSSoundDescriptorFormDataOps, BGSSoundDescriptorFormFactory, BGSSoundDescriptorFormFactoryOps, BGSSoundDescriptorFormEntry, BGSSoundDescriptorFormTable, BGSSoundDescriptorFormRegistry, BGSSoundDescriptorFormHash, BGSSoundDescriptorFormAllocatorOps, BGSSoundDescriptorFormKeyOps, BGSSoundDescriptorFormDefaultOps, BGSSoundDescriptorFormKeyAllocator, BGSSoundDescriptorFormKeys, BGSSoundDescriptorFormCapacity, BGSSoundDescriptorFormCount, BGSSoundDescriptorFormAppend, BGSSoundDescriptorFormOps, previous, text, unknown00, length, unknown2A4, swap, current, next, read, reserved, load, ops, unknown08, key, create, id, factory, capacity, unknown10, end, unknown20, slots, keys, readBounds, unknown138, setName, initialize, loadScript, descriptor, scriptRecord, nameRecord, boundsRecord, descriptorRecord, missing: GUESS(low)
 // alignment, allocator, buffer, context, count, data, dest, entry, file, found, hash, i, index, result, size, stride, success, table, target, type: GUESS(low) STANDIN; placeholder names

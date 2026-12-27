@@ -2,6 +2,7 @@
 // Code origin: written from the pinned image listing; writeTimerCommand follows the merged bshavok/hkpWorldCallbackUtil_b69d40.h, and hkVector4_c34100::operator= follows CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names as labelled in the header.
+// hkVector4_c34100::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body of hkVector4::operator=
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc34100 Functionc34100
 // CI hash: 0xc34100 ?Functionc34100@@YAPEAXAEBUhkpAgent3ProcessInput@@PEAUhkpAgentEntry@@PEAX@Z

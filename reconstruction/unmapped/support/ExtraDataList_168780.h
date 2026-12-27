@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // ExtraDataList, ExtraDataList::SetActivateParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataScope, ExtraDataScope::ExtraDataScope, ExtraDataScope::~ExtraDataScope, g_extraDataContext_tls_0x768, saved, ExtraDataLock, Lock, Unlock, ExtraDataGuard, ExtraDataGuard::ExtraDataGuard, ExtraDataGuard::~ExtraDataGuard, lock, ExtraDataReference, ExtraDataHeap, Initialize, Allocate, g_extraDataHeap, g_extraDataState, ExtraDataAllocated, operator new, ExtraDataActivationHandle, ExtraDataActivationHandle::ExtraDataActivationHandle, value, ExtraDataParent, ExtraDataParent::ExtraDataParent, handle, delay, g_extraDataInvalid, ExtraDataActivationEntry, ExtraDataActivationEntry::ExtraDataActivationEntry, parent, next, ExtraDataActivationBase, ExtraDataActivationBase::ExtraDataActivationBase, ExtraDataParents, ExtraDataParents::ExtraDataParents, table, sibling, head, flags, Find, g_extraDataParentsTable, Handle, GetHandle, lookupData, Lookup, Add: GUESS(low)
 // Item, entry, guard, parents, reference, result, scope, tag: GUESS(low) STANDIN; placeholder names

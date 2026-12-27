@@ -17,6 +17,7 @@
 // a_path, a_def, a_movie, a_arg1, a_arg2, kLoadFlags, kScaleformContext, kWideAspect, ClampAlpha, path, movieDef, view, value, loaded, result, frame, aspect, safeX, safeY, safeRect, viewport, unk00, unk04, unk10, unk4C, Unk_01 to Unk_17: GUESS(low)
 // GPtr, GFxMovieView, GViewport, GRectF, Advance, Functiond00200, GetVariable, GetVisibleFrameRect, IsAvailable, SetBackgroundAlpha, SetSafeRect, SetViewScaleMode, SetViewport, object, left, right, bottom, Setting, GetFloat, GFxValue, number, AutoMemContext, FixedString260, Format: from bsscaleform/GFxMovieView_907130.h, bsmain/Setting_116fda0.h, bsscaleform/GFxValue.h, bscore/AutoMemContext.h and bshavok/bhkRigidBody_10572a0.h, labelled there
 // a_alpha, context, height, top, width: GUESS(low) STANDIN; placeholder names
+// c_str: GUESS(low); the string accessor of FixedString260, declared in bshavok/bhkRigidBody_10572a0.h without a label
 #pragma once
 
 #include <cstddef>
