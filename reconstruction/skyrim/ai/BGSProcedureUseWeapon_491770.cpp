@@ -11,6 +11,7 @@
 #include "BGSProcessContext.h"
 
 // Walks the actor to where it is to act.
+// The walk, MoveTo in BGSProcessContext.h, makes and tests the travel state as the accepted 0x4696e0 does.
 inline void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& a_context)
 {
     Actor* const actor = a_context.GetActor();

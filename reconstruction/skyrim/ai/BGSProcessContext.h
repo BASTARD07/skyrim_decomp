@@ -214,10 +214,12 @@ template <class ExecState>
 inline void MoveTo(BGSProcessContext& a_context, ExecState& a_state, IAIWorldLocation* const& a_location)
 {
     if (!a_state.pTravelExecState) {
-        a_state.pTravelExecState = static_cast<BGSProcedureTravelExecState*>(BGSProcedureTreeExecStateFactory::Create(g_travelStateName));
-        a_state.pTravelExecState->Init(a_location);
+        BGSProcedureTravelExecState* const travel =
+            static_cast<BGSProcedureTravelExecState*>(BGSProcedureTreeExecStateFactory::Create(g_travelStateName));
+        a_state.pTravelExecState = travel;
+        // NOTE: original calls on the new state before it is tested
+        travel->Init(a_location);
     }
-    // NOTE: original second test; it only fails when no travel state could be made, and then Init has already used it
     if (a_state.pTravelExecState) {
         a_state.pTravelExecState->Process(a_context, false);
     }

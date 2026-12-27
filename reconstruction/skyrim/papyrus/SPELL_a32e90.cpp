@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa32e90 papyrus::SPELL::Cast
+// CI hash: 0xa32e90 ?Cast@SPELL@papyrus@@SA_NPEAVVM@@IPEAVSpellItem@@PEAVTESObjectREFR@@2@Z
 // Adapted bodies: none
 #include "SPELL_a32e90.h"
 

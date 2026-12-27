@@ -32,6 +32,7 @@ inline bool GetBoolParameter(ProcedureArrayData& a_parameters, std::uint32_t a_i
 constexpr std::uint32_t kShoutFromAnywhere = 4;
 
 // Walks the actor to where it is to act.
+// The walk, MoveTo in BGSProcessContext.h, makes and tests the travel state as the accepted 0x4696e0 does.
 inline void BGSProcedureShout::ProcessLow(BGSProcessContext& a_context)
 {
     Actor* const actor = a_context.GetActor();
