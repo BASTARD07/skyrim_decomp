@@ -6,7 +6,7 @@
 // CI hash: 0xc78d10 ?resizeTable@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/hkmap.cpp:804
 // hkMapBase: CRASHLOGGER_PDB(59818@2026.10.24)
-// resizeTable: SYMBOLS(tesv-2013-map)
+// resizeTable: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TempTraceTotals, IntegerKeyOperations: GUESS(low) STANDIN; labelled in the included header
 // Adapted bodies: resizeTable of the included template.
 #include "hkMapBase_c78d10.h"

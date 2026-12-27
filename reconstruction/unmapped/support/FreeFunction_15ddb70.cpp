@@ -1,6 +1,6 @@
 // Source exposure: mixed (community library source: nothings/stb@21866938 stb_image.h, MIT option, through FreeFunction_15dc300.h and as adapted in FreeFunction_5a01a0.cpp; the pinned image listing).
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
-// Code origin: adapted from stb_image.h, as this project's FreeFunction_5a01a0.cpp has it; the second copy of the library in the image. The local n, for the number of codes of one length, is an addition to the library's text.
+// Code origin: adapted from stb_image.h, as this project's FreeFunction_5a01a0.cpp has it: the lines that changed after version 2.05 are in the form of that version (no bound check in the size list, code as int, 1 << j). Here the error return gives 0 directly, and the local n, for the number of codes of one length, is an addition to the library's text. The second copy of the library in the image.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: StbImageB::stbi__build_huffman, stb_image.h at 21866938, MIT
 // Labels: FreeFunction_15ddb70.h.
