@@ -1,15 +1,16 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; sibling symbol map).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; sibling symbol map; the included leaves/ScopedCtx_147420.h, unmapped/represented/BSTArrayReserve.h, labelled there).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
-// ScopedCtx_147420: declared in leaves/ScopedCtx_147420.h
-// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
+// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // IAnimationGraphManagerHolder: EXE_RTTI
 // IAnimationGraphManagerHolder::CreateAnimationGraphManager, BSStaticStringT, cBuffer, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSStringT::Set: SYMBOLS(tesv-2013-map); here a member of the string itself
 // kMemoryContext3A, ScrapStorage553620, ArrayBase553620, ScrapArray553620, ProjectPath553620, ScrapFunctor553620, GetText, InitialReserve, Reserve, AddUninitialized, Add, Deallocate, allocator, data, capacity, size: GUESS(low) STANDIN
 // Adapted bodies: BSStaticStringT is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b62250.cpp:118
+// a_capacity, a_count, a_functor, a_item, a_itemSize, a_maxLength, a_other, a_projectFile, a_projectFiles, a_text, count, i, index, item: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -42,7 +43,8 @@ public:
         }
     }
 
-    // noexcept: the target's exception data has no entry at either call, although a temporary is alive there.
+    // noexcept: the target's exception data has no entry at either call, although a temporary is alive there, so the
+    // game's callee is one that declares that it does not throw.
     bool        Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
     const char* GetText() const { return pString ? pString : ""; }
 
@@ -142,7 +144,8 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();
 
-    // Creates the graph manager from one project file.
+    // Creates the graph manager from one project file: puts it into a list of one and returns what the overload that
+    // takes a list makes of it.
     bool CreateAnimationGraphManager(const char* a_projectFile);
     bool CreateAnimationGraphManager(const ScrapArray553620<ProjectPath553620>& a_projectFiles);  // callee at 0x5537e0
 

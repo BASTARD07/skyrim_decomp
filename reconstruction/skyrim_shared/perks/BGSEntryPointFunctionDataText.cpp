@@ -2,6 +2,7 @@
 // Code origin: the existing GetType leaf and original reconstruction of LoadFunctionData.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x38eed0 BGSEntryPointFunctionDataText::GetType
+// CI hash: 0x38eed0 ?GetType@BGSEntryPointFunctionDataText@@UEBAIXZ
 // 0x38e7b0 BGSEntryPointFunctionDataText::LoadFunctionData
 // CI hash: 0x38e7b0 ?LoadFunctionData@BGSEntryPointFunctionDataText@@UEAA_NPEAVTESFile@@@Z
 #include "BGSEntryPointFunctionDataText.h"
@@ -14,6 +15,7 @@ std::uint32_t BGSEntryPointFunctionDataText::GetType() const
 namespace
 {
 // FileMemoryContext: GUESS(low); select the memory context while reading a record.
+// previous: GUESS(low); the context that was set before
 class FileMemoryContext
 {
 public:

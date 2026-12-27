@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x5e6dd0 ValueModifierEffect::Constructor
+// 0x5e6dd0 ValueModifierEffect::ValueModifierEffect
 // CI hash: 0x5e6dd0 ??0ValueModifierEffect@@QEAA@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
 #include "ValueModifierEffect_5e6dd0.h"

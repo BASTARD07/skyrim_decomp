@@ -8,7 +8,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf89100 NiUVData::LoadBinary
 // CI hash: 0xf89100 ?LoadBinary@NiUVData@@UEAAXAEAVNiStream@@@Z
-// numKeys, type: GUESS(low)
+// numKeys, type, keys, load: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_7_o2.cpp:75
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_7_o2.cpp:561
 // Adapted bodies: NiUVData::LoadBinary, ReplaceUOffsetAnim, ReplaceVOffsetAnim, ReplaceUTilingAnim, ReplaceVTilingAnim

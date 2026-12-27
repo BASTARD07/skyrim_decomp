@@ -8,7 +8,8 @@
 // Adapted bodies: the function, the search and the smart pointer follow the cited ones of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "ActorProcess_6ff550.h"
 
-// The list may grow between the first look and the lock, so a changed size asks for a second look.
+// Finds what the owner knows about the target, or starts with a new entry. The list may grow between the first
+// look and the lock, so a changed size asks for a second look.
 ActorKnowledge* ActorProcess::CreateActorKnowledge(Actor* a_owner, Actor* a_target)
 {
     ActorKnowledge* knowledge = nullptr;

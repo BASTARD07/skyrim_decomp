@@ -1,12 +1,14 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; the included generated/crashlogger_pdb/types/ActorValue.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; community class declarations, stand-in layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-ins (no ancestor has a shared header).
 // ValueModifierEffect, ValueModifierEffect::OnAdd, ValueModifierEffect::Update, ValueModifierEffect::IsCausingHealthDamage, ValueModifierEffect::GetAllowMultipleCastingSourceStacking, ValueModifierEffect::ClearTargetImpl, ValueModifierEffect::~ValueModifierEffect, ValueModifierEffect::Start, ValueModifierEffect::Finish, ValueModifierEffect::CheckCustomSkillUseConditions, ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::SetActorValue, ValueModifierEffect::ShouldModifyOnStart, ValueModifierEffect::ModifyOnStart, ValueModifierEffect::ShouldModifyOnUpdate, ValueModifierEffect::ModifyOnUpdate, ValueModifierEffect::ShouldModifyOnFinish, ValueModifierEffect::ModifyOnFinish, ValueModifierEffect::ModifyActorValue, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, MagicTarget, MagicItem, Actor, TESObjectREFR, NiPoint3, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValueModifierEffect::Constructor: CRASHLOGGER_PDB(59818@2026.10.24)
-// Effect, EffectSetting, baseEffect, flags, actorValue, magnitude, value: GUESS(low); member offsets read from the listing.
+// Effect, EffectSetting, baseEffect, flags, actorValue, magnitude, value, unk00, unk6C, unknown08_q, unk7C, unk80, unk88: GUESS(low); member offsets read from the listing.
 // ActiveEffect::Constructor: GUESS(low); base constructor called with the same three arguments, prototype from the listing.
+// ActorValue, ActorValueIndices_Health, ActorValueIndices_Total: from generated/crashlogger_pdb/types/ActorValue.h, labelled there
+// a_actor, a_actorValue, a_attachRoot, a_buf, a_caster, a_delta, a_effect, a_eventName, a_forceUpdate, a_location, a_mult, a_otherEffect, a_root, a_spell, a_target, a_value, powerAffectsMagnitude: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

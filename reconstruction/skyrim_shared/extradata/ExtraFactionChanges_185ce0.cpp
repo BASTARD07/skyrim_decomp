@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing).
+// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing; the included bscore/MemoryContextScope.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the position type comes from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -6,6 +6,7 @@
 // CI hash: 0x185ce0 ?Function185ce0@ExtraFactionChanges@@QEAAXPEAVTESNPC@@@Z
 // Adapted bodies: AppendFaction, in the included TESActorBaseData_1dd700.h, adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission).
 // kFactionMemoryContext, kFactionRemoved, scope, entryScope, found, it (local names): GUESS(low)
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 #include "ExtraFactionChanges_185ce0.h"
 
 #include "../../bscore/MemoryContextScope.h"

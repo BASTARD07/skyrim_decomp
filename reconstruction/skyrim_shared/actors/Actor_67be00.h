@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; CrashLogger names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; CrashLogger names; the included leaves/ScopedCtx_147420.h, labelled there).
 // Code origin: declarations follow the cited sibling and the community layouts; offsets and virtual slots come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7c920.cpp:1
-// ScopedCtx_147420: declared in leaves/ScopedCtx_147420.h
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
 // Actor, TESObjectREFR, parentCell, movementController, TESWorldSpace, TESObjectCELL, MovementControllerAI, MovementControllerNPC, BSIntrusiveRefCounted, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, data, capacity, BSTArrayBase, size, BSTArray, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::UpdateLowMovement, MovementHandlerOutputDataLargeDelta, EventsA, MovementControllerAI::UpdateLargeDelta, MovementControllerNPC::GetControlsDriven, spMessagesA, WarpToMessagesA, IncRef, DecRef, Acquire, Release, GetPtr, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -20,6 +20,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:186
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1412fc050.cpp:83
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bdbe40.cpp:278
+// a_actor, a_delta, a_other, a_ptr, a_returned, controller, output: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cmath>
@@ -177,7 +178,8 @@ public:
 class Actor : public TESObjectREFR
 {
 public:
-    // Moves an actor that is processed at the lowest level by one large step.
+    // Unless something else drives the controller: lets it take a step, when the time step is not near zero and the
+    // actor has a cell or a world space, then queues the actor if the controller holds messages.
     void UpdateLowMovement(float a_delta);
 
     // The memory context of the allocations made here.
