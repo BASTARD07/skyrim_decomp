@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none.
 // 0x2599f0 TESRegionPointList::~TESRegionPointList
-// TESRegionPoint, TESRegionScaleResult, unk00, point: GUESS(low); unk00 keeps the size, the others name what is held
-// TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count: from skyrim_shared/world/TESRegion_24fc50.h, labelled there
+// point, dist, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// first: GUESS(low)
+// TESRegionPoint, TESRegionScaleResult, TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count: from skyrim_shared/world/TESRegion_24fc50.h, labelled there
 // NiPoint2, BSSimpleList, RemoveHead: from NiPoint3_2dfa60.h and BSSimpleList_2e6870.h, labelled there
 #pragma once
 
@@ -13,12 +14,17 @@
 #include <cstdint>
 
 // One point of an outline.
-struct TESRegionPoint : NiPoint2
+struct TESRegionPoint
 {
+    NiPoint2 point;  // 00
 };
+static_assert(sizeof(TESRegionPoint) == 0x8, "TESRegionPoint size");
 
-// The result of the last scaling, as far as the list needs it: its size.
+// The result of the last scaling.
 struct TESRegionScaleResult
 {
-    std::uint64_t unk00[2];  // 00
+    TESRegionPoint point;  // 00
+    float          dist;   // 08
+    float          scale;  // 0C
 };
+static_assert(sizeof(TESRegionScaleResult) == 0x10, "TESRegionScaleResult size");

@@ -16,12 +16,12 @@
 TESRegionPointList::~TESRegionPointList()
 {
     while (count > 0) {
-        TESRegionPoint* point = GetItem();
+        TESRegionPoint* first = GetItem();
         RemoveHead(nullptr, nullptr);
         --count;
         // NOTE: original tests the point before delete, which would accept a null pointer itself.
-        if (point && ownsPointMemory) {
-            delete point;
+        if (first && ownsPointMemory) {
+            delete first;
         }
     }
     count = 0;

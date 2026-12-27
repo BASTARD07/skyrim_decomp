@@ -13,8 +13,8 @@
 // Builds the tree. Guess from the names of its nodes: a branch is picked by the casting type of the spell and repeated. In it
 // the actor, by chance, casts with both hands or, by another chance, with one, and otherwise takes the idle node, which is
 // made with the value 0.25.
-// The context is built from what Function55fc90 hands out; main has that getter only under the stand-in Obj55fc90;
-// the run-time type information of the node names the class CombatBehaviorEquipContext.
+// The context is a CombatBehaviorContextMagic, built from what Function55fc90 hands out. The run-time type information of the
+// node gives that getter to another class, CombatBehaviorEquipContext; main has it only under the stand-in Obj55fc90.
 void CombatBehaviorTreeMagic::BuildTree()
 {
     CreateTree(

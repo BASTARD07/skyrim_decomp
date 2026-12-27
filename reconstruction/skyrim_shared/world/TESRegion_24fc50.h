@@ -8,7 +8,7 @@
 // TESRegionDataList, TESRegionPointList, TESWorldSpace, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk4C: GUESS(low)
-// TESRegionScaleResult: GUESS(low)
+// TESRegionScaleResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ScaleResult of TESRegionPointList there
 #pragma once
 
 #include <cstddef>
