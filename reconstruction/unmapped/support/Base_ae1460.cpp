@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xae1460 Derived_ae1460::~Derived_ae1460
 // CI hash: 0xae1460 ??1Derived_ae1460@@UEAA@XZ
-#include "Derived_ae1460.h"
+#include "Base_ae1460.h"
 
 // Empty destructor body lets member destructors clear b and a in reverse order.
 Derived_ae1460::~Derived_ae1460()

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xae1360 Derived_ae1360::~Derived_ae1360
 // CI hash: 0xae1360 ??1Derived_ae1360@@UEAA@XZ
-#include "Derived_ae1360.h"
+#include "Base_ae1360.h"
 
 // Empty destructor body lets member destructors clear d, c, b, and a before Base_ae1360 restores the vftable.
 Derived_ae1360::~Derived_ae1360()

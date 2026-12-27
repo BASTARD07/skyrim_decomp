@@ -5,7 +5,7 @@
 // 0xd70350 MsgFormat_d70350::MsgFormat_d70350
 // CI hash: 0xd70350 ??0MsgFormat_d70350@@QEAA@AEBVSink_d70350@0@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421b0000_5_o2.cpp:1710
-#include "MsgFormat_d70350.h"
+#include "InitStruct_d70350.h"
 
 // Initializes MsgFormat_d70350 with default formatting state and the given output sink.
 MsgFormat_d70350::MsgFormat_d70350(const Sink_d70350& r)

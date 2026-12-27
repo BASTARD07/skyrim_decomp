@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xabef20 Derived_abef20::~Derived_abef20
 // CI hash: 0xabef20 ??1Derived_abef20@@UEAA@XZ
-#include "Derived_abef20.h"
+#include "NodeBase_abef20.h"
 
 // Destroys member fields in reverse order and restores NodeBase_abef20's vftable.
 Derived_abef20::~Derived_abef20()

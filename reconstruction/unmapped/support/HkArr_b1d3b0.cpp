@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xb1d3b0 HkArr_b1d3b0::ScalarDelete
 // CI hash: 0xb1d3b0 ?ScalarDelete@HkArr_b1d3b0@@QEAAPEAXI@Z
-#include "ScalarDtor_b1d3b0.h"
+#include "HkArr_b1d3b0.h"
 
 // Destructs elements, releases the backing buffer, and optionally frees self via TLS heap or fallback.
 void* HkArr_b1d3b0::ScalarDelete(unsigned int flags)

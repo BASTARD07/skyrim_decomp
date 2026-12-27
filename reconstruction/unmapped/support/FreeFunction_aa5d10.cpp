@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xaa5d10 FindChar_aa5d10
 // CI hash: 0xaa5d10 ?FindChar_aa5d10@@YAHPEBDDHH@Z
-#include "FindChar_aa5d10.h"
+#include "FreeFunction_aa5d10.h"
 
 // Finds ch in str[startIndex..maxLen), returning its index or -1 if absent or NUL appears earlier.
 int FindChar_aa5d10(const char* str, char ch, int startIndex, int maxLen)
