@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; the sibling decompilation momusdigital/f4_decomp; the sources of the included skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/TESWorldSpace_30e860.h, skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h and unmapped/support/FreeFunction_632d80.h).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270
 // TESObjectCELL, TESObjectREFR, PlayerCharacter, TES: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the merged headers with these members declare another TESForm or serve one unit alone
 // TESObjectCELL::cellFlags, kIsInteriorCell, TESObjectCELL::IsInteriorCell, TESObjectREFR::GetEditorLocation2, TESObjectREFR::parentCell, BGSLoadFormData::Flags, kSkipForm, kFormPending, kConstructedForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadFormData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged BGSLoadFormData_637490.h brings another TESForm with it
@@ -26,7 +26,7 @@
 // AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, BGSSaveLoadReferencesMap, AddMovedReference, a_referenceID, unk08, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
 // TESWorldSpace, GetCellByPosition, AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton: from skyrim_shared/saveload/TESWorldSpace_30e860.h, skyrim_shared/forms/TESForm.h, labelled there
 // BSHandleRefObject, Function632d80: from skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
-// Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
+// Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270 (CC0-1.0)
 #pragma once
 
 #include "BGSSaveLoadGame_618000.h"

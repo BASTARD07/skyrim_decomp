@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x619cd0 BGSSaveLoadGame::CheckInitialData
 // CI hash: 0x619cd0 ?CheckInitialData@BGSSaveLoadGame@@QEAAIPEAVWin32FileType@@PEAVBGSLoadFormData@@PEAVBGSSaveLoadFormIDMap@@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7
-// Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270
+// Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270 (CC0-1.0)
 #include "BGSSaveLoadGame_619cd0.h"
 
 constexpr std::uint32_t kCellFormType = 0x3C;

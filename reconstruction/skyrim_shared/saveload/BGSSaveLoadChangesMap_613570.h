@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:27
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140cdbd30.cpp:225 resembles BGSSaveLoadChangesMap::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // kContextSaveLoad, BGSSaveLoadBuffer::operator=, BGSSaveLoadBuffer::Free, BGSChangeFlags::bits, BGSFormChanges::savedData, ChangesMapTraits, ChangesMapTraits::KeyType, ChangesMapTraits::ValueType, ChangesMapTraits::EntryType, ChangesMapTraits::HashPolicy, ChangesMapTraits::StorageType: GUESS(low)
 // SaveLoadTable, SaveLoadTable::KeyType, SaveLoadTable::ValueType, SaveLoadTable::EntryType, SaveLoadTable::Get, SaveLoadTable::Find, SaveLoadTable::Insert, SaveLoadTable::InitEmpty, SaveLoadTable::KillTable, SaveLoadTable::RemoveIf, FormChangesMap, FormChangesMap::Remove, FormChangesMap::table, BGSSaveLoadChangesMap::operator new, BGSSaveLoadChangesMap::GetChangeFlags: GUESS(low)
@@ -22,7 +22,7 @@
 // BGSSaveLoadChangesMap::AddChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // BGSSaveLoadChangesMap::SetChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // BGSSaveLoadChangesMap::RemoveChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of AddChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595; the steps of SetChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248; the steps of RemoveChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868; BGSChangeFlags::IsSet, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
+// Adapted bodies: the steps of AddChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595; the steps of SetChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248; the steps of RemoveChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868; BGSChangeFlags::IsSet, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:27 (CC0-1.0)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
