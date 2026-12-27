@@ -30,7 +30,7 @@ struct BSNavmeshEdgeLocation
 };
 static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
-// The request below owns a list of edges and destroys it in place: the elements first, then the storage.
+// The request below owns a list of edges and gives its storage back in place; the edges themselves need no release.
 template <>
 inline BSTArray<BSNavmeshEdgeLocation>::~BSTArray()
 {

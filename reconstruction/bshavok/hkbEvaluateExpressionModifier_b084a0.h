@@ -33,7 +33,8 @@ public:
 bool PrepareExpression(hkStringBuf& a_expression, hkStringBuf& a_errors, std::int32_t& a_eventIndex, std::int32_t& a_variableIndex,
     const hkbContext* a_context, const NameToIdMap* a_variableNames);  // callee at 0xb08c90
 
-// Works out a list of expressions while the behavior runs.
+// Works out a list of expressions while the behavior runs. The classes between this one and the counted base, such as
+// hkbModifier, are left out.
 class hkbEvaluateExpressionModifier : public hkReferencedObject
 {
 public:

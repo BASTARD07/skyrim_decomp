@@ -14,7 +14,7 @@ extern const char g_text19e41a0[];
 extern const char g_text19c0018[];
 extern const char g_text19bfc31[];
 
-// A condition that is written as an expression.
+// A condition that is written as an expression. The class between this one and the counted base is left out.
 class hkbExpressionCondition : public hkReferencedObject
 {
 public:

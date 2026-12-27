@@ -152,6 +152,7 @@ struct BSOcclusionPlane
     // The value of visibilityState for a plane that can be seen.
     static constexpr std::uint32_t kVisible = 1;
 
+    // The merged unit of this function is a const member with an unsigned result, under a name after the address.
     int  GetJoinedPlaneType();                                                      // external: 0xfe9b70
     void CopyFrustumPlanes(const NiPoint3& a_position, NiFrustumPlanes& a_result);  // external: 0xfe8d40
     void GetCorners(NiPoint3* a_corners);                                           // external: 0xfe88c0

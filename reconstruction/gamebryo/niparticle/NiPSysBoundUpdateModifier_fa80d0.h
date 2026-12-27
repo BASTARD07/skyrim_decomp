@@ -108,6 +108,7 @@ public:
     NiBound*      bounds;       // 38, one for each of these updates
 
 private:
+    // The merged unit of this function takes a view of its own of the particle data, by constant reference.
     void UpdateMeshBounds(float a_time, NiMeshPSysData* a_particleData);                         // external: 0xfa8580
     void UpdateStripBounds(float a_time, BSStripPSysData* a_particleData, NiPoint3* a_position);  // external: 0xfa8800
 };
