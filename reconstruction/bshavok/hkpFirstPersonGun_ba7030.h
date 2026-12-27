@@ -7,12 +7,15 @@
 // NamePtr: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 // Bases left out: hkpFirstPersonGun (hkReferencedObject)
+// hkpGunListener, listeners: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+class hkpGunListener;
 
 struct hkFinishLoadedObjectFlag
 {
@@ -33,5 +36,6 @@ public:
     std::uint8_t unk08[0x8];   // 08
     std::uint8_t type;         // 10
     NamePtr      name;         // 18
-    std::uint8_t unk20[0x18];  // 20
+    std::uint8_t unk20[8];     // 20
+    hkArray<hkpGunListener*> listeners;  // 28
 };
