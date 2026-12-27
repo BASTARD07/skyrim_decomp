@@ -11,7 +11,7 @@
 bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
 {
     bool   isTrue = false;
-    double value = 0.0;
+    double result = 0.0;
     TESObjectREFR* subject = a_params.actionRef;
     TESObjectREFR* target = a_params.targetRef;
     NiPointer<TESObjectREFR> reference;
@@ -161,9 +161,9 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
     }
     const std::uint16_t functionIndex = functionData.function.functionIndex;
     ConditionFunction* const condition = g_scriptFunctions[functionIndex].condition;
-    if (condition && (!g_scriptFunctions[functionIndex].needsReference || subject) && condition(subject, param0, param1, value)) {
+    if (condition && (!g_scriptFunctions[functionIndex].needsReference || subject) && condition(subject, param0, param1, result)) {
         const float comparison = data.comparisonValue.g && data.GetFlag(kGlobal) ? data.comparisonValue.g->value : data.comparisonValue.f;
-        const float answer = static_cast<float>(value);
+        const float answer = static_cast<float>(result);
         isTrue = CompareValues4a6eb0(data.GetOperation(), answer, comparison);
     }
     return isTrue;

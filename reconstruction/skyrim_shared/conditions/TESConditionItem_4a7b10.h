@@ -16,7 +16,7 @@
 // FindMember_533280: GUESS(low) STANDIN; the name that bsscript/StoryEventArguments.h gives to the same function
 // GetRef_5329f0, BGSPackageDataRef, Unk_00, Unk_01, Unk_02, Unk_03, AsActor, ConditionFlag, kUsesAliases, kGlobal, kUsePackData, kSwapTarget, GetFlag, GetOperation, bits, ParameterToNumber, NumberToParameter, a_parameter, a_number, kNoMember: GUESS(low)
 // a_params, instance, answer, ptr, handle, ref, id, unused, number, flag, unk00, unk08, unk30, a_rhs, a_handle, a_out, a_ref, a_flag, a_keyword, a_aliasID, a_index, a_event, a_member, a_uid, a_context, a_quest: GUESS(low)
-// value, subject, target, reference, isTrue, actor, packageRef, packageData, packageTarget, contextRef, context, eventIndex, member, oldSubject, param0, param1, uid0, uid1, list, typeName, aliasRef, condition, comparison: GUESS(low)
+// result, subject, target, reference, isTrue, actor, packageRef, packageData, packageTarget, contextRef, context, eventIndex, member, oldSubject, param0, param1, uid0, uid1, list, typeName, aliasRef, condition, comparison: GUESS(low)
 // g_typeNameInt31e91a8, g_typeNameFloat31e9198, g_typeNameBool31e91a0: GUESS(low); the type names of package data, with their addresses
 // Adapted bodies: TESConditionItem::IsTrue, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11 (CC0-1.0)
 #pragma once
@@ -44,6 +44,7 @@ class NiPointer
 public:
     NiPointer() : ptr(nullptr) {}
 
+    // Takes a reference of the object.
     NiPointer(T* a_rhs) : ptr(a_rhs)
     {
         if (a_rhs) {
@@ -60,6 +61,7 @@ public:
         ptr = a_rhs;
     }
 
+    // Gives the reference back.
     ~NiPointer()
     {
         if (ptr) {
@@ -67,7 +69,9 @@ public:
         }
     }
 
+    // The plain pointer, for a callee that takes one.
     operator T*() const { return ptr; }
+    // The members of the object.
     T* operator->() const { return ptr; }
 
     T* ptr;  // 00
@@ -196,6 +200,7 @@ constexpr std::uint32_t kNoMember = 0xFFFFFFFF;
 // For whom a target of package data is looked up.
 struct AITargetContext
 {
+    // Names both without holding them.
     AITargetContext(TESObjectREFR* a_ref, TESQuest* a_quest) : ref(a_ref), quest(a_quest) {}
 
     TESObjectREFR* ref;    // 00
@@ -336,6 +341,7 @@ struct CONDITION_ITEM_DATA
         float      f;
     };
 
+    // Whether the flag is set.
     bool GetFlag(ConditionFlag a_flag) const { return ((static_cast<std::uint32_t>(flags) >> a_flag) & 1) != 0; }
 
     // The comparison stands in the three bits above the flags.

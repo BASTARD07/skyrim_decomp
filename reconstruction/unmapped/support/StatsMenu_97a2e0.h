@@ -63,7 +63,9 @@ public:
         node(a_node)
     {}
 
+    // The members of the node that the lookup found.
     BGSSkillPerkTreeNode* operator->() const { return node; }
+    // Whether the lookup found a node.
     explicit operator bool() const { return node != nullptr; }
 
     BGSSkillPerkTreeNode* node;  // 00
