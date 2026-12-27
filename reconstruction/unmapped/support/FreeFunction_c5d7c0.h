@@ -3,13 +3,13 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417c0000_d_o2.cpp:408
 // Adapted bodies: Functionc5d7c0, from src/f4staging/f4blk_1417c0000_d_o2.cpp (0x1417cda10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionc5d7c0: GUESS(low); the name is our own, the body is adapted from the sibling
+// Object_c5d7c0::Object_c5d7c0: GUESS(low); the constructor is our own reading, the body is adapted from the sibling
 // apArg1, apArg2, apArg3, apArg4: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Object2_c5d7c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // mc: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Object_c5d7c0: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Read from the pinned image, not taken from the file named in the .cpp: the number 0xffff.
-// Functionc61840, g_table1_c5d7c0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk40, unk50, Array_c5d7c0, Reset, data, size, capacity, pointer10, first, unk19, unk1A, unk1C, unk24: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// Functionc61840, Base_c5d7c0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk40, unk50, Array_c5d7c0, Reset, data, size, capacity, pointer10, first, unk19, unk1A, unk1C, unk24: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
 #include <cstdint>
@@ -30,12 +30,30 @@ struct Array_c5d7c0
     std::uint32_t capacity;  // 0C
 };
 
-// What the code uses of Object: mc; the unknown members only keep the places.
-struct Object_c5d7c0
+// What the code uses of Object2: pointer10; the unknown members only keep the places.
+struct Object2_c5d7c0
 {
-    void*            unk00;  // 00
-    std::uint32_t    unk08;  // 08
-    int              mc;     // 0C
+    std::uint64_t    unk00[2];   // 00
+    void*         pointer10;  // 10
+};
+
+// guess: the base every such object starts with, after the pattern of a counted object: a size-and-count word and a
+// count. Only the destructor of its virtual functions is known here.
+struct Base_c5d7c0
+{
+    virtual ~Base_c5d7c0() = default;
+
+    std::uint32_t unk08 = 0xFFFF;  // 08
+    int           mc = 0;          // 0C
+};
+
+// What the code uses of Object: the unknown members only keep the places.
+struct Object_c5d7c0 : Base_c5d7c0
+{
+    // Takes its owner from apArg2, lets Functionc61840 fill the member at 18 from the owner's pointer10 with apArg3 and
+    // apArg4, keeps apArg4 and leaves the three arrays empty.
+    Object_c5d7c0(Object2_c5d7c0* apArg2, void* apArg3, std::uint32_t apArg4);  // compared: 0xc5d7c0
+
     void*            unk10;  // 10
     std::uint8_t     unk18;  // 18
     std::uint8_t     unk19;  // 19
@@ -49,18 +67,5 @@ struct Object_c5d7c0
     Array_c5d7c0     unk50;  // 50
 };
 
-// What the code uses of Object2: pointer10; the unknown members only keep the places.
-struct Object2_c5d7c0
-{
-    std::uint64_t    unk00[2];   // 00
-    void*         pointer10;  // 10
-};
-
-// The table whose address the object gets first, declared only.
-extern std::uint8_t g_table1_c5d7c0[];  // address 0x1a17618
 
 void Functionc61840(void*, void*, void*, int);  // callee at 0xc61840
-
-// Fills apArg1 with 0xFFFF, a zero mc, the address of g_table1_c5d7c0 and apArg2, calls Functionc61840 on apArg2->pointer10 with unk18,
-// apArg3 and apArg4, stores apArg4, clears the later members, sets the top bit alone in unk3C, unk4C and unk5C and returns apArg1.
-void* Functionc5d7c0(Object_c5d7c0* apArg1, Object2_c5d7c0* apArg2, void* apArg3, std::uint32_t apArg4);
