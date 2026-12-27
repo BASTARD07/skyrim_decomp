@@ -93,13 +93,13 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
         const float headPreset = a_npc ? current : 0.0f;
         TESRace* playerRace = g_player3230778->race;
         const FaceRelatedData* face = playerRace->faceRelatedData[sex];
-        // BUG: with an empty list of presets the last number wraps around.
+        // BUG: with an empty list of presets the last number wraps around; those of the tints, scars, hair, eyes and hair colours below do the same.
         const std::uint32_t last = face && face->presetNPCs ? face->presetNPCs->QSize() - 1 : 0;
         // The preset faces of the race. With an actor the choice made before stays, without one it starts at the first.
         sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
             RaceMenuSlider(kTabBody, kHeadPreset, 0.0f, static_cast<float>(last), headPreset, 1.0f, sRSMHeadPresets_20ade60.data.s, g_changeHeadPresetName197ef88, 0, id++, 0, false));
         headPresetSlider = Sliders().QSize() - 1;
-        // NOTE: original asks for the actor a second time here instead of keeping the answer above.
+        // NOTE: original works the value of headPreset out a second time here.
         Sliders()[headPresetSlider].currentValue = a_npc ? current : 0.0f;
         // The tone of the skin.
         GetTintValues(npc, TintMask::kSkinTone, &value, &color);
@@ -468,6 +468,7 @@ void RaceSexMenu::GetTintValues(TESNPC* a_npc, std::uint32_t a_type, float* a_va
     while (!found && asset) {
         std::uint32_t color;
         float value;
+        // NOTE: original reads the player's race again here and at the end of the loop.
         race = g_player3230778->race;
         const std::uint32_t index = race->GetTintAssetIndex(g_player3230778->Function675bc0(), asset);
         if (a_npc == g_player3230778->GetActorBase()) {

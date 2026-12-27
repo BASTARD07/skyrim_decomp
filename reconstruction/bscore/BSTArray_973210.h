@@ -16,7 +16,7 @@
 // One slider of the race menu. The compared function is called by RaceSexMenu::LoadSliders at 0x96d6d0, which fills the members.
 struct RaceMenuSlider
 {
-    // A slider of one tab and type, with its scale, its texts and its numbers. The callback is a copy of the name handed in.
+    // A slider of one tab and type, with its scale, its texts and its numbers. The callback's name is copied into the slider; of its own name it keeps the pointer.
     RaceMenuSlider(std::int32_t a_filterFlag, std::int32_t a_type, float a_min, float a_max, float a_value, float a_interval, const char* a_name, const char* a_callback, std::uint32_t a_index, std::uint32_t a_id, std::uint32_t a_unk12C, bool a_unk134) :
         filterFlag(a_filterFlag), type(a_type), name(a_name), index(a_index), id(a_id), unk12C(a_unk12C), unk134(a_unk134)
     {
