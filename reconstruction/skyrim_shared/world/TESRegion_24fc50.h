@@ -6,9 +6,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_a_o2.cpp:872 (TESRegion::~TESRegion, an unnamed function there; read after drafting, nothing was taken from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_7_o2.cpp:191 resembles TESRegion::IsBorderRegion (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESRegion, TESRegion::ClearData, TESRegion::Load, TESRegion::InitItemImpl, TESRegion::Validate, a_mod, dataList, pointLists, worldSpace, currentWeather, emittanceColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataList, TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, unk4C: GUESS(low)
 // worldSpaceID: from unmapped/support/TESRegion_24f6a0.h, labelled there
 // TESRegionDataManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataManager::LoadRegionData, a_count, a_region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,6 +16,9 @@
 // TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESDataHandler, TESWorldSpace, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
 // a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
+// TESRegionDataList, TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk10, unk4C: GUESS(low)
 #pragma once
 
 #include <cstddef>
