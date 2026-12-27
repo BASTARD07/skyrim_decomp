@@ -4,7 +4,6 @@
 // 0x9c4190 SkyrimScript::Profiler::StackFramePushed
 // CI hash: 0x9c4190 ?StackFramePushed@Profiler@SkyrimScript@@UEAAXIIAEBVVariable@BSScript@@AEBVPooledString@@11@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_3_o2.cpp:361
-// SkyrimScript::Profiler::StackFramePushed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted, name not taken from it
 // Adapted bodies: SkyrimScript::Profiler::StackFramePushed follows SkyrimScript::Profiler::StackFramePopQueued of bsscript/Profiler_9c42c0.cpp (from momusdigital/f4_decomp@ac7151ed, CC0-1.0).
 #include "Profiler_9c4190.h"
 
