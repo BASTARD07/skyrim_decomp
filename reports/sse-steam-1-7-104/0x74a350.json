@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,13 +28,16 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2bf75ca5d7da04fe3ae48a63f4d28b2155de91d2c194db14e5327e9696f55f97",
+        "object_sha256": "49ca6d7cb0fa00883aacae4e1bec8f241cc78d661588802eaa2f1163b802a446",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim_shared/actors/PlayerCharacter_74a350.cpp",
           "reconstruction/skyrim_shared/actors/PlayerCharacter_74a350.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HeldReference.h"
         ]
@@ -42,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8bc50d58b948e96dc7eab03e568614ec16f6d3bf",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +69,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52007395494,
+    "run_id": 52058604022,
     "rva": "0x74a350",
     "schema": 2,
-    "source_sha256": "10b49d3393031633d849f74dd528c09332a711e585293c6b3fcc6c846e7ad169",
+    "source_sha256": "788e20f4adfcb9f3b7ce38be3a3f884cc1c023770e66569076be03f1af8baba3",
     "status": "pass",
     "symbols": [
       "?GetDialogueViewingOffsetAngle@PlayerCharacter@@QEAAMXZ"
@@ -98,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f5939c954512105e2209a6995f7fc89fd28ef0dda83f6e57b449394f468c2688",
           "code_sections": 1,
-          "object_sha256": "2bf75ca5d7da04fe3ae48a63f4d28b2155de91d2c194db14e5327e9696f55f97"
+          "object_sha256": "49ca6d7cb0fa00883aacae4e1bec8f241cc78d661588802eaa2f1163b802a446"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/PlayerCharacter_74a350.cpp",
-          "source_revision": "10b49d3393031633d849f74dd528c09332a711e585293c6b3fcc6c846e7ad169"
+          "source_revision": "788e20f4adfcb9f3b7ce38be3a3f884cc1c023770e66569076be03f1af8baba3"
         },
         "symbol_map_sha256": "8e4a30280b51a57e106e44b6b2475b0aaf960976d19f583b61551f9da56cb42d",
         "target": {
@@ -184,13 +187,16 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/PlayerCharacter_74a350.cpp",
-    "digest": "10b49d3393031633d849f74dd528c09332a711e585293c6b3fcc6c846e7ad169",
+    "digest": "788e20f4adfcb9f3b7ce38be3a3f884cc1c023770e66569076be03f1af8baba3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim_shared/actors/PlayerCharacter_74a350.cpp",
       "reconstruction/skyrim_shared/actors/PlayerCharacter_74a350.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HeldReference.h"
     ]

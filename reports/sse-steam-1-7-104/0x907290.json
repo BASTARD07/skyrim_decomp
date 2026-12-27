@@ -27,11 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a09b9632e505e72f185c33ba73c150ba07dbe85d1efa0bfb3ae1bcdd9d7f727b",
+        "object_sha256": "f08b2ddd84c9661ea4e9f0c0392ad3fffeb5e8dcb206ce128a87c575b67ef661",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSString_10d710.h",
           "reconstruction/gamebryo/nimain/NiMatrix3_1d6580.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
@@ -39,7 +40,9 @@
           "reconstruction/skyrim/interface/BookMenu_907290.h",
           "reconstruction/skyrim/interface/IMenu.h",
           "reconstruction/skyrim/interface/InterfaceStrings_660a60.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/unmapped/support/LanguageState_159e110.h"
         ]
@@ -47,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7f1b88b07b5fd3f9a0be964c9c30f75f40a791ee",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "47e266b74d458cca66af62936161fdcefeaa63ef",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52014700370,
+    "run_id": 52058604022,
     "rva": "0x907290",
     "schema": 2,
-    "source_sha256": "4708fe227d74b7d13613d69191425e771d645aff1a34f298d2c2972e325ffa24",
+    "source_sha256": "8874d8ea20a14d43b248a1c1a15bdc57f7a61ae46b1b176db3e914f17156f3e7",
     "status": "pass",
     "symbols": [
       "?OpenBookMenu@BookMenu_907290@@SAXAEBVBSString@@PEBVExtraDataList_907290@@PEAVTESObjectREFR_907290@@PEAVTESObjectBOOK_907290@@AEBVNiPoint3@@AEBUNiMatrix3@@M_N@Z"
@@ -110,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "04df0c3275969794ae6e6afe8bb3bcfbcb14b7271f28a636bd2fc66520f626ac",
           "code_sections": 4,
-          "object_sha256": "a09b9632e505e72f185c33ba73c150ba07dbe85d1efa0bfb3ae1bcdd9d7f727b"
+          "object_sha256": "f08b2ddd84c9661ea4e9f0c0392ad3fffeb5e8dcb206ce128a87c575b67ef661"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -209,7 +212,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/BookMenu_907290.cpp",
-          "source_revision": "4708fe227d74b7d13613d69191425e771d645aff1a34f298d2c2972e325ffa24"
+          "source_revision": "8874d8ea20a14d43b248a1c1a15bdc57f7a61ae46b1b176db3e914f17156f3e7"
         },
         "symbol_map_sha256": "e3b89aad3cdac6928a96f73a83fa6c1b9ad87d768e35b5d6a7b4ad7911d78e1f",
         "target": {
@@ -222,11 +225,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/BookMenu_907290.cpp",
-    "digest": "4708fe227d74b7d13613d69191425e771d645aff1a34f298d2c2972e325ffa24",
+    "digest": "8874d8ea20a14d43b248a1c1a15bdc57f7a61ae46b1b176db3e914f17156f3e7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSString_10d710.h",
       "reconstruction/gamebryo/nimain/NiMatrix3_1d6580.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
@@ -234,7 +238,9 @@
       "reconstruction/skyrim/interface/BookMenu_907290.h",
       "reconstruction/skyrim/interface/IMenu.h",
       "reconstruction/skyrim/interface/InterfaceStrings_660a60.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/unmapped/support/LanguageState_159e110.h"
     ]
