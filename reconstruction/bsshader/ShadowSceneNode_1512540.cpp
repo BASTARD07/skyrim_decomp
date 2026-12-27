@@ -33,12 +33,12 @@ void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_lis
         if (process->GetRTTI() == &g_parabolicCullingRTTI) {
             static_cast<BSParabolicCullingProcess*>(process)->UpdateLightPlanes(camera, a_light->light->radius.x, false);
         } else {
-            process->camera = camera;
+            // NOTE: original re-applies SetCamera(camera) on non-parabolic culling processes after updating camera->world.translate (R36).
+            process->SetCamera(camera);
         }
     }
 
-    // RULE-EXCEPTION: R30, original initializes the non-main child-loop index before the objectNode/portalGraph branches and relies on that zeroed register in the else branch.
-    std::uint32_t childIndex = 0;
+    std::uint32_t i = 0;
     if (a_light->objectNode) {
         if (a_list) {
             a_list->Append(a_light->objectNode);
@@ -75,9 +75,9 @@ void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_lis
                 }
             }
             BSPortalGraph* graph = portalGraph;
-            // Guarded against an empty room list; start at element 0 rather than repeating begin()'s empty check.
+            // NOTE: original checks graph->rooms.iSize > 0 and starts iteration from the buffer pointer while still testing it != graph->rooms.end() (R36).
             if (graph->rooms.iSize > 0) {
-                for (auto it = BSTArrayIterator<BSMultiBoundRoom*>(&graph->rooms[0]); it != graph->rooms.end();) {
+                for (BSTArrayIterator<BSMultiBoundRoom*> it(graph->rooms.data()); it != graph->rooms.end();) {
                     BSMultiBoundRoom* other = *it;
                     ++it;
                     if (!other || other == room) {
@@ -188,7 +188,11 @@ void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_lis
         if (process->GetPortalGraphEntry()->openAllowed) {
             BSPortalGraph* graph = process->GetPortalGraphEntry()->portalGraph;
             if (graph) {
-                AttachAlwaysRenderList(a_list, graph->alwaysRender, a_light, process, a_flag);
+                BSTArray<NiAVObject*>& items = graph->alwaysRender;
+                std::uint32_t count = items.iSize;
+                for (; i < count; ++i) {
+                    AttachOrAppend(a_list, items[i], a_light, process, a_flag);
+                }
             }
             NiNodeChildren& kids = children;
             NiNode* node = (kids.emptyRunStart > 6 && kids.data[6]) ? kids.data[6]->AsNode() : nullptr;
@@ -196,8 +200,8 @@ void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_lis
                 AttachOrAppend(a_list, node, a_light, process, a_flag);
             }
         }
-        for (std::uint32_t i = 0; i < portalGraph->GetAlwaysRenderCount(); ++i) {
-            NiAVObject* object = portalGraph->GetAlwaysRenderAt(i);
+        for (std::uint32_t alwaysIdx = 0; alwaysIdx < portalGraph->GetAlwaysRenderCount(); ++alwaysIdx) {
+            NiAVObject* object = portalGraph->GetAlwaysRenderAt(alwaysIdx);
             if (!object) {
                 continue;
             }
@@ -213,8 +217,8 @@ void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_lis
         }
         NiNodeChildren& kids = children;
         if (this != g_mainShadowSceneNode) {
-            for (; childIndex < kids.emptyRunStart; ++childIndex) {
-                NiAVObject* child = kids.data[childIndex];
+            for (; i < kids.emptyRunStart; ++i) {
+                NiAVObject* child = kids.data[i];
                 if (child) {
                     NiNode* node = child->AsNode();
                     if (node) {
@@ -234,8 +238,8 @@ void ShadowSceneNode::AccumulateLight(BSLight* a_light, ShadowObjectArray* a_lis
             }
         }
         if (portalGraph) {
-            for (std::uint32_t i = 0; i < portalGraph->GetAlwaysRenderCount(); ++i) {
-                NiAVObject* object = portalGraph->GetAlwaysRenderAt(i);
+            for (std::uint32_t alwaysIdx = 0; alwaysIdx < portalGraph->GetAlwaysRenderCount(); ++alwaysIdx) {
+                NiAVObject* object = portalGraph->GetAlwaysRenderAt(alwaysIdx);
                 if (object && !object->parent) {
                     // NOTE: original appends root-less always-render objects directly to a_list without re-testing a_list.
                     a_list->Add(object);

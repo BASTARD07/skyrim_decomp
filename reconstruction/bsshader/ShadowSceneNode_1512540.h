@@ -11,16 +11,17 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 (NiPointer::~NiPointer).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (resemblance only; NiRefObject::IncRefCount written independently, not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00660000_o2.cpp:35868 (resemblance only; NiCamera::operator new written independently, not opened).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006e0000_o2.cpp:64019 (resemblance only; BSCullingProcess::SetCamera written independently, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// NiRefObject, NiAVObject, NiNode, NiPointer, BSLight, ShadowSceneNode, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, flags, parent, OnVisible, objectNode, lensFlareData, activePlanes, basePlaneStates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiRefObject, NiAVObject, NiNode, NiPointer, BSLight, ShadowSceneNode, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, data, flags, parent, OnVisible, objectNode, lensFlareData, activePlanes, basePlaneStates, unk68, unk6C, unk0D0, unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiTransform, NiCamera, NiLight, BSCullingProcess, BSMultiBoundRoom, BSPortal, BSPortalSharedNode, BSPortalGraph, BSPortalGraphEntry, BSParabolicCullingProcess, BSLensFlareRenderData, BSOcclusionShape: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ShadowSceneNode::AccumulateLight, ShadowSceneNode::PropagateRoomVisibility, frustumCull, dynamic, portalStrict, affectLand, affectWater, lodFade, frustum, planes, portalGraphEntry, cullMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // PushGeometryListFence, RemoveStaleGeometry, AttachObjectToLight, AttachCulledChildren, AddLightRoom, RemoveLightRoom, AttachOrAppend: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPlane, NiPointer::m_pObject, NiPointer::~NiPointer, NiTPointerList::GetNext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
-// NiPointer::NiPointer, NiFrustumPlanes, NiTListItem, NiTPointerList, MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN
-// BSTArrayAllocatorFunctor, BSTArrayIterator, MemoryContextScope, g_memoryContext, NiMatrix3, NiFrustum, NiColor, NiRTTIView, NiNodeChildren, MemoryManager, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, AllocateGameObject, ShadowObjectArray, BoundView, g_parabolicCullingRTTI, g_mainShadowSceneNode, AppendRoomToAccumList, AppendSharedNode, AppendLightRoom, AppendLightSharedNode, FindPortalRoom, PortalGraphIsCompatibleEntry, FindArrayIndex, AttachAlwaysRenderList: GUESS(low) STANDIN
-// pBuffer, iAllocSize, iSize, refCount, GetPortalGraphEntry, SetPortalGraphEntry, ContainsPoint, IntersectsBound, UpdateLightPlanes, ClearRoomAccumList, ClearVisibility, SetPortalGraph, SetRoomRoot, FindVisibility, AddVisibilityToMap, GetAlwaysRenderCount, GetAlwaysRenderAt, alwaysRender, version, openAllowed, entranceRoom, exitRoom, edgeClass, portalSharedNode, rooms, portals, portalSharedNodes, occluderList, lights, partial layouts: GUESS(low)
+// NiPoint3, NiPlane, NiPointer::NiPointer, NiPointer::m_pObject, NiPointer::~NiPointer, NiTPointerList::GetNext, MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
+// NiPointer::NiPointer, NiFrustumPlanes, NiTListItem, NiTPointerList, MemoryContextScope::~MemoryContextScope, SetCamera: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN
+// BSTArrayAllocatorFunctor, BSTArrayIterator, MemoryContextScope, g_memoryContext, NiMatrix3, NiFrustum, NiColor, NiRTTIView, NiNodeChildren, MemoryManager, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, AllocateGameObject, ShadowObjectArray, BoundView, g_parabolicCullingRTTI, g_mainShadowSceneNode, AppendRoomToAccumList, AppendSharedNode, AppendLightRoom, AppendLightSharedNode, FindPortalRoom, PortalGraphIsCompatibleEntry, FindArrayIndex: GUESS(low) STANDIN
+// pBuffer, iAllocSize, iSize, refCount, GetPortalGraphEntry, SetPortalGraphEntry, ContainsPoint, IntersectsBound, UpdateLightPlanes, ClearRoomAccumList, ClearVisibility, SetPortalGraph, SetRoomRoot, FindVisibility, AddVisibilityToMap, GetAlwaysRenderCount, GetAlwaysRenderAt, alwaysRender, version, openAllowed, entranceRoom, exitRoom, edgeClass, portalSharedNode, rooms, portals, portalSharedNodes, occluderList, lights, unknown00, unknown08, unknown0C, unknown10, unknown010, unknown38, unknown045, unknown060, unknown064, unknown78, unknownAC, unknownB0, unknownC4, unknown0D1, unknownF4, unknownF8, unknown110, unknown128, unknown131, unknown138, unknown13C, unknown150, unknown168, unknown16C, unknown230, unknown3019C, unknown301A8, unk44, unk70, unk301A0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -54,6 +55,7 @@ public:
         virtual bool Allocate(std::uint32_t, std::uint32_t) const = 0;
         virtual bool Reallocate(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t) const = 0;
         virtual void Deallocate() const = 0;
+        // Destroy the base allocator functor interface.
         virtual ~IAllocatorFunctor() {}
     };
 
@@ -90,6 +92,7 @@ struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 public:
     // Bind the allocator adapter to the target heap allocator.
     BSTArrayAllocatorFunctor(A* a_allocator) : pAllocator(a_allocator) {}
+    // Destroy the allocator functor.
     virtual ~BSTArrayAllocatorFunctor() {}
     // Forward initial buffer allocation to the bound allocator.
     virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const { return pAllocator->Allocate(a_count, a_itemSize); }
@@ -127,9 +130,6 @@ class BSTArray : public A, public BSTArrayBase
 {
 public:
     BSTArray() = default;
-    explicit BSTArray(std::uint32_t a_capacity) noexcept;
-    // Destroy all array elements and free the backing buffer.
-    ~BSTArray() { Clear(true); }
     // Return an iterator to the first element, or null when empty.
     BSTArrayIterator<T> begin()
     {
@@ -146,6 +146,8 @@ public:
         }
         return BSTArrayIterator<T>(static_cast<T*>(A::QBuffer()) + this->iSize);
     }
+    // Return a typed pointer to the first element in the array buffer.
+    T* data() { return static_cast<T*>(A::QBuffer()); }
     // Access an element by zero-based index.
     T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
     // Return the current allocated element capacity.
@@ -250,8 +252,6 @@ public:
             obj->IncRefCount();
         }
     }
-    // Initialize an empty intrusive pointer.
-    NiPointer() : m_pObject(0) {}
     // Acquire ownership of a raw counted object pointer.
     NiPointer(T* pObject)
     {
@@ -413,9 +413,6 @@ public:
 class NiFrustumPlanes
 {
 public:
-    // Initialize all six frustum planes as active.
-    NiFrustumPlanes() : activePlanes(0x3F), basePlaneStates(0x3F) {}
-
     NiPlane cullingPlanes[6];  // 00
     std::uint32_t activePlanes;  // 60
     std::uint32_t basePlaneStates;  // 64
@@ -456,6 +453,8 @@ public:
     virtual void Unk_1A();  // 1A
     virtual bool TestPortal(const BSPortal* a_portal);  // 1B
 
+    // Bind a camera to this culling process.
+    void SetCamera(NiCamera* a_camera) { camera = a_camera; }
     // Return the active portal graph entry bound to this culling process.
     BSPortalGraphEntry* GetPortalGraphEntry() const { return portalGraphEntry; }
     // Bind a portal graph entry to this culling process.
@@ -484,8 +483,6 @@ template <class T>
 class NiTPointerList
 {
 public:
-    // Return the head list node for forward iteration.
-    NiTListItem<T>* GetHeadPos() const { return head; }
     // Return the current node's element and advance the cursor to the next node.
     T& GetNext(NiTListItem<T>*& a_pos) const
     {
@@ -565,7 +562,7 @@ static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset")
 
 struct NiNodeChildren
 {
-    void* vtable;  // 00
+    virtual ~NiNodeChildren();  // 00
     NiAVObject** data;  // 08
     std::uint16_t capacity;  // 10
     std::uint16_t emptyRunStart;  // 12
@@ -769,13 +766,4 @@ inline std::uint32_t FindArrayIndex(BSTArray<T>& a_array, T a_item)
         }
     }
     return index;
-}
-
-// Attach or collect every always-render object listed in the portal graph.
-inline void AttachAlwaysRenderList(ShadowObjectArray* a_list, const BSTArray<NiAVObject*>& a_items, BSLight* a_light, BSCullingProcess* a_process, bool a_flag)
-{
-    std::uint32_t count = a_items.iSize;
-    for (std::uint32_t i = 0; i < count; ++i) {
-        AttachOrAppend(a_list, static_cast<NiAVObject* const*>(a_items.pBuffer)[i], a_light, a_process, a_flag);
-    }
 }

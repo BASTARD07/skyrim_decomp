@@ -2,7 +2,7 @@
 // Code origin: original queue and object walks from the listing with adapted lock, array and counted-pointer helpers credited below.
 // Adapted bodies: UnlinkLight from ShadowSceneNode_R5A4, array and pointer helpers from ShadowSceneNode_R5D (skyrim_decomp@2ad7c883, MIT declarations).
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock via BSShaderAccumulator_15215b0 (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
-// Adapted bodies: NiPointer::NiPointer and NiPointer::~NiPointer via ShadowSceneNode_R5D (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33, CC0-1.0).
+// Adapted bodies: NiPointer::NiPointer via ShadowSceneNode_R5D (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33, CC0-1.0; momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:375, CC0-1.0); NiPointer::~NiPointer (momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (NiRefObject::IncRefCount, standard interlocked increment; not opened).
