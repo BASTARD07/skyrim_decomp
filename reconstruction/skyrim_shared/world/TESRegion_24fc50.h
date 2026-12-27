@@ -18,7 +18,8 @@
 // a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
 // TESRegionDataList, TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, unk4C: GUESS(low)
+// unk10, unk4C, TESRegionPointList::Clear: GUESS(low)
+// TESRegionScaleResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ScaleResult of TESRegionPointList there
 #pragma once
 
 #include <cstddef>
@@ -43,6 +44,7 @@ struct TESRegionDataList
 static_assert(sizeof(TESRegionDataList) == 0x18, "TESRegionDataList size");
 
 struct TESRegionPoint;
+struct TESRegionScaleResult;
 
 // One outline of the region.
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*>
@@ -56,8 +58,9 @@ public:
     void LoadPoints(TESFile* a_mod);        // callee at 0x259ae0
     void SetCount(std::uint32_t a_pointCount);   // callee at 0x259d50
     bool ValidateOutline(bool a_rebuild);   // callee at 0x25ab40
+    void Clear();           // the same steps as the function at 0x25a220
 
-    void*         lastScaleResult;      // 10
+    TESRegionScaleResult* lastScaleResult;  // 10
     bool          ownsPointMemory;      // 18
     NiPoint2      minimums;             // 1C
     NiPoint2      maximums;             // 24

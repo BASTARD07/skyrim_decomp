@@ -39,7 +39,7 @@
 // BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot, CombatState::Function856ce0, CombatState::Function856df0, CombatInventory::Function8c3d10: GUESS(low)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
 // CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged, CombatController::CheckCombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
+// CombatBehaviorEquipContext::Function88ccf0, Function88cde0, Function88ce80, Function55fc90: GUESS(low)
 // CombatBehaviorEquipContext::EquipItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Adapted bodies: BSPointerHandle::BSPointerHandle and BSPointerHandle::operator=, treated as adapted from the converting versions in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 and :146 (MIT)
@@ -1176,10 +1176,11 @@ public:
     void Exit() {}
     void SaveGame(BGSSaveGameBuffer* a_buffer);
 
-    bool                      Function88ccf0();        // callee at 0x88ccf0, declared only
-    bool                      Function88cde0() const;  // callee at 0x88cde0, declared only
-    bool                      EquipItem();             // callee at 0x88ce20, declared only
+    bool Function88ccf0();  // callee at 0x88ccf0, declared only
+    bool Function88cde0() const;  // callee at 0x88cde0, declared only
+    bool EquipItem();  // callee at 0x88ce20, declared only
     CombatInventoryItem::TYPE Function88ce80() const;  // callee at 0x88ce80, declared only
+    const NiPointer<CombatInventoryItem>& Function55fc90() const;  // callee at 0x55fc90
 
     std::uint64_t           unk00;     // 00
     NiPointer<CombatObject> object08;  // 08
