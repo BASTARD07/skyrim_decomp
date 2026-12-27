@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger layouts, sibling symbol map, Fallout 4 sibling source through hkArrayOps.h and sibling similarity references through the shared mesh header).
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger layouts, sibling symbol map, Fallout 4 sibling source through hkArrayOps.h and sibling similarity references through the shared mesh header; bshavok/bhkCompressedMeshShapeData_10a6150.h and bshavok/hkArrayOps.h).
 // Code origin: adapted from 0x10aa4c0 (reconstruction/bshavok/FreeFunction_10aa4c0.cpp); written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10aa6c0 CopyChunks

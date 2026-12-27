@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through BSUserContent.h; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check).
+// Source exposure: mixed (community headers through BSUserContent.h; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; unmapped/support/BSStringT_5f8e60.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x125d0f0 BSPlatform::BSUserContent::~BSUserContent
