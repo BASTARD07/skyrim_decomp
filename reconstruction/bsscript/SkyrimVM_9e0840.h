@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, BSScript::ZeroFunctionArguments, TESSwitchRaceCompleteEvent: EXE_RTTI
-// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, subject, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, subject, ScriptEventName, ReportMissingEventName: GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_type, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk000, unk180: GUESS(low) STANDIN; placeholder names
