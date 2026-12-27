@@ -5,11 +5,8 @@
 // 0x5eade0 SoundCategoryFunctor5eade0::operator()
 // CI hash: 0x5eade0 ??RSoundCategoryFunctor5eade0@@QEAAHAEAUActorSound5eade0@@@Z
 // Difference, SquaredDistance, way, category, a_x, a_y, a_z, a_first, a_second: GUESS(low)
-// BSAudioUtil::ClampFadeTimeSeconds: from bsaudio/BSAudioUtil.h, labelled there
 // Adapted bodies: none
 #include "SoundCategoryFunctor5eade0.h"
-
-#include "bsaudio/BSAudioUtil.h"
 
 namespace
 {
@@ -45,7 +42,7 @@ int SoundCategoryFunctor5eade0::operator()(ActorSound5eade0& a_sound)
         } else {
             category = &g_nonDialogSubCategory20b4c10;
         }
-        a_sound.sound.SetSoundCategory(category, static_cast<std::uint16_t>(BSAudioUtil::ClampFadeTimeSeconds(g_fadeSeconds20b4b80)));
+        a_sound.sound.SetSoundCategory(category, BSAudioUtil::ClampFadeTimeSeconds(g_fadeSeconds20b4b80));
     }
     return kContinue;
 }

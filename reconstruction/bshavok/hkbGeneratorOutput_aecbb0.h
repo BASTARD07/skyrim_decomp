@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbGeneratorOutput, hkbGeneratorOutput::Tracks, hkbGeneratorOutputUtils, initTracks: from bshavok/hkbGeneratorOutput_ad8310.h, labelled there
 // TrackHeaderaecbb0, capacity, count, offset, elementSize, weight, flags, type, unk0E, TrackFlagsaecbb0, value, HasAny, kListFlags, size, trackCount, unk08, GetHeaders, a_mask, a_value: GUESS(low) STANDIN; the layout is that of the merged bshavok/hkbGeneratorOutput_aeb9c0.h, whose hkbGeneratorOutput is another view
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:2381 has a flags class of the same kind (CC0-1.0; found in a review after drafting; that file was not opened while drafting; nothing was adapted from it)
 #pragma once
 
 #include <cstddef>
@@ -10,7 +11,7 @@
 
 #include "bshavok/hkbGeneratorOutput_ad8310.h"
 
-// The flags of a track in one byte.
+// The flags of a track in one byte. Havok keeps flags in a small class like this one, see hkFlags in the merged bshavok/hkClass_ab1660.h.
 class TrackFlagsaecbb0
 {
 public:

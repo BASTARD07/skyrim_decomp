@@ -6,6 +6,8 @@
 // hkpBroadPhaseHandlePair::a, hkpBroadPhaseHandlePair::b: GUESS(low); as in the merged bshavok/hkpEntityEntityBroadPhaseListener_b7b480.h
 // AddOverlaps, OverlapArrayc10610, ConstructElements, ExpandOne, a_elements, a_count, a_nodes, a_numNodes, a_pairsOut: GUESS(low)
 // hkp3AxisSweep, hkpBpNode: from bshavok/hkpBpAxis_c11fc0.h, whose hkArray is the one hkArrayUtil works on; hkArrayUtil, hkContainerHeapAllocator: from the headers of these names; labelled there
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkArray.h:122 declares such a construction helper (CC0-1.0; found in a review after drafting; that file was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:6156 declares such a construction helper (CC0-1.0; found in a review after drafting; that file was not opened while drafting; nothing was adapted from it)
 #pragma once
 
 #include <cstdint>
@@ -34,11 +36,11 @@ template <class T>
 class OverlapArrayc10610 : public hkArray<T>
 {
 public:
-    // Constructs a_count elements, last one first.
-    // __forceinline: Havok declares the construction helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h says
+    // Constructs a_count elements.
+    // __forceinline: Havok declares the construction helpers of its arrays so; both siblings named above and the merged bshavok/HavokArrayCopy.h show it
     __forceinline static void ConstructElements(T* a_elements, std::int32_t a_count)
     {
-        for (std::int32_t i = a_count - 1; i >= 0; i--) {
+        for (std::int32_t i = 0; i < a_count; i++) {
             new (a_elements + i) T;
         }
     }
