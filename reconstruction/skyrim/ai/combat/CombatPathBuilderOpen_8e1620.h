@@ -7,8 +7,8 @@
 // CombatPathBuilder::unk08, CombatPathBuilderOpen::unk10, CombatPathBuilderOpen::unk50, CombatPathBuilderOpen::unk58, refCount, unk0C, held: GUESS(low)
 // Origin note: AssignCounted resembles the intrusive smart pointer in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that file was not opened while drafting and nothing was adapted from it.
 // a_dest, a_source, old, CountedObject::IncRef, CountedObject::DecRef: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:1068 resembles CountedObject::IncRef (not opened while drafting; nothing was adapted from it)
-// Adapted bodies: none known. The origin check reports CountedObject::IncRef as similar to the sibling named above; ours is a short form written from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:1068 resembles CountedObject::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. A similarity scan reports CountedObject::IncRef as similar to the sibling named above; ours is a short form written from the pinned image listing.
 #pragma once
 
 #include <cstddef>
@@ -63,7 +63,7 @@ public:
 class CombatPathBuilder
 {
 public:
-    CombatPathBuilder();                // 0x8dec00; it sets unk08 and takes a reference on it
+    CombatPathBuilder();                // callee at 0x8dec00; the pinned image listing shows that it sets unk08 and takes a reference on it
     virtual ~CombatPathBuilder();  // 00
     CountedObject* unk08;  // 08
 };
