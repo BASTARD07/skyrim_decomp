@@ -1,0 +1,40 @@
+// Source exposure: binary-analysis (the pinned image listing; FreeFunction_104e760.h).
+// Code origin: original reconstruction from the pinned image listing; the form and the types follow FreeFunction_104e760.h.
+// SPDX-License-Identifier: CC0-1.0
+// Labels: FreeFunction_104f0a0.h.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// 0x104f0a0 Function104f0a0
+// Adapted bodies: none.
+#include "FreeFunction_104f0a0.h"
+
+// Adds all queued physics items of a_self to its world under TLS and write-lock guards, then empties the queue.
+void Function104f0a0(Self_104e760* a_self)
+{
+    TlsScopeGuard_104e760 tlsGuard(0x32);
+
+    const std::uint32_t initialCount = a_self->countC6EC;
+    if (initialCount == 0 || a_self->countC6F4 != 0) {
+        return;
+    }
+    if (initialCount >= 200) {
+        a_self->countC6EC = 200;
+    }
+
+    PhysicsWorld_104e760* world = a_self->GetWorld();
+    if (!world) {
+        return;
+    }
+
+    WriteLockGuard_104e760 lockGuard(a_self);
+    for (std::uint32_t i = 0; i < a_self->countC6EC; ++i) {
+        QueuedItem_104e760* item = a_self->items340[i];
+        if (item && !item->world10 && (!item->bodyA28 || item->bodyA28->unk130) && (!item->bodyB30 || item->bodyB30->unk130)) {
+            world->AddItem(item);
+        }
+        if (a_self->items340[i]) {
+            a_self->items340[i]->RemoveReference();
+        }
+    }
+    std::memset(a_self->items340, 0, sizeof(QueuedItem_104e760*) * a_self->countC6EC);
+    a_self->countC6EC = 0;
+}
