@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxConstShapeWithStyles, GFxConstShapeWithStyles::GFxConstShapeWithStyles: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxConstShapeWithStyles, GFxConstShapeWithStyles::GFxConstShapeWithStyles: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxConstShapeWithStyles::~GFxConstShapeWithStyles, pathData, fillStyles, lineStyles, fillStylesCount, lineStylesCount, percent, shapeBounds: GUESS(low); the names follow the sibling classes in GFxConstShapeNoStyles_e28d60.h and GFxShapeHolder_e06900.h
 // kStyleFlags: GUESS(low)
 // GFxShapeBase, GRectF: from GFxShapeBase_e24930.h, labelled there; GAtomicInt: from GFxSpriteDef_d5a700.h, labelled there

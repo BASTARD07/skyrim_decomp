@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe24710 GFxConstShapeWithStyles::GFxConstShapeWithStyles
-// Adapted bodies: none
+// Adapted bodies: GFxShapeBase::GFxShapeBase repeats reconstruction/thirdparty/scaleform/GFxShapeBase_e24930.cpp
 #include "GFxConstShapeWithStyles_e24710.h"
 
 // Starts the shape with one reference and empty bounds. guess: the original defines this in the same file as the

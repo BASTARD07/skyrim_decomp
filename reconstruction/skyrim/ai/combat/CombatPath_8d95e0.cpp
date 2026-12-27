@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8d95e0 CombatPath::Function8d95e0
 // Adapted bodies: none
@@ -17,7 +18,7 @@ static Setting* s_speedValues[] = {
 };
 
 // The pace that belongs to a speed.
-static float GetSpeedValue(std::int32_t a_speed)
+static inline float GetSpeedValue(std::int32_t a_speed)
 {
     return s_speedValues[a_speed]->GetFloat();
 }

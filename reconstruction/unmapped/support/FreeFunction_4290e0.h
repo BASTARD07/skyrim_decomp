@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the database follows the merged bssystem/EntryDB_246390.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReleaseFaceGenEntries_4290e0, FaceDB_4290e0, FaceDBBase_4290e0, ReleaseQueues_4290e0, EntryReleaser_4290e0: GUESS(low) STANDIN; the second database is of the same form as the merged EntryDB, its resource is not known
-// Drain, ReleaseEntries, kReleaseQueues, database, releaseQueues, unk000, unk00, a_releaser, a_all, releaser, left: GUESS(low)
+// Drain, ReleaseEntries, kReleaseQueues, database, releaseQueues, unk000, queues, uiTurn, a_releaser, a_all, releaser, left: GUESS(low)
 // g_triDatabase_4290e0, g_faceDatabase_4290e0: GUESS(low)
-// BSResource::EntryDB, BSResource::IEntryDB, BSFaceGenDB::TRI::DBTraits: declared and labelled in the included EntryDB_246390.h
+// BSResource::EntryDB, BSResource::IEntryDB, BSResource::EntryQueue, BSFaceGenDB::TRI::DBTraits: declared and labelled in the included EntryDB_246390.h
 #pragma once
 
 #include "../../bssystem/EntryDB_246390.h"
@@ -24,8 +24,10 @@ public:
     // Empties the next queue in turn and hands every entry to a_releaser.
     void Drain(const EntryReleaser_4290e0& a_releaser);  // callee at 0x429970
 
-    std::uint64_t unk00[7];  // 00
+    BSResource::EntryQueue<void> queues[2];  // 00
+    std::uint32_t                uiTurn;     // 30
 };
+static_assert(sizeof(ReleaseQueues_4290e0) == 0x38, "ReleaseQueues_4290e0 size");
 
 // The queues of the database. A partial view.
 class FaceDBBase_4290e0
