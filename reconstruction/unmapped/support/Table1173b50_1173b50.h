@@ -13,7 +13,8 @@
 
 #include <cstdint>
 
-// What the table keeps under a number. guess: the merged RefPtr11739e0 is this value; its Assign is a function of its own, and here the
+// What the table keeps under a number. guess: the merged RefPtr11739e0 is this value, and Value_11736b0 of
+// ScatterTableTraits_11736b0.h another view of it; its Assign is a function of its own, and here the
 // same steps are part of the compared code.
 struct Value1173b50 : public RefPtr11739e0
 {

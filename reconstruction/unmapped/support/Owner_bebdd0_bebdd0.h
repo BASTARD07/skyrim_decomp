@@ -9,7 +9,7 @@
 #include "../../bscore/BSTSmartPointer.h"
 #include "BSTArray_bec720.h"
 
-// The owner of a list of keys and of one shared object; which class it is is not known.
+// The owner of a list of entries and of one shared object; which class it is is not known.
 class Owner_bebdd0
 {
 public:

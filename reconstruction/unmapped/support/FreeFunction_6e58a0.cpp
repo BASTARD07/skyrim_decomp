@@ -11,7 +11,7 @@ void Function6e58a0(void*)
 {
     g_21a36e0->DrainPostRenderQueue(kQueueBudget);
     BSTSmartPointer<BSScript::IVirtualMachine> machine;
-    machine = g_21a36e0->impl;  // assigned, because the merged pointer class has no counting copy constructor
+    machine = g_21a36e0->impl;  // assigned, because the merged pointer class is copied without counting when it is constructed from another one
     JobList* const list = GetJobListByIndex(kScriptJobList);
     {
         JobScope scope(list);

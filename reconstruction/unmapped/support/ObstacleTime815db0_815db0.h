@@ -14,10 +14,11 @@ extern std::uint32_t g_counterValue3275610;  // data at 0x3275610, guess: a cloc
 extern float         g_currentTime324430c;   // data at 0x324430c
 
 // The time at which an obstacle on a navigation mesh was last moved. guess: its value is what the merged AITimeStamp
-// (skyrim/ai/combat/CombatBehaviorSavedData.h) holds; that class has no constructor like this one.
+// (skyrim/ai/combat/CombatBehaviorSavedData.h) holds; that header
+// cannot be included with the one of the navigation mesh, because both define BSPathingLocation.
 struct ObstacleTime815db0
 {
-    // Looks the time up for a triangle; the lowest number stands for "never".
+    // Looks the time up for a triangle; guess: the lowest number stands for "never".
     ObstacleTime815db0(const BSNavmesh4f4bf0& a_mesh, std::uint16_t a_triangle);  // compared: 0x815db0
 
     float time;  // 00

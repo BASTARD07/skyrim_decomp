@@ -31,9 +31,9 @@ static inline void LoadItems(Owner_870740* a_self, LoadBuffer_870740* a_buffer)
     }
 }
 
-// Reads the flags, the threads and the number of a child from a saved game.
+// Reads the flags, the threads and the number of spawns from a saved game.
 void CombatBehaviorSpawnParallel_870a80::LoadGame(LoadBuffer_870740* a_buffer)
 {
     LoadItems(this, a_buffer);
-    a_buffer->LoadDataEndian(&child, sizeof(child), sizeof(child));
+    a_buffer->LoadDataEndian(&spawnCount, sizeof(spawnCount), sizeof(spawnCount));
 }

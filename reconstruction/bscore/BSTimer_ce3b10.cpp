@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // AllocateSmoothingBuffer, a_timer, count, i, a_size: GUESS(low)
-// Adapted bodies: AllocateSmoothingBuffer repeats Functionce3ca0 of the merged unmapped/support/FreeFunction_ce3ca0.cpp.
+// Adapted bodies: AllocateSmoothingBuffer and operator new[] repeat Functionce3ca0 of the merged unmapped/support/FreeFunction_ce3ca0.cpp and the operator of its header.
 // 0xce3b10 BSTimer_17ac770::SetSmoothingSampleCount
 #include "BSTimer_ce3b10.h"
 

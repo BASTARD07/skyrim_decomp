@@ -30,7 +30,8 @@ public:
     }
 
 private:
-    // Makes the first room; false without memory.
+    // Makes the first room; false without memory. The functor is a temporary; the merged InitialReserve takes it by a reference that is not
+    // const, which this compiler allows.
     bool Reserve(std::uint32_t a_count)
     {
         return InitialReserve(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), a_count, sizeof(BSSaveDataSystemUtility::Entry));
