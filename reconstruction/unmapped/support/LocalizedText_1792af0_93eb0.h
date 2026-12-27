@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, MemoryManager.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there).
+// Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there; through MemoryManager.h, community headers and FO4 PDB symbol names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, except what is named under Adapted bodies.
 // Adapted bodies: BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, AllocateBlock93eb0 and CopyFrom93eb0, from the Set of the string and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
-// KnownText_93eb0, MinOf93eb0, AllocateBlock93eb0, ReadKey93eb0: GUESS(low)
+// KnownText_93eb0, Known93eb0, MinOf93eb0, AllocateBlock93eb0, ReadKey93eb0: GUESS(low)
 // CopyFrom93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CopyFrom there, with the suffix of this unit
 // T, Size, FileSize, TitleSize, text, length, size, old, key, a_text, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
 // LocalizedText_1792af0, g_localizedTexts3211bb0, unk00, unk28, unk50, unk78, unk88, a_file, a_title, a_key0, a_key3, a_key6: from unmapped/support/LocalizedText_1792af0.h, labelled there
@@ -861,6 +861,13 @@ struct KnownText_93eb0
     std::uint16_t length;
 };
 
+// Takes the size of a text from its declaration.
+template <std::size_t Size>
+inline KnownText_93eb0<Size> Known93eb0(const char (&a_text)[Size])
+{
+    return KnownText_93eb0<Size>(a_text);
+}
+
 // Returns the smaller of two values.
 template <class T>
 inline const T& MinOf93eb0(const T& a_left, const T& a_right)
@@ -928,8 +935,8 @@ inline void ReadKey93eb0(TextTarget_125ac30& a_key, const char* a_text)
 
 // The same as the constructor at 0x604de0, for a file name and a title of known length.
 template <std::size_t FileSize, std::size_t TitleSize>
-inline LocalizedText_1792af0::LocalizedText_1792af0(const KnownText_93eb0<FileSize>& a_file, const KnownText_93eb0<TitleSize>& a_title,
-    const char* a_key0, const char*, const char*, const char* a_key3, const char*, const char*, const char* a_key6,
+inline LocalizedText_1792af0::LocalizedText_1792af0(const KnownText_93eb0<FileSize>& a_file,
+    const KnownText_93eb0<TitleSize>& a_title, const char* a_key0, const char*, const char*, const char* a_key3, const char*, const char*, const char* a_key6,
     const char*, const char*) :
     unk78(a_file),
     unk88(a_title)

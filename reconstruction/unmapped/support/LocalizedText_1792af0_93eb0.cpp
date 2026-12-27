@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, MemoryManager.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there).
+// Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there; through MemoryManager.h, community headers and FO4 PDB symbol names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, except what is named under Adapted bodies.
 // Adapted bodies: BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, AllocateBlock93eb0 and CopyFrom93eb0, from the Set of the string and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
@@ -12,18 +12,14 @@
 // of their file names and titles as constants. The texts are only references here, so these four entries take the lengths
 // from the declared sizes.
 LocalizedText_1792af0 g_localizedTexts3211bb0[74] = {
-    LocalizedText_1792af0(KnownText_93eb0<29>(kText_1900f50), KnownText_93eb0<14>(kText_1900f40), kText_1900f30,
-        kText_1900f20, kText_1900f10, kText_1900f00, kText_1900ef0, kText_1900ee0, kText_1900eb0, kText_1900ea0,
-        kText_1900e90),
-    LocalizedText_1792af0(KnownText_93eb0<31>(kText_1901018), KnownText_93eb0<19>(kText_1901000), kText_1900ff0,
-        kText_1900fe0, kText_1900fd0, kText_1900fc0, kText_1900fb0, kText_1900fa0, kText_1900f90, kText_1900f80,
-        kText_1900f70),
-    LocalizedText_1792af0(KnownText_93eb0<34>(kText_19010e0), KnownText_93eb0<20>(kText_19010c8), kText_19010b8,
-        kText_19010a8, kText_1901098, kText_1901088, kText_1901078, kText_1901068, kText_1901058, kText_1901048,
-        kText_1901038),
-    LocalizedText_1792af0(KnownText_93eb0<26>(kText_19011a8), KnownText_93eb0<12>(kText_1901198), kText_1901188,
-        kText_1901178, kText_1901168, kText_1901158, kText_1901148, kText_1901138, kText_1901128, kText_1901118,
-        kText_1901108),
+    LocalizedText_1792af0(Known93eb0(kText_1900f50), Known93eb0(kText_1900f40), kText_1900f30, kText_1900f20,
+        kText_1900f10, kText_1900f00, kText_1900ef0, kText_1900ee0, kText_1900eb0, kText_1900ea0, kText_1900e90),
+    LocalizedText_1792af0(Known93eb0(kText_1901018), Known93eb0(kText_1901000), kText_1900ff0, kText_1900fe0,
+        kText_1900fd0, kText_1900fc0, kText_1900fb0, kText_1900fa0, kText_1900f90, kText_1900f80, kText_1900f70),
+    LocalizedText_1792af0(Known93eb0(kText_19010e0), Known93eb0(kText_19010c8), kText_19010b8, kText_19010a8,
+        kText_1901098, kText_1901088, kText_1901078, kText_1901068, kText_1901058, kText_1901048, kText_1901038),
+    LocalizedText_1792af0(Known93eb0(kText_19011a8), Known93eb0(kText_1901198), kText_1901188, kText_1901178,
+        kText_1901168, kText_1901158, kText_1901148, kText_1901138, kText_1901128, kText_1901118, kText_1901108),
     LocalizedText_1792af0(kText_1901270, kText_1901258, kText_1901248, kText_1901238, kText_1901228, kText_1901218,
         kText_1901208, kText_19011f8, kText_19011e8, kText_19011d8, kText_19011c8),
     LocalizedText_1792af0(kText_1901328, kText_1901318, kText_1901308, kText_19012f8, kText_19012e8, kText_19012d8,
