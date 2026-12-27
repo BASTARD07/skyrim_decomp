@@ -6,7 +6,7 @@
 // CI hash: 0x268b00 ?Load@TESAmmo@@UEAA_NPEAVTESFile@@@Z
 // Labels: the header of this unit.
 // Adapted bodies: skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load), the form of the subrecord loop.
-// kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kONAM, kVMAD, kYNAM, kZNAM, kAmmoForm, kBoltFormVersion, chunkID, soundID, size, data, buffer, context, editorID: GUESS(low)
+// kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kONAM, kVMAD, kYNAM, kZNAM, kAmmoForm, kBoltFormVersion, chunkID, soundID, size, swapData, buffer, context, editorID: GUESS(low)
 #include "TESAmmo_268b00.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest
@@ -31,7 +31,7 @@ constexpr std::int32_t kZNAM = 0x4D414E5A;  // four letters, first one lowest
 
 // The form type of ammunition.
 constexpr FormType kAmmoForm = static_cast<FormType>(42);
-// Files of an earlier form version have no flag for arrows; they get it here.
+// guess: files of an earlier form version know no bolts, so their ammunition is marked as no bolt.
 constexpr std::uint16_t kBoltFormVersion = 41;
 
 // Reads the ammunition subrecords: editor ID, scripts, bounds, name, model and texture swaps, icons, destruction data,
@@ -74,9 +74,9 @@ bool TESAmmo::Load(TESFile* a_mod)
         {
             std::uint32_t size = a_mod->GetChunkSize();
             AutoScrapBuffer buffer(size, kScratchAlignment);
-            void* data = buffer.QPtr();
-            a_mod->ReadData(data, size);
-            TESModelTextureSwap::LoadTextureSwaps(this, data, size, a_mod->formVersion);
+            void* swapData = buffer.QPtr();
+            a_mod->ReadData(swapData, size);
+            TESModelTextureSwap::LoadTextureSwaps(this, swapData, size, a_mod->formVersion);
             break;
         }
         case kICON:
