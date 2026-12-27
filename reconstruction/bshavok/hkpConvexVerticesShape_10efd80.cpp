@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, community declarations, CrashLogger PDB names, the 2013 sibling symbol map and sibling source similarities).
-// Source exposure: mixed (the pinned image listing and community declarations through hkpConvexVerticesShape_10f0080.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information, declarations consulted in hkpConvexVerticesShape_10f0080.h, and community declarations, CrashLogger PDB names, the 2013 sibling symbol map and sibling source similarities through hkpConvexVerticesShape_c3a870.h).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0x10efd80 hkpConvexVerticesShape::Function10efd80
