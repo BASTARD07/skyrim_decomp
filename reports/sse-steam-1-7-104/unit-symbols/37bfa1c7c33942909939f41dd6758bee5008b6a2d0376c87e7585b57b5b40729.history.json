@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/37bfa1c7c33942909939f41dd6758bee5008b6a2d0376c87e7585b57b5b40729.json",
+  "versions": [
+    {
+      "sha256": "37bfa1c7c33942909939f41dd6758bee5008b6a2d0376c87e7585b57b5b40729",
+      "base": null,
+      "added": [
+        "?VisitUnusedInTree@FreeBin@@QEBAXPEBUBinTNode@@PEAVSegVisitor@@_KI@Z"
+      ]
+    }
+  ]
+}

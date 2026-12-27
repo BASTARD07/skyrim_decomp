@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afc2c06996987041fef66ac80c11877c278d75d987b897d298ed4d6f9b8a5958.json",
+  "versions": [
+    {
+      "sha256": "afc2c06996987041fef66ac80c11877c278d75d987b897d298ed4d6f9b8a5958",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@BGSProcedureUseWeaponExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?ReadBSFixedString637c30@@YAXPEAVBGSLoadGameBuffer@@PEAVBSFixedString@@@Z",
+        "?Get449860@LocationFactories@@SAPEAV1@XZ",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Get45adc0@ExecStateFactories@@SAPEAV1@XZ",
+        "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A",
+        "?Find45d070@ExecStateFactories@@QEAAPEAVExecStateFactory@@AEBVBSFixedString@@@Z",
+        "?ReadSavedFormID637ab0@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESBoundObject@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESObjectREFR@@@8",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e640@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c092cac0a758523632bbd2236e685515223804c294951450c6f71b672ec42980.json",
+  "versions": [
+    {
+      "sha256": "c092cac0a758523632bbd2236e685515223804c294951450c6f71b672ec42980",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__real@3ff0000000000000",
+        "__std_terminate",
+        "?Function918c30@ConstructibleObjectMenu@CraftingSubMenus@@QEAAXAEAV?$BSTArrayWithPositions@UItemEntry@ConstructibleObjectMenu@CraftingSubMenus@@@@_N@Z",
+        "?Unk_02@SmithingMenu@CraftingSubMenus@@UEAAXXZ",
+        "?GetArraySize@ObjectInterface@GFxValue@@QEBAIPEAX@Z",
+        "?GetElement@ObjectInterface@GFxValue@@QEBA_NPEAXIPEAV2@@Z",
+        "?Function25e420@BGSConstructibleObject@@QEBA_NXZ",
+        "?g_string1842800@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_string196f668@@3QBDB",
+        "?g_string1973ea8@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "?g_string1973b00@@3QBDB",
+        "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "?g_setting20afea0@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_setting20ad698@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_string196f5b8@@3QBDB",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?CanBeCreatedOnWorkbench@BGSConstructibleObject@@QEBA_NPEAVTESFurniture@@_N@Z",
+        "?Function918300@RecipeMap918300@@QEAA_NAEBIAEBQEAVBGSConstructibleObject@@PEA_N@Z",
+        "?Function9217e0@SmithingMenu@CraftingSubMenus@@QEAAXXZ",
+        "?g_string1971b58@@3QBDB",
+        "?g_string1973c98@@3QBDB"
+      ]
+    }
+  ]
+}

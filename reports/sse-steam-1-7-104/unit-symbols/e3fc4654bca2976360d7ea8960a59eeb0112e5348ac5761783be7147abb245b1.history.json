@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3fc4654bca2976360d7ea8960a59eeb0112e5348ac5761783be7147abb245b1.json",
+  "versions": [
+    {
+      "sha256": "e3fc4654bca2976360d7ea8960a59eeb0112e5348ac5761783be7147abb245b1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function959310@MainMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??_7?$FxResponseArgs@$01@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_string197baf0@@3QBDB",
+        "?g_string18eecd4@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?PushBack@ObjectInterface@GFxValue@@QEAA_NPEAXAEBV2@@Z",
+        "?g_string197bb08@@3QBDB",
+        "?g_string197bb20@@3QBDB",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?Respond@FxDelegateArgs@@QEBAXAEAVFxResponseArgsBase@@@Z",
+        "?Free@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_7FxResponseArgsBase@@6B@",
+        "??1?$FxResponseArgs@$01@@UEAA@XZ",
+        "??1?$BSScrapArray@PEAX@@QEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

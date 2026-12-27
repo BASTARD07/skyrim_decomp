@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7bd24f42ae536f689a6d4bd350de24de8f90ad69679452f0a89553e66590fe08.json",
+  "versions": [
+    {
+      "sha256": "7bd24f42ae536f689a6d4bd350de24de8f90ad69679452f0a89553e66590fe08",
+      "base": null,
+      "added": [
+        "?FindCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?HandleCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0AEAUCollisionPair@@AEA_N@Z",
+        "?PropagateCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0_N@Z",
+        "?FindCollisionDataAndCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0@Z"
+      ]
+    }
+  ]
+}
