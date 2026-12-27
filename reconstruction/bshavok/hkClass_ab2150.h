@@ -113,6 +113,7 @@ class hkClass
 {
 public:
     // Writes everything about the layout of the class that decides whether saved data still fits it.
+    // The merged hkClass_ab20c0.h declares this function as Write, with the writer as a reference.
     void writeSignature(hkStreamWriter* a_writer) const;  // compared: 0xab2150
 
     hkClass* getParent() const;  // callee at 0xab16d0, merged as FieldLeafab16d0::Read

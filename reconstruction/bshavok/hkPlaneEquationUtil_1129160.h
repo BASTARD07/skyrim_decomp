@@ -1,10 +1,10 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; through the included headers, CommonLibSSE-NG declarations and names in the 2013 symbol map).
+// Source exposure: mixed (the public Fallout 4 and Fallout New Vegas sibling decompilations; the pinned image listing; through the included headers, CommonLibSSE-NG declarations and names in the 2013 symbol map).
 // Code origin: adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_2_f4.cpp:175 (the edges, corners and the walk)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:11226 (the search over a range; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141980b60.cpp:19 (the vector assignment; CC0-1.0)
-// Adapted bodies: hkPlaneEquationUtil::VisitedEdge::operator==, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: hkPlaneEquationUtil::VisitedEdge::operator==, from momusdigital/f4_decomp@ac7151ed (CC0-1.0); hkIndexOf, from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)
 // hkPlaneEquationUtil, IntersectionPoint, VisitedEdge, operator==, isNextIntersectionPoint, calculateIntersectionLine, walkAlongEdge, m_location, m_planeA, m_planeB, m_planeC, m_fromPoint, m_intersectionLineDir: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerArray, hkVector4f, m_quad, hkBool, hkArray, PointSet_11290c0: from the included headers and bshavok/PointSet_11290c0.h, labelled there
 // hkOwningArray: from bshavok/hkOwningArray.h, labelled there

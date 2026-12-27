@@ -9,7 +9,7 @@
 // len, a, b, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "hkSubString_abb4e0.h"
 
-// Two slices of one text are equal when they end together; other slices are compared character by character.
+// Two slices that start at the same place are equal when they end together; other slices are compared character by character.
 hkBool hkSubString::operator==(const hkSubString& rhs) const
 {
     if (m_start == rhs.m_start) {

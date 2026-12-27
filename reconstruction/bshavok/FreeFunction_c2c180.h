@@ -1,10 +1,12 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included headers, the sources named there).
 // Code origin: declarations follow the cited sibling; offsets and slot numbers come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkPackfileHeader, hkPackfileSectionHeader, hkPackfileObject, m_magic, m_userTag, m_fileVersion, m_layoutRules, m_numSections, m_sectionTag, m_dataStart, m_dataSize, m_padding, m_signature, m_type, m_name, strCmp, getSectionHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkPackfileHeader, hkPackfileSectionHeader, hkPackfileObject, m_magic, m_userTag, m_fileVersion, m_layoutRules, m_numSections, m_sectionTag, m_dataStart, m_signature, m_type, m_name, strCmp, getSectionHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetClassByName: GUESS(low); as in hkClassNameRegistry_b2e110.h
 // hkClassNameRegistry, hkBuiltinTypeRegistry, getClassNameRegistry, kClassRecordType, kRecordOverhead, a_first, a_second, a_name, a_data, a_index, g_typeRegistry3260f70, g_typesSection20c8bd8, FreeFunction_c2c180: GUESS(low)
 // hkBool, hkString, hkClass: from the included headers, labelled there
+// m_localFixupsOffset, m_globalFixupsOffset, m_virtualFixupsOffset, m_exportsOffset, m_importsOffset, m_endOffset: GUESS(low); as in PackfileSectionHeader_c3d680.h
+// m_unk18, m_contentsVersion, m_flags, m_unk3C: GUESS(low); as in hkPackfileWriter_c768d0.h
 #pragma once
 
 #include <cstddef>
@@ -48,10 +50,14 @@ extern const char*            g_typesSection20c8bd8;  // external: 0x20c8bd8
 // One part of a packfile.
 struct hkPackfileSectionHeader
 {
-    char m_sectionTag[20];  // 00
-    int  m_dataStart;       // 14
-    int  m_dataSize;        // 18
-    int  m_padding[5];      // 1C
+    char m_sectionTag[20];        // 00
+    int  m_dataStart;             // 14
+    int  m_localFixupsOffset;     // 18, also where the data ends, counted from its start
+    int  m_globalFixupsOffset;    // 1C
+    int  m_virtualFixupsOffset;   // 20
+    int  m_exportsOffset;         // 24
+    int  m_importsOffset;         // 28
+    int  m_endOffset;             // 2C
 };
 static_assert(sizeof(hkPackfileSectionHeader) == 0x30, "hkPackfileSectionHeader size");
 
@@ -69,7 +75,10 @@ struct hkPackfileHeader
     int           m_fileVersion;     // 0C
     unsigned char m_layoutRules[4];  // 10
     int           m_numSections;     // 14
-    int           m_padding[10];     // 18
+    int           m_unk18[4];             // 18
+    char          m_contentsVersion[16];  // 28
+    int           m_flags;                // 38
+    int           m_unk3C;                // 3C
 };
 static_assert(sizeof(hkPackfileHeader) == 0x40, "hkPackfileHeader size");
 

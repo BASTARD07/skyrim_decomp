@@ -10,7 +10,8 @@
 // Other labels: FreeFunction_c750a0.h.
 #include "FreeFunction_c750a0.h"
 
-// A patch is taken from the new world's list first; a class already under way takes the manager's own patch.
+// Adds the patch that makes this version of a class to the list, and first those it depends on. For a class that the world does
+// not have in this version, the patches that introduce a class come first; a class already under way takes the manager's own patch.
 void setAllDependeciesToDo(HeapArray<UidItem>& todo, const char* classname, std::int32_t version, const hkDataWorld& worldToUpdate,
     const hkVersionPatchManager& man, const UidMap& idxNewSrcFromUid, const UidMap& patchesDone)
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; CrashLogger PDB names; through the included headers, the sources named there).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
@@ -10,7 +10,7 @@
 // Other labels: hkThreadMemory_10e15f0.h.
 #include "hkThreadMemory_10e15f0.h"
 
-// The merged hkThreadMemory_10e1130.h calls this from the constructor.
+// The constructor, merged in hkThreadMemory_10e1130.cpp, calls this.
 // The CrashLogger PDB has only a name made from the address, sub_140E36B30.
 void hkThreadMemory::SetUpSizeTable()
 {

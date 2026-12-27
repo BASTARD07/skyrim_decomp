@@ -21,8 +21,8 @@ hkBool FreeFunction_c2c180(const void* data)
 
     for (int i = 0; i < header->m_numSections; ++i, ++section) {
         if (strCmp(section->m_sectionTag, g_typesSection20c8bd8) == 0) {
-            // The list ends with filling that is shorter than a record.
-            while (offset < section->m_dataSize - kRecordOverhead) {
+            // Filling at the end of the list that is shorter than a record ends the walk here, longer filling at the test for 0xFF.
+            while (offset < section->m_localFixupsOffset - kRecordOverhead) {
                 const int               position = section->m_dataStart + offset;
                 const hkPackfileObject* object = reinterpret_cast<const hkPackfileObject*>(static_cast<const char*>(data) + position);
                 const unsigned int      signature = object->m_signature;

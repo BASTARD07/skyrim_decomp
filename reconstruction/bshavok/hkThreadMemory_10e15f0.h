@@ -36,7 +36,7 @@ public:
     virtual ~hkThreadMemory();
 
     // The free list that serves blocks of a size; a size above the largest block is refused.
-    // forced inline: the sibling declares the helper so (f4blk_141e20000_1_o2.cpp:704); it turns a size that is often known at compile time into its row
+    // forced inline: the sibling declares the helper so (f4blk_141e20000_1_o2.cpp:704); it is a short chain of tests on a size
     static __forceinline std::int32_t constSizeToRow(std::int32_t size)
     {
         if (size <= 16) {

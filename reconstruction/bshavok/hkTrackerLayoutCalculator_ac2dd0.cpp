@@ -13,8 +13,8 @@
 // Other labels: hkTrackerLayoutCalculator_ac2dd0.h.
 #include "hkTrackerLayoutCalculator_ac2dd0.h"
 
-// The member ExpandOne of hkTrackerArray adds an element in the same way but is not forced inline. These walks add one for each
-// member they find, where a call per element is not wanted, so they use the free ExpandOne of hkArray_bb1150.h, which is.
+// The member ExpandOne of hkTrackerArray adds an element in the same way, but by a call. This walk adds one for each member
+// it finds, so it uses the free ExpandOne of hkArray_bb1150.h, which grows the array in place.
 // A type that is not known is one member; classes and arrays are walked, pointers are listed as they are.
 void hkTrackerLayoutCalculator::calcMembers(const hkTrackerTypeTreeNode* type, std::size_t size,
     hkTrackerArray<hkTrackerMember>& membersOut, std::int32_t baseIndex, std::int32_t flags)
@@ -99,7 +99,7 @@ void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* ty
             for (std::int32_t i = 0; i < dimension; ++i) {
                 const std::int32_t oldLength = baseName.m_string._size;
                 baseName.append(g_name19bffd8, -1);
-                baseName.Printf(g_fmtInt_19bf190, i);
+                baseName.appendPrintf(g_fmtInt_19bf190, i);
                 baseName.append(g_name19bffdc, -1);
                 _calcMemberNames(contained, baseName, buffer, namesOffset);
                 baseName.ChompEnd(baseName.m_string._size - oldLength);
