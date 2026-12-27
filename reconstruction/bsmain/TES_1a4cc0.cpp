@@ -44,6 +44,12 @@ namespace
         }
     }
 
+    // The interior cell with the given number: -1 is the current one, the others are the buffered ones.
+    inline TESObjectCELL* GetInteriorCell(const TES* a_tes, std::int32_t a_index)
+    {
+        return a_index == -1 ? a_tes->interiorCell : a_tes->interiorBuffer[a_index];
+    }
+
     // Shows or hides one layer of one cell.
     inline void ShowCellLayer(TESObjectCELL* a_cell, std::int32_t a_layer, bool a_show, bool a_updateCell)
     {
@@ -85,7 +91,7 @@ namespace
 // 0x1a4cc0 TES::Function1a4cc0
 // Records in g_landFlags whether the layer is hidden and shows or hides it in the sky cell and the loaded cells. With a_attachedOnly
 // the buffers of cells are left out: only the current interior cell and the cells of the grid are visited.
-// NOTE: original calls 0x2cacc0 only for the sky cell and the interior cells, not for the exterior ones.
+// NOTE: only the sky cell and the interior cells are told of the change by Function2cacc0; the exterior ones are not.
 void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_attachedOnly)
 {
     if (!a_show) {
@@ -111,9 +117,9 @@ void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_attachedOnly
         }
     }
     const std::int32_t interiorCount = a_attachedOnly ? 0 : g_unk2077750;
-    // Index -1 stands for the current interior cell, so that one loop body handles it first and then the buffered ones.
+    // The current interior cell first, then the buffered ones.
     for (std::int32_t i = -1; i < interiorCount; ++i) {
-        if (TESObjectCELL* cell = i == -1 ? interiorCell : interiorBuffer[i]) {
+        if (TESObjectCELL* cell = GetInteriorCell(this, i)) {
             ShowCellLayer(cell, a_layer, a_show, true);
         }
     }
