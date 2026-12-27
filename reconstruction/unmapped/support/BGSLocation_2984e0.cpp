@@ -1,5 +1,4 @@
-// Source exposure: mixed (code and names adapted from the sibling momusdigital/f4_decomp@ac7151ed; the headers of this repository that the label lines name, with the sources named there; community declarations; the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; community declarations and the sources of the headers that BGSLocation_2984e0.h includes, labelled there; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2984e0 BGSLocation::Load
@@ -36,7 +35,7 @@ bool BGSLocation::Load(TESFile* a_file)
             AutoMemContext editorContext(0x65);
             AutoScrapBuffer scrap(a_file->actualChunkSize, 8);
             char* name = ScrapArray<char>(scrap);
-            a_file->ReadData(name, 0x200);  // NOTE: the original asks for 0x200 bytes, whatever the size of the chunk
+            a_file->ReadData(name, 0x200);  // NOTE: the original reads with this fixed limit, whatever the size of the chunk
             SetFormEditorID(name);
             break;
         }
@@ -155,7 +154,8 @@ bool BGSLocation::Load(TESFile* a_file)
             a_file->ReadWords1d8e30(ids, count);
             for (std::uint32_t i = 0; i < count; ++i) {
                 AddFormCompileIndex(ids[i], a_file);
-                TESNPC* npc = reinterpret_cast<TESNPC*>(static_cast<std::uintptr_t>(ids[i]));
+                TESNPC* npc;
+                FormIDStorage::Store(npc, ids[i]);
                 ResolveForm(npc, this);
                 if (npc) {
                     for (std::uint32_t j = 0; j < QSize(uniqueNPCs); ++j) {

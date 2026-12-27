@@ -1,23 +1,13 @@
-// Source exposure: mixed (code and names adapted from the sibling momusdigital/f4_decomp@ac7151ed; the headers of this repository that the label lines name, with the sources named there; community declarations; the pinned image listing).
+// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_3c39c0.h, bscore/BSTHashMap_3c3ec0.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/FormChunkReader29ec80.h, skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESFullName_3c8410.h, with their sources labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14037dbc0.cpp
 // Adapted bodies: BGSLocation::Load, from src/f4global/f4g_14037dbc0.cpp there; the helpers it calls are written for this unit
-// BGSLocation, parentLoc, unreportedCrimeFaction, musicType, worldLocMarker, worldLocRadius, horseLocMarker, specialRefs, uniqueNPCs, overrideData, fileOffset, SpecialRefData, UniqueNPCData, UnloadedRefData, OverrideData, addedData, removedData, type, refID, parentSpaceID, cellKey, npc, editorLoc, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, actualChunkSize, filesize, isBigEndian, CreateRefHandle, ScrapHeap::Allocate, ScrapHeap::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLocationRefType, BGSMusicType, TESFaction, TESFile, TESNPC, TESObjectREFR, TESWorldSpace, ObjectRefHandle, GetThreadScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views and the free form of a member
-// ScrapHeap: SYMBOLS(fo4-pdb) STANDIN
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, SetAllocSize, QAllocSize, Add, Remove, _size: from bscore/BSTArray_3c39c0.h, labelled there
-// BSTHashMap, SetAt, SetAtImpl: from bscore/BSTHashMap_3c3ec0.h, labelled there
-// IsRefDisabled, named in a comment: skyrim_shared/world/BGSLocation_29a4d0.h, labelled there
-// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
-// MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
-// FormIDStorage, Store: from skyrim_shared/forms/FormIDStorage.h, labelled there
-// TESFullName, LoadFullNameChunk: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
-// TESForm, BGSKeywordForm, FormType, formFlags, formID, formType, PrepareLoad, SetInitialized, SetFormEditorID, LoadKeywords, LoadObjectBound, LoadScriptData, AsReference2, Load: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// AddCompileIndex, AddFormCompileIndex, ChunkTag, EnableParentData, EnableParentEntry, GetFileForForm, GetMasterFile, HasFlag, IsBigEndian, LookupForm, LookupFormByID, LookupWorldSpace, QSize, ReadValue, ReadWords1d8e30, ReserveAdditional, ResolveForm, ScrapArray, SetLocationForCellKey, SetRefEnableParent, T, a_alignment, a_array, a_bit, a_block, a_buf, a_count, a_data, a_file, a_form, a_formID, a_id, a_index, a_key, a_location, a_manager, a_memory, a_name, a_owner, a_refID, a_rhs, a_scrap, a_size, a_unk, a_value, a_words, capacity, chunk, count, data, disabled, editorContext, entries, entry, flags, form, g_enableParents_207b6b8, g_initiallyDisabled_207b6e8, i, id, ids, j, list, loadContext, name, needed, overrides, parent, parentID, ref, refs, scrap, size, stream, unk000, unk2AC, unkA8, used, value, words, world: GUESS(low)
+// BGSLocation::Load, SetLocationForCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSLocation, parentLoc, unreportedCrimeFaction, musicType, worldLocMarker, worldLocRadius, horseLocMarker, specialRefs, uniqueNPCs, overrideData, fileOffset, SpecialRefData, UniqueNPCData, UnloadedRefData, OverrideData, addedData, removedData, type, refID, parentSpaceID, cellKey, editorLoc, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, actualChunkSize, filesize, isBigEndian, CreateRefHandle, ScrapHeap::Allocate, ScrapHeap::Deallocate, a_alignment, a_buf, a_file, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLocationRefType, BGSMusicType, TESFaction, TESFile, TESNPC, TESObjectREFR, TESWorldSpace, ObjectRefHandle, GetThreadScrapHeap, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views and the free form of a member
+// AutoMemContext, AutoScrapBuffer, QPtr, BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, SetAllocSize, QAllocSize, Add, Remove, _size, BSTHashMap, SetAt, SetAtImpl, ByteOrder, Swap, MemoryManager, Instance, MemoryManager::Allocate, FormChunkReader29ec80, ReadReference, ReadWord, FormIDStorage, Store, TESFullName, LoadFullNameChunk, TESForm, BGSKeywordForm, FormType, formFlags, formID, formType, PrepareLoad, SetInitialized, SetFormEditorID, LoadKeywords, LoadObjectBound, LoadScriptData, AsReference2: from the included headers, labelled there
+// AddCompileIndex, AddFormCompileIndex, ChunkTag, EnableParentData, EnableParentEntry, GetFileForForm, GetMasterFile, HasFlag, IsBigEndian, LookupForm, LookupFormByID, LookupWorldSpace, QSize, ReadValue, ReadWords1d8e30, ReserveAdditional, ResolveForm, ScrapArray, SetRefEnableParent, T, a_array, a_bit, a_block, a_count, a_data, a_form, a_formID, a_id, a_index, a_key, a_location, a_manager, a_memory, a_name, a_owner, a_refID, a_rhs, a_scrap, a_unk, a_value, a_words, capacity, chunk, count, data, disabled, editorContext, entries, entry, flags, form, g_enableParents_207b6b8, g_initiallyDisabled_207b6e8, i, id, ids, j, list, loadContext, name, needed, npc, overrides, parent, parentID, ref, refs, scrap, size, stream, unk000, unk2AC, unkA8, used, value, words, world: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -223,7 +213,7 @@ class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
 public:
     bool Load(TESFile* a_file) override;  // compared: 0x2984e0
 
-    // Notes the reference whose state a reference follows, for IsRefDisabled (0x29ade0) to ask.
+    // Notes the reference whose state a reference follows; the function at 0x29ade0 asks for it.
     static void SetRefEnableParent(const std::uint32_t& a_refID, const EnableParentData& a_data) { g_enableParents_207b6b8.SetAt(a_refID, a_data); }
 
     // Whether a form flag is set.
