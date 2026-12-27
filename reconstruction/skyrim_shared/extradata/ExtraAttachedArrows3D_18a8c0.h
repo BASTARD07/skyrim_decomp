@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ExtraAttachedArrows3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraAttachedArrows3D::Function18a8c0, ArrowFadeNode, ArrowTarget, target, flags, flags2, alpha, GetFadeNode, g_fadeEnabled, TestBit, ShouldHide: GUESS(low)
+// ExtraAttachedArrows3D::Function18a8c0, ArrowFadeNode, ArrowTarget, Slot00, Slot01, Slot02, Slot03, Slot04, GetFadeNode, target, flags, flags2, alpha, unk00, unkF8, unk10A, g_fadeEnabled, TestBit, ShouldHide, a_flags, a_bit, a_node, node: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -12,11 +12,11 @@
 
 struct ArrowFadeNode
 {
-    std::uint8_t pad00[0xF4];
+    std::uint8_t unk00[0xF4];
     std::uint32_t flags;  // F4
-    std::uint8_t padF8[0x109 - 0xF8];
+    std::uint8_t unkF8[0x109 - 0xF8];
     std::uint8_t flags2;  // 109
-    std::uint8_t pad10A[0x130 - 0x10A];
+    std::uint8_t unk10A[0x130 - 0x10A];
     float alpha;  // 130
 };
 static_assert(offsetof(ArrowFadeNode, alpha) == 0x130, "ArrowFadeNode alpha offset");
@@ -34,6 +34,7 @@ public:
 
 extern bool g_fadeEnabled;
 
+// Partial view matching the arrow-entry layout used by ExtraAttachedArrows3D_18a930.h.
 class ExtraAttachedArrows3D
 {
 public:

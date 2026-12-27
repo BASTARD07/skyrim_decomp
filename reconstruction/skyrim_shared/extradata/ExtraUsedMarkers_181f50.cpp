@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "ExtraUsedMarkers_181f50.h"
 
+// Updates the used-markers list by removing a matching entry when cleared or appending a new entry when set.
 void ExtraUsedMarkers::Function181f50(std::uint32_t a_markerID, void* a_actor, bool a_used)
 {
     AutoMemContext memCtx(0x61);
