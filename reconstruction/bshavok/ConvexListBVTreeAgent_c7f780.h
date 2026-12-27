@@ -3,9 +3,9 @@
 // Code origin: the form of the function adapted from bshavok/ConvexListConvexAgent_c8ca70.cpp; cases, classes and offsets are original reconstruction from the pinned image listing.
 // ConvexListBVTreeAgent: STANDIN GUESS(low); named by the two kinds of shape its choice of agent is about
 // Create, a_bodyA, a_bodyB, a_input, a_manager: GUESS(low); names as in BVTreeAnyAgent_c7bed0.h
-// SelectAgent, hkpCdBody, hkpCollisionInput: from bshavok/hkpConvexListFilter.h, labelled there
+// SelectAgent: from bshavok/hkpConvexListFilter.h, labelled there
 // hkpSymmetricAgent: from bshavok/hkpSymmetricAgent_c7bb30.h, labelled there
-// hkpCollisionAgent, hkpContactMgr, convexListFilter, hkpBvTreeStreamAgent, hkpShapeCollectionAgent: from bshavok/hkpSymmetricAgentLinearCast_c7bc10.h, labelled there
+// hkpCollisionAgent, hkpContactMgr, convexListFilter, hkpBvTreeStreamAgent, hkpShapeCollectionAgent, hkpCdBody, hkpCollisionInput: from bshavok/hkpSymmetricAgentLinearCast_c7bc10.h, labelled there
 #pragma once
 
 #include "hkpConvexListFilter.h"
