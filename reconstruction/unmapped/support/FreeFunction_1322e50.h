@@ -13,7 +13,7 @@
 // Response13bdb80: GUESS(low) STANDIN; declared in the included header
 // Unk_03, Unk_04: GUESS(low)
 // CloneForService, FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included header
-// bnet: from unmapped/support/FreeFunction_1322c70.h, labelled there
+// bnet: EXE_RTTI; the namespace of the class names in the image
 #pragma once
 
 #include <cstddef>
