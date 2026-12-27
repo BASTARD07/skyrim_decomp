@@ -6,8 +6,7 @@
 #pragma once
 
 #include "BSTimer_17ac770.h"
+#include "BSTimer_ce8350.h"
 #include "MemoryManager.h"
 
 #include <cstddef>
-
-class BSTimer;

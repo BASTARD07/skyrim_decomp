@@ -5,6 +5,5 @@
 // PlayerCharacter, IsPlayerFollower, ExtraFollower, GetFollowerExtra: from the included headers, labelled there
 #pragma once
 
+#include "Actor.h"
 #include "ProcessLists_219e570.h"
-
-class PlayerCharacter;
