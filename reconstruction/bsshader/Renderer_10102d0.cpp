@@ -1,0 +1,46 @@
+// Source exposure: mixed (the pinned image listing; the accepted headers bsshader/BSComputeShader_1589d80.h, unmapped/support/ID3D11Device.h and bscore/MemoryManager.h, labelled there).
+// Code origin: adapted from the accepted unit of 0x100fc10 (bsshader/Renderer_100fc10.cpp).
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x10102d0 BSGraphics::Renderer::Function10102d0
+// CI hash: 0x10102d0 ?Function10102d0@Renderer@BSGraphics@@QEAAPEAVComputeShader@2@PEAVShaderFile1589d80@@PEAVBSComputeShader@@@Z
+// Labels: Renderer_10102d0.h.
+// Adapted bodies: BSGraphics::Renderer::Function10102d0 from the accepted bsshader/Renderer_100fc10.cpp (0x100fc10).
+#include "Renderer_10102d0.h"
+
+namespace
+{
+    // The number that stands before each compute shader in the stream.
+    constexpr std::uint32_t kComputeShaderMark = 0x11223344;
+}
+
+// Reads a compute shader from the stream and makes it on the device. Returns null when the stream is not valid or the mark is missing.
+BSGraphics::ComputeShader* BSGraphics::Renderer::Function10102d0(ShaderFile1589d80* a_file, BSComputeShader* /*a_owner*/)
+{
+    ComputeShader* computeShader = nullptr;
+    if (a_file->traits.bValid) {
+        std::uint32_t mark;
+        a_file->traits.Read(&mark, sizeof(mark));
+        if (mark == kComputeShaderMark) {
+            std::uint32_t size;
+            a_file->traits.Read(&size, sizeof(size));
+            computeShader = static_cast<ComputeShader*>(MemoryManager::Instance().Allocate(sizeof(ComputeShader) + size, 0, false));
+            computeShader->byteCodeSize = size;
+            a_file->traits.Read(&computeShader->id, sizeof(computeShader->id));
+            a_file->traits.Read(computeShader->constantTable, sizeof(computeShader->constantTable));
+
+            // The number of registers of each group. The stream has a fourth byte that is not used.
+            std::uint8_t registers[4];
+            a_file->traits.Read(registers, sizeof(registers));
+            a_file->traits.Read(GetByteCode10102d0(computeShader), size);
+
+            SetGroupSize10102d0(computeShader->unk08, computeShader->unk10, computeShader->unk18, registers[0]);
+            SetGroupSize10102d0(computeShader->unk28, computeShader->unk30, computeShader->unk38, registers[1]);
+            SetGroupSize10102d0(computeShader->unk48, computeShader->unk50, computeShader->unk58, registers[2]);
+
+            // NOTE: original the result is dropped; a shader that the device refuses is still handed out.
+            g_device->CreateComputeShader(GetByteCode10102d0(computeShader), size, nullptr, &computeShader->shader);
+        }
+    }
+    return computeShader;
+}

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function3ade60, TargetForm_3ade60, CondParams_3ade60, ConditionHead_3ade60, PayloadBase_3ade60, Payload_3ade60, PayloadPtr_3ade60, Event_3ade60, EventSource_3ade60, EventHolder_3ade60, Trigger_3ade60, GetEventHolder_1da8f0, g_player_3ade60: GUESS(low)
+// cond00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -148,7 +149,7 @@ extern void* g_player_3ade60;  // global at 0x3230778
 
 struct Trigger_3ade60
 {
-    std::uint64_t        unk00;     // 00
+    ConditionHead_3ade60 cond00;    // 00
     ConditionHead_3ade60 cond08;    // 08
     bool                 active10;  // 10
     bool                 queued11;  // 11

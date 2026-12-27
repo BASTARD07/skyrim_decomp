@@ -1,0 +1,22 @@
+// Source exposure: mixed (the pinned image listing; the accepted headers EnchantmentItem_14e040.h and skyrim_shared/forms/FormChunkReader29ec80.h, labelled there).
+// Code origin: the body follows the accepted reader in reconstruction/skyrim_shared/forms/FreeFunction_260630.cpp, with the members from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// EnchantmentItem, EnchantmentItem::Data, EnchantmentItem::Data::InitFromChunk, TESFile: from EnchantmentItem_14e040.h, labelled there
+// FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
+// ReadNumber, a_reader, a_number, a_file, stream, cost, options: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "../forms/FormChunkReader29ec80.h"
+#include "EnchantmentItem_14e040.h"
+
+static_assert(offsetof(EnchantmentItem::Data, baseEnchantment) == 0x20, "EnchantmentItem::Data::baseEnchantment offset");
+static_assert(offsetof(EnchantmentItem::Data, wornRestrictions) == 0x28, "EnchantmentItem::Data::wornRestrictions offset");
+
+// Reads a signed number; the reader itself knows words and fractions only.
+inline void ReadNumber(FormChunkReader29ec80& a_reader, int& a_number)
+{
+    a_reader.ReadWord(reinterpret_cast<std::uint32_t&>(a_number));
+}

@@ -1,0 +1,18 @@
+// Source exposure: mixed (the pinned image listing; the accepted headers gamebryo/nimain/NiSkinData_f0db80.h and bscore/AutoMemContext.h with what they include, labelled there).
+// Code origin: adapted from the accepted unit of 0xf89f80 (gamebryo/nimain/NiUVData_f89950.cpp).
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0xf0eab0 NiSkinData::CreateObject
+// CI hash: 0xf0eab0 ?CreateObject@NiSkinData@@SAPEAVNiObject@@XZ
+// Labels: NiSkinData_f0eab0.h.
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_141bc0000_c_o2.cpp:701
+// NiSkinData::CreateObject resembles the body named above, which the origin check pointed out; that body was not opened, copied or adapted.
+// Adapted bodies: NiSkinData::CreateObject from the accepted gamebryo/nimain/NiUVData_f89950.cpp (0xf89f80).
+#include "NiSkinData_f0eab0.h"
+
+// Builds an empty object under its memory context.
+NiObject* NiSkinData::CreateObject()
+{
+    AutoMemContext context(0x40);
+    return new NiSkinData;
+}

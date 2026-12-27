@@ -4,6 +4,7 @@
 // NiSkinData, NiSkinData::BoneData, NiSkinData::BoneVertData, NiSkinData::SaveBinary, ::skinPartition, ::rootParentToSkin, ::boneData, ::bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BoneData::skinToBone, ::bound, ::boneVertData, ::verts, BoneVertData::vert, ::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition, NiTransform, NiMatrix3, NiPoint3, NiBound, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CreateObject: GUESS(low)
 // Functionf0e090, Functionf0e350, Functionf0e540, Functionf0e720, CompareBoneVertData: GUESS(low)
 #pragma once
 
@@ -52,7 +53,20 @@ public:
     };
     static_assert(sizeof(BoneData) == 0x58, "BoneData size");
 
+    // The engine heap; the factory tests the allocation before constructing.
+    // throw(): as in NiUVData_f89950.h; the compared factory has no EH state for the inlined allocator, which a noexcept
+    // one would add (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
+    static void* operator new(std::size_t a_size) throw()
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    NiSkinData();            // part of the factory at 0xf0eab0, defined in its unit
     ~NiSkinData() override;  // 00
+
+    // Builds an empty object.
+    static NiObject* CreateObject();  // compared: 0xf0eab0
+
     void SaveBinary(NiStream& a_stream) override;  // 1B
 
     static int __cdecl CompareBoneVertData(const void* a_lhs, const void* a_rhs);

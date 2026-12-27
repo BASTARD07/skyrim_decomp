@@ -9,6 +9,7 @@
 // BSComputeShader: STANDIN EXE_RTTI; partial views with their full base lists
 // BSComputeShader::name: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ComputeShader::unk00, ComputeShader::unk08, ComputeShader::unk10, ComputeShader::unk18, ::unk20, ::unk28, ::unk30, ::unk38, ::unk40, ::unk48, ::unk50, ::unk58, ::shader, ID3D11ComputeShader: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// ComputeShader::byteCodeSize, ComputeShader::constantTable: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -50,8 +51,11 @@ namespace BSGraphics
         std::uint32_t        unk58;   // 58
         ID3D11ComputeShader* shader;  // 60
         std::uint32_t        id;      // 68
+        std::uint32_t        byteCodeSize;       // 6C
+        std::int8_t          constantTable[32];  // 70
     };
     static_assert(offsetof(ComputeShader, id) == 0x68, "ComputeShader::id offset");
+    static_assert(sizeof(ComputeShader) == 0x90, "ComputeShader size");
 }
 
 class BSComputeShader : public NiRefObject, public BSReloadShaderI
