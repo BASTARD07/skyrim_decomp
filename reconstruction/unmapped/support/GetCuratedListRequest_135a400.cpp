@@ -42,20 +42,20 @@ FinishedResponse GetCuratedListRequest_135a400::Read(ServiceReply& a_reply)
     std::size_t next = 0;
     for (std::size_t i = 0; i < contentCount; ++i) {
         value->entries[next].kind = ListEntryKind_135a400::Content;
-        const std::uint64_t order = value->contents.begin[i].order;
-        value->entries[next].order = order;
+        const std::uint64_t position = value->contents.begin[i].order;
+        value->entries[next].order = position;
         ++next;
     }
     for (std::size_t i = 0; i < collectionCount; ++i) {
         value->entries[next].kind = ListEntryKind_135a400::Collection;
-        const std::uint64_t order = value->collections.begin[i].order;
-        value->entries[next].order = order;
+        const std::uint64_t position = value->collections.begin[i].order;
+        value->entries[next].order = position;
         ++next;
     }
     for (std::size_t i = 0; i < bundleCount; ++i) {
         value->entries[next].kind = ListEntryKind_135a400::Bundle;
-        const std::uint64_t order = value->bundles.begin[i].order;
-        value->entries[next].order = order;
+        const std::uint64_t position = value->bundles.begin[i].order;
+        value->entries[next].order = position;
         ++next;
     }
     // By position, so the entries of the three lists are mixed.

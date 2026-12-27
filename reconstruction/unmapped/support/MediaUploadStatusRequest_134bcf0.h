@@ -19,8 +19,8 @@
 #include "../buffers/TextRecord126d710.h"
 
 // noinline: the target calls this instance out of line, at 0x134b6e0.
-// noexcept: the unwind data of 0x134b6e0 has a terminate state.
 template <>
+// noexcept: the unwind data of 0x134b6e0 has a terminate state.
 ServiceText<0x28>& ServiceText<0x28>::operator=(ServiceText<0x28>&& a_other) noexcept;  // callee at 0x134b6e0
 
 // What the service answers about an upload: a record and one more text. guess: the text is the state.
