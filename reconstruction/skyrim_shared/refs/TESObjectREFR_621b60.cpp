@@ -3,11 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x621b60 TESObjectREFR::sub_140586440
+// CI hash: 0x621b60 ?sub_140586440@TESObjectREFR@@SAPEAVTESForm@@PEAV1@@Z
 // Adapted bodies: none
 #include "TESObjectREFR_621b60.h"
 
 // Guess: the parent a reference is saved under. It prefers the world space, falls back to the
 // parent cell, and warns when neither is available.
+// BUG: original reads the form id and calls the editor-id virtual through a_ref also when a_ref is null.
+// NOTE: original differs from the CrashLogger prototype (a thiscall returning nothing): the code takes the reference in
+// the first argument register and hands the parent back to its caller, so it is declared static and returns a form.
 TESForm* TESObjectREFR::sub_140586440(TESObjectREFR* a_ref)
 {
     TESForm* result = nullptr;

@@ -8,7 +8,7 @@
 // GASKeyProto: STANDIN GUESS(low); GASPrototype_db89d0.h has the class but defines GASStringNode again
 // MemberVisitor, MemberVisitor::Visit, a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; GASFnCall_d0c840.h has the class but defines GMemoryHeap again, and its Visit takes that header's string and value classes
 // GASFunctionCtorFunction, GASMovieClipCtorFunction: STANDIN GUESS(low); no header of main declares these classes
-// GASFunctionProto: STANDIN GUESS(low); no header of main declares the class, and unmapped/support/FreeFunction_d16250.h has its constructor as Functiond16250, declared outside any class, which a new expression cannot call
+// GASFunctionProto: STANDIN GUESS(low); no other header of main declares the class; its constructor is defined in unmapped/support/FreeFunction_d16250.cpp
 // GASKeyCtorFunction, GASKeyCtorFunction::Recorddbe490, records, GASKeyCtorFunction::movieRoot, unk00, unk04, unk08, unk70: STANDIN GUESS(low); no header of main declares the class
 // MemberHiderd28d60, MemberHiderd28d60::object, MemberHiderd28d60::context: STANDIN GUESS(low); no header of main declares the class, and unmapped/support/FreeFunction_d2f1f0.h has its Visit as Functiond2f1f0, declared outside any class, which cannot override a virtual function
 // Functiond62970: STANDIN GUESS(low); thirdparty/scaleform/GFxSprite_d62970.h has it as a member of ObjectToValued62970, which cannot be passed as a plain function pointer, and defines GASObject again

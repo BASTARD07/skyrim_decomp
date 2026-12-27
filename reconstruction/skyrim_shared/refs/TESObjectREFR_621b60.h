@@ -7,6 +7,7 @@
 // TESObjectREFR::sub_140586440: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReportProblem21fe70, g_noParentCellFormat, unk08, unk18, TestBit: GUESS(low); Slot01 to Slot31
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422; TestBit resembles that helper, found by the similarity scan after drafting (the upstream body was not opened while drafting and nothing was adapted from it).
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0); TestBit resembles that helper, found the same way; nothing was adapted from it.
 #pragma once
 
 #include <cstddef>

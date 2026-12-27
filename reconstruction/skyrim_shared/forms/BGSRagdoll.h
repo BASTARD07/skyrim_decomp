@@ -3,15 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // BGSRagdoll, BGSRagdoll::~BGSRagdoll, BGSRagdoll::InitializeData, BGSRagdoll::ClearData, BGSRagdoll::Load, BGSRagdoll::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown20, unk1A8, unk1B0: GUESS(low); the last two follow the community member names, typed as the stand-in classes the cast targets name
+// unknown20, unk1A8, unk1B0: GUESS(low); the last two follow the community member names, typed as the classes the cast targets name
+// BGSBodyPartData, TESActorBase: STANDIN EXE_RTTI; only their base is declared
+// GetFileForForm, AddCompileIndexTo, LookupFormByID, a_form, a_index, a_formID, a_file: GUESS(low); the names merged units give the helpers at 0x1e5ae0, 0x1e6d00 and 0x1e5860
+// BGSRagdoll::SetFormFlag, a_set: GUESS(low); a non-virtual TESForm helper at 0x1e60b0, named as in merged form units
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
-
-class RagdollRefForm;
-class RagdollRefForm2;
+#include "TESForm.h"
+class BGSBodyPartData : public TESForm {};
+class TESActorBase : public TESForm {};
+TESFile* GetFileForForm(const TESForm* a_form, std::int32_t a_index);  // callee at 0x1e5ae0
+void     AddCompileIndexTo(std::uint32_t& a_formID, TESFile* a_file);  // callee at 0x1e6d00
+TESForm* LookupFormByID(std::uint32_t a_formID);                       // callee at 0x1e5860
 
 // TODO bases: the available class context also lists TESModel after the first base; add them in that order if a compared function needs them (cookbook rule 25).
 
@@ -32,13 +37,14 @@ public:
     void ClearData() override;  // 05
     bool Load(TESFile* a_mod) override;  // 06
     void InitItemImpl() override;  // 13
+    void SetFormFlag(bool a_set);  // callee at 0x1e60b0
     BGSRagdoll();
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.
     std::uint8_t unknown40[0x168];  // 40
     // A form id until InitItemImpl resolves it, then the pointer to the form it names.
-    union { std::uint32_t unk1A8Id; RagdollRefForm* unk1A8; };  // 1A8
-    union { std::uint32_t unk1B0Id; RagdollRefForm2* unk1B0; };  // 1B0
+    union { std::uint32_t unk1A8Id; BGSBodyPartData* unk1A8; };  // 1A8
+    union { std::uint32_t unk1B0Id; TESActorBase* unk1B0; };  // 1B0
 };
 static_assert(sizeof(BGSRagdoll) == 0x1B8, "BGSRagdoll size");

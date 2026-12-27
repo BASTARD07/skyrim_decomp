@@ -1,42 +1,19 @@
+// Source exposure: mixed (the pinned image listing; names as labelled in the header).
+// Code origin: written from the pinned image listing; the constructor is the one the merged thirdparty/scaleform/GASGlobalContext_d28d60.h declares.
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (derived from the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// 0xd16250 Functiond16250
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xd16250 GASFunctionProto::GASFunctionProto
+// CI hash: 0xd16250 ??0GASFunctionProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@_N@Z
 // Adapted bodies: none
 #include "FreeFunction_d16250.h"
 
-/// Construct the prototype object, initialize its base and prototype subobject, install final vtables, and optionally register its function table.
-Obj_d16250* Functiond16250(
-    Obj_d16250* self,
-    void* arg1,
-    void* arg2,
-    void* arg3,
-    std::uint8_t initFlag)
+// Builds the object part and links the constructor function, then adds the prototype's functions as read-only members
+// when the caller asks for them.
+GASFunctionProto::GASFunctionProto(GASStringContext* a_context, GASObject* a_prototype, const FunctionRef& a_constructor,
+                                   bool a_addFunctions) :
+    ScriptPrototype<GASObject>(a_context, a_prototype, a_constructor)
 {
-    BaseCtor_d16250(self, arg1, arg2, arg3);
-
-    self->proto68.flag18 = 0u;
-    self->proto68.ptr08 = nullptr;
-    self->proto68.ptr10 = nullptr;
-    self->proto68.flag30 = 0u;
-    self->proto68.ptr20 = nullptr;
-    self->proto68.ptr28 = nullptr;
-    self->proto68.ptr38 = nullptr;
-
-    self->vtable00 = g_midVtable00_d16250;
-    self->vtable20 = g_midVtable20_d16250;
-    self->proto68.vtable00 = g_midVtable68_d16250;
-
-    InitProto_d16250(&self->proto68, self, arg1, arg3);
-
-    self->vtable00 = g_finalVtable00_d16250;
-    self->vtable20 = g_finalVtable20_d16250;
-    self->proto68.vtable00 = g_finalVtable68_d16250;
-
-    if (initFlag) {
-        initFlag = 1u;
-        RegisterFuncs_d16250(&self->proto68, self, arg1, g_funcTable_d16250, &initFlag);
+    if (a_addFunctions) {
+        AddFunctionsd13360(this, a_context, g_functions1a283d0, MemberFlags::kReadOnly);
     }
-
-    return self;
 }

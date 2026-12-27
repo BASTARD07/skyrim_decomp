@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6e55a0 Job_Ragdoll_post_physics
+// CI hash: 0x6e55a0 ?Job_Ragdoll_post_physics@@YAXPEAX@Z
 // Adapted bodies: none
 #include "FreeFunction_6e55a0.h"
 

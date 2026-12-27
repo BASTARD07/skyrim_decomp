@@ -5,6 +5,10 @@
 // Actor::IsOnFlyingMount, Actor::GetMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, DecRefCount, DeleteThis, ActorState1, flyState, actorState1, IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::MountedViewMode75e1b0, kAirborneMode, FlyState75e1b0, kGrounded, kSettled, refCount, viewMode, result, mount, pointee, held, lowBits, highBits, gap08, gap30: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_1404f0000_a_o2.cpp:1547 (CC0-1.0); BSHandleRefObject::DecRefCount resembles that helper, found by the similarity scan after drafting; nothing was adapted from it.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp:1535 (CC0-1.0); NiPointer::~NiPointer resembles that helper, found by the similarity scan after drafting; nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:2513 (CC0-1.0); NiPointer::~NiPointer resembles that helper, found by the similarity scan after drafting; nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4global/f4g_140343840.cpp:48 (CC0-1.0); NiPointer::~NiPointer resembles that helper, found by the similarity scan after drafting; nothing was adapted from it.
 #pragma once
 
 #include <cstdint>

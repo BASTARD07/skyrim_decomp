@@ -354,6 +354,7 @@ class GASObject : public CollectedBase, public GASObjectInterface
 {
 public:
     explicit GASObject(GASStringContext* a_context);  // callee at 0xd10ff0
+    GASObject(GASStringContext* a_context, GASObject* a_prototype);  // callee at 0xd11080
     ~GASObject() override;
 
     virtual void ObjectSlot03();
