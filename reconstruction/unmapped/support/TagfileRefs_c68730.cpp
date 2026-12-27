@@ -10,7 +10,7 @@
 
 // Keep a copy of the destination handle until the referenced object has been read.
 template <class T>
-static void Append(hkArray<T>& a_array, T a_value)
+static inline void Append(hkArray<T>& a_array, T a_value)
 {
     if (a_array._size == (a_array._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &a_array, sizeof(T));

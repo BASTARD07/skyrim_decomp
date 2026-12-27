@@ -9,7 +9,7 @@
 namespace
 {
     // Fold ASCII uppercase letters for the hexadecimal prefix check.
-    int LowerAscii(int a_char)
+    inline int LowerAscii(int a_char)
     {
         return a_char >= 'A' && a_char <= 'Z' ? a_char + ('a' - 'A') : a_char;
     }

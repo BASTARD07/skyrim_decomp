@@ -32,7 +32,7 @@ class TESQuest_3d33c0
 public:
     void RefreshAliasFlags();
 
-    // Check whether an alias maps to this ID in the global table.
+    // Check whether any alias on this quest returns the requested value.
     bool HasAliasWithValue(std::uint32_t a_value) const
     {
         bool found = false;

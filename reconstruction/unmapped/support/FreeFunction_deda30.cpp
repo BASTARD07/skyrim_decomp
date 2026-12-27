@@ -9,7 +9,7 @@
 namespace
 {
     // Take the lower bound of four coordinates.
-    float MinCorner(float a, float b, float c, float d)
+    inline float MinCorner(float a, float b, float c, float d)
     {
         if (b < a) {
             a = b;
@@ -21,7 +21,7 @@ namespace
     }
 
     // Take the upper bound of four coordinates.
-    float MaxCorner(float a, float b, float c, float d)
+    inline float MaxCorner(float a, float b, float c, float d)
     {
         if (b > a) {
             a = b;

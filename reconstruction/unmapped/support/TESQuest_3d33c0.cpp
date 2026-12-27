@@ -6,7 +6,7 @@
 // Adapted bodies: HasAliasWithValue from TESQuest_3d3340, ForEach and iteration via BSTArray_3ac6e0.h.
 #include "TESQuest_3d33c0.h"
 
-// Flag each alias whose ID occurs in the table for this quest.
+// Flag each alias whose ID matches a value returned by a quest alias.
 void TESQuest_3d33c0::RefreshAliasFlags()
 {
     auto refresh = [this](Alias_3d33c0* alias) {
