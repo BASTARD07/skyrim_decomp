@@ -81,10 +81,11 @@ bool BGSOpenCloseForm::SetOpenState(BGSOpenCloseFormRef* ref, bool open, bool no
         case 0x19:
         case 0x27:
         case 0x28:
-            break;
+            goto done;
         default:
             break;
         }
     }
+done:
     return played;
 }
