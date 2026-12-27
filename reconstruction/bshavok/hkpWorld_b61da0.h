@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
 // RequestIslandDeactivation, PutIslandOnDirtyList, unk10, dirtyIslands: GUESS(low); offsets and sizes are from the listing
+// hkpAction, hkpEntity: declared and labelled in hkpAction_ba29d0.h
+// CollectActions: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,10 +12,14 @@
 
 #include "hkpSimulationIsland_b61da0.h"
 
+class hkpEntity;
+class hkpAction;
+
 class hkpWorld : public hkReferencedObject
 {
 public:
     void RequestIslandDeactivation(hkpSimulationIsland* a_island);
+    void CollectActions(hkpEntity*, hkArray<hkpAction*>&);
 
     // An island is on the list at most once.
     void PutIslandOnDirtyList(hkpSimulationIsland* a_island)
