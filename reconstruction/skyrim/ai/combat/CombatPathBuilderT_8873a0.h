@@ -3,8 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; the creating statement follows the accepted CreatePathBuilder, names as labelled in the header.
 // CombatPathingGoalPolicyFlankDistant: EXE_RTTI
 // NewCombatPathBuilder: GUESS(low)
-// BSTSmartPointer: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
-// CombatPathBuilder, CombatPathBuilderT, CombatPathBuilderStandard, CombatPathBuilderOpen, CombatPathingRequest, CombatPathingRequestGeneric, CombatPathingRequestMultiGoal, CombatPathingSearchPolicyStandard: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
+// BSTSmartPointer, CombatPathBuilder, CombatPathBuilderT, CombatPathBuilderStandard, CombatPathBuilderOpen, CombatPathingRequest, CombatPathingRequestGeneric, CombatPathingRequestMultiGoal, CombatPathingSearchPolicyStandard: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
 // CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicySearch, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyLocation, CombatPathingGoalPolicyStandard: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
 // CombatPathBuilderContext, Builder, Goal, Search, Request, a_request, a_context: from reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h, labelled there
 // Adapted bodies: NewCombatPathBuilder follows the creating statements of CreatePathBuilder in reconstruction/skyrim/ai/combat/CombatPathBuilderT_8871a0.h.
