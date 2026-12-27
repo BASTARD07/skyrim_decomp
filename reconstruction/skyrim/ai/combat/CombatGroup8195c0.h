@@ -291,6 +291,7 @@ public:
     {
         InitialReserve(AllocatorFunctor9af0d0<ScrapStorage9af0d0>(this), a_reserve, sizeof(T));
     }
+    // Gives the memory back.
     ~ScrapArray8195c0()
     {
         if (GetData()) {
@@ -299,12 +300,14 @@ public:
         }
     }
 
+    // Puts an item at the end.
     void Add(T a_item)
     {
         const std::uint32_t index = AddUninitialized(AllocatorFunctor9af0d0<ScrapStorage9af0d0>(this), GetCapacity(), sizeof(T));
         new (&(*this)[index]) T(a_item);
     }
 
+    // The item with the given number.
     T& operator[](std::uint32_t a_index) { return static_cast<T*>(GetData())[a_index]; }
 };
 

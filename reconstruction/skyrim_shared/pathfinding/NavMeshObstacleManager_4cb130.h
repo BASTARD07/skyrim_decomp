@@ -26,6 +26,7 @@ class SpinLockScope4cb130
 {
 public:
     explicit SpinLockScope4cb130(SpinLock6437f0& a_lock) : lock(a_lock) { lock.Lock(); }
+    // Gives the lock back.
     ~SpinLockScope4cb130() { lock.Unlock(); }
 
 private:

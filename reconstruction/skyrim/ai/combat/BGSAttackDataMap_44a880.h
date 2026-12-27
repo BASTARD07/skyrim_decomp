@@ -55,6 +55,7 @@ public:
         return *this;
     }
 
+    // Takes the memory of an attack from the game's shared heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     BSFixedString event;  // 10
@@ -78,8 +79,10 @@ public:
     // A place in the table that holds an attack, or the end of the table.
     struct Iterator
     {
+        // Stands at the end of a table without places.
         Iterator() : entry(nullptr), last(nullptr) {}
 
+        // Goes on to the next place in use, or to the end.
         Iterator& operator++()
         {
             do {
@@ -107,8 +110,10 @@ public:
         return entry;
     }
 
+    // The end of the table's places; null when the table has none.
     EntryType* End() const { return kStorage.pTable ? kStorage.pTable + uiSize : nullptr; }
 
+    // The first place in use, or the end.
     Iterator Begin() const
     {
         Iterator it;
@@ -127,6 +132,7 @@ public:
         }
     }
 
+    // Stores a value under a key; the value that stood there before is not asked for.
     void SetAt(const BSFixedString& a_key, const NiPointer<BGSAttackData>& a_value)
     {
         NoOpPreviousValueFunctor previous;

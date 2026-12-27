@@ -34,9 +34,12 @@ public:
 class CombatInventoryItemSlot
 {
 public:
+    // No slot at all.
     CombatInventoryItemSlot() : equipSlot(nullptr), slot(0) {}
+    // The given slot with the hands it takes.
     CombatInventoryItemSlot(const BGSEquipSlot* a_equipSlot, std::uint32_t a_slot) : equipSlot(a_equipSlot), slot(a_slot) {}
 
+    // Whether any hand is taken.
     bool IsValid() const { return slot != 0; }
 
     const BGSEquipSlot* equipSlot;  // 00
@@ -101,6 +104,7 @@ public:
 // An item that is in use, and since when.
 struct CombatEquippedItem
 {
+    // The item is in use from now on.
     explicit CombatEquippedItem(CombatInventoryItem* a_item) : item(a_item) {}
 
     NiPointer<CombatInventoryItem> item;       // 00
