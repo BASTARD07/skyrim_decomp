@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
+// Source exposure: mixed (the pinned image listing; the declarations of the included unmapped/support/Element14511d0.h, unmapped/support/Element1451890.h, unmapped/support/GrowingText.h, unmapped/support/GrowthAllocator.h, unmapped/support/TextRecord13fb1e0.h and unmapped/support/TextRecord1452890.h, which carry their own credits).
 // Code origin: original reconstruction written from the pinned image listing; the first list is that of TextRecord1452890.h, the texts are those of GrowingText.h.
 // SPDX-License-Identifier: CC0-1.0
 // TextRecord1452cc0, MovableList1452cc0, Item1452cc0, OptionalNumber1452cc0, hasValue, value: GUESS(low) STANDIN; the original names are unknown
@@ -23,7 +23,7 @@
 #include "TextRecord13fb1e0.h"
 #include "TextRecord1452890.h"
 
-// noexcept: from the class
+// noexcept: as the move in the class template of GrowingText.h, which this repeats.
 template <>
 GrowingText<400>::GrowingText(GrowingText<400>&& other) noexcept;  // callee at 0x14524f0
 
@@ -34,7 +34,7 @@ class MovableList1452cc0
 {
 public:
     // Takes the items of a_other and leaves it empty.
-    // noexcept: as the move of the first list, whose exception data marks it as a function that cannot throw.
+    // noexcept: the terminate state in the exception data of 0x1452cc0; that move is defaulted, so the moves of its members cannot throw either.
     MovableList1452cc0(MovableList1452cc0&& a_other) noexcept :
         count(0)
     {
@@ -154,7 +154,7 @@ public:
 class TextRecord1452cc0
 {
 public:
-    // noexcept: the exception data of 0x1452cc0 marks it as a function that cannot throw.
+    // noexcept: the terminate state in the exception data of 0x1452cc0 marks it as a function that cannot throw.
     TextRecord1452cc0(TextRecord1452cc0&& a_other) noexcept;  // compared: 0x1452cc0
 
     MovableVector1390360<Entry1452890, 2> entries000;  // 0000
