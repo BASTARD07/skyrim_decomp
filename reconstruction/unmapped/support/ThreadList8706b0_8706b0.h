@@ -4,7 +4,7 @@
 // Adapted bodies: none.
 // 0x8706b0 ThreadList8706b0::SaveGame
 // BSTArray, SaveThreads, CombatBehaviorThread: from skyrim/ai/combat/CombatBehaviorSpawnParallel_8709c0.h, labelled there
-// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
+// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as declared in skyrim_shared/saveload/BGSSaveGameBuffer.h
 // ThreadList8706b0, ThreadList8706b0::SaveGame, threads, unk18, a_buf: GUESS(low)
 #pragma once
 

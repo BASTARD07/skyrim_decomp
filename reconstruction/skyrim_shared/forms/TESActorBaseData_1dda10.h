@@ -1,12 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilation code; the pinned image listing; the included bscore/BSTArray_301750.h, bscore/GetArraySize_1dda10.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilation code; the pinned image listing; the included bscore/BSTArray_301750.h and skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; names as labelled.
-// Adapted bodies: none.
+// Code origin: original reconstruction from the pinned image listing, except the adapted body named below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
+// Adapted bodies: GetArraySize is treated as adapted; the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0) has a body of the same shape.
 // 0x1dda10 TESActorBaseData::Function1dda10
 // BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // TESActorBaseData, ACTOR_BASE_DATA, actorData, factions, FACTION_RANK, faction, rank, TESForm, TESFaction, BGSSaveFormBuffer, unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetArraySize: from bscore/GetArraySize_1dda10.h, labelled there
-// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian, ::SaveForm, ::SaveVariable: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
+// GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
+// BGSSaveGameBuffer, BGSSaveGameBuffer::SaveVariable: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
+// BGSSaveGameBuffer::SaveDataEndian, ::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetChangedFlags, HasFlagBit, unk20, a_flags, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::Function1dda10, changedFlags, a_buf, count, entry, i, unk00, unk08: GUESS(low)
 #pragma once
 
@@ -14,7 +16,6 @@
 #include <cstdint>
 
 #include "bscore/BSTArray_301750.h"
-#include "bscore/GetArraySize_1dda10.h"
 #include "skyrim_shared/saveload/BGSSaveGameBuffer.h"
 
 class TESForm;
@@ -76,4 +77,13 @@ public:
 inline bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
+}
+
+// The number of entries of an array held through a pointer; no array counts as an empty one. The count is passed on its
+// own, so that the helper serves every kind of array. guess: a general helper, which callers that hold the array
+// through a pointer use too.
+template <class T>
+inline std::uint32_t GetArraySize(const T* a_array, const std::uint32_t& a_size)
+{
+    return a_array ? a_size : 0;
 }

@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_301750.h, bscore/GetArraySize_1dda10.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_301750.h, skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development; the hash-table walk follows the shape of this project's unit bsscript/SkyrimVM_9e5370.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 resembles Iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:86 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: TESQuest::SaveGame, from the published draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development. The origin check also reports Iterator::operator* as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 (CC0-1.0); Iterator::operator++ as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:86 (CC0-1.0)
+// Adapted bodies: TESQuest::SaveGame, from the published draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development. GetArraySize is treated as adapted; the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0) has a body of the same shape. The origin check also reports Iterator::operator* as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 (CC0-1.0); Iterator::operator++ as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:86 (CC0-1.0)
 // 0x3d1b30 TESQuest::SaveGame
 // TESForm, BGSStoryManagerTreeForm, TESQuest: EXE_RTTI
 // TESForm::SaveGame, TESQuest::SaveGame, TESQuest::instanceData, ::currentInstanceID, ::refAliasMap, ::unk0A0, ::aliasAccessLock, ::data, ::objectives, ::alreadyRun, ::startEventData, ::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,12 +18,10 @@
 // RefAliasEntry, RefAliasTable, RefAliasMap, RefAliasSaveFunctor, RefAliasTable::ForEach3dc880, AliasFormEntry, AliasFormTable, AliasFormMap, table, AliasFormTable::Iterator, ::begin, ::end, ::FirstOccupied, ::ForEach, AliasFormTable::Iterator::current, ::last, RefAliasEntry::key, ::handle, ::next, AliasFormEntry::key, ::value, ::next, RefAliasTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries, AliasFormTable::capacity, ::freeCount, ::goodCount, ::sentinel, ::entries, RefAliasSaveFunctor::saveBuffer: GUESS(low)
 // TESQuest change-flag bit names (kQuestFlagsBit and the rest): GUESS(low); bit positions as the NG change flags place them
 // Slot01 to Slot0D, unk*: GUESS(low)
-// GetArraySize: from bscore/GetArraySize_1dda10.h, labelled there
+// GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
 // GetItem, SaveEach: GUESS(low)
-// unk18, unk1A, unk1F, unk20, form, unk00, unk08, unk10, unk1E, unk14, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_flags, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_bit, a_array, a_size, a_index, a_data, a_elemSize, a_form, a_count, a_position, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard, element, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit: GUESS(low)
-// BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
-// BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList_183cb0.h, labelled there
-// BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// unk18, unk1A, unk1F, unk20, form, unk00, unk08, unk10, unk1E, unk14, unk24, unk28, unk30, unk54, unk58, unk0E0, unk0E4, unk108, unk22B, unk22C, unk230, unk238, ChangeFlagBit, a_flags, a_buf, saved, countSlot, entry, stage, done, objective, hasPromoteTask, tableSize, hasStartEvent, a_bit, a_array, a_size, a_index, a_functor, a_start, a_last, a_current, a_other, count, a_visit, current, first, i, index, it, occupied, saveAlias, start, state, guard, element, kQuestScriptDelayBit, kQuestAlreadyRunBit, kQuestInstanceDataBit, kQuestRuntimeDataBit, kQuestObjectivesBit: GUESS(low)
+// BSTArray, operator[], _size, BSSimpleList, m_item, m_pkNext, BSReadWriteLock, BSReadLockGuard: from bscore/BSTArray_301750.h, bscore/BSSimpleList_183cb0.h and bscore/BSReadWriteLock.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -31,11 +30,11 @@
 #include "../bscore/BSReadWriteLock.h"
 #include "../bscore/BSSimpleList_183cb0.h"
 #include "../bscore/BSTArray_301750.h"
-#include "../bscore/GetArraySize_1dda10.h"
 #include "../skyrim_shared/saveload/BGSSaveGameBuffer.h"
 
 class TESForm;
 
+// Packed: the change flags lie at the unaligned offset 0x1B, which the reads of the save functions show.
 #pragma pack(push, 1)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
@@ -239,6 +238,15 @@ public:
     AliasFormTable table;  // 08
 };
 static_assert(sizeof(AliasFormMap) == 0x30, "alias form map size");
+
+// The number of entries of an array held through a pointer; no array counts as an empty one. The count is passed on its
+// own, so that the helper serves every kind of array. guess: a general helper, which callers that hold the array
+// through a pointer use too.
+template <class T>
+inline std::uint32_t GetArraySize(const T* a_array, const std::uint32_t& a_size)
+{
+    return a_array ? a_size : 0;
+}
 
 // The element of an array at an index.
 template <class T>
