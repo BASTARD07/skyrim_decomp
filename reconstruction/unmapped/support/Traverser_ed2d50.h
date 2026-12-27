@@ -40,6 +40,7 @@ void RegisterIndexed(ExtensionIndex_ecf090* index, ArchiveSearch_ecf090& search,
 // Open with an empty stream and release it on leaving the lookup.
 struct StreamHold_ed2d50 : BSTSmartPointer<BSResource::Stream>
 {
+    // Start empty so a failed open can leave the holder unchanged.
     inline StreamHold_ed2d50()
     {
         ptr = nullptr;

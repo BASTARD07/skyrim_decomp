@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (IncRefCount via NiPointer.h, CC0-1.0)
 // QueueNiRefObjectForDeferredRelease: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_pendingReleases20cee08, kMaxDeferredRefs: GUESS(low) STANDIN
-// DeleteThis, DecRefCount, IncRefCount: from gamebryo/nimain/NiPointer.h at 6b6d607a4f, labelled there as members of NiRefObject
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here on DeferredObject_eec430 via NiPointer.h
 // Other names from gamebryo/nimain/NiTArrayfa3e90.h and DeferredReleaseQueue_eec730.h, labelled there.
 #pragma once
 
@@ -22,6 +22,8 @@ public:
     virtual ~DeferredObject_eec430();
     virtual void DeleteThis();
 
+    // NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted here via NiPointer.h
+    // NiRefObject::IncRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); adapted here via NiPointer.h
     // Acquire an independent hold for the queue.
     inline void IncRefCount()
     {
@@ -29,6 +31,7 @@ public:
         _InterlockedIncrement(reinterpret_cast<long*>(&references));
     }
 
+    // NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted here via NiPointer.h
     // Dispose of an object whose last holder has released it.
     inline void DecRefCount()
     {
@@ -53,11 +56,13 @@ struct ReleaseLock_eec430
 {
     SpinLock6437f0& lock;
 
+    // Lock the queue before checking eligibility for deferred release.
     inline explicit ReleaseLock_eec430(SpinLock6437f0& owner) : lock(owner)
     {
         lock.Lock();
     }
 
+    // Release the lock whether the object was queued or skipped.
     inline ~ReleaseLock_eec430()
     {
         lock.Unlock();
