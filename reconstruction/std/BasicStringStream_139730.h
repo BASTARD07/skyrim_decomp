@@ -1,9 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through GameAllocation_10ec50.h, the sources those headers name).
 // Code origin: original; explicit instantiation of the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // basic_stringstream: EXE_RTTI; the table the function stores belongs to std::basic_stringstream<char>
 // BasicStringStream: GUESS(low) STANDIN; the name of this unit only
 #pragma once
+
+#include "GameAllocation_10ec50.h"
 
 #include <sstream>
 

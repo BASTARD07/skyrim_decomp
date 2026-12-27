@@ -44,6 +44,7 @@ class BSDecalPlacementVectorExtraData : public NiIntegerExtraData
 {
 public:
     BSDecalPlacementVectorExtraData() :
+        NiIntegerExtraData(0),
         numBlocks(0)
     {
         unk78 = 0;

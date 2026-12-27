@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
+
 // A point that starts as the global zero vector.
 struct SphereColliderVec3
 {
@@ -91,7 +93,11 @@ public:
         void* a_colliderObj,
         float a_radius);
 
-    static void* operator new(std::size_t a_size);
+    // The engine heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
 
     static NiPSysSphericalCollider* CreateDefault();  // compared: 0xfba400
     static NiPSysSphericalCollider* CreateObject();   // compared: 0xfbae50

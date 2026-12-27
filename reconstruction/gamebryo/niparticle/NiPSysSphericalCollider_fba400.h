@@ -12,8 +12,3 @@
 #include "../../unmapped/support/NiPSysSphericalCollider_fba4c0.h"
 
 constexpr std::uint32_t kParticleMemoryContext = 0x42;
-
-inline void* NiPSysSphericalCollider::operator new(std::size_t a_size)
-{
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}

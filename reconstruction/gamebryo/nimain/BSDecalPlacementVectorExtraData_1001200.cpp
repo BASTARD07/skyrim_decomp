@@ -9,7 +9,7 @@
 // Adapted bodies: none
 #include "BSDecalPlacementVectorExtraData_1001200.h"
 
-// Makes an empty object with its name. Nothing refers to this copy in the image.
+// Makes an empty object and gives it its name.
 // NOTE: the original sets the name without a test of the allocation.
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateDefault()
 {
@@ -18,7 +18,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateDefault(
     return data;
 }
 
-// The same for the table of classes a stream can load.
+// A second factory with the same body.
 // NOTE: the original sets the name without a test of the allocation.
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateObject()
 {

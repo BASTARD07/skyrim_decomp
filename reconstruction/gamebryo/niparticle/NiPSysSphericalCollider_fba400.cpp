@@ -9,14 +9,14 @@
 // Adapted bodies: none
 #include "NiPSysSphericalCollider_fba400.h"
 
-// Makes a sphere of radius one. Nothing refers to this copy in the image.
+// Makes a sphere of radius one.
 NiPSysSphericalCollider* NiPSysSphericalCollider::CreateDefault()
 {
     const AutoMemContext context(kParticleMemoryContext);
     return new NiPSysSphericalCollider(1.0f, false, false, nullptr, nullptr, 1.0f);
 }
 
-// The same for the table of classes a stream can load; the stream fills the object afterwards.
+// A second factory with the same body.
 NiPSysSphericalCollider* NiPSysSphericalCollider::CreateObject()
 {
     const AutoMemContext context(kParticleMemoryContext);

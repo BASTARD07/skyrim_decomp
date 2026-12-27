@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xecf090 FindFile_ecf090
+// 0xecf170 FindFile_ecf170
+// CI hash: 0xecf170 ?FindFile_ecf170@@YAXPEBDPEAX@Z
 #include "FreeFunction_ecf090.h"
 
 // The index for an extension; each thread keeps the last one.
@@ -29,4 +31,16 @@ bool FindFile_ecf090(const char* a_path, void* a_entry)
     ArchiveSearch_ecf090 search;
     search.Find(id, a_entry);
     return found;
+}
+
+// Looks a file up in the index of its extension and in the archives.
+void FindFile_ecf170(const char* a_path, void* a_stream)
+{
+    const BSResource::ID_ed3e80  id(a_path);
+    ExtensionIndex_ecf090* const index = GetIndex(id.ext);
+    if (index) {
+        LookUp_ecd7b0(index, id, a_stream);
+    }
+    ArchiveSearch_ecf090 search;
+    search.Find(id, a_stream);
 }
