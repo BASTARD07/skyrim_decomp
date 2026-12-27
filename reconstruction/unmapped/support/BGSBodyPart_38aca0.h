@@ -9,6 +9,7 @@
 // QLength, arString: GUESS(low); the names that main declares for this function; external
 // BSFixedString, TESForm, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, InitializeDataComponent, ClearDataComponent, BGSPreloadable, TESImageSpaceModifiableForm, BGSImpactDataSet, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, QueueModelsImpl: from the included header, labelled there
 // BSModelDB, DBTraits, ArgsType, AddRequest: from bssystem/BSQueuedResourceCollection_194880.h, labelled there
+// model: from skyrim_shared/forms/TESBoundObject_262530.h, labelled there
 #pragma once
 
 #include "skyrim_shared/forms/BGSHazard_262530.h"
