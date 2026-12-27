@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e35af62f2d8c7b1f32acc2afe5f7c99594807496b10bbf814f37a2762fccafff.json",
+  "versions": [
+    {
+      "sha256": "e35af62f2d8c7b1f32acc2afe5f7c99594807496b10bbf814f37a2762fccafff",
+      "base": null,
+      "added": [
+        "?Functionde3290@@YAXPEAUDerivedde3290@@@Z",
+        "??_7Derivedde3290@@6BPrimaryde3290@@@",
+        "??_7Derivedde3290@@6BSecondaryde3290@@@",
+        "??1Primaryde3290@@QEAA@XZ"
+      ]
+    }
+  ]
+}

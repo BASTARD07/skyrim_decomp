@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DoPause@BGSMusicSingleTrack@@QEAAXXZ": {
+      "rva": 3303248,
+      "size": 91
+    },
+    "?FadeOutAndRelease@BSSoundHandle@@QEAA_NG@Z": {
+      "rva": 13410016,
+      "size": null
+    },
+    "?Pause@BSSoundHandle@@QEAA_NXZ": {
+      "rva": 13407840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DoPause@BGSMusicSingleTrack@@QEAAXXZ",
+        "rva": "0x326750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FadeOutAndRelease@BSSoundHandle@@QEAA_NG@Z",
+        "rva": "0xcc9ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Pause@BSSoundHandle@@QEAA_NXZ",
+        "rva": "0xcc9660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
