@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/012bfd115514d622be429e684500a856a97e0b3a98c199bd7d2d2c56dd0ba7da.json",
+  "versions": [
+    {
+      "sha256": "012bfd115514d622be429e684500a856a97e0b3a98c199bd7d2d2c56dd0ba7da",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?RemoveOutputOverride@@YAXAEAVBSAudioManager@@_K@Z",
+        "?g_outputLock3273968@@3VSpinLock6437f0@@A",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

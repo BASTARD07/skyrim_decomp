@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be00e4a834430c7d5997744977b9e5de5b47f8534ff5f76570bb7672a0e5b69a.json",
+  "versions": [
+    {
+      "sha256": "be00e4a834430c7d5997744977b9e5de5b47f8534ff5f76570bb7672a0e5b69a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2a3f20@TESImageSpaceModifier@@SAXAEBVBSFixedString@@@Z",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "??8BSFixedString@@QEBA_NPEBD@Z",
+        "?g_TES@@3PEAUTESModifiersHolder@@EA",
+        "?CopyFrom@?$NiPointer@VImageSpaceModifierInstance@@@@QEAAAEAV1@AEBV1@@Z",
+        "?DestroyNode@?$BSSimpleList@V?$NiPointer@VImageSpaceModifierInstance@@@@@@QEAAXH@Z",
+        "??1?$NiPointer@VImageSpaceModifierInstance@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

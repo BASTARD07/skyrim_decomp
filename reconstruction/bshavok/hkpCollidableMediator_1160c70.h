@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, CrashLogger PDB names and sibling sources).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollidableMediator: EXE_RTTI
@@ -7,6 +7,7 @@
 // hkpWorld::collisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WorldCollidable, numUsed, unk34, numOwned, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, SetAabb, unk000, CollideEntities, GetOwner, collidables: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpPhantom (hkpWorldObject); hkpWorld (hkReferencedObject); hkpCollidableMediator (Mediator@hkKdTreeBuildInput)
+// RigidBody_10d9270: declared and labelled in VelocityExport_10d9270.h
 #pragma once
 
 #include <cstddef>
@@ -14,7 +15,9 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-class hkpEntity;
+// The collision and motion passes both take an array of entity pointers.
+struct RigidBody_10d9270;
+using hkpEntity = RigidBody_10d9270;
 
 struct WorldCollidable : public hkpCollidable
 {

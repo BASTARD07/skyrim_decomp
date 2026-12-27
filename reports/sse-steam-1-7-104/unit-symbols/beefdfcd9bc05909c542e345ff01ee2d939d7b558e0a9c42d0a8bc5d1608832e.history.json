@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/beefdfcd9bc05909c542e345ff01ee2d939d7b558e0a9c42d0a8bc5d1608832e.json",
+  "versions": [
+    {
+      "sha256": "beefdfcd9bc05909c542e345ff01ee2d939d7b558e0a9c42d0a8bc5d1608832e",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?SampleTracks@hkaDefaultAnimationControl@@QEBAXPEAUhkQsTransform@@PEAMPEAVhkaChunkCache@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z",
+        "?mapPoseLocalSpace@hkaSkeletonMapper@@QEBAXPEBUhkQsTransform@@PEAU2@PEBF2_N@Z",
+        "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z"
+      ]
+    }
+  ]
+}

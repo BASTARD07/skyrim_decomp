@@ -1,8 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; F4 sibling resemblance only).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function117c620, CriticalSection_117c620, LockSafe_117c620, SysAllocBase_117c620, HeapRoot_117c620, FreeArenaArray_1192b60, g_globalGranulator_117c620, g_heapRoot_117c620: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_b_f4.cpp (CC0-1.0)
+// Reported resemblance to Locker::Locker and Locker::~Locker. No sibling source was consulted for this change.
+// Adapted bodies: none reported.
 #pragma once
 
 #include <cstddef>

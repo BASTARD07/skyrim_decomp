@@ -4,6 +4,7 @@
 // Lexeme_c6f280, ParseReal, ElemHandle_c6f280, SetReal, ArrayView_c6f280, GetCount, GetElem, XmlRealArrayReader_c6f280, SkipWhiteSpace, ParseElement, GetLexeme, Advance, ReadRealArray, data, len, obj00, idx08, tokenTypeB0, unk00, kTokenStartElement, kTokenText, a_out, a_value, a_index, a_ctx, a_array: GUESS(low)
 // AsInt, AsInt64, AsReal, AsObject, AsVec, AsReals, a_numReals: GUESS(low)
 // Node_cbd1f0: from ClassResolver_cbd1f0.h, labelled there
+// GetType, AsString, SetInt, SetVector, SetObject, SetString: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,6 +29,12 @@ struct ElemHandle_c6f280
     void*        obj00;  // 00
     std::int32_t idx08;  // 08
 
+    std::int32_t GetType() const;                // callee at 0xc5b0d0
+    const char*  AsString() const;               // callee at 0xc5b090
+    void SetInt(std::int32_t);                   // callee at 0xc5aec0
+    void SetObject(const Node_cbd1f0&);          // callee at 0xc5af50
+    void SetString(const char*);                 // callee at 0xc5af70
+    void SetVector(const float*, std::int32_t);  // callee at 0xc5b0e0
     void SetReal(float a_value);  // callee at 0xc5af00
 
     std::int32_t AsInt() const;                         // callee at 0xc5afb0
