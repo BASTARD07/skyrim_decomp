@@ -3,7 +3,8 @@
 // Code origin: written from the pinned image listing; the body follows the project's unit skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (same class family, MIT)
 // Adapted bodies: BGSProcedureShoutExecState::SaveGame follows BGSProcedureDialogueActivateExecState::SaveGame in skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.cpp (this project, MIT)
 // BGSProcedureShoutExecState: EXE_RTTI
-// ActorHandle, ActorPointer18ff80, ObjectRefHandle, RefrPointer17ebe0, TESForm, get: from skyrim_shared/refs/BSPointerHandle_484c30.h, labelled there
+// ActorHandle, ObjectRefHandle, TESForm, get: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSPointerHandle_484c30.h, labelled there
+// ActorPointer18ff80, RefrPointer17ebe0: GUESS(low); from skyrim_shared/refs/BSPointerHandle_484c30.h, labelled there
 // BGSSaveGameBuffer, SaveForm, SaveValue: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
 // IProcedureTreeExecState: EXE_RTTI STANDIN; declared again because skyrim/ai/BGSProcedureAcquireExecState_45e700.h, which has the same slots, brings the handle classes of skyrim_shared/refs/BSPointerHandleLookup.h, and these clash with those of skyrim_shared/refs/BSPointerHandle_484c30.h
 // IAIWorldLocation: EXE_RTTI STANDIN; declared again because skyrim/ai/IAIWorldLocation.h has none of the slots used here and skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0.h, which has them, brings the other handle classes
