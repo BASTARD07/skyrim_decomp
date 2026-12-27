@@ -2,6 +2,10 @@
 // Code origin: adapted from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectLAND::parentCell, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND::Function2aa440, TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
+// a_lands, a_forceLoad, a_loaded, a_load, a_refresh, a_x, a_y, unk0000, unk38: GUESS(low)
 // ProcessLists, ProcessLists::RemoveTempEffectsForCell, GrassManager, GrassManager::RemoveCellGrass: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::IsDeleted, TESObjectCELL::kDeleted, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -48,11 +52,36 @@ extern bool g_cellUnloading;  // data at 0x331f56c
 
 class TESObjectCELL;
 
-class TESObjectLAND
+class TESObjectLAND : public TESForm
 {
 public:
-    void sub_140256770();  // callee at 0x2ae5d0
+    // The part of the loaded data that says which cell of the world the land belongs to.
+    struct LoadedLandData
+    {
+        std::uint8_t unk0000[0x49B8];  // 0000
+        std::int32_t cellX;            // 49B8
+        std::int32_t cellY;            // 49BC
+    };
+    static_assert(offsetof(LoadedLandData, cellX) == 0x49B8, "LoadedLandData::cellX offset");
+
+    void sub_140256770();                        // callee at 0x2ae5d0
+    bool LoadLand(bool a_load, bool a_refresh);  // callee at 0x2ad4b0
+
+    // Looks up the land of the eight cells around this one.
+    void Function2aa440(TESObjectLAND** a_lands, bool a_forceLoad, bool* a_loaded);
+
+    // The place of the land in the world: from the loaded data, or else from the parent cell.
+    inline void GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const;
+    // The world of the parent cell; an interior cell has none.
+    inline TESWorldSpace* GetWorldSpace() const;
+
+    std::uint8_t unk20[0x10];    // 020
+    TESObjectCELL* parentCell;   // 030
+    std::uint64_t unk38;         // 038
+    LoadedLandData* loadedData;  // 040
 };
+static_assert(offsetof(TESObjectLAND, parentCell) == 0x30, "TESObjectLAND::parentCell offset");
+static_assert(offsetof(TESObjectLAND, loadedData) == 0x40, "TESObjectLAND::loadedData offset");
 
 class TESObjectCELL : public TESForm
 {
@@ -71,6 +100,7 @@ public:
     void Function2c73b0(bool a_arg);  // callee at 0x2c73b0
     void UnloadCellMopp();  // callee at 0x2be380
     TESObjectLAND* GetLand();  // callee at 0x2bcbf0
+    void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
     void Function2c1400();  // callee at 0x2c1400
     void Function2c5890();  // callee at 0x2c5890
     bool Function2bb5d0();  // callee at 0x2bb5d0
@@ -97,6 +127,24 @@ static_assert(offsetof(TESObjectCELL, unkD8) == 0xD8, "TESObjectCELL::unkD8 offs
 static_assert(offsetof(TESObjectCELL, waterObjects) == 0xF0, "TESObjectCELL::waterObjects offset");
 static_assert(offsetof(TESObjectCELL, unk108) == 0x108, "TESObjectCELL::unk108 offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
+
+inline void TESObjectLAND::GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const
+{
+    if (loadedData) {
+        a_x = loadedData->cellX;
+        a_y = loadedData->cellY;
+    } else if (parentCell) {
+        parentCell->GetCoordinates(a_x, a_y);
+    } else {
+        a_x = 0;
+        a_y = 0;
+    }
+}
+
+inline TESWorldSpace* TESObjectLAND::GetWorldSpace() const
+{
+    return (parentCell && !(parentCell->cellFlags & TESObjectCELL::kIsInteriorCell)) ? parentCell->worldSpace : nullptr;
+}
 
 class ProcessLists
 {
