@@ -16,7 +16,7 @@
 // kCellFormType, kWorldSpaceFormType, kRefPromotedBit, kPersistent, ReferenceInitialData::originalLocationID, ReferenceInitialData::referenceFlags: GUESS(low)
 // FormType, SetFormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Win32FileType: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectCELL::kEmpty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the mask TESForm::RecordFlags::kEmpty there
+// kEmpty, TESObjectCELL::kEmpty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the mask TESForm::RecordFlags::kEmpty there
 // TESObjectCELL::IsEmpty: GUESS(low)
 // BGSLoadFormData::unk0C, TESObjectCELL::unk20, TESObjectREFR::Slot3B, TESObjectREFR::Slot3C, TESObjectREFR::unk30: GUESS(low); placeholders, purpose unknown
 // g_tes32303b8, g_player3230778, g_zeroPoint331c458, g_format19085a0, g_textCreated1908588, g_textMoved1908590: GUESS(low); data named after its use, with its address
