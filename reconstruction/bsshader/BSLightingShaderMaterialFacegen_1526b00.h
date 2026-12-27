@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the F3 sibling is cited only as a resemblance note and was not opened)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the F3 sibling is cited only as a resemblance note and was not opened)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet, NiSourceTexture, NiRefObject, NiPointer, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture, OnLoadTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSourceTexture, NiRefObject, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // BSLightingShaderMaterialFacegen::OnLoadTextureSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet: EXE_RTTI
 // modelSpaceNormals (a third argument the material declaration of the community headers lacks, passed on to the base), SlotNN placeholders, LoadTexture, TextureLockGuard, textureLock, g_defaultTexture3336448, refCountWord, loadContext, sourceSet: GUESS(low)
@@ -25,11 +26,13 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Takes a reference.
     void IncRefCount()
     {
         // the engine counts references atomically
         _InterlockedIncrement(&refCountWord);
     }
+    // Drops a reference; dropping the last one deletes the object.
     void DecRefCount()
     {
         // the engine releases references atomically; the last one deletes the object
@@ -137,6 +140,7 @@ public:
         _mm_mfence();  // order taking the lock before the protected reads
     }
 
+    // Gives the lock back.
     ~TextureLockGuard()
     {
         // guess: the original guard could also be made without a lock word; here there always is one

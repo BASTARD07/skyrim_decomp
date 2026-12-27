@@ -21,6 +21,9 @@ UrlPath1353f50 MakePath1380320(const Input137f980& a_input);  // callee at 0x138
 // The method that the request passes on.
 constexpr std::uint32_t kMethod12 = 0x12;
 
+// Compiled in bssystem/WebRequest_1353b50.cpp.
+extern template WebRequest<Reply137f7f0>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply137f7f0>&&, bool, bool);  // callee at 0x137f7f0
+
 // A web request without a body whose path comes from a function of its own.
 class Request137f980 : public WebRequest<Reply137f7f0>
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, names from the Fallout 4 sibling (f4_decomp), community declarations and sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included headers, names from the Fallout 4 sibling (f4_decomp), community declarations and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x483950 BGSProcedureShout::Process

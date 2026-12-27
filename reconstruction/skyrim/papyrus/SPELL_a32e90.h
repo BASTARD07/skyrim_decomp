@@ -1,15 +1,16 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor and queueing shape follows the merged unit skyrim/papyrus/ObjectReference_a44940.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::SPELL::Cast, papyrus::SPELL::RemoteCast: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimScript::CastFunctor: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace inside SkyrimScript
-// SkyrimScript::DelayFunctor, SkyrimScript::DelayFunctor::stackID, BSTSmartPointer, SkyrimVM, TESObjectREFR, SpellItem, Actor, ObjectRefHandle, ActorHandle, a_functor, a_out, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// SkyrimScript::DelayFunctor, SkyrimScript::DelayFunctor::stackID, SkyrimVM, TESObjectREFR, SpellItem, Actor, ObjectRefHandle, ActorHandle, a_functor, a_out, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG returns the handle by value, here it fills a_out and returns it, the form the merged unit skyrim/papyrus/ObjectReference_a44940.h gives the call at 0x2f60c0
 // SkyrimVM::Function9dad40: GUESS(low); a queueing call next to SkyrimVM::QueuePostRenderCall, named as in the merged unit skyrim/papyrus/ObjectReference_a44940.h
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // g_invalidHandle219e55c: GUESS(low); the empty handle value, under the name most merged units give it
 // g_skyrimVM21a36e0: GUESS(low); the name the merged units skyrim_shared/saveload/BGSSaveLoadManager_627590.h and BGSSaveLoadManager_627620.h use
-// VM::refCount, SkyrimScript::DelayFunctor::refCount, SkyrimScript::CastFunctor::spell, SkyrimScript::CastFunctor::source, SkyrimScript::CastFunctor::target, SkyrimScript::CastFunctor::blameActor, SkyrimScript::CastFunctor::vm, BSTSmartPointer::ptr, ObjectRefHandle::value, ActorHandle::value, a_bytes, a_stackID, a_spell, a_source, a_target, a_blameActor, a_blame, a_vm, a_stackId, sourceHandle, targetHandle, functor: GUESS(low)
+// refCount, SkyrimScript::CastFunctor::spell, SkyrimScript::CastFunctor::source, SkyrimScript::CastFunctor::target, SkyrimScript::CastFunctor::blameActor, SkyrimScript::CastFunctor::vm, BSTSmartPointer::ptr, value, a_bytes, a_stackID, a_spell, a_source, a_target, a_blameActor, a_blame, a_vm, a_stackId, sourceHandle, targetHandle, functor: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140800000_e_f4.cpp resembles BSTSmartPointer::~BSTSmartPointer (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
