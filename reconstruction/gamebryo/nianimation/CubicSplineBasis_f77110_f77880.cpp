@@ -6,7 +6,7 @@
 // 0xf77880 CubicSplineBasis_f77110::ComputeBasisWeights
 // CI hash: 0xf77880 ?ComputeBasisWeights@CubicSplineBasis_f77110@@QEAAXMAEAH0@Z
 // Adapted bodies: the function follows the cited one of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-#include "CubicSplineBasis_f77880.h"
+#include "CubicSplineBasis_f77110_f77880.h"
 
 // Computes the weights of the four control points around a time between 0 and 1, and the first and the last index of
 // those points. The knots stand one apart, and the outer ones are repeated so that the curve starts and ends in its
