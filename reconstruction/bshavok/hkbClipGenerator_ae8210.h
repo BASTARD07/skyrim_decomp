@@ -5,11 +5,12 @@
 // animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
 // userData, hkbContext, character, eventQueue, kModeSinglePlay, kModeUserControlled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pingPongBackward: CRASHLOGGER_PDB(59818@2026.10.24)
-// update, activate, activateInternal, checkAtEnd, computeBeginAndEndLocalTime, computeMotion, processCyclicTriggers, processAcyclicTriggers, removeAtAndCopy, timestep, beginLocalTime, endLocalTime, loops, endOfClip, motion, eventQueue, context, Echo, offsetLocalTime, weight, dwdt, scaledTimestep, i, echo, hkMonitorStream, isActivationAllowed, scale, name, end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
+// update, activate, activateInternal, checkAtEnd, computeBeginAndEndLocalTime, computeMotion, processCyclicTriggers, processAcyclicTriggers, removeAtAndCopy, timestep, beginLocalTime, endLocalTime, loops, endOfClip, motion, eventQueue, context, Echo, offsetLocalTime, weight, dwdt, scaledTimestep, i, echo, hkMonitorStream, isActivationAllowed, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
 // hkArray, hkBool, hkRefPtr, hkQsTransform, hkReferencedObject, hkStringPtr, hkbGenerator, TlsGetValue: from bshavok/hkReferencedObject_af3a50.h and the hkBool.h it includes, labelled there
 // hkaDefaultAnimationControl, hkbEventQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NodeListener325bb90, g_nodeListener325bb90: from bshavok/hkbClipGeneratorView_ae85b0.h, labelled there
-// hkTimerCommand, hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerUpdateClip, g_timerEnd, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, current, unk00, unk18, unk80, unk105: GUESS(low)
+// hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
+// g_timerUpdateClip, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, triggerBeginLocalTime, kMinimumPlaybackSpeed, kUserDataActivationPending, unk00, unk08, unk10, unk14, unk0C, unk105: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,43 +20,13 @@
 #include <intrin.h>
 
 #include "bshavok/hkReferencedObject_af3a50.h"
+#include "unmapped/support/hkbWorld_ad98a0.h"
 
 class hkbEventQueue;
 class hkbContext;
 class hkbClipGenerator;
 
-extern std::uint32_t g_hkMonitorStreamTlsIndex;
-extern const char    g_timerUpdateClip[];  // external: 0x19e3638
-extern const char    g_timerEnd[];         // external: 0x19c09c0
-
-// One record of the per-thread timer stream.
-struct hkTimerCommand
-{
-    const char*   name;  // 00
-    std::uint32_t time;  // 08
-};
-static_assert(sizeof(hkTimerCommand) == 0x10, "hkTimerCommand size");
-
-struct hkMonitorStream
-{
-    std::uint8_t    unk00[0x8];  // 00
-    hkTimerCommand* current;     // 08
-    std::uint8_t    unk10[0x8];  // 10
-    hkTimerCommand* end;         // 18
-};
-
-// Adds one timer record, while this thread's stream has room.
-inline void hkTimerCommandAdd(const char* a_name)
-{
-    hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(g_hkMonitorStreamTlsIndex));
-    if (stream.current < stream.end) {
-        hkTimerCommand* command = stream.current;
-        command->name = a_name;
-        // The time stamp is the low half of the processor's counter.
-        command->time = static_cast<std::uint32_t>(__rdtsc());
-        stream.current = command + 1;
-    }
-}
+extern const char g_timerUpdateClip[];  // external: 0x19e3638
 
 // Asked before a clip that was marked for it becomes active.
 class NodeListener325bb90
@@ -99,6 +70,8 @@ public:
     // A clip that stops at its end, and one whose time the user sets.
     static constexpr std::uint8_t kModeSinglePlay = 0;
     static constexpr std::uint8_t kModeUserControlled = 2;
+    // The user data of a clip that still has to be activated by its first update.
+    static constexpr std::uint64_t kUserDataActivationPending = 8;
 
     // One fading copy of the clip.
     struct Echo
@@ -109,13 +82,12 @@ public:
         std::uint32_t unk0C;            // 0C
     };
 
-    // Moves the clip forward by a_timestep, sends the triggers it passes and fades the echoes.
-    void update(const hkbContext& a_context, float a_timestep);  // compared: 0xae8210
-
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
     virtual void activate(const hkbContext& a_context);
+    // Moves the clip forward by a_timestep, sends the triggers it passes and fades the echoes.
+    virtual void update(const hkbContext& a_context, float a_timestep);  // compared: 0xae8210
 
     void activateInternal();  // external: 0xaeb420
     void checkAtEnd();        // external: 0xaeb5c0
@@ -129,7 +101,8 @@ public:
         const hkbContext& a_context);  // external: 0xae9d30
 
     // Takes one echo out and moves the later ones down by one place. hkArrayRemoval::RemoveAtAndCopy does this for the
-    // array of bshavok/hkArray.h, which cannot stand beside the hkArray used here, and its loop counts the bytes down.
+    // array of bshavok/hkArray.h, which cannot stand beside the hkArray used here. The bodies of these two helpers are written
+    // here; the cited sibling only calls a removeAtAndCopy of its array.
     static void removeAtAndCopy(hkArray<Echo>& a_array, std::int32_t a_index)
     {
         --a_array._size;

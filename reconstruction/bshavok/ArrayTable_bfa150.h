@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included headers, community declarations, CrashLogger PDB names 2013 map names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included headers, community declarations, CrashLogger PDB names, 2013 map names and sibling-build symbol names).
 // Code origin: the table copy follows the sibling body cited in the .cpp; the class around it is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // copy, destruct, constructWithArray, oldSize, newSize, copiedSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters are named here
@@ -17,7 +17,8 @@
 // constructor.
 struct IntRow_bfa150 : hkOwningArray<std::int32_t>
 {
-    // forced inline: hot path: the image has this constructor expanded inside the assignment of the table
+    // The body is written here; no source has it.
+    // forced inline: hot path: a small constructor that runs once for every row the table gains
     __forceinline IntRow_bfa150(const IntRow_bfa150& a_other)
     {
         std::int32_t       capacity = a_other._size;
@@ -37,7 +38,7 @@ struct IntRow_bfa150 : hkOwningArray<std::int32_t>
         CopyElements(_data, a_other._data, numElements);
     }
 
-    // forced inline: hot path: as above
+    // forced inline: hot path: one call of a library assignment, made for every row
     __forceinline IntRow_bfa150& operator=(const IntRow_bfa150& a_other)
     {
         Assign(a_other);
@@ -46,13 +47,14 @@ struct IntRow_bfa150 : hkOwningArray<std::int32_t>
 };
 static_assert(sizeof(IntRow_bfa150) == 0x10, "IntRow_bfa150 size");
 
-// The rows. Two merged functions come close. hkArrayResize::Assign does not destroy the rows that are left over, and its
-// CopyElements and ConstructElements stay calls for this element type. The hkArray::assign of
-// bshavok/hkReferencedObject_af3a50.h does the same steps, but its copyConstruct stays a call here.
+// The rows. Two merged functions come close. hkArrayResize::Assign does not destroy the rows that are left over, so it does
+// something else. The hkArray::assign of bshavok/hkReferencedObject_af3a50.h does the same steps, but with it the
+// assignment of the class does not come out as the original has it.
+// The bodies of destruct and constructWithArray are written here: the cited sibling file only calls helpers of these names.
 struct RowTable_bfa150 : hkArray<IntRow_bfa150>
 {
     // Destroys a_count rows, last one first.
-    // forced inline: hot path: a small array helper that the image has expanded inside the assignment of the class
+    // forced inline: hot path: a small array helper with one caller, the assignment below
     static __forceinline void destruct(IntRow_bfa150* a_target, std::int32_t a_count)
     {
         for (std::int32_t i = a_count - 1; i >= 0; --i) {
@@ -77,7 +79,7 @@ struct RowTable_bfa150 : hkArray<IntRow_bfa150>
     }
 
     // Assigns over the rows both tables have, then destroys the rows left over or constructs the missing ones.
-    // forced inline: hot path: the image has it expanded inside the assignment of the class
+    // forced inline: hot path: it is the body of the class assignment, split off to keep that readable
     __forceinline void assign(const RowTable_bfa150& a_other)
     {
         const std::int32_t newSize = a_other._size;

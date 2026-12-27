@@ -18,8 +18,9 @@ namespace
     constexpr int kFailed = -1;
 }
 
-// Starts at the end of the array and keeps a zero behind the last element. The image holds this constructor as a function of its
-// own too, merged in bshavok/hkArrayStreamWriter_aaf460.cpp; here it is expanded.
+// Starts at the end of the array and keeps a zero behind the last element. bshavok/hkArrayStreamWriter_aaf460.cpp defines this
+// constructor as an ordinary function, because the original also has it as one; here the original has it inline, so it is given
+// again. A program with both units needs one inline definition in the header.
 inline hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char>* a_array, ArrayOwnership a_ownership) :
     array(a_array),
     offset(a_array->_size),

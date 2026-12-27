@@ -2,9 +2,10 @@
 // Code origin: adapted from the sibling body cited in the .cpp; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCompiledExpressionSet_b21150: EXE_RTTI STANDIN; a view of hkbCompiledExpressionSet with the functions that read a token
-// hkbCompiledExpressionSet, getNextToken, getNextOperatorToken, getNextNumberToken, getNextFunctionOperatorToken, isNextCharacterOperand, getWithDefault, Token, VARIABLE, OPEN_PAREN, CLOSE_PAREN, COMMA, CHARACTER_PROPERTY, hkStringBuf, hkStringMap, getLength, cString, printf, expression, token, currIndex, varNameToIdMap, characterPropertyNameToIdMap, previousToken, c, scanned, length, name, id, message: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there the members carry the prefix m_
+// hkbCompiledExpressionSet, getNextToken, getNextOperatorToken, getNextNumberToken, getNextFunctionOperatorToken, isNextCharacterOperand, getWithDefault, Token, VARIABLE, OPEN_PAREN, CLOSE_PAREN, COMMA, CHARACTER_PROPERTY, hkStringBuf, hkStringMap, getLength, cString, printf, expression, token, currIndex, varNameToIdMap, characterPropertyNameToIdMap, previousToken, c, scanned, length, name, id, message, strStr, data, type, hkError, kMessageWarning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there the members carry the prefix m_ and kMessageWarning is MESSAGE_WARNING
 // TextBufferaad4d0, hkContainerTempAllocator, getAllocator: from bshavok/hkStringBuf_aad4d0.h, labelled there
-// strStr, data, type, operation, g_operatorCharacters, g_numberCharacters, g_invalidTokenFormat, g_expressionSetSource, hkError, message, g_hkError, a_key, a_default, a_format, a_text, a_part: GUESS(low)
+// hkArrayUtil, kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
+// operation, g_operatorCharacters, g_numberCharacters, g_invalidTokenFormat, g_expressionSetSource, g_hkError, a_key, a_default, a_format, a_text, a_part, kInvalidTokenId, kInvalidTokenLine: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +16,7 @@
 // guess: the place where a_part first stands in a_text, or null.
 const char* strStr(const char* a_text, const char* a_part);  // external: 0xaa5af0
 
-// A string that starts out in storage of its own.
+// A string that starts out in storage of its own. The bodies of the constructor and the destructor are written here.
 class hkStringBuf
 {
 public:
@@ -30,7 +31,7 @@ public:
     {
         string._size = 0;
         if ((string._capacityAndFlags & string.kDontDeallocate) == 0) {
-            hkContainerTempAllocator::getAllocator().BufFree(string._data, string._capacityAndFlags & 0x3FFFFFFF);
+            hkContainerTempAllocator::getAllocator().BufFree(string._data, string._capacityAndFlags & hkArrayUtil::kCapacityMask);
         }
         string._data = nullptr;
         string._capacityAndFlags = string.kDontDeallocate;

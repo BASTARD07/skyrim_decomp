@@ -4,7 +4,7 @@
 // hkbBehaviorClient_1105da0: STANDIN EXE_RTTI; a view of hkbBehaviorClient whose listeners are typed for this function; that the function belongs to this class is inferred from its caller 0x1105490
 // characterId, deformableSkins, rigidSkins: OBSERVED; names and offsets from the image's reflection data
 // hkbCharacterSkinInfo_1105da0, ClientListener1105da0: STANDIN GUESS(low); the message is named after the reflection data at these offsets, the listener's own name is unknown
-// Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Function1105da0, Function1104fb0, a_info, a_client, a_characterId, a_target, a_source, copySkinIds: GUESS(low)
+// Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Function1105da0, Function1104fb0, a_info, a_client, a_characterId, a_target, a_source, copySkinIds, kTextSize, kWarningLine: GUESS(low)
 // hkbClientCharacterState, deformableSkinIds, rigidSkinIds, hkArray_1105bd0, GetCapacity, AllocateStorage, CopyElements, kNotOwnedFlag, g_text1a97ef0, g_sourceFile1a97ec0, kMessageWarning, hkErrStream, g_hkError, hkContainerHeapAllocator, getAllocator, BufFree: from bshavok/hkbBehaviorClient_1105bd0.h and the headers it includes, labelled there
 #pragma once
 

@@ -7,6 +7,7 @@
 // Adapted bodies: hkbClipGenerator::processCyclicTriggers from the sibling file above, CC0-1.0
 #include "hkbClipGenerator_ae9b60.h"
 
+// The CrashLogger PDB has only a placeholder name here, hkbClipGenerator::sub_140A0DBC0; this is the name of the sibling.
 // Sends the part up to the first end of the clip, then each whole round, then the part from the last start.
 // NOTE: original starts each round at local time zero; the sibling starts it at the crop start of the animation control.
 void hkbClipGenerator::processCyclicTriggers(float a_beginLocalTime, float a_endLocalTime, std::int32_t a_loops,
@@ -17,28 +18,28 @@ void hkbClipGenerator::processCyclicTriggers(float a_beginLocalTime, float a_end
         if (a_loops == 0) {
             processCyclicTriggersNoLoop(a_beginLocalTime, a_endLocalTime, atEnd, a_eventQueue, a_context);
         } else {
-            const float startTime = 0.0f;
+            const float roundStartTime = 0.0f;
             const float endTime = GetHkaDefaultAnimationControl_140A0D770();
             if (Functionaea5c0() > 0.0f) {
                 processCyclicTriggersNoLoop(a_beginLocalTime, endTime, true, a_eventQueue, a_context);
             } else {
-                processCyclicTriggersNoLoop(a_beginLocalTime, startTime, true, a_eventQueue, a_context);
+                processCyclicTriggersNoLoop(a_beginLocalTime, roundStartTime, true, a_eventQueue, a_context);
             }
             if (mode == kModePingPong) {
                 pingPongBackward = !pingPongBackward;
             }
             for (std::int32_t i = 1; i < a_loops; i++) {
                 if (Functionaea5c0() > 0.0f) {
-                    processCyclicTriggersNoLoop(startTime, endTime, true, a_eventQueue, a_context);
+                    processCyclicTriggersNoLoop(roundStartTime, endTime, true, a_eventQueue, a_context);
                 } else {
-                    processCyclicTriggersNoLoop(endTime, startTime, true, a_eventQueue, a_context);
+                    processCyclicTriggersNoLoop(endTime, roundStartTime, true, a_eventQueue, a_context);
                 }
                 if (mode == kModePingPong) {
                     pingPongBackward = !pingPongBackward;
                 }
             }
             if (Functionaea5c0() > 0.0f) {
-                processCyclicTriggersNoLoop(startTime, a_endLocalTime, atEnd, a_eventQueue, a_context);
+                processCyclicTriggersNoLoop(roundStartTime, a_endLocalTime, atEnd, a_eventQueue, a_context);
             } else {
                 processCyclicTriggersNoLoop(endTime, a_endLocalTime, atEnd, a_eventQueue, a_context);
             }

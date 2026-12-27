@@ -37,7 +37,9 @@ namespace
 
 // Walks from triangle to triangle, each time through a side that has the point on its outer side; of two such sides the one with the lower
 // orientation is taken. A walk is given up after as many steps as there are triangles, and the next one starts at another triangle.
-// hot path: the sibling forces this search inline too; both functions below hold it expanded
+// NOTE: original leaves the outer loop before it has walked from the last triangle of the mesh; both cited sibling bodies
+// still make that walk.
+// hot path: the sibling forces this search inline too
 __forceinline hkgpTriangulatorType::Location hkgpTriangulatorType::locateVertex(const Edge& a_rootArg, int a_x, int a_y) const
 {
     Edge root = a_rootArg;
@@ -89,6 +91,8 @@ __forceinline hkgpTriangulatorType::Location hkgpTriangulatorType::locateVertex(
     return Location(Location::CYCLE, Edge::null());
 }
 
+// The CrashLogger PDB gives this function and the other locateVertex below a smaller size (0x418 and 0x4DA): its size ends
+// before the switch table that belongs to each of them.
 // The edge the caller knows is right when it starts at the corner; otherwise the corner is looked for by its coordinates.
 hkgpTriangulatorType::Edge hkgpTriangulatorType::locateExistingVertex(const Edge& a_rootArg, const Vertex* a_vertex) const
 {

@@ -7,6 +7,8 @@
 // Adapted bodies: hkbBehaviorGraph::activateWithInternalState, hkLocalBuffer and hkLocalPointerMap from the sibling file above, CC0-1.0
 #include "hkbBehaviorGraph_acedd0.h"
 
+// The CrashLogger PDB has only a placeholder here, hkbBehaviorGraph::sub_1409F2E30, with the graph as its one parameter. The
+// function also takes the context and the saved state, as the sibling declares it and as its body uses them.
 // Looks up the saved states by node number, restores the variables and builds the tables of an active graph.
 // NOTE: original also clears the behaviour of the context at the end; the sibling instead keeps the map of node states there.
 void hkbBehaviorGraph::activateWithInternalState(const hkbContext& a_context, const hkbBehaviorGraphInternalState& a_state)

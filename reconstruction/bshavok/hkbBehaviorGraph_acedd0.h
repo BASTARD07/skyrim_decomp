@@ -8,7 +8,7 @@
 // hkbBehaviorGraphData, variableInfos, hkbVariableValueSet, Copy, hkArray, hkRefPtr, hkContainerHeapAllocator, getAllocator, hkbGenerator, hkMemoryRouter, g_hkMemoryRouterTlsSlot, hkBool: from the included headers, labelled there
 // Cur, End, FirstNonLifoEnd: CRASHLOGGER_PDB(59818@2026.10.24); as bshavok/hkLifoAllocator_aa2ed0.h names them
 // SlabSize, AllocateFromNewSlab, BlockFreeSlow, Insert, ClearAndDeallocate: GUESS(low); as merged units for the same allocator and map name them
-// Uninitialized, destroy, activateNodes, unk00, unk10, elements, numElements, hashModulus, hkbNodeInfoArray, hkbNodeIndexArray, numBytes, block, next, aligned, router: GUESS(low)
+// Uninitialized, destroy, activateNodes, unk00, unk10, elements, numElements, hashModulus, hkbNodeInfoArray, hkbNodeIndexArray, numBytes, block, next, aligned, router, allocateUncounted, a_size: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_8_f4.cpp:326 resembles hkLifoAllocator::fastBlockAlloc (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140230000_7_o2.cpp:339 resembles hkLifoAllocator::fastBlockFree (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -61,6 +61,14 @@ public:
     void*        FirstNonLifoEnd;  // 28
 };
 
+// A block of the given size from the thread's block allocator. It is not counted, so the block does not remember its size;
+// the result may be null. The body is written here; the three classes below that are made with new share it.
+inline void* allocateUncounted(std::size_t a_size) throw()
+{
+    auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+    return router->allocator58->BlockAlloc(static_cast<std::int32_t>(a_size));
+}
+
 // A hash map from numbers to pointers. Its functions are not part of this unit.
 class hkPointerMap
 {
@@ -83,12 +91,7 @@ public:
         destroy();
     }
 
-    // Not counted, so the block does not remember its size; the result may be null.
-    static void* operator new(std::size_t a_size) throw()
-    {
-        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        return router->allocator58->BlockAlloc(static_cast<std::int32_t>(a_size));
-    }
+    static void* operator new(std::size_t a_size) throw() { return allocateUncounted(a_size); }
 
     static std::int32_t getSizeInBytesFor(std::int32_t a_numElements);                        // external: 0xaa6930
     void                init(void* a_buffer, std::int32_t a_numBytes);                        // external: 0xaa69f0
@@ -168,17 +171,17 @@ class hkbNodeInfoArray : public hkArray<void*>
 public:
     hkbNodeInfoArray() : hkArray<void*>(nullptr) {}
 
-    // Not counted, so the block does not remember its size; the result may be null.
-    static void* operator new(std::size_t a_size) throw()
-    {
-        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        return router->allocator58->BlockAlloc(static_cast<std::int32_t>(a_size));
-    }
+    static void* operator new(std::size_t a_size) throw() { return allocateUncounted(a_size); }
 };
 
-// The list of child numbers of the active nodes; a new one is empty.
-class hkbNodeIndexArray : public hkbNodeInfoArray
+// The list of child numbers of the active nodes; a new one is empty. The element type is the one that
+// bshavok/hkbBehaviorGraph_acc7e0.h gives this list.
+class hkbNodeIndexArray : public hkArray<std::int32_t>
 {
+public:
+    hkbNodeIndexArray() : hkArray<std::int32_t>(nullptr) {}
+
+    static void* operator new(std::size_t a_size) throw() { return allocateUncounted(a_size); }
 };
 
 class hkbBehaviorGraph : public hkbGenerator

@@ -1,12 +1,16 @@
 // Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; the public Fallout 4 sibling decompilation; through the included headers, community declarations, CrashLogger PDB names and symbol map names).
 // Code origin: the structure of the sibling body cited in the .cpp; Skyrim compares classes where the sibling reads a type byte.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbBehaviorGraph, hkbStateMachine, hkbEvaluateExpressionModifier: EXE_RTTI STANDIN; views with the members that this function uses
+// hkbBehaviorGraph, hkbStateMachine: EXE_RTTI STANDIN; views with the members that this function uses
 // rootGenerator, states, wildcardTransitions, transitions, g_evaluateExpressionModifierClass, g_stateMachineClass: OBSERVED; names and offsets from the image's reflection data
 // hkbContext, character, behavior: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArray, hkBool, hkOwningArray: from the included headers, labelled there
-// TransitionInfoArray, StateInfo, hkbNodeInfo, hkClass, isSuperClass, hkVtableClassRegistry, getClassFromVirtualInstance, hkBuiltinTypeRegistry, getVtableClassRegistry, g_typeRegistry3260f70: GUESS(low)
-// compileExpressions, compileTransitionExpressions, collectNodes, getClassTypes, Slot0A, a_allStates, node, unk00, unk58, unk68, nodeInfos, context, numNodes, stateMachine, wildcards: GUESS(low)
+// getTransitionsFromAnyState, TransitionInfo, TransitionInfoArray, StateInfo, hkbNodeInfo, hkClass, hkVtableClassRegistry, getClassFromVirtualInstance, hkBuiltinTypeRegistry, getVtableClassRegistry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// isSuperClass: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkClass_ab1720.h
+// g_typeRegistry3260f70: GUESS(low); as in bshavok/FreeFunction_c2c180.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141704c80.cpp:399 (getTransitionsFromAnyState and the classes of the state machine)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141882810.cpp:20 (the class registry and the type registry)
+// compileExpressions, compileTransitionExpressions, collectNodes, getClassTypes, Slot0A, a_allStates, node, unk00, unk58, unk68, nodeInfos, context, numNodes, stateMachine, wildcards, kCollectAllStates, kCollectFewerStates: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -80,10 +84,17 @@ public:
     std::uint8_t unk10[0x40];  // 10
 };
 
+// One transition; only its size is used here. bshavok/hkbStateMachine_adf9e0.h has members of it.
+struct TransitionInfo
+{
+    std::uint8_t unk00[0x48];  // 00
+};
+static_assert(sizeof(TransitionInfo) == 0x48, "TransitionInfo size");
+
 struct TransitionInfoArray
 {
-    std::uint8_t   unk00[0x10];  // 00
-    hkArray<void*> transitions;  // 10
+    std::uint8_t            unk00[0x10];  // 00
+    hkArray<TransitionInfo> transitions;  // 10
 };
 
 struct StateInfo
@@ -95,6 +106,15 @@ struct StateInfo
 class hkbStateMachine : public hkbNode
 {
 public:
+    // The transitions that can start in every state; null when the machine has none.
+    hkArray<TransitionInfo>* getTransitionsFromAnyState() const
+    {
+        if (!wildcardTransitions) {
+            return nullptr;
+        }
+        return &wildcardTransitions->transitions;
+    }
+
     std::uint8_t         unk08[0x88];          // 08
     hkArray<StateInfo*>  states;               // 90
     TransitionInfoArray* wildcardTransitions;  // A0
@@ -102,7 +122,7 @@ public:
 static_assert(offsetof(hkbStateMachine, wildcardTransitions) == 0xA0, "wildcardTransitions offset");
 
 // guess: prepares the conditions of a list of transitions.
-void compileTransitionExpressions(const hkbContext& a_context, hkArray<void*>& a_transitions);  // external: 0xb2d810
+void compileTransitionExpressions(const hkbContext& a_context, hkArray<TransitionInfo>& a_transitions);  // external: 0xb2d810
 
 // What the graph records about one of its nodes.
 struct hkbNodeInfo

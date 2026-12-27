@@ -55,8 +55,9 @@ public:
 
 private:
     // Copies whole words, first to last; the length is in bytes. hkArrayRemoval of bshavok/hkArrayRemoval.h is not used:
-    // its RemoveAtAndCopy copies element by element (another size of function here), and its CopyForward counts the
-    // bytes down, which gives another loop.
+    // its RemoveAtAndCopy copies element by element and its CopyForward runs its loop another way, so neither reproduces
+    // this function. The bodies of the four helpers below are written here; the cited sibling only calls removeAt and
+    // removeAtAndCopy of its array.
     template <class T>
     static void copyWords(T* a_to, const T* a_from, int a_numBytes)
     {

@@ -5,7 +5,8 @@
 // hkgpMesh, flipPartOrientation, bindEdgeList, m_convexHull, m_hasErrors, m_hasPerVertexNormals, hkgpConvexHull: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkgpMeshBase, Triangle, Edge: from bshavok/hkgpMeshBase.h, labelled there
 // ContainerArray: from bshavok/ContainerArray.h, labelled there
-// ElementList, m_firstPool, m_used, m_numUsed, m_uid, m_triangles, unk00, unk40, a_id, a_edges: GUESS(low)
+// m_firstPool, m_used, m_numUsed, m_uid: from bshavok/hkgpAbstractMeshDefinitions_1152240.h, labelled there
+// ElementList, m_triangles, unk00, unk40, a_id, a_edges: GUESS(low)
 #pragma once
 
 #include <cstddef>

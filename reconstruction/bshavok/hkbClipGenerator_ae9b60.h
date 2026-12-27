@@ -5,10 +5,10 @@
 // animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
 // kModePingPong: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pingPongBackward: CRASHLOGGER_PDB(59818@2026.10.24)
-// processCyclicTriggers, processCyclicTriggersNoLoop, beginLocalTime, endLocalTime, loops, eventQueue, context, endInclusive, endTime, startTime, hkbEventQueue, hkbContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
+// processCyclicTriggers, processCyclicTriggersNoLoop, beginLocalTime, endLocalTime, loops, eventQueue, context, endInclusive, endTime, hkbEventQueue, hkbContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
 // GetHkaDefaultAnimationControl_140A0D770, Functionaea5c0: from bshavok/hkbClipGenerator_ae9710.h, labelled there
 // hkbGenerator, hkBool, hkRefPtr, hkArray, hkbClipTriggerArray: from the included headers, labelled there
-// a_beginLocalTime, a_endLocalTime, a_loops, a_eventQueue, a_context, a_endInclusive, wasBackward, unk105: GUESS(low)
+// wasBackward, roundStartTime, unk105: GUESS(low)
 #pragma once
 
 #include <cstddef>

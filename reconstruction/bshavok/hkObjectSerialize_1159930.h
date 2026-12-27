@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141a90000_b_f4.cpp:236
 // hkObjectSerialize, writeObject, hkDisplaySerializeOStream, hkOArchive, hkStructureLayout, LayoutRules, pointerSize, littleEndian, reusePadding, emptyBaseOptimization, m_rules, hkClass, hasVtable, hkVtableClassRegistry, getClass, GlobalFixup, fromOffset, data, klass, hkPlatformObjectWriter, Cache, hkObjectCopier, ObjectCopierFlagBits, CopierFlags, hkFlags, get, hkPointerMap, hasKey, insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// outStream, preObjectToken, writtenObjects, writePacketSize, recur, writeClass, classRegistry, cache, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here, as do data and klass
 // m_elem, m_numElems, m_hashMod: CRASHLOGGER_PDB(59818@2026.10.24); the members of hkMapBase, as bshavok/hkMapBase_b71400.h has them
 // hkArrayStreamWriter, hkStreamWriter, hkMemoryAllocator, hkArray, hkBool: from the included headers, labelled there
 // g_vtableClasses3270910, registerVtable, Write8u, Write32, writeRaw, g_class325b1b0: GUESS(low); as bshavok/hkBuiltinTypeRegistry_b2e7a0.h, hkRemoteObjectProcess_11241f0.h, hkObjectCopierFixup_b31c20.h and ClassCache_cb9f30.h name them
 // findKey, Pair, key, value: from bshavok/hkMapBase_b71400.h; m_storage: from bshavok/hkClass_ab1660.h, labelled there
-// g_win32Rules19e62c0, Unk01, Unk02, Bits, Storage, K, V, a_outStream, a_preObjectToken, a_data, a_klass, a_writtenObjects, a_writePacketSize, a_recur, a_writeClass, a_classRegistry, a_cache, a_flags, a_rules, a_value, a_size, a_vtable, a_class, a_object, a_key, a_allocator, a_stream, a_layout, a_dataId, a_fixups: GUESS(low)
+// g_win32Rules19e62c0, Unk01, Unk02, Bits, Storage, K, V, a_rules, a_value, a_size, a_vtable, a_class, a_object, a_key, a_allocator, a_stream, a_layout, a_dataId, a_fixups: GUESS(low)
 #pragma once
 
 #include <cstddef>

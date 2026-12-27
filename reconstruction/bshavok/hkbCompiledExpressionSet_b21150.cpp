@@ -4,10 +4,20 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // Recipe reason: Havok was built with the older compiler and without exception handling.
 // 0xb21150 hkbCompiledExpressionSet_b21150::getNextToken
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141a60000_4_f4.cpp:1
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141a60000_4_f4.cpp:40
 // Adapted bodies: hkbCompiledExpressionSet::getNextToken from the sibling file above, CC0-1.0
 #include "hkbCompiledExpressionSet_b21150.h"
 
+namespace
+{
+    // How an unknown name is reported: the kind of message, its number and the source line.
+    constexpr std::int32_t kMessageWarning = 1;
+    constexpr std::int32_t kInvalidTokenId = 0x6A4F2A8C;
+    constexpr std::int32_t kInvalidTokenLine = 872;
+}
+
+// The CrashLogger PDB has only a placeholder name here, hkbCompiledExpressionSet::sub_140A451B0; this is the name of the
+// sibling, on a class whose suffix marks a partial view.
 // Reads the token at a_currIndex and moves the index behind it. False at the end of the text and for an unknown name.
 bool hkbCompiledExpressionSet_b21150::getNextToken(const hkStringBuf& a_expression, Token& a_token, std::int32_t& a_currIndex,
     hkStringMap* a_varNameToIdMap, hkStringMap* a_characterPropertyNameToIdMap, const Token& a_previousToken)
@@ -56,7 +66,7 @@ bool hkbCompiledExpressionSet_b21150::getNextToken(const hkStringBuf& a_expressi
                     a_token.data = -1.0f;
                     hkStringBuf message;
                     message.printf(g_invalidTokenFormat, name.cString(), a_expression.cString());
-                    g_hkError->message(1, 0x6A4F2A8C, message.cString(), g_expressionSetSource, 872);
+                    g_hkError->message(kMessageWarning, kInvalidTokenId, message.cString(), g_expressionSetSource, kInvalidTokenLine);
                     return false;
                 }
             }
