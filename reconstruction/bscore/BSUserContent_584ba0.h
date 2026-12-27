@@ -76,7 +76,7 @@ namespace BSPlatform
     static_assert(sizeof(UserContentTail) == 0x50, "UserContentTail size");
 
     // What the two arrays of shared pointers in a piece of user content point to. Only the pointers are copied, so both are just named here.
-    // They are two classes: the copy assignment at 0x125f640 copies the two arrays with two functions (0x1262160 and 0x1262410).
+    // That they are two classes and not one is a guess.
     class ContentObject1B0;
     class ContentObject228;
 
@@ -141,7 +141,7 @@ namespace BSPlatform
         std::shared_ptr<void> unk190;                                   // 190
         std::shared_ptr<void> unk1A0;                                   // 1A0
         BSTArray<std::shared_ptr<ContentObject1B0>, BSTArrayHeapAllocator> unk1B0;  // 1B0
-        BSTArray<float, BSTArrayHeapAllocator> unk1C8;                  // 1C8; not the type of unk210: 0x125f640 copies them with two functions (0x12626c0 and 0x1262870)
+        BSTArray<float, BSTArrayHeapAllocator> unk1C8;                  // 1C8; guess: numbers of another type than those of unk210
         BSTArray<BSString, BSTArrayHeapAllocator> unk1E0;               // 1E0
         BSTArray<TextPair, BSTArrayHeapAllocator> unk1F8;               // 1F8
         BSTArray<std::uint32_t, BSTArrayHeapAllocator> unk210;          // 210; guess: that this array has the whole numbers and unk1C8 the floats
