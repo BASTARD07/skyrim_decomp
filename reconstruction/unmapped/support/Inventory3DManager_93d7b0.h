@@ -116,7 +116,7 @@ class Inventory3DManager
 {
 public:
     Inventory3DManager();  // compared: 0x93d7b0
-    // Starts the change between the far and the near view of the item model; true when it did.
+    // guess: starts the change between the far and the near view of the item model; true when it did.
     bool ToggleItemZoom();  // callee at 0x93e2a0
 
     Inventory3DPoint3     itemPosCopy;         // 014

@@ -5,7 +5,7 @@
 // IMenu, IMenu::uiMovie, GPtr, GPtr::_ptr, FxDelegateHandler, GFxMovieView: from skyrim/interface/IMenu.h, labelled there
 // FxDelegateArgs, FxDelegateArgs::GetHandler, FxDelegateArgs::operator[], FxResponseArgs, FxResponseArgsBase, Function117a9d0, GFxValue, GFxValue::_type, GFxValue::_value, GFxValue::ValueUnion, number: from skyrim/interface/FxDelegateArgs_924f20.h and skyrim/interface/GFxValue_918c30.h, labelled there
 // Inventory3DManager, Inventory3DManager::zoomDistance, Inventory3DManager::zoomProgress, Inventory3DManager::ToggleItemZoom, g_inventory3DManager: from unmapped/support/Inventory3DManager_93d7b0.h, labelled there
-// Function901a30, Function911ac0, Function92fd90, Function944b60, a_callArgs, a_lhs, a_rhs, menu, direction, responseArgs: GUESS(low)
+// Function901a30, Function911ac0, Function92fd90, Function944b60, a_callArgs, a_lhs, a_rhs, menu, direction, responseArgs, g_string196f5a8: GUESS(low)
 #pragma once
 
 #include "skyrim/interface/FxDelegateArgs_924f20.h"
@@ -13,7 +13,9 @@
 #include "skyrim/interface/IMenu.h"
 #include "unmapped/support/Inventory3DManager_93d7b0.h"
 
-// Whether two numbers that scripts hand over are the same value.
+extern const char g_string196f5a8[];  // external: 0x196f5a8; the name of a function of the movie
+
+// Whether two values that scripts hand over have the same type and number.
 inline bool operator==(const GFxValue& a_lhs, const GFxValue& a_rhs)
 {
     return a_lhs._type == a_rhs._type && a_lhs._value.number == a_rhs._value.number;

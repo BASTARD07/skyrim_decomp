@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations; Fallout 4 sibling decompilation, a resemblance line only).
+// Source exposure: mixed (the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -12,8 +12,6 @@
 // BNETRequester::QueueStringList, BNETRequester::QueueEntitlementList, BNETRequester::QueueModList, BNETRequester::QueueCreationList, BNETRequester::QueueModResponse, BNETRequester::QueueCreationResponse, BNETRequester::QueueCollectionResponse, BNETRequester::QueueBundlePreviewResponse: GUESS(low); no symbol names them, each queues the response its name mentions
 // a_unk00, a_name: GUESS(low)
 // Entitlement_5fbbc0, Content_5fbd30: GUESS(low); the elements of the lists, never defined here
-// BNETRequester::Function5f4380, a_kind, a_contentId, a_request: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -126,10 +124,6 @@ public:
         void*             unk08;  // 08
         BSCriticalSection lock;   // 10
     };
-
-    // Sends a request of one kind for one piece of content; a_request is the platform function that carries it out.
-    template <class T>
-    std::int64_t Function5f4380(std::uint32_t a_kind, const char* a_contentId, T a_request);  // callee at 0x5f4380
 
     void QueueStringList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items);         // compared: 0x5f8e60
     void QueueEntitlementList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<Entitlement_5fbbc0>& a_items);  // compared: 0x5f9000

@@ -24,7 +24,7 @@ void Function901a30(const FxDelegateArgs& a_callArgs)
         (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
             g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, g_string196f5a8, responseArgs);
     }
 }
 
@@ -39,7 +39,7 @@ void Function911ac0(const FxDelegateArgs& a_callArgs)
         (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
             g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, g_string196f5a8, responseArgs);
     }
 }
 
@@ -54,7 +54,7 @@ void Function92fd90(const FxDelegateArgs& a_callArgs)
         (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
             g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, g_string196f5a8, responseArgs);
     }
 }
 
@@ -69,6 +69,6 @@ void Function944b60(const FxDelegateArgs& a_callArgs)
         (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
             g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, g_string196f5a8, responseArgs);
     }
 }
