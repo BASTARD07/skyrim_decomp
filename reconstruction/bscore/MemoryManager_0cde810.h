@@ -1,12 +1,13 @@
 // Source exposure: mixed (community declarations, pinned image listing, CrashLogger PDB names, and sibling allocation-context guard).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the allocation-context guard is adapted from the sibling keyed below.
-// Adapted bodies: AutoMemContext::AutoMemContext and AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
+// Adapted bodies: AutoMemContext::AutoMemContext and AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0); AutoMemContext::AutoMemContext also resembles momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp (CC0-1.0), which was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp resembles AutoMemContext::AutoMemContext (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MemoryManager, EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // IMemoryHeap, BSSmallBlockAllocator, CompactingStore, Store, ThreadScrapHeap, initialized, numHeaps, numPhysicalHeaps, heaps, allowOtherContextAllocs, heapsByContext, threadScrapHeap, physicalHeaps, bigAllocHeap, emergencyHeap, smallBlockAllocator, compactingStore, externalHavokAllocator, specialHeaps, allowPoolUse, sysAllocBytes, mallocBytes, mainThreadMemoryProblemPassSignal, alignmentForPools, failedAllocationSize, numMemoryProblemPassesRun, defaultHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_self, a_state, g_memoryContext_tls_0x768, a_context, _saved, g_memoryManagerInitTls, g_memoryManagerRegistry, g_memoryManagerRegistryPtr, g_memoryErrorText, g_memoryErrorTitle, BSThreadEvent_Initialize, InitializeHeaps, InitializePool, InitializeSubsystems: GUESS(low)
+// a_state, g_memoryContext_tls_0x768, a_context, _saved, g_memoryManagerInitTls, g_memoryManagerRegistry, g_memoryManagerRegistryPtr, g_memoryErrorText, g_memoryErrorTitle, BSThreadEvent_Initialize, InitializeHeaps, InitializePool, InitializeSubsystems: GUESS(low)
 // MEMORYSTATUSEX, GlobalMemoryStatusEx, Sleep, MessageBoxA, exit: OBSERVED
 #pragma once
 
@@ -79,7 +80,7 @@ class MemoryManager
 public:
     struct ThreadScrapHeap;
 
-    static void EnsureInit(MemoryManager* a_self, std::uint32_t* a_state);
+    void EnsureInit(std::uint32_t* a_state);
 
     void InitializeHeaps();
     void InitializePool();
