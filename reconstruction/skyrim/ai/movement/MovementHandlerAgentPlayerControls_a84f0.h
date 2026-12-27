@@ -4,7 +4,7 @@
 // Adapted bodies: the form of the compared initialiser, from the merged unit 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp)
 // MovementHandlerAgentPlayerControls: EXE_RTTI
 // MovementHandlerAgentPlayerControls::QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission); named as in the merged unit of this accessor
-// kPlayerControlsAgentType: GUESS(low) name; OBSERVED value, the number the pinned image passes when it registers this agent
+// kPlayerControlsAgentType: GUESS(low) OBSERVED; the name is a guess, the value is the number the pinned image passes when it registers this agent
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
