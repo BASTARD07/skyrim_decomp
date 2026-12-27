@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,31 +28,33 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9965374b0fc2c0ccee4be48d7ece16263c1219107b28d45a8502115002f0a21b",
+        "object_sha256": "74038fda3b31567f2d80165a47aee3b443399b18e5169ec0b9cd701d3becbd32",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/leaves/ScopedCtx_147420.h",
           "reconstruction/skyrim_shared/audio/BGSImpactDataSet_31e1e0.cpp",
           "reconstruction/skyrim_shared/audio/BGSImpactDataSet_31e1e0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8bc50d58b948e96dc7eab03e568614ec16f6d3bf",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52007395494,
+    "run_id": 52058604022,
     "rva": "0x31e1e0",
     "schema": 2,
-    "source_sha256": "91059e1d5a0bbd7f4ea0c4d256cf99e7e6168f8bf88503b45f5119b4874f8437",
+    "source_sha256": "148073f70e5079cdd2551521e13637f7c4f0a3519799de19fd075489302e3ee0",
     "status": "pass",
     "symbols": [
       "?CreateDefaultImpactDataSet@BGSImpactDataSet@@SAXXZ"
@@ -97,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "4696aba3f2917cf73b5fa45df449a546cb24272b71e065aca3203eb2546215ff",
           "code_sections": 3,
-          "object_sha256": "9965374b0fc2c0ccee4be48d7ece16263c1219107b28d45a8502115002f0a21b"
+          "object_sha256": "74038fda3b31567f2d80165a47aee3b443399b18e5169ec0b9cd701d3becbd32"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/audio/BGSImpactDataSet_31e1e0.cpp",
-          "source_revision": "91059e1d5a0bbd7f4ea0c4d256cf99e7e6168f8bf88503b45f5119b4874f8437"
+          "source_revision": "148073f70e5079cdd2551521e13637f7c4f0a3519799de19fd075489302e3ee0"
         },
         "symbol_map_sha256": "2653b56361d01533eeb76b566174ac1d1b4007c9c272d006ea3877c02dfbc392",
         "target": {
@@ -202,13 +204,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/audio/BGSImpactDataSet_31e1e0.cpp",
-    "digest": "91059e1d5a0bbd7f4ea0c4d256cf99e7e6168f8bf88503b45f5119b4874f8437",
+    "digest": "148073f70e5079cdd2551521e13637f7c4f0a3519799de19fd075489302e3ee0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/leaves/ScopedCtx_147420.h",
       "reconstruction/skyrim_shared/audio/BGSImpactDataSet_31e1e0.cpp",
       "reconstruction/skyrim_shared/audio/BGSImpactDataSet_31e1e0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },

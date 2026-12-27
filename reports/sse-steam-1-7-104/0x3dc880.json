@@ -28,18 +28,19 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0dd5bc9a2cc904e3b4dbd5e99cdbca2ef3c1b92a1242ff37edbf77b850f82b8e",
+        "object_sha256": "61b26ab793c04b45f516abce4f546790a7e00489b9d330e156e4a628bca07852",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/quest/AliasReferenceTable_3dc880.cpp",
           "reconstruction/skyrim_shared/quest/AliasReferenceTable_3dc880.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bb9d43581454ab08f5b697db22b8f34556f904f",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d1cc08ce3dd557054346c9e81ae387e655c487fe",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52048440944,
+    "run_id": 52058604022,
     "rva": "0x3dc880",
     "schema": 2,
-    "source_sha256": "da356e5531da5cd9f76bb327ed79cb6ac8eb4d6af24c826ecb7bc0f71e1ca367",
+    "source_sha256": "ae5e15c5f0c6173661c389c874aa3ce9028f8deba2511fba806cad2d8ee807bb",
     "status": "pass",
     "symbols": [
       "??$ForEachImpl@VAliasReferenceSaver@@@AliasReferenceTable@@QEBA?AW4ForEachResult@BSContainer@@AEAVAliasReferenceSaver@@@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "eb3f34abcdef9172643dca5749614f18a15dc48a1792ad8268eacda6cbd55ebf",
           "code_sections": 3,
-          "object_sha256": "0dd5bc9a2cc904e3b4dbd5e99cdbca2ef3c1b92a1242ff37edbf77b850f82b8e"
+          "object_sha256": "61b26ab793c04b45f516abce4f546790a7e00489b9d330e156e4a628bca07852"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/AliasReferenceTable_3dc880.cpp",
-          "source_revision": "da356e5531da5cd9f76bb327ed79cb6ac8eb4d6af24c826ecb7bc0f71e1ca367"
+          "source_revision": "ae5e15c5f0c6173661c389c874aa3ce9028f8deba2511fba806cad2d8ee807bb"
         },
         "symbol_map_sha256": "b6d167f4d7d1284522d56a13c2df5d448344cfe0a9c0c8afd0f60eb86ff5fc87",
         "target": {
@@ -207,11 +208,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/AliasReferenceTable_3dc880.cpp",
-    "digest": "da356e5531da5cd9f76bb327ed79cb6ac8eb4d6af24c826ecb7bc0f71e1ca367",
+    "digest": "ae5e15c5f0c6173661c389c874aa3ce9028f8deba2511fba806cad2d8ee807bb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/quest/AliasReferenceTable_3dc880.cpp",
       "reconstruction/skyrim_shared/quest/AliasReferenceTable_3dc880.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },
