@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, skyrim_shared/tempeffects/BSTempEffect.h, labelled there).
+// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the included skyrim_shared/tempeffects/BSTempEffect.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)

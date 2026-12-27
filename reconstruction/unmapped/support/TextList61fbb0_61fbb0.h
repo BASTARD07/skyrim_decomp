@@ -3,9 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing
 // 0x61fbb0 TextList61fbb0::SaveGame
 // BSFixedString, value: from bscore/BSFixedString.h, labelled there
-// BSTArray, operator[]: from bscore/BSTArray_301750.h, labelled there
+// BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // BGSSaveGameBuffer, SaveDataEndian, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveGameBuffer::WriteTo639990, unk00, BGSSaveGameBuffer::SaveText639b90, TextList61fbb0, TextList61fbb0::SaveGame, texts, GetText, a_elemSize, a_flags, a_text, a_target, a_buf: GUESS(low)
+// BGSSaveGameBuffer::WriteTo639990, unk00, BGSSaveGameBuffer::SaveText639b90, TextList61fbb0, TextList61fbb0::SaveGame, texts, GetText, a_elemSize, a_flags, a_text, a_target, a_buf, buffer, count, i: GUESS(low)
 #pragma once
 
 #include <cstddef>

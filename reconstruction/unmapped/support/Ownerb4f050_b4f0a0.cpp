@@ -1,4 +1,4 @@
-// Source exposure: mixed (Ownerb4f050_b4f0a0.h, labelled there; bshavok/PartitionSort10f8a80.h; the pinned image listing).
+// Source exposure: mixed (Ownerb4f050_b4f0a0.h, labelled there; the accepted PartitionSort10f8a80 sort; the pinned image listing).
 // Code origin: adapted from the accepted PartitionSort10f8a80.h; the adapted body is named below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json

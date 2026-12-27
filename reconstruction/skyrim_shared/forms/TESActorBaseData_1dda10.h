@@ -1,13 +1,13 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the included bscore/BSTArray_301750.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilation code; the pinned image listing; the included bscore/BSTArray_301750.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing, except the adapted body named below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
 // Adapted bodies: GetArraySize is treated as adapted; the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0) has a body of the same shape.
 // 0x1dda10 TESActorBaseData::SaveGame
-// BSTArray, operator[]: from bscore/BSTArray_301750.h, labelled there
+// BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // TESActorBaseData, ACTOR_BASE_DATA, actorData, factions, FACTION_RANK, faction, rank, TESForm, TESFaction, BGSSaveFormBuffer, BGSSaveGameBuffer, SaveDataEndian, unk18, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetArraySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size is a parameter of its own here
-// SaveForm, WriteCount639cd0, GetChangedFlags, HasFlagBit, unk00, unk28, a_elemSize, a_flags, a_form, a_count, a_array, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::SaveGame, changedFlags, a_buf: GUESS(low)
+// SaveForm, WriteCount639cd0, GetChangedFlags, HasFlagBit, unk00, unk28, a_elemSize, a_flags, a_form, a_count, a_array, a_bit, kActorBaseDataBit, kFactionsBit, TESActorBaseData::SaveGame, changedFlags, a_buf, count, entry, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,6 +27,7 @@ public:
     std::uint8_t unk00[0x18];  // 00
 };
 
+// Packed as CommonLibSSE-NG declares ACTOR_BASE_DATA: the function saves sizeof(ACTOR_BASE_DATA) bytes of it in one call.
 #pragma pack(push, 1)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
@@ -79,6 +80,7 @@ public:
     BSTArray<FACTION_RANK> factions;     // 40
 };
 
+// Tests one bit of a flag word.
 inline bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;

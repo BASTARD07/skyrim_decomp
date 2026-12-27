@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the included bscore/BSTArray_301750.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling decompilation code; the pinned image listing; the included bscore/BSTArray_301750.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing, except the adapted body named below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
 // Adapted bodies: GetArraySize is treated as adapted; the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0) has a body of the same shape.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

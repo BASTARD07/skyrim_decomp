@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_301750.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling decompilation code; the pinned image listing; the project's published draft drafts/sse-steam-1-7-104/3d1b30.cpp; the included bscore/BSReadWriteLock.h, bscore/BSSimpleList_183cb0.h, bscore/BSTArray_301750.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the draft drafts/sse-steam-1-7-104/3d1b30.cpp of the contributor alphatech-development; the hash-table walk follows the shape of this project's unit bsscript/SkyrimVM_9e5370.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_a_o2.cpp:79 (CC0-1.0; GetArraySize)
@@ -72,6 +72,7 @@ public:
 static_assert(offsetof(BGSSaveFormBuffer, changedFlags) == 0x1B, "change flags offset");
 static_assert(sizeof(BGSSaveFormBuffer) == 0x30, "save form buffer size");
 
+// Tests one bit of a flag word.
 inline bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
@@ -166,11 +167,15 @@ static_assert(sizeof(AliasFormEntry) == 0x18, "alias form entry size");
 class AliasFormTable {
 public:
     struct Iterator {
+        // Stands at no entry.
         Iterator() : current(nullptr), last(nullptr) {}
+        // Stands at a_current and stops before a_last.
         Iterator(AliasFormEntry* a_current, AliasFormEntry* a_last) : current(a_current), last(a_last) {}
 
         bool operator!=(const Iterator& a_other) const { return current != a_other.current; }
+        // The entry it stands at.
         AliasFormEntry& operator*() const { return *current; }
+        // Moves to the next occupied entry.
         Iterator& operator++()
         {
             do {
@@ -183,11 +188,13 @@ public:
         AliasFormEntry* last;
     };
 
+    // The number of occupied entries.
     std::uint32_t size() const
     {
         return capacity - freeCount;
     }
 
+    // The first entry that is in use, or the end of the block.
     static AliasFormEntry* FirstOccupied(AliasFormEntry* a_start, AliasFormEntry* a_last)
     {
         bool occupied = false;
@@ -202,6 +209,7 @@ public:
         return current;
     }
 
+    // Stands at the first occupied entry.
     Iterator begin() const
     {
         Iterator first;
@@ -212,6 +220,7 @@ public:
         return first;
     }
 
+    // Stands behind the last entry.
     Iterator end() const
     {
         if (AliasFormEntry* start = entries) {
@@ -221,6 +230,7 @@ public:
         return Iterator();
     }
 
+    // Calls a_functor with the key and the value of every occupied entry.
     template <class Visitor>
     void ForEach(Visitor a_visit) const
     {

@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // GASColorTransformProto, GASColorTransformProto::GASColorTransformProto: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // ColorTransformObjectda4830, colorTransform, IntegerValueda4830, IntegerValueda4830::Fields, value, fields, type, unk04, integer, kInteger, kColorTransformFunctionFlags, kColorTransformMemberFlags, g_functions1a31240: GUESS(low) STANDIN
-// a_context, a_prototype, a_constructor, a_integer: GUESS(low)
-// g_text1a31680, g_text1a31690, g_text1a316a0, g_text1a316b0, g_text1a316c0, g_text1a316d0, g_text1a316e0, g_text1a316f0, g_text1a316fc: from thirdparty/scaleform/GASColorTransformTexts.h, labelled there
+// g_text1a31680, g_text1a31690, g_text1a316a0, g_text1a316b0, g_text1a316c0, g_text1a316d0, g_text1a316e0, g_text1a316f0, g_text1a316fc, a_context, a_prototype, a_constructor, a_integer: GUESS(low)
 // Cxformd6dcf0: from unmapped/support/Cxformd6dcf0.h; labelled there
 // Adapted bodies: the constructor of the prototype object follows GASPointProto::GASPointProto of thirdparty/scaleform/GASPointProto_daeb20.cpp (pull request 4577 at 5a0fb00bf7, same contributor, CC0-1.0), which follows BuiltinPrototype of the merged thirdparty/scaleform/ScriptClassSetup.h (CC0-1.0); ColorTransformObjectda4830 follows PointObjectdaeb20 of the header beside it; IntegerValueda4830 is IntegerValuedaeb20 of the same header
 #pragma once
@@ -13,12 +12,21 @@
 #include <cstdint>
 
 #include "../../unmapped/support/Cxformd6dcf0.h"
-#include "GASColorTransformTexts.h"
 #include "ScriptClassSetup.h"
 
 // The functions of the prototype object.
 extern const NameFunction g_functions1a31240[];
 
+// The names of the members that the prototype object gets besides its functions.
+extern const char g_text1a31680[14];
+extern const char g_text1a31690[16];
+extern const char g_text1a316a0[15];
+extern const char g_text1a316b0[16];
+extern const char g_text1a316c0[10];
+extern const char g_text1a316d0[12];
+extern const char g_text1a316e0[11];
+extern const char g_text1a316f0[12];
+extern const char g_text1a316fc[4];
 
 // The property bits of the functions and of the extra members of this prototype object.
 constexpr std::uint8_t kColorTransformFunctionFlags = 6;

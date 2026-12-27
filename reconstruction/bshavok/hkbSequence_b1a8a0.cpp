@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// Recipe reason: Havok is built with the older compiler and without exceptions.
 // 0xb1a8a0 hkbSequence::setInternalState
 // CI hash: 0xb1a8a0 ?setInternalState@hkbSequence@@QEAAXAEBVhkReferencedObject@@@Z
 // Adapted bodies: none.
@@ -14,6 +13,7 @@
 
 #include "HavokArrayCopy.h"
 
+// Takes over where the sequence had got to from the state object.
 void hkbSequence::setInternalState(const hkReferencedObject& a_state)
 {
     const hkbSequenceInternalState& state = static_cast<const hkbSequenceInternalState&>(a_state);

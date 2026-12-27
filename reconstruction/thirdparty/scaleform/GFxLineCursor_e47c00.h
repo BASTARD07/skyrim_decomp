@@ -8,6 +8,8 @@
 // ScriptBinding_e47b20, FormatIterator, GlyphInserter, GFxNamedFont, CompositionStringBase, GPtr, arSrc: from GFxLineCursor_e47e10.h, labelled there
 #pragma once
 
+#include <cstddef>
+
 #include "GFxLineCursor_e47e10.h"
 
 namespace Scaleform
