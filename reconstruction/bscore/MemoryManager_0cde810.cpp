@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the allocation-context guard is adapted from the sibling keyed in the header.
 // 0xcde810 MemoryManager::EnsureInit
-// CI hash: 0xcde810 ?EnsureInit@MemoryManager@@SAXPEAV1@PEAI@Z
-// Adapted bodies: AutoMemContext::AutoMemContext and AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
+// CI hash: 0xcde810 ?EnsureInit@MemoryManager@@QEAAXPEAI@Z
+// Adapted bodies: AutoMemContext::AutoMemContext and AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0); AutoMemContext::AutoMemContext also resembles momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp (CC0-1.0), which was not opened while drafting and nothing was adapted from it.
 #include "MemoryManager_0cde810.h"
 
 #include <intrin.h>
 
 // Initializes the process-wide memory manager once across threads.
-void MemoryManager::EnsureInit(MemoryManager* a_self, std::uint32_t* a_state)
+void MemoryManager::EnsureInit(std::uint32_t* a_state)
 {
     if (g_memoryManagerInitTls != 0)
     {
@@ -21,26 +21,26 @@ void MemoryManager::EnsureInit(MemoryManager* a_self, std::uint32_t* a_state)
     {
         g_memoryManagerInitTls = 1;
 
-        a_self->initialized = false;
-        a_self->numHeaps = 0;
-        a_self->numPhysicalHeaps = 0;
-        a_self->heaps = nullptr;
-        a_self->allowOtherContextAllocs = nullptr;
-        a_self->threadScrapHeap = nullptr;
-        a_self->physicalHeaps = nullptr;
-        a_self->bigAllocHeap = nullptr;
-        a_self->emergencyHeap = nullptr;
-        a_self->smallBlockAllocator = nullptr;
-        a_self->compactingStore = nullptr;
-        a_self->externalHavokAllocator = nullptr;
-        a_self->specialHeaps = true;
-        a_self->allowPoolUse = true;
-        a_self->mallocBytes = 0;
-        a_self->mainThreadMemoryProblemPassSignal = 0;
-        a_self->alignmentForPools = 4;
-        a_self->failedAllocationSize = 0;
-        a_self->numMemoryProblemPassesRun = 0;
-        a_self->defaultHeap = nullptr;
+        initialized = false;
+        numHeaps = 0;
+        numPhysicalHeaps = 0;
+        heaps = nullptr;
+        allowOtherContextAllocs = nullptr;
+        threadScrapHeap = nullptr;
+        physicalHeaps = nullptr;
+        bigAllocHeap = nullptr;
+        emergencyHeap = nullptr;
+        smallBlockAllocator = nullptr;
+        compactingStore = nullptr;
+        externalHavokAllocator = nullptr;
+        specialHeaps = true;
+        allowPoolUse = true;
+        mallocBytes = 0;
+        mainThreadMemoryProblemPassSignal = 0;
+        alignmentForPools = 4;
+        failedAllocationSize = 0;
+        numMemoryProblemPassesRun = 0;
+        defaultHeap = nullptr;
 
         {
             AutoMemContext context(0);
@@ -53,11 +53,11 @@ void MemoryManager::EnsureInit(MemoryManager* a_self, std::uint32_t* a_state)
                 exit(0);
             }
 
-            a_self->InitializeHeaps();
-            a_self->initialized = true;
-            a_self->InitializePool();
+            InitializeHeaps();
+            initialized = true;
+            InitializePool();
             g_memoryManagerRegistryPtr = &g_memoryManagerRegistry;
-            a_self->InitializeSubsystems();
+            InitializeSubsystems();
             BSThreadEvent_Initialize();
         }
 
