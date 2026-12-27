@@ -8,8 +8,7 @@
 // Destroy1358cc0: GUESS(low) STANDIN; a method of that class
 // CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
 // ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, Fail, SetValue, TakeResponse, SetResponseText, AsHttpResponse, Function135abf0, Function133fbb0, Get, IsError, JsonMessage, JsonState, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
-// JsonFieldExtractors1JsonErrorState: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
-// kMissingError, FindJson_13e6bd0, HttpResponse_GetData, bnet::impl::StdAllocator: from unmapped/support/JsonText.h, unmapped/support/FreeFunction_13e05f0.h and unmapped/support/StdAllocator.h, labelled there
+// kMissingError, FindJson_13e6bd0, HttpResponse_GetData, bnet::impl::StdAllocator, JsonFieldExtractors1JsonErrorState: from unmapped/support/JsonText.h, unmapped/support/FreeFunction_13e05f0.h, unmapped/support/StdAllocator.h and unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, position, result, state, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
