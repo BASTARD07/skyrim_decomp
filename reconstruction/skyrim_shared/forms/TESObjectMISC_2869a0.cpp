@@ -1,13 +1,13 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, in the form of skyrim_shared/forms/BGSApparatus_25c640.cpp.
+// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: the included headers; the pinned image listing; included: skyrim_shared/forms/BGSApparatus_25c640.h, labelled there).
+// Code origin: the form of the function adapted from skyrim_shared/forms/BGSApparatus_25c640.cpp; cases, classes and offsets are original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2869a0 TESObjectMISC::Load
 // CI hash: 0x2869a0 ?Load@TESObjectMISC@@UEAA_NPEAVTESFile@@@Z
-// Labels: BGSApparatus_25c640.h.
+// Labels: the header of this unit.
 // Adapted bodies: skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load), the form of the subrecord loop.
 // kDATA, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kYNAM, kZNAM, a_mod, chunkID, soundID, size, data, buffer, context, editorID: GUESS(low)
-#include "BGSApparatus_25c640.h"
+#include "TESObjectMISC_2869a0.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest
 constexpr std::int32_t kDEST = 0x54534544;  // four letters, first one lowest

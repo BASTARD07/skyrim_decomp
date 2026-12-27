@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, in the form of skyrim_shared/forms/BGSApparatus_25c640.cpp.
+// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: the included headers; the pinned image listing; included: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/BGSMessage_3237c0.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there).
+// Code origin: the form of the function adapted from skyrim_shared/forms/BGSApparatus_25c640.cpp; cases, classes and offsets are original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESAmmo, AMMO_DATA: EXE_RTTI for the class and its bases; this view adds the function compared here
-// TESAmmo::Load, BGSProjectile, projectile, flags, damage, data, shortDesc, kNonBolt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_mod, unk09: GUESS(low)
-// the components: from skyrim_shared/forms/TESObjectBOOK_280760.h and the headers it includes, labelled there
-// BGSLocalizedString: from skyrim_shared/forms/BGSMessage_3237c0.h, labelled there
+// TESAmmo: EXE_RTTI; this view adds the function compared here
+// AMMO_DATA, Flag, BGSProjectile, projectile, flags, damage, kNonBolt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESAmmo::Load, data, shortDesc, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk09: GUESS(low)
+// BGSMessageIcon, BGSPickupPutdownSounds, BGSSoundDescriptorForm, LoadMessageIconChunk, LoadSubrecord, LoadTextureSwaps, TESIcon, TESModel, TESModelTextureSwap, TESValueForm, TESWeightForm, BGSLocalizedString, LoadLocalizedString, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESObjectBOOK_280760.h and skyrim_shared/forms/BGSMessage_3237c0.h and bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>

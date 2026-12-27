@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, in the form of skyrim_shared/forms/BGSApparatus_25c640.cpp.
+// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: the included headers; the pinned image listing; included: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/BGSMessage_3237c0.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there).
+// Code origin: the form of the function adapted from skyrim_shared/forms/BGSApparatus_25c640.cpp; cases, classes and offsets are original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x268b00 TESAmmo::Load
 // CI hash: 0x268b00 ?Load@TESAmmo@@UEAA_NPEAVTESFile@@@Z
-// Labels: TESAmmo_268b00.h.
+// Labels: the header of this unit.
 // Adapted bodies: skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load), the form of the subrecord loop.
 // kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kONAM, kVMAD, kYNAM, kZNAM, kAmmoForm, kBoltFormVersion, chunkID, soundID, size, data, buffer, context, editorID: GUESS(low)
 #include "TESAmmo_268b00.h"

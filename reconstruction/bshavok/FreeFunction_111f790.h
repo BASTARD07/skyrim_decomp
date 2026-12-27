@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (pinned image listing, public Fallout 4 sibling source and community declarations through the included headers).
+// Source exposure: mixed (pinned image listing, public Fallout 4 sibling source and community declarations through the included headers; included: bshavok/hkDefaultMemoryTracker_abde70.h, bshavok/hkpCdBody_b3fce0.h, unmapped/support/Obj111f770.h, labelled there).
 // Code origin: the shared sort template with a comparison callback inferred from the pinned image listing.
 // DataA111f770Less_111f790, a_left, a_right: GUESS(low)
-// hkAlgorithm, quickSortRecursive: from bshavok/hkDefaultMemoryTracker_abde70.h, labelled there
+// hkAlgorithm, quickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DataA111f770: from unmapped/support/Obj111f770.h, labelled there
 #pragma once
 
