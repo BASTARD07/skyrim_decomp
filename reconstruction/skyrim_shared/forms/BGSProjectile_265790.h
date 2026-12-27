@@ -2,7 +2,7 @@
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// BGSProjectile, its base list, Load, InitializeData, ClearData, InitItemImpl, Clone3D, UnClone3D, GetActivateText, data, muzzleFlashModel, soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSProjectile, Load, InitializeData, ClearData, InitItemImpl, Clone3D, UnClone3D, GetActivateText, data, muzzleFlashModel, soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSProjectile::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProjectileData, flags, types, gravity, speed, range, light, muzzleFlashLight, tracerChance, explosionProximity, explosionTimer, explosionType, activeSoundLoop, muzzleFlashDuration, fadeOutTime, force, countdownSound, deactivateSound, defaultWeaponSource, coneSpread, collisionRadius, lifetime, relaunchInterval, decalData, collisionLayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSTextureSet, TESObjectWEAP, BGSCollisionLayer, BGSExplosion, TESObjectLIGH, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

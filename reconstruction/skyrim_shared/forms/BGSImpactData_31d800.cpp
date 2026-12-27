@@ -77,16 +77,16 @@ bool BGSImpactData::Load(TESFile* a_mod)
                 data.angleThreshold = old.angleThreshold;
                 data.placementRadius = old.placementRadius;
                 data.soundLevel = old.soundLevel;
-                dData.decalMinWidth = old.decalMinWidth;
-                dData.decalMaxWidth = old.decalMaxWidth;
-                dData.decalMinHeight = old.decalMinHeight;
-                dData.decalMaxHeight = old.decalMaxHeight;
-                dData.depth = old.depth;
-                dData.shininess = old.shininess;
-                dData.parallaxScale = old.parallaxScale;
-                dData.parallaxPasses = old.parallaxPasses;
-                dData.flags = old.flags;
-                dData.color = old.color;
+                dData.data.decalMinWidth = old.decalMinWidth;
+                dData.data.decalMaxWidth = old.decalMaxWidth;
+                dData.data.decalMinHeight = old.decalMinHeight;
+                dData.data.decalMaxHeight = old.decalMaxHeight;
+                dData.data.depth = old.depth;
+                dData.data.shininess = old.shininess;
+                dData.data.parallaxScale = old.parallaxScale;
+                dData.data.parallaxPasses = old.parallaxPasses;
+                dData.data.flags = old.flags;
+                dData.data.color = old.color;
             } else {
                 std::memset(&data, 0, sizeof(data));
                 LoadData(a_mod, &data, sizeof(data));

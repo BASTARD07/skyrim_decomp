@@ -2,9 +2,9 @@
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// BGSConstructibleObject, Load, requiredItems, conditions, createdItem, benchKeyword, numConstructed, TESCondition, TESConditionItem, head, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSConstructibleObject, Load, requiredItems, conditions, createdItem, benchKeyword, numConstructed, unk54, TESCondition, TESConditionItem, head, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadConditions: GUESS(low); as skyrim_shared/forms/BGSMessage_3237c0.h declares it
-// unk52, unk54: GUESS(low)
+// unk52: GUESS(low)
 // BGSConstructibleObject::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // Every other name comes from an included header and is labelled there.
 #pragma once

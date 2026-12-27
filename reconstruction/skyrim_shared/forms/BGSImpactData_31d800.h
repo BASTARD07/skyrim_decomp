@@ -4,8 +4,8 @@
 // Adapted bodies: none
 // BGSImpactData, Load, data, decalTextureSet, decalTextureSet2, sound1, sound2, hazard, dData, BGSHazard, BGSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMPACT_DATA_DATA, effectDuration, orient, angleThreshold, placementRadius, soundLevel, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DecalData, decalMinWidth, decalMaxWidth, decalMinHeight, decalMaxHeight, depth, shininess, parallaxScale, parallaxPasses, color: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SwapBytes, LoadDecalData, OLD_IMPACT_DATA, unk1E, unk12, unkAC: GUESS(low)
+// DecalData, DecalData::data, DECAL_DATA_DATA, DECAL_DATA_DATA::decalMinWidth, decalMaxWidth, decalMinHeight, decalMaxHeight, depth, shininess, parallaxScale, parallaxPasses, color: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SwapBytes, LoadDecalData, OLD_IMPACT_DATA and its members (named after the members they are copied to), unk1E, unk12, unkAC: GUESS(low)
 // BGSImpactData::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -23,10 +23,8 @@
 class BGSHazard;
 class BGSTextureSet;
 
-struct DecalData
+struct DECAL_DATA_DATA
 {
-    void LoadDecalData(TESFile* a_mod);  // callee at 0x32e070
-
     float         decalMinWidth;   // 00
     float         decalMaxWidth;   // 04
     float         decalMinHeight;  // 08
@@ -38,6 +36,14 @@ struct DecalData
     std::uint8_t  flags;           // 1D
     std::uint16_t unk1E;           // 1E
     std::uint32_t color;           // 20
+};
+static_assert(sizeof(DECAL_DATA_DATA) == 0x24, "DECAL_DATA_DATA size");
+
+struct DecalData
+{
+    void LoadDecalData(TESFile* a_mod);  // callee at 0x32e070
+
+    DECAL_DATA_DATA data;  // 00
 };
 static_assert(sizeof(DecalData) == 0x24, "DecalData size");
 

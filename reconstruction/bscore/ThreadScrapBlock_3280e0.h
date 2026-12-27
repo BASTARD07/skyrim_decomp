@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // ScrapHeap, Allocate, Deallocate, a_size, a_alignment, a_block: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetThreadScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetThreadScrapHeap: GUESS(low); named after MemoryManager::GetThreadScrapHeap of the community headers
 // ThreadScrapBlock, a_manager, a_reserved: GUESS(low)
 #pragma once
 
