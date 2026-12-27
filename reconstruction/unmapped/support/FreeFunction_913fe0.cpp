@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: mixed (the pinned image listing; the sources of skyrim_shared/inventory/InventoryEntryData_2284d0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x913fe0 Function913fe0
@@ -25,7 +25,7 @@ void Function913fe0(ItemList_913fe0* a_list, InventoryChanges_913fe0* a_changes,
 
     a_changes->CollectEntries(a_arg, &entries);
 
-    for (InventoryEntry_913fe0** it = entries.begin(); it != entries.end(); ++it) {
+    for (InventoryEntryData** it = entries.begin(); it != entries.end(); ++it) {
         if (a_filter->Accept(*it)) {
             ListItem_913fe0* item = a_list->AddItem(*it, handle);
             SetupEntry_913fe0(*it, &item->unk18);
