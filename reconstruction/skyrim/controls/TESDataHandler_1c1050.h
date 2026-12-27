@@ -31,7 +31,7 @@
 // worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AttachReference, ConstructObject, CreateReference, FixFormIdForThisFile, GetCellByPosition, GetFormType, IsActive, IsDefaultForm, IsESM, QRunning: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadData, SeekNextSubrecord, SetFile, SetLand, SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_x, a_y, Add, entries, GetLand, GetParentCell, IsPersistent, kFormActorCharacter, kFormActorValueInfo, kFormArmature, kFormArmor, kFormCameraPath, kFormCell, kFormDefaultObject, kFormDialogue, kFormDialogueView, kFormGameSetting, kFormIdle, kFormInfo, kFormLand, kFormNavigation, kFormNavMesh, kFormPlacedHazard, kFormPluginInfo, kFormProjectileArrow, kFormProjectileBarrier, kFormProjectileBeam, kFormProjectileCone, kFormProjectileFlame, kFormProjectileGrenade, kFormProjectileMissile, kFormQuest, kFormReference, kFormWorldSpace, location, next, objectReference, ObjectRefHandle, prev, ptr, topics: GUESS(low) STANDIN
+// a_x, a_y, Add, entries, GetLand, GetParentCell, IsPersistent, kFormActorCharacter, kFormActorValueInfo, kFormArmature, kFormArmor, kFormCameraPath, kFormCell, kFormDefaultObject, kFormDialogue, kFormDialogueView, kFormGameSetting, kFormIdle, kFormInfo, kFormLand, kFormNavigation, kFormNavMesh, kFormPlacedHazard, kFormPluginInfo, kFormProjectileArrow, kFormProjectileBarrier, kFormProjectileBeam, kFormProjectileCone, kFormProjectileFlame, kFormProjectileGrenade, kFormProjectileMissile, kFormQuest, kFormReference, kFormWorldSpace, location, next, objectReference, ObjectRefHandle, prev, ptr, topics, found, GetNext: GUESS(low) STANDIN
 // AddCell, AutoLoadingForm, bigEndian, chunkSize, count, Create, CreateFormOfType, DetachReference, Find, Function1489930, Function161ed0: GUESS(low) STANDIN
 // Function1b67a0, Function1e35d0, Function1e36e0, Function1e6b60, Function74aeb0, g_cell21a3670, g_flag_tls_0x5D9, g_flag_tls_0x5DC: GUESS(low) STANDIN
 // g_loadingForm_tls_0x5DB, g_lock31ecc68, g_nullHandle219e55c, g_obj32303b8, g_player3230778, g_processLists219e570, g_skyrimVM21a36e0, g_topic31e0a00: GUESS(low) STANDIN
@@ -639,14 +639,19 @@ public:
     ReferenceListItem* head;
     ReferenceListItem* tail;
     std::uint32_t count;
+    // Gives the reference at a position and moves the position on.
+    TESObjectREFR* const& GetNext(ReferenceListItem*& a_pos) const
+    {
+        TESObjectREFR* const& found = a_pos->item;
+        a_pos = a_pos->next;
+        return found;
+    }
     ReferenceListItem* Find(TESObjectREFR* a_item) const
     {
         ReferenceListItem* pos = head;
         while (pos) {
             ReferenceListItem* const current = pos;
-            TESObjectREFR* const* const item = &pos->item;
-            pos = pos->next;
-            if (a_item == *item) {
+            if (a_item == GetNext(pos)) {
                 return current;
             }
         }
