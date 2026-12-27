@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x758480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "if (!a_shout) return true vs if (a_shout) wrapper",
+        "switch on spell type",
+        "inline helper around entry-point call and float local",
+        "reordering knownCount and allowedCount declarations",
+        "splitting final return condition"
+      ],
+      "still_differs": "Exact 387/387 bytes and all 106 instructions match in shape, but the float out-parameter and one saved register swap stack home slots and epilogue restore order.",
+      "suspected_cause": "Declaration order or helper boundary controlling home-slot assignment of the float out-parameter.",
+      "best_similarity": 90.7,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
