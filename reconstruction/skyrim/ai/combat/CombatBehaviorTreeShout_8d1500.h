@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp) and written from the pinned image listing.
 // CombatBehaviorTreeShout: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeLowCombat_afad0.h, kept apart because that one stands on the other declaration of the tree base and has no BuildTree
-// CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; kept apart from the class of CombatBehaviorTreeCreateContextNode1_55f2f0.h, whose base headers declare CombatBehaviorTreeNode again beside CombatBehaviorTreeNode_8752f0.h
+// CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; the class of CombatBehaviorTreeCreateContextNode1_55f2f0.h cannot be included here, since its base headers declare CombatBehaviorTreeNode again beside CombatBehaviorTreeNode_8752f0.h; declared in the form of CombatBehaviorTreeCreateContextNode in CombatBehaviorTree_8c4bd0.h
 // CombatBehaviorCastShout: EXE_RTTI
 // ARG0, T, arg0, a_arg0, CreateContextNode, kRandomNodeFormat_18ed420, kText_19662b8, kText_19662c8, kText_19662e0, kText_19662f8, kText_1966310, kText_1966320, kText_1966330: GUESS(low)
 // TreeBuilder, CreateTree, GetNode: CRASHLOGGER_PDB(59818@2026.10.24); as skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h labels them
@@ -19,8 +19,7 @@
 
 class CombatBehaviorCastShout;
 
-// A node that makes the context its children work in from one argument. T is the type of that context; here it only
-// tells the instances apart, since the virtual functions that work with it are not declared.
+// A node that makes the context its children work in from one argument. T is the type of that context.
 template <class T, class ARG0>
 class CombatBehaviorTreeCreateContextNode1 : public CombatBehaviorTreeHeapNode
 {

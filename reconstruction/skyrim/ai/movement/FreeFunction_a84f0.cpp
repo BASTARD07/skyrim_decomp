@@ -9,4 +9,4 @@
 
 // Registers a creator of MovementHandlerAgentPlayerControls objects with the agent manager and registers its type number.
 static AutoRegisterMovementAgentCreator_a83b0<MovementHandlerAgentPlayerControls> g_MovementHandlerAgentPlayerControlsRegistration(
-    0x81, GetMovementHandlerAgentPlayerControlsName_7a3f10());
+    kPlayerControlsAgentType, GetMovementHandlerAgentPlayerControlsName_7a3f10());

@@ -5,15 +5,12 @@
 // Labels: ScrapList11f00c0.h.
 // 0x11f00c0 ScrapList11f00c0::~ScrapList11f00c0
 // CI hash: 0x11f00c0 ??1ScrapList11f00c0@@QEAA@XZ
-// Adapted bodies: Clear, Free and the destructor, from the merged unit 0x502800 (bscore/ScrapList502800.h and .cpp)
+// Adapted bodies: Clear, Free, FreeSentinel and the destructor, from the merged unit 0x502800 (bscore/ScrapList502800.h and .cpp)
 #include "ScrapList11f00c0.h"
 
 // Frees all nodes, then the sentinel.
 ScrapList11f00c0::~ScrapList11f00c0()
 {
     Clear();
-    if (pSentinel) {
-        Free(pSentinel);
-        pSentinel = nullptr;
-    }
+    FreeSentinel();
 }

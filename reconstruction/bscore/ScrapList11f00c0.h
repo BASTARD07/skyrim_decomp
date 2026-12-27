@@ -3,10 +3,10 @@
 // Code origin: adapted from the merged twin 0x502800 (bscore/ScrapList502800.cpp) and written from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14055d170.cpp:1
 // Clear, Free, Node, pNext, pPrev, pSentinel: GUESS(medium) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as ScrapList502800.h names them
-// node, next: GUESS(low)
+// FreeSentinel, node, next: GUESS(low)
 // ScrapList11f00c0, payload, a_block: GUESS(low) STANDIN; the element type is not known
 // MemoryManager, ScrapHeap, Deallocate, GetThreadScrapHeap, SetUpOnce, g_memoryManager, g_memoryManagerState: from bscore/ScrapHeapAllocator1d04c0.h, labelled there
-// Adapted bodies: Clear, Free and the destructor, from the merged unit 0x502800 (bscore/ScrapList502800.h and .cpp)
+// Adapted bodies: Clear, Free, FreeSentinel and the destructor, from the merged unit 0x502800 (bscore/ScrapList502800.h and .cpp)
 #pragma once
 
 #include "ScrapHeapAllocator1d04c0.h"
@@ -37,6 +37,15 @@ private:
             }
             pSentinel->pPrev = pSentinel;
             pSentinel->pNext = pSentinel;
+        }
+    }
+
+    // Gives the sentinel back; the list has none afterwards.
+    void FreeSentinel()
+    {
+        if (pSentinel) {
+            Free(pSentinel);
+            pSentinel = nullptr;
         }
     }
 
