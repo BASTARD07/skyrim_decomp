@@ -7,6 +7,8 @@
 // hkaSkeleton::bones: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // hkpRigidBody::world, hkpConstraintInstance::owner, hkpConstraintInstance::data, hkaRagdollInstance::rigidBodies, hkaRagdollInstance::constraints, hkaRagdollInstance::skeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpMotionType, kKeyframed, kFixed, Kind, kWrite, IsFixedOrKeyframed, unk00, unk18, motionType, isEnabled, setEnabled, modifiers, bodies, LockForWrite, UnlockForWrite, AddConstraint, unk000, userData, name, lockTranslation, unk10, getWorld, getBoneIndexOfRigidBody, boneMap, getRagdoll, world, kind, GetWorld, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, EnableRagdollConstraints, unk008, ragdollDriver: GUESS(low); offsets and sizes are from the listing
+// BShkbAnimationGraph::GetGraphVariableBool, BShkbAnimationGraph::GetGraphVariableInt, BShkbAnimationGraph::GetGraphVariableFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BShkbAnimationGraph::GetGraphVariableNiPoint3: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -16,6 +18,8 @@
 #include "hkReferencedObject_af3a50.h"
 
 class hkpWorld;
+class BSFixedString;
+struct NiPoint3;
 enum hkpMotionType : std::uint8_t
 {
     kKeyframed = 4,
@@ -138,6 +142,11 @@ public:
     virtual void Unk0B();
     virtual void Unk0C();
     virtual void EnableRagdollConstraints();  // 0D
+
+    bool GetGraphVariableBool(const BSFixedString& a_variableName, bool& a_out) const;          // callee at 0xbd3350
+    bool GetGraphVariableInt(const BSFixedString& a_variableName, std::int32_t& a_out) const;   // callee at 0xbd34e0
+    bool GetGraphVariableFloat(const BSFixedString& a_variableName, float& a_out) const;        // callee at 0xbd3420
+    bool GetGraphVariableNiPoint3(const BSFixedString& a_variableName, NiPoint3& a_out) const;  // callee at 0xbd35a0
 
     std::uint8_t      unk008[0xE8];   // 008
     hkbRagdollDriver* ragdollDriver;  // 0F0

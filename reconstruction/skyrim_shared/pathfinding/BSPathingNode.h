@@ -125,6 +125,7 @@ public:
 class BSPathingNode
 {
 public:
+    BSPathingNode(const BSPathingLocation& a_location, const NiPoint3& a_tangent);  // callee at 0x1203cd0
     BSPathingNode(const BSPathingNode& a_other);  // callee at 0x1203c80
     ~BSPathingNode();                             // callee at 0x1203e30
 
