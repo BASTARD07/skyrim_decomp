@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; through the included headers, CommonLibSSE-NG declarations and names in the 2013 symbol map).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; through bshavok/hkVector4.h, CommonLibSSE-NG declarations).
 // Code origin: adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141950000_1_o2.cpp:112 (the edge and its helpers)
@@ -26,6 +26,8 @@
 struct hkgpMeshBase
 {
     // Partial view: a corner of the mesh, merged in full as hkgpMeshBase::Vertex in bshavok/hkgpAbstractMeshDefinitions_1152240.h.
+    // That header declares hkgpMeshBase with its corner only, and another header cannot add the triangle and the edge to it,
+    // so the walk has its own declaration here and the two headers cannot be included together.
     struct Vertex
     {
         // Whether two corners stand in the order of their coordinates, or at the same place.
