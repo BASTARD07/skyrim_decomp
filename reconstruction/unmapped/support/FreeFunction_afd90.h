@@ -76,6 +76,7 @@ Mgr3_afd90* GetMgr3_80dc90() noexcept;  // external: 0x80dc90
 // The base of the first registration; only its destructor slot is declared.
 struct Creator1_afd90
 {
+    // Makes nothing but the object itself.
     Creator1_afd90() {}
     virtual ~Creator1_afd90();  // external
 };
@@ -83,6 +84,7 @@ struct Creator1_afd90
 // Files itself with the first manager under the given type.
 struct AutoReg1_afd90 : public Creator1_afd90
 {
+    // Builds the bases in order; each registers itself under its type key.
     explicit AutoReg1_afd90(std::uint32_t a_type) { GetMgr1_89e370()->Register(a_type, this); }
     ~AutoReg1_afd90() override;  // external
 };
@@ -90,12 +92,14 @@ struct AutoReg1_afd90 : public Creator1_afd90
 // Takes the first type key and registers under it.
 struct Mid1_afd90 : public AutoReg1_afd90
 {
+    // Builds the bases in order; each registers itself under its type key.
     Mid1_afd90() : AutoReg1_afd90(Obj8c2100::Function8c2100()) {}
 };
 
 // The base of the second registration.
 struct Creator2_afd90
 {
+    // Makes nothing but the object itself.
     Creator2_afd90() {}
     virtual ~Creator2_afd90();  // external: 0x4f3850
 };
@@ -103,6 +107,7 @@ struct Creator2_afd90
 // Files itself with the second manager under the given type.
 struct AutoReg2_afd90 : public Creator2_afd90
 {
+    // Builds the bases in order; each registers itself under its type key.
     explicit AutoReg2_afd90(std::uint32_t a_type) { GetMgr2_4fa1b0()->Register(a_type, this); }
     ~AutoReg2_afd90() override;  // external
 };
@@ -110,6 +115,7 @@ struct AutoReg2_afd90 : public Creator2_afd90
 // The base of the third registration.
 struct Creator3_afd90
 {
+    // Makes nothing but the object itself.
     Creator3_afd90() {}
     virtual ~Creator3_afd90();  // external
 };
@@ -117,18 +123,21 @@ struct Creator3_afd90
 // Files itself with the third manager under the given type.
 struct AutoReg3_afd90 : public Creator3_afd90
 {
+    // Builds the bases in order; each registers itself under its type key.
     explicit AutoReg3_afd90(std::uint32_t a_type) { GetMgr3_80dc90()->Register(a_type, this); }
 };
 
 // Takes the third type key and registers under it.
 struct Mid3_afd90 : public AutoReg3_afd90
 {
+    // Builds the bases in order; each registers itself under its type key.
     Mid3_afd90() : AutoReg3_afd90(GetType3_8c1f10()) {}
 };
 
 // The object that makes all three registrations.
 struct Combined_afd90 : public Mid1_afd90, public AutoReg2_afd90, public Mid3_afd90
 {
+    // Makes nothing but the object itself.
     Combined_afd90() : Mid1_afd90(), AutoReg2_afd90(Obj8c2100::Function8c2100()), Mid3_afd90() {}
     ~Combined_afd90() override;
 };

@@ -9,7 +9,6 @@
 #include "LoadedLandData_2b4e20.h"
 
 // emission helper, not compared: instantiates the destructor of the merged class.
-// 0x2b4e20 is the destructor; this helper only uses it.
 void DestroyLandData_2b4e20(LoadedLandData* a_data)
 {
     delete a_data;
