@@ -10,7 +10,7 @@
 // hkArray: from bshavok/hkArray.h, labelled there
 // bhkSerializable, bhkCinfo: from bshavok/bhkAngularDashpotAction_10bc980.h, labelled there
 // Adapted bodies: the form of the compared body, from the merged unit 0x10df110 (bshavok/bhkCharacterRigidBody_10df110.cpp)
-// CreateClone, Unk_2E, Unk_2F, a_cinfo, a_cloning, a_created, CloneCritLock, CloneCritUnlock, CopyMembers, context, table, size: GUESS(low)
+// CreateClone, Unk_2E, Unk_2F, a_cinfo, a_cloning, a_created, CloneCritLock, CloneCritUnlock, CopyMembers, context, size: GUESS(low)
 #pragma once
 
 #include "bhkAngularDashpotAction_10bc980.h"
