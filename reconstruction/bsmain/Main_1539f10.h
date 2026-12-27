@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling sources through the merged helpers; sibling symbol file fo4-pdb, names only; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: mixed (original compared function from the pinned image listing; three inline helper bodies adapted from merged repo headers); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: AutoMemContext, from the merged reconstruction/bscore/AutoMemContext.h; DecRefCount and ~NiPointer, from the merged gamebryo/nimain/BSCullingProcess_fee050.h
@@ -9,7 +9,8 @@
 // DeleteThis, IncRefCount, DecRefCount, GetAppCulled, SetAppCulled, kHidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer::~NiPointer, NiRefObject::DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // AutoMemContext: SYMBOLS(fo4-pdb)
-// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AutoMemContext::~AutoMemContext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_improvedSnow: OBSERVED; after the setting name in the executable
 // Restore, Sun, RenderTargetManager, RendererShadowState, SceneCameraOwner, ShadowSceneNode, AmbientOcclusionPasses, SnowPass, CopyShaderPass, ReflectionState, SceneState, SecondView, PrepareLensFlares, GetColumn, SetDepthMode, UpdateCameraMoved, Function* names, other members, other g_* globals: GUESS(low)
 #pragma once

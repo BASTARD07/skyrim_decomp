@@ -154,8 +154,7 @@ static_assert(sizeof(BSShaderProperty) == 0x88, "BSShaderProperty size");
 class BSSpinLockGuard
 {
 public:
-    // Taking the lock only spins and yields, so it cannot throw.
-    explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;  // callee at 0x199fa0
+    explicit BSSpinLockGuard(BSSpinLock& a_lock);  // callee at 0x199fa0
 
     ~BSSpinLockGuard()
     {

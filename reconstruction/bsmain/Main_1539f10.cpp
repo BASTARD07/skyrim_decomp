@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling sources through the merged helpers; sibling symbol file fo4-pdb, names only; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Code origin: mixed (original compared function from the pinned image listing; three inline helper bodies adapted from merged repo headers); names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
