@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0318cbe511b9b04ff78e1a4d1d5e75f8f0a7a865f312d5603828239d71266363.json",
+  "versions": [
+    {
+      "sha256": "0318cbe511b9b04ff78e1a4d1d5e75f8f0a7a865f312d5603828239d71266363",
+      "base": null,
+      "added": [
+        "?Function2aaa10@TESObjectLAND@@QEBAMXZ",
+        "__real@c5000000",
+        "?GetDefaultLandHeight@TESWorldSpace@@QEAAMXZ"
+      ]
+    }
+  ]
+}

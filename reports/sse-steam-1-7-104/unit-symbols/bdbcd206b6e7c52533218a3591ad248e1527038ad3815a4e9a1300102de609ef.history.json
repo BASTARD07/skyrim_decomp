@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bdbcd206b6e7c52533218a3591ad248e1527038ad3815a4e9a1300102de609ef.json",
+  "versions": [
+    {
+      "sha256": "bdbcd206b6e7c52533218a3591ad248e1527038ad3815a4e9a1300102de609ef",
+      "base": null,
+      "added": [
+        "??1PlayerSearchRefCount@@QEAA@XZ",
+        "?Helper_585690_f30@@YAXPEAX@Z",
+        "?Helper_1282420@@YAXPEAX@Z",
+        "?Helper_eb1100_f30@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}
