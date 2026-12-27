@@ -10,14 +10,14 @@
 
 // 0x9b2150
 // Drops the reference stored under a name.
-bool Function9b2150(RefTable<BSFixedString, CountedObject_9b2150>* a_table, const BSFixedString& a_key)
+bool Function9b2150(RefTable<BSFixedString, CountedObject>* a_table, const BSFixedString& a_key)
 {
     return EraseByKey(*a_table, a_key);
 }
 
 // 0x9b1ff0
 // Drops the reference stored under a number.
-bool Function9b1ff0(RefTable<std::uint32_t, CountedObject_9b2150>* a_table, const std::uint32_t& a_key)
+bool Function9b1ff0(RefTable<std::uint32_t, CountedObject>* a_table, const std::uint32_t& a_key)
 {
     return EraseByKey(*a_table, a_key);
 }

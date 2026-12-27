@@ -29,13 +29,13 @@ bool Function1173ef0(SharedTable_1173ef0* a_table, const std::uint32_t& a_key)
                             previous->next = a_table->sentinel;
                         }
                         link = nullptr;
-                        entry->value.~SharedValue_1173ef0();
+                        entry->~SharedEntry_1173ef0();
                     } else {
                         SharedEntry_1173ef0* const next = link;
                         // The next entry of the chain moves into the place that became free.
                         // NOTE: original clears the link here although the copy overwrites it.
                         link = nullptr;
-                        entry->value.~SharedValue_1173ef0();
+                        entry->~SharedEntry_1173ef0();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = nullptr;
                     }

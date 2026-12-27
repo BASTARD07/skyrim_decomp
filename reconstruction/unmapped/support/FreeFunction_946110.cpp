@@ -27,7 +27,7 @@ void Function946110(ItemList_913fe0* a_list, InventoryChanges_913fe0* a_changes,
     a_changes->CollectEntries(a_arg, &entries);
 
     for (InventoryEntry_913fe0** it = entries.begin(); it != entries.end(); ++it) {
-        if (IsListable_940d00(*it)) {
+        if (Function940d00(*it)) {
             ListItem_913fe0* item = a_list->AddItem(*it, handle);
             SetupEntry_913fe0(*it, &item->unk18);
         } else {

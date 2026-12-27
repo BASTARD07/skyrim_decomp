@@ -11,7 +11,6 @@ struct Queue_d1a910;
 
 struct Value_d1a910 {
     void Mark_d0b530(Queue_d1a910* queue);
-    void Mark_d0b5b0(Queue_d1a910* queue);  // callee at 0xd0b5b0
 
     std::uint64_t unk00;
     std::uint64_t unk08;

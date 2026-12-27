@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x12296e0 MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight (deleting destructor)
+// 0x1227d80 MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight
 // CI hash: 0x12296e0 ??_GMovementAgentPathFollowerFlight@@UEAAPEAXI@Z
+// CI hash: 0x1227d80 ??1MovementAgentPathFollowerFlight@@UEAA@XZ
 // Adapted bodies: the compared body is adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30).
 #include "MovementAgentPathFollowerFlight_12296e0.h"
 

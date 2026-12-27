@@ -1,0 +1,53 @@
+// Source exposure: mixed (the pinned image listing; the run-time type information of the pinned image; community declarations (CommonLibSSE-NG); the sources of the included shared headers).
+// Code origin: the bodies follow the accepted reader in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp, with the members from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none
+// light, sound1, sound2, impactDataSet, impactPlacedObject, spawnProjectile, force, damage, radius, imageSpaceRadius, verticalOffsetMult, flags, eSoundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSExplosionData: from skyrim_shared/forms/BGSExplosion.h, labelled there
+// BGSExplosionData_2618f0, BGSExplosionData_261700: GUESS(low); older layouts that the loader of the explosion reads
+// Function260630, a_data, Read2618f0, Read261700, a_file, stream, unk00, unk04, unk08, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk40: GUESS(low)
+#pragma once
+
+#include "FormChunkReader29ec80.h"
+#include "BGSExplosion.h"
+
+void Function260630(BGSExplosionData& a_data, TESFile* a_file);  // compared: 0x260630
+
+// An older form of the record, without the projectile.
+struct BGSExplosionData_2618f0
+{
+    void Read2618f0(TESFile* a_file);
+
+    TESForm* light;  // 00
+    TESForm* sound1;  // 08
+    TESForm* sound2;  // 10
+    TESForm* impactDataSet;  // 18
+    TESForm* impactPlacedObject;  // 20
+    float force;  // 28
+    float damage;  // 2c
+    float radius;  // 30
+    float imageSpaceRadius;  // 34
+    float verticalOffsetMult;  // 38
+    std::uint32_t flags;  // 3c
+    std::uint32_t eSoundLevel;  // 40
+};
+static_assert(offsetof(BGSExplosionData_2618f0, eSoundLevel) == 0x40, "record layout");
+
+// Another older form of the record; what its members hold is not known.
+struct BGSExplosionData_261700
+{
+    void Read261700(TESFile* a_file);
+
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    TESForm* unk10;  // 10
+    TESForm* unk18;  // 18
+    std::uint32_t unk20;  // 20
+    std::uint32_t unk24;  // 24
+    TESForm* unk28;  // 28
+    TESForm* unk30;  // 30
+    std::uint32_t unk38;  // 38
+    TESForm* unk40;  // 40
+};
+static_assert(offsetof(BGSExplosionData_261700, unk40) == 0x40, "record layout");

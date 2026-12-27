@@ -11,26 +11,22 @@
 #include <intrin.h>
 
 #include "../../bscore/BSTScatterTable.h"
+#include "../../bscore/BSTSmartPointer.h"
 
-// An object that counts its owners and is deleted by the last of them.
-class CountedObject_9b2150
-{
-public:
-    virtual ~CountedObject_9b2150();  // 00
-
-    // volatile: updated atomically across threads
-    volatile long refCount;  // 08
-};
-static_assert(offsetof(CountedObject_9b2150, refCount) == 0x08, "CountedObject_9b2150::refCount offset");
-
-// The same kind of object with its count further in.
+// A counted object with its count further in than that of CountedObject.
 class CountedObject_11f82d0
 {
 public:
     virtual ~CountedObject_11f82d0();  // 00
 
+    std::uint32_t DecRef()
+    {
+        // Counts are updated atomically across engine threads.
+        return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));
+    }
+
     std::uint8_t unk08[0x20];  // 08
-    // volatile: updated atomically across threads
+    // volatile: changed only through the interlocked intrinsics
     volatile long refCount;  // 28
 };
 static_assert(offsetof(CountedObject_11f82d0, refCount) == 0x28, "CountedObject_11f82d0::refCount offset");
@@ -44,17 +40,17 @@ struct RefEntry
     RefEntry* next;   // 10
 };
 
-// Frees a place of the table: the link is cleared, then the reference is given up and the key destroyed.
+// Frees a place of the table: the link is cleared, the reference is given up and the entry is destroyed, its key with it.
 template <class K, class T>
 inline void DestroyPlace(RefEntry<K, T>& a_entry, RefEntry<K, T>*& a_next)
 {
     T* const object = a_entry.value;
     a_next = nullptr;
-    // Atomically drops one reference and tests for the last owner.
-    if (object != nullptr && _InterlockedDecrement(&object->refCount) == 0) {
+    // Drops one reference and tests for the last owner.
+    if (object != nullptr && object->DecRef() == 0) {
         delete object;
     }
-    a_entry.key.~K();
+    a_entry.~RefEntry();
 }
 
 // A chained hash table of counted references.
@@ -112,6 +108,6 @@ inline bool EraseByKey(RefTable<K, T>& a_table, const K& a_key)
     return removed;
 }
 
-bool Function9b2150(RefTable<BSFixedString, CountedObject_9b2150>* a_table, const BSFixedString& a_key);  // compared: 0x9b2150
-bool Function9b1ff0(RefTable<std::uint32_t, CountedObject_9b2150>* a_table, const std::uint32_t& a_key);  // compared: 0x9b1ff0
+bool Function9b2150(RefTable<BSFixedString, CountedObject>* a_table, const BSFixedString& a_key);  // compared: 0x9b2150
+bool Function9b1ff0(RefTable<std::uint32_t, CountedObject>* a_table, const std::uint32_t& a_key);  // compared: 0x9b1ff0
 bool Function11f82d0(RefTable<std::uint64_t, CountedObject_11f82d0>* a_table, const std::uint64_t& a_key);  // compared: 0x11f82d0

@@ -796,6 +796,7 @@ public:
 class PlayerCharacter : public Character
 {
 public:
+    void ModifyRotationX(float a_delta);  // compared: 0x693050
     ~PlayerCharacter() override;  // 00
 
     bool IsSleepingorResting() const;    // callee at 0x741350

@@ -1,12 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing; this project's header of 0x913fe0).
 // Code origin: adapted from this project's reconstruction of 0x913fe0 (unmapped/support/FreeFunction_913fe0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function946110, IsListable_940d00: GUESS(low)
+// Function946110, Function940d00: GUESS(low)
 // ItemList_913fe0, InventoryChanges_913fe0, InventoryEntry_913fe0, EntryArray_913fe0, Handle_913fe0, ListItem_913fe0, SetupEntry_913fe0, g_nullHandle_913fe0: from unmapped/support/FreeFunction_913fe0.h, labelled there
 #pragma once
 
 #include "FreeFunction_913fe0.h"
 
-bool IsListable_940d00(InventoryEntry_913fe0* a_entry);  // callee at 0x940d00
+// skyrim/interface/InventoryMenu_9457b0.h declares this for InventoryEntryData; the entry here is the view of FreeFunction_913fe0.h.
+bool Function940d00(InventoryEntry_913fe0* a_entry);  // callee at 0x940d00
 
 void Function946110(ItemList_913fe0* a_list, InventoryChanges_913fe0* a_changes, void* a_arg);  // compared: 0x946110
