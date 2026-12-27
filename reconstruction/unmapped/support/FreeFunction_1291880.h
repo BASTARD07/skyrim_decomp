@@ -37,7 +37,7 @@ struct FixedText_1291880
                 if (data != a_text) {
                     CopyText_10c240(data, size, a_text, a_count);
                 }
-                data[a_count] = '\0';
+                data[a_count] = 0;
             }
             length = a_count;
         }
