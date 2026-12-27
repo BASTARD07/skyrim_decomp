@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "143d91294809b0a05c5129def334971ba7e90ad9e1dfddc41b0ee460fb8e647d",
+        "object_sha256": "257a1b2b3f9b4722a1348271a2eff4bb4d55c368e9d6e19ce192fca7fc787af5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_79b410.h",
           "reconstruction/skyrim/ai/Crime_7b7ad0.cpp",
           "reconstruction/skyrim/ai/Crime_7b7ad0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
           "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h",
@@ -43,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bb9d43581454ab08f5b697db22b8f34556f904f",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d1cc08ce3dd557054346c9e81ae387e655c487fe",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52048440944,
+    "run_id": 52058604022,
     "rva": "0x7b7ad0",
     "schema": 2,
-    "source_sha256": "5bd9aba43596c3b51dc4ef8055ddc6baa00eef52baf533dc661f74c449c9469a",
+    "source_sha256": "329fd5d10641c45aa65e92988b1dd07898604c1beda1776e5b8f0f316181b9c2",
     "status": "pass",
     "symbols": [
       "?Function7b7ad0@Crime@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -106,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "cc88a2bceb2f52e671942cb649b796afeb892d92518880781e0f7ee8d7372046",
           "code_sections": 2,
-          "object_sha256": "143d91294809b0a05c5129def334971ba7e90ad9e1dfddc41b0ee460fb8e647d"
+          "object_sha256": "257a1b2b3f9b4722a1348271a2eff4bb4d55c368e9d6e19ce192fca7fc787af5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/Crime_7b7ad0.cpp",
-          "source_revision": "5bd9aba43596c3b51dc4ef8055ddc6baa00eef52baf533dc661f74c449c9469a"
+          "source_revision": "329fd5d10641c45aa65e92988b1dd07898604c1beda1776e5b8f0f316181b9c2"
         },
         "symbol_map_sha256": "3b6e43dd1c86c9211fa361482aa0d9583bc443e13f8d5244fbe7d17206852679",
         "target": {
@@ -205,13 +206,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/Crime_7b7ad0.cpp",
-    "digest": "5bd9aba43596c3b51dc4ef8055ddc6baa00eef52baf533dc661f74c449c9469a",
+    "digest": "329fd5d10641c45aa65e92988b1dd07898604c1beda1776e5b8f0f316181b9c2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_79b410.h",
       "reconstruction/skyrim/ai/Crime_7b7ad0.cpp",
       "reconstruction/skyrim/ai/Crime_7b7ad0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
       "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h",

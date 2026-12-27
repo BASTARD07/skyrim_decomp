@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,29 +26,31 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3165257e71361fc3b2a28c47a41a28927e3f1725f0579b42aab9632b3f5ea6dc",
+        "object_sha256": "c6eb302a0dea35d309c303946baa4173a35d2ec40c7688dc9b6dc40d49b67703",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/actors/Actor_41de80.cpp",
           "reconstruction/skyrim_shared/actors/Actor_41de80.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8bc50d58b948e96dc7eab03e568614ec16f6d3bf",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52007395494,
+    "run_id": 52058604022,
     "rva": "0x41de80",
     "schema": 2,
-    "source_sha256": "3c33082dab6623421e373234e6a7f6d0b5a27ec16d40c1ad64043d6dbd7f0854",
+    "source_sha256": "ccfd5ce39228b63325d67821a7e05daa1cc02075f291a3fc90b8b44da88943d5",
     "status": "pass",
     "symbols": [
       "?GetWarmthRating@Actor@@QEAAMXZ"
@@ -93,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "e6af8de6596558179ddb5b05bb3896c78a81c77ff661f67c4a4606d2dfafa709",
+          "code_section_sha256": "dd1b88d526e7f3efb03274d6d7a46ec72f6d064163d07eb8d50023872adaf4d2",
           "code_sections": 2,
-          "object_sha256": "3165257e71361fc3b2a28c47a41a28927e3f1725f0579b42aab9632b3f5ea6dc"
+          "object_sha256": "c6eb302a0dea35d309c303946baa4173a35d2ec40c7688dc9b6dc40d49b67703"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -176,9 +178,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_41de80.cpp",
-          "source_revision": "3c33082dab6623421e373234e6a7f6d0b5a27ec16d40c1ad64043d6dbd7f0854"
+          "source_revision": "ccfd5ce39228b63325d67821a7e05daa1cc02075f291a3fc90b8b44da88943d5"
         },
-        "symbol_map_sha256": "f0f8f4b244daede6e94e56a80320babcfc231509cfbed745cb60dc1f0955ef6c",
+        "symbol_map_sha256": "134ae2f6ecec41b85f02af5067826ff583fb653d5d248018cd204d483ed0f945",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -189,18 +191,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_41de80.cpp",
-    "digest": "3c33082dab6623421e373234e6a7f6d0b5a27ec16d40c1ad64043d6dbd7f0854",
+    "digest": "ccfd5ce39228b63325d67821a7e05daa1cc02075f291a3fc90b8b44da88943d5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/actors/Actor_41de80.cpp",
       "reconstruction/skyrim_shared/actors/Actor_41de80.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/f0f8f4b244daede6e94e56a80320babcfc231509cfbed745cb60dc1f0955ef6c.json",
-    "sha256": "f0f8f4b244daede6e94e56a80320babcfc231509cfbed745cb60dc1f0955ef6c"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/134ae2f6ecec41b85f02af5067826ff583fb653d5d248018cd204d483ed0f945.json",
+    "sha256": "134ae2f6ecec41b85f02af5067826ff583fb653d5d248018cd204d483ed0f945"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
