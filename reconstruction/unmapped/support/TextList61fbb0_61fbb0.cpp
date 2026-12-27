@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the included bscore/BSFixedString.h, bscore/BSTArray_301750.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; the included skyrim/ai/BGSPackageDataList_44c4d0.h, bscore/BSTArray_301750.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -16,7 +16,7 @@ void TextList61fbb0::SaveGame(BGSSaveGameBuffer* a_buf)
     const std::uint32_t count = texts._size;
     buffer.SaveDataEndian(&count, sizeof(count), sizeof(count), 0);
     for (std::uint32_t i = 0; i < count; ++i) {
-        buffer.SaveText639b90(GetText(texts[i]), 0);
+        buffer.SaveString(texts[i].data, 0);
     }
     buffer.WriteTo639990(a_buf);
 }

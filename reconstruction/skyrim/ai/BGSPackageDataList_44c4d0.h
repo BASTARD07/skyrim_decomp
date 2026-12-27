@@ -8,6 +8,8 @@
 // BGSSaveGameBuffer, BGSSaveFormBuffer, IPackageData, BGSPackageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSSaveGameBuffer::StartVariableSizedValue, BGSSaveGameBuffer::SaveVariableSizedValue, BGSSaveGameBuffer::SaveString, BGSSaveGameBuffer::SaveData, IPackageData::SaveGame, BGSPackageDataList::GetByUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IPackageData::Unk05, IPackageData::Unk06, IPackageData::Unk09: GUESS(low); placeholders, purpose unknown
+// BGSSaveGameBuffer::~BGSSaveGameBuffer, BGSSaveGameBuffer::buffer, BGSSaveGameBuffer::size, BGSSaveGameBuffer::bufferPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSaveGameBuffer::BGSSaveGameBuffer, BGSSaveGameBuffer::WriteTo639990, a_target: GUESS(low)
 // a_other, a_value, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_position, a_swapSize, a_flags, a_text, a_file, a_buffer, a_baseline, a_uid: GUESS(low)
 // BGSPackageDataList::SaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
@@ -31,13 +33,21 @@ public:
 class BGSSaveGameBuffer
 {
 public:
+    BGSSaveGameBuffer();           // callee at 0x639900
+    virtual ~BGSSaveGameBuffer();  // 00, callee at 0x639920
+
     std::uint32_t StartVariableSizedValue();                                                                               // callee at 0x639c70
     void          SaveVariableSizedValue(std::uint32_t a_value, std::uint32_t a_position);                                 // callee at 0x639de0
     void          SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);  // callee at 0x639f00
     void          SaveString(const char* a_text, std::uint32_t a_flags);                                                   // callee at 0x639b90
+    void          WriteTo639990(BGSSaveGameBuffer* a_target);                                                              // callee at 0x639990
 
     // Writes one byte.
     void SaveData(const std::uint8_t& a_value) { SaveDataEndian(&a_value, sizeof(a_value), sizeof(a_value), 0); }
+
+    void*         buffer;          // 08
+    std::uint32_t size;            // 10
+    std::uint32_t bufferPosition;  // 14
 };
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
