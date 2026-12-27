@@ -4,8 +4,10 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141980000_1_o2.cpp:273
 // 0x10fb610 hkgpConvexHullImpl::clearHorizon
+// CI hash: 0x10fb610 ?clearHorizon@hkgpConvexHullImpl@@QEAAXAEBUVertex@1@AEBUEdge@1@AEAU31@@Z
 // Adapted bodies: hkgpConvexHullImpl::clearHorizon, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
-// face, i, vertex, a_vertex, a_root, a_horizon: GUESS(low)
+// face, i, vertex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_vertex, a_root, a_horizon: GUESS(low)
 #include "hkgpConvexHullImpl_10fb610.h"
 
 // Faces that see the new corner are taken off the hull, and with them every corner that no face uses any more.

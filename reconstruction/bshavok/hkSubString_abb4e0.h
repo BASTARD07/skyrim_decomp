@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; FO4 PDB layout; through the included header, sibling declarations).
 // Code origin: declarations follow the cited sibling; the layout is the one of the merged class in reconstruction/bshavok/hkSubString.h.
 // SPDX-License-Identifier: CC0-1.0
-// hkSubString, operator==: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkSubString: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_start, m_end: SYMBOLS(fo4-pdb)
-// length, rhs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// operator==, length, rhs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417e0000_e_f4.cpp:495 resembles hkSubString::length (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

@@ -5,7 +5,8 @@
 // getClassVersion, m_uidFromClassVersion, m_patches, m_patchIndexFromUid, UidMap, UidItem, uid, index, HeapArray, m_items, insert, hkDataWorld, hkDataClassImpl, newClass, newObject, newArray, getType, getContents, findAllClasses, findClass, getWorld, getName, getVersion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkPointerMap, getWithDefault, setAllDependeciesToDo, UidItem::operator==, rhs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkPointerMapStorage, m_map, a_key, a_default, a_item, a_name, a_version: GUESS(low)
-// GetWithDefault, data, numElems, hashMod: GUESS(low); as in hkPointerMap_acaf10.h
+// data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetWithDefault, numElems, hashMod: GUESS(low); as in hkPointerMap_acaf10.h
 // hkArray, hkReferencedObject: from the included headers, labelled there
 #pragma once
 

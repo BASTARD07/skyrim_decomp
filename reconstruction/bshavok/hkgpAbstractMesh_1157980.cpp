@@ -4,10 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_3_f2.cpp:7
 // 0x1157980 hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkContainerHeapAllocator>::EdgeIterator::next
+// CI hash: 0x1157980 ?next@EdgeIterator@?$hkgpAbstractMesh@UEdge@hkgpMeshBase@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@QEAAXXZ
 // Adapted bodies: EdgeIterator::next, from momusdigital/f4_decomp@ac7151ed (CC0-1.0), in hkgpAbstractMesh_1157980.h
 #include "hkgpAbstractMesh_1157980.h"
 
-#include "bshavok/hkgpMesh_1149b70.h"
+#include "bshavok/hkgpMeshBase.h"
 
 struct hkContainerHeapAllocator;
 

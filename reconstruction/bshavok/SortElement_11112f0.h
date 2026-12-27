@@ -5,7 +5,7 @@
 // Adapted bodies: the order of the elements, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkAlgorithm, quickSortRecursive: from bshavok/hkDefaultMemoryTracker_abde70.h, labelled there
 // SortElement, SortElementLess, a_left, a_right, a_elements, a_first, a_last, a_less: GUESS(low)
-// key, index: GUESS(low)
+// key, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -4,8 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419e0000_e_f4.cpp:7
 // 0x1162590 hkgpJobQueue::~hkgpJobQueue
+// CI hash: 0x1162590 ??1hkgpJobQueue@@QEAA@XZ
 // Adapted bodies: hkgpJobQueue::~hkgpJobQueue, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
-// i: GUESS(low)
+// i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "hkgpJobQueue_1162590.h"
 
 // Sends one end job for each thread in the list, waits for the threads and frees what the queue owns.

@@ -13,8 +13,8 @@
 // Other labels: hkTrackerLayoutCalculator_ac2dd0.h.
 #include "hkTrackerLayoutCalculator_ac2dd0.h"
 
-// New members are added with the free, forced inline ExpandOne of hkArray_bb1150.h; with the member of hkTrackerArray,
-// which is left to the compiler, the listing walk does not compare exact.
+// Each new member is written into the element that the free ExpandOne of hkArray_bb1150.h adds at the end of the array; that
+// helper is forced inline, so that a few statements do not cost a call per element.
 // A type that is not known is one member; classes and arrays are walked, pointers are listed as they are.
 void hkTrackerLayoutCalculator::calcMembers(const hkTrackerTypeTreeNode* type, std::size_t size,
     hkTrackerArray<hkTrackerMember>& membersOut, std::int32_t baseIndex, std::int32_t flags)

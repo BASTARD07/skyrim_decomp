@@ -4,8 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141890000_2_f4.cpp:175
 // 0x1129160 hkPlaneEquationUtil::walkAlongEdge
+// CI hash: 0x1129160 ?walkAlongEdge@hkPlaneEquationUtil@@SAXAEAUVisitedEdge@1@AEBU?$hkArray@UhkVector4f@@@@AEAU?$ContainerArray@UVisitedEdge@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@_K@@AEAU?$ContainerArray@UhkVector4f@@UhkContainerHeapAllocator@@_K@@@Z
 // Adapted bodies: hkPlaneEquationUtil::walkAlongEdge, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
-// nextPoints, next1, next2, i: GUESS(low)
+// nextPoints, next1, next2, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "hkPlaneEquationUtil_1129160.h"
 
 // Follows an edge to its next corner; an edge that was walked before is left alone.

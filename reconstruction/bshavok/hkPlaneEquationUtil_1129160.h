@@ -8,7 +8,8 @@
 // hkPlaneEquationUtil, IntersectionPoint, VisitedEdge, operator==, isNextIntersectionPoint, calculateIntersectionLine, walkAlongEdge, m_location, m_planeA, m_planeB, m_planeC, m_fromPoint, m_intersectionLineDir: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ContainerArray, hkVector4f, m_quad, hkBool, hkArray, PointSet_11290c0: from the included headers and bshavok/PointSet_11290c0.h, labelled there
 // hkOwningArray: from bshavok/hkOwningArray.h, labelled there
-// hkIndexOf, hkPushBack, a_array, a_value, a_first, a_last, a_other, a_direction, a_planeEquations, a_planeA, a_planeB, a_planeC, a_location, a_nextPoints, a_edge, a_visitedEdges, a_vertexCloud, i: GUESS(low)
+// i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkIndexOf, hkPushBack, a_array, a_value, a_first, a_last, a_other, a_direction, a_planeEquations, a_planeA, a_planeB, a_planeC, a_location, a_nextPoints, a_edge, a_visitedEdges, a_vertexCloud: GUESS(low)
 #pragma once
 
 #include <cstddef>

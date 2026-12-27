@@ -7,7 +7,8 @@
 // hkgpJobQueue, waitForCompletion, hkCriticalSection, hkSemaphore, hkThread, m_threads, m_jobsLock, m_newJobEvent, m_endJobEvent, m_endThreadEvent, m_jobs, IJob: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // section, m_semaphore, m_thread: from the merged headers named at the classes, labelled there
 // hkOwningArray: from bshavok/hkOwningArray.h, labelled there
-// acquire, kEndThreadJob, a_count, a_block, m_storage, unk08, EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection, a_section: GUESS(low)
+// m_storage, EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// acquire, kEndThreadJob, a_count, a_block, unk08, a_section: GUESS(low)
 // release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

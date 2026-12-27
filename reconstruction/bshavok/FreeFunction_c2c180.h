@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included headers, the sources named there).
 // Code origin: declarations follow the cited sibling; offsets and slot numbers come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkPackfileHeader, hkPackfileSectionHeader, hkPackfileObject, m_magic, m_userTag, m_fileVersion, m_layoutRules, m_numSections, m_sectionTag, m_dataStart, m_dataSize, m_padding, m_signature, m_type, m_name, strCmp, getClass, getSectionHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkPackfileHeader, hkPackfileSectionHeader, hkPackfileObject, m_magic, m_userTag, m_fileVersion, m_layoutRules, m_numSections, m_sectionTag, m_dataStart, m_dataSize, m_padding, m_signature, m_type, m_name, strCmp, getSectionHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetClassByName: GUESS(low); as in hkClassNameRegistry_b2e110.h
 // hkClassNameRegistry, hkBuiltinTypeRegistry, getClassNameRegistry, kClassRecordType, kRecordOverhead, a_first, a_second, a_name, a_data, a_index, g_typeRegistry3260f70, g_typesSection20c8bd8, FreeFunction_c2c180: GUESS(low)
 // hkBool, hkString, hkClass: from the included headers, labelled there
@@ -14,7 +14,8 @@
 #include "hkClass_ab16c0.h"
 #include "hkString.h"
 
-// Compares two texts as strcmp does.
+// Compares two texts as strcmp does. Other merged headers declare this as hkString::strCmp; hkString.h, included here for
+// strLen, does not have it.
 int strCmp(const char* a_first, const char* a_second);  // callee at 0xaa58f0
 
 // A partial view of the finder of a class by its name. Slot 04 has the name that the merged
@@ -22,7 +23,7 @@ int strCmp(const char* a_first, const char* a_second);  // callee at 0xaa58f0
 class hkClassNameRegistry
 {
 public:
-    virtual void Slot00();
+    virtual ~hkClassNameRegistry();  // 00
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -34,7 +35,7 @@ public:
 class hkBuiltinTypeRegistry
 {
 public:
-    virtual void Slot00();
+    virtual ~hkBuiltinTypeRegistry();  // 00
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
