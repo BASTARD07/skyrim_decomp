@@ -9,7 +9,6 @@
 // CI hash: 0x260630 ?Function260630@@YAXAEAUBGSExplosionData@@PEAVTESFile@@@Z
 // CI hash: 0x2618f0 ?Read2618f0@BGSExplosionData_2618f0@@QEAAXPEAVTESFile@@@Z
 // CI hash: 0x261700 ?Read261700@BGSExplosionData_261700@@QEAAXPEAVTESFile@@@Z
-// Labels: FreeFunction_260630.h.
 #include "FreeFunction_260630.h"
 
 // 0x260630

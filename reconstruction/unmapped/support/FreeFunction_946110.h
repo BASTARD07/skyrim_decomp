@@ -4,11 +4,12 @@
 // Function946110, Function940d00: GUESS(low)
 // ItemList_913fe0, InventoryChanges_913fe0, InventoryEntry_913fe0, EntryArray_913fe0, Handle_913fe0, ListItem_913fe0, SetupEntry_913fe0, g_nullHandle_913fe0: from unmapped/support/FreeFunction_913fe0.h, labelled there
 // a_arg, a_changes, a_entry, a_list, entries, handle, it, item, rawHandle: GUESS(low) STANDIN; placeholder names
+// AddItem, CollectEntries, CreateRefHandle, begin, end, owner, value: from unmapped/support/FreeFunction_913fe0.h, labelled there
 #pragma once
 
 #include "FreeFunction_913fe0.h"
 
-// skyrim/interface/InventoryMenu_9457b0.h declares this for InventoryEntryData; the entry here is the view of FreeFunction_913fe0.h.
+// The inventory menu declares this for InventoryEntryData; here the entry is the view that Function913fe0 works on.
 bool Function940d00(InventoryEntry_913fe0* a_entry);  // callee at 0x940d00
 
 void Function946110(ItemList_913fe0* a_list, InventoryChanges_913fe0* a_changes, void* a_arg);  // compared: 0x946110

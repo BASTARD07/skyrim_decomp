@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (the pinned image listing; the sources the included headers name; the sources of unmapped/support/FreeFunction_87a240.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; types from FreeFunction_87a240.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x876dd0 Function876dd0
-// Labels: FreeFunction_876dd0.h.
+// CI hash: 0x876dd0 ?Function876dd0@@YAXPEAUFrame_87a240@@@Z
 // Adapted bodies: 0x87a240 (reconstruction/unmapped/support/FreeFunction_87a240.cpp).
 #include "FreeFunction_876dd0.h"
 

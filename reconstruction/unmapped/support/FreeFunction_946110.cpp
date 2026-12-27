@@ -2,7 +2,7 @@
 // Code origin: adapted from this project's reconstruction of 0x913fe0 (unmapped/support/FreeFunction_913fe0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x946110 Function946110
-// Labels: FreeFunction_946110.h.
+// CI hash: 0x946110 ?Function946110@@YAXPEAUItemList_913fe0@@PEAUInventoryChanges_913fe0@@PEAX@Z
 // Adapted bodies: 0x913fe0 (reconstruction/unmapped/support/FreeFunction_913fe0.cpp).
 #include "FreeFunction_946110.h"
 

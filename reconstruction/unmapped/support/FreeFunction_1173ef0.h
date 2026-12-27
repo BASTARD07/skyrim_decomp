@@ -2,8 +2,9 @@
 // Code origin: adapted from this project's reconstructions of 0x9b2150 (unmapped/support/FreeFunction_9b2150) and 0x9f6180 and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function1173ef0, SharedObject_1173ef0, SharedValue_1173ef0, SharedEntry_1173ef0, SharedTable_1173ef0: GUESS(low)
-// Release, refCount, unk10, unk18, unk00, capacity, freeCount, sentinel, entries, key, value, next, object: GUESS(low)
+// Release, unk08, refCount, unk10, unk18, unk00, capacity, freeCount, sentinel, entries, key, value, next, object: GUESS(low)
 // a_key, a_table, entry, found, hash, link, previous, removed: GUESS(low) STANDIN; placeholder names
+// HashKey: from bscore/BSTScatterTable.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -45,8 +46,8 @@ struct SharedValue_1173ef0
     }
 
     SharedObject_1173ef0* object;  // 00
-    std::uint64_t         unk10;   // 08
-    std::uint64_t         unk18;   // 10
+    std::uint64_t         unk08;   // 08
+    std::uint64_t         unk10;   // 10
 };
 
 // One place of the table. It is free while next is null.

@@ -5,7 +5,6 @@
 // Adapted bodies: BGSReferenceEffect_29ec80::Data::ReadFromStream29ec80 in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp
 // 0x449bb0 Function449bb0
 // CI hash: 0x449bb0 ?Function449bb0@@YAXAEAUAttackData@@PEAVTESFile@@@Z
-// Labels: FreeFunction_449bb0.h.
 #include "FreeFunction_449bb0.h"
 
 // 0x449bb0
