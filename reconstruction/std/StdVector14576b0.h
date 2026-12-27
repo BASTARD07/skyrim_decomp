@@ -47,9 +47,7 @@ static_assert(sizeof(Part1452c40) == 0x120, "Part1452c40 size");
 // An element of the vector. What it describes is not known.
 struct StdVector14576b0
 {
-    // noexcept: the element moves its texts, whose move constructor is noexcept (FixedString_1349f30.h).
-    StdVector14576b0(StdVector14576b0&& a_other) noexcept;  // external: 0x144fbd0, reconstructed elsewhere under a placeholder name
-    ~StdVector14576b0();                                    // declared only
+    StdVector14576b0(StdVector14576b0&& a_other);  // external: 0x144fbd0, reconstructed elsewhere under a placeholder name
 
     std::uint64_t unk000;  // 000
     bnet::impl::FixedString<80, 1, 1, bnet::impl::StdAllocator<char>> unk008;  // 008
