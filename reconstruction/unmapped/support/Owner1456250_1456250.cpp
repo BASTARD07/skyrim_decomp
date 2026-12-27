@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Allocator3356368.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Allocator3356368.h and unmapped/support/Item1403f10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x1273de0 (unmapped/support/Owner1273de0_1273de0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // 0x1456250 Owner1456250::Clear
@@ -10,13 +10,13 @@
 // set, then empties the owner.
 void Owner1456250::Clear()
 {
-    Element1456250* element = begin;
+    Item1455cd0* element = begin;
     if (element) {
-        Element1456250* const last = end;
+        Item1455cd0* const last = end;
         if (element != last) {
             do {
                 if (element) {
-                    element->Release12a2660(0);
+                    element->~Item1455cd0();
                 }
                 ++element;
             } while (element != last);

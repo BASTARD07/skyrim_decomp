@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Allocator3356368.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included unmapped/support/Allocator3356368.h and unmapped/support/FixedVector13fa000.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing.
 // 0x1273de0 Owner1273de0::Clear
@@ -10,9 +10,9 @@
 // set, then empties the owner.
 void Owner1273de0::Clear()
 {
-    Element1273de0* element = begin;
+    Element13f2d00* element = begin;
     if (element) {
-        Element1273de0* const last = end;
+        Element13f2d00* const last = end;
         if (element != last) {
             do {
                 if (element) {
