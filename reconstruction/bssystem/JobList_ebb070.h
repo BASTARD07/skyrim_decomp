@@ -41,7 +41,7 @@ struct JobGrowHelper
 {
     explicit JobGrowHelper(JobListLocal* target) : owner(target) {}
     ~JobGrowHelper() {}
-    virtual void Grow();  // not reconstructed; defined outside this unit
+    virtual void Grow();  // declared only; this unit does not reconstruct its body
 
     JobListLocal* owner;
 };

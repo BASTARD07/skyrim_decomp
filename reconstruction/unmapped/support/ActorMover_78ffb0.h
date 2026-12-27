@@ -4,7 +4,7 @@
 // ActorMover::sub_1406E7860: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorMover, TESObjectREFR_78ffb0, Function78fd60: GUESS(low)
 // unk00, field54, field60, a_actor, a_speed, a_arg, a_self, a_pos, a_field60, a_world: GUESS(low)
-// TESObjectREFR_78ffb0::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); the PDB lists it as TESObjectREFR::GetWorldSpace_140299750
+// TESObjectREFR_78ffb0::GetWorldSpace: GUESS(low); the CrashLogger PDB lists the callee as TESObjectREFR::GetWorldSpace_140299750
 #pragma once
 
 #include <cstddef>
