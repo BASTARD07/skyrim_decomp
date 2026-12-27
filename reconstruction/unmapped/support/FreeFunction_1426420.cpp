@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included headers).
+// Source exposure: mixed (the pinned image listing; through unmapped/support/FreeFunction_13f2020.h, unmapped/support/FixedVector_1404890.h, unmapped/support/FixedString_1349f30.h, unmapped/support/GrowthAllocator.h and std/HookAllocator12655f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the walk over the children is adapted from 0x13f2020 (unmapped/support/FreeFunction_13f2020), the same function for a list of texts.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json

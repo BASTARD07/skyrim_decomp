@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included headers).
+// Source exposure: mixed (the pinned image listing; through unmapped/support/FreeFunction_13f2020.h, unmapped/support/FixedVector_1404890.h, unmapped/support/FixedString_1349f30.h, unmapped/support/GrowthAllocator.h and std/HookAllocator12655f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the walk over the children is adapted from 0x13f2020 (unmapped/support/FreeFunction_13f2020), the same function for a list of texts.
 // Function1426420, NumberList1426420, NumberText1426420, GetNumber1426420, kListNode1426420, kNumberNode1426420, kNotANumber1426420: GUESS(low)
-// a_root, a_path, a_out, a_node, a_text, a_count, node, child, result, value, text: GUESS(low)
-// ConfigNode, Function13e6be0: from FreeFunction_13f2020.h, labelled there
-// FixedVector, clear, reserve, emplace_back: from FixedVector_1404890.h, labelled there
-// FixedString, append, data: from FixedString_1349f30.h, labelled there
-// HookAllocator12655f0, GrowthAllocator: from std/HookAllocator12655f0.h and GrowthAllocator.h, labelled there
+// a_root, a_path, a_out, a_node, a_value, a_text, a_count, node, child, result, value, text: GUESS(low)
+// ConfigNode, childCount, children, textLength, type, Function13e6be0: from unmapped/support/FreeFunction_13f2020.h, labelled there
+// bnet, impl, FixedVector, clear, reserve, emplace_back: from unmapped/support/FixedVector_1404890.h, labelled there
+// FixedString, append, data: from unmapped/support/FixedString_1349f30.h, labelled there
+// HookAllocator12655f0: from std/HookAllocator12655f0.h, labelled there
+// GrowthAllocator: from unmapped/support/GrowthAllocator.h, labelled there
 #pragma once
 
 #include <cstddef>
