@@ -1,0 +1,18 @@
+// Source exposure: binary-analysis (the pinned image listing; the image's run-time type information).
+// Code origin: original reconstruction from the pinned image listing; the shape follows the merged unit unmapped/support/FreeFunction_8c1190.h.
+// SPDX-License-Identifier: CC0-1.0
+// 0x89be60 Function89be60
+// CI hash: 0x89be60 ?Function89be60@@YAPEAVFlankDistantPath89be60@@PEAUOwner8c1190@@PEBUSpan89be60@@PEBUGoal89be60@@PEBUWhere89be60@@I@Z
+// Labels: FreeFunction_89be60.h.
+// Adapted bodies: none.
+#include "FreeFunction_89be60.h"
+
+// 0x89be60
+// Makes a path for the owner to the location, starts it and sets its flag.
+FlankDistantPath89be60* Function89be60(Owner8c1190* a_owner, const Span89be60* a_span, const Goal89be60* a_goal, const Where89be60* a_where, std::uint32_t a_flag)
+{
+    FlankDistantPath89be60* const path = new FlankDistantPath89be60(a_owner, Request89be60(*a_span, *a_goal), *a_where);
+    path->Function8da190();
+    path->Function8d95e0(a_flag);
+    return path;
+}
