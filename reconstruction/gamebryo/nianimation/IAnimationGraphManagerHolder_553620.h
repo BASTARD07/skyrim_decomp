@@ -8,7 +8,7 @@
 // IAnimationGraphManagerHolder::CreateAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSStaticStringT: from bscore/BSStaticStringT_2fc9e0.h, labelled there
 // kMemoryContext3A, ScrapStorage553620, ArrayBase553620, ScrapArray553620, ProjectPath553620, ScrapFunctor553620, InitialReserve, Reserve, AddUninitialized, Add, Deallocate, allocator, data, capacity, size: GUESS(low) STANDIN
-// Adapted bodies: none of its own; the array follows the cited sibling, the string is that of the included header.
+// Adapted bodies: the array helpers follow the cited body of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the string is that of the included header.
 // a_capacity, a_count, a_functor, a_item, a_itemSize, a_projectFile, a_projectFiles, count, i, index, item: GUESS(low) STANDIN; placeholder names
 #pragma once
 
