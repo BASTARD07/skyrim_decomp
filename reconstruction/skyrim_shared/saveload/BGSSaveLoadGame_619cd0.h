@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; the sibling decompilation momusdigital/f4_decomp; the sources of the included skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h and unmapped/support/FreeFunction_632d80.h).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; the sibling decompilation momusdigital/f4_decomp; the sources of the included skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/TESWorldSpace_30e860.h, skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h and unmapped/support/FreeFunction_632d80.h).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7
