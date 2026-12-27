@@ -5,14 +5,14 @@
 // 0x2aee30 TESObjectLAND::Function2aee30
 // Adapted bodies: none
 // TESObjectLAND, TESObjectCELL, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function2aee30, Unk_2bf880, flags, quadrants, LandQuadrant, unk94, unk98: GUESS(low)
-// g_landFlags: from bsmain/TESGlobals.h, labelled there
+// Function2aee30, Unk_2bf880, flags, quadrants, LandQuadrant, unk94, unk98, g_landFlags: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
-#include "../../bsmain/TESGlobals.h"
+
+extern std::uint32_t g_landFlags;  // 0x31DEF28
 
 // Partial stand-in for the parent cell: only the call target and the two words the
 // size comparison reads are declared.
