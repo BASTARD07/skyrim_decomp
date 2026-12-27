@@ -9,7 +9,7 @@
 namespace
 {
     // Round a float value upward at a 0.5 fractional boundary.
-    static float RoundHalfUp(float value)
+    static inline float RoundHalfUp(float value)
     {
         std::int32_t whole = static_cast<std::int32_t>(value);
         return static_cast<float>(whole + static_cast<std::int32_t>((value - static_cast<float>(whole)) >= 0.5f));

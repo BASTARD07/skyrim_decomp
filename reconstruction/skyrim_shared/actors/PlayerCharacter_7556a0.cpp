@@ -7,7 +7,6 @@
 #include "PlayerCharacter_7556a0.h"
 
 // Locks the global handle list for writing and calls AIProcess::Function6E8240 on each resolved actor.
-// Locks the global handle list for writing and calls AIProcess::Function6E8240 on each resolved actor.
 void PlayerCharacter::Function7556a0()
 {
     BSWriteLockGuard guard(g_singleton7556a0->lock);

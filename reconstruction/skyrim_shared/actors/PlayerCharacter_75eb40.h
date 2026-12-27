@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, Actor, MenuOpenCloseEvent, BSEventNotifyControl, menuName, opening, kContinue, kStop: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::Function75eb40, TESForm75eb40, ActorProcess75eb40, InterfaceStrings75eb40, PlayerCamera75eb40, ControlMap75eb40, UI75eb40, PlayerOwner75eb40, ActorPointer18ff80, HandleManager18ff80, GetTarget75eb40, Function687cd0, Function700d80, SetAllowAutoVanityMode, Functioncefaa0, Slot00-SlotB2, g_player3230778, g_interfaceStrings21a05c8, g_playerCamera31a5478, g_controlMap31a5690, g_ui219e5c0, unk00, unk08, unk98, unkA0, unkCC, unkD0, unkE8, unkF0, unkF8, unk100, unk130, unk138, unk160, unk180, unk8A4, unk8A8, unkBE8, unkBE9, unkBEC, currentProcess, a_event, a_arg1, a_arg2, a_arg3, ref, target, sitState: GUESS(low)
+// PlayerCharacter::Function75eb40, MenuOpenCloseSink, TESForm75eb40, ActorProcess75eb40, InterfaceStrings75eb40, PlayerCamera75eb40, ControlMap75eb40, UI75eb40, PlayerOwner75eb40, ActorPointer18ff80, HandleManager18ff80, GetTarget75eb40, Function687cd0, Function700d80, SetAllowAutoVanityMode, Functioncefaa0, Slot00-SlotB2, g_player3230778, g_interfaceStrings21a05c8, g_playerCamera31a5478, g_controlMap31a5690, g_ui219e5c0, unk00, unk08, unk98, unkA0, unkCC, unkD0, unkE8, unkF0, unkF8, unk100, unk130, unk138, unk160, unk180, unk2C0, unk8A4, unk8A8, unkBE8, unkBE9, unkBEC, currentProcess, a_event, a_arg1, a_arg2, a_arg3, ref, target, sitState: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -269,28 +269,38 @@ public:
     std::uint32_t           unkCC;                // CC
     std::uint8_t            unkD0[0x28];          // D0
     ActorProcess75eb40*     currentProcess;       // F8
-    std::uint8_t            unk100[0x7A4];        // 100
+    std::uint8_t            unk100[0x1B8];        // 100
+};
+static_assert(offsetof(PlayerOwner75eb40, unkCC) == 0xCC, "unkCC offset");
+static_assert(offsetof(PlayerOwner75eb40, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(sizeof(PlayerOwner75eb40) == 0x2B8, "PlayerOwner75eb40 size");
+
+class MenuOpenCloseSink
+{
+public:
+    virtual ~MenuOpenCloseSink() = default;
+    virtual BSEventNotifyControl Function75eb40(const MenuOpenCloseEvent* a_event);
+};
+
+class PlayerCharacter : public PlayerOwner75eb40, public MenuOpenCloseSink
+{
+public:
+    BSEventNotifyControl Function75eb40(const MenuOpenCloseEvent* a_event) override;  // compared: 0x75eb40
+
+    std::uint8_t            unk2C0[0x5E4];        // 2C0
     BSPointerHandle<Actor>  unk8A4;               // 8A4
     std::uint8_t            unk8A8[0x340];        // 8A8
     std::uint8_t            unkBE8;               // BE8
     std::uint8_t            unkBE9[0x03];         // BE9
     std::uint8_t            unkBEC;               // BEC
 };
-static_assert(offsetof(PlayerOwner75eb40, unkCC) == 0xCC, "unkCC offset");
-static_assert(offsetof(PlayerOwner75eb40, currentProcess) == 0xF8, "currentProcess offset");
-static_assert(offsetof(PlayerOwner75eb40, unk8A4) == 0x8A4, "unk8A4 offset");
-static_assert(offsetof(PlayerOwner75eb40, unkBE8) == 0xBE8, "unkBE8 offset");
-static_assert(offsetof(PlayerOwner75eb40, unkBEC) == 0xBEC, "unkBEC offset");
-
-class PlayerCharacter
-{
-public:
-    BSEventNotifyControl Function75eb40(const MenuOpenCloseEvent* a_event);  // compared: 0x75eb40
-};
+static_assert(offsetof(PlayerCharacter, unk8A4) == 0x8A4, "unk8A4 offset");
+static_assert(offsetof(PlayerCharacter, unkBE8) == 0xBE8, "unkBE8 offset");
+static_assert(offsetof(PlayerCharacter, unkBEC) == 0xBEC, "unkBEC offset");
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 
-extern PlayerOwner75eb40* g_player3230778;
+extern PlayerCharacter* g_player3230778;
 extern InterfaceStrings75eb40* g_interfaceStrings21a05c8;
 extern PlayerCamera75eb40* g_playerCamera31a5478;
 extern ControlMap75eb40* g_controlMap31a5690;

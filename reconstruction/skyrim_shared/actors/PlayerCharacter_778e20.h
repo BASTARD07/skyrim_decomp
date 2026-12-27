@@ -8,7 +8,7 @@
 // g_playerCamera31a5478: GUESS(low); data at 0x31a5478
 // g_angleOffset207b370, g_angleOffset207b340, g_angleOffset207b358: GUESS(low); data at 0x207b370, 0x207b340, 0x207b358
 // kDegToRad: GUESS(low); float constant at 0x18121c8
-// cameraStateB8, flags, SlotA4, Slot117, IsBolt, kBoltFlag, node, angleX, angleZ, pos, ammo, tilt, result, unk00, unk30, unk08: GUESS(low)
+// cameraStateB8, flags, SlotA4, Slot117, IsNonBolt, kBoltFlag, node, angleX, angleZ, pos, ammo, tilt, result, unk00, unk30, unk08: GUESS(low)
 #pragma once
 
 #include <cstddef>

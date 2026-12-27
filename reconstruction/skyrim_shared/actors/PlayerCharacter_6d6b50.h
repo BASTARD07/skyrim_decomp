@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, ActorMagicCaster, MagicItem, HandleEntryPoint: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMagicCaster::GetCastingSource, ActorMagicCaster::currentSpell, PlayerCharacter::magicCasters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::singleton, PlayerCharacter::Function6d6b50, PlayerCharacter::unk00, PlayerCharacter::unk1C8, PlayerCharacter::unk1D0, PlayerCharacter::unk1D8, ActorMagicCaster::unk08, ActorMagicCaster::Unk_00..Unk_14, MagicItem::Unk_00..Unk_53, g_dualCastActor, g_playerSingleton, a_entryPoint, a_actor, a_item, a_out, item, mask, cont, i, caster, source, value: GUESS(low)
+// PlayerCharacter::Function6d6b50, PlayerCharacter::unk00, PlayerCharacter::unk1C8, PlayerCharacter::unk1D0, PlayerCharacter::unk1D8, ActorMagicCaster::unk08, ActorMagicCaster::Unk_00..Unk_14, MagicItem::Unk_00..Unk_53, g_dualCastActor, g_playerSingleton, a_entryPoint, a_actor, a_item, a_out, item, mask, cont, i, caster, source, value: GUESS(low)
 #pragma once
 
 #include <cstddef>

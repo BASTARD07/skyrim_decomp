@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, AIProcess, InventoryEntryData, TESForm, TESObjectWEAP, TESAmmo, currentProcess, formType, AIProcess::GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::GetEquippedWeaponsDamage, PlayerCharacter::GetDamage, AIProcess::GetCurrentWeapon: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function73ac40, InventoryEntryData::Function2287c0, animType, unk*, leftHand, value, whole, rightEntry, rightWeapon, ammo, leftEntry, damage, total, form: GUESS(low)
+// PlayerCharacter::Function73ac40, RoundHalfUp, InventoryEntryData::Function2287c0, animType, unk*, leftHand, value, whole, rightEntry, rightWeapon, ammo, leftEntry, damage, total, form: GUESS(low)
 #pragma once
 
 #include <cstdint>

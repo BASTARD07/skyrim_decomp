@@ -28,19 +28,19 @@ BSEventNotifyControl PlayerCharacter::Function75eb40(const MenuOpenCloseEvent* a
         return BSEventNotifyControl::kContinue;
     }
     if (a_event->menuName == g_interfaceStrings21a05c8->unkE8) {
-        reinterpret_cast<PlayerOwner75eb40*>(reinterpret_cast<std::uint8_t*>(this) - 0x2B8)->currentProcess->Function700d80(!a_event->opening);
+        currentProcess->Function700d80(!a_event->opening);
         return BSEventNotifyControl::kContinue;
     }
-    if ((reinterpret_cast<PlayerOwner75eb40*>(reinterpret_cast<std::uint8_t*>(this) - 0x2B8)->unkBE8 & 0x20) != 0 &&
+    if ((unkBE8 & 0x20) != 0 &&
         !a_event->opening &&
         g_ui219e5c0->unk160 <= 0) {
-        const bool sitState = (reinterpret_cast<PlayerOwner75eb40*>(reinterpret_cast<std::uint8_t*>(this) - 0x2B8)->unkCC & 0xE0) >= 0x60;
-        reinterpret_cast<PlayerOwner75eb40*>(reinterpret_cast<std::uint8_t*>(this) - 0x2B8)->SlotB2(sitState);
-        reinterpret_cast<PlayerOwner75eb40*>(reinterpret_cast<std::uint8_t*>(this) - 0x2B8)->unkBE8 &= static_cast<std::uint8_t>(~0x20);
+        const bool sitState = (unkCC & 0xE0) >= 0x60;
+        SlotB2(sitState);
+        unkBE8 &= static_cast<std::uint8_t>(~0x20);
         return BSEventNotifyControl::kContinue;
     }
     if ((a_event->menuName == g_interfaceStrings21a05c8->unkF0 || a_event->menuName == g_interfaceStrings21a05c8->unk130) && !a_event->opening) {
-        reinterpret_cast<PlayerOwner75eb40*>(reinterpret_cast<std::uint8_t*>(this) - 0x2B8)->unkBEC |= 2;
+        unkBEC |= 2;
     }
     return BSEventNotifyControl::kContinue;
 }
