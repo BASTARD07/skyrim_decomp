@@ -38,7 +38,11 @@ public:
     // Clears the pointer; the characters live in the object itself.
     ~BSStaticStringT()
     {
-        pString = nullptr;
+        // NOTE: original tests the pointer before it clears it, which changes nothing.
+        if (pString)
+        {
+            pString = nullptr;
+        }
     }
 
     // noexcept: the target's exception data has no entry at either call, although a temporary is alive there.

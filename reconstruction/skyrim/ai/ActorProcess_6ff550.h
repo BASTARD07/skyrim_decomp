@@ -211,11 +211,15 @@ public:
                 index = low;
             }
         }
-        if (InsertUninitialized(HeapFunctor6ff550(*this), data, capacity, index, sizeof(KnowledgeEntry6ff550)))
+        // NOTE: original tests for the "not found" value here, although every path above has set a place.
+        if (index != static_cast<std::uint32_t>(-1))
         {
-            KnowledgeEntry6ff550* slot = &Items()[index];
-            slot->first = a_entry.first;
-            new (&slot->second) NiPointer<ActorKnowledge>(a_entry.second);
+            if (InsertUninitialized(HeapFunctor6ff550(*this), data, capacity, index, sizeof(KnowledgeEntry6ff550)))
+            {
+                KnowledgeEntry6ff550* slot = &Items()[index];
+                slot->first = a_entry.first;
+                new (&slot->second) NiPointer<ActorKnowledge>(a_entry.second);
+            }
         }
     }
 };
