@@ -83,9 +83,10 @@ namespace
 }
 
 // 0x1a4cc0 TES::Function1a4cc0
-// Records in g_landFlags whether the layer is hidden and shows or hides it in the sky cell and the loaded cells.
+// Records in g_landFlags whether the layer is hidden and shows or hides it in the sky cell and the loaded cells. With a_attachedOnly
+// the buffers of cells are left out: only the current interior cell and the cells of the grid are visited.
 // NOTE: original calls 0x2cacc0 only for the sky cell and the interior cells, not for the exterior ones.
-void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_interiorOnly)
+void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_attachedOnly)
 {
     if (!a_show) {
         g_landFlags |= 1u << a_layer;
@@ -109,13 +110,13 @@ void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_interiorOnly
             sky->Function2cacc0(!a_show, a_layer);
         }
     }
-    const std::int32_t interiorCount = a_interiorOnly ? 0 : g_unk2077750;
+    const std::int32_t interiorCount = a_attachedOnly ? 0 : g_unk2077750;
     for (std::int32_t i = -1; i < interiorCount; ++i) {
         if (TESObjectCELL* cell = i == -1 ? interiorCell : interiorBuffer[i]) {
             ShowCellLayer(cell, a_layer, a_show, true);
         }
     }
-    if (!a_interiorOnly) {
+    if (!a_attachedOnly) {
         for (std::int32_t i = 0; i < static_cast<std::int32_t>(g_unk2077768); ++i) {
             if (TESObjectCELL* cell = exteriorBuffer[i]) {
                 ShowCellLayer(cell, a_layer, a_show, false);

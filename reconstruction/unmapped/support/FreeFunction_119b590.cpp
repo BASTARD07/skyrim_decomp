@@ -5,7 +5,7 @@
 // 0x119b590 png_build_gamma_table
 // CI hash: 0x119b590 png_build_gamma_table
 // Adapted bodies: png_build_gamma_table from pnggroup/libpng@413ed282 pngrtran.c (Libpng); its table png_gamma_shift, from the same file, stands in the header.
-// The library is C; compiled as C++ with the same flags the function did not match.
+// The unit is compiled as C, like the library; compiled as C++ with the same flags, the function did not match.
 // Labels: FreeFunction_119b590.h.
 #include "FreeFunction_119b590.h"
 

@@ -22,8 +22,10 @@ typedef png_uint_16* png_uint_16p;
 typedef png_uint_16p* png_uint_16pp;
 typedef unsigned long png_uint_32;
 
-/* The table png_gamma_shift, from pngrtran.c of pnggroup/libpng@413ed282: the factor for each shift, by which the 16-bit tables
-   spread their rows. */
+/* The factor for each shift, by which the 16-bit tables spread their rows. Copied from pngrtran.c of pnggroup/libpng@413ed282, never from the
+   image. PROVENANCE.md, "Library lookup tables": libpng is recorded there and this file carries its label and notice; the source is named; name
+   and writing are the library's and the compared function uses the table; it is defined once, here. The library is C and has no classes, so
+   the header of the unit that uses the table takes the place of the class's header. Declared without its values, the function did not match. */
 const static int png_gamma_shift[] =
    {0x10, 0x21, 0x42, 0x84, 0x110, 0x248, 0x550, 0xff0, 0x00};
 

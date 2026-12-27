@@ -6,7 +6,7 @@
 // TESWaterSystem, Function52c540: GUESS(low) STANDIN; skyrim_shared/world/TESWaterSystem_52c540.h has the class, over node classes of its own
 // SetAppCulled, HasWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_landFlags: from bsmain/TESGlobals.h, labelled there
-// TES::Function1a4cc0, a_layer, a_show, a_interiorOnly, BSFixedString, Function227120, Function2aee30, Function2bcbf0, Function2cacc0, GetCell3D, GetChild1a6980, GetSkyCell, NiAVObject, NiNode, TESObjectCELL, cellFlags, name, childrenData, childrenSize, data, g_TES, g_unk2077750, g_unk2077768, gridCells, interiorCell, worldSpace, exteriorBuffer, interiorBuffer, unk124, unkF4: from bsmain/TES_1a4170.h, labelled there
+// TES::Function1a4cc0, a_layer, a_show, a_attachedOnly, BSFixedString, Function227120, Function2aee30, Function2bcbf0, Function2cacc0, GetCell3D, GetChild1a6980, GetSkyCell, NiAVObject, NiNode, TESObjectCELL, cellFlags, name, childrenData, childrenSize, data, g_TES, g_unk2077750, g_unk2077768, gridCells, interiorCell, worldSpace, exteriorBuffer, interiorBuffer, unk124, unkF4: from bsmain/TES_1a4170.h, labelled there
 // Adapted bodies: none
 #pragma once
 
