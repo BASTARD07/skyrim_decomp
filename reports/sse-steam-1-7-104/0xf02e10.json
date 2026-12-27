@@ -28,20 +28,24 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "73bf08c91ecd17db14cd177d595e738072badeb8c95360efcef34398dcc3ff11",
+        "object_sha256": "a41bf869f85738f7e925446684a97a2efcb5d83920d6d1652be2647e854da7f2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiAVObject_f09600.h",
           "reconstruction/gamebryo/nimain/NiBillboardNode_f02e10.cpp",
           "reconstruction/gamebryo/nimain/NiBillboardNode_f02e10.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h",
+          "reconstruction/gamebryo/nimain/NiStream_f06bd0.h",
+          "reconstruction/gamebryo/nimain/NiTransform_f09600.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e9127e33c7f15c50c24cb718ce66d2727249de79",
+    "head_sha": "de72ee4cbc779a146d8a8b3ae7d43cf1ad052c40",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52001446926,
+    "run_id": 52029074826,
     "rva": "0xf02e10",
     "schema": 2,
-    "source_sha256": "e099b4bf5dcf6d14339334f7fa02c7778ade1b8577e423a12f091fa9de59ef2a",
+    "source_sha256": "c7b91d4fff119aa69f7568f7550c673fbdea1069e1e1985f59a08690d1623fef",
     "status": "pass",
     "symbols": [
       "?CreateObject@NiBillboardNode@@SAPEAVNiObject@@XZ"
@@ -104,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "43f22b6adbe58f455599d49179b9a6431b4b8aeca33fbf34a3dae28270c07f4a",
           "code_sections": 3,
-          "object_sha256": "73bf08c91ecd17db14cd177d595e738072badeb8c95360efcef34398dcc3ff11"
+          "object_sha256": "a41bf869f85738f7e925446684a97a2efcb5d83920d6d1652be2647e854da7f2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiBillboardNode_f02e10.cpp",
-          "source_revision": "e099b4bf5dcf6d14339334f7fa02c7778ade1b8577e423a12f091fa9de59ef2a"
+          "source_revision": "c7b91d4fff119aa69f7568f7550c673fbdea1069e1e1985f59a08690d1623fef"
         },
         "symbol_map_sha256": "839652ee72dc065b91e31e7952e3c6dec36a4a2375a70c2d0beb3e848d337cfc",
         "target": {
@@ -202,14 +206,18 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiBillboardNode_f02e10.cpp",
-    "digest": "e099b4bf5dcf6d14339334f7fa02c7778ade1b8577e423a12f091fa9de59ef2a",
+    "digest": "c7b91d4fff119aa69f7568f7550c673fbdea1069e1e1985f59a08690d1623fef",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiAVObject_f09600.h",
       "reconstruction/gamebryo/nimain/NiBillboardNode_f02e10.cpp",
       "reconstruction/gamebryo/nimain/NiBillboardNode_f02e10.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_ef9cc0.h",
+      "reconstruction/gamebryo/nimain/NiStream_f06bd0.h",
+      "reconstruction/gamebryo/nimain/NiTransform_f09600.h"
     ]
   },
   "submitter": "computergiraffics",

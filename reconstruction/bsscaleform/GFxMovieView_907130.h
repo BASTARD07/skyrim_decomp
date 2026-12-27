@@ -8,6 +8,7 @@
 // GViewport, bufferWidth, bufferHeight, left, top, width, height, scissorLeft, scissorTop, scissorWidth, scissorHeight, scale, aspectRatio, GViewport::flags, a_bufW, a_bufH, a_left, a_top, a_width, a_height: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRectF, right, bottom, a_right, a_bottom: STANDIN GUESS(low); the names of GRect in CommonLibSSE-NG, which has GRectF as GRect<float>
 // GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieView::Invoke, a_name, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView::InvokeNoReturn: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieView::AddRef, GFxMovieView::Functiond00200, GPtr::object, a_source, a_object, a_arg1, a_arg2, unk34, Unk_01 to Unk_44: GUESS(low)
 // GFxValue: from bsscaleform/GFxValue.h, labelled there
@@ -15,7 +16,7 @@
 
 #include <cstdint>
 
-#include "bsscaleform/GFxValue.h"
+#include "GFxValue.h"
 
 // A counted pointer that takes over the reference it is made from.
 template <class T>
@@ -115,7 +116,8 @@ public:
     virtual bool IsAvailable(const char* a_pathToVar) const;  // 0A
     virtual void Unk_0B(); virtual void Unk_0C(); virtual void Unk_0D(); virtual void Unk_0E(); virtual void Unk_0F(); virtual void Unk_10();
     virtual bool GetVariable(GFxValue* a_val, const char* a_pathToVar) const;  // 11
-    virtual void Unk_12(); virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17();
+    virtual void Unk_12(); virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16();
+    virtual bool Invoke(const char* a_name, GFxValue* a_result, const GFxValue* a_args, std::uint32_t a_numArgs);  // 17
     virtual void Unk_18();
     virtual void SetViewport(const GViewport& a_viewDesc);  // 19
     virtual void Unk_1A();
