@@ -5,7 +5,7 @@
 // CI hash: 0xb4f050 ?SortIfDirty@Ownerb4f050@@UEAAXXZ
 // Adapted bodies: none
 #include "Ownerb4f050_b4f050.h"
-#include "bshavok/PartitionSort10f8a80_b4f0a0.h"
+#include "../../bshavok/PartitionSort10f8a80_b4f0a0.h"
 
 // Sorts the items when more than one is held and the dirty flag is set, then clears the flag.
 void Ownerb4f050::SortIfDirty()
