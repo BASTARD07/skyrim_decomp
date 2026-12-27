@@ -1,11 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; declarations of the included bscore/AutoMemContext.h and skyrim_shared/refs/Explosion.h, labelled there; sibling source f4_decomp, cited for a resemblance only; also named in its labels: skyrim_shared/forms/TESForm.h).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; declarations of the included bscore/AutoMemContext.h and skyrim_shared/refs/Explosion.h, labelled there; sibling source f4_decomp, cited for a resemblance only).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7e53d0 Explosion::LoadGame
-// Explosion, TESObjectREFR, ExplosionCasterHolder, MagicCaster, ActorCause, ReleaseActorCause, caster, refCount, TESForm, BGSLoadGameBuffer, BGSLoadFormBuffer, AutoMemContext: from skyrim_shared/refs/Explosion.h, skyrim_shared/forms/TESForm.h and bscore/AutoMemContext.h, labelled there
+// Explosion, TESObjectREFR, ExplosionCasterHolder, MagicCaster, ActorCause, ReleaseActorCause, caster, refCount, TESForm, BGSLoadGameBuffer, BGSLoadFormBuffer, AutoMemContext: from skyrim_shared/refs/Explosion.h, TESForm.h and bscore/AutoMemContext.h, labelled there
 // TESBoundObject, TESObjectWEAP: EXE_RTTI STANDIN
 // ReadSavedFormID637ab0, LoadReferenceHandle17a940, LookupByID1e5860, FreeFunction_441fb0, kLoadContext, LoadValue, ReadFormAs, a_buffer, a_value, a_formID, a_handle, a_causeID, formID: GUESS(low)
 // a_buf, cause, causeID, hasCaster, previous, context: GUESS(low)
