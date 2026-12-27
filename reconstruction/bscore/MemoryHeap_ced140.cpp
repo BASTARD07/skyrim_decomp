@@ -5,7 +5,7 @@
 // 0xced140 MemoryHeap::sub_140C0F5B0
 // CI hash: 0xced140 ?sub_140C0F5B0@MemoryHeap@@QEAAXPEAUHeapBlock@@@Z
 // Adapted bodies: none
-// a_block, units, index, nextFree, prevFree: GUESS(low)
+// a_block, units, index: GUESS(low)
 // MemoryHeap::sub_140C0F5B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #include "MemoryHeap_ced140.h"
 
