@@ -52,8 +52,7 @@ public:
     virtual ~NiTArray() { FreeArrayStorage(data); }
 
     // Gives the array room for the new number of entries; entries past it are dropped.
-    // __forceinline: guess: a small resize the engine wants without a call; 0x1553df0 expands it for four arrays.
-    __forceinline void SetSize(std::uint32_t a_newSize)
+    void SetSize(std::uint32_t a_newSize)
     {
         if (a_newSize == maxSize) {
             return;

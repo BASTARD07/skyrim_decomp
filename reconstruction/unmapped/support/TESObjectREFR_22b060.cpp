@@ -7,12 +7,33 @@
 // Adapted bodies: none.
 #include "TESObjectREFR_22b060.h"
 
+// The container of a reference; no reference has none. guess: a general look-up, which callers that hold the reference
+// through a pointer use too.
+static inline TESObjectREFRContainer* ContainerOf(TESObjectREFR* ref)
+{
+    return ref ? ref->Container() : nullptr;
+}
+
+// Gives the inventory changes kept in a list of extra data, made and attached when the reference has a container and
+// none are there yet; without a list or a container the caller's value stays. guess: a general helper for lists held
+// through a pointer.
+static inline void GetOrMakeChanges(TESObjectREFRExtra* list, TESObjectREFR* ref, TESObjectREFRChanges*& changes)
+{
+    if (list && ref->Container()) {
+        changes = list->Find();
+        if (!changes) {
+            TESObjectREFRScope scope;
+            changes = new TESObjectREFRChanges(ref);
+            list->Attach(changes);
+        }
+    }
+}
+
 // Populate inventory for leveled items and actors in eligible cells.
 bool TESObjectREFR::InitInventoryIfRequired(bool skipRefresh)
 {
     bool required = false;
-    // NOTE: original: this is tested for null before the container is asked for, although a method's object is never null.
-    if (auto container = this ? Container() : nullptr) {
+    if (auto container = ContainerOf(this)) {
         const auto count = container->count;
         auto entries = container->entries;
         for (unsigned i = 0; i < count; ++i) {
@@ -35,16 +56,8 @@ bool TESObjectREFR::InitInventoryIfRequired(bool skipRefresh)
 
     if (required) {
         TESObjectREFRChanges* changes = nullptr;
-        // NOTE: original: the address of the extra data member is tested, although it can never be null.
-        if (&extra && Container()) {
-            changes = extra.Find();
-            if (!changes) {
-                TESObjectREFRScope scope;
-                changes = new TESObjectREFRChanges(this);
-                extra.Attach(changes);
-            }
-        }
-        // NOTE: original: the changes object is used without a test, also when there is no container to make it from.
+        GetOrMakeChanges(&extra, this, changes);
+        // BUG: the changes object is used without a test, also when there is no container to make it from.
         changes->Populate();
         if (!skipRefresh) {
             changes->Refresh();

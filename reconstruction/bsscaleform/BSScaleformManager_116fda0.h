@@ -11,7 +11,7 @@
 // HeapDesc, HeapDesc::flags, minAlign, granularity, reserve, threshold, HeapDesc::limit, heapID, arena, MemoryParams, desc, heapLimitMultiplier, maxCollectionRoots, framesBetweenCollections, a_memoryArena: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nested there in GMemoryHeap and GFxMovieDef
 // the 16-byte alignment of HeapDesc: OBSERVED
 // GFxLoader::CreateMovie, BSScaleformFileOpener, BSScaleformFileOpener::ExistsIn, GFxResource::Release: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSScaleformManager::GetMovieFilename, BSScaleformManager::InitMovieViewport: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSScaleformManager::GetMovieFilename, BSScaleformManager::InitMovieViewport: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the two names only, both bodies are written from the pinned image listing
 // g_screenWidth, g_screenHeight, a_url, a_flags, a_arena: GUESS(low); the names the merged units use
 // BSScaleformManager::LoadMovieDef, Function116f2a0, Function116ef00, g_width33363cc, g_height33363d0, g_flag3336401, g_value20d6870, g_value20d6874, g_setting20d2f70, g_setting20d2f88, g_setting20d2fa0, g_setting20d2fb8, g_string1a9ac78, g_string1a9ac90, g_string1a9ac50, g_string1a9ac60: GUESS(low); named by address
 // a_path, a_def, a_movie, a_arg1, a_arg2, kLoadFlags, kScaleformContext, kWideAspect, ClampAlpha, path, movieDef, view, value, loaded, result, frame, aspect, safeX, safeY, safeRect, viewport, unk00, unk04, unk10, unk4C, Unk_01 to Unk_17: GUESS(low)

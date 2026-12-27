@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
-// GameFunctions::DuplicateAllItems: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix, body adapted from the file named in the .cpp
+// GameFunctions::DuplicateAllItems: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger name without its old-build address suffix, body adapted from the file named in the .cpp
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, Script::ParseParameters, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bsscript/GameFunctions_35ece0.h
 // TESObjectREFR, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared
 // ExtraDataList, ExtraDataList::GetInventoryChanges: from skyrim_shared/extradata/ExtraDataList_163470.h, labelled there
 // extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryChanges::Function23ad40, a_source, a_target, unk00, target, option, changes: GUESS(low)
+// InventoryChanges::Function23ad40, a_source, a_target, unk00, target, option, changes, FindChanges, a_list: GUESS(low)
 #pragma once
 
 #include <cstddef>
