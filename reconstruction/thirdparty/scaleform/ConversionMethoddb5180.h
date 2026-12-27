@@ -2,7 +2,7 @@
 // Code origin: original implementation written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StringNodedb5180, ConversionEnvironmentdb5180, FunctionObjectdb5180, ConversionMethoddb5180, ConversionValuedb5180: GUESS(low) STANDIN; own views. The accepted GASFnCall_d0c840.h has the classes without these members. The accepted GASPrototypeBase.h has GASStringContext::version and GASStringNode::lowercase, but defines the same classes in another way, so the two cannot be included together
-// StringNodedb5180::ResolveLowercase_d0aa20, ConversionEnvironmentdb5180::version, ConversionEnvironmentdb5180::kLastCaseInsensitive, ConversionEnvironmentdb5180::kToString, ConversionEnvironmentdb5180::kValueOf, ConversionEnvironmentdb5180::IsBuiltin, FunctionObjectdb5180::ObjectSlot06, FunctionObjectdb5180::ObjectSlot07, FunctionObjectdb5180::ObjectSlot08, FunctionObjectdb5180::ObjectSlot09, FunctionObjectdb5180::Invoke, ConversionMethoddb5180::kBorrowedScope, ConversionMethoddb5180::kBorrowedFunction, ConversionMethoddb5180::function, ConversionMethoddb5180::scope, ConversionMethoddb5180::flags, ConversionValuedb5180::ToFunction_d0df40, IsConversionNamedb5180, a_name, a_index, a_call, a_scope, a_methodName: GUESS(low)
+// StringNodedb5180::ResolveLowercase_d0aa20, ConversionEnvironmentdb5180::kLastCaseInsensitive, ConversionEnvironmentdb5180::kToString, ConversionEnvironmentdb5180::kValueOf, ConversionEnvironmentdb5180::IsBuiltin, FunctionObjectdb5180::ObjectSlot06, FunctionObjectdb5180::ObjectSlot07, FunctionObjectdb5180::ObjectSlot08, FunctionObjectdb5180::ObjectSlot09, FunctionObjectdb5180::Invoke, ConversionMethoddb5180::kBorrowedScope, ConversionMethoddb5180::kBorrowedFunction, ConversionMethoddb5180::function, ConversionMethoddb5180::scope, ConversionMethoddb5180::flags, ConversionValuedb5180::ToFunction_d0df40, IsConversionNamedb5180, a_name, a_index, a_call, a_scope, a_methodName: GUESS(low)
 // Adapted bodies: none.
 #pragma once
 
@@ -18,7 +18,7 @@ struct StringNodedb5180 : public GASStringNode
     void ResolveLowercase_d0aa20();  // callee at 0xd0aa20
 };
 
-// The script environment together with the version of the movie.
+// The script environment with the test for built-in names that depends on the version of the movie.
 class ConversionEnvironmentdb5180 : public GASEnvironment
 {
 public:
@@ -32,7 +32,7 @@ public:
     bool IsBuiltin(const ASConstString& a_name, GASGlobalContext::BuiltinIndex a_index) const
     {
         const ASConstString& builtin = stringContext.GetBuiltin(a_index);
-        if (version > kLastCaseInsensitive) {
+        if (stringContext.version > kLastCaseInsensitive) {
             return builtin.node == a_name.node;
         }
         if (!a_name.node->next) {
@@ -40,10 +40,7 @@ public:
         }
         return builtin.node->next == a_name.node->next;
     }
-
-    std::uint8_t version;  // F8
 };
-static_assert(offsetof(ConversionEnvironmentdb5180, version) == 0xF8, "version offset");
 
 // The script function with its scope, as the accepted BoundFunction, but its destructor clears both pointers.
 class ConversionMethoddb5180

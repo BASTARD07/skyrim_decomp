@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b492b34b81c847193da826cf4cdd799fae52eee0728fa0e520a772ecb80caf95.json",
+  "versions": [
+    {
+      "sha256": "b492b34b81c847193da826cf4cdd799fae52eee0728fa0e520a772ecb80caf95",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0HUDMeter@@QEAA@AEAV?$GPtr@VGFxMovieView@@@@@Z",
+        "??_7HUDMeter@@6B@",
+        "??1HUDObject@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?AddRef@GFxMovieView@@QEAAHXZ"
+      ]
+    }
+  ]
+}
