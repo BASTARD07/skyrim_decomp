@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "CombatPathBuilderOpen_8e1620.h"
 
-// Builds the base, then makes the separate slot share the reference that the base holds.
+// Builds the base, then makes the separate slot share unk08, which the base constructor is taken to set.
 CombatPathBuilderOpen::CombatPathBuilderOpen()
 {
     AssignCounted(unk50.held, unk08);
