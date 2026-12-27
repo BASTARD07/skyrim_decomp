@@ -1,5 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image; the executable's run-time type information; labelled declarations through bscore/MemoryContextScope.h).
+// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; the executable's run-time type information; labelled declarations through bscore/MemoryContextScope.h).
 // Code origin: original reconstruction; names as labelled in the header.
 // Adapted bodies: none
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there

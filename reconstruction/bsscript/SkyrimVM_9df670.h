@@ -8,7 +8,7 @@
 // EarlierVMSinks, ScriptEventName, ReportMissingEventName: GUESS(low); slot placeholders, padding and remaining stand-in declarations
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// a_args, a_arguments, a_event, a_filter, a_form, a_handle, a_name, a_source, a_type, a_vm, caster, event, eventName, handle, impl, kScriptMemoryContext, memory, policy, type, vm, unk000, unk008, unk140: GUESS(low) STANDIN; placeholder names
+// a_args, a_arguments, a_event, a_filter, a_form, a_handle, a_name, a_source, a_type, a_vm, caster, event, eventName, handle, kScriptMemoryContext, memory, policy, type, vm, unk000, unk008, unk140: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include "../bscore/BSFixedString.h"
