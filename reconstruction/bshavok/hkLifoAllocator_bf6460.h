@@ -12,9 +12,10 @@
 
 #include "hkReferencedObject_af3a50.h"
 
-// Partial view of the stack allocator of a thread. Its address is what the thread's router slot holds. It is declared here
-// because no merged view has both the inline take and give back and all the fields they read; the views with the most
-// fields, in hkLifoAllocator_aa3430.h and hkLifoAllocator_aa2ed0.h, rest on headers that clash with the ones used here.
+// Partial view of the stack allocator of a thread. Its address is what the thread's router slot holds.
+// The merged StackMemory in bshavok/hkpSimulationIsland_b7b970.h and LifoAllocator_b02b90 in bshavok/NodeBatch_b02b90.h are
+// views of the same class with the same inline take and give back. This one has the class's own name and its virtual slots;
+// joining the views is open work.
 class hkLifoAllocator
 {
 public:
