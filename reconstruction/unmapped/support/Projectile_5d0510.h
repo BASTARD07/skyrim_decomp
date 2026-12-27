@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged twin 0x17ed00 (bscore/BSPointerHandleManagerInterface_17ed00.cpp) and written from the pinned image listing.
 // Projectile_5d0510: GUESS(low); the type of the handles of the one known caller unit (0x804430)
-// a_out, handle, index, age, entry, TESForm, BSHandleRefObject, BSPointerHandleManagerInterface_17ed00: from bscore/BSPointerHandleManagerInterface_17ed00.h and the headers it includes, labelled there
+// a_out, a_handle, handle, index, age, entry, GetSmartPointer, BSPointerHandleManagerInterface_17ed00, TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleManager, HandleEntry, g_handleTable, native_handle, ptr: from bscore/BSPointerHandleManagerInterface_17ed00.h and bscore/BSPointerHandleManagerInterface.h, labelled there
 // Adapted bodies: GetSmartPointer, the template body of the merged unit 0x17ed00 (bscore/BSPointerHandleManagerInterface_17ed00.cpp), instantiated for another object type
 #pragma once
 
+#include "../../bscore/BSPointerHandleManagerInterface.h"
 #include "../../bscore/BSPointerHandleManagerInterface_17ed00.h"
 
 // An object that handles name, as far as the lookup needs it.

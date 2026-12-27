@@ -1,14 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing and a merged unit of main).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x326aa0 (skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp) and written from the pinned image listing.
-// Labels: FreeFunction_be21e0.h.
 // 0xbe21e0 QuickSort_be21e0
 // CI hash: 0xbe21e0 ?QuickSort_be21e0@@YAXAEAUSortArray_be21e0@@AEBUSortCompare_be21e0@@II@Z
 // Adapted bodies: the partition and recursion of the compared body, from the merged unit 0x326aa0 (skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp)
 #include "FreeFunction_be21e0.h"
 
 // Exchanges two elements of the array, each as one 64-bit number.
-static void SwapEntries_be21e0(SortArray_be21e0& a_array, std::uint32_t a_first, std::uint32_t a_second)
+static inline void SwapEntries_be21e0(SortArray_be21e0& a_array, std::uint32_t a_first, std::uint32_t a_second)
 {
     std::uint64_t& first = reinterpret_cast<std::uint64_t&>(a_array[a_first]);
     std::uint64_t& second = reinterpret_cast<std::uint64_t&>(a_array[a_second]);

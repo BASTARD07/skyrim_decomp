@@ -1,7 +1,6 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h and CombatBlackboardFlag_af5f0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp) and written from the pinned image listing.
-// Labels: CombatBehaviorTreeHide_8a1ce0.h.
 // 0x8a1ce0 CombatBehaviorTreeHide::BuildTree
 // CI hash: 0x8a1ce0 ?BuildTree@CombatBehaviorTreeHide@@UEAAXXZ
 // Adapted bodies: the form of the compared body, from the merged unit 0x899130 (skyrim/ai/combat/CombatBehaviorTreeFlankingMovement_899130.cpp); its nodes are from the pinned image listing

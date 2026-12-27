@@ -1,16 +1,15 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through ScrapList502800.h; community headers through the included header).
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose names the merged list 0x502800 uses; community headers through bscore/ScrapHeapAllocator1d04c0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x502800 (bscore/ScrapList502800.cpp) and written from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14055d170.cpp:1
-// ScrapList502800, Clear, Free, Node, pNext, pPrev, pSentinel: from bscore/ScrapList502800.h, labelled there
+// Clear, Free, Node, pNext, pPrev, pSentinel: GUESS(medium) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as ScrapList502800.h names them
 // node, next: GUESS(low)
 // ScrapList11f00c0, payload, a_block: GUESS(low) STANDIN; the element type is not known
-// MemoryManager, ScrapHeap: declared in bscore/ScrapHeapAllocator1d04c0.h
+// MemoryManager, ScrapHeap, Deallocate, GetThreadScrapHeap, SetUpOnce, g_memoryManager, g_memoryManagerState: from bscore/ScrapHeapAllocator1d04c0.h, labelled there
 // Adapted bodies: Clear, Free and the destructor, from the merged unit 0x502800 (bscore/ScrapList502800.h and .cpp)
 #pragma once
 
 #include "ScrapHeapAllocator1d04c0.h"
-#include "ScrapList502800.h"
 
 // A ring of nodes from the thread's scrap heap; the sentinel closes the ring.
 class ScrapList11f00c0

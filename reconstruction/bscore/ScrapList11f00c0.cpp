@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through ScrapList502800.h; community headers through the included header).
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose names the merged list 0x502800 uses; community headers through bscore/ScrapHeapAllocator1d04c0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x502800 (bscore/ScrapList502800.cpp) and written from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14055d170.cpp:1
