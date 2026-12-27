@@ -17,6 +17,7 @@ BSLookAtModifier::BSLookAtModifier() :
     unk84(0.05f),
     unk88(0.05f),
     unk8C(false),
+    // the vector starts with all four lanes zero
     unk90(_mm_setzero_ps()),
     unkA0(false),
     unkA8(-1),
