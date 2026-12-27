@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community names through the included headers).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; community names, run-time type information of the image through the included headers).
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // SaveEntryArrayBase62b820, SaveEntryArray62b820: GUESS(low) STANDIN

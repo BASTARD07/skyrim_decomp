@@ -11,5 +11,5 @@
 constexpr std::int32_t kScriptJobList = 1;
 constexpr float        kQueueBudget = 0.5f;  // guess: how much time the queue may take
 
-// A job of the engine. It does not use what it is handed; that it is handed something is a guess, as with Job_Face_morphing.
+// guess: a job of the engine. It does not use what it is handed; that it is handed something is a guess, as with Job_Face_morphing.
 void Function6e58a0(void*);  // compared: 0x6e58a0

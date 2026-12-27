@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// followers: GUESS(low)
+// followers, found, handle, i, count: GUESS(low)
 // Adapted bodies: none
 // 0x755560 PlayerCharacter::IsPlayerFollower
 #include "PlayerCharacter_755560.h"

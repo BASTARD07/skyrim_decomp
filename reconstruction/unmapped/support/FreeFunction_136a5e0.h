@@ -2,11 +2,12 @@
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // ListParams136a5e0: GUESS(low) STANDIN
-// g_path1af8588, g_name1af2d58, g_value1aed6dc, g_name1af2d08, g_separator1b0fde6, unk000, fromGame, platforms, MakeListUrl13d20b0, a_path, a_params, Function136a5e0, list, platform: GUESS(low)
-// RangeList, bnet, Url, url, AppendQuery, count, QueryArray1406210, Open, AddText, GetPlatformName, Close, AsString: from the included headers, labelled there
+// g_path1af8588, g_name1af2d58, g_value1aed6dc, g_name1af2d08, g_separator1b0fde6, fromGame, platforms, MakeListUrl13d20b0, a_path, a_params, Function136a5e0, list, platform: GUESS(low)
+// ListFilters13671e0, RangeList, bnet, Url, url, AppendQuery, count, QueryArray1406210, Open, AddText, GetPlatformName, Close, AsString: from the included headers, labelled there
 #pragma once
 
 #include "../../bssystem/QueryArray1406210.h"
+#include "ListRequest13671e0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -17,12 +18,11 @@ extern const char g_value1aed6dc[];    // data at 0x1aed6dc
 extern const char g_name1af2d08[];     // data at 0x1af2d08
 extern const char g_separator1b0fde6;  // data at 0x1b0fde6
 
-// What the caller asks for. The first part has the fields of the merged ListFilters13671e0; this function does not read them. The merged ContentsParams1360ce0 (bssystem/CollectionContentsRequest1360ce0.h) has the same start for
+// What the caller asks for. The merged ContentsParams1360ce0 (bssystem/CollectionContentsRequest1360ce0.h) has the same start for
 // another request, with other values after it.
-struct ListParams136a5e0
+struct ListParams136a5e0 : public ListFilters13671e0
 {
-    std::uint8_t                unk000[0x160];  // 000
-    bool                        fromGame;       // 160, guess: from the value it puts into the address
+    bool                        fromGame;   // 160, guess: from the value it puts into the address
     RangeList<std::uint64_t, 1> platforms;  // 168
 };
 static_assert(offsetof(ListParams136a5e0, platforms) == 0x168, "ListParams136a5e0::platforms offset");

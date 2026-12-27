@@ -20,7 +20,7 @@ public:
     // placeholder struct; its two fields are smoothingBuffer and smoothingSampleCount of this class.
     void ReleaseSmoothingBuffer();
 
-    // How many times can be kept at least and at most.
+    // The smallest and the largest number of frame times that can be kept.
     static constexpr std::uint32_t kLeastSamples = 3;
     static constexpr std::uint32_t kMostSamples = 0xFE;
 

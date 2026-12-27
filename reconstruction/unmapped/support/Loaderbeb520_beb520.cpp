@@ -7,14 +7,16 @@
 #include "Loaderbeb520_beb520.h"
 
 // NOTE: when the handle already holds the entry that is found, the new reference is not given back; the original does the same.
-// Puts the entry into the handle and gives back what the handle held; the answer is false when there is no such entry.
-bool Loaderbeb520::Find(const BSResource::ID& a_name, EntryHandle_beb520& a_handle)
+// Puts the entry into the handle and gives back what the handle held; the answer is false when there is
+// no entry of that name whose loading has ended, and the handle is empty then.
+bool Loaderbeb520::Find(const BSResource::ID& a_name, EntryHandle51a180<Databasebe24f0>& a_handle)
 {
-    DatabaseEntrybeb520* const found = database.cache.FindLoaded(a_name);
-    DatabaseEntrybeb520* const old = a_handle.entry;
+    // The merged handle and the function that gives an entry back have the entry as a class of their own.
+    Entrybc8780* const found = reinterpret_cast<Entrybc8780*>(database.cache.FindLoaded(a_name));
+    Entrybc8780* const old = a_handle.entry;
     if (found != old) {
         a_handle.entry = found;
-        Functionbc8780(reinterpret_cast<Entrybc8780*>(old));  // the merged function types the same entry as a class of its own
+        Functionbc8780(old);
     }
     return found != nullptr;
 }

@@ -20,3 +20,4 @@ struct CombatBehaviorSpawnParallel_870a80 : public Owner_870740
 
     std::uint32_t child;  // 20
 };
+static_assert(sizeof(CombatBehaviorSpawnParallel_870a80) == 0x28, "CombatBehaviorSpawnParallel_870a80 size");

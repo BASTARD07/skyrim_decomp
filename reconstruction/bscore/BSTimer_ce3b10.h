@@ -9,3 +9,5 @@
 #include "MemoryManager.h"
 
 #include <cstddef>
+
+class BSTimer;
