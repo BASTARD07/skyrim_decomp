@@ -115,6 +115,34 @@ inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>> 
     return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpEquals>>(comparison);
 }
 
+// The other comparisons and the two connectives, as the tree of 0x8c2900 uses them.
+template <class A, class B>
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpNotEquals>> operator!=(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+{
+    CombatBehaviorBinaryExpression<A, B, OpNotEquals> comparison;
+    comparison.left = a_left.expression;
+    comparison.right = a_right;
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpNotEquals>>(comparison);
+}
+
+template <class A, class B>
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpAnd>> operator&&(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+{
+    CombatBehaviorBinaryExpression<A, B, OpAnd> both;
+    both.left = a_left.expression;
+    both.right = a_right;
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpAnd>>(both);
+}
+
+template <class A, class B>
+inline CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpOr>> operator||(const CombatBehaviorExpression<A>& a_left, const B& a_right)
+{
+    CombatBehaviorBinaryExpression<A, B, OpOr> either;
+    either.left = a_left.expression;
+    either.right = a_right;
+    return CombatBehaviorExpression<CombatBehaviorBinaryExpression<A, B, OpOr>>(either);
+}
+
 // Turns the result of a call around; used by the tree of 0x8ad1c0.
 template <class A>
 inline CombatBehaviorExpression<CombatBehaviorUnaryExpression<A, OpNot>> operator!(const CombatBehaviorExpression<A>& a_operand)

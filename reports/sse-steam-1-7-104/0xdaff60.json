@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "30f7d5a5e950e3a700b329a5e00c8fe5011b86d5b40041a171e1ddba7a65b70c",
+        "object_sha256": "df50721669b838551f0505381c5cb4533d66d6afe63f1ffb76ccace43b98f3b0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASMovieClipProto_d59f20.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xdaff60",
     "schema": 2,
-    "source_sha256": "27843fc17038ebf3495d8f9daa3a2744a20c114d8dc417331d98b67ab6ca8718",
+    "source_sha256": "ca812b3ecff646abf5b2c565ee393cb653faf479b6c11091cd293961759d2868",
     "status": "pass",
     "symbols": [
       "??0GASStageCtorFunction@@QEAA@PEAVGASStringContext@@PEAVGFxMovieRoot@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "f16cbef66c2cc673a60cdcfccccf77fb8b41bee68e28fd7c318af61a40607886",
           "code_sections": 1,
-          "object_sha256": "30f7d5a5e950e3a700b329a5e00c8fe5011b86d5b40041a171e1ddba7a65b70c"
+          "object_sha256": "df50721669b838551f0505381c5cb4533d66d6afe63f1ffb76ccace43b98f3b0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASStageCtorFunction_daff60.cpp",
-          "source_revision": "27843fc17038ebf3495d8f9daa3a2744a20c114d8dc417331d98b67ab6ca8718"
+          "source_revision": "ca812b3ecff646abf5b2c565ee393cb653faf479b6c11091cd293961759d2868"
         },
         "symbol_map_sha256": "7b7bd0bc7a9d71757033c41ed77db223ab1577dfed4b23b8d9f6e9dfac29ba17",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASStageCtorFunction_daff60.cpp",
-    "digest": "27843fc17038ebf3495d8f9daa3a2744a20c114d8dc417331d98b67ab6ca8718",
+    "digest": "ca812b3ecff646abf5b2c565ee393cb653faf479b6c11091cd293961759d2868",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASMovieClipProto_d59f20.h",
