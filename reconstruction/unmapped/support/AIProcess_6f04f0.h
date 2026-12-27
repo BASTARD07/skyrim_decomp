@@ -45,6 +45,7 @@ struct AIProcessMiddle : AIProcessAllocation
 
 struct AIProcessHigh : AIProcessAllocation
 {
+    AIProcessHigh();  // callee at 0x71b5f0
     ~AIProcessHigh();
     unsigned char storage[0x478];
 };
@@ -59,6 +60,7 @@ class AIProcess
 {
 public:
     void SetProcessLevelMiddleHigh();  // compared: 0x6f04f0
+    void SetProcessLevelHigh();        // compared: 0x6f0370
 
 private:
     AIProcessLow* low;
