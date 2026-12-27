@@ -1,0 +1,303 @@
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the executable's run-time type information; merged units of this project; the pinned image listing).
+// Code origin: the order of the subrecords follows the cited sibling function; the bodies are written from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195
+// Adapted bodies: TESPackage::Load, its list of subrecords with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999 (CC0-1.0); SetPackageSchedule, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195 (CC0-1.0)
+// TESDialoguePackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseWeaponPackageData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
+// pTargetLocation, useWeaponData, Endian: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// PACK_DIALOGUE_DATA, PACK_USE_WEAPON_DATA_PKW3 and their members: as in skyrim/ai/TESDialoguePackageData_4a0030.h and skyrim/ai/TESUseWeaponPackageData_4a1770.h, labelled there
+// ChunkID, a_name, ReadRecord, ReadTargetRecord, Record, a_size, a_file, a_record: GUESS(low)
+// context, buffer, editorID, record, location, dialogueData, schedule, target, formID, empty: GUESS(low)
+// PackageLocationRecord, PackageTargetRecord, ShortPackageTargetRecord, PackageCustomRecord, PackageEscortRecord, PackageFollowRecord, PackagePatrolRecord, OldPackageRecord: GUESS(low)
+// type, value, radius, amount, flags, pAttackTarget, kOldPackageVersion, kDefaultMaxSpeed, kPackageForm, unk00, unk04, unk08, unk0A, unk0C, unk10, unk18, unk20, unk28, unk30, unk38: GUESS(low)
+// Every other name comes from an included header and is labelled there.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/AutoMemContext.h"
+#include "bscore/AutoScrapBuffer_117f070.h"
+#include "bscore/ByteOrder.h"
+#include "bscore/MemoryManager.h"
+#include "skyrim/ai/TESPackage_680db0.h"
+#include "skyrim_shared/forms/FormIDStorage.h"
+#include "skyrim_shared/forms/TESFile_262b20.h"
+
+// The game's own operator new, which stands by itself at 0x10b9f0.
+inline void* operator new(std::size_t a_size)
+{
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
+
+// The number of a subrecord with this name: its first letter is in the low byte.
+constexpr std::int32_t ChunkID(const char (&a_name)[5])
+{
+    return a_name[0] | (a_name[1] << 8) | (a_name[2] << 16) | (a_name[3] << 24);
+}
+
+// Reads a record from the current subrecord and puts its numbers in the machine's order.
+template <class Record>
+inline void ReadRecord(TESFile* a_file, Record& a_record)
+{
+    a_file->ReadData(&a_record, sizeof(Record));
+    if (a_file->isBigEndian) {
+        a_record.Endian();
+    }
+}
+
+// Does the same for the record of a package target.
+// NOTE: original quirk: when a file of the other byte order has less data than the record, the record is
+// swapped before the read as well, so that the part that is not read keeps its value.
+template <class Record>
+inline void ReadTargetRecord(TESFile* a_file, Record& a_record)
+{
+    if (a_file->isBigEndian && a_file->GetChunkSize() < sizeof(Record)) {
+        a_record.Endian();
+    }
+    ReadRecord(a_file, a_record);
+}
+
+// The number of a package record among the forms.
+constexpr std::uint8_t kPackageForm = 0x4F;
+
+// Records before this version keep the general data in another order.
+constexpr std::uint16_t kOldPackageVersion = 0x15;
+
+// The speed a package of such a record gets.
+constexpr std::uint8_t kDefaultMaxSpeed = 2;
+
+// The general data of such a record.
+struct OldPackageRecord
+{
+    std::uint32_t packFlags;              // 00
+    std::int8_t   packType;               // 04
+    std::uint8_t  interruptOverrideType;  // 05
+    std::uint16_t foBehaviorFlags;        // 06
+    std::uint16_t packageSpecificFlags;   // 08
+    std::uint16_t unk0A;                  // 0A
+};
+static_assert(sizeof(OldPackageRecord) == 0xC, "OldPackageRecord size");
+
+// A place as the file keeps it.
+struct PackageLocationRecord
+{
+    void Endian();  // callee at 0x4a3350
+
+    std::int8_t   type;    // 00
+    std::uint32_t value;   // 04
+    std::uint32_t radius;  // 08
+};
+static_assert(sizeof(PackageLocationRecord) == 0xC, "PackageLocationRecord size");
+
+// A target as the file keeps it.
+struct PackageTargetRecord
+{
+    void Endian();  // callee at 0x4a57e0
+
+    std::int8_t   type;    // 00
+    std::uint32_t value;   // 04
+    std::uint32_t amount;  // 08
+    std::uint32_t unk0C;   // 0C
+};
+static_assert(sizeof(PackageTargetRecord) == 0x10, "PackageTargetRecord size");
+
+// A target in the shorter form.
+struct ShortPackageTargetRecord
+{
+    void Endian();  // callee at 0x4a5800
+
+    std::int8_t   type;    // 00
+    std::uint32_t value;   // 04
+    std::uint32_t amount;  // 08
+};
+static_assert(sizeof(ShortPackageTargetRecord) == 0xC, "ShortPackageTargetRecord size");
+
+// The first part of a custom package; the rest follows in subrecords of its own.
+struct PackageCustomRecord
+{
+    void Endian();  // callee at 0x49eca0
+
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+};
+
+struct PackageEscortRecord
+{
+    void Endian();  // callee at 0x4a0930
+
+    std::int32_t radius;  // 00
+};
+
+struct PackageFollowRecord
+{
+    void Endian();  // callee at 0x4a0ce0
+
+    std::int32_t radius;  // 00
+};
+
+struct PackagePatrolRecord
+{
+    void Endian();  // callee at 0x4a1060
+
+    std::uint16_t flags;  // 00
+};
+
+struct PACK_USE_WEAPON_DATA_PKW3
+{
+    void Endian();  // callee at 0x4a16a0
+
+    std::uint8_t  bAlwaysHit;       // 00
+    std::uint8_t  bDoNoDamage;      // 01
+    std::uint8_t  bCrouch;          // 02
+    std::uint8_t  bHoldFire;        // 03
+    std::uint8_t  bVolleyFire;      // 04
+    std::uint8_t  bRepeatFire;      // 05
+    std::uint16_t sBurstCount;      // 06
+    std::uint16_t sVolleyShotsMin;  // 08
+    std::uint16_t sVolleyShotsMax;  // 0A
+    float         fVolleyWaitMin;   // 0C
+    float         fVolleyWaitMax;   // 10
+    std::uint32_t iWeapon;          // 14
+};
+static_assert(sizeof(PACK_USE_WEAPON_DATA_PKW3) == 0x18, "PACK_USE_WEAPON_DATA_PKW3 size");
+
+struct PACK_DIALOGUE_DATA
+{
+    void Endian();  // callee at 0x49ffc0
+
+    float         fFov;                   // 00
+    std::uint32_t iTopicID;               // 04
+    std::uint8_t  bNOHeadtracking;        // 08
+    std::uint8_t  bDoNotControlTarget;    // 09
+    float         fDistanceStartTalking;  // 0C
+    std::uint8_t  bSayTo;                 // 10
+    std::uint32_t eTriggerType;           // 14
+};
+static_assert(sizeof(PACK_DIALOGUE_DATA) == 0x18, "PACK_DIALOGUE_DATA size");
+
+// The data of each kind of package. Partial views: main's headers of these classes bring a base class of their own
+// and cannot stand beside the shared package header.
+class TESEscortPackageData : public TESPackageData
+{
+public:
+    explicit TESEscortPackageData(const PackageEscortRecord& a_record);  // callee at 0x4a0970
+
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+static_assert(sizeof(TESEscortPackageData) == 0x18, "TESEscortPackageData size");
+
+class TESFollowPackageData : public TESPackageData
+{
+public:
+    explicit TESFollowPackageData(PackageFollowRecord a_record);  // callee at 0x4a0d10
+
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+static_assert(sizeof(TESFollowPackageData) == 0x18, "TESFollowPackageData size");
+
+class TESPatrolPackageData : public TESPackageData
+{
+public:
+    explicit TESPatrolPackageData(PackagePatrolRecord a_record);  // callee at 0x4a1090
+
+    std::uint64_t unk08;  // 08
+};
+static_assert(sizeof(TESPatrolPackageData) == 0x10, "TESPatrolPackageData size");
+
+class TESUseWeaponPackageData : public TESPackageData
+{
+public:
+    explicit TESUseWeaponPackageData(PACK_USE_WEAPON_DATA_PKW3 a_record);  // callee at 0x4a1770
+
+    PackageTarget*   pAttackTarget;    // 08
+    PackageLocation* pTargetLocation;  // 10
+    std::uint64_t    unk18;            // 18
+    std::uint64_t    unk20;            // 20
+    std::uint64_t    unk28;            // 28
+    std::uint64_t    unk30;            // 30
+};
+static_assert(sizeof(TESUseWeaponPackageData) == 0x38, "TESUseWeaponPackageData size");
+
+class TESDialoguePackageData : public TESPackageData
+{
+public:
+    explicit TESDialoguePackageData(PACK_DIALOGUE_DATA a_record);  // callee at 0x4a0030
+
+    std::uint64_t    unk08;            // 08
+    std::uint64_t    unk10;            // 10
+    PackageLocation* pTargetLocation;  // 18
+    std::uint64_t    unk20;            // 20
+    std::uint64_t    unk28;            // 28
+};
+static_assert(sizeof(TESDialoguePackageData) == 0x30, "TESDialoguePackageData size");
+
+class TESCustomPackageData : public TESPackageData
+{
+public:
+    TESCustomPackageData(TESFile* a_file, PackageCustomRecord a_record);  // callee at 0x49ed10
+
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+};
+static_assert(sizeof(TESCustomPackageData) == 0x40, "TESCustomPackageData size");
+
+// Puts the numbers of the general data in the machine's order.
+inline void PACKAGE_DATA::Endian()
+{
+    ByteOrder::Swap(packFlags);
+    ByteOrder::Swap(foBehaviorFlags);
+    ByteOrder::Swap(packageSpecificFlags);
+}
+
+// Copies a place into the package's own one; without a place the own one is deleted. The game also has this function by
+// itself, at 0x497dd0.
+inline void TESPackage::SetPackageLocation(const PackageLocation* a_location)
+{
+    if (a_location) {
+        if (!packLoc) {
+            packLoc = new PackageLocation();
+        }
+        packLoc->Copy(*a_location, false);
+    } else {
+        delete packLoc;
+        packLoc = nullptr;
+    }
+}
+
+// Copies a target into the package's own one; without a target the own one is deleted. The game also has this function by
+// itself, at 0x4982d0.
+inline void TESPackage::SetPackageTarget(const PackageTarget* a_target)
+{
+    if (a_target) {
+        if (!packTarg) {
+            packTarg = new PackageTarget();
+        }
+        packTarg->Copy(*a_target);
+    } else {
+        delete packTarg;
+        packTarg = nullptr;
+    }
+}
+
+// Copies a schedule into the package's own one; without a schedule it becomes an empty one. The game also has this
+// function by itself, at 0x498390.
+inline void TESPackage::SetPackageSchedule(const PackageSchedule* a_schedule)
+{
+    if (a_schedule) {
+        packSched.Copy(*a_schedule);
+    } else {
+        PackageSchedule empty;
+        packSched.Copy(empty);
+    }
+}

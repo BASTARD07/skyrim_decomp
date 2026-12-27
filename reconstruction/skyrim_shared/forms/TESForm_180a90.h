@@ -16,6 +16,7 @@
 // ENUM_FORM_ID, FORM_ARMO, FORM_LIGH, FORM_WEAP, FORM_AMMO, TESForm::GetFormType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the values are those of FormType
 // TESForm::GetKeywordForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::Function1d7470: GUESS(low); a neutral name for a callee; guess: the equip slot of the form
+// TESForm::PrepareLoad, TESForm::LoadScriptData: GUESS(low); as in skyrim_shared/forms/TESForm_262b20.h
 // unk1B, unk1C: GUESS(low)
 #pragma once
 
@@ -138,6 +139,9 @@ public:
 
     BGSKeywordForm* GetKeywordForm();   // callee at 0x1d8a50
     BGSEquipSlot*   Function1d7470();  // callee at 0x1d7470
+
+    bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900
+    void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640
 
     // The kind of the form.
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }
