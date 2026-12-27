@@ -4,23 +4,18 @@
 // hkpWorld, hkpShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::collisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpShapePhantom::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// CollisionInput, unk00, tolerance, unk10, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, GetAabb, SetTransform, SetPosition, UpdateBroadPhase, unk18, shape, unk28, transform: GUESS(low); offsets and sizes are from the listing
+// unk10, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, GetAabb, SetTransform, SetPosition, UpdateBroadPhase, unk18, shape, unk28, transform: GUESS(low); offsets and sizes are from the listing
 // Shape: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 // Bases left out: hkpShapePhantom (hkpPhantom, hkpWorldObject)
+// CollisionInput: declared and labelled in CollisionInput.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "CollisionInput.h"
 #include "hkpCdBody_b3fce0.h"
-
-// The box around a shape gets half of this distance on every side.
-struct CollisionInput
-{
-    std::uint8_t unk00[0x10];  // 00
-    float        tolerance;    // 10
-};
 
 class hkpWorld : public hkReferencedObject
 {

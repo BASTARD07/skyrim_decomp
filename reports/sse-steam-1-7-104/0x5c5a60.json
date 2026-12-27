@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ccdff142e3ecd80db9b52ded91f9083908009a231784b1fa4329eaf82467d03d",
+        "object_sha256": "e57677d3d958ab8911c297ecc0849156980833dd56ebfef5110406379bfbc7a8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -48,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
+    "base_sha": "e4cdf27814a8156ae5e55b8fc7e879148637ea68",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +59,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
+    "head_sha": "b0911ad3b6ed467105b47dd43d90ce7288ee01b7",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52058604022,
+    "run_id": 52085834110,
     "rva": "0x5c5a60",
     "schema": 2,
-    "source_sha256": "a15e1f4b9af4187497856a7c6053ae88d0e9eb942b9117f1f47d26b3de25f1b4",
+    "source_sha256": "781ef07f77d224abf3282b1196902a0afc19620f22adf9c5c585535320ba6614",
     "status": "pass",
     "symbols": [
       "?Update@DisarmEffect@@UEAAXM@Z"
@@ -111,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "be07dcbdc693581fce02ecc75a96f56f823b81275fee769ad34ed86a256c68c6",
           "code_sections": 1,
-          "object_sha256": "ccdff142e3ecd80db9b52ded91f9083908009a231784b1fa4329eaf82467d03d"
+          "object_sha256": "e57677d3d958ab8911c297ecc0849156980833dd56ebfef5110406379bfbc7a8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -175,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/DisarmEffect_5c5a60.cpp",
-          "source_revision": "a15e1f4b9af4187497856a7c6053ae88d0e9eb942b9117f1f47d26b3de25f1b4"
+          "source_revision": "781ef07f77d224abf3282b1196902a0afc19620f22adf9c5c585535320ba6614"
         },
         "symbol_map_sha256": "b301e6aebaffcf144e61da1105835c330922c7afb2b503e775c9442e6a681a70",
         "target": {
@@ -188,7 +188,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/DisarmEffect_5c5a60.cpp",
-    "digest": "a15e1f4b9af4187497856a7c6053ae88d0e9eb942b9117f1f47d26b3de25f1b4",
+    "digest": "781ef07f77d224abf3282b1196902a0afc19620f22adf9c5c585535320ba6614",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
