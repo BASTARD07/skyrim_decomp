@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/BSFixedString.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:26628 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -15,7 +15,7 @@
 // a_activatorRef, a_allowParentGroups, a_arg2, a_arg3, a_buf, a_bufLen, a_cell, a_changeFlags, a_createEditorID, a_currentOnly, a_file, a_flag, a_form: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_group, a_handle, a_id, a_mod, a_name, a_object, a_set, a_srcData, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_typeID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_updateFile, Activate, Actor, AddChange, AddFormToDataHandler, alreadyRun, Array, AsReference1, AsReference2, badForms, BelongsInGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadFormBuffer, BGSSaveFormBuffer, BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // capacity, cellFlags, CheckSaveGame, ClearData, ClearDataComponent, clearingData, Copy, CopyComponent, CreateDuplicateForm, CreateGroupData, DecRef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList, extraList, FindInFileFast, FinishLoadGame, flags, FORM, FORM_GROUP, formFlags, formID, FormID, FormType, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GameSettingCollection, GetCurrentSubRecordType, GetDangerous, GetDescriptionOwnerFile, GetFormDetailedString, GetFormEditorID, GetFullLODRef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -52,23 +52,23 @@
 // kInteriorCell, kLandContext, kNavigationContext, kNavMeshContext, kNothingRead, kOwnedFormsChunk, kPartialRecord, kReadingForms, kReadingSettings: GUESS(low)
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, shared, used, value: GUESS(low)
-// BGSDialogueBranch, BGSEncounterZone, BGSLargeRefData, BGSLightingTemplate, BGSLocation, BGSMusicType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// subtype, BGSDialogueBranch, BGSEncounterZone, BGSLargeRefData, BGSLightingTemplate, BGSLocation, BGSMusicType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPortalGraph, BGSTerrainManager, BSString, BSTHashMap, CameraData, CellID, DIALOGUE_DATA, Flag, FavorLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadedLandData, NiNode, NiPoint2, NiTPointerMap, BSSimpleList, OBJ_LAND, ParentUseFlag, QueuedFile, ShortPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESChildCell, TESClimate, TESCondition, TESConditionItem, TESFullName, TESModel, TESTexture, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TOPIC_INFO_DATA, UnkKey, UnkValue, WORLD_MAP_DATA, WORLD_MAP_OFFSET_DATA, addons, canopyShadowTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // cameraData, cellFormIDMap, cellFormIDMapFiltered, cellMap, climate, data, dataInfo, defaultLandHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // defaultWaterHeight, distantLODMult, editorID, encounterZone, favorLevel, fileOffset, firstFileOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// fixedCenter, fixedPersistentRefMap, flags, formEditorID, formIDCellMap, fullName, good, infoIndex, initialPitch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// largeRefData, lightingTemplate, loadedData, location, locationMap, lodWater, lodWaterHeight, mapOffsetX: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// fixedCenter, fixedPersistentRefMap, formEditorID, formIDCellMap, fullName, good, infoIndex, initialPitch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// largeRefData, lightingTemplate, loadedData, locationMap, lodWater, lodWaterHeight, mapOffsetX: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // mapOffsetY, mapOffsetZ, mapScale, maxHeight, maxHeightData, maximumCoords, minHeight, minimumCoords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // mobilePersistentRefs, model, multiBoundNode, musicType, northRotation, numAddons, numTextures, numTopicInfos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // nwCellX, nwCellY, objConditions, overlappedMultiboundMap, ownerBranch, ownerQuest, parentTopic, parentUseFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parentWorld, persistentCell, portalGraph, portalSharedNode, priorityAndJournalIndex, queuedTextures, saidOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// seCellX, seCellY, skyCell, terrainManager, textureName, textures, timeUntilReset, topicFlags, topicInfos, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// seCellX, seCellY, skyCell, terrainManager, textureName, textures, timeUntilReset, topicFlags, topicInfos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk0A1, unk138, unk140, unk180, unk1D0, unk2E0, unk2E8, unk318, usableHeight, usableWidth, waterEnvMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // worldMapData, worldMapOffsetData, worldWater, x, y, pad17C, pad1B4, pad21C, pad24, pad2C, pad34C, pad44: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pad00, pad08, capacity, free, sentinel, allocatorPad00, entries, size, pad0C, unk48, HasHandle, CreateHandle: GUESS(low)
+// pad00, pad08, free, sentinel, allocatorPad00, pad0C, unk48, HasHandle, CreateHandle: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // T, a_position, a_item, index, a_size, a_index, a_rhs, a_ptr, a_other, old, get, GetSmartPointer, i: GUESS(low)
 // AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap, BSFixedString, NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/BSFixedString.h, skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -689,7 +689,7 @@ public:
     TOPIC_INFO_DATA data;  // 3C
     std::uint32_t fileOffset;  // 40
     std::uint32_t pad44;
-    // The program asks for 0x50 bytes; the declarations used here end at 0x48. What the rest holds is not known.
+    // The object is allocated larger than the declarations used here reach; what the rest holds is not known.
     std::uint8_t unk48[0x50 - 0x48];
 };
 static_assert(sizeof(TESTopicInfo) == 0x50, "TESTopicInfo is 0x50 bytes");
@@ -988,11 +988,13 @@ public:
     static ObjectRefHandle Create(T* a_object);  // 17e640
 };
 
+// Asks the handle manager for the handle and says whether the answer is one.
 inline bool TESObjectREFR::HasHandle()
 {
     return HandleManager17e640<TESObjectREFR>::GetHandle(this).handle != 0;
 }
 
+// Asks the handle manager for the handle, which gives one to an object that has none yet.
 inline void TESObjectREFR::CreateHandle()
 {
     HandleManager17e640<TESObjectREFR>::GetHandle(this);
