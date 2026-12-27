@@ -16,7 +16,7 @@ void TextList61fbb0::SaveGame(BGSSaveGameBuffer* a_buf)
     const std::uint32_t count = texts._size;
     buffer.SaveDataEndian(&count, sizeof(count), sizeof(count), 0);
     for (std::uint32_t i = 0; i < count; ++i) {
-        buffer.SaveString(texts[i].data, 0);
+        buffer.SaveString(texts[i].c_str(), 0);
     }
     buffer.WriteTo639990(a_buf);
 }

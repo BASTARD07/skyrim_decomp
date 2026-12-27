@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // 0x61fbb0 TextList61fbb0::SaveGame
-// BSFixedString, data, BGSSaveGameBuffer, SaveDataEndian, SaveString, WriteTo639990, a_target: from skyrim/ai/BGSPackageDataList_44c4d0.h, labelled there
+// BSFixedString, c_str, BGSSaveGameBuffer, SaveDataEndian, SaveString, WriteTo639990, a_target: from skyrim/ai/BGSPackageDataList_44c4d0.h, labelled there
 // BSTArray, operator[], _size: from bscore/BSTArray_301750.h, labelled there
 // TextList61fbb0, TextList61fbb0::SaveGame, texts, a_buf, buffer, count, i: GUESS(low)
 #pragma once

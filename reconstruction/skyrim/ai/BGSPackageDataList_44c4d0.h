@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:495
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:476
-// BSFixedString, BSFixedString::operator==, BSFixedString::data, BGSSaveGameBuffer::SaveDataEndian, IPackageData::InitPackage, IPackageData::LoadPackage, IPackageData::Assign, IPackageData::IsNotEqual, IPackageData::LoadBuffer, IPackageData::GetDataAsString, IPackageData::GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, BSFixedString::operator==, BSFixedString::c_str, BSFixedString::data, BGSSaveGameBuffer::SaveDataEndian, IPackageData::InitPackage, IPackageData::LoadPackage, IPackageData::Assign, IPackageData::IsNotEqual, IPackageData::LoadBuffer, IPackageData::GetDataAsString, IPackageData::GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPackageDataList::SaveGame, BGSPackageDataList::data, BGSPackageDataList::uids, BGSPackageDataList::dataSize, BGSPackageDataList::nextUID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer, BGSSaveFormBuffer, IPackageData, BGSPackageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSSaveGameBuffer::StartVariableSizedValue, BGSSaveGameBuffer::SaveVariableSizedValue, BGSSaveGameBuffer::SaveString, BGSSaveGameBuffer::SaveData, IPackageData::SaveGame, BGSPackageDataList::GetByUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -26,6 +26,9 @@ class BSFixedString
 {
 public:
     bool operator==(const BSFixedString& a_other) const { return data == a_other.data; }
+
+    // The characters of the text.
+    const char* c_str() const { return data; }
 
     const char* data;  // 00
 };
