@@ -13,8 +13,9 @@
 // TESRegionDataManager::LoadRegionData, TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, kBorderRegionBit: GUESS(low)
 // TESRegionPointList::TESRegionPointList: GUESS(low)
 // a_ownsPointMemory, a_count, a_rebuild, a_region, a_size, Slot*: GUESS(low)
+// TESForm, FormID, FormType, Region: from skyrim_shared/forms/TESForm_180a90.h, labelled there
 // TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// TESDataHandler, TESWorldSpace, dataHandler, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
+// TESDataHandler, TESWorldSpace, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
 // a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
 #pragma once
 
