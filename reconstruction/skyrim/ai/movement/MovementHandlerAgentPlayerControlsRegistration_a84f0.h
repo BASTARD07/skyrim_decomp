@@ -1,9 +1,9 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through AutoRegisterMovementAgentCreator_a83b0.h, included here; skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.h, labelled there; the sibling name of MovementHandlerAgentPlayerControls.h for the called function).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through AutoRegisterMovementAgentCreator_a83b0.h, included here; skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.h, labelled there; the sibling name of the called type-name accessor, as the merged unit of that accessor has it).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged twin 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp) and written from the pinned image listing.
 // Adapted bodies: the form of the compared initialiser, from the merged unit 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp)
 // MovementHandlerAgentPlayerControls: EXE_RTTI
-// MovementHandlerAgentPlayerControls::QClassAgentType: from skyrim/ai/movement/MovementHandlerAgentPlayerControls.h, labelled there
+// MovementHandlerAgentPlayerControls::QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission); named as in the merged unit of this accessor
 // kPlayerControlsAgentType: GUESS(low) name; OBSERVED value, the number the pinned image passes when it registers this agent
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
