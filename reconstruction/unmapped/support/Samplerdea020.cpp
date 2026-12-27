@@ -10,7 +10,7 @@
 #include "hkbInternal_df0f50.h"
 
 // Without a period, returns the time since the last call. With one, only some calls are timed: a random number of
-// calls, below twice the period, is skipped after each timed one, and its time is scaled up by the period.
+// calls, at most twice the period, is skipped after each timed one, and its time is scaled up by the period.
 std::int64_t Samplerdea020::Functiondea020(std::uint32_t a_period)
 {
     std::int64_t elapsed = 0;

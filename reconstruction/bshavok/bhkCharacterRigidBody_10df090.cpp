@@ -16,7 +16,7 @@ static inline ahkpWorld* GetGameWorld(bhkSerializable& a_object)
     return reinterpret_cast<ahkpWorld*>(a_object.GetWorld1());
 }
 
-// Lets go of the Havok object while the world it is in is locked, and counts one instance less.
+// guess: lets go of the Havok object while the world it is in is locked, and counts one instance less.
 bhkCharacterRigidBody::~bhkCharacterRigidBody()
 {
     ahkpWorld* world = GetGameWorld(*this);
