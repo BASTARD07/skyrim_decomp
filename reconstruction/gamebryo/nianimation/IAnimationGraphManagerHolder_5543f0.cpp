@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through bscore/AutoMemContext.h, bscore/BSSpinLockGuard_199fa0.h, bshavok/BShkbAnimationGraph_bd4f20.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the shape of the four functions follows the merged unmapped/support/FreeFunction_555030.cpp
+// Code origin: adapted from the merged unmapped/support/FreeFunction_555030.cpp and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x553430 IAnimationGraphManagerHolder::GetGraphVariableNiPoint3
