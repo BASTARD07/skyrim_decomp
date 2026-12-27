@@ -5,6 +5,8 @@
 // TESParameters::GetParamIsTESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit unmapped/support/FreeFunction_4a8d60 has it as a free function on placeholder types
 // ScriptParamInfo, ScriptFunctionInfo, g_scriptFunctions, a_paramIndex: GUESS(low)
 // ScriptFunctionInfo::needsReference, ScriptFunctionInfo::condition, ConditionFunction, a_subject, a_param0, a_param1, a_value: GUESS(low)
+// TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24); declared only
+// ScriptParamInfo::name, paramType, optional, numParams, params, functionIndex, pad00, pad21, pad24, pad30, pad48: GUESS(low)
 #pragma once
 
 #include <cstdint>

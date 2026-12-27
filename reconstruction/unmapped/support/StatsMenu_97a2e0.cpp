@@ -1,16 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes StatsMenu_97da30.h, FreeFunction_443070.h, FreeFunction_1237c60.h, bscore/BSString.h, bsscaleform/ShaderManager_223650.h and skyrim_shared/actors/ActorValueInfo.h, labelled there
-// SPDX-License-Identifier: CC0-1.0 (of the community declarations in the included headers no text stands in this file)
-// Code origin: original, written from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing; the step that appends a text has the body of the merged FxResponseArgs::Add
 // 0x97a2e0 StatsMenu::Function97a2e0
 // CI hash: 0x97a2e0 ?Function97a2e0@StatsMenu@@QEAAXXZ
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// StatsMenu: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxMovieView, GFxMovieView::CreateString, a_value, a_string: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// StatsMenu::Function97a2e0: GUESS(low)
-// kText_1980580, kText_1980680, kText_1817260, kText_1980598, kText_19783a0, kText_19805e0, kText_1980630: GUESS(low)
-// g_flag3258650, g_text20aebb8, kDefaultSkill, kBeastSkill, kSkillCap, kDescriptionField, kTextSize, kTitleSize: GUESS(low)
-// kCardSkill, kCardPerk, kCardEmpty: GUESS(low)
-// Adapted bodies: none
+// Adapted bodies: AddCardText, from FxResponseArgs::Add in unmapped/support/FxResponseArgs_97da30.h
 
 #include "StatsMenu_97a2e0.h"
 
@@ -43,12 +37,14 @@ namespace
     constexpr std::uint32_t kCardEmpty = 2;
 }
 
+// Sends the card of the menu to the movie: the name and the values of a skill, the text of the perk that the view stands
+// on, or an empty card. A perk that the player can still raise shows the text of its next rank.
 void StatsMenu::Function97a2e0()
 {
     if (uiMovie) {
         BSString name;
         BSString description;
-        FxResponseArgs<8> arguments;
+        FxResponseArgs<kCardArguments> arguments;
         float level = 0.0f;
         float xp = 0.0f;
         float threshold = 0.0f;
@@ -65,7 +61,7 @@ void StatsMenu::Function97a2e0()
             skill = list[tree];
         }
         std::uint32_t legendary = 0;
-        g_player3230778->GetProgress()->GetSkillData(skill, level, xp, threshold, &legendary);
+        g_player3230778->GetSkills()->GetSkillData(skill, level, xp, threshold, &legendary);
         if (!g_flag3258650 && Scaleform::Render::D3D1x::ShaderManager::HasInstancingSupport() && g_player3230778->GetBaseActorValue(skill) >= kSkillCap) {
             FxResponseArgs<1> hint;
             FxDelegate::Invoke(uiMovie, kText_1980580, hint);
@@ -91,7 +87,8 @@ void StatsMenu::Function97a2e0()
             GFxValue value(static_cast<double>(g_player3230778->GetActorValue(skill)));
             arguments.Add(value);
             arguments.Add("");
-            GFxValue total(static_cast<double>(legendary)); arguments.Add(total);
+            GFxValue total(static_cast<double>(legendary));
+            arguments.Add(total);
         } break;
         case kCardPerk:
             if (selected) {
@@ -131,7 +128,7 @@ void StatsMenu::Function97a2e0()
                             GFxValue value;
                             uiMovie->CreateString(&value, rank);
                             arguments.Add(value);
-                            value.SetNull();
+                            value.SetNull();  // NOTE: the original gives the text back by hand before the value goes out of scope
                         } else if (previous && total > 1 && owned < total) {
                             previous->GetDescription(description, nullptr, kDescriptionField);
                             arguments.Add(description.c_str());
@@ -144,17 +141,17 @@ void StatsMenu::Function97a2e0()
                             arguments.Add("");
                         } else {
                             current->Function397900(requirements, kTextSize, kText_1980598, kText_19783a0);
-                            arguments.Add(GFxValue(requirements));
+                            AddCardText(arguments, GFxValue(requirements));
                         }
                         arguments.Add(level);
                         if (g_flag3258650) {
                             arguments.Add(node->associatedSkill->fullName.GetFullName());
                         } else {
-                            ActorValueOwner* owner = &g_player3230778->AsActorValueOwner();
+                            ActorValueOwner& owner = *g_player3230778;
                             const TESFullName& title = node->associatedSkill->fullName;
                             const std::size_t length = std::strlen(requirements);
-                            sprintf_s(text, kTitleSize, length != 0 ? kText_19805e0 : kText_1980630, title.GetFullName(), owner->GetBaseActorValue(skill));
-                            arguments.Add(GFxValue(text));
+                            sprintf_s(text, kTitleSize, length != 0 ? kText_19805e0 : kText_1980630, title.GetFullName(), owner.GetBaseActorValue(skill));
+                            AddCardText(arguments, GFxValue(text));
                         }
                     }
                 }

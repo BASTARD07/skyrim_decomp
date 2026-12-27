@@ -7,6 +7,9 @@
 // TESFullName, TESDescription, TESTexture, TESIcon, TESCondition, BSFixedString, BSTArray, BGSPerkEntry, PerkData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESFullName::fullName, TESDescription::fileOffset, TESDescription::descriptionText, TESTexture::textureName, PerkData::trait, PerkData::level, PerkData::numRanks, PerkData::playable, PerkData::hidden, BGSPerk::data, BGSPerk::pad55, BGSPerk::pad56, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSFixedString::_data, TESCondition::head, BSTArray::_data, BSTArray::_capacity, BSTArray::_pad0C, BSTArray::_size, BSTArray::_pad14: STANDIN GUESS(low); layout-only placeholders
+// TESForm, TESFile, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/TESForm.h, labelled there
+// TESFullName::GetFullNameLength, TESFullName::GetFullName, TESDescription::GetDescription, TESTexture::GetMaxAllowedSize, TESTexture::GetAsNormalFile, TESTexture::GetDefaultPath, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSString, BGSPerk::Function397900, a_dest, a_size, a_open, a_close, a_field, a_mod, a_out, a_owner, a_rhs: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -60,7 +63,6 @@ public:
     void ClearDataComponent() override;  // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-    // TESDescription::GetDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     void GetDescription(BSString& a_out, TESForm* a_owner, std::uint32_t a_field);  // compared: 0x1e1380
 
     std::uint32_t fileOffset;  // 08
@@ -117,7 +119,6 @@ public:
     bool Load(TESFile* a_mod) override;  // 06
     void InitItemImpl() override;  // 13
 
-    // BGSPerk::Function397900, a_dest, a_size, a_open, a_close: GUESS(low)
     void Function397900(char* a_dest, std::uint32_t a_size, const char* a_open, const char* a_close);  // callee at 0x397900, declared only
 
     PerkData data;  // 50

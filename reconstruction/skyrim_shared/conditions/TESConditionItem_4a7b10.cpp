@@ -59,6 +59,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
             IPackageData* packageData = a_params.packageDataList->GetByUID(static_cast<std::uint8_t>(data.dataID));
             if (packageData) {
                 IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(packageData);
+                // NOTE: original tests the converted pointer again, although it comes from one that is not null.
                 if (packageTarget) {
                     // NOTE: original makes a counted copy of either reference and gives it back at once; only the plain pointer is used.
                     TESObjectREFR* contextRef = a_params.scopeActor ? NiPointer<TESObjectREFR>(a_params.scopeActor) : packageRef;
@@ -116,6 +117,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
                 IPackageData* packageData = list->GetByUID(uid0);
                 if (packageData) {
                     IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(packageData);
+                    // NOTE: original tests the converted pointer again, although it comes from one that is not null.
                     if (packageTarget) {
                         AITargetContext context(a_params.actionRef, a_params.quest);
                         BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);
@@ -142,6 +144,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
                 IPackageData* packageData = list->GetByUID(uid1);
                 if (packageData) {
                     IAITarget* packageTarget = static_cast<BGSPackageDataRef*>(packageData);
+                    // NOTE: original tests the converted pointer again, although it comes from one that is not null.
                     if (packageTarget) {
                         AITargetContext context(a_params.actionRef, a_params.quest);
                         BSPointerHandle<TESObjectREFR> handle = packageTarget->GetRef(context);

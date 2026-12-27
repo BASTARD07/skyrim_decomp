@@ -6,6 +6,7 @@
 // BSTArrayFindAppend_645480::Append: SIBLING(fo4-private@1b765c70, author-permission)
 // AddChild, AddParent, a_child, a_parent, unk0C, unk48, unk54: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// PointerList645480, BSTArrayFindAppend_645480::Find, kNotFound: from bscore/BSTArrayFindAppend_645480.h, labelled there
 #pragma once
 
 #include "../../bscore/BSTArrayFindAppend_645480.h"
@@ -16,7 +17,7 @@ class ActorValueInfo;
 class BGSPerk;
 
 // One node of a skill perk tree. The layout is that of BGSSkillPerkTreeNode.h, whose own array class
-// has the name of the array template used here.
+// has no elements of a type of their own.
 class BGSSkillPerkTreeNode
 {
 public:

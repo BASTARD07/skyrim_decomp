@@ -4,6 +4,8 @@
 // BSString: GUESS(low); the short name of the community BSStringT for ordinary text
 // BSString::_data, BSString::_size, BSString::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString::BSString, BSString::~BSString, a_block: GUESS(low)
+// BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -34,7 +36,6 @@ public:
         }
     }
 
-    // BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     const char* c_str() const { return _data ? _data : ""; }
 
     char* _data;              // 00
