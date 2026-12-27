@@ -6,7 +6,7 @@
 // hkbEvaluateHandleModifierMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbEvaluateHandleModifierHandleChangeModeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkbHandleClass: GUESS(medium); the game names the class, the suffix is a guess
-// hkbEvaluateHandleModifierExtrapolationTimeStepAttributes, hkbEvaluateHandleModifierHandleAttributes, hkbEvaluateHandleModifierHandleChangeModeAttributes, hkbEvaluateHandleModifierHandleChangeSpeedAttributes, hkbEvaluateHandleModifierHandlePositionOutAttributes, hkbEvaluateHandleModifierHandleRotationOutAttributes, hkbEvaluateHandleModifierIsValidOutAttributes: GUESS(low); named after the class and member they describe
+// hkbEvaluateHandleModifierExtrapolationTimeStepAttributes, hkbEvaluateHandleModifierHandleAttributes, hkbEvaluateHandleModifierHandleChangeModeAttributes, hkbEvaluateHandleModifierHandleChangeSpeedAttributes, hkbEvaluateHandleModifierHandlePositionOutAttributes, hkbEvaluateHandleModifierHandleRotationOutAttributes, hkbEvaluateHandleModifierIsValidOutAttributes, Functioncc900: GUESS(low); named after the class and member they describe
 // kMemberExtrapolationTimeStep, kMemberHandle, kMemberHandleChangeMode, kMemberHandleChangeSpeed, kMemberHandlePositionOut, kMemberHandleRotationOut, kMemberIsValidOut, kMemberOldHandle, kMemberOldHandlePosition, kMemberOldHandleRotation, kMemberSmoothlyChangingHandles, kMemberTimeSinceLastModify: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
@@ -78,6 +78,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc900();
 
 extern const char kMemberExtrapolationTimeStep[];  // data at 0x19dc400
 extern const char kMemberHandle[];  // data at 0x19d906c

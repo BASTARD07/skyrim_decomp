@@ -6,7 +6,7 @@
 // hkbBehaviorGraphMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbBehaviorGraphVariableModeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkbBehaviorGraphDataClass, hkbGeneratorClass: GUESS(medium); the game names the class, the suffix is a guess
-// kMemberActiveNodeTemplateToIndexMap, kMemberActiveNodes, kMemberActiveNodesChildrenIndices, kMemberAllPartitionMemory, kMemberAttributeIdMap, kMemberCharacterPropertyIdMap, kMemberData, kMemberEventIdMap, kMemberGlobalTransitionData, kMemberIdToStateMachineTemplateMap, kMemberIsActive, kMemberIsLinked, kMemberJobs, kMemberMirroredExternalIdMap, kMemberNextUniqueId, kMemberNodeCloneToTemplateMap, kMemberNodePartitionInfo, kMemberNodeTemplateToCloneMap, kMemberNumIntermediateOutputs, kMemberNumStaticNodes, kMemberPseudoRandomGenerator, kMemberRootGenerator, kMemberRootGeneratorClone, kMemberStateListenerTemplateToCloneMap, kMemberStateOrTransitionChanged, kMemberUniqueIdPool, kMemberUpdateActiveNodes, kMemberVariableIdMap, kMemberVariableMode, kMemberVariableValueSet: GUESS(low); the texts that name the members, called after what they say
+// kMemberActiveNodeTemplateToIndexMap, kMemberActiveNodes, kMemberActiveNodesChildrenIndices, kMemberAllPartitionMemory, kMemberAttributeIdMap, kMemberCharacterPropertyIdMap, kMemberData, kMemberEventIdMap, kMemberGlobalTransitionData, kMemberIdToStateMachineTemplateMap, kMemberIsActive, kMemberIsLinked, kMemberJobs, kMemberMirroredExternalIdMap, kMemberNextUniqueId, kMemberNodeCloneToTemplateMap, kMemberNodePartitionInfo, kMemberNodeTemplateToCloneMap, kMemberNumIntermediateOutputs, kMemberNumStaticNodes, kMemberPseudoRandomGenerator, kMemberRootGenerator, kMemberRootGeneratorClone, kMemberStateListenerTemplateToCloneMap, kMemberStateOrTransitionChanged, kMemberUniqueIdPool, kMemberUpdateActiveNodes, kMemberVariableIdMap, kMemberVariableMode, kMemberVariableValueSet, Functioncc890: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
 #include <cstdint>
@@ -77,6 +77,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc890();
 
 extern const char kMemberActiveNodeTemplateToIndexMap[];  // data at 0x19c0b40
 extern const char kMemberActiveNodes[];  // data at 0x19c0b30

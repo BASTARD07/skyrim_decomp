@@ -6,7 +6,7 @@
 // hkbClipGeneratorMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbClipGeneratorPlaybackModeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkbClipTriggerArrayClass: GUESS(medium); the game names the class, the suffix is a guess
-// hkbClipGeneratorAnimationBindingIndexAttributes, hkbClipGeneratorStartTimeAttributes: GUESS(low); named after the class and member they describe
+// hkbClipGeneratorAnimationBindingIndexAttributes, hkbClipGeneratorStartTimeAttributes, Functioncc8f0: GUESS(low); named after the class and member they describe
 // kMemberAnimDatas, kMemberAnimationBindingIndex, kMemberAnimationControl, kMemberAnimationName, kMemberAtEnd, kMemberBinding, kMemberBufferSize, kMemberCropEndAmountLocalTime, kMemberCropStartAmountLocalTime, kMemberEchoBufferSize, kMemberEchos, kMemberEnforcedDuration, kMemberExtractedMotion, kMemberFlags, kMemberIgnoreStartTime, kMemberLocalTime, kMemberMapperData, kMemberMirroredAnimation, kMemberMode, kMemberOriginalTriggers, kMemberPingPongBackward, kMemberPlaybackSpeed, kMemberPreviousUserControlledTimeFraction, kMemberStartTime, kMemberTime, kMemberTriggers, kMemberUserControlledTimeFraction: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
@@ -78,6 +78,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc8f0();
 
 extern const char kMemberAnimDatas[];  // data at 0x19de3c8
 extern const char kMemberAnimationBindingIndex[];  // data at 0x19dc8e8

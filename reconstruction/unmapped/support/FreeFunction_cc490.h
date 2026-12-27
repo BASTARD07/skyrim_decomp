@@ -5,7 +5,7 @@
 // Type, FlagValues and their enumerators: OBSERVED; the game describes both enums of hkClassMember by name
 // hkUiAttributeMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkUiAttributeHideInModelerEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
-// kMemberAdvanced, kMemberEndGroup, kMemberEndGroup2, kMemberGroup, kMemberHideBaseClassMembers, kMemberHideInModeler, kMemberLabel, kMemberVisible: GUESS(low); the texts that name the members, called after what they say
+// kMemberAdvanced, kMemberEndGroup, kMemberEndGroup2, kMemberGroup, kMemberHideBaseClassMembers, kMemberHideInModeler, kMemberLabel, kMemberVisible, Functioncc490: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
 #include <cstdint>
@@ -76,6 +76,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc490();
 
 extern const char kMemberAdvanced[];  // data at 0x19be7c0
 extern const char kMemberEndGroup[];  // data at 0x19be7a0

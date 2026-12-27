@@ -5,7 +5,7 @@
 // Type, FlagValues and their enumerators: OBSERVED; the game describes both enums of hkClassMember by name
 // hkbVariableBindingSetBindingMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkbVariableBindingSetBindingBindingTypeEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
-// kMemberBindingType, kMemberBitIndex, kMemberFlags, kMemberMemberClass, kMemberMemberPath, kMemberMemberType, kMemberOffsetInArrayPlusOne, kMemberOffsetInObjectPlusOne, kMemberRootVariableIndex, kMemberVariableIndex, kMemberVariableType: GUESS(low); the texts that name the members, called after what they say
+// kMemberBindingType, kMemberBitIndex, kMemberFlags, kMemberMemberClass, kMemberMemberPath, kMemberMemberType, kMemberOffsetInArrayPlusOne, kMemberOffsetInObjectPlusOne, kMemberRootVariableIndex, kMemberVariableIndex, kMemberVariableType, Functioncc880: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
 #include <cstdint>
@@ -76,6 +76,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncc880();
 
 extern const char kMemberBindingType[];  // data at 0x19d80f0
 extern const char kMemberBitIndex[];  // data at 0x19d80e0
