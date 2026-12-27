@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathBuilder, CombatPathBuilderOpen: EXE_RTTI; class names as the image's type descriptors give them
-// CombatPathBuilderOpen::CombatPathBuilderOpen: CRASHLOGGER_PDB(59818@2026.10.24); the name used here is the one the PDB lists for this address, CombatPathBuilderOpen::ctor
+// CombatPathBuilderOpen::CombatPathBuilderOpen: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls it CombatPathBuilderOpen::ctor
 // CombatPathBuilder::CombatPathBuilder, PathSlot8e3330, PathSlot8e3330::PathSlot8e3330, CountedObject: GUESS(low) STANDIN
 // CombatPathBuilder::unk08, CombatPathBuilderOpen::unk10, CombatPathBuilderOpen::unk50, CombatPathBuilderOpen::unk58, refCount, unk0C, held: GUESS(low)
 // Origin note: AssignCounted resembles the intrusive smart pointer in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that file was not opened while drafting and nothing was adapted from it.
