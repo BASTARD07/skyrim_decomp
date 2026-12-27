@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac41fe0d01cf30e864cb8f23708703d8a6135e7806b4217a528dde434ad8cd9d.json",
+  "versions": [
+    {
+      "sha256": "ac41fe0d01cf30e864cb8f23708703d8a6135e7806b4217a528dde434ad8cd9d",
+      "base": null,
+      "added": [
+        "local-2n76qgxf-glt6dock-rkdxoiqk-4vuygfxs-eb34cdyn-l2p5q5zs-nuja",
+        "??_7BSAnimationGraphLoadScrapper@@6B@",
+        "?g_object20c5c80@@3V?$AutoRegisterFactory@VBShkbAnimationGraphLoadScrapper@@V?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@@@A"
+      ]
+    }
+  ]
+}

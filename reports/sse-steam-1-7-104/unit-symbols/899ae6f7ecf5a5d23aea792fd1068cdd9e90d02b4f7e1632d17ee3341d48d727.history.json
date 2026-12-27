@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/899ae6f7ecf5a5d23aea792fd1068cdd9e90d02b4f7e1632d17ee3341d48d727.json",
+  "versions": [
+    {
+      "sha256": "899ae6f7ecf5a5d23aea792fd1068cdd9e90d02b4f7e1632d17ee3341d48d727",
+      "base": null,
+      "added": [
+        "?GetRotationMatrix@@YAXAEBVBleedoutCameraState@@AEAVNiMatrix3@@@Z"
+      ]
+    }
+  ]
+}

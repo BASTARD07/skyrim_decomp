@@ -5,7 +5,8 @@
 // TypeInfo, RawType and its values, GetRawType, IsArray, uData, eRawType, pComplexTypeInfo, Object, GetHandle, IncRef, DecRef, pHandlePolicy, Variable, VarType, uiValue, QType, AsObjectReference, CastToString, Cleanup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectTypeInfo, QName, sName, QString, Internal, IFuncCallQuery, CallType and its values, GetFunctionCallInfo, BSTSmartPointer, Acquire, Release, pPtr, GetPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase, BSScrapArrayAllocator, BSScrapArray, Deallocate, Clear, pHeap, pBuffer, uiAllocSize, iSize, QSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PostError, BSsprintf, g_selfFormat1b24de0, g_unknownSelf1b24de8, g_nameSeparator17f5da0, g_unknownObject1b24b18, g_requestedCall1b24e00, g_paramFormat1b24e18, uiAddress, kObjectFlag, apMessage, unk<offset>: GUESS(low); names chosen here
+// BSsprintf, g_selfFormat1b24de0, g_unknownSelf1b24de8, g_nameSeparator17f5da0, g_unknownObject1b24b18, g_requestedCall1b24e00, g_paramFormat1b24e18, uiAddress, kObjectFlag, unk<offset>: GUESS(low); names chosen here
+// PostError, apMessage, pElement, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IObjectHandlePolicy, VMHandle: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
@@ -24,6 +25,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_d_f4.cpp:162 holds the same helper as IFuncCallQuery::IncRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_d_f4.cpp:163 holds the same helper as IFuncCallQuery::DecRef (found by the origin check; CC0-1.0)
 // Resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44, for Variable::~Variable (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_od.cpp:218 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -149,7 +151,7 @@ namespace BSScript
 
         TypeInfo()
         {
-            // NOTE: original clears the address and then sets the type.
+            // Clears all eight bytes first, because the type covers only the low four.
             uData.pComplexTypeInfo = nullptr;
             uData.eRawType = NONE;
         }

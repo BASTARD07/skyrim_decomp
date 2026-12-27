@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6b1a776c4d008ddef70f354e1a1e0ebcf6c2a3600ebcbe52d067b3cc77cc6dd.json",
+  "versions": [
+    {
+      "sha256": "a6b1a776c4d008ddef70f354e1a1e0ebcf6c2a3600ebcbe52d067b3cc77cc6dd",
+      "base": null,
+      "added": [
+        "?Function342a00@@YAXXZ",
+        "?g_tlsPointer638@@3PEAXEA",
+        "?g_tlsValue614@@3HA",
+        "?g_tlsPointer630@@3PEAXEA"
+      ]
+    }
+  ]
+}
