@@ -2,7 +2,6 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // QueuesHandle133ef10, ResponseQueues133ef10, GetResponseQueues_133f250: declared and labelled in the included FreeFunction_133ef10.h
-// GetResponseQueues_133f250: GUESS(low); the function this unit defines
 // ResponseQueuesPlace_133f250, queues: GUESS(low); the image hands the address on through a plain value before the handle takes it, the type behind that is a guess
 // ServiceState_133f250, ServiceClient_133f250, client, responseQueues, unk0000, unk000, FindResponseQueues_133f250: GUESS(low) STANDIN; partial views, only what the function uses is named
 // IsServiceReady12fce70, GetServiceState_12fc5f0: GUESS(low)

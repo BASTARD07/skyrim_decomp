@@ -30,7 +30,7 @@
         "User-defined copy constructors and assignment operators on vector, rotation, and transform structs",
         "Layouts tried: three-column rotation plus translation, array of four vectors, union with floats, aligned float/double/uint64/char arrays",
         "Helper methods taking four vectors by value, pointer-taking copy helper, reference-bound local members, and explicit memcpy",
-        "Defining the callee setMul in the same translation unit (triggers inlining to 119 bytes)"
+        "Defining the callee in the same translation unit (triggers inlining to 119 bytes)"
       ],
       "still_differs": "Exact 57-byte size, stack frame, and callee match, but every clean spelling across all three MSVC compilers interleaves two vector registers across load/store pairs instead of loading all four vectors into four registers before storing them.",
       "suspected_cause": "Compiler register-allocation and instruction-scheduling difference for a 64-byte aligned struct copy; no clean source spelling without forbidden byte-steering hacks changes the interleaved two-register schedule.",
