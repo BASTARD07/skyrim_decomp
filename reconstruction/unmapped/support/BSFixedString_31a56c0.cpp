@@ -9,7 +9,7 @@
 // CI hash: 0x178e340 ??__Fg_texts3203548@@YAXXZ
 // CI hash: 0x17c1190 ??__Fg_texts33d3dd0@@YAXXZ
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1792af0 (unmapped/support/LocalizedText_1792af0).
-#include "TextTable_31a56c0.h"
+#include "BSFixedString_31a56c0.h"
 
 // Compared are the functions that destroy these tables of pooled texts when the program ends.
 BSFixedString g_texts31a56c0[11];  // compared: 0x1747880

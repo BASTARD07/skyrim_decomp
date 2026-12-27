@@ -9,7 +9,7 @@
 // CI hash: 0x1345210 ??$_Resize@V<lambda_729a13541d3c70f7c5bee23989b611c3>@@@?$vector@PEAVEntry_1345210@@U?$HookAllocator12ffca0@PEAVEntry_1345210@@@@@std@@AEAAX_KV<lambda_729a13541d3c70f7c5bee23989b611c3>@@@Z
 // CI hash: 0x1427b60 ??$_Resize@V<lambda_1ca30928e902db59c04ad61d156a12c5>@@@?$vector@W4Value_1427b60@@U?$HookAllocator12ffca0@W4Value_1427b60@@@@@std@@AEAAX_KV<lambda_1ca30928e902db59c04ad61d156a12c5>@@@Z
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1334750 (unmapped/support/FreeFunction_1334750).
-#include "HookedResize_13450a0.h"
+#include "Value_13450a0.h"
 
 // Resizing a vector with a fill value, on the memory hooks.
 template void HookedVector12ffca0<Value_13450a0>::resize(std::size_t, Value_13450a0 const&);  // compared: 0x13450a0

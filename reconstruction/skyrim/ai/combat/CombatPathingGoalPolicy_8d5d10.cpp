@@ -5,7 +5,7 @@
 // 0x8d5d10 CombatPathingRequestGeneric<CombatPathingGoalPolicy_8d5d10, CombatPathingSearchPolicyStandard>::LoadGame
 // CI hash: 0x8d5d10 ?LoadGame@?$CombatPathingRequestGeneric_85eef0@VCombatPathingGoalPolicy_8d5d10@@VCombatPathingSearchPolicyStandard_85eef0@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z
 // Adapted bodies: the compared body is adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0).
-#include "CombatPathingRequestGeneric_8d5d10.h"
+#include "CombatPathingGoalPolicy_8d5d10.h"
 
 // Loads a request whose goal is only the combat object.
 template void CombatPathingRequestGeneric_85eef0<CombatPathingGoalPolicy_8d5d10, CombatPathingSearchPolicyStandard_85eef0>::LoadGame(BGSLoadGameBuffer* a_buffer);
