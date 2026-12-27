@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_3_f4.cpp:100 resembles SpinLockGuard::~SpinLockGuard
 // SkyrimVM, TESUniqueIDChangeEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::handlePolicy, SkyrimVM::objectBindPolicy, SkyrimVM::profiler, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, GetHandleForFormID: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, kContinue, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, FreeUpdateEvent, SlotNN, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSSpinLock, Lock: from bscore/BSSpinLock.h, labelled there

@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names; labelled declarations through bscore/BSFixedString.h).
-// Code origin: original reconstruction.
+// Code origin: original reconstruction, except the unlock in SpinLockGuard's destructor in the .cpp, which has the branches of CommonLibSSE-NG's as named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Lock, userLogMapLock, userLogMap, SkyrimScript::Logger, logName, logPath: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24)
