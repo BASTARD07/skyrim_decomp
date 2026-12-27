@@ -11,7 +11,7 @@
 // g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // IMenu: from skyrim/interface/IMenu.h, labelled there
-// a_processor: GUESS(low)
+// a_processor: COMMUNITY(powerof3/CommonLibSSE@654e55f, MIT)
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
