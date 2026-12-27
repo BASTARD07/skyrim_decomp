@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// AllocateElements, FreeElements, IndexedVertex, values, VertexIndexBuffer, Allocate, Free, unk00, size, numVertices, vertices, indices: GUESS(low); offsets and sizes are from the listing
+// AllocateElements, FreeElements, IndexedVertex, values, VertexIndexBuffer, Allocate, Free, size, numVertices, vertices, indices: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
+// state, unk04, unk10, unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,7 +32,10 @@ class VertexIndexBuffer
 public:
     void Allocate(std::int32_t a_count);
     void Free();
-    std::uint8_t   unk00[0x20];  // 00
+    std::uint32_t  state;        // 00
+    std::uint8_t   unk04[0xC];   // 04
+    std::uint32_t  unk10;        // 10
+    std::uint8_t   unk14[0xC];   // 14
     std::uint16_t  size;         // 20
     std::uint16_t  numVertices;  // 22
     IndexedVertex* vertices;     // 28

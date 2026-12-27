@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1b4efa99d58d60dae807ad4c11d26da9c72aff24529104b2e7180727d734d719.json",
+  "versions": [
+    {
+      "sha256": "1b4efa99d58d60dae807ad4c11d26da9c72aff24529104b2e7180727d734d719",
+      "base": null,
+      "added": [
+        "__real@34000000",
+        "__real@3f800000",
+        "?BuildAngularPair@@YAXAEBUhkVector4@@AEBUJacobianInput@@PEAU1@AEAM@Z",
+        "?g_signBits1864da0@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

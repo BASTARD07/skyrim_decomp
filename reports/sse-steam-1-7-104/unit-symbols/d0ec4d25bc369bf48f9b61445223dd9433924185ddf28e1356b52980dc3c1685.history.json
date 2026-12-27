@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d0ec4d25bc369bf48f9b61445223dd9433924185ddf28e1356b52980dc3c1685.json",
+  "versions": [
+    {
+      "sha256": "d0ec4d25bc369bf48f9b61445223dd9433924185ddf28e1356b52980dc3c1685",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function4a2ce0@PackageList@@QEAAXPEAVTESForm@@@Z",
+        "?GetFileForForm@@YAPEAVTESFile@@PEBVTESForm@@H@Z",
+        "?AddCompileIndexTo@@YAXAEAIPEAVTESFile@@@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESPackage@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_text18d5f70@@3QBDB",
+        "?Function4a32a0@?$BSSimpleList@PEAVTESPackage@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

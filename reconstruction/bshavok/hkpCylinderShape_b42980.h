@@ -5,7 +5,7 @@
 // unk28, unk2C, unk30, unk40, unk50, Functionb42a50, Functionb43930: GUESS(low); the numbers are offsets, as in bshavok/bhkCylinderShape_10af9d0.h
 // FindFirstNonZeroInteger, g_truncationOffset20c2ec0, kCylinderType: GUESS(low)
 // a_unk30, a_unk40, a_unk28, a_convexRadius, a_value: GUESS(low)
-// a_transform, a_tolerance, a_aabbOut, a_buffer, a_centreOut, a_ids, a_numIds, a_verticesOut: GUESS(low); as in the base class
+// GetSupportingVertex, a_direction, a_vertex, a_transform, a_tolerance, a_aabbOut, a_buffer, a_centreOut, a_ids, a_numIds, a_verticesOut: GUESS(low); as in the base class
 // hkpConvexShape, hkVector4: from bshavok/hkpConvexShape_b419f0.h and bshavok/hkpCdBody_b3fce0.h, labelled there
 #pragma once
 
@@ -39,7 +39,7 @@ public:
     std::int32_t     GetNumCollisionSpheres() const override;                                                                 // 0B
     const hkVector4* GetCollisionSpheres(hkVector4* a_buffer) const override;                                                 // 0C
     void             GetCentre(hkVector4& a_centreOut) const override;                                                        // 0D
-    void             Unk0E() override;                                                                                        // 0E
+    void             GetSupportingVertex(const hkVector4& a_direction, hkVector4& a_vertex) const override;  // 0E
     void ConvertVertexIdsToVertices(const std::uint16_t* a_ids, std::int32_t a_numIds, hkVector4* a_verticesOut) const override;  // 0F
 
     void Functionb42a50(float a_value);  // callee at 0xb42a50

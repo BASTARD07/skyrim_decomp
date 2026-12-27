@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3eb0c6f7a0b5ed8d": {
+      "rva": 28019856,
+      "size": null
+    },
+    "__real@3ff0000000000000": {
+      "rva": 28687928,
+      "size": null
+    },
+    "__real@406fe00000000000": {
+      "rva": 27489912,
+      "size": null
+    },
+    "__real@3fe0000000000000": {
+      "rva": 26701472,
+      "size": null
+    },
+    "__real@40efffe000000000": {
+      "rva": 27511088,
+      "size": null
+    },
+    "__real@3f70000000000000": {
+      "rva": 28019864,
+      "size": null
+    },
+    "png_build_gamma_table": {
+      "rva": 18462096,
+      "size": 1853
+    },
+    "png_malloc": {
+      "rva": 18509632,
+      "size": null
+    },
+    "pow": {
+      "rva": 22715134,
+      "size": null
+    },
+    "png_gamma_shift": {
+      "rva": 28019816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3eb0c6f7a0b5ed8d",
+        "rva": "0x1ab8c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3ff0000000000000",
+        "rva": "0x1b5be38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@406fe00000000000",
+        "rva": "0x1a37678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3fe0000000000000",
+        "rva": "0x1976ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40efffe000000000",
+        "rva": "0x1a3c930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f70000000000000",
+        "rva": "0x1ab8c98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "png_build_gamma_table",
+        "rva": "0x119b590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "png_malloc",
+        "rva": "0x11a6f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "pow",
+        "rva": "0x15a9afe",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "png_gamma_shift",
+        "rva": "0x1ab8c68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

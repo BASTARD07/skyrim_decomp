@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f95e276b41f5af62d81684adbde6f4852b4cd649893b72ac947e54c9e609e2ac.json",
+  "versions": [
+    {
+      "sha256": "f95e276b41f5af62d81684adbde6f4852b4cd649893b72ac947e54c9e609e2ac",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function702720@ActorProcess@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESObjectREFR@@QEAA@XZ",
+        "?MakeTemporary@TESObjectREFR@@QEAAXXZ",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "??0ActionInput@@QEAA@IPEAVTESObjectREFR@@PEAVBGSAction@@0@Z",
+        "??0ActionOutput@@QEAA@XZ",
+        "??_7TESActionData@@6B@",
+        "?Process@TESActionData@@UEAA_NXZ",
+        "?g_handleLock@@3VBSReadWriteLock@@A",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?g_handleTable@@3PAUHandleTableEntry@@A",
+        "?g_freeListTail@@3IC",
+        "?g_freeListHead@@3IC",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??_7BGSActionData@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ActionInput@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1TESActionData@@UEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

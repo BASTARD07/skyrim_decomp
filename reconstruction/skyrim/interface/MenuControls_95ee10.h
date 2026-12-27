@@ -1,5 +1,6 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
 // Code origin: reconstruction from the pinned image listing; the handler teardown follows the merged skyrim/interface/MenuControls_9607b0.cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MenuControls, MenuModeChangeEvent, InputEvent, MenuEventHandler, BSIntrusiveRefCounted, BSTSingletonSDM, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI STANDIN
 // BSTEventSource, BSTEventSource::RemoveEventSink, UI, MenuOpenCloseEvent, BSInputDeviceManager, handlers, regBuffer, QueuedReg, unk0D, BSIntrusiveRefCounted::_refCount, a_handler, a_eventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CreateMemoryContext@GFxMovieDefImpl@@UEAAPEAVMemoryContext@GFxMovieDef@@PEBDAEBUMemoryParams@3@_N@Z": {
+      "rva": 14150816,
+      "size": 424
+    },
+    "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??_7GRefCountImplCore@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7MemoryContextImpl@GFxMovieDef@@6B@": {
+      "rva": 27451712,
+      "size": null
+    },
+    "??_7HeapLimit@MemoryContextImpl@GFxMovieDef@@6B@": {
+      "rva": 27451688,
+      "size": null
+    },
+    "??0GASRefCountCollector@@QEAA@XZ": {
+      "rva": 13747248,
+      "size": null
+    },
+    "?Release@GRefCountImpl@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?Functiond2e480@@YAXPEAUStated2e480@@HH@Z": {
+      "rva": 13821056,
+      "size": null
+    },
+    "??0GASStringManager@@QEAA@PEAVGMemoryHeap@@@Z": {
+      "rva": 13667120,
+      "size": null
+    },
+    "?ReleaseOnFree@GMemoryHeap@@QEAAXPEAX@Z": {
+      "rva": 13602816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CreateMemoryContext@GFxMovieDefImpl@@UEAAPEAVMemoryContext@GFxMovieDef@@PEBDAEBUMemoryParams@3@_N@Z",
+        "rva": "0xd7eca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GRefCountImplCore@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7MemoryContextImpl@GFxMovieDef@@6B@",
+        "rva": "0x1a2e140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7HeapLimit@MemoryContextImpl@GFxMovieDef@@6B@",
+        "rva": "0x1a2e128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASRefCountCollector@@QEAA@XZ",
+        "rva": "0xd1c430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountImpl@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond2e480@@YAXPEAUStated2e480@@HH@Z",
+        "rva": "0xd2e480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASStringManager@@QEAA@PEAVGMemoryHeap@@@Z",
+        "rva": "0xd08b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseOnFree@GMemoryHeap@@QEAAXPEAX@Z",
+        "rva": "0xcf9000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
