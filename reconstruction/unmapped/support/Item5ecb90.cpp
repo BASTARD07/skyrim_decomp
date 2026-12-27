@@ -1,4 +1,4 @@
-// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a sibling resemblance found by the origin check).
+// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a sibling resemblance found by the origin check; skyrim_shared/saveload/SavedFormData_633120.h and unmapped/support/RecordList_5ec1e0.h; skyrim_shared/actors/ActorPackage_6e08a0.h for one name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x5ecb90 Item5ecb90::Load

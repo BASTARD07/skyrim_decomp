@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; unmapped/support/FreeFunction_8c1190.h).
 // Code origin: original reconstruction from the pinned image listing; the shape follows the merged unit unmapped/support/FreeFunction_8c1190.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x89be60 Function89be60

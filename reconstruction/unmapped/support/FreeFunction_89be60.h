@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; unmapped/support/FreeFunction_8c1190.h).
 // Code origin: original reconstruction from the pinned image listing; the shape follows the merged unit unmapped/support/FreeFunction_8c1190.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function89be60, Span89be60, Goal89be60, Request89be60, Where89be60, Destination89be60, FlankDistantPath89be60: GUESS(low) STANDIN
-// a_owner, a_span, a_goal, a_where, a_flag, start, end, radius, unk00, unk04, unk08, unk10, unk18, where: GUESS(low)
+// a_owner, a_span, a_goal, a_where, a_flag, a_size, target, span, goal, start, end, radius, unk00, unk04, unk08, unk10, unk18, where: GUESS(low)
 // Path8c1190, Owner8c1190, TargetPtr8c1190, Point8c1190, GetAllocator8c1190: from unmapped/support/FreeFunction_8c1190.h, labelled there
 // Adapted bodies: Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp.
 #pragma once
@@ -12,6 +12,7 @@
 // Two points and a distance, copied value by value.
 struct Span89be60
 {
+    // Copies the values one by one.
     Span89be60(const Span89be60& a_other) : start(a_other.start), end(a_other.end), radius(a_other.radius) {}
 
     Point8c1190 start;   // 00
@@ -20,6 +21,7 @@ struct Span89be60
 };
 static_assert(sizeof(Span89be60) == 0x1C, "Span89be60 size");
 
+// Sixteen bytes that are copied as one block; what they hold is not known.
 struct Goal89be60
 {
     std::uint64_t unk00;  // 00
@@ -30,6 +32,7 @@ static_assert(sizeof(Goal89be60) == 0x10, "Goal89be60 size");
 // What the path is asked to reach.
 struct Request89be60
 {
+    // A request for the span and the goal, with no target yet.
     Request89be60(const Span89be60& a_span, const Goal89be60& a_goal) : target(), span(a_span), goal(a_goal) {}
 
     TargetPtr8c1190 target;  // 00
@@ -56,6 +59,7 @@ static_assert(sizeof(Where89be60) == 0x20, "Where89be60 size");
 // Where the path leads to.
 struct Destination89be60
 {
+    // A destination at the given place.
     explicit Destination89be60(const Where89be60& a_where) : where(a_where) {}
 
     std::uint64_t unk00;  // 00
@@ -73,6 +77,7 @@ public:
     {}
     ~FlankDistantPath89be60() override;  // 00
 
+    // The path comes from the game heap.
     static void* operator new(std::size_t a_size) { return GetAllocator8c1190().Allocate(a_size, 0, false); }
 };
 static_assert(sizeof(FlankDistantPath89be60) == 0x98, "FlankDistantPath89be60 size");
