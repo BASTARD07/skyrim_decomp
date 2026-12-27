@@ -7,7 +7,7 @@
 // Adapted bodies: lock guard and buffer destruction via FreeFunction_1398b60.h and Buffer1390cc0.h (project, CC0-1.0).
 #include "Dispatch1398430.h"
 
-// Keep the channel alive while delivering the entries under its lock, then report the result.
+// Retain the initial channel while building the entries. Read the channel again to lock it and deliver them.
 void Dispatch1398430::Send()
 {
     constexpr unsigned short kNoIndex = 0xFFFF;

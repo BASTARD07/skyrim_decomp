@@ -6,7 +6,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-reconstruction.json
 #include "RequestError1446f80.h"
 
-// Retry selected transport errors once, otherwise report the failure and close on the first error.
+// For an eligible error, retry if possible and return even if the lookup fails.
+// Report other failures and close on the first nonzero error.
 void RequestError1446f80::OnFailure(const Event1446f80& event)
 {
     if (event.operation == 5 && (event.error == 12004 || event.error == 12015 ||

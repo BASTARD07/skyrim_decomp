@@ -21,7 +21,7 @@ void hkpMultiSphereShape::CastRayWithCollectorImpl(const hkpShapeRayCastInput& a
         output.normal.quad = transform->RotateDirection(output.normal.quad);
         a_collector.AddRayHit(a_body, output);
         --hits;
-        distances.values[index] = distances.values[hits];
+        distances[index] = distances[hits];
         indices[index] = indices[hits];
     }
 }

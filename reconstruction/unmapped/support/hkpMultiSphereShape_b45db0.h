@@ -48,10 +48,7 @@ public:
     virtual ~hkpRayHitCollector();
 };
 
-struct SphereDistances
-{
-    float values[8];
-};
+using SphereDistances = float[8];
 
 int FindNearestSphere(const hkpShapeRayCastInput&, const hkVector4*, int, SphereDistances&, int*);  // callee at 0xb45f30
 int FillRayOutput(const hkVector4*, int, const SphereDistances&, const int*, int, const hkpShapeRayCastInput&, hkpShapeRayCastOutput&);  // callee at 0xb46150

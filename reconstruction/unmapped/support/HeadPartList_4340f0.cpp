@@ -12,7 +12,7 @@
 namespace
 {
     // Apply one editor morph to the corresponding shape on the face.
-    void ApplyToPart(BGSHeadPart* part, const MorphRequest4340f0& request)
+    inline void ApplyToPart(BGSHeadPart* part, const MorphRequest4340f0& request)
     {
         const float weight = request.weight;
         const BSFixedString& name = *request.name;
