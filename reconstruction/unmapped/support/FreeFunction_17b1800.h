@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing and the existing declarations on main).
-// Code origin: original; the global is the Global resource object whose vtable the target stores
+// Code origin: original; the global is the movie key interface object whose vtable the target stores
 // SPDX-License-Identifier: CC0-1.0
-// GFxResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); existing class in thirdparty/scaleform/GFxMovieDef_d7d2a0.h
-// g_resource20ce600: GUESS(low); global at 0x20ce600 whose vtable is stored by the target
+// KeyInterface_d068f0: GUESS(low); existing main type from ResourceKey_d068f0.h
+// g_keyInterface20ce600: GUESS(low); global at 0x20ce600 whose vtable is stored by the target
 // Function17b1800: GUESS(low)
 #pragma once
 
-#include "../../thirdparty/scaleform/GFxMovieDef_d7d2a0.h"
+#include "ResourceKey_d068f0.h"
 
 void Function17b1800();
 
-extern GFxResource g_resource20ce600;
+extern KeyInterface_d068f0 g_keyInterface20ce600;
