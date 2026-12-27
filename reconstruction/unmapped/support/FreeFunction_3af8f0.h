@@ -18,8 +18,10 @@ struct Item3af8f0
 
 struct Order3af8f0
 {
-    // Gives 1 if the left item comes after the right one in the partition, else -1. A missing item counts as the lowest.
-    // NOTE: original: equal ranks give 1, so this order never gives 0.
+    // Orders by rank, lowest first, a missing item before every other: gives -1 if the left item goes first, else 1.
+    // NOTE: original: it never gives 0, also for an item compared with itself. The partition tests its first item against
+    // itself, so each pass only brings the lowest rank left to the front. Which of two equal ranks ends up first is not
+    // defined; the range is still sorted by rank.
     int operator()(const Item3af8f0* a_left, const Item3af8f0* a_right) const
     {
         if (!a_left) {

@@ -6,15 +6,6 @@
 // CI hash: 0xce1010 ?Initialize@ScrapBlockce1010@@QEAA_NII@Z
 #include "ScrapBlockce1010.h"
 
-namespace
-{
-    // Takes room for an array of a_count elements of a_size bytes.
-    inline void* TakeArray(ScrapHeap& a_heap, std::uint32_t a_count, std::uint32_t a_size)
-    {
-        return a_heap.Allocate(a_count * a_size, 8);
-    }
-}
-
 // guess: takes room for a number of elements from the thread's scrap heap; true if there was room.
 bool ScrapBlockce1010::Initialize(std::uint32_t a_count, std::uint32_t a_size)
 {

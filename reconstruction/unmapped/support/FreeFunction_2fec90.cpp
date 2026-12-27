@@ -4,13 +4,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: Function2fec90, from Functiona2ea70 (reconstruction/unmapped/support/FreeFunction_a2ea70.cpp)
 // 0x2fec90 Function2fec90
-// CI hash: 0x2fec90 ?Function2fec90@@YAIPEAVStorage_a2ea70@@AEAUFixedString_2fec90@@_N@Z
+// CI hash: 0x2fec90 ?Function2fec90@@YAIPEAVStorage_a2ea70@@AEAVBSFixedString@@_N@Z
 #include "FreeFunction_2fec90.h"
 
 // guess: reads a string with its length in front and gives a copy of it to the caller.
-std::uint32_t Function2fec90(Storage_a2ea70* a_storage, FixedString_2fec90& a_out, bool a_shortLength)
+std::uint32_t Function2fec90(Storage_a2ea70* a_storage, BSFixedString& a_out, bool a_shortLength)
 {
-    FixedString_2fec90 value;
+    MovableString2fec90 value;
     std::uint32_t      length = 0;
     std::uint32_t      err;
     if (a_shortLength) {
@@ -29,12 +29,12 @@ std::uint32_t Function2fec90(Storage_a2ea70* a_storage, FixedString_2fec90& a_ou
             char* const text = static_cast<char*>(scrap.buffer);
             err = a_storage->Read(length, reinterpret_cast<std::uint8_t*>(text));
             text[length] = 0;
-            value = FixedString_2fec90(text);
+            value = BSFixedString(text);
         } else {
-            value = GetEmptyString2fec90();
+            value = BSFixedStringCS::QClassType();
         }
     }
-    const FixedStringCopy_2fec90 result(value);
+    const BSFixedStringCS result(value);
     a_out = result;
     return err;
 }

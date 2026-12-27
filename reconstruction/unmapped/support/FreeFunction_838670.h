@@ -2,10 +2,11 @@
 // Code origin: adapted from the unit of the same name in pull request 4233 by CameronGBell (commit 5150c5534d, withdrawn there before the merge), and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Effect, MagicItem, MagicTarget, MagicTarget::CheckResistance, baseEffect, resistVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorValue, kMagicka, kStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, Actor::Function679a00, Character, Character::IsWieldingMeleeOrUnarmed, P2071, QueryActor, QueryProcessFlag1, IsHostile838670: GUESS(low)
+// the values of kMagickaValue838670 and kStaminaValue838670, kMagicka and kStamina there: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, Actor::Function679a00, Character, Character::IsWieldingMeleeOrUnarmed, P2071, QueryActor, QueryProcessFlag1: from the included headers, labelled there
+// IsHostile838670, kMagickaValue838670, kStaminaValue838670: GUESS(low)
 // Function838670, Obj838670, Cost838670, Obj838670::unk00, Obj838670::item, Obj838670::unk18, Obj838670::actor, Cost838670::unk00, Cost838670::actorValue: GUESS(low)
-// ActorParts838670, ActorHead838670, ActorHead838670::unk08, g_minimumValue1b5bdf8, a_source, a_effect, a_cost, a_scale, parts, result: GUESS(low)
+// g_minimumValue1b5bdf8, a_source, a_effect, a_cost, a_scale, result: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -17,11 +18,8 @@
 #include "../../skyrim_shared/magic/MagicTarget_5d1230.h"
 
 // The actor values this unit tells apart.
-enum ActorValue
-{
-    kMagicka = 25,
-    kStamina = 26
-};
+constexpr std::int32_t kMagickaValue838670 = 25;
+constexpr std::int32_t kStaminaValue838670 = 26;
 
 // The object whose magic item and actor are read.
 struct Obj838670
@@ -37,20 +35,6 @@ struct Cost838670
 {
     std::uint32_t unk00;       // 00
     std::int32_t  actorValue;  // 04
-};
-
-// The part of an actor before its magic target base.
-struct ActorHead838670
-{
-    virtual ~ActorHead838670();  // 00
-
-    std::uint8_t unk08[0x98];  // 08
-};
-static_assert(sizeof(ActorHead838670) == 0xA0, "ActorHead838670 size");
-
-// A view of the actor that has the magic target as its second base, at 0xA0.
-struct ActorParts838670 : public ActorHead838670, public MagicTarget
-{
 };
 
 extern const float g_minimumValue1b5bdf8;

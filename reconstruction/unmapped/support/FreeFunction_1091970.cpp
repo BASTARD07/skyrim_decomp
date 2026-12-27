@@ -14,7 +14,7 @@ constexpr std::uint32_t kContext = 0x32;
 void Function1091970(Owner1091970* a_owner, Object1091970* a_object)
 {
     if (Data1091970* data = a_owner->data10) {
-        const MemoryContextScope1091970 scope(kContext);
+        const MemoryContextScope scope(kContext);
         if (a_object) {
             a_object->AddReference();
         }
@@ -29,7 +29,7 @@ void Function1091970(Owner1091970* a_owner, Object1091970* a_object)
 void Function1091a10(Owner1091970* a_owner, Object1091970* a_object)
 {
     if (Data1091970* data = a_owner->data10) {
-        const MemoryContextScope1091970 scope(kContext);
+        const MemoryContextScope scope(kContext);
         if (a_object) {
             a_object->AddReference();
         }

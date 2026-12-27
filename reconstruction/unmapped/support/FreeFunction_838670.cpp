@@ -14,21 +14,19 @@ float Function838670(Obj838670* a_source, Effect* a_effect, Cost838670* a_cost, 
 {
     float result = a_scale;
     if (IsHostile838670(a_effect) && a_source->actor && a_effect->baseEffect->resistVariable != -1) {
-        // The shared Actor view does not declare the actor's magic target base.
-        ActorParts838670* const parts = reinterpret_cast<ActorParts838670*>(a_source->actor);
-        result *= parts->CheckResistance(a_source->item, a_effect, nullptr);
+        result *= a_source->actor->CheckResistance(a_source->item, a_effect, nullptr);
     }
     if (result > 0.0f) {
         if (!a_source->actor || !(a_source->actor->Function679a00(a_cost->actorValue) > g_minimumValue1b5bdf8)) {
             result = 0.0f;
         } else {
             switch (a_cost->actorValue) {
-            case kStamina:
-                if (!reinterpret_cast<Character*>(a_source->actor)->IsWieldingMeleeOrUnarmed()) {
+            case kStaminaValue838670:
+                if (!static_cast<Character*>(a_source->actor)->IsWieldingMeleeOrUnarmed()) {
                     result = 0.0f;
                 }
                 break;
-            case kMagicka:
+            case kMagickaValue838670:
                 if (!P2071::QueryProcessFlag1(reinterpret_cast<P2071::QueryActor*>(a_source->actor))) {
                     result = 0.0f;
                 }

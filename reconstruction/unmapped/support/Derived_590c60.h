@@ -8,12 +8,12 @@
 
 #include "unmapped/support/FreeFunction_5900b0.h"
 
-// A second class on the same base; only its destructor is used here.
+// A second class on the same base; only its destructor and its size are used here.
 class Derived_590c60 : public Base_5900b0
 {
 public:
     ~Derived_590c60() override;  // compared: 0x590c60
 
-    std::uint8_t unkE0[0x18];  // E0
+    std::uint8_t unkE0[0x18];  // E0; nothing here reads these, they give the class its size
 };
 static_assert(sizeof(Derived_590c60) == 0xF8, "Derived_590c60 size");

@@ -10,6 +10,12 @@
 
 #include <cstdint>
 
+// The scrap heap counts in bytes; this asks it for an array: a_count elements of a_size bytes each.
+inline void* TakeArray(ScrapHeap& a_heap, std::uint32_t a_count, std::uint32_t a_size)
+{
+    return a_heap.Allocate(a_count * a_size, 8);
+}
+
 struct ScrapBlockce1010
 {
     bool Initialize(std::uint32_t a_count, std::uint32_t a_size);  // compared: 0xce1010

@@ -1,24 +1,15 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1091970, Function1091a10, Object1091970, Data1091970, Owner1091970, MemoryContextScope1091970, AddReference, RemoveReference, g_memoryContext1091970: GUESS(low) STANDIN
-// unk00, data10, first28, second30, a_owner, a_object, saved: GUESS(low)
+// Function1091970, Function1091a10, Object1091970, Data1091970, Owner1091970, AddReference, RemoveReference: GUESS(low) STANDIN
+// unk00, data10, first28, second30, a_owner, a_object: GUESS(low)
+// MemoryContextScope: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The allocation context of the running thread.
-extern __declspec(thread) std::uint32_t g_memoryContext1091970;
-
-// Switches the thread's allocation context for the length of a scope.
-struct MemoryContextScope1091970
-{
-    explicit MemoryContextScope1091970(std::uint32_t a_context) : saved(g_memoryContext1091970) { g_memoryContext1091970 = a_context; }
-    ~MemoryContextScope1091970() { g_memoryContext1091970 = saved; }
-
-    std::uint32_t saved;  // 00
-};
+#include "bscore/MemoryContextScope.h"
 
 struct Object1091970
 {
