@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing, its run-time type information and its std::function tables).
-// Code origin: original reconstruction from the pinned image listing; the callback bodies are read from their std::function tables.
+// Code origin: original reconstruction from the pinned image listing; the callback bodies are read from their std::function tables; 0x12c1180 adds no code: the merged unit already compiles it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12c02c0 Obj12bdab0::Start12c02c0
 // CI hash: 0x12c02c0 ?Start12c02c0@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z
@@ -9,7 +9,10 @@
 // CI hash: 0x12c05e0 ?Start12c05e0@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z
 // 0x12c0760 Obj12bdab0::Start12c0760
 // CI hash: 0x12c0760 ?Start12c0760@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z
-// Adapted bodies: none.
+// 0x12c1180 BSPlatform::searchResultHandler::AddRequest
+// CI hash: 0x12c1180 ?AddRequest@searchResultHandler@BSPlatform@@QEAAX_K@Z
+// Adapted bodies: 0x12c1180 is the inline AddRequest that the start functions of this unit call, the body in the merged unmapped/support/Obj12bdab0_12c02c0.h, unchanged.
+// BSPlatform::searchResultHandler: from unmapped/support/Obj12bdab0_12bdab0.h, labelled there
 #include "Obj12bdab0_12c02c0.h"
 
 // Starts the third kind of request on every source. Each source reports to the returned object, which keeps the numbers of the requests.

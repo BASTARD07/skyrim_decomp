@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger names; community headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header; 0x129b9d0 adds no code: the merged unit already compiles it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x129b610 NameTable129b610::~NameTable129b610
@@ -8,7 +8,9 @@
 // CI hash: 0x129bc10 ?FindFirst@NameTable129b610@@QEAA_NPEBDAEAVBSFixedString129b610@@@Z
 // 0x129c020 NameTable129b610::FindKey
 // CI hash: 0x129c020 ?FindKey@NameTable129b610@@QEAA_NPEBDAEAVBSFixedString129b610@@@Z
-// Adapted bodies: none.
+// 0x129b9d0 NameTable129b610::Clear
+// CI hash: 0x129b9d0 ?Clear@NameTable129b610@@AEAAXXZ
+// Adapted bodies: 0x129b9d0 is the inline Clear of the table of this unit, the body in the merged unmapped/support/NameTable129b610.h, unchanged.
 #include "NameTable129b610.h"
 
 // Deletes the records.

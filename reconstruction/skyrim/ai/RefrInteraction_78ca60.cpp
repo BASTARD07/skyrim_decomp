@@ -1,9 +1,12 @@
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing; 0x78d4a0 adds no code: the merged unit already compiles it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x78ca60 RefrInteraction::Function78ca60
 // CI hash: 0x78ca60 ?Function78ca60@RefrInteraction@@SA_NPEAVActor@@AEBV?$BSTSmartPointer@VRefrInteraction@@@@_N@Z
-// Adapted bodies: none.
+// 0x78d4a0 RefrInteraction::IsReadyFor
+// CI hash: 0x78d4a0 ?IsReadyFor@RefrInteraction@@QEAA_NPEAVActor@@@Z
+// Adapted bodies: 0x78d4a0 is the inline test that the function of 0x78ca60 calls, the body in the merged skyrim/ai/ProcessLists_219e570.h, unchanged.
+// RefrInteraction::IsReadyFor: from skyrim/ai/ProcessLists_219e570.h, labelled there
 #include "RefrInteraction_78ca60.h"
 
 // Starts an interaction for the actor it belongs to. False when it cannot start.
