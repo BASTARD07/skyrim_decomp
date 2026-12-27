@@ -86,7 +86,7 @@ namespace {
 
     // Whether a worn entry occupies an equipment slot: armor through its biped slots, weapons
     // through their animation type, ammunition always, and lights (held torches) without a slot.
-    bool OccupiesWornSlot(InventoryEntryData* a_entry)
+    inline bool OccupiesWornSlot(InventoryEntryData* a_entry)
     {
         std::int32_t mask;
         if (BGSBipedObjectForm* biped = GetBipedObjectForm(a_entry->object)) {

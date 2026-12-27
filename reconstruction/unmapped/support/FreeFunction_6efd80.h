@@ -37,8 +37,9 @@ struct FreeFunction_6efd80
 
     TESObjectREFR*                                 unk00;  // 00; the reference whose space is searched
     std::uint8_t                                   unk08[0x8];
-    std::uint32_t                                  unk10;  // 10; a value the object must have, 0 for any
-    TESBoundObject*                                unk18;  // 18; the one object wanted, null for any
+    // An object passes if either filter matches or both filters are disabled.
+    std::uint32_t                                  unk10;  // 10; value filter, disabled by zero
+    TESBoundObject*                                unk18;  // 18; object filter, disabled by null
     std::uint8_t                                   unk20[0x8];
     BSTArray<Element6efce0, BSScrapArrayAllocator> unk28;  // 28; the objects found
 };
