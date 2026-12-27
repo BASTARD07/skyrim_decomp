@@ -1,15 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the Fallout 4 sibling (f4_decomp) bodies named below; labelled declarations through skyrim/ai/BGSProcedureUseWeaponExecState.h and skyrim/ai/BGSProcessContext.h).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the Fallout 4 sibling (f4_decomp) bodies named below; linker map and FO4 symbol-file names and Fallout 4 sibling names through the included headers; labelled declarations through skyrim/ai/BGSProcedureUseWeapon.h, skyrim/ai/BGSProcedureBase.h, skyrim/ai/IProcedure.h, skyrim/ai/BGSProcedureUseWeaponExecState.h and skyrim/ai/BGSProcessContext.h).
 // Code origin: the low-level branch follows the opened Fallout 4 sibling body; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_1_o2.cpp:571 BGSProcedureUseWeapon::ProcessLow (CC0-1.0)
 // 0x491770 BGSProcedureUseWeapon::Process
 // CI hash: 0x491770 ?Process@BGSProcedureUseWeapon@@UEAAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: ProcessLow of the sibling, which the image has inside Process
-// actor, state: GUESS(low)
-// ProcessLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcedureUseWeaponExecState, pLocation: from skyrim/ai/BGSProcedureUseWeaponExecState.h, labelled there
-// Actor, BGSProcessContext, GetActor, GetProcessLevel, IsInSameSpaceAs, IsValid, MoveTo, SetNodeFailed, currentProcess, rExecState: from skyrim/ai/BGSProcessContext.h, labelled there
-// a_context: GUESS(low)
 #include "BGSProcedureUseWeapon_491770.h"
 #include "BGSProcedureUseWeaponExecState.h"
 #include "BGSProcessContext.h"

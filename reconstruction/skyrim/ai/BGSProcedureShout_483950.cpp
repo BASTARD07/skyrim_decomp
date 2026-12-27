@@ -1,13 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; labelled declarations through skyrim/ai/BGSProcedureShoutExecState.h and skyrim/ai/BGSProcessContext.h).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; linker map and FO4 symbol-file names and Fallout 4 sibling names through the included headers; labelled declarations through skyrim/ai/BGSProcedureShout.h, skyrim/ai/BGSProcedureBase.h, skyrim/ai/IProcedure.h, skyrim/ai/BGSProcedureShoutExecState.h and skyrim/ai/BGSProcessContext.h).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x483950 BGSProcedureShout::Process
 // CI hash: 0x483950 ?Process@BGSProcedureShout@@UEAAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: none; the walk is the shared MoveTo of BGSProcessContext.h
-// kShoutFromAnywhere, GetBoolParameter, BoolPackageData, GetValue, value, a_parameters, a_index, a_list, actor, state, data: GUESS(low); BoolPackageData is a view of BGSPackageDataBool that reads the value as a half word
-// BGSProcedureShoutExecState, pLocation: from skyrim/ai/BGSProcedureShoutExecState.h, labelled there
-// Actor, BGSPackageDataList, BGSProcessContext, GetActor, GetPackageData, GetProcessLevel, IsInSameSpaceAs, IsValid, MoveTo, currentProcess, rExecState: from skyrim/ai/BGSProcessContext.h, labelled there
-// a_context: GUESS(low)
 #include "BGSProcedureShout_483950.h"
 #include "BGSProcedureShoutExecState.h"
 #include "BGSProcessContext.h"
