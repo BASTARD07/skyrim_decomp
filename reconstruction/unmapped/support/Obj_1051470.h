@@ -1,15 +1,16 @@
-// Source exposure: mixed (the pinned image listing; unmapped/support/Objbc6cd0.h, labelled there).
-// Code origin: adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0) and written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; run-time type names, CommonLibSSE-NG declarations and names that resemble sibling source through the merged headers bshavok/StringReader_c6a500.h and bshavok/hkArray_ab2a50.h, labelled there).
+// Code origin: adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0) and written from the pinned image listing, plus CommonLibSSE-NG (MIT) declarations through bshavok/hkArray_ab2a50.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base_1051470, Obj_1051470, unk08, unk0A, unk0C, unk10, a_ptr, a_size, memSize, sz: GUESS(low) STANDIN; neither class is identified
-// Routerbc6cd0, TlsGetValue, Vfunc02, g_unkbc6cd0_0: from unmapped/support/Objbc6cd0.h, labelled there
+// hkMemoryRouter, heap, GetMemoryRouter: from bshavok/StringReader_c6a500.h, labelled there
+// hkMemoryAllocator, BlockFree: from bshavok/hkArray_ab2a50.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "Objbc6cd0.h"
+#include "../../bshavok/StringReader_c6a500.h"
 
 // The base class. The release reads unk08; the other words only keep the offsets.
 class Base_1051470
@@ -23,7 +24,7 @@ public:
     {
         const auto memSize = static_cast<Base_1051470*>(a_ptr)->unk08;
         const std::int32_t sz = (memSize == 0xFFFF) ? static_cast<std::int32_t>(a_size) : memSize;
-        static_cast<Routerbc6cd0*>(TlsGetValue(g_unkbc6cd0_0))->unk58->Vfunc02(a_ptr, sz);
+        GetMemoryRouter().heap->BlockFree(a_ptr, sz);
     }
 
     std::uint16_t unk08;  // 08

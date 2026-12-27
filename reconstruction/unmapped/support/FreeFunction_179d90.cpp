@@ -13,6 +13,7 @@ void Function179d90(Out_179d90* a_out, Form_3ec750* a_form)
     Reader_3ec750 reader;
     ReaderInit_1ceac0(&reader, a_form);
     reader.Read(a_out->field00);
+    // Three filler bytes of the saved form are skipped here and again further down (a guess).
     std::uint8_t discard;
     reader.Read(discard);
     reader.Read(discard);

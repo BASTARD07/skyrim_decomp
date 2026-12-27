@@ -8,4 +8,4 @@
 #include "Entry_14dd6c0.h"
 
 // Compared is the deleting destructor of an array of these entries.
-template class std::unique_ptr<Entry_14dd6c0[]>;
+template std::unique_ptr<Entry_14dd6c0[]>::~unique_ptr();

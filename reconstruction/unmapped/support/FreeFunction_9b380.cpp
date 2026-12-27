@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; unmapped/support/TableEntry_31db5d0.h, labelled there).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: adapted from the merged twin 0x4d1190 (unmapped/support/FreeFunction_4d1190) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -7,14 +7,12 @@
 // 0xe75d0 Functione75d0
 // 0x10b7e8 Function10b7e8
 // 0x17480f0 Function17480f0
-// 0x17c1730 Function17c1730
 // 0x17c67d0 Function17c67d0
 // CI hash: 0x9b380 ?Function9b380@@YAXXZ
 // CI hash: 0xe59a0 ?Functione59a0@@YAXXZ
 // CI hash: 0xe75d0 ?Functione75d0@@YAXXZ
 // CI hash: 0x10b7e8 ?Function10b7e8@@YAXXZ
 // CI hash: 0x17480f0 ?Function17480f0@@YAXXZ
-// CI hash: 0x17c1730 ?Function17c1730@@YAXXZ
 // CI hash: 0x17c67d0 ?Function17c67d0@@YAXXZ
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x4d1190 (unmapped/support/FreeFunction_4d1190).
 #include "FreeFunction_9b380.h"
@@ -47,12 +45,6 @@ void Function10b7e8()
 void Function17480f0()
 {
     Callee2a6d30(&g_unk31a5840);
-}
-
-// Destroys its global.
-void Function17c1730()
-{
-    g_unk33d4110.~TableEntry_332e480();
 }
 
 // Hands its global to its function.

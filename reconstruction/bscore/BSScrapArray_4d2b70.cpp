@@ -10,5 +10,5 @@
 #include "BSScrapArray_4d2b70.h"
 
 // Releases the object of every element, then frees the storage of the array.
-template class BSScrapArray<Element_4d2b70>;  // compared: 0x4d2b70
-template class BSScrapArray<Element_6ba3b0>;  // compared: 0x6ba3b0
+template BSScrapArray<Element_4d2b70>::~BSScrapArray();  // compared: 0x4d2b70
+template BSScrapArray<Element_6ba3b0>::~BSScrapArray();  // compared: 0x6ba3b0

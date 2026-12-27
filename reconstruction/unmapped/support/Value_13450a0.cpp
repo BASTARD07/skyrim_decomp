@@ -12,7 +12,7 @@
 #include "Value_13450a0.h"
 
 // Resizing a vector with a fill value, on the memory hooks.
-// resize is the public member that calls the compared _Resize.
-template void HookedVector12ffca0<Value_13450a0>::resize(std::size_t, Value_13450a0 const&);  // compared: 0x13450a0
-template void HookedVector12ffca0<Entry_1345210*>::resize(std::size_t, Entry_1345210* const&);  // compared: 0x1345210
-template void HookedVector12ffca0<Value_1427b60>::resize(std::size_t, Value_1427b60 const&);  // compared: 0x1427b60
+// The public resize is named here because the library's _Resize takes a lambda of resize, which has no name outside of it.
+template void HookedVector12ffca0<Value_13450a0>::resize(std::size_t, Value_13450a0 const&);
+template void HookedVector12ffca0<Entry_1345210*>::resize(std::size_t, Entry_1345210* const&);
+template void HookedVector12ffca0<Value_1427b60>::resize(std::size_t, Value_1427b60 const&);
