@@ -1,24 +1,18 @@
-// Source exposure: mixed (community declarations through the included header; the pinned image listing; the included skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; the included skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, gamebryo/nimain/NiPoint3_edbd10.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // 0x7c05b0 SavedState7c05b0::SaveGame
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveGameBuffer::SaveActorReference, BGSSaveGameBuffer::SaveValue, ActorHandle, Actor: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there
+// GetTickCount: OBSERVED; the Windows API function the image imports
 // SavedState7c05b0, SavedState7c05b0::SaveGame, firstActor, secondActor, unk08, unk0C, startTime, unk14, unk18, point1C, point28, unk34, unk35, SaveHandle, a_buf, a_handle, age: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "gamebryo/nimain/NiPoint3_edbd10.h"
 #include "skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // A record of the saved game; its class is not known.
 class SavedState7c05b0

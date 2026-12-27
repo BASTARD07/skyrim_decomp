@@ -8,6 +8,7 @@
 // BSHandleRefObject, refCount, kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 // TESObjectREFR: from skyrim_shared/refs/TESObjectREFR.h, labelled there
 // MagicCaster, MagicCaster::LoadGame, sounds, desiredTarget, currentSpell, state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot00 to Slot18: GUESS(low); placeholders, as skyrim/magic/ActorMagicCaster_5c1480.h declares them
 // g_invalidHandle219e55c, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, formID, handle: GUESS(low)
 #pragma once
 
@@ -29,9 +30,32 @@ TESForm* LookupByID1e5860(std::uint32_t a_formID);                              
 class MagicCaster
 {
 public:
-    virtual ~MagicCaster();  // 00
-
-    void LoadGame(BGSLoadGameBuffer* a_buf);  // compared: 0x5cd540
+    virtual void Slot00();  // 00
+    virtual void Slot01();  // 01
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
+    virtual void Slot05();  // 05
+    virtual void Slot06();  // 06
+    virtual void Slot07();  // 07
+    virtual void Slot08();  // 08
+    virtual void Slot09();  // 09
+    virtual void Slot0A();  // 0A
+    virtual void Slot0B();  // 0B
+    virtual void Slot0C();  // 0C
+    virtual void Slot0D();  // 0D
+    virtual void Slot0E();  // 0E
+    virtual void Slot0F();  // 0F
+    virtual void Slot10();  // 10
+    virtual void Slot11();  // 11
+    virtual void Slot12();  // 12
+    virtual void Slot13();  // 13
+    virtual void Slot14();  // 14
+    virtual void Slot15();  // 15
+    virtual void Slot16();  // 16
+    virtual void Slot17();  // 17
+    virtual void Slot18();  // 18
+    virtual void LoadGame(BGSLoadGameBuffer* a_buf);  // 19; compared: 0x5cd540
 
     std::uint8_t  sounds[0x18];       // 08
     std::uint32_t desiredTarget;      // 20

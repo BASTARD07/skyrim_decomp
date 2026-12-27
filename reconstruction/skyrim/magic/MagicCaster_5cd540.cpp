@@ -5,7 +5,7 @@
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5cd540 MagicCaster::LoadGame
-// CI hash: 0x5cd540 ?LoadGame@MagicCaster@@QEAAXPEAVBGSLoadGameBuffer@@@Z
+// CI hash: 0x5cd540 ?LoadGame@MagicCaster@@UEAAXPEAVBGSLoadGameBuffer@@@Z
 // Labels: in the header of this unit.
 #include "MagicCaster_5cd540.h"
 

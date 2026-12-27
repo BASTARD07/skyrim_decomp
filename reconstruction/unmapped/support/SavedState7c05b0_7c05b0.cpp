@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations through the included header; the pinned image listing; the included skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; the included skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, gamebryo/nimain/NiPoint3_edbd10.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

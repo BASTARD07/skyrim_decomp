@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// Recipe reason: Havok is built with the older compiler and without exceptions.
+// Recipe reason: the compiler and options of the accepted Havok units next to it, for example bshavok/hkbBlendingTransitionEffect_adfb30.cpp (0xadfb30).
 // 0xadc3d0 ValueListsadc3d0::Assign
 // CI hash: 0xadc3d0 ?Assign@ValueListsadc3d0@@QEAAXAEBV1@@Z
 // Adapted bodies: none.
