@@ -1,8 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the Fallout 3 (f3_decomp) and Fallout 4 (f4_decomp) siblings are cited only in resemblance notes and were not opened)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiSourceTexture, NiRefObject, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiSourceTexture, NiRefObject, diffuseTexture, textureSet, tintTexture, detailTexture, subsurfaceTexture, DeleteThis: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// Sleep: GUESS(high); the names and types of the Windows SDK
 // BSLightingShaderMaterialFacegen::OnLoadTextureSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLightingShaderMaterialFacegen, BSLightingShaderMaterialBase, BSTextureSet: EXE_RTTI
 // modelSpaceNormals (a third argument the material declaration of the community headers lacks, passed on to the base), SlotNN placeholders, LoadTexture, TextureLockGuard, textureLock, g_defaultTexture3336448, refCountWord, loadContext, sourceSet: GUESS(low)

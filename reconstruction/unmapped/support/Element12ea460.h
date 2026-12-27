@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; labelled declarations through unmapped/support/FixedVector_1404890.h and unmapped/support/GrowthAllocator.h).
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; labelled declarations through Element12ea460.h, unmapped/support/FixedVector_1404890.h, unmapped/support/GrowthAllocator.h and std/StdVector12dba20.h).
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element12ea460: GUESS(low) STANDIN; only what the listed functions show of an item is known
@@ -7,6 +7,8 @@
 // Adapted bodies: the steps of push_back and the warning, from FixedVector in unmapped/support/FixedVector_139e5c0.h through FixedVector_1404890.h; deallocate and destroy, from bnet::impl::StdAllocator in unmapped/support/StdAllocator.h through GrowthAllocator.h.
 // push_back: from unmapped/support/FixedVector_1404890.h, labelled there
 // GrowthAllocator: from unmapped/support/GrowthAllocator.h, labelled there
+// StdVector12dba20: from std/StdVector12dba20.h, labelled there
+// _Emplace_reallocate, _Reallocate_exactly, _Xlength: GUESS(high); members of the compiler's standard header vector
 #pragma once
 
 #include <cstddef>

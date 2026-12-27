@@ -1,10 +1,13 @@
 // Source exposure: mixed (the pinned image listing; the headers WebRequest_1353b50.h, ServiceRequest.h and UrlPath1353f50.h, which state their own sources).
 // Code origin: the shape of the constructor follows Request1369db0 in unmapped/support/Request1369db0.cpp of pull request 4634 at 25741b858b (same contributor, CC0-1.0); checked against the pinned image listing.
+// Adapted bodies: the constructor, after Request1369db0 in unmapped/support/Request1369db0.cpp (pull request 4634 at 25741b858b, same contributor, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Request137f980, Input137f980, a_source, a_input, a_callback: GUESS(low) STANDIN; a web request, named by address
 // MakePath1380320: GUESS(low); it returns a path, what it reads from the input is not declared here
 // kMethod12: GUESS(low); what the number stands for is unknown
-// UrlPath1353f50, text, Get, PrepareRequest13d4000, SetSource13d48b0, kPriority0, Holder1305930, WebRequest, RequestCallback, Reply137f7f0: from unmapped/support/UrlPath1353f50.h, bssystem/WebRequest_1353b50.h and unmapped/support/ServiceRequest.h, labelled there
+// UrlPath1353f50, text, Get, PrepareRequest13d4000, SetSource13d48b0, kPriority0, Holder1305930: from unmapped/support/UrlPath1353f50.h, labelled there
+// WebRequest, RequestCallback: from bssystem/WebRequest_1353b50.h, labelled there
+// Reply137f7f0: from unmapped/support/ServiceRequest.h, labelled there
 #pragma once
 
 #include <cstdint>

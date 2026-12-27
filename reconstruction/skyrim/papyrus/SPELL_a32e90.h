@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the Fallout 4 sibling (f4_decomp) is cited only in resemblance notes and was not opened; labelled declarations through bscore/MemoryManager.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor and queueing are written like the merged unit skyrim/papyrus/ObjectReference_a44940.h
+// Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::SPELL::Cast, papyrus::SPELL::RemoteCast: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimScript::CastFunctor: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace inside SkyrimScript
