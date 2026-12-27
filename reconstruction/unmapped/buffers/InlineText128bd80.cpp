@@ -43,15 +43,7 @@ inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a
     const unsigned __int64 oldLength = length;
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
-        // NOTE: original passes the size check the test that chose this branch, so here it cannot fail.
-        Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
-        unsigned __int64 room = TextCapacity() - length;
-        if (a_count < room) {
-            room = a_count;
-        }
-        CheckedCopy128e660::Copy(inlineText + length, room, a_text, room);
-        length += room;
-        inlineText[length] = 0;
+        AppendInPlace(a_text, a_count);
         return;
     }
 

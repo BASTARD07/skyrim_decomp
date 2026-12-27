@@ -9,8 +9,9 @@
 // Functionfd39a0: GUESS(low)
 // unk138, TESObjectCELL, cellFlags, cellGameFlags, cellState, NiAVObject, NiNode, AsNode, NiUpdateData::flags, NiAVObject::flags, NiRefObject, NiRTTI, GetRTTI, GetCoordinates, TESActorBase, bhkWorld, GetbhkWorld, NiPoint3, x, y, z, NiColorA, TESObjectLAND, TESLandTexture, Actor, NiUpdateData, time, BSFixedString, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetCell3D, TESWorldSpace::GetSkyCell, TESDataHandler::UnloadCell, NiAVObject::UpdateObjectUpwards, Actor::UpdateProcessLevel, GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
-// SliceBSSimpleList::RemoveAll: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); ::AddHead
-// ZERO, r, g, b, a: GUESS(low); sibling headers declare the same names, and no body is taken from them
+// BSSimpleList::RemoveAll, ::AddHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// ZERO: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// r, g, b, a: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Adapted bodies: SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead adapted from fnv_decomp
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62 (BSSimpleList::RemoveAll)

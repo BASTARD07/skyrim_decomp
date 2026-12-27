@@ -12,7 +12,7 @@
 // Obj12586e0, Function12586e0: GUESS(low); from unmapped/support/Obj12586e0.h, labelled there
 // CheckedCopy128e660, Copy: GUESS(low); from unmapped/buffers/CheckedCopy128e660.h, labelled there
 // InlineTextShared, Reserve1268070, text1acd350, text1acfa70: GUESS(low); from unmapped/buffers/InlineTextShared.h, labelled there
-// HeapSize, TextCapacity, heapSize, oldLength, newLength, room: GUESS(low)
+// HeapSize, TextCapacity, AppendInPlace, heapSize, oldLength, newLength, room: GUESS(low)
 #pragma once
 
 #include "../support/FreeFunction_128c100.h"
@@ -38,6 +38,19 @@ public:
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80
     // Appends a_count characters of a_text; an empty run changes nothing.
     inline void AppendText(const char* a_text, unsigned __int64 a_count);
+    // Appends to the text while it is in place: reports a run that does not fit, copies as much of it as
+    // there is room for and ends the text. The text must not be on the heap.
+    void AppendInPlace(const char* a_text, unsigned __int64 a_count)
+    {
+        Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
+        unsigned __int64 room = TextCapacity() - length;
+        if (a_count < room) {
+            room = a_count;
+        }
+        CheckedCopy128e660::Copy(inlineText + length, room, a_text, room);
+        length += room;
+        inlineText[length] = 0;
+    }
 
     char* heapBegin;        // 00
     char* heapEnd;          // 08

@@ -21,7 +21,7 @@
 #include "../../bscore/AutoScrapBuffer_117f070.h"
 #include "../../bscore/ByteOrder.h"
 
-// The parts of a region record.
+// The codes by which Load tells the parts of a region record apart.
 constexpr std::int32_t kDataHeader = 0x41534452;  // four letters, first one lowest
 constexpr std::int32_t kDataObjects = 0x424F4452;  // four letters, first one lowest
 constexpr std::int32_t kScripts = 0x44414D56;  // four letters, first one lowest

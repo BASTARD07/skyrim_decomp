@@ -8,14 +8,15 @@
 // TESRegion, TESRegion::ClearData, TESRegion::Load, TESRegion::InitItemImpl, TESRegion::Validate, a_mod, dataList, pointLists, worldSpace, currentWeather, emittanceColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataManager::LoadRegionData, a_region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, TESRegion::NotifyWorldSpace, kBorderRegionBit, a_count: GUESS(low)
+// TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, TESRegion::NotifyWorldSpace, kBorderRegionBit, a_pointCount: GUESS(low)
+// TESRegionPointList::LoadPoints: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESRegionPointList::TESRegionPointList: GUESS(low)
 // a_ownsPointMemory, a_rebuild, a_size, worldSpaceID, Slot*: GUESS(low)
 // TESForm, FormID, FormType, Region, TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESForm_180a90.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESDataHandler, TESWorldSpace, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
 // BSSimpleList, AddTail, GetItem, IsEmpty, RemoveHead, item, next, NiPoint2: from bscore/BSSimpleList_2e6870.h and gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 // a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
-// TESRegionDataList, TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRegionDataList, RE::TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk4C: GUESS(low)
 #pragma once
@@ -53,7 +54,7 @@ public:
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
     void LoadPoints(TESFile* a_mod);        // callee at 0x259ae0
-    void SetCount(std::uint32_t a_count);   // callee at 0x259d50
+    void SetCount(std::uint32_t a_pointCount);   // callee at 0x259d50
     bool ValidateOutline(bool a_rebuild);   // callee at 0x25ab40
 
     void*         lastScaleResult;      // 10
