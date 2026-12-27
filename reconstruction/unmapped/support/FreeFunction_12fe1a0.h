@@ -21,6 +21,10 @@ struct Data_12fe1a0 {
 };
 
 void Reset_12fe1a0(Section_12fe1a0*);
+inline void Reset_12fe1a0(Section_12fe1a0& section)
+{
+    Reset_12fe1a0(&section);
+}
 
 struct Listener_12fe1a0 {
     virtual ~Listener_12fe1a0();
