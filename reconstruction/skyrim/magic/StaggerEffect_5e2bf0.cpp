@@ -5,6 +5,7 @@
 // 0x5e2bf0 StaggerEffect::Create
 // CI hash: 0x5e2bf0 ?Create@StaggerEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "StaggerEffect_5e2bf0.h"
 
 #include "../../bscore/AutoMemContext.h"

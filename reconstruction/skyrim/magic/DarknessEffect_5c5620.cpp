@@ -5,6 +5,7 @@
 // 0x5c5620 DarknessEffect::Create
 // CI hash: 0x5c5620 ?Create@DarknessEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "DarknessEffect_5c5620.h"
 
 #include "../../bscore/AutoMemContext.h"

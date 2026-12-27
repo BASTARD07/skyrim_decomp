@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // InvisibilityEffect: EXE_RTTI
 // InvisibilityEffect::Create, InvisibilityEffect::operator new, a_size, a_target, a_spell, a_effect, a_delta, a_buf, context: GUESS(low)
+// ActiveEffect, ValueModifierEffect, MagicTarget, MagicItem, Effect, BGSLoadFormBuffer: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
+// EffectAllocation, EffectAllocation::Allocate: from skyrim/magic/EffectAllocation.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,6 +25,7 @@ public:
     void Start() override;  // 14
     void Finish() override;  // 15
 
+    // The effects take their memory from the memory manager.
     static void* operator new(std::size_t a_size) { return EffectAllocation::Allocate(a_size); }
 
     static ActiveEffect* Create(MagicTarget* a_target, MagicItem* a_spell, Effect* a_effect);  // compared: 0x5c8e70

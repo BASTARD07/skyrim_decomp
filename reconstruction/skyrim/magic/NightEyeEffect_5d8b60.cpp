@@ -5,6 +5,7 @@
 // 0x5d8b60 NightEyeEffect::Create
 // CI hash: 0x5d8b60 ?Create@NightEyeEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "NightEyeEffect_5d8b60.h"
 
 #include "../../bscore/AutoMemContext.h"

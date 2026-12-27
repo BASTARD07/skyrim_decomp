@@ -5,6 +5,7 @@
 // 0x5c6d10 EtherealizationEffect::Create
 // CI hash: 0x5c6d10 ?Create@EtherealizationEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "EtherealizationEffect_5c6d10.h"
 
 #include "../../bscore/AutoMemContext.h"

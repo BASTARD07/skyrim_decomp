@@ -5,6 +5,7 @@
 // 0x5e2820 SoulTrapEffect::Create
 // CI hash: 0x5e2820 ?Create@SoulTrapEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "SoulTrapEffect_5e2820.h"
 
 #include "../../bscore/AutoMemContext.h"

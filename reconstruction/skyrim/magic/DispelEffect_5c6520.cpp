@@ -5,6 +5,7 @@
 // 0x5c6520 DispelEffect::Create
 // CI hash: 0x5c6520 ?Create@DispelEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "DispelEffect_5c6520.h"
 
 #include "../../bscore/AutoMemContext.h"

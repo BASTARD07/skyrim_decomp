@@ -5,6 +5,7 @@
 // 0x5c7db0 ConcussionEffect::Create
 // CI hash: 0x5c7db0 ?Create@ConcussionEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "ConcussionEffect_5c7db0.h"
 
 #include "../../bscore/AutoMemContext.h"

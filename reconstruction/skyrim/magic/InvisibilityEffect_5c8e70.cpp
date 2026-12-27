@@ -5,6 +5,7 @@
 // 0x5c8e70 InvisibilityEffect::Create
 // CI hash: 0x5c8e70 ?Create@InvisibilityEffect@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "InvisibilityEffect_5c8e70.h"
 
 #include "../../bscore/AutoMemContext.h"
