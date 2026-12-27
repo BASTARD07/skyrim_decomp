@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,17 +26,22 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6a0e97166085cf0b9214150b49beffd6caeb1a550b65d6f83b6d76622c137ce2",
+        "object_sha256": "da46d85e36fca6cf1730f5d8dd1c05d2d39dcc244a2bff9b474e5a3a10b8b673",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/std/HookAllocator12655f0.h",
+          "reconstruction/std/StdVector12dba20.h",
+          "reconstruction/std/StdVector143cea0.h",
           "reconstruction/std/StdVector143ecb0.h",
           "reconstruction/unmapped/buffers/InlineVector127af60.h",
           "reconstruction/unmapped/support/Allocator3356368.h",
           "reconstruction/unmapped/support/FreeFunction_13e9750.h",
+          "reconstruction/unmapped/support/FreeFunction_14261c0.h",
           "reconstruction/unmapped/support/FreeFunction_143c750.cpp",
           "reconstruction/unmapped/support/FreeFunction_143c750.h",
+          "reconstruction/unmapped/support/HookedVector_12735a0.h",
           "reconstruction/unmapped/support/ReaderRecords139e130.h",
+          "reconstruction/unmapped/support/StdAllocator.h",
           "reconstruction/unmapped/support/WarningLog12586a0.h",
           "reconstruction/unmapped/wrappers/JsonFieldExtractors1.h",
           "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
@@ -45,18 +50,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3ef1eb3f2f9a1a109f2e6e6db55a43597a53b072",
+    "base_sha": "910d2e8f2335c1c9348c67411c557ce8fc8c6bb1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "a56e2a5c82165feca26a5eab6fceabdef9f0de5c",
+    "head_sha": "a0cd40b407eb04ac3de9b70de4cef6758a2ac95c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +74,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52027429466,
+    "run_id": 52077480021,
     "rva": "0x143c750",
     "schema": 2,
-    "source_sha256": "1d00c10023488723ba990d6056f498b7cf4eafce07bf7d6ee5086e363b162fe2",
+    "source_sha256": "fcf67be6446c487ac336153d10851bef84e4b4eb8d197ef7e425a80d86915335",
     "status": "pass",
     "symbols": [
       "?Function143c750@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAUStdVector143ecb0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAU?$ReaderRecords139e130@V?$vector@UStdVector143ecb0@@V?$allocator@UStdVector143ecb0@@@std@@@std@@$00@@_N8@Z"
@@ -101,14 +106,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "041bfdd909a165e239778688eeff0a8da306a242e9e0720a13b57bc37b9b84b9",
           "code_sections": 2,
-          "object_sha256": "6a0e97166085cf0b9214150b49beffd6caeb1a550b65d6f83b6d76622c137ce2"
+          "object_sha256": "da46d85e36fca6cf1730f5d8dd1c05d2d39dcc244a2bff9b474e5a3a10b8b673"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_143c750.cpp",
-          "source_revision": "1d00c10023488723ba990d6056f498b7cf4eafce07bf7d6ee5086e363b162fe2"
+          "source_revision": "fcf67be6446c487ac336153d10851bef84e4b4eb8d197ef7e425a80d86915335"
         },
         "symbol_map_sha256": "15c76af67b83fafa57dddc5c4a45da08d9dae863266080d7ba1534ca4cc69b2c",
         "target": {
@@ -209,17 +214,22 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_143c750.cpp",
-    "digest": "1d00c10023488723ba990d6056f498b7cf4eafce07bf7d6ee5086e363b162fe2",
+    "digest": "fcf67be6446c487ac336153d10851bef84e4b4eb8d197ef7e425a80d86915335",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/std/HookAllocator12655f0.h",
+      "reconstruction/std/StdVector12dba20.h",
+      "reconstruction/std/StdVector143cea0.h",
       "reconstruction/std/StdVector143ecb0.h",
       "reconstruction/unmapped/buffers/InlineVector127af60.h",
       "reconstruction/unmapped/support/Allocator3356368.h",
       "reconstruction/unmapped/support/FreeFunction_13e9750.h",
+      "reconstruction/unmapped/support/FreeFunction_14261c0.h",
       "reconstruction/unmapped/support/FreeFunction_143c750.cpp",
       "reconstruction/unmapped/support/FreeFunction_143c750.h",
+      "reconstruction/unmapped/support/HookedVector_12735a0.h",
       "reconstruction/unmapped/support/ReaderRecords139e130.h",
+      "reconstruction/unmapped/support/StdAllocator.h",
       "reconstruction/unmapped/support/WarningLog12586a0.h",
       "reconstruction/unmapped/wrappers/JsonFieldExtractors1.h",
       "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"

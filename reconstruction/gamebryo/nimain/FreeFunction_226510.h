@@ -3,9 +3,10 @@
 // Code origin: original, from the pinned image listing; the walk is the template of gamebryo/nimain/FreeFunction_6b8be0.h.
 // kHidden226510: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); kHidden in NiAVObject there, the address suffix is added here
 // BSVisitControl, kContinue, TraverseScenegraphObjects: from gamebryo/nimain/FreeFunction_6b8be0.h, labelled there
-// HideMarkersVisitor226510, hide, IsMarkerName226510, FindText226a70, g_markerText1803838, g_markerText1803860, g_markerText1802330, g_markerText1802320, a_object, a_name, a_text, a_part: GUESS(low)
-// NiAVObject, name, _data, flags: from gamebryo/nimain/NiAVObject.h, labelled there
-// std::uint32_t: the standard library's own name
+// HideMarkersVisitor226510, hide, IsMarkerName226510, FindText226a70, g_markerText1803838, g_markerText1803860, g_markerText1802330, g_markerText1802320, a_object, a_name, a_text, a_part, object, visitor: GUESS(low)
+// NiAVObject, name, flags: from gamebryo/nimain/NiAVObject.h, labelled there
+// value: from bscore/BSFixedString.h, labelled there
+// Adapted bodies: none
 #pragma once
 
 #include <cstdint>
@@ -39,7 +40,7 @@ struct HideMarkersVisitor226510
     // Sets or clears the hidden flag of one object if its name asks for it, and keeps walking.
     BSVisitControl operator()(NiAVObject* a_object)
     {
-        if (IsMarkerName226510(a_object->name._data)) {
+        if (IsMarkerName226510(a_object->name.value)) {
             if (hide) {
                 a_object->flags |= kHidden226510;
             } else {
