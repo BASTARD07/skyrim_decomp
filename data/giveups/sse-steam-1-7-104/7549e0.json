@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7549e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reorder node and resolved pointer locals",
+        "Inline and split pointer checks",
+        "Adjust reload order"
+      ],
+      "still_differs": "Candidate is 19 bytes longer due to swapped node/pointer registers and an extra stack reload.",
+      "suspected_cause": "Register assignment and stack reload scheduling.",
+      "best_similarity": 60.36,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

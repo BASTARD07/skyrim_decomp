@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x757ef0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Test fpfast recipe",
+        "Reorder sit/sleep state checks",
+        "Adjust branch nesting"
+      ],
+      "still_differs": "Candidate is 19 bytes shorter around the sit/sleep state fold checks.",
+      "suspected_cause": "Likely matches the sit/sleep state fold wall pattern (rule 41).",
+      "best_similarity": 85.17,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
