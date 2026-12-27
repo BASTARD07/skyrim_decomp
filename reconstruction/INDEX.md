@@ -89716,6 +89716,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Record1293d90` | `Function1293d90` (GUESS) | `sse-steam-1-7-104` / `0x1293d90` / 183 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1293d90.json` | matched | full | - |
 | `skyrim_shared/forms/Owner1293e50` | `Function1293e50` (GUESS) | `sse-steam-1-7-104` / `0x1293e50` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1293e50.json` | matched | full | - |
 | `bssystem/MarketplaceDownload_1293e60` | `Function1293e60` (GUESS) | `sse-steam-1-7-104` / `0x1293e60` / 142 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1293e60.json` | matched | full | - |
+| `unmapped/support/FreeFunction_1294270` | `Function1294270` (GUESS) | `sse-steam-1-7-104` / `0x1294270` / 137 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1294270.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1294300` | `Function1294300` (GUESS) | `sse-steam-1-7-104` / `0x1294300` / 73 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1294300.json` | matched | full | - |
 | `unmapped/support/Function_1294350` | `Function1294350` (GUESS) | `sse-steam-1-7-104` / `0x1294350` / 99 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1294350.json` | matched | full | - |
 | `unmapped/leaves/DeletingLeaf12943c0` | `DeletingLeaf12943c0::~DeletingLeaf12943c0` (GUESS) | `sse-steam-1-7-104` / `0x12943c0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12943c0.json` | matched | full | - |
