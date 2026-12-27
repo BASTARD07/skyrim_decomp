@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "SearchResultsPage_1614ee0.h"
 
-// Refreshes the page from a live request or a temporary list, then updates the selection label.
+// Refreshes the page from a live request or a temporary list.
 void SearchResultsPage::RefreshResults(int a_mode, int a_index)
 {
     mode = a_mode;

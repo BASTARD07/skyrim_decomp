@@ -14,7 +14,7 @@ void StartAndWait11f3a00(UpdateTarget11f3a00* const& a_target)
 
     AutoMemContext             context(kContext);
     UpdateTarget11f3a00* const target = a_target;
-    SpinLockScope11f3a00       guard(target->lock);
+    BSSpinLockGuard            guard(target->lock);
     target->Prepare();
     SpinWait11f3a00 wait;
     while (target->state != UpdateTarget11f3a00::kRunning) {

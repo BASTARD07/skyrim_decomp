@@ -7,7 +7,7 @@
 
 #include "AnimationCache550c40.h"
 
-// Takes all users away from every cached animation, clears what still waits there, and then prunes the cache.
+// Releases users while the index is below the current count, clears pending entries and prunes the cache.
 void AnimationCache550c40::ResetAll()
 {
     {
