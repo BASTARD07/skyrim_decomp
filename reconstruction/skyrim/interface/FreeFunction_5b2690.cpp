@@ -1,5 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information and strings; community declarations through bsscaleform/GFxValue.h; the pinned image listing).
-// Code origin: written from the pinned image listing.
+// Code origin: written from the pinned image listing; Function5b2690 is the model, and Function5b2820, Function5b29b0 and Function5b2b40 repeat its body for other requests.
+// Adapted bodies: Function5b2820, Function5b29b0 and Function5b2b40, after Function5b2690 of this unit.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5b2690 Function5b2690

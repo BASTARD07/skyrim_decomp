@@ -1,9 +1,11 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
+// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template; the vector of 0x126c1e0 is the model and the other seven are the same template for other items.
+// Adapted bodies: none; the eight copy constructors are instantiations of the standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Element144a1d0, Element1477010, Element12ea460: from Element144a1d0.h, Element1477010.h and Element12ea460.h, labelled there
 // Element13f49d0, Element13f6cf0, GrowthAllocator: from Element13f49d0.h, Element13f6cf0.h and GrowthAllocator.h, labelled there
-// Element126c790, Element13350d0, Element126bfa0, unk00: GUESS(low) STANDIN; only the sizes of these items are known here
+// Element126c790: GUESS(low) STANDIN; stands beside the Element1263eb0 of unmapped/support/Element1263eb0.h, an item of the same size
+// Element13350d0, Element126bfa0, unk00: GUESS(low) STANDIN; only the sizes of these items are known here
 // _Ucopy, _Xlength: GUESS(low); the names of the standard template's own members
 #pragma once
 
@@ -18,6 +20,8 @@
 #include "Element1477010.h"
 #include "GrowthAllocator.h"
 
+// Very likely the item that Element1263eb0.h calls Element1263eb0. It is kept apart here because that header declares the vector's
+// block allocation as a function of its own, while the copy constructor below has the allocation in its own body.
 struct Element126c790
 {
     std::uint8_t unk00[0x5A8];  // 000

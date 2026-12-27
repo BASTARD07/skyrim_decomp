@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information and strings; the pinned image listing).
-// Code origin: written from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing; Function901a30 is the model, and Function911ac0, Function92fd90 and Function944b60 repeat its body for other menus.
+// Adapted bodies: Function911ac0, Function92fd90 and Function944b60, after Function901a30 of this unit.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x901a30 Function901a30
 // 0x911ac0 Function911ac0
@@ -13,13 +14,13 @@
 void Function901a30(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
-    const GFxValue direction(a_callArgs[0].number);
-    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom()) ||
-        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom())) {
+    const GFxValue direction(a_callArgs[0]._value.number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 1.0f &&
+            g_inventory3DManager->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
+            g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
     }
 }
 
@@ -28,13 +29,13 @@ void Function901a30(const FxDelegateArgs& a_callArgs)
 void Function911ac0(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
-    const GFxValue direction(a_callArgs[0].number);
-    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom()) ||
-        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom())) {
+    const GFxValue direction(a_callArgs[0]._value.number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 1.0f &&
+            g_inventory3DManager->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
+            g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
     }
 }
 
@@ -43,13 +44,13 @@ void Function911ac0(const FxDelegateArgs& a_callArgs)
 void Function92fd90(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
-    const GFxValue direction(a_callArgs[0].number);
-    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom()) ||
-        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom())) {
+    const GFxValue direction(a_callArgs[0]._value.number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 1.0f &&
+            g_inventory3DManager->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
+            g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
     }
 }
 
@@ -58,12 +59,12 @@ void Function92fd90(const FxDelegateArgs& a_callArgs)
 void Function944b60(const FxDelegateArgs& a_callArgs)
 {
     IMenu* menu = static_cast<IMenu*>(a_callArgs.GetHandler());
-    const GFxValue direction(a_callArgs[0].number);
-    if ((direction == GFxValue(-1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 1.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom()) ||
-        (direction == GFxValue(1.0) && g_inventory3DManager32309f8->unk150 == 0.0f && g_inventory3DManager32309f8->zoomProgress == 0.0f &&
-            g_inventory3DManager32309f8->ToggleItemZoom())) {
+    const GFxValue direction(a_callArgs[0]._value.number);
+    if ((direction == GFxValue(-1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 1.0f &&
+            g_inventory3DManager->ToggleItemZoom()) ||
+        (direction == GFxValue(1.0) && g_inventory3DManager->zoomDistance == 0.0f && g_inventory3DManager->zoomProgress == 0.0f &&
+            g_inventory3DManager->ToggleItemZoom())) {
         FxResponseArgs<0> responseArgs;
-        FxDelegate::Invoke(menu->uiMovie, "ToggleMenuFade", responseArgs);
+        Function117a9d0(menu->uiMovie._ptr, "ToggleMenuFade", responseArgs);
     }
 }

@@ -1,5 +1,6 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
+// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template; the vector of 0x126c1e0 is the model and the other seven are the same template for other items.
+// Adapted bodies: none; the eight copy constructors are instantiations of the standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x126c1e0 std::vector<Element144a1d0, GrowthAllocator<Element144a1d0>>::vector

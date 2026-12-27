@@ -1,9 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information and strings; community declarations through bsscaleform/GFxValue.h; the pinned image listing).
-// Code origin: written from the pinned image listing over the script value of bsscaleform/GFxValue.h.
+// Code origin: written from the pinned image listing over the script value of bsscaleform/GFxValue.h; Function5b2690 is the model, and Function5b2820, Function5b29b0 and Function5b2b40 repeat its body for other requests.
+// Adapted bodies: Function5b2820, Function5b29b0 and Function5b2b40, after Function5b2690 of this unit.
 // SPDX-License-Identifier: CC0-1.0
 // GFxValue, GFxValue::kTypeMask, GFxValue::kString, GFxValue::kBoolean, GFxValue::IsManaged, GFxValue::GetMember, GFxValue::SetMember, GFxValue::value, GFxValue::string, GFxValue::boolean, GFxValue::type: from bsscaleform/GFxValue.h, labelled there
-// BNETRequester: EXE_RTTI STANDIN; declared again because the merged headers lack this function
-// BNETRequester::Function5f4380, BNETRequester::instance_32049c0, a_kind, a_contentId, a_request: GUESS(low)
+// BNETRequester, BNETRequester::Function5f4380, BNETRequester::instance_32049c0: from unmapped/support/BNETRequester_5f8e60.h, labelled there
 // Platform5b2690, PlatformInterface5b2690, PlatformPart5b2690, Platform5b2690::Function1254e20, Platform5b2690::Function1254f60, Platform5b2690::Function12550a0, Platform5b2690::Function12551e0: GUESS(low); two bases, as in the merged skyrim/interface/ContentMenu_572d50.h, so that a pointer to one of its functions also carries an offset
 // ContentRequest5b2690, GetString5b2690, a_callback, a_value, a_data, contentId, subscribeSyncing, followSyncing: GUESS(low)
 // Function5b2690, Function5b2820, Function5b29b0, Function5b2b40: GUESS(low)
@@ -13,7 +13,8 @@
 #include <cstdint>
 #include <functional>
 
-#include "../../bsscaleform/GFxValue.h"
+#include "bsscaleform/GFxValue.h"
+#include "unmapped/support/BNETRequester_5f8e60.h"
 
 class PlatformInterface5b2690
 {
@@ -35,15 +36,6 @@ public:
 };
 
 using ContentRequest5b2690 = std::size_t (Platform5b2690::*)(std::function<void()> a_callback);
-
-// Sends requests to the online service; only the function called here is declared.
-class BNETRequester
-{
-public:
-    std::int64_t Function5f4380(std::uint32_t a_kind, const char* a_contentId, ContentRequest5b2690 a_request);  // callee at 0x5f4380
-
-    static BNETRequester* instance_32049c0;  // external: 0x32049c0
-};
 
 // The text of a string value; a managed one holds a pointer to the pointer.
 inline const char* GetString5b2690(const GFxValue& a_value)
