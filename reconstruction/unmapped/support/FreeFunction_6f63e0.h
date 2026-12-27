@@ -98,7 +98,7 @@ struct FlagLists_738dc0 {
 
 struct FlagHolder_12cc720 {
     uint8_t unk00[0x38];
-    uint8_t flag;
+    bool flag;
 };
 
 extern float g_ratioDefault_207b160;
