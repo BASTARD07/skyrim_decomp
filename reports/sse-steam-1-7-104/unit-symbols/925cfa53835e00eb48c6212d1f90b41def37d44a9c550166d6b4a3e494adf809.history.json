@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/925cfa53835e00eb48c6212d1f90b41def37d44a9c550166d6b4a3e494adf809.json",
+  "versions": [
+    {
+      "sha256": "925cfa53835e00eb48c6212d1f90b41def37d44a9c550166d6b4a3e494adf809",
+      "base": null,
+      "added": [
+        "?IsValid@BSEventOnDeactivateModifier@@QEBA_NAEAVhkStringPtr@@@Z",
+        "?g_eventNeedsEventSet@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/208de1554138a2b74d95166cf8987b8696b193cd3eb441c3e15f92bc5f041fe6.json",
+  "versions": [
+    {
+      "sha256": "208de1554138a2b74d95166cf8987b8696b193cd3eb441c3e15f92bc5f041fe6",
+      "base": null,
+      "added": [
+        "?Replay@PatchStream@@QEAAXPEBEH@Z",
+        "?Remove@PatchStream@@QEAAXPEAX@Z",
+        "?Add@PatchStream@@QEAAXPEAXH@Z"
+      ]
+    }
+  ]
+}

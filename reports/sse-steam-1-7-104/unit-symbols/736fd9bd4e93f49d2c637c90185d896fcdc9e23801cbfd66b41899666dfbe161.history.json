@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/736fd9bd4e93f49d2c637c90185d896fcdc9e23801cbfd66b41899666dfbe161.json",
+  "versions": [
+    {
+      "sha256": "736fd9bd4e93f49d2c637c90185d896fcdc9e23801cbfd66b41899666dfbe161",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?sub_140C0F090@MemoryHeap@@QEAAXPEAX@Z",
+        "?sub_140C0F4F0@MemoryHeap@@QEAAXPEAUHeapBlock@@@Z",
+        "?FuncCecd00@MemoryHeap@@QEAAXPEAUHeapBlock@@@Z",
+        "??1CriticalSectionGuard@?A0x2ced932e@@QEAA@XZ"
+      ]
+    }
+  ]
+}
