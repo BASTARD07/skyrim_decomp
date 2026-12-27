@@ -146,6 +146,7 @@ void Function116ef00(IMenu* a_arg1, GFxMovieView* a_arg2);  // callee at 0x116ef
 class BSScaleformManager
 {
 public:
+    // The scale modes are those of the movie view: this is a second name for GFxMovieView::ScaleModeType, no type of its own.
     using ScaleModeType = GFxMovieView::ScaleModeType;
 
     bool LoadMovie(IMenu* a_menu, GPtr<GFxMovieView>& a_viewOut, const char* a_fileName, ScaleModeType a_mode, float a_backGroundAlpha);  // compared: 0x116fda0
