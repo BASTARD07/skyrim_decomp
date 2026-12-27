@@ -6,7 +6,7 @@
 // CI hash: 0xeb8720 ?GetFile@Archive@@QEAAPEAVArchiveFile@@_K00PEBD@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5dad0.cpp:366 Archive::GetFile (CC0-1.0)
 // Adapted bodies: Archive::GetFile from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
-// kCompressedFlagBit, kCompressionToggleBit, kSizeMask, kOffsetMask: GUESS(low)
+// kCompressedFlagBit, kCompressionToggleBit, kSizeMask, kOffsetMask, IsUsableEntry, a_archive, a_entry: GUESS(low)
 #include "Archive_eb8720.h"
 
 namespace
@@ -24,13 +24,19 @@ namespace
     constexpr std::uint32_t kOffsetMask = 0x7FFFFFFF;
 }
 
+// Whether there is an entry and the archive can open it.
+// NOTE: original tests the address although an entry of the directory always has one.
+inline bool IsUsableEntry(const Archive& a_archive, BSFileEntry* a_entry)
+{
+    return a_entry && a_archive.IsFileEntryValid(a_entry, false);
+}
+
 // Opens the file at a place in the directory; null when its entry is unused or does not fit the archive.
 ArchiveFile* Archive::GetFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName)
 {
     ArchiveFile* file = nullptr;
     BSFileEntry* entry = &directories[a_dirIndex].files[a_fileIndex];
-    // NOTE: original also tests the address of the entry
-    if (entry && IsFileEntryValid(entry, false)) {
+    if (IsUsableEntry(*this, entry)) {
         const std::uint32_t offset = entry->offset & kOffsetMask;
         if (TestBit(flags, kCompressedFlagBit) == TestBit(entry->size, kCompressionToggleBit)) {
             file = new ArchiveFile(a_fileName, this, offset, entry->size & kSizeMask, a_bufferSize);

@@ -6,8 +6,17 @@
 // CI hash: 0x44a880 ?Copy@BGSAttackDataMap@@QEAAXPEBV1@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_4_f4.cpp:315 BGSAttackDataMap::Copy (CC0-1.0)
 // Adapted bodies: BGSAttackDataMap::Copy
-// source, attack: GUESS(low)
+// source, attack, TakeValue, a_source, a_entry: GUESS(low)
 #include "BGSAttackDataMap_44a880.h"
+
+// Gives the attack of an entry, if there is an entry.
+// NOTE: original makes that test for the entries of the loop below too, which are used ones.
+inline void TakeValue(NiPointer<BGSAttackData>& a_source, const AttackDataTableTraits::EntryType* a_entry)
+{
+    if (a_entry) {
+        a_source = a_entry->Value;
+    }
+}
 
 // Replaces the attacks by copies of another map's.
 void BGSAttackDataMap::Copy(const BGSAttackDataMap* a_other)
@@ -18,10 +27,7 @@ void BGSAttackDataMap::Copy(const BGSAttackDataMap* a_other)
         AttackDataTable::Iterator it = a_other->attackDataMap.Begin();
         while (it.entry != a_other->attackDataMap.End()) {
             NiPointer<BGSAttackData> source;
-            // NOTE: original tests the entry, although the loop only stops at used ones.
-            if (it.entry) {
-                source = it.entry->Value;
-            }
+            TakeValue(source, it.entry);
             ++it;
             NiPointer<BGSAttackData> attack(new BGSAttackData);
             *attack = *source;

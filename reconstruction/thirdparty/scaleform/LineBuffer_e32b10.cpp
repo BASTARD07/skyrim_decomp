@@ -26,7 +26,7 @@ LineBuffer::Iterator LineBuffer::FindLineAtOffset(const Pointe32b10& a_point)
         }
         Line* line = Lines[static_cast<std::uint32_t>(index)];
         int   firstOffsetY = line->GetOffsetY();
-        while (line)
+        for (;;)
         {
             if (a_point.y >= line->GetOffsetY() && a_point.y < line->GetOffsetY() + line->GetHeight() + line->GetLeading())
             {

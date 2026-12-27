@@ -21,8 +21,7 @@ public:
     ArchiveFile(const char* a_fileName, Archive* a_archive, std::uint32_t a_offset, std::uint32_t a_size, std::uint32_t a_bufferSize);  // callee at 0xeb9840
 
     // Archive files come from the general heap.
-    // __forceinline: an allocation should cost no call besides the manager's own
-    __forceinline static void* operator new(std::size_t a_size)
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
