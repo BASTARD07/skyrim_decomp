@@ -16,6 +16,13 @@ void Mesh_b4a740::RebuildIndices(int mode)
         indices.Reserve(count);
         indices.SetSize(count);
     } else {
-        indices.ClearAndDeallocate();
+        indices.size = 0;
+        std::int32_t cap = static_cast<std::int32_t>(indices.capacity);
+        if (cap >= 0) {
+            reinterpret_cast<Alloc_b4a740*>(g_alloc_b4a740)->Free(
+                indices.data, (cap & 0x3FFFFFFF) * 2);
+        }
+        indices.data = nullptr;
+        indices.capacity = 0x80000000u;
     }
 }

@@ -41,33 +41,14 @@ struct HkArr_b3da40
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
-    // Inline helper destroys elements and frees backing buffer.
-    __forceinline ~HkArr_b3da40()
-    {
-        T* d = data;
-        for (std::int32_t i = size - 1; i >= 0; --i)
-            d[i].~T();
-        size = 0;
-        if (static_cast<std::int32_t>(capacity) >= 0) {
-            reinterpret_cast<Alloc_b3da40*>(g_alloc_b3da40)->Free(
-                data, static_cast<std::int32_t>((capacity & 0x3FFFFFFFu) * sizeof(T)));
-        }
-        data = nullptr;
-        capacity = 0x80000000u;
-    }
+    ~HkArr_b3da40() = default;
 };
 
 struct RefPtr_b3da40
 {
     Ref_b3da40* ptr;  // 00
 
-    // Inline helper releases ref pointer and nulls slot.
-    __forceinline ~RefPtr_b3da40()
-    {
-        if (ptr)
-            ptr->Release();
-        ptr = nullptr;
-    }
+    ~RefPtr_b3da40() = default;
 };
 
 struct Base_b3da40

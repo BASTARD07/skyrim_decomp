@@ -26,13 +26,7 @@ struct RefPtr_b9ba00
 {
     Ref_b9ba00* ptr;  // 00
 
-    // Inline helper releases ref pointer and nulls slot.
-    __forceinline ~RefPtr_b9ba00()
-    {
-        if (ptr)
-            ptr->Release();
-        ptr = nullptr;
-    }
+    ~RefPtr_b9ba00() = default;
 };
 
 struct RefArr_b9ba00
@@ -41,20 +35,7 @@ struct RefArr_b9ba00
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
-    // Inline helper destroys elements and frees backing buffer.
-    __forceinline ~RefArr_b9ba00()
-    {
-        RefPtr_b9ba00* d = data;
-        for (std::int32_t i = size - 1; i >= 0; --i)
-            d[i].~RefPtr_b9ba00();
-        size = 0;
-        if (static_cast<std::int32_t>(capacity) >= 0) {
-            reinterpret_cast<Alloc_b9ba00*>(g_alloc_b9ba00)->Free(
-                data, static_cast<std::int32_t>((capacity & 0x3FFFFFFFu) * 8));
-        }
-        data = nullptr;
-        capacity = 0x80000000u;
-    }
+    ~RefArr_b9ba00() = default;
 };
 
 struct Base_b9ba00

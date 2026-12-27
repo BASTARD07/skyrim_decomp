@@ -26,13 +26,7 @@ struct RefPtr_ae02c0
 {
     Ref_ae02c0* ptr;  // 00
 
-    // Inline helper releases ref pointer and nulls slot.
-    __forceinline ~RefPtr_ae02c0()
-    {
-        if (ptr)
-            ptr->Release();
-        ptr = nullptr;
-    }
+    ~RefPtr_ae02c0() = default;
 };
 
 struct RefArr_ae02c0
@@ -41,20 +35,7 @@ struct RefArr_ae02c0
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
-    // Inline helper destroys elements and frees backing buffer.
-    __forceinline ~RefArr_ae02c0()
-    {
-        RefPtr_ae02c0* d = data;
-        for (std::int32_t i = size - 1; i >= 0; --i)
-            d[i].~RefPtr_ae02c0();
-        size = 0;
-        if (static_cast<std::int32_t>(capacity) >= 0) {
-            reinterpret_cast<Alloc_ae02c0*>(g_alloc_ae02c0)->Free(
-                data, static_cast<std::int32_t>((capacity & 0x3FFFFFFFu) * 8));
-        }
-        data = nullptr;
-        capacity = 0x80000000u;
-    }
+    ~RefArr_ae02c0() = default;
 };
 
 struct Base_ae02c0

@@ -46,16 +46,6 @@ struct HkArr16_b4a740
         size = newSize;
     }
 
-    // Inline helper clears size and frees backing buffer.
-    __forceinline void ClearAndDeallocate()
-    {
-        size = 0;
-        if (static_cast<std::int32_t>(capacity) >= 0)
-            reinterpret_cast<Alloc_b4a740*>(g_alloc_b4a740)->Free(data, (capacity & 0x3FFFFFFFu) * 2u);
-        data = nullptr;
-        capacity = 0x80000000u;
-    }
-
     std::uint16_t* data;     // 00
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c

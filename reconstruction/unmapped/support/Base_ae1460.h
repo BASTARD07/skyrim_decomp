@@ -29,20 +29,7 @@ struct HkArr_ae1460
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
-    // Inline helper destroys elements and frees backing buffer.
-    __forceinline ~HkArr_ae1460()
-    {
-        Elem8_ae1460* d = data;
-        for (std::int32_t i = size - 1; i >= 0; --i)
-            d[i].~Elem8_ae1460();
-        size = 0;
-        if (static_cast<std::int32_t>(capacity) >= 0) {
-            reinterpret_cast<Alloc_ae1460*>(g_alloc_ae1460)->Free(
-                data, static_cast<std::int32_t>((capacity & 0x3FFFFFFFu) * 8));
-        }
-        data = nullptr;
-        capacity = 0x80000000u;
-    }
+    ~HkArr_ae1460() = default;
 };
 
 struct Base_ae1460

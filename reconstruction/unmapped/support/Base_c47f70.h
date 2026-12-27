@@ -41,33 +41,14 @@ struct HkArr_c47f70
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
-    // Inline helper destroys elements and frees backing buffer.
-    __forceinline ~HkArr_c47f70()
-    {
-        T* d = data;
-        for (std::int32_t i = size - 1; i >= 0; --i)
-            d[i].~T();
-        size = 0;
-        if (static_cast<std::int32_t>(capacity) >= 0) {
-            reinterpret_cast<Alloc_c47f70*>(g_alloc_c47f70)->Free(
-                data, static_cast<std::int32_t>((capacity & 0x3FFFFFFFu) * sizeof(T)));
-        }
-        data = nullptr;
-        capacity = 0x80000000u;
-    }
+    ~HkArr_c47f70() = default;
 };
 
 struct RefPtr_c47f70
 {
     Ref_c47f70* ptr;  // 00
 
-    // Inline helper releases ref pointer and nulls slot.
-    __forceinline ~RefPtr_c47f70()
-    {
-        if (ptr)
-            ptr->Release();
-        ptr = nullptr;
-    }
+    ~RefPtr_c47f70() = default;
 };
 
 struct Base_c47f70
