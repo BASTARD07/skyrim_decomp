@@ -12,6 +12,7 @@
 // GFxState::unk14, GFxRenderConfig::unk34: GUESS(low); unread tail words named by offset
 // Origin note: GFxState::GFxState resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxState.cpp:9 (MIT); that file was not opened
 // while drafting and nothing was adapted from it.
+// a_caps, a_flags, a_renderer, a_rhs, a_st, caps: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -105,6 +106,7 @@ public:
 
     GFxRenderConfig(GRenderer* a_renderer, RenderFlag a_flags);  // compared: 0xe77db0
 
+    // Takes the renderer and notes its capability bits and vertex formats; both are zero without one.
     void SetRenderer(GRenderer* a_renderer)
     {
         renderer = a_renderer;

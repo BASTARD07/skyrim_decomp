@@ -3,6 +3,7 @@
 // 0x1577940 BSLight::Function1577940
 // CI hash: 0x1577940 ?Function1577940@BSLight@@QEAAXPEAVTargetList@@@Z
 // Adapted bodies: none
+// entry, holder, target, item, next, i: GUESS(low)
 #include "BSLight_1577940.h"
 
 // Functions this unit calls and does not define.

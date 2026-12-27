@@ -2,8 +2,7 @@
 // Code origin: original reconstruction for this project.
 // SPDX-License-Identifier: CC0-1.0
 // IPackageData, BGSNamedPackageData, BGSPackageDataPointerTemplate, PackageTarget, BSFixedString, kPackageDataTargetSelectorTypeName: CRASHLOGGER_PDB(59818@2026.10.24)
-// TargetPackageHeap, g_targetPackageHeap, g_targetPackageHeapState, Instance, SetUpOnce, RequestMemory, Assign, CopyFrom, nameRaw, pointer, a_other, a_source, a_size, a_state, a_alignment, a_alignmentRequired: GUESS(low)
-// targType, target, value: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSPackageDataPointerTemplate_IPackageData_PackageTarget_kPackageDataTargetSelectorTypeName_, TargetPackageHeap, g_targetPackageHeap, g_targetPackageHeapState, Instance, SetUpOnce, RequestMemory, Assign, CopyFrom, nameRaw, pointer, unk00, unk08: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -44,9 +43,7 @@ public:
 
     void CopyFrom(PackageTarget* a_source);
 
-    std::uint8_t  targType;  // 00
-    std::uint64_t target;    // 08
-    std::int32_t  value;     // 10
+    std::uint8_t unk00[0x18];
 };
 static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
 
@@ -70,10 +67,22 @@ template <class Parent, class Pointer, const BSFixedString& Name>
 class BGSPackageDataPointerTemplate : public BGSNamedPackageData<Parent>
 {
 public:
-    void Assign(IPackageData* a_other) override;  // compared: 0x44f630 (for PackageTarget)
-
-    Pointer* pointer;  // 10
+    Pointer* pointer;
 };
 static_assert(
     sizeof(BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTargetSelectorTypeName>) == 0x18,
     "BGSPackageDataPointerTemplate size");
+
+class BGSPackageDataPointerTemplate_IPackageData_PackageTarget_kPackageDataTargetSelectorTypeName_
+    : public IPackageData
+{
+public:
+    void Assign(IPackageData* a_other) override;  // compared: 0x44f630
+
+    std::uint8_t unk08[0x08];
+    PackageTarget* pointer;
+};
+static_assert(
+    offsetof(BGSPackageDataPointerTemplate_IPackageData_PackageTarget_kPackageDataTargetSelectorTypeName_, pointer) ==
+        0x10,
+    "BGSPackageDataPointerTemplate_IPackageData_PackageTarget_kPackageDataTargetSelectorTypeName_::pointer offset");

@@ -6,6 +6,7 @@
 // BSIntrusiveRefCounted: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayHeapAllocator: EXE_RTTI; declared in bscore/BSTArray_ce0a20.h
 // BSNavmesh::RebuildCoverTriangles, coverTriangles, unk0C, unk10, unk40, unkA0, kOverlappingBit11df610, TestFlagBit11df610, a_flags, a_bit: GUESS(low)
+// count, flags, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

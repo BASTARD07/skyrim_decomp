@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TESForm_24f070, TESRegion_24f070: EXE_RTTI; the suffix marks this unit's partial declarations
-// DataList_24f070, PointList_24f070, unk00, unk08, unk10, unk18, unk20, unk28, unk30, dataList20, pointLists28, item: GUESS(low)
-// BSSimpleList: from bscore/BSSimpleList.h, labelled there
+// DataList_24f070, PointList_24f070, unk00, unk08, unk10, unk18, unk20, unk28, unk30, dataList20, pointLists28, item, DeletePointList_24f070, a_list: GUESS(low)
+// BSSimpleList, RemoveHead, m_item: from bscore/BSSimpleList.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -34,6 +34,17 @@ struct PointList_24f070
     std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(PointList_24f070) == 0x38, "PointList_24f070 size");
+
+// Deletes the points of a_list one by one, taking each off the front, and then the list itself.
+inline void DeletePointList_24f070(BSSimpleList<PointList_24f070*>* a_list)
+{
+    while (a_list->m_item) {
+        PointList_24f070* const item = a_list->m_item;
+        a_list->RemoveHead();
+        delete item;
+    }
+    delete a_list;
+}
 
 struct TESForm_24f070
 {

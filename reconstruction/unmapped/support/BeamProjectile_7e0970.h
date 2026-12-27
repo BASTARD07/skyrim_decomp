@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BeamProjectile, BeamProjectile::RegisterProceduralGeomSinks, NiAVObject, NiNode, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // BeamEventSink, BeamEventSource, BeamGeomExtraData, BeamSinkContext, g_proceduralGeomExtraName, AddEventSink, GetExtraData, AsNode, Slot00, Slot01, Slot02, eventSource48, children118, childCount122, beam, unk00, unk118, unk120, unk08, VisitControl, kContinue, kStop, Visitor, a_object, a_visitor, a_node, a_name, operator(): GUESS(low)
+// a_sink, child, count, extra, i, node, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -88,6 +89,7 @@ public:
 };
 static_assert(offsetof(BeamProjectile, sink1E0) == 0x1E0, "BeamProjectile::sink1E0 offset");
 
+// Looks up the data by name and hands it the sink, or no sink without a beam.
 inline VisitControl BeamSinkContext::operator()(NiNode* a_node) const
 {
     BeamGeomExtraData* const extra = a_node->GetExtraData(g_proceduralGeomExtraName);

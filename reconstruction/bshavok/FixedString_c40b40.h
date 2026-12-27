@@ -4,6 +4,7 @@
 // g_emptyStr_c40b40, g_slashStr_c40b40, TaggedStr_c40b40, raw, Get, Owner_c40b40, unk00, name38, SetText_c40b40, BuildPath_c40b40, a_string, a_count, a_text, needed, size, a_owner, a_name, a_out: GUESS(low)
 // BSStringT_3bacf0: from unmapped/support/BSStringT_3bacf0.h, labelled there
 // Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
+// data: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

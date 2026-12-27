@@ -3,6 +3,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp resembles Iterator::operator++ (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function864dd0, RefObj_864dd0, SmartPtr_864dd0, HashMap_864dd0, Tail_864dd0, SaveBuffer_864dd0, Owner_864dd0: GUESS(low)
+// a_buf, a_count, a_end, a_entry, a_flags, a_iter, a_key, a_last, a_rhs, a_self, a_val, a_value, count, found, incoming, it, key, old, table, val: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

@@ -6,6 +6,7 @@
 // Labels: v2
 // BSShaderMaterial, BSEffectShaderMaterial, NiColorA, NiSourceTexture, NiPointer, _ptr, BSFixedString, _data, red, green, blue, alpha, falloffStartAngle, falloffStopAngle, falloffStartOpacity, falloffStopOpacity, baseColor, sourceTexture, greyscaleTexture, softFalloffDepth, baseColorScale, sourceTexturePath, greyscaleTexturePath, effectClampMode, hashKey, texCoordOffset, texCoordScale, unk30, unk34, unk81: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSEffectShaderMaterial::Function1556510, ShaderMaterialManager, AcquireMaterial, g_shaderMaterialManager, g_defaultEffectShaderMaterial, g_defaultTexture, g_defaultBaseColor, refCount, unk82: GUESS(low) STANDIN
+// a_animated, a_glowMap, a_material, a_other, material: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

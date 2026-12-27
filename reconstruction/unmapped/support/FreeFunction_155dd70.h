@@ -10,6 +10,7 @@
 // MemoryManager, Allocate, unk100: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSBatchRenderer, GeometryGroup, BSRenderPass, AutoMemContext, batchRenderer, passGroupNext, renderPass, renderPassMap, activePassIndexList, currentFirstPass, currentLastPass, groupingAlphasCount, autoClearPasses, geometryGroups, alphaGroup: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // Function155dd70, EnsureInitialized, g_memoryContext, g_memoryManagerState, g_memoryManagerInstance, AddPass, Unk01, passListHead, passListTail, passCount, flags, field18, previous, unk00, unk18, unk1C, unk20, unk27, unk48, unkF8: GUESS(low) STANDIN
+// align, alignReq, group, head, maxPass, pass, size, state, technique: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Item_1280d0, Release_1280d0, Node_1280d0, Tree_1280d0, Registry_1280d0, left, parent, right, isNil, value, kept, held, count, head: GUESS(low)
 // data, Discard, Clear, items, unk10, Held_1280d0, Iterator_1280d0, handle, node, Advance, Minimum, Function1280d0: GUESS(low)
+// from, it, item, registry: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -65,6 +66,7 @@ struct Registry_1280d0 {
 struct Iterator_1280d0 {
     Node_1280d0* node;
 
+    // Moves to the next node in key order.
     inline void Advance()
     {
         if (node->right->isNil) {
@@ -78,6 +80,7 @@ struct Iterator_1280d0 {
         }
     }
 
+    // Gives the leftmost node below from.
     static inline Node_1280d0* Minimum(Node_1280d0* from)
     {
         while (!from->left->isNil) {

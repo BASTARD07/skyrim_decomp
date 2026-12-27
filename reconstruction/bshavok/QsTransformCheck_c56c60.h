@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // g_zeroVec_c56c60, g_vecAbsMask_c56c60, g_epsVec_c56c60, ScaleSlot_c56c60, quad, x, y, z, flags, QsTransformCheck_c56c60, UpdateFlags, unk00, rotW, scale, SafeAcos_c56c60, a_value, a_check: GUESS(low)
+// absDiff, angle, bits, cmp, diff, rotFlag, transFlag, w: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cmath>
