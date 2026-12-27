@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/018ae06337f2d8b2ca1b94a1c8e2aa9ae7515784831bca10ca33ac68497cacf6.json",
+  "versions": [
+    {
+      "sha256": "018ae06337f2d8b2ca1b94a1c8e2aa9ae7515784831bca10ca33ac68497cacf6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1VatsManager_805bb0@@QEAA@XZ",
+        "?ResetState_805bb0@@YAXPEAUVatsManager_805bb0@@@Z",
+        "?ReleaseCameraShot_805bb0@@YAXPEAX@Z",
+        "?ReleaseHelper_805bb0@@YAXPEAX@Z",
+        "?Free@ArrayBuf_805bb0@@QEAAXXZ",
+        "??1ArraySize_805bb0@@QEAA@XZ",
+        "??1ArrayBuf_805bb0@@QEAA@XZ",
+        "?g_vats_805bb0@@3PEAUVatsManager_805bb0@@EA"
+      ]
+    }
+  ]
+}

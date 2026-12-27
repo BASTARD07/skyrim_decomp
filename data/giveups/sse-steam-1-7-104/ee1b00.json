@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "setter at 0xee3840 declared only: pointer reloaded after the call",
+        "setter body visible: inlined, 292 of 361"
+      ],
+      "still_differs": "after the setter call the image reuses the element pointer without reload or null test",
+      "suspected_cause": "setter body in the same file but kept out of line; the child is held with hand-written count changes (a DecRefCount on NiRefObject)",
+      "best_similarity": 57.1,
+      "similarity_basis": "206 of 361 bytes",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

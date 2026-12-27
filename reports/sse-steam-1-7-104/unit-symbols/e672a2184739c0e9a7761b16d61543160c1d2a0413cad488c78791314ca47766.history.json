@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e672a2184739c0e9a7761b16d61543160c1d2a0413cad488c78791314ca47766.json",
+  "versions": [
+    {
+      "sha256": "e672a2184739c0e9a7761b16d61543160c1d2a0413cad488c78791314ca47766",
+      "base": null,
+      "added": [
+        "?AddSubpart@hkpMeshShape@@QEAAXAEBUhkpMeshShapeSubpart@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?g_defaultMeshMaterial@@3EB"
+      ]
+    }
+  ]
+}
