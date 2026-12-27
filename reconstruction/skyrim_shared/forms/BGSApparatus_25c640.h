@@ -4,6 +4,7 @@
 // Adapted bodies: BGSApparatus::Load, from the project's earlier draft of 0x25c640 (drafts/sse-steam-1-7-104).
 // TESObjectMISC, TESQualityForm, BGSApparatus: EXE_RTTI; class names and base lists as the image's type descriptors give them
 // BGSApparatus::Load: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectMISC::Load, SaveImpl, LoadImpl, InitImpl, a_chunkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Quality, kNovice, kApprentice, kJourneyman, kExpert, kMaster, quality: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kQUAL, kVMAD, kYNAM, kZNAM, unk0C, a_mod, soundID, value, size, data, buffer, context, editorID, chunkID: GUESS(low)
 // TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, isBigEndian, formVersion, kEditorIDReadLimit, kFormTextContext, AutoScrapBuffer, QPtr, kScratchAlignment, AutoMemContext, ByteOrder, Swap: from skyrim_shared/forms/TESFile_262b20.h and bscore/AutoScrapBuffer_117f070.h and bscore/AutoMemContext.h and bscore/ByteOrder.h, labelled there
@@ -32,6 +33,12 @@ class TESObjectMISC :
     public BGSPickupPutdownSounds,     // D0
     public BGSKeywordForm              // E8
 {
+public:
+    bool Load(TESFile* a_mod) override;  // compared: 0x2869a0
+
+    virtual void SaveImpl();                                        // 53
+    virtual void LoadImpl(TESFile* a_mod, std::uint32_t a_chunkID);  // 54
+    virtual void InitImpl();                                        // 55
 };
 static_assert(sizeof(TESObjectMISC) == 0x100, "TESObjectMISC size");
 
