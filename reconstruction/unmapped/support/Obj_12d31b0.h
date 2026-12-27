@@ -8,15 +8,13 @@
 #include <cstdint>
 #include <utility>
 
-// The argument of the stored callable. Only its size is known; its members are declared, and what moving it does is not reconstructed.
+// The argument of the stored callable: a movable block of values that are not identified.
 class Payload_12d31b0
 {
 public:
     Payload_12d31b0(Payload_12d31b0&& a_other);  // declared only; a callee
     ~Payload_12d31b0();                        // declared only
 
-    // The members are the places its move constructor at 0x12d15b0 moves one by one; unk08, unk838 and unkA48 are
-    // parts that constructor moves as wholes and that are not identified.
     std::uint64_t unk00;        // 000
     std::uint64_t unk08[0x104]; // 008
     std::uint64_t unk828;       // 828
@@ -44,15 +42,13 @@ public:
     Target_12d31b0 target;  // 08
 };
 
-// The argument of the stored callable. Only its size is known; its members are declared, and what moving it does is not reconstructed.
+// The argument of the stored callable: a movable block of values that are not identified.
 class Payload_14222c0
 {
 public:
     Payload_14222c0(Payload_14222c0&& a_other);  // declared only; a callee
     ~Payload_14222c0();                        // declared only
 
-    // The members are the places its move constructor at 0x1390170 moves one by one; unk10 and unk808 are parts that
-    // constructor moves as wholes and that are not identified.
     std::uint64_t unk00;        // 000
     std::uint16_t unk08;        // 008
     std::uint16_t unk0A;        // 00A

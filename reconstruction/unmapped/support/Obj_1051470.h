@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; unmapped/support/Objbc6cd0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Objbc6cd0.h, labelled there).
 // Code origin: adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Base_1051470, Obj_1051470, unk08, unk0A, unk0C, unk10, a_ptr, a_size, memSize, sz: GUESS(low) STANDIN; neither class is identified
@@ -11,7 +11,7 @@
 
 #include "Objbc6cd0.h"
 
-// The base whose destructor does the real work; the release reads its first word; the other words only keep the offsets.
+// The base class. The release reads unk08; the other words only keep the offsets.
 class Base_1051470
 {
 public:

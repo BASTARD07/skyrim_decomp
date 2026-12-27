@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; merged headers with CommonLibSSE-NG declarations and CrashLogger PDB names; skyrim/ai/TESUseWeaponPackageData_4a1c40.h, labelled there; unmapped/support/BGSPackageDataPointerTemplate_IPackageData_PackageTarget_kPackageDataTargetSelectorTypeName__44f630.h, labelled there).
+// Source exposure: mixed (the pinned image listing; run-time type names, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations through the merged headers skyrim/ai/TESUseWeaponPackageData_4a1c40.h and unmapped/support/BGSPackageDataPointerTemplate_IPackageData_PackageTarget_kPackageDataTargetSelectorTypeName__44f630.h, labelled there).
 // Code origin: adapted from the merged twin 0x4a1c40 (skyrim/ai/TESUseWeaponPackageData_4a1c40) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TargetOwner_4982d0, SetTarget, unk00, unk40, a_target: GUESS(low) STANDIN; the class is not identified

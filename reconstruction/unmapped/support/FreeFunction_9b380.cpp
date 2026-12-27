@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; unmapped/support/TableEntry_31db5d0.h, labelled there).
 // Code origin: adapted from the merged twin 0x4d1190 (unmapped/support/FreeFunction_4d1190) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -19,7 +19,7 @@
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x4d1190 (unmapped/support/FreeFunction_4d1190).
 #include "FreeFunction_9b380.h"
 
-// Each hands one global to one function.
+// Hands its global to its function.
 void Function9b380()
 {
     Calleef9eb80(&g_unk3230738);
@@ -49,10 +49,10 @@ void Function17480f0()
     Callee2a6d30(&g_unk31a5840);
 }
 
-// Hands its global to its function.
+// Destroys its global.
 void Function17c1730()
 {
-    Calleeff72a0(&g_unk33d4110);
+    g_unk33d4110.~TableEntry_332e480();
 }
 
 // Hands its global to its function.

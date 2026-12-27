@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; unmapped/support/CheckedOptional.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the merged header unmapped/support/CheckedOptional.h, labelled there).
 // Code origin: adapted from the merged twin 0x12592c0 (unmapped/support/OptionalWord12592c0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // OptionalValue_1336770, OptionalValue_1336c10, OptionalValue_1336c30, unk00: GUESS(low) STANDIN

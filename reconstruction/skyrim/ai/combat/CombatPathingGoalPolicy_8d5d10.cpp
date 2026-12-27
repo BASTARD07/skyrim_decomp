@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; 2013 map names; CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations through CombatBehaviorSavedData.h; skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there; gamebryo/nimain/NiPointer.h, labelled there).
+// Source exposure: mixed (the pinned image listing; 2013 map names and run-time type names through the merged header skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there; CommonLibSSE-NG declarations and CrashLogger PDB names through the merged header skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there; sibling declarations through the merged header gamebryo/nimain/NiPointer.h, labelled there).
 // Code origin: adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

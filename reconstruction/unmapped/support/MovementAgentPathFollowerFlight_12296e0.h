@@ -1,11 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB function boundaries; the pinned image listing and its run-time type information; unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB function boundaries and names through the merged header unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there).
 // Code origin: adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerFlight, IMovementQueryFlight: EXE_RTTI
-// g_unk3351050, FlightState_12295d0, unk00, unk38, unk50, unk60, unkA0, shared, data, registry: GUESS(low)
-// IMovementPathManagerAgent, IMovementPlannerAgent, IMovementQueryPathFollowing, MovementAgent, PathFollowerDataPtr, SharedRefPtr, InterfaceRegistry, Unregister: from unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there
+// g_unk3351050, FlightState_12295d0, Unregister, unk00, unk38, unk50, unk60, unkA0, shared, data, registry: GUESS(low)
+// IMovementPathManagerAgent, IMovementPlannerAgent, IMovementQueryPathFollowing, MovementAgent, PathFollowerDataPtr, SharedRefPtr: from unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30).
-// g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
+// IMovementInterface, InterfaceName, InterfaceRegistry, RemoveInterface, g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
 #pragma once
 
 #include <cstddef>

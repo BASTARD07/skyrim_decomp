@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 map names; the image's run-time type information; community headers; the pinned image listing; bscore/BSScrapArray_9c5200.h, labelled there; bscore/BSTSmartPointer.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through the merged headers bscore/BSScrapArray_9c5200.h and bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from the merged twin 0x1226870 (bscore/BSScrapArray_1226870) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

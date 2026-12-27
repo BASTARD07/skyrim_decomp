@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the Fallout New Vegas sibling source through unmapped/support/FreeFunction_3ec750.h).
+// Source exposure: mixed (the pinned image listing; unmapped/support/FreeFunction_3ec750.h, labelled there).
 // Code origin: adapted from the merged twin 0x3ec750 (unmapped/support/FreeFunction_3ec750) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Out_179d90, field00, field08, field10, field14, field18, Function179d90, a_out, a_form, reader, discard: GUESS(low)
