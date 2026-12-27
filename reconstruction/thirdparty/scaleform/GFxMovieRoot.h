@@ -6,9 +6,11 @@
 // GASStringCtx, GASValue, GFxMovieLevel, GFxMovieLevelArray, GFxPauseListener, GASStringNode, GASStringManager, GASGlobalData, GASGlobalContext, GASArrayObject, GFxValue, GFxKeyEvent, GFxFocusKeyInfo, GFxASCharacter, GFxCharacterHandle, GFxWeakCharProxy, GASObjectIface, GASObject, GFxMoviePlaylist, GFxMovieDefData, GFxMovieDef, GFxLogInner, GFxLog, GFxLogBase, GASString, GASArrayPtr, GFxASCharacterPtr, GFxWeakCharPtr: STANDIN GUESS(low)
 // Destroy, other, result, newProxy: GUESS(low); GASValue::Destroy at 0xd0be30 is the destructor in the accepted GASValue_d0be30.cpp
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot60, Slot61, Slot62, RootSlot00, RootSlot01, RootSlot02, RootSlot03, PlSlot00, PlSlot01, PlSlot02, PlSlot03, PlSlot04, PlSlot05, PlSlot06, PlSlot07, PlSlot08, PlSlot09, PlSlot10, PlSlot11, PlSlot12, IfaceSlot00, IfaceSlot01, LogSlot00, LogSlot01, LogSlot02, CharSlot00, CharSlot01, CharSlot02, CharSlot03, CharSlot04, CharSlot05, CharSlot06, CharSlot07, CharSlot08, CharSlot09, CharSlot10, CharSlot11, CharSlot12, CharSlot13, CharSlot14, CharSlot15, CharSlot16, CharSlot17, CharSlot18, CharSlot19, CharSlot20, CharSlot21, CharSlot22, CharSlot23, CharSlot24, CharSlot25, CharSlot26, CharSlot27, CharSlot28, CharSlot29, CharSlot30, CharSlot31, CharSlot32, CharSlot33, CharSlot34, CharSlot35, CharSlot36, CharSlot37, CharSlot38, CharSlot39, CharSlot40, CharSlot41, CharSlot42, CharSlot43, CharSlot44, CharSlot45, CharSlot46, CharSlot47, CharSlot48, CharSlot49, CharSlot50, CharSlot51, CharSlot52, CharSlot53, CharSlot54, CharSlot55, CharSlot56, CharSlot57, CharSlot58, CharSlot59: GUESS(low)
-// Construct, GetContext, SetDirty, OnPause, gGlobalHeap, gLogGotoLabeledFrameFmt, GetTimerTicks, TestBit, CreateArrayObject, CreateStringNode, CreateStringNodeW, ReleaseNode, InitObject, ToObject, GetWeakProxy, Get, proxy, topmostIsNull, previousTopmostIsNull, ClearValue, Release, CreateHandle, OnHideFocusRect, GetObjectType, GetLabeledFrame, GetLog, LogMessage, inner, ProcessFocusKey, FinalizeFocusKey, FindVariable, FindInvokeTarget, InvokeInternal, InvokeHelper, ConvertValue, unk00, unk04, unk08, unk10, unk14, unk18, unk20, unk26, unk28, unk29, unk30, unk38, unk40, unk50, unk68, unkA6C, unk24D8, unk25E4Gap, unk2628, unk2B48, unk2B5C, unkC0, unk110, unk4D, GFxMovieLevelArray::data, GFxMovieLevelArray::size, GFxMovieDef::data, entry, x, y, buttons, next, m, type, strNode, refCount, stringManager, gc, arrayProto, global, keyCodeVal, unk27, shift, handle, character, parent, iface, arraySize, playlist, logBase, pHeap, pLevels, pContext, viewportWidth, viewportHeight, viewportX, viewportY, pPerspective3D, pView3D, mouseStates, mouseStateCount, pModal, prePassChars, pausedTime, pauseStartTime, pPauseList, GetStringManager, GetArrayProto, AddRef, ReleaseInternal, node, object, TwipsToPixels, GetLastPosition, GetButtonsState, lastPosition: GUESS(low)
+// Construct, GetContext, SetDirty, OnPause, gGlobalHeap, gLogGotoLabeledFrameFmt, GetTimerTicks, TestBit, CreateArrayObject, CreateStringNode, CreateStringNodeW, ReleaseNode, InitObject, ToObject, GetWeakProxy, Get, proxy, topmostIsNull, previousTopmostIsNull, ClearValue, Release, CreateHandle, OnHideFocusRect, GetObjectType, GetLabeledFrame, GetLog, LogMessage, inner, ProcessFocusKey, FinalizeFocusKey, FindVariable, FindInvokeTarget, InvokeInternal, InvokeHelper, ConvertValue, unk00, unk04, unk08, unk10, unk14, unk18, unk20, unk26, unk28, unk29, unk30, unk38, unk40, unk50, unk68, unkA6C, unk24D8, unk25E4Gap, unk2628, unk2B5C, unkC0, unk110, unk4D, GFxMovieLevelArray::data, GFxMovieLevelArray::size, GFxMovieDef::data, entry, x, y, buttons, next, m, type, strNode, refCount, stringManager, gc, arrayProto, global, keyCodeVal, unk27, shift, handle, character, parent, iface, arraySize, playlist, logBase, pHeap, pLevels, pContext, viewportWidth, viewportHeight, viewportX, viewportY, pPerspective3D, pView3D, mouseStates, mouseStateCount, pModal, prePassChars, pausedTime, pauseStartTime, pPauseList, GetStringManager, GetArrayProto, AddRef, ReleaseInternal, node, object, TwipsToPixels, GetLastPosition, GetButtonsState, lastPosition: GUESS(low)
 // GMemoryHeap, GArrayDefaultPolicy, GConstructorMov, GArrayDataBase, GArrayBase, GPointF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Alloc, Realloc, Free, AllocAutoHeap, GetMinCapacity, GetGranularity, NeverShrinking, GetCapacity, SetCapacity, capacity, CopyArrayForward, IsMovable, Reserve, ResizeNoConstruct, GetSize, Clear, RemoveAt, GArrayDataBase::data, GArrayDataBase::size, GArrayBase::data, policy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieRoot::focusGroupCount, GFxWeakCharPtr::GetPlain, held: GUESS(low); the body follows GFxWeakCharPtr::Get in this header
+// GFxMovieRoot::IsFocused: labelled in GFxMovieRoot_d4b5c0.h
 // Adapted bodies: Reserve, ResizeNoConstruct, Clear, RemoveAt, CopyArrayForward and the policy accessors are adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 94, GArrayBase.h:281 to 304 and 410 to 424, GConstructorMov.h:62 to 75 and GArrayDefaultPolicy.h:16 to 21 (MIT), with the template arguments reduced to the element type.
 // Adapted body: GArrayBase::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:337 (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -503,6 +505,21 @@ struct GFxWeakCharPtr {
         return result;
     }
 
+    // Gives the character as a plain pointer, or null; drops the proxy of one that is gone.
+    GFxASCharacter* GetPlain()
+    {
+        GFxASCharacterPtr held;
+        if (proxy) {
+            if (proxy->character) {
+                held = GFxASCharacterPtr(proxy->character);
+            } else {
+                proxy->Release();
+                proxy = nullptr;
+            }
+        }
+        return held.object;
+    }
+
     GFxWeakCharPtr& operator=(const GFxWeakCharPtr& other)
     {
         if (other.proxy) {
@@ -754,6 +771,9 @@ public:
     // Hides the focus rectangle of the controller's focus group, unless the focused character refuses.
     void HideFocusRect(std::uint32_t controllerIdx);  // compared: 0xd4a270
 
+    // Says whether the character is the last focused one of any focus group.
+    bool IsFocused(GFxASCharacter* character);  // compared: 0xd4b5c0
+
     // Returns the element count of an ActionScript array variable by path.
     std::uint32_t GetVariableArraySize(const char* path);  // compared: 0xd49780
 
@@ -795,7 +815,7 @@ public:
     std::uint64_t      pauseStartTime;
     std::uint8_t       unk2628[0x20];
     GFxFocusGroupDescr focusGroups[16];
-    std::uint8_t       unk2B48[0x04];
+    std::uint32_t      focusGroupCount;
     std::uint8_t       controllerGroups[16];
     std::uint8_t       unk2B5C[0x04];
     GFxPauseListener*  pPauseList;
@@ -819,5 +839,6 @@ static_assert(offsetof(GFxMovieRoot, flags) == 0x25E0, "flags sits at 0x25E0");
 static_assert(offsetof(GFxMovieRoot, pausedTime) == 0x2618, "pausedTime sits at 0x2618");
 static_assert(offsetof(GFxMovieRoot, pauseStartTime) == 0x2620, "pauseStartTime sits at 0x2620");
 static_assert(offsetof(GFxMovieRoot, focusGroups) == 0x2648, "focusGroups sits at 0x2648");
+static_assert(offsetof(GFxMovieRoot, focusGroupCount) == 0x2B48, "focusGroupCount sits at 0x2B48");
 static_assert(offsetof(GFxMovieRoot, controllerGroups) == 0x2B4C, "controllerGroups sits at 0x2B4C");
 static_assert(offsetof(GFxMovieRoot, pPauseList) == 0x2B60, "pPauseList sits at 0x2B60");

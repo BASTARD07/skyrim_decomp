@@ -2,7 +2,7 @@
 // Code origin: original; the element is written from the pinned image listing, the array comes from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Element58f0e0, unk00, unk04, unk08, unk18: GUESS(low) STANDIN; only what the compared function shows is known
-// Element58f0e0::operator=, a_other: GUESS(low)
+// Element58f0e0::operator=, a_other: labelled in Element58f0e0_58ef50.h
 #pragma once
 
 #include "BSTArray_ce0a20.h"
