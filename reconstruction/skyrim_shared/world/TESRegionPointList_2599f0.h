@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there; also named in its labels: gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/forms/BGSRagdoll_39d8d0.h and bscore/MemoryManager.h, labelled there; sibling source f4_decomp, cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/forms/BGSRagdoll_39d8d0.h and bscore/MemoryManager.h, labelled there; sibling source f4_decomp, cited for a resemblance only; also named in its labels: skyrim_shared/forms/TESForm_2636c0.h, bscore/BSTArray.h).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Code origin: original reconstruction from the pinned image listing
