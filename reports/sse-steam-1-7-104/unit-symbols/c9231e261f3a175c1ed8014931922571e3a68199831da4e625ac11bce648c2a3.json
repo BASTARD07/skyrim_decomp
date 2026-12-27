@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3e800000": {
+      "rva": 28687872,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "?calcCutJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@AEBUWidthsType@123@AEBUJoinParamType@123@W4LineJoinType@123@@Z": {
+      "rva": 15236528,
+      "size": 2614
+    },
+    "?calcButtCap@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@0MAEBUWidthsType@123@_N@Z": {
+      "rva": 15239152,
+      "size": 1103
+    },
+    "?calcMiterJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@AEBUWidthsType@123@AEBUJoinParamType@123@W4LineJoinType@123@@Z": {
+      "rva": 15244448,
+      "size": 1097
+    },
+    "?addVertex@StrokerAA@Render@Scaleform@@QEAAIMMI@Z": {
+      "rva": 15236080,
+      "size": null
+    },
+    "?addTriangle@StrokerAA@Render@Scaleform@@QEAAXIII@Z": {
+      "rva": 15235968,
+      "size": null
+    },
+    "?calcBevelJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@AEBUWidthsType@123@AEBUJoinParamType@123@@Z": {
+      "rva": 15247344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3e800000",
+        "rva": "0x1b5be00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?calcCutJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@AEBUWidthsType@123@AEBUJoinParamType@123@W4LineJoinType@123@@Z",
+        "rva": "0xe87db0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?calcButtCap@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@0MAEBUWidthsType@123@_N@Z",
+        "rva": "0xe887f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?calcMiterJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@AEBUWidthsType@123@AEBUJoinParamType@123@W4LineJoinType@123@@Z",
+        "rva": "0xe89ca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addVertex@StrokerAA@Render@Scaleform@@QEAAIMMI@Z",
+        "rva": "0xe87bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addTriangle@StrokerAA@Render@Scaleform@@QEAAXIII@Z",
+        "rva": "0xe87b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?calcBevelJoin@StrokerAA@Render@Scaleform@@QEAAXAEBUStrokeVertex@23@AEBUWidthsType@123@AEBUJoinParamType@123@@Z",
+        "rva": "0xe8a7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
