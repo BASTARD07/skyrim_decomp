@@ -12,7 +12,7 @@
 
 #include "FreeFunction_46d710.h"
 
-extern const char g_procedureName_18c88c4[];  // 0x18c88c4, the text "Patrol"
+extern const char g_procedureName_18c88c4[];  // 0x18c88c4, the name the patrol procedure is registered under
 extern BSFixedString g_procedureName_31ec8c0;  // data at 0x31ec8c0
 
 class BGSProcedurePatrol;

@@ -34,10 +34,11 @@ inline void EmptyContent_132b830(BSTArray<T>* a_list)
     if (a_list->data) {
         if (a_list->size != 0) {
             T* cur = static_cast<T*>(a_list->data);
-            for (std::uint64_t count = a_list->size; count != 0; --count) {
+            std::uint64_t count = a_list->size;
+            do {
                 cur->~T();
                 ++cur;
-            }
+            } while (--count != 0);
         }
         a_list->Free();
         a_list->size = 0;

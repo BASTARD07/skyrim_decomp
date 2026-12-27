@@ -12,7 +12,7 @@
 
 #include "FreeFunction_46d710.h"
 
-extern const char g_procedureName_18c88bc[];  // 0x18c88bc, the text "Orbit"
+extern const char g_procedureName_18c88bc[];  // 0x18c88bc, the name the orbit procedure is registered under
 extern BSFixedString g_procedureName_31ec8a8;  // data at 0x31ec8a8
 
 class BGSProcedureOrbit;
