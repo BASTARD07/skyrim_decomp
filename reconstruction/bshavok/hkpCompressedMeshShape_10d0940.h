@@ -6,7 +6,7 @@
 // hkpCompressedMeshShape::Chunk::~Chunk: GUESS(low); that this is the destructor of that class is a guess from the four arrays, their offsets and the 0x60 byte elements its callers handle
 // hkpCompressedMeshShape::Chunk::operator=, a_rhs: GUESS(low); the member-by-member copy of a chunk
 // unk58: GUESS(low); the community header treats these bytes as padding
-// hkArray, hkVector4: from bshavok/hkReferencedObject_af3a50.h, labelled there: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), the same origin as the plain hkArray of bshavok/hkArray.h; this one owns its elements and copies them
+// hkArray, hkVector4: from bshavok/hkReferencedObject_af3a50.h, labelled there; its hkArray has the same origin as the plain one of bshavok/hkArray.h (CommonLibSSE-NG) and also owns its elements and copies them
 #pragma once
 
 #include <cstddef>
