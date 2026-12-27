@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f697459d1bc9e1f536920d46d88f2665090004ebbfea390033f509f6dc3a5e9.json",
+  "versions": [
+    {
+      "sha256": "9f697459d1bc9e1f536920d46d88f2665090004ebbfea390033f509f6dc3a5e9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MenuControls@@UEAA@XZ",
+        "??_7MenuControls@@6B?$BSTEventSink@PEAVInputEvent@@@@@",
+        "??_7MenuControls@@6B?$BSTEventSink@VMenuModeChangeEvent@@@@@",
+        "?UnregisterHandler@MenuControls@@QEAAXPEAVMenuEventHandler@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?RemoveEventSink@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z",
+        "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "?RemoveEventSink@?$BSTEventSource@PEAVInputEvent@@@@QEAAXPEAV?$BSTEventSink@PEAVInputEvent@@@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7?$BSTEventSink@VMenuModeChangeEvent@@@@6B@",
+        "?g_global31dfd78@@3PEAVMenuControls@@EA",
+        "??_7?$BSTEventSink@PEAVInputEvent@@@@6B@"
+      ]
+    }
+  ]
+}

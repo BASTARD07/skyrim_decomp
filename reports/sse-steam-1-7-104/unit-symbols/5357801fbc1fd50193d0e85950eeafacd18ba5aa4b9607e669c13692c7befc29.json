@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@QEAA@XZ": {
+      "rva": 9365392,
+      "size": 527
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?TypeId@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@SAIXZ": {
+      "rva": 9373440,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@6B@": {
+      "rva": 26648760,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV2@XZ@4HA": {
+      "rva": 52356520,
+      "size": null
+    },
+    "?instance@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV2@XZ@4V2@A": {
+      "rva": 52354944,
+      "size": null
+    },
+    "?Insert@?$FactoryTable860230@U?$IBSTCreator@VBSPathingRequest@@@@$0EA@@@QEAA_NAEBIAEBQEBU?$IBSTCreator@VBSPathingRequest@@@@PEA_N@Z": {
+      "rva": 5125024,
+      "size": null
+    },
+    "??_7?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@6B@": {
+      "rva": 26648824,
+      "size": null
+    },
+    "??_7?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@6B@": {
+      "rva": 26648856,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV2@XZ@4HA": {
+      "rva": 52357384,
+      "size": null
+    },
+    "?instance@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV2@XZ@4V2@A": {
+      "rva": 52356576,
+      "size": null
+    },
+    "?Insert@?$FactoryTable860230@VIPathBuilderFactoryBase@@$0CA@@@QEAA_NAEBIAEBQEBVIPathBuilderFactoryBase@@PEA_N@Z": {
+      "rva": 5190816,
+      "size": null
+    },
+    "?TypeId@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@SAIXZ": {
+      "rva": 9370592,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@": {
+      "rva": 26648912,
+      "size": null
+    },
+    "?GetSingleton@?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@SAPEAV1@XZ": {
+      "rva": 8445072,
+      "size": null
+    },
+    "?Insert@?$FactoryTable860230@U?$IBSTCreator@VCombatObject@@@@$0BAA@@@QEAA_NAEBIAEBQEBU?$IBSTCreator@VCombatObject@@@@PEA_N@Z": {
+      "rva": 8443632,
+      "size": null
+    },
+    "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@@": {
+      "rva": 26649008,
+      "size": null
+    },
+    "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@@": {
+      "rva": 26649040,
+      "size": null
+    },
+    "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterCombatObject@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@@@@": {
+      "rva": 26649064,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Sentinel_20b32e4@@3PAPEAXA": {
+      "rva": 34288356,
+      "size": null
+    },
+    "??__Finstance@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV1@XZ@YAXXZ": {
+      "rva": 24698320,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "?Sentinel_20b32b8@@3PAPEAXA": {
+      "rva": 34288312,
+      "size": null
+    },
+    "??__Finstance@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV1@XZ@YAXXZ": {
+      "rva": 24698176,
+      "size": null
+    },
+    "??1?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@UEAA@XZ": {
+      "rva": 9368720,
+      "size": null
+    },
+    "??1?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UEAA@XZ": {
+      "rva": 9368704,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@UEAA@XZ": {
+      "rva": 9369024,
+      "size": null
+    },
+    "??1CombatPathingRequestBuilder@@UEAA@XZ": {
+      "rva": 5191760,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@VCombatObject@@@@UEAA@XZ": {
+      "rva": 9368784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@QEAA@XZ",
+        "rva": "0x8ee790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TypeId@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@SAIXZ",
+        "rva": "0x8f0700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@6B@",
+        "rva": "0x196a0b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV2@XZ@4HA",
+        "rva": "0x31ee5a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV2@XZ@4V2@A",
+        "rva": "0x31edf80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@?$FactoryTable860230@U?$IBSTCreator@VBSPathingRequest@@@@$0EA@@@QEAA_NAEBIAEBQEBU?$IBSTCreator@VBSPathingRequest@@@@PEA_N@Z",
+        "rva": "0x4e33a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@6B@",
+        "rva": "0x196a0f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@6B@",
+        "rva": "0x196a118",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV2@XZ@4HA",
+        "rva": "0x31ee908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV2@XZ@4V2@A",
+        "rva": "0x31ee5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@?$FactoryTable860230@VIPathBuilderFactoryBase@@$0CA@@@QEAA_NAEBIAEBQEBVIPathBuilderFactoryBase@@PEA_N@Z",
+        "rva": "0x4f34a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TypeId@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@SAIXZ",
+        "rva": "0x8efbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@",
+        "rva": "0x196a150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@SAPEAV1@XZ",
+        "rva": "0x80dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@?$FactoryTable860230@U?$IBSTCreator@VCombatObject@@@@$0BAA@@@QEAA_NAEBIAEBQEBU?$IBSTCreator@VCombatObject@@@@PEA_N@Z",
+        "rva": "0x80d6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@@",
+        "rva": "0x196a1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@@",
+        "rva": "0x196a1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@VCombatPathDestinationNone@@@@6B?$AutoRegisterCombatObject@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@@@@",
+        "rva": "0x196a1e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel_20b32e4@@3PAPEAXA",
+        "rva": "0x20b32e4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Finstance@?1??GetSingleton@PathBuilderFactoryManager860230@@SAPEAV1@XZ@YAXXZ",
+        "rva": "0x178ddd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel_20b32b8@@3PAPEAXA",
+        "rva": "0x20b32b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Finstance@?1??GetSingleton@?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@SAPEAV1@XZ@YAXXZ",
+        "rva": "0x178dd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$AutoRegisterSmartPtrDerivedPathingType@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@$0EA@@@UEAA@XZ",
+        "rva": "0x8ef490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UEAA@XZ",
+        "rva": "0x8ef480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@UEAA@XZ",
+        "rva": "0x8ef5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CombatPathingRequestBuilder@@UEAA@XZ",
+        "rva": "0x4f3850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@VCombatObject@@@@UEAA@XZ",
+        "rva": "0x8ef4d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

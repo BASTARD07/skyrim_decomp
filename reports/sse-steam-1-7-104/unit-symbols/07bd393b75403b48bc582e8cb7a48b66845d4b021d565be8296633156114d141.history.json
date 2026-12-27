@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/07bd393b75403b48bc582e8cb7a48b66845d4b021d565be8296633156114d141.json",
+  "versions": [
+    {
+      "sha256": "07bd393b75403b48bc582e8cb7a48b66845d4b021d565be8296633156114d141",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function3e6980@TESRace@@QEAAXHIPEAVBGSHeadPart@@@Z",
+        "?Function3e8650@TESRace@@QEAAXHIPEAVBGSTextureSet@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0FaceRelatedData@TESRace@@QEAA@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?Functionce0c10@BSTArrayBase@@QEAAXAEBVIAllocatorFunctor@1@III@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?ReserveSlotce0a20@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
