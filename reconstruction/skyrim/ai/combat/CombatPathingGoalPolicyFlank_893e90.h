@@ -41,7 +41,16 @@ public:
 
     GoalTest IsGoal(const BSFastNavmeshTriLocation& a_location, CombatNavmeshSearch* a_search);
 
-    bool GetGoalPosition(NiPoint3& a_position) const;  // compared: 0x899d30
+    // The flanking position when there is one, else the target location policy's. Original quirk: the test is on the
+    // inherited target, not on flankTarget, which is read without a test of its own.
+    bool GetGoalPosition(NiPoint3& a_position) const
+    {
+        if (unk20.get() && flankTarget->position != g_invalidPosition) {
+            a_position = flankTarget->position;
+            return true;
+        }
+        return CombatPathingGoalPolicyFindTargetLocation::GetGoalPosition(a_position);
+    }
 
     NiPointer<CombatFlankTarget> flankTarget;  // 30
 };

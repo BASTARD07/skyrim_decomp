@@ -20,7 +20,6 @@
 // 0x895f20 CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::AddStart
 // 0x895fe0 CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::AddNeighbor
 // 0x8960f0 CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::Finish
-// 0x899d30 CombatPathingGoalPolicyFlank::GetGoalPosition
 // CI hash: 0x893e90 ?SaveGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UEAAXPEAVBGSSaveGameBuffer@@@Z
 // CI hash: 0x893f40 ?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z
 // CI hash: 0x894220 ?CreateRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UEAAPEAVCombatPathingRequest@@XZ
@@ -85,16 +84,3 @@ template void CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSe
 
 // Ends the search and puts the last point of the path on the goal.
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::Finish();
-
-// The flanking position when there is one, else the target location policy's. Original quirk: the test is on the
-// inherited target, not on flankTarget, which is read without a test of its own.
-bool CombatPathingGoalPolicyFlank::GetGoalPosition(NiPoint3& a_position) const
-{
-    bool result = true;
-    if (unk20.get() && flankTarget->position != g_invalidPosition) {
-        a_position = flankTarget->position;
-    } else {
-        result = CombatPathingGoalPolicyFindTargetLocation::GetGoalPosition(a_position);
-    }
-    return result;
-}
