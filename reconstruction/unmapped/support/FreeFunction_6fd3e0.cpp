@@ -8,7 +8,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_6fd3e0.h"
 
-// Sends a package event for the actor, starts any package idle, speaks a package topic and, with an actor, calls Function692580 on it.
+// Sends a package event for the actor, starts any package idle, speaks a package topic and, with an actor, updates its cached values.
 void Function6fd3e0(AIProcess_6fd590* a_process, Actor_6fd590* a_actor, Package_6fd590* a_package)
 {
     if (a_package) {
@@ -38,10 +38,10 @@ void Function6fd3e0(AIProcess_6fd590* a_process, Actor_6fd590* a_actor, Package_
         if (topic) {
             a_process->SayTopic(a_actor, topic->field20, topic, false, true, hasHigh, false);
         }
-        a_process->Function6eaa30(a_actor, a_package);
+        a_process->UpdateState139(a_actor, a_package);
     }
 
     if (a_actor) {
-        a_actor->Function692580();
+        a_actor->UpdateCachedValueData_1405ED420();
     }
 }

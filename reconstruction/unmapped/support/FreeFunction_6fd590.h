@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 // Function6fd590, FormBase_6fd590, Actor_6fd590, ActorSmartPtr_6fd590, PackageEvent_6fd590, PackageEventSource_6fd590, EventSourceHolder_6fd590, GetEventSourceHolder_6fd590, IdleForm_6fd590, Topic_6fd590, Package_6fd590, HighProcessData_6fd590, AIProcess_6fd590: GUESS(low)
-// MiddleHighData_6fd590, flag314, middleHigh08, idle78, unk80, Function692580, Function727020, Function6eaa30: GUESS(low)
+// MiddleHighData_6fd590, flag314, middleHigh08, idle78, unk80, Function727020, UpdateState139: GUESS(low)
+// UpdateCachedValueData_1405ED420: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +31,7 @@ public:
     ~Actor_6fd590() override;
 
     BSPointerHandle<Actor_6fd590>& CreateRefHandle(BSPointerHandle<Actor_6fd590>& a_out);
-    void                           Function692580();  // callee at 0x692580
+    void                           UpdateCachedValueData_1405ED420();  // callee at 0x692580
 };
 static_assert(offsetof(Actor_6fd590, refCount) == 0x28, "Actor_6fd590::refCount offset");
 
@@ -99,7 +100,7 @@ struct AIProcess_6fd590
     void SayTopic(Actor_6fd590* a_actor, void* a_info, Topic_6fd590* a_topic, bool a_arg4, bool a_arg5, bool a_arg6,
         bool a_arg7);
     void Function727020(bool a_hasHigh);                                                  // callee at 0x727020
-    void Function6eaa30(Actor_6fd590* a_actor, Package_6fd590* a_package);                // callee at 0x6eaa30
+    void UpdateState139(Actor_6fd590* a_actor, Package_6fd590* a_package);                // callee at 0x6eaa30
 
     std::uint8_t            unk00[0x08];
     MiddleHighData_6fd590*  middleHigh08;

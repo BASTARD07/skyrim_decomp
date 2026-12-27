@@ -31,7 +31,7 @@ void Function104f0a0(Self_104e760* a_self)
     for (std::uint32_t i = 0; i < a_self->countC6EC; ++i) {
         QueuedItem_104e760* item = a_self->items340[i];
         if (item && !item->world10 && (!item->bodyA28 || item->bodyA28->unk130) && (!item->bodyB30 || item->bodyB30->unk130)) {
-            world->AddItem(item);
+            world->AddConstraint(item);
         }
         if (a_self->items340[i]) {
             a_self->items340[i]->RemoveReference();

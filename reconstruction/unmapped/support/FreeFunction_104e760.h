@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function104e760, g_tlsContext_104e760_tls_0x768, g_lockEnabled_104e760, TlsScopeGuard_104e760, ReadWriteLock_104e760, LockContainer_104e760, LockOwner_104e760, QueuedItem_104e760, PhysicsWorld_104e760, Self_104e760, WriteLockGuard_104e760: GUESS(low)
-// Body_104e760, unk130, bodyA28, bodyB30, AddItem, items340, countC6EC, unkC6F0, countC6F4: GUESS(low)
+// Body_104e760, unk130, bodyA28, bodyB30, AddConstraint, items340, countC6EC, unkC6F0, countC6F4: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -77,7 +77,7 @@ static_assert(offsetof(QueuedItem_104e760, world10) == 0x10, "QueuedItem_104e760
 struct PhysicsWorld_104e760
 {
     void RemoveItem(QueuedItem_104e760* a_item);  // callee at 0xb55e20
-    void AddItem(QueuedItem_104e760* a_item);     // callee at 0xb55940
+    void AddConstraint(QueuedItem_104e760* a_item);     // callee at 0xb55940
 };
 
 struct Self_104e760
