@@ -1,4 +1,4 @@
-// Source exposure: mixed (the Fallout 4 sibling decompilation through the unit for 0x9c42c0; the pinned image listing; through Profiler_9c4190.h, labelled there).
+// Source exposure: mixed (community declarations; the Fallout 4 sibling decompilation through the unit for 0x9c42c0; the pinned image listing; through Profiler_9c4190.h, labelled there).
 // Code origin: adapted from the merged bsscript/Profiler_9c42c0.cpp and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9c4190 SkyrimScript::Profiler::StackFramePushed

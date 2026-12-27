@@ -1,4 +1,4 @@
-// Source exposure: mixed (the Fallout 4 sibling decompilation through the unit for 0x9c42c0; the pinned image listing; through bsscript/Profiler_9c42c0.h, bsscript/Profiler_9c37c0.h, labelled there).
+// Source exposure: mixed (community declarations; the Fallout 4 sibling decompilation through the unit for 0x9c42c0; the pinned image listing; through bsscript/Profiler_9c42c0.h, bsscript/Profiler_9c37c0.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_3_o2.cpp:361

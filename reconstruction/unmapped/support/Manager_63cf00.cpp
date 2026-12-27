@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d00000_e_f4.cpp:375
-// kSeparator, kSlash, a_name, a_buffer, a_location, a_priority, a_path, out, more, character, path: GUESS(low)
+// kSeparator, kSlash, a_name, a_buffer, a_location, a_priority, a_path, out, more, character: GUESS(low)
 // CI hash: 0x63cf00 ?AddCacheESMOp@Manager@AppResourceCaching@@QEAAXPEBDAEAVLocation@BSResource@@I@Z
 // NormalizePath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: AppResourceCaching::Manager::AddCacheESMOp follows AddOp of Manager_63d100.cpp, and NormalizePath is the helper of that file (from momusdigital/f4_decomp@ac7151ed, CC0-1.0).
