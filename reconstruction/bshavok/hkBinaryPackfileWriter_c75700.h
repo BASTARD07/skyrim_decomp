@@ -15,6 +15,7 @@
 #include "hkReferencedObject_aac9a0.h"
 #include "hkString.h"
 
+// Sets every byte of a block. The size is signed, as in the merged SolverResults_b72650.h.
 void SetMemory(void* a_target, int a_value, int a_numBytes);  // callee at 0xaa5f90
 
 // The entry of the section table of a packfile.

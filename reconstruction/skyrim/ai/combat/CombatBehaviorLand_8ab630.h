@@ -11,7 +11,8 @@
 
 class CombatDisableActionController;
 
-// Brings a flying actor down, along a path when it has one.
+// Brings a flying actor down, along a path when it has one. Partial view: the merged CombatBehaviorSavedData.h has the other
+// functions of the class and its base, which only counts the objects.
 class CombatBehaviorLand
 {
 public:

@@ -104,7 +104,7 @@ void CopyEdges8e2eb0(const BSScrapArray<BSNavmeshEdgeLocation>& aSource, BSTArra
 
 // Lets one pointer share the request of another; the new holder is counted before the old one is let go.
 // The assignment operator of the merged BSTSmartPointer does not serve here: it first tests whether both already hold the
-// same object, which the original does not do here.
+// same object, which the original does not do here. Both uses here fill a new request, whose pointer is empty.
 inline void ShareRequest(BSTSmartPointer<BSPathingRequest>& aTarget, const BSTSmartPointer<BSPathingRequest>& aSource)
 {
     BSPathingRequest* const old = aTarget._ptr;
