@@ -20,7 +20,7 @@ public:
         Allocator();
 
         // Releases nothing: a plain delete leaves the memory to whoever placed the object. Only a delete
-        // written as ::delete gives the 8 bytes back.
+        // written as ::delete gives it back.
         void operator delete(void* p) {}
     };
 };

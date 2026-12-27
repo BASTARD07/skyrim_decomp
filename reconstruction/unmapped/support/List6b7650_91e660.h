@@ -9,7 +9,7 @@
 
 #include "List6b7650.h"
 
-// Three 4-byte values fit in place, 12 bytes as in the name of the storage type.
+// Three 4-byte values fit in place, as the name of the storage type says.
 constexpr std::uint32_t kInPlaceBytes91e660 = 3 * sizeof(std::uint32_t);
 
 // A list of 4-byte values; what they stand for is not known.
