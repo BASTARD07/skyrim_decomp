@@ -1,21 +1,21 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/Console_909ad0.h, skyrim/interface/Journal_SystemTab_9a74a0.h, skyrim/interface/ModManagerData_9a7610.h, skyrim/interface/UISaveLoadManager_9908a0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/Console_909ad0.h, skyrim/interface/Journal_SystemTab_9a74a0.h, skyrim/interface/UISaveLoadManager_9908a0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // g_requestIsOnPCName1988b80, g_quitToMainMenuName1988b90, g_setSaveDisabledName1988ba0, g_setVersionTextName1988bb0, g_populateHelpTopicsName1988bc0, g_populateCreationClubTopicsName1988bd8, g_requestHelpTextName1988bf8, g_requestCreationClubTextName1988c08, g_getButtonFromUserEventName19769d8, g_saveControlsName1988c20, g_saveSettingsName1988c30, g_shouldShowKinectTunerOptionName1988c40, g_openKinectTunerName1988c60, g_quickSaveName1988c70, g_modManagerMovieName18f4a30: GUESS(low) STANDIN; named after the texts
 // Function9a6510, Function9a6bb0, Function9a7070: GUESS(low) STANDIN; no merged header declares these addresses
 // Function9a64f0, Function9a6970, Function9a6ac0, Function9a6f90, Function9a7410: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
+// ModManagerData::Request, ModManagerData: GUESS(low) STANDIN; partial views under the names of the merged headers, which are not included here: each brings its own view of the argument record or of a class this unit declares
 // MemoryManagerFactories_01_ns::Create_9a6470, MemoryManagerFactories_01_ns, Obj9a73e0::Function9a73e0, Obj9a73e0, Obj9a75c0::Function9a75c0, Obj9a75c0, Obj9a75d0::Function9a75d0, Obj9a75d0: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // g_quitToDesktopName197b878, UISaveLoadManager, UISaveLoadManager::RegisterCallbacks, g_uiSaveLoadManager31e0140: from skyrim/interface/UISaveLoadManager_9908a0.h, labelled there
 // TutorialMenu, TutorialMenu::GetButtonFromUserEvent: from skyrim/interface/Console_909ad0.h, labelled there
-// ModManagerData, ModManagerData::Request: from skyrim/interface/ModManagerData_9a7610.h, labelled there
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there; Journal_SystemTab, Journal_SystemTab::Accept, Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: from skyrim/interface/Journal_SystemTab_9a74a0.h, labelled there
+// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
+// Journal_SystemTab, Journal_SystemTab::Accept, Journal_SystemTab::Function9a74a0, Journal_SystemTab::Function9a76a0, Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: from skyrim/interface/Journal_SystemTab_9a74a0.h, labelled there
 // a_processor: GUESS(low)
 #pragma once
 
 #include "CallbackProcessor.h"
 #include "Console_909ad0.h"
 #include "Journal_SystemTab_9a74a0.h"
-#include "ModManagerData_9a7610.h"
 #include "UISaveLoadManager_9908a0.h"
 
 // The names the movie uses, declared only.
@@ -57,6 +57,12 @@ class Obj9a75d0
 {
 public:
     static void Function9a75d0(const FxDelegateArgs& a_params);  // callee at 0x9a75d0
+};
+
+class ModManagerData
+{
+public:
+    static void Request(const FxDelegateArgs& a_params);  // callee at 0x9a7610
 };
 
 // Functions that the movie calls through the processor.
