@@ -66,7 +66,7 @@ namespace
             if (NiNode* node = a_cell->GetCell3D()) {
                 if (NiAVObject* portals = node->GetChild1a6980(kPortalLayer)) {
                     SetAppCulled(portals, false);
-                    // The object under the portal layer is taken as a node: the original reads its children without calling AsNode().
+                    // The cell's node holds one node for each layer, so the portal layer's object is a NiNode too.
                     NiNode* portalNode = static_cast<NiNode*>(portals);
                     for (std::uint32_t i = 0; i < portalNode->childrenSize; ++i) {
                         if (NiAVObject* child = portalNode->childrenData[i]) {
