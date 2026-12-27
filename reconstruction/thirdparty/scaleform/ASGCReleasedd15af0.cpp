@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; CrashLogger PDB names; GCMemberTable.h and GASRefCountCollector.h, labelled there).
+// Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; through GASRefCountCollector.h, a CrashLogger PDB name; GCMemberTable.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the body follows the merged 0xd698f0 (reconstruction/thirdparty/scaleform/ASGCReleased698f0.cpp); offsets and callees are read from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

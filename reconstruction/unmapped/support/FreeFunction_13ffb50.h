@@ -28,7 +28,7 @@ public:
     }
 };
 
-// A list of contents that somebody put together. Its texts are of types that can start empty.
+// A list of contents that somebody put together. Its texts have constructors that leave them empty.
 class CuratedList_13ffb50
 {
 public:
@@ -43,6 +43,11 @@ public:
     HeapBlock<CuratedListCollectionData_13ff6b0> collections;        // CB0
     HeapBlock<CuratedListBundleData_13ff560>     bundles;            // CC8
 };
+static_assert(offsetof(CuratedList_13ffb50, name) == 0x60, "CuratedList_13ffb50 name offset");
+static_assert(offsetof(CuratedList_13ffb50, description) == 0x180, "CuratedList_13ffb50 description offset");
+static_assert(offsetof(CuratedList_13ffb50, product) == 0x2A0, "CuratedList_13ffb50 product offset");
+static_assert(offsetof(CuratedList_13ffb50, usedBy) == 0x3B0, "CuratedList_13ffb50 usedBy offset");
+static_assert(offsetof(CuratedList_13ffb50, customData) == 0x410, "CuratedList_13ffb50 customData offset");
 static_assert(offsetof(CuratedList_13ffb50, bundles) == 0xCC8, "CuratedList_13ffb50 bundles offset");
 static_assert(sizeof(CuratedList_13ffb50) == 0xCE0, "CuratedList_13ffb50 size");
 

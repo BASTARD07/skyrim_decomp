@@ -1,26 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing. Stamped as a twin of matched 0x126df90 (unmapped/support/Obj126df90): source copied, names replaced by placeholders.
+// Source exposure: mixed (the pinned image listing; FreeFunction_126f3f0.h, which carries its own credits).
+// Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj126f090, Shutdown, Release126f090, Detach126f090: GUESS(low) STANDIN; original owner is unknown
+// Obj126f090: GUESS(low) STANDIN; original owner is unknown
+// Buffer126f3f0: from FreeFunction_126f3f0.h, labelled there
 #pragma once
-#include <cstdint>
 
-class Obj126f090;
+#include "FreeFunction_126f3f0.h"
 
-void Release126f090(Obj126f090* a_object) noexcept;
-
-void Detach126f090(Obj126f090* a_object);
-
-class Obj126f090
+// The list of FreeFunction_126f3f0.h as other objects hold it: it is emptied before its parts are destroyed.
+class Obj126f090 : public Buffer126f3f0
 {
 public:
-    ~Obj126f090();
-
-    // Detaches the object; nothing may throw out of it.
-    void Shutdown() noexcept
-    {
-        Detach126f090(this);
-    }
-
-    std::uint64_t unk00;  // 00
+    ~Obj126f090();  // compared: 0x126f090
 };
+static_assert(sizeof(Obj126f090) == 0x720, "Obj126f090 size");

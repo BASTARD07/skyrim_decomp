@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; CrashLogger PDB names; GCMemberTable.h and GASRefCountCollector.h, labelled there).
+// Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; through GASRefCountCollector.h, a CrashLogger PDB name; GCMemberTable.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the body follows the merged 0xd698f0 (reconstruction/thirdparty/scaleform/ASGCReleased698f0.cpp); offsets and callees are read from the pinned image listing.
 // Adapted bodies: ASGCReleasedd15af0::ReleaseChildren, from ASGCReleased698f0::ReleaseChildren of the merged thirdparty/scaleform/ASGCReleased698f0.cpp (MIT).
@@ -6,7 +6,8 @@
 // a_collector, refCount: GUESS(low) STANDIN
 // GASObject: from thirdparty/scaleform/GASObject.h, labelled there
 // GCMemberTable, Released159d0: from thirdparty/scaleform/GCMemberTable.h, labelled there
-// GASRefCountCollector, GCNode, Finalizecf6f90, InRing, LinkBeforeRoot, Releasecf6c80, kCountMask, kInRing, kVisited, root: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
+// GASRefCountCollector: CRASHLOGGER_PDB(59818@2026.10.24); the type name only, declared in thirdparty/scaleform/GASRefCountCollector.h
+// GCNode, Finalizecf6f90, InRing, LinkBeforeRoot, Releasecf6c80, kCountMask, kInRing, kVisited, root: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
 // child: GUESS(low) STANDIN; placeholder names
 #pragma once
 

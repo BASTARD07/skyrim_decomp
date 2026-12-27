@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names in the included headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
 // Code origin: written from the pinned image listing; the texts are from RecordText1263460.h, which follows the merged unmapped/support/FreeFunction_13ecab0.h
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

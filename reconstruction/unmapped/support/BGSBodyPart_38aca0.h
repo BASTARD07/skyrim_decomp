@@ -8,6 +8,7 @@
 // arQueued, aePriority, apParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QLength, arString: GUESS(low); the names that main declares for this function; external
 // BSFixedString, TESForm, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, InitializeDataComponent, ClearDataComponent, BGSPreloadable, TESImageSpaceModifiableForm, BGSImpactDataSet, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, QueueModelsImpl: from the included header, labelled there
+// BSModelDB, DBTraits, ArgsType, AddRequest: from bssystem/BSQueuedResourceCollection_194880.h, labelled there
 #pragma once
 
 #include "skyrim_shared/forms/BGSHazard_262530.h"
@@ -38,8 +39,8 @@ class BGSExplosion_38aca0 :
 class ModelMember_38aca0 : public TESModel
 {
 public:
-    void InitializeDataComponent() override;  // 01
-    void ClearDataComponent() override;  // 02
+    void InitializeDataComponent() override;  // 01, declared only
+    void ClearDataComponent() override;       // 02, declared only
 };
 
 // What happens to a body part that is hit.
@@ -87,4 +88,6 @@ public:
     ModelMember_38aca0  poseMatching;               // 50, a TESModelPSA in CommonLibSSE-NG
     BodyPartData_38aca0 data;                       // 78
 };
+static_assert(offsetof(BGSBodyPart_38aca0, explosionSpecialDebris) == 0x28, "BGSBodyPart_38aca0::explosionSpecialDebris offset");
+static_assert(offsetof(BGSBodyPart_38aca0, poseMatching) == 0x50, "BGSBodyPart_38aca0::poseMatching offset");
 static_assert(offsetof(BGSBodyPart_38aca0, data) == 0x78, "BGSBodyPart_38aca0::data offset");

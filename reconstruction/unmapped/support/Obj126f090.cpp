@@ -1,14 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing. Stamped as a twin of matched 0x126df90 (unmapped/support/Obj126df90): source copied, names replaced by placeholders.
+// Source exposure: mixed (the pinned image listing; FreeFunction_126f3f0.h, which carries its own credits).
+// Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Reset126f3f0: from FreeFunction_126f3f0.h, labelled there
 // Adapted bodies: none.
 // 0x126f090 Obj126f090::~Obj126f090
 // CI hash: 0x126f090 ??1Obj126f090@@QEAA@XZ
 #include "Obj126f090.h"
 
-// guess: same compiled code as matched 0x126df90 apart from relocated fields; its role here is not established.
+// Empties the list, so that no item in place is left. The vector then gives its memory back.
 Obj126f090::~Obj126f090()
 {
-    Release126f090(this);
-    Shutdown();
+    Reset126f3f0(this);
 }
