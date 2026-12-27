@@ -1,56 +1,50 @@
 // Source exposure: mixed (the pinned image listing and its texts; CrashLogger PDB names through FixedVector1314070.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the sort is the compiler's standard header algorithm.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1314070 CountryListBuilder1314070::MakeList
-// CI hash: 0x1314070 ?MakeList@CountryListBuilder1314070@@QEBA?AV?$FixedVector1314070@UCountryEntry1314070@@$0OO@$0A@@@XZ
-// CountryEntry1314070, CountryList1314070, SortByCode1314070, AddCountry1314070, CountryListBuilder1314070, MakeList, g_countries1314070, code, number: GUESS(low) STANDIN; the function at 0x13161b0 searches this list and reports an unknown country by name
-// SortRange1314070, Iterator, Less, a_first, a_last, a_less, a_list, a_country, a_left, a_right, list: GUESS(low) STANDIN
+// CI hash: 0x1314070 ?MakeList@CountryListBuilder1314070@@QEBA?AV?$FixedVector1314070@UName_f84b0@@$0OO@$0A@@@XZ
+// 0x1313d40 std::_Sort_unchecked<Name_f84b0*, CodeBefore1314070>
+// CI hash: 0x1313d40 ??$_Sort_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YAXPEAUName_f84b0@@0_JUCodeBefore1314070@@@Z
+// 0x13139b0 std::_Partition_by_median_guess_unchecked<Name_f84b0*, CodeBefore1314070>
+// CI hash: 0x13139b0 ??$_Partition_by_median_guess_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YA?AU?$pair@PEAUName_f84b0@@PEAU1@@0@PEAUName_f84b0@@0UCodeBefore1314070@@@Z
+// _Sort_unchecked, _Partition_by_median_guess_unchecked: the standard library's names
+// CountryList1314070, CodeBefore1314070, SortByCode1314070, AddCountry1314070, CountryListBuilder1314070, MakeList: GUESS(low) STANDIN; the function at 0x13161b0 searches this list and reports an unknown country by name
+// a_list, a_country, a_left, a_right, list: GUESS(low) STANDIN
 // FixedVector1314070, emplace_back, begin, end: from FixedVector1314070.h, labelled there
+// Name_f84b0, text, NameTable_f84b0, kNameCount: from NameTable_f84b0.h, labelled there
 // CompareText128ec10: from FreeFunction_128ec10.h, labelled there
 // kText_1ae99d8, kText_1ae99dc, kText_1ae99e0, kText_1ae99e4, kText_190ad68, kText_1ae99e8, kText_1ae99ec, kText_1a21974, kText_1ae99f0, kText_18411ac, kText_1807050, kText_1ae99f4, kText_1ae99f8, kText_1ae99fc, kText_1ae9a00, kText_1ae9a04, kText_1ae9a08, kText_1ae9a0c, kText_1ae9a10, kText_1ae9a14, kText_1ae9a18, kText_1ae9a1c, kText_1ae9a20, kText_1ae9a24, kText_1ae9a28, kText_1ae9a2c, kText_1ae9a30, kText_1ae9a34, kText_1ae9a38, kText_1a3f064, kText_1905f48, kText_1ae9a3c, kText_1ae9a40, kText_1ae9a44, kText_1ae9a48, kText_1ae9a4c, kText_1ae9a50, kText_1ae9a54, kText_1ae9a58, kText_1ae9a5c, kText_1ae9a60, kText_1ae9a64, kText_1ae9a68, kText_184be50, kText_1ae9a6c, kText_1ae9a70, kText_1ae9a74, kText_1ae9a78, kText_1ae9a7c, kText_1ae9a80, kText_1ae9a84, kText_1ae9a88, kText_1ae9a8c, kText_1ae9a90, kText_1ae9a94, kText_1ae9a98, kText_1ae9a9c, kText_1ae9aa0, kText_1ae9aa4, kText_1ae9aa8, kText_1ae9aac, kText_1ae9ab0, kText_1ae9ab4, kText_1ae9ab8, kText_1845d04, kText_1ae9abc, kText_1ae9ac0, kText_1ae9ac4, kText_1ae9ac8, kText_1ae9acc, kText_1ae9ad0, kText_1ae9ad4, kText_1ae9ad8, kText_1ae9adc, kText_1ae9ae0, kText_1ae9ae4, kText_1ae9ae8, kText_1ae9aec, kText_1ae9af0, kText_1ae9af4, kText_1ae9af8, kText_1ae9afc, kText_1ae9b00, kText_1ae9b04, kText_1ae9b08, kText_1ae9b0c, kText_1ae9b10, kText_1ae9b14, kText_1ae9b18, kText_1ae9b1c, kText_1ae9b20, kText_1ae9b24, kText_1ae9b28, kText_1ae9b2c, kText_1ae9b30, kText_1ae9b34, kText_1837cf8, kText_1ae9b38, kText_1989920, kText_1ae9b3c, kText_1ae9b40, kText_1ae9b44, kText_18411f8, kText_1ae9b48, kText_1ae9b4c, kText_1ae9b50, kText_1ae9b54, kText_1ae9b58, kText_1ae9b5c, kText_1ae9b60, kText_1ae9b64, kText_1ae9b68, kText_1ae9b6c, kText_1ae9b70, kText_1ae9b74, kText_1a3311c, kText_1ae9b78, kText_1ae9b7c, kText_1ae9b80, kText_1a3ee00, kText_1a33114, kText_1ae9b84, kText_1ae9b88, kText_1ae9b8c, kText_1ae9b90, kText_1ae9b94, kText_1ae69d4, kText_1ae9b98, kText_1ae9b9c, kText_1ae9ba0, kText_1ae9ba4, kText_1ae9ba8, kText_1ae9bac, kText_1ae9bb0, kText_1ae9bb4, kText_1ae9bb8, kText_1ae9bbc, kText_1ae9bc0, kText_1ae9bc4, kText_1ae9bc8, kText_1ae9bcc, kText_1ae9bd0, kText_1ae9bd4, kText_1ae9bd8, kText_1ae9bdc, kText_1ae9be0, kText_1ae9be4, kText_1ae9be8, kText_1ae9bec, kText_1ae9bf0, kText_1ae9bf4, kText_1ae9bf8, kText_1ae9bfc, kText_1ae9c00, kText_1ae9c04, kText_1ae9c08, kText_1ae9c0c, kText_1ae9c10, kText_1ae9c14, kText_1ae9c18, kText_1ae9c1c, kText_1ae9c20, kText_185b1e0, kText_1ae9c24, kText_1ae9c28, kText_1ae9c2c, kText_1ae9c30, kText_1ae9c34, kText_1ae9c38, kText_1ae9c3c, kText_1ae9c40, kText_1ae9c44, kText_1ae9c48, kText_1ae9c4c, kText_1ae9c50, kText_1ae9c54, kText_1ae9c58, kText_1ae9c5c, kText_1ae9c60, kText_1ae9c64, kText_18411e0, kText_1807060, kText_1ae9c68, kText_1ae9c6c, kText_1ae9c70, kText_1ae9c74, kText_1ae9c78, kText_18462bc, kText_1ae9c7c, kText_18469d8, kText_18411fc, kText_1ae9c80, kText_1ae9c84, kText_1ae9c88, kText_1ae9c8c, kText_1ae9c90, kText_1ae9c94, kText_1ae9c98, kText_1ae9c9c, kText_1ae9ca0, kText_1ae9ca4, kText_1ae9ca8, kText_1ae9cac, kText_1ae9cb0, kText_1ae9cb4, kText_1ae9cb8, kText_1ae9cbc, kText_1ae9cc0, kText_1ae9cc4, kText_1ae9cc8, kText_1ae9ccc, kText_1ae9cd0, kText_1846c44, kText_1ae9cd4, kText_1ae9cd8, kText_1846934, kText_1ae9cdc, kText_1a33118, kText_184613c, kText_1849620, kText_1ae9ce0, kText_1ae9ce4, kText_1ae9ce8, kText_1ae9cec, kText_1ae9cf0, kText_1ae9cf4, kText_1ae9cf8, kText_1ae9cfc, kText_1ae9d00, kText_1ae9d04, kText_1ae9d08, kText_1ae9d0c, kText_1ae9d10, kText_1ae9d14, kText_1ae9d18, kText_1ae9d1c, kText_1ae9d20: from FreeFunction_1317430.h, labelled there
 // Adapted bodies: none.
 #include "FixedVector1314070.h"
 
 #include <algorithm>
-#include <cstdint>
 
+#include "../static/NameTable_f84b0.h"
 #include "FreeFunction_128ec10.h"
 #include "FreeFunction_1317430.h"
 
-// One country: its two-letter code and its number.
-struct CountryEntry1314070
-{
-    const char* code;     // 00
-    std::int32_t number;  // 08
-};
+// The countries, each a two-letter code and a number (Name_f84b0). The number of places is that of main's NameTable_f84b0, one more
+// than there are countries; the list may not grow. NameTable_f84b0.h declares this list as a plain table and MakeList below as
+// NameTableBuilder_f84b0::Build1314070; here it is written as the list that it is filled as.
+using CountryList1314070 = FixedVector1314070<Name_f84b0, NameTable_f84b0::kNameCount, false>;
+static_assert(sizeof(CountryList1314070) == sizeof(NameTable_f84b0), "CountryList1314070 size");
 
-// Room for every country and one more; the list may not grow.
-using CountryList1314070 = FixedVector1314070<CountryEntry1314070, 0xEE, false>;
-static_assert(sizeof(CountryList1314070) == 0xEE8, "CountryList1314070 size");
-
-// Appends one country.
-// Local to this file: with a function that other files can see, the compiler picks other registers after the calls than the original has.
-static void AddCountry1314070(CountryList1314070& a_list, const CountryEntry1314070& a_country)
+// Appends one country to the list; only this file fills it.
+static void AddCountry1314070(CountryList1314070& a_list, const Name_f84b0& a_country)
 {
     a_list.emplace_back(a_country);
 }
 
-// Sorts the elements from a_first up to a_last into the order that a_less gives.
-template <class Iterator, class Less>
-inline void SortRange1314070(Iterator a_first, Iterator a_last, Less a_less)
+// Orders two countries by their codes.
+struct CodeBefore1314070
 {
-    std::sort(a_first, a_last, a_less);
-}
+    bool operator()(const Name_f84b0& a_left, const Name_f84b0& a_right) const { return CompareText128ec10(a_left.text, a_right.text) < 0; }
+};
 
 // Puts the countries into the order of their codes.
 struct SortByCode1314070
 {
-    void operator()(CountryList1314070& a_list) const
-    {
-        SortRange1314070(a_list.begin(), a_list.end(), [](const CountryEntry1314070& a_left, const CountryEntry1314070& a_right) {
-            return CompareText128ec10(a_left.code, a_right.code) < 0;
-        });
-    }
+    void operator()(CountryList1314070& a_list) const { std::sort(a_list.begin(), a_list.end(), CodeBefore1314070()); }
 };
 
 // Makes the list of all countries.
@@ -303,6 +297,3 @@ CountryList1314070 CountryListBuilder1314070::MakeList() const
     SortByCode1314070()(list);
     return list;
 }
-
-// The countries, ready to be searched by code; the function at 0x13161b0 reads them.
-static const CountryList1314070 g_countries1314070 = CountryListBuilder1314070{}.MakeList();  // global at 0x3358040

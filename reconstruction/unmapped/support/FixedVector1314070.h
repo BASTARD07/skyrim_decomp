@@ -28,8 +28,8 @@ public:
     T* data() { return nullptr; }
     void clear() {}
 
-    // Throws when room is asked for.
-    // The exception data of 0x1314070 counts its append function among those that can throw, although the code left of that function cannot; where the original throws is not known.
+    // A list that may not grow has no room to give, so asking it for room is an error.
+    // NOTE: that it throws std::bad_alloc, as a heap with no block would, is a guess; what the original does here is not known.
     void reserve(std::size_t a_size)
     {
         if (a_size > 0) {
@@ -43,9 +43,10 @@ public:
     }
 };
 
-// Keeps up to Capacity elements in place. When one more is added, a growable list moves all of them to a heap block; any other list leaves the new one out.
-// The heap block is a base class: a list that may not grow has none and starts with its count. The merged InlineVector127af60 always has one.
-// The growable form compiles to the code of the append function at 0x1318ca0 (elements of 4 bytes, 8 places).
+// Keeps up to Capacity elements in place. There are two kinds. A list for a known number of elements is made with room for all of them
+// and leaves any further one out. A list that may grow moves all elements to a heap block when one more is added.
+// The heap block is a base class, so a list that may not grow has none and starts with its count.
+// The unit unmapped/support/Value1318ca0.cpp uses the growing kind, written as bnet::impl::FixedVector of FixedVector_1404890.h; that class always has a heap block, so it cannot serve here.
 template <class T, std::size_t Capacity, bool Growable>
 class FixedVector1314070 : private std::conditional<Growable, std::vector<T, HookAllocator12655f0<T>>, NoHeap1314070<T>>::type
 {
