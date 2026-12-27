@@ -73,14 +73,14 @@ static_assert(sizeof(Entry_fca5c0) == 0x10, "Entry_fca5c0 size");
 // What differs between the two tables.
 struct Traits_fca5c0
 {
-    // Is shown each item of a table that is destroyed, and does nothing with it. Matched as Leaffcb460::Invoke.
+    // Is shown each item of a table that is destroyed, and does nothing with it.
     static void IgnoreItem(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfcb460
     static void Free(void* a_memory);                                        // callee at 0xfcae50
 };
 
 struct Traits_fd7110
 {
-    // Is shown each item of a table that is destroyed, and does nothing with it. Matched as Leaffd8650::Invoke.
+    // Is shown each item of a table that is destroyed, and does nothing with it.
     static void IgnoreItem(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfd8650
     static void Free(void* a_memory);                                        // callee at 0xfd7d40
 };
