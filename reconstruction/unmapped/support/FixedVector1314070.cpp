@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1314070 CountryListBuilder1314070::MakeList
 // CI hash: 0x1314070 ?MakeList@CountryListBuilder1314070@@QEBA?AV?$FixedVector1314070@UName_f84b0@@$0OO@$0A@@@XZ
-// 0x1313d40 std::_Sort_unchecked<Name_f84b0*, CodeBefore1314070>
+// 0x1313d40 std::_Sort_unchecked<>
 // CI hash: 0x1313d40 ??$_Sort_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YAXPEAUName_f84b0@@0_JUCodeBefore1314070@@@Z
-// 0x13139b0 std::_Partition_by_median_guess_unchecked<Name_f84b0*, CodeBefore1314070>
+// 0x13139b0 std::_Partition_by_median_guess_unchecked<>
 // CI hash: 0x13139b0 ??$_Partition_by_median_guess_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YA?AU?$pair@PEAUName_f84b0@@PEAU1@@0@PEAUName_f84b0@@0UCodeBefore1314070@@@Z
 // CountryList1314070, CodeBefore1314070, SortByCode1314070, AddCountry1314070, CountryListBuilder1314070, MakeList: GUESS(low) STANDIN; the function at 0x13161b0 searches this list and reports an unknown country by name
 // a_list, a_country, a_left, a_right, list: GUESS(low) STANDIN
