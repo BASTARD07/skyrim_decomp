@@ -1,4 +1,4 @@
-// Source exposure: mixed (the FO4 sibling momusdigital/f4_decomp@ac7151ed; the declarations of PackageTarget_4a6070.h; the pinned image listing).
+// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; the declarations of PackageTarget_4a6070.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; names as labelled in the header.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

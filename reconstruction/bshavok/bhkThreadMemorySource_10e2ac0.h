@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x10e2ac0 bhkThreadMemorySource::ConstructTables
 // bhkThreadMemorySource, Row, elemSize, rows, usedRows: from bshavok/bhkThreadMemorySource_10e28a0.h, labelled there
-// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount: GUESS(low); the counts are those of the listing
+// kSmallSizeCount, kLargeSizeCount, kLargeTreeCount: GUESS(low); the counts are the ends of the three loops
 #pragma once
 
 #include <cstddef>
@@ -11,6 +11,6 @@
 
 #include "bhkThreadMemorySource_10e28a0.h"
 
-constexpr std::uint32_t kSmallSizeCount = 41;  // sizes from 0 to 640 bytes in steps of 16
-constexpr std::uint32_t kLargeSizeCount = 8;   // sizes from 1 KB to 8 KB in steps of 1 KB
+constexpr std::uint32_t kSmallSizeCount = 41;  // one for every step of 16, from nothing up
+constexpr std::uint32_t kLargeSizeCount = 8;   // one for every step of 1024
 constexpr std::uint32_t kLargeTreeCount = 32;

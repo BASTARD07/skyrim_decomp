@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names and declarations from the FO4 sibling momusdigital/f4_decomp@ac7151ed; the included unmapped/support/PackageLocation_4a48c0.h; the pinned image listing).
+// Source exposure: mixed (community declarations; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the included unmapped/support/PackageLocation_4a48c0.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations as labelled below; three small bodies are adapted from the sibling decompilation.
 // Adapted bodies: PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.

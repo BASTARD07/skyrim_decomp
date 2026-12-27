@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x484c30 BGSProcedureShoutExecState::SaveGame
 // CI hash: 0x484c30 ?SaveGame@BGSProcedureShoutExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z
-// Labels: in the header of this unit.
+// handle, reference, pointer: GUESS(low); the other labels are in the header of this unit
 #include "BGSProcedureShoutExecState_484c30.h"
 
 // 0x484c30

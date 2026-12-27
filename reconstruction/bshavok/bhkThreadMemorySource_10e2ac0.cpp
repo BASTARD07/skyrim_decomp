@@ -14,7 +14,7 @@
 
 namespace
 {
-// The size of the blocks that serve a small request: larger blocks come in coarser steps, and above 512 bytes there is one size.
+// The size of the blocks that serve a small request: larger blocks come in coarser steps, and the largest requests share one size.
 inline std::size_t SmallBlockSize(std::size_t a_size)
 {
     std::size_t alignment;
