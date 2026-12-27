@@ -26,7 +26,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void FinishLoadedObject(void* a_object, const char* a_typeName) const;
+    virtual const void* FinishLoadedObject(void* a_object, const char* a_typeName) const;
 };
 
 class hkVtableClassRegistry : public hkReferencedObject

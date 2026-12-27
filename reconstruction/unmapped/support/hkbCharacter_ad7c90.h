@@ -9,23 +9,30 @@
 // Functionad7d00, Functionad8060, unk60, unk98: GUESS(low); CrashLogger files the two functions under hkbCharacter and gives Functionad7d00 no result, although it returns the pose
 // hkQsTransform: from bshavok/hkQsTransform.h, labelled there
 // hkbBehaviorGraph: from bshavok/hkbBehaviorGraph.h, labelled there
-// hkStringPtr: from bshavok/hkbNode.h, labelled there
+// hkStringPtr, hkReferencedObject: from bshavok/hkbNode.h, labelled there
+// animationNames: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk10, unk40: GUESS(low)
+// hkArray: declared and labelled in bshavok/hkArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bshavok/hkbNode.h"
+#include "../../bshavok/hkArray.h"
 
 class hkbBehaviorGraph;
 struct hkQsTransform;
 
-struct hkbCharacterStringData
+struct hkbCharacterStringData : hkReferencedObject
 {
-    std::uint8_t pad00[0xA0];
+    std::uint8_t unk10[0x20];
+    hkArray<hkStringPtr> animationNames;  // 30
+    std::uint8_t unk40[0x60];
     hkStringPtr name;
 };
 
+static_assert(offsetof(hkbCharacterStringData, animationNames) == 0x30, "animationNames offset");
 static_assert(offsetof(hkbCharacterStringData, name) == 0xA0, "hkbCharacterStringData::name offset");
 
 struct hkbCharacterData
