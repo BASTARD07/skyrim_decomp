@@ -13,6 +13,7 @@
 // a_unk00, a_name: GUESS(low)
 // Entitlement_5fbbc0, Content_5fbd30: GUESS(low); the elements of the lists, never defined here
 // BNETRequester::Function5f4380, a_kind, a_contentId, a_request: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -3,13 +3,13 @@
 // Adapted bodies: Function911ac0, Function92fd90 and Function944b60, after Function901a30 of this unit.
 // SPDX-License-Identifier: CC0-1.0
 // IMenu, IMenu::uiMovie, GPtr, GPtr::_ptr, FxDelegateHandler, GFxMovieView: from skyrim/interface/IMenu.h, labelled there
-// FxDelegateArgs, FxDelegateArgs::GetHandler, FxDelegateArgs::operator[], FxResponseArgs, FxResponseArgsBase, Function117a9d0: from skyrim/interface/FxDelegateArgs_924f20.h, labelled there
-// GFxValue, GFxValue::_type, GFxValue::_value, GFxValue::ValueUnion, number: from skyrim/interface/GFxValue_918c30.h, labelled there
+// FxDelegateArgs, FxDelegateArgs::GetHandler, FxDelegateArgs::operator[], FxResponseArgs, FxResponseArgsBase, Function117a9d0, GFxValue, GFxValue::_type, GFxValue::_value, GFxValue::ValueUnion, number: from skyrim/interface/FxDelegateArgs_924f20.h and skyrim/interface/GFxValue_918c30.h, labelled there
 // Inventory3DManager, Inventory3DManager::zoomDistance, Inventory3DManager::zoomProgress, Inventory3DManager::ToggleItemZoom, g_inventory3DManager: from unmapped/support/Inventory3DManager_93d7b0.h, labelled there
 // Function901a30, Function911ac0, Function92fd90, Function944b60, a_callArgs, a_lhs, a_rhs, menu, direction, responseArgs: GUESS(low)
 #pragma once
 
 #include "skyrim/interface/FxDelegateArgs_924f20.h"
+#include "skyrim/interface/GFxValue_918c30.h"
 #include "skyrim/interface/IMenu.h"
 #include "unmapped/support/Inventory3DManager_93d7b0.h"
 
