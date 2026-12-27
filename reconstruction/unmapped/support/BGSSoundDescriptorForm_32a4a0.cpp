@@ -11,7 +11,7 @@
 // The CrashLogger PDB lists Load without parameters and returning nothing; this declaration follows what the body reads and returns.
 bool BGSSoundDescriptorForm::Load(BGSSoundDescriptorFormFile* file)
 {
-    // The four-letter codes of the data file's sub-records (VMAD, EDID, OBND, CNAM, ...), read as numbers.
+    // The codes of the data file's sub-records, read as numbers.
     constexpr unsigned scriptRecord = 0x44414D56;
     constexpr unsigned nameRecord = 0x44494445;
     constexpr unsigned boundsRecord = 0x444E424F;
