@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources).
 // Code origin: the members follow the cited sibling bodies; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the node constructor and AddTail, from bssimplelist.cpp:38 (fnv_decomp) and f4blk_140160000_5_f4.cpp:91; BSSimpleList::operator new, from f4blk_140160000_5_f4.cpp:70; RemoveAll, from archive.cpp:5561 (f3_decomp); RemoveHead, from f3blk_00460000_o2.cpp:32965, with the deallocation parameters of f4g_140e605f0.cpp:161 (all CC0-1.0); AddTail's refusal of a null item, as in AddTail of the merged bscore/BSSimpleList_240a90.h
+// Adapted bodies: the node constructor and AddTail, from bssimplelist.cpp:38 (fnv_decomp) and f4blk_140160000_5_f4.cpp:91; BSSimpleList::operator new, from f4blk_140160000_5_f4.cpp:70; RemoveAll, from archive.cpp:5561 (f3_decomp); RemoveHead, from f3blk_00460000_o2.cpp:32965, with the deallocation parameters of f4g_140e605f0.cpp:161 (all CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_5_f4.cpp:91
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:38
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561 (RemoveAll)
@@ -42,19 +42,17 @@ public:
     // The first item, or null when the list is empty.
     T& GetItem() { return item; }
 
-    // Adds an item behind the last node; an empty list keeps it in its first node. The list takes no null item.
+    // Adds an item behind the last node; an empty list keeps it in its first node.
     void AddTail(const T& a_item)
     {
-        if (a_item) {
-            BSSimpleList<T>* tail = this;
-            while (tail->next) {
-                tail = tail->next;
-            }
-            if (tail->item) {
-                tail->next = new BSSimpleList<T>(a_item);
-            } else {
-                tail->item = a_item;
-            }
+        BSSimpleList<T>* tail = this;
+        while (tail->next) {
+            tail = tail->next;
+        }
+        if (tail->item) {
+            tail->next = new BSSimpleList<T>(a_item);
+        } else {
+            tail->item = a_item;
         }
     }
 
