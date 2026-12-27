@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the image's run-time type information; the pinned image listing; the included skyrim_shared/refs/Explosion.h and bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // 0x7e8b50 Explosion::GetMagicCaster

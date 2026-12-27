@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the image's run-time type information; the pinned image listing; the included bscore/MemoryManager.h and skyrim_shared/forms/TESForm.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // TESForm, LoadDataEndian, BGSLoadFormBuffer, BGSLoadGameBuffer, MemoryManager, Allocate, Instance: from skyrim_shared/forms/TESForm.h and bscore/MemoryManager.h, labelled there
 // Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
