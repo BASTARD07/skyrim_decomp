@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x90e190 ProcessMacros
 // CI hash: 0x90e190 ?ProcessMacros@@YAIPEBDPEADI@Z
-// Labels: FreeFunction_90e190.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_o2_mbstarrayheap.cpp:10
 // Adapted bodies: ProcessMacros, GetNextWord, Find, FindMacro, IsEmpty, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_o2_mbstarrayheap.cpp:10 (CC0-1.0)
 #include "FreeFunction_90e190.h"
 
+// Copies the text to a_output and puts the text of its macro in the place of every name of one.
 std::uint32_t ProcessMacros(const char* a_input, char* a_output, std::uint32_t a_outputSize)
 {
     char          word[kWordSize];

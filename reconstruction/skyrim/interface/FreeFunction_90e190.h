@@ -10,7 +10,10 @@
 // kMaxWordLength, kWordSize, kMaxArguments, kForEachRefLength, kNotFound: GUESS(low)
 // g_wordDelimiters20ba870, g_textForEachRef1970bc8, g_textSemicolon1970bd4, g_textSpaceSemicolon1970bd8, g_textPercent17e0428, g_textCloseParen1b5a664: GUESS(low); data named after its use, with its address
 // g_array_3256038: GUESS(low); the name that unmapped/support/Elementb46d0.cpp gives to the same array
-// Elementb46d0, BSTArray_ce0cb0, BSString, RecordUpdates, IsWhitespace_ce7660: from the included headers, labelled there
+// BSString, _data: from bscore/BSString.h, labelled there
+// BSTArray_ce0cb0: from bscore/BSTArray_ce0cb0.h, labelled there
+// Elementb46d0, argumentCount, isCommand, lineCount, name: from unmapped/support/Elementb46d0.h, labelled there
+// IsWhitespace_ce7660, RecordUpdates: from leaves/RecordUpdates.h, labelled there
 // Adapted bodies: ProcessMacros, GetNextWord, Find, FindMacro, IsEmpty, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_o2_mbstarrayheap.cpp:10 (CC0-1.0)
 #pragma once
 
