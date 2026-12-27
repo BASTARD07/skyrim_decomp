@@ -25,6 +25,26 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/6cc570.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Started from existing 86.77 percent draft",
+        "Ternary max selection for the second fallback",
+        "Manual pointer loop and explicit empty checks",
+        "Index loop over count",
+        "If-else separating zero count from null list"
+      ],
+      "still_differs": "Exact 257/257 bytes with ternary max selection, but the compiler saves one register around the whole loop instead of shrink-wrapping it and threads zero-count through the float check.",
+      "suspected_cause": "An inline sum helper or early-return layout that shrink-wraps the loop register save.",
+      "best_similarity": 91.83,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

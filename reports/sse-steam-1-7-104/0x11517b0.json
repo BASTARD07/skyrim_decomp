@@ -26,9 +26,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "46200894b8dc9a9fcb5485193c70ee18afaedfe02412cb25831bf88d70c94bfd",
+        "object_sha256": "5325da03685bd50abf8cf644c8d1909c68b3f9bc0f282b21f1aaeb42e95890d6",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/FreeFunction_114def0.h",
+          "reconstruction/bshavok/NearestFeaturePolicy_1123f80.h",
           "reconstruction/bshavok/SimpleCollector_11517b0.cpp",
           "reconstruction/bshavok/SimpleCollector_11517b0.h",
           "reconstruction/bshavok/hkAabbTreeQueryUtils.h",
@@ -37,14 +39,17 @@
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkHeapArray_b96a60.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkVector4.h",
+          "reconstruction/bshavok/hkgpMeshInternals__TriangleOverlap.h",
+          "reconstruction/bshavok/hkgpMesh_113fef0.h",
           "reconstruction/unmapped/support/Global20bce08.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "36bcc2335f640c197ed6a96d2367b9052bb32e3c",
+    "base_sha": "257a3c801a59e0a384f9dd1bd59293e2bd105698",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -55,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "b71a3dda1698fb0c76ebed9463502ecdd7c6e97b",
+    "head_sha": "bb5b55026ddbf97dbc6cfa7470648b08aee27b4d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +73,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52069916871,
+    "run_id": 52098836250,
     "rva": "0x11517b0",
     "schema": 2,
-    "source_sha256": "372675c9ccf842df9c4c4b68c5c9b83ec925342d148a6b971aaa50dc07f92962",
+    "source_sha256": "d7773a70d699c05a5cff92dbe738521ff2c4bdad5526ebf1c6757c753c031df4",
     "status": "pass",
     "symbols": [
       "??_GSimpleCollector@hkgpMeshInternals@@UEAAPEAXI@Z"
@@ -87,7 +92,7 @@
     "unit": "reconstruction/bshavok/SimpleCollector_11517b0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "gpt-6.3-astra",
   "function_id": "sse-steam-1-7-104-0x11517b0",
   "match_record_schema": 2,
   "notes": [
@@ -107,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "4350ff31a37381c227f35f1aab23259811f8d0e8aeef1f36f712a02ddeeb2de7",
           "code_sections": 1,
-          "object_sha256": "46200894b8dc9a9fcb5485193c70ee18afaedfe02412cb25831bf88d70c94bfd"
+          "object_sha256": "5325da03685bd50abf8cf644c8d1909c68b3f9bc0f282b21f1aaeb42e95890d6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,9 +175,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/SimpleCollector_11517b0.cpp",
-          "source_revision": "372675c9ccf842df9c4c4b68c5c9b83ec925342d148a6b971aaa50dc07f92962"
+          "source_revision": "d7773a70d699c05a5cff92dbe738521ff2c4bdad5526ebf1c6757c753c031df4"
         },
-        "symbol_map_sha256": "9ea72c9a0d5ceea4eda9f4e9a351625df6fac3f54836acd9d6f264d36785fc7c",
+        "symbol_map_sha256": "4e7767651937af593ae24fac27f282150850afa08464f63b44d964e0bf23af84",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -183,9 +188,11 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/SimpleCollector_11517b0.cpp",
-    "digest": "372675c9ccf842df9c4c4b68c5c9b83ec925342d148a6b971aaa50dc07f92962",
+    "digest": "d7773a70d699c05a5cff92dbe738521ff2c4bdad5526ebf1c6757c753c031df4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/FreeFunction_114def0.h",
+      "reconstruction/bshavok/NearestFeaturePolicy_1123f80.h",
       "reconstruction/bshavok/SimpleCollector_11517b0.cpp",
       "reconstruction/bshavok/SimpleCollector_11517b0.h",
       "reconstruction/bshavok/hkAabbTreeQueryUtils.h",
@@ -194,14 +201,17 @@
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkHeapArray_b96a60.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkVector4.h",
+      "reconstruction/bshavok/hkgpMeshInternals__TriangleOverlap.h",
+      "reconstruction/bshavok/hkgpMesh_113fef0.h",
       "reconstruction/unmapped/support/Global20bce08.h"
     ]
   },
   "submitter": "bencorbin91",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/9ea72c9a0d5ceea4eda9f4e9a351625df6fac3f54836acd9d6f264d36785fc7c.json",
-    "sha256": "9ea72c9a0d5ceea4eda9f4e9a351625df6fac3f54836acd9d6f264d36785fc7c"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4e7767651937af593ae24fac27f282150850afa08464f63b44d964e0bf23af84.json",
+    "sha256": "4e7767651937af593ae24fac27f282150850afa08464f63b44d964e0bf23af84"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned/19.00.23918.sha256",
