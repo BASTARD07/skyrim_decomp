@@ -5,7 +5,6 @@
 // lock, entry, next, BSTHashMap, Entry, bhkNiCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetAt, _entries, _capacity, _sentinel, ProcessActivatedObstacles, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ColObjToObstacleMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SpinLockScope4cb130, a_lock, a_key, a_value, hash, key, unk08, _free, _good, unk20, unkA0, g_lock31ecc88: GUESS(low)
-// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 // unk00, value: GUESS(low)
 // AddUnique, BSTArray, BSTArrayHeapAllocator, Clear, QSize: from bscore/BSTArray_ce0a20.h, labelled there
 // CRC32Calculator, SizeOf64: from bscore/BSTScatterTable.h, labelled there
