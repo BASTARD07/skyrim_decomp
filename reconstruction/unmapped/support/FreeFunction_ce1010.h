@@ -1,0 +1,20 @@
+// Source exposure: binary-analysis (the pinned image listing; bscore/ScrapHeapAllocator1d04c0.h, labelled there).
+// Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Functionce1010, ScrapBlockce1010, Initialize: GUESS(low) STANDIN
+// TakeArray, a_heap, heap, data, count, a_count, a_size: GUESS(low)
+// ScrapHeap, CurrentScrapHeap, Allocate: from bscore/ScrapHeapAllocator1d04c0.h, labelled there
+#pragma once
+
+#include "bscore/ScrapHeapAllocator1d04c0.h"
+
+#include <cstdint>
+
+struct ScrapBlockce1010
+{
+    bool Initialize(std::uint32_t a_count, std::uint32_t a_size);  // compared: 0xce1010
+
+    ScrapHeap*    heap;   // 00
+    void*         data;   // 08
+    std::uint32_t count;  // 10
+};
