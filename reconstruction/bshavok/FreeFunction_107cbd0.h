@@ -1,12 +1,11 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; the included hkpCollidable_109bec0.h, FreeFunction_107ca60.h and FreeFunction_107cb70.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing, except Function107ca60, repeated from the merged unit bshavok/FreeFunction_107ca60.cpp; names as labelled below
-// bhkCollisionFilter, bipedBitfields, layerBitfields, layerCollisionGroups, Function107cb70: from bshavok/FreeFunction_107cb70.h, labelled there
-// Function107ca60: from bshavok/FreeFunction_107ca60.h, labelled there
+// bhkCollisionFilter, bipedBitfields, layerBitfields, layerCollisionGroups, Function107cb70, Function107ca60, COL_LAYER, kCharController, kCameraSphere: from bshavok/FreeFunction_107cb70.h, bshavok/FreeFunction_107ca60.h, bshavok/hkpCollidable_109bec0.h, labelled there
 // SetLayerPairCollisionEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
-// COL_LAYER, kCharController, kCameraSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here by bshavok/hkpCollidable_109bec0.h; every kLayer and kPart enumerator below has the value and, behind its prefix, the name of an enumerator of this enumeration or of BIPED_PART beside it
-// CollisionFilterLayer, CollisionFilterPart, the prefixes kLayer and kPart: GUESS(low)
-// Function107cbd0, FillTable, T, N, a_filter, a_part, a_otherPart, a_layer, a_otherLayer, a_collide, a_table, a_value: GUESS(low)
+// kLayerUnidentified, kLayerStatic, kLayerAnimStatic, kLayerTransparent, kLayerClutter, kLayerWeapon, kLayerProjectile, kLayerSpell, kLayerBiped, kLayerTrees, kLayerProps, kLayerWater, kLayerTrigger, kLayerTerrain, kLayerTrap, kLayerNonCollidable, kLayerCloudTrap, kLayerGround, kLayerPortal, kLayerDebrisSmall, kLayerDebrisLarge, kLayerAcousticSpace, kLayerActorZone, kLayerProjectileZone, kLayerGasTrap, kLayerShellCasting, kLayerTransparentWall, kLayerInvisibleWall, kLayerTransparentSmallAnim, kLayerClutterLarge, kLayerCharController, kLayerStairHelper, kLayerDeadBip, kLayerBipedNoCC, kLayerAvoidBox, kLayerCollisionBox, kLayerCameraSphere, kLayerDoorDetection, kLayerConeProjectile, kLayerCamera, kLayerItemPicker, kLayerLOS, kLayerPathingPick, kLayerUnused0, kLayerUnused1, kLayerSpellExplosion, kLayerDroppingPick: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumerators of COL_LAYER with the prefix kLayer
+// kPartHead, kPartBody, kPartSpine1, kPartSpine2, kPartLUpperArm, kPartLForearm, kPartLHand, kPartLThigh, kPartLCalf, kPartLFoot, kPartRUpperArm, kPartRForearm, kPartRHand, kPartRThigh, kPartRCalf, kPartRFoot, kPartTail, kPartShield, kPartWeapon, kPartPonyTail, kPartWing, kPartChain: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumerators of BIPED_PART with the prefix kPart
+// CollisionFilterLayer, CollisionFilterPart, Function107cbd0, FillTable, T, N, a_filter, a_part, a_otherPart, a_layer, a_otherLayer, a_collide, a_table, a_value: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -105,8 +104,8 @@ inline void FillTable(T (&a_table)[N], int a_value)
     std::memset(a_table, a_value, sizeof(a_table));
 }
 
-// The body of 0x107ca60 from its merged unit. The function below has it inlined.
 // Sets whether two parts of a biped collide with each other; each part keeps a bit for every other part.
+// NOTE: this is 0x107ca60, which bshavok/FreeFunction_107ca60.cpp compares; it is repeated here because that unit keeps the body in its .cpp.
 inline void Function107ca60(bhkCollisionFilter* a_filter, int a_part, int a_otherPart, bool a_collide)
 {
     if (a_collide) {
@@ -119,8 +118,7 @@ inline void Function107ca60(bhkCollisionFilter* a_filter, int a_part, int a_othe
 }
 
 // Sets whether two layers collide with each other; each layer keeps a bit for every other layer.
-// The function below has it both inlined and as a call.
-// NOTE: 0x107cae0 is not listed by this unit; that function is counted in its own unit, not here.
+// NOTE: this is 0x107cae0, which is not compared in this unit.
 inline void SetLayerPairCollisionEnabled(bhkCollisionFilter* a_filter, int a_layer, int a_otherLayer, bool a_collide)  // callee at 0x107cae0
 {
     if (a_collide) {
