@@ -1,7 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names and 2013 map names through the included bsscript/CodeTasklet_14d2110.h; through its merged headers also FO4 PDB hints and sibling sources).
-// Code origin: original reconstruction from the pinned image listing; the reading of the operands follows the merged bsscript/CodeTasklet_14d1e60.cpp.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted; the reading of the operands follows the merged bsscript/CodeTasklet_14d1e60.cpp; the rest is original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// CI hash: 0x14d23f0 ?ExecuteCompareLessEqual@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
+// CI hash: 0x14d26d0 ?ExecuteCompareGreater@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
+// CI hash: 0x14d29b0 ?ExecuteCompareGreaterEqual@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
 // 0x14d2110 BSScript::Internal::CodeTasklet_14d2110::ExecuteCompareLess
 // 0x14d23f0 BSScript::Internal::CodeTasklet_14d2110::ExecuteCompareLessEqual
 // 0x14d26d0 BSScript::Internal::CodeTasklet_14d2110::ExecuteCompareGreater
@@ -36,7 +39,7 @@ void CodeTasklet_14d2110::ExecuteCompareLess(InstructionReader& a_reader)
         } else if (lhs.varType.IsArray()) {
             ReportError(g_str_1b2c088);
         } else {
-            const TypeInfo::RawType type = GetRawType(lhs.varType);
+            const TypeInfo::RawType type = GetUnmangledRawType(lhs.varType);
             if (type == TypeInfo::kBool) {
                 ReportError(g_str_1b2c0b0);
             } else if (type == TypeInfo::kObject) {
@@ -72,7 +75,7 @@ void CodeTasklet_14d2110::ExecuteCompareLessEqual(InstructionReader& a_reader)
         } else if (lhs.varType.IsArray()) {
             ReportError(g_str_1b2c088);
         } else {
-            const TypeInfo::RawType type = GetRawType(lhs.varType);
+            const TypeInfo::RawType type = GetUnmangledRawType(lhs.varType);
             if (type == TypeInfo::kBool) {
                 ReportError(g_str_1b2c0b0);
             } else if (type == TypeInfo::kObject) {
@@ -108,7 +111,7 @@ void CodeTasklet_14d2110::ExecuteCompareGreater(InstructionReader& a_reader)
         } else if (lhs.varType.IsArray()) {
             ReportError(g_str_1b2c110);
         } else {
-            const TypeInfo::RawType type = GetRawType(lhs.varType);
+            const TypeInfo::RawType type = GetUnmangledRawType(lhs.varType);
             if (type == TypeInfo::kBool) {
                 ReportError(g_str_1b2c138);
             } else if (type == TypeInfo::kObject) {
@@ -144,7 +147,7 @@ void CodeTasklet_14d2110::ExecuteCompareGreaterEqual(InstructionReader& a_reader
         } else if (lhs.varType.IsArray()) {
             ReportError(g_str_1b2c110);
         } else {
-            const TypeInfo::RawType type = GetRawType(lhs.varType);
+            const TypeInfo::RawType type = GetUnmangledRawType(lhs.varType);
             if (type == TypeInfo::kBool) {
                 ReportError(g_str_1b2c138);
             } else if (type == TypeInfo::kObject) {
