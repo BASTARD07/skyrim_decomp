@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10b30e0 bhkMoppBvTreeShape::BuildTree
 // CI hash: 0x10b30e0 ?BuildTree@bhkMoppBvTreeShape@@QEAAXPEBVbhkShapeCollection@@_N@Z
+// 0x10b2870 bhkMoppBvTreeShape::bhkMoppBvTreeShape
 // Adapted bodies: none.
 #include "bhkMoppBvTreeShape_10b30e0.h"
 
@@ -17,4 +18,11 @@ void bhkMoppBvTreeShape::BuildTree(const bhkShapeCollection* a_collection, bool 
     settings.unk1E = a_option;
     info.code = BuildCode_10ec6c0(static_cast<hkpShapeCollection*>(a_collection->referencedObject), settings, nullptr);
     Unk_2E(&info);
+}
+
+// Construct the wrapper and populate its tree immediately.
+bhkMoppBvTreeShape::bhkMoppBvTreeShape(const bhkShapeCollection* a_collection, bool a_option)
+{
+    ++objectCount;
+    BuildTree(a_collection, a_option);
 }
