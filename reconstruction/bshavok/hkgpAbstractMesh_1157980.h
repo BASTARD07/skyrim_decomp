@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14182adb0.cpp:131 resembles EdgeIterator::next (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; a comment there credits that copy to the Havok SDK, the blocks adapted here carry no such comment)
 // Adapted bodies: hkgpAbstractMesh::EdgeIterator::next, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkgpAbstractMesh, EdgeIterator, EDGE, VERTEX, TRIANGLE, next, m_edge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ALLOCATOR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ALLOCATOR: GUESS(low)
 #pragma once
 
 // Partial view: the mesh template of Havok; only its walk over the edges is declared. bshavok/hkgpAbstractMesh_11512c0.h and

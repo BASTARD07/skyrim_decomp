@@ -1,18 +1,20 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and names in the 2013 symbol map).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and Fallout 4 PDB names).
 // Code origin: adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141980000_1_o2.cpp:273
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141820000_c_o2.cpp:86 (the convex hull's corners, triangles, edges and walk)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_3_f2.cpp:7 (the corner order: its loop of two tests, there over float positions)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_9_o2.cpp:260 resembles hkReleaseElement (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14182adb0.cpp:52 resembles Vertex::isOrdered (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14182adb0.cpp:52 resembles Vertex::isOrdered (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; a comment there credits that copy to a Havok SDK header, the blocks adapted here carry no such comment)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_9_o2.cpp:67 resembles Edge::Edge, and :78 Edge::next (the block was read while drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141810000_d_o2.cpp:176 resembles Edge::nextIndex, and :177 Edge::prevIndex (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141950000_5_f5.cpp:28 resembles Edge::prev (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141950000_1_f4.cpp:33 resembles Edge::isNaked (the block was read while drafting; CC0-1.0)
-// Adapted bodies: clearHorizon, hkgpConvexHullImpl::Vertex::isOrdered and the helpers of hkgpConvexHullImpl::Edge, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: clearHorizon, hkgpConvexHullImpl::Vertex::isOrdered, Triangle::HullPlane::distance, hkReleaseItem, hkReleaseElement and the helpers of hkgpConvexHullImpl::Edge, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkgpAbstractMeshDefinitions, PoolAllocator, Pool, Item, List, m_data, m_pool, m_items, m_free, m_prev, m_next, m_used, m_firstPool, m_allocator, m_numUsed, m_uid, hkVector4f, m_quad: from bshavok/hkgpAbstractMeshDefinitions_1152240.h, labelled there
-// hkgpConvexHullImpl, clearHorizon, Vertex, Triangle, Edge, isOrdered, nextIndex, prevIndex, next, prev, triangle, index, isValid, isNaked, isMaster, m_source, m_x, m_vertices, m_links, m_triangle, m_index, hkFourTransposedPointsf, HullPlane, distance, m_c, m_d, m_plane, Mesh, m_mesh, m_pid, m_scratch, m_refs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// twin, unlink, m_triangles, m_planeIndex, m_transposed, hkReleaseItem, hkReleaseElement, PoolSize: GUESS(low)
+// hkgpConvexHullImpl, clearHorizon, Vertex, Triangle, Edge, isOrdered, nextIndex, next, prev, triangle, index, isValid, isNaked, isMaster, m_source, m_x, m_vertices, m_links, m_triangle, m_index, hkFourTransposedPointsf, HullPlane, distance, m_c, m_d, m_plane, Mesh, m_mesh, m_pid, m_scratch, m_refs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// m_transposed: from bshavok/hkgpConvexHull_10f3e00.h, labelled there
+// prevIndex, twin, unlink, m_triangles, m_planeIndex, hkReleaseItem, hkReleaseElement, PoolSize: GUESS(low)
 // other, pool, next, previous, T, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_first, a_second, a_triangle, a_index, a_link, a_vertex, a_root, a_horizon, a_allocator, a_list, a_item, unk00, unk50, unk80: GUESS(low)
 #pragma once
@@ -48,7 +50,7 @@ inline void hkReleaseItem(hkgpAbstractMeshDefinitions::PoolAllocator<T, PoolSize
 
 // Takes an element out of its list and gives it back.
 template <class T>
-// hot path: the sibling forces its release of list elements inline too (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141980000_1_o2.cpp, Storage::release)
+// hot path: the hull releases from both of its lists inside the walk that removes faces, so the release is expanded there
 __forceinline void hkReleaseElement(hkgpAbstractMeshDefinitions::List<T>& a_list, T* a_item)
 {
     T* next = a_item->m_next;
@@ -66,7 +68,7 @@ __forceinline void hkReleaseElement(hkgpAbstractMeshDefinitions::List<T>& a_list
 }
 
 // Partial view: the working data of a convex hull, a mesh of triangles over corners with whole-number coordinates.
-// bshavok/hkgpConvexHull_10f35d0.h and _10f36d0.h declare other members of it.
+// bshavok/hkgpConvexHull_10f35d0.h and _10f36d0.h declare other members of it; _10f3e00.h also declares the corner list and m_transposed.
 struct hkgpConvexHullImpl
 {
     // A corner of the hull. bshavok/hkgpConvexHull_10f36d0.h and _10f37c0.h declare parts of it as hkgpConvexHull::Vertex.
@@ -93,7 +95,9 @@ struct hkgpConvexHullImpl
         std::int32_t m_index;    // 34
     };
 
-    // A face of the hull.
+    // A face of the hull. The pool takes 0x70 bytes for a face. The sibling block aligns the pool's item to 16, which the
+    // merged list here does not, so the alignment stands on the face; whether the padding belongs to the face or the item
+    // is not known.
     struct alignas(16) Triangle : public hkgpAbstractMeshDefinitions::List<Triangle>::Item
     {
         // The plane of the face in whole numbers.
@@ -175,7 +179,7 @@ struct hkgpConvexHullImpl
     std::uint8_t                     unk00[0x10];   // 000
     Mesh                             m_mesh;        // 010
     std::uint8_t                     unk50[0x20];   // 050
-    hkArray<hkFourTransposedPointsf> m_transposed;  // 070, the corners in groups of four, built when first needed
+    hkArray<hkFourTransposedPointsf> m_transposed;  // 070, the corners in groups of four, built by bshavok/hkgpConvexHull_10f3e00.cpp
     std::uint8_t                     unk80[0x13C];  // 080
     std::int32_t                     m_pid;         // 1BC, the number of the current pass
 };
