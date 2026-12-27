@@ -2,7 +2,7 @@
 // Code origin: original; the element is written from the pinned image listing, the array comes from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RaceMenuSlider, its members: CRASHLOGGER_PDB(59818@2026.10.24); callback is a block of bytes there
-// unk12C, unk134, a_min, a_max, a_value, a_interval, a_filterFlag, a_type, a_name, a_callback, a_index, a_id, a_unk12C, a_unk134: GUESS(low)
+// SetScale, unk12C, unk134, a_min, a_max, a_value, a_interval, a_filterFlag, a_type, a_name, a_callback, a_index, a_id, a_unk12C, a_unk134: GUESS(low)
 // filterFlag, type: OBSERVED; signed here, as RaceSexMenu::LoadSliders at 0x96d6d0 reads them, unsigned in the CrashLogger PDB
 #pragma once
 
@@ -16,12 +16,17 @@
 // One slider of the race menu. The compared function is called by RaceSexMenu::LoadSliders at 0x96d6d0, which fills the members.
 struct RaceMenuSlider
 {
-    // Copies the name of the callback, then takes over the four numbers of the scale.
-    // NOTE: original sets the four numbers to 0 first, and to the values handed in only after the copy.
-    RaceMenuSlider(float a_min, float a_max, float a_value, float a_interval, std::int32_t a_filterFlag, std::int32_t a_type, const char* a_name, const char* a_callback, std::uint32_t a_index, std::uint32_t a_id, std::uint32_t a_unk12C, bool a_unk134) :
+    // A slider of one tab and type, with its scale, its texts and its numbers. The callback is a copy of the name handed in.
+    RaceMenuSlider(std::int32_t a_filterFlag, std::int32_t a_type, float a_min, float a_max, float a_value, float a_interval, const char* a_name, const char* a_callback, std::uint32_t a_index, std::uint32_t a_id, std::uint32_t a_unk12C, bool a_unk134) :
         filterFlag(a_filterFlag), type(a_type), name(a_name), index(a_index), id(a_id), unk12C(a_unk12C), unk134(a_unk134)
     {
         strcpy_s(callback, sizeof(callback), a_callback);
+        SetScale(a_min, a_max, a_value, a_interval);
+    }
+
+    // Sets the range of the slider, its position and the size of a step; all four are 0 before.
+    void SetScale(float a_min, float a_max, float a_value, float a_interval)
+    {
         min = a_min;
         max = a_max;
         value = a_value;

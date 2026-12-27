@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h) and RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h)
+// Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h), RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h) and DestructItems (0x905220 in bsscaleform/FreeFunction_905220.cpp)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fce50.cpp:874 resembles Iterator::operator* (CC0-1.0, not opened while drafting; short helper, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b19c80.cpp:163 resembles Iterator::operator++ (CC0-1.0, not opened while drafting; short helper, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:446 resembles TESRace::GetHairColors (CC0-1.0, not opened while drafting; short helper, nothing adapted)
@@ -53,7 +53,7 @@ class TESTexture;
 // NOTE: for script values this is 0x905220, which bsscaleform/FreeFunction_905220.cpp compares; it is repeated here because
 // IMenu_945050.h has no body for it.
 template <class T>
-void DestructItems(T* a_items, std::size_t a_count)
+inline void DestructItems(T* a_items, std::size_t a_count)
 {
     a_items += a_count - 1;
     for (std::size_t i = 0; i < a_count; ++i) {
@@ -203,7 +203,7 @@ static_assert(offsetof(TintMask, alpha) == 0x0C, "TintMask::alpha offset");
 struct FaceRelatedData
 {
     std::uint8_t            unk00[0x80];  // 00
-    std::uint32_t           numFlagsSet[4];   // 80
+    std::uint32_t           numFlagsSet[4];   // 80, the community name; the menu takes them for the numbers of presets
     BSTArray<TintAsset*, BSTArrayHeapAllocator>*   tintMasks;           // 90
     BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>*  faceDetailsTextureSets;  // 98
     BGSTextureSet*          defaultFaceDetailsTextureSet;  // A0
@@ -353,7 +353,7 @@ public:
     std::int32_t GetFacePart(std::int32_t a_index) const;  // callee at 0x3bf400
     void Function3bfe40(NiColor* a_color, TintMask* a_mask, bool a_first, bool a_second);  // callee at 0x3bfe40
 
-    // One morph of the face; 0 when it was never set.
+    // One morph of the face; 0 when it was never set (a guess: FLT_MAX is taken to stand for that).
     float GetMorph(std::uint32_t a_index) const
     {
         const float value = GetFaceMorph(a_index);

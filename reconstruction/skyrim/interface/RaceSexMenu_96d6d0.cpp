@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h) and RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h)
-// Adapted bodies: RaceMenuArray::Iterator, RaceMenuArray::Clear and the tint lookup of TESRace, all in the header; the line above names the merged units
+// Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h), RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h) and DestructItems (0x905220 in bsscaleform/FreeFunction_905220.cpp)
+// Adapted bodies: RaceMenuArray::Iterator, RaceMenuArray::Clear, DestructItems and the tint lookup of TESRace, all in the header; the line above names the merged units
 // 0x96d6d0 RaceSexMenu::LoadSliders
 // 0x9713a0 RaceSexMenu::GetTintValues
 // CI hash: 0x96d6d0 ?LoadSliders@RaceSexMenu@@QEAAXPEAVTESNPC@@_N@Z
@@ -97,17 +97,17 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
         const std::uint32_t last = face && face->presetNPCs ? face->presetNPCs->QSize() - 1 : 0;
         // The preset faces of the race. With an actor the choice made before stays, without one it starts at the first.
         sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-            RaceMenuSlider(0.0f, static_cast<float>(last), headPreset, 1.0f, kTabBody, kHeadPreset, sRSMHeadPresets_20ade60.data.s, g_changeHeadPresetName197ef88, 0, id++, 0, false));
+            RaceMenuSlider(kTabBody, kHeadPreset, 0.0f, static_cast<float>(last), headPreset, 1.0f, sRSMHeadPresets_20ade60.data.s, g_changeHeadPresetName197ef88, 0, id++, 0, false));
         headPresetSlider = Sliders().QSize() - 1;
         // NOTE: original asks for the actor a second time here instead of keeping the answer above.
         Sliders()[headPresetSlider].currentValue = a_npc ? current : 0.0f;
         // The tone of the skin.
         GetTintValues(npc, TintMask::kSkinTone, &value, &color);
         sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-            RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kSkinTone) - 1), color, 1.0f, kTabBody, kTintingMask, sRSMSkinColor_20ae1c0.data.s, g_changeTintingMaskName197efb8, TintMask::kSkinTone, id++, 0, false));
+            RaceMenuSlider(kTabBody, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kSkinTone) - 1), color, 1.0f, sRSMSkinColor_20ae1c0.data.s, g_changeTintingMaskName197efb8, TintMask::kSkinTone, id++, 0, false));
         // The weight of the body, which the actor keeps from 0 to 100.
         sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-            RaceMenuSlider(0.0f, 1.0f, npc->weight * 0.01f, 0.1f, kTabBody, kWeight, sRSMWeight_20ade30.data.s, g_changeWeightName197ef28, 0, id++, 0, false));
+            RaceMenuSlider(kTabBody, kWeight, 0.0f, 1.0f, npc->weight * 0.01f, 0.1f, sRSMWeight_20ade30.data.s, g_changeWeightName197ef28, 0, id++, 0, false));
         // The detail texture of the face: the actor's own, else the default of the race; -1 when there is none.
         float lastDetail = -1.0f;
         if (const std::uint32_t details = race->GetNumFaceDetails(sex)) {
@@ -122,36 +122,36 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
             }
         }
         sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-            RaceMenuSlider(0.0f, lastDetail, detail, 1.0f, kTabHead, kFaceDetails, sRSMComplexion_20af168.data.s, g_changeFaceDetailsName197ef38, 0, id++, 0, false));
+            RaceMenuSlider(kTabHead, kFaceDetails, 0.0f, lastDetail, detail, 1.0f, sRSMComplexion_20af168.data.s, g_changeFaceDetailsName197ef38, 0, id++, 0, false));
         // Dirt on the face and its colour: two sliders, each knows the place of the other.
         {
             const float maxColor = MaxPlayerColor(TintMask::kDirt);
             GetTintValues(npc, TintMask::kDirt, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, static_cast<float>(g_player3230778->GetNumTints(TintMask::kDirt) - 1), value, 1.0f, kTabHead, kMask, sRSMDirt_20af198.data.s, g_changeMaskName197efd0, TintMask::kDirt, id++, Sliders().QSize() + 1, false));
+                RaceMenuSlider(kTabHead, kMask, -1.0f, static_cast<float>(g_player3230778->GetNumTints(TintMask::kDirt) - 1), value, 1.0f, sRSMDirt_20af198.data.s, g_changeMaskName197efd0, TintMask::kDirt, id++, Sliders().QSize() + 1, false));
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(1.0f, maxColor, color, 1.0f, kTabHead, kMaskColor, sRSMDirtColor_20af1b0.data.s, g_changeMaskColorName197efe0, TintMask::kDirt, id++, Sliders().QSize() - 1, false));
+                RaceMenuSlider(kTabHead, kMaskColor, 1.0f, maxColor, color, 1.0f, sRSMDirtColor_20af1b0.data.s, g_changeMaskColorName197efe0, TintMask::kDirt, id++, Sliders().QSize() - 1, false));
         }
         // The scars that the race offers.
         {
             const std::uint32_t selected = FindPart(BGSHeadPart::kScar, parts);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(headParts[BGSHeadPart::kScar].QSize() - 1), static_cast<float>(selected), 1.0f, kTabHead, kHeadPart, sRSMScars_20adf68.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kScar, id++, 0, false));
+                RaceMenuSlider(kTabHead, kHeadPart, 0.0f, static_cast<float>(headParts[BGSHeadPart::kScar].QSize() - 1), static_cast<float>(selected), 1.0f, sRSMScars_20adf68.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kScar, id++, 0, false));
         }
         // War paint and its colour, a pair like the dirt.
         {
             const float maxColor = MaxPlayerColor(TintMask::kWarPaint);
             GetTintValues(npc, TintMask::kWarPaint, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, static_cast<float>(g_player3230778->GetNumTints(TintMask::kWarPaint) - 1), value, 1.0f, kTabHead, kMask, sRSMPaint_20adf80.data.s, g_changeMaskName197efd0, TintMask::kWarPaint, id++, Sliders().QSize() + 1, false));
+                RaceMenuSlider(kTabHead, kMask, -1.0f, static_cast<float>(g_player3230778->GetNumTints(TintMask::kWarPaint) - 1), value, 1.0f, sRSMPaint_20adf80.data.s, g_changeMaskName197efd0, TintMask::kWarPaint, id++, Sliders().QSize() + 1, false));
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(1.0f, maxColor, color, 1.0f, kTabHead, kMaskColor, sRSMPaintColor_20af150.data.s, g_changeMaskColorName197efe0, TintMask::kWarPaint, id++, Sliders().QSize() - 1, false));
+                RaceMenuSlider(kTabHead, kMaskColor, 1.0f, maxColor, color, 1.0f, sRSMPaintColor_20af150.data.s, g_changeMaskColorName197efe0, TintMask::kWarPaint, id++, Sliders().QSize() - 1, false));
         }
         // The hair styles.
         {
             const std::uint32_t selected = FindPart(BGSHeadPart::kHair, parts);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(headParts[BGSHeadPart::kHair].QSize() - 1), static_cast<float>(selected), 1.0f, kTabHair, kHeadPart, sRSMHairPresets_20adf08.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kHair, id++, 0, false));
+                RaceMenuSlider(kTabHair, kHeadPart, 0.0f, static_cast<float>(headParts[BGSHeadPart::kHair].QSize() - 1), static_cast<float>(selected), 1.0f, sRSMHairPresets_20adf08.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kHair, id++, 0, false));
         }
         // Facial hair, when there is more than one to choose from.
         {
@@ -159,7 +159,7 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
             if (count > 1.0f) {
                 const std::uint32_t selected = FindPart(BGSHeadPart::kFacialHair, parts);
                 sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                    RaceMenuSlider(0.0f, count - 1.0f, static_cast<float>(selected), 1.0f, kTabHair, kHeadPart, sRSMFacialHairPresets_20adf38.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kFacialHair, id++, 0, false));
+                    RaceMenuSlider(kTabHair, kHeadPart, 0.0f, count - 1.0f, static_cast<float>(selected), 1.0f, sRSMFacialHairPresets_20adf38.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kFacialHair, id++, 0, false));
             }
         }
         // The place of the actor's hair colour among those of the race; the first when it is not there.
@@ -175,56 +175,56 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
         }
         if (race->GetHairColors(sex)) {
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->GetHairColors(sex)->QSize() - 1), hair, 1.0f, kTabHair, kHairColorPreset, sRSMHairColorPresets_20adf20.data.s, g_changeHairColorPresetName197efa0, 0, id++, 0, false));
+                RaceMenuSlider(kTabHair, kHairColorPreset, 0.0f, static_cast<float>(race->GetHairColors(sex)->QSize() - 1), hair, 1.0f, sRSMHairColorPresets_20adf20.data.s, g_changeHairColorPresetName197efa0, 0, id++, 0, false));
         }
         // The shape of the eyes, one of the race's presets.
         {
             const std::uint32_t preset = npc->GetFacePart(TESNPC::FaceData::Parts::kEyes);
             const float chosen = !a_npc && preset == 0xFFFFFFFF ? 0.0f : static_cast<float>(preset);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountPresets(sex, TESNPC::FaceData::Parts::kEyes) - 1), chosen, 1.0f, kTabEyes, kPreset, sRSMEyeTypes_20adea8.data.s, g_changePresetName197ef78, TESNPC::FaceData::Parts::kEyes, id++, 0, false));
+                RaceMenuSlider(kTabEyes, kPreset, 0.0f, static_cast<float>(race->CountPresets(sex, TESNPC::FaceData::Parts::kEyes) - 1), chosen, 1.0f, sRSMEyeTypes_20adea8.data.s, g_changePresetName197ef78, TESNPC::FaceData::Parts::kEyes, id++, 0, false));
         }
         // The colour of the eyes, which is a head part.
         {
             const std::uint32_t selected = FindPart(BGSHeadPart::kEyes, parts);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(headParts[BGSHeadPart::kEyes].QSize() - 1), static_cast<float>(selected), 1.0f, kTabEyes, kHeadPart, sRSMEyeColor_20adec0.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kEyes, id++, 0, false));
+                RaceMenuSlider(kTabEyes, kHeadPart, 0.0f, static_cast<float>(headParts[BGSHeadPart::kEyes].QSize() - 1), static_cast<float>(selected), 1.0f, sRSMEyeColor_20adec0.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kEyes, id++, 0, false));
         }
         // How high the eyes stand.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kEyes_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabEyes, kDoubleMorph, sRSMEyeHeight_20ae058.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kEyes_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabEyes, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMEyeHeight_20ae058.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kEyes_UpDown, id++, 0, true));
         }
         // How far the eyes stand apart.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kEyes_InOut);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabEyes, kDoubleMorph, sRSMEyeWidth_20ae040.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kEyes_InOut, id++, 0, true));
+                RaceMenuSlider(kTabEyes, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMEyeWidth_20ae040.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kEyes_InOut, id++, 0, true));
         }
         // How deep the eyes lie.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kEyes_ForwardBack);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabEyes, kDoubleMorph, sRSMEyeDepth_20ae130.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kEyes_ForwardBack, id++, 0, true));
+                RaceMenuSlider(kTabEyes, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMEyeDepth_20ae130.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kEyes_ForwardBack, id++, 0, true));
         }
         // The colour of the eyeliner.
         {
             GetTintValues(npc, TintMask::kEyeliner, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kEyeliner) - 1), color, 1.0f, kTabEyes, kTintingMask, sRSMEyelinerColor_20ae178.data.s, g_changeTintingMaskName197efb8, TintMask::kEyeliner, id++, 0, false));
+                RaceMenuSlider(kTabEyes, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kEyeliner) - 1), color, 1.0f, sRSMEyelinerColor_20ae178.data.s, g_changeTintingMaskName197efb8, TintMask::kEyeliner, id++, 0, false));
         }
         // The colour above the eyes.
         {
             GetTintValues(npc, TintMask::kUpperEyeSocket, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kUpperEyeSocket) - 1), color, 1.0f, kTabEyes, kTintingMask, sRSMEyeSocketUpperColor_20ae190.data.s, g_changeTintingMaskName197efb8, TintMask::kUpperEyeSocket, id++, 0, false));
+                RaceMenuSlider(kTabEyes, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kUpperEyeSocket) - 1), color, 1.0f, sRSMEyeSocketUpperColor_20ae190.data.s, g_changeTintingMaskName197efb8, TintMask::kUpperEyeSocket, id++, 0, false));
         }
         // The colour below the eyes.
         {
             GetTintValues(npc, TintMask::kLowerEyeSocket, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kLowerEyeSocket) - 1), color, 1.0f, kTabEyes, kTintingMask, sRSMEyeSocketLowerColor_20ae1a8.data.s, g_changeTintingMaskName197efb8, TintMask::kLowerEyeSocket, id++, 0, false));
+                RaceMenuSlider(kTabEyes, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kLowerEyeSocket) - 1), color, 1.0f, sRSMEyeSocketLowerColor_20ae1a8.data.s, g_changeTintingMaskName197efb8, TintMask::kLowerEyeSocket, id++, 0, false));
         }
         // The eyebrows, when there is more than one kind.
         {
@@ -232,160 +232,160 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
             if (count > 1.0f) {
                 const std::uint32_t selected = FindPart(BGSHeadPart::kEyebrows, parts);
                 sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                    RaceMenuSlider(0.0f, count - 1.0f, static_cast<float>(selected), 1.0f, kTabBrow, kHeadPart, sRSMBrowTypes_20aded8.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kEyebrows, id++, 0, false));
+                    RaceMenuSlider(kTabBrow, kHeadPart, 0.0f, count - 1.0f, static_cast<float>(selected), 1.0f, sRSMBrowTypes_20aded8.data.s, g_changeHeadPartName197ee40, BGSHeadPart::kEyebrows, id++, 0, false));
             }
         }
         // How high the brows stand.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kBrows_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabBrow, kDoubleMorph, sRSMBrowHeight_20ae070.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kBrows_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabBrow, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMBrowHeight_20ae070.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kBrows_UpDown, id++, 0, true));
         }
         // How far the brows stand apart.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kBrows_InOut);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabBrow, kDoubleMorph, sRSMBrowWidth_20ae088.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kBrows_InOut, id++, 0, true));
+                RaceMenuSlider(kTabBrow, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMBrowWidth_20ae088.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kBrows_InOut, id++, 0, true));
         }
         // How far the brows stand out.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kBrows_ForwardBack);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabBrow, kDoubleMorph, sRSMBrowForward_20ae0a0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kBrows_ForwardBack, id++, 0, true));
+                RaceMenuSlider(kTabBrow, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMBrowForward_20ae0a0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kBrows_ForwardBack, id++, 0, true));
         }
         // The shape of the nose, one of the race's presets.
         {
             const std::uint32_t preset = npc->GetFacePart(TESNPC::FaceData::Parts::kNose);
             const float chosen = !a_npc && preset == 0xFFFFFFFF ? 0.0f : static_cast<float>(preset);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountPresets(sex, TESNPC::FaceData::Parts::kNose) - 1), chosen, 1.0f, kTabFace, kPreset, sRSMNoseTypes_20ade90.data.s, g_changePresetName197ef78, TESNPC::FaceData::Parts::kNose, id++, 0, false));
+                RaceMenuSlider(kTabFace, kPreset, 0.0f, static_cast<float>(race->CountPresets(sex, TESNPC::FaceData::Parts::kNose) - 1), chosen, 1.0f, sRSMNoseTypes_20ade90.data.s, g_changePresetName197ef78, TESNPC::FaceData::Parts::kNose, id++, 0, false));
         }
         // How high the nose stands.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kNose_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMNoseHeight_20adfb0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kNose_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMNoseHeight_20adfb0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kNose_UpDown, id++, 0, true));
         }
         // How long the nose is.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kNose_LongShort);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMNoseLength_20adf98.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kNose_LongShort, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMNoseLength_20adf98.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kNose_LongShort, id++, 0, true));
         }
         // How wide the jaw is.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kJaw_NarrowWide);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMJawWidth_20adfc8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kJaw_NarrowWide, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMJawWidth_20adfc8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kJaw_NarrowWide, id++, 0, true));
         }
         // How high the jaw stands.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kJaw_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMJawHeight_20adfe0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kJaw_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMJawHeight_20adfe0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kJaw_UpDown, id++, 0, true));
         }
         // How far the jaw stands out.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kJaw_ForwardBack);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMJawForward_20adff8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kJaw_ForwardBack, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMJawForward_20adff8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kJaw_ForwardBack, id++, 0, true));
         }
         // How high the cheekbones stand.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kCheeks_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMCheekboneHeight_20ae010.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kCheeks_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMCheekboneHeight_20ae010.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kCheeks_UpDown, id++, 0, true));
         }
         // How wide the cheekbones are.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kCheeks_ForwardBack);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabFace, kDoubleMorph, sRSMCheekboneWidth_20ae028.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kCheeks_ForwardBack, id++, 0, true));
+                RaceMenuSlider(kTabFace, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMCheekboneWidth_20ae028.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kCheeks_ForwardBack, id++, 0, true));
         }
         // The colour of the cheeks.
         {
             GetTintValues(npc, TintMask::kCheeks, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kCheeks) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMCheekColor_20ae160.data.s, g_changeTintingMaskName197efb8, TintMask::kCheeks, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kCheeks) - 1), color, 1.0f, sRSMCheekColor_20ae160.data.s, g_changeTintingMaskName197efb8, TintMask::kCheeks, id++, 0, false));
         }
         // The colour of the lines beside the mouth.
         {
             GetTintValues(npc, TintMask::kFrownLines, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kFrownLines) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMLaughLines_20af1c8.data.s, g_changeTintingMaskName197efb8, TintMask::kFrownLines, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kFrownLines) - 1), color, 1.0f, sRSMLaughLines_20af1c8.data.s, g_changeTintingMaskName197efb8, TintMask::kFrownLines, id++, 0, false));
         }
         // The colour of the lower cheeks.
         {
             GetTintValues(npc, TintMask::kLowerCheeks, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kLowerCheeks) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMCheekColorLower_20af1e0.data.s, g_changeTintingMaskName197efb8, TintMask::kLowerCheeks, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kLowerCheeks) - 1), color, 1.0f, sRSMCheekColorLower_20af1e0.data.s, g_changeTintingMaskName197efb8, TintMask::kLowerCheeks, id++, 0, false));
         }
         // The colour of the nose.
         {
             GetTintValues(npc, TintMask::kNose, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kNose) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMNoseColor_20af1f8.data.s, g_changeTintingMaskName197efb8, TintMask::kNose, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kNose) - 1), color, 1.0f, sRSMNoseColor_20af1f8.data.s, g_changeTintingMaskName197efb8, TintMask::kNose, id++, 0, false));
         }
         // The colour of the chin.
         {
             GetTintValues(npc, TintMask::kChin, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kChin) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMChinColor_20af210.data.s, g_changeTintingMaskName197efb8, TintMask::kChin, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kChin) - 1), color, 1.0f, sRSMChinColor_20af210.data.s, g_changeTintingMaskName197efb8, TintMask::kChin, id++, 0, false));
         }
         // The colour of the neck.
         {
             GetTintValues(npc, TintMask::kNeck, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kNeck) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMNeckColor_20af228.data.s, g_changeTintingMaskName197efb8, TintMask::kNeck, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kNeck) - 1), color, 1.0f, sRSMNeckColor_20af228.data.s, g_changeTintingMaskName197efb8, TintMask::kNeck, id++, 0, false));
         }
         // The colour of the forehead.
         {
             GetTintValues(npc, TintMask::kForehead, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kForehead) - 1), color, 1.0f, kTabFace, kTintingMask, sRSMForeheadColor_20af240.data.s, g_changeTintingMaskName197efb8, TintMask::kForehead, id++, 0, false));
+                RaceMenuSlider(kTabFace, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kForehead) - 1), color, 1.0f, sRSMForeheadColor_20af240.data.s, g_changeTintingMaskName197efb8, TintMask::kForehead, id++, 0, false));
         }
         // The shape of the mouth, one of the race's presets.
         {
             const std::uint32_t preset = npc->GetFacePart(TESNPC::FaceData::Parts::kMouth);
             const float chosen = !a_npc && preset == 0xFFFFFFFF ? 0.0f : static_cast<float>(preset);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountPresets(sex, TESNPC::FaceData::Parts::kMouth) - 1), chosen, 1.0f, kTabMouth, kPreset, sRSMMouthTypes_20adef0.data.s, g_changePresetName197ef78, TESNPC::FaceData::Parts::kMouth, id++, 0, false));
+                RaceMenuSlider(kTabMouth, kPreset, 0.0f, static_cast<float>(race->CountPresets(sex, TESNPC::FaceData::Parts::kMouth) - 1), chosen, 1.0f, sRSMMouthTypes_20adef0.data.s, g_changePresetName197ef78, TESNPC::FaceData::Parts::kMouth, id++, 0, false));
         }
         // How high the mouth stands.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kLips_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabMouth, kDoubleMorph, sRSMMouthHeight_20ae0b8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kLips_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabMouth, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMMouthHeight_20ae0b8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kLips_UpDown, id++, 0, true));
         }
         // How far the mouth stands out.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kLips_InOut);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabMouth, kDoubleMorph, sRSMMouthForward_20ae0d0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kLips_InOut, id++, 0, true));
+                RaceMenuSlider(kTabMouth, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMMouthForward_20ae0d0.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kLips_InOut, id++, 0, true));
         }
         // How wide the chin is.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kChin_NarrowWide);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabMouth, kDoubleMorph, sRSMChinWidth_20ae0e8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kChin_NarrowWide, id++, 0, true));
+                RaceMenuSlider(kTabMouth, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMChinWidth_20ae0e8.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kChin_NarrowWide, id++, 0, true));
         }
         // How long the chin is.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kChin_UpDown);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabMouth, kDoubleMorph, sRSMChinLength_20ae100.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kChin_UpDown, id++, 0, true));
+                RaceMenuSlider(kTabMouth, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMChinLength_20ae100.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kChin_UpDown, id++, 0, true));
         }
         // How far the chin stands out.
         {
             const float morph = npc->GetMorph(TESNPC::FaceData::Morphs::kChin_UnderbiteOverbite);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(-1.0f, 1.0f, morph, 0.1f, kTabMouth, kDoubleMorph, sRSMChinForward_20ae118.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kChin_UnderbiteOverbite, id++, 0, true));
+                RaceMenuSlider(kTabMouth, kDoubleMorph, -1.0f, 1.0f, morph, 0.1f, sRSMChinForward_20ae118.data.s, g_changeDoubleMorphName197ef60, TESNPC::FaceData::Morphs::kChin_UnderbiteOverbite, id++, 0, true));
         }
         // The colour of the lips.
         {
             GetTintValues(npc, TintMask::kLips, &value, &color);
             sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
-                RaceMenuSlider(0.0f, static_cast<float>(race->CountTints(sex, TintMask::kLips) - 1), color, 1.0f, kTabMouth, kTintingMask, sRSMLipColor_20ae148.data.s, g_changeTintingMaskName197efb8, TintMask::kLips, id++, 0, false));
+                RaceMenuSlider(kTabMouth, kTintingMask, 0.0f, static_cast<float>(race->CountTints(sex, TintMask::kLips) - 1), color, 1.0f, sRSMLipColor_20ae148.data.s, g_changeTintingMaskName197efb8, TintMask::kLips, id++, 0, false));
         }
     }
     // Every slider goes to the movie with eight values; then its value is applied to the player.
@@ -403,7 +403,7 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
         switch (Sliders()[i].type) {
         case kHeadPart:
         {
-            // The two parts that change places are of no use here.
+            // The call hands back the part chosen before and the one chosen now; neither is needed here.
             BGSHeadPart* oldPart;
             BGSHeadPart* newPart;
             ApplyHeadPartVariant(static_cast<std::uint32_t>(value), i, &oldPart, &newPart);
@@ -455,7 +455,7 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
     FxDelegate::Invoke(uiMovie.get(), g_setOptionSlidersName197f0b8, args);
 }
 
-// Finds what two sliders of a kind show: which mask of a kind the actor wears and which of its colours, both counted from 0; -1 and 0 when none fits.
+// Finds what two sliders of a kind show: which mask of the kind the actor wears, counted from 0, and the place of its colour in the list of that mask; -1 and 0 when none fits.
 // The player is asked for its masks, another actor for its tint layers; who has none has the default colour.
 void RaceSexMenu::GetTintValues(TESNPC* a_npc, std::uint32_t a_type, float* a_value, float* a_color)
 {
@@ -481,6 +481,7 @@ void RaceSexMenu::GetTintValues(TESNPC* a_npc, std::uint32_t a_type, float* a_va
             color = asset->GetDefaultColor();
             value = asset->GetDefaultValue();
         }
+        // NOTE: original starts with the second colour, so a mask in its first colour counts as not worn.
         for (std::uint32_t i = 1; !found && i < asset->presets.colors.QSize(); ++i) {
             if (asset->presets.colors[i]->color == color && asset->presets.defaultValues[i] == value) {
                 found = true;
