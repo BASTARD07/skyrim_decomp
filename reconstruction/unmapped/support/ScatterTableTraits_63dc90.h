@@ -1,9 +1,10 @@
 // Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: adapted from the shared template in reconstruction/bscore/BSTScatterTable.h and checked against the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // ScatterTableTraits_63dc90, GrowScatterTable, arTable: GUESS(low); stand-ins, the original names are not known
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 // ScatterTableTraits_1589f40: from unmapped/support/ScatterTableTraits_1589f40.h, labelled there
+// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash, Allocate, Free, GetKey, GetNewEntry, HashOf, kFirstSize, kStorage, pNext, pSentinel, pTable, uiFree, uiLastFree, uiSize: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: GrowScatterTable from BSTScatterTable<Traits>::Rehash in reconstruction/bscore/BSTScatterTable.h
 // pDest, pEntries, pEntry, pFree, pIdeal, pInit, pNewTable, pOldTable, uiHash, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -24,9 +25,10 @@ struct ScatterTableTraits_63dc90
     typedef ScatterTableHeapStorage<EntryType> StorageType;
 };
 
-// Grows the table and puts its entries into the new block: the work of BSTScatterTable<Traits>::Rehash, which does not
-// reproduce the functions of these two tables. Here the loop that clears the new block counts the new size itself down;
-// Rehash counts down a copy of it.
+// Grows the table and puts its entries into the new block: the work of BSTScatterTable<Traits>::Rehash, written again for
+// the two tables that hash a 32-bit number as the number itself. One thing differs: the loop that clears the new block
+// counts the new size itself down, where Rehash counts down a copy of it. A programmer had a reason to do so: the table
+// already holds the size in uiSize, so the local is not needed after the loop. The shared template is left as it is.
 template <class Traits>
 void GrowScatterTable(BSTScatterTable<Traits>& arTable)
 {

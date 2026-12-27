@@ -1,6 +1,6 @@
 // Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: adapted from the shared template in reconstruction/bscore/BSTScatterTable.h and checked against the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: GrowScatterTable from BSTScatterTable<Traits>::Rehash in reconstruction/bscore/BSTScatterTable.h
 // 0x158a210 GrowScatterTable<ScatterTableTraits_1589f40>
 // 0x63dc90 GrowScatterTable<ScatterTableTraits_63dc90>

@@ -5,6 +5,10 @@
 // BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::Add, ExtraDataList::AddExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // list, writerOwner, readerCount, held, owner, record: GUESS(low)
+// ExtraDataList::GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::Function172460, ArrowModel, a_model, a_projectile, type: GUESS(low) STANDIN
+// ArrowProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI STANDIN; declared only
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared only
 #pragma once
 
 #include <cstddef>

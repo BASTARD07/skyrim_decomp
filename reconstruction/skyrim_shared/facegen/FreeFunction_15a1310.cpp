@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x15a1310 Function15a1310
 // CI hash: 0x15a1310 ?Function15a1310@@YA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAI1AEAV?$FR2MatrixVTC@M@@222@Z
-// Labels: FreeFunction_15a1310.h.
+// Labels: in the header.
 // Adapted bodies: Function15a1310 follows Function15a19e0 in FaceGenCoordinateFile_15a1240.cpp of this repository.
 #include "FreeFunction_15a1310.h"
 

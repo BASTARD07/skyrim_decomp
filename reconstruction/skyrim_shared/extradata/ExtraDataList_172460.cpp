@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; project headers with community declarations; through skyrim_shared/extradata/ExtraDataList_17e0e0.h, unmapped/support/ExtraAttachedArrows3D_17b0d0.h, bscore/AutoMemContext.h, the sources they name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSWriteLockGuard, _lock, ExtraDataList::GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // 0x172460 ExtraDataList::Function172460
 // CI hash: 0x172460 ?Function172460@ExtraDataList@@QEAAXAEBV?$NiPointer@VArrowModel@@@@PEAVArrowProjectile@@@Z
-// Labels: ExtraDataList_172460.h.
+// Labels: in the header.
 // Adapted bodies: none
 #include "ExtraDataList_172460.h"
 

@@ -2,7 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList::Function172460, a_model, a_projectile, kAttachedArrows3DType, g_arrowSlotCount_2077090, kExtraDataContext, record: GUESS(low)
-// ArrowModel, ArrowProjectile, BSWriteLockGuard: from skyrim_shared/extradata/ExtraDataList_17e0e0.h, labelled there
+// ArrowModel, ArrowProjectile, ExtraDataList, Add: from skyrim_shared/extradata/ExtraDataList_17e0e0.h, labelled there
+// BSWriteLockGuard, _lock, ExtraDataList::GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, get: from gamebryo/nimain/NiPointer.h, labelled there
+// memoryContext, guard: GUESS(low)
 // ExtraAttachedArrows3D, Function18a010: from unmapped/support/ExtraAttachedArrows3D_17b0d0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once

@@ -4,9 +4,10 @@
 // NativeFunction0<TESObjectARMO, float>, NativeFunction0<TESObjectLIGH, float>: EXE_RTTI; the template and its arguments, as the run-time type information records them
 // TESObjectLIGH: EXE_RTTI STANDIN; holds only the script type id UnpackObject asks for
 // FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Stub, stub, stack, callback, success, base, value, result: GUESS(low); as in NativeFunction0_a0e710.h
+// Base, Stub, stub, stack, callback, success, base, value, result: GUESS(low); as in NativeFunction0_a0e710.h
 // IVirtualMachine, PackObject, UnpackObject, VMTypeID: from bsscript/IVirtualMachine.h, labelled there
 // TESObjectARMO: from bsscript/TESObjectARMO_a0a020.h, labelled there
+// BSScript, NativeFunctionBase, MarshallAndDispatch, Stack, StackFrame, Variable, parent, GetPageForFrame: from bsscript/NativeFunctionBase.h, labelled there
 // Adapted bodies: NativeFunction0::MarshallAndDispatch, from the same function in reconstruction/bsscript/NativeFunction0_a0e710.h
 // a_base, a_baseValue, a_frame, a_resultValue, a_stackID, a_vm: GUESS(low) STANDIN; placeholder names
 #pragma once

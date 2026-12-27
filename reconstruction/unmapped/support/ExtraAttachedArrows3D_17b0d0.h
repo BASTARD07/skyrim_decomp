@@ -7,6 +7,9 @@
 // BSTArray, BSTArrayHeapAllocator, NiPointer, NiRefObject: from the included headers, labelled there
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only its counted base matters here
 // a_count: GUESS(low)
+// ExtraAttachedArrows3D::Function18a010, ArrowModel, a_model, a_projectile, a_size: GUESS(low) STANDIN
+// ArrowProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI STANDIN; declared only
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, MIT)
 // Community source: powerof3/CommonLibSSE@654e55f src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, GPL-3.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:2473 resembles BSExtraData::BSExtraData (origin check, CC0-1.0)
