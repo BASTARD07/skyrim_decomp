@@ -4,7 +4,7 @@
 // 0x89be60 Function89be60
 // CI hash: 0x89be60 ?Function89be60@@YAPEAVFlankDistantPath89be60@@PEAUOwner8c1190@@PEBUSpan89be60@@PEBUGoal89be60@@PEBUWhere89be60@@I@Z
 // Labels: FreeFunction_89be60.h.
-// Adapted bodies: none.
+// Adapted bodies: Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp.
 #include "FreeFunction_89be60.h"
 
 // 0x89be60

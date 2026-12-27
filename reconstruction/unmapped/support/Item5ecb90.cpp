@@ -1,11 +1,12 @@
-// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a sibling resemblance found by the origin check).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x5ecb90 Item5ecb90::Load
 // CI hash: 0x5ecb90 ?Load@Item5ecb90@@QEAAXPEAUInput@RecordList@@@Z
-// Labels: DialogueItem_5ecb90.h.
-// Adapted bodies: none.
-#include "DialogueItem_5ecb90.h"
+// Labels: Item5ecb90.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 resembles ReadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: Item5ecb90::LineAt and Item5ecb90::Load follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 (CC0-1.0)
+#include "Item5ecb90.h"
 
 // 0x5ecb90
 // Restores the lines, the current line and the four forms.

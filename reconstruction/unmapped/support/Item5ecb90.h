@@ -1,10 +1,11 @@
-// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a sibling resemblance found by the origin check).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // RecordList, Input, ReadCount, ReadData, kNoSelection, MemoryManager, Obj5ecff0, BSSimpleList: from RecordList_5ec1e0.h and Obj5ecff0.h, labelled there
 // TESForm, TESObjectREFR, TESQuest, TESTopic, TESTopicInfo: from skyrim_shared/saveload/SavedFormData_633120.h, labelled there
 // Item5ecb90, Line5ecb90, ReadForm, lines, IsEnd, node, LineAt, a_index, current, info, topic, quest, speaker, unk00, a_source, a_formID: GUESS(low) STANDIN
-// Adapted bodies: none.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 resembles ReadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: Item5ecb90::LineAt and Item5ecb90::Load follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 (CC0-1.0)
 #pragma once
 
 #include <cstdint>
