@@ -16,6 +16,7 @@
 // sptarget, delta, secondLocation, coverRequest, coverOrigin, coverPoints, pRunningPackage, pstartedconversation, dialogueEvent, pDialogueTarget, pActor, pController, linearVelocity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pPackage, pTargetActor, pRunning, pCell, fRadius, fDistanceSq, pWorldSpace, fCoverRadius, fAlertRadius, fOuterRadius, pPathing, uiFound, bAtSecondLocation, cState, cWantState, iFlags: GUESS(low); after the names of the sibling, which differ in the prefix
 // iMaxFollowers, fRadiusSq, pDialoguePackage, eFlags, position, fSaved, bBumper, kNoExtraRadius, kDefaultGoalRadius, kAcquireRetryDelay, kLeaveMargin, kWanderRadius, kCoverHeightTolerance, kMaxCoverPoints, HavokPoint, arPoint: GUESS(low)
+// kFirstOtherLocType: GUESS(low); name chosen here
 // kHavokScale: GUESS(low); other merged units use this name for the same number
 #include "AIProcess_709000.h"
 
@@ -35,6 +36,9 @@ namespace
     constexpr float kCoverHeightTolerance = 1024.0f;
     // More places than this are not looked at.
     constexpr std::uint32_t kMaxCoverPoints = 200;
+
+    // The location types below this one name a reference or a cell.
+    constexpr std::int32_t kFirstOtherLocType = 2;
 
     // The physics library counts in larger units than the game.
     constexpr float kHavokScale = 0.0142875f;
@@ -96,7 +100,7 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex)
         return false;
     }
 
-    if (pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() < 2 && pPackage->IsActorAtLocation(apActor, false, kNoExtraRadius, false)) {
+    if (pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() < kFirstOtherLocType && pPackage->IsActorAtLocation(apActor, false, kNoExtraRadius, false)) {
         if (abInterateIndex) {
             AddToProcedureIndexRunning(apActor, 1);
         }
@@ -160,6 +164,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
                 return;
             }
         } else if (!(pHigh->fAcquireRetryDelay > 0.0f)) {
+            // NOTE: original does not look the target up again here, so the test below still sees the old one.
             SetTargetForPackage(apActor);
             if (!sptarget) {
                 pHigh->fAcquireRetryDelay = kAcquireRetryDelay;
@@ -206,7 +211,9 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
     const bool bAtSecondLocation = pPackage->IsTargetAtSecondLocation(apActor, kNoExtraRadius);
     Actor* pTargetActor = sptarget->IsActor();
     if (bAtSecondLocation && pTargetActor && (sptarget.get() != g_player3230778 || !g_player3230778->BlocksSleepInterrupt())) {
+        // NOTE: original does not use the result of this call.
         apActor->IsPathingComplete();
+        // NOTE: original starts the fight when the test says that the actor should not attack.
         if (!apActor->GetShouldAttackActor(pTargetActor, -1)) {
             apActor->StartCombat(pTargetActor, nullptr);
             pHigh->bHasCoverGoal = false;
@@ -328,7 +335,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* apActor, bool abInterateI
     }
 
     // NOTE: original uses the package from here on without a test, although it tests it at the top.
-    if (pPackage->GetPackType() == PTYPE_FOLLOW && pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() < 2 &&
+    if (pPackage->GetPackType() == PTYPE_FOLLOW && pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() < kFirstOtherLocType &&
         pPackage->IsActorAtLocation(apActor, false, kNoExtraRadius, false)) {
         if (abInterateIndex) {
             AddToProcedureIndexRunning(apActor, 1);
@@ -341,6 +348,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* apActor, bool abInterateI
                 }
                 CheckforNewPackage(apActor, false);
             } else {
+                // NOTE: original does not use the result of this call.
                 apActor->IsPathingComplete();
             }
         }
@@ -391,7 +399,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
         } else if (sptarget.get() == g_player3230778) {
             ProcessTravel(apActor, false, false, -1, false);
         } else {
-            Actor* pDialogueTarget = sptarget ? sptarget->IsActor() : nullptr;
+            Actor* pDialogueTarget = ToActor(sptarget.get());
             apActor->InitiateDialogue(pDialogueTarget, nullptr, nullptr);
         }
     } else {

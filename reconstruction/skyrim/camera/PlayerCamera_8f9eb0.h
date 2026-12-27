@@ -1,17 +1,17 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// TESCameraState, uiRefCount, BSTSmartPointer, pPtr, PlayerCameraTransitionState, SetTargets, arFrom, arTo, auiTime, aeInterp, Find, uiIndex, uiSize, Remove, auiIndex, auiCount, TESCamera, SetState, apState, spCurrentState, PlayerCamera, StopBleedoutMode, abWasKnockDown, kCameraStates, pCameraStates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_rhs, InterpolationType, kDefault, BSTSmallArray, kNotFound, a_value, uiCount, local, storage, values, heap, capacity, Storage, CameraState, kTransition, kBleedout, kTotal, g_transitionTime20ba4b0: GUESS(low); names chosen here
+// TESCameraState, PlayerCameraTransitionState, SetTargets, arFrom, arTo, auiTime, aeInterp, Find, uiIndex, uiSize, Remove, auiIndex, auiCount, TESCamera, SetState, apState, spCurrentState, PlayerCamera, StopBleedoutMode, abWasKnockDown, kCameraStates, pCameraStates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTSmartPointer, _refCount: from bscore/BSTSmartPointer_194880.h, labelled there
+// InterpolationType, kDefault, BSTSmallArray, kNotFound, a_value, uiCount, local, storage, values, heap, capacity, Storage, CameraState, kTransition, kBleedout, kTotal, g_transitionTime20ba4b0: GUESS(low); names chosen here
 // PopParentCameraState: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk<offset>: GUESS(low); names chosen here
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_4_o2.cpp:392 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_d_f4.cpp:1021 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+
+#include "bscore/BSTSmartPointer_194880.h"
 
 // One way the camera behaves; it is counted by its owners.
 class TESCameraState
@@ -19,34 +19,7 @@ class TESCameraState
 public:
     virtual ~TESCameraState();  // 00
 
-    long uiRefCount;  // 08
-};
-
-// Owns a share of a counted object.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // Takes a share of the object, if there is one.
-    BSTSmartPointer(T* p) : pPtr(p)
-    {
-        if (pPtr) {
-            _InterlockedIncrement(&pPtr->uiRefCount);  // atomic: the count is shared between threads
-        }
-    }
-
-    // Gives the share back; the last one deletes the object.
-    ~BSTSmartPointer()
-    {
-        T* p = pPtr;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {  // atomic: the count is shared between threads
-            delete p;
-        }
-    }
-
-    bool operator==(const BSTSmartPointer& a_rhs) const { return pPtr == a_rhs.pPtr; }
-
-    T* pPtr;  // 00
+    long _refCount;  // 08
 };
 
 // The state that moves the camera from one state to another.
@@ -76,7 +49,7 @@ public:
         std::uint32_t uiIndex = kNotFound;
         const std::uint32_t uiCount = uiSize;
         for (std::uint32_t i = 0; i < uiCount && uiIndex == kNotFound; ++i) {
-            if ((local ? storage.values : storage.heap)[i] == a_value) {
+            if ((local ? storage.values : storage.heap)[i].get() == a_value.get()) {
                 uiIndex = i;
             }
         }
@@ -130,7 +103,8 @@ public:
     void StopBleedoutMode(bool abWasKnockDown);  // compared: 0x8f9eb0
 
     // Takes the state saved last off the stack.
-    // noexcept: the exception data of StopBleedoutMode has no entry for this call; the callee only shrinks the stack.
+    // noexcept: the exception data of StopBleedoutMode has no entry for this call; the callee only shrinks the stack or falls back to the
+    // first-person state.
     TESCameraState* PopParentCameraState() noexcept;  // external: 0x8fc8a0
 
     BSTSmallArray<BSTSmartPointer<TESCameraState>, kTotal> kCameraStates;          // 40

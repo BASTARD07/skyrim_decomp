@@ -5,6 +5,7 @@
 // TextureGlyphData, ShapeDataBase, AdvanceEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_fontFlags, a_name: GUESS(low); the names of the sibling with the prefix used here
 // GRefCountImplCore, GRefCountImpl, GPtr, GArrayData: from thirdparty/scaleform/GRefCountImplCore.h, labelled there
+// CopyText, a_destination, a_size, a_source: GUESS(low); names chosen here
 #pragma once
 
 #include <cstddef>
@@ -52,3 +53,6 @@ public:
 };
 static_assert(offsetof(FontData, CodeTable) == 0x48, "FontData::CodeTable offset");
 static_assert(sizeof(FontData) == 0x70, "FontData size");
+
+// Copies a text into room of the given size; the game's own entry to the library function.
+int CopyText(char* a_destination, std::size_t a_size, const char* a_source);  // external: 0x15a9870

@@ -6,10 +6,14 @@
 // LineFormatDesc, pParaText, ParaTextLen, pWidths, LineStartPos, NumCharsInLine, VisibleRectWidth, CurrentLineWidth, LineWidthBeforeWordWrap, DashSymbolWidth, Alignment, ProposedWordWrapPoint, UseHyphenation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_wwMode, a_wordWrapPos, a_paraText, a_paraLen, a_lineStartPos, a_lineLen, apDesc: GUESS(low); names chosen here
 // unk00: GUESS(low); the counted state base of the community declaration, not needed here
+// GFxState: from GFxState_e6d820.h, labelled there
+// GetCaps, Translate, TranslateInfo, a_translateInfo: as in the merged bsscaleform/BSScaleformTranslator_117f070.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "GFxState_e6d820.h"
 
 // Finds where a line may be broken; partial view.
 class WordWrapHelper
@@ -20,7 +24,7 @@ public:
 };
 
 // The translation of the texts of a movie, with its choice of where lines break; partial view.
-class GFxTranslator
+class GFxTranslator : public GFxState
 {
 public:
     enum WordWrappingType
@@ -50,9 +54,13 @@ public:
     };
     static_assert(offsetof(LineFormatDesc, ProposedWordWrapPoint) == 0x40, "LineFormatDesc::ProposedWordWrapPoint offset");
 
-    bool OnWordWrapping(LineFormatDesc* apDesc);  // compared: 0xdf60b0
+    class TranslateInfo;
 
-    std::uint8_t  unk00[0x18];  // 00
+    ~GFxTranslator() override;                               // 00
+    virtual std::uint32_t GetCaps() const;                   // 01
+    virtual void Translate(TranslateInfo* a_translateInfo);  // 02
+    virtual bool OnWordWrapping(LineFormatDesc* apDesc);     // 03; compared: 0xdf60b0
+
     std::uint32_t wwMode;       // 18
 };
 static_assert(offsetof(GFxTranslator, wwMode) == 0x18, "GFxTranslator::wwMode offset");

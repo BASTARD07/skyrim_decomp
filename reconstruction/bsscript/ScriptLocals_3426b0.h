@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and body from the sibling momusdigital/f4_decomp@ac7151ed; project units; the pinned image listing).
+// Source exposure: mixed (names and body from the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; project units; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // ScriptLocals, ScriptLocals::LoadGame, ScriptLocals::SetActionFlag, ScriptRunManager, ScriptRunManager::Instance, InitActionList, Script, TESForm, TESObjectREFR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

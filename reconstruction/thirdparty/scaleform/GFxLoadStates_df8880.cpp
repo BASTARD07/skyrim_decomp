@@ -9,7 +9,8 @@
 // pBindStates, pClone: GUESS(low); names chosen here
 #include "GFxLoadStates_df8880.h"
 
-// Makes a second set of load states that shares every state with this one but has bind states of its own.
+// Makes a second set of load states that shares every state with this one but has bind states of its own. The address of the file, the
+// thread flag and the list of substitute fonts are not copied.
 GFxLoadStates* GFxLoadStates::Clone() const
 {
     GFxMovieDefBindStates* pBindStates = new GFxMovieDefBindStates(movieBindStates.get());

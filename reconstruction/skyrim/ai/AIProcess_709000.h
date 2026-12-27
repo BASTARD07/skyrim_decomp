@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; names in merged units of this repository; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, ProcessFollowOneHour_High, ProcessFollowOneHour_MiddleHigh, ProcessAmbushWait_High, ProcessDialogueActivate_MiddleHigh, LoadCharController, ProcessWander_High, ProcessTravel, SetupPathFinding, SetupNewPackage, CheckforNewPackage, ClearCurrentPackage, SetTargetForPackage, AddToProcedureIndexRunning, CurrentPackage, hTarget, pMiddleHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -26,9 +26,9 @@
 // GetLocationWorld, GetLocationCell, IsOwner, uiIndex: GUESS(low); other merged units use these names for the same addresses
 // RequestLOS, bAmbushing, bBlocksSleepInterrupt, bUsesCover, PTYPE_FOLLOW, DETECTION_PRIORITY_3, kFlag0, kFlag9, GetInt, fValue, iValue, pName: GUESS(low)
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
-// hkVector4: from bshavok/hkVector4_b06940.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
-// NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes, labelled there
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// ToActor, aiDelta: GUESS(low); names chosen here
+// BGSLoadFormData::flags, BGSLoadFormData::version: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkVector4: from bshavok/hkVector4_b06940.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // BSPathfindingTemporary: the class also stands in the merged skyrim/ai/AIProcess_7197d0.h, whose text it follows
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26, for BGSStoryEventManager::AddEvent (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 // Resembles powerof3/CommonLibSSE@654e55f include/RE/B/BGSStoryEventManager.h:26, for BGSStoryEventManager::AddEvent (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
@@ -380,6 +380,12 @@ inline Actor* TESForm::IsActor()
     return cFormType == kActorType ? static_cast<Actor*>(this) : nullptr;
 }
 
+// The actor that a reference is; nothing for another kind of reference or for none.
+inline Actor* ToActor(TESObjectREFR* apRef)
+{
+    return apRef ? apRef->IsActor() : nullptr;
+}
+
 // The actor of the player.
 class PlayerCharacter : public Actor
 {
@@ -580,9 +586,9 @@ public:
     TESForm* form;                   // 10
     std::uint32_t changeFlags;       // 18
     std::uint32_t oldChangeFlags;    // 1C
-    std::uint16_t unk20;             // 20
-    std::uint8_t unk22;              // 22
-    std::uint8_t version;            // 23
+    std::int32_t flags;              // 20
+    std::uint8_t unk24;              // 24
+    std::uint8_t version;            // 25
 };
 static_assert(sizeof(BGSLoadFormData) == 0x28, "BGSLoadFormData size");
 
@@ -670,13 +676,13 @@ class AIProcess
 public:
     TESPackage* GetPackageThatIsRunning();                                           // external: 0x6e9a80
     bool SetTargetForPackage(Actor* apActor);                                        // external: 0x7200b0
-    void AddToProcedureIndexRunning(Actor* apActor, std::int32_t aiProcedureIndex);  // external: 0x6e9b70
+    void AddToProcedureIndexRunning(Actor* apActor, std::int32_t aiDelta);  // external: 0x6e9b70
     void ClearCurrentPackage(Actor& arActor);                                        // external: 0x6e99e0
     bool CheckforNewPackage(Actor* apActor, bool abFlag);                            // external: 0x6e8240
     void SetupNewPackage();                                                          // external: 0x6f3ef0
     void ProcessTravel(Actor* apActor, bool abFirst, bool abSecond, std::int32_t aiProcedureIndex, bool abLast);  // external: 0x6e9fd0
 
-    // Follows the target of the package while the player's process level is high; the result is always false.
+    // Follows the target of the package while the actor is processed at the high level; the result is always false.
     bool ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex);  // compared: 0x709000
 
     // Reads back how the body of the actor moved when the game was saved.

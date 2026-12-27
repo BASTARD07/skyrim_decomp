@@ -1,10 +1,11 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // load, refresh, world, changes, cell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadLand, FinishAttach, GetLand, GetExteriorWaterHeight, GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, SetFormID: from skyrim_shared/forms/TESForm_3f2180.h, labelled there
-// TESObjectCELL, TESObjectLAND, TESWorldSpace, TES, cellFlags, cellGameFlags, cellState: as in the merged skyrim_shared/world/TESObjectCELL_68f2e0.h and bsmain/TES_1ab080.h, labelled there
+// TESObjectCELL, TESObjectLAND, TESWorldSpace, TES: as in the merged skyrim_shared/world/TESObjectCELL_68f2e0.h and bsmain/TES_1ab080.h, labelled there
+// TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMinimumHeight, a_height, CellState, kLoaded, kAttached, kHasWater, LoadCell, BufferCell: GUESS(low); names chosen here
 // unk<offset>: GUESS(low); names chosen here
 #pragma once
@@ -37,7 +38,7 @@ public:
 
     void           FinishAttach(bool load);   // external: 0x2c1f60
     TESObjectLAND* GetLand();                 // external: 0x2bcbf0
-    float          GetExteriorWaterHeight();  // external: 0x2bee00
+    float          GetExteriorWaterHeight() const;  // external: 0x2bee00
 
     std::uint8_t  unk20[0x20];    // 20
     std::uint16_t cellFlags;      // 40

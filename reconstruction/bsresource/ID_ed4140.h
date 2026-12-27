@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// BSResource, ID, ID::file, ID::extension, ID::directory: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged ID_10440.h
+// BSResource, ID, ID::file, ID::extension, ID::directory: CRASHLOGGER_PDB(59818@2026.10.24); the merged ID_10440.h declares the extension as four characters, here it is one number
 // GenerateFromPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // apPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetRemapTable, HashName, a_hash, a_text, a_length, a_remap: GUESS(low); names chosen here

@@ -10,7 +10,20 @@
 // handle, pResource: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // uiTextId, pStream, uiUseFlashType, uiGridFit, fThickness, fSharpness: GUESS(low); chosen here, some after similar names of the sibling
 // apProcess, arTagInfo: GUESS(low); names chosen here
+// kResourceKindMask, kEditTextDef, kStaticTextDef, kEditTextHasSettings, kStaticTextHasSettings: GUESS(low); names chosen here
 #include "FreeFunction_d918c0.h"
+
+namespace
+{
+    // The part of a resource type that tells the kind of the definition, and the two kinds that hold text.
+    constexpr std::uint32_t kResourceKindMask = 0xFF00;
+    constexpr std::uint32_t kEditTextDef = 0x8300;
+    constexpr std::uint32_t kStaticTextDef = 0x8200;
+
+    // The flags that mark a text whose smoothing the file sets.
+    constexpr std::uint32_t kEditTextHasSettings = 0x400;
+    constexpr std::uint32_t kStaticTextHasSettings = 1;
+}
 
 // Reads how a text is to be smoothed and marks the text field or fixed text that asks for it.
 void GFx_CSMTextSettings(GFxLoadProcess* apProcess, const GFxTagInfo& arTagInfo)
@@ -34,10 +47,10 @@ void GFx_CSMTextSettings(GFxLoadProcess* apProcess, const GFxTagInfo& arTagInfo)
             return;
         }
         GFxResource* pResource = handle.pResource;
-        if ((pResource->GetResourceTypeCode() & 0xff00) == 0x8300) {
-            static_cast<GFxEditTextCharacterDef*>(pResource)->textFlags |= 0x400;
-        } else if ((pResource->GetResourceTypeCode() & 0xff00) == 0x8200) {
-            static_cast<GFxStaticTextCharacterDef*>(pResource)->textFlags |= 1;
+        if ((pResource->GetResourceTypeCode() & kResourceKindMask) == kEditTextDef) {
+            static_cast<GFxEditTextCharacterDef*>(pResource)->textFlags |= kEditTextHasSettings;
+        } else if ((pResource->GetResourceTypeCode() & kResourceKindMask) == kStaticTextDef) {
+            static_cast<GFxStaticTextCharacterDef*>(pResource)->textFlags |= kStaticTextHasSettings;
         }
     }
 }

@@ -1,11 +1,12 @@
-// Source exposure: mixed (names and body from the sibling momusdigital/f4_decomp@ac7151ed; community names; the pinned image listing).
+// Source exposure: mixed (names and body from the sibling momusdigital/f4_decomp@ac7151ed; community names; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESNPC, TESAIForm, TESPackage, ActorPackage, AIProcess, ActorValueOwner, FIGHT_REACTION: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsInCombatWithActor, GetShouldAttackActor, GetFactionFightReaction, HasAnAggroRadius, GetAggroRadius, GetActorValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetActorPackageThatIsRunning, GetCurrentActorPackage, AllowsAggro, HasPlayerHostilityOverride, HasAggroRadiusOverride: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // modifiedInterruptFlag, package, currentPackage, currentProcess, actorFlags, kCommanded, kLastHostileReaction, aiForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectREFR, ActorValue, kAggression, baseObject: GUESS(low); the usual names of the game, chosen here
+// TESObjectREFR, ActorValue, kAggression: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// baseObject: GUESS(low); name chosen here
 // IsHostileToActor: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit bsscript/GameFunctions.h calls it so
 // g_actor31df300: GUESS(low); spelled as merged units declare the player
 // auiIndex, aeValue, aiAggression, acUnknown, apOther, unk00, unk08, unk10, unk48, unkC0, unk100: GUESS(low); names chosen here

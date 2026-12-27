@@ -12,13 +12,13 @@
 // Copies every setting of this entry, then the child list if asked to, and returns the copy.
 TESRegionObject* TESRegionObject::CopyInto(std::uint8_t aucCopyChildren, TESRegionObject* apDest) const
 {
-    TESRegionObject* const pResult = apDest ? apDest : new TESRegionObject(parent, form, parentRadius);
+    TESRegionObject* const pResult = apDest ? apDest : new TESRegionObject(parent, form, generateNearRadius);
     pResult->SetDensity(density);
     pResult->SetClustering(clustering);
     pResult->SetMinSlope(minSlope);
     pResult->SetMaxSlope(maxSlope);
+    pResult->SetGenerateNearRadius(generateNearRadius);
     pResult->SetParentRadius(parentRadius);
-    pResult->SetRadius(radius);
     pResult->SetMinHeight(minHeight);
     pResult->SetMaxHeight(maxHeight);
     pResult->sink = sink;

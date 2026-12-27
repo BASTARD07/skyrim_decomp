@@ -5,12 +5,8 @@
 // 0xe17ca0 FontData::FontData
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142300000_6_f4.cpp:7
 // Adapted bodies: FontData::FontData and Font::Font, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// CopyText, a_destination, a_size, a_source: GUESS(low); names chosen here
 // len: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "FontData_e17ca0.h"
-
-// Copies a text into room of the given size; the game's own entry to the library function.
-int CopyText(char* a_destination, std::size_t a_size, const char* a_source);  // external: 0x15a9870
 
 // Starts an empty font of the given name that is not yet tied to the data of a movie.
 FontData::FontData(const char* a_name, std::uint32_t a_fontFlags) :

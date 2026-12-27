@@ -1,10 +1,12 @@
-// Source exposure: mixed (layout and body from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (layout and body from the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// TESRegionObject, TESForm, form, density, clustering, minSlope, maxSlope, flags, radius, parentRadius, minHeight, maxHeight, sink, sinkVariance, sizeVariance, angleX, angleY, angleZ, color, children, parent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESRegionObject, TESForm, form, density, clustering, minSlope, maxSlope, flags, minHeight, maxHeight, sink, sinkVariance, sizeVariance, angleX, angleY, angleZ, color, children, parent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RegionLink, item, next, head: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RegionObjectList, CopyInto, MarkChanged, SetDensity, SetClustering, SetMinSlope, SetMaxSlope, SetParentRadius, SetRadius, SetMinHeight, SetMaxHeight, ClampAngle, SetAngles, GetColor, GetAlpha, SetColor, SetAlpha: GUESS(low); names chosen here
-// apDest, apParent, apForm, ausParentRadius, aucCopyChildren, afDensity, aucClustering, aucSlope, ausRadius, afHeight, a_value, a_low, a_high, a_size, asX, asY, asZ, auiColor, aucAlpha: GUESS(low); names chosen here
+// RegionObjectList, CopyInto, MarkChanged, SetDensity, SetClustering, SetMinSlope, SetMaxSlope, SetParentRadius, LimitSlopesToParent, SetMinHeight, SetMaxHeight, ClampAngle, SetAngles, GetColor, GetAlpha, SetColor, SetAlpha: GUESS(low); names chosen here
+// apDest, apParent, apForm, ausGenerateNearRadius, aucCopyChildren, afDensity, aucClustering, aucSlope, ausRadius, afHeight, a_value, a_low, a_high, a_size, asX, asY, asZ, auiColor, aucAlpha: GUESS(low); names chosen here
+// SetGenerateNearRadius: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged TESRegionObject257e30.h
+// parentRadius, generateNearRadius: GUESS(low); as in the merged TESRegionObject257e00.h
 // MemoryManager: from the included header, labelled there
 #pragma once
 
@@ -44,7 +46,7 @@ public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Starts an entry for a form under a parent.
-    TESRegionObject(TESRegionObject* apParent, TESForm* apForm, std::uint16_t ausParentRadius);  // external: 0x257590
+    TESRegionObject(TESRegionObject* apParent, TESForm* apForm, std::uint16_t ausGenerateNearRadius);  // external: 0x257590
     virtual ~TESRegionObject();
 
     // Records that a value of this entry changed.
@@ -71,6 +73,19 @@ public:
         }
     }
 
+    // Keeps both slopes within those of the parent.
+    void LimitSlopesToParent()
+    {
+        if (parent) {
+            if (minSlope < parent->minSlope) {
+                minSlope = parent->minSlope;
+            }
+            if (maxSlope > parent->maxSlope) {
+                maxSlope = parent->maxSlope;
+            }
+        }
+    }
+
     // Takes a lowest slope that fits under the highest one and keeps within the parent.
     void SetMinSlope(std::uint8_t aucSlope)
     {
@@ -80,14 +95,7 @@ public:
         if (aucSlope <= 90 && aucSlope <= maxSlope && aucSlope != minSlope) {
             minSlope = aucSlope;
             RegionLink* link = children ? &children->head : nullptr;
-            if (parent) {
-                if (minSlope < parent->minSlope) {
-                    minSlope = parent->minSlope;
-                }
-                if (maxSlope > parent->maxSlope) {
-                    maxSlope = parent->maxSlope;
-                }
-            }
+            LimitSlopesToParent();
             while (link && link->item) {
                 link->item->MarkChanged();
                 link = link->next;
@@ -104,14 +112,7 @@ public:
         if (aucSlope <= 90 && aucSlope >= minSlope && aucSlope != maxSlope) {
             maxSlope = aucSlope;
             RegionLink* link = children ? &children->head : nullptr;
-            if (parent) {
-                if (minSlope < parent->minSlope) {
-                    minSlope = parent->minSlope;
-                }
-                if (maxSlope > parent->maxSlope) {
-                    maxSlope = parent->maxSlope;
-                }
-            }
+            LimitSlopesToParent();
             while (link && link->item) {
                 link->item->MarkChanged();
                 link = link->next;
@@ -119,20 +120,20 @@ public:
         }
     }
 
-    // Takes the radius of the parent.
-    void SetParentRadius(std::uint16_t ausRadius)
+    // Takes the radius of the objects that are placed near one another.
+    void SetGenerateNearRadius(std::uint16_t ausRadius)
     {
-        if (ausRadius != parentRadius) {
-            parentRadius = ausRadius;
+        if (ausRadius != generateNearRadius) {
+            generateNearRadius = ausRadius;
             MarkChanged();
         }
     }
 
-    // Takes a radius that is at least that of the parent.
-    void SetRadius(std::uint16_t ausRadius)
+    // Takes the parent radius, which may not be smaller than the near one.
+    void SetParentRadius(std::uint16_t ausRadius)
     {
-        if (ausRadius >= parentRadius && ausRadius != radius) {
-            radius = ausRadius;
+        if (ausRadius >= generateNearRadius && ausRadius != parentRadius) {
+            parentRadius = ausRadius;
             MarkChanged();
         }
     }
@@ -201,8 +202,8 @@ public:
     std::uint8_t      minSlope;      // 15
     std::uint8_t      maxSlope;      // 16
     std::uint8_t      flags;         // 17
-    std::uint16_t     radius;        // 18
-    std::uint16_t     parentRadius;  // 1A
+    std::uint16_t     parentRadius;        // 18
+    std::uint16_t     generateNearRadius;  // 1A
     float             minHeight;     // 1C
     float             maxHeight;     // 20
     float             sink;          // 24

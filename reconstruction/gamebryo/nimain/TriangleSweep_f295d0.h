@@ -104,7 +104,9 @@ struct TriangleSweep
     float           otherSecondSpeeds[2];      // 1EC
     float           thirdEdgeDelta;            // 1F4
     float           fourthEdgeDelta;           // 1F8
-    float           otherSecondEdgeDeltas[7];  // 1FC
+    float           unk1FC;                    // 1FC
+    float           otherSecondEdgeDeltas[2];  // 200
+    float           unk208[4];                 // 208
     std::uint32_t   contact;                   // 218
     float           stationaryProjection[3];   // 21C
     float           movingProjection[3];       // 228
@@ -115,6 +117,7 @@ struct TriangleSweep
     NiPoint3        point;                     // 254
 };
 static_assert(offsetof(TriangleSweep, secondNormal) == 0x194, "TriangleSweep secondNormal");
+static_assert(offsetof(TriangleSweep, otherSecondEdgeDeltas) == 0x200, "TriangleSweep otherSecondEdgeDeltas");
 static_assert(offsetof(TriangleSweep, contact) == 0x218, "TriangleSweep contact");
 static_assert(offsetof(TriangleSweep, point) == 0x254, "TriangleSweep point");
 

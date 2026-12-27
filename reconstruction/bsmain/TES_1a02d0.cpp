@@ -6,7 +6,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400f0000_5_o2.cpp:116
 // Adapted bodies: TES::LoadCell, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // minimum: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SetFormID: GUESS(low); names chosen here
 #include "TES_1a02d0.h"
 
 // Does nothing for a cell that is loaded or attached already.
@@ -21,8 +20,8 @@ bool TES::LoadCell(std::int32_t x, std::int32_t y, TESWorldSpace* world, std::ui
             }
 
             loaded = true;
-            cell->FinishAttach(loaded);
-            if (!cell->GetLand()->LoadLand(loaded, loaded)) {
+            cell->FinishAttach(true);
+            if (!cell->GetLand()->LoadLand(true, true)) {
                 loaded = false;
             }
 

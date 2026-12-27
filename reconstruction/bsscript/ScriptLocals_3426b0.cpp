@@ -6,8 +6,16 @@
 // 0x3426b0 ScriptLocals::LoadGame
 // Adapted bodies: ScriptLocals::LoadGame from the cited sibling
 // count, i, value, id, formID, hasEffectData, actionFlag, ref, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// action: GUESS(low); names chosen here
+// action, kFormVariable, kSavedActionFlag: GUESS(low); names chosen here
 #include "ScriptLocals_3426b0.h"
+
+namespace
+{
+    // Marks the saved number of a variable that holds a form.
+    constexpr std::uint32_t kFormVariable = 0x80000000;
+    // The flag that a save keeps for the entry without a form.
+    constexpr std::uint32_t kSavedActionFlag = 0x1000;
+}
 
 // Reads the saved variables, effect data and action flag into this script.
 void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -17,8 +25,8 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         double value = 0.0;
         std::uint32_t id = 0;
         apLoadGameBuffer->LoadDataEndian(&id, 4, 4);
-        if (id & 0x80000000) {
-            id &= ~0x80000000;
+        if (id & kFormVariable) {
+            id &= ~kFormVariable;
             std::uint32_t formID = 0;
             apLoadGameBuffer->LoadFormID(formID);
             std::memcpy(&value, &formID, sizeof(formID));
@@ -48,7 +56,7 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     // NOTE: original sets the same flag on the same entry twice.
     if (actionFlag && actionList) {
-        SetActionFlag(nullptr, 0x1000);
-        SetActionFlag(nullptr, 0x1000);
+        SetActionFlag(nullptr, kSavedActionFlag);
+        SetActionFlag(nullptr, kSavedActionFlag);
     }
 }

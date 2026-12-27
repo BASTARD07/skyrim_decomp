@@ -7,7 +7,8 @@
 // ComposStrPosition, ComposStrLength, ComposStrCurPos, pDocView, LineWidth, LineWidthWithoutTrailingSpaces, LineLength, MaxFontAscent, MaxFontDescent, MaxFontLeading, CharIter, CharInfoHolder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Indent, LeftMargin, RightMargin, GlyphIns, NumOfSpaces, NumOfTrailingSpaces, FontScaleFactor, LastKerning, LineHasNewLine, NumChars: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CountedText_e47b20, ScriptBinding_e47b20, Use, text, name, value, flags, a_other: from bsscaleform/ScriptBinding_e47b20.h, labelled there
-// GFxNamedFont, AddRef, Release, refCount: from thirdparty/scaleform/GFxNamedFont_d5a280.h, labelled there
+// AddRef: GUESS(low); name chosen here
+// GFxNamedFont, Release, refCount: from thirdparty/scaleform/GFxNamedFont_d5a280.h, labelled there
 // FormatIterator, pRanges, Index, arSrc: GUESS(low); names chosen here
 // GRefCountNTSImpl, GPtr: from thirdparty/scaleform/GRefCountImplCore.h, labelled there
 #pragma once

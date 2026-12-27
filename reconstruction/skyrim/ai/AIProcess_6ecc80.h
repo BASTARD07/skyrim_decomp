@@ -1,4 +1,4 @@
-// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; names from the 2013 linker map symbol file; the pinned image listing).
 // Code origin: the body follows the sibling momusdigital/f4_decomp@ac7151ed; offsets and calls come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: declared in skyrim_shared/refs/BSPointerHandleLookup.h

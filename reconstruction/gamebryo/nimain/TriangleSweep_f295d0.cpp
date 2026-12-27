@@ -85,8 +85,8 @@ bool TestSecondTriangleNormalCrossEdge1(TriangleSweep* sweep)
     int fixedIndices[3];
 
     sweep->otherSecondSideAxes[0] = sweep->secondNormal.Cross(sweep->otherSecondEdge);
-    sweep->otherSecondEdgeDeltas[1] = sweep->otherSecondSideAxes[0].Dot(sweep->firstEdge);
-    sweep->otherSecondEdgeDeltas[2] = sweep->otherSecondSideAxes[0].Dot(sweep->otherFirstEdge);
+    sweep->otherSecondEdgeDeltas[0] = sweep->otherSecondSideAxes[0].Dot(sweep->firstEdge);
+    sweep->otherSecondEdgeDeltas[1] = sweep->otherSecondSideAxes[0].Dot(sweep->otherFirstEdge);
 
     // Here the second corner is the one off the edge, on the lower side, so it comes first.
     movingIndices[0] = 1;
@@ -100,8 +100,8 @@ bool TestSecondTriangleNormalCrossEdge1(TriangleSweep* sweep)
 
     // Places along the axis count from the first corner of the first triangle.
     const float corner0 = 0.0f;
-    const float corner1 = sweep->otherSecondEdgeDeltas[1];
-    const float corner2 = sweep->otherSecondEdgeDeltas[2];
+    const float corner1 = sweep->otherSecondEdgeDeltas[0];
+    const float corner2 = sweep->otherSecondEdgeDeltas[1];
     SortProjections(corner0, corner1, corner2, fixedValues, fixedIndices);
     return sweep->TestInterval(kSecondNormalCrossOtherEdge, sweep->otherSecondSpeeds[0], fixedValues, fixedIndices, movingValues, movingIndices);
 }

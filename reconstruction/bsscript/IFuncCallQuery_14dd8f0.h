@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; sibling sources; the pinned image listing; CrashLogger PDB names; names from the 2013 linker map symbol file).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted body is named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, BSScript::Internal, IFuncCallQuery, CallType, kMember, kStatic, kGetter, kSetter, GetFunctionCallInfo, a_callType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,7 +10,7 @@
 // unk0C, unk20, unk24, unk28, a_objectType, a_funcName, a_self, a_args, a_storage, a_context, a_string: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141317920.cpp:19 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0; found by the origin check, nothing was adapted from it)
+// Resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44, for Variable::~Variable (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; GPL-3.0)
 // BSFixedString, BSFixedStringCS, BSIntrusiveRefCounted, BSScrapArray, BSStorage, BSTSmartPointer: from the included headers, labelled there
 #pragma once
 

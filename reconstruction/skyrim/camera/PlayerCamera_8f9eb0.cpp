@@ -11,12 +11,12 @@
 // From the bleedout view it moves on to the saved state; in any other view it only forgets a saved bleedout state.
 void PlayerCamera::StopBleedoutMode(bool abWasKnockDown)
 {
-    if (spCurrentState == pCameraStates[kTransition]) {
+    if (spCurrentState.get() == pCameraStates[kTransition].get()) {
         return;
     }
-    if (spCurrentState == pCameraStates[kBleedout]) {
+    if (spCurrentState.get() == pCameraStates[kBleedout].get()) {
         BSTSmartPointer<TESCameraState> spLastSaved(PopParentCameraState());
-        PlayerCameraTransitionState* pTransition = static_cast<PlayerCameraTransitionState*>(pCameraStates[kTransition].pPtr);
+        PlayerCameraTransitionState* pTransition = static_cast<PlayerCameraTransitionState*>(pCameraStates[kTransition].get());
         if (!abWasKnockDown) {
             pTransition->SetTargets(spCurrentState, spLastSaved, g_transitionTime20ba4b0, PlayerCameraTransitionState::InterpolationType::kDefault);
         } else {
