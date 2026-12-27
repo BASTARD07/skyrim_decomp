@@ -70,6 +70,12 @@ public:
     void ProcessClone(MeshEmitterCloningProcess& a_cloning);  // compared: 0xfb3670
     void AddGeometryEmitter(void* a_geom);                    // 0xfb3540
 
+    // GetGeometryEmitter: GUESS(low)
+    void* GetGeometryEmitter(std::uint32_t index) const
+    {
+        return index < meshCount84 ? meshes78[index] : nullptr;
+    }
+
     void**        meshes78;     // 78
     std::uint32_t unk80;        // 80
     std::uint16_t meshCount84;  // 84

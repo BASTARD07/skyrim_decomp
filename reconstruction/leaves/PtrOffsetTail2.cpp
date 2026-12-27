@@ -5,44 +5,44 @@
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // PtrOffsetTail2: GUESS(low) STANDIN; stand-in helper definitions
 // 0x1159270 PtrOffsetTail2::Op1159270
-// CI hash: 0x1159270 ?Op1159270@PtrOffsetTail2@@SAXPEAUSelf_Pot2_460@@@Z
+// CI hash: 0x1159270 ?Op1159270@PtrOffsetTail2@@SAXPEAE@Z
 // 0x124b070 PtrOffsetTail2::Op124b070
-// CI hash: 0x124b070 ?Op124b070@PtrOffsetTail2@@SAXPEAUSelf_Pot2_4@@@Z
+// CI hash: 0x124b070 ?Op124b070@PtrOffsetTail2@@SAXPEAE@Z
 // 0x125dd10 PtrOffsetTail2::Op125dd10
-// CI hash: 0x125dd10 ?Op125dd10@PtrOffsetTail2@@SAXPEAUSelf_Pot2_1f8@@@Z
+// CI hash: 0x125dd10 ?Op125dd10@PtrOffsetTail2@@SAXPEAE@Z
 // 0x125dee0 PtrOffsetTail2::Op125dee0
-// CI hash: 0x125dee0 ?Op125dee0@PtrOffsetTail2@@SAXPEAUSelf_Pot2_210@@@Z
+// CI hash: 0x125dee0 ?Op125dee0@PtrOffsetTail2@@SAXPEAE@Z
 // 0x125df30 PtrOffsetTail2::Op125df30
-// CI hash: 0x125df30 ?Op125df30@PtrOffsetTail2@@SAXPEAUSelf_Pot2_240@@@Z
+// CI hash: 0x125df30 ?Op125df30@PtrOffsetTail2@@SAXPEAE@Z
 #include "PtrOffsetTail2.h"
 
-// Stand-in reconstructed helper.
-void PtrOffsetTail2::Op1159270(Self_Pot2_460* self)
+// Forward the address of the embedded object.
+void PtrOffsetTail2::Op1159270(unsigned char* base)
 {
-    Target_11506c0(&self->field_460);
+    Target_11506c0(base + 0x460);
 }
 
-// Stand-in reconstructed helper.
-void PtrOffsetTail2::Op124b070(Self_Pot2_4* self)
+// Forward the address of the embedded object.
+void PtrOffsetTail2::Op124b070(unsigned char* base)
 {
-    Target_11ebbf0(&self->field_4);
+    Target_11ebbf0(base + 0x4);
 }
 
-// Stand-in reconstructed helper.
-void PtrOffsetTail2::Op125dd10(Self_Pot2_1f8* self)
+// Forward the address of the embedded object.
+void PtrOffsetTail2::Op125dd10(unsigned char* base)
 {
-    Target_5ac640(&self->field_1f8);
+    Target_5ac640(base + 0x1f8);
 }
 
-// Stand-in reconstructed helper.
-void PtrOffsetTail2::Op125dee0(Self_Pot2_210* self)
+// Forward the address of the embedded object.
+void PtrOffsetTail2::Op125dee0(unsigned char* base)
 {
-    Target_1262870(&self->field_210);
+    Target_1262870(base + 0x210);
 }
 
-// Stand-in reconstructed helper.
-void PtrOffsetTail2::Op125df30(Self_Pot2_240* self)
+// Forward the address of the embedded object.
+void PtrOffsetTail2::Op125df30(unsigned char* base)
 {
-    Target_5ac640(&self->field_240);
+    Target_5ac640(base + 0x240);
 }
 
