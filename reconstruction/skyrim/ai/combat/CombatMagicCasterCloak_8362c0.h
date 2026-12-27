@@ -154,7 +154,9 @@ public:
     bool          isDetected;                   // 05
     bool          targetLost;                   // 06
     bool          unk07;                        // 07
-    std::uint32_t unk08;                        // 08
+    std::uint8_t  unk08;                        // 08
+    bool          unk09;                        // 09
+    std::uint16_t unk0A;                        // 0A
     std::uint32_t unk0C;                        // 0C
     NiPoint3      unk10;                        // 10
     AITimeStamp   activeCombatantLastSeenTime;  // 1C

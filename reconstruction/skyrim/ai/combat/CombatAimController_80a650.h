@@ -87,6 +87,8 @@ public:
     }
 
     bool GetTargetLastVisibleLocation(NiPoint3& a_location) const;  // compared: 0x80a650
+    bool Function80a310() const;                                    // compared: 0x80a310
+    bool Function80a4b0() const;                                    // compared: 0x80a4b0
 
     MagicCaster*      magicCaster;       // 10
     NiPoint3          position;          // 18
