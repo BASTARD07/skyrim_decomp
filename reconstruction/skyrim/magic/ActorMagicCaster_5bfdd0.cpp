@@ -9,6 +9,9 @@
 // first, second, third, shout: GUESS(low)
 #include "ActorMagicCaster_5bfdd0.h"
 
+// NOTE: the CrashLogger PDB names this function DialogueMenu::GetMenuParentNode, with the menu as its one parameter. That
+// does not fit: the function is slot 09 of the ActorMagicCaster table (run-time type information) and takes a flag, a
+// count and a spell.
 // Settles what follows when a spell goes off: powers count as used, the caster pays the cost, effects that hide the caster end,
 // the player sees the screen effect, a scroll is used up, and the scripts hear of it.
 void ActorMagicCaster::SpellCast(bool a_doCast, std::uint32_t a_targetCount, MagicItem* a_spell)
