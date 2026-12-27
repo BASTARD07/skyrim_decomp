@@ -1,9 +1,10 @@
-// Source exposure: mixed (Fallout 4 sibling resemblance, the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling symbol names, Fallout 4 sibling resemblance, the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerStandard, MovementAgent, IPathFollowerState, PathFollowerStatePlayIdle, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementHandlerAgent, IMovementPlayIdleResult: EXE_RTTI
 // MovementAgentPathFollowerStandard::Function11d0380, MovementAgent::refCount, MovementAgent::state, playIdleState, eState, pCurrentState, unk130: GUESS(low)
 // PathFollowerStatePlayIdle::Init, BSTSmartPointer, IMovementPlayIdleResult::IncRef, IMovementPlayIdleResult::DecRef: GUESS(low); the release shape is the intrusive drop the listing shows
+// PathFollowerStatePlayIdle::spIdleData, PathFollowerStatePlayIdle::eState: SYMBOLS(fo4-pdb); as in skyrim_shared/pathfinding/PathFollowerStatePlayIdle_1245730.h
 #pragma once
 
 #include <cstdint>
@@ -55,9 +56,10 @@ class PathFollowerStatePlayIdle : public IPathFollowerState
 public:
     void Init(void* a_arg, void* a_unk130, const BSTSmartPointer<IMovementPlayIdleResult>& a_result);
 
-    std::uint8_t unk08[0x50];  // 08
+    void*         spIdleData;  // 08, as initialised by the constructor at 0x1245730
+    std::uint32_t eState;      // 10
 };
-static_assert(sizeof(PathFollowerStatePlayIdle) == 0x58, "play-idle state");
+static_assert(sizeof(PathFollowerStatePlayIdle) == 0x18, "play-idle state");
 
 class MovementAgent
 {
@@ -111,7 +113,7 @@ public:
     void Function11d0380(void* a_arg);  // compared: 0x11d0380
 
     PathFollowerStatePlayIdle playIdleState;  // 48
-    std::uint8_t unkA0[0x78];               // A0
+    std::uint8_t unk60[0xB8];               // 60
     std::uint32_t eState;                  // 118
     std::uint8_t unk11C[0x14];              // 11C
     std::uint8_t unk130[0x18];              // 130

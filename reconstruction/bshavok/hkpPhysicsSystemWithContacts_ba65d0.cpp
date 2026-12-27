@@ -5,13 +5,14 @@
 // 0xba65d0 hkpPhysicsSystemWithContacts::copy
 // CI hash: 0xba65d0 ?copy@hkpPhysicsSystemWithContacts@@QEAAXAEBV1@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ee0000_e_o2.cpp:120 hkpPhysicsSystemWithContacts::copy (CC0-1.0)
-// Adapted bodies: hkpPhysicsSystemWithContacts::copy and CopyHavokArray from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: hkpPhysicsSystemWithContacts::copy, including the array copy, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // kElementSize: GUESS(low)
 #include "hkpPhysicsSystemWithContacts_ba65d0.h"
 
 #include "hkArrayUtil.h"
 #include "hkContainerHeapAllocator.h"
 
+// Copy the physics system and its array of contact entries.
 void hkpPhysicsSystemWithContacts::copy(const hkpPhysicsSystemWithContacts& a_other)
 {
     hkpPhysicsSystem::copy(a_other);

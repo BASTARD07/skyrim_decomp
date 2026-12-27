@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_e18360.h"
 
-// Detach listeners and release managed resources before restoring base dispatch.
+// Detach listeners and release managed resources before the base destructor runs.
 Owner_e18360::~Owner_e18360()
 {
     if (multiple_e18360) {

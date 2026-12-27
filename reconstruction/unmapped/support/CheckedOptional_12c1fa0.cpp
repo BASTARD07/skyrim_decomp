@@ -8,6 +8,8 @@
 // CI hash: 0x1299d10 ??1?$CheckedOptional@V?$InlineString@$0BAA@@@@@QEAA@XZ
 // 0x1336720 CheckedOptional<InlineString<0x40>>::~CheckedOptional
 // CI hash: 0x1336720 ??1?$CheckedOptional@V?$InlineString@$0EA@@@@@QEAA@XZ
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142570000_9_o2.cpp:929
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142590000_1_o2.cpp:1129
 // Adapted bodies: the destructor in CheckedOptional.h follows momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "CheckedOptional_12c1fa0.h"
 

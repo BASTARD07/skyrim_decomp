@@ -50,3 +50,11 @@ public:
 };
 static_assert(offsetof(Objecte157e0, owner) == 0x10, "owner offset");
 static_assert(sizeof(Objecte157e0) == 0x38, "Objecte157e0 size, as the sized delete passes it");
+
+// Return an allocated buffer to the global heap.
+static inline void FreeBuffer(void* a_block)
+{
+    if (a_block) {
+        g_globalHeap->Free(a_block);
+    }
+}

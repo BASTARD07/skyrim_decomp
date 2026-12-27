@@ -7,11 +7,6 @@
 // Adapted bodies: none.
 #include "FreeFunction_d6aba0.h"
 
-static inline GASObject* ArrayPrototype(GASStringContext* a_context)
-{
-    return a_context->globalContext->FindPrototyped27de0(GASGlobalContext::kArrayName);
-}
-
 // Starts without elements and links the array to the built-in Array prototype.
 GASArrayObjectd6aba0::GASArrayObjectd6aba0(GASStringContext* a_context) :
     GASObject(a_context),
@@ -19,5 +14,5 @@ GASArrayObjectd6aba0::GASArrayObjectd6aba0(GASStringContext* a_context) :
     openCalls(0),
     unk94(false)
 {
-    Set__proto__(a_context, ArrayPrototype(a_context));
+    Set__proto__(a_context, FindPrototype(a_context->globalContext, GASGlobalContext::kArrayName));
 }

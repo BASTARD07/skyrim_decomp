@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e40000_7_o2.cpp:473 resembles MaxSpeeds::operator= (origin check only, not opened for this repair, no body taken from it, CC0-1.0)
 #include "ActorProcess_701290.h"
 
+// Copy the cached movement speeds when high process data is available.
 bool ActorProcess::GetCachedMovementSpeeds(Movement::MaxSpeeds& output) const
 {
     bool available = high != nullptr;

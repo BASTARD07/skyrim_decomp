@@ -6,7 +6,7 @@
 // HighProcessData, Movement::MaxSpeeds, Movement::TypeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // high, currentMovementType, defaultData, speeds, rotateWhileMovingRun: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MaxSpeeds::operator=, source, direction, pace: GUESS(low); same shape as the speed copy in skyrim_shared/actors/TESRace_3e6280.h
-// padding: GUESS(low); unused layout ranges
+// unk00: GUESS(low); unused layout ranges
 
 #pragma once
 #include <cstdint>
@@ -33,20 +33,20 @@ namespace Movement
     };
     struct TypeData
     {
-        std::uint8_t padding[8];
+        std::uint8_t unk00[8];
         MaxSpeeds defaultData;
     };
 }
 struct HighProcessData
 {
-    std::uint8_t padding[0xF0];
+    std::uint8_t unk00[0xF0];
     Movement::TypeData currentMovementType;
 };
 class ActorProcess
 {
 public:
     bool GetCachedMovementSpeeds(Movement::MaxSpeeds& output) const;
-    std::uint8_t padding[0x10];
+    std::uint8_t unk00[0x10];
     HighProcessData* high;
 };
 static_assert(sizeof(Movement::MaxSpeeds) == 0x2C, "speed data size");
