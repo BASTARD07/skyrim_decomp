@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9bb1ad2e7c9270cadd3b8b3828073ba00a4c940cdf0615e6921aa0b5d9c0850c.json",
+  "versions": [
+    {
+      "sha256": "9bb1ad2e7c9270cadd3b8b3828073ba00a4c940cdf0615e6921aa0b5d9c0850c",
+      "base": null,
+      "added": [
+        "?GetSequencer@Actor_690e90@@UEBAPEAVBGSAnimationSequencer@@XZ",
+        "?Function702700@@YAPEAVBGSAnimationSequencer@@PEAVAIProcess@@@Z"
+      ]
+    }
+  ]
+}

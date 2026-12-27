@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/572a3c00acd0dcdfda5c1e4ce884a6985f5fb8950f9bb980a5779dbbb59dbea0.json",
+  "versions": [
+    {
+      "sha256": "572a3c00acd0dcdfda5c1e4ce884a6985f5fb8950f9bb980a5779dbbb59dbea0",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?CastRay@hkgpMesh@@QEBAMAEBUhkVector4@@0PEAPEBX@Z",
+        "??_7RayCaster@@6B@",
+        "?CastRay@hkgpMeshTree@@QEBAXAEBUhkVector4@@0PEAVRayCaster@@M@Z"
+      ]
+    }
+  ]
+}

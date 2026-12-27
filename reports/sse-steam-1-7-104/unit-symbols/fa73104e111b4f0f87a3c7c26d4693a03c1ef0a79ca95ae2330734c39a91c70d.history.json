@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa73104e111b4f0f87a3c7c26d4693a03c1ef0a79ca95ae2330734c39a91c70d.json",
+  "versions": [
+    {
+      "sha256": "fa73104e111b4f0f87a3c7c26d4693a03c1ef0a79ca95ae2330734c39a91c70d",
+      "base": null,
+      "added": [
+        "?UpdateBinding@hkbClipGenerator@@QEAAXAEBVhkbContext@@@Z",
+        "?SetAnimationBinding@hkaDefaultAnimationControl@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

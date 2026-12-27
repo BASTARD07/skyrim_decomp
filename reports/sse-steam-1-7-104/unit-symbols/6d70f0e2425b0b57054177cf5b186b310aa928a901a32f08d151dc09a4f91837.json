@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_ac1ed0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_ac1ed0@@H@Z": {
+      "rva": 11280080,
+      "size": 206
+    },
+    "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_b2f500@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_b2f500@@H@Z": {
+      "rva": 11728128,
+      "size": 206
+    },
+    "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bab040@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bab040@@H@Z": {
+      "rva": 12234816,
+      "size": 206
+    },
+    "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bac6a0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bac6a0@@H@Z": {
+      "rva": 12240544,
+      "size": 206
+    },
+    "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_c07560@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_c07560@@H@Z": {
+      "rva": 12612960,
+      "size": 206
+    },
+    "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z": {
+      "rva": 11155184,
+      "size": null
+    },
+    "?MoveMemory_ac1ed0@@YAXPEAXPEBXH@Z": {
+      "rva": 11184656,
+      "size": null
+    },
+    "?SpliceInto@?$SpliceArray_ac1ed0@G@@QEAAXAEAVhkMemoryAllocator@@HHPEBGH@Z": {
+      "rva": 11345920,
+      "size": 206
+    },
+    "?SpliceInto@?$SpliceArray_ac1ed0@I@@QEAAXAEAVhkMemoryAllocator@@HHPEBIH@Z": {
+      "rva": 18016688,
+      "size": 204
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_ac1ed0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_ac1ed0@@H@Z",
+        "rva": "0xac1ed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_b2f500@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_b2f500@@H@Z",
+        "rva": "0xb2f500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bab040@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bab040@@H@Z",
+        "rva": "0xbab040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_bac6a0@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_bac6a0@@H@Z",
+        "rva": "0xbac6a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@PEAUItem_c07560@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBQEAUItem_c07560@@H@Z",
+        "rva": "0xc07560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveMemory_ac1ed0@@YAXPEAXPEBXH@Z",
+        "rva": "0xaaaa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@G@@QEAAXAEAVhkMemoryAllocator@@HHPEBGH@Z",
+        "rva": "0xad2000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpliceInto@?$SpliceArray_ac1ed0@I@@QEAAXAEAVhkMemoryAllocator@@HHPEBIH@Z",
+        "rva": "0x112e9b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c60579820c5ddacb40a7f00f3cb560f0f288eaefe46f0812eebcd86ccf5ee7b.json",
+  "versions": [
+    {
+      "sha256": "4c60579820c5ddacb40a7f00f3cb560f0f288eaefe46f0812eebcd86ccf5ee7b",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-2wqtahiy-kaglvfl7-6vbsptfe-5boot647-t3dyv6p5-l4npaxq4-mega",
+        "local-dqu7vuoc-iyepthoa-7owfp33q-yt3q5ejl-dxqj3bnp-3pfyz5hs-7f4a",
+        "?Function9b2970@@YAXHPEAX@Z",
+        "local-5duunqfg-dtioxh3u-cuuorey7-z4weyfmw-iewyjxfj-lwqymats-7hgq",
+        "atexit",
+        "??1DelayFunctorFactory@SkyrimScript@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

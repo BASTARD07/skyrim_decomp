@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/83a8bb785e19546142db9594e339f9678d4b5fd3db68b6ea408afe5fdc62a325.json",
+  "versions": [
+    {
+      "sha256": "83a8bb785e19546142db9594e339f9678d4b5fd3db68b6ea408afe5fdc62a325",
+      "base": null,
+      "added": [
+        "?Function8f8e70@PlayerCamera_8f8e70@@QEAAXXZ",
+        "?Function8f5410@@YAXPEAVFirstPersonState@@@Z"
+      ]
+    }
+  ]
+}
