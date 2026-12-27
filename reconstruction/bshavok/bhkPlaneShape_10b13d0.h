@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (community declarations, sibling symbol map names and CrashLogger PDB names through the included headers, the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations, sibling symbol map names and CrashLogger PDB names through the included headers, and a reported similarity to the F4 sibling source, not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // PlaneSettings, a_shape, ScalePoint, a_point, a_factor, info, created, scale: GUESS(low)
 // bhkPlaneShape, CopyMembers, Unk_2F, scaleX, unk20, unk30, bhkPlaneShapeCinfo, CinfoVector, bhkShape, NiCloningProcess, a_clone, a_cloning: from the included headers, labelled there.
