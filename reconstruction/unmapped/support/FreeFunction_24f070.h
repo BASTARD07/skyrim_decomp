@@ -35,6 +35,10 @@ struct PointList_24f070
 };
 static_assert(sizeof(PointList_24f070) == 0x38, "PointList_24f070 size");
 
+struct TESRegion_24f070;
+
+inline void DeletePointLists_24f070(TESRegion_24f070& a_region);
+
 struct TESForm_24f070
 {
     virtual ~TESForm_24f070();  // 0x1e3350
