@@ -63,7 +63,7 @@ public:
 class CombatPathBuilder
 {
 public:
-    CombatPathBuilder();                // not reconstructed; taken to set unk08 and to take a reference on it (GUESS(low))
+    CombatPathBuilder();                // not reconstructed; taken to set unk08 and to take a reference on it (a guess)
     virtual ~CombatPathBuilder();  // 00
     CountedObject* unk08;  // 08
 };
