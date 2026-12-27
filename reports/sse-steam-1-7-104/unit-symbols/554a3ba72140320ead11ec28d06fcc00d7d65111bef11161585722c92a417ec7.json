@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?LoadFromFile_f55880@@YA_NPEBDPEAX@Z": {
+      "rva": 16078976,
+      "size": 110
+    },
+    "??0NiStreamLoader_f55880@@QEAA@XZ": {
+      "rva": 15612288,
+      "size": null
+    },
+    "?Load@NiStreamLoader_f55880@@QEAA_NPEBD@Z": {
+      "rva": 15614000,
+      "size": null
+    },
+    "?Extract@NiStreamLoader_f55880@@QEAA_NPEAX@Z": {
+      "rva": 16079104,
+      "size": null
+    },
+    "??1NiStreamLoader_f55880@@QEAA@XZ": {
+      "rva": 15612896,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadFromFile_f55880@@YA_NPEBDPEAX@Z",
+        "rva": "0xf55880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiStreamLoader_f55880@@QEAA@XZ",
+        "rva": "0xee3980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Load@NiStreamLoader_f55880@@QEAA_NPEBD@Z",
+        "rva": "0xee4030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Extract@NiStreamLoader_f55880@@QEAA_NPEAX@Z",
+        "rva": "0xf55900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiStreamLoader_f55880@@QEAA@XZ",
+        "rva": "0xee3be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

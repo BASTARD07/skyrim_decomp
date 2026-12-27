@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27af039b9cff4840253b6903d64a7b032f3afa9446e6dee8b3b16f1ebdaf1e60.json",
+  "versions": [
+    {
+      "sha256": "27af039b9cff4840253b6903d64a7b032f3afa9446e6dee8b3b16f1ebdaf1e60",
+      "base": null,
+      "added": [
+        "?Convert@QuantizedExtents@@QEAAXAEBUFloatExtents@@AEBUQuantization@@@Z",
+        "?RoundDown@@YAHM@Z"
+      ]
+    }
+  ]
+}

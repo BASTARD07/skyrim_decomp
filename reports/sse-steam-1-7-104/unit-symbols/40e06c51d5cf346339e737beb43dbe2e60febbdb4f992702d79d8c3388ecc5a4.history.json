@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/40e06c51d5cf346339e737beb43dbe2e60febbdb4f992702d79d8c3388ecc5a4.json",
+  "versions": [
+    {
+      "sha256": "40e06c51d5cf346339e737beb43dbe2e60febbdb4f992702d79d8c3388ecc5a4",
+      "base": null,
+      "added": [
+        "?SetFlagRecursive@@YAX_NPEAUWalkNode_cls@@@Z"
+      ]
+    }
+  ]
+}
