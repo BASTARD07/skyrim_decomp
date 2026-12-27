@@ -7,7 +7,8 @@
 // PlayerFormPart: GUESS(low) STANDIN; only what these functions need is declared
 // BSFixedString::data, UI_MESSAGE_TYPE::kHide, UIMessageQueue::AddMessage, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValueOwner::SetBaseActorValue, ActorValueOwner::ModActorValue, PlayerCharacter::skills, IMessageBoxCallback::Run: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuManager::IsMenuOpen, ActorValueOwner::ModBaseActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk000, levelUpMenu, unk130, statsMenu, g_interfaceStrings21a05c8, g_menuManager219e5c0, g_uiMessageQueue21a05c0, kStamina, kCarryWeight, kPermanent, AdvanceLevel, unk008, GetSkills, unk0C0, g_player, g_levelUpAmount, g_carryWeightAmount, unk00, waitingForConfirm, kUnk0, unk08, Run, menu, attribute: GUESS(low); offsets and sizes are from the listing
+// unk000, unk130, g_interfaceStrings21a05c8, g_menuManager219e5c0, g_uiMessageQueue21a05c0, unk008, GetSkills, g_player, g_levelUpAmount, g_carryWeightAmount, unk00, waitingForConfirm, unk08, skillsMenu, attribute: GUESS(low); offsets and sizes are from the listing
+// levelUpMenu, statsMenu, kStamina, kCarryWeight, kPermanent, AdvanceLevel, unk0C0, kUnk0, Run: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
 
@@ -133,6 +134,6 @@ class ConfirmLevelUpAttributeCallback : public IMessageBoxCallback
 public:
     void Run(Message a_msg) override;  // 01
 
-    LevelUpMenu* menu;       // 10
+    LevelUpMenu* skillsMenu;  // 10
     ActorValue   attribute;  // 18
 };

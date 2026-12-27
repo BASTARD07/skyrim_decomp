@@ -6,8 +6,9 @@
 // HandlePair, WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
 // hkpWorldObject::collidable, hkpWorld::broadPhase, hkpWorld::criticalOperationsLockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::collisionFilter: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00, broadPhaseHandle, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, areAabbsOverlapping, memSizeAndRefCount, first, second, addPairs, FindSharedLink, kReintegrateCollision, type, unk18, ReintegrateCollision, QueueOperation, unk90, broadPhaseDispatcher, unkA8, unkD8: GUESS(low); offsets and sizes are from the listing
+// unk00, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, areAabbsOverlapping, memSizeAndRefCount, first, second, addPairs, FindSharedLink, kReintegrateCollision, type, unk18, ReintegrateCollision, QueueOperation, unk90, unkA8, unkD8: GUESS(low); offsets and sizes are from the listing
 // isCollisionEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
+// broadPhaseHandle, broadPhaseDispatcher: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
 

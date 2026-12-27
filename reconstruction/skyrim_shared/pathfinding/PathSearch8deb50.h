@@ -6,7 +6,7 @@
 // PathSearch8deb50: GUESS(low) STANDIN; only what these functions need is declared
 // BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyTo, kInProgress, kSucceeded, kFailed, unk00, Search, result, nodes: GUESS(low); offsets and sizes are from the listing
-// RAYCASTPATH_RESULT, BSRayCastPath, eType, eResult, Nodes, BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h
+// RAYCASTPATH_RESULT, BSRayCastPath, eType, eResult, Nodes, BuildPath: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // Adapted bodies: none
 #pragma once
 

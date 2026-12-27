@@ -5,7 +5,8 @@
 // FormArrayTail, FormArray: GUESS(low) STANDIN; only what these functions need is declared
 // TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicFavorites::SetFavorite: CRASHLOGGER_PDB(59818@2026.10.24)
-// kSpell, kShout, unk00, InsertSlot, kNoIndex, Contains, GetData, Compare, GetSortedIndex, InsertSorted, spells: GUESS(low); offsets and sizes are from the listing
+// kSpell, kShout, unk00, InsertSlot, kNoIndex, Contains, GetData, Compare, GetSortedIndex, InsertSorted: GUESS(low); offsets and sizes are from the listing
+// spells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Compare, GetSortedIndex: the steps are those of BSTArray::Compare and BSTArray::FindSorted in skyrim_shared/magic/MagicFavorites_951150.h, labelled there
 // Adapted bodies: FormArray::Compare and FormArray::GetSortedIndex from skyrim_shared/magic/MagicFavorites_951150.h of this project.
 #pragma once

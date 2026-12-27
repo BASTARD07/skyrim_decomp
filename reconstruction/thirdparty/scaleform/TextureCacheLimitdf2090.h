@@ -4,7 +4,8 @@
 // GMemoryHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // GCacheEntryOwner, GCacheEntry, EntryList, GTextureCache, TextureCacheLimitdf2090: GUESS(low) STANDIN; only what these functions need is declared
 // GMemoryHeap::SetLimit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, inUse, next, unk10, owner, IsEmpty, previous, Remove, RemoveOldest, entries, unk80, numRemoved, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, GetFootprint, unk08, limit, MakeRoom, cache: GUESS(low); offsets and sizes are from the listing
+// unk00, inUse, next, unk10, owner, IsEmpty, previous, Remove, RemoveOldest, entries, unk80, numRemoved, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, unk08, MakeRoom, cache: GUESS(low); offsets and sizes are from the listing
+// GetFootprint, limit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
 

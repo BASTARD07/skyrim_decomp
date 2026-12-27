@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject: EXE_RTTI STANDIN; only what these functions need is declared
 // NiObjectf12ed0, ObjectPointerf12ed0, ObjectArrayf12ed0, ListLock: GUESS(low) STANDIN; only what these functions need is declared
-// NiRefObject::DeleteThis, NiRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveFromList, object, RemoveAt, unk00, data, maxSize, size, section, g_objects20cf180, g_objectLock331db00: GUESS(low); offsets and sizes are from the listing
+// NiRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled with a leading underscore there
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
 // Adapted bodies: none
 #pragma once

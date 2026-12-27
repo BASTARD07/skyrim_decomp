@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; F4 sibling).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, TESForm, TESObject, TESObjectREFR, TESObjectCELL: EXE_RTTI STANDIN; only what these functions need is declared
 // ReferencePtr, FindVisit, FindVisitRef, ReferenceEntries, ReferenceFinder2db280: GUESS(low) STANDIN; only what these functions need is declared
-// BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, BSHandleRefObject::refCount, TESObjectCELL::references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, TESObjectCELL::references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::EnterReferenceListLock, TESObjectCELL::ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // kStrongMask, unk08, Release, object, found, base, loaded, visit, Walk2dba60, FindReference, unk00: GUESS(low); offsets and sizes are from the listing
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSHandleRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled with a leading underscore there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_a_f4.cpp:533 resembles ReferencePtr::~ReferencePtr (found by the origin check after drafting; not opened; CC0-1.0)
 // Adapted bodies: none

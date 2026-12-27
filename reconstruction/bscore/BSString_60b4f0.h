@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through MemoryManager.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through MemoryManager.h, the sources named there; F4 sibling; F3 sibling).
 // Code origin: original reconstruction from the pinned image listing; the bodies named under "Adapted bodies" are adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// BSString::length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FreeMemory, g_emptyText1b58020, kBufferSize, Free, Set, VPrint, Format, c_str, ClampLength, data, capacity: GUESS(low); offsets and sizes are from the listing
+// FreeMemory, g_emptyText1b58020, kBufferSize, Free, VPrint, c_str, ClampLength, data, capacity: GUESS(low); offsets and sizes are from the listing
+// BSString::length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled _size there
+// Set: GUESS(low); as the merged headers of the class name them
+// Format: GUESS(low)
 // Set: the steps are those of BSStringT::Set in bscore/BSStringT_10d710.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:263 resembles FreeMemory (found by the origin check after drafting; not opened; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30144 resembles BSString::BSString (found by the origin check after drafting; not opened; CC0-1.0)

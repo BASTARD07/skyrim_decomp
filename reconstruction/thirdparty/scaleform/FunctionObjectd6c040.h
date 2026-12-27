@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GString, DataDesc, GASObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // CountChange, LocalFrame, FrameIndex, LocalFrameArray, FunctionObjectd6c040: GUESS(low) STANDIN; only what these functions need is declared
-// value, Release, GetData, heapTypeBits, unk00, Destroy, Clear, data, size, capacity, frames, name: GUESS(low); offsets and sizes are from the listing
+// value, GetData, heapTypeBits, unk00, Destroy, Clear, data, capacity, frames, name: GUESS(low); offsets and sizes are from the listing
+// Release, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) in GString::DataDesc; GUESS(low) in the classes named here
 // Adapted bodies: none
 #pragma once
 

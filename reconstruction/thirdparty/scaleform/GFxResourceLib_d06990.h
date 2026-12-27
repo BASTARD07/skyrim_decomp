@@ -6,7 +6,8 @@
 // ResourcePtr: GUESS(low) STANDIN; only what these functions need is declared
 // HeapDesc::flags, HeapDesc::limit, GMemoryHeap::CreateHeap, GMemoryHeap::Release, GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResourceWeakLib::resources: CRASHLOGGER_PDB(59818@2026.10.24)
-// kThreadUnsafe, kThreadUnsafeDebug, minAlign, granularity, reserve, threshold, heapId, arena, Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, Unk09, g_globalHeap3275ae0, unk00, refCount, g_heapName1a27a38, SetHeap, owner, lock, heap, object, weakLib, unk18, debugHeap: GUESS(low); offsets and sizes are from the listing
+// kThreadUnsafe, kThreadUnsafeDebug, heapId, Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, Unk09, g_globalHeap3275ae0, unk00, refCount, g_heapName1a27a38, SetHeap, owner, lock, heap, object, unk18, debugHeap: GUESS(low); offsets and sizes are from the listing
+// minAlign, granularity, reserve, threshold, arena, weakLib: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
 

@@ -20,6 +20,6 @@ void ConfirmLevelUpAttributeCallback::Run(Message a_msg)
             g_player->GetSkills()->AdvanceLevel(false);
             g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->statsMenu, UI_MESSAGE_TYPE::kHide, nullptr);
         }
-        menu->waitingForConfirm = false;
+        skillsMenu->waitingForConfirm = false;
     }
 }
