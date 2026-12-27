@@ -7,6 +7,8 @@
 // NiAVObject, name, flags: from gamebryo/nimain/NiAVObject.h, labelled there
 // value: from bscore/BSFixedString.h, labelled there
 // std::uint32_t: the standard library's own name
+// object, visitor: GUESS(low)
+// Adapted bodies: none
 #pragma once
 
 #include <cstdint>

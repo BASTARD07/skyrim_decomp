@@ -4,6 +4,7 @@
 // Owner142a40, Owner142a40::Function142a40: GUESS(low); placeholder names, no source for them
 // a_first, a_second, temp: GUESS(low) STANDIN; placeholder names
 // CreationInfo: from skyrim/interface/CreationInfo.h, labelled there
+// Adapted bodies: none.
 #pragma once
 
 #include "../../skyrim/interface/CreationInfo.h"
