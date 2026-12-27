@@ -6,7 +6,7 @@
 // ranControllers, controller: GUESS(low)
 // SetDataFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // a_data, a_mask, a_on, kRunControllers, kSkipWorldDataBit, kSelectiveUpdateTransformsBit, kSelectiveUpdateControllerBit: GUESS(low)
-// NiUpdateData, TestBit, flags: from gamebryo/nimain/NiAVObject.h, labelled there
+// NiUpdateData, TestBit, UpdateWorldBound, UpdateWorldData, controllers, flags: from gamebryo/nimain/NiAVObject.h, labelled there
 #pragma once
 
 #include "NiAVObject.h"

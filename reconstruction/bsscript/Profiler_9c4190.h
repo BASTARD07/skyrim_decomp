@@ -7,6 +7,8 @@
 // kText198c3b4: GUESS(low)
 // a_stackID, a_depth, a_self, a_script, a_state, a_function: GUESS(low)
 // BSScript, Profiler, SkyrimScript: from bsscript/Profiler_9c37c0.h, labelled there
+// BSSpinLockGuard, PooledString, Variable, WriteQuery9c4590, lock: from the included headers, labelled there
+// query, guard: GUESS(low)
 #pragma once
 
 #include "Profiler_9c37c0.h"

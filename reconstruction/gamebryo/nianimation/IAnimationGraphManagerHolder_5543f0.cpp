@@ -6,7 +6,7 @@
 // 0x5543f0 IAnimationGraphManagerHolder::GetGraphVariableBool
 // 0x554520 IAnimationGraphManagerHolder::GetGraphVariableInt
 // 0x554650 IAnimationGraphManagerHolder::GetGraphVariableFloat
-// a_name, a_out, result, index, found, manager: GUESS(low)
+// a_name, a_out, result, index, found, manager, memContext, lock: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSSpinLockGuard: from bscore/BSSpinLockGuard_199fa0.h, labelled there
 // CI hash: 0x553430 ?GetGraphVariableNiPoint3@IAnimationGraphManagerHolder@@QEBA_NAEBVBSFixedString@@AEAUNiPoint3@@@Z

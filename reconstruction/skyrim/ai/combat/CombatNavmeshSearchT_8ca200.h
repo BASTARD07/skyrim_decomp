@@ -5,6 +5,7 @@
 // BSFastNavmeshEdgeHandle, BSFastNavmeshTriLocation, CombatPathingSearchPolicyStandard, GetDistance: from skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there
 // CombatNavmeshSearchT: EXE_RTTI
 // AStarNode, AddNeighbor: from skyrim/ai/combat/CombatNavmeshSearchT.h, labelled there
+// GetHeuristic: from skyrim/ai/combat/CombatPathingGoalPolicySearchWander.h, labelled there
 #pragma once
 
 #include "CombatNavmeshSearchT.h"

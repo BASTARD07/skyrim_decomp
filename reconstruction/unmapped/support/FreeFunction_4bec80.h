@@ -6,6 +6,7 @@
 // a_array, a_index, a_left, a_right, a_functor, a_low, a_high, left, right, item, low, high, pivot, middle: GUESS(low)
 // ArrayPartitionRecursive, Swap, At: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ArrayQuickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ArrayQuickSortFunctor: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_4bebd0.h"
