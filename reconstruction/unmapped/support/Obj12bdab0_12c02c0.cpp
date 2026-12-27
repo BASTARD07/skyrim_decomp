@@ -9,6 +9,8 @@
 // CI hash: 0x12c05e0 ?Start12c05e0@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z
 // 0x12c0760 Obj12bdab0::Start12c0760
 // CI hash: 0x12c0760 ?Start12c0760@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z
+// 0x12c1180 BSPlatform::searchResultHandler::AddRequest
+// CI hash: 0x12c1180 ?AddRequest@searchResultHandler@BSPlatform@@QEAAX_K@Z
 // Adapted bodies: none.
 #include "Obj12bdab0_12c02c0.h"
 

@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:925
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:1730
 // 0x5c08e0 ActorMagicCaster::Function5c08e0
+// 0x5c18f0 ActorMagicCaster::AttachLight
+// CI hash: 0x5c18f0 ?AttachLight@ActorMagicCaster@@QEAAXXZ
 // Adapted bodies: the compared body, the inline AttachLight and CastingFlags::Test, from the three sibling places above in that order
 #include "ActorMagicCaster_5c08e0.h"
 

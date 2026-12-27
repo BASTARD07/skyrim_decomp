@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1083e80 hkNiTriStripsShape::~hkNiTriStripsShape
 // CI hash: 0x1083e80 ??1hkNiTriStripsShape@@UEAA@XZ
+// 0x1084b40 NiTLargeArray<hkNiTriStripsData>::`scalar deleting destructor'
+// CI hash: 0x1084b40 ??_G?$NiTLargeArray@VhkNiTriStripsData@@V?$NiTNewInterface@VhkNiTriStripsData@@@@@@UEAAPEAXI@Z
 // Adapted bodies: none in this file; the included header bssystem/NiStream_ee3980.h names the sources of NiTNewInterface::Deallocate (momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381, CC0-1.0), of the array destructor and of NiPointer.
 #include "hkNiTriStripsShape_1083e80.h"
 
