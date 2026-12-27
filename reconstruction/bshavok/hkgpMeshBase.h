@@ -14,12 +14,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_7_f4.cpp:55 resembles Edge::Edge from a link (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_9_f4.cpp:65 resembles Edge::link (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_9_o2.cpp:352 resembles Edge::unbind (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141973130.cpp:32 (the name twin)
 // Adapted bodies: hkgpMeshBase::Vertex::isOrdered and Edge::nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, unbind and the two Edge constructors with arguments, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkgpMeshBase, Vertex, Triangle, Edge, isOrdered, nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, link, unbind, m_next, m_prev, m_source, m_position, m_vertices, m_links, m_plane, m_partId, m_triangle, m_index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkVector4, quad: from bshavok/hkVector4.h, labelled there
 // hkVector4f: from bshavok/hkMatrix3f_aab170.h, labelled there
 // i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// twin, other, a_triangle, a_index, a_link, a_first, a_second: GUESS(low)
+// twin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// other, a_triangle, a_index, a_link, a_first, a_second: GUESS(low)
 // kIndexMask: GUESS(low)
 #pragma once
 
