@@ -6,7 +6,7 @@
 // index, job: GUESS(low)
 #include "AnimatedRefJob2b7c40.h"
 
-// Updates one entry of the list; the job system calls this once for each index.
+// Updates one entry of the list. guess: the job system calls this once for each index.
 void UpdateAnimatedRefsJob(std::uint64_t a_index)
 {
     const std::uint32_t index = static_cast<std::uint32_t>(a_index);

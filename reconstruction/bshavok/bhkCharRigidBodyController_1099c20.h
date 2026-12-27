@@ -1,18 +1,24 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; merged units of this project, which draw on both).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; merged units of this project, which draw on both and on sibling sources).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharRigidBodyController, bhkCharacterController, bhkCharacterMoveFinishEvent, BSTEventSource, hkpCharacterRigidBodyListener: EXE_RTTI STANDIN; only what the function needs is declared
-// bhkCharacterController::flags, CharacterFlags, kCanJump, kNoSim: CRASHLOGGER_PDB(59818@2026.10.24)
+// bhkCharacterController::flags, CHARACTER_FLAGS, kCanJump, kNoSim: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetPositionImpl, a_applyCenterOffset, NiPoint3, hkVector4, quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CharacterCallback: from bshavok/hkpCharacterRigidBodyListener_10df6d0.h, labelled there
 // sub_140DF35B0: CRASHLOGGER_PDB(59818@2026.10.24); a placeholder name there, as in bshavok/bhkCharRigidBodyController_109bec0.h
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk51, unk52, unk54: GUESS(low)
 // SendEvent: as in leaves/EventSourceSend_02.cpp, labelled there
-// GetReal, ToNiPoint3, g_havokToGame17f423c, IsNotSimulated, GetGamePosition, position, a_position, Unk_01, unk00C, unk00, unk068, unk21C, refCount, moveFinish, a_world, a_body, a_vector, a_scale, a_event: GUESS(low)
+// GetReal, ToNiPoint3, g_havokToGame17f423c, IsNotSimulated, GetGamePosition, position, a_position, Unk_01, unk00C, unk00, unk068, unk21C, refCount, CountedObject_1099c20, a_world, a_body, a_vector, a_scale, a_event: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../bscore/BSSpinLock.h"
+#include "../bscore/BSTArray_675110.h"
+#include "../declarations/BSTEventSink.h"
 
 class hkpWorld;
 class hkpCharacterRigidBody;
@@ -64,27 +70,45 @@ struct bhkCharacterMoveFinishEvent
     NiPoint3 position;  // 00
 };
 
+// Tells its sinks about one kind of event; the class of bscore/BSTEventSource_675110.h with the call that sends an event.
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x6c0470 for bhkCharacterMoveFinishEvent
 
-    std::uint8_t unk00[0x58];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
+    std::uint8_t                   unk51;               // 51
+    std::uint16_t                  unk52;               // 52
+    std::uint32_t                  unk54;               // 54
 };
+static_assert(sizeof(BSTEventSource<void>) == 0x58, "BSTEventSource size");
 
-enum CharacterFlags : std::uint32_t
+enum CHARACTER_FLAGS : std::uint32_t
 {
     kCanJump = 1u << 10,
     kNoSim = 1u << 17
 };
 
-// Partial view of the character controller.
-class bhkCharacterController
+// The first base of the character controller: its count of holders.
+class CountedObject_1099c20
 {
 public:
-    virtual ~bhkCharacterController();                                                   // 00
-    virtual void Unk_01();                                                               // 01
+    virtual ~CountedObject_1099c20();  // 00
+    virtual void Unk_01();             // 01
+
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk00C;    // 0C
+};
+
+// Partial view of the character controller.
+class bhkCharacterController : public CountedObject_1099c20, public BSTEventSource<bhkCharacterMoveFinishEvent>
+{
+public:
     virtual void GetPositionImpl(hkVector4& a_position, bool a_applyCenterOffset) const = 0;  // 02
 
     bool IsNotSimulated() const { return (flags & kNoSim) != 0; }
@@ -97,14 +121,11 @@ public:
         return ToNiPoint3(position, g_havokToGame17f423c);
     }
 
-    std::uint32_t                               refCount;    // 008
-    std::uint32_t                               unk00C;      // 00C
-    BSTEventSource<bhkCharacterMoveFinishEvent> moveFinish;  // 010: a base class in the run-time type information
     std::uint8_t                                unk068[0x1B0];  // 068
     std::uint32_t                               flags;       // 218
     std::uint8_t                                unk21C[0x114];  // 21C
 };
-static_assert(offsetof(bhkCharacterController, moveFinish) == 0x10, "bhkCharacterController::moveFinish offset");
+static_assert(offsetof(bhkCharacterController, unk068) == 0x68, "the event source ends at 0x68");
 static_assert(offsetof(bhkCharacterController, flags) == 0x218, "bhkCharacterController::flags offset");
 static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController size");
 

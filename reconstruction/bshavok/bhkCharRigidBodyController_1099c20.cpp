@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; merged units of this project, which draw on both).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; merged units of this project, which draw on both and on sibling sources).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GetReal and ToNiPoint3, from bsscript/GameFunctions_330120.h of this project
@@ -12,7 +12,7 @@ void bhkCharRigidBodyController::CharacterCallback(hkpWorld* a_world, hkpCharact
     const NiPoint3 position = GetGamePosition();
     if (!IsNotSimulated()) {
         const bhkCharacterMoveFinishEvent event(position);
-        moveFinish.SendEvent(&event);
+        SendEvent(&event);
     }
     flags &= ~kCanJump;
     hkpCharacterRigidBodyListener::CharacterCallback(a_world, a_body);
