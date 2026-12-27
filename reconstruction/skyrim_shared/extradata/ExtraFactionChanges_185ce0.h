@@ -7,7 +7,7 @@
 // BeginFaction, EndFaction, FACTION_RANK, TESActorBase, TESFaction, factions, rank: from skyrim_shared/forms/TESActorBaseData_1dd700.h, labelled there
 // ExtraFactionChanges, ExtraFactionChanges::factionChanges, TESNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
 // ExtraFactionChanges::Function185ce0, ExtraFactionChanges::WriteRankEntry, unk00, a_base, a_faction, a_rank: GUESS(low)
-// faction: GUESS(low) STANDIN; placeholder names
+// faction, found, it: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

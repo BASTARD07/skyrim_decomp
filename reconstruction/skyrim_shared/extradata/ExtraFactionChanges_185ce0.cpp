@@ -5,7 +5,7 @@
 // 0x185ce0 ExtraFactionChanges::Function185ce0
 // CI hash: 0x185ce0 ?Function185ce0@ExtraFactionChanges@@QEAAXPEAVTESNPC@@@Z
 // Adapted bodies: AppendFaction, in the included TESActorBaseData_1dd700.h, adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission).
-// kFactionMemoryContext, kFactionRemoved, scope, entryScope, found, it (local names): GUESS(low)
+// kFactionMemoryContext, kFactionRemoved, scope, entryScope (local names): GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 #include "ExtraFactionChanges_185ce0.h"
 
