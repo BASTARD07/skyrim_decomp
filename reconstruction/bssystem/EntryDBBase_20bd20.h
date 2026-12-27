@@ -7,9 +7,8 @@
 // Entry, EntryDBBase: STANDIN EXE_RTTI
 // name, ctrl, userData, next, stream, data: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // REntryCache, table, tableSize, tombstoneCount, active, misses, cache, rootLocation: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the two templates take a tag instead of the engine's traits
-// Adapted bodies: REntryCache::FindLoaded repeats REntryCache::Find of this header, with a test of the load state.
 // Adapted bodies: StreamBase::IncRef and StreamBase::DecRef, treated as adapted: shaped like the members of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp:37 to 55 (MIT). Changes: the interlocked intrinsic in place of the atomic reference, and IncRef returns nothing.
-// StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindLoaded, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
+// StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
 // kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask: GUESS(low) STANDIN; the meaning of each state is inferred from its use
 // ptr, held, old, object, stored, previous, expected, desired, current, found, searched, slot, entry, mask, index, remaining: GUESS(low) STANDIN
@@ -304,41 +303,6 @@ namespace BSResource
                             _InterlockedIncrement(&entry->ctrl);
                             found = entry;
                             ++hits;
-                        }
-                    }
-                    UnlockForRead();
-                    searched = true;
-                } else {
-                    backoff.Pause();
-                }
-            }
-            return found;
-        }
-
-        // As Find, but only for an entry whose loading has ended, well or badly.
-        EntryT* FindLoaded(const ID& a_name)
-        {
-            SpinBackoff backoff;
-            EntryT*     found = nullptr;
-            long        current = ctrl;
-            bool        searched = false;
-            while (!searched) {
-                current &= kReaderMask;
-                const long expected = current;
-                // Interlocked update: the lock word is shared between threads; a writer's sign bit makes it fail.
-                current = _InterlockedCompareExchange(&ctrl, expected + 1, expected);
-                if (current == expected) {
-                    EntryT** slot = FindSlot(a_name, Tombstone());
-                    if (slot) {
-                        EntryT* entry = *slot;
-                        if (entry && entry != Tombstone() && entry->name == a_name) {
-                            const std::uint32_t state = static_cast<std::uint32_t>(entry->ctrl) & EntryT::kStateMask;
-                            if (state == EntryT::kStateLoaded || state == EntryT::kStateFailed) {
-                                // Interlocked update: the reference count is shared between threads.
-                                _InterlockedIncrement(&entry->ctrl);
-                                ++hits;
-                                found = entry;
-                            }
                         }
                     }
                     UnlockForRead();
