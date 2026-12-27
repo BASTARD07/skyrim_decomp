@@ -6,7 +6,8 @@
 // CI hash: 0x1291880 ?Function1291880@@YAXPEAUState_1291880@@@Z
 #include "FreeFunction_1291880.h"
 
-// Empties the text if it was ready, then marks it ready and builds it again, all under the lock.
+// The lock is held from the first line to the end: guard and refreshGuard live until the function returns. Under it, the
+// text is emptied if it was ready, then marked ready and built again.
 void Function1291880(State_1291880* a_state)
 {
     LockGuard_1291880 guard(a_state->lock);

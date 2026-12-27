@@ -7,18 +7,18 @@
 // CI hash: 0x1280d0 ?Function1280d0@@YAPEAURegistry_1280d0@@PEAU1@@Z
 #include "FreeFunction_1280d0.h"
 
-// Destroys every stored item and the tree, frees the registry and returns its old address.
+// Deletes every stored item, empties the tree and deletes the registry; the tree's destructor frees the head node.
+// NOTE: original returns the old address of the registry it has just deleted.
 Registry_1280d0* Function1280d0(Registry_1280d0* registry)
 {
     for (Iterator_1280d0 it = { registry->items.head->left }; it.node != registry->items.head; it.Advance()) {
         Item_1280d0* item = it.node->value;
         if (item) {
             item->Discard();
-            ::operator delete(item, sizeof(Item_1280d0));
+            delete item;
         }
     }
     registry->items.Clear();
-    registry->items.~Tree_1280d0();
-    ::operator delete(registry, sizeof(Registry_1280d0));
+    delete registry;
     return registry;
 }

@@ -81,6 +81,7 @@ class BeamProjectile
 {
 public:
     // Shows every node under a_object, itself included, to a_visitor until the visitor ends the walk.
+    // A template, so that the walk knows nothing of what is done with a node; BeamSinkContext is the visitor used here.
     template <class Visitor>
     static VisitControl RegisterProceduralGeomSinks(NiAVObject* a_object, Visitor& a_visitor);  // compared: 0x7e0970
 
