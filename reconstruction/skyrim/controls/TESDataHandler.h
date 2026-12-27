@@ -6,8 +6,8 @@
 // TESDataHandler::UnloadCell, TESDataHandler::CreateCellAt, TESDataHandler::IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESDataHandler::NewCell: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // TESDataHandler::Function1c2280, dataHandler: GUESS(low)
-// TESDataHandler::clearingData, TESDataHandler::loadingFiles, TESDataHandler::regionDataManager, TESRegionDataManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk000, unkDA6, unkDA9: GUESS(low)
+// TESDataHandler::clearingData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,6 @@
 
 class TESObjectCELL;
 class TESWorldSpace;
-class TESRegionDataManager;
 
 // Partial stand-in, open R1 work: only the members that the including units use.
 class TESDataHandler
@@ -23,10 +22,6 @@ class TESDataHandler
 public:
     std::uint8_t unk000[0xDA5];  // 000
     bool         clearingData;   // DA5
-    std::uint8_t unkDA6[0x2];    // DA6
-    bool         loadingFiles;   // DA8
-    std::uint8_t unkDA9[0x7];    // DA9
-    TESRegionDataManager* regionDataManager;  // DB0
 
     void UnloadCell(TESObjectCELL* a_cell);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_worldSpace, bool a_create);
@@ -35,7 +30,5 @@ public:
     bool IsFormIDCreated(std::uint32_t a_formID);
 };
 static_assert(offsetof(TESDataHandler, clearingData) == 0xDA5, "TESDataHandler::clearingData offset");
-static_assert(offsetof(TESDataHandler, loadingFiles) == 0xDA8, "TESDataHandler::loadingFiles offset");
-static_assert(offsetof(TESDataHandler, regionDataManager) == 0xDB0, "TESDataHandler::regionDataManager offset");
 
 extern TESDataHandler* dataHandler;  // data at 0x219ded8
