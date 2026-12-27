@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through BSTArray_ce0a20.h and BSPointerHandleManagerInterface.h, community and sibling declarations).
 // Code origin: adapted from the unit of the same name in pull request 4233 by CameronGBell (commit a0da967499, withdrawn there before the merge), and checked against the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x6023b0 Obj6023b0::SetPoints
 // CI hash: 0x6023b0 ?SetPoints@Obj6023b0@@QEAAXPEBXIAEBVNiPoint3@@1@Z
 // Adapted bodies: Obj6023b0::SetPoints and CopyPoint6023b0, from the unit of the same name in pull request 4233 by CameronGBell

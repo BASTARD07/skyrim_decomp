@@ -27,6 +27,7 @@ struct HitSlot1061760 : hkpWorldRayCastOutput
     static constexpr std::uint32_t kInvalidKey = 0xFFFFFFFF;
     static constexpr int kNoInfo = -1;
 
+    // An empty place: a hit at the far end of the ray, with nothing hit.
     HitSlot1061760()
     {
         _base._base.hitFraction = 1.0f;

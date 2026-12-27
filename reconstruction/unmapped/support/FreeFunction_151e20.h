@@ -59,6 +59,7 @@ struct SmartPtr_151e20
 {
 	RefObj_151e20* ptr;
 
+	// Takes another object and lets go of the one held before.
 	SmartPtr_151e20& operator=(RefObj_151e20* a_rhs)
 	{
 		RefObj_151e20* const old = ptr;

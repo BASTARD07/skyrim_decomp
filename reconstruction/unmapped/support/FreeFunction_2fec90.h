@@ -2,7 +2,7 @@
 // Code origin: adapted from reconstruction/unmapped/support/FreeFunction_a2ea70.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovableString2fec90, Function2fec90: GUESS(low) STANDIN
-// a_text, a_rhs, a_storage, a_out, a_shortLength: GUESS(low)
+// a_rhs, a_storage, a_out, a_shortLength: GUESS(low)
 // BSFixedString, BSFixedStringCS, QClassType: from the included headers, labelled there
 // Storage_a2ea70, ReadValue, ScrapBuffer_a2ea70, buffer, Read: from unmapped/support/FreeFunction_a2ea70.h, labelled there
 // value, length, err, shortLen, scrap, text, result: GUESS(low)
@@ -17,8 +17,6 @@ class MovableString2fec90 : public BSFixedString
 public:
     // Starts empty.
     MovableString2fec90() = default;
-    // Takes a text.
-    explicit MovableString2fec90(const char* a_text) : BSFixedString(a_text) {}
 
     using BSFixedString::operator=;
     MovableString2fec90& operator=(BSFixedString&& a_rhs);         // callee at 0xeb1250

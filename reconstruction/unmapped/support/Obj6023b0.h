@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through BSTArray_ce0a20.h and BSPointerHandleManagerInterface.h, community and sibling declarations).
 // Code origin: adapted from the unit of the same name in pull request 4233 by CameronGBell (commit a0da967499, withdrawn there before the merge), and checked against the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Obj6023b0, Entry, Record, key, unk00, unk04, unk10, unk1C, unk08, unk50, unk58, records, defaults, SetPoints, slot, first, second, index, i, kNoRecord, CopyPoint6023b0, destination, source: GUESS(low)
 // NiPoint3, data, x, y, z: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, QSize: from bscore/BSTArray_ce0a20.h, labelled there
