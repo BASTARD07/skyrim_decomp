@@ -1,7 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; 2013 map names; CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations through CombatBehaviorSavedData.h).
 // Code origin: adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPathingGoalPolicy_8d5d10, unk00: GUESS(low) STANDIN; which goal of the image this is is not known
+// CombatPathingGoalPolicy_8d5d10, unk00, LoadGame, a_buffer: GUESS(low) STANDIN; which goal of the image this is is not known
 // CombatPathingRequestGeneric_85eef0, CombatPathingSearchPolicyStandard_85eef0, NiPointer, LoadObject: declared and labelled in the included headers
 // Adapted bodies: the compared body is adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0).
 #pragma once

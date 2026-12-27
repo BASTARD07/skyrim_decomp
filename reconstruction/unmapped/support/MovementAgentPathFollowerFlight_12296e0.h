@@ -2,8 +2,8 @@
 // Code origin: adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerFlight, IMovementQueryFlight: EXE_RTTI
-// g_unk3351050, FlightState_12295d0, unk00, unk38, unk50, unk60, unkA0: GUESS(low)
-// MovementAgent, the other bases, SharedRefPtr, PathFollowerDataPtr, InterfaceRegistry, Unregister: declared and labelled in the included unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h
+// g_unk3351050, FlightState_12295d0, unk00, unk38, unk50, unk60, unkA0, shared, data, registry: GUESS(low)
+// MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, SharedRefPtr, PathFollowerDataPtr, InterfaceRegistry, Unregister: declared and labelled in the included unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h
 // Adapted bodies: the compared body is adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30).
 #pragma once
 

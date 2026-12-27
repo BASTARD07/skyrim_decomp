@@ -1,7 +1,7 @@
 // Source exposure: mixed (this project's unit for 0xd40980; the pinned image listing).
 // Code origin: adapted from the merged twin 0xd16710 (unmapped/support/ScriptObject_d16710) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ScriptBase_dc0080, ScriptSink_dc0080, ScriptObject_dc0080, ScriptObjectOwner_dc0080, unk00, sink, Slot00, first, unk80, unk88, function, unkA8, DeleteObject, a_object: GUESS(low) STANDIN
+// ScriptBase_dc0080, ScriptSink_dc0080, ScriptObject_dc0080, ScriptObjectOwner_dc0080, unk00, sink, Slot00, first, unk80, unk88, function, unkA8, DeleteObject, a_object, a_block: GUESS(low) STANDIN
 // NodeReference_d16710, FunctionReferenced15850, g_globalHeap, Free: declared and labelled in the included headers
 // Adapted bodies: the compared body is adapted from the merged twin 0xd16710 (unmapped/support/ScriptObject_d16710).
 #pragma once

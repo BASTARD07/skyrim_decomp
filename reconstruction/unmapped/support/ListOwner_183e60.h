@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling declarations; CommonLibSSE-NG declarations).
 // Code origin: adapted from the merged twin 0x2b68f0 (skyrim_shared/world/TESLandTexture_2b68f0) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ListOwner_183e60, ListOwner_1846c0, Clear, unk00, unk10: GUESS(low) STANDIN; the two classes and the type of their items are not identified
+// ListOwner_183e60, ListOwner_1846c0, Clear, unk00, unk10, scope: GUESS(low) STANDIN; the two classes and the type of their items are not identified
 // BSSimpleList, RemoveAll, MemoryContextScope: declared and labelled in the included skyrim_shared/world/TESLandTexture_2b68f0.h
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x2b68f0 (skyrim_shared/world/TESLandTexture_2b68f0).
 #pragma once

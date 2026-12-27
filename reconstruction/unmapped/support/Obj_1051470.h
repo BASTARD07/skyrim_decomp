@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Base_1051470, Obj_1051470, unk08, unk0A, unk0C, unk10: GUESS(low) STANDIN; neither class is identified
+// Base_1051470, Obj_1051470, unk08, unk0A, unk0C, unk10, a_ptr, a_size, memSize, sz: GUESS(low) STANDIN; neither class is identified
 // Routerbc6cd0, TlsGetValue, g_unkbc6cd0_0: declared and labelled in the included unmapped/support/Objbc6cd0.h
 // Adapted bodies: the compared body is adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0).
 #pragma once
