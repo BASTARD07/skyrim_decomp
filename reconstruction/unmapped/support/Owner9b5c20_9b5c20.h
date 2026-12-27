@@ -174,6 +174,8 @@ struct Value9b8f50 : RefCounted9b5c20
 static_assert(sizeof(Value9b8f50) == 0x18, "Value9b8f50 size");
 
 // noinline: the original calls 0x9b8f50 for this type.
+// noexcept: as the member of the template that this one stands for.
+// main compares 0x9b8f50 as Release9b8f50, which views the value as a SharedPairs9b8f50.
 template <>
 void SharedPtr9b5c20<Value9b8f50>::Release(Value9b8f50* a_ptr) noexcept;  // callee at 0x9b8f50
 

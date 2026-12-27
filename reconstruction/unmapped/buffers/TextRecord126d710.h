@@ -20,10 +20,6 @@ struct TextRecord126d710
 {
     // Copies every member.
     TextRecord126d710(const TextRecord126d710& a_other);  // compared: 0x126d710
-    // Starts with empty texts.
-    TextRecord126d710() = default;
-    // Takes every member over.
-    TextRecord126d710& operator=(TextRecord126d710&& a_other) noexcept;  // callee at 0x134b7b0, declared only
 
     HookedText<0x28> unk00;  // 00, its append method is the function at 0x1270740
     std::uint64_t unk48;     // 48

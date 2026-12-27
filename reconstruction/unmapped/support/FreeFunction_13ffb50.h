@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ConvertGetCuratedListResponse_13ffb50: OBSERVED; the messages that the function writes carry its name
 // ProductName_13ffb50: GUESS(low)
+// ServiceText, FixedText: from ReplyRequest.h and ServiceRequest.h, labelled there
 // CuratedList_13ffb50, CuratedList_13ffb50::id, CuratedList_13ffb50::name, CuratedList_13ffb50::description, CuratedList_13ffb50::product, CuratedList_13ffb50::usedBy, CuratedList_13ffb50::customData, CuratedList_13ffb50::hardwarePlatforms, CuratedList_13ffb50::contents, CuratedList_13ffb50::collections, CuratedList_13ffb50::bundles, ReadText_13ede40, FindText_13e7030, ContentConverter_13eafb0, ReadContents_13eafb0, CollectionConverter_13ea720, ReadCollections_13ea720, BundleConverter_13ea190, ReadBundles_13ea190, Text_1b0f4a0, Text_18eece4, Text_1974148, Text_18f48f0, Text_1aed590, Text_1b0f4c0, Text_1af2d08, Text_1af2ce8, Text_1b0f4c8, Text_1b0f4d0, Text_1b0f4e0: GUESS(low) STANDIN; the members are named after the keys of their fields
 // Adapted bodies: none.
 #pragma once
@@ -27,7 +28,7 @@ public:
     }
 };
 
-// A list of contents that somebody put together.
+// A list of contents that somebody put together. Its texts are of types that can start empty.
 class CuratedList_13ffb50
 {
 public:

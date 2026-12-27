@@ -16,7 +16,7 @@
 #include "../../bscore/BSSpinLockGuard_14b8dd0.h"
 #include "../leaves/ClassTypeLeaf545380.h"
 
-// Copies out the strings of the first entry stored under a_subKey in the second inner table; hands out the empty string twice if there is none.
+// Copies out the strings of the first entry stored under a_subKey in the second inner table; if there is none, hands out the text of ClassTypeLeaf545380::QClassType twice.
 bool Owner9b5c20::GetStrings9b4500(std::uint32_t a_key, std::uint32_t a_subKey, BSFixedString& a_first, BSFixedString& a_second)
 {
     BSSpinLockGuard guard(lockA0);
@@ -29,7 +29,7 @@ bool Owner9b5c20::GetStrings9b4500(std::uint32_t a_key, std::uint32_t a_subKey, 
     return found;
 }
 
-// Copies out the strings of the second entry stored under a_subKey in the second inner table; hands out the empty string twice if there is none.
+// Copies out the strings of the second entry stored under a_subKey in the second inner table; if there is none, hands out the text of ClassTypeLeaf545380::QClassType twice.
 bool Owner9b5c20::GetStrings9b46e0(std::uint32_t a_key, std::uint32_t a_subKey, BSFixedString& a_first, BSFixedString& a_second)
 {
     BSSpinLockGuard guard(lockA0);

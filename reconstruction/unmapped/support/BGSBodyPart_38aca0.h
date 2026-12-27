@@ -1,11 +1,13 @@
-// Source exposure: mixed (community headers; this project's units for 0x262530 and 0x28d7f0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows those units.
+// Source exposure: mixed (community headers; this project's units for 0x262530 and 0x28d7f0; sibling sources through those units; the pinned image listing).
+// Code origin: QueueModels is adapted from TESObjectWEAP_28d7f0::QueueModelsImpl of the merged TESObjectWEAP_28d7f0.cpp; the classes are written from the community headers and the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:747 (BGSExplosion::QueueModelsImpl there; reached through BGSHazard_262530.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSBodyPart_38aca0, BodyPartData_38aca0, BGSDebris_38aca0, BGSExplosion_38aca0, ModelMember_38aca0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); views of BGSBodyPart, its PART_DATA, BGSDebris, BGSExplosion and TESModel
 // nodeName, targetName, hitReactionVariablePrefix, partName, goreObjectName, explosionSpecialDebris, poseMatching, data, damageMult, flags, type, healthPercent, actorValue, toHitChance, explosionChance, explosionGenericDebrisCount, explosionGenericDebris, explosion, trackingMaxAngle, explosionGenericDebrisScale, dismemberGenericDebrisCount, dismemberGenericDebris, dismemberExplosion, dismemberGenericDebrisScale, goreTranslate, goreRotate, dismemberImpactDataSet, explosionImpactDataSet, dismemberDecalCount, explosionDecalCount, explosionSpecialDebrisScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueueModels: GUESS(low)
+// arQueued, aePriority, apParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // QLength, arString: GUESS(low); the names that main declares for this function; external
-// BSFixedString, TESForm, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, InitializeDataComponent, ClearDataComponent, BGSPreloadable, TESImageSpaceModifiableForm, BGSImpactDataSet, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, QueueModelsImpl, arQueued, aePriority, apParent: from the included header, labelled there
+// BSFixedString, TESForm, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, InitializeDataComponent, ClearDataComponent, BGSPreloadable, TESImageSpaceModifiableForm, BGSImpactDataSet, BSAutoQueuedResourceCollection, TESModelDB, TESQueuedHandles, QueuedFile, QueueModelsImpl: from the included header, labelled there
 #pragma once
 
 #include "skyrim_shared/forms/BGSHazard_262530.h"
@@ -32,7 +34,7 @@ class BGSExplosion_38aca0 :
 {
 };
 
-// A model that is a member of another class. The included TESModel leaves these functions open; the model of the image has them.
+// A model that is a member of another class. guess: the included TESModel declares these functions as open, and the member here needs them.
 class ModelMember_38aca0 : public TESModel
 {
 public:
@@ -82,7 +84,7 @@ public:
     BSFixedString       partName;                   // 18
     BSFixedString       goreObjectName;             // 20
     ModelMember_38aca0  explosionSpecialDebris;     // 28
-    ModelMember_38aca0  poseMatching;               // 50, a TESModelPSA in that source
+    ModelMember_38aca0  poseMatching;               // 50, a TESModelPSA in CommonLibSSE-NG
     BodyPartData_38aca0 data;                       // 78
 };
 static_assert(offsetof(BGSBodyPart_38aca0, data) == 0x78, "BGSBodyPart_38aca0::data offset");
