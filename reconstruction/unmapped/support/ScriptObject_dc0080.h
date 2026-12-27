@@ -37,7 +37,7 @@ struct ScriptObject_dc0080 : public ScriptBase_dc0080
     FunctionReferenced15850 function;  // 90
     std::uint64_t           unkA8;     // A8
 };
-static_assert(sizeof(ScriptObject_dc0080) == 0xB0, "the size the deleting destructor gives");
+static_assert(sizeof(ScriptObject_dc0080) == 0xB0, "ScriptObject_dc0080 size");
 
 // Whatever keeps these objects.
 struct ScriptObjectOwner_dc0080

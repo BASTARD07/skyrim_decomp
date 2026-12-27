@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <utility>
 
-// A value that is handed on by moving it; only its size is known.
+// The argument of the stored callable. Only its size is known; its members are declared, and what moving it does is not reconstructed.
 class Payload_12d31b0
 {
 public:
@@ -44,7 +44,7 @@ public:
     Target_12d31b0 target;  // 08
 };
 
-// A value that is handed on by moving it; only its size is known.
+// The argument of the stored callable. Only its size is known; its members are declared, and what moving it does is not reconstructed.
 class Payload_14222c0
 {
 public:

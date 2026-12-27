@@ -4,6 +4,7 @@
 // CombatPathingGoalPolicy_8d5d10, unk00, LoadGame, a_buffer: GUESS(low) STANDIN; which goal of the image this is is not known
 // CombatPathingRequestGeneric_85eef0, CombatPathingSearchPolicyStandard_85eef0, LoadObject: from skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// CombatObject, BGSLoadGameBuffer: from skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0).
 #pragma once
 

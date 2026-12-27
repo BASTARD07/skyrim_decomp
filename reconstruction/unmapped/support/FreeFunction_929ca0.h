@@ -10,7 +10,7 @@
 
 #include "unmapped/support/FreeFunction_57fd40.h"
 
-// A menu with the same two bases at the same places; which menu it is is not known.
+// A menu that is also a function handler; which menu it is is not known.
 class Menu_929ca0 : public IMenu, public GFxFunctionHandler
 {
 };

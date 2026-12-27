@@ -31,7 +31,7 @@ public:
     std::uint32_t unk0C;  // 0C
 };
 
-// A larger object in the same pooled memory.
+// A larger object with the same base.
 class Obj_1051470 : public Base_1051470
 {
 public:
