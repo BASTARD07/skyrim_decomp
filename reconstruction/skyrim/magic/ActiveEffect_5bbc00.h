@@ -13,7 +13,7 @@
 // MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // ActiveEffect, ActiveEffect::LoadGame, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, TESForm, TESObjectREFR, Actor, BSHandleRefObject, kRefCountMask, TESBoundObject, MagicItem, MagicTarget, ShaderReferenceEffect, ModelReferenceEffect, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ShaderReferenceEffect::ShaderReferenceEffect, ModelReferenceEffect::ModelReferenceEffect, ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, uniqueID, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LookupMagicTarget5d2e80, LoadVariable637e10, LogError614100, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_format, a_controller, a_size, formID: GUESS(low)
+// ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, uniqueID, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LookupMagicTarget5d2e80, LoadVariable637e10, LogError614100, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_format, a_controller, a_size, formID: GUESS(low)
 // a_buf, count, effect, handle, i, kind, targetID: GUESS(low)
 #pragma once
 

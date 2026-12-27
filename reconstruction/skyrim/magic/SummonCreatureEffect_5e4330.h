@@ -9,10 +9,10 @@
 // BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 // MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// SummonCreatureEffect, SummonCreatureEffect::LoadGame, ActiveEffect, ActiveEffect::LoadGame, location, rotation, commandedActor, summonPlacementEffect, unkAC, unkB8, unkB9, hitEffectController, BSHandleRefObject, kRefCountMask, TESForm, TESObjectREFR, Actor, SummonPlacementEffect, SimpleAnimationGraphManagerHolder, ReferenceEffectController, ActiveEffectReferenceEffectController, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SummonCreatureEffect, SummonCreatureEffect::LoadGame, ActiveEffect, ActiveEffect::LoadGame, location, rotation, commandedActor, a_buf, summonPlacementEffect, unkAC, unkB8, unkB9, hitEffectController, BSHandleRefObject, kRefCountMask, TESForm, TESObjectREFR, Actor, SummonPlacementEffect, SimpleAnimationGraphManagerHolder, ReferenceEffectController, ActiveEffectReferenceEffectController, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink_BSAnimationGraphEvent: GUESS(low); stands for one instance of the community sink template
 // SummonPlacementEffect::SummonPlacementEffect, SummonPlacementEffect::operator new, unk08, unk10, unk68, unkBA, refCount, g_invalidHandle219e55c, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, kLoadContext, LoadValue, ReadFormAs, HandleOf, AssignCounted, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_size, a_slot, formID, old: GUESS(low)
-// a_buf, effect, handle, hasEffect: GUESS(low)
+// effect, handle, hasEffect: GUESS(low)
 #pragma once
 
 #include <cstddef>
