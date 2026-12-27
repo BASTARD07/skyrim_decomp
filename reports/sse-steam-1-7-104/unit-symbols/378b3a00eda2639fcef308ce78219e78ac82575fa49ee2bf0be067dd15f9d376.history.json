@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/378b3a00eda2639fcef308ce78219e78ac82575fa49ee2bf0be067dd15f9d376.json",
+  "versions": [
+    {
+      "sha256": "378b3a00eda2639fcef308ce78219e78ac82575fa49ee2bf0be067dd15f9d376",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSImagespaceShaderISLightingComposite@@QEAA@XZ",
+        "??0BSImagespaceShaderISLightingCompositeMenu@@QEAA@XZ",
+        "??0BSImagespaceShaderISLightingCompositeNoDirectionalLight@@QEAA@XZ",
+        "?kISLightingCompositeShaderName@@3QBDB",
+        "??0BSImagespaceShader@@QEAA@PEBD@Z",
+        "??_7BSImagespaceShaderISLightingComposite@@6BNiRefObject@@@",
+        "??_7BSImagespaceShaderISLightingComposite@@6BNiBoneMatrixSetterI@@@",
+        "??_7BSImagespaceShaderISLightingComposite@@6BBSReloadShaderI@@@",
+        "??_7BSImagespaceShaderISLightingComposite@@6B@",
+        "?SetSize@?$NiTPrimitiveArray@PEAVImageSpaceTexture@@@@QEAAXI@Z",
+        "?kISLightingCompositeClassName@@3QBDB",
+        "?kISLigthingCompositeShaderName@@3QBDB",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?Reserve@BSTArrayBase@@QEAAXAEBVIAllocatorFunctor@1@III@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?kFogParamConstant@@3QBDB",
+        "?kFogNearColorConstant@@3QBDB",
+        "?kAlbedoTexture@@3QBDB",
+        "?kDiffuseTexture@@3QBDB",
+        "?kSpecularTexture@@3QBDB",
+        "?kSAOTexture@@3QBDB",
+        "?kFogTexture@@3QBDB",
+        "?kDirDiffuseTexture@@3QBDB",
+        "?kDirSpecularTexture@@3QBDB",
+        "?kShadowMaskBufferTexture@@3QBDB",
+        "?CreateShaders@BSImagespaceShader@@QEAAXXZ",
+        "??1BSImagespaceShader@@UEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?kISLightingCompositeMenuShaderName@@3QBDB",
+        "??_7BSImagespaceShaderISLightingCompositeMenu@@6BNiRefObject@@@",
+        "??_7BSImagespaceShaderISLightingCompositeMenu@@6BNiBoneMatrixSetterI@@@",
+        "??_7BSImagespaceShaderISLightingCompositeMenu@@6BBSReloadShaderI@@@",
+        "??_7BSImagespaceShaderISLightingCompositeMenu@@6B@",
+        "?kISLightingCompositeMenuClassName@@3QBDB",
+        "?kISLightingCompositeNoDirectionalLightShaderName@@3QBDB",
+        "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BNiRefObject@@@",
+        "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BNiBoneMatrixSetterI@@@",
+        "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6BBSReloadShaderI@@@",
+        "??_7BSImagespaceShaderISLightingCompositeNoDirectionalLight@@6B@",
+        "?kISLightingCompositeNoDirectionalLightClassName@@3QBDB"
+      ]
+    }
+  ]
+}
