@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_writer.cpp and src/lib_json/json_tool.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414a0000_1_gs.cpp:21 resembles containsControlCharacter, valueToQuotedString (:29), containsControlCharacter0 (:94), valueToQuotedStringN (:104) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, at 9cb88d2c, MIT; changed: the assert of strnpbrk written as JSON_ASSERT_AT (the compiler removes it), the three file-local helpers of json_writer.cpp also marked inline, as the library marks isControlCharacter, a commented-out case and its remarks left out.
+// Adapted bodies: every function here, at 9cb88d2c, MIT; changed: the assert of strnpbrk written as JSON_ASSERT_AT of Value.h (its condition always holds for the one call here: neither text is null), the three static helpers of json_writer.cpp also marked inline, because they are not compared by themselves (as containsNewLine of json_reader.cpp in Reader_a7b6b0.cpp), a commented-out case and its remarks left out.
 // 0xa8ff20 Json::valueToQuotedString
 // 0xa907f0 Json::valueToQuotedStringN
 // CI hash: 0xa8ff20 ?valueToQuotedString@Json@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBD@Z
@@ -12,6 +12,7 @@
 // JSON_ASSERT_AT line argument: GUESS(low); 4147 is the line in the joined source that follows from the neighbouring asserts
 // JSON_ASSERT_AT: from unmapped/support/Value.h, labelled there
 #include "Writer_a8ff20.h"
+#include "Value.h"
 
 #include <cstring>
 #include <iomanip>
@@ -20,9 +21,11 @@
 namespace Json {
 
 // Says whether a character is a control character other than the final zero.
+// json_tool.h:47
 static inline bool isControlCharacter(char ch) { return ch > 0 && ch <= 0x1F; }
 
 // Says whether a zero-terminated text holds a control character.
+// json_writer.cpp:49
 static inline bool containsControlCharacter(const char* str) {
   while (*str) {
     if (isControlCharacter(*(str++)))
@@ -32,6 +35,7 @@ static inline bool containsControlCharacter(const char* str) {
 }
 
 // Says whether the first len bytes of a text hold a control character or a zero.
+// json_writer.cpp:57
 static inline bool containsControlCharacter0(const char* str, unsigned len) {
   char const* end = str + len;
   while (end != str) {
@@ -44,6 +48,7 @@ static inline bool containsControlCharacter0(const char* str, unsigned len) {
 
 // 0xa8ff20 Json::valueToQuotedString
 // Returns the text in double quotes with the JSON escapes applied.
+// json_writer.cpp:139
 std::string valueToQuotedString(const char* value) {
   if (value == NULL)
     // literal: LIBRARY
@@ -113,6 +118,7 @@ std::string valueToQuotedString(const char* value) {
 }
 
 // Returns the first of the n bytes of s that is one of the characters of accept, or null.
+// json_writer.cpp:202
 static inline char const* strnpbrk(char const* s, char const* accept, size_t n) {
   JSON_ASSERT_AT((s || !n) && accept, 4147);
 
@@ -130,6 +136,7 @@ static inline char const* strnpbrk(char const* s, char const* accept, size_t n) 
 
 // 0xa907f0 Json::valueToQuotedStringN
 // Returns the first length bytes of the text in double quotes with the JSON escapes applied.
+// json_writer.cpp:216
 std::string valueToQuotedStringN(const char* value, unsigned length) {
   if (value == NULL)
     // literal: LIBRARY
