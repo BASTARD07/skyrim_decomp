@@ -1,9 +1,9 @@
-// Source exposure: mixed (local binary analysis and public names).
+// Source exposure: mixed (local binary analysis, public names and the momusdigital/f4_decomp@ac7151ed sibling).
 // Code origin: existing leaf and original reconstruction of Function51c570, kept unchanged;
 // Function51ada0 is independently decoded from the pinned image listing, a fresh reconstruction
 // from the observed instruction shapes, with no copied community body.
-// Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f4_decomp@ac7151e src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
-// Sibling source: momusdigital/f4_decomp@ac7151e src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSQueuedTerrainInitialLoad: EXE_RTTI
 // Function51c570, ReleaseQueuedTerrain: GUESS(low)
 // QueuedLoadSlot: GUESS(low); array element with stride 0x50 and flags at 0x40.
@@ -54,6 +54,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1u) != 0;
 }
 
+// GetQueuedLoadSlot: GUESS(low); slot accessor for the queued-load node.
 inline QueuedLoadSlot* GetQueuedLoadSlot(QueuedLoadNode* a_node, unsigned a_index)
 {
     QueuedLoadSlot* slots = reinterpret_cast<QueuedLoadSlot*>(a_node->unknown30);
