@@ -81,9 +81,8 @@ inline void ReadRecord(TESFile* a_file, Record& a_record)
     }
 }
 
-// Does the same for the record of a package target, as the merged PackageTarget44e470.h does: a file of the other byte
-// order may hold less data than the record, and the default values of the rest have to come through the swap unchanged,
-// so they are swapped before the read as well.
+// Does the same for the record of a package target: a file of the other byte order may hold less data than the record,
+// and the default values of the rest have to come through the swap unchanged, so they are swapped before the read as well.
 // NOTE: original quirk: the defaults here are all zero, so the first swap changes nothing.
 template <class Record>
 inline void ReadTargetRecord(TESFile* a_file, Record& a_record)
