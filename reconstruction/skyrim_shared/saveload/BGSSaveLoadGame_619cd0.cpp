@@ -71,8 +71,8 @@ std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFo
                     } else {
                         apLoadFormData->flags |= BGSLoadFormData::kSkipForm;
                     }
-                // NOTE: original tests the kind again here, although only two kinds come this far.
-                } else if (eDataType == BGSSaveLoadInitialData::kRefCellChangedData && !pForm) {
+                }
+                if (eDataType == BGSSaveLoadInitialData::kRefCellChangedData && !pForm) {
                     refData.GetOriginalLocationCellAndWorld(pCell, pWorld);
                     if (pCell) {
                         constructedForms.AddReference(pCell, uiFormID, 0);
@@ -132,6 +132,7 @@ std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFo
                     if (pRef->GetEditorLocation2(editorLocation, editorAngle, pSpace, nullptr)) {
                         pCell = static_cast<TESObjectCELL*>(pSpace);
                         if (pSpace->formType == kWorldSpaceFormType) {
+                            // The shared view of TESWorldSpace has no base class, so only this cast reaches it.
                             pCell = reinterpret_cast<TESWorldSpace*>(pSpace)->GetCellByPosition(editorLocation);
                         }
                     }

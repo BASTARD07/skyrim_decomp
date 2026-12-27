@@ -2,11 +2,11 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7
-// TESObjectCELL, TESObjectREFR, PlayerCharacter, TES: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// TESObjectCELL, TESObjectREFR, PlayerCharacter, TES: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the merged headers with these members declare another TESForm or serve one unit alone
 // TESObjectCELL::cellFlags, kIsInteriorCell, TESObjectCELL::IsInteriorCell, TESObjectREFR::GetEditorLocation2, TESObjectREFR::parentCell, BGSLoadFormData::Flags, kSkipForm, kFormPending, kConstructedForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadFormData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged BGSLoadFormData_637490.h brings another TESForm with it
 // BGSLoadFormData::formID, BGSLoadFormData::size, BGSLoadFormData::uncompressedSize, BGSLoadFormData::form, BGSLoadFormData::changeFlags, BGSLoadFormData::oldChangeFlags, BGSLoadFormData::flags, BGSLoadFormData::version: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSUnloadedFormBuffer, ReferenceInitialData, BGSSaveLoadInitialData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
+// BGSUnloadedFormBuffer, ReferenceInitialData, BGSSaveLoadInitialData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the merged headers declare these classes once per function, so no one of them has all that this code calls
 // BGSLoadFormData::GetForm, TESObjectCELL::RemoveReference, TESObjectREFR::IsReferenceFormType, TESObjectREFR::GetPermanentlyPersistent, TES::IsCellLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceInitialData::GetLocationCellAndWorld, ReferenceInitialData::GetOriginalLocationCellAndWorld, BGSSaveLoadInitialData::LoadInitialDataStruct, BGSSaveLoadInitialData::CreateReference, CreateFormOfType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLoadFormData::formInfo, BGSUnloadedFormBuffer::buffer, ReferenceInitialData::locationID, ReferenceInitialData::baseID, ReferenceInitialData::originalCellX, ReferenceInitialData::originalCellY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
@@ -156,3 +156,9 @@ public:
 };
 
 TESForm* CreateFormOfType(std::uint32_t auiFormType);  // callee at 0x1c20f0
+
+// Defined here and not beside the class: of the units that share that header only this one notes moved references.
+inline void BGSSaveLoadReferencesMap::AddMovedReference(std::uint32_t a_referenceID)
+{
+    unk08.Insert(a_referenceID, a_referenceID);
+}
