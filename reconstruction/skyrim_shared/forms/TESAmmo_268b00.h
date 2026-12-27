@@ -5,11 +5,7 @@
 // AMMO_DATA, Flag, BGSProjectile, projectile, flags, damage, kNonBolt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESAmmo::Load, data, shortDesc, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk09, kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kONAM, kVMAD, kYNAM, kZNAM, kAmmoForm, kBoltFormVersion, chunkID, soundID, size, swapData, buffer, context, editorID: GUESS(low)
-// BGSMessageIcon, BGSPickupPutdownSounds, BGSSoundDescriptorForm, LoadMessageIconChunk, LoadSubrecord, LoadTextureSwaps, TESIcon, TESModel, TESModelTextureSwap, TESValueForm, TESWeightForm, BGSLocalizedString, LoadLocalizedString, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESObjectBOOK_280760.h and skyrim_shared/forms/BGSMessage_3237c0.h and bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
-// FormType, PrepareLoad, SetInitialized, SetFormEditorID, LoadScriptData, LoadObjectBound, LoadData: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// TESFullName, LoadFullNameChunk, TESTexture, ReadTextureData, BGSDestructibleObjectForm, LoadDestructibleChunk, LoadKeywords, TESDescription, LoadDescriptionChunk: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
-// Swap: from bscore/ByteOrder.h, labelled there
-// pickupSound, putdownSound: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
+// BGSMessageIcon, BGSPickupPutdownSounds, BGSSoundDescriptorForm, LoadMessageIconChunk, LoadSubrecord, LoadTextureSwaps, TESIcon, TESModel, TESModelTextureSwap, TESValueForm, TESWeightForm, BGSLocalizedString, LoadLocalizedString, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext, FormType, PrepareLoad, SetInitialized, SetFormEditorID, LoadScriptData, LoadObjectBound, LoadData, TESFullName, LoadFullNameChunk, TESTexture, ReadTextureData, BGSDestructibleObjectForm, LoadDestructibleChunk, LoadKeywords, TESDescription, LoadDescriptionChunk, Swap, pickupSound, putdownSound: from skyrim_shared/forms/TESObjectBOOK_280760.h and skyrim_shared/forms/BGSMessage_3237c0.h and bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h and skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESFullName_3c8410.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -20,6 +16,8 @@
 #include "bscore/ByteOrder.h"
 #include "skyrim_shared/forms/BGSMessage_3237c0.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
+#include "skyrim_shared/forms/TESFullName_3c8410.h"
 #include "skyrim_shared/forms/TESObjectBOOK_280760.h"
 
 class BGSProjectile;
