@@ -6,7 +6,7 @@
 // ID3D11Device, CreateVertexShader, ID3D11Buffer, ID3D11ClassLinkage, ID3D11VertexShader, a_classLinkage, a_vertexShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); order and parameters as in the platform's public headers
 // ConstantGroup::Bind, VertexShader::GetByteCode, a_pool, a_index, a_byteCode, a_byteCodeLength, Slot<number>: GUESS(low); names chosen here
 // BSGraphics::g_device: GUESS(low); as in the merged bsshader/Renderer_100c980.h
-// g_constantBuffers3331ab0, g_constantBuffers3331b50, g_constantBuffers3331ba0, g_spareConstants3334ab0: GUESS(low); the merged unmapped/support/FreeFunction_10130f0.h has the first three as g_table<address> without a type
+// g_constantBuffers3331ab0, g_constantBuffers3331b50, g_constantBuffers3331ba0, g_spareConstants3334ab0: GUESS(low); the merged unmapped/support/FreeFunction_10130f0.h has the first three as g_table<address> without a type; the third has 28 places, as many as 0x10114c0 searches
 // BSGraphics::Renderer, BSGraphics::Renderer::Function100fc10, BSShader: from bsshader/Renderer_1578e50.h; BSIOStreamTraits: from bssystem/BSIOStreamTraits.h; labelled there
 #pragma once
 
@@ -58,7 +58,7 @@ struct ID3D11Device
 // Shared constant buffers for each of the three groups of a vertex shader. Place 0 stands for no buffer.
 extern ID3D11Buffer* g_constantBuffers3331ab0[20];  // external: 0x3331ab0
 extern ID3D11Buffer* g_constantBuffers3331b50[10];  // external: 0x3331b50
-extern ID3D11Buffer* g_constantBuffers3331ba0[10];  // external: 0x3331ba0
+extern ID3D11Buffer* g_constantBuffers3331ba0[28];  // external: 0x3331ba0
 
 // Memory that takes the constants of a group without a buffer.
 extern std::uint8_t g_spareConstants3334ab0[];  // external: 0x3334ab0
@@ -89,7 +89,8 @@ namespace BSGraphics
     // A vertex shader. Its byte code follows it in the same block of memory.
     struct VertexShader
     {
-        std::uint8_t* GetByteCode() { return reinterpret_cast<std::uint8_t*>(this + 1); }
+        std::uint8_t*       GetByteCode() { return reinterpret_cast<std::uint8_t*>(this + 1); }
+        const std::uint8_t* GetByteCode() const { return reinterpret_cast<const std::uint8_t*>(this + 1); }
 
         std::uint32_t       id;                  // 00
         ID3D11VertexShader* shader;              // 08

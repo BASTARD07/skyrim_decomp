@@ -1,13 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources of skyrim_shared/forms/Setting_692eb0.h and skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::SetRotationX (mobileobject.cpp:850 and f4blk_140d90000_8_f4.cpp:104)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:850
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_8_f4.cpp:104
+// PlayerCharacter::ModifyRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type of rider
+// a_delta, current: GUESS(low)
 // a_angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // fMountedMaxLookingDown, fHorseMaxUpwardPitch, fSittingMaxLookingDown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that these are the same settings, matched by their use only
 // maxAngle, minAngle, rider, g_setting20a0470, g_setting20b3ec8, kDegreesToRadians, kQuarterTurn: GUESS(low)
-// From the included headers, labelled there: TESObjectREFR, ActorState, AIProcess, Actor, PlayerCharacter (skyrim_shared/refs/TESObjectREFR_6b2000.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
+// Setting, data, f: from skyrim_shared/forms/Setting_692eb0.h, labelled there
+// Actor, ActorState, AIProcess, PlayerCharacter, TESObjectREFR, Function723430, GetMountedBy, IsFlying, IsOnFlyingMount, IsSittingDownOrUp, IsWeaponDrawn, SetRotationX, angle, currentProcess, g_actor31df300, g_player3230778, x: from skyrim_shared/refs/TESObjectREFR_6b2000.h, labelled there
 #pragma once
 
 #include <cstddef>
