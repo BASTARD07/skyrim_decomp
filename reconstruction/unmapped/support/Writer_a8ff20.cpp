@@ -3,13 +3,14 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_writer.cpp and src/lib_json/json_tool.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414a0000_1_gs.cpp:21 resembles containsControlCharacter, valueToQuotedString (:29), containsControlCharacter0 (:94), valueToQuotedStringN (:104) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, at 9cb88d2c, MIT; changed: the assert of strnpbrk written as JSON_ASSERT_AT of Value.h with the number of its line in this file (its condition always holds for the one call here: neither text is null), the three static helpers of json_writer.cpp also marked inline, because they are not compared by themselves (as containsNewLine of json_reader.cpp in Reader_a7b6b0.cpp), a commented-out case and its remarks left out.
+// Adapted bodies: every function here, at 9cb88d2c, MIT; changed: the assert of strnpbrk written as JSON_ASSERT_AT of Value.h with the number of its line in json_writer.cpp (its condition always holds for the one call here: neither text is null), the three static helpers of json_writer.cpp also marked inline, because they are not compared by themselves (as containsNewLine of json_reader.cpp in Reader_a7b6b0.cpp), a commented-out case and its remarks left out.
 // 0xa8ff20 Json::valueToQuotedString
 // 0xa907f0 Json::valueToQuotedStringN
 // CI hash: 0xa8ff20 ?valueToQuotedString@Json@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBD@Z
 // CI hash: 0xa907f0 ?valueToQuotedStringN@Json@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBDI@Z
 // isControlCharacter, ch, containsControlCharacter, containsControlCharacter0, strnpbrk, str, len, s, accept, n, cur, a, value, length, maxsize, result, end, c, oss: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 // JSON_ASSERT_AT: from unmapped/support/Value.h, labelled there
+// JSON_ASSERT_AT line argument: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT); 203 is the line of this assertion in the library's json_writer.cpp
 #include "Writer_a8ff20.h"
 #include "Value.h"
 
@@ -119,7 +120,7 @@ std::string valueToQuotedString(const char* value) {
 // Returns the first of the n bytes of s that is one of the characters of accept, or null.
 // json_writer.cpp:202
 static inline char const* strnpbrk(char const* s, char const* accept, size_t n) {
-  JSON_ASSERT_AT((s || !n) && accept, __LINE__);
+  JSON_ASSERT_AT((s || !n) && accept, 203);
 
   char const* const end = s + n;
   for (char const* cur = s; cur < end; ++cur) {
