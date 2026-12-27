@@ -3,7 +3,7 @@
 // Code origin: the classes and their members are those of the merged unit unmapped/support/BSUserContent, written with the string and the array of this folder; TextPairKey, TextPairEntry, UserContentTail, the two classes that are only named and the copy constructor are written from the pinned image listing; the element types of the arrays at 1B0, 1C8 and 228 are guesses from the way that listing copies the arrays; the copies of the arrays and strings that it runs are adapted bodies.
 // 0x584ba0 BSPlatform::BSUserContent::BSUserContent
 // CI hash: 0x584ba0 ??0BSUserContent@BSPlatform@@QEAA@AEBV01@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which the copies of the arrays run; the bodies stand in BSTArray_ce0a20.h; the copy members of BSString, COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) include/RE/B/BSString.h:102, which stand in BSString_10d710.h and are labelled there
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which the copies of the arrays run; the bodies stand in BSTArray_ce0a20.h; the copy members of BSString from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT), which stand in BSString_10d710.h
 #include "BSUserContent_584ba0.h"
 
 // 0x584ba0
