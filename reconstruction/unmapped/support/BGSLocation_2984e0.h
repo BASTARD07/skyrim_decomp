@@ -16,7 +16,7 @@
 // FormIDStorage, Store: from skyrim_shared/forms/FormIDStorage.h, labelled there
 // TESFullName, LoadFullNameChunk: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
 // TESForm, BGSKeywordForm, FormType, formFlags, formID, formType, PrepareLoad, SetInitialized, SetFormEditorID, LoadKeywords, LoadObjectBound, LoadScriptData, AsReference2, Load: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// AddCompileIndex, AddFormCompileIndex, ChunkTag, EnableParentData, EnableParentEntry, GetFileForForm, GetMasterFile, HasFlag, IsBigEndian, LookupForm, LookupFormByID, LookupWorldSpace, QSize, ReadValue, ReadWords1d8e30, ReserveAdditional, ResolveForm, ScrapArray, SetLocationForCellKey, T, a_alignment, a_array, a_bit, a_block, a_buf, a_count, a_file, a_form, a_formID, a_id, a_index, a_key, a_location, a_manager, a_memory, a_name, a_owner, a_rhs, a_scrap, a_size, a_unk, a_value, a_words, capacity, chunk, count, data, disabled, editorContext, entries, entry, flags, form, g_enableParents_207b6b8, g_initiallyDisabled_207b6e8, i, id, ids, j, list, loadContext, name, needed, overrides, parent, parentID, ref, refs, scrap, size, stream, unk000, unk2AC, unkA8, used, value, words, world: GUESS(low)
+// AddCompileIndex, AddFormCompileIndex, ChunkTag, EnableParentData, EnableParentEntry, GetFileForForm, GetMasterFile, HasFlag, IsBigEndian, LookupForm, LookupFormByID, LookupWorldSpace, QSize, ReadValue, ReadWords1d8e30, ReserveAdditional, ResolveForm, ScrapArray, SetLocationForCellKey, SetRefEnableParent, T, a_alignment, a_array, a_bit, a_block, a_buf, a_count, a_data, a_file, a_form, a_formID, a_id, a_index, a_key, a_location, a_manager, a_memory, a_name, a_owner, a_refID, a_rhs, a_scrap, a_size, a_unk, a_value, a_words, capacity, chunk, count, data, disabled, editorContext, entries, entry, flags, form, g_enableParents_207b6b8, g_initiallyDisabled_207b6e8, i, id, ids, j, list, loadContext, name, needed, overrides, parent, parentID, ref, refs, scrap, size, stream, unk000, unk2AC, unkA8, used, value, words, world: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -131,12 +131,6 @@ public:
     ObjectRefHandle() {}
     // Copies the number.
     ObjectRefHandle(const ObjectRefHandle& a_rhs) : value(a_rhs.value) {}
-    // Copies the number.
-    ObjectRefHandle& operator=(const ObjectRefHandle& a_rhs)
-    {
-        value = a_rhs.value;
-        return *this;
-    }
 
     std::uint32_t value;  // 00
 };
@@ -227,6 +221,9 @@ class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
 {
 public:
     bool Load(TESFile* a_file) override;  // compared: 0x2984e0
+
+    // Notes the reference whose state a reference follows, for IsRefDisabled (0x29ade0) to ask.
+    static void SetRefEnableParent(const std::uint32_t& a_refID, const EnableParentData& a_data) { g_enableParents_207b6b8.SetAt(a_refID, a_data); }
 
     // Whether a form flag is set.
     bool HasFlag(std::uint32_t a_bit) const { return ((formFlags >> a_bit) & 1) != 0; }

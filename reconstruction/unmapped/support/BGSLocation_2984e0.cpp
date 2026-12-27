@@ -280,7 +280,7 @@ bool BGSLocation::Load(TESFile* a_file)
                     EnableParentData data;
                     data.parent = parent->AsReference2()->CreateRefHandle();
                     data.flags = entries[i].flags;
-                    g_enableParents_207b6b8.SetAt(entries[i].refID, data);
+                    SetRefEnableParent(entries[i].refID, data);
                 }
             }
             GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(entries);
