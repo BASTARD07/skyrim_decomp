@@ -1,0 +1,41 @@
+// Source exposure: mixed (community declarations through the included headers; the executable's run-time type information; the pinned image listing; the included skyrim/ai/BGSProcedureAcquireExecState_45e700.h, skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing; the body follows the project's unit skyrim/ai/BGSProcedureDialogueActivateExecState_4632c0 (same class family, MIT)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x484c30 BGSProcedureShoutExecState::SaveGame
+// CI hash: 0x484c30 ?SaveGame@BGSProcedureShoutExecState@@UEAAXPEAVBGSSaveGameBuffer@@PEAX@Z
+// Labels: in the header of this unit.
+#include "BGSProcedureShoutExecState_484c30.h"
+
+// 0x484c30
+// Writes the location and the child procedure, each behind a flag that says whether there is one, then the form, the
+// values and the two references.
+void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* a_buffer, void* a_context)
+{
+    const bool hasLocation = location != nullptr;
+    a_buffer->SaveValue(hasLocation);
+    if (hasLocation) {
+        Function639b90(a_buffer, location->GetTypeName(), 0);
+        location->SaveGame(a_buffer);
+    }
+    const bool hasProcedure = procedure != nullptr;
+    a_buffer->SaveValue(hasProcedure);
+    if (hasProcedure) {
+        procedure->SaveGame(a_buffer, a_context);
+    }
+    a_buffer->SaveForm(form, 0);
+    a_buffer->SaveValue(unk30);
+    {
+        const ObjectRefHandle   handle(target);
+        const RefrPointer17ebe0 reference(handle);
+        a_buffer->SaveForm(reference.get(), 0);
+    }
+    a_buffer->SaveValue(unk3C);
+    a_buffer->SaveValue(unk10);
+    a_buffer->SaveValue(unk14);
+    {
+        const ActorHandle        handle(actor);
+        const ActorPointer18ff80 pointer(handle);
+        a_buffer->SaveForm(pointer.get(), 0);
+    }
+}
