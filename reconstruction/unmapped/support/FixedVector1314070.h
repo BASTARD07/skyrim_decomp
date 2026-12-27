@@ -50,7 +50,8 @@ public:
 // Keeps up to Capacity elements in place. There are two kinds. A list for a known number of elements is made with room for all of them
 // and leaves any further one out. A list that may grow moves all elements to a heap block when one more is added.
 // The heap block is a base class, so a list that may not grow has none and starts with its count.
-// main has the growing kind in another unit, in a shape that always has a heap block, so that one cannot serve a list of fixed room.
+// Growable is the choice between the two. This list of countries has it off. The append at 0x1318ca0 (elements of 4 bytes, 8 places) does what
+// the growing kind does; main writes that one in another unit, in a shape that always has a heap block and so cannot serve a list of fixed room.
 template <class T, std::size_t Capacity, bool Growable>
 class FixedVector1314070 : private std::conditional<Growable, std::vector<T, HookAllocator12655f0<T>>, NoHeap1314070<T>>::type
 {
