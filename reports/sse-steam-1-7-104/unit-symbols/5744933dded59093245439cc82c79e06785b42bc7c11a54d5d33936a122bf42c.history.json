@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5744933dded59093245439cc82c79e06785b42bc7c11a54d5d33936a122bf42c.json",
+  "versions": [
+    {
+      "sha256": "5744933dded59093245439cc82c79e06785b42bc7c11a54d5d33936a122bf42c",
+      "base": null,
+      "added": [
+        "??0GASTextFormatObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "??0GASObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "??_7GASTextFormatObject@@6BGASRefCountBase@@@",
+        "??_7GASTextFormatObject@@6BGASObjectInterface@@@",
+        "??0GStringDH@@QEAA@PEAVGMemoryHeap@@@Z",
+        "?FindPrototyped27de0@GASGlobalContext@@QEAAPEAVGASObject@@H@Z",
+        "?Set__proto__@GASObjectInterface@@UEAAXPEAVGASStringContext@@PEAVGASObject@@@Z",
+        "?g_text1a330bc@@3QBDB",
+        "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??1GASValue@@QEAA@XZ",
+        "?g_text1a375a8@@3QBDB",
+        "?g_text1a375b4@@3QBDB",
+        "?g_text1a375bc@@3QBDB",
+        "?g_text18429f4@@3QBDB",
+        "?g_text1a375c4@@3QBDB",
+        "?g_text1a375cc@@3QBDB",
+        "?g_text1a375d4@@3QBDB",
+        "?g_text1a30340@@3QBDB",
+        "?g_text1a375e0@@3QBDB",
+        "?g_text1a375f0@@3QBDB",
+        "?g_text1842b6c@@3QBDB",
+        "?g_text1a37600@@3QBDB",
+        "?g_text1a3760c@@3QBDB",
+        "?g_text1a37618@@3QBDB",
+        "?g_text1a37624@@3QBDB",
+        "?g_text1a37628@@3QBDB",
+        "?g_text1a37630@@3QBDB",
+        "?g_text1a29d1c@@3QBDB"
+      ]
+    }
+  ]
+}

@@ -35,9 +35,9 @@
 // CombatBehaviorContextRanged::Enter, CombatBehaviorContextRanged::LoadGame, CombatBehaviorContextRanged::Exit, CombatBehaviorEquipContext::Enter, CombatBehaviorEquipContext::LoadGame, CombatBehaviorEquipContext::Exit: GUESS(low); named after the node slots that call them
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot: GUESS(low)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot, CombatState::Function856ce0, CombatState::Function856df0, CombatInventory::Function8c3d10: GUESS(low)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
-// CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged, CombatController::CheckCombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
 // CombatBehaviorEquipContext::EquipItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -73,8 +73,7 @@ class BSPointerHandle
 public:
     BSPointerHandle() : handle(0) {}
     explicit BSPointerHandle(T* a_object);  // callee at 0x17e640 for TESObjectREFR
-    // The copies are written out here; CommonLibSSE-NG defaults these two and writes out only the converting ones. The nodes that pass handles along are only reproduced with them,
-    // so the original handle is not a plain number to the compiler either.
+    // Not trivial: a handle is not a number.
     BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
     BSPointerHandle& operator=(const BSPointerHandle& a_rhs)
     {
@@ -96,17 +95,22 @@ public:
     bool         isDetected;  // 05
     std::uint8_t unk06[3];    // 06
     bool         unk09;       // 09
+
+    bool Function856ce0() const;  // callee at 0x856ce0
+    bool Function856df0() const;  // callee at 0x856df0
 };
 
 class CombatInventory
 {
 public:
+    float Function8c3d10() const;  // callee at 0x8c3d10
 };
 
 class CombatController
 {
 public:
     void Function561bf0(std::uint8_t a_value);  // callee at 0x561bf0
+    bool CheckCombatArea(Actor* a_actor) const;  // callee at 0x562d30
 
     CombatGroup*         combatGroup;           // 00
     CombatState*         state;                 // 08
