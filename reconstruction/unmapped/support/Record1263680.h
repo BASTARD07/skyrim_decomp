@@ -35,7 +35,7 @@ public:
     {
         *this = a_other;
     }
-    ~RecordList1263680();  // callee at 0x126f090, compared on main as the destructor in Obj126f090.cpp
+    ~RecordList1263680();  // callee at 0x126f090; main compares it under another class, which sees the list as raw storage
 
     // main compares 0x126f3f0 as Function126f3f0, which views the list as a Buffer126f3f0; this passes on to it.
     RecordList1263680& operator=(const RecordList1263680& a_other)
