@@ -5,6 +5,7 @@
 // hkpShapeCollection::disableWelding, hkpShapeCollection::collectionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, _size, _capacityAndFlags, scaling, numBitsForSubpartIndex, subparts, weldingInfo, weldingType, radius: GUESS(low); offsets and sizes are from the listing
 // EmptyArray: GUESS(low) STANDIN; only what these functions need is declared
+// GetMeshBounds, a_transform, a_tolerance, a_box: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,6 +38,7 @@ class hkpMeshShape : public hkpShapeCollection
 public:
     hkpMeshShape(float a_radius, std::int32_t a_numBits);
     virtual ~hkpMeshShape();
+    void GetMeshBounds(const hkTransform& a_transform, float a_tolerance, hkAabb& a_box) const;
     __m128       scaling;                 // 30
     std::int32_t numBitsForSubpartIndex;  // 40
     EmptyArray   subparts;                // 48

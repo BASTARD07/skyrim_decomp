@@ -7,6 +7,8 @@
 // m_numFreeElements: SYMBOLS(fo4-pdb)
 // Element, Block, hkMemoryAllocator: GUESS(low)
 // FreeBlockList: GUESS(low); name from hkFreeList_abbda0.h, whose caller discards the block count
+// bestBlockSize: CRASHLOGGER_PDB(59818@2026.10.24)
+// AllocateFromBlock, a_base, a_size: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -19,6 +21,8 @@ class hkFreeList
 {
 public:
     void _moveTopToFree();
+    void* AllocateFromBlock();
+    static std::uint64_t bestBlockSize(std::uint64_t a_base, std::uint64_t a_size);
     int FreeBlockList(hkFreeListBlock* block);
 
     hkFreeListElement* m_free;                    // 00
