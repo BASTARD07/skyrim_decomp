@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4eff9fc6be220bc6a0f94e2d8ae3374aaf43d082fd752298c4eda8b6e2363a9a.json",
+  "versions": [
+    {
+      "sha256": "4eff9fc6be220bc6a0f94e2d8ae3374aaf43d082fd752298c4eda8b6e2363a9a",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "??$CopyDataValue@VhkDataObjectMember@@@@YAXAEAVhkDataWorldCloner@@AEAVhkDataObjectMember@@AEBV1@@Z",
+        "?GetType@hkDataObjectMember@@QEBAHXZ",
+        "?AsInt@hkDataObjectMember@@QEBAHXZ",
+        "?SetInt@hkDataObjectMember@@QEAAXH@Z",
+        "?AsReal@hkDataObjectMember@@QEBAMXZ",
+        "?SetReal@hkDataObjectMember@@QEAAXM@Z",
+        "?AsVec@hkDataObjectMember@@QEBAPEBMH@Z",
+        "?SetVector@hkDataObjectMember@@QEAAXPEBMH@Z",
+        "?AsObject@hkDataObjectMember@@QEBA?AUNode_cbd1f0@@XZ",
+        "?CloneObject@hkDataWorldCloner@@QEAA?AUNode_cbd1f0@@AEBU2@@Z",
+        "?SetObject@hkDataObjectMember@@QEAAXAEBUNode_cbd1f0@@@Z",
+        "??1Node_cbd1f0@@QEAA@XZ",
+        "?AsString@hkDataObjectMember@@QEBAPEBDXZ",
+        "?SetString@hkDataObjectMember@@QEAAXPEBD@Z"
+      ]
+    }
+  ]
+}

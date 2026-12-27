@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function825400@@YA_NPEAUCombatInventory_825400@@@Z": {
+      "rva": 8541184,
+      "size": 251
+    },
+    "?g_time_825400@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "?GetThreshold_825400@@YAMPEAUCombatInventoryItem_825400@@@Z": {
+      "rva": 8572512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function825400@@YA_NPEAUCombatInventory_825400@@@Z",
+        "rva": "0x825400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_time_825400@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetThreshold_825400@@YAMPEAUCombatInventoryItem_825400@@@Z",
+        "rva": "0x82ce60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8dbd92d97aeaf4b307408a7e7b157bd7878d267d7447a39a8752581c25f3b160",
+        "object_sha256": "1e05ece658e9f9fbd9fcdcaf71160d4e3aae661f653c8b0a7212090b64d430a4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkArray.h",
@@ -45,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3dbc78bcddc10e716e12b75e726248cec5d4c382",
+    "base_sha": "904250b3aad59234d4126993530e5e58d97841d8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -56,7 +56,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "406ef15bf0abfbbe80d38374d7912f888a276303",
+    "head_sha": "2eb2c649544d370f8ddfcca75ffc2af99645d483",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +69,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52063053099,
+    "run_id": 52089598127,
     "rva": "0xb17b20",
     "schema": 2,
-    "source_sha256": "35ab452a99380ca04960000d2a4cdefec19c68e9fe3f5ad7a1f53a56f6329cbc",
+    "source_sha256": "d8962bc6faea042e6ec13deb95b45ef6576a1770d0316b6d6a76cb67ff39dce6",
     "status": "pass",
     "symbols": [
       "?Clone@hkbSenseHandleModifier@@QEBAPEAV1@XZ"
@@ -108,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "18858f351669cce8302a49ed9a9688df65cd90a788433ae829be5e874e79881b",
           "code_sections": 1,
-          "object_sha256": "8dbd92d97aeaf4b307408a7e7b157bd7878d267d7447a39a8752581c25f3b160"
+          "object_sha256": "1e05ece658e9f9fbd9fcdcaf71160d4e3aae661f653c8b0a7212090b64d430a4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkbSenseHandleModifier_b17b20.cpp",
-          "source_revision": "35ab452a99380ca04960000d2a4cdefec19c68e9fe3f5ad7a1f53a56f6329cbc"
+          "source_revision": "d8962bc6faea042e6ec13deb95b45ef6576a1770d0316b6d6a76cb67ff39dce6"
         },
         "symbol_map_sha256": "1139febe1a86f0770b6badd423a10c9438fd1fd6f3fc6f5319c7d9c129f35c1c",
         "target": {
@@ -184,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkbSenseHandleModifier_b17b20.cpp",
-    "digest": "35ab452a99380ca04960000d2a4cdefec19c68e9fe3f5ad7a1f53a56f6329cbc",
+    "digest": "d8962bc6faea042e6ec13deb95b45ef6576a1770d0316b6d6a76cb67ff39dce6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkArray.h",

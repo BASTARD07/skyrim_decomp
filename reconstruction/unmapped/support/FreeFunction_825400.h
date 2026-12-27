@@ -1,8 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; sibling resemblance reported in PR #5076 only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Function825400, CombatInventoryItem_825400, TrackedEntry_825400, ArrayStorage_825400, ArrayBase_825400, Array_825400: GUESS(low)
 // CombatInventory_825400, GetThreshold_825400, g_time_825400, a_inventory, a_item, a_mask, a_rhs: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409ea050.cpp (CC0-1.0)
+// Reported resemblance to Iterator::operator* and Iterator::operator++. The sibling body was not opened for this revision.
+// The original unit credits the pinned listing and reports no adapted bodies.
 #pragma once
 
 #include <cstddef>

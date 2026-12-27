@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50c450199d29fc2695afcdd831d66909f11ab28b0e23eeaa60af28d35dd889cc.json",
+  "versions": [
+    {
+      "sha256": "50c450199d29fc2695afcdd831d66909f11ab28b0e23eeaa60af28d35dd889cc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$allocate_shared@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAXAEAPEAXAEAPEAX@std@@YA?AV?$shared_ptr@VRecord137a430@@@0@AEBU?$Allocator137a430@VRecord137a430@@@@AEAPEAUOwnerDerived137a430@@AEAPEAX22@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7?$_Ref_count_obj_alloc@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@@std@@6B@",
+        "memset",
+        "??0Record137a430@@QEAA@PEAUOwnerBase137a430@@PEAX11@Z",
+        "?deallocate@?$_Normal_allocator_traits@U?$Allocator137a430@V?$_Ref_count_obj_alloc@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@@std@@@@@std@@SAXAEAU?$Allocator137a430@V?$_Ref_count_obj_alloc@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@VRecord137a430@@U?$Allocator137a430@VRecord137a430@@@@@2@_K@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

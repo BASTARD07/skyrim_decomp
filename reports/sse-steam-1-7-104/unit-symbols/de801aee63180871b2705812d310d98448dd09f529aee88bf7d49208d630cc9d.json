@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "?UpdateSoundState@@YAHPEAXAEBIPEAVBSGameSound@@@Z": {
+      "rva": 13410704,
+      "size": 332
+    },
+    "?g_audioManager3273930@@3PEAVBSAudioManager@@EA": {
+      "rva": 52902192,
+      "size": null
+    },
+    "?GenerateCRC_ce2570@@YAXAEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSoundState@@YAHPEAXAEBIPEAVBSGameSound@@@Z",
+        "rva": "0xcca190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_audioManager3273930@@3PEAVBSAudioManager@@EA",
+        "rva": "0x3273930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenerateCRC_ce2570@@YAXAEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

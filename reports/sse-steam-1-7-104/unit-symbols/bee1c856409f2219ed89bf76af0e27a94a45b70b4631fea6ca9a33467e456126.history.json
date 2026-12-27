@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bee1c856409f2219ed89bf76af0e27a94a45b70b4631fea6ca9a33467e456126.json",
+  "versions": [
+    {
+      "sha256": "bee1c856409f2219ed89bf76af0e27a94a45b70b4631fea6ca9a33467e456126",
+      "base": null,
+      "added": [
+        "__real@33d6bf95",
+        "?VisitFacet@@YAHAEAUFacetSearch@@PEAUSearchFacet@@AEBUhkVector4@@AEAHAEAPEAUSearchEdge@@@Z"
+      ]
+    }
+  ]
+}

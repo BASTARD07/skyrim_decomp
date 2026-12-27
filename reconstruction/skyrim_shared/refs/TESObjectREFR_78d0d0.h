@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling resemblance, community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, sub, Function2e6710, Function78d610, SubObject, Function1573e0: GUESS(low); only what the body reads.
@@ -61,7 +61,7 @@ class TESObjectREFR
 {
 public:
     bool Function2e6710(SmartPtr* a_out);
-    void Function78d0d0();  // compared: 0x78d0d0
+    static void Function78d0d0(TESObjectREFR* a_ref);  // compared: 0x78d0d0
 
     std::uint8_t pad00[0x70];
     SubObject sub;

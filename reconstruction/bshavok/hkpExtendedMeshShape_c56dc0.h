@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling symbol map names and sibling source comparisons).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpExtendedMeshShape: EXE_RTTI
 // hkClass: CRASHLOGGER_PDB(59818@2026.10.24)
 // type, materialIndexStridingType, materialStriding, materialIndexBase, materialIndexStriding, numMaterials, materialBase, userData, numTriangleShapes, vertexBase, numVertices, indexBase, vertexStriding, triangleOffset, indexStriding, stridingType, flipAlternateTriangles, extrusion, transform, childShapes, rotation, translation, embeddedTrianglesSubpart, padding: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // aabbHalfExtents, aabbCenter, materialClass, numBitsForSubpartIndex, trianglesSubparts, shapesSubparts, weldingInfo, weldingType, defaultCollisionFilterInfo, cachedNumChildShapes, triangleRadius: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag: GUESS(low)
+// recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -70,9 +70,10 @@ public:
 
     struct ShapesSubpart : Subpart
     {
+        ShapesSubpart& operator=(const ShapesSubpart& a_rhs);
         ~ShapesSubpart();  // callee at 0xc56d20
 
-        hkArray<hkReferencedObject*> childShapes;  // 28
+        hkArray<hkRefPtr<hkReferencedObject>> childShapes;  // 28
         hkVector4                    rotation;     // 40
         hkVector4                    translation;  // 50
     };

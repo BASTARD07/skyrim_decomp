@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9acb78b3d692e7dd8ccfa44c6fd513e56d71cb61354a6d4d89e84900ff5598e8.json",
+  "versions": [
+    {
+      "sha256": "9acb78b3d692e7dd8ccfa44c6fd513e56d71cb61354a6d4d89e84900ff5598e8",
+      "base": null,
+      "added": [
+        "?Function108db90@@YAXPEAUPhantom_108da10@@PEAUCollidable_108da10@@@Z",
+        "?g_filterFn_108da10@@3P6A_NPEAUPhantom_108da10@@PEAUCollidable_108da10@@H@ZEA"
+      ]
+    }
+  ]
+}

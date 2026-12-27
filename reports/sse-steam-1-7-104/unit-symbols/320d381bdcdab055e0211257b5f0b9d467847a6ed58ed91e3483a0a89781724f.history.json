@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/320d381bdcdab055e0211257b5f0b9d467847a6ed58ed91e3483a0a89781724f.json",
+  "versions": [
+    {
+      "sha256": "320d381bdcdab055e0211257b5f0b9d467847a6ed58ed91e3483a0a89781724f",
+      "base": null,
+      "added": [
+        "?findKey@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEBA_J_K@Z",
+        "?findOrInsertKey@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@_K1@Z",
+        "?insert@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_K1@Z",
+        "?resizeTable@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z"
+      ]
+    }
+  ]
+}

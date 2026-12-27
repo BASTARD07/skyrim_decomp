@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3fecfb8806e5f6c3ecf5a4e4fe0693d7952f6b1447d2234b1010c4fdd4689d3f.json",
+  "versions": [
+    {
+      "sha256": "3fecfb8806e5f6c3ecf5a4e4fe0693d7952f6b1447d2234b1010c4fdd4689d3f",
+      "base": null,
+      "added": [
+        "?Intersects@Ownerf38ca0@@SA_NMAEBVNiCapsuleBV@@AEBUNiPoint3@@01@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?SqrDistance@Calleef46c30@@SAMAEBUSegmentf46c30@@0AEAM1@Z",
+        "?Calleef484d0@@YAMAEBUSegmentf46c30@@AEBUParallelogramf38ca0@@AEAM22@Z"
+      ]
+    }
+  ]
+}
