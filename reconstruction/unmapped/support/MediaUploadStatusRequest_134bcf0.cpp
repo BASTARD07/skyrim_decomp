@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
-// Code origin: original reconstruction written from the pinned image listing, adapted from 0x1364bf0 (unmapped/support/MediaUploadInitiateRequest_1364bf0.cpp).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction written from the pinned image listing, adapted from 0x1364bf0 (unmapped/support/MediaUploadInitiateRequest_1364bf0.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-reconstruction.json
 // 0x134bcf0 MediaUploadStatusRequest_134bcf0::Read
 // CI hash: 0x134bcf0 ?Read@MediaUploadStatusRequest_134bcf0@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z

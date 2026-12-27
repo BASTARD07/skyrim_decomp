@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (pinned image listing only; the declarations of the included headers).
+// Source exposure: mixed (the pinned image listing; declarations from the included unmapped/support/FreeFunction_11f5e60.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, adapted from 0x11f5e60 (unmapped/support/FreeFunction_11f5e60.cpp).
-// Function11f3580, Function11f36e0, ReadLockGuard_11f3580, Find_11f3580, DispatchTarget_11f4b40, DispatchTarget_11f4e90, a_holder, a_flag, kDispatchContext: GUESS(low)
+// Function11f3580, ReadLockGuard_11f3580, Find_11f3580, DispatchTarget_11f4b40, DispatchTarget_11f4e90, a_holder, a_flag, a_arg3, a_arg4, a_arg5, a_lock, a_target, lock, entries, entry, hash, self: GUESS(low)
 // Target_11f5e60, RefPtr_11f5e60, Entry_11f5e60, Lock_11f5e60, Owner_11f5e60, LockForRead_11f5e60, UnlockForRead_11f5e60, HashKey_11f5e60, a_key, a_self, a_out: from unmapped/support/FreeFunction_11f5e60.h, labelled there
 // Adapted bodies: ReadLockGuard_11f3580 and Find_11f3580, from 0x11f5e60 (ReadLockGuard_11f5e60 and Find_11f5e60).
 #pragma once
@@ -56,4 +56,3 @@ std::uint32_t DispatchTarget_11f4b40(Target_11f5e60* a_target, void* a_arg3, voi
 std::uint32_t DispatchTarget_11f4e90(Target_11f5e60* a_target, void* a_arg3, void* a_arg4, void* a_arg5, bool a_flag);  // callee at 0x11f4e90, declared only
 
 std::uint32_t Function11f3580(Owner_11f5e60** a_holder, const std::uint64_t* a_key, void* a_arg3, void* a_arg4, void* a_arg5);               // compared: 0x11f3580
-std::uint32_t Function11f36e0(Owner_11f5e60** a_holder, const std::uint64_t* a_key, void* a_arg3, void* a_arg4, void* a_arg5, bool a_flag);  // compared: 0x11f36e0

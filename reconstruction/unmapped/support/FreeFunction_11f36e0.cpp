@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only; the declarations of the included headers).
+// Source exposure: mixed (the pinned image listing; declarations from the included unmapped/support/FreeFunction_11f5e60.h, bscore/MemoryContextScope.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, adapted from 0x11f5e60 (unmapped/support/FreeFunction_11f5e60.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -6,9 +6,9 @@
 // CI hash: 0x11f36e0 ?Function11f36e0@@YAIPEAPEAUOwner_11f5e60@@PEB_KPEAX22_N@Z
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // kDispatchContext, obj, guard, scope, result: GUESS(low)
-// Labels: FreeFunction_11f3580.h.
+// Labels: FreeFunction_11f36e0.h.
 // Adapted bodies: Function11f36e0, from 0x11f5e60 (Function11f5e60).
-#include "FreeFunction_11f3580.h"
+#include "FreeFunction_11f36e0.h"
 
 #include "../../bscore/MemoryContextScope.h"
 

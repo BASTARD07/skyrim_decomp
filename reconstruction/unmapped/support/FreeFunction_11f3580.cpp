@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only; the declarations of the included headers).
+// Source exposure: mixed (the pinned image listing; declarations from the included unmapped/support/FreeFunction_11f5e60.h, bscore/MemoryContextScope.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, adapted from 0x11f5e60 (unmapped/support/FreeFunction_11f5e60.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

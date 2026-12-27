@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing, adapted from 0x9b40a0 (unmapped/support/Owner9b5c20_9b40a0.h).
 // Adapted bodies: FindShared9b4500, from 0x9b40a0 (FindShared9b40a0).
-// FindShared9b4500, a_table: GUESS(low)
+// FindShared9b4500, a_table, T, Tag: GUESS(low)
 // a_key, a_value, node, hash: from unmapped/support/Owner9b5c20_9b40a0.h, labelled there
 // Node9b40a0: from unmapped/support/Owner9b5c20_9b40a0.h, labelled there
 // Map9b5c20, SharedPtr9b5c20, table, entries, size, sentinel, ptr: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
@@ -12,6 +12,7 @@
 #include <cstdint>
 
 #include "Owner9b5c20_9b40a0.h"
+#include "Owner9b5c20_9b5c20.h"
 
 // Hands out the object stored under a key in one of the tables that an object of the owner holds; says whether there is one.
 template <class T, class Tag>
