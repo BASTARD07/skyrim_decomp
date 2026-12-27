@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include <atomic>
 
 void Forward_1500b0(void* a_this);
 
@@ -79,7 +80,7 @@ public:
     std::uint64_t unk78;  // 78
     std::uint64_t unk80;  // 80
     std::uint64_t unk88;  // 88
-    std::int32_t field90;          // 90
+    std::atomic<std::int32_t> field90;  // 90
     std::int32_t field94;          // 94
     std::int32_t field98;          // 98
     std::int32_t field9c;          // 9c

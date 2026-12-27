@@ -5,13 +5,12 @@
 // 0x14daa0 EnchantmentItem::EnchantmentItem
 // Adapted bodies: none
 #include "EnchantmentItem_14daa0.h"
-#include <cstring>
 
-EnchantmentItem::EnchantmentItem()
+EnchantmentItem::EnchantmentItem() :
+    field90(-1)
 {
-    std::memset(&field90, 0xFF, sizeof(field90));
     formTypeByte = 0x15;
-    field90 = -1;
+    field90.store(-1, std::memory_order_relaxed);
     field94 = 0;
     field9c = -1;
     fieldA4 = 6;
