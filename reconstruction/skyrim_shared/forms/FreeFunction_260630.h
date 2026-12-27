@@ -4,7 +4,8 @@
 // Adapted bodies: BGSReferenceEffect_29ec80::Data::ReadFromStream29ec80 in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp
 // light, sound1, sound2, impactDataSet, impactPlacedObject, spawnProjectile, force, damage, radius, imageSpaceRadius, verticalOffsetMult, flags, eSoundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); eSoundLevel there, spelled as in skyrim_shared/forms/BGSExplosion.h
-// BGSExplosionData, TESFile, TESForm: from skyrim_shared/forms/BGSExplosion.h, labelled there
+// BGSExplosionData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in skyrim_shared/forms/BGSExplosion.h
+// TESFile, TESForm: from skyrim_shared/forms/BGSExplosion.h, labelled there
 // FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
 // BGSExplosionData_2618f0, BGSExplosionData_261700: GUESS(low); older layouts that the loader of the explosion reads
 // Function260630, a_data, Read2618f0, Read261700, a_file, stream, unk00, unk04, unk08, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk40: GUESS(low)
