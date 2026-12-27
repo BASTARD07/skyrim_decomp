@@ -19,13 +19,14 @@
 
 class CombatBehaviorCastShout;
 
-// A node that makes the context its children work in from one argument.
+// A node that makes the context its children work in from one argument. T is the type of that context; here it only
+// tells the instances apart, since the virtual functions that work with it are not declared.
 template <class T, class ARG0>
 class CombatBehaviorTreeCreateContextNode1 : public CombatBehaviorTreeHeapNode
 {
 public:
     explicit CombatBehaviorTreeCreateContextNode1(const ARG0& a_arg0) : arg0(a_arg0) {}
-    ~CombatBehaviorTreeCreateContextNode1() override;
+    ~CombatBehaviorTreeCreateContextNode1() override;  // declared only, no compared function defines it
 
     ARG0 arg0;  // 28
 };

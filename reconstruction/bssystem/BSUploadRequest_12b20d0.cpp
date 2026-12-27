@@ -8,7 +8,7 @@
 
 namespace BSPlatform
 {
-    // Takes over the result and the callback; the names and numbers of the request start empty.
+    // Takes over the result and the callback; the other members start empty.
     BSUploadRequest::BSUploadRequest(RequestResult12b3440&& a_result, UploadCallback&& a_callback) :
         BSAsyncRequest(std::move(a_result), std::move(a_callback)),
         unk90(0),

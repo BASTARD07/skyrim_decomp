@@ -1,7 +1,6 @@
 // Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through AutoRegisterMovementAgentCreator_a83b0.h, included here; skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged twin 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp) and written from the pinned image listing.
-// Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // Adapted bodies: the form of the compared initialiser, from the merged unit 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp)
 // MovementHandlerAgentPlayerControls: EXE_RTTI
 // GetMovementHandlerAgentPlayerControlsName_7a3f10: GUESS(low)
@@ -9,6 +8,7 @@
 
 #include "AutoRegisterMovementAgentCreator_a83b0.h"
 
+// Only named here, as the argument of the creator template, which does not need its definition.
 class MovementHandlerAgentPlayerControls;
 
 // Returns the type name that the agent is registered under. The merged unit of this function declares its own pooled

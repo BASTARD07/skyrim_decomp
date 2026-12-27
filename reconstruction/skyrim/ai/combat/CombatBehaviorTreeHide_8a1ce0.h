@@ -15,6 +15,7 @@
 #include "CombatBehaviorTree_8c4bd0.h"
 #include "CombatBlackboardFlag_af5f0.h"
 
+// Only named in this unit, as arguments of the node templates, which do not need their definitions.
 class CombatBehaviorContextHide;
 class CombatBehaviorForceSuccess;
 
