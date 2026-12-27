@@ -4,6 +4,7 @@
 // HashTypes_debed0, Table, Value, unk00, unk08: STANDIN GUESS(low); the game's own names for these types are not known
 // AutoHashAllocator, CheckExpand, Clear, GFixedSizeHash, GHash: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // Key_de78e0: from thirdparty/scaleform/Key_de78e0.h, labelled there
+// a_data, a_memAddr, a_newSize: GUESS(low)
 #pragma once
 
 #include <cstdint>
