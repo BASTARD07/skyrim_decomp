@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's units for 0x2b4ad0 and 0x2b6120; the pinned image listing).
-// Code origin: original, from the pinned image listing; the destructor is the one the included header defines.
+// Code origin: adapted from unmapped/support/LoadedLandData_2b6120.cpp (the emission helper); the destructor is the one the included header defines.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in the unit's header.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
