@@ -1,6 +1,6 @@
 // Source exposure: mixed (merged units of this project: the included headers, with the sources labelled there).
 // Code origin: include directives only
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESObjectBOOK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectBOOK is declared in skyrim_shared/forms/TESObjectBOOK_280760.h; this header gathers what reading one needs.
