@@ -3,7 +3,7 @@
 // Code origin: stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced; the six members, which the twin does not have, are original, written from the pinned image listing.
 // hkbSequenceInternalState: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // hkbSequenceInternalState::FinishLoadedObject: GUESS(low); named for what the body does
-// nextSampleEvents, nextSampleReals, nextSampleBools, nextSampleInts, time, isEnabled: GUESS(low); as bshavok/hkbSequence_b1a560.h names them
+// nextSampleEvents, nextSampleReals, nextSampleBools, nextSampleInts, time, isEnabled: GUESS(low); as bshavok/hkbSequence_b1a560.h names them; the element type of the arrays is not seen here, std::int32_t stands in for it
 // hkArray, hkBool: from bshavok/hkArray.h and bshavok/hkBool.h, labelled there
 #pragma once
 
