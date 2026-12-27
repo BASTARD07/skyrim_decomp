@@ -116631,7 +116631,14 @@
 {"id":"sse-steam-1-7-104-0xf594b0","build_id":"sse-steam-1-7-104","rva":16094384,"size":1123,"status":"matched","name":"Functionf594b0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf594b0.json","report":"reports/sse-steam-1-7-104/0xf594b0.json"},
 {"id":"sse-steam-1-7-104-0xf8e860","build_id":"sse-steam-1-7-104","rva":16312416,"size":1202,"status":"matched","name":"Functionf8e860","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf8e860.json","report":"reports/sse-steam-1-7-104/0xf8e860.json"},
 {"id":"sse-steam-1-7-104-0xfc86e0","build_id":"sse-steam-1-7-104","rva":16549600,"size":928,"status":"matched","name":"Functionfc86e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfc86e0.json","report":"reports/sse-steam-1-7-104/0xfc86e0.json"},
-{"id":"sse-steam-1-7-104-0x14a0170","build_id":"sse-steam-1-7-104","rva":21627248,"size":848,"status":"matched","name":"Function14a0170","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14a0170.json","report":"reports/sse-steam-1-7-104/0x14a0170.json"}
+{"id":"sse-steam-1-7-104-0x14a0170","build_id":"sse-steam-1-7-104","rva":21627248,"size":848,"status":"matched","name":"Function14a0170","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14a0170.json","report":"reports/sse-steam-1-7-104/0x14a0170.json"},
+{"id":"sse-steam-1-7-104-0x12a4210","build_id":"sse-steam-1-7-104","rva":19546640,"size":208,"status":"matched","name":"Function12a4210","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12a4210.json","report":"reports/sse-steam-1-7-104/0x12a4210.json"},
+{"id":"sse-steam-1-7-104-0x12b8440","build_id":"sse-steam-1-7-104","rva":19629120,"size":230,"status":"matched","name":"Function12b8440","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12b8440.json","report":"reports/sse-steam-1-7-104/0x12b8440.json"},
+{"id":"sse-steam-1-7-104-0x133e940","build_id":"sse-steam-1-7-104","rva":20179264,"size":178,"status":"matched","name":"Function133e940","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x133e940.json","report":"reports/sse-steam-1-7-104/0x133e940.json"},
+{"id":"sse-steam-1-7-104-0x1387340","build_id":"sse-steam-1-7-104","rva":20476736,"size":209,"status":"matched","name":"Function1387340","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1387340.json","report":"reports/sse-steam-1-7-104/0x1387340.json"},
+{"id":"sse-steam-1-7-104-0x13e4150","build_id":"sse-steam-1-7-104","rva":20857168,"size":239,"status":"matched","name":"Function13e4150","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x13e4150.json","report":"reports/sse-steam-1-7-104/0x13e4150.json"},
+{"id":"sse-steam-1-7-104-0x1416300","build_id":"sse-steam-1-7-104","rva":21062400,"size":204,"status":"matched","name":"Function1416300","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1416300.json","report":"reports/sse-steam-1-7-104/0x1416300.json"},
+{"id":"sse-steam-1-7-104-0x148d460","build_id":"sse-steam-1-7-104","rva":21550176,"size":232,"status":"matched","name":"Function148d460","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x148d460.json","report":"reports/sse-steam-1-7-104/0x148d460.json"}
   ],
   "milestones": [
     {
@@ -116673,7 +116680,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T00:33:11Z",
+  "updated_at": "2026-12-27T00:38:47Z",
   "work_items": [
     {
       "id": "pin-target",
