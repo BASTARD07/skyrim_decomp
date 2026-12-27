@@ -15,8 +15,9 @@
 class MovableString2fec90 : public BSFixedString
 {
 public:
-    // Starts empty, or takes a text.
+    // Starts empty.
     MovableString2fec90() = default;
+    // Takes a text.
     explicit MovableString2fec90(const char* a_text) : BSFixedString(a_text) {}
 
     using BSFixedString::operator=;
