@@ -6,8 +6,8 @@
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
 // MemoryManager, Allocate: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; allocator class and method names from the CrashLogger PDB; EnsureInitialized and the layouts are guesses
 // DarknessEffect, DispelEffect, EtherealizationEffect, ConcussionEffect, InvisibilityEffect, NightEyeEffect, SoulTrapEffect, StaggerEffect: EXE_RTTI
-// a_size, a_target, a_spell, a_effect, context, a_delta, a_buf, DarknessEffect::operator new, DispelEffect::operator new, EtherealizationEffect::operator new, ConcussionEffect::operator new, InvisibilityEffect::operator new, NightEyeEffect::operator new, SoulTrapEffect::operator new, StaggerEffect::operator new: GUESS(low)
-// ActiveEffect, ValueModifierEffect, MagicTarget, MagicItem, Effect, BGSLoadFormBuffer: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
+// a_size, context, DarknessEffect::operator new, DispelEffect::operator new, EtherealizationEffect::operator new, ConcussionEffect::operator new, InvisibilityEffect::operator new, NightEyeEffect::operator new, SoulTrapEffect::operator new, StaggerEffect::operator new: GUESS(low)
+// ActiveEffect, ValueModifierEffect, MagicTarget, MagicItem, Effect, BGSLoadFormBuffer, a_target, a_spell, a_effect, a_delta, a_buf: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
 // EffectAllocation, EffectAllocation::Allocate: from skyrim/magic/EffectAllocation.h, labelled there
 // ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
 // instance, initState, HeapBase, Base_5baa30_90, unk08, Base_5e2bc0_90, Derived_5c4ed0, Derived_5c5b90, ScopedEffectFactory, a, b, c, ScopedEffectFactory::Op5c4ed0, ScopedEffectFactory::Op5c5620, ScopedEffectFactory::Op5c5b90, ScopedEffectFactory::Op5c6520, ScopedEffectFactory::Op5c6d10, ScopedEffectFactory::Op5c7db0, ScopedEffectFactory::Op5c8e70, ScopedEffectFactory::Op5d8b60, ScopedEffectFactory::Op5e2820, ScopedEffectFactory::Op5e2bf0, ctx, state, bytes, alignment, alignmentRequired: GUESS(low)

@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x27b750 (skyrim_shared/forms/TESObjectANIO_27b750.cpp)
 // Adapted bodies: BGSAddonNode::Load, adapted from TESObjectANIO::Load (0x27b750) in skyrim_shared/forms/TESObjectANIO_27b750.cpp of this repository.
-// BGSAddonNode, Load, ADDON_DATA, masterParticleCap, flags, index, sound, data, FormType, AddonNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSAddonNode, Load, ADDON_DATA, masterParticleCap, flags, index, sound, data, FormType, AddonNode, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel, TESModelTextureSwap, LoadSubrecord, LoadTextureSwaps, BGSSoundDescriptorForm: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
 // TESBoundObject: STANDIN EXE_RTTI; from skyrim_shared/forms/TESBoundObject_3c8410.h, labelled there
 // PrepareLoad, LoadScriptData: GUESS(low); from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // LoadObjectBound, SetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Swap: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h, labelled there
-// kDATA, kDNAM, kEDID, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kSNAM, kVMAD, chunk, context, buffer, editorID, size, textureData, soundID, a_mod: GUESS(low)
+// kDATA, kDNAM, kEDID, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kSNAM, kVMAD, chunk, context, buffer, editorID, size, textureData, soundID: GUESS(low)
 #pragma once
 
 #include <cstddef>
