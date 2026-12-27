@@ -208,7 +208,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
                 HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(handle, ref);
             }
             if (FailsToRead(ref.get(), a_file)) {
-                // a new reference must have a handle before it is put into the cell
+                // the reference must have a handle before it is put into the cell
                 if (!ref->HasHandle()) {
                     ref->CreateHandle();
                 }
