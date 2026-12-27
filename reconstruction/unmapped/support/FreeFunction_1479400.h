@@ -112,7 +112,7 @@ struct SocketHandle1479400
 {
     static void Release(Job1479400* a_job);  // callee at 0x1478fe0
 
-    // Start a socket job and leave the queue responsible for its lifetime.
+    // Start a socket job and transfer its lifetime to the supplied owner.
     SocketHandle1479400(SecondaryBase130a390& a_owner, CallbackQueue1479400* const& a_queue, const ConnectCallback1479180& a_callback) :
         job(new (g_allocator3356368.acquire(sizeof(Job1479400))) Job1479400(a_queue, a_callback))
     {

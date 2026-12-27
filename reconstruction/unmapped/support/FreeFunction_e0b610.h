@@ -10,6 +10,8 @@
 
 #include "../../thirdparty/scaleform/GFxFontDataCompactedGfx_e17dd0.h"
 
+#include "Obje18070.h"
+#include "../../thirdparty/scaleform/HeapBuffer_dcd060.h"
 #include <new>
 #include <cstdint>
 #include <cstddef>
@@ -64,8 +66,10 @@ struct Packed : Font
 {
     Packed();  // 0xe17e40
     void Read(Loader*, const Tag&);  // 0xe1c5b0
-    // Only the common font members and allocation size are established for this representation.
-    unsigned char unk28[0x80];
+    // blocks, nested, unkA0: GUESS(low); the 0xA8 SWF layout in GFxFontDataCompactedGfx_e18950.h
+    Obje18070 blocks;          // 28
+    BufferOwnere18560 nested;  // 48
+    std::uint64_t unkA0;       // A0
 };
 
 static_assert(sizeof(Basic) == 0x70, "basic font size");

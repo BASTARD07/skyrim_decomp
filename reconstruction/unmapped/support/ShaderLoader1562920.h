@@ -20,7 +20,7 @@ struct Stream1562920
 using Shader1562920 = Object_15634d0;
 using Table1562920 = BSTScatterTable<ScatterTableTraits_15634d0>;
 
-// The shared table already has this instantiation at 0x15634d0.
+// noinline: Load calls this ConditionalSetAt instantiation out of line at 0x15634d0.
 extern template bool BSTScatterTable<ScatterTableTraits_15634d0>::ConditionalSetAt<KeepValueFunctor>(
     const std::uint32_t&, Shader1562920* const&, KeepValueFunctor&);
 

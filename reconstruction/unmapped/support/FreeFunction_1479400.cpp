@@ -9,7 +9,7 @@
 // CI hash: 0x1479400 ?Function1479400@@YAPEAUSocketHandle1479400@@AEAVSecondaryBase130a390@@AEBQEAUCallbackQueue1479400@@AEBV?$Callback@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@bnet@@@Z
 #include "FreeFunction_1479400.h"
 
-// Hand the queue ownership of a new socket job and return its handle.
+// Give the caller-supplied owner a new socket job and return its handle.
 SocketHandle1479400* Function1479400(SecondaryBase130a390& a_owner, CallbackQueue1479400* const& a_queue, const ConnectCallback1479180& a_callback)
 {
     return new (g_allocator3356368.acquire(sizeof(SocketHandle1479400))) SocketHandle1479400(a_owner, a_queue, a_callback);
