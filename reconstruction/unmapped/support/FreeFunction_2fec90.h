@@ -5,6 +5,7 @@
 // a_text, a_rhs, a_storage, a_out, a_shortLength: GUESS(low)
 // BSFixedString, BSFixedStringCS, QClassType: from the included headers, labelled there
 // Storage_a2ea70, ReadValue, ScrapBuffer_a2ea70, buffer, Read: from unmapped/support/FreeFunction_a2ea70.h, labelled there
+// value, length, err, shortLen, scrap, text, result: GUESS(low)
 #pragma once
 
 #include "bscore/BSFixedStringCS_14dd760.h"

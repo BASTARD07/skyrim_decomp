@@ -3,6 +3,7 @@
 // Adapted bodies: RefObj_151e20, SmartPtr_151e20 and Holder_151e20 follow the classes of unmapped/support/FreeFunction_247c10.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function151e20: GUESS(low)
+// prev, replacement, RefObj_151e20, field08, refCount10, IncRef, current, expected, updated, DecRefCount, SmartPtr_151e20, ptr, a_rhs, old, Holder_151e20, slot00, a_self, a_newVal, a_outOld: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

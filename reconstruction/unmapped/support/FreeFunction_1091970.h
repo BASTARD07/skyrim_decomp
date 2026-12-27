@@ -4,6 +4,7 @@
 // Function1091970, Function1091a10, Object1091970, Data1091970, Owner1091970, AddReference, RemoveReference: GUESS(low) STANDIN
 // unk00, data10, first28, second30, a_owner, a_object: GUESS(low)
 // MemoryContextScope: from the included header, labelled there
+// kContext, data, scope: GUESS(low)
 #pragma once
 
 #include <cstddef>
