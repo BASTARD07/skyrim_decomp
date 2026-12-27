@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6571,
-      "matched_bytes": 1539295
+      "verified_matches": 6581,
+      "matched_bytes": 1541332
     },
     "brekembe": {
       "handle": "brekembe",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4502,
-      "matched_bytes": 1382429
+      "verified_matches": 4504,
+      "matched_bytes": 1386757
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 167,
-      "matched_bytes": 19950
+      "verified_matches": 170,
+      "matched_bytes": 20837
     },
     "staff-member": {
       "handle": "staff-member",
