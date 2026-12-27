@@ -1,10 +1,12 @@
-// Source exposure: mixed (this project's unit for 0x14ee060; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x14ee060; unmapped/support/FreeFunction_1554fe0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows FreeFunction_14ee060.cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Labels: FreeFunction_14ee870.h.
+// Labels: in the unit's header.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14ee870 RenderEffect_14ee870
+// CI hash: 0x14ee870 ?RenderEffect_14ee870@@YAXPEAUEffectManager_14ee060@@PEAUImageSpaceEffect_14ee060@@PEAVRefObject1554fe0@@IPEAURenderParam_14ee060@@@Z
 // 0x14ee590 Function14ee590
+// CI hash: 0x14ee590 ?Function14ee590@@YAXPEAUEffectManager_14ee060@@IPEAVRefObject1554fe0@@IPEAURenderParam_14ee060@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_14ee870.h"
 

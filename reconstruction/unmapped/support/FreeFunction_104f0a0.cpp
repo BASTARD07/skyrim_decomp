@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing; FreeFunction_104e760.h).
+// Source exposure: mixed (the pinned image listing; FreeFunction_104e760.h).
 // Code origin: original reconstruction from the pinned image listing; the form and the types follow FreeFunction_104e760.h.
 // SPDX-License-Identifier: CC0-1.0
-// Labels: FreeFunction_104f0a0.h.
+// Labels: in the unit's header.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x104f0a0 Function104f0a0
+// CI hash: 0x104f0a0 ?Function104f0a0@@YAXPEAUSelf_104e760@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_104f0a0.h"
 

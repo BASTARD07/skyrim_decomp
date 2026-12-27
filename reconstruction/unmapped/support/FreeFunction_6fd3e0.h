@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function6fd3e0, a_process, a_actor, a_package: GUESS(low)
 // AIProcess_6fd590, Actor_6fd590, Package_6fd590: from FreeFunction_6fd590.h, labelled there
+// ActorSmartPtr_6fd590, CreateRefHandle, EventSourceHolder_6fd590, Function692580, Function6eaa30, Function727020, GetEventSourceHolder_6fd590, GetTopic, IdleForm_6fd590, PackageEvent_6fd590, SayTopic, SendEvent: from unmapped/support/FreeFunction_6fd590.h, labelled there
+// handle, packageID, holder, hasHigh, ref, event, idle, topic: GUESS(low)
 #pragma once
 
 #include "FreeFunction_6fd590.h"

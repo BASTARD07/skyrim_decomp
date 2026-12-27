@@ -2,6 +2,7 @@
 // Code origin: adapted from unmapped/support/FreeFunction_14ccc00.cpp; offsets and the release from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9cc6d0 Function9cc6d0
+// CI hash: 0x9cc6d0 ?Function9cc6d0@@YA_NPEAUScatterTable_9cc6d0@@AEBI@Z
 // Adapted bodies: Function9cc6d0 repeats Function14ccc00 of the merged unmapped/support/FreeFunction_14ccc00.cpp with another counted value.
 #include "FreeFunction_9cc6d0.h"
 

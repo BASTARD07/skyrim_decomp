@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function90d290, Obj_90d290, unk000, text408, a_self: GUESS(low)
 // String_610d20: from FreeFunction_610d20.h, labelled there
+// Set: from unmapped/support/FreeFunction_610d20.h, labelled there
 #pragma once
+
+#include <cstddef>
+#include <cstdint>
 
 #include "FreeFunction_610d20.h"
 
