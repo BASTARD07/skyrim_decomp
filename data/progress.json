@@ -32722,7 +32722,7 @@
 {"id":"sse-steam-1-7-104-0x2a5670","build_id":"sse-steam-1-7-104","rva":2774640,"size":52,"status":"matched","name":"ImageSpaceModifierInstanceRB::dtor","name_origin":"COMMUNITY","name_source":"@e7c59b12","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x2a5670.json","report":"reports/sse-steam-1-7-104/0x2a5670.json"},
 {"id":"sse-steam-1-7-104-0x31def0","build_id":"sse-steam-1-7-104","rva":3268336,"size":8,"status":"matched","name":"BGSImpactData::Function31def0","name_origin":"GUESS","name_source":"@3874c6ce","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x31def0.json","report":"reports/sse-steam-1-7-104/0x31def0.json"},
 {"id":"sse-steam-1-7-104-0x321c28","build_id":"sse-steam-1-7-104","rva":3284008,"size":9,"status":"matched","name":"TESModel::~TESModel","name_origin":"COMMUNITY","name_source":"@dc999a13","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x321c28.json","report":"reports/sse-steam-1-7-104/0x321c28.json"},
-{"id":"sse-steam-1-7-104-0x32dde4","build_id":"sse-steam-1-7-104","rva":3333604,"size":9,"status":"mapped","name":"BSTextureSet::~BSTextureSet","name_origin":"COMMUNITY","name_source":"@dc999a13","owner":"awarebayes","evidence":"findings/e7-mapping-selection.md"},
+{"id":"sse-steam-1-7-104-0x32dde4","build_id":"sse-steam-1-7-104","rva":3333604,"size":9,"status":"matched","name":"BSTextureSet::~BSTextureSet","name_origin":"COMMUNITY","name_source":"@dc999a13","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x32dde4.json","report":"reports/sse-steam-1-7-104/0x32dde4.json"},
 {"id":"sse-steam-1-7-104-0xeed1f0","build_id":"sse-steam-1-7-104","rva":15651312,"size":15,"status":"matched","name":"NiLight::Functioneed1f0","name_origin":"GUESS","name_source":"@3874c6ce","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xeed1f0.json","report":"reports/sse-steam-1-7-104/0xeed1f0.json"},
 {"id":"sse-steam-1-7-104-0xef3520","build_id":"sse-steam-1-7-104","rva":15676704,"size":24,"status":"matched","name":"NiSourceTexture::Unk_26","name_origin":"COMMUNITY","name_source":"@af357736","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xef3520.json","report":"reports/sse-steam-1-7-104/0xef3520.json"},
 {"id":"sse-steam-1-7-104-0xefd6e0","build_id":"sse-steam-1-7-104","rva":15718112,"size":36,"status":"matched","name":"BSParticleShaderGeometry::Functionefd6e0","name_origin":"GUESS","name_source":"@0bc9553e","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xefd6e0.json","report":"reports/sse-steam-1-7-104/0xefd6e0.json"},
@@ -119152,7 +119152,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T21:55:19Z",
+  "updated_at": "2026-12-27T21:55:49Z",
   "work_items": [
     {
       "id": "pin-target",

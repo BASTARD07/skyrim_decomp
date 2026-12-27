@@ -26292,7 +26292,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Value144bd0` | `Function32dd80` (GUESS) | `sse-steam-1-7-104` / `0x32dd80` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x32dd80.json` | matched | full | - |
 | `skyrim_shared/forms/ConcreteFormFactory_2a0a80` | `BGSTextureSet::Function32dd90` (GUESS) | `sse-steam-1-7-104` / `0x32dd90` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x32dd90.json` | matched | full | - |
 | `gamebryo/nianimation/Owner32ddd0` | `BGSTextureSet::Function32ddd0` (GUESS) | `sse-steam-1-7-104` / `0x32ddd0` / 18 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x32ddd0.json` | matched | full | - |
-| - | `BSTextureSet::~BSTextureSet` (COMMUNITY) | `sse-steam-1-7-104` / `0x32dde4` / 9 | - | - | mapped | - | - |
+| `bsshader/BSTextureSet_32dde4` | `BSTextureSet::~BSTextureSet` (COMMUNITY) | `sse-steam-1-7-104` / `0x32dde4` / 9 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x32dde4.json` | matched | full | - |
 | `unmapped/support/BGSTextureSet_32ddf0` | `BGSTextureSet::Function32ddf0` (GUESS) | `sse-steam-1-7-104` / `0x32ddf0` / 293 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x32ddf0.json` | matched | full | - |
 | `bsshader/BSShaderTextureSet_32df20` | `BSShaderTextureSet::Function32df20` (GUESS) | `sse-steam-1-7-104` / `0x32df20` / 101 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x32df20.json` | matched | full | - |
 | `bsshader/BSTextureSet` | `BSTextureSet::~BSTextureSet` (COMMUNITY) | `sse-steam-1-7-104` / `0x32df90` / 50 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x32df90.json` | matched | full | open |
