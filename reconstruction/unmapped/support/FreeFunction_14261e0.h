@@ -1,11 +1,14 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information through FixedVector_1314070.h; unmapped/support/FreeFunction_1426aa0.cpp, the twin this is adapted from; declarations from FreeFunction_13f2020.h, HookAllocator_12740b0.h, RecordUpdates.h and TextOrder141a1e0.h).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information through FixedVector_1404890.h; unmapped/support/FreeFunction_1426aa0.cpp, the twin this is adapted from; declarations from FreeFunction_13f2020.h, HookAllocator_12740b0.h, RecordUpdates.h and TextOrder141a1e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x1426aa0 (unmapped/support/FreeFunction_1426aa0.cpp); checked against the pinned image listing.
 // Function14261e0, FlagList14261e0, CompareText14261e0, HasText14261e0, a_node, a_word, a_root, a_path, a_out, order: GUESS(low)
 // kListNode14261e0, kFlagNode14261e0, kNotAFlag14261e0: GUESS(low); what the numbers stand for is read from this function and its twin
 // kText_1836cb8: OBSERVED; a text of the image, named by its address, declared only
-// bnet::impl::FixedVector, clear, push_back, reserve, moveToHeap: from FixedVector_1314070.h, labelled there
-// HookAllocator_12740b0: from HookAllocator_12740b0.h, labelled there
+// std::vector::clear: OBSERVED; the function at 0x142b9a0, compiled in std/HookAllocator_12740b0.cpp; the name is the standard header's
+// std::vector::push_back: OBSERVED; the function at 0x142c180, on main as Function142c180 in unmapped/support/FreeFunction_142c180.cpp; the name is the standard header's
+// std::vector::_Reallocate_exactly: OBSERVED; the function at 0x1318b90, compiled in std/StdVector1318b90.cpp for another item type; the name is the standard header's
+// FlagList14261e0::moveToHeap: OBSERVED; the function at 0x1428f60, which no merged unit has yet; the name is that of FixedVector_1404890.h
+// bnet::impl::FixedVector, clear, push_back, reserve, HookAllocator_12740b0: from FixedVector_1404890.h and HookAllocator_12740b0.h, labelled there
 // ConfigNode, type, text, textLength, childCount, children, ConfigText, length, Function13e6be0: from FreeFunction_13f2020.h, labelled there
 // CompareBytes128ec60, RecordUpdates, CountCharacters_128eb90: from TextOrder141a1e0.h and RecordUpdates.h, labelled there
 #pragma once
@@ -17,7 +20,7 @@
 
 #include "../../leaves/RecordUpdates.h"
 #include "../../std/HookAllocator_12740b0.h"
-#include "FixedVector_1314070.h"
+#include "FixedVector_1404890.h"
 #include "FreeFunction_13f2020.h"
 #include "TextOrder141a1e0.h"
 
@@ -26,18 +29,18 @@ extern const char kText_1836cb8[];  // the word for a flag that is set
 // Up to eight flags in place; the list may grow, and then keeps them as single bits.
 using FlagList14261e0 = bnet::impl::FixedVector<bool, 8, 1, 1, HookAllocator_12740b0<bool>>;
 
-// Functions of the list and of its vector that the image has as functions of their own; none of them is written in this unit.
-// noinline: the target calls this instance out of line
-// noexcept: the standard header declares this function so
-template <> void std::vector<bool, HookAllocator_12740b0<bool>>::clear() noexcept;  // callee at 0x142b9a0, declared only
+// Functions of the list and of its vector that the game has as functions of their own. They are declared here so that they are called,
+// and are not written in this unit.
+// noinline: the game has this member of the standard library out of line at 0x142b9a0, compiled in std/HookAllocator_12740b0.cpp, and FixedVector::clear calls it there.
+template <> void std::vector<bool, HookAllocator_12740b0<bool>>::clear() noexcept;  // callee at 0x142b9a0, declared only // noexcept: as the standard header declares it, which a specialization has to repeat
 
-// noinline: the target calls this instance out of line
+// noinline: the game has this member of the standard library out of line at 0x142c180, compiled in unmapped/support/FreeFunction_142c180.cpp, and FixedVector::push_back calls it there.
 template <> void std::vector<bool, HookAllocator_12740b0<bool>>::push_back(const bool&);  // callee at 0x142c180, declared only
 
-// noinline: the target calls this instance out of line
+// noinline: the game has this member of the standard library out of line at 0x1318b90, compiled in std/StdVector1318b90.cpp, and FixedVector::reserve calls it there through the vector's reserve.
 template <> void std::vector<unsigned int, HookAllocator_12740b0<unsigned int>>::_Reallocate_exactly(const std::size_t);  // callee at 0x1318b90, declared only
 
-// noinline: the target calls this instance out of line
+// noinline: the game has this member of the list as a function of its own at 0x1428f60, and FixedVector::push_back calls it there.
 template <> void FlagList14261e0::moveToHeap(std::size_t);  // callee at 0x1428f60, declared only
 
 // The kind of node that has other nodes, the kind that holds a flag, and the answer when a node of the list is of another kind.
@@ -57,6 +60,7 @@ inline int CompareText14261e0(const ConfigNode& a_node, const ConfigText& a_word
 }
 
 // True when a node's text is the word.
+// NOTE: original compares the lengths and then asks the whole ordering above, though with equal lengths only its characters can differ.
 inline bool HasText14261e0(const ConfigNode& a_node, const ConfigText& a_word)
 {
     return a_node.textLength == a_word.length && CompareText14261e0(a_node, a_word) == 0;

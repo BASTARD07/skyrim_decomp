@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information through FixedVector_1314070.h; unmapped/support/FreeFunction_1426aa0.cpp, the twin this is adapted from; declarations from FreeFunction_13f2020.h, HookAllocator_12740b0.h, RecordUpdates.h and TextOrder141a1e0.h).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information through FixedVector_1404890.h; unmapped/support/FreeFunction_1426aa0.cpp, the twin this is adapted from; declarations from FreeFunction_13f2020.h, HookAllocator_12740b0.h, RecordUpdates.h and TextOrder141a1e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0x1426aa0 (unmapped/support/FreeFunction_1426aa0.cpp); checked against the pinned image listing.
 // 0x14261e0 Function14261e0
