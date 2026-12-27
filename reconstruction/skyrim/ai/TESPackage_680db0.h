@@ -7,6 +7,10 @@
 // TESPackageData, PackageTarget, targType, target, PackageTarget::value, BGSIdleCollection, PackageSchedule, psData, PACK_SCHED_DATA, month, dayOfWeek, date, hour, minute, duration, TESCondition, TESConditionItem, TESCondition::head, PackageEventAction, idle, PackageEventAction::type, PackageEventAction::topic, TopicData, TopicData::type, TopicData::topic, TESIdleForm, TESTopic, TESCombatStyle, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PackageTarget::~PackageTarget, PackageSchedule::~PackageSchedule, TESCondition::~TESCondition, PackageEventAction::~PackageEventAction, ClearAllConditions: GUESS(low); the destructors the function at 0x496dd0 calls on these members, and the name the merged unmapped/support/TESCondition4a6d90.h gives the last one
 // CreatePackage, CalculateProcedureType, CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetPackageType, SetPackageLocation, SetPackageSecondLocation, GetPackageSecondLocation, SetPackageTarget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetTargType, SetTargType, PackageTarget::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names in the merged units for 0x6ed650 and 0x4a5d10
+// a_type, a_location, a_target: GUESS(low)
 // a_packageType, a_owner, a_other, unk01, unk02, unk04, unk07, unk0C, unk14, unk2C, unk5C: GUESS(low)
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
@@ -36,7 +40,12 @@ public:
 class PackageTarget
 {
 public:
+    PackageTarget();   // callee at 0x4a5820
     ~PackageTarget();  // callee at 0x4a5a20
+
+    std::int32_t GetTargType() const;              // callee at 0x4a5b10
+    void         SetTargType(std::int32_t a_type);  // callee at 0x4a5bd0
+    void         Copy(const PackageTarget& a_other);  // callee at 0x4a5d10
 
     std::int8_t   targType;  // 00
     std::uint8_t  unk01;     // 01
@@ -51,18 +60,40 @@ static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
 // Only the values the units use are listed; a package's data stores the type in one byte.
 enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
 {
+    kFind = 0,
+    kFollow = 1,
+    kEscort = 2,
+    kEat = 3,
+    kSleep = 4,
+    kWander = 5,
+    kTravel = 6,
+    kAccompany = 7,
+    kUseItemAt = 8,
+    kAmbush = 9,
+    kFleeNotCombat = 10,
+    kCastMagic = 11,
+    kSandbox = 12,
+    kPatrol = 13,
+    kGuard = 14,
+    kDialogue = 15,
+    kUseWeapon = 16,
+    kFind2 = 17,
+    kPackage = 18,
+    kPackageTemplate = 19,
     kAlarm = 21,
     kTrespass = 23,
     kSpectator = 24,
+    kInGameDialogue = 28,
     kMovementBlocked = 36
 };
 
 struct PACKAGE_DATA
 {
     static constexpr std::uint32_t kMustComplete = 1 << 2;
+    static constexpr std::uint32_t kWeaponDrawn = 1 << 23;
 
     std::uint32_t packFlags;              // 00
-    std::uint8_t  packType;               // 04
+    std::int8_t   packType;               // 04
     std::uint8_t  interruptOverrideType;  // 05
     std::uint8_t  maxSpeed;               // 06
     std::uint8_t  unk07;                  // 07
@@ -137,6 +168,12 @@ public:
     static TESPackage* CreatePackage(PACKAGE_PROCEDURE_TYPE a_packageType);  // callee at 0x496a80
     void               CalculateProcedureType(Actor* a_owner);               // callee at 0x49c530
     void               CopyAllFlags(const TESPackage* a_other);              // callee at 0x496fb0
+
+    void             SetPackageType(std::int32_t a_type);                          // the function at 0x497810
+    void             SetPackageLocation(const PackageLocation* a_location);        // the function at 0x497dd0
+    void             SetPackageSecondLocation(const PackageLocation* a_location);  // callee at 0x497e90
+    PackageLocation* GetPackageSecondLocation() const;                             // callee at 0x497530
+    void             SetPackageTarget(const PackageTarget* a_target);              // the function at 0x4982d0
 
     PACKAGE_DATA       packData;        // 20
     std::uint32_t      unk2C;           // 2C
