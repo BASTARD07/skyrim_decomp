@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and one name of the anonymous Fallout 4 sibling through the included headers; through skyrim_shared/saveload/HandleManager18ff80_442be0.h; through unmapped/support/ArrayCount9af0d0.h).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names and one name of the anonymous Fallout 4 sibling through the included headers; through skyrim_shared/refs/HandleManager18ff80.h; through unmapped/support/ArrayCount9af0d0.h).
 // Code origin: declarations adapted from the cited sibling; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141026a60.cpp:119
@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <new>
 
-#include "../../../skyrim_shared/saveload/HandleManager18ff80_442be0.h"
+#include "../../../skyrim_shared/refs/HandleManager18ff80.h"
 #include "../../../unmapped/support/ArrayCount9af0d0.h"
 
 // The first part of an actor, with the virtual functions up to the one called here.
