@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSVolumetricLighting: EXE_RTTI; run-time type information of the table that holds 0x2638c0 in slot 6
+// BGSVolumetricLighting: EXE_RTTI; run-time type information of the table that holds 0x2638c0
 // Load, CustomColor, Density, PhaseFunction, SamplingRepartition, intensity, customColor, red, green, blue, density, phaseFunction, samplingRepartition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // contribution, size, windSpeed, fallingSpeed, scattering, rangeFactor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

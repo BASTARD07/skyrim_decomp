@@ -10,7 +10,8 @@
 // Data, rangedData, speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV, animationType, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CriticalData, prcntMult, effect, damage, weaponData, criticalData, attackSound, attackSound2D, attackLoopSound, attackFailSound, idleSound, equipSound, unequipSound, impactDataSet, firstPersonModelObject, templateWeapon, embeddedNode, soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellItem, TESEffectShader, TESObjectSTAT, BGSImpactDataSet: EXE_RTTI; run-time type descriptors passed to the cast
-// TESFile, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSEquipSlot, BGSMaterialType, BGSSoundDescriptorForm, BGSKeyword, DestructibleObjectData, EnchantmentItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFile, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSEquipSlot, BGSMaterialType, BGSKeyword, DestructibleObjectData, EnchantmentItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSoundDescriptorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, because the TESForm behind the class of skyrim_shared/audio/BGSSoundDescriptorForm.h cannot stand beside the one of this unit
 // GetFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled as a free function
 // AddCompileIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name of that source, signature as read here
 // LookupFormByID, SetInitialized, InitEnchantableForm, InitDestructibleForm: GUESS(low)
