@@ -4,8 +4,8 @@
 // CraftingSubMenus::AlchemyMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
 // CraftingSubMenus: EXE_RTTI
 // g_setSelectedItemName1973bd8, g_chooseItemName1973be8, g_showItem3DName1973bf8, g_canFadeItemInfoName1973f48, g_craftButtonPressName1973c08: GUESS(low) STANDIN; named after the texts
-// Function9268e0, Function91f150, Function926bd0, Function916ac0, Function916af0: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; the processor hands each an FxDelegateArgs, so that is the type declared here
-// CraftingSubMenus::AlchemyMenu::Function91edd0: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare other views of these classes and of the argument record
+// Function9268e0, Function91f150, Function926bd0, Function916ac0, Function916af0: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
+// CraftingSubMenus::AlchemyMenu::Function91edd0: GUESS(low) STANDIN; partial views under the names of the merged headers, which are not included here: each brings its own view of the argument record or of a class this unit declares
 // g_closeMenuName196f4b0, g_startMouseRotationName196f4e8, Obj905d10::Function905d10, g_stopMouseRotationName196f500, Function905d20: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // FxDelegateHandler, Accept: from skyrim/interface/IMenu.h, labelled there

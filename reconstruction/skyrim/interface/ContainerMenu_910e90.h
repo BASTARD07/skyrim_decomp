@@ -4,9 +4,9 @@
 // ContainerMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
 // g_playSoundName184ce08, g_updateItem3DName196f488, g_requestItemCardInfoName196f498, g_closeMenuName196f4b0, g_itemTransferName1971ae8, kEquipItemName_184e148, g_quantitySliderOpenName196f528, g_takeAllItemsName1971af8, kText_1971b08, g_disabledItemSelectName1971b18, g_startMouseRotationName196f4e8, g_stopMouseRotationName196f500, g_zoomItemModelName196f518, g_checkForMouseEquipName1971b30: GUESS(low) STANDIN; named after the texts
 // Function911310, Function9116b0, Function911810, Function911ac0: GUESS(low) STANDIN; no merged header declares these addresses
-// Function9112b0, Function911680, Function911a70, Function911a90, Function911aa0, Function905d20: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; the processor hands each an FxDelegateArgs, so that is the type declared here
-// ContainerMenu::Function911cb0: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare other views of these classes and of the argument record
-// ContainerMenu::OnQuantitySliderOpen, Obj905d10::Function905d10, Obj905d10: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; the processor hands each an FxDelegateArgs
+// Function9112b0, Function911680, Function911a70, Function911a90, Function911aa0, Function905d20: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
+// ContainerMenu::Function911cb0: GUESS(low) STANDIN; partial views under the names of the merged headers, which are not included here: each brings its own view of the argument record or of a class this unit declares
+// ContainerMenu::OnQuantitySliderOpen, Obj905d10::Function905d10, Obj905d10: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // MessageBoxMenu, MessageBoxMenu::PlayMenuSound: from skyrim/interface/MessageBoxMenu_991e00.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // IMenu, Accept: from skyrim/interface/IMenu.h, labelled there

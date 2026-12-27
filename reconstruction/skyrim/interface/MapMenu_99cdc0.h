@@ -5,9 +5,9 @@
 // LocalMapMenu_994510, LocalMapMenu_994510::Accept, localMapMenu, unk30: GUESS(low) STANDIN; partial view; unmapped/support/LocalMapMenu_994510.h cannot be included beside CallbackProcessor.h, it declares a second CallbackProcessor
 // g_markerClickName19872e0, g_clickCallbackName19872f0, g_toggleMapCallbackName1987300, g_currentLocationCallbackName1987318, g_openJournalCallbackName1987330, g_getMouseButtonForSetDestinationName1987348: GUESS(low) STANDIN; named after the texts
 // Function99b4e0, Function99bab0: GUESS(low) STANDIN; no merged header declares these addresses
-// Function99ba10, Function99ba90: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; the processor hands each an FxDelegateArgs, so that is the type declared here
-// MapMenu::Function99bac0: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare other views of these classes and of the argument record
-// MapMenuHolder99ba30::ToggleMap, MapMenuHolder99ba30: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; the processor hands each an FxDelegateArgs
+// Function99ba10, Function99ba90: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
+// MapMenu::Function99bac0: GUESS(low) STANDIN; partial views under the names of the merged headers, which are not included here: each brings its own view of the argument record or of a class this unit declares
+// MapMenuHolder99ba30::ToggleMap, MapMenuHolder99ba30: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
