@@ -9,7 +9,8 @@
 // CI hash: 0xfe2ae0 ?AddGroup@BSMultiStreamInstanceTriShape_fe2ae0@@QEAAIAEBUGroupHeader@1@PEBX@Z
 #include "BSMultiStreamInstanceTriShape_fe2ae0.h"
 
-// Makes a group for the instances and puts it in the first free place, or behind the others.
+// Adds a group for the instances, in the first free place or behind the others, marks the groups as changed, sets
+// the radius of the world bound to 1 and returns the index of the group.
 std::uint32_t BSMultiStreamInstanceTriShape_fe2ae0::AddGroup(const GroupHeader& a_header, const void* a_instanceData)
 {
     InstanceGroup_fe2ae0* const group = new InstanceGroup_fe2ae0(a_header.boundCenter, a_header.boundExtent, true,
@@ -27,6 +28,8 @@ std::uint32_t BSMultiStreamInstanceTriShape_fe2ae0::AddGroup(const GroupHeader& 
         flags |= kGroupsChanged;
         worldBoundRadius = 1.0f;
     }
+    // BUG: the original counts the group after the lock is let go, with a plain increment, so two threads that
+    // add at the same time can lose a count.
     ++activeGroupCount;
     return index;
 }

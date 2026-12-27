@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; the group header and the members' names from the Fallout 4 sibling (f4_decomp); through the included headers, community declarations, 2013 map names and sibling names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; the group header and the members' names from the Fallout 4 sibling (f4_decomp); through the included headers, community declarations, 2013 map names and sibling names; the included bscore/MemoryManager.h, bscore/UniqueArray789d30.h, gamebryo/nimain/BSMultiStreamInstanceTriShape_fe37a0.h, labelled there).
 // Code origin: declarations follow the CrashLogger layout and the opened Fallout 4 sibling, and GroupPointerArray::Find follows that sibling; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_3_f4.cpp:493 BSMultiStreamInstanceTriShape::AddGroup (the group header, the constructor's parameters and the members; CC0-1.0)
@@ -11,6 +11,7 @@
 // GroupPointerArray, kNoIndex, worldBoundRadius, kGroupsChanged, unk000, unk0F8, unk184, unk19C: GUESS(low)
 // a_size, a_center, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance, a_group, a_index, a_header, count, found, i: GUESS(low)
 // GroupLockGuard, g_groupLock332e210: from BSMultiStreamInstanceTriShape_fe37a0.h, labelled there
+// Allocate, Instance, MemoryManager, Add, UniqueArray789d30, BSMultiBoundAABB, VertexBuffer: from bscore/MemoryManager.h, bscore/UniqueArray789d30.h, gamebryo/nimain/BSMultiStreamInstanceTriShape_fe37a0.h, labelled there
 // bound, vertexBuffer, unk48: GUESS(low)
 // Adapted bodies: GroupPointerArray::Find
 #pragma once
@@ -57,6 +58,7 @@ class GroupPointerArray : public UniqueArray789d30<InstanceGroup_fe2ae0*, BSTArr
 public:
     static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
 
+    // The group in the given place.
     InstanceGroup_fe2ae0*& operator[](std::uint32_t a_index)
     {
         return static_cast<InstanceGroup_fe2ae0**>(QBuffer())[a_index];
@@ -92,7 +94,8 @@ public:
     };
     static_assert(sizeof(GroupHeader) == 0x24, "GroupHeader size");
 
-    // Adds a group and returns its index.
+    // Adds a group for the instances, in the first free place or behind the others, marks the groups as changed, sets
+    // the radius of the world bound to 1 and returns the index of the group.
     std::uint32_t AddGroup(const GroupHeader& a_header, const void* a_instanceData);  // compared: 0xfe2ae0
 
     static constexpr std::uint32_t kGroupsChanged = 0x800;  // guess: a flag that is set with every new group
