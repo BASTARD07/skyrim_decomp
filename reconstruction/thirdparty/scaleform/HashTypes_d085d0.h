@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashTypes_d085d0, Table: STANDIN GUESS(low)
 // Add, GHashSetBase, GHashsetEntry, GlobalHashAllocator, PointerHash, Clear, SetRawCapacity: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// UPInt: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // a_memAddr, a_key, a_hashValue, a_newSize: GUESS(low)
 // GFxResource: GUESS(low) STANDIN; the key is taken to be a resource pointer because the clear function that SetRawCapacity calls for a size of 0 (0xd07a40, matched on main in thirdparty/scaleform/GFxResourceWeakLib_d07a40.cpp) holds such a set
 #pragma once

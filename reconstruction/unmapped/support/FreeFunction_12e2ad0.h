@@ -15,6 +15,7 @@
 // Unk_03, Unk_04, a_request, a_result: GUESS(low)
 // a_platforms: GUESS(low)
 // Service_12e8b90, Clone, service, Callback, HttpResponseInfo, UniquePtr, ServiceRequestBase: from unmapped/support/Callback.h, unmapped/support/UniquePtr.h and unmapped/support/ServiceRequest.h, labelled there
+// FixedList, Buffer126dff0, OnlineClient: from unmapped/support/FixedList.h, unmapped/support/Buffer126dff0.h and unmapped/support/FreeFunction_1320610.h, labelled there
 // Params: GUESS(low); the parameter block of the callback
 #pragma once
 
