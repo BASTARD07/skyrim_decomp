@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@5f800000": {
+      "rva": 28688528,
+      "size": null
+    },
+    "__real@3f317218": {
+      "rva": 27425356,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?SetRawCapacity@?$GHashSetBase@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@@@@@QEAAXPEAX_K@Z": {
+      "rva": 13825312,
+      "size": 363
+    },
+    "?Clear@?$GHashSetBase@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@@@@@QEAAXXZ": {
+      "rva": 13757264,
+      "size": null
+    },
+    "logf": {
+      "rva": 22714684,
+      "size": null
+    },
+    "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??$Add@UScriptCallbackd1c7f0@@@?$GHashSetBase@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@@@@@QEAAXPEAXAEBUScriptCallbackd1c7f0@@_K@Z": {
+      "rva": 13742352,
+      "size": null
+    },
+    "??1ScriptCallbackd1c7f0@@QEAA@XZ": {
+      "rva": 13748208,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@5f800000",
+        "rva": "0x1b5c090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f317218",
+        "rva": "0x1a27a4c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$GHashSetBase@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@@@@@QEAAXPEAX_K@Z",
+        "rva": "0xd2f520",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@?$GHashSetBase@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@@@@@QEAAXXZ",
+        "rva": "0xd1eb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "logf",
+        "rva": "0x15a993c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$Add@UScriptCallbackd1c7f0@@@?$GHashSetBase@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UScriptCallbackd1c7f0@@UHashF@HashTypes_d2f520@@@@@@QEAAXPEAXAEBUScriptCallbackd1c7f0@@_K@Z",
+        "rva": "0xd1b110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScriptCallbackd1c7f0@@QEAA@XZ",
+        "rva": "0xd1c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

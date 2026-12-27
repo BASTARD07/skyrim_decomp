@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FindCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0@Z": {
+      "rva": 15865488,
+      "size": 323
+    },
+    "?g_pointOrigin331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?HandleCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0AEAUCollisionPair@@AEA_N@Z": {
+      "rva": 15870496,
+      "size": null
+    },
+    "?PropagateCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0_N@Z": {
+      "rva": 15864736,
+      "size": null
+    },
+    "?FindCollisionDataAndCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0@Z": {
+      "rva": 15866240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FindCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0@Z",
+        "rva": "0xf21690",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0AEAUCollisionPair@@AEA_N@Z",
+        "rva": "0xf22a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PropagateCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0_N@Z",
+        "rva": "0xf213a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindCollisionDataAndCollisions@NiCollisionTraversals_f21690@@SAHMAEAURecord@NiCollisionGroup@@0@Z",
+        "rva": "0xf21980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

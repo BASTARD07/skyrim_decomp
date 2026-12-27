@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9200e84288f4461bac68502f1a56edb59a73f74ab7709e309c3926b7f5b0b24d.json",
+  "versions": [
+    {
+      "sha256": "9200e84288f4461bac68502f1a56edb59a73f74ab7709e309c3926b7f5b0b24d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0EffectSetting@@QEAA@XZ",
+        "??0TESForm@@QEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??0Unk20d030@@QEAA@XZ",
+        "??0BGSMenuDisplayObject@@QEAA@XZ",
+        "??0BGSKeywordForm@@QEAA@XZ",
+        "??_7EffectSetting@@6BTESForm@@@",
+        "??_7EffectSetting@@6BTESFullName@@@",
+        "??_7EffectSetting@@6BBGSMenuDisplayObject@@@",
+        "??_7EffectSetting@@6BBGSKeywordForm@@@",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??0TESCondition@@QEAA@XZ",
+        "??1TESForm@@UEAA@XZ",
+        "??1TESFullName@@UEAA@XZ",
+        "??1BGSMenuDisplayObject@@UEAA@XZ",
+        "??1BGSKeywordForm@@UEAA@XZ",
+        "??1?$BSSimpleList@PEAVEffectSetting@@@@QEAA@XZ",
+        "??1?$BSTArray@USoundPair@EffectSetting@@@@QEAA@XZ",
+        "??1Unk20d030@@QEAA@XZ",
+        "??1BaseFormComponent@@UEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

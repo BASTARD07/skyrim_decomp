@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?RegisterCallbacks@UISaveLoadManager@@QEAAXPEAVCallbackProcessor@@@Z": {
+      "rva": 10029216,
+      "size": 825
+    },
+    "?g_populateCharacterListName1985240@@3QBDB": {
+      "rva": 26759744,
+      "size": null
+    },
+    "??0MethodName@@QEAA@PEBD@Z": {
+      "rva": 13617248,
+      "size": null
+    },
+    "?SetEntryList@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030464,
+      "size": null
+    },
+    "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?g_characterSelectedName1985258@@3QBDB": {
+      "rva": 26759768,
+      "size": null
+    },
+    "?Function990e00@@YAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030592,
+      "size": null
+    },
+    "?g_sAVEName198526c@@3QBDB": {
+      "rva": 26759788,
+      "size": null
+    },
+    "?Function990f40@@YAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030912,
+      "size": null
+    },
+    "?g_lOADName1985274@@3QBDB": {
+      "rva": 26759796,
+      "size": null
+    },
+    "?g_saveGameName1846dd8@@3QBDB": {
+      "rva": 25456088,
+      "size": null
+    },
+    "?Function990f30@@YAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030896,
+      "size": null
+    },
+    "?g_loadGameName1846e08@@3QBDB": {
+      "rva": 25456136,
+      "size": null
+    },
+    "?Function990f20@@YAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030880,
+      "size": null
+    },
+    "?g_prepSaveGameScreenshotName1985280@@3QBDB": {
+      "rva": 26759808,
+      "size": null
+    },
+    "?PostSaveRequest@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030752,
+      "size": null
+    },
+    "?g_isOKtoLoadName1985298@@3QBDB": {
+      "rva": 26759832,
+      "size": null
+    },
+    "?Function990e90@@YAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030736,
+      "size": null
+    },
+    "?g_deleteSaveName19852a8@@3QBDB": {
+      "rva": 26759848,
+      "size": null
+    },
+    "?Function990e10@@YAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030608,
+      "size": null
+    },
+    "?g_oRBISDeleteSaveName19852b8@@3QBDB": {
+      "rva": 26759864,
+      "size": null
+    },
+    "?Function990e20@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030624,
+      "size": null
+    },
+    "?g_forceStopSaveListLoadingName19852c8@@3QBDB": {
+      "rva": 26759880,
+      "size": null
+    },
+    "?Function990dd0@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10030544,
+      "size": null
+    },
+    "??1MethodName@@QEAA@XZ": {
+      "rva": 1181328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterCallbacks@UISaveLoadManager@@QEAAXPEAVCallbackProcessor@@@Z",
+        "rva": "0x9908a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_populateCharacterListName1985240@@3QBDB",
+        "rva": "0x1985240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0MethodName@@QEAA@PEBD@Z",
+        "rva": "0xcfc860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEntryList@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_characterSelectedName1985258@@3QBDB",
+        "rva": "0x1985258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990e00@@YAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sAVEName198526c@@3QBDB",
+        "rva": "0x198526c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990f40@@YAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lOADName1985274@@3QBDB",
+        "rva": "0x1985274",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveGameName1846dd8@@3QBDB",
+        "rva": "0x1846dd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990f30@@YAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_loadGameName1846e08@@3QBDB",
+        "rva": "0x1846e08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990f20@@YAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prepSaveGameScreenshotName1985280@@3QBDB",
+        "rva": "0x1985280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PostSaveRequest@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_isOKtoLoadName1985298@@3QBDB",
+        "rva": "0x1985298",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990e90@@YAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_deleteSaveName19852a8@@3QBDB",
+        "rva": "0x19852a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990e10@@YAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_oRBISDeleteSaveName19852b8@@3QBDB",
+        "rva": "0x19852b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990e20@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_forceStopSaveListLoadingName19852c8@@3QBDB",
+        "rva": "0x19852c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function990dd0@UISaveLoadManager@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x990dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MethodName@@QEAA@XZ",
+        "rva": "0x120690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e039d8d53dcaf9ffb021cebf028c7935273ee44e74eca898a44e64366831ce4d.json",
+  "versions": [
+    {
+      "sha256": "e039d8d53dcaf9ffb021cebf028c7935273ee44e74eca898a44e64366831ce4d",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?SetProcessLevel@Actor@@QEAA_NW4PROCESS_TYPE@@@Z",
+        "?g_processLevelLock3242780@@3VBSSpinLock@@A",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YAXPEAIPEAVTESObjectREFR@@@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?Function77a940@ProcessLists@@QEAAXAEBVActorHandle@@W4PROCESS_TYPE@@@Z",
+        "?Function17fcd0@TESObjectREFR@@QEAAXPEAVTESObjectCELL@@_N@Z",
+        "??1ActorProcess@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0ActorProcess@@QEAA@XZ",
+        "?Function77a890@ProcessLists@@QEAAXAEBVActorHandle@@W4PROCESS_TYPE@@@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

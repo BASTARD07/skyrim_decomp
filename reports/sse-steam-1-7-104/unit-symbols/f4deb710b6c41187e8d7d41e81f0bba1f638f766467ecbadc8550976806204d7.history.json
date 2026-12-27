@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f4deb710b6c41187e8d7d41e81f0bba1f638f766467ecbadc8550976806204d7.json",
+  "versions": [
+    {
+      "sha256": "f4deb710b6c41187e8d7d41e81f0bba1f638f766467ecbadc8550976806204d7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetSubGraphFloatVariable@Actor@@SAXPEAVIVirtualMachine@BSScript@@IPEAV1@AEBVBSFixedString@@M@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?Functiona0b040@BSAnimationGraphManager@@QEAAXAEBUSetSubGraphFloatVarRequest@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?kText19957d8@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVActor@@PEBDPEAVIVirtualMachine@BSScript@@II@Z",
+        "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ",
+        "??1BSFixedStringCI@@QEAA@XZ",
+        "??1SetSubGraphFloatVarRequest@@QEAA@XZ"
+      ]
+    }
+  ]
+}

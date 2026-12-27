@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5c6a3522dcd37e4ab02ae9021bfb47cd2acb3629137e61c41a15288ee1137652.json",
+  "versions": [
+    {
+      "sha256": "5c6a3522dcd37e4ab02ae9021bfb47cd2acb3629137e61c41a15288ee1137652",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Accept@ConstructibleObjectMenu@CraftingSubMenus@@UEAAXPEAVCallbackProcessor@@@Z",
+        "?g_setSelectedItemName1973bd8@@3QBDB",
+        "??0MethodName@@QEAA@PEBD@Z",
+        "?Function926900@@YAXAEBVFxDelegateArgs@@@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "?g_chooseItemName1973be8@@3QBDB",
+        "?Function920e30@@YAXAEBVFxDelegateArgs@@@Z",
+        "?g_showItem3DName1973bf8@@3QBDB",
+        "?Function926c30@@YAXAEBVFxDelegateArgs@@@Z",
+        "?g_closeMenuName196f4b0@@3QBDB",
+        "?Function916ac0@@YAXAEBVFxDelegateArgs@@@Z",
+        "?g_craftButtonPressName1973c08@@3QBDB",
+        "?Function916af0@@YAXAEBVFxDelegateArgs@@@Z",
+        "?g_startMouseRotationName196f4e8@@3QBDB",
+        "?Function905d10@Obj905d10@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_stopMouseRotationName196f500@@3QBDB",
+        "?Function905d20@@YAXAEBVFxDelegateArgs@@@Z",
+        "??1MethodName@@QEAA@XZ"
+      ]
+    }
+  ]
+}

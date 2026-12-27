@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsHostileToActor@Actor@@QEAA_NPEAV1@@Z": {
+      "rva": 6867408,
+      "size": 366
+    },
+    "?IsInCombatWithActor@Actor@@QEAA_NPEAV1@@Z": {
+      "rva": 7118688,
+      "size": null
+    },
+    "?GetShouldAttackActor@Actor@@QEAA_NPEAV1@HC@Z": {
+      "rva": 6865264,
+      "size": null
+    },
+    "?g_actor31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?HasPlayerHostilityOverride@AIProcess@@QEAA_NXZ": {
+      "rva": 7494496,
+      "size": null
+    },
+    "?HasAnAggroRadius@TESAIForm@@QEAA_NXZ": {
+      "rva": 1961440,
+      "size": null
+    },
+    "?GetAggroRadius@TESAIForm@@QEAAII@Z": {
+      "rva": 1961504,
+      "size": null
+    },
+    "?GetFactionFightReaction@Actor@@QEAA?AW4FIGHT_REACTION@@PEAV1@@Z": {
+      "rva": 6933072,
+      "size": null
+    },
+    "?HasAggroRadiusOverride@AIProcess@@QEAA_NXZ": {
+      "rva": 7295264,
+      "size": null
+    },
+    "?GetActorPackageThatIsRunning@AIProcess@@QEAAPEAVActorPackage@@XZ": {
+      "rva": 7479504,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsHostileToActor@Actor@@QEAA_NPEAV1@@Z",
+        "rva": "0x68c9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInCombatWithActor@Actor@@QEAA_NPEAV1@@Z",
+        "rva": "0x6c9f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetShouldAttackActor@Actor@@QEAA_NPEAV1@HC@Z",
+        "rva": "0x68c170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actor31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasPlayerHostilityOverride@AIProcess@@QEAA_NXZ",
+        "rva": "0x725b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasAnAggroRadius@TESAIForm@@QEAA_NXZ",
+        "rva": "0x1dede0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAggroRadius@TESAIForm@@QEAAII@Z",
+        "rva": "0x1dee20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFactionFightReaction@Actor@@QEAA?AW4FIGHT_REACTION@@PEAV1@@Z",
+        "rva": "0x69ca50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasAggroRadiusOverride@AIProcess@@QEAA_NXZ",
+        "rva": "0x6f5120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorPackageThatIsRunning@AIProcess@@QEAAPEAVActorPackage@@XZ",
+        "rva": "0x7220d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

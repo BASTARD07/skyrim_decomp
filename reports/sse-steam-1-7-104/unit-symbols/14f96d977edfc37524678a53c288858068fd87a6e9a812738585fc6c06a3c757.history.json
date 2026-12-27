@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14f96d977edfc37524678a53c288858068fd87a6e9a812738585fc6c06a3c757.json",
+  "versions": [
+    {
+      "sha256": "14f96d977edfc37524678a53c288858068fd87a6e9a812738585fc6c06a3c757",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?CopyMembers@bhkPlaneShape@@UEAAXPEAVbhkShape@@AEAVNiCloningProcess@@@Z",
+        "?CopyMembers@bhkShape@@UEAAXPEAV1@AEAVNiCloningProcess@@@Z"
+      ]
+    }
+  ]
+}
