@@ -1,0 +1,62 @@
+// Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
+// Code origin: original reconstruction written from the pinned image listing; the request, response and owner classes are those of ReplyRequest.h.
+// SPDX-License-Identifier: CC0-1.0
+// GetCuratedListRequest_135a400: GUESS(low); after the message that Read logs, which names a GetCuratedListRequest
+// ListEntryKind_135a400, Content, Bundle, Collection, ListEntry_135a400, ListEntry_135a400::kind, ListEntry_135a400::order, OrderedCuratedList_135a400, entries: GUESS(low)
+// Function135abf0, Function1358cc0, Text_1af52a0: GUESS(low) STANDIN; named by address
+// CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50: from unmapped/support/FreeFunction_13ffb50.h, labelled there
+// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read: from unmapped/support/ReplyRequest.h, labelled there
+// bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
+// Adapted bodies: none.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+#include "FreeFunction_13ffb50.h"
+#include "ReplyRequest.h"
+#include "StdAllocator.h"
+
+// What an entry of a curated list is. guess: the meaning, after the list that the entry comes from.
+enum class ListEntryKind_135a400 : std::uint64_t
+{
+    Content = 1,
+    Bundle = 2,
+    Collection = 3
+};
+
+// One entry of a curated list: what it is and its position.
+class ListEntry_135a400
+{
+public:
+    ListEntryKind_135a400 kind{};     // 00
+    std::uint64_t         order = 0;  // 08
+};
+static_assert(sizeof(ListEntry_135a400) == 0x10, "ListEntry_135a400 size");
+
+// A curated list with one entry for each of its contents, collections and bundles, sorted by position.
+class OrderedCuratedList_135a400 : public CuratedList_13ffb50
+{
+public:
+    std::vector<ListEntry_135a400, bnet::impl::StdAllocator<ListEntry_135a400>> entries;  // CE0
+};
+static_assert(sizeof(OrderedCuratedList_135a400) == 0xCF8, "OrderedCuratedList_135a400 size");
+
+// Releases the value. The merged GuardedDestroyCallbacks.h (Destroy1358cc0) declares the same function with another name.
+void Function1358cc0(void* a_value);
+
+extern "C" {
+extern const char Text_1af52a0[];  // the error line for a reply without the answer
+}
+
+// A request for a curated list.
+class GetCuratedListRequest_135a400 : public ReplyRequest<ObjectOwner<OrderedCuratedList_135a400>>
+{
+public:
+    FinishedResponse Read(ServiceReply& a_reply) override;  // 03, compared: 0x135a400
+
+    // Called first with every reply. guess: keeps its codes and its text as the error of the response. Compared as SetError in the
+    // merged FailingRequest_135abf0.cpp, whose class has another response type.
+    void Function135abf0(ServiceReply& a_reply);  // callee at 0x135abf0
+};
