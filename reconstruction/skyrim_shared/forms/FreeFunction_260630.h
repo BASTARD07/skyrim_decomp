@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSReferenceEffect_29ec80::Data::ReadFromStream29ec80 in reconstruction/skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp
 // light, sound1, sound2, impactDataSet, impactPlacedObject, spawnProjectile, force, damage, radius, imageSpaceRadius, verticalOffsetMult, flags, eSoundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); eSoundLevel there, spelled as in skyrim_shared/forms/BGSExplosion.h
 // BGSExplosionData, TESFile, TESForm: from skyrim_shared/forms/BGSExplosion.h, labelled there
 // FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
 // BGSExplosionData_2618f0, BGSExplosionData_261700: GUESS(low); older layouts that the loader of the explosion reads

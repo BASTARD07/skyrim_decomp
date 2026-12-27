@@ -4,6 +4,9 @@
 // Adapted bodies: Actor::SetRotationX (mobileobject.cpp:850 and f4blk_140d90000_8_f4.cpp:104)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:850
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_8_f4.cpp:104
+// PlayerCharacter::ModifyRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type of rider
+// a_delta, current: GUESS(low)
 // a_angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // fMountedMaxLookingDown, fHorseMaxUpwardPitch, fSittingMaxLookingDown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); guess: that these are the same settings, matched by their use only
 // maxAngle, minAngle, rider, g_setting20a0470, g_setting20b3ec8, kDegreesToRadians, kQuarterTurn: GUESS(low)

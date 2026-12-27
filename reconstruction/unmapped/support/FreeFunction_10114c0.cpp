@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the sources the included headers name; the sources of unmapped/support/FreeFunction_1011620.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources the included headers name; the sources of unmapped/support/FreeFunction_1011620.h and bsshader/VertexShader_100fc10.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1011620 (unmapped/support/FreeFunction_1011620) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x10114c0 Function10114c0
@@ -6,7 +6,8 @@
 // Adapted bodies: 0x1011620 (reconstruction/unmapped/support/FreeFunction_1011620.cpp).
 #include "FreeFunction_10114c0.h"
 
-// Stores the position of a buffer in the table of its group, or 0 when there is no buffer or it is not in the table.
+// Stores the index of a buffer in the table of its group. No buffer, a buffer that is not in the table and the buffer at
+// index 0 are all stored as 0.
 static inline void FindBuffer10114c0(std::uint32_t a_group, const ID3D11Buffer* a_buffer, std::uint8_t& a_position)
 {
     a_position = 0;
@@ -39,12 +40,12 @@ static inline void FindBuffer10114c0(std::uint32_t a_group, const ID3D11Buffer* 
 
 // 0x10114c0
 // A zero byte follows the three positions, then the code of the shader.
-void Function10114c0(const VertexShader10114c0* a_shader, ShaderFile1011620* a_file)
+void Function10114c0(const BSGraphics::VertexShader* a_shader, ShaderFile1011620* a_file)
 {
     BSIOStreamTraits& stream = a_file->stream;
     stream.Write(&a_shader->byteCodeSize, sizeof(a_shader->byteCodeSize));
     stream.Write(&a_shader->id, sizeof(a_shader->id));
-    stream.Write(&a_shader->vertexDesc, sizeof(a_shader->vertexDesc));
+    stream.Write(&a_shader->shaderDesc, sizeof(a_shader->shaderDesc));
     stream.Write(a_shader->constantTable, sizeof(a_shader->constantTable));
     for (std::uint32_t group = 0; group < kBufferGroupCount; ++group) {
         std::uint8_t position;
@@ -53,5 +54,5 @@ void Function10114c0(const VertexShader10114c0* a_shader, ShaderFile1011620* a_f
     }
     const std::uint8_t padding = 0;
     stream.Write(&padding, sizeof(padding));
-    stream.Write(a_shader->byteCode, a_shader->byteCodeSize);
+    stream.Write(a_shader->GetByteCode(), a_shader->byteCodeSize);
 }

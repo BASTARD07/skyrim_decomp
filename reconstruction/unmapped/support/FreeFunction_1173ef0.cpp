@@ -1,41 +1,41 @@
-// Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header).
+// Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header; the sources of bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from this project's reconstructions of 0x9b2150 (unmapped/support/FreeFunction_9b2150) and 0x9f6180 and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1173ef0 Function1173ef0
-// CI hash: 0x1173ef0 ?Function1173ef0@@YA_NPEAUSharedTable_1173ef0@@AEBI@Z
+// CI hash: 0x1173ef0 ?Function1173ef0@@YA_NPEAURefValueTable_1173ef0@@AEBI@Z
 // Adapted bodies: 0x9b2150 (reconstruction/unmapped/support/FreeFunction_9b2150.cpp).
 #include "FreeFunction_1173ef0.h"
 
 // 0x1173ef0
 // Removes the value stored under a number and returns whether there was one.
-bool Function1173ef0(SharedTable_1173ef0* a_table, const std::uint32_t& a_key)
+bool Function1173ef0(RefValueTable_1173ef0* a_table, const std::uint32_t& a_key)
 {
     std::uint32_t hash;
     HashKey(hash, a_key);
 
     bool removed = false;
     if (a_table->entries) {
-        SharedEntry_1173ef0* entry = &a_table->entries[hash & (a_table->capacity - 1)];
+        RefValueEntry_1173ef0* entry = &a_table->entries[hash & (a_table->capacity - 1)];
         if (entry->next) {
-            SharedEntry_1173ef0* previous = nullptr;
+            RefValueEntry_1173ef0* previous = nullptr;
             bool                 found = false;
             do {
                 if (entry->key == a_key) {
                     found = true;
                     removed = true;
-                    SharedEntry_1173ef0*& link = entry->next;
+                    RefValueEntry_1173ef0*& link = entry->next;
                     if (link == a_table->sentinel) {
                         if (previous) {
                             previous->next = a_table->sentinel;
                         }
                         link = nullptr;
-                        entry->~SharedEntry_1173ef0();
+                        entry->~RefValueEntry_1173ef0();
                     } else {
-                        SharedEntry_1173ef0* const next = link;
+                        RefValueEntry_1173ef0* const next = link;
                         // The next entry of the chain moves into the place that became free.
                         // NOTE: original clears the link here although the copy overwrites it.
                         link = nullptr;
-                        entry->~SharedEntry_1173ef0();
+                        entry->~RefValueEntry_1173ef0();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = nullptr;
                     }

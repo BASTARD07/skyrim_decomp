@@ -6,7 +6,7 @@
 // 0x11f82d0 Function11f82d0
 // CI hash: 0x9b2150 ?Function9b2150@@YA_NPEAU?$RefTable@VBSFixedString@@VCountedObject@@@@AEBVBSFixedString@@@Z
 // CI hash: 0x9b1ff0 ?Function9b1ff0@@YA_NPEAU?$RefTable@IVCountedObject@@@@AEBI@Z
-// CI hash: 0x11f82d0 ?Function11f82d0@@YA_NPEAU?$RefTable@_KVCountedObject_11f82d0@@@@AEB_K@Z
+// CI hash: 0x11f82d0 ?Function11f82d0@@YA_NPEAU?$RefTable@_KVKeyedObject_11f82d0@@@@AEB_K@Z
 // Adapted bodies: 0x9f6180 (reconstruction/unmapped/support/FreeFunction_9f6180.cpp).
 #include "FreeFunction_9b2150.h"
 
@@ -26,7 +26,7 @@ bool Function9b1ff0(RefTable<std::uint32_t, CountedObject>* a_table, const std::
 
 // 0x11f82d0
 // Drops the reference stored under a wide number.
-bool Function11f82d0(RefTable<std::uint64_t, CountedObject_11f82d0>* a_table, const std::uint64_t& a_key)
+bool Function11f82d0(RefTable<std::uint64_t, KeyedObject_11f82d0>* a_table, const std::uint64_t& a_key)
 {
     return EraseByKey(*a_table, a_key);
 }

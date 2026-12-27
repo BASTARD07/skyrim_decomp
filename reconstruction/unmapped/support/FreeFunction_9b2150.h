@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header; the sources of bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x9f6180 (unmapped/support/FreeFunction_9f6180) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function9b2150, Function9b1ff0, Function11f82d0, CountedObject_11f82d0, DecRef, RefEntry, RefTable, EraseByKey: GUESS(low)
+// Function9b2150, Function9b1ff0, Function11f82d0, KeyedObject_11f82d0, DecRef, RefEntry, RefTable, EraseByKey: GUESS(low)
 // refCount, unk08, unk00, capacity, freeCount, unk14, sentinel, unk20, entries, key, value, next, DestroyPlace: GUESS(low)
 // a_entry, a_key, a_next, a_table, entry, found, hash, link, object, previous, removed: GUESS(low) STANDIN; placeholder names
 // HashKey, KeysEqual: from bscore/BSTScatterTable.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 // CountedObject: from bscore/BSTSmartPointer.h, labelled there
 #pragma once
 
@@ -17,10 +18,10 @@
 #include "../../bscore/BSTSmartPointer.h"
 
 // A counted object with its count further in than that of CountedObject.
-class CountedObject_11f82d0
+class KeyedObject_11f82d0
 {
 public:
-    virtual ~CountedObject_11f82d0();  // 00
+    virtual ~KeyedObject_11f82d0();  // 00
 
     // Gives up one reference and returns how many are left.
     std::uint32_t DecRef()
@@ -33,7 +34,7 @@ public:
     // volatile: changed only through the interlocked intrinsics
     volatile long refCount;  // 28
 };
-static_assert(offsetof(CountedObject_11f82d0, refCount) == 0x28, "CountedObject_11f82d0::refCount offset");
+static_assert(offsetof(KeyedObject_11f82d0, refCount) == 0x28, "KeyedObject_11f82d0::refCount offset");
 
 // One place of the table. It is free while next is null. The table holds one reference to the object.
 template <class K, class T>
@@ -114,4 +115,4 @@ inline bool EraseByKey(RefTable<K, T>& a_table, const K& a_key)
 
 bool Function9b2150(RefTable<BSFixedString, CountedObject>* a_table, const BSFixedString& a_key);  // compared: 0x9b2150
 bool Function9b1ff0(RefTable<std::uint32_t, CountedObject>* a_table, const std::uint32_t& a_key);  // compared: 0x9b1ff0
-bool Function11f82d0(RefTable<std::uint64_t, CountedObject_11f82d0>* a_table, const std::uint64_t& a_key);  // compared: 0x11f82d0
+bool Function11f82d0(RefTable<std::uint64_t, KeyedObject_11f82d0>* a_table, const std::uint64_t& a_key);  // compared: 0x11f82d0
