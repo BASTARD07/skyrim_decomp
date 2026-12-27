@@ -1,21 +1,21 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the headers named below
-// Adapted bodies: TESRace::sub_14036C5A0, from the merged unmapped/support/TESRace_973930.cpp (CC0-1.0), with the community member names; RaceMenuArray::Iterator, from BSTArrayIterator in the merged bscore/BSTArray_ce0a20.h, compared by value like the iterator in the merged bscore/BSTArray_301750.h; RaceMenuArray::Clear, from the destructor in the merged bscore/OwningArray5b6ed0.h
+// Code origin: from the pinned image listing; the declarations and the bodies named on the next line follow merged headers
+// Adapted bodies: the tint lookup of TESRace at 0x973930, from the merged unmapped/support/TESRace_973930.cpp (CC0-1.0), with the community member names; RaceMenuArray::Iterator, from BSTArrayIterator in the merged bscore/BSTArray_ce0a20.h, compared by value like the iterator in the merged bscore/BSTArray_301750.h; RaceMenuArray::Clear, from the destructor in the merged bscore/OwningArray5b6ed0.h
 // RaceSexMenu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged partial views (unmapped/support/RaceSexMenu_96c230.h, RaceSexMenu_96c340.h, RaceSexMenu_96c830.h, RaceSexMenu_96cbd0.h, RaceSexMenu_96cf10.h) have neither the base class with the movie nor arrays that can be filled; offsets as there
-// LoadSliders, ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, sub_14036C5A0, RaceSexMenu::headParts, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
+// LoadSliders, ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, sub_14036C5A0, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
+// headParts: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the menu's lists in the first, those of the actor and of the data handler in the second
 // sliders, raceIndex, sexIndex, SelectPreset: GUESS(low); the names of the merged views of RaceSexMenu named above
-// RaceMenuSlider, min, max, value, interval, filterFlag, type, name, callback, index, id, currentValue: from bscore/BSTArray_973210.h, labelled there
-// OwningArray5b6ed0, FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there
-// Setting, data, name, s: from bsmain/Setting_86b5d0.h, labelled there
-// FxDelegate, FxResponseArgsList, IMenu, uiMovie, Invoke, data, get: from skyrim/interface/IMenu_945050.h, labelled there
+// RaceMenuSlider, min, max, interval, filterFlag, name, callback, id, currentValue: from bscore/BSTArray_973210.h, labelled there
+// OwningArray5b6ed0, FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there; Setting, data, s: from bsmain/Setting_86b5d0.h, labelled there
+// FxDelegate, FxResponseArgsList, IMenu, uiMovie, Invoke, Add, get: from skyrim/interface/IMenu_945050.h, labelled there
 // TESRace, FaceRelatedData, TESNPC, BGSHeadPart, PlayerCharacter, TESDataHandler, NiColor, BGSColorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of these classes use arrays of their own, which do not go with the array of bscore/BSTArray_ce0a20.h
 // faceRelatedData, numFlagsSet, tintMasks, faceDetailsTextureSets, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor, TintAsset, TintLayer, Presets, index, skinTone, presetDefault, colors, defaultValues, indices, texture, presets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSTextureSet, TESTexture, color, TintMask, alpha, type, overlayTintMasks, HeadRelatedData, hairColor, faceDetails, Layer, tintColor, tintIndex, preset, interpolationValue, headRelatedData, weight, headParts, numHeadParts, flags, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSTextureSet, TESTexture, color, TintMask, alpha, type, overlayTintMasks, HeadRelatedData, hairColor, faceDetails, Layer, tintColor, tintIndex, preset, interpolationValue, headRelatedData, weight, numHeadParts, flags, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasOverlays, GetBaseOverlays, GetNumBaseOverlays, GetActorBase, GetNumTints, GetTintMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Type, kFrekles, kLips, kCheeks, kEyeliner, kUpperEyeSocket, kLowerEyeSocket, kSkinTone, kWarPaint, kFrownLines, kLowerCheeks, kNose, kChin, kNeck, kForehead, kDirt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the kinds of TintMask
 // HeadPartType, kMisc, kFace, kEyes, kHair, kFacialHair, kScar, kEyebrows, kTotal, kMaleBit, kFemaleBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flags are given there as masks
-// FaceData, Morphs, Parts, kNose_LongShort, kNose_UpDown, kJaw_UpDown, kJaw_NarrowWide, kJaw_ForwardBack, kCheeks_UpDown, kCheeks_ForwardBack, kEyes_UpDown, kEyes_InOut, kBrows_UpDown, kBrows_InOut, kBrows_ForwardBack, kLips_UpDown, kLips_InOut, kChin_NarrowWide, kChin_UpDown, kChin_UnderbiteOverbite, kEyes_ForwardBack, kNose, kUnknown, kEyes, kMouth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FaceData, Morphs, Parts, kNose_LongShort, kNose_UpDown, kJaw_UpDown, kJaw_NarrowWide, kJaw_ForwardBack, kCheeks_UpDown, kCheeks_ForwardBack, kEyes_UpDown, kEyes_InOut, kBrows_UpDown, kBrows_InOut, kBrows_ForwardBack, kLips_UpDown, kLips_InOut, kChin_NarrowWide, kChin_UpDown, kChin_UnderbiteOverbite, kEyes_ForwardBack, kUnknown, kMouth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsFemale, sub: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetFaceMorph, GetFacePart, Function3909e0, Function43d430, Function3c86b0, Function675bc0, Function73f650, Function75cdb0, Function75cae0, g_player3230778, g_dataHandler219ded8: GUESS(low); the names that merged headers use for them
 // sRSMBrowForward_20ae0a0, sRSMBrowHeight_20ae070, sRSMBrowTypes_20aded8, sRSMBrowWidth_20ae088, sRSMCheekColorLower_20af1e0, sRSMCheekColor_20ae160, sRSMCheekboneHeight_20ae010, sRSMCheekboneWidth_20ae028, sRSMChinColor_20af210, sRSMChinForward_20ae118, sRSMChinLength_20ae100, sRSMChinWidth_20ae0e8, sRSMComplexion_20af168, sRSMDirtColor_20af1b0, sRSMDirt_20af198, sRSMEyeColor_20adec0: GUESS(low); named after the text of the setting's name
@@ -26,7 +26,7 @@
 // SliderTab, kTabBody, kTabHead, kTabFace, kTabEyes, kTabBrow, kTabMouth, kTabHair: GUESS(low); named after the sliders that have the bit
 // Function3bfe40, Function96c470, Function96c5e0, Function96ca90, Function96cdc0, Function96be70, GetTintValues, SortHeadParts, g_flag3258470, loaded, unk21, headPresetSlider, tintLists, TintMaskLists, FlagBit: GUESS(low)
 // RaceMenuArray, HeadPartArray, ScrapHeadParts, RaceMenuSliders, HeadPartOrder, HeadPartCollector, Iterator, pItem, Begin, End, PositionOf, position, Clear, DestructItems, HasPartOfType, IsForSex, FindPart, MaxPlayerColor, Current, Sliders: GUESS(low)
-// GetDefaultColor, GetDefaultValue, CountTints, CountPresets, GetTintAssetIndex, GetHairColors, GetNumFaceDetails, GetDefaultHairColor, GetDefaultFaceDetail, GetFaceDetailIndex, GetMorph, GetHairColor, GetFaceDetail, npcRace, matchCount, result, face, assets, asset, sex, parts: GUESS(low)
+// value, GetDefaultColor, GetDefaultValue, CountTints, CountPresets, GetTintAssetIndex, GetHairColors, GetNumFaceDetails, GetDefaultHairColor, GetDefaultFaceDetail, GetFaceDetailIndex, GetMorph, GetHairColor, GetFaceDetail, npcRace, matchCount, result, face, assets, asset, sex, parts: GUESS(low)
 // a_asset, a_color, a_count, a_detail, a_first, a_high, a_index, a_item, a_items, a_kind, a_left, a_low, a_mask, a_menu, a_new, a_npc, a_old, a_order, a_other, a_part, a_parts, a_race, a_reset, a_right, a_second, a_sex, a_slider, a_tint, a_type, a_value, i, it, T, A, unk00, unk000, unk03, unk030, unk04, unk08, unk0E8, unk160, unk170, unk190, unk1D0, unk200: GUESS(low)
 #pragma once
 #include <cfloat>
@@ -454,6 +454,7 @@ public:
 };
 static_assert(offsetof(TESDataHandler, headParts) == 0x130, "TESDataHandler::headParts offset");
 
+// The names under which the movie reports a moved slider, and the one that takes the list; the texts stay in the image.
 extern const char g_changeHeadPartName197ee40[];
 extern const char g_changeSexName197ef18[];
 extern const char g_changeWeightName197ef28[];
@@ -466,6 +467,7 @@ extern const char g_changeTintingMaskName197efb8[];
 extern const char g_changeMaskName197efd0[];
 extern const char g_changeMaskColorName197efe0[];
 extern const char g_setOptionSlidersName197f0b8[];
+// The titles of the sliders, kept as settings so that they can be translated.
 extern Setting sRSMSex_20ade18;
 extern Setting sRSMWeight_20ade30;
 extern Setting sRSMHeadPresets_20ade60;
@@ -513,9 +515,11 @@ extern Setting sRSMNoseColor_20af1f8;
 extern Setting sRSMChinColor_20af210;
 extern Setting sRSMNeckColor_20af228;
 extern Setting sRSMForeheadColor_20af240;
+// The player and the forms of the game.
 extern PlayerCharacter* g_player3230778;
 extern TESDataHandler*  g_dataHandler219ded8;
-extern bool             g_flag3258470;  // guess: set while the menu offers no choice of race and sex
+// Guess: set while the menu offers no choice of race and sex.
+extern bool             g_flag3258470;
 
 // The sliders of one race.
 struct RaceComponent
