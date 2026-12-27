@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // BSPlatform::BSUserContent, BSPlatform::TextPair: from BSUserContent.h, labelled there
-// BSPlatform::BSUserContent::Function125e550, BSPlatform::ContentObject228: GUESS(low); the names and labels that BSUserContent.h and bscore/BSUserContent_584ba0.h give them
+// BSPlatform::BSUserContent::Function125e550, BSPlatform::ContentObject228: GUESS(low); each keeps the name and label that the header BSUserContent.h, and for the element class bscore/BSUserContent_584ba0.h, gives it
 // BSTArray: from bscore/BSTArray.h, labelled there; BSStringT_5f8e60: from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClearShared575d80, ClearShared1272350, a_array, a_release: GUESS(low) STANDIN; the two functions empty an array of shared pointers and give the storage back
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_0_f4_mbstarray.cpp:137 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
