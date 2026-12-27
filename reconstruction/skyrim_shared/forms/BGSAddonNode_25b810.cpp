@@ -58,7 +58,7 @@ bool BGSAddonNode::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);
             }
-            sound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);  // the form id; the form is looked up later
+            soundFormID = soundID;  // the form id; the form is looked up later
             break;
         }
         case kDNAM:

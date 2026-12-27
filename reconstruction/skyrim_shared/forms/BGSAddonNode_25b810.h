@@ -8,8 +8,9 @@
 // PrepareLoad, LoadScriptData: GUESS(low); from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // LoadObjectBound, SetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Swap: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h, labelled there
-// kDATA, kDNAM, kEDID, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kSNAM, kVMAD, chunk, context, buffer, editorID, size, textureData, soundID: GUESS(low)
+// AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24); from bscore/AutoScrapBuffer_117f070.h, labelled there
+// AutoMemContext, QPtr, kScratchAlignment, ByteOrder, Swap: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h, labelled there
+// kDATA, kDNAM, kEDID, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kSNAM, kVMAD, chunk, context, buffer, editorID, size, textureData, soundID, soundFormID: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -56,7 +57,10 @@ public:
     bool Load(TESFile* a_mod) override;  // 06, compared: 0x25b810
 
     std::uint32_t           index;  // 68
-    BGSSoundDescriptorForm* sound;  // 70
+    union {  // 70, the serialized form ID is resolved after loading
+        std::uint64_t           soundFormID;
+        BGSSoundDescriptorForm* sound;
+    };
     ADDON_DATA              data;   // 78
 };
 static_assert(offsetof(BGSAddonNode, index) == 0x68, "BGSAddonNode::index offset");

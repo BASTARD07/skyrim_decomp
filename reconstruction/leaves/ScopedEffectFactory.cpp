@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; CrashLogger PDB names; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; the image's run-time type information).
 // Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none.
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
