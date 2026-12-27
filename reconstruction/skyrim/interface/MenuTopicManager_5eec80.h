@@ -23,6 +23,7 @@
 // parentTopic: GUESS(low); the community header has that name for the member at 38
 // a_list, a_clearGreeting, unk16, unk38, BSString::data, BSString::size, BSString::capacity: GUESS(low)
 // Actor, BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink, MemoryManager, ObjectRefHandle, RefPtr17ebe0, TESForm, TESObjectREFR: from the included headers, labelled there
+// guard, speakerPointer, ref, chosen, last, topicInfo, response, node, topic, said, list: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -155,6 +156,7 @@ public:
     {
         Dialogue(TESQuest* a_quest, TESTopic* a_topic, TESTopicInfo* a_topicInfo, TESObjectREFR* a_speaker, bool a_neverSaid);  // callee at 0x5ed830
 
+        // Takes the memory from the game heap.
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         // guess: a set flag means that the lines belong to somebody else.

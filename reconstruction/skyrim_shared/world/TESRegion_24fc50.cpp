@@ -14,7 +14,7 @@
 // RemovePointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // current, previous, moved: GUESS(low)
 // pointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// RegionChunk, kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are read from the pinned image listing
+// RegionChunk, kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are the values the compared function tests
 // AutoMemContext, AutoScrapBuffer, ByteOrder: from the included bscore headers, labelled there
 #include "TESRegion_24fc50.h"
 

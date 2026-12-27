@@ -14,6 +14,7 @@
 // TESRegionPointList::TESRegionPointList: GUESS(low)
 // a_ownsPointMemory, a_count, a_rebuild, a_region, a_size, unk000, Slot*: GUESS(low)
 // TESFile: from the included forms/TESFile_262b20.h, labelled there
+// a_item, type, chunk, context, buffer, editorID, worldID, node, a_set: GUESS(low)
 #pragma once
 
 #include <cstddef>
