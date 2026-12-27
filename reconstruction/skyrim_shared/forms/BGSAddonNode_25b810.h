@@ -17,7 +17,9 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "bscore/ByteOrder.h"
+#include "skyrim_shared/forms/TESBoundObject_3c8410.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
 #include "skyrim_shared/forms/TESObjectBOOK_280760.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest

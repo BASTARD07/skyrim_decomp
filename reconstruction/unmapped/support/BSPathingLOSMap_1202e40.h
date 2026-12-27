@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; bscore/BSTSmartPointer.h, bssystem/UIntMap12035d0_12035d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle.
-// BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle, BSPathingLOSMap_1202e40, BSNavmesh_1202e40, GetNavmeshID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex, BSPathingLOSMap_1202e40::GetUnseenNavMeshAndTriangle, BSPathingLOSMap_1202e40, GetNavmeshID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // uiIndex, spNavmesh, rusTri, prevOffset, i, navId, startOffset, offsets, navmeshes, unk40, visibility, visibilityCount, navmesh, old, entry, key: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the same file
-// BSNavmesh_1202e40: STANDIN GUESS(low); partial view of BSNavmesh (skyrim_shared/pathfinding/BSNavmesh.h): only what the code uses is declared
+// BSNavmesh_1202e40: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSNavmesh (skyrim_shared/pathfinding/BSNavmesh.h): only what the code uses is declared
 // FindOffset_1202e40, navmeshCount, unk4C, table, value, hash: GUESS(low)
 // BSTSmartPointer, BSIntrusiveRefCounted, refCount, ptr, DecRef: from bscore/BSTSmartPointer.h, labelled there
 // UIntMap12035d0, UIntMapEntry12035d0, HashKeyce2570, capacity, sentinel, entries, next: from bssystem/UIntMap12035d0_12035d0.h, labelled there
