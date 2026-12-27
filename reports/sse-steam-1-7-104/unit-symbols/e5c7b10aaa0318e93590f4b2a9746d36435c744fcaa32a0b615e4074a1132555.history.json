@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5c7b10aaa0318e93590f4b2a9746d36435c744fcaa32a0b615e4074a1132555.json",
+  "versions": [
+    {
+      "sha256": "e5c7b10aaa0318e93590f4b2a9746d36435c744fcaa32a0b615e4074a1132555",
+      "base": null,
+      "added": [
+        "?Read@EditTextDefd982a0@@QEAAXPEAULoadProcessd982a0@@@Z",
+        "?ReadRect@GFxStreamd982a0@@QEAAXPEAURect_d79150@@@Z",
+        "?kText_1a2fb40@@3QBDB",
+        "?LogParse@GFxStreamd982a0@@QEAAXPEBDZZ",
+        "?ReadUInt@GFxStreamd982a0@@QEAAIH@Z",
+        "?kText_1a2fb70@@3QBDB",
+        "?kText_1a2fbb0@@3QBDB",
+        "?PopulateBuffer@GFxStreamd982a0@@QEAAXH@Z",
+        "?kText_1a2fc00@@3QBDB",
+        "?GetFontResource@LoadDatad982a0@@QEAAXPEAUResourceReference@@AEBI@Z",
+        "?AddRef@GFxResource@@QEAAXXZ",
+        "?Release@GFxResource@@QEAAXXZ",
+        "?ReadColor@GFxStreamd982a0@@QEAAXPEAUColord79300@@@Z",
+        "?kText_1a2fc20@@3QBDB",
+        "?kText_1a2fc30@@3QBDB",
+        "?PopulateBuffer1@GFxStream@@QEAAXXZ",
+        "?kText_1a2fc50@@3QBDB",
+        "?ReadString@GFxStreamd982a0@@QEAAXPEAUTextStringd982a0@@@Z",
+        "?kText_1a2fca8@@3QBDB"
+      ]
+    }
+  ]
+}

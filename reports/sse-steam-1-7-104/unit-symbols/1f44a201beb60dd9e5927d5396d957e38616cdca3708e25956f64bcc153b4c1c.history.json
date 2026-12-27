@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f44a201beb60dd9e5927d5396d957e38616cdca3708e25956f64bcc153b4c1c.json",
+  "versions": [
+    {
+      "sha256": "1f44a201beb60dd9e5927d5396d957e38616cdca3708e25956f64bcc153b4c1c",
+      "base": null,
+      "added": [
+        "?Function696970@Actor@@QEAA_NM@Z",
+        "?Function722110@Holder696970@@QEAAPEAUTarget696970@@XZ",
+        "?Get3D2@Actor@@QEAAPEAVNiAVObject696970@@XZ",
+        "?Function1544f0@@YAPEAUNames696970@@XZ",
+        "?GetBoneFromName@NiAVObject696970@@QEAAPEAUBone696970@@PEBX_N@Z",
+        "?g_worldScale696970@@3MB"
+      ]
+    }
+  ]
+}

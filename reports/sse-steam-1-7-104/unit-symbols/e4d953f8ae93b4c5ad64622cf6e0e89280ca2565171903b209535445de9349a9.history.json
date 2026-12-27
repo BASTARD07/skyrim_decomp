@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e4d953f8ae93b4c5ad64622cf6e0e89280ca2565171903b209535445de9349a9.json",
+  "versions": [
+    {
+      "sha256": "e4d953f8ae93b4c5ad64622cf6e0e89280ca2565171903b209535445de9349a9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RegisterBGSProcedurePatrol_479880@@YAXXZ",
+        "_Init_thread_epoch",
+        "?g_procedureName_18c88c4@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?g_procedureName_31ec8c0@@3VBSFixedString@@A",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?$TSS0@?1??RegisterBGSProcedurePatrol_479880@@YAXXZ@4HA",
+        "?registration@?1??RegisterBGSProcedurePatrol_479880@@YAXXZ@4V?$AutoRegisterCreator@VBGSProcedurePatrol@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@A",
+        "?instance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV2@XZ@4V2@A",
+        "?SetAtImpl_45c9f0@ProcedureCreatorTable_45c9f0@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedure@@@@AEAUNoOpPreviousValueFunctor_45c9f0@@@Z",
+        "??_7?$AutoRegisterCreator@VBGSProcedurePatrol@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
+        "??__Fregistration@?1??RegisterBGSProcedurePatrol_479880@@YAXXZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_header",
+        "?$TSS0@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV2@XZ@4HA",
+        "memset",
+        "?Sentinel_20b10b8@@3PAPEAXA",
+        "??__Finstance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV1@XZ@YAXXZ",
+        "_Init_thread_abort",
+        "??1?$BSTDerivedCreator@VBGSProcedurePatrol@@VIProcedure@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

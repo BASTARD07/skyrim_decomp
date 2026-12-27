@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7d1e2dd193086475d0c9040c411c1fd7c04dd620d66697d66a4c7246bdd61b6.json",
+  "versions": [
+    {
+      "sha256": "f7d1e2dd193086475d0c9040c411c1fd7c04dd620d66697d66a4c7246bdd61b6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RefreshOverlaps@bhkPlaceableWater@BGSWaterCollisionManager@@UEAAXXZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AppendIndex@BSTArrayBase@@QEAAIAEAVIAllocatorFunctor@1@II@Z",
+        "?RemoveOverlappingCollidable@BGSWaterUpdateI@BGSWaterCollisionManager@@QEAAXPEAVhkpCollidable@@@Z",
+        "?AddOverlappingCollidable@BGSWaterUpdateI@BGSWaterCollisionManager@@QEAAXPEAVhkpCollidable@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??1CollidableCollector@?A0x12756fc5@@QEAA@XZ"
+      ]
+    }
+  ]
+}

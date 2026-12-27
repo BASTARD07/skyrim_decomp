@@ -25,22 +25,24 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "962ccd51e9e4131e98d22f00d92ba755f829ce1e4cae6432575fd45e48d3703b",
+        "object_sha256": "3afe5582fa5d50e412805f523587c12489d9916d24b5a83207bf9face99f2145",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GASMovieClipProto_d59f20.h",
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
           "reconstruction/thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.cpp",
           "reconstruction/thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.h",
           "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
           "reconstruction/thirdparty/scaleform/GHashSetBase.h",
           "reconstruction/thirdparty/scaleform/ScriptClassSetup.h",
-          "reconstruction/thirdparty/scaleform/StringLH_cfd1b0.h"
+          "reconstruction/thirdparty/scaleform/StringLH_cfd1b0.h",
+          "reconstruction/unmapped/support/FreeFunction_e51d40.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +66,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xe561f0",
     "schema": 2,
-    "source_sha256": "4cc82563959de454191305f5b23844f59f6aa3ecc1c52e08a445c6fe5e1df2a7",
+    "source_sha256": "1ad16e5ffb3198e0fca8a6f14128551ff1018b4237c577cb5a8864e62938c277",
     "status": "pass",
     "symbols": [
       "?RegisterStyleSheete561f0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -103,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "67c306301df0581b1dfff843a2985deb3c072bd1a30d64fa415fe668f17ccf8d",
           "code_sections": 1,
-          "object_sha256": "962ccd51e9e4131e98d22f00d92ba755f829ce1e4cae6432575fd45e48d3703b"
+          "object_sha256": "3afe5582fa5d50e412805f523587c12489d9916d24b5a83207bf9face99f2145"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.cpp",
-          "source_revision": "4cc82563959de454191305f5b23844f59f6aa3ecc1c52e08a445c6fe5e1df2a7"
+          "source_revision": "1ad16e5ffb3198e0fca8a6f14128551ff1018b4237c577cb5a8864e62938c277"
         },
         "symbol_map_sha256": "0f9d065c21e7df3dd83fa8834e5aa0e05cd2f592a051faa64dcb423fb4c7a17d",
         "target": {
@@ -178,16 +180,18 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.cpp",
-    "digest": "4cc82563959de454191305f5b23844f59f6aa3ecc1c52e08a445c6fe5e1df2a7",
+    "digest": "1ad16e5ffb3198e0fca8a6f14128551ff1018b4237c577cb5a8864e62938c277",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GASMovieClipProto_d59f20.h",
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
       "reconstruction/thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.cpp",
       "reconstruction/thirdparty/scaleform/GASStyleSheetCtorFunction_e561f0.h",
       "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
       "reconstruction/thirdparty/scaleform/GHashSetBase.h",
       "reconstruction/thirdparty/scaleform/ScriptClassSetup.h",
-      "reconstruction/thirdparty/scaleform/StringLH_cfd1b0.h"
+      "reconstruction/thirdparty/scaleform/StringLH_cfd1b0.h",
+      "reconstruction/unmapped/support/FreeFunction_e51d40.h"
     ]
   },
   "submitter": "computergiraffics",
