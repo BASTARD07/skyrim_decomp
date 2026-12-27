@@ -15,14 +15,14 @@
 namespace
 {
     // Gives a block back to the process allocator.
-    // Freeing a block does not throw, so noexcept.
+    // noexcept: the target's exception data has a terminate state covering this call
     inline void FreeBlock(void* a_block) noexcept
     {
         MemoryManager::Instance().Deallocate(a_block, false);
     }
 }
 
-// Gives the vertex block back to the pool and deletes the owned object.
+// Gives the vertex block back to the process allocator and deletes the owned object.
 Owner1294680::~Owner1294680()
 {
     if (vertexData != nullptr)

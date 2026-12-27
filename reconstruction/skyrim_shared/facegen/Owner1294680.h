@@ -19,7 +19,7 @@ public:
     virtual ~OwnedObject1294680();  // 00
 };
 
-// Owns a heap object, a pooled vertex block and two more blocks that free themselves.
+// Owns a heap object, a vertex block of the process allocator and two tables that free themselves.
 class Owner1294680
 {
 public:

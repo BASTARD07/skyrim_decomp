@@ -58,7 +58,7 @@ public:
     BSNavmesh_1202e40** navmeshes;     // 38
     std::uint64_t       unk40;         // 40
     std::uint32_t       navmeshCount;  // 48
-    std::uint32_t       unk4C;            // 4C
+    std::uint32_t       unk4C;         // 4C
     std::uint32_t       visibilityCount;  // 50
 };
 static_assert(offsetof(BSPathingLOSMap_1202e40, navmeshes) == 0x38, "navmesh list offset");
