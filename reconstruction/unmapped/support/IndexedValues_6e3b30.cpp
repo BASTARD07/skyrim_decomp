@@ -27,8 +27,8 @@ void IndexedValues::Save(BGSSaveFormBuffer* buffer)
         int id = tripleIds.c_str()[i] - 1;
         Triple& triple = triples[i];
         buffer->SaveDataEndian(&id, 4, 4, 0);
-        for (std::size_t j = 0; j < Triple::kValueCount; ++j) {
-            buffer->SaveDataEndian(&triple.values[j], 4, 4, 0);
+        for (std::size_t j = 0; j < kValueCount; ++j) {
+            buffer->SaveDataEndian(&triple[j], 4, 4, 0);
         }
         ++tripleCount;
     }

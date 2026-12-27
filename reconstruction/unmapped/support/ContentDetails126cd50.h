@@ -29,6 +29,15 @@ struct Vector126cd50
     ~Vector126cd50();
     void Assign(const T*, const T*, std::forward_iterator_tag);
 
+    // Copy the other vector's range, keeping our own storage on self-assignment.
+    Vector126cd50& operator=(const Vector126cd50& a_other)
+    {
+        if (this != &a_other) {
+            Assign(a_other.first, a_other.last, std::forward_iterator_tag());
+        }
+        return *this;
+    }
+
     T* first;
     T* last;
     T* endStorage;
@@ -53,9 +62,7 @@ struct List126cd50
         count(0)
     {
         Clear();
-        if (&heap != &a_other.heap) {
-            heap.Assign(a_other.heap.first, a_other.heap.last, std::forward_iterator_tag());
-        }
+        heap = a_other.heap;
         if (a_other.heap.first == a_other.heap.last) {
             for (std::size_t i = 0; i < a_other.count; ++i) {
                 CopyEntry126cd50(&room[i], *reinterpret_cast<const T*>(&a_other.room[i]));

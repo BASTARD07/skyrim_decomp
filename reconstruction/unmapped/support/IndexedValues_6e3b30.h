@@ -13,11 +13,8 @@
 
 struct IndexedValues
 {
-    struct Triple
-    {
-        static constexpr std::size_t kValueCount = 3;
-        float values[kValueCount];
-    };
+    static constexpr std::size_t kValueCount = 3;
+    using Triple = float[kValueCount];
 
     BSFixedString scalarIds;
     float* scalars;

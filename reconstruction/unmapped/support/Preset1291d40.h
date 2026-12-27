@@ -31,6 +31,7 @@ struct String1291d40
 
     String1291d40& operator=(const String1291d40& a_other)
     {
+        // literal: OBSERVED; empty string
         Assign(a_other.data ? a_other.data : "", 0);
         return *this;
     }
