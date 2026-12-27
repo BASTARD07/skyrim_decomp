@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85345ba732b21bdf9a02e54a71d634b88ee72d80557bb11147a524f0ba751776.json",
+  "versions": [
+    {
+      "sha256": "85345ba732b21bdf9a02e54a71d634b88ee72d80557bb11147a524f0ba751776",
+      "base": null,
+      "added": [
+        "?GetAllKeys@hkpMoppShapeMediator@@QEBAXPEAUKeyRecord@@@Z"
+      ]
+    }
+  ]
+}

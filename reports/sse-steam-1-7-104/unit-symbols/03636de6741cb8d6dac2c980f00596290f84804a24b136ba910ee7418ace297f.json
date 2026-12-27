@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f2aaaab": {
+      "rva": 27519952,
+      "size": null
+    },
+    "__real@409ac050": {
+      "rva": 27883952,
+      "size": null
+    },
+    "?GetSphericity@ConvexHullView@@QEBAMXZ": {
+      "rva": 17776960,
+      "size": 69
+    },
+    "?GetVolume@ConvexHullView@@QEBAMXZ": {
+      "rva": 17777040,
+      "size": null
+    },
+    "powf": {
+      "rva": 22714570,
+      "size": null
+    },
+    "?GetArea@ConvexHullView@@QEBAMXZ": {
+      "rva": 17777264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f2aaaab",
+        "rva": "0x1a3ebd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@409ac050",
+        "rva": "0x1a979b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSphericity@ConvexHullView@@QEBAMXZ",
+        "rva": "0x10f4140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVolume@ConvexHullView@@QEBAMXZ",
+        "rva": "0x10f4190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "powf",
+        "rva": "0x15a98ca",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArea@ConvexHullView@@QEBAMXZ",
+        "rva": "0x10f4270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

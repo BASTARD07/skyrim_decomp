@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Rebuild@hkgpMeshRepair@@SAXAEAUGeometryLists@@@Z": {
+      "rva": 17971888,
+      "size": 99
+    },
+    "??0hkgpMesh@@QEAA@XZ": {
+      "rva": 18087664,
+      "size": null
+    },
+    "?g_identityTransform@@3UhkTransform@@B": {
+      "rva": 52799568,
+      "size": null
+    },
+    "?Append@hkgpMesh@@QEAAXPEBXAEBUhkTransform@@H_N2@Z": {
+      "rva": 18104992,
+      "size": null
+    },
+    "?Fetch@hkgpMesh@@QEBAXPEAXH@Z": {
+      "rva": 18104528,
+      "size": null
+    },
+    "??1hkgpMesh@@UEAA@XZ": {
+      "rva": 18087872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Rebuild@hkgpMeshRepair@@SAXAEAUGeometryLists@@@Z",
+        "rva": "0x1123ab0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkgpMesh@@QEAA@XZ",
+        "rva": "0x113fef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityTransform@@3UhkTransform@@B",
+        "rva": "0x325a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Append@hkgpMesh@@QEAAXPEBXAEBUhkTransform@@H_N2@Z",
+        "rva": "0x11442a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Fetch@hkgpMesh@@QEBAXPEAXH@Z",
+        "rva": "0x11440d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkgpMesh@@UEAA@XZ",
+        "rva": "0x113ffc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

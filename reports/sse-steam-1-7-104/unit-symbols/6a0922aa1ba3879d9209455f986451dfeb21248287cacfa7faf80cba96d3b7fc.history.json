@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a0922aa1ba3879d9209455f986451dfeb21248287cacfa7faf80cba96d3b7fc.json",
+  "versions": [
+    {
+      "sha256": "6a0922aa1ba3879d9209455f986451dfeb21248287cacfa7faf80cba96d3b7fc",
+      "base": null,
+      "added": [
+        "?BuildNode@hkpMoppSplitter@@QEAAHPEAUSplitNode@@PEAX1@Z",
+        "?Prepare@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX1@Z",
+        "?BuildLeft@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX1@Z",
+        "?BuildRight@hkpMoppSplitter@@QEAAXPEAUSplitNode@@PEAX@Z"
+      ]
+    }
+  ]
+}

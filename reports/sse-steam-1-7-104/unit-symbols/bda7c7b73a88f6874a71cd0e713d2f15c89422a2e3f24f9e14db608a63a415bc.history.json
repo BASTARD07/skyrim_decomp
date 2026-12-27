@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bda7c7b73a88f6874a71cd0e713d2f15c89422a2e3f24f9e14db608a63a415bc.json",
+  "versions": [
+    {
+      "sha256": "bda7c7b73a88f6874a71cd0e713d2f15c89422a2e3f24f9e14db608a63a415bc",
+      "base": null,
+      "added": [
+        "?Accept@CollectSupportedConstraints@@QEBA?AUhkBool@@PEBUConstraintView@@@Z",
+        "?IsEnabled@ConstraintView@@QEBA?AUhkBool@@XZ"
+      ]
+    }
+  ]
+}
