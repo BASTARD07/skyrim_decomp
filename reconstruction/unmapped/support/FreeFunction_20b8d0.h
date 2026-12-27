@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: reconstruction from pinned image listing; external callees declared by position. Stamped as a twin of matched 0x245d60 (unmapped/support/FreeFunction_245d60): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Function20b8d0, Pool20b8d0, Entry20b8d0, Functioneb1100: GUESS(low)
+// Function20b8d0, Pool20b8d0, Entry20b8d0, Functioneb1100, Release, a_entry, spinCount, slot: GUESS(low)
 // unk00, unk08, unk10, entries, freeList, freeIndex: GUESS(low)
 #pragma once
 #include <cstdint>

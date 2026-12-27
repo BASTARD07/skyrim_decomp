@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp); layout from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Adapted bodies: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp) and of 0x20b8d0 (reconstruction/unmapped/support/FreeFunction_20b8d0.cpp).
+// Adapted bodies: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp).
 // 0x20c050 Function20c050
 // CI hash: 0x20c050 ?Function20c050@@YAXPEAUEntryDB20c050@@PEAUNode20c320@@@Z
 #include "FreeFunction_20c050.h"
