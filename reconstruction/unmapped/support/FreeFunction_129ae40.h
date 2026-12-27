@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // HttpResponseInfo::cancel_and_cleanup_response_129ae40: GUESS(low)
-// cancel_and_cleanup_response_129ae40: GUESS(low)
+// ResponseText, ReleaseNote, ResponseHolder, CallbackParams, HttpResponseInfo, CallbackHandler, Process129b460: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,7 +10,6 @@
 
 struct ResponseText
 {
-    ResponseText() : length(0) { text[0] = 0; }
     ResponseText(ResponseText&& a_other) noexcept;
 
     std::uint64_t unk000;
@@ -26,8 +25,6 @@ struct ResponseHolder
 {
     using Delete = void (*)(ReleaseNote*);
 
-    ResponseHolder() noexcept : object(nullptr), release(nullptr) {}
-    ResponseHolder(ReleaseNote* a_object, Delete a_release) noexcept : object(a_object), release(a_release) {}
 
     ~ResponseHolder()
     {
@@ -62,7 +59,6 @@ static_assert(offsetof(HttpResponseInfo, second) == 0x218, "HttpResponseInfo::se
 
 struct CallbackParams
 {
-    CallbackParams() : requestId(static_cast<std::uint64_t>(-1)), result(0), service(nullptr) {}
     CallbackParams(CallbackParams&& a_other) noexcept;
 
     std::uint64_t   requestId;
@@ -81,8 +77,6 @@ static_assert(offsetof(CallbackParams, info) == 0x20, "CallbackParams::info offs
 static_assert(offsetof(CallbackParams, service) == 0x448, "CallbackParams::service offset");
 
 static_assert(sizeof(CallbackParams) == 0x450, "CallbackParams size");
-
-extern void cancel_and_cleanup_response_129ae40(CallbackParams&& a_params);
 
 extern void Process129b460(std::uint64_t a_requestId, std::uint64_t a_result, const HttpResponseInfo& a_info);
 

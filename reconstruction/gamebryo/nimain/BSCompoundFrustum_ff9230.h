@@ -1,5 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSCompoundFrustum, NiFrustumPlanes, BSCompoundFrustumOperator, NiCamera, planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded, activePlanes, basePlaneStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSCompoundFrustum::SetActivePlaneState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSTArrayNiFrustumPlanes, BSTArrayBSCompoundFrustumOperator, unk0C, unk14, unk68, unk6C: GUESS(low)

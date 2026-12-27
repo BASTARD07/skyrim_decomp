@@ -1,5 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0xff9230 BSCompoundFrustum::SetActivePlaneState
 // Adapted bodies: none
 #include "BSCompoundFrustum_ff9230.h"
