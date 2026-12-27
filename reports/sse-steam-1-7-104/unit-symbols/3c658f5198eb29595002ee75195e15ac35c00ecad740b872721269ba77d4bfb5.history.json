@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c658f5198eb29595002ee75195e15ac35c00ecad740b872721269ba77d4bfb5.json",
+  "versions": [
+    {
+      "sha256": "3c658f5198eb29595002ee75195e15ac35c00ecad740b872721269ba77d4bfb5",
+      "base": null,
+      "added": [
+        "?GetTotalSize@MemorySnapshot@@SA_KPEBQEAUMemoryBlock@@H@Z"
+      ]
+    }
+  ]
+}

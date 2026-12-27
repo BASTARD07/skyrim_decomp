@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function154a900@BSLightingShader@@QEAAXPEBUShaderArgument154a900@@@Z": {
+      "rva": 22325504,
+      "size": 173
+    },
+    "?g_shadowState20cfc00@@3URendererShadowState154a900@@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?g_savedState20d8cec@@3IA": {
+      "rva": 34442476,
+      "size": null
+    },
+    "?g_savedState20d8ce8@@3IA": {
+      "rva": 34442472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function154a900@BSLightingShader@@QEAAXPEBUShaderArgument154a900@@@Z",
+        "rva": "0x154a900",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowState20cfc00@@3URendererShadowState154a900@@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_savedState20d8cec@@3IA",
+        "rva": "0x20d8cec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_savedState20d8ce8@@3IA",
+        "rva": "0x20d8ce8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

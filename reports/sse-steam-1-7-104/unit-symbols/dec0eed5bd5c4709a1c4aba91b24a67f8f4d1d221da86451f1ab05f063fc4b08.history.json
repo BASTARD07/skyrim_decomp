@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dec0eed5bd5c4709a1c4aba91b24a67f8f4d1d221da86451f1ab05f063fc4b08.json",
+  "versions": [
+    {
+      "sha256": "dec0eed5bd5c4709a1c4aba91b24a67f8f4d1d221da86451f1ab05f063fc4b08",
+      "base": null,
+      "added": [
+        "__real@40490fdb",
+        "__real@3e567750",
+        "?FindSector@AngleTable@@QEBAHXZ",
+        "?GetAngle@AngleTable@@QEBAMAEAM0@Z"
+      ]
+    }
+  ]
+}
