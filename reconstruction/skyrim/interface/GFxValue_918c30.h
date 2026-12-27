@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ValueUnion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // GFxValue::GFxValue, GFxValue::~GFxValue, IsManagedValue, IsDisplayObject, ReleaseManagedValue, _objectInterface, _type, _value, number, boolean, string, obj, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kUndefined, kBoolean, kNumber, kString, kObject, kArray, kDisplayObject, kTypeMask, a_val, a_obj, a_data, a_name, a_value, a_isDObj, a_result, a_args, a_numArgs, a_size, a_idx, a_count, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kUndefined, kBoolean, kNumber, kString, kObject, kArray, kDisplayObject, kValueMask, kTypeMask, a_val, a_obj, a_data, a_name, a_value, a_isDObj, a_result, a_args, a_numArgs, a_size, a_idx, a_count, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectInterface::ObjectAddRef, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::SetMember, ObjectInterface::Invoke, ObjectInterface::SetArraySize, ObjectInterface::GetElement, ObjectInterface::SetElement, ObjectInterface::PushBack, ObjectInterface::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectInterface::GetArraySize, GFxValue::GetArraySize, GFxValue::GetElement, GFxValue::SetElement, GFxValue::GetString, GFxValue::Invoke, GFxValue::GetMember, GFxValue::SetMember, GFxValue::SetArraySize, GFxValue::PushBack, IsString, IsArray, IsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::operator==: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -44,6 +44,7 @@ public:
     static constexpr std::uint32_t kObject = 0x06;
     static constexpr std::uint32_t kArray = 0x07;
     static constexpr std::uint32_t kDisplayObject = 0x08;
+    static constexpr std::uint32_t kValueMask = 0x0F;
     static constexpr std::uint32_t kTypeMask = 0x8F;
     static constexpr std::uint32_t kManagedBitIndex = 6;
 
@@ -138,7 +139,7 @@ public:
         if (_type != a_rhs._type) {
             return false;
         }
-        switch (_type & kTypeMask) {
+        switch (_type & kValueMask) {
         case kBoolean:
             return _value.boolean == a_rhs._value.boolean;
         case kNumber:
