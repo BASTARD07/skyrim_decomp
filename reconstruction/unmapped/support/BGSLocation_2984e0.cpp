@@ -7,6 +7,7 @@
 // Adapted bodies: BGSLocation::Load, from src/f4global/f4g_14037dbc0.cpp there; the helpers it calls are written for this unit
 #include "BGSLocation_2984e0.h"
 
+// Reads the record of a location: one sub-record after the other, each into the part of the location it belongs to.
 bool BGSLocation::Load(TESFile* a_file)
 {
     AutoMemContext loadContext(0x6B);
