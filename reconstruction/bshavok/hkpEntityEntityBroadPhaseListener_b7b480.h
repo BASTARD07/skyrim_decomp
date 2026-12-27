@@ -35,7 +35,7 @@ struct CollisionQualityInfo
 {
     std::uint8_t unk00[0x10];
     std::int32_t createContactMode;  // 10
-    std::uint8_t unk14[0x2C];        // 04
+    std::uint8_t unk14[0x2C];        // 14
 };
 
 class hkpCollisionDispatcher

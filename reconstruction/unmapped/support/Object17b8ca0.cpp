@@ -9,5 +9,5 @@
 // limits it to 238 records. The search compares names and uses the leading count.
 #include "Object17b8ca0.h"
 
-// Clears the pointer when the program ends.
+// Reset the entry count when the program ends.
 NameTable g_object3358040;
