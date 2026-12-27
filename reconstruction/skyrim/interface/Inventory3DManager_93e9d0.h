@@ -14,6 +14,7 @@
 // unk00, unk08, unk20, unk30, unk7C: GUESS(low); unrecovered storage
 // NiPointer, NiAVObject, NiObjectNET, NiPoint3, NiMatrix3, NiTransform, NiBound, NiUpdateData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); gamebryo/nimain/NiAVObject.h declares them, but its NiPoint3 has neither the written copy constructor nor the difference used here, and its NiAVObject lacks the members named
 // T, abs, boundRadius, get, key, model, ptr, updateData: GUESS(low) STANDIN; placeholder names
+// scaleData, aspect, object, offset, data, px, py, pz, other: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -33,6 +34,7 @@ struct NiPoint3
     // Takes the three coordinates.
     NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 
+    // Copies the three coordinates.
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 
     // copies the three coordinates

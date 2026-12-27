@@ -1,4 +1,4 @@
-// Source exposure: mixed (a 2013 map name; community headers; CrashLogger PDB names and layouts; sibling symbol map; merged units of this project; the pinned image listing).
+// Source exposure: mixed (symbol files; community headers; CrashLogger PDB names and layouts; sibling symbol map; merged units of this project; the pinned image listing).
 // Code origin: adapted from the project's earlier draft of 0x2351b0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges::GetWorstAmmo, TESAmmo::data, AMMO_DATA, AMMO_DATA::flags, AMMO_DATA::pa09, TESContainer::HasItem, ContainerObject, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -17,6 +17,7 @@
 // Adapted bodies: InventoryChanges::GetWorstAmmo, from the project's earlier draft of 0x2351b0 (drafts/sse-steam-1-7-104); InventoryChanges::GetObjectInList, after FindInventoryEntryByRefFormID_234120 of the merged unit unmapped/support/FreeFunction_234120.cpp
 // InventoryChanges, InventoryEntryData, TESForm, TESAmmo, ExtraDataList, TESObjectREFR, TESContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/inventory/InventoryChanges.h, skyrim_shared/forms/TESAmmo.h and skyrim_shared/forms/TESContainer.h declare other members than the ones this function reads
 // AddHead, Allocate, a_ammo, a_bolts, a_formID, a_holder, a_item, a_object, a_size, a_wornIgnore, entry, memContext, reference, searching: GUESS(low) STANDIN; placeholder names
+// worstDamage, worst, container, recordCount, records, i, record, ammo, link, leveled, found, result, lists, changed, carried, node, extraNode, extra: GUESS(low)
 #pragma once
 
 #include <cstddef>

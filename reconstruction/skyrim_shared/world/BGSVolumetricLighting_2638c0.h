@@ -11,6 +11,7 @@
 // AutoScrapBuffer: from reconstruction/bscore/AutoScrapBuffer_117f070.h, labelled there
 // TESForm: from reconstruction/declarations/TESForm.h, labelled there
 // LoadObjectBound, ReadData, ReadValue, SetFormEditorID, buffer, context: GUESS(low) STANDIN; placeholder names
+// kCNAM, kDNAM, kEDID, kENAM, kFNAM, kGNAM, kHNAM, kINAM, kJNAM, kKNAM, kLNAM, kMNAM, kNNAM, kOBND, kVMAD, chunk, editorID: GUESS(low)
 #pragma once
 
 #include <cstddef>

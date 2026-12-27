@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 resembles Node::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSLocalizedString: GUESS(low); the string class of the button text, with its own destructor
 // Allocate, QPtr, Slot01, Slot02, Slot03, Slot04, Slot05, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Swap, T, alignment, buffer, button, buttonCtx, editorID, editorIDCtx, file, form, last, ptr_, set, size, value: GUESS(low) STANDIN; placeholder names
+// kCTDA, kDESC, kDNAM, kEDID, kFULL, kINAM, kITXT, kOBND, kQNAM, kTNAM, kVMAD, chunkId, questID, iconID, data_, following: GUESS(low)
 #pragma once
 
 #include <cstddef>
