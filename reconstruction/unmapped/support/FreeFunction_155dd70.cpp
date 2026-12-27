@@ -1,10 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing; sibling resemblance lines in the header were added after drafting and those files were not opened).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x155dd70 Function155dd70
-// Adapted bodies: none
 #include "FreeFunction_155dd70.h"
 
-// Implements Function155dd70 matching the pinned binary behavior.
+// Queue a render pass into a geometry group's direct pass list or lazily create and submit it to the group's batch renderer.
 void Function155dd70(GeometryGroup* group, BSRenderPass* pass, unsigned char flags)
 {
     constexpr std::uint32_t renderMemoryContext = 32;

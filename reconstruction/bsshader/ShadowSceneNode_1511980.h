@@ -1,13 +1,15 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, Fallout 3 sibling helpers, and the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing; sibling resemblance lines below were added after drafting and those files were not opened).
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (NiRefObject::IncRefCount; written independently, not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 (NiPointer::~NiPointer; written independently, not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext; written independently, not opened).
-// NiRefObject, NiPointer, BSSpinLock, BSLight, NiAVObject, BSMultiBoundRoom, BSPortal, BSPortalSharedNode, BSOcclusionShape, BSPortalGraph, ShadowSceneNode, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, NiTListItem, NiTPointerList: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiRefObject, NiPointer, BSSpinLock, BSLight, NiAVObject, BSMultiBoundRoom, BSPortal, BSPortalSharedNode, BSOcclusionShape, BSPortalGraph, ShadowSceneNode, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, NiTListItem, NiTPointerList: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ResetScene, ClearLightArrays, ProcessQueuedLights, RemoveLightAssociations, activeLights, activeShadowLights, lightQueueAdd, lightQueueRemove, lightQueueLock, litGeometry, particleNodes, actorRootNodes, objectListLock, portalGraph, allowLightRemoveQueues: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10, unk190: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefHeader, BSTArrayIterator, BSAutoLock, GetCurrentThreadId, reserved0C, reserved14, unk120, unk200, unk230, rooms, portals, portalSharedNodes, lights, portal, portalSharedNode, portalList, occluderList, joinedMultiBoundList, occlusionShapes, a_portalGraph: GUESS(low)
+// BSTArrayIterator, BSAutoLock, GetCurrentThreadId, reserved0C, reserved14, unk120, unk200, unk230, rooms, portals, portalSharedNodes, lights, portal, portalSharedNode, portalList, occluderList, joinedMultiBoundList, occlusionShapes, a_portalGraph: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -15,13 +17,6 @@
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-struct NiRefHeader
-{
-    void* vtable;
-    long refCount;
-    std::uint32_t reserved0C;
-};
 
 class NiRefObject
 {
@@ -32,16 +27,18 @@ public:
     long refCount;
     std::uint32_t reserved0C;
 
+    // Atomically increment the intrusive reference count.
     void IncRefCount()
     {
         // atomic reference count increment on shared engine object
-        _InterlockedIncrement(&reinterpret_cast<NiRefHeader*>(this)->refCount);
+        _InterlockedIncrement(&refCount);
     }
 
+    // Atomically decrement the intrusive reference count and destroy on zero.
     void DecRefCount()
     {
         // atomic reference count decrement before possible object deletion
-        long count = _InterlockedDecrement(&reinterpret_cast<NiRefHeader*>(this)->refCount);
+        long count = _InterlockedDecrement(&refCount);
         if (count == 0) {
             DeleteThis();
         }
@@ -53,9 +50,12 @@ template <class T>
 class NiPointer
 {
 public:
+    // Initialize an empty intrusive pointer.
     NiPointer() : m_pObject(nullptr) {}
+    // Release the owned reference on destruction.
     ~NiPointer() { Release(m_pObject); }
 
+    // Decrement the target reference count when non-null.
     void Release(T* a_obj)
     {
         if (a_obj) {
@@ -63,7 +63,9 @@ public:
         }
     }
 
+    // Implicitly convert to the underlying raw pointer.
     operator T*() const { return m_pObject; }
+    // Access members of the managed object.
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
@@ -81,6 +83,7 @@ class BSTArrayHeapAllocator
 {
 public:
     void Deallocate();
+    // Return the heap buffer pointer.
     void* QBuffer() const { return pBuffer; }
 
     void* pBuffer;
@@ -91,16 +94,22 @@ template <class T>
 class BSTArrayIterator
 {
 public:
+    // Initialize the iterator from an element pointer.
     BSTArrayIterator(T* a_current) : pCurrent(a_current) {}
+    // Copy an iterator position.
     BSTArrayIterator(const BSTArrayIterator& a_other) : pCurrent(a_other.pCurrent) {}
+    // Destroy the iterator.
     ~BSTArrayIterator() {}
 
+    // Dereference the current element.
     T& operator*() const { return *pCurrent; }
+    // Advance to the next element.
     BSTArrayIterator& operator++()
     {
         ++pCurrent;
         return *this;
     }
+    // Compare two iterators for inequality.
     bool operator!=(const BSTArrayIterator& a_rhs) const { return pCurrent != a_rhs.pCurrent; }
 
     T* pCurrent;
@@ -110,6 +119,7 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
+    // Return an iterator to the first element, or null when empty.
     BSTArrayIterator<T> begin()
     {
         if (!this->iSize) {
@@ -118,6 +128,7 @@ public:
         return BSTArrayIterator<T>(static_cast<T*>(A::QBuffer()));
     }
 
+    // Return an iterator past the last element, or null when empty.
     BSTArrayIterator<T> end()
     {
         if (!this->iSize) {
@@ -126,8 +137,10 @@ public:
         return BSTArrayIterator<T>(static_cast<T*>(A::QBuffer()) + this->iSize);
     }
 
+    // Access an element by index.
     T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
 
+    // Invoke destructors for a contiguous range of elements.
     void DestructItems(std::uint32_t a_start, std::uint32_t a_count)
     {
         T* item = static_cast<T*>(A::QBuffer()) + a_start;
@@ -137,6 +150,7 @@ public:
         }
     }
 
+    // Destroy all elements and optionally free the buffer.
     void Clear(bool a_free)
     {
         if (A::QBuffer()) {
@@ -148,6 +162,7 @@ public:
         }
     }
 
+    // Linearly search for a_item starting at a_start and return its index or 0xFFFFFFFF.
     std::uint32_t GetItemIndex(const T& a_item, std::uint32_t a_start = 0) const
     {
         std::uint32_t index = 0xFFFFFFFFu;
@@ -160,6 +175,7 @@ public:
         return index;
     }
 
+    // Destroy a_count elements starting at a_index and shift trailing elements down.
     void RemoveAt(std::uint32_t a_index, std::uint32_t a_count)
     {
         if (a_count == this->iSize) {
@@ -186,8 +202,10 @@ template <class T>
 class NiTPointerList
 {
 public:
+    // Return the head node for forward list iteration.
     NiTListItem<T>* GetHeadPos() const { return head; }
 
+    // Return the current element and advance the cursor to the next node.
     T& GetNext(NiTListItem<T>*& a_pos) const
     {
         T& elem = a_pos->element;
@@ -195,6 +213,7 @@ public:
         return elem;
     }
 
+    // Delete every node in the list and reset head, tail, and count.
     void RemoveAll()
     {
         NiTListItem<T>* curr = head;
@@ -219,6 +238,7 @@ static_assert(sizeof(NiTPointerList<void*>) == 0x18, "NiTPointerList size");
 class BSSpinLock
 {
 public:
+    // Release one recursive acquisition of the spin lock held by the calling thread.
     void Unlock()
     {
         // load fence before checking lock ownership against current thread
@@ -246,7 +266,9 @@ static_assert(sizeof(BSSpinLock) == 0x8, "BSSpinLock size");
 class BSAutoLock
 {
 public:
+    // noexcept: the out-of-line spin-lock constructor (0x199fa0) does not throw and has no unwind edge in the target's EH table.
     explicit BSAutoLock(BSSpinLock* a_lock) noexcept;
+    // Release the guarded spin lock on scope exit.
     ~BSAutoLock()
     {
         if (lock) {

@@ -1,16 +1,17 @@
-// Source exposure: mixed (community and project declarations, CrashLogger names, FNV and Fallout 3 siblings, and the pinned image listing).
+// Source exposure: mixed (community and project declarations, CrashLogger names, and the pinned image listing; sibling resemblance lines below were added after drafting and those files were not opened).
 // Code origin: original reconstruction from the pinned image and a local draft.
+// Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:31 (NiPointer::NiPointer; resemblance only, written independently, not opened).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer; resemblance only, written independently, not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (NiPointer::~NiPointer; resemblance only, written independently, not opened).
-// BSLight, BSTriShape, BSTriShape::~BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData, lightData, NiPointer, DeleteThis, DecRefCount, IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSLight, BSTriShape, BSTriShape::~BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData, lightData, NiPointer, DeleteThis, DecRefCount, IncRefCount, unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSLight::RemoveStaleGeometry, geomListFence, shaderProperty, BSShaderPropertyLightData::RemoveLight: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTriShape, BSLightingShaderProperty, BSShaderPropertyLightData, BSLight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTriShapeListItem, BSTriShapeList, ShapePtr, Remove, shapeList, fenceItem, head, tail, count, next, prev, element, ptr, refCount, GetNext, Acquire, UnlinkFence, Find, RemoveValue, RemoveShape, beforeLightData, beforeShaderProperty, countPadding, beforeFence, afterFence: GUESS(low)
+// BSTriShapeListItem, BSTriShapeList, ShapePtr, Remove, shapeList, fenceItem, head, tail, count, next, prev, element, ptr, refCount, GetNext, Acquire, UnlinkFence, Find, RemoveValue, RemoveShape, beforeLightData, beforeShaderProperty, beforeFence, afterFence: GUESS(low) STANDIN
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
@@ -35,12 +36,14 @@ public:
     virtual ~BSTriShape();
     virtual void DeleteThis();
 
+    // Increment the intrusive reference count atomically.
     void IncRefCount()
     {
         // Acquire a shared reference atomically.
         _InterlockedIncrement(&refCount);
     }
 
+    // Decrement the intrusive reference count and destroy on zero.
     void DecRefCount()
     {
         // Atomically decrement the reference count and delete at zero.
@@ -59,6 +62,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // Increment the reference count of a non-null pointer and return it.
     static T* Acquire(T* a_ptr)
     {
         if (a_ptr) {
@@ -67,6 +71,7 @@ public:
         return a_ptr;
     }
 
+    // Take ownership of a raw counted pointer.
     NiPointer(T* a_ptr) : ptr(a_ptr)
     {
         if (ptr) {
@@ -74,15 +79,19 @@ public:
         }
     }
 
+    // Copy a counted pointer and acquire a reference.
     NiPointer(const NiPointer& a_rhs) : ptr(Acquire(a_rhs.ptr))
     {
     }
 
     NiPointer& operator=(const NiPointer&) = delete;
 
+    // Access members of the managed object.
     T* operator->() const { return ptr; }
+    // Test whether the smart pointer holds a non-null object.
     explicit operator bool() const { return ptr != nullptr; }
 
+    // Release the owned reference on destruction.
     ~NiPointer()
     {
         if (ptr) {
@@ -105,6 +114,7 @@ using ShapePtr = NiPointer<BSTriShape>;
 class BSTriShapeList
 {
 public:
+    // Return the current list element and advance the cursor to the next node.
     const ShapePtr& GetNext(BSTriShapeListItem*& a_pos) const
     {
         const ShapePtr& element = a_pos->element;
@@ -112,6 +122,7 @@ public:
         return element;
     }
 
+    // Unlink the sentinel fence item from the doubly linked shape list and advance a_pos past it.
     void UnlinkFence(BSTriShapeListItem*& a_pos)
     {
         BSTriShapeListItem* fence = a_pos;
@@ -145,6 +156,7 @@ public:
         --count;
     }
 
+    // Locate the first node holding a_element in the list.
     BSTriShapeListItem* Find(const ShapePtr& a_element) const
     {
         BSTriShapeListItem* pos = head;
@@ -157,14 +169,14 @@ public:
         return nullptr;
     }
 
+    // Find and unlink a_element from the list when its list node is not known.
     ShapePtr RemoveValue(const ShapePtr& a_element)
     {
         BSTriShapeListItem* item = Find(a_element);
         return item ? Remove(item) : a_element;
     }
 
-    // A list traversal already has a position. A shader detaching from
-    // all its lights supplies only the shape.
+    // Remove a shape either directly from a known list position or by linear search.
     void RemoveShape(BSTriShape* a_shape, BSTriShapeListItem* a_item)
     {
         if (a_item) {
@@ -179,16 +191,16 @@ public:
     BSTriShapeListItem* head;
     BSTriShapeListItem* tail;
     std::uint32_t count;
-    std::uint32_t countPadding;
     BSTriShapeListItem* fenceItem;
 };
+static_assert(offsetof(BSTriShapeList, fenceItem) == 0x18, "BSTriShapeList::fenceItem offset");
 
 class BSLight
 {
 public:
     void RemoveStaleGeometry();  // compared: 0x1577170
 
-    std::uint8_t beforeLightData[0x18];
+    std::uint8_t unk00[0x18];
     BSTriShapeList shapeList;
     std::uint8_t beforeFence[0x30];
     BSTriShapeListItem* geomListFence;

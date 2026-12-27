@@ -1,34 +1,40 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// BSEffectShaderMaterial::Function1556510: GUESS(low)
+// Adapted bodies: none.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Labels: v2
+// BSShaderMaterial, BSEffectShaderMaterial, NiColorA, NiSourceTexture, NiPointer, _ptr, BSFixedString, _data, red, green, blue, alpha, falloffStartAngle, falloffStopAngle, falloffStartOpacity, falloffStopOpacity, baseColor, sourceTexture, greyscaleTexture, softFalloffDepth, baseColorScale, sourceTexturePath, greyscaleTexturePath, effectClampMode, hashKey, texCoordOffset, texCoordScale, unk30, unk34, unk81: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSEffectShaderMaterial::Function1556510, ShaderMaterialManager, AcquireMaterial, g_shaderMaterialManager, g_defaultEffectShaderMaterial, g_defaultTexture, g_defaultBaseColor, refCount, unk82: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
-#include <cmath>
 #include <intrin.h>
 
 class BSShaderMaterial;
-
 class NiSourceTexture;
 
-struct NiColorA {
+struct NiColorA
+{
     float red;
     float green;
     float blue;
     float alpha;
 };
 
-class NiSourceTexture {
+class NiSourceTexture
+{
 public:
     virtual ~NiSourceTexture();
     long refCount;
 };
 
-class NiPointer {
+class NiPointer
+{
 public:
-    NiPointer(const NiPointer& a_other) : _ptr(a_other._ptr) {
+    // Copy the texture pointer and atomically increment its intrusive reference count.
+    NiPointer(const NiPointer& a_other) : _ptr(a_other._ptr)
+    {
         if (_ptr) {
             // atomically add one reference to the shared texture
             _InterlockedIncrement(&_ptr->refCount);
@@ -37,36 +43,46 @@ public:
     NiSourceTexture* _ptr;
 };
 
-class BSFixedString {
+class BSFixedString
+{
 public:
+    // Initialize an empty interned string handle.
     BSFixedString() : _data(nullptr) {}
     const char* _data;
 };
 
-class BSShaderMaterial {
+class BSShaderMaterial
+{
 public:
     BSShaderMaterial();
     virtual ~BSShaderMaterial();
-    std::uint8_t unk08[0x30];
+
+    std::uint32_t refCount;           // 08
+    float texCoordOffset[4];          // 0C
+    float texCoordScale[4];           // 1C
+    std::uint32_t hashKey;            // 2C
+    std::uint32_t unk30;              // 30
+    std::uint32_t unk34;              // 34
 };
+static_assert(sizeof(BSShaderMaterial) == 0x38, "BSShaderMaterial size");
 
 class BSEffectShaderMaterial;
 
-class ShaderMaterialManager {
+class ShaderMaterialManager
+{
 public:
     BSEffectShaderMaterial* AcquireMaterial(BSEffectShaderMaterial* a_material, bool a_animated, bool a_glowMap);
 };
 
 extern ShaderMaterialManager* g_shaderMaterialManager;
-
 extern BSEffectShaderMaterial* g_defaultEffectShaderMaterial;
-
 extern NiPointer g_defaultTexture;
-
 extern const NiColorA g_defaultBaseColor;
 
-class BSEffectShaderMaterial : public BSShaderMaterial {
+class BSEffectShaderMaterial : public BSShaderMaterial
+{
 public:
+    // Construct a default effect shader material with default textures, color, and falloff values.
     BSEffectShaderMaterial()
         : BSShaderMaterial(),
           falloffStartAngle(0.0f),
@@ -102,3 +118,4 @@ public:
     std::uint8_t unk81;
     std::uint8_t unk82[6];
 };
+static_assert(sizeof(BSEffectShaderMaterial) == 0x88, "BSEffectShaderMaterial size");

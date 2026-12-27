@@ -1,8 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing; sibling resemblance lines in the header were added after drafting and those files were not opened).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1511980 ShadowSceneNode::ResetScene
 // Adapted bodies: none
 #include "ShadowSceneNode_1511980.h"

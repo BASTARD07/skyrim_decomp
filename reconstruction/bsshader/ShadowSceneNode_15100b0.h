@@ -1,19 +1,20 @@
-// Source exposure: mixed (community declarations, FNV and Fallout 3 sibling helpers, and the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, FNV and Fallout 3 sibling helpers, and the pinned image listing).
 // Code origin: reconstruction from the listing, based on the earlier visibility traversal draft.
+// Adapted bodies: array operations, list traversal and allocation scope from the project draft at 7fb18d0f, drafts/sse-steam-1-7-104/include/15100b0/ShadowSceneNode_R5D.h (MIT); NiTPointerList::GetNext (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326, CC0-1.0); MemoryContextScope::~MemoryContextScope (momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c80000_o2.cpp:5505, CC0-1.0; momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00c80000_o2.cpp:6643, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c80000_o2.cpp:5505 (MemoryContextScope::~MemoryContextScope).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00c80000_o2.cpp:6643 (MemoryContextScope::~MemoryContextScope).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext).
-// ShadowSceneNode, PropagateRoomVisibility, portalGraph, BSCullingProcess, portalGraphEntry, camera: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSMultiBoundRoom, portalList, occluderList, BSPortalGraph, occlusionShapes, portals, BSPortalSharedNode, BSPortal, entranceRoom, exitRoom, portalSharedNode, edgeFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPortalGraphEntry, AddVisibilityToMap, FindVisibility, AddRoomToAccumList, visibleUnboundSpace, compoundFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSCompoundFrustum, freeOp, firstOp, skipViewFrustum, prethreaded, AllocateFromPool, Reset, Prethread, ProcessPortal, SetCamera, StartGroupIntersection, PrependUnionGroupStart, Append, CopyForPortal, AddPortalOpening, AddOcclusionShapeToGroup, AddOcclusionShapeIfVisible, EndGroup: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiNode, NiCamera, NiFrustumPlanes, BSOcclusionShape, BSOcclusionPlane, TestBaseVisibility2, BSCullingProcess virtual slots: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, _ptr, NiTPointerList, NiTListItem, next, prev, element, BSTArray, BSTArrayBase, BSScrapArrayAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryContextScope, g_memoryContext, g_portalScratchFrustum, queue operations and partial layouts: GUESS(low) STANDIN
-// Adapted bodies: array operations, list traversal and allocation scope from the project draft at 7fb18d0f, drafts/sse-steam-1-7-104/include/15100b0/ShadowSceneNode_R5D.h (MIT).
-// That draft credits the list traversal to momusdigital/f3_decomp@f5bac1b5 and the scope destructor to momusdigital/fnv_decomp@2b07cb3e (CC0-1.0).
+// NiNode, NiCamera, NiPointer, _ptr, BSTArray, BSTArrayBase, BSScrapArrayAllocator, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTPointerList::GetNext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// ShadowSceneNode, PropagateRoomVisibility, portalGraph, BSCullingProcess, portalGraphEntry, camera: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BSMultiBoundRoom, portalList, occluderList, BSPortalGraph, occlusionShapes, portals, BSPortalSharedNode, BSPortal, entranceRoom, exitRoom, portalSharedNode, edgeFlags: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BSPortalGraphEntry, AddVisibilityToMap, FindVisibility, AddRoomToAccumList, visibleUnboundSpace, compoundFrustum: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BSCompoundFrustum, freeOp, firstOp, skipViewFrustum, prethreaded, AllocateFromPool, Reset, Prethread, ProcessPortal, SetCamera, StartGroupIntersection, PrependUnionGroupStart, Append, CopyForPortal, AddPortalOpening, AddOcclusionShapeToGroup, AddOcclusionShapeIfVisible, EndGroup: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// NiFrustumPlanes, BSOcclusionShape, BSOcclusionPlane, TestBaseVisibility2, BSCullingProcess virtual slots, NiTPointerList, NiTListItem, next, prev, element: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// MemoryContextScope, g_memoryContext, g_portalScratchFrustum, BSScrapArray, BSTArrayAllocatorFunctor, queue operations and partial layouts: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -45,11 +46,14 @@ class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
+    // Initialize an empty scrap array allocator.
     BSScrapArrayAllocator() : heap(nullptr), buffer(nullptr), capacity(0) {}
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
     void Deallocate();
+    // Return the scrap heap buffer pointer.
     void* QBuffer() { return buffer; }
+    // Return the allocated element capacity.
     std::uint32_t QAllocSize() const { return capacity; }
 
     ScrapHeap* heap;
@@ -61,13 +65,18 @@ template <class A>
 struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
 public:
+    // Bind the allocator adapter to a backing allocator instance.
     BSTArrayAllocatorFunctor(A* a_allocator) : pAllocator(a_allocator) {}
+    // Destroy the allocator functor.
     virtual ~BSTArrayAllocatorFunctor() {}
+    // Forward initial buffer allocation.
     virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const { return pAllocator->Allocate(a_count, a_itemSize); }
+    // Forward buffer reallocation.
     virtual bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const
     {
         return pAllocator->Reallocate(a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_itemSize);
     }
+    // Forward buffer deallocation.
     virtual void Deallocate() const { pAllocator->Deallocate(); }
 
     A* pAllocator;
@@ -78,16 +87,21 @@ class BSTArray : public A, public BSTArrayBase
 {
 public:
     BSTArray() = default;
+    // Destroy all array elements and free the scrap buffer.
     ~BSTArray() { Clear(true); }
 
+    // Access an element by zero-based index.
     T& operator[](std::uint32_t a_index) { return static_cast<T*>(A::QBuffer())[a_index]; }
+    // Return the allocated element capacity.
     std::uint32_t QAllocSize() const { return A::QAllocSize(); }
 
+    // Append one uninitialized element slot and return its index.
     std::uint32_t AddUninitialized()
     {
         return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<A>(this), QAllocSize(), sizeof(T));
     }
 
+    // Append a copy of a_item at the end of the array.
     std::uint32_t Add(const T& a_item)
     {
         std::uint32_t index = AddUninitialized();
@@ -98,6 +112,7 @@ public:
         return index;
     }
 
+    // Remove and return the first element, shifting remaining entries forward.
     T PopFront()
     {
         T item = (*this)[0];
@@ -110,6 +125,7 @@ public:
         return item;
     }
 
+    // Destroy all array elements and optionally release the buffer.
     void Clear(bool a_free)
     {
         if (A::QBuffer()) {
@@ -135,7 +151,9 @@ extern __declspec(thread) std::uint32_t g_memoryContext;
 class MemoryContextScope
 {
 public:
+    // Save the current thread memory context and install a_value.
     explicit MemoryContextScope(std::uint32_t a_value) : saved(g_memoryContext) { g_memoryContext = a_value; }
+    // Restore the saved thread memory context.
     ~MemoryContextScope() { g_memoryContext = saved; }
 
 private:
@@ -154,6 +172,7 @@ template <class T>
 class NiTPointerList
 {
 public:
+    // Return the current list element and advance a_pos to the next node.
     T& GetNext(NiTListItem<T>*& a_pos) const
     {
         T& elem = a_pos->element;
@@ -174,6 +193,7 @@ class BSPortalSharedNode : public NiNode {};
 template <class T>
 struct NiPointer {
     T* _ptr;
+    // Implicitly convert to the underlying raw pointer.
     operator T*() const { return _ptr; }
 };
 class BSOcclusionShape;

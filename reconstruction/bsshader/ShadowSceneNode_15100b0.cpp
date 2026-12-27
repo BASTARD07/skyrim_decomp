@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, FNV and Fallout 3 sibling helpers, and the pinned image listing).
 // Code origin: reconstruction from the listing, based on the earlier visibility traversal draft.
+// Adapted bodies: PropagateRoomVisibility, PortalViableEdgeMask from the project draft at 7fb18d0f, drafts/sse-steam-1-7-104/15100b0.cpp (MIT); container/scope helpers credited in ShadowSceneNode_15100b0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x15100b0 ShadowSceneNode::PropagateRoomVisibility
-// Adapted bodies: PropagateRoomVisibility, PortalViableEdgeMask from the project draft at 7fb18d0f, drafts/sse-steam-1-7-104/15100b0.cpp (MIT).
 // PropagateRoomVisibility: CRASHLOGGER_PDB(59818@2026.10.24)
 // PortalViableEdgeMask, accumulated: GUESS(low)
 #include "ShadowSceneNode_15100b0.h"
@@ -18,7 +18,7 @@ static inline std::uint32_t PortalViableEdgeMask(const BSPortal* a_portal)
 void ShadowSceneNode::PropagateRoomVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_process, NiFrustumPlanes* a_planes, bool a_flag, bool a_bypassCompound)
 {
     MemoryContextScope scope(0x20);
-    // The two cleanup actions call distinct destructors. The unused array's element type is inferred.
+    // NOTE: original constructs and destroys this unused scrap array alongside queue (R36).
     BSScrapArray<BSPortal*> accumulated;
     BSScrapArray<BSMultiBoundRoom*> queue;
     NiCamera* camera = a_process->camera;
