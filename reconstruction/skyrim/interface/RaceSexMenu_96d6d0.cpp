@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h) and RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h)
+// Adapted bodies: RaceMenuArray::Iterator, RaceMenuArray::Clear and the tint lookup of TESRace, all in the header; the line above names the merged units
 // 0x96d6d0 RaceSexMenu::LoadSliders
 // 0x9713a0 RaceSexMenu::GetTintValues
 // CI hash: 0x96d6d0 ?LoadSliders@RaceSexMenu@@QEAAXPEAVTESNPC@@_N@Z
