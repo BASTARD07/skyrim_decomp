@@ -26368,6 +26368,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsscript/Script_3319e0` | `Function3319e0` (GUESS) | `sse-steam-1-7-104` / `0x3319e0` / 235 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x3319e0.json` | matched | full | - |
 | `bsscript/Script_331ae0` | `Function331ae0` (GUESS) | `sse-steam-1-7-104` / `0x331ae0` / 99 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x331ae0.json` | matched | full | - |
 | `bsscript/Script_331b50` | `Function331b50` (GUESS) | `sse-steam-1-7-104` / `0x331b50` / 176 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x331b50.json` | matched | full | - |
+| `skyrim_shared/conditions/Script_331c10` | `Function331c10` (GUESS) | `sse-steam-1-7-104` / `0x331c10` / 214 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x331c10.json` | matched | full | - |
+| `skyrim_shared/conditions/Script_331cf0` | `Function331cf0` (GUESS) | `sse-steam-1-7-104` / `0x331cf0` / 208 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x331cf0.json` | matched | full | - |
 | `skyrim_shared/conditions/ConditionFunctions_331dd0` | `Function331dd0` (GUESS) | `sse-steam-1-7-104` / `0x331dd0` / 261 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x331dd0.json` | matched | full | - |
 | `bsscript/ConditionFunctions_332000` | `Function332000` (GUESS) | `sse-steam-1-7-104` / `0x332000` / 127 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x332000.json` | matched | full | - |
 | `unmapped/support/Obj332090` | `Function332090` (GUESS) | `sse-steam-1-7-104` / `0x332090` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x332090.json` | matched | full | - |
