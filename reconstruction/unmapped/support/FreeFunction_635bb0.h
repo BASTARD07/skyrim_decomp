@@ -1,0 +1,53 @@
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Function635bb0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// FileEntry_635bb0, FileList_635bb0, path, total, compare, a, b, left, right, list, name, first, second, entry, firstNode, inserted, node, previous: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// unk00, files: GUESS(low); names chosen here
+// BSSimpleList: from bscore/BSSimpleList.h, labelled there
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+#include "bscore/BSSimpleList.h"
+#include "bscore/MemoryManager.h"
+
+// An entry with a name and two numbers.
+struct FileEntry_635bb0
+{
+    // Gives the sum of the two numbers.
+    std::uint32_t total() const
+    {
+        return first + second;
+    }
+    // Gives -1 when the first entry has the larger sum, 1 when it has the smaller one and 0 when both are equal.
+    static int compare(const FileEntry_635bb0& a, const FileEntry_635bb0& b)
+    {
+        const std::uint32_t left = a.total();
+        const std::uint32_t right = b.total();
+        if (left > right) {
+            return -1;
+        }
+        return left < right;
+    }
+
+    char          path[260];  // 00
+    std::uint32_t first;      // 104
+    std::uint32_t second;     // 108
+};
+static_assert(sizeof(FileEntry_635bb0) == 0x10C, "FileEntry_635bb0 size");
+
+// The object that holds the list of entries.
+struct FileList_635bb0
+{
+    std::uint8_t                    unk00[0x20];  // 00
+    BSSimpleList<FileEntry_635bb0*> files;        // 20
+};
+static_assert(offsetof(FileList_635bb0, files) == 0x20, "FileList_635bb0::files offset");
+
+// Adds an entry made of the name and the two numbers to the list: it goes into the first empty node; otherwise before the first node whose
+// sum of numbers is not above its own, or at the end of the list when every node's sum is above it.
+void Function635bb0(FileList_635bb0* list, const char* name, std::uint32_t first, std::uint32_t second);
