@@ -1,8 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; declarations from GrowthAllocator.h and NullCheckedLogForwarders.h).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; unmapped/support/FixedVector_1404890.h and unmapped/support/FixedVector_139e5c0.h, whose class this is; declarations from GrowthAllocator.h and NullCheckedLogForwarders.h; momusdigital/f4_decomp@ac7151ed as named by the origin check, not opened).
 // Code origin: adapted from the merged unmapped/support/FixedVector_1404890.h and unmapped/support/FixedVector_139e5c0.h, with the kind of list that may not grow; checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_f_o2.cpp:833, src/f4staging/f4blk_142580000_a_o2.cpp:981 and src/f4staging/f4blk_142690000_2_gs.cpp:53 resemble ~FixedVector, capacity and reserve (not opened while drafting; nothing was adapted from them; CC0-1.0)
 // bnet::impl::FixedVector: EXE_RTTI; the type names of the lists of legal documents give the item type, the number of places, two numbers (1 and 1) and the allocator
-// CanGrow, Unknown2: GUESS(low); one of the two numbers is taken for the choice between the two kinds of list. bnet::impl::FixedString has the same two behind its size, and the one text whose type name is known, with 1 and 1, is as large as a text with a heap block
+// CanGrow, Unknown2: GUESS(low); one of the two numbers is taken for the choice between the two kinds of list. bnet::impl::FixedString has the same two behind its size, and its text of 2,048 characters, whose type name has 1 and 1, is as large as a text with a heap block
 // NoHeap, Heap: GUESS(low) STANDIN
 // T, N, Allocator, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, push_back, clear, begin, end, empty, size, data, reserve, capacity, item, a_capacity, newCount, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low); as in FixedVector_1404890.h or as in the standard library
 // Adapted bodies: warnCapacityExceeded, local, destroyLocal, moveToHeap and push_back, from FixedVector in unmapped/support/FixedVector_1404890.h; clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h.
@@ -56,7 +57,7 @@ public:
 // Keeps up to N items in place. There are two kinds of list, and CanGrow tells them apart.
 // When one more item is added to a list that may grow, all items move to a vector, which holds them from then on.
 // A list that may not grow leaves the item out. It has no vector and begins with its count.
-// The merged class of this name in FixedVector_1404890.h is the list that may grow, with the vector as its first member.
+// The merged class of this name in unmapped/support/FixedVector_1404890.h is the list that may grow, with the vector as its first member.
 template <class T, std::size_t N, int CanGrow, int Unknown2, class Allocator>
 class FixedVector : private std::conditional<CanGrow != 0, std::vector<T, Allocator>, NoHeap<T>>::type
 {
