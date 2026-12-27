@@ -4,6 +4,7 @@
 // EdgeRecord1110890, EdgeItem1110890, SetEmpty1110890, Append1110890, AppendObject1110890, key, items, ids, unk00, unk08, unk10, unk28, unk2C, unk30, unk31, unk32, a_key, a_item, a_id, a_array, a_value, a_object: GUESS(low) STANDIN
 // kDontDeallocFlag1110890: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkArray::kDontDeallocFlag there
 // hkArray, hkArrayUtil, hkContainerHeapAllocator: from their headers in bshavok, labelled there
+// ClearArray, a_other, capacity: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -60,6 +61,28 @@ inline void AppendObject1110890(hkArray<T>& a_array, const T& a_object)
 struct EdgeRecord1110890
 {
     EdgeRecord1110890(std::int32_t a_key, const EdgeItem1110890& a_item, std::int32_t a_id);  // compared: 0x1110890
+
+    EdgeRecord1110890(const EdgeRecord1110890& a_other);
+
+    // Free the array's owned storage and restore the empty state.
+    template <class T>
+    static void ClearArray(hkArray<T>& a_array)
+    {
+        a_array._size = 0;
+        if (a_array._capacityAndFlags >= 0) {
+            const int capacity = a_array._capacityAndFlags & hkArrayUtil::kCapacityMask;
+            hkContainerHeapAllocator::getAllocator().BufFree(a_array._data, capacity * sizeof(T));
+        }
+        a_array._data = nullptr;
+        a_array._capacityAndFlags = kDontDeallocFlag1110890;
+    }
+
+    // The record owns the storage of its two arrays.
+    ~EdgeRecord1110890()
+    {
+        ClearArray(ids);
+        ClearArray(items);
+    }
 
     std::int32_t             key;     // 00
     hkArray<EdgeItem1110890> items;   // 08
