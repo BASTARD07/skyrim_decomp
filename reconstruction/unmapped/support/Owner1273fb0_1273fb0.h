@@ -5,6 +5,7 @@
 // element, last: GUESS(low) STANDIN; placeholder names
 // Item1403f10: from unmapped/support/Item1403f10.h, labelled there
 // Allocator3356368, Allocator3356368::acquire, Allocator3356368::release, g_allocator3356368: from unmapped/support/Allocator3356368.h, labelled there
+// DestroyAt, T, a_object: GUESS(low)
 // Adapted bodies: Owner1273fb0::Clear, from unit 0x1273de0 (unmapped/support/Owner1273de0_1273de0).
 #pragma once
 
@@ -13,6 +14,15 @@
 
 #include "Allocator3356368.h"
 #include "Item1403f10.h"
+
+// Destroys an object in place; does nothing without one.
+template <class T>
+inline void DestroyAt(T* a_object)
+{
+    if (a_object) {
+        a_object->~T();
+    }
+}
 
 class Owner1273fb0
 {

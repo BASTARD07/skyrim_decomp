@@ -14,12 +14,9 @@ void Owner1273de0::Clear()
     if (element) {
         Element13f2d00* const last = end;
         if (element != last) {
-            do {
-                if (element) {
-                    element->Release126fe60(0);
-                }
-                ++element;
-            } while (element != last);
+            for (; element != last; ++element) {
+                DestroyAt(element);
+            }
             element = begin;
         }
         if (g_allocator3356368.acquire && g_allocator3356368.release) {
