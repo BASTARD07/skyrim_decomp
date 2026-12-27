@@ -4,6 +4,7 @@
 // 0x604de0 LocalizedText_1792af0::LocalizedText_1792af0
 // CI hash: 0x604de0 ??0LocalizedText_1792af0@@QEAA@PEBD0000000000@Z
 // Adapted bodies: none.
+// key: GUESS(low)
 // a_file, a_title, a_key0, a_key3, a_key6, unk00, unk28, unk50, unk78, unk88: from unmapped/support/LocalizedText_1792af0.h, labelled there
 // TextTarget_125ac30: from unmapped/support/TextTarget_125ac30.h, labelled there
 #include "LocalizedText_1792af0_604de0.h"
