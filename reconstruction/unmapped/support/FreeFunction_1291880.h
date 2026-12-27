@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Function1291880, State_1291880, FixedText_1291880,  buffer, data, length, capacity, kCapacity, Set, a_text, a_count, needed, size, a_state, a_output, a_lock, text, ready, unk39, lock, LockGuard_1291880, EnterLock_1291880, LeaveLock_1291880, CopyText_10c240, Rebuild_12915e0, g_emptyText_1291880: GUESS(low)
 // a_capacity, a_destination, a_source: GUESS(low) STANDIN; placeholder names
+// clearGuard, guard, refreshGuard: GUESS(low)
 #pragma once
 
 #include <cstddef>

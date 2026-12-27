@@ -5,6 +5,7 @@
 // Function864dd0, RefObj_864dd0, SmartPtr_864dd0, HashMap_864dd0, Tail_864dd0, SaveBuffer_864dd0, Owner_864dd0: GUESS(low)
 // a_buf, a_count, a_end, a_entry, a_flags, a_iter, a_key, a_last, a_rhs, a_self, a_val, a_value, count, found, incoming, it, key, old, table, val: GUESS(low) STANDIN; placeholder names
 // refCount, ptr, unk00, capacity, freeCount, unk0C, unk10, unk18, entries, Entry, first, second, next, Iterator, entry, last, map08, unk30, tail38: GUESS(low)
+// Begin, Count, DecRefCount, Destroy, End, FirstUsedEntry, GetAt, IncRefCount, IsEmpty, Save, Slot00, WriteCount, WriteKey, WriteValue: GUESS(low)
 #pragma once
 
 #include <cstddef>
