@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0b64dc754cdb5073bd8f822d35ff800938ea44e5a8a7d20543a8a1ba0ceefc18.json",
+  "versions": [
+    {
+      "sha256": "0b64dc754cdb5073bd8f822d35ff800938ea44e5a8a7d20543a8a1ba0ceefc18",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function75eb40@PlayerCharacter@@UEAA?AW4BSEventNotifyControl@@PEBUMenuOpenCloseEvent@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings75eb40@@EA",
+        "?Function687cd0@Actor@@QEAAX_N@Z",
+        "?g_playerCamera31a5478@@3PEAVPlayerCamera75eb40@@EA",
+        "?SetAllowAutoVanityMode@PlayerCamera75eb40@@QEAAX_N@Z",
+        "?g_controlMap31a5690@@3PEAVControlMap75eb40@@EA",
+        "?Functioncefaa0@ControlMap75eb40@@QEAAXI_N0@Z",
+        "?Function700d80@ActorProcess75eb40@@QEAAX_N@Z",
+        "?g_ui219e5c0@@3PEAVUI75eb40@@EA",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
