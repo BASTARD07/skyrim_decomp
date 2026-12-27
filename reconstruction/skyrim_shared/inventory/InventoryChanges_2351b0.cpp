@@ -82,8 +82,8 @@ InventoryEntryData* InventoryChanges::GetWorstAmmo(bool a_bolts)
             result->extraLists = lists;
             lists->AddHead(found->extraLists->m_item);
         }
-        // NOTE: original also tests the copied list for an item, though the list is only made when there is one
-        if (!result->extraLists || !result->extraLists->m_item || result->extraLists->m_item->IsExtraDefaultforContainer(true)) {
+        ExtraDataList* const extra = result->GetFirstExtraList();
+        if (!extra || extra->IsExtraDefaultforContainer(true)) {
             const std::int32_t changed = found->countDelta;
             result->countDelta = changed + GetOwnerContainer()->GetItemCount(worst);
         } else {

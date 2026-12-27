@@ -9,6 +9,7 @@
 // ExtraDataList::HasLeveledItem: SYMBOLS(tesv-2013-map); name as in the merged unit skyrim_shared/extradata/ExtraDataList_164840
 // TESContainer::GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/forms/TESContainer
 // InventoryChanges::GetObjectInList: GUESS(low); merged as a function of its own in unmapped/support/FreeFunction_234120.cpp (0x234120)
+// InventoryEntryData::GetFirstExtraList: GUESS(low); the merged unit skyrim_shared/actors/Actor_6ca170.h has the same accessor
 // BSSimpleList, MemoryManager, AutoMemContext, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, m_item, m_pkNext, Instance, handle: from the headers of the same names in bscore/ and skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
 // TESAmmo::IsBoltAmmo, TESAmmo::kAmmoFormType, TESAmmo::kNonBoltBit, TESAmmo::IsKind, InventoryChanges::GetOwnerContainer, ExtraDataList::IsExtraDefaultforContainer, ContainerOf, a_leveled: GUESS(low)
 // ObjectRefHandle: GUESS(low); the community headers have this name as an alias of BSPointerHandle<TESObjectREFR>
@@ -106,6 +107,8 @@ public:
 
     // An entry for nothing yet.
     InventoryEntryData() : object(nullptr), extraLists(nullptr), countDelta(0) {}
+    // The first set of extra data of the entry, or nothing if it has none.
+    ExtraDataList* GetFirstExtraList() const { return extraLists ? extraLists->m_item : nullptr; }
 
     TESBoundObject*               object;      // 00
     BSSimpleList<ExtraDataList*>* extraLists;  // 08
