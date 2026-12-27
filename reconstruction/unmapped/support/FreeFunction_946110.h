@@ -5,7 +5,7 @@
 // Function940d00: from skyrim/interface/InventoryMenu_9457b0.h, labelled there
 // InventoryEntryData: from skyrim_shared/inventory/InventoryEntryData_9457b0.h, labelled there
 // ItemList_913fe0, InventoryChanges_913fe0, InventoryEntry_913fe0, EntryArray_913fe0, Handle_913fe0, ListItem_913fe0, SetupEntry_913fe0, g_nullHandle_913fe0: from unmapped/support/FreeFunction_913fe0.h, labelled there
-// a_arg, a_changes, a_entry, a_list, entries, handle, it, item, rawHandle: GUESS(low) STANDIN; placeholder names
+// a_arg, a_changes, a_list, entries, handle, it, item, rawHandle: GUESS(low) STANDIN; placeholder names
 // AddItem, CollectEntries, CreateRefHandle, begin, end, owner, value, unk18: from unmapped/support/FreeFunction_913fe0.h, labelled there
 #pragma once
 

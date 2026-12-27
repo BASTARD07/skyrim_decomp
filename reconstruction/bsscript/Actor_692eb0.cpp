@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x692eb0 Actor::SetRotationX
 // 0x693050 PlayerCharacter::ModifyRotationX
+// CI hash: 0x692eb0 ?SetRotationX@Actor@@QEAAXM@Z
 // CI hash: 0x693050 ?ModifyRotationX@PlayerCharacter@@QEAAXM@Z
 // Adapted bodies: Actor::SetRotationX
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:850
