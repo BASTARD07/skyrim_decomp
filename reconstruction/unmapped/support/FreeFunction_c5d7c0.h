@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417c0000_d_o2.cpp:408
-// Adapted bodies: Functionc5d7c0, from src/f4staging/f4blk_1417c0000_d_o2.cpp (0x1417cda10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Object_c5d7c0::Object_c5d7c0, from src/f4staging/f4blk_1417c0000_d_o2.cpp (0x1417cda10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Object_c5d7c0::Object_c5d7c0: GUESS(low); the constructor is our own reading, the body is adapted, see the .cpp
 // apArg2, apArg3, apArg4: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Object2_c5d7c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
