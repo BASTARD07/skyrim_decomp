@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and project headers with community declarations and symbol labels).
+// Source exposure: mixed (the pinned image listing and project headers with community declarations and symbol labels; through unmapped/support/FreeFunction_eb30b0.h, the sources it names).
 // Code origin: adapted from 0xeb30b0 (reconstruction/unmapped/support/FreeFunction_eb30b0.cpp), with the archive lookup's flags taken from a fourth parameter.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xeb31f0 OpenFileEb31f0
