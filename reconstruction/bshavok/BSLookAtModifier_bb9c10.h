@@ -1,17 +1,15 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkbNode_b06940.h and hkArray.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkbNode_b06940.h and the headers it includes, the sources named there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the merged twin 0xbb8750 (bshavok/BSLimbIKModifier_bb8750.cpp) and written from the pinned image listing.
 // BSLookAtModifier: EXE_RTTI
 // unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA4, unkA8, unkB0, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); offsets and sizes are from the image
-// hkbModifier: from bshavok/hkbNode_b06940.h, labelled there
-// hkArray: from bshavok/hkArray.h, labelled there
+// hkbModifier, hkArray: from bshavok/hkbNode_b06940.h and the headers it includes, labelled there
 // Adapted bodies: the form of the constructor, from the merged unit 0xbb8750 (bshavok/BSLimbIKModifier_bb8750.cpp); none other
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkArray.h"
 #include "hkbNode_b06940.h"
 
 class BSLookAtModifier : public hkbModifier
