@@ -4,6 +4,8 @@
 // append: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_string, m_storage: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged hkStringBuf_aad370.h
 // ChompEnd, Printf, AppendTo, AppendMemberName, a_type, a_size, a_text, a_length, a_format, a_count, a_chars, a_offsets, a_name, a_index, a_baseName: GUESS(low)
+// g_fmtInt_19bf190: from bshavok/FreeFunction_ac06f0.h, labelled there
+// g_name19bffd8, g_name19bffdc: GUESS(low); texts named by address
 // hkStringBuf: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
 // hkTrackerTypeLayout, hkTrackerLayoutCalculator, hkTrackerMember, hkTrackerArray, SizeOf, ExpandOne, getLayout, calcMembers, _calcMemberNames: from the included headers, labelled there
 #pragma once
@@ -34,6 +36,7 @@ static_assert(sizeof(hkStringBuf) == 0x90, "hkStringBuf size");
 // Adds the name of a member, or its number when it has none, to a name path.
 void AppendMemberName(const char* a_name, std::int32_t a_index, hkStringBuf& a_baseName);  // callee at 0xac46b0, merged as Functionac46b0
 
+// The texts that the name walk puts around the number of an array element: before it, the format of the number, and after it.
 extern const char g_name19bffd8[];
-extern const char g_name19bf190[];
+extern const char g_fmtInt_19bf190[];  // as in bshavok/FreeFunction_ac06f0.h
 extern const char g_name19bffdc[];

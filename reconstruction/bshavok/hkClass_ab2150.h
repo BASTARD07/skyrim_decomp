@@ -29,7 +29,7 @@ public:
 
     void Write16(std::uint16_t a_value);                    // callee at 0xab7970, merged as hkOArchive::sub_1409DB9D0
     void Write32(std::uint32_t a_value);                    // callee at 0xab79d0, merged as hkOArchive::sub_1409DBA30
-    void WriteRaw(const void* a_data, std::int32_t a_size);  // callee at 0xab7e30
+    void WriteRaw(const void* a_data, std::int32_t a_size);  // callee at 0xab7e30, merged as Ownerab7e30::Functionab7e30
 
     std::uint16_t   memSizeAndFlags;  // 08
     std::int16_t    referenceCount;   // 0A
@@ -88,8 +88,8 @@ public:
 
     static hkClassMemberTypeProperties* getClassMemberTypeProperties(std::int32_t a_index);  // callee at 0xab1570
 
-    const hkClass*     getClass() const;      // callee at 0xab1040
-    const hkClassEnum& getEnumClass() const;  // callee at 0xab1050
+    const hkClass*     getClass() const;      // callee at 0xab1040, merged as FieldLeafab1040::Read
+    const hkClassEnum& getEnumClass() const;  // callee at 0xab1050, merged as FieldLeafab1050::Read
 
     // Whether the member names the class of what it holds.
     bool hasClass() const { return m_class != nullptr; }

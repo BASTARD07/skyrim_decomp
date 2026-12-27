@@ -17,13 +17,13 @@ void hkgpConvexHull::getSupportingVertex(const hkVector4f& a_direction, hkVector
     hkgpConvexHullImpl* data = impl;
     if (data->m_transposed._size == 0) {
         hkOwningArray<hkVector4f> vertices;
-        const std::int32_t numVertices = data->m_mesh.m_vertices.m_numUsed;
+        const std::int32_t numVertices = data->m_vertices.m_numUsed;
         vertices.Reserve(numVertices);
         hkVector4f* destination = vertices._data;
         vertices._size += numVertices;
-        for (const hkgpConvexHullImpl::Vertex* corner = data->m_mesh.m_vertices.m_used; corner; corner = corner->m_next) {
+        for (const hkgpConvexHullImpl::Vertex* corner = data->m_vertices.m_used; corner; corner = corner->m_next) {
             // the four numbers of a corner are copied as one vector
-            _mm_store_ps((destination++)->m_quad.m128_f32, corner->m_source.m_quad);
+            _mm_store_ps((destination++)->m_quad.m128_f32, corner->m_pos.m_quad);
         }
         hkGeometryProcessing::buildTransposedArray(vertices, data->m_transposed);
     }
