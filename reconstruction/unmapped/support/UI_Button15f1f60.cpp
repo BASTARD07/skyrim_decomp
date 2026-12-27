@@ -20,14 +20,14 @@ void UI_Button15f1f60::SetState(std::int32_t a_state)
         }
     } else if (a_state == kState_Focused) {
         if (label) {
-            label->ApplyColor(textColor);
+            label->SetColor(textColor);
         }
         if (icon) {
             SetIconColor(focusColor);
         }
     } else if (a_state == kState_Off) {
         if (label) {
-            label->ApplyColor(kOffColor);
+            label->SetColor(kOffColor);
         }
         if (icon) {
             icon->red = kOffShade;

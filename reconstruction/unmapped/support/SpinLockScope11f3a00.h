@@ -15,8 +15,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_millisecon
 class SpinLockScope11f3a00
 {
 public:
-    // noexcept: the state map at 0x11f3a00 has no entry for acquiring the lock.
-    explicit SpinLockScope11f3a00(SpinLock6437f0& a_lock) noexcept : lock(&a_lock) { lock->Lock(); }
+    explicit SpinLockScope11f3a00(SpinLock6437f0& a_lock) : lock(&a_lock) { lock->Lock(); }
     ~SpinLockScope11f3a00()
     {
         if (lock) {

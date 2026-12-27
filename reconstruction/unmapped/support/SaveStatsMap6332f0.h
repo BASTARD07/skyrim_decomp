@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// FreeTable_eaca30, T, SimpleList6332f0, DeleteItems, node, item, next, FormStats6332f0, unk00, FileStats6332f0, FormStatsList6332f0, MapItem6332f0, key, value, MapBase6332f0, RemoveAll, KeyToHashIndex, IsKeysEqual, SetValue, ClearValue, NewItem, DeleteItem, GetFirst, i, hashSize, table, GetNext, a_value, a_position, first, count, Map6332f0, StatsFile6332f0, SaveStatsMap6332f0, files, file, unk38: GUESS(low) STANDIN
+// FreeTable_eaca30, T, SimpleList6332f0, DeleteItems, node, item, next, FormStats6332f0, unk00, FileStats6332f0, FormStatsList6332f0, MapItem6332f0, key, value, MapBase6332f0, RemoveAll, BucketFor, Slot02, Slot03, Slot04, Slot05, Slot06, GetFirst, i, hashSize, table, GetNext, a_value, a_position, first, count, Map6332f0, StatsFile6332f0, SaveStatsMap6332f0, files, file, unk38: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -62,12 +62,12 @@ public:
         RemoveAll();
         FreeTable_eaca30(table);
     }
-    virtual std::uint32_t KeyToHashIndex(std::uint32_t a_key) const;                                     // 01
-    virtual bool          IsKeysEqual(std::uint32_t a_key1, std::uint32_t a_key2) const;                 // 02
-    virtual void          SetValue(MapItem6332f0* a_item, std::uint32_t a_key, FormStatsList6332f0* a_value);  // 03
-    virtual void          ClearValue(MapItem6332f0* a_item);                                             // 04
-    virtual MapItem6332f0* NewItem() = 0;                                                                // 05
-    virtual void          DeleteItem(MapItem6332f0* a_item) = 0;                                         // 06
+    virtual std::uint32_t BucketFor(std::uint32_t a_key) const;  // 01
+    virtual void Slot02();                                      // 02
+    virtual void Slot03();                                      // 03
+    virtual void Slot04();                                      // 04
+    virtual void Slot05() = 0;                                  // 05
+    virtual void Slot06() = 0;                                  // 06
 
     void RemoveAll();  // callee at 0x6372b0
 
@@ -91,7 +91,7 @@ public:
             a_position = item->next;
             return;
         }
-        for (std::uint32_t i = KeyToHashIndex(item->key) + 1; i < hashSize; ++i) {
+        for (std::uint32_t i = BucketFor(item->key) + 1; i < hashSize; ++i) {
             MapItem6332f0* const first = table[i];
             if (first) {
                 a_position = first;
@@ -106,13 +106,13 @@ public:
     std::uint32_t   count;     // 18
 };
 
-// The map with its own way to make entries.
+// A concrete map. Signatures of the two unused overrides are unknown.
 class Map6332f0 : public MapBase6332f0
 {
 public:
-    ~Map6332f0() override { RemoveAll(); }        // 00
-    MapItem6332f0* NewItem() override;                // 05
-    void           DeleteItem(MapItem6332f0* a_item) override;  // 06
+    ~Map6332f0() override { RemoveAll(); }  // 00
+    void Slot05() override;                // 05
+    void Slot06() override;                // 06
 };
 
 // The file the numbers are written to.

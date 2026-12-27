@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UI_Button15f1f60, SetState, SetIconColor, a_state, a_color, State, kState_Ready, kState_Focused, kState_Off, kOffColor, kOffShade, unk58, state, label, icon, unk78, textColor, readyColor, focusColor, greyColor: GUESS(low) STANDIN; taken to be UI_Button3, whose merged header has no function for the icon's colour
-// ButtonLabel15f1f60, SetColor, ApplyColor, unk58, color, unk9C, shape: GUESS(low) STANDIN; taken to be UI_Text, whose merged header has the colour as four bytes
+// ButtonLabel15f1f60, SetColor, unk58, color, unk9C, shape: GUESS(low) STANDIN; taken to be UI_Text, whose merged header has the colour as four bytes
 // UIShapeRef, UI_image, UI_element: from the included headers, labelled there
 // Adapted bodies: UIShapeRef::operator=, through UI_Text.h, treated as adapted: shaped like GPtr::operator= (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:110, MIT)
 #pragma once
@@ -24,9 +24,6 @@ public:
             color = a_color;
         }
     }
-
-    // Does the same as SetColor. The original has it both as a call and written out.
-    void ApplyColor(std::uint32_t a_color);  // callee at 0x15f51f0
 
     std::uint8_t  unk58[0x40];  // 58
     std::uint32_t color;        // 98

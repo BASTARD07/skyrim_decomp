@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function8dbba0, Place8dbba0, Position8dbba0, LoadPosition2a10c0, g_zeroPoint331c458, location, form, unk18, a_places, a_buffer, a_*: GUESS(low) STANDIN
+// Function8dbba0, Place8dbba0, Position8dbba0, LoadPosition2a10c0, g_zeroPoint331c458, location, space, unk18, a_places, a_buffer, a_*: GUESS(low) STANDIN
 // BGSLoadGameBuffer, LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
 // LoadVariable: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, NiPoint3: from bscore/BSTArray_ce0a20.h and gamebryo/nimain/NiPoint3_2dfa60.h, labelled there

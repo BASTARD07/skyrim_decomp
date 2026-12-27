@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community headers and permitted sibling sources through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LoadBuffer533880, LoadDataEndian, LoadCount, StoryEvent533880, LoadGame, id, index, members, g_nextEvent32043a8, EventOwner533880, LoadEvents, unk00, events: GUESS(low) STANDIN
+// LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; name from BGSLoadGameBuffer.h
+// LoadBuffer533880, LoadCount, StoryEvent533880, LoadGame, id, index, members, g_nextEvent32043a8, EventOwner533880, LoadEvents, unk00, events: GUESS(low) STANDIN
 // Types from the included project headers are labelled there.
 #pragma once
 

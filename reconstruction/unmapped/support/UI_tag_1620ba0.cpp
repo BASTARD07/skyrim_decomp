@@ -8,7 +8,7 @@
 #include "UI_tag_1620ba0.h"
 
 // Measures the width of whichever of the two strings the label displays.
-static float MeasureWidth(UI_Text* a_text)
+static inline float MeasureWidth(UI_Text* a_text)
 {
     const float width = a_text->bounds.Width();
     if (a_text->useAltLabel) {
@@ -20,7 +20,7 @@ static float MeasureWidth(UI_Text* a_text)
 }
 
 // Measures the height of whichever of the two strings the label displays.
-static float MeasureHeight(UI_Text* a_text)
+static inline float MeasureHeight(UI_Text* a_text)
 {
     const float width = a_text->bounds.Width();
     if (a_text->useAltLabel) {
