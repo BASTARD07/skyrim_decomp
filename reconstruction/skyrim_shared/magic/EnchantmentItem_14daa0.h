@@ -8,6 +8,14 @@
 #include <cstdint>
 #include <cstddef>
 
+struct Field90
+{
+    std::int32_t value;
+    Field90(std::int32_t a_value) : value(a_value) {}
+    Field90& operator=(std::int32_t a_value) { value = a_value; return *this; }
+};
+
+
 void Forward_1500b0(void* a_this);
 
 class TESForm
@@ -79,7 +87,7 @@ public:
     std::uint64_t unk78;  // 78
     std::uint64_t unk80;  // 80
     std::uint64_t unk88;  // 88
-    std::int32_t field90;          // 90
+    Field90 field90;               // 90
     std::int32_t field94;          // 94
     std::int32_t field98;          // 98
     std::int32_t field9c;          // 9c
