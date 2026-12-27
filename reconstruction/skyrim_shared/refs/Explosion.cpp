@@ -6,7 +6,24 @@
 // 0x7e5720 Explosion::FinishLoadGame
 // 0x64cea0 Explosion::SetActorCause
 // 0x7e9ca0 Explosion::~Explosion
+// 0x7e53d0 Explosion::LoadGame
+// CI hash: 0x7e53d0 ?LoadGame@Explosion@@UEAAXPEAVBGSLoadFormBuffer@@@Z
+// kExplosionLoadContext, ReadWeapon, a_buffer, a_buf, formID, causeID, hasCaster, context: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "Explosion.h"
+
+#include "../../bscore/AutoMemContext.h"
+
+// The allocation context while the record of an explosion is read.
+constexpr std::uint32_t kExplosionLoadContext = 0x60;
+
+// Reads a saved form identifier and returns the weapon it names now; null when it names none.
+inline TESObjectWEAP* ReadWeapon(BGSLoadGameBuffer* a_buffer)
+{
+    std::uint32_t formID = 0;
+    ReadSavedFormID637ab0(a_buffer, formID);
+    return dynamic_cast<TESObjectWEAP*>(LookupByID1e5860(formID));
+}
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
 // deleting destructor that is compared (cookbook rule 14).
@@ -53,4 +70,44 @@ void Explosion::SetActorCause(ActorCause* a_cause)
 void* Explosion::GetActorCause() const
 {
     return cause108;
+}
+
+// RVA 0x7e53d0, 765 bytes, Explosion::LoadGame.
+// Reads the state of an explosion from a saved game, after the part that every reference has.
+void Explosion::LoadGame(BGSLoadFormBuffer* a_buf)
+{
+    AutoMemContext context(kExplosionLoadContext);
+    TESObjectREFR::LoadGame(a_buf);
+    a_buf->LoadDataEndian(&hitKeyTime, sizeof(hitKeyTime), sizeof(hitKeyTime));
+    a_buf->LoadDataEndian(&radius, sizeof(radius), sizeof(radius));
+    a_buf->LoadDataEndian(&unkB4, sizeof(unkB4), sizeof(unkB4));
+    a_buf->LoadDataEndian(&unk0B8, sizeof(unk0B8), sizeof(unk0B8));
+    a_buf->LoadDataEndian(&unk144, sizeof(unk144), sizeof(unk144));
+    a_buf->LoadDataEndian(&unk120, sizeof(unk120), sizeof(unk120));
+    a_buf->LoadDataEndian(&imodRadius, sizeof(imodRadius), sizeof(imodRadius));
+    a_buf->LoadDataEndian(&unk0BC, sizeof(unk0BC), sizeof(unk0BC));
+    a_buf->LoadDataEndian(unk124, sizeof(unk124), sizeof(float));
+    a_buf->LoadDataEndian(unk130, sizeof(unk130), sizeof(float));
+    a_buf->LoadDataEndian(&unk13C, sizeof(unk13C), sizeof(unk13C));
+    LoadReferenceHandle17a940(a_buf, &unk0F8);
+    LoadReferenceHandle17a940(a_buf, &unk0FC);
+    LoadReferenceHandle17a940(a_buf, &unk100);
+    weapon118 = ReadWeapon(a_buf);
+    a_buf->LoadDataEndian(&unk140, sizeof(unk140), sizeof(unk140));
+    std::int32_t causeID = -1;
+    a_buf->LoadDataEndian(&causeID, sizeof(causeID), sizeof(causeID));
+    // The explosion's own version is meant here, so the call names the class.
+    Explosion::SetActorCause(FreeFunction_441fb0(causeID));
+    bool hasCaster = true;
+    a_buf->LoadDataEndian(&hasCaster, sizeof(hasCaster), sizeof(hasCaster));
+    if (hasCaster) {
+        if (!holder110) {
+            holder110 = new ExplosionCasterHolder(this);
+        }
+        holder110->caster.LoadGame(a_buf);
+    }
+    // A positive unk120 sets three of the flag bits; what they stand for is not known.
+    if (unk120 > 0) {
+        unk144 |= 0xE;
+    }
 }

@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 resembles FreeBlock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports ClearArray as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_a_f5.cpp:275 (CC0-1.0); FreeBlock as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 (CC0-1.0)
 // 0x39dbd0 BGSRagdoll::InitializeData
-// BGSRagdoll, Part39e950, Part39e790, Part39e8b0, Part39e820, Part39e940, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1A, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk40, unk058, unk0B0, unk100, unk138, unk170, unk1A8, unk1B0, BSTArray, data, size, MemoryManager, Deallocate, Instance: from BGSRagdoll_39d8d0.h, TESForm_2636c0.h and bscore/MemoryManager.h, labelled there
-// ClearStorage: GUESS(low); BSTArrayHeapAllocator::Free of BSTArray.h, which cannot stand beside TESForm_2636c0.h, whose allocator declares no Free
+// BGSRagdoll, Part39e950, Part39e790, Part39e8b0, Part39e820, Part39e940, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1A, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk40, unk058, unk0B0, unk100, unk138, unk170, unk1A8, unk1B0, BSTArray, BSTArrayHeapAllocator, data, size, MemoryManager, Deallocate, Instance: from BGSRagdoll_39d8d0.h, TESForm_2636c0.h and bscore/MemoryManager.h, labelled there
+// FreeStorage, a_allocator: GUESS(low); the name and form the merged bscore/OwningArray5b6ed0.h gives the callee; its arrays cannot stand beside those of TESForm_2636c0.h
 // ClearArray, Element, FreeBlock, a_array, a_index, a_block, blocks, i: GUESS(low)
 #pragma once
 
@@ -18,13 +18,13 @@
 #include "../../bscore/MemoryManager.h"
 
 // Releases the storage of an array.
-void ClearStorage(BSTArray<void*>* a_array);  // callee at 0xce0ed0
+void FreeStorage(BSTArrayHeapAllocator& a_allocator);  // callee at 0xce0ed0
 
 // An array that owns storage gives it back and counts nothing.
 inline void ClearArray(BSTArray<void*>& a_array)
 {
     if (a_array.data) {
-        ClearStorage(&a_array);
+        FreeStorage(a_array);
         a_array.size = 0;
     }
 }

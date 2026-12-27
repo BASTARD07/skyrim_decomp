@@ -1,12 +1,13 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectREFR: STANDIN EXE_RTTI
 // Explosion::GetMagicCaster, Explosion::FinishLoadGame, Explosion::SetActorCause, Explosion::~Explosion: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // Explosion::FinishLoadGame: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the listing takes no argument beyond this, so the declaration drops the buffer parameter
 // MagicSystem::CastingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicCaster, CastSpellImmediate, FindTouchTarget, RequestCastImpl, StartChargeImpl, StartReadyImpl, StartCastImpl, FinishCastImpl, InterruptCastImpl, SpellCast, CheckCast, GetCasterStatsObject, GetCasterAsActor, GetCasterObjectReference, GetMagicNode, ClearMagicNode, SetCurrentSpellImpl, SelectSpellImpl, DeselectSpellImpl, SetSkipCheckCast, SetCastingTimerForCharge, GetCastingSource, GetIsDualCasting, SetDualCasting, SaveGame, LoadGame, InterruptCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicCaster: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// MagicCaster::~MagicCaster, CastSpellImmediate, FindTouchTarget, RequestCastImpl, StartChargeImpl, StartReadyImpl, StartCastImpl, FinishCastImpl, InterruptCastImpl, SpellCast, CheckCast, GetCasterStatsObject, GetCasterAsActor, GetCasterObjectReference, GetMagicNode, ClearMagicNode, SetCurrentSpellImpl, SelectSpellImpl, DeselectSpellImpl, SetSkipCheckCast, SetCastingTimerForCharge, GetCastingSource, GetIsDualCasting, SetDualCasting, SaveGame, LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its MagicCaster.h lists these functions in this order
 // CannotCastReason, BGSSaveGameBuffer, MagicItem, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as types
 // ExplosionCasterHolder, ExplosionCasterHolder::caster: GUESS(low); the object at the pointer stored at +0x110, with the caster at +0x10
 // ActorCause: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -20,7 +21,9 @@
 // Explosion::unk0B8, unk0BC, unk0C0, unk0F8, unk0FC, unk100, unk104, weapon118, unk120, unk124, unk130, unk13C, unk140, unk144: GUESS(low); the members a save record fills, and the bytes between them
 // ExplosionCasterHolder::ExplosionCasterHolder, ExplosionCasterHolder::operator new, ExplosionCasterHolder::unk00, ExplosionCasterHolder::unk18, a_owner, a_size: GUESS(low)
 // Explosion::hitKeyTime, Explosion::radius, Explosion::imodRadius, Explosion::unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectWEAP: EXE_RTTI
+// TESBoundObject, TESObjectWEAP: STANDIN EXE_RTTI
+// ReadSavedFormID637ab0, LoadReferenceHandle17a940, LookupByID1e5860, a_buffer, a_formID, a_handle, a_causeID: GUESS(low); callees that are only declared
+// FreeFunction_441fb0: GUESS(low); the name the merged skyrim_shared/actors/FreeFunction_441fb0.h gives it
 // TESObjectREFR::LoadGame, Explosion::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -39,7 +42,6 @@ class BGSSaveGameBuffer;
 class MagicItem;
 class NiNode;
 class TESObjectREFR;
-class TESObjectWEAP;
 
 namespace MagicSystem
 {
@@ -108,6 +110,21 @@ extern ExplosionManager* g_explosionManager;
 
 void ReleaseActorCause(ActorCause* a_cause);
 void AddExplosionToManager(ExplosionManager* a_manager, Explosion* a_explosion);
+
+// The types a saved form identifier is checked against, as far as the check needs them: name and base.
+class TESBoundObject : public TESForm
+{
+};
+
+class TESObjectWEAP : public TESBoundObject
+{
+};
+
+// Callees that are only declared.
+bool        ReadSavedFormID637ab0(BGSLoadGameBuffer* a_buffer, std::uint32_t& a_formID);      // callee at 0x637ab0
+bool        LoadReferenceHandle17a940(BGSLoadGameBuffer* a_buffer, std::uint32_t* a_handle);  // callee at 0x17a940
+TESForm*    LookupByID1e5860(std::uint32_t a_formID);                                         // callee at 0x1e5860
+ActorCause* FreeFunction_441fb0(std::int32_t a_causeID);                                      // callee at 0x441fb0
 
 class TESObjectREFR : public TESForm
 {

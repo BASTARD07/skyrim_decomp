@@ -11,7 +11,8 @@
 #include "CombatBehaviorTree_8c4bd0.h"
 
 // Builds the tree. Guess from the names of its nodes: a branch is picked by the casting type of the spell and repeated. In it
-// the actor, by chance, casts with both hands or, by another chance, with one, and otherwise waits for a quarter of a second.
+// the actor, by chance, casts with both hands or, by another chance, with one, and otherwise takes the idle node, which is
+// made with the value 0.25.
 // The context is built from what Function55fc90 hands out; main has that getter only under the stand-in Obj55fc90, and
 // guess: the object here is the equip context.
 void CombatBehaviorTreeMagic::BuildTree()
