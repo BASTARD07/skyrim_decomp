@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,34 +27,36 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c12b8033920061c396296039085a254ddf5fdad394ebf4d765a9f4b4ae7be8d3",
+        "object_sha256": "3df460dc09c98a35e0353dc3de501f5599842bbbe01918ef97f534d9069074ba",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/IndexedVertex_b3b540.h",
+          "reconstruction/bshavok/WorldOperation_b65f20.h",
           "reconstruction/bshavok/hkBool.h",
           "reconstruction/bshavok/hkpBvTreeStreamAgent_c7f530.h",
           "reconstruction/bshavok/hkpCdBody_b3fce0.h",
           "reconstruction/bshavok/hkpCollisionDispatcher_b361f0.h",
           "reconstruction/bshavok/hkpRigidBody_b4b670.cpp",
           "reconstruction/bshavok/hkpRigidBody_b4b670.h",
-          "reconstruction/bshavok/hkpRigidBody_b4d3f0.h"
+          "reconstruction/bshavok/hkpRigidBody_b4d3f0.h",
+          "reconstruction/bshavok/hkpWorld_b65f20.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ba0676334794de804fe15b5156b3689ac7e77ee2",
+    "base_sha": "7ad38440edb30080643d6526e9e5b9e3e489eac1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "495d427682199a7526b573e2fb5ae464e3f84d19",
+    "head_sha": "683a938febf316298a8895afc7232710bf9c6f51",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +69,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52059378606,
+    "run_id": 52066646493,
     "rva": "0xb4b670",
     "schema": 2,
-    "source_sha256": "2d7c1c17c3c594d6a3ca2441bf273039374c955a5023c6e17e2566597577cc92",
+    "source_sha256": "eec6179342cc4a46e66473477813c51a86864039090854d5f8a0dd2874706ac1",
     "status": "pass",
     "symbols": [
       "?PrepareBuffer@hkpRigidBody@@QEAAXPEBVhkpWorld@@PEBVCollectionShape@@@Z"
@@ -99,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "0090ecbc9fc3a8357151f49b56b1bddc9ca53698b628b7831fa403b53ec0f1cd",
           "code_sections": 1,
-          "object_sha256": "c12b8033920061c396296039085a254ddf5fdad394ebf4d765a9f4b4ae7be8d3"
+          "object_sha256": "3df460dc09c98a35e0353dc3de501f5599842bbbe01918ef97f534d9069074ba"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpRigidBody_b4b670.cpp",
-          "source_revision": "2d7c1c17c3c594d6a3ca2441bf273039374c955a5023c6e17e2566597577cc92"
+          "source_revision": "eec6179342cc4a46e66473477813c51a86864039090854d5f8a0dd2874706ac1"
         },
         "symbol_map_sha256": "ff75e31bf0af7d78e64331c227f4acd4e2f7db8c910d60ea55dc4118b85294e9",
         "target": {
@@ -183,17 +185,19 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpRigidBody_b4b670.cpp",
-    "digest": "2d7c1c17c3c594d6a3ca2441bf273039374c955a5023c6e17e2566597577cc92",
+    "digest": "eec6179342cc4a46e66473477813c51a86864039090854d5f8a0dd2874706ac1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/IndexedVertex_b3b540.h",
+      "reconstruction/bshavok/WorldOperation_b65f20.h",
       "reconstruction/bshavok/hkBool.h",
       "reconstruction/bshavok/hkpBvTreeStreamAgent_c7f530.h",
       "reconstruction/bshavok/hkpCdBody_b3fce0.h",
       "reconstruction/bshavok/hkpCollisionDispatcher_b361f0.h",
       "reconstruction/bshavok/hkpRigidBody_b4b670.cpp",
       "reconstruction/bshavok/hkpRigidBody_b4b670.h",
-      "reconstruction/bshavok/hkpRigidBody_b4d3f0.h"
+      "reconstruction/bshavok/hkpRigidBody_b4d3f0.h",
+      "reconstruction/bshavok/hkpWorld_b65f20.h"
     ]
   },
   "submitter": "bencorbin91",

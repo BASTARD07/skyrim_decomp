@@ -27,19 +27,22 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "694150831ce2be3e781e9f532dfdbedad7d34cb3c87dde4c4e34bad5300d5484",
+        "object_sha256": "6212599873667a0a6ba9f5289cf67475f1ea90105ad1a6f195db019b6bb57291",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkBool.h",
-          "reconstruction/bshavok/hkReferencedObject_aac9a0.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkReferencedObject_af3a50.h",
           "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.cpp",
-          "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.h"
+          "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.h",
+          "reconstruction/bshavok/hkaRagdollInstance_bf34e0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ff2f3cdbbb0f9e14a7246bec4a1b557e0aea77da",
+    "base_sha": "7ad38440edb30080643d6526e9e5b9e3e489eac1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -50,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "9e3f075ff15cc316d7df62d4d88ba550243b46b6",
+    "head_sha": "683a938febf316298a8895afc7232710bf9c6f51",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +66,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52011564160,
+    "run_id": 52066646493,
     "rva": "0xbfbec0",
     "schema": 2,
-    "source_sha256": "0ca6fd09b2f6a6ff79661b7d3e6a84e39d42d2a334c4363d7a2b19e761031db1",
+    "source_sha256": "e5a8945c3ccd417bf38b705309dc2904733b9019e5a85fb4f7c8223f9be7f7c8",
     "status": "pass",
     "symbols": [
       "??1hkaMirroredSkeleton@@UEAA@XZ"
@@ -100,9 +103,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "9624cf853293d1542457ef8b25a9e730df53b0b3c8b83b4bd6d8fda67729c6af",
+          "code_section_sha256": "101c436f8c2b3f788f2619b9b6ab3bdb5d10683e5fa96573db80d33d8447964b",
           "code_sections": 1,
-          "object_sha256": "694150831ce2be3e781e9f532dfdbedad7d34cb3c87dde4c4e34bad5300d5484"
+          "object_sha256": "6212599873667a0a6ba9f5289cf67475f1ea90105ad1a6f195db019b6bb57291"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,9 +169,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.cpp",
-          "source_revision": "0ca6fd09b2f6a6ff79661b7d3e6a84e39d42d2a334c4363d7a2b19e761031db1"
+          "source_revision": "e5a8945c3ccd417bf38b705309dc2904733b9019e5a85fb4f7c8223f9be7f7c8"
         },
-        "symbol_map_sha256": "d89eb3044eba031828af11fc6dda166c8469d0b29041082b6e339ca5e56e5085",
+        "symbol_map_sha256": "4e89baa4a6ca888be3dd94020ce481bea4eb72505a43e0b8ec9ff6580c63d390",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -179,19 +182,22 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.cpp",
-    "digest": "0ca6fd09b2f6a6ff79661b7d3e6a84e39d42d2a334c4363d7a2b19e761031db1",
+    "digest": "e5a8945c3ccd417bf38b705309dc2904733b9019e5a85fb4f7c8223f9be7f7c8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkBool.h",
-      "reconstruction/bshavok/hkReferencedObject_aac9a0.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkReferencedObject_af3a50.h",
       "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.cpp",
-      "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.h"
+      "reconstruction/bshavok/hkaMirroredSkeleton_bfbec0.h",
+      "reconstruction/bshavok/hkaRagdollInstance_bf34e0.h"
     ]
   },
   "submitter": "nathanhikarov",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/d89eb3044eba031828af11fc6dda166c8469d0b29041082b6e339ca5e56e5085.json",
-    "sha256": "d89eb3044eba031828af11fc6dda166c8469d0b29041082b6e339ca5e56e5085"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4e89baa4a6ca888be3dd94020ce481bea4eb72505a43e0b8ec9ff6580c63d390.json",
+    "sha256": "4e89baa4a6ca888be3dd94020ce481bea4eb72505a43e0b8ec9ff6580c63d390"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned/19.00.23918.sha256",
