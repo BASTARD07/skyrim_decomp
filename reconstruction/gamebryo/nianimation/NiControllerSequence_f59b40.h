@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the siblings momusdigital/f4_decomp@ac7151ed and momusdigital/fnv_decomp@2b07cb3e; the pinned image listing).
-// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
+// Code origin: adapted from the siblings momusdigital/f4_decomp@ac7151ed and momusdigital/fnv_decomp@2b07cb3e; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // AttachInterpolators, cDefaultPriority: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiControllerSequence, InterpArrayItem, NiInterpolator, NiInterpController, NiBlendInterpolator, m_spInterpolator, m_spInterpCtlr, m_pkBlendInterp, m_ucBlendIdx, m_ucPriority, m_uiArraySize, m_uiArrayGrowBy, m_pkInterpArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged NiControllerSequence_f594b0.h

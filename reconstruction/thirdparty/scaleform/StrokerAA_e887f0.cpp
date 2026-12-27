@@ -25,7 +25,7 @@ namespace
 {
     // Exchanges two values.
     template <class T>
-    void SwapElements(T& a_first, T& a_second)
+    inline void SwapElements(T& a_first, T& a_second)
     {
         T temp = a_first;
         a_first = a_second;
@@ -33,7 +33,7 @@ namespace
     }
 
     // The value a given part of the way from one number to another.
-    float Interpolate(float a_start, float a_end, float a_factor)
+    inline float Interpolate(float a_start, float a_end, float a_factor)
     {
         return (a_end - a_start) * a_factor + a_start;
     }
@@ -110,6 +110,7 @@ namespace Scaleform
         // Joins two segments with a pointed corner, or with another kind of join when the point would reach too far.
         void StrokerAA::calcMiterJoin(const StrokeVertex& a_vertex, const WidthsType& a_widths, const JoinParamType& a_join, LineJoinType a_joinType)
         {
+            // NOTE: original always reads both flags.
             const bool split = a_join.splitStart | a_join.splitEnd;
 
             float solidXL;
@@ -202,6 +203,7 @@ namespace Scaleform
         {
             float solidFactor = 0.0f;
             float fringeFactor = 0.0f;
+            // NOTE: original always reads both flags.
             const bool split = a_join.splitStart | a_join.splitEnd;
 
             if (a_join.leftTurn) {
@@ -273,6 +275,7 @@ namespace Scaleform
                 }
 
                 // On an almost straight corner the cut is too short to need a second vertex.
+                // A sixteenth of the tolerance is too little to be seen.
                 if (a_widths.totalWidthL - a_join.fringeDistanceL > Tolerance * 0.25f * 0.25f) {
                     if (a_widths.solidFlag) {
                         if (a_joinType == kLineJoin_CutAtLimit) {
@@ -369,6 +372,7 @@ namespace Scaleform
                 }
 
                 // On an almost straight corner the cut is too short to need a second vertex.
+                // A sixteenth of the tolerance is too little to be seen.
                 if (a_widths.totalWidthR - a_join.fringeDistanceR > Tolerance * 0.25f * 0.25f) {
                     if (a_widths.solidFlag) {
                         if (a_joinType == kLineJoin_CutAtLimit) {

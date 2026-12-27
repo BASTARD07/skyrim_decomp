@@ -1,11 +1,16 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Array, Reserve, newCapacity, pData, Size, Capacity, Point, Matrix2x4, TransformByInverse, pout, pt, DisplayObjectBase, HitTest, testShape, Depth, DisplayObjContainer, CalcDisplayListHitTestMaskArray, phitTest, DisplayList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// pheapAddr, other, Matrix, ClipDepth: GUESS(low); names chosen here
+// ResizeNoConstruct, newSize, index, pheapAddr, other, Matrix, ClipDepth: GUESS(low); names chosen here
 // unk<offset>: GUESS(low); names chosen here
 // Slot<number>: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14210d7e0.cpp:65 holds the same helper as Matrix2x4::Matrix2x4 (found by the origin check; CC0-1.0)
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Array.cpp:16, for Array::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
+// Resembles powerof3/CommonLibSSE@654e55f src/RE/A/Array.cpp:16, for Array::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; GPL-3.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkVisualDebugger.h:94 resembles Array::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:28951 resembles Array::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_2_o2.cpp:835 resembles Array::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -16,6 +21,19 @@ template <class T>
 class Array
 {
 public:
+    // Sets the number of elements and makes room for a quarter more when the block is too small; new elements are left unset.
+    void ResizeNoConstruct(std::size_t newSize)
+    {
+        if (newSize < Capacity) {
+            Size = newSize;
+        } else {
+            Reserve(this, newSize + (newSize >> 2));
+            Size = newSize;
+        }
+    }
+
+    T& operator[](std::size_t index) { return pData[index]; }
+
     // Moves the elements to a block for the given number of them.
     void Reserve(const void* pheapAddr, std::size_t newCapacity);  // external: 0xd653a0
 

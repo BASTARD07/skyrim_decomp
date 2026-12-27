@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (the function body in the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // NiQuaternion, FromEulerAnglesXYZ, a_xAngle, a_yAngle, a_zAngle, m_fW, m_fX, m_fY, m_fZ: GUESS(low); names chosen here

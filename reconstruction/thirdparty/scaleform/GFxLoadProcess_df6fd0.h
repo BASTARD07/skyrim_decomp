@@ -8,6 +8,7 @@
 // GString: from GString.h; GRefCountImpl, GRefCountImplCore, GFxState: from GFxState_e6d820.h; ScaleformHeape43af0, g_scaleformHeap3275ae0: from ScaleformHeape43af0_e43af0.h; all labelled there
 // AddRef, Release, StateType: from GFxState_e6d820.h; Alloc: from ScaleformHeape43af0_e43af0.h; labelled there
 // loadFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled after its LoadFlags
+// currentByte, unusedBits, fileName, fileNameHeap, tagEndPositions, tagCount, bufferPosition, bufferedSize, filePosition, buffer, bufferSize, ownBuffer: GUESS(low); names chosen here
 // unk<offset>, importInfoLast, GetFontCacheManager, GetRenderConfig, GetJpegSupport, GetPNGSupport, a_other, a_states, a_bindStates, a_impl, a_movieData, a_loadStates, a_loadFlags, a_heap, a_file, a_log, a_parseControl, a_id, a_size, a_block, a_type, a_state, a_started, a_object, T, Derived: GUESS(low)
 #pragma once
 
@@ -153,7 +154,16 @@ public:
     // noexcept: the caller tests the block for null before it makes the object
     static void* operator new(std::size_t a_size) noexcept { return g_scaleformHeap3275ae0->Alloc(a_size, nullptr); }
 
-    std::uint64_t unk10[9];  // 10
+    // Nine shared states, each with a reference of its own; which one is which is not known.
+    GPtr<GFxState> unk10;  // 10
+    GPtr<GFxState> unk18;  // 18
+    GPtr<GFxState> unk20;  // 20
+    GPtr<GFxState> unk28;  // 28
+    GPtr<GFxState> unk30;  // 30
+    GPtr<GFxState> unk38;  // 38
+    GPtr<GFxState> unk40;  // 40
+    GPtr<GFxState> unk48;  // 48
+    GPtr<GFxState> unk50;  // 50
 };
 static_assert(sizeof(GFxMovieDefBindStates) == 0x58, "GFxMovieDefBindStates size");
 
@@ -240,13 +250,31 @@ public:
 
 class GFile;
 
-// The reader of the movie file; a partial view.
+// The reader of the movie file, with the bytes it has buffered.
 class GFxStream
 {
 public:
     GFxStream(GFile* a_file, ScaleformHeape43af0* a_heap, GFxState* a_log, GFxParseControl* a_parseControl);  // external: 0xd77e00
 
-    std::uint64_t unk00[0x4E];  // 00
+    virtual ~GFxStream();  // 000
+
+    GFxState*            log;                 // 008
+    GFxParseControl*     parseControl;        // 010
+    std::uint32_t        parseFlags;          // 018
+    GFile*               file;                // 020: counted
+    std::uint8_t         currentByte;         // 028
+    std::uint8_t         unusedBits;          // 029
+    GString              fileName;            // 030
+    ScaleformHeape43af0* fileNameHeap;        // 038
+    std::uint32_t        tagEndPositions[2];  // 040
+    std::uint32_t        tagCount;            // 048
+    std::uint32_t        bufferPosition;      // 04C
+    std::uint32_t        bufferedSize;        // 050
+    std::uint32_t        filePosition;        // 054
+    bool                 unk58;               // 058
+    std::uint8_t*        buffer;              // 060
+    std::uint32_t        bufferSize;          // 068
+    std::uint8_t         ownBuffer[0x200];    // 06C
 };
 static_assert(sizeof(GFxStream) == 0x270, "GFxStream size");
 
@@ -265,7 +293,7 @@ struct GRectF
 // What the header of a movie file says about the movie.
 struct GFxMovieLoadInfo
 {
-    // Starts as an empty movie of one frame at one frame each second.
+    // Starts as an empty movie of one frame at one frame each second. What the members named by their offset hold is not known.
     GFxMovieLoadInfo() :
         totalBytes(0),
         version(-1),

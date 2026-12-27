@@ -188,7 +188,7 @@ namespace Scaleform
             List2<GlyphSlot, GlyphSlot_Active>     ActiveSlots;           // 60
             ListAllocLH_POD<GlyphNode, 127, 75>    Glyphs;                // A8
             ArrayUnsafeLH_POD<GlyphBand, 75>       Bands;                 // D0
-            std::uint64_t                          unk18;                 // E8
+            std::uint64_t                          unkE8;                 // E8
             unsigned int                           NumUsedBands;          // F0
         };
         static_assert(sizeof(GlyphQueue) == 0xF8, "GlyphQueue size through NumUsedBands");

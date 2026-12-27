@@ -26,11 +26,11 @@ public:
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
     virtual GMemoryHeap* GetAllocHeap(const void* thisPtr);  // 0F: the heap that a block lies in
 };
 extern GMemoryHeap* g_globalHeap;  // external: 0x3275ae0

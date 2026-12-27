@@ -106,7 +106,7 @@ namespace Scaleform
                 bool         splitEnd;         // DA
             };
 
-            // What takes the place of a pointed corner that would reach too far.
+            // What takes the place of a pointed corner that would reach too far. Partial view: only the kinds used here; callers can pass others.
             enum LineJoinType
             {
                 kLineJoin_CutAtLimit,  // the point is cut off at the limit
