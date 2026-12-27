@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time type information and more through hkpCdBody_b3fce0.h, community declarations, CrashLogger PDB names, the public Fallout 3 sibling decompilation and the public New Vegas sibling decompilation).
+// Source exposure: mixed (the pinned image listing; run-time type information and more through hkpCdBody_b3fce0.h, community declarations, CrashLogger PDB names, the public Fallout 3 sibling decompilation and the public New Vegas sibling decompilation, plus reported Fallout 4 sibling similarities through hkpCdBody_b3fce0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // VelocityExport_10d9270: STANDIN GUESS(low); the owner of the function is not known
@@ -6,6 +6,11 @@
 // StoreVelocities, accumulators, rotations, RotationColumns_10d9270, columnX, columnY, columnZ, Rotate, kAccumulatorShift, a_bodies, a_direction, body, accumulator: GUESS(low)
 // hkVector4, hkTransform, hkArray: from bshavok/hkpCdBody_b3fce0.h, labelled there
 // weight, rotation, unk70: GUESS(low); the paired angular terms use the weight and the rotation of each body
+// type, context, deactivationClass, gravityFactor, motion, world: CRASHLOGGER_PDB(59818@2026.10.24); the accumulator prefix and the entity's motion and world
+// deactivationIntegrateCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bhkRigidBody.h
+// MotionPrefix, unk18, unk100, unk12: GUESS(low) STANDIN; the motion through its deactivation counter, before the velocity fields
+// hkpWorld: declared and labelled in hkpCollidableMediator_1160c70.h
+// hkReferencedObject: declared and labelled in hkpCdBody_b3fce0.h
 #pragma once
 
 #include <cstddef>
@@ -13,16 +18,28 @@
 
 #include "bshavok/hkpCdBody_b3fce0.h"
 
-struct RigidBody_10d9270
+class hkpWorld;
+
+struct RigidBody_10d9270 : hkReferencedObject
 {
-    std::uint8_t  unk000[0xF8];     // 000
+    struct MotionPrefix : hkReferencedObject
+    {
+        std::uint8_t type;                          // 10
+        std::uint8_t deactivationIntegrateCounter;  // 11
+        std::uint8_t unk12[0xCE];                   // 12
+    };
+
+    hkpWorld*     world;            // 010
+    std::uint8_t  unk18[0xE0];      // 018
     std::uint32_t solverData;       // 0F8, the place of the body's accumulator, in bytes
     std::uint32_t unk0FC;           // 0FC
-    std::uint8_t  unk100[0x130];    // 100
+    std::uint8_t  unk100[0x50];     // 100
+    MotionPrefix  motion;           // 150
     hkVector4     linearVelocity;   // 230
     hkVector4     angularVelocity;  // 240
 };
 static_assert(offsetof(RigidBody_10d9270, solverData) == 0xF8, "solverData offset");
+static_assert(offsetof(RigidBody_10d9270, motion) == 0x150, "motion offset");
 static_assert(offsetof(RigidBody_10d9270, linearVelocity) == 0x230, "linearVelocity offset");
 
 struct RotationColumns_10d9270
@@ -45,7 +62,10 @@ static_assert(sizeof(RotationColumns_10d9270) == 0x30, "RotationColumns_10d9270 
 // What the solver works on for one body.
 struct Accumulator_10d9270
 {
-    std::uint64_t            unk00[2];         // 00
+    std::uint8_t             type;             // 00
+    std::uint8_t             context;          // 01
+    std::uint32_t            deactivationClass;  // 04
+    float                    gravityFactor;    // 08
     hkVector4                linearVelocity;   // 10
     hkVector4                angularVelocity;  // 20
     hkVector4                weight;           // 30
