@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AcquireStringBuffer156e610@@YAXAEBVNiString@@@Z": {
+      "rva": 22472208,
+      "size": 14
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AcquireStringBuffer156e610@@YAXAEBVNiString@@@Z",
+        "rva": "0x156e610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

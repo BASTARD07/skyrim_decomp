@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?QueryAabb_113b8a0@@YAIPEBUAabbTree_113b8a0@@AEBUAabb_113b8a0@@_KI@Z": {
+      "rva": 18069664,
+      "size": 206
+    },
+    "?g_quantMax_113b8a0@@3T__m128@@B": {
+      "rva": 34366960,
+      "size": null
+    },
+    "?g_quantZero_113b8a0@@3T__m128@@B": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?QueryTree_113b8a0@@YAIPEBUAabbTree_113b8a0@@PEBUQuantAabb_113b8a0@@PEAX2_KI@Z": {
+      "rva": 18071408,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?QueryAabb_113b8a0@@YAIPEBUAabbTree_113b8a0@@AEBUAabb_113b8a0@@_KI@Z",
+        "rva": "0x113b8a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_quantMax_113b8a0@@3T__m128@@B",
+        "rva": "0x20c65f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_quantZero_113b8a0@@3T__m128@@B",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryTree_113b8a0@@YAIPEBUAabbTree_113b8a0@@PEBUQuantAabb_113b8a0@@PEAX2_KI@Z",
+        "rva": "0x113bf70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

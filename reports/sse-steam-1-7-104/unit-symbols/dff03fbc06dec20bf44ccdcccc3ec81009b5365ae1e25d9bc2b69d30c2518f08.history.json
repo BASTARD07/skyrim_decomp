@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dff03fbc06dec20bf44ccdcccc3ec81009b5365ae1e25d9bc2b69d30c2518f08.json",
+  "versions": [
+    {
+      "sha256": "dff03fbc06dec20bf44ccdcccc3ec81009b5365ae1e25d9bc2b69d30c2518f08",
+      "base": null,
+      "added": [
+        "?Function150b7c0@BSImagespaceShaderCopyCustomViewport@@QEAAXXZ",
+        "?kDefaultViewport@@3UViewportRect@@B",
+        "?g_viewportState@@3VViewportState@@A",
+        "?Function101cd00@ViewportState@@QEAAXPEBUViewportRect@@@Z",
+        "?Function1564d90@BSImagespaceShader@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

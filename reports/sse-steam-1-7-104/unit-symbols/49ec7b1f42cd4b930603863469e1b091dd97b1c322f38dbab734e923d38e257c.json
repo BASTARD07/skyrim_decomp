@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-mntwglug-bmalg7vz-2dp6j7os-cert6nbd-lgh2jaq6-gr6maxl4-ejeq": {
+      "rva": 24849472,
+      "size": 28
+    },
+    "??1GpuTimerFrame_e9650@@QEAA@XZ": {
+      "rva": 16861552,
+      "size": null
+    },
+    "?g_gpuTimerFrames_3334780@@3PAVGpuTimerFrame_e9650@@A": {
+      "rva": 53692288,
+      "size": null
+    },
+    "??_M@YAXPEAX_K1P6AX0@Z@Z": {
+      "rva": 22707804,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-mntwglug-bmalg7vz-2dp6j7os-cert6nbd-lgh2jaq6-gr6maxl4-ejeq",
+        "rva": "0x17b2c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GpuTimerFrame_e9650@@QEAA@XZ",
+        "rva": "0x1014970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_gpuTimerFrames_3334780@@3PAVGpuTimerFrame_e9650@@A",
+        "rva": "0x3334780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "rva": "0x15a7e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
