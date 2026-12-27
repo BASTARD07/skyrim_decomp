@@ -263,7 +263,7 @@ void AddVertexConstants(Shader& a_shader, const Names&... a_constants)
     const std::uint32_t added[] = { 0, a_shader.vsConstantNames.Add(a_constants)... };
 }
 
-// Sets up a shader that copies an image and takes no constants. The number of texture slots, the file, the texture and the kind are the same for all of them.
+// Sets up a shader that copies an image and takes no constants. The number of texture slots, the file, the texture and the value of unk130 are the same for all of them.
 template <class Shader>
 void SetUpCopy(Shader& a_shader, const char* a_name)
 {
