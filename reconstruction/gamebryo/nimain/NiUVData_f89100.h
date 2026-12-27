@@ -1,5 +1,5 @@
 // Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts through the included headers; names from a sibling symbol file through NiAnimationKeyTables_e67e0.h; the pinned image listing; the included gamebryo/nianimation/KeyTypeReader_f89100.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: adapted from the sibling bodies cited in NiUVData_f89100.cpp; the declarations and the layout come from the labelled sources and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiUVData: EXE_RTTI
 // m_uiNumUOffsetKeys, m_pkUOffsetKeys, m_eUOffsetType, m_uiNumVOffsetKeys, m_pkVOffsetKeys, m_eVOffsetType, m_uiNumUTilingKeys, m_pkUTilingKeys, m_eUTilingType, m_uiNumVTilingKeys, m_pkVTilingKeys, m_eVTilingType, m_fLastUOffset, m_fLastVOffset, m_fLastUTiling, m_fLastVTiling, m_ucUOffsetSize, m_ucVOffsetSize, m_ucUTilingSize, m_ucVTilingSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

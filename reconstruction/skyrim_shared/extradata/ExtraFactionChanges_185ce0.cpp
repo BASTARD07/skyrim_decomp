@@ -41,6 +41,7 @@ void ExtraFactionChanges::Function185ce0(TESNPC* a_base)
     MemoryContextScope scope(kFactionMemoryContext);
     for (auto it = BeginFaction(a_base->factions); EndFaction(a_base->factions).pointer != it.pointer; ++it.pointer) {
         TESFaction* faction = it.pointer->faction;
+        // NOTE: original sets the same context again for each faction, although the call's own scope still holds it.
         MemoryContextScope entryScope(kFactionMemoryContext);
         if (faction) {
             WriteRankEntry(faction, kFactionRemoved);

@@ -5,9 +5,9 @@
 // ValueModifierEffect, ValueModifierEffect::OnAdd, ValueModifierEffect::Update, ValueModifierEffect::IsCausingHealthDamage, ValueModifierEffect::GetAllowMultipleCastingSourceStacking, ValueModifierEffect::ClearTargetImpl, ValueModifierEffect::~ValueModifierEffect, ValueModifierEffect::Start, ValueModifierEffect::Finish, ValueModifierEffect::CheckCustomSkillUseConditions, ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier, ValueModifierEffect::SetActorValue, ValueModifierEffect::ShouldModifyOnStart, ValueModifierEffect::ModifyOnStart, ValueModifierEffect::ShouldModifyOnUpdate, ValueModifierEffect::ModifyOnUpdate, ValueModifierEffect::ShouldModifyOnFinish, ValueModifierEffect::ModifyOnFinish, ValueModifierEffect::ModifyActorValue, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, MagicTarget, MagicItem, Actor, TESObjectREFR, NiPoint3, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValueModifierEffect::ValueModifierEffect: CRASHLOGGER_PDB(59818@2026.10.24); the constructor, which that source calls Constructor
-// Effect, EffectSetting, baseEffect, flags, actorValue, magnitude, value, unk00, unk6C, unknown08_q, unk7C, unk80, unk88: GUESS(low); member offsets read from the pinned image.
+// Effect, EffectSetting, baseEffect, flags, actorValue, magnitude, value, unk00, unk6C, unk08, unk7C, unk80, unk88: GUESS(low); member offsets read from the pinned image.
 // ActiveEffect::ActiveEffect: GUESS(low); base constructor called with the same three arguments, prototype from the pinned image.
-// ActorValue, ActorValueIndices_Health, ActorValueIndices_Total: from generated/crashlogger_pdb/types/ActorValue.h, labelled there
+// ActorValue, ActorValueIndices_Health, ActorValueIndices_Total: CRASHLOGGER_PDB(59818@2026.10.24); from generated/crashlogger_pdb/types/ActorValue.h
 // a_actor, a_actorValue, a_attachRoot, a_buf, a_caster, a_delta, a_effect, a_eventName, a_forceUpdate, a_location, a_mult, a_otherEffect, a_root, a_spell, a_target, a_value, powerAffectsMagnitude: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -72,7 +72,7 @@ public:
     virtual bool CanFinish();  // 16
     virtual bool CheckCustomSkillUseConditions() const;  // 17
     virtual float GetCustomSkillUseMagnitudeMultiplier(float a_mult) const;  // 18
-    std::uint64_t unknown08_q[14];
+    std::uint64_t unk08[14];     // 08
     float magnitude;              // 78
     std::uint32_t unk7C;          // 7C
     std::uint64_t unk80;          // 80

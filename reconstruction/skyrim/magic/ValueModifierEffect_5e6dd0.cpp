@@ -22,8 +22,7 @@ ValueModifierEffect::ValueModifierEffect(MagicTarget* a_target, MagicItem* a_spe
     {
         actorValue = ActorValue::ActorValueIndices_Health;
     }
-    const std::uint8_t powerAffectsMagnitude =
-        static_cast<std::uint8_t>((a_effect->baseEffect->flags >> 10) & 1);
+    const bool powerAffectsMagnitude = ((a_effect->baseEffect->flags >> 10) & 1) != 0;
     if (powerAffectsMagnitude)
     {
         magnitude = 1.0f;

@@ -7,7 +7,7 @@
 // a_result, a_type, a_diffType, a_values, a_object, a_size, a_settingCount, a_memory, a_settings: GUESS(low) STANDIN
 // BSScrapArrayAllocator, BSTArrayBase, MemoryManager, ScopedCtx_147420: declared and labelled in the included headers
 // Adapted bodies: operator new (operatornew) is treated as adapted; the source above has a body of the same shape.
-// count, nullptr: GUESS(low) STANDIN; placeholder names
+// count: GUESS(low) STANDIN; placeholder name
 // BSScrapArrayAllocator, BSTArrayBase, data, size: from bscore/BSTArray.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once

@@ -99,9 +99,8 @@ public:
         }
     }
     NiPointer(const NiPointer& a_other) :
-        ptr(a_other.ptr)
+        ptr(Acquire(a_other.ptr))
     {
-        ptr = Acquire(ptr);
     }
     // Lets go of the held object.
     ~NiPointer()
@@ -212,14 +211,11 @@ public:
                 index = low;
             }
         }
-        if (index != static_cast<std::uint32_t>(-1))
+        if (InsertUninitialized(HeapFunctor6ff550(*this), data, capacity, index, sizeof(KnowledgeEntry6ff550)))
         {
-            if (InsertUninitialized(HeapFunctor6ff550(*this), data, capacity, index, sizeof(KnowledgeEntry6ff550)))
-            {
-                KnowledgeEntry6ff550* slot = &Items()[index];
-                slot->first = a_entry.first;
-                new (&slot->second) NiPointer<ActorKnowledge>(a_entry.second);
-            }
+            KnowledgeEntry6ff550* slot = &Items()[index];
+            slot->first = a_entry.first;
+            new (&slot->second) NiPointer<ActorKnowledge>(a_entry.second);
         }
     }
 };
