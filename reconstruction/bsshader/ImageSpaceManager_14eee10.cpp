@@ -1,8 +1,8 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; the executable's run-time type information; community names by way of the included ImageSpaceManager.h; the origin check reports one short helper as similar to a FO4 sibling source; the classes, functions and globals of the included headers, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the constructor body in the header follows the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled in this unit's header
+// Code origin: original reconstruction from the pinned image listing; the constructor bodies in the header follow the form of reconstruction/bsshader/BSImagespaceShader_14f43e0.cpp; names as labelled in this unit's header
 // SPDX-License-Identifier: CC0-1.0
 // Labels: ImageSpaceManager_14eee10.h.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142933380.cpp:16 resembles operator new (short helper, reported by the origin check; CC0-1.0)
 // Adapted bodies: none
 // 0x14eee10 ImageSpaceManager::InitEffects
 // CI hash: 0x14eee10 ?InitEffects@ImageSpaceManager@@QEAAXXZ
@@ -39,7 +39,7 @@ void ImageSpaceManager::RegisterEffect(std::uint32_t a_effect, T* a_object)
     effects.SetAt(a_effect, a_object);
 }
 
-// The instance that every call here uses is matched at 0x14edaa0. It is compared in its own unit, not here.
+// noinline: the game has this instance out of line at 0x14edaa0, matched in unmapped/support/FreeFunction_14edaa0.cpp, and InitEffects calls it there.
 template void ImageSpaceManager::RegisterEffect<ImageSpaceEffect>(std::uint32_t, ImageSpaceEffect*);
 
 // Makes the image space effects and shaders and registers each under its number.
