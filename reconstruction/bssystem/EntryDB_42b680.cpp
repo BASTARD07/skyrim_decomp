@@ -7,5 +7,6 @@
 // Adapted bodies: none
 #include "EntryDB_42b680.h"
 
-// The same destructor as that of the other databases.
+// The same code for every database, as in EntryDB_2454a0.cpp. The destructor is virtual, so this also gives the deleting destructor
+// named above.
 template BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::~EntryDB();
