@@ -7,14 +7,9 @@
 // InitLoad1e6900, LoadScripts1e6640, SetInitialized1e60b0: GUESS(low); spelled as in reconstruction/skyrim_shared/forms/BGSColorForm_31b550.h
 // a_initialized: GUESS(low)
 // a_file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile: from reconstruction/skyrim_shared/forms/TESFile_262b20.h, labelled there
-// AutoScrapBuffer: from reconstruction/bscore/AutoScrapBuffer_117f070.h, labelled there
-// TESForm: from reconstruction/declarations/TESForm.h, labelled there
+// TESFile, AutoScrapBuffer, TESForm, AutoMemContext, QPtr, kScratchAlignment, GetChunkSize, GetCurrentSubRecordType, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext: from reconstruction/skyrim_shared/forms/TESFile_262b20.h and reconstruction/bscore/AutoScrapBuffer_117f070.h and reconstruction/declarations/TESForm.h and bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 // LoadObjectBound, ReadData, ReadValue, SetFormEditorID, buffer, context: GUESS(low) STANDIN; placeholder names
 // kCNAM, kDNAM, kEDID, kENAM, kFNAM, kGNAM, kHNAM, kINAM, kJNAM, kKNAM, kLNAM, kMNAM, kNNAM, kOBND, kVMAD, chunk, editorID: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// GetChunkSize, GetCurrentSubRecordType, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>
