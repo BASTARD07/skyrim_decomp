@@ -4,7 +4,7 @@
 // Adapted bodies: none known
 // CombatBehaviorTreeMagic: EXE_RTTI STANDIN; the class of CombatBehaviorTreeLowCombat_afad0.h, which declares only its constructor there and not BuildTree
 // CombatBehaviorContextMagic: EXE_RTTI STANDIN; a view of the class of CombatBehaviorContextMagic.h with the functions the tree names. They cannot be declared there: MagicSystem::CastingType stands in CombatBehaviorExpression.h, whose TESObjectREFR and Actor clash with those of CombatActorLock.h in units that use both
-// CombatBehaviorContextMagic::Function8b4840: GUESS(low); it ends in the virtual function 0x55 of the object it holds and hands on what that returns, a casting type (GetCastingType in CombatInventory.h); main compares it as Obj8b4840::Function8b4840, declared void, since that unit does not use the value
+// CombatBehaviorContextMagic::Function8b4840: GUESS(low); the run-time type information names its type in the class of the node that calls it: MagicSystem::CastingType () const of this class; main compares it as Obj8b4840::Function8b4840, declared void, and that unit does not use the value
 // CombatBehaviorContextMagic::CalcCastMagicChance, CombatBehaviorContextMagic::CalcDualCastMagicChance: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorCastConcentrationSpell, CombatBehaviorCastImmediateSpell, CombatBehaviorPrepareDualCast: EXE_RTTI
 // CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; a view of the node class of CombatBehaviorTreeCreateContextNode1_55f2f0.h, whose base declares no constructor and which cannot be included beside CombatBehaviorTree_8c4bd0.h
@@ -57,7 +57,7 @@ class CombatBehaviorTreeCreateContextNode1 : public CombatBehaviorTreeHeapNode
 {
 public:
     explicit CombatBehaviorTreeCreateContextNode1(const ARG0& a_arg0) : arg0(a_arg0) {}
-    ~CombatBehaviorTreeCreateContextNode1() override;
+    ~CombatBehaviorTreeCreateContextNode1() override;  // 00, deleting destructor at 0x8b67f0
 
     ARG0 arg0;  // 28
 };

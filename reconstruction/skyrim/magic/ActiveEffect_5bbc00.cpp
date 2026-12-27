@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, skyrim_shared/refs/TESObjectREFR_36d190.h, skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, labelled there).
+// Source exposure: mixed (community declarations; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, skyrim_shared/tempeffects/ReferenceEffect_36d190.h, skyrim_shared/refs/TESObjectREFR_36d190.h, skyrim_shared/forms/TESForm_6b3a20.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, skyrim_shared/refs/BSPointerHandle_4792c0.h, gamebryo/nimain/NiPoint3_7ab700.h, skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none known

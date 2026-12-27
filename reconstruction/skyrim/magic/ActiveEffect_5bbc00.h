@@ -1,19 +1,16 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, skyrim_shared/refs/TESObjectREFR_36d190.h, skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, labelled there).
+// Source exposure: mixed (community declarations; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, skyrim_shared/tempeffects/ReferenceEffect_36d190.h, skyrim_shared/refs/TESObjectREFR_36d190.h, skyrim_shared/forms/TESForm_6b3a20.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, skyrim_shared/refs/BSPointerHandle_4792c0.h, gamebryo/nimain/NiPoint3_7ab700.h, skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none known
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5bbc00 ActiveEffect::LoadGame
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// BSSimpleList, AddHead: from bscore/BSSimpleList_183cb0.h, labelled there
-// ReferenceEffect, ReferenceEffectController, ModelReferenceEffect, TESForm, TESBoundObject, TESObjectREFR, QRefCount, LookupByID, g_invalidHandle219e55c: from skyrim_shared/refs/TESObjectREFR_36d190.h and the headers it includes, labelled there
-// ShaderReferenceEffect: from skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, labelled there
-// BGSLoadGameBuffer, BGSLoadFormBuffer, LoadValue, LoadFormID, LoadPackedSize, LogLoadGameError: from skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, labelled there
+// AutoMemContext, BSSimpleList, AddHead, ReferenceEffect, ReferenceEffectController, ModelReferenceEffect, TESForm, TESBoundObject, LookupByID, BGSSaveFormBuffer, TESObjectREFR, BGSArtObject, QRefCount, g_invalidHandle219e55c, ObjectRefHandle, NiPoint3, ShaderReferenceEffect, TESEffectShader, BGSLoadGameBuffer, BGSLoadFormBuffer, LoadValue, LoadFormID, LoadPackedSize, LogLoadGameError: from bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, skyrim_shared/tempeffects/ReferenceEffect_36d190.h, skyrim_shared/refs/TESObjectREFR_36d190.h, skyrim_shared/forms/TESForm_6b3a20.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, skyrim_shared/refs/BSPointerHandle_4792c0.h, gamebryo/nimain/NiPoint3_7ab700.h, skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h and skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, labelled there
 // ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged ActiveEffect_5bd8f0.h declares the whole class, but its TESForm and BSPointerHandle clash with those of TESObjectREFR_36d190.h, which the hit effects need
 // ActiveEffectReferenceEffectController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a view with the function the load calls and those the base leaves open, since the merged ActiveEffectReferenceEffectController_5dc8e0.h declares ReferenceEffectController a second time
 // MagicTarget::GetMagicTargetByNumericID: STANDIN GUESS(low); the name the merged MagicTarget_5d2e80.h gives it
 // Actor, MagicItem, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::LoadGame, ActiveEffectReferenceEffectController::~ActiveEffectReferenceEffectController, GetTargetReference, GetHitEffectArt, GetHitEffectShader, GetManagerHandlesSaveLoad, ActiveEffectReferenceEffectController::LoadGame, effect, windPoint, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, usUniqueID, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AdjustForPerks, OnAdd, OnRemove, GetVisualsTarget, Update, EvaluateConditions, IsCausingHealthDamage, SetLocation, SaveGame, a_caster, a_target, a_delta, a_forceUpdate, a_location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the functions before LoadGame in the table
 // unk28, unk38, unk86, kText_18f5c90, CreateRefHandle17e4b0, kActiveEffectLoadContext, kShaderEffect, kModelEffect, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_formID, formID: GUESS(low)
 // count, hitEffect, handle, i, kind, targetID, context: GUESS(low)
 #pragma once
@@ -71,7 +68,16 @@ static_assert(sizeof(ActiveEffectReferenceEffectController) == 0x20, "ActiveEffe
 class ActiveEffect
 {
 public:
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf);  // 09, compared: 0x5bbc00
+    virtual void           AdjustForPerks(Actor* a_caster, MagicTarget* a_target);    // 00
+    virtual void           OnAdd(MagicTarget* a_target);                              // 01
+    virtual void           OnRemove();                                                // 02
+    virtual TESObjectREFR* GetVisualsTarget();                                        // 03
+    virtual void           Update(float a_delta);                                     // 04
+    virtual void           EvaluateConditions(float a_delta, bool a_forceUpdate);     // 05
+    virtual bool           IsCausingHealthDamage();                                   // 06
+    virtual void           SetLocation(const NiPoint3& a_location);                   // 07
+    virtual void           SaveGame(BGSSaveFormBuffer* a_buf);                        // 08
+    virtual void           LoadGame(BGSLoadFormBuffer* a_buf);                        // 09, compared: 0x5bbc00
 
     ActiveEffectReferenceEffectController hitEffectController;  // 08
     std::uint8_t                          unk28[0xC];           // 28
