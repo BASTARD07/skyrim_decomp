@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and CrashLogger PDB names through the included headers).
+// Source exposure: mixed (sibling decompilation code through hkbBlenderGenerator names; hkBool.h, hkReferencedObject_aa26b0.h, hkArray.h and HavokArrayCopy.h, labelled there; the pinned image listing).
 // Code origin: original declarations from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbSequence, hkbSequenceInternalState: EXE_RTTI STANDIN; partial views, only what these functions need is declared
-// getInternalState, setInternalState, a_state: GUESS(low); named for what the bodies do, after the accepted hkbBlenderGenerator_b02f20.h
-// nextSampleEvents, nextSampleReals, nextSampleBools, nextSampleInts, time, isEnabled: from hkbSequence_b1a560.h, labelled there
-// unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: from hkbSequence_b197b0.h, labelled there
+// getInternalState, setInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names as the accepted hkbBlenderGenerator_b02f20.h has them
+// a_state: GUESS(low)
+// nextSampleEvents, nextSampleReals, nextSampleBools, nextSampleInts, time, isEnabled, unk10, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named as other units of the two classes name them, or by offset
 // hkArray, hkReferencedObject, hkBool: from the included headers, labelled there
 // Bases left out: hkbSequence (hkbModifier, hkbNode, hkbBindable)
 #pragma once

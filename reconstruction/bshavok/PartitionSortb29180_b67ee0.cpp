@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (PartitionSortb29180.h, labelled there; the pinned image listing).
 // Code origin: instantiation of the accepted PartitionSortb29180.h for the entries of this function.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json

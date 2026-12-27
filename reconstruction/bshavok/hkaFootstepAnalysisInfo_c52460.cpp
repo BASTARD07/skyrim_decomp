@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CommonLibSSE-NG declarations and CrashLogger PDB layouts through the included shared headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; hkTrackerSerializableScanSnapshot_ab4b40.h, labelled there; the pinned image listing).
 // Code origin: written from the pinned image listing; the empty destructor over owning arrays follows the accepted hkTrackerSerializableScanSnapshot_ab4b40.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -9,7 +9,7 @@
 // Labels: hkaFootstepAnalysisInfo_c52460.h.
 #include "hkaFootstepAnalysisInfo_c52460.h"
 
-// The array members destroy themselves, last one first.
+// Destroys the eleven arrays, last one first.
 hkaFootstepAnalysisInfo::~hkaFootstepAnalysisInfo()
 {
 }

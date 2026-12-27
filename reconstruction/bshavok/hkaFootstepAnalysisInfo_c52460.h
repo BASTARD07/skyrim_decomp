@@ -1,8 +1,7 @@
-// Source exposure: mixed (the executable's run-time type information; CommonLibSSE-NG declarations and CrashLogger PDB layouts through the included shared headers; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; hkTrackerSerializableScanSnapshot_ab4b40.h, labelled there; the pinned image listing).
 // Code origin: written from the pinned image listing; the empty destructor over owning arrays follows the accepted hkTrackerSerializableScanSnapshot_ab4b40.h and .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkaFootstepAnalysisInfo: EXE_RTTI; the destructor stores the virtual table that carries this type
-// hkaFootstepAnalysisInfo::~hkaFootstepAnalysisInfo: EXE_RTTI; the function stores the table of this class, frees its arrays and ends with the table of hkBaseObject
+// hkaFootstepAnalysisInfo: EXE_RTTI; the class whose destructor this is
 // unk10, unk20, unk30, unk40, unk50, unk60, unk70, unk80, unk90, unkA0, unkB0: GUESS(low); the element size is what each array's storage is handed back with, the types are guesses
 // OwningArray_ab4b40, hkReferencedObjectInlineView: from hkTrackerSerializableScanSnapshot_ab4b40.h, labelled there; the view stands for hkReferencedObject
 #pragma once

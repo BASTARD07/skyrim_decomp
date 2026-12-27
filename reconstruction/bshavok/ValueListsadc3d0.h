@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through VectorListbf8090.h and ContainerArray.h, community declarations).
 // Code origin: original declarations from the pinned image listing, in the form of the accepted VectorListbf8090.h.
 // SPDX-License-Identifier: CC0-1.0
-// ValueListsadc3d0, words, quads, a_other, unk00: GUESS(low); offsets and element sizes are from the listing
+// ValueListsadc3d0, words, quads, a_other, unk00: GUESS(low); only the two lists are known
 // ContainerArray, hkVector4_bf8090: from ContainerArray.h and VectorListbf8090.h, labelled there
 #pragma once
 

@@ -2,10 +2,10 @@
 // Code origin: adapted from the accepted GFxLineCursor_e47e10.h and .cpp; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Scaleform, Render, Text, DocView, Paragraph, pParagraph, CurTextIndex, ParaLength, pPrevGrec, pLastFont, LastCharCode, LastGlyphIndex, LastAdvance, LastGlyphWidth, FirstGlyphWidth, pComposStr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ComposStrPosition, ComposStrLength, ComposStrCurPos, pDocView, LineWidth, LineWidthWithoutTrailingSpaces, LineLength, MaxFontAscent, MaxFontDescent, MaxFontLeading, CharIter, CharInfoHolder, PlaceHolder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ComposStrPosition, ComposStrLength, ComposStrCurPos, pDocView, LineWidth, LineWidthWithoutTrailingSpaces, LineLength, MaxFontAscent, MaxFontDescent, MaxFontLeading, CharIter, CharInfoHolder, PlaceHolder, FormatIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Indent, LeftMargin, RightMargin, GlyphIns, NumOfSpaces, NumOfTrailingSpaces, FontScaleFactor, LastKerning, LineHasNewLine, NumChars: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GFxLineCursor_e47c00, CharactersIterator_e47c00: GUESS(low); names chosen here after the accepted GFxLineCursor
-// ScriptBinding_e47b20, FormatIterator, FormatIter, GlyphInserter, GFxNamedFont, CompositionStringBase, GPtr, arSrc: from GFxLineCursor_e47e10.h, labelled there
+// ScriptBinding_e47b20, FormatIterator, GlyphInserter, GFxNamedFont, CompositionStringBase, GPtr, arSrc: from GFxLineCursor_e47e10.h, labelled there
 #pragma once
 
 #include "GFxLineCursor_e47e10.h"

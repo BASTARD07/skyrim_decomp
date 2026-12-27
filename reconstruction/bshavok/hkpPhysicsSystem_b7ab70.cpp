@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and sibling decompilation code through the included headers; the pinned image listing).
+// Source exposure: mixed (hkpPhysicsSystemWithContacts_ba65d0.h and HavokArrayCopy.h, labelled there; the pinned image listing).
 // Code origin: written from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -6,8 +6,9 @@
 // 0xb7ab70 hkpPhysicsSystem::copy
 // CI hash: 0xb7ab70 ?copy@hkpPhysicsSystem@@QEAAXAEBV1@@Z
 // Adapted bodies: none.
-// Labels: hkpPhysicsSystemWithContacts_ba65d0.h.
-#include "hkpPhysicsSystemWithContacts_ba65d0.h"
+// HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
+// a_other: GUESS(low)
+#include "hkpPhysicsSystem_b7ab70.h"
 
 #include "HavokArrayCopy.h"
 

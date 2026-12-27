@@ -1,18 +1,21 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; sibling decompilation code through HavokArrayCopy.h; community declarations through hkbSequence_b1a5e0.h).
+// Source exposure: mixed (sibling decompilation code through hkbBlenderGenerator names; hkbSequence_b1a5e0.h and HavokArrayCopy.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // Recipe reason: Havok is built with the older compiler and without exceptions.
 // 0xb1a5e0 hkbSequence::getInternalState
 // CI hash: 0xb1a5e0 ?getInternalState@hkbSequence@@QEBAXAEAVhkReferencedObject@@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_a_o2.cpp:44 hkbBlenderGenerator::setInternalState (CC0-1.0); not opened here, the accepted HavokArrayCopy::Copy follows it
 // Adapted bodies: none.
-// Labels: hkbSequence_b1a5e0.h.
+// HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
+// state: GUESS(low)
 #include "hkbSequence_b1a5e0.h"
 
 #include "HavokArrayCopy.h"
 
-// The four lists of positions, the time and the on switch go into the state object.
+// Source exposure: mixed (sibling decompilation code through hkbBlenderGenerator names; hkBool.h, hkReferencedObject_aa26b0.h, hkArray.h and HavokArrayCopy.h, labelled there; the pinned image listing).
+// Code origin: original declarations from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkbSequence, hkbSequenceInternalState: EXE_RTTI STANDIN; partial views, only what these functions need is declared
 void hkbSequence::getInternalState(hkReferencedObject& a_state) const
 {
     hkbSequenceInternalState& state = static_cast<hkbSequenceInternalState&>(a_state);
