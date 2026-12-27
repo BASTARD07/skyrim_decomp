@@ -6,7 +6,6 @@
 // CI hash: 0x887820 ??$CreateGenericPath@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@YAPEAVCombatPath@@PEAVActor@@AEBVCombatPathingGoalPolicyRetreat@@AEBVCombatPathingSearchPolicyStandard@@AEBVCombatPathDestinationNone@@I@Z
 // 0x8a5d30 CreateGenericPath<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>
 // CI hash: 0x8a5d30 ??$CreateGenericPath@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@YAPEAVCombatPath@@PEAVActor@@AEBVCombatPathingGoalPolicyFlee@@AEBVCombatPathingSearchPolicyStandard@@AEBVCombatPathDestinationNone@@I@Z
-// Labels: CombatPathRequestGeneric_887820.h.
 // Adapted bodies: CreateGenericPath from the accepted unmapped/support/FreeFunction_8c1190.cpp (0x8c1190).
 #include "CombatPathRequestGeneric_887820.h"
 

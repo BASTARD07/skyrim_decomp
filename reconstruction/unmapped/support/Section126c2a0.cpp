@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x126c2a0 Sections126c2a0::vector
 // CI hash: 0x126c2a0 ??0?$vector@USection126c2a0@@V?$HookAllocator126c5e0@USection126c2a0@@@@@std@@QEAA@AEBV01@@Z
-// Labels: Section126c2a0.h.
 // Adapted bodies: none; the copy constructor is the compiler's standard vector template.
 #include "Section126c2a0.h"
 

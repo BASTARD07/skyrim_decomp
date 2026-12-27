@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x14e3a0 EnchantmentItem::Data::InitFromChunk
 // CI hash: 0x14e3a0 ?InitFromChunk@Data@EnchantmentItem@@QEAAXPEAVTESFile@@@Z
-// Labels: EnchantmentItem_14e3a0.h.
 // Adapted bodies: EnchantmentItem::Data::InitFromChunk from the accepted skyrim_shared/forms/FreeFunction_260630.cpp (0x260630).
 #include "EnchantmentItem_14e3a0.h"
 

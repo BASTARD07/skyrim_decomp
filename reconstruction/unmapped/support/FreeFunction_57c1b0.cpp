@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x57c1b0 Function57c1b0
 // CI hash: 0x57c1b0 ?Function57c1b0@@YAXI@Z
-// Labels: FreeFunction_57c1b0.h.
 // Adapted bodies: Function57c1b0 from the accepted unmapped/support/ContentCallback_573950.cpp (0x573950).
 #include "FreeFunction_57c1b0.h"
 

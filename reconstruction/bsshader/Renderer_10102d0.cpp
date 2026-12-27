@@ -1,10 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the accepted headers bsshader/BSComputeShader_1589d80.h, unmapped/support/ID3D11Device.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the accepted headers bsshader/BSComputeShader_1589d80.h, bsshader/Renderer_1564e30.h, unmapped/support/ID3D11Device.h and bscore/MemoryManager.h, labelled there).
 // Code origin: adapted from the accepted unit of 0x100fc10 (bsshader/Renderer_100fc10.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10102d0 BSGraphics::Renderer::Function10102d0
 // CI hash: 0x10102d0 ?Function10102d0@Renderer@BSGraphics@@QEAAPEAVComputeShader@2@PEAVShaderFile1589d80@@PEAVBSComputeShader@@@Z
-// Labels: Renderer_10102d0.h.
 // Adapted bodies: BSGraphics::Renderer::Function10102d0 from the accepted bsshader/Renderer_100fc10.cpp (0x100fc10).
 #include "Renderer_10102d0.h"
 

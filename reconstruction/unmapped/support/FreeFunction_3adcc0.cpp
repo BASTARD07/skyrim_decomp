@@ -1,9 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing), and what bscore/MemoryManager.h names, labelled there.
+// Source exposure: mixed (the pinned image listing; the accepted headers FreeFunction_3ade60.h and bscore/MemoryManager.h with what they include, labelled there).
 // Code origin: adapted from the accepted unit of 0x3ade60 (unmapped/support/FreeFunction_3ade60.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // 0x3adcc0 Function3adcc0
 // CI hash: 0x3adcc0 ?Function3adcc0@@YA_NPEAUTrigger_3ade60@@PEAUTargetForm_3ade60@@I@Z
-// Labels: FreeFunction_3adcc0.h.
 // Adapted bodies: Function3adcc0 from the accepted unmapped/support/FreeFunction_3ade60.cpp (0x3ade60).
 #include "FreeFunction_3adcc0.h"
 

@@ -1,9 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the accepted headers FreeFunction_5f4380.h and FreeFunction_5f7140.h with what they include, labelled there).
 // Code origin: adapted from the accepted unit of 0x5f4500 (unmapped/support/FreeFunction_5f4500.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // 0x5f5350 SendReport_5f5350
 // CI hash: 0x5f5350 ?SendReport_5f5350@@YA_JPEAUManager_5f4380@@IPEBXIPEBD@Z
-// Labels: FreeFunction_5f5350.h.
 // Adapted bodies: SendReport_5f5350 from the accepted unmapped/support/FreeFunction_5f4500.cpp (0x5f4500).
 #include "FreeFunction_5f5350.h"
 

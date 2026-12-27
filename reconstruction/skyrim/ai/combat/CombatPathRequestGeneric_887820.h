@@ -7,8 +7,7 @@
 // CombatPathingSearchPolicy: EXE_RTTI STANDIN; the empty base that the type descriptor of the navmesh search lists for the search rules
 // CreateGenericPath, GoalPolicy, SearchPolicy, a_actor, a_goalPolicy, a_searchPolicy, a_destination, a_parameters, path: GUESS(low)
 // goalPolicy, searchPolicy, center, radius, search, pathingRequest, unk08, unk09, unk0A, unk0B: GUESS(low)
-// Actor, BSPathingRequest, BSTSmartPointer, CombatPath, CombatPathDestination, CombatPathRequest, CombatPathT, NiPoint3: from the included headers, labelled there
-// Function8d95e0, Function8da190, Request: from skyrim/ai/combat/CombatPathT_8eda70.h, labelled there
+// Actor, BSPathingRequest, BSTSmartPointer, CombatPath, CombatPathDestination, CombatPathRequest, CombatPathT, NiPoint3, Function8d95e0, Function8da190, Request: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

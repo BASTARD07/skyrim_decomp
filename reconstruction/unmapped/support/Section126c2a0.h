@@ -3,9 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Section126c2a0, unk00, unk18, unk30, unk70, unkB8, unkC0, a_other: GUESS(low)
 // Sections126c2a0: GUESS(low)
-// TextRecords126c430: from TextRecord1263460_126c430.h, labelled there; HookAllocator126c5e0: from Item126c5e0.h, labelled there
-// RecordText1263460: from RecordText1263460.h, labelled there
-// InlineText126ba90: from unmapped/buffers/InlineText126ba90.h, labelled there; InlineText126bc50: from unmapped/buffers/InlineText126bc50.h, labelled there; HookedText: from unmapped/buffers/HookedText_1268750.h, labelled there
+// TextRecords126c430, HookAllocator126c5e0, RecordText1263460, InlineText126ba90, InlineText126bc50, HookedText: from the included headers, labelled there
 // Adapted bodies: none; the copy constructor is the compiler's standard vector template.
 #pragma once
 

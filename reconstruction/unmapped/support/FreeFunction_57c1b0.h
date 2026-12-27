@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function57c1b0, a_code: GUESS(low)
 // g_value3204d38, g_string18eed98, g_string18eee4c, g_string18eee58: GUESS(low); named after their addresses
-// GFxValue, g_value3204d20, IsSet, kResult61: from skyrim/interface/LoginMenu_57d2a0.h, labelled there
-// ResultText_573950, ResultName, FilterResult, IsHandled, FinishUpdate: from ContentCallback_573950.h, labelled there
-// Append, argument, c_str, text: from unmapped/support/ContentCallback_573950.h, labelled there
-// Invoke: from skyrim/interface/GFxValue_5736c0.h, labelled there
+// GFxValue, g_value3204d20, IsSet, kResult61, ResultText_573950, ResultName, FilterResult, IsHandled, FinishUpdate, Append, argument, c_str, text, Invoke: from the included headers, labelled there
 #pragma once
 
 #include <cstdint>

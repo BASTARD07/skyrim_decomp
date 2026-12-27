@@ -1,14 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the accepted headers FreeFunction_597590.h and FreeFunction_610d20.h with what they include, labelled there).
 // Code origin: the assignment is an original reconstruction; the text's Set is adapted from the accepted header FreeFunction_610d20.h.
 // SPDX-License-Identifier: CC0-1.0
-// Slot00, Slot01, Slot02: GUESS(low)
-// AllocateBlock, a_length: from unmapped/support/FreeFunction_610d20.h, labelled there
-// Function10c1d0, count: from unmapped/support/FreeFunction_10c1d0.h, labelled there
-// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
+// Slot00, Slot01, Slot02, a_id, limit, needed, oldData, oldCap, curData, room: GUESS(low)
+// AllocateBlock, a_length, Function10c1d0, count, Function10c240, Record_597590, Key_597590, String_597590, InitString_597590, ClampLength_610d20, FreeBuffer_610d20, String_610d20: from the included headers, labelled there
 // Adapted bodies: String_597590::Set from String_610d20::Set in the accepted unmapped/support/FreeFunction_610d20.h.
-// Content59b270, Content59b270::GetText, FindContent59b270, CopyText59b270, a_key, a_text, content: GUESS(low)
-// Record_597590, Key_597590, String_597590, InitString_597590: from FreeFunction_597590.h, labelled there
-// ClampLength_610d20, FreeBuffer_610d20, String_610d20: from FreeFunction_610d20.h, labelled there
+// Content59b270, Content59b270::GetText, FindContent5869a0, CopyText588950, a_key, a_text, content: GUESS(low)
 #pragma once
 
 #include "FreeFunction_597590.h"
@@ -24,8 +20,8 @@ public:
     virtual void GetText(String_597590* a_text);  // 03; presumably fills in the name
 };
 
-Content59b270* FindContent59b270(const Key_597590* a_key);                // callee at 0x5869a0
-void           CopyText59b270(Key_597590 a_key, String_597590* a_text);  // callee at 0x588950
+Content59b270* FindContent5869a0(const Key_597590* a_key);                // callee at 0x5869a0
+void           CopyText588950(Key_597590 a_key, String_597590* a_text);  // callee at 0x588950
 
 // Copies a text into the string's own block, which is replaced when it is too small. a_length limits the number of characters when it is not zero.
 inline bool String_597590::Set(const char* a_text, std::uint32_t a_length)

@@ -1,16 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the accepted headers bsshader/BSComputeShader_1589d80.h, unmapped/support/ID3D11Device.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the accepted headers bsshader/BSComputeShader_1589d80.h, bsshader/Renderer_1564e30.h, unmapped/support/ID3D11Device.h and bscore/MemoryManager.h, labelled there).
 // Code origin: adapted from the accepted unit of 0x100fc10 (bsshader/Renderer_100fc10.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // kComputeShaderMark, GetByteCode10102d0, SetGroupSize10102d0, kBytesPerRegister, a_shader, a_buffer, a_data, a_size, a_registers: GUESS(low)
-// BSGraphics::g_device, g_spareConstants33353f0: GUESS(low); the first as in bsshader/Renderer_100fc10.h, which cannot stand beside the renderer used here
-// BSGraphics::ComputeShader, BSGraphics::Renderer, BSGraphics::Renderer::Function10102d0, BSComputeShader, ShaderFile1589d80: from bsshader/BSComputeShader_1589d80.h and what it includes, labelled there
-// ID3D11Device, CreateComputeShader: from unmapped/support/ID3D11Device.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
+// BSGraphics::g_device, g_spareConstants33353f0: GUESS(low); the accepted renderer view of 0x100fc10 declares the first as well, but cannot stand beside the renderer used here
+// BSGraphics::ComputeShader, BSGraphics::Renderer, BSGraphics::Renderer::Function10102d0, BSComputeShader, ShaderFile1589d80, ID3D11Device, CreateComputeShader, MemoryManager, Allocate, Instance, Read, bValid, a_file, byteCodeSize, constantTable, id, shader, traits, unk08, unk10, unk18, unk28, unk30, unk38, unk48, unk50, unk58, a_owner, size: from the included headers, labelled there
 // computeShader, mark, registers: GUESS(low)
-// Allocate, Instance: from bscore/MemoryManager.h, labelled there
-// Read, bValid: from bssystem/BSIOStreamTraits.h, labelled there
-// a_file, byteCodeSize, constantTable, id, shader, traits, unk08, unk10, unk18, unk28, unk30, unk38, unk48, unk50, unk58: from bsshader/BSComputeShader_1589d80.h, labelled there
-// a_owner: from bsshader/Renderer_1564e30.h, labelled there
-// size: from unmapped/support/ID3D11Device.h, labelled there
 #pragma once
 
 #include <cstddef>
