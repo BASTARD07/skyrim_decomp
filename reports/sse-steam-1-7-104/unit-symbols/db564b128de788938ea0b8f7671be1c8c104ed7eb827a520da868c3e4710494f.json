@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-ggr4iam7-5rzta7eu-5l72ggkp-uufvqurj-eqdjjhr2-mk5uest4-swsq": {
+      "rva": 24821808,
+      "size": 15
+    },
+    "??_7IMapCameraCallbacks@@6B@": {
+      "rva": 26763096,
+      "size": null
+    },
+    "?g_object20bc368@@3VIMapCameraCallbacks@@A": {
+      "rva": 34325352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-ggr4iam7-5rzta7eu-5l72ggkp-uufvqurj-eqdjjhr2-mk5uest4-swsq",
+        "rva": "0x17ac030",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IMapCameraCallbacks@@6B@",
+        "rva": "0x1985f58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object20bc368@@3VIMapCameraCallbacks@@A",
+        "rva": "0x20bc368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

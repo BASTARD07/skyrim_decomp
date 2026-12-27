@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3180b9f679f5d36be73d554da734356b700efdbd80a2280e8a82c2d013b7b058.json",
+  "versions": [
+    {
+      "sha256": "3180b9f679f5d36be73d554da734356b700efdbd80a2280e8a82c2d013b7b058",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9a81d0@Journal_SystemTab@@QEAAXPEAVCallbackProcessor@@@Z",
+        "?Function9a8dd0@Journal_SystemTab@@QEAAXPEAVCallbackProcessor@@@Z",
+        "?g_requestInputMappingsName1988ea0@@3QBDB",
+        "??0MethodName@@QEAA@PEBD@Z",
+        "?RequestInputMappings@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "?g_startRemapModeName1988eb8@@3QBDB",
+        "?StartRemapMode@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_resetControlsToDefaultsName1988ec8@@3QBDB",
+        "?ResetControlsToDefaults@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_resetControlsToDefaultsOunceName1988ee0@@3QBDB",
+        "?ResetControlsToDefaultsOunce@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "??1MethodName@@QEAA@XZ",
+        "?g_requestGameplayOptionsName1989938@@3QBDB",
+        "?RequestGameplayOptions@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_requestDisplayOptionsName1989950@@3QBDB",
+        "?RequestDisplayOptions@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_requestAudioOptionsName1989968@@3QBDB",
+        "?RequestAudioOptions@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_optionChangeName1989980@@3QBDB",
+        "?OptionChange@Journal_SystemTab@@SAXAEBVFxDelegateArgs@@@Z"
+      ]
+    }
+  ]
+}

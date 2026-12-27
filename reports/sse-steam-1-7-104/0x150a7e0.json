@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1a7dccb347470e6affd27d9c11f1f98e896ce38efe476b11ae607f0d9cbd4ef9",
+        "object_sha256": "3ee80587305cb4c183b7521e5d54eb08904cc9c15a9b7db2d880aef880555696",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsshader/BSImagespaceShaderISLightingCompositeMenu.cpp",
@@ -37,18 +37,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "897750cdf0ba6af73b4dd269ae5ee865a4cacf77",
+    "base_sha": "9b99e002ff306ae9b534ed5557e8ef5c18ef1bdb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "30bfd56d2d29adcdc25df099fa453e1ab8e0ac35",
+    "head_sha": "9db1f6b87f800620ab0b2995a82924a8f4a24cd0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52035560177,
+    "run_id": 52046792306,
     "rva": "0x150a7e0",
     "schema": 2,
-    "source_sha256": "f1f9a126a6f3da993e2843aac74aaa41292e3d3dc5b2e0a58a7cf8f00dd47224",
+    "source_sha256": "c06f25b7276ede4bb3aad2d2c4d084980a1bb14d35ee2ebd7bfb59129de828a9",
     "status": "pass",
     "symbols": [
       "?Unk_0D@BSImagespaceShaderISLightingCompositeMenu@@QEAAPEAUUnk0DInfo@@PEAU2@@Z"
@@ -93,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "1590a79f9d10ada8daf2b14aac67217278aad6315e7c86efa427b29a2cb30cdd",
           "code_sections": 1,
-          "object_sha256": "1a7dccb347470e6affd27d9c11f1f98e896ce38efe476b11ae607f0d9cbd4ef9"
+          "object_sha256": "3ee80587305cb4c183b7521e5d54eb08904cc9c15a9b7db2d880aef880555696"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSImagespaceShaderISLightingCompositeMenu.cpp",
-          "source_revision": "f1f9a126a6f3da993e2843aac74aaa41292e3d3dc5b2e0a58a7cf8f00dd47224"
+          "source_revision": "c06f25b7276ede4bb3aad2d2c4d084980a1bb14d35ee2ebd7bfb59129de828a9"
         },
         "symbol_map_sha256": "3c6bcc2653358280e5e1d4c8d0df88d54041b7db1b9b61429218f5bc35aa4851",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSImagespaceShaderISLightingCompositeMenu.cpp",
-    "digest": "f1f9a126a6f3da993e2843aac74aaa41292e3d3dc5b2e0a58a7cf8f00dd47224",
+    "digest": "c06f25b7276ede4bb3aad2d2c4d084980a1bb14d35ee2ebd7bfb59129de828a9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsshader/BSImagespaceShaderISLightingCompositeMenu.cpp",
