@@ -2,7 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function18d2b0, BSPointerHandle, BSPointerHandle::value, HandledObject, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::Function2f60c0, RefHandleEntry, RefHandleEntry::handle, RefHandleNode, RefHandleNode::item, RefHandleNode::next, a_ref, a_list, handle, node, next, entry: GUESS(low)
+// TESObjectREFR::Function18d2b0, BSPointerHandle, BSPointerHandle::value, HandledObject,
+// BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::Function2f60c0, RefHandleEntry,
+// RefHandleEntry::handle, RefHandleNode, RefHandleNode::item, RefHandleNode::next, a_ref, a_list,
+// handle, node, next, entry: GUESS(low)
 // TESForm: from declarations/TESForm.h, labelled there
 // BSPointerHandle, value, BSPointerHandleManagerInterface, RefHandleEntry, RefHandleNode, item, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, a_object, a_out, a_ref, a_list: GUESS(low)
 #pragma once
