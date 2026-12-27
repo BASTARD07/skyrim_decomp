@@ -8,7 +8,7 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESTriggerEnterEvent, BSScript::SingleObjectRefrHandleArgument: EXE_RTTI
-// g_text_1845c38, ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, target, activator, vm, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, target, activator, vm, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_ptr, a_reference, a_rhs, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk0C, ptr, unk000, unk01B, unk168: GUESS(low) STANDIN; placeholder names

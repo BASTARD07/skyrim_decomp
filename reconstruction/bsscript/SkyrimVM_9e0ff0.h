@@ -6,7 +6,7 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent, fastTravelEndHours: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESFastTravelEndEvent: EXE_RTTI
-// g_text_19920c8, ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, FastTravelEndArguments, hours, vm, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, FastTravelEndArguments, hours, vm, ScriptEventName, ReportMissingEventName: GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_args, a_arguments, a_event, a_filter, a_handle, a_hours, a_name, a_object, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk000, unk1A0: GUESS(low) STANDIN; placeholder names

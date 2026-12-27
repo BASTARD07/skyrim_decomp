@@ -6,7 +6,7 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, SendAndRelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESAmiiboTouchEvent, BSScript::AmiiboTouchArguments: EXE_RTTI
-// g_text_184c8e0, ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, figureID, series, variant, flags, vm, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, figureID, series, variant, flags, vm, ScriptEventName, ReportMissingEventName: GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_args, a_arguments, a_event, a_figureID, a_filter, a_flags, a_handle, a_name, a_object, a_series, a_type, a_variant, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk000, unk08, unk188: GUESS(low) STANDIN; placeholder names
