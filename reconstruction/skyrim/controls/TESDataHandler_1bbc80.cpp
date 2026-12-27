@@ -1,11 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/world/FlagWord.h).
 // Code origin: adapted from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1bbc80 TESDataHandler::UnloadCell
 // CI hash: 0x1bbc80 ?UnloadCell@TESDataHandler@@QEAAXPEAVTESObjectCELL@@@Z
 // wasClear, memContext: GUESS(low)
-// Labels: TESDataHandler_1bbc80.h.
 // Adapted bodies: TESDataHandler::UnloadCell, from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104).
 #include "TESDataHandler_1bbc80.h"
 

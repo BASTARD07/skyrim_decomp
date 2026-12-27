@@ -1,9 +1,11 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information; bscore/BSCriticalSection_5eec80.h, bscore/BSFixedString.h, bscore/BSSimpleList_183090.h, bscore/BSTArray_3ac6e0.h, bscore/BSTEventSink.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_73c5c0.h, skyrim_shared/refs/TESObjectREFR_194880.h).
 // Code origin: ClearTopicList is adapted from the cited sibling body and corrected to the pinned image listing; AdvanceToNextLine is adapted from the project's earlier draft of 0x5efe90 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5eec80 MenuTopicManager::ClearTopicList
+// CI hash: 0x5eec80 ?ClearTopicList@MenuTopicManager@@QEAAXPEAV?$BSSimpleList@PEAUDialogue@MenuTopicManager@@@@_N@Z
 // 0x5efe90 MenuTopicManager::AdvanceToNextLine
+// CI hash: 0x5efe90 ?AdvanceToNextLine@MenuTopicManager@@QEAAXXZ
 // 0x5f2420 MenuTopicManager::Dialogue::`scalar deleting destructor'
 // CI hash: 0x5f2420 ??_GDialogue@MenuTopicManager@@QEAAPEAXI@Z
 // Adapted bodies: MenuTopicManager::ClearTopicList from the cited sibling; MenuTopicManager::AdvanceToNextLine from the project's draft drafts/sse-steam-1-7-104/5efe90.cpp

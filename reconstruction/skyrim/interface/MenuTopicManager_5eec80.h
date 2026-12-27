@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information; bscore/BSCriticalSection_5eec80.h, bscore/BSFixedString.h, bscore/BSSimpleList_183090.h, bscore/BSTArray_3ac6e0.h, bscore/BSTEventSink.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_73c5c0.h, skyrim_shared/refs/TESObjectREFR_194880.h).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; declarations follow the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: DeleteAllItems, after DeleteAllItems3daf90 of the merged unit skyrim_shared/quest/TESQuest_3daf90.h; SelectFirstResponse, after the merged unit skyrim/interface/MenuTopicManager_5ee620.cpp; HasResponse, GetSelectedDialogue and ShowNextTopics, after the project's draft drafts/sse-steam-1-7-104/5efe90.cpp
@@ -22,7 +22,7 @@
 // MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
 // parentTopic: GUESS(low); the community header has that name for the member at 38
 // a_list, a_clearGreeting, unk16, unk38, BSString::data, BSString::size, BSString::capacity: GUESS(low)
-// Actor, BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink, MemoryManager, ObjectRefHandle, RefPtr17ebe0, TESForm, TESObjectREFR: from the included headers, labelled there
+// Actor, BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink, MemoryManager, ObjectRefHandle, RefPtr17ebe0, TESForm, TESObjectREFR, Allocate, Instance, AsActor, Function300c30, Function300c60, UpdateInDialogue: from the included headers, labelled there
 // guard, speakerPointer, ref, chosen, last, topicInfo, response, node, topic, said, list: GUESS(low)
 #pragma once
 

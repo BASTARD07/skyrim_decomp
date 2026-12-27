@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/world/FlagWord.h).
 // Code origin: adapted from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -6,8 +6,7 @@
 // TESObjectLAND, TESWorldSpace, PlayerCharacter, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::formFlags, TESForm::formID, TESForm::IsDeleted, TESForm::sourceFiles, TESForm::kDeleted, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::waterObjects, TESObjectCELL::worldSpace, TESObjectCELL::kIsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HavokArray2d1050, HavokPtr2d1050, hkReferencedObject: from bscore/HavokPtr2d1050.h, labelled there
-// AutoMemContext, FlagWord: from bscore/AutoMemContext.h and skyrim_shared/world/FlagWord.h, labelled there
+// AutoMemContext, FlagWord, FlagWord::IsBitSet, IsBitSet, HavokArray2d1050, HavokPtr2d1050, hkReferencedObject, Clear, TESDataHandler, dataHandler, clearingData: from bscore/AutoMemContext.h and bscore/HavokPtr2d1050.h and skyrim/controls/TESDataHandler.h and skyrim_shared/world/FlagWord.h, labelled there
 // gBGSSaveLoadGame, BGSSaveLoadGame::flags340, gFlags_tls_0x670, g_processLists, g_grassManager21a05f8, g_cellUnloading: GUESS(low)
 // TESObjectCELL::kUnloaded, TESObjectCELL::IsWorldCell, TESObjectCELL::kFlag13: GUESS(low)
 // TESObjectCELL::Function2bb5d0, TESObjectCELL::Function2c73b0, TESObjectCELL::Function2c1400, TESObjectCELL::Function2c5890, TESObjectCELL::Function2bb2d0, TESObjectCELL::Function2c09a0: GUESS(low)
@@ -15,7 +14,6 @@
 // unk000, unk18, unk20, unk42, unk46, unk48, unkD8, unk108, unk120: GUESS(low)
 // Adapted bodies: TESDataHandler::UnloadCell, from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104).
 // TESForm, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/world/TESObjectCELL_2be420.h declares both, but its arrays cannot be released and it has no world space, cell state or deleted test
-// TESDataHandler, dataHandler: from skyrim/controls/TESDataHandler.h, labelled there
 // __declspec, a_cell, a_arg, a_arg1, a_arg2, cell: GUESS(low)
 #pragma once
 

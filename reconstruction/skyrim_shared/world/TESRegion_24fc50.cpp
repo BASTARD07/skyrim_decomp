@@ -1,10 +1,11 @@
-// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers).
+// Source exposure: mixed (sibling sources; community headers; the pinned image listing; CrashLogger PDB names through the shared headers; gamebryo/nimain/NiPoint3_2dfa60.h, bscore/BSSimpleList_2e6870.h, ../forms/TESFile_262b20.h, ../forms/TESForm_180a90.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies; names are labelled in the header. TESRegion::Load is adapted from the project's earlier draft of 0x24f1a0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x24fc50 TESRegion::~TESRegion
 // CI hash: 0x24fc50 ??_GTESRegion@@UEAAPEAXI@Z
 // 0x24f1a0 TESRegion::Load
+// CI hash: 0x24f1a0 ?Load@TESRegion@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: ~TESRegion from fnv_decomp (CC0-1.0); TESRegion::Load from the project's earlier draft of 0x24f1a0, compared with tesregion.cpp:85 (fnv_decomp, CC0-1.0); RemovePointList from fnv_decomp bssimplelist.cpp:860 (CC0-1.0); the other list members it uses are in the shared bscore/BSSimpleList_2e6870.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/region system/tesregion.cpp:219
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/region system/tesregion.cpp:85
@@ -153,7 +154,7 @@ bool TESRegion::Load(TESFile* a_mod)
                 ByteOrder::Swap(worldID);
             }
             // the form ID stands in the pointer until InitItemImpl looks the form up
-            worldSpace = reinterpret_cast<TESWorldSpace*>(static_cast<std::uintptr_t>(worldID));
+            worldSpace = reinterpret_cast<TESWorldSpace*>(worldID);
             if (worldSpace && IsBorderRegion() && !TESDataHandler::GetSingleton()->loadingFiles) {
                 worldSpace->Function30dc50(true);
             }
