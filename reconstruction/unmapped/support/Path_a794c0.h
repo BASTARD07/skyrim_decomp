@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the function is the compiler's own standard library template, instantiated for JsonCpp's PathArgument.
 // Labels: v2
-// Json, PathArgument, size_t: from unmapped/support/Value.h, labelled there
+// Json, PathArgument: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT); declared in unmapped/support/Value.h
+// size_t: from unmapped/support/Value.h, labelled there
 // std::vector, std::allocator, allocate: the standard library's own names
 #pragma once
 

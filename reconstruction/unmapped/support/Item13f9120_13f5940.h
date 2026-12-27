@@ -17,7 +17,7 @@
 // 0x13f5940 never enters the try block around it.
 template <>
 template <>
-void std::allocator<Item13f9120>::construct<Item13f9120>(Item13f9120*) noexcept;
+void std::allocator<Item13f9120>::construct<Item13f9120>(Item13f9120*) noexcept;  // noexcept: it only gives a new item its first values
 
 // noinline: the game has this member of the standard library out of line at 0x14021e0, and _Emplace_reallocate calls it there.
 template <>
