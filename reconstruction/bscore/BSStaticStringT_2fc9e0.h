@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b62250.cpp:118 resembles BSStringT::BSStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_0_f5_mbsfixedstring-bsscraparray-bstarray.cpp:312 resembles FixedLengthMemoryManagementPol::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b7ac70.cpp:46 resembles BSStringT::BSStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_e_f4.cpp:82 resembles BSStringT::BSStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:289 resembles BSStringT::~BSStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:44 resembles BSStringT::QString (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -47,6 +48,8 @@ class BSStringT : private Pol<T, N>
 public:
     // Starts empty.
     BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
+    // Starts with a text.
+    explicit BSStringT(const T* a_text) : pString(nullptr), sLen(0), sMaxLen(0) { Set(a_text, 0); }
     // Copies the text.
     BSStringT(const BSStringT& a_other) : pString(nullptr), sLen(0), sMaxLen(0) { Set(a_other.QString(), 0); }
     // Gives the storage back.
@@ -116,5 +119,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* a_text, std::uint32_t a_maxLength
 template <std::uint32_t N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol>
 {
+public:
+    // Starts empty or with a text, as its base does.
+    using BSStringT<char, N, ::FixedLengthMemoryManagementPol>::BSStringT;
 };
 static_assert(sizeof(BSStaticStringT<260>) == 0x118, "BSStaticStringT size");
