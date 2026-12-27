@@ -7,7 +7,7 @@
 // CI hash: 0x1313d40 ??$_Sort_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YAXPEAUName_f84b0@@0_JUCodeBefore1314070@@@Z
 // 0x13139b0 std::_Partition_by_median_guess_unchecked<>
 // CI hash: 0x13139b0 ??$_Partition_by_median_guess_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YA?AU?$pair@PEAUName_f84b0@@PEAU1@@0@PEAUName_f84b0@@0UCodeBefore1314070@@@Z
-// CountryList1314070, CodeBefore1314070, SortByCode1314070, AddCountry1314070, CountryListBuilder1314070, MakeList: GUESS(low) STANDIN; the function at 0x13161b0 searches this list and reports an unknown country by name
+// CountryList1314070, CodeBefore1314070, SortByCode1314070, AddCountry1314070, CountryListBuilder1314070, MakeList: GUESS(low) STANDIN
 // a_list, a_country, a_left, a_right, list: GUESS(low) STANDIN
 // Name_f84b0, text, NameTable_f84b0, kNameCount: from NameTable_f84b0.h, labelled there
 // CompareText128ec10: from FreeFunction_128ec10.h, labelled there
@@ -54,6 +54,7 @@ struct CountryListBuilder1314070
 };
 
 // Appends the countries in the order of their numbers and sorts them by code.
+// Each country is given as its text, declared in another file, and its running number, counted up by one.
 CountryList1314070 CountryListBuilder1314070::MakeList() const
 {
     CountryList1314070 list;
