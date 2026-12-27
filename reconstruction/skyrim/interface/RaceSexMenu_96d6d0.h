@@ -11,7 +11,7 @@
 // RaceMenuSlider, min, max, interval, filterFlag, name, callback, id, currentValue: from bscore/BSTArray_973210.h, labelled there
 // OwningArray5b6ed0, FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there
 // Setting, data, s: from bsmain/Setting_86b5d0.h, labelled there
-// FxDelegate, FxResponseArgsList, IMenu, uiMovie, Invoke, Add, get: from skyrim/interface/IMenu_945050.h, labelled there
+// DestructItems, FxDelegate, FxResponseArgsList, IMenu, uiMovie, Invoke, Add, get: from skyrim/interface/IMenu_945050.h, labelled there
 // TESRace, FaceRelatedData, TESNPC, BGSHeadPart, PlayerCharacter, TESDataHandler, NiColor, BGSColorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of these classes use arrays of their own, which do not go with the array of bscore/BSTArray_ce0a20.h
 // faceRelatedData, numFlagsSet, tintMasks, faceDetailsTextureSets, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor, TintAsset, TintLayer, Presets, index, skinTone, presetDefault, colors, defaultValues, indices, texture, presets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSTextureSet, TESTexture, color, TintMask, alpha, type, HeadRelatedData, hairColor, faceDetails, Layer, tintColor, tintIndex, preset, interpolationValue, headRelatedData, weight, numHeadParts, flags, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -30,7 +30,7 @@
 // SliderType, kHeadPart, kMorph, kDoubleMorph, kPreset, kTintingMask, kHairColorPreset, kWeight, kHeadPreset, kMask, kMaskColor, kFaceDetails: GUESS(low); named after the callbacks of the movie that the sliders call
 // SliderTab, kTabBody, kTabHead, kTabFace, kTabEyes, kTabBrow, kTabMouth, kTabHair: GUESS(low); named after the sliders that have the bit
 // Function3bfe40, Function96c470, Function96c5e0, Function96ca90, Function96cdc0, Function96be70, GetTintValues, SortHeadParts, g_flag3258470, loaded, unk21, headPresetSlider, tintLists, TintMaskLists, FlagBit: GUESS(low)
-// RaceMenuArray, HeadPartArray, ScrapHeadParts, RaceMenuSliders, HeadPartOrder, HeadPartCollector, Iterator, pItem, Begin, End, PositionOf, position, Clear, DestructItems, HasPartOfType, IsForSex, FindPart, MaxPlayerColor, Current, Sliders: GUESS(low)
+// RaceMenuArray, HeadPartArray, ScrapHeadParts, RaceMenuSliders, HeadPartOrder, HeadPartCollector, Iterator, pItem, Begin, End, PositionOf, position, Clear, HasPartOfType, IsForSex, FindPart, MaxPlayerColor, Current, Sliders: GUESS(low)
 // value, GetDefaultColor, GetDefaultValue, CountTints, CountPresets, GetTintAssetIndex, GetHairColors, GetNumFaceDetails, GetDefaultHairColor, GetDefaultFaceDetail, GetFaceDetailIndex, GetMorph, GetHairColor, GetFaceDetail, npcRace, matchCount, result, face, assets, asset, sex, parts: GUESS(low)
 // a_asset, a_color, a_count, a_detail, a_first, a_high, a_index, a_item, a_items, a_kind, a_left, a_low, a_mask, a_menu, a_new, a_npc, a_old, a_order, a_other, a_part, a_parts, a_race, a_reset, a_right, a_second, a_sex, a_slider, a_tint, a_type, a_value, i, it, T, A, unk00, unk000, unk03, unk030, unk04, unk08, unk0E8, unk160, unk170, unk190, unk1D0, unk200: GUESS(low)
 #pragma once
@@ -48,7 +48,10 @@ class TESNPC;
 class TESRace;
 class TESTexture;
 
-// Destroys the values that were handed to the movie, the last one first.
+// The body of the template that IMenu_945050.h declares: the destructor of its GArrayDataBase calls it for the values that
+// were handed to the movie. The last value goes first.
+// NOTE: for script values this is 0x905220, which bsscaleform/FreeFunction_905220.cpp compares; it is repeated here because
+// IMenu_945050.h has no body for it.
 template <class T>
 void DestructItems(T* a_items, std::size_t a_count)
 {
@@ -71,7 +74,7 @@ public:
         explicit Iterator(T* a_item) : pItem(a_item) {}
         // A copy points at the same element.
         Iterator(const Iterator& a_other) : pItem(a_other.pItem) {}
-        // Nothing to give back.
+        // Nothing to give back; written out like the iterator's destructor in bscore/BSTArray_301750.h.
         ~Iterator() {}
         // The element itself.
         T& operator*() const { return *pItem; }
@@ -408,7 +411,7 @@ public:
         kMaleBit = 1,
         kFemaleBit = 2
     };
-    // Whether the lowest flag is set: the player may choose the part.
+    // guess: whether the lowest flag is set, that is, whether the player may choose the part.
     bool Function3909e0() const;  // callee at 0x3909e0
     // Whether the race may use the part.
     bool sub(TESRace* a_race);  // callee at 0x390a20
@@ -581,6 +584,7 @@ public:
     void Function96c5e0(float a_value, std::uint32_t a_slider);  // callee at 0x96c5e0
     void sub_1408B4A70(unsigned a_value, unsigned a_slider);  // callee at 0x96c830
     void Function96ca90(std::uint32_t a_value, std::uint32_t a_slider);  // callee at 0x96ca90
+    // The PDB's name of this step. The menu calls it for the sliders of the masks.
     void DoubleMorphCallback(float a_value, unsigned a_slider);  // callee at 0x96cbd0
     void Function96cdc0(std::uint32_t a_value, std::uint32_t a_slider);  // callee at 0x96cdc0
     void SelectPreset(float a_value, std::uint32_t a_slider);  // callee at 0x96cf10

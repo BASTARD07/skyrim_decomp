@@ -93,6 +93,7 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
         const float headPreset = a_npc ? current : 0.0f;
         TESRace* playerRace = g_player3230778->race;
         const FaceRelatedData* face = playerRace->faceRelatedData[sex];
+        // BUG: with an empty list of presets the last number wraps around.
         const std::uint32_t last = face && face->presetNPCs ? face->presetNPCs->QSize() - 1 : 0;
         // The preset faces of the race. With an actor the choice made before stays, without one it starts at the first.
         sliderData[sexIndex][raceIndex].sliders.AddUnchecked(
@@ -162,6 +163,7 @@ void RaceSexMenu::LoadSliders(TESNPC* a_npc, bool a_reset)
             }
         }
         // The place of the actor's hair colour among those of the race; the first when it is not there.
+        // NOTE: original goes on with the search after a match at the first place, because zero also means "not found yet".
         float hair = 0.0f;
         const BGSColorForm* hairColor = npc->GetHairColor();
         if (BSTArray<BGSColorForm*, BSTArrayHeapAllocator>* colors = race->GetHairColors(sex)) {
