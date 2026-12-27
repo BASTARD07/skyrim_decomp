@@ -8,7 +8,9 @@
 // Copies fields from the indexed entry into a_out when gBase minus entry value is below a_threshold.
 bool Function81ab70(const Table_81ab70* a_table, std::uint32_t a_index, Out_81ab70* a_out, float a_threshold)
 {
-    const Entry_81ab70* const entry = &a_table->entries08[a_index];
+    const auto base = reinterpret_cast<std::uintptr_t>(a_table->entries08);
+    const auto address = base + a_index * sizeof(Entry_81ab70);
+    const auto* entry = reinterpret_cast<const Entry_81ab70*>(address);
     if (!entry || (gBase_81ab70 - entry->value88) >= a_threshold) {
         return false;
     }

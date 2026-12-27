@@ -8,17 +8,11 @@
 #include <cstddef>
 #include <cstdint>
 
-struct Entryec9580
-{
-	std::uint8_t unk00[0x18];
-};
-static_assert(sizeof(Entryec9580) == 0x18, "Entryec9580 size");
-
 struct Objec9580
 {
 	std::uint8_t unk00[0x28];
-	Entryec9580* entries28;
+	std::uint8_t* entries28;
 };
 static_assert(offsetof(Objec9580, entries28) == 0x28, "Objec9580::entries28 offset");
 
-Entryec9580* Functionec9580(const Objec9580* a_obj, std::uint32_t a_index);
+std::uint8_t* Functionec9580(const Objec9580* a_obj, std::uint32_t a_index);

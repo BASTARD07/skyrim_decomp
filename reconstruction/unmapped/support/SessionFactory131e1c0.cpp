@@ -17,7 +17,7 @@ Job13c78a0* SessionFactory131e1c0::Function131e1c0(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c78a0* const job = static_cast<Job13c78a0*>(Global3356368::unk(sizeof(Job13c78a0)));
+    Job13c78a0* const job = static_cast<Job13c78a0*>(Global3356368::unk(kJobStorageSize));
     return job->Init_13c78a0(a_first, a_second, a_third, a_object, a_p5, a_p6);
 }
 
@@ -30,6 +30,6 @@ Job13c6ca0* SessionFactory131e1c0::Function131e440(
     std::uint64_t a_p5,
     std::uint64_t a_p6)
 {
-    Job13c6ca0* const job = static_cast<Job13c6ca0*>(Global3356368::unk(sizeof(Job13c6ca0)));
+    Job13c6ca0* const job = static_cast<Job13c6ca0*>(Global3356368::unk(kJobStorageSize));
     return job->Init_13c6ca0(a_first, a_second, a_third, a_object, a_p5, a_p6);
 }

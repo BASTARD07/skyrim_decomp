@@ -13,7 +13,7 @@ std::int64_t Functione75d90(const Range_e75d90* range, const unsigned* key, Befo
     while (count > 0) {
         auto half = count >> 1;
         auto middle = first + half;
-        if (before(&range->data[middle], *key)) {
+        if (before(range->data + middle * 64, *key)) {
             first = middle + 1;
             count -= half + 1;
         } else {
