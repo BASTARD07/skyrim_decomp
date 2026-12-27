@@ -4,7 +4,7 @@
 // Adapted bodies: none.
 // 0x733f00 Obj733f00::Function733f00
 // CI hash: 0x733f00 ?Function733f00@Obj733f00@@QEAAXXZ
-// Labels: Obj733f00.h.
+// Labels: in the header of this unit.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Obj733f00.h"
 

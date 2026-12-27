@@ -4,7 +4,8 @@
 // Adapted bodies: none.
 // 0x2599f0 TESRegionPointList::~TESRegionPointList
 // TESRegionPoint, TESRegionScaleResult, unk00, point: GUESS(low); unk00 keeps the size, the others name what is held
-// TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count, NiPoint2, BSSimpleList, RemoveHead: from skyrim_shared/world/TESRegion_24fc50.h and the included headers, labelled there
+// TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count: from skyrim_shared/world/TESRegion_24fc50.h, labelled there
+// NiPoint2, BSSimpleList, RemoveHead: from gamebryo/nimain/NiPoint3_2dfa60.h and bscore/BSSimpleList_2e6870.h, labelled there
 #pragma once
 
 #include "skyrim_shared/world/TESRegion_24fc50.h"

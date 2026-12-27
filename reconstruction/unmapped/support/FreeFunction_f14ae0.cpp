@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_3_f2.cpp:7
 // 0xf14ae0 Functionf14ae0
 // CI hash: 0xf14ae0 ?Functionf14ae0@@YAXPEAUIndexSorter_f14ae0@@HH@Z
-// Labels: FreeFunction_f14ae0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: Functionf14ae0, from src/f4staging/f4blk_141bd0000_3_f2.cpp (0x141bd3460) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #include "FreeFunction_f14ae0.h"

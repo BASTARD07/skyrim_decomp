@@ -4,7 +4,7 @@
 // Adapted bodies: none.
 // 0x2599f0 TESRegionPointList::~TESRegionPointList
 // CI hash: 0x2599f0 ??1TESRegionPointList@@QEAA@XZ
-// Labels: TESRegionPointList_2599f0.h.
+// Labels: in the header of this unit.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "TESRegionPointList_2599f0.h"
 

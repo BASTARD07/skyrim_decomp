@@ -3,7 +3,7 @@
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // CombatBehaviorTreeMagic: EXE_RTTI STANDIN; the class of CombatBehaviorTreeLowCombat_afad0.h, which declares only its constructor there and not BuildTree
 // CombatBehaviorContextMagic: EXE_RTTI STANDIN; a view of the class of CombatBehaviorContextMagic.h with the functions the tree names. They cannot be declared there: MagicSystem::CastingType stands in CombatBehaviorExpression.h, whose TESObjectREFR and Actor clash with those of CombatActorLock.h in units that use both
-// CombatBehaviorContextMagic::Function8b4840: GUESS(low)
+// CombatBehaviorContextMagic::Function8b4840: GUESS(low); main compares 0x8b4840 as Obj8b4840::Function8b4840, declared void there, while this node reads a casting type from it
 // CombatBehaviorContextMagic::CalcCastMagicChance, CombatBehaviorContextMagic::CalcDualCastMagicChance: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorCastConcentrationSpell, CombatBehaviorCastImmediateSpell, CombatBehaviorPrepareDualCast: EXE_RTTI
 // CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; a view of the node class of CombatBehaviorTreeCreateContextNode1_55f2f0.h, whose base declares no constructor and which cannot be included beside CombatBehaviorTree_8c4bd0.h
@@ -23,7 +23,6 @@ class CombatBehaviorCastImmediateSpell;
 class CombatBehaviorPrepareDualCast;
 
 // The context of the behaviors that cast a spell, as far as the tree names its functions.
-// main compares 0x8b4840 as Obj8b4840::Function8b4840, declared void there; this node reads a casting type from it.
 class CombatBehaviorContextMagic
 {
 public:
@@ -81,8 +80,7 @@ public:
 
     // 0x8b65c0
     // Adds a node that is entered with the given chance, which a member function of the magic context works out.
-    // noinline: the game has this wrapper out of line at 0x8b65c0, and BuildTree calls it there, four times.
-    __declspec(noinline) static TreeBuilder RandomNode(const char* a_name,
+    static TreeBuilder RandomNode(const char* a_name,
         const CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>& a_chance,
         CombatBehaviorTreeNode* a_node)
     {
