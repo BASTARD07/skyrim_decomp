@@ -7,7 +7,6 @@
 // 0x2cdac0 AddReference
 // CI hash: 0x2cdac0 ?AddReference@@YAIAEAV?$BSScrapArray@PEAVTESObjectREFR@@@@V?$NiPointer@VTESObjectREFR@@@@@Z
 // Adapted bodies: 0x2cdac0 is the inline helper AddReference that the visitor of the table walk calls, the body in the merged skyrim_shared/world/CellReferenceTable_995750.h, unchanged.
-// AddReference: from skyrim_shared/world/CellReferenceTable_995750.h, labelled there
 #include "CellReferenceTable_995750.h"
 
 // Lists the enabled references that place the wanted object; always walks the whole table.

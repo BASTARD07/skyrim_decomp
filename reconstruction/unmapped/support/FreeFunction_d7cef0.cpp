@@ -4,7 +4,8 @@
 // LockAcquire_d7cef0, LockRelease_d7cef0, Heap_d7cef0, Lock_d7cef0, ScopedLock_d7cef0, Owner_d7cef0, OwnerPtr_d7cef0, Resource_d7cef0, ResourcePtr_d7cef0, ResourceArray_d7cef0, Member30_d7cef0, Member98_d7cef0, RefCountBase_d7cef0, Derived_d7cef0, g_globalHeap_d7cef0: GUESS(low) STANDIN; original names unknown.
 // Adapted bodies: 0xd7bec0 is the plain destructor of the class whose deleting destructor is 0xd7cef0, the body in the merged unmapped/support/FreeFunction_d7cef0.cpp, unchanged.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-// 0xd7cef0 Derived_d7cef0::~Derived_d7cef0
+// 0xd7cef0 Derived_d7cef0::`scalar deleting destructor'
+// CI hash: 0xd7cef0 ??_GDerived_d7cef0@@UEAAPEAXI@Z
 // 0xd7bec0 Derived_d7cef0::~Derived_d7cef0
 // CI hash: 0xd7bec0 ??1Derived_d7cef0@@UEAA@XZ
 

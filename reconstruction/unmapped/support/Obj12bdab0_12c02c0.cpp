@@ -12,7 +12,7 @@
 // 0x12c1180 BSPlatform::searchResultHandler::AddRequest
 // CI hash: 0x12c1180 ?AddRequest@searchResultHandler@BSPlatform@@QEAAX_K@Z
 // Adapted bodies: 0x12c1180 is the inline AddRequest that the start functions of this unit call, the body in the merged unmapped/support/Obj12bdab0_12c02c0.h, unchanged.
-// BSPlatform::searchResultHandler, AddRequest: from unmapped/support/Obj12bdab0_12bdab0.h, labelled there
+// BSPlatform::searchResultHandler: from unmapped/support/Obj12bdab0_12bdab0.h, labelled there
 #include "Obj12bdab0_12c02c0.h"
 
 // Starts the third kind of request on every source. Each source reports to the returned object, which keeps the numbers of the requests.
