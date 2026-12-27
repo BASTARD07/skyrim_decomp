@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c18b5231a037c59831c0c087146c29c8f6eab0dd744097b1e5460c0fb7a3ee52",
+        "object_sha256": "7ec585822f39ef015dba071e26efc2d1acf09198c209b95f0b09958aa2900e50",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/FilterClassSetup.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xde2820",
     "schema": 2,
-    "source_sha256": "d4fcf38f864982a75bffab0e31e109edb1e1e75c1864b609298fe1296ed45916",
+    "source_sha256": "04d7f16f87d3774c29e946adc5c6c46cdbb85ff7ec93a165465133277467cb0b",
     "status": "pass",
     "symbols": [
       "?Register@?$FilterClassSetup@VGASBlurFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CI@@@$1?g_functions1a3a658@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "796f5916731b577ec4598c80fb2a70b10fede3190fd0d9d5acd79c5e9aeb1302",
           "code_sections": 1,
-          "object_sha256": "c18b5231a037c59831c0c087146c29c8f6eab0dd744097b1e5460c0fb7a3ee52"
+          "object_sha256": "7ec585822f39ef015dba071e26efc2d1acf09198c209b95f0b09958aa2900e50"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASBlurFilterCtorFunction_de2820.cpp",
-          "source_revision": "d4fcf38f864982a75bffab0e31e109edb1e1e75c1864b609298fe1296ed45916"
+          "source_revision": "04d7f16f87d3774c29e946adc5c6c46cdbb85ff7ec93a165465133277467cb0b"
         },
         "symbol_map_sha256": "7976e7d02ef7700a755818d2896dfa0220aef56a2b948a399056e71666905c7b",
         "target": {
@@ -178,7 +178,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASBlurFilterCtorFunction_de2820.cpp",
-    "digest": "d4fcf38f864982a75bffab0e31e109edb1e1e75c1864b609298fe1296ed45916",
+    "digest": "04d7f16f87d3774c29e946adc5c6c46cdbb85ff7ec93a165465133277467cb0b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/FilterClassSetup.h",

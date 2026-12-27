@@ -8,6 +8,7 @@
 // Entry::FailLoad, oldArgs, expected, unk00, unk08, ctrl, args, next, kRefCountMask, kFailed: GUESS(low)
 // EntryQueueLock, Acquire, state, EntryQueueList, EntryQueueBucket, EntryLink, EntryLink::next, QueuedEntry, TakeAll, Append, PopFront, a_first, a_end, a_entry, taken, first, end, lock, head, tail: GUESS(low)
 // EntryQueue, Merge, Advance, a_oldCount, a_newCount, left, index, target, buckets, current: GUESS(low)
+// EntryDBBase::ReleaseNextBucket: GUESS(low); the name follows EntryStore19ca40 and EntryBucketQueue_51f400
 // ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, bucket, entry, queue, argsPool, unk38, unk128, unkAfterPool: GUESS(low)
 // a_milliseconds, Slot01, Slot02, Slot03, MergeQueues, Flush, a_all: GUESS(low); CrashLogger puts 0x42d0c0 and 0x42d210 under BarrierProjectile, but both are in vtables of the databases
 #pragma once
@@ -430,6 +431,7 @@ namespace BSResource
         public Traits::ResourceTraits   // 39
     {
         ~EntryDBBase();  // callee, declared only
+        void ReleaseNextBucket();
 
         // Fails every load that has not started.
         void FailQueuedLoads()
