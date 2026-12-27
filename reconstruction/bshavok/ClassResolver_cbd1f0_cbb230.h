@@ -40,10 +40,10 @@ struct LoadTracker_cbb230
 };
 static_assert(offsetof(LoadTracker_cbb230, allocations) == 0x10, "allocations offset");
 
-// The columns of a matrix, a rotation or a scaled transform.
+// Three groups of four floats: the columns of a matrix or rotation, or the translation, rotation and scale of a scaled transform.
 struct Matrix3_cbb230
 {
-    // Copies the columns one by one, as a matrix does whose column class (hkVector4 in the community declarations) assigns itself.
+    // Copies the three or four groups one by one. GUESS(low): the original type assigns its columns through their own class.
     Matrix3_cbb230& operator=(const Matrix3_cbb230& a_other)
     {
         col0 = a_other.col0;
@@ -61,7 +61,7 @@ static_assert(sizeof(Matrix3_cbb230) == 0x30, "Matrix3_cbb230 size");
 // The columns of a matrix of four or of a transform.
 struct Matrix4_cbb230
 {
-    // Copies the columns one by one, as a matrix does whose column class (hkVector4 in the community declarations) assigns itself.
+    // Copies the three or four groups one by one. GUESS(low): the original type assigns its columns through their own class.
     Matrix4_cbb230& operator=(const Matrix4_cbb230& a_other)
     {
         col0 = a_other.col0;

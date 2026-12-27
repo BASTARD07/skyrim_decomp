@@ -5,8 +5,6 @@
 // hkReferencedObjectLock::hkReferencedObjectLock, hkCriticalSection, section, RTL_CRITICAL_SECTION: CRASHLOGGER_PDB(59818@2026.10.24)
 // mode, count: GUESS(low); the names that hkReferencedObject_aa29b0.cpp gives to the same two members
 // threadCheck, a_spinCount, criticalSection: GUESS(low)
-// ~hkCriticalSection, a_object, a_size: GUESS(low); defined in bshavok/hkpWorld_b5b5e0.h
-// hkMultiThreadCheck, hkReferencedObjectInlineView: from bshavok/hkMultiThreadCheck_aa96a0.h, bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -21,11 +19,6 @@ class hkCriticalSection
 {
 public:
     explicit hkCriticalSection(std::int32_t a_spinCount);  // callee at 0xaa9b80
-
-    // Ends the critical section of the operating system.
-    inline ~hkCriticalSection();
-    // Gives the block back to the router of the calling thread.
-    static inline void operator delete(void* a_object, std::size_t a_size);
 
     RTL_CRITICAL_SECTION section;  // 00
 };

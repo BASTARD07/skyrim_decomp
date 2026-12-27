@@ -10,7 +10,6 @@
 // OwningArray_b7f410, OwningArray_b7f410::~OwningArray_b7f410: STANDIN GUESS(low); stands for the Havok array that frees itself
 // unk01: GUESS(low); the PDB treats these bytes as padding
 // hkHeapArray, ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h, labelled there
-// a_object, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -59,9 +58,6 @@ class hkpWorldOperationQueue
 public:
     // Destroys the three arrays, last one first.
     ~hkpWorldOperationQueue();  // compared: 0xb7f410
-
-    // Gives the block back to the router of the calling thread.
-    static inline void operator delete(void* a_object, std::size_t a_size);
 
     OwningArray_b7f410<hkWorldOperation::BiggestOperation> pending;                // 00
     hkpWorld*                                              world;                  // 10
