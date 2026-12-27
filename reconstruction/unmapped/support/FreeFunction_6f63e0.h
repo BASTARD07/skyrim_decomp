@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function6f63e0, Function701380, Function701de0, Function701e00, Function702700, Function723310, Function723370, Function723410, Function723450, Function723490, Function7234d0, Function725dd0, Function727530, Function727970, Function727dd0, Function727f80, Function727fa0, Function727fd0, Function7285f0, Function734340, Function738dc0, Function962dc0, Functionad9560, Functionae7360, Functionbb9bf0, Function12cc720, Wrapper10Inner_6f63e0, Wrapper10_6f63e0, Wrapper08Inner_723310, Wrapper08_723310, RatioInner_734340, RatioData_734340, RatioHolder_734340, RatioOwner_734340, FlagItem_738dc0, FlagLists_738dc0, OffsetOwner_ad9560, FlagHolder_12cc720, g_ratioDefault_207b160, g_index_20bb3f8, g_flags_32583d8: GUESS(low) STANDIN; clean-room names for 26 decoded leaf functions
+// Function6f63e0, Function701380, Function701de0, Function701e00, Function702700, Function723310, Function723370, Function723410, Function723450, Function723490, Function7234d0, Function725dd0, Function727530, Function727970, Function727dd0, Function727f80, Function727fa0, Function727fd0, Function7285f0, Function734340, Function738dc0, Function962dc0, Functionae7360, Functionbb9bf0, Function12cc720, Wrapper10Inner_6f63e0, Wrapper10_6f63e0, Wrapper08Inner_723310, Wrapper08_723310, RatioInner_734340, RatioData_734340, RatioHolder_734340, RatioOwner_734340, FlagItem_738dc0, FlagLists_738dc0, FlagHolder_12cc720, g_ratioDefault_207b160, g_index_20bb3f8, g_flags_32583d8: GUESS(low) STANDIN; clean-room names for 25 decoded leaf functions
 #pragma once
 
 #include <cstdint>
@@ -96,11 +96,6 @@ struct FlagLists_738dc0 {
     uint32_t secondCount;
 };
 
-struct OffsetOwner_ad9560 {
-    uint8_t unk00[0x120];
-    uint8_t member120;
-};
-
 struct FlagHolder_12cc720 {
     uint8_t unk00[0x38];
     uint8_t flag;
@@ -134,7 +129,6 @@ void Function7285f0(Wrapper08_723310* self);
 void Function734340(RatioOwner_734340* self, uint8_t enabled);
 void Function738dc0(FlagLists_738dc0* self);
 void Function962dc0();
-uint8_t* Functionad9560(OffsetOwner_ad9560* self);
 void* Functionae7360(void* ptr);
 void* Functionbb9bf0(void* ptr);
 uint8_t Function12cc720(const FlagHolder_12cc720* self);
