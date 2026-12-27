@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the included skyrim_shared/conditions/Script.h, labelled there; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the included skyrim_shared/conditions/Script.h, labelled there; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
