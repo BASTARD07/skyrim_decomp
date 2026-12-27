@@ -1,16 +1,16 @@
-// Source exposure: mixed (the pinned image listing; through LocalizedText_93eb0.h, the sources named there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, MemoryManager.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing, except what is named under Adapted bodies.
+// Adapted bodies: BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, AllocateBlock93eb0 and CopyFrom93eb0, from the Set of the string and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
 // 0x93eb0 g_localizedTexts3211bb0 (initialiser)
 // CI hash: 0x93eb0 ??__Eg_localizedTexts3211bb0@@YAXXZ
-// Adapted bodies: none.
-#include "LocalizedText_93eb0.h"
+#include "LocalizedText_1792af0_93eb0.h"
 
-// Fills the table of 74 file names and titles with their keys at start-up. The merged LocalizedText_1792af0.cpp stands
-// for the same table at the end of the program only, which is why it names it without the entries.
-// NOTE: original gives all 74 entries through the constructor at 0x604de0. The compiler expanded it in the first four and
-// put the lengths of their file names and titles into the code; as the texts are only references here, these four entries
-// take the lengths from the declared sizes.
+// The table of 74 file names and titles with their keys, filled at start-up. LocalizedText_1792af0.cpp compares the
+// teardown of the same table and names it without the entries.
+// NOTE: original gives all 74 entries to the constructor at 0x604de0, which is expanded in the first four with the lengths
+// of their file names and titles as constants. The texts are only references here, so these four entries take the lengths
+// from the declared sizes.
 LocalizedText_1792af0 g_localizedTexts3211bb0[74] = {
     LocalizedText_1792af0(KnownText_93eb0<29>(kText_1900f50), KnownText_93eb0<14>(kText_1900f40), kText_1900f30,
         kText_1900f20, kText_1900f10, kText_1900f00, kText_1900ef0, kText_1900ee0, kText_1900eb0, kText_1900ea0,
