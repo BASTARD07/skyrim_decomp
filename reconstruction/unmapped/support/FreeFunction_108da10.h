@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function108da10, Allocator_108da10, Collidable_108da10, Phantom_108da10, Event_108da10, Listener_108da10, HkArray_108da10, g_alloc_108da10, g_filterFn_108da10, ReserveMore_108da10, OnEnter, IndexOf, CopyElements, PushBack, field00, unk00, filterInfo2C, phantom, collidable, accept, data, size, capacityAndFlags, listenersD0, unkE0, collidables110, unk120, flags130, unk140, flag1E0, a_alloc, a_array, a_elemSize, a_event, a_dst, a_src, a_count, a_val, a_self, a_collidable, i, T: GUESS(low)
+// RemovalEvent_108db90, OnLeave: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -71,10 +72,13 @@ struct Event_108da10
 };
 static_assert(offsetof(Event_108da10, accept) == 0x10, "Event_108da10::accept offset");
 
+struct RemovalEvent_108db90;
+
 class Listener_108da10
 {
 public:
     virtual void OnEnter(Event_108da10* a_event);  // 00
+    virtual void OnLeave(RemovalEvent_108db90* a_event);  // 01
 };
 
 struct Phantom_108da10
@@ -93,7 +97,7 @@ static_assert(offsetof(Phantom_108da10, collidables110) == 0x110, "Phantom_108da
 static_assert(offsetof(Phantom_108da10, flags130) == 0x130, "Phantom_108da10::flags130 offset");
 static_assert(offsetof(Phantom_108da10, flag1E0) == 0x1E0, "Phantom_108da10::flag1E0 offset");
 
-extern bool (*g_filterFn_108da10)(Phantom_108da10* a_self, Collidable_108da10* a_collidable, bool a_val);  // rva: 0x3337a00
+extern bool (*g_filterFn_108da10)(Phantom_108da10* a_self, Collidable_108da10* a_collidable, int a_val);  // rva: 0x3337a00
 
 // Notifies phantom listeners in reverse order for a_collidable and adds it to collidables110/flags130 if accepted.
 void Function108da10(Phantom_108da10* a_self, Collidable_108da10* a_collidable);  // compared: 0x108da10

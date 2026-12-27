@@ -48,6 +48,8 @@
 // CFilter, CFilter::GetLayer: SYMBOLS(tesv-2013-map)
 // GetCollisionFilter, GetFilterLayer, IsKeptOutOfWorld, IsInWorld, IsMoving, IsMovingMotionType, GetCollidableRW, AddConstraintsToWorld: GUESS(low)
 // bhkWorld::Slot32, bhkWorld::Slot33, bhkWorld::Slot34, bhkWorld::AddSceneObject, a_object, a_arg2, a_arg3, a_filter, a_arg5: GUESS(low)
+// bhkRigidBody::setActivated: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetMotion_10586b0, a_type, a_activate: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -849,6 +851,9 @@ public:
     void SetAngularVelocity(const hkVector4& a_newVel);  // compared: 0x1058e40
     void SetLinearImpulse(const hkVector4& a_impulse);   // compared: 0x1058f10
     void SetAngularImpulse(const hkVector4& a_impulse);  // compared: 0x1058fb0
+
+    bool SetMotion_10586b0(BodyMotionType a_type);  // callee at 0x10586b0
+    void setActivated(bool a_activate);             // callee at 0x1058cd0
 
     void AddActCon(NiObject* a_constraint);    // callee at 0x1059220
     float Function105ca70();                   // callee at 0x105ca70, guess: the body's linear speed limit
