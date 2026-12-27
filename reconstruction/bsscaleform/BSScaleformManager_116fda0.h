@@ -17,6 +17,7 @@
 // BSScaleformManager::LoadMovieDef, Function116f2a0, Function116ef00, g_width33363cc, g_height33363d0, g_flag3336401, g_value20d6870, g_value20d6874, g_setting20d2f70, g_setting20d2f88, g_setting20d2fa0, g_setting20d2fb8, g_string1a9ac78, g_string1a9ac90, g_string1a9ac50, g_string1a9ac60: GUESS(low); named by address
 // a_path, a_def, a_movie, a_arg1, a_arg2, kLoadFlags, kScaleformContext, kWideAspect, ClampAlpha, path, movieDef, view, value, loaded, result, frame, aspect, safeX, safeY, safeRect, viewport, unk00, unk04, unk10, unk4C, Unk_01 to Unk_17: GUESS(low)
 // GPtr, GFxMovieView, GViewport, GRectF: from bsscaleform/GFxMovieView_907130.h; Setting: from bsmain/Setting_116fda0.h; GFxValue: from bsscaleform/GFxValue.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
+// a_alpha, height, top, width: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

@@ -8,7 +8,7 @@
 // NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the array and its set-at routine, written from the listing
 // NiTArray::SetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, the body is written from the listing
 // FreeArrayStorage, NiTArray::data, NiTArray::maxSize, NiTArray::size, NiTArray::elementCount, NiTArray::growBy: GUESS(low); the storage callee at 0xeaca30 and member names
-// NiTArray::SetSize, a_newSize, previous, ImageSpaceEffect::Function1553df0: GUESS(low)
+// NiTArray::SetSize, a_newSize, previous, i, ImageSpaceEffect::Function1553df0: GUESS(low)
 // Unlockeac790, Unlockeac790::Functioneac790, Unlockeaca30, Unlockeaca30::Functioneaca30: from bscore/Unlockeac790.h and bscore/Unlockeaca30.h, labelled there
 // Adapted bodies: none. The origin check reports NiTArray::~NiTArray as similar to bodies cited below (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nivbset.cpp:447
