@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; a sibling class name through bscore/BSFixedStringCS_14dd760.h; labelled declarations through bscore/MemoryContextScope.h; similar sibling bodies, named in the Sibling source lines).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; a sibling class name through bscore/BSFixedStringCS_14dd760.h; labelled declarations through bscore/BSFixedString.h and bscore/MemoryContextScope.h; similar sibling bodies, named in the Sibling source lines).
 // Code origin: original declaration view; name sources are labelled below.
 // Adapted bodies: none known. The origin check reports ObjectPtr::Retain as similar to the sibling; ours are short forms written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -20,6 +20,7 @@
 #include <new>
 
 #include "../bscore/MemoryContextScope.h"
+#include "../bscore/BSFixedString.h"
 #include "../bscore/BSFixedStringCS_14dd760.h"
 
 using VMHandle = std::uint64_t;
