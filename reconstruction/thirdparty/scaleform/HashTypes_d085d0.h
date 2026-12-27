@@ -19,8 +19,8 @@ struct HashTypes_d085d0
     using Table = GHashSetBase<GFxResource*, PointerHash<GFxResource>, GlobalHashAllocator<0x2>, GHashsetEntry<GFxResource*, PointerHash<GFxResource>>>;
 };
 
-// noinline: the target calls this out of line, at 0xd07a40, from the compared SetRawCapacity; that copy is matched on
-// main in thirdparty/scaleform/GFxResourceWeakLib_d07a40.cpp.
+// noinline: the target calls this out of line, at 0xd07a40, from the compared SetRawCapacity; that function is already
+// matched on main.
 template <>
 void HashTypes_d085d0::Table::Clear();
 // noinline: the target calls this out of line, at 0xd065d0, from the compared SetRawCapacity; that copy is matched

@@ -30,12 +30,12 @@ struct HashTypes_debed0
 template <>
 UPInt GFixedSizeHash<Key_de78e0>::operator()(const Key_de78e0& a_data) const;
 
-// noinline: the target calls this out of line, at 0xde8370, from the compared SetRawCapacity; that function is matched
-// on main in thirdparty/scaleform/GHashSetBase_de8370.cpp.
+// noinline: the target calls this out of line, at 0xde8370, from the compared SetRawCapacity; that function is already
+// matched on main.
 template <>
 void HashTypes_debed0::Table::Container::BaseType::Clear();
 
-// noinline: the target calls this out of line, at 0xde81e0, from the compared SetRawCapacity; that function is matched on
-// main in unmapped/support/Objde81e0.cpp.
+// noinline: the target calls this out of line, at 0xde81e0, from the compared SetRawCapacity; that function is already
+// matched on main.
 template <>
 void HashTypes_debed0::Table::Container::BaseType::CheckExpand(void* a_memAddr);

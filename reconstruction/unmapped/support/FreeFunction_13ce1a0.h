@@ -74,9 +74,9 @@ using Records13ce1a0 = OneInPlace13ce1a0<Element13ced80, StdAllocator13d09b0<Ele
 static_assert(offsetof(Records13ce1a0, size) == 0x18, "Records13ce1a0 size");
 static_assert(offsetof(Records13ce1a0, local) == 0x20, "Records13ce1a0 local");
 
-// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. The unit
-// declares it with its own list type: unmapped/support/FreeFunction_139e5c0.h reaches a declaration of the error
-// formatter that cannot stand beside the JSON reader types.
+// Collects the children of the list node at a path into a_out. Returns 0 on success, else an error code. A merged header
+// declares it with its own list type and reaches a declaration of the error formatter that cannot stand beside the
+// JSON reader types, so this unit declares it with its own list type.
 int Function139e5c0(const ConfigNode* a_root, const char* a_path, Items13ce1a0& a_out);  // callee at 0x139e5c0
 
 // Converts one array item into a record and reports a failure in the state.
