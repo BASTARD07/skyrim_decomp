@@ -9,14 +9,14 @@
 #include "TES_1a02d0.h"
 
 // Does nothing for a cell that is loaded or attached already.
-bool TES::LoadCell(std::int32_t x, std::int32_t y, TESWorldSpace* world, std::uint32_t changes)
+bool TES::LoadCell(std::int32_t x, std::int32_t y, TESWorldSpace* world, std::uint32_t formID)
 {
     bool loaded = false;
     if (world) {
         TESObjectCELL* cell = world->GetOrCreateCell(x, y);
         if (cell && cell->cellState != TESObjectCELL::CellState::kAttached && cell->cellState != TESObjectCELL::CellState::kLoaded) {
-            if (changes) {
-                cell->SetFormID(changes, true);
+            if (formID) {
+                cell->SetFormID(formID, true);
             }
 
             loaded = true;

@@ -24,9 +24,9 @@ void PlayerCamera::StopBleedoutMode(bool abWasKnockDown)
         }
         SetState(pTransition);
     } else {
-        const std::uint32_t uiIndex = kCameraStates.Find(pCameraStates[kBleedout]);
-        if (uiIndex != kCameraStates.kNotFound) {
-            kCameraStates.Remove(uiIndex, 1);
+        const std::uint32_t uiIndex = tempReturnStates.Find(pCameraStates[kBleedout]);
+        if (uiIndex != tempReturnStates.kNotFound) {
+            tempReturnStates.Remove(uiIndex, 1);
         }
     }
 }

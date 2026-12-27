@@ -4,6 +4,7 @@
 // TriangleSweep, firstVertices, firstVelocity, secondVertices, secondVelocity, displacement, relativeVelocity, firstEdge, otherFirstEdge, firstNormal, edgeProjection, secondEdge, otherSecondEdge, secondNormal, secondSideAxis, otherSecondSideAxes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // secondNormalSquared, faceDelta, faceOtherDelta, facePlane, faceOrigin, faceSpeed, secondOrigin, otherSecondOrigins, secondSpeed, otherSecondSpeeds, thirdEdgeDelta, fourthEdgeDelta, otherSecondEdgeDeltas: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // contact, stationaryProjection, movingProjection, stationaryOrder, movingOrder, duration, contactTime, point, side, stationary, fixedOrder, moving, order: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// unk<offset>: GUESS(low); not used by the compared functions
 // RecordContact: GUESS(low); chosen here, some after similar names of the sibling
 // a, b, c, TestSecondTriangleFaceContact, TestSecondTriangleNormalCrossEdge0, sweep, time: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SortProjections: GUESS(low); chosen here, some after similar names of the sibling

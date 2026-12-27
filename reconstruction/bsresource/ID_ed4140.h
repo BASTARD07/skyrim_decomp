@@ -12,8 +12,9 @@
 namespace BSResource
 {
     // The hashed name of a file: its own name, its extension and the folder it lies in.
-    struct ID
+    class ID
     {
+    public:
         // Makes this the ID of the file with the given path.
         void GenerateFromPath(const char* apPath);  // compared: 0xed4140
 

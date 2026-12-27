@@ -5,7 +5,6 @@
 // WordWrapHelper, FindWordWrapPos, WordWrappingType, WWT_Default, WWT_Asian, WWT_Prohibition, WWT_NoHangulWrap, WWT_Hyphenation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LineFormatDesc, pParaText, ParaTextLen, pWidths, LineStartPos, NumCharsInLine, VisibleRectWidth, CurrentLineWidth, LineWidthBeforeWordWrap, DashSymbolWidth, Alignment, ProposedWordWrapPoint, UseHyphenation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_wwMode, a_wordWrapPos, a_paraText, a_paraLen, a_lineStartPos, a_lineLen, apDesc: GUESS(low); names chosen here
-// unk00: GUESS(low); the counted state base of the community declaration, not needed here
 // GFxState: from GFxState_e6d820.h, labelled there
 // GetCaps, Translate, TranslateInfo, a_translateInfo: as in the merged bsscaleform/BSScaleformTranslator_117f070.h, labelled there
 #pragma once

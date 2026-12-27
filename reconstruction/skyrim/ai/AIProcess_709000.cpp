@@ -124,7 +124,7 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex)
     }
 
     const float fRadius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
-    if (apActor->GetDistanceSqFromReference(sptarget.get(), false, false) > fRadius * fRadius &&
+    if (apActor->GetDistanceBetweenSquared(sptarget.get(), false, false) > fRadius * fRadius &&
         (sptarget.get() != g_player3230778 || !apActor->IsPathing())) {
         apActor->SetPathfindingGoal(pPackage->GetLocationCoord(apActor), pPackage->GetLocationCell(apActor), pPackage->GetLocationWorld(apActor), fRadius, nullptr);
     }
@@ -141,7 +141,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
 
     if (apActor->GetShouldAttackActor(g_player3230778, -1) && apActor->RequestDetectionLevel(g_player3230778, DETECTION_PRIORITY_3) > 0) {
         const float fAlertRadius = fAmbushOverRideRadiusforPlayerDetection.GetFloat();
-        if (!(g_player3230778->GetDistanceSqFromReference(apActor, false, false) > fAlertRadius * fAlertRadius)) {
+        if (!(g_player3230778->GetDistanceBetweenSquared(apActor, false, false) > fAlertRadius * fAlertRadius)) {
             apActor->StartCombat(g_player3230778, nullptr);
             apActor->SetAmbushing(false);
             pHigh->bHasCoverGoal = false;
@@ -355,7 +355,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* apActor, bool abInterateI
         return false;
     }
 
-    const float fDistanceSq = apActor->GetDistanceSqFromReference(sptarget.get(), false, false);
+    const float fDistanceSq = apActor->GetDistanceBetweenSquared(sptarget.get(), false, false);
     const float fRadius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
     const float fRadiusSq = fRadius * fRadius;
     const NiPoint3 delta = pMiddleHigh->lastSeenPosition - sptarget->Location;

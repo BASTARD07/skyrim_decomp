@@ -1,10 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// TESCameraState, PlayerCameraTransitionState, SetTargets, arFrom, arTo, auiTime, aeInterp, Find, uiIndex, uiSize, Remove, auiIndex, auiCount, TESCamera, SetState, apState, spCurrentState, PlayerCamera, StopBleedoutMode, abWasKnockDown, kCameraStates, pCameraStates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESCameraState, PlayerCameraTransitionState, SetTargets, arFrom, arTo, auiTime, aeInterp, Find, uiIndex, uiSize, Remove, auiIndex, auiCount, TESCamera, SetState, apState, spCurrentState, PlayerCamera, StopBleedoutMode, abWasKnockDown, pCameraStates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmartPointer, _refCount: from bscore/BSTSmartPointer_194880.h, labelled there
 // InterpolationType, kDefault, BSTSmallArray, kNotFound, a_value, uiCount, local, storage, values, heap, capacity, Storage, CameraState, kTransition, kBleedout, kTotal, g_transitionTime20ba4b0: GUESS(low); names chosen here
-// PopParentCameraState: CRASHLOGGER_PDB(59818@2026.10.24)
+// PopParentCameraState, tempReturnStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk<offset>: GUESS(low); names chosen here
 #pragma once
 
@@ -102,16 +102,16 @@ public:
     // Ends the view of a player who is down.
     void StopBleedoutMode(bool abWasKnockDown);  // compared: 0x8f9eb0
 
-    // Takes the state saved last off the stack.
-    // noexcept: the exception data of StopBleedoutMode has no entry for this call; the callee only shrinks the stack or falls back to the
-    // first-person state.
+    // Takes the state saved last off the stack, or gives the first-person state when none is saved.
+    // noexcept: the exception data of the target has no entry for this call: its range starts at the next one, as it does for a call
+    // that cannot throw. The merged body of 0x8fc8a0 calls nothing but the destructor of a state, and destructors do not throw.
     TESCameraState* PopParentCameraState() noexcept;  // external: 0x8fc8a0
 
-    BSTSmallArray<BSTSmartPointer<TESCameraState>, kTotal> kCameraStates;          // 40
+    BSTSmallArray<BSTSmartPointer<TESCameraState>, kTotal> tempReturnStates;       // 40
     BSTSmartPointer<TESCameraState>                        pCameraStates[kTotal];  // B8
 };
 static_assert(offsetof(TESCamera, spCurrentState) == 0x28, "TESCamera::spCurrentState offset");
-static_assert(offsetof(PlayerCamera, kCameraStates) == 0x40, "PlayerCamera::kCameraStates offset");
+static_assert(offsetof(PlayerCamera, tempReturnStates) == 0x40, "PlayerCamera::tempReturnStates offset");
 static_assert(offsetof(PlayerCamera, pCameraStates) == 0xB8, "PlayerCamera::pCameraStates offset");
 
 extern std::uint32_t g_transitionTime20ba4b0;  // external: 0x20ba4b0

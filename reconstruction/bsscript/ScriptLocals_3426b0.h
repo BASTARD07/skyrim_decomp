@@ -7,7 +7,7 @@
 // buffer, unk10, unk18, unk1C, unk20, bufferPosition, formID, size, uncompressedSize, unk0C, BGSLoadFormData::form, changeFlags, oldChangeFlags, BGSLoadFormData::flags, unk24, version: CRASHLOGGER_PDB(59818@2026.10.24)
 // form, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // scriptEffectData, ScriptEffectData, effectStart, effectFinish, secondsElapsed, ActionObject: GUESS(low); chosen here, some after similar names of the sibling
-// SetVariableValue, ScriptVariable, ScriptVariable::id, ScriptVariable::value, VariableList342340, item, next, IsEmpty, VariableInfo342340, unk00, kNoInfoIndex342340: GUESS(low); as bsscript/ScriptLocals_342340.h declares them
+// SetVariableValue, ScriptVariable, ScriptVariable::id, ScriptVariable::value, VariableList342340, item, next, VariableInfo342340, unk00, kNoInfoIndex342340: GUESS(low); as bsscript/ScriptLocals_342340.h declares them
 // t_infoOwner_tls_0x628, t_info_tls_0x618, t_infoData_tls_0x608, t_infoIndex_tls_0x610, a_id, a_value: GUESS(low); as bsscript/ScriptLocals_342340.h declares them
 // ActionList, GetAction, unk08, apLoadGameBuffer, apData, auiSize, auiElementSize, arFormID, apScript, apRef, apLocals, apForm, auiFlag: GUESS(low); names chosen here
 // MemoryManager: from the included header, labelled there
@@ -32,9 +32,6 @@ struct ScriptVariable
 // A node of the variable list.
 struct VariableList342340
 {
-    // True for the node of an empty list.
-    bool IsEmpty() const { return !next && !item; }
-
     ScriptVariable* item;       // 00
     VariableList342340* next;  // 08
 };

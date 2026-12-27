@@ -5,7 +5,7 @@
 // ActorPackage, Clear, TestFlag, pPackage, iModifiedPackageFlag, MiddleHighProcessData, RunOncePackage, lastSeenPosition, pCharController, HighProcessData, ObjectstoAcquire: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pHigh, pAcquireObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fAcquireRetryDelay, bHasCoverGoal: GUESS(low); after acquireRetryDelay and hasCoverGoal of the sibling
-// TESForm, iFormFlags, iFormID, sInGameFormFlags, cFormType, TESObjectREFR, IsDead, IsDeleted, IsDisabled, GetCurrentLocation, GetWorldspace, GetDistanceSqFromReference, GetDistanceSqFromPoint, pParentCell, TESObjectCELL, TESWorldSpace, BGSLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESForm, iFormFlags, iFormID, sInGameFormFlags, cFormType, TESObjectREFR, IsDead, IsDeleted, IsDisabled, GetCurrentLocation, GetWorldspace, GetDistanceSqFromPoint, pParentCell, TESObjectCELL, TESWorldSpace, BGSLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, InitiateDialogue, EndDialogue, RequestDetectionLevel, GetShouldAttackActor, StartCombat, GetHeight, GetSneakHeight, CanSneak, SetPathfindingGoal, SetChaseBip, SetAmbushing, GetSitSleepState, nMoveMode, DETECTION_PRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter, IsPlayerFollower, GetNumberOfFollowers, BlocksSleepInterrupt, PackageLocation, GetLocType, PackageTarget, SIT_SLEEP_STATE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESPackage, IsActorAtLocation, SetWaiting, GetIsCreated, SetNeverRun, GetLocationCoord, GetPackageRadiusActorToRefTarget, GetPackageRadiusActorToLocation, GetSecondLocationCoord, GetSecondLocationWorld, IsTargetAtSecondLocation, IsWaiting, UsesCover, iPackFlags, pPackLoc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -26,6 +26,7 @@
 // GetLocationWorld, GetLocationCell, IsOwner, uiIndex: GUESS(low); other merged units use these names for the same addresses
 // RequestLOS, bAmbushing, bBlocksSleepInterrupt, bUsesCover, PTYPE_FOLLOW, DETECTION_PRIORITY_3, kFlag0, kFlag9, GetInt, fValue, iValue, pName: GUESS(low)
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
+// TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim/ai/Actor.h
 // ToActor, aiDelta: GUESS(low); names chosen here
 // BGSLoadFormData::flags, BGSLoadFormData::version: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkVector4: from bshavok/hkVector4_b06940.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
@@ -254,7 +255,7 @@ public:
 
     BGSLocation* GetCurrentLocation() const;                                                                      // external: 0x2f3b70
     TESWorldSpace* GetWorldspace() const;                                                                         // external: 0x2f3e00
-    float GetDistanceSqFromReference(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const;  // external: 0x2f41e0
+    float GetDistanceBetweenSquared(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const;  // external: 0x2f41e0
     float GetDistanceSqFromPoint(const NiPoint3& arPoint) const;                                                  // external: 0x2f40e0
 
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }

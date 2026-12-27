@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // TESRegionObject, TESForm, form, density, clustering, minSlope, maxSlope, flags, minHeight, maxHeight, sink, sinkVariance, sizeVariance, angleX, angleY, angleZ, color, children, parent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RegionLink, item, next, head: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RegionObjectList, CopyInto, MarkChanged, SetDensity, SetClustering, SetMinSlope, SetMaxSlope, SetParentRadius, LimitSlopesToParent, SetMinHeight, SetMaxHeight, ClampAngle, SetAngles, GetColor, GetAlpha, SetColor, SetAlpha: GUESS(low); names chosen here
+// RegionObjectList, CopyInto, UpdateChildren, SetDensity, SetClustering, SetMinSlope, SetMaxSlope, SetParentRadius, LimitSlopesToParent, GetFirstChild, UpdateEach, apLink, SetMinHeight, SetMaxHeight, ClampAngle, SetAngles, GetColor, GetAlpha, SetColor, SetAlpha: GUESS(low); names chosen here
 // apDest, apParent, apForm, ausGenerateNearRadius, aucCopyChildren, afDensity, aucClustering, aucSlope, ausRadius, afHeight, a_value, a_low, a_high, a_size, asX, asY, asZ, auiColor, aucAlpha: GUESS(low); names chosen here
 // SetGenerateNearRadius: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged TESRegionObject257e30.h
 // parentRadius, generateNearRadius: GUESS(low); as in the merged TESRegionObject257e00.h
@@ -32,8 +32,8 @@ class RegionObjectList
 public:
     virtual ~RegionObjectList();
 
-    // Copies these entries into another list.
-    void CopyInto(RegionObjectList* apDest);  // external: 0x258d90
+    // Copies these entries into another list, which is made first if there is none, and returns it.
+    RegionObjectList* CopyInto(RegionObjectList* apDest);  // external: 0x258d90
 
     RegionLink head;  // 08
 };
@@ -49,8 +49,8 @@ public:
     TESRegionObject(TESRegionObject* apParent, TESForm* apForm, std::uint16_t ausGenerateNearRadius);  // external: 0x257590
     virtual ~TESRegionObject();
 
-    // Records that a value of this entry changed.
-    void MarkChanged();  // external: 0x258070
+    // Keeps the slopes within those of the parent and passes the change on to the entries below.
+    void UpdateChildren();  // external: 0x258070
 
     // Copies the settings into another entry, which is made first if there is none.
     TESRegionObject* CopyInto(std::uint8_t aucCopyChildren, TESRegionObject* apDest) const;
@@ -60,7 +60,7 @@ public:
     {
         if (afDensity >= 0.0f && afDensity <= 100.0f && afDensity != density) {
             density = afDensity;
-            MarkChanged();
+            UpdateChildren();
         }
     }
 
@@ -69,7 +69,19 @@ public:
     {
         if (aucClustering <= 100 && aucClustering != clustering) {
             clustering = aucClustering;
-            MarkChanged();
+            UpdateChildren();
+        }
+    }
+
+    // The first entry below this one, or nothing.
+    RegionLink* GetFirstChild() const { return children ? &children->head : nullptr; }
+
+    // Lets the entries from this one on follow a change of their parent.
+    static void UpdateEach(RegionLink* apLink)
+    {
+        while (apLink && apLink->item) {
+            apLink->item->UpdateChildren();
+            apLink = apLink->next;
         }
     }
 
@@ -86,6 +98,7 @@ public:
         }
     }
 
+    // NOTE: original has the steps of UpdateChildren in line in the two slope setters and calls it in the others.
     // Takes a lowest slope that fits under the highest one and keeps within the parent.
     void SetMinSlope(std::uint8_t aucSlope)
     {
@@ -94,12 +107,9 @@ public:
         }
         if (aucSlope <= 90 && aucSlope <= maxSlope && aucSlope != minSlope) {
             minSlope = aucSlope;
-            RegionLink* link = children ? &children->head : nullptr;
+            RegionLink* link = GetFirstChild();
             LimitSlopesToParent();
-            while (link && link->item) {
-                link->item->MarkChanged();
-                link = link->next;
-            }
+            UpdateEach(link);
         }
     }
 
@@ -111,12 +121,9 @@ public:
         }
         if (aucSlope <= 90 && aucSlope >= minSlope && aucSlope != maxSlope) {
             maxSlope = aucSlope;
-            RegionLink* link = children ? &children->head : nullptr;
+            RegionLink* link = GetFirstChild();
             LimitSlopesToParent();
-            while (link && link->item) {
-                link->item->MarkChanged();
-                link = link->next;
-            }
+            UpdateEach(link);
         }
     }
 
@@ -125,7 +132,7 @@ public:
     {
         if (ausRadius != generateNearRadius) {
             generateNearRadius = ausRadius;
-            MarkChanged();
+            UpdateChildren();
         }
     }
 
@@ -134,7 +141,7 @@ public:
     {
         if (ausRadius >= generateNearRadius && ausRadius != parentRadius) {
             parentRadius = ausRadius;
-            MarkChanged();
+            UpdateChildren();
         }
     }
 
@@ -143,7 +150,7 @@ public:
     {
         if (afHeight != minHeight && afHeight <= maxHeight) {
             minHeight = afHeight;
-            MarkChanged();
+            UpdateChildren();
         }
     }
 
@@ -152,7 +159,7 @@ public:
     {
         if (afHeight != maxHeight && afHeight >= minHeight) {
             maxHeight = afHeight;
-            MarkChanged();
+            UpdateChildren();
         }
     }
 

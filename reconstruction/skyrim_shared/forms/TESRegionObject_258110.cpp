@@ -35,7 +35,7 @@ TESRegionObject* TESRegionObject::CopyInto(std::uint8_t aucCopyChildren, TESRegi
     if (aucCopyChildren == 1) {
         children->CopyInto(pResult->children);
     }
-    RegionLink* link = pResult->children ? &pResult->children->head : nullptr;
+    RegionLink* link = pResult->GetFirstChild();
     for (; link && link->item; link = link->next) {
         link->item->parent = pResult;
     }
