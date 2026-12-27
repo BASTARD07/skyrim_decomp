@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ed50de1821ecc2458fddf6858601f35aef2143cfe50a89c3889af8ae7ed388c.json",
+  "versions": [
+    {
+      "sha256": "5ed50de1821ecc2458fddf6858601f35aef2143cfe50a89c3889af8ae7ed388c",
+      "base": null,
+      "added": [
+        "?PrintPadded@@YAXAEAVhkOstream@@AEBUTextRange@@H@Z",
+        "?PrintRange@@YAXAEAVhkOstream@@AEBUTextRange@@@Z",
+        "?PrintSpaces@@YAXAEAVhkOstream@@H@Z"
+      ]
+    }
+  ]
+}

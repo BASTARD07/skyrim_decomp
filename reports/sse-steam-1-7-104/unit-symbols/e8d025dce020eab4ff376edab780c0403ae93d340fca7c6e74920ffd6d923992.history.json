@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8d025dce020eab4ff376edab780c0403ae93d340fca7c6e74920ffd6d923992.json",
+  "versions": [
+    {
+      "sha256": "e8d025dce020eab4ff376edab780c0403ae93d340fca7c6e74920ffd6d923992",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?DoClone@LooseFileStream_ed5b40@@UEBAXAEAVStreamPointer_ed5b40@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7LooseFileStreamBase_ed5b40@@6B@",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??0BSSystemFile_ed5cd0@@QEAA@XZ",
+        "??_7StreamPart_ed5b40@@6B@",
+        "??_7LooseFileStream_ed5b40@@6BLooseFileStreamBase_ed5b40@@@",
+        "??_7LooseFileStream_ed5b40@@6BStreamPart_ed5b40@@@",
+        "??4StreamPointer_ed5b40@@QEAAAEAV0@PEAVStreamPart_ed5b40@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3LooseFileStream_ed5b40@@SAXPEAX_K@Z",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

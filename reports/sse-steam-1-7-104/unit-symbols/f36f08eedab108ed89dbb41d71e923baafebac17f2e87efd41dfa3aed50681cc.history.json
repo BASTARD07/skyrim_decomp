@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f36f08eedab108ed89dbb41d71e923baafebac17f2e87efd41dfa3aed50681cc.json",
+  "versions": [
+    {
+      "sha256": "f36f08eedab108ed89dbb41d71e923baafebac17f2e87efd41dfa3aed50681cc",
+      "base": null,
+      "added": [
+        "?GetSupport@ConvexHullView@@QEBAMAEBUhkVector4@@@Z",
+        "?GetSupportVertex@ConvexHullView@@QEBAXAEBUhkVector4@@AEAU2@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02813584387d913b55edf521802afecc7368535f979e56855c065b7ff078e491.json",
+  "versions": [
+    {
+      "sha256": "02813584387d913b55edf521802afecc7368535f979e56855c065b7ff078e491",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6b6790@@YA_NPEAUActor_6b6790@@PEAUTarget_6b6790@@PEAX2@Z",
+        "??0ArrayBase_6b6790@@QEAA@XZ",
+        "?GetClassType_6b6790@@YAPEBDXZ",
+        "??0FixedString_6b6790@@QEAA@PEBD@Z",
+        "?CollectItems_6b6790@@YA_NPEAUActor_6b6790@@PEAUTarget_6b6790@@PEAUScrapArray_6b6790@@I@Z",
+        "?BuildRequest_6b6790@@YA_NPEAUActor_6b6790@@PEAXPEAUScrapArray_6b6790@@PEAURequest_6b6790@@@Z",
+        "?g_iid_6b6790@@3_KB",
+        "??0Visitor_6b6790@@QEAA@XZ",
+        "?Init@Visitor_6b6790@@QEAAXPEAURequest_6b6790@@PEAX1@Z",
+        "??1Visitor_6b6790@@QEAA@XZ",
+        "??1FixedString_6b6790@@QEAA@XZ",
+        "??1Elem_6b6790@@QEAA@XZ",
+        "?Free@ScrapAlloc_6b6790@@QEAAXXZ",
+        "??1ArrayBase_6b6790@@QEAA@XZ",
+        "??1ScrapArray_6b6790@@QEAA@XZ",
+        "??1Request_6b6790@@QEAA@XZ"
+      ]
+    }
+  ]
+}

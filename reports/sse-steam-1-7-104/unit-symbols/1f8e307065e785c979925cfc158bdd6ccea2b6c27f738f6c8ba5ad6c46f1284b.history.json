@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f8e307065e785c979925cfc158bdd6ccea2b6c27f738f6c8ba5ad6c46f1284b.json",
+  "versions": [
+    {
+      "sha256": "1f8e307065e785c979925cfc158bdd6ccea2b6c27f738f6c8ba5ad6c46f1284b",
+      "base": null,
+      "added": [
+        "__real@3fe0000000000000",
+        "__real@4034000000000000",
+        "?Functiondc06b0@@YAXPEAUFnCall_dc06b0@@@Z",
+        "?DropRefs@Value_dc06b0@@QEAAXXZ",
+        "?GetMovieRoot@Env_dc06b0@@QEAAPEAVMovieRoot_dc06b0@@XZ",
+        "?Arg@FnCall_dc06b0@@QEAAPEAUValue_dc06b0@@H@Z",
+        "?ToNumber@Value_dc06b0@@QEBANPEAUEnv_dc06b0@@@Z",
+        "??0PointObj_dc06b0@@QEAA@PEAUEnv_dc06b0@@@Z",
+        "floor",
+        "?SetNumbers@PointObj_dc06b0@@QEAAXPEAUEnv_dc06b0@@PEBUPointPair_dc06b0@@@Z",
+        "?SetAsObject@Value_dc06b0@@QEAAXPEAUPointObj_dc06b0@@@Z",
+        "?ReleaseInternal@PointObj_dc06b0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

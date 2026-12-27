@@ -278,6 +278,36 @@ class TargetHashTest(unittest.TestCase):
         # A constant next to the lookup that is never added to the block is not an offset.
         self.assertEqual(fields('b803000000', 'be54020000', table, block, '8a0406', 'c3'), [6])
 
+    def test_the_thread_local_block_is_followed_through_a_stack_slot(self):
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+
+        def fields(*code):
+            return [a for a, _, kind in h.layout(h.target_section(bytes.fromhex(''.join(code)), 0x1000, 0x300))
+                    if kind == compare.SECREL]
+        # mov rax, gs:[58h]; mov rax, [rax+rcx*8]
+        block = '65488b042558000000' '488b04c8'
+        use = 'be54020000' '8b0416' 'c3'  # mov esi, 254h; mov eax, [rsi+rdx]
+        for store, reload in (('4889442440', '488b542440'), ('488945f8', '488b55f8')):  # [rsp+40h], [rbp-8]
+            self.assertTrue(fields(block, store, '31c0', 'ffd7', reload, use))
+            self.assertEqual(fields(block, store, '31c0', reload, '8b8254020000', 'c3')[1:], [])
+        store, reload = '4889442440', '488b542440'
+        self.assertEqual(len(fields(block, store, reload, use)), 1)
+        for lost in ('48894c2440',  # the slot is written again
+                     '894c2444',  # part of it
+                     '0f1144243c',  # a wider store over it
+                     '4883ec20'):  # rsp moves
+            with self.subTest(lost=lost):
+                self.assertEqual(fields(block, store, lost, reload, use), [])
+        # A store next to the slot leaves it.
+        self.assertEqual(len(fields(block, store, '48894c2448', '894c243c', reload, use)), 1)
+        # The callee may write its 32 bytes of home space.
+        self.assertEqual(fields(block, '4889442418', 'ffd7', '488b542418', use), [])
+        # A four-byte load is not the block.
+        self.assertEqual(fields(block, store, '8b542440', use), [])
+
     def test_preparation_reads_blobs_never_executes_pr_and_rejects_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / 'repo'

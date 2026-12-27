@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00f485c6c569b05a37863e778aa48b8575676122786660961d10e4bbec4e5fbf.json",
+  "versions": [
+    {
+      "sha256": "00f485c6c569b05a37863e778aa48b8575676122786660961d10e4bbec4e5fbf",
+      "base": null,
+      "added": [
+        "?AddTriangle@TriangleSoup@@QEAAXHMPEAX00@Z",
+        "?AddTriangle@TriangleSoup@@QEAAXHHHMPEAX00@Z"
+      ]
+    }
+  ]
+}

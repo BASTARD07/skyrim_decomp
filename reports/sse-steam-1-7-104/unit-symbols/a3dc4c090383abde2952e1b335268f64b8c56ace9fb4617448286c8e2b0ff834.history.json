@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3dc4c090383abde2952e1b335268f64b8c56ace9fb4617448286c8e2b0ff834.json",
+  "versions": [
+    {
+      "sha256": "a3dc4c090383abde2952e1b335268f64b8c56ace9fb4617448286c8e2b0ff834",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3f800000",
+        "__real@40490fdb",
+        "__real@40000000",
+        "?GetAngle@hkQuaternion@@QEBAMXZ",
+        "acosf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/194655c7d7bdcb05f815d163d636535ac87f97c598d77a344c864d39dc7d4978.json",
+  "versions": [
+    {
+      "sha256": "194655c7d7bdcb05f815d163d636535ac87f97c598d77a344c864d39dc7d4978",
+      "base": null,
+      "added": [
+        "?FindLast@ItemList_125e360@@QEBA?AV?$shared_ptr@USharedItem_125e360@@@std@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-7n74q4lw-gcdbeqkh-lx6fvn2c-tjp66bb5-r3tj7rne-qhlqt2ww-4pqa": {
+      "rva": 717040,
+      "size": 260
+    },
+    "?g_memContext_af0f0_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?g_name_af0f0@@3QBDB": {
+      "rva": 26588848,
+      "size": null
+    },
+    "local-cxthcnn5-ojjxoljy-vxcb7qtd-bbfds5gb-wdw4b3yi-xmjxyddo-q2wa": {
+      "rva": 34315920,
+      "size": null
+    },
+    "??0FixedString_af0f0@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "?$TSS0@?1??Get@Registry_af0f0@@SAAEAU2@XZ@4HA": {
+      "rva": 52773792,
+      "size": null
+    },
+    "?instance@?1??Get@Registry_af0f0@@SAAEAU2@XZ@4U2@A": {
+      "rva": 52773696,
+      "size": null
+    },
+    "?AddKey_af0f0@@YAXPEAURegistry_af0f0@@PEBUKeyBase_af0f0@@@Z": {
+      "rva": 8456432,
+      "size": null
+    },
+    "local-2boxvvej-i5fmfafh-aopiklv4-vzmvqf3i-44fm2q4c-6ehhhref-jesa": {
+      "rva": 24781184,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "?g_sentinelA_af0f0@@3QBEB": {
+      "rva": 34313960,
+      "size": null
+    },
+    "?g_sentinelB_af0f0@@3QBEB": {
+      "rva": 34313956,
+      "size": null
+    },
+    "??__Finstance@?1??Get@Registry_af0f0@@SAAEAU1@XZ@YAXXZ": {
+      "rva": 24777440,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1KeyBase_af0f0@@QEAA@XZ": {
+      "rva": 8454704,
+      "size": null
+    },
+    "??1FixedString_af0f0@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1MemScope_af0f0@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-7n74q4lw-gcdbeqkh-lx6fvn2c-tjp66bb5-r3tj7rne-qhlqt2ww-4pqa",
+        "rva": "0xaf0f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memContext_af0f0_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_name_af0f0@@3QBDB",
+        "rva": "0x195b6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-cxthcnn5-ojjxoljy-vxcb7qtd-bbfds5gb-wdw4b3yi-xmjxyddo-q2wa",
+        "rva": "0x20b9e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0FixedString_af0f0@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??Get@Registry_af0f0@@SAAEAU2@XZ@4HA",
+        "rva": "0x32543a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?1??Get@Registry_af0f0@@SAAEAU2@XZ@4U2@A",
+        "rva": "0x3254340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddKey_af0f0@@YAXPEAURegistry_af0f0@@PEBUKeyBase_af0f0@@@Z",
+        "rva": "0x8108f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-2boxvvej-i5fmfafh-aopiklv4-vzmvqf3i-44fm2q4c-6ehhhref-jesa",
+        "rva": "0x17a2180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sentinelA_af0f0@@3QBEB",
+        "rva": "0x20b96e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sentinelB_af0f0@@3QBEB",
+        "rva": "0x20b96e4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Finstance@?1??Get@Registry_af0f0@@SAAEAU1@XZ@YAXXZ",
+        "rva": "0x17a12e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1KeyBase_af0f0@@QEAA@XZ",
+        "rva": "0x810230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FixedString_af0f0@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MemScope_af0f0@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

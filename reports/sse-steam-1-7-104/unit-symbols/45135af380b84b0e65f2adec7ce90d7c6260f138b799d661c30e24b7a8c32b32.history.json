@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45135af380b84b0e65f2adec7ce90d7c6260f138b799d661c30e24b7a8c32b32.json",
+  "versions": [
+    {
+      "sha256": "45135af380b84b0e65f2adec7ce90d7c6260f138b799d661c30e24b7a8c32b32",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1174400@ScaleformFile@@YAXXZ",
+        "?GetLocation_ece4c0@@YAXAEAPEAVLocation@BSResource@@_N@Z",
+        "?singleton@?$EntryDB@UDBTraits@ScaleformFile@@@BSResource@@2PEAV12@EA",
+        "?g_storage333bd20@@3PA_KA",
+        "??0IEntryDB@BSResource@@QEAA@XZ",
+        "?end@?$ArgsMap@UDBTraits@ScaleformFile@@@BSResource@@2IB",
+        "?AllocateTable@BSResource@@YAPEAXI@Z",
+        "memset",
+        "??1?$EntryQueue@UDBTraits@ScaleformFile@@@BSResource@@QEAA@XZ",
+        "??0?$EntryQueue@UDBTraits@ScaleformFile@@@BSResource@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??0?$EntryPool@UDBTraits@ScaleformFile@@@BSResource@@QEAA@XZ",
+        "??_7?$EntryDB@UDBTraits@ScaleformFile@@@BSResource@@6B@",
+        "?g_extension333bcf4@@3IA",
+        "?RegisterDatabase@BSResource@@YAXIPEAVIEntryDB@1@@Z",
+        "?g_extension333bd04@@3IA",
+        "??1IEntryDB@BSResource@@UEAA@XZ",
+        "??1?$ArgsMap@UDBTraits@ScaleformFile@@@BSResource@@QEAA@XZ",
+        "??1?$REntryCache@UDBTraits@ScaleformFile@@@BSResource@@QEAA@XZ",
+        "??1?$EntryQueueRing@UDBTraits@ScaleformFile@@$07@BSResource@@QEAA@XZ",
+        "??1?$EntryQueueRing@UDBTraits@ScaleformFile@@$01@BSResource@@QEAA@XZ"
+      ]
+    }
+  ]
+}

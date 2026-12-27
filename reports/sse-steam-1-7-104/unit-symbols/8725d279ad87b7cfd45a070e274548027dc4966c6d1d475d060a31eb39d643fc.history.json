@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8725d279ad87b7cfd45a070e274548027dc4966c6d1d475d060a31eb39d643fc.json",
+  "versions": [
+    {
+      "sha256": "8725d279ad87b7cfd45a070e274548027dc4966c6d1d475d060a31eb39d643fc",
+      "base": null,
+      "added": [
+        "?IsEnabled@hkpPairCollisionFilter@@QEBA?AUhkBool@@_K0@Z",
+        "?FindKey@PairMap@@QEBAHUPairKey@@@Z"
+      ]
+    }
+  ]
+}

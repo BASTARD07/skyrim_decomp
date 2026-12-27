@@ -188,6 +188,8 @@ void FindClosestUNORM(BC4_UNORM* pBC, const float theTexelsU[])
 }
 
 // The same for the signed block.
+// NOTE: in this function and the one above, the texel loop has its own std::uint32_t counter iPoint, where
+// DirectXTex/BC4BC5.cpp at 8fe9c87 uses the function's int i.
 void FindClosestSNORM(BC4_SNORM* pBC, const float theTexelsU[])
 {
     float rGradient[8];
