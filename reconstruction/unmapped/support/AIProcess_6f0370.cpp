@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: the function repeats AIProcess::SetProcessLevelMiddleHigh of the merged unmapped/support/AIProcess_6f04f0.cpp for the four parts.
 // 0x6f0370 AIProcess::SetProcessLevelHigh
 #include "AIProcess_6f0370.h"
 

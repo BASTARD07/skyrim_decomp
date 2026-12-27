@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: the part for the platforms repeats Function135a930 of the merged unmapped/support/FreeFunction_135a930.cpp.
 // 0x136a5e0 Function136a5e0
 #include "FreeFunction_136a5e0.h"
 

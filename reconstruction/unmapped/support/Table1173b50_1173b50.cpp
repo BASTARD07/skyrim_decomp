@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-// Adapted bodies: none
+// Adapted bodies: Table1173b50::Find repeats Function9b7520 of the merged unmapped/support/FreeFunction_9b7520.cpp.
 // 0x1173b50 Table1173b50::Find
 #include "Table1173b50_1173b50.h"
 

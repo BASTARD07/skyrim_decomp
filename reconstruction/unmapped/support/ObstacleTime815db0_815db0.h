@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community names, sibling names through the included headers).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ObstacleTime815db0: GUESS(low) STANDIN
-// g_counterValue3275610, g_currentTime324430c, BSNavmesh4f4bf0, a_mesh, a_triangle, time, FLT_MAX, NiPointer, BSNavmeshObstacleData, obstacle, GetObstacleForTriangle, moved, lastMovedTime: GUESS(low)
+// g_counterValue3275610, g_currentTime324430c, a_mesh, a_triangle, time, obstacle, moved: GUESS(low)
+// BSNavmesh4f4bf0, NiPointer, BSNavmeshObstacleData, GetObstacleForTriangle, lastMovedTime: from the included headers, labelled there
 #pragma once
 
 #include "../../skyrim_shared/pathfinding/PathingCoverLocation_4f4bf0.h"

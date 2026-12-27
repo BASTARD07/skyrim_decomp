@@ -1,8 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Entry_beb520, SharedTable_beb520, EntryHandle_beb520, Loaderbeb520: GUESS(low) STANDIN
-// Sleep, a_milliseconds, ProbeKey, kStateMask, kReady, kFailed, state, static_assert, offsetof, g_tombstone20c5a50, ProbeTable, kReaderMask, kShortWaits, Unlock, _mm_mfence, _InterlockedDecrement, lock, FindReady, a_key, unk10, hitCount, unk18, waits, seen, result, acquired, readers, _InterlockedCompareExchange, slot, Functionbc93d0, entry, tag, Value, _InterlockedIncrement, Find, a_handle, unk000, table, found, old, Functionbc8780, Entrybc8780: GUESS(low)
+// a_milliseconds, kStateMask, kReady, kFailed, g_tombstone20c5a50, kReaderMask, kShortWaits, Unlock, lock, FindReady, a_key, unk10, hitCount, unk18, waits, seen, result, acquired, readers, slot, entry, Find, a_handle, unk000, found, old: GUESS(low)
+// ProbeKey, state, ProbeTable, Functionbc93d0, tag, Value, Functionbc8780, Entrybc8780: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_bc93d0.h"
@@ -14,7 +15,7 @@
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
-// An entry of the database as the table sees it.
+// An entry of the database as the table sees it. The merged Entrybc8780 is the same entry, without the numbers of the key.
 struct Entry_beb520 : ProbeKey
 {
     static constexpr std::uint32_t kStateMask = 0x70000000;
@@ -25,7 +26,7 @@ struct Entry_beb520 : ProbeKey
 };
 static_assert(offsetof(Entry_beb520, state) == 0xC, "Entry_beb520::state offset");
 
-extern const Entry_beb520 g_tombstone20c5a50;  // data at 0x20c5a50, marks a slot whose entry was removed
+extern const Entry_beb520 g_tombstone20c5a50;  // data at 0x20c5a50, marks a slot whose entry was removed; the merged EntryDBBase_bc87e0.h declares its first number only
 
 // A table that several threads read at the same time.
 class SharedTable_beb520 : public ProbeTable

@@ -1,8 +1,9 @@
 // Source exposure: mixed (this project's unit for 0xb0120; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
-// FactoryNumbers_af860, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearch, RequestFactory_af860, CountedRequestFactory_af860, BuilderFactory_af860, PathFactoryBase_af860, PathFactory_af860, CombatPathFactories_af860: GUESS(low) STANDIN
-// Goal, RequestType, PathType, Creator1_b0120, a_type, replaced, self, GetManager1_89e370, table08, Insert, Creator2_b0120, GetManager2_4fa1b0, Creator3_b0120, GetManager3_80dc90, Create, Destroy, a_object, static_assert, g_fleeFactory3255218, g_returnFactory32555c8, g_searchFactory3255708: GUESS(low)
+// RequestFactory_af860, CountedRequestFactory_af860, BuilderFactory_af860, PathFactoryBase_af860, PathFactory_af860, CombatPathFactories_af860: GUESS(low) STANDIN
+// Goal, FactoryNumbers_af860, CombatPathingGoalPolicyFlee, RequestType, PathType, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearch, a_type, a_object, g_fleeFactory3255218, g_returnFactory32555c8, g_searchFactory3255708: GUESS(low)
+// Creator1_b0120, replaced, self, GetManager1_89e370, table08, Insert, Creator2_b0120, GetManager2_4fa1b0, Creator3_b0120, GetManager3_80dc90, Create, Destroy: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_b0120.h"

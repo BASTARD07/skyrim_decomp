@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community names through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Item_bebdd0, ItemArray_bebdd0, Owner_bebdd0: GUESS(low) STANDIN
-// BSFixedString, name, unk08, static_assert, BSTArrayHeapAllocator, BSTArrayBase, Clear, item, data, count, size, i, Free, items, unk18, unk20, BSTSmartPointer, CountedObject, unk28, Reset: GUESS(low)
+// name, unk08, item, count, i, items, unk18, unk20, unk28: GUESS(low)
+// BSFixedString, BSTArrayHeapAllocator, BSTArrayBase, Clear, data, size, Free, BSTSmartPointer, CountedObject, Reset: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/BSFixedString.h"

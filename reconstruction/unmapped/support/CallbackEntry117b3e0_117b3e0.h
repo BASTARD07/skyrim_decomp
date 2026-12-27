@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community names through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // CallbackDefn117b3e0, CallbackNode117b3e0, CallbackEntry117b3e0: GUESS(low) STANDIN
-// GPtr, GRefCountImpl, object, StringHandle, name, definition, ptrdiff_t, kEmpty, Clear, next, hash, node, static_assert: GUESS(low)
+// object, name, definition, node: GUESS(low)
+// GPtr, GRefCountImpl, StringHandle, kEmpty, Clear, next, hash: from the included headers, labelled there
 #pragma once
 
 #include "../../thirdparty/scaleform/StringHandle_d07300.h"

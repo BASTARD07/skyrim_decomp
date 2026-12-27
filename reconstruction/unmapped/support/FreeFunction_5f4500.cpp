@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x5f4380; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: the function repeats Function5f4380 of the merged unmapped/support/FreeFunction_5f4380.cpp, with one more number for the platform.
 // 0x5f4500 SendRequest_5f4500
 #include "FreeFunction_5f4500.h"
 

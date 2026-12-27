@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // ListParams136a5e0: GUESS(low) STANDIN
-// g_path1af8588, g_name1af2d58, g_value1aed6dc, g_name1af2d08, g_separator1b0fde6, unk000, fromGame, RangeList, platforms, static_assert, offsetof, bnet, Url, MakeListUrl13d20b0, a_path, a_params, Function136a5e0, url, AppendQuery, count, QueryArray1406210, list, Open, platform, AddText, GetPlatformName, Close, AsString: GUESS(low)
+// g_path1af8588, g_name1af2d58, g_value1aed6dc, g_name1af2d08, g_separator1b0fde6, unk000, fromGame, platforms, MakeListUrl13d20b0, a_path, a_params, Function136a5e0, list, platform: GUESS(low)
+// RangeList, bnet, Url, url, AppendQuery, count, QueryArray1406210, Open, AddText, GetPlatformName, Close, AsString: from the included headers, labelled there
 #pragma once
 
 #include "../../bssystem/QueryArray1406210.h"

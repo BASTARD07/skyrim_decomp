@@ -1,8 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; run-time type information of the image through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // HeapStorage62b820, ElementCount62b820, SaveEntryArrayBase62b820, SaveEntryArray62b820: GUESS(low) STANDIN
-// buffer, capacity, InitialReserve, array_reserve, IAllocatorFunctor, a_allocator, a_count, a_elementSize, size, a_capacity, a_size, room, Reserve, BSSaveDataSystemUtility, Entry, entry, i, BSTArrayAllocatorFunctor: GUESS(low)
+// InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); BSTArrayBase::InitialReserve
+// a_allocator, a_count, a_elementSize, a_capacity, a_size, room, Reserve, entry, i: GUESS(low)
+// buffer, capacity, array_reserve, IAllocatorFunctor, size, BSSaveDataSystemUtility, Entry, BSTArrayAllocatorFunctor: from the included headers, labelled there
 #pragma once
 
 #include "../represented/BSTArrayReserve.h"

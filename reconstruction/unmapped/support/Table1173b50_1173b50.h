@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Resource1173b50, ResourcePtr1173b50, Value1173b50, Entry1173b50, Table1173b50: GUESS(low) STANDIN
-// AddRef, _InterlockedExchangeAdd, refCount, Release, a_other, object, resource, unk08, unk10, key, value, next, static_assert, Hash1173b50, a_hash, a_key, Find, a_value, unk00, capacity, last, unk20, entries, offsetof, hash, found, entry: GUESS(low)
+// AddRef, refCount, Release, a_other, object, resource, unk08, unk10, key, value, next, Hash1173b50, a_hash, a_key, Find, a_value, unk00, capacity, last, unk20, entries, hash, found, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0xce3ca0; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: Allocate repeats Functionce3ca0 of the merged unmapped/support/FreeFunction_ce3ca0.cpp.
 // 0xce3b10 TimeBuffer_ce3b10::SetCount
 #include "TimeBuffer_ce3b10.h"
 

@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community names, names from symbol maps, run-time type information of the image through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
-// kScriptJobList, Function6e58a0, g_21a36e0, Function9d8520, BSTSmartPointer, BSScript, IVirtualMachine, machine, impl, JobList, list, GetJobListByIndex, JobScope, scope, TasksToJobs, Submit, Finish, CallClear: GUESS(low)
+// kScriptJobList, Function6e58a0, machine, list, scope: GUESS(low)
+// g_21a36e0, Function9d8520, BSTSmartPointer, BSScript, IVirtualMachine, impl, JobList, GetJobListByIndex, JobScope, TasksToJobs, Submit, Finish, CallClear: from the included headers, labelled there
 #pragma once
 
 #include "../../bsscript/SkyrimVM.h"

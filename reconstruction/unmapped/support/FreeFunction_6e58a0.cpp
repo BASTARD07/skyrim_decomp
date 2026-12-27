@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community names, names from symbol maps, run-time type information of the image through the included headers).
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: the part after the first call repeats Job_Face_morphing of the merged unmapped/support/FreeFunction_6e6250.cpp.
 // 0x6e58a0 Function6e58a0
 #include "FreeFunction_6e58a0.h"
 

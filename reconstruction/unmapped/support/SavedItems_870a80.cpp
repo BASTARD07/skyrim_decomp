@@ -1,8 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x870740; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: LoadItems repeats Function870740 of the merged unmapped/support/FreeFunction_870740.cpp.
 // 0x870a80 SavedItems_870a80::LoadGame
 #include "SavedItems_870a80.h"
 

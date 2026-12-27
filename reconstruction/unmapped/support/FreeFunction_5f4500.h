@@ -1,7 +1,8 @@
 // Source exposure: mixed (this project's unit for 0x5f4380; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows that unit.
+// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
-// PlatformMethod_5f4500, Platform_5f4380, RequestData_5f4380, AuthCallback_5f4380, Function5f7140, a_requests, a_code, a_input, a_handle, SendRequest_5f4500, Manager_5f4380, a_self, a_number, a_method, GetSysUtil_1598ef0, flag11F, OnError_5f6f50, data, handle, g_platform_31e0138, OnResult_5f9ea0, sub08: GUESS(low)
+// PlatformMethod_5f4500, Function5f7140, a_requests, a_code, a_input, a_handle, SendRequest_5f4500, a_self, a_number, a_method, data, handle: GUESS(low)
+// Platform_5f4380, RequestData_5f4380, AuthCallback_5f4380, Manager_5f4380, GetSysUtil_1598ef0, flag11F, OnError_5f6f50, g_platform_31e0138, OnResult_5f9ea0, sub08: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_5f4380.h"

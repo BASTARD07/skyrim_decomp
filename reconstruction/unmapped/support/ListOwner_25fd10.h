@@ -1,8 +1,9 @@
-// Source exposure: mixed (this project's unit for 0x7b81c0; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x7b81c0; the pinned image listing; sibling names through the included headers).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: CC0-1.0
-// ListOwner_25fd10, ListItem_25fd10: GUESS(low) STANDIN
-// SetState, a_state, Remove, a_item, unk00, BSSimpleList, items, static_assert, offsetof: GUESS(low)
+// ListItem_25fd10, ListOwner_25fd10: GUESS(low) STANDIN
+// SetState, a_state, a_item, unk00, items: GUESS(low)
+// Remove, BSSimpleList: from the included headers, labelled there
 #pragma once
 
 #include "skyrim_shared/world/TESRegionObjectList_2588d0.h"
