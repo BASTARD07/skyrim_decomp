@@ -11,6 +11,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_b_f4.cpp:98 resembles TESForm::As (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, TESForm::Activate, TESForm::AddChange, TESForm::AsReference1, TESForm::AsReference2, TESForm::BelongsInGroup, TESForm::CheckSaveGame, TESForm::ClearData, TESForm::ClearDataComponent, TESForm::Copy, TESForm::CopyComponent, TESForm::CreateDuplicateForm, TESForm::CreateGroupData, TESForm::FindInFileFast, TESForm::FinishLoadGame, TESForm::GetDangerous, TESForm::GetDescriptionOwnerFile, TESForm::GetFormDetailedString, TESForm::GetFormEditorID, TESForm::GetIgnoredBySandbox, TESForm::GetKnown, TESForm::GetMustUpdate, TESForm::GetObjectTypeName, TESForm::GetObstacle, TESForm::GetOnLocalMap, TESForm::GetPlayable, TESForm::GetRandomAnim, TESForm::GetRefCount, TESForm::GetSavedFormType, TESForm::GetTextForParsedSubTag, TESForm::InitItemImpl, TESForm::InitLoadGame, TESForm::InitializeData, TESForm::InitializeDataComponent, TESForm::IsBoundObject, TESForm::IsFormTypeChild, TESForm::IsHeadingMarker, TESForm::IsMagicItem, TESForm::IsObject, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsWater, TESForm::Load, TESForm::LoadEdit, TESForm::LoadGame, TESForm::LoadObjectBound, TESForm::LoadPartial, TESForm::QAvailableInGame, TESForm::QHasCurrents, TESForm::QIsLODLandObject, TESForm::RemoveChange, TESForm::Revert, TESForm::SaveGame, TESForm::SaveObjectBound, TESForm::SetAltered, TESForm::SetDelete, TESForm::SetFormEditorID, TESForm::SetFormID, TESForm::SetOnLocalMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_formID, a_activatorRef, a_allowParentGroups, a_arg2, a_arg3, a_buf, a_bufLen, a_changeFlags, a_createEditorID, a_currentOnly, a_form, a_group, a_id, a_mod, a_object, a_rhs, a_set, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType::Region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetInitialized, LoadScriptData, PrepareLoad: GUESS(low)
 // FormType, FormType::Enchantment, FormType::MagicEffect, FormType::Spell, FormType::Activator, FormType::Book, FormType::Container, FormType::Door, FormType::Light, FormType::Static, FormType::MovableStatic, FormType::Weapon, FormType::NPC, FormType::KeyMaster, FormType::Projectile, FormType::Hazard, FormType::Cell, FormType::ActorCharacter, FormType::Shout, FormID, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESForm::As, TESForm::LookupByID, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEquipSlot, BGSKeywordForm, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP, TESBoundObject, TESFile, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ENUM_FORM_ID, FORM_ARMO, FORM_LIGH, FORM_WEAP, FORM_AMMO, TESForm::GetFormType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the values are those of FormType
@@ -55,6 +57,7 @@ enum class FormType : std::uint8_t
     KeyMaster = 0x2D,
     Projectile = 0x32,
     Hazard = 0x33,
+    Region = 0x3A,
     Cell = 0x3C,
     ActorCharacter = 0x3E,
     Shout = 0x77,
@@ -141,6 +144,10 @@ public:
 
     // The kind of the form.
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }
+
+    void SetInitialized(bool a_set);      // callee at 0x1e60b0
+    void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640
+    bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900
 
     // This form as another form class, or null when it is not of that type.
     template <class T>
