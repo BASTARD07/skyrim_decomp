@@ -2,7 +2,7 @@
 // Code origin: original declarations from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // KeyedEntryb67ee0, key, value, EntryLessb67ee0: GUESS(low); only the key that is sorted by is known
-// PartitionSortb29180: from PartitionSortb29180.h, labelled there
+// PartitionSortb29180, Sort: from PartitionSortb29180.h, labelled there
 // a_left, a_right: GUESS(low)
 #pragma once
 

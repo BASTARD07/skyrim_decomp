@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SortItemb4f0a0, SortItemb4f0a0::unk00, SortItemb4f0a0::key: GUESS(low) STANDIN; only the key that is sorted by is known
 // Ownerb4f050, Lessb4f050, SortRangeb4f0a0: from unmapped/support/Ownerb4f050_b4f050.h, labelled there
+// a_items, a_low, a_high, a_less: from unmapped/support/Ownerb4f050_b4f050.h, labelled there
 #pragma once
 
 #include <cstddef>

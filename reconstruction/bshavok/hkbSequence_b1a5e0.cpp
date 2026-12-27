@@ -8,7 +8,6 @@
 // CI hash: 0xb1a8a0 ?setInternalState@hkbSequence@@QEAAXAEBVhkReferencedObject@@@Z
 // Adapted bodies: none.
 // HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
-// state: GUESS(low)
 #include "hkbSequence_b1a5e0.h"
 
 #include "HavokArrayCopy.h"
