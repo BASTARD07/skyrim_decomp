@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing; the loader base and the database record are main's (bssystem/DBData_bc4510.h).
 // BShkbHkxDB, ProjectDBData: EXE_RTTI STANDIN; the members are guessed from what the constructor sets
-// CountedPointer_bc49c0, Text_bc49c0, EventText_bc49c0, Item28_bc49c0, Item40_bc49c0, Item58_bc49c0, Item70_bc49c0, ItemD0_bc49c0: GUESS(low) STANDIN
-// ItemE8_bc49c0, Item100_bc49c0, Item130_bc49c0: GUESS(low) STANDIN
+// CountedPointer_bc49c0, Text_bc49c0, EventText_bc49c0, Kind28_bc49c0, Kind40_bc49c0, Kind58_bc49c0, Kind70_bc49c0, KindD0_bc49c0: GUESS(low) STANDIN
+// KindE8_bc49c0, Kind100_bc49c0, Kind130_bc49c0: GUESS(low) STANDIN
 // kText_20c5a54, kText_207e580, Lead, Element, data, size, text, unk00, unk28, unk40, unk58, unk6C, unk70, unk88, unk90, unk98, unkA0, unkB8: GUESS(low)
 // unkC0, unkC8, unkD0, unkE8, unk100, unk118, unk120, unk128, unk130, unk148, unk150, unk158, unk160, unk168, unk16C, unk170, unk178: GUESS(low)
 // BShkbHkxDB::DBData, hkLoader, DBData, unk20: from bssystem/DBData_bc4510.h, labelled there
@@ -20,6 +20,7 @@ extern const char kText_207e580[];
 
 // An array whose kind is not identified: a pointer and a count behind some words that the constructor leaves alone.
 // Lead is the number of those words; the element type only tells one kind of array from another.
+// Packed to 4: the pointers of these arrays stand at 0x60, 0x7C, 0xAC and 0x10C, not all of them 8-byte places.
 #pragma pack(push, 4)
 template <std::size_t Lead, class Element>
 struct CountedPointer_bc49c0
@@ -57,14 +58,14 @@ struct EventText_bc49c0
 };
 
 // The elements of the arrays are not identified; each array has its own.
-struct Item28_bc49c0;
-struct Item40_bc49c0;
-struct Item58_bc49c0;
-struct Item70_bc49c0;
-struct Item100_bc49c0;
-struct ItemD0_bc49c0;
-struct ItemE8_bc49c0;
-struct Item130_bc49c0;
+struct Kind28_bc49c0;
+struct Kind40_bc49c0;
+struct Kind58_bc49c0;
+struct Kind70_bc49c0;
+struct Kind100_bc49c0;
+struct KindD0_bc49c0;
+struct KindE8_bc49c0;
+struct Kind130_bc49c0;
 
 // The body of the merged constructor (bssystem/DBData_bc4510.cpp), inline here because this constructor contains it.
 inline BShkbHkxDB::DBData::DBData() :
@@ -80,25 +81,25 @@ namespace BShkbHkxDB
         ProjectDBData();  // compared: 0xbc49c0
         ~ProjectDBData() override;
 
-        BSTArray<Item28_bc49c0*, BSTArrayHeapAllocator> unk28;  // 28
-        BSTArray<Item40_bc49c0*, BSTArrayHeapAllocator> unk40;  // 40
-        CountedPointer_bc49c0<2, Item58_bc49c0>         unk58;  // 58
+        BSTArray<Kind28_bc49c0*, BSTArrayHeapAllocator> unk28;  // 28
+        BSTArray<Kind40_bc49c0*, BSTArrayHeapAllocator> unk40;  // 40
+        CountedPointer_bc49c0<2, Kind58_bc49c0>         unk58;  // 58
         std::uint32_t                                   unk6C;  // 6C
-        CountedPointer_bc49c0<3, Item70_bc49c0>         unk70;  // 70
+        CountedPointer_bc49c0<3, Kind70_bc49c0>         unk70;  // 70
         Text_bc49c0                                     unk88;  // 88
         std::uint64_t                                   unk90;  // 90
         void*                                           unk98;  // 98
-        CountedPointer_bc49c0<3, Item70_bc49c0>         unkA0;  // A0
+        CountedPointer_bc49c0<3, Kind70_bc49c0>         unkA0;  // A0
         Text_bc49c0                                     unkB8;  // B8
         std::uint64_t                                   unkC0;  // C0
         void*                                           unkC8;  // C8
-        BSTArray<ItemD0_bc49c0*, BSTArrayHeapAllocator> unkD0;  // D0
-        BSTArray<ItemE8_bc49c0*, BSTArrayHeapAllocator> unkE8;  // E8
-        CountedPointer_bc49c0<3, Item100_bc49c0>        unk100;  // 100
+        BSTArray<KindD0_bc49c0*, BSTArrayHeapAllocator> unkD0;  // D0
+        BSTArray<KindE8_bc49c0*, BSTArrayHeapAllocator> unkE8;  // E8
+        CountedPointer_bc49c0<3, Kind100_bc49c0>        unk100;  // 100
         EventText_bc49c0                                unk118;  // 118
         std::uint64_t                                   unk120;  // 120
         void*                                           unk128;  // 128
-        BSTArray<Item130_bc49c0*, BSTArrayHeapAllocator> unk130;  // 130
+        BSTArray<Kind130_bc49c0*, BSTArrayHeapAllocator> unk130;  // 130
         void*                                           unk148;  // 148
         void*                                           unk150;  // 150
         void*                                           unk158;  // 158

@@ -3,9 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSScript, NativeFunction3, NativeLatentFunction3: EXE_RTTI
 // TESObjectREFR: EXE_RTTI; the template arguments of the owning class, as its RTTI records them
+// AutoMemContext: GUESS(low)
 // Stub, _stub: GUESS(low); as in NativeFunctionBase_a0b3b0.h
 // a_fnName, a_className, a_callback, a_vm: GUESS(low)
-// NativeFunctionBase, NF_util, IsStatic, GetRawType, AutoMemContext, kNativeFunctionContext, BSTSmartPointer, IVirtualMachine: from bsscript/NativeFunctionBase_a0b3b0.h, labelled there
+// NativeFunctionBase, NF_util, IsStatic, GetRawType, kNativeFunctionContext, BSTSmartPointer, IVirtualMachine, _isLatent, _retType, entries, get, type, value: from bsscript/NativeFunctionBase_a0b3b0.h, labelled there
+// Base, R, A0, A1, A2, context: GUESS(low)
 #pragma once
 
 #include <cstdint>

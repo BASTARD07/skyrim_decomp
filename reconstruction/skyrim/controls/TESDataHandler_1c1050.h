@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:26628 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -47,14 +47,19 @@
 // Unk_6F, Unk_70, Unk_71, Unk_72, Unk_73, Unk_74, Unk_76, Unk_77, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82, Unk_85: GUESS(low) STANDIN
 // Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_95, unkD20, unkD50, unkDA3: GUESS(low) STANDIN
 // worldSpaces: GUESS(low) STANDIN
-// a_align, a_arg, a_array, a_checkExisting, a_dialogueType, a_force, a_land, a_mesh, a_obj, a_pos, a_processType, a_quest, a_ref, a_value, Acquire: GUESS(low)
+// a_arg, a_array, a_checkExisting, a_dialogueType, a_force, a_land, a_mesh, a_obj, a_pos, a_processType, a_quest, a_ref, a_value, Acquire: GUESS(low)
 // current, FailsToRead, FormNumber, growth, HasBaseObject, held, kDeletedRecord, kEditorIDChunk, kFormLoadContext: GUESS(low)
 // kInteriorCell, kLandContext, kNavigationContext, kNavMeshContext, kNothingRead, kOwnedFormsChunk, kPartialRecord, kReadingForms, kReadingSettings: GUESS(low)
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, shared, used, value: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there; BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
-// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator: from bscore/BSTArray_ce0a20.h, labelled there; ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there; NiPointer, get, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0, GetSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Begin, IndexOf, InsertAt, Iterator, Swap: GUESS(low) STANDIN
+// T, a_position, a_item, index, a_size, a_index, a_rhs, a_ptr, a_other, old, get, GetSmartPointer, size: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
+// ByteOrder: from bscore/ByteOrder.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -103,6 +108,7 @@ class AutoLoadingForm
 {
 public:
     AutoLoadingForm() { g_loadingForm_tls_0x5DB = true; }
+    // Takes the mark off again.
     ~AutoLoadingForm() { g_loadingForm_tls_0x5DB = false; }
 };
 
@@ -201,6 +207,7 @@ public:
     void SetPersistentFlag(bool a_set);
     bool Function1b67a0(TESFile* a_file);  // 1b67a0
     bool IsPersistent() const;
+    // Says whether a record has deleted the form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
     std::uint8_t unk08[0x10 - 8];
@@ -431,11 +438,13 @@ public:
     NavMesh();
     static void* operator new(std::size_t a_size);
     TESObjectCELL* GetParentCell();
+    // Takes one reference.
     std::uint32_t IncRef()
     {
         // every thread may take a reference
         return static_cast<std::uint32_t>(_InterlockedIncrement(&refCount));
     }
+    // Gives one reference back.
     std::uint32_t DecRef()
     {
         // every thread may give one back
@@ -465,7 +474,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Holds nothing.
     BSTSmartPointer() : ptr(nullptr) {}
+    // Holds an object and counts itself as a user.
     explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
     {
         if (ptr) {
@@ -473,6 +484,7 @@ public:
         }
     }
     BSTSmartPointer(const BSTSmartPointer& a_other) : ptr(a_other.ptr) { Acquire(a_other.ptr); }
+    // The last user deletes the object.
     ~BSTSmartPointer()
     {
         T* const held = ptr;
@@ -495,6 +507,7 @@ public:
         }
         return *this;
     }
+    // The object that is held.
     T* operator->() const { return ptr; }
 
     T* ptr;  // 00
@@ -514,6 +527,7 @@ class NavMeshArray
 public:
     Array<BSTSmartPointer<NavMesh>> navMeshes;
     static void* operator new(std::size_t a_size);
+    // Puts a mesh into the array under the lock.
     std::uint32_t Add(BSTSmartPointer<NavMesh> a_mesh)
     {
         BSWriteLockGuard locker(g_lock31ecc68);
@@ -536,11 +550,13 @@ public:
 class BSIntrusiveRefCounted
 {
 public:
+    // Takes one reference.
     std::uint32_t IncRef()
     {
         // every thread may take a reference
         return static_cast<std::uint32_t>(_InterlockedIncrement(&refCount));
     }
+    // Gives one reference back.
     std::uint32_t DecRef()
     {
         // every thread may give one back
@@ -618,7 +634,7 @@ class TESQuest : public TESForm
 {
 public:
     bool QRunning();  // callee at 0x1c85c0
-    void ShutDown();  // callee at 0x3d3b20, compared in QueuedPromoteQuestTask_3e0a50.cpp
+    void ShutDown();  // callee at 0x3d3b20, compared in its own unit
     std::uint8_t unk20[0x22A - 0x20];  // 020
     bool alreadyRun;  // 22A
 };
@@ -646,6 +662,7 @@ public:
         a_pos = a_pos->next;
         return found;
     }
+    // The entry that holds a reference, or none.
     ReferenceListItem* Find(TESObjectREFR* a_item) const
     {
         ReferenceListItem* pos = head;
@@ -682,6 +699,7 @@ class ObjectRefHandle : public BSPointerHandle<TESObjectREFR>
 {
 public:
     ObjectRefHandle() { handle = 0; }
+    // A handle of a known value.
     explicit ObjectRefHandle(std::uint32_t a_handle) { handle = a_handle; }
 };
 
@@ -694,7 +712,7 @@ class HandleManager17e640
 public:
     static ObjectRefHandle GetHandle(T* a_object)
     {
-        if ((static_cast<std::uint32_t>(static_cast<BSHandleRefObject*>(a_object)->refCount) & BSHandleRefObject::kRefCountMask) == 0) {
+        if ((a_object->refCount & BSHandleRefObject::kRefCountMask) == 0) {
             return ObjectRefHandle(g_nullHandle219e55c);
         }
         return Create(a_object);
@@ -716,7 +734,7 @@ public:
 
 // Stores a value at a position, lets the array grow if needed and keeps count of the places in use.
 template <class T>
-// noinline: the game calls it out of line; this copy of 0x1c96c0 is compared in unmapped/support/FreeFunction_1c96c0.cpp, not here
+// noinline: the game calls it out of line; this is 0x1c96c0, which is compared in its own unit, not here
 __declspec(noinline) unsigned NiTPrimitiveArray<T>::SetAtGrow(unsigned index, const T& value)
 {
     if (index >= capacity)

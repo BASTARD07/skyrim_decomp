@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1c1050 TESDataHandler::ConstructObject
+// CI hash: 0x1c1050 ?ConstructObject@TESDataHandler@@QEAA_NPEAVTESFile@@_NPEAVTESForm@@1@Z
 // added, buffer, cast, cell, cellContext, chunk, context, created, dynamic_cast, form, id, ids, land, landContext, loadFlag, mapContext, mesh, name: GUESS(low)
 // navContext, newReference, object, objectContext, oldCell, other, owner, parent, policy, reattach, ref, refContext, settingContext, target, topic: GUESS(low)
-// topicContext, type, typeID, vm, world, worldContext: GUESS(low)
-// Labels: TESDataHandler_1c1050.h.
+// topicContext, type, typeID, vm, world, worldContext, size: GUESS(low)
 
 #include "TESDataHandler_1c1050.h"
 
