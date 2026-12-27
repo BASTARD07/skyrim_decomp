@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources of the included shared headers).
-// Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; names are labelled in the header.
+// Code origin: SetRotationX adapted from the cited sibling bodies and corrected to the pinned image listing; ModifyRotationX from the listing alone
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x692eb0 Actor::SetRotationX

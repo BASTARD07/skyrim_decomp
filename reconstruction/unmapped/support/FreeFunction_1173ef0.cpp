@@ -33,7 +33,7 @@ bool Function1173ef0(RefValueTable_1173ef0* a_table, const std::uint32_t& a_key)
                     } else {
                         RefValueEntry_1173ef0* const next = link;
                         // The next entry of the chain moves into the place that became free.
-                        // NOTE: original clears the link here although the copy overwrites it.
+                        // The entry is freed by the same step in both branches, so the copy then overwrites a link just cleared.
                         link = nullptr;
                         entry->~RefValueEntry_1173ef0();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));

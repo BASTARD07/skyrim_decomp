@@ -97,7 +97,7 @@ inline bool EraseByKey(RefTable<K, T>& a_table, const K& a_key)
                     } else {
                         RefEntry<K, T>* const next = link;
                         // The next entry of the chain moves into the place that became free.
-                        // NOTE: original clears the link here although the copy overwrites it.
+                        // The entry is freed by the same step in both branches, so the copy then overwrites a link just cleared.
                         DestroyPlace(*entry, link);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = nullptr;
