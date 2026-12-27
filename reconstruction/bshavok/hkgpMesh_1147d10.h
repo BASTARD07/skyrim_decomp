@@ -18,6 +18,7 @@ struct hkgpMeshBase
 {
     struct Vertex;
 
+    // Partial view: the members after the links are not declared.
     struct Triangle
     {
         Triangle*      m_prev;         // 00

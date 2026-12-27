@@ -137,7 +137,8 @@ class BSFaceGenNiNode : public NiNode
 class BSFaceGenModel : public NiRefObject
 {
 public:
-    // Applies one named morph of a morph file to a shape.
+    // Applies one named morph of a morph file to a shape. The merged unit of this function sees the name as plain characters
+    // and the model and the shape as untyped holders; the types here are those of the objects that this caller passes.
     bool ApplyRaceMorph(const BSFixedString& a_morphName, TESModelTri* a_morphModel, const NiPointer<BSTriShape>& a_shape, float a_weight, bool a_flag);  // external: 0x435600
 };
 

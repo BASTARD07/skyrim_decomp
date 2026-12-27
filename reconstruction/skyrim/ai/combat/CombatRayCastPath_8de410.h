@@ -5,7 +5,7 @@
 // BSRayCastPathRequest, eType, spInitialPathRequest, StartLocation, GoalLocation, Edges, BSNavmeshEdgeLocation, BSTaskletManager, BSWin32TaskletManager, GetSingleton, Slot01, Slot02, Slot03, BSPathManagerUtils, QIsTaskletThread, GetCurrentThreadId: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshEdgeLocation::mesh, triangle, edge, point, unk0A, unk0C, unk14, unk24: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
-// kToEnd, kFromStart, ShareRequest, CopyEdges8e2eb0, unk00, aTarget, aSource, aEdges, aEnd, aStart, aRequest, aThreadID: GUESS(low); names chosen here
+// kToEnd, kFromStart, ShareRequest, CopyEdges8e2eb0, aTarget, aSource, aEdges, aEnd, aStart, aRequest, aThreadID: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -72,7 +72,8 @@ namespace BSPathManagerUtils
     }
 }
 
-// What a search with rays has to find.
+// What a search with rays has to find. In both kinds of search the known place goes into GoalLocation.
+// The merged view declares the destructor as an external function; here the compiler makes it from the members.
 struct BSRayCastPathRequest
 {
     // The kinds of search that an actor in combat asks for: from a given start, or to a given end.

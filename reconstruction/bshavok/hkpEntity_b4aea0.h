@@ -13,7 +13,7 @@
 
 class hkpContactListener;
 
-// A body or phantom of the physics world; partial view up to its contact listeners.
+// An entity of the physics world, such as a rigid body; partial view up to its contact listeners.
 struct hkpEntity
 {
     // Registers a listener that is told about the contacts of this entity.

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11d8460 BSPathingSolution::ComputeDistanceBetweenParameters
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_d_o2.cpp:58
-// Adapted bodies: ComputeDistanceBetweenParameters and SetSegment, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// Adapted bodies: ComputeDistanceBetweenParameters and SetSegment, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0; GetNode and GetSize as named in the header
 // BSPathingSolution::ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter: labelled in the header
 // result, first, last, spline: GUESS(low); after result, first, last and curve of the sibling
 // i, kSampleSteps, kMinimumLength: GUESS(low); names chosen here

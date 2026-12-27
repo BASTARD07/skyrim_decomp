@@ -2,10 +2,14 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathingSolution::ComputeDistanceBetweenParameters, afStartParameter, afGoalParameter: from skyrim/ai/movement/MovementAgentPathFollowerStandard_11cee90.h, labelled there
-// BSPathingSolution, BSPathingNode, location, tangent, currentPathingNodes: from skyrim_shared/pathfinding/BSPathingSolution_11d7c10.h, labelled there
-// BSPathingLocation: from skyrim_shared/pathfinding/BSPathingLocation_11b81e0.h, labelled there
-// GetNode, GetSize, unk00, unk30, unk44, unkA0: GUESS(low); names chosen here
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 resembles BSPathingSolution::GetNode (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSPathingSolution, BSPathingNode, location, tangent, currentPathingNodes: from skyrim_shared/pathfinding/BSPathingSolution_11d7c10.h, labelled there; BSPathingLocation: from BSPathingLocation_11b81e0.h beside it, labelled there
+// GetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSPathingSolution_11d7c10.h
+// GetNode, unk30, unk44, unkA8: GUESS(low); as in the merged BSPathingSolution_11d7c10.h
+// unk00: GUESS(low); the members before the nodes, which this function does not use
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_e_f2_mnipoint3copy.cpp:11
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_f_f2.cpp:8
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 resembles BSPathingSolution::GetNode (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: GetNode and GetSize, repeated from the merged BSPathingSolution_11d7c10.h, which adapted them from the two files above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // BSPathingSpline, SetKeys, ApproxLength: from skyrim_shared/pathfinding/BSPathingSpline_11b5420.h, labelled there
 // SetSegment, aSpline, aSolution, aiIndex: GUESS(low); names chosen here, after setup, curve and index of the sibling
 #pragma once
@@ -39,7 +43,7 @@ public:
 
     unsigned char           unk00[0x90];          // 00
     BSTArray<BSPathingNode> currentPathingNodes;  // 90
-    unsigned __int64        unkA0;                // A8
+    unsigned __int64        unkA8;                // A8
 };
 static_assert(offsetof(BSPathingSolution, currentPathingNodes) == 0x90, "BSPathingSolution::currentPathingNodes offset");
 

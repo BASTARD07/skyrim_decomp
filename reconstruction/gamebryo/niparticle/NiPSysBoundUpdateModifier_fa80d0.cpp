@@ -39,7 +39,8 @@ inline float MinFloat(float a_left, float a_right) { return a_left < a_right ? a
 // The larger of two numbers.
 inline float MaxFloat(float a_left, float a_right) { return a_left > a_right ? a_left : a_right; }
 
-// Gives a bound a new centre and radius in one step. Where the function works on the bounds of single updates, it sets the two members itself.
+// Gives a bound a new centre and radius in one step.
+// NOTE: original sets the two members one by one in other places: for the bounds of single updates and for the result of all of them.
 inline void SetCenterAndRadius(NiBound& a_bound, const NiPoint3& a_center, float a_radius)
 {
     a_bound.m_kCenter = a_center;

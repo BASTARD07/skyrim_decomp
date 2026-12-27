@@ -24,7 +24,8 @@ using PointerLess = hkBool (*)(const T* a_left, const T* a_right);
 
 namespace hkAlgorithm
 {
-    // Sorts the elements from a_first to a_last, both included. This only names the function for a reader of this unit; its body is in the included header.
+    // Sorts the elements from a_first to a_last, both included. The included header defines it; it is declared here because
+    // this header has to name the function that its unit compares.
     template <class T, class Less>
     void quickSortRecursive(T* a_elements, std::int32_t a_first, std::int32_t a_last, Less a_less);
 }

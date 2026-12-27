@@ -12,4 +12,6 @@
 // The value under an address, or the default when the map does not have it.
 template std::uint64_t PointerValueMap::getWithDefault(std::uint64_t a_key, std::uint64_t a_default) const;
 // Empties a place and closes the gap behind it.
+// The merged hkMapBase_ac5710.cpp has an instantiation with the same types at 0xac5710. One program holds each only once, so one
+// of the two maps has other types; which one is not known.
 template void PointerValueMap::remove(std::int64_t a_place);

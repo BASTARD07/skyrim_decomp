@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417e0000_0_f4_mhkdisableimplicitsimdrealfloatconversion-hkdisablemathconstructors.cpp:392 resembles hkPackfileSectionHeader::hkPackfileSectionHeader (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkPackfileSectionHeader, m_sectionTag, m_nullByte, m_absoluteDataStart, m_localFixupsOffset, m_globalFixupsOffset, m_virtualFixupsOffset, m_exportsOffset, m_importsOffset, m_endOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkBinaryPackfileWriter, SaveContext, Options, m_options, m_sectionHeaders, m_knownSections, fillSectionTags, context: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkBinaryPackfileWriter, SaveContext, m_options, m_sectionHeaders, m_knownSections, fillSectionTags, context: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetMemory, GetSizeInBytes, a_target, a_value, a_numBytes, a_headers, unk00, kSectionTagSize: GUESS(low); offsets and sizes are from the listing
 // hkArray, hkString, strNcpy: from the included headers, labelled there
 #pragma once
@@ -38,7 +38,8 @@ struct hkPackfileSectionHeader
 };
 static_assert(sizeof(hkPackfileSectionHeader) == 0x30, "hkPackfileSectionHeader size");
 
-// The bytes the headers take. Main holds the callee as hkBinaryPackfileWriter::Functionc76590.
+// The bytes the headers take. The merged unit has the callee as hkBinaryPackfileWriter::Functionc76590, with an unsigned result;
+// it reads nothing but the array of headers, so it is a function of the array here.
 std::int32_t GetSizeInBytes(const hkArray<hkPackfileSectionHeader>& a_headers);  // callee at 0xc76590
 
 // A partial view of the writer of binary packfiles.

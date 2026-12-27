@@ -60,12 +60,12 @@ public:
 };
 static_assert(sizeof(NiPSysData) == 0xA8, "NiPSysData size");
 
-// The arrays of a system whose particles are meshes.
+// The arrays of a system whose particles are meshes. Partial view: its own members are not declared.
 class NiMeshPSysData : public NiPSysData
 {
 };
 
-// The arrays of a system whose particles form strips.
+// The arrays of a system whose particles form strips. Partial view: its own members are not declared.
 class BSStripPSysData : public NiPSysData
 {
 };
