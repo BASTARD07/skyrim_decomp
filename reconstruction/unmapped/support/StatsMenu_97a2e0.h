@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes StatsMenu_97da30.h, FreeFunction_443070.h, FreeFunction_1237c60.h, bscore/BSString.h, bsscaleform/ShaderManager_223650.h and skyrim_shared/actors/ActorValueInfo.h, labelled there
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes StatsMenu.h, FreeFunction_443070.h, FreeFunction_1237c60.h, bscore/BSString.h, bsscaleform/ShaderManager_223650.h, skyrim_shared/actors/ActorValueInfo.h, skyrim_shared/forms/BGSSkillPerkTreeNode.h and skyrim_shared/perks/BGSPerk.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; the step that appends a text has the body of the merged FxResponseArgs::Add
 // 0x97a2e0 StatsMenu::Function97a2e0
@@ -11,7 +11,7 @@
 // Adapted bodies: AddCardText, from FxResponseArgs::Add in unmapped/support/FxResponseArgs_97da30.h
 #pragma once
 
-// StatsMenu::Function97a2e0, StatsMenu::Function9794f0, StatsMenu::Function97e710, cardType, selected, selectedTree, skillTrees, uiMovie, SkillTreeNodePtr, SkillTreeLookup, GetSkills, g_player3230778: from unmapped/support/StatsMenu_97da30.h, labelled there
+// StatsMenu::Function97a2e0, StatsMenu::Function9794f0, StatsMenu::Function97e710, cardType, selected, selectedTree, skillTrees, uiMovie, SkillTreeNodePtr, SkillTreeLookup, GetSkills, g_player3230778: from unmapped/support/StatsMenu.h, labelled there
 // FxDelegate, FxDelegate::Invoke, FxResponseArgs, FxResponseArgs::Add, _size, _values: from unmapped/support/FxResponseArgs_97da30.h, labelled there
 // GFxValue, GFxValue::SetNull: from bsscaleform/GFxValue.h, labelled there
 // GetSkillData: from unmapped/support/PlayerSkills_78dc10.h, labelled there
@@ -25,12 +25,14 @@
 // Scaleform::Render::D3D1x::ShaderManager, HasInstancingSupport: from bsscaleform/ShaderManager_223650.h, labelled there
 #include <cstdint>
 
-#include "StatsMenu_97da30.h"
+#include "StatsMenu.h"
 #include "FreeFunction_443070.h"
 #include "FreeFunction_1237c60.h"
 #include "../../bscore/BSString.h"
 #include "../../bsscaleform/ShaderManager_223650.h"
 #include "../../skyrim_shared/actors/ActorValueInfo.h"
+#include "../../skyrim_shared/forms/BGSSkillPerkTreeNode.h"
+#include "../../skyrim_shared/perks/BGSPerk.h"
 
 class GFxMovieView
 {
