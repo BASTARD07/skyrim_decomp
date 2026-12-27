@@ -17,6 +17,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_3.cpp:308 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_d_f2.cpp:261 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
 #pragma once
 
 #include <cfloat>
