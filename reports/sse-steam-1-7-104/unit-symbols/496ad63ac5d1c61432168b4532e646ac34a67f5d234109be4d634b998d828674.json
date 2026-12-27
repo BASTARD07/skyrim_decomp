@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddAgent@hkpCollisionDispatcher@@QEAAXAEBUAgentFuncs@1@W4hkpShapeType@@1@Z": {
+      "rva": 11749584,
+      "size": 226
+    },
+    "?SetAgent_b35ed0@hkpCollisionDispatcher@@QEAAXQEAY0CA@EHW4hkpShapeType@@111PEAUDebugEntry@1@H@Z": {
+      "rva": 11755216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddAgent@hkpCollisionDispatcher@@QEAAXAEBUAgentFuncs@1@W4hkpShapeType@@1@Z",
+        "rva": "0xb348d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAgent_b35ed0@hkpCollisionDispatcher@@QEAAXQEAY0CA@EHW4hkpShapeType@@111PEAUDebugEntry@1@H@Z",
+        "rva": "0xb35ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
