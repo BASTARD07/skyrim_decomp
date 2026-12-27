@@ -6,6 +6,8 @@
 // CI hash: 0x4bec80 ?ArrayQuickSortRecursive@@YAXAEAUScrapIndexArray4bebd0@@AEBUArrayQuickSortFunctor@@II@Z
 // Adapted bodies: ArrayQuickSortRecursive follows the function of that name in skyrim_shared/pathfinding/FreeFunction_11ddf30.cpp, and ArrayPartitionRecursive, Swap and At follow FreeFunction_4bebd0.cpp (from momusdigital/f4_decomp@ac7151ed, CC0-1.0).
 // 0x4bec80 ArrayQuickSortRecursive
+// Adapted bodies: ArrayQuickSortRecursive is treated as adapted; the sources below have a body of the same shape.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_9_f4.cpp:136
 #include "FreeFunction_4bec80.h"
 
 // The number at a place of the array.
