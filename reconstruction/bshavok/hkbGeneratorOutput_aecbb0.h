@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included header, the public Fallout 4 sibling decompilation, community headers, CrashLogger PDB names and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; through the included header, the public Fallout 4 sibling decompilation, community headers, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbGeneratorOutput, hkbGeneratorOutput::Tracks, hkbGeneratorOutputUtils, initTracks: from bshavok/hkbGeneratorOutput_ad8310.h, labelled there

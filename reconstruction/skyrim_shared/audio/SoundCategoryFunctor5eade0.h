@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations, the executable's run-time type information, CrashLogger PDB names and sibling sources, most of them through the included headers).
+// Source exposure: mixed (the pinned image listing; 2013 map names; community declarations, the executable's run-time type information, CrashLogger PDB names and sibling sources, most of them through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SoundCategoryFunctor5eade0, ActorSound5eade0, operator(), center, squaredRadius, nearCount, actor, sound, a_sound, kContinue: GUESS(low) STANDIN; the owner is unknown

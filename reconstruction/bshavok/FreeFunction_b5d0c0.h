@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names, some of them through the included headers).
+// Source exposure: mixed (the pinned image listing; 2013 map names; community declarations and CrashLogger PDB names, some of them through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkConstraintInternal, constraint, entities, atoms, hkpConstraintInstance, hkpModifierConstraintAtom, modifierAtomSize, childSize, child: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only what the function needs, because the merged views of the record bring other views of the entity

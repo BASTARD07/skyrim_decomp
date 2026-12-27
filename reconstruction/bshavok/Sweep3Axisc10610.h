@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names and sibling decompilation code, most of them through the included headers).
+// Source exposure: mixed (the pinned image listing; 2013 map names; community declarations, CrashLogger PDB names and sibling decompilation code, most of them through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sweep3Axisc10610: GUESS(low) STANDIN; the class with a function that the merged views lack; CrashLogger lists the function under hkp3AxisSweep without a real name
