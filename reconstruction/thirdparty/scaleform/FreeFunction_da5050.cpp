@@ -1,5 +1,5 @@
 // Source exposure: mixed (FreeFunction_da5050.h and GASFnCall_d0c840.h, labelled there; the pinned image listing).
-// Code origin: written from the pinned image listing in the form of the accepted FreeFunction_da8620.cpp.
+// Code origin: adapted from the accepted FreeFunction_da8620.cpp; the adapted body is named below.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xda5050 GetColorTransformValuesda5050

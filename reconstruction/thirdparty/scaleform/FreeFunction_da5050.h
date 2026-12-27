@@ -1,5 +1,5 @@
 // Source exposure: mixed (GASFnCall_d0c840.h, labelled there; the pinned image listing).
-// Code origin: original implementation written from the pinned image listing.
+// Code origin: adapted from the accepted FreeFunction_da8620.cpp; the adapted body is named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // GetColorTransformValuesda5050, a_env, a_object, a_values: GUESS(low); names chosen here
 // g_text1a31680, g_text1a31690, g_text1a316a0, g_text1a316b0, g_text1a316c0, g_text1a316d0, g_text1a316e0, g_text1a316f0: GUESS(low); named by their addresses, as GASColorTransformProto_da4830.h has them
