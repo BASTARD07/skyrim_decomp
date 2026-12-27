@@ -8,8 +8,7 @@
 #include "ScriptObject_dc0080.h"
 
 // Not compared: the delete in it brings in the scalar deleting destructor of the object.
-// emission helper, not compared
-void ScriptObjectOwner_dc0080::DeleteObject(ScriptObject_dc0080* a_object)
+void ScriptObjectOwner_dc0080::DeleteObject(ScriptObject_dc0080* a_object)  // emission helper, not compared
 {
     delete a_object;
 }
