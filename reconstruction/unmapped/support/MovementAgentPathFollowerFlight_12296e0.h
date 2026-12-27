@@ -2,9 +2,10 @@
 // Code origin: adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerFlight, IMovementQueryFlight: EXE_RTTI
-// g_plannerInterfaceName, g_unk3351050, FlightState_12295d0, unk00, unk38, unk50, unk60, unkA0, shared, data, registry: GUESS(low)
+// g_unk3351050, FlightState_12295d0, unk00, unk38, unk50, unk60, unkA0, shared, data, registry: GUESS(low)
 // IMovementPathManagerAgent, IMovementPlannerAgent, IMovementQueryPathFollowing, MovementAgent, PathFollowerDataPtr, SharedRefPtr, InterfaceRegistry, Unregister: from unmapped/support/MovementAgentPathFollowerVirtual_122ac30.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0x122ac30 (unmapped/support/MovementAgentPathFollowerVirtual_122ac30).
+// g_plannerInterfaceName: from unmapped/support/MovementPlannerArbiter_1226d10.h, labelled there
 #pragma once
 
 #include <cstddef>
