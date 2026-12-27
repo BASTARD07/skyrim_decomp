@@ -7,6 +7,7 @@
 // BSNavmeshEdgeLocation::mesh, triangle, edge, point, unk0A, unk0C, unk14, unk24: from skyrim_shared/pathfinding/BSPathBuilder_1207e10.h, labelled there
 // kToEnd, kFromStart, ShareRequest, CopyEdges8e2eb0, aTarget, aSource, aEdges, aEnd, aStart, aRequest, aThreadID: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSRayCastPathRequest::kBetween, GetRayCastPath: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -76,9 +77,10 @@ namespace BSPathManagerUtils
 // The merged view declares the destructor as an external function; here the compiler makes it from the members.
 struct BSRayCastPathRequest
 {
-    // The kinds of search that an actor in combat asks for: from a given start, or to a given end.
+    // The kinds of search that an actor in combat asks for: from a given start, to a given end, or between the two.
     static constexpr std::uint32_t kFromStart = 0;
     static constexpr std::uint32_t kToEnd = 1;
+    static constexpr std::uint32_t kBetween = 2;
 
     std::uint32_t                     eType;                 // 00
     BSTSmartPointer<BSPathingRequest> spInitialPathRequest;  // 08
@@ -97,6 +99,8 @@ public:
     RAYCASTPATH_RESULT GetRayCastPathToNavMesh11f36e0(const BSTSmartPointer<BSPathingRequest>& aRequest,
         const BSScrapArray<BSNavmeshEdgeLocation>& aEdges, const BSPathingLocation& aStart, BSScrapArray<BSPathingLocation>& aNodes,
         bool aAwayFromStart);  // external: 0x11f36e0
+
+    RAYCASTPATH_RESULT GetRayCastPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSPathingLocation& a_start, const BSPathingLocation& a_goal, BSScrapArray<BSPathingLocation>& a_path);  // callee at 0x11f3580
 };
 
 void CopyNodes4f3240(const BSScrapArray<BSPathingLocation>& aSource, PathNodes& aTarget);                        // external: 0x4f3240
@@ -126,6 +130,7 @@ public:
 
     bool BuildPath(const BSScrapArray<BSNavmeshEdgeLocation>& aEdges, const BSPathingLocation& aEnd);    // compared: 0x8de640
     bool BuildPath(const BSPathingLocation& aStart, const BSScrapArray<BSNavmeshEdgeLocation>& aEdges);  // compared: 0x8de410
+    bool BuildPath(const BSPathingLocation& aStart, const BSPathingLocation& aEnd);                    // compared: 0x8de1d0
     void BuildPath(BSRayCastPathRequest& aRequest);                                                     // external: 0x8deb50
 
     BSTSmartPointer<BSPathingRequest> request;        // 00

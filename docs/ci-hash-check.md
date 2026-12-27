@@ -84,8 +84,8 @@ differs, and the target-hash manifest still pins the index's exact bytes. Functi
 files under `.local/twins` and `.local/stamp-sweep`, passed as `--reserved-dir`) are skipped and, if not claimed,
 withdrawn from the window; the plans themselves are never published. The bot logs the slice and a line with
 claimable left, claimed and the daily burn rate. An open PR may also claim a function outside the window: when its header claims an RVA that has no
-row and the private table identifies a locally supported ordinary function or compiler-generated static
-initializer or teardown at that RVA, the bot passes it to
+row and the private table identifies a locally supported ordinary function, compiler-generated static
+initializer or teardown, pure thunk (`reasons == ['thunk']`), or pure import thunk (`reasons == ['import-thunk', 'thunk']`) at that RVA, the bot passes it to
 `target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; up to 2,000 per run, kept
 until recorded), and the head gets a fresh hash run against the new base. A published size stays even when the host's own
 table has another one, so an older table does not undo a correction; `--resize RVA` takes the table's size for that
