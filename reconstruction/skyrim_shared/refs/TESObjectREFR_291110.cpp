@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing and the shared extra data header, including community,
+// CrashLogger and FO4 symbol names and F3 and F4 sibling references).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // 0x291110 TESObjectREFR::Function291110
 // Adapted bodies: none
@@ -24,7 +25,7 @@ bool TESObjectREFR::Function291110(TESObjectREFR* a_ref)
     if (a_ref->GetFullLODRef()) {
         return true;
     }
-    BSExtraData* extra = a_ref->extraList.GetByType(0xA5);
+    BSExtraData* extra = a_ref->extraList.GetByType(static_cast<ExtraDataType>(0xA5));
     if (!extra) {
         return false;
     }

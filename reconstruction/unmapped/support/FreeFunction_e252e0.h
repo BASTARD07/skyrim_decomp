@@ -2,6 +2,7 @@
 // Source exposure: mixed (the pinned image listing, community declarations and CrashLogger names via MemoryContextImpl_d7d810.h).
 // Code origin: original reconstruction from the pinned image listing.
 // Base_e252e0, EntryA_e252e0, EntryB_e252e0, ChildObj_e252e0, Owner_e252e0, DestroyEntryA_e03a50, Unregister_df1ac0: GUESS(low)
+// registry, child, arrayA, arrayB, countA, countB: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through GFxResource.h, the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations following thirdparty/scaleform/GFxResource.h, the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd7ca80 Objd7ca80::operator=

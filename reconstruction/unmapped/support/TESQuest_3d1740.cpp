@@ -5,6 +5,7 @@
 // Adapted bodies: none
 #include "TESQuest_3d1740.h"
 
+// An empty scene array can have no backing storage.
 void TESQuest::Function3d1740()
 {
     if (scenes.size != 0) {

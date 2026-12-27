@@ -1,19 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger names,
+// FO4 symbol names and F3 and F4 sibling resemblances through the included headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing, following the project packed-task layout.
-// Adapted bodies: none
+// Adapted bodies: none in this file. Included headers disclose their own.
 // 0x667e60 TaskQueueInterface::Function667e60
 #include "TaskQueueInterface_667e60.h"
-#include <cstddef>
 #include <intrin.h>
 
 // BSPackedTask, kind, target, payload, remaining: STANDIN GUESS(low)
 // Task kind 8 carries one retained target and one newly constructed payload.
-struct Unk_7ef890;
 struct BSPackedTask
 {
     std::uint32_t kind;
     TaskReference* target;
-    Unk_7ef890* payload;
+    HitData* payload;
     std::uint64_t remaining[13];
 };
 static_assert(sizeof(BSPackedTask) == 0x80, "packed task size");
@@ -25,22 +25,8 @@ struct TaskReference
     volatile long refCount;  // volatile: used by the interlocked retain
 };
 
-// Unk_7ef890, unknown: STANDIN GUESS(low)
-struct Unk_7ef890
-{
-    // Game heap objects come from the heap singleton, initialised on first use.
-    static void* operator new(std::size_t a_size) throw()
-    {
-        if (MemMgrGuard_369ac98 != 2u) {
-            MemMgrEnsure_cde810(&MemMgrInst_369a810, &MemMgrGuard_369ac98);
-        }
-        return MemMgrAlloc_cde250(&MemMgrInst_369a810, a_size, 0u, false);
-    }
-    Unk_7ef890(void* a_argument);
-    std::uint8_t unknown[0x90];
-};
-
-void TaskQueueInterface::Function667e60(TaskReference* a_target, void* a_argument)
+// Queue the hit with a separate copy of the hit data.
+void TaskQueueInterface::Function667e60(TaskReference* a_target, const HitData& a_hit)
 {
     BSPackedTask task;
     task.kind = 8;
@@ -49,6 +35,6 @@ void TaskQueueInterface::Function667e60(TaskReference* a_target, void* a_argumen
         // Retain the target while the queued task owns it.
         _InterlockedIncrement(&a_target->refCount);
     }
-    task.payload = new Unk_7ef890(a_argument);
+    task.payload = new HitData(a_hit);
     QueueIfActive(task);
 }

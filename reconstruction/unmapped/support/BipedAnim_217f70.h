@@ -1,10 +1,12 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BipedAnim, NiAVObject, NiNode, ShadowSceneNode: EXE_RTTI
+// NiAVObject, NiNode, ShadowSceneNode: EXE_RTTI
 // NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive, ShadowSceneNode::DetachAlwaysRenderChild: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::parent, NiNode::DetachChild2, BSVisitControl, TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BipedAnim::Function217f70, BipedAnim::ownerHandle, BipedAnim::OwnerHandle, RemoveDecalsVisitor, RemoveDecals, object, visitor, ItemReleaser219e570, ItemReleaser219e570::Function785040, g_itemReleaser219e570, g_shadowSceneNode20d68b0, Slot00 to Slot36, part, leaving, handle, recursive, flag3, flag4, gap08: GUESS(low)
+// BipedAnim::Function217f70, BipedAnim::ownerHandle, BipedAnim::OwnerHandle, RemoveDecalsVisitor, RemoveDecals, object, visitor, ItemReleaser219e570, ItemReleaser219e570::Function785040, g_itemReleaser219e570, g_shadowSceneNode20d68b0, Slot01 to Slot37, part, leaving, handle, recursive, flag3, flag4, gap08: GUESS(low)
+// BipedAnim: STANDIN GUESS(low); this receiver holds a handle at zero. Its identity is unknown.
+// It does not model the full actor biped in skyrim_shared/actors/BipedAnim_21cb30.h.
 #pragma once
 
 #include <cstddef>
@@ -28,7 +30,6 @@ static_assert(offsetof(NiAVObject, parent) == 0x30, "the parent pointer sits at 
 class NiNode : public NiAVObject
 {
 public:
-    virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -83,6 +84,7 @@ public:
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
+    virtual void Slot37();
     virtual void DetachChild2(NiAVObject* leaving);  // 38
 };
 

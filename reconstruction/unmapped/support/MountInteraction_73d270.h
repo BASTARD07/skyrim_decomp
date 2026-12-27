@@ -1,4 +1,4 @@
-// Source exposure: mixed (the shared handle lookup header and the sources it names; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the shared handle and extra data headers, including their F3 and F4 sibling and FO4 symbol references; community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MountInteraction, TESObjectREFR, TESForm, BSHandleRefObject, ExtraDataList, RefrInteraction: EXE_RTTI
@@ -6,12 +6,15 @@
 // TESForm::AddChange, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MountInteraction::Function73d270, MountInteraction::riderHandle, Slot01 to Slot09, interaction, changeFlags, gap00, gap14, gap30, unk08, kChange80000000: GUESS(low)
 // BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// Adapted bodies: none in this file; the included header discloses its own.
+// Adapted bodies: none in this file; the included headers disclose their own.
+// ExtraDataListBase: from skyrim_shared/extradata/ExtraDataListBase.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+
+#include "../../skyrim_shared/extradata/ExtraDataListBase.h"
 
 class TESForm
 {
@@ -33,12 +36,10 @@ public:
 
 class RefrInteraction;
 
-class ExtraDataList
+class ExtraDataList : public ExtraDataListBase
 {
 public:
     void SetInteractionData(RefrInteraction* interaction);
-
-    std::uint8_t gap00[0x18];
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

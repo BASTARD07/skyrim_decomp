@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_e252e0.h"
 
+// Unregister the owner before deleting its child.
 inline Base_e252e0::~Base_e252e0()
 {
     if (registry != nullptr) {

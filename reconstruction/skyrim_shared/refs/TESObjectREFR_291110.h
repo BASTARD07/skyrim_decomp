@@ -1,12 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing and the shared extra data header, including community,
+// CrashLogger and FO4 symbol names and F3 and F4 sibling references).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // TESObjectREFR, TESObjectREFR::Function291110, a_ref, Slot01 to Slot42, GetFullLODRef, parentCell, extraList: GUESS(low)
 // TESObjectCELL, TESObjectCELL::cellFlags: GUESS(low)
-// BSExtraData, ExtraDataList, ExtraDataList::GetByType, Function292ef0: GUESS(low)
+// Function292ef0, unk90: GUESS(low)
+// BSExtraData, ExtraDataType, ExtraDataListBase, GetByType: from skyrim_shared/extradata/ExtraDataListBase.h, labelled there
 // g_gridsToLoad2079eb0, g_loadedGridCount207b628: GUESS(low)
 #pragma once
 
+#include "../extradata/ExtraDataListBase.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -20,21 +23,6 @@ public:
     std::uint32_t cellFlags;  // 10
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x10, "cell flags offset");
-
-// One record of the list; its kind selects the derived class.
-class BSExtraData;
-
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(std::uint32_t type);
-
-    std::uint64_t unk0E;  // 0E
-    std::uint64_t unk16;  // 16
-    std::uint64_t unk1E;  // 1E
-    std::uint64_t unk26;  // 26
-    std::uint64_t unk2E;  // 2E
-};
 
 // Reads the flag kept in the 0xA5 extra-data record; the second parameter is the out flag.
 void Function292ef0(BSExtraData* extra, bool* out);
@@ -120,7 +108,8 @@ public:
     std::uint8_t unk08[0x58];  // 08
     TESObjectCELL* parentCell;  // 60
     std::uint64_t unk68;  // 68
-    ExtraDataList extraList;  // 70
+    ExtraDataListBase extraList;  // 70
+    std::uint64_t unk90;  // 90
 };
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "parent cell offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "extra list offset");

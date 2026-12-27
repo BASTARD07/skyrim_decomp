@@ -1,12 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger names,
+// FO4 symbol names and F3 and F4 sibling resemblances through the included headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: stand-in declarations from the observed argument accesses and the project packed-task layout.
-// Adapted bodies: none
+// Adapted bodies: none in this file. Included headers disclose their own.
 // Function667e60: GUESS(low)
 // TaskQueueInterface, QueueIfActive, BSPackedTask: STANDIN GUESS(low)
 // TaskReference: STANDIN GUESS(low)
+// HitData and its copy constructor: from skyrim/ai/combat/HitData_7ef890.h, labelled there
 #pragma once
 
-#include <cstddef>
+#include "../skyrim/ai/combat/HitData_7ef890.h"
 #include <cstdint>
 
 struct BSPackedTask;
@@ -16,12 +19,5 @@ class TaskQueueInterface
 {
 public:
     void QueueIfActive(BSPackedTask& a_task);
-    void Function667e60(TaskReference* a_target, void* a_argument);
+    void Function667e60(TaskReference* a_target, const HitData& a_hit);
 };
-
-// MemoryManager667e60, MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low)
-extern std::uint32_t MemMgrGuard_369ac98;
-struct MemoryManager667e60;
-extern MemoryManager667e60 MemMgrInst_369a810;
-void MemMgrEnsure_cde810(void* a_self, std::uint32_t* a_state);
-void* MemMgrAlloc_cde250(void* a_self, std::size_t a_size, std::uint32_t a_align, bool a_alignReq);

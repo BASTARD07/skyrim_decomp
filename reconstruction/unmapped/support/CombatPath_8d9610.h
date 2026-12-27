@@ -1,16 +1,19 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (shared actor state and handle lookup headers and the sources they name; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPath, Actor, TESObjectREFR, TESForm, BSHandleRefObject: EXE_RTTI
-// CombatPath::Function8d9610, CombatPath::Function8d96b0, CombatPath::targetHandle, Actor::motion, ActorMotion, ActorMotion::Function11d6a50, elapsed, amount, gap00, gap08, gap30, unk08, unkC4, unk14: GUESS(low)
+// CombatPath::Function8d9610, CombatPath::Function8d96b0, CombatPath::targetHandle, Actor::motion, elapsed, amount, gap00, unk98, gap30, unk08, unk14: GUESS(low)
 // HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h, labelled there
 // BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// ActorState, ActorState::Function11d6a50: from skyrim_shared/actors/ActorState_11d6a50.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/HandleManager18ff80.h"
+
+#include "../../skyrim_shared/actors/ActorState_11d6a50.h"
 
 class TESForm
 {
@@ -27,20 +30,12 @@ public:
 };
 static_assert(0x98 == sizeof(TESObjectREFR), "reference size");
 
-// The movement state an actor carries at 0xC0.
-class ActorMotion
-{
-public:
-    float Function11d6a50(float elapsed) const;
-};
-
 class Actor : public TESObjectREFR
 {
 public:
-    std::uint8_t gap08[0x28];
+    std::uint8_t unk98[0x28];
     // C0
-    ActorMotion  motion;
-    std::uint8_t unkC4[0x4];
+    ActorState motion;
 };
 static_assert(offsetof(Actor, motion) == 0xC0, "the motion state sits at 0xC0");
 

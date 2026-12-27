@@ -42,6 +42,7 @@ struct Slot_631870
     Slot_631870* next;
 };
 
+// noexcept: the callee at 0x294250 is empty, as in unmapped/leaves/Leaf294250.cpp.
 void DestroyValue_631870(Entry_631870* entry, std::uint32_t* value) noexcept;
 
 struct Object_631870

@@ -1,4 +1,3 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -39,7 +38,7 @@ public:
     virtual bool Unk_0C();  // slot at vtable+0x60
     virtual void Unk_0D();
 
-    // The value at an index; one past the end reads as zero.
+    // The value at an index; out-of-range indices return zero.
     float GetValue(std::uint32_t a_index) const { return a_index < count ? values[a_index] : 0.0f; }
 
     float*        values;     // 10

@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraAttachedArrows3D, ExtraAttachedArrows3D::~ExtraAttachedArrows3D, ExtraAttachedArrows3D::GetType, ExtraAttachedArrows3D::IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraAttachedArrows3D, ExtraAttachedArrows3D::IsNotEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraAttachedArrows3D::IsNotEqual: the CrashLogger PDB calls it IsEqual, but it returns true for a difference, as the community virtual does
-// Unk18B090Entry, field00, field08, field10, entries, count: GUESS(low); layout stand-ins read from the listing and the PDB form
+// Unk18B090Entry, field00, field08, field10, entries, count, nextStorage, oldestStorage: GUESS(low); layout stand-ins read from the listing and the PDB form
 #pragma once
 
 #include <cstdint>
