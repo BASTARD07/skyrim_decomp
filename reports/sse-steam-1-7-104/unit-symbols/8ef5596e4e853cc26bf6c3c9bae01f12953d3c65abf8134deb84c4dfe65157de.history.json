@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ef5596e4e853cc26bf6c3c9bae01f12953d3c65abf8134deb84c4dfe65157de.json",
+  "versions": [
+    {
+      "sha256": "8ef5596e4e853cc26bf6c3c9bae01f12953d3c65abf8134deb84c4dfe65157de",
+      "base": null,
+      "added": [
+        "?SetMaterial@BSShaderProperty@@QEAAXPEAVBSShaderMaterial@@_N@Z",
+        "?g_shaderMaterialManager@@3PEAVShaderMaterialManager@@EA",
+        "?AcquireMaterial@ShaderMaterialManager@@QEAAPEAVBSShaderMaterial@@PEAV2@_N1@Z",
+        "?ReleaseMaterial@ShaderMaterialManager@@QEAAXPEAVBSShaderMaterial@@@Z"
+      ]
+    }
+  ]
+}

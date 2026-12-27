@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13bd9a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the Fallout 4 text with the reply classes of the merged units",
+        "the smart pointer with an external move assignment, which is shorter and has a still larger frame"
+      ],
+      "still_differs": "Only stack positions: a temporary does not reuse the place of the parsed result",
+      "suspected_cause": "The temporary passed on to the setter has another type or another life",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -214,8 +214,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 421,
-      "matched_bytes": 60362
+      "verified_matches": 427,
+      "matched_bytes": 62121
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -241,8 +241,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 90,
-      "matched_bytes": 5367
+      "verified_matches": 113,
+      "matched_bytes": 5712
     },
     "paultony7": {
       "handle": "paultony7",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 66,
-      "matched_bytes": 13226
+      "verified_matches": 112,
+      "matched_bytes": 42582
     },
     "rubengarciavilches": {
       "handle": "rubengarciavilches",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4378,
-      "matched_bytes": 1297869
+      "verified_matches": 4451,
+      "matched_bytes": 1361371
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 163,
-      "matched_bytes": 19135
+      "verified_matches": 166,
+      "matched_bytes": 19702
     },
     "staff-member": {
       "handle": "staff-member",
@@ -358,8 +358,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 32099,
-      "matched_bytes": 1681669
+      "verified_matches": 32107,
+      "matched_bytes": 1683589
     },
     "struggle387": {
       "handle": "struggle387",
@@ -367,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 301,
-      "matched_bytes": 7440
+      "verified_matches": 451,
+      "matched_bytes": 84204
     },
     "taylorturnerit": {
       "handle": "taylorturnerit",
@@ -396,6 +396,15 @@
       "label": null,
       "verified_matches": 57,
       "matched_bytes": 5027
+    },
+    "tooandrew": {
+      "handle": "tooandrew",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 111
     },
     "unwit1": {
       "handle": "unwit1",
