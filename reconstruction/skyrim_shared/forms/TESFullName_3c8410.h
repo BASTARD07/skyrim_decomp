@@ -9,7 +9,7 @@
 // BGSKeyword: EXE_RTTI
 // kPreloadPriority, a_files, a_form, a_fullName, a_object, a_priority, a_texture, a_type, BGSKeywordForm::unk14: GUESS(low)
 // TESDescription::fileOffset, TESDescription::chunkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDescription::LoadDescriptionChunk, BGSDestructibleObjectForm::LoadDestructibleChunk, a_description: GUESS(low)
+// TESDescription::LoadDescriptionChunk, BGSDestructibleObjectForm::LoadDestructibleChunk, BGSKeywordForm::LoadKeywords, a_description: GUESS(low)
 // TESContainer::ContainerCanHoldForm, TESContainer::ContainerCanHoldType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IO_TASK_PRIORITY, TESTexture::ReadTextureData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDestructibleObjectForm, BGSKeywordForm, TESContainer, TESDescription, TESFullName, TESTexture: STANDIN EXE_RTTI
@@ -83,6 +83,7 @@ public:
     void InitializeDataComponent() override;                // 01
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    void LoadKeywords(TESFile* a_mod);                     // callee at 0x1d87b0
 
     BGSKeyword**  keywords;     // 08
     std::uint32_t numKeywords;  // 10
