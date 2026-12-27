@@ -4,6 +4,8 @@
 // hkbBlenderGenerator, computeEndInterval, childWeight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LessThan: GUESS(low); named as the cited sibling file names it
 // referencePoseWeightThreshold, blendParameter, minCyclicBlendParameter, maxCyclicBlendParameter, indexOfSyncMasterChild, flags, subtractLastChild, children, childrenInternalStates, sortedChildren, endIntervalWeight, numActiveChildren, beginIntervalIndex, endIntervalIndex, initSync, doSubtractiveBlend: OBSERVED; the member names in the image's reflection data
+// FLAG_IS_PARAMETRIC_BLEND_CYCLIC: OBSERVED; the name in the image's reflection data
+// BlenderFlags: GUESS(low); name chosen here
 // hkbBlenderGeneratorChild, generator, boneWeights, weight, worldFromModelWeight: GUESS(low); as in bshavok/hkbBlenderGeneratorChild_b01230.h
 // ChildInternalState, isActive, syncNextFrame: GUESS(low); as in bshavok/hkbBlenderGenerator_b02f20.h
 // sortByWeight, a_indices, a_size, a_less, a_index: GUESS(low); names chosen here
@@ -35,6 +37,12 @@ public:
     {
         hkBool isActive;       // 0
         hkBool syncNextFrame;  // 1
+    };
+
+    // Bits of flags; the name is the one in the image's reflection data.
+    enum BlenderFlags : std::int16_t
+    {
+        FLAG_IS_PARAMETRIC_BLEND_CYCLIC = 32  // the blend parameter wraps between the two cyclic bounds
     };
 
     // Orders two child numbers by the weight of the child.

@@ -9,6 +9,7 @@
 #include "hkbBlenderGenerator_b028e0.h"
 
 // Sorts the children by weight and finds the two that the blend parameter lies between.
+// The CrashLogger PDB has only a name made from the address, sub_140A26940; this one is the sibling's.
 void hkbBlenderGenerator::computeEndInterval()
 {
     const std::int32_t numChildren = children._size;
@@ -22,7 +23,7 @@ void hkbBlenderGenerator::computeEndInterval()
     const LessThan less = { children._data };
     sortByWeight(sortedChildren._data, numChildren, less);
 
-    const std::int16_t cyclic = flags & 32;
+    const std::int16_t cyclic = flags & FLAG_IS_PARAMETRIC_BLEND_CYCLIC;
     float low;
     float high;
     if (cyclic) {
@@ -60,6 +61,8 @@ void hkbBlenderGenerator::computeEndInterval()
             endIntervalWeight = (value - last) / ((first - minCyclicBlendParameter) + (maxCyclicBlendParameter - last));
             end = 0;
         } else {
+            // The last place, taken as the 16-bit number that children are counted with in sortedChildren; the cited sibling
+            // narrows it the same way.
             end = static_cast<std::int16_t>(numChildren - 1);
             endIntervalWeight = 1.0f;
         }

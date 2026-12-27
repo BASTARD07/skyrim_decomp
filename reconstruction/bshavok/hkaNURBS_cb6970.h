@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141fc0000_6_o2.cpp:162
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141fc15b0.cpp:242 resembles hkaNURBS::UpdateFit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkaNURBS, hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit, hkaNURBS::ClosestPoint, hkaNURBS::CurvePoint, Point, mag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// UniqueKnotCount, x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_density, a_maximumIterations, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, numUnique, newLast, i, j, parameter, fitted: GUESS(low)
+// UniqueKnotCount, x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, numUnique, newLast, i, j, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
 #pragma once
 
 #include "hkArray.h"
@@ -32,10 +32,10 @@ public:
     static int UniqueKnotCount(const hkArray<float>& a_knots, int a_last);  // callee at 0xcb6760
     static int DegreeElevateKnotVector(hkArray<float>& a_knots, int a_last);  // compared: 0xcb6970
     static float ClosestPoint(int a_count, int a_degree, const hkArray<float>& a_knots, const hkArray<Point>& a_points, const Point& a_point,
-        int a_density, int a_maximumIterations, float a_parameterTolerance, float a_distanceTolerance);  // callee at 0xcb7f20
+        int a_maximumIterations, int a_refinementSteps, float a_parameterTolerance, float a_distanceTolerance);  // callee at 0xcb7f20
     static Point CurvePoint(int a_count, int a_degree, const hkArray<float>& a_knots, const hkArray<Point>& a_points,
         float a_parameter);  // callee at 0xcb3070
     static void UpdateFit(int a_last, const hkArray<Point>& a_samples, int a_count, int a_degree, const hkArray<float>& a_knots,
-        const hkArray<Point>& a_points, hkArray<float>& a_errors, hkArray<float>& a_parameters, int a_density, int a_maximumIterations,
+        const hkArray<Point>& a_points, hkArray<float>& a_errors, hkArray<float>& a_parameters, int a_maximumIterations, int a_refinementSteps,
         float a_parameterTolerance, float a_distanceTolerance, hkBool a_project);  // compared: 0xcb7d60
 };

@@ -9,7 +9,7 @@
 // 0xcb7d60 hkaNURBS::UpdateFit
 // Adapted bodies: hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit.
 // hkaNURBS, hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit, hkaNURBS::ClosestPoint, hkaNURBS::CurvePoint, Point, mag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// UniqueKnotCount, x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_density, a_maximumIterations, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, numUnique, newLast, i, j, parameter, fitted: GUESS(low)
+// UniqueKnotCount, x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, numUnique, newLast, i, j, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
 
 #include "hkaNURBS_cb6970.h"
 
@@ -35,13 +35,13 @@ int hkaNURBS::DegreeElevateKnotVector(hkArray<float>& a_knots, int a_last)
 
 // Finds the curve parameter of every sample again, or keeps it, and records the distance from the curve.
 void hkaNURBS::UpdateFit(int a_last, const hkArray<Point>& a_samples, int a_count, int a_degree, const hkArray<float>& a_knots,
-    const hkArray<Point>& a_points, hkArray<float>& a_errors, hkArray<float>& a_parameters, int a_density, int a_maximumIterations,
+    const hkArray<Point>& a_points, hkArray<float>& a_errors, hkArray<float>& a_parameters, int a_maximumIterations, int a_refinementSteps,
     float a_parameterTolerance, float a_distanceTolerance, hkBool a_project)
 {
     for (int i = 0; i <= a_last; ++i) {
         float parameter;
         if (a_project) {
-            parameter = ClosestPoint(a_count, a_degree, a_knots, a_points, a_samples._data[i], a_density, a_maximumIterations,
+            parameter = ClosestPoint(a_count, a_degree, a_knots, a_points, a_samples._data[i], a_maximumIterations, a_refinementSteps,
                 a_parameterTolerance, a_distanceTolerance);
         } else {
             parameter = a_parameters._data[i];

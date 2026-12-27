@@ -17,12 +17,12 @@ public:
     void setFpuMul(const hkMatrixfNm& a_a, const hkMatrixfNm& a_b);  // compared: 0xbf7e20
     void SetSize(int a_rows, int a_columns);                         // callee at 0xbf6b10, declared by the merged header on hkMatrixfNm_bf6da0
 
-    // Numbers from one column to the next.
+    // Numbers from one column to the next: the row count rounded up to whole vectors.
     int Stride() const { return ((rowCount + 3) >> 2) * 4; }
 
-    // One number of the matrix.
-    float& At(int a_row, int a_column) { return elements._data->quad[Stride() * a_column + a_row]; }
-    float At(int a_row, int a_column) const { return elements._data->quad[Stride() * a_column + a_row]; }
+    // One number of the matrix. The elements are read as one run of floats.
+    float& At(int a_row, int a_column) { return reinterpret_cast<float*>(elements._data)[Stride() * a_column + a_row]; }
+    float At(int a_row, int a_column) const { return reinterpret_cast<const float*>(elements._data)[Stride() * a_column + a_row]; }
 
     hkArray<hkVector4> elements;     // 00
     int                rowCount;     // 10

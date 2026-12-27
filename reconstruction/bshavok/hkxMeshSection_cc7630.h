@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141a90000_a_o2.cpp:185
 // hkxMeshSection: EXE_RTTI
 // hkxMeshSection::collectVertexPositions, hkxVertexBuffer, hkxVertexDescription, ElementDecl, getElementDecl, getVertexDataPtr, usage, vertexBuffer, getVertexDesc, getNumVertices, buffer, positionDecl, numVerts, vertexData, oldSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// byteStride, i, byteOffset, type, numElements, decls, a_verticesInOut, numVertices, desc, unk00, unk64, newSize, a_usage, a_index, a_decl, numFound, kPositionUsage: GUESS(low)
+// byteStride, i, byteOffset, type, numElements, decls, a_verticesInOut, description, unk00, unk64, a_usage, a_index, a_decl, numFound, kPositionUsage, GrowBy, a_count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,6 +12,8 @@
 #include <intrin.h>
 
 #include "hkArray.h"
+#include "hkRefPtr.h"
+#include "hkbNode.h"
 #include "hkVector4.h"
 
 // Says where each part of a vertex lies.
@@ -46,27 +48,28 @@ public:
     hkArray<ElementDecl> decls;  // 00
 };
 
-// Partial view of hkxVertexBuffer: the vertices of a mesh and their description.
+// Partial view of hkxVertexBuffer: the vertices of a mesh and their description. numVerts and description are named as
+// in the merged header unmapped/support/hkxVertexBuffer_ca3b70.h.
 class hkxVertexBuffer
 {
 public:
-    const hkxVertexDescription& getVertexDesc() const { return desc; }
-    int getNumVertices() const { return numVertices; }
+    const hkxVertexDescription& getVertexDesc() const { return description; }
+    int getNumVertices() const { return numVerts; }
     void* getVertexDataPtr(const hkxVertexDescription::ElementDecl& a_decl);  // callee at 0xca3af0
 
     std::uint8_t         unk00[0x60];  // 00
-    int                  numVertices;  // 60
+    int                  numVerts;     // 60
     std::uint8_t         unk64[0x14];  // 64
-    hkxVertexDescription desc;         // 78
+    hkxVertexDescription description;  // 78
 };
-static_assert(offsetof(hkxVertexBuffer, numVertices) == 0x60, "number of vertices offset");
+static_assert(offsetof(hkxVertexBuffer, numVerts) == 0x60, "number of vertices offset");
 
 // Partial view of hkxMeshSection: the vertex buffer of one section of a mesh.
-class hkxMeshSection
+class hkxMeshSection : public hkReferencedObject
 {
 public:
     void collectVertexPositions(hkArray<hkVector4>& a_verticesInOut) const;  // compared: 0xcc7630
 
-    std::uint8_t     unk00[0x10];   // 00
-    hkxVertexBuffer* vertexBuffer;  // 10
+    hkRefPtr<hkxVertexBuffer> vertexBuffer;  // 10
 };
+static_assert(offsetof(hkxMeshSection, vertexBuffer) == 0x10, "hkxMeshSection::vertexBuffer offset");

@@ -1,124 +1,53 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; through the included headers, the sources named there).
-// Code origin: declarations follow the cited sibling; offsets and slot numbers come from the pinned image listing.
+// Code origin: declarations follow the merged views of the movie and the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxMovieRoot, GFxMovieRoot::ApplyFocusMoveEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// Rect, x1, y1, x2, y2, SetRect, InteractiveObject, GetType, FocusGroupDescr, TabableData, TabableSize, LastFocused, LastFocusedKeyCode, LastFocusedRect, FocusRectShown, TabableArrayStatus, TabableArrayValid, ProcessFocusKeyInfo, CurFocusIdx, Prev_aRect, PrevKeyCode, KeyboardIndex, Initialized, QueueSetFocusTo, FocusGroups, FocusGroupsCnt, FocusGroupIndexes, CharacterDefTextField, GFx_FocusMovedByKeyboard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GWeakPtr, pObject, pProxy, SlotNN, unk00, unk10, unk14, unk18, unk27, unk0000, unk25E4, Flags, kFocusRectChanged, a_object: GUESS(low)
-// GPtr, _ptr, GRefCountNTSImpl, AddRef, Release: from the included headers, labelled there
-// Partial views: GFxMovieRoot, InteractiveObject
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14207b4a0.cpp:348 resembles Rect::SetRect (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// SetFocusWithEvents, focusGroups, controllerGroups, flags, lastFocused, modalClip, lastFocusKeyCode, focusRectShown: CRASHLOGGER_PDB(59818@2026.10.24)
+// ProcessFocusKeyInfo, CurFocusIdx, Prev_aRect, PrevKeyCode, KeyboardIndex, Initialized, LastFocusedRect, TabableArrayValid, FocusMovedByKeyboard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GFxMovieRoot_d47b50, GFxMovieRoot_d47b50WeakRef, GFxMovieRoot_d47b50FocusGroup, kFocusRectChanged, focusGroupCount, unk00, unk01, unk27, unk3A, unk4D, unk0000, unk25E4, a_character, a_unused, a_controller, a_method: GUESS(low)
+// GFxMovieRoot_d51eb0Character, GetObjectType, kTextFieldType, GFxMovieRoot_d51eb0WeakRef, GFxMovieRoot_d51eb0TabArray, GFxMovieRoot_d51eb0Handle, tabables, data, size, object, GPtr, _ptr, GRectF, SetRect, left, top, right, bottom: from the included headers, labelled there
+// Partial views: GFxMovieRoot_d47b50
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "GPtr.h"
-#include "GRefCountNTSImpl.h"
+#include "thirdparty/scaleform/GFxMovieRoot_d51eb0.h"
+#include "thirdparty/scaleform/GPtr.h"
+#include "thirdparty/scaleform/GRectF.h"
 
-// A pointer that does not keep its object alive.
-template <class T>
-class GWeakPtr
+// The merged weak reference, with the conversion that this function calls out of line. It does the work of the
+// merged Get, which is an inline body there.
+struct GFxMovieRoot_d47b50WeakRef : GFxMovieRoot_d51eb0WeakRef
 {
-public:
-    // Gives an owner of the object; the owner is empty when the object is gone.
-    operator GPtr<T>() const;  // callee at 0xd405a0
-
-    void* pProxy;   // 00
-    void* pObject;  // 08
+    // An owner of the character; empty when the character is gone.
+    operator GPtr<GFxMovieRoot_d51eb0Character>() const;  // callee at 0xd405a0
 };
 
-class InteractiveObject;
-
-// A partial view of an object on the stage.
-class InteractiveObject : public GRefCountNTSImpl
-{
-public:
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual std::int32_t GetType() const;  // 2C
-};
-
-// A rectangle.
-struct Rect
-{
-    void SetRect(float a_x1, float a_y1, float a_x2, float a_y2)
-    {
-        x1 = a_x1;
-        y1 = a_y1;
-        x2 = a_x2;
-        y2 = a_y2;
-    }
-
-    float x1;  // 00
-    float y1;  // 04
-    float x2;  // 08
-    float y2;  // 0C
-};
-
-// What the movie knows about the focus of one group of controllers.
-struct FocusGroupDescr
+// The merged focus group, with the rectangle of the last focus declared as well.
+struct GFxMovieRoot_d47b50FocusGroup
 {
     static constexpr std::uint8_t TabableArrayValid = 1;
 
-    std::uint8_t               TabableArrayStatus;  // 00
-    InteractiveObject**        TabableData;         // 08
-    std::int32_t               TabableSize;         // 10
-    std::uint8_t               unk14[0x14];         // 14
-    GWeakPtr<InteractiveObject> LastFocused;        // 28
-    std::uint16_t              LastFocusedKeyCode;  // 38
-    Rect                       LastFocusedRect;     // 3C
-    bool                       FocusRectShown;      // 4C
+    std::uint8_t                flags;             // 00
+    std::uint8_t                unk01[7];          // 01
+    GFxMovieRoot_d51eb0TabArray tabables;          // 08
+    GFxMovieRoot_d47b50WeakRef  lastFocused;       // 28
+    GFxMovieRoot_d51eb0Handle*  modalClip;         // 30
+    std::uint16_t               lastFocusKeyCode;  // 38
+    std::uint8_t                unk3A[2];          // 3A
+    GRectF                      LastFocusedRect;   // 3C
+    bool                        focusRectShown;    // 4C
+    std::uint8_t                unk4D[3];          // 4D
 };
-static_assert(offsetof(FocusGroupDescr, LastFocused) == 0x28, "FocusGroupDescr::LastFocused offset");
-static_assert(sizeof(FocusGroupDescr) == 0x50, "FocusGroupDescr size");
+static_assert(sizeof(GFxMovieRoot_d47b50FocusGroup) == 0x50, "GFxMovieRoot_d47b50FocusGroup size");
 
-// What was worked out for a key that moves the focus.
+// What was worked out for a key that moves the focus. The merged GFxFocusKeyInfo has one 32-bit member at 0x24;
+// here that place holds a key code and a keyboard index.
 struct ProcessFocusKeyInfo
 {
     std::uint8_t  unk00[0x10];    // 00
     std::int32_t  CurFocusIdx;    // 10
-    Rect          Prev_aRect;     // 14
+    GRectF        Prev_aRect;     // 14
     std::uint16_t PrevKeyCode;    // 24
     std::uint8_t  KeyboardIndex;  // 26
     std::uint8_t  unk27[2];       // 27
@@ -126,25 +55,25 @@ struct ProcessFocusKeyInfo
 };
 static_assert(offsetof(ProcessFocusKeyInfo, Initialized) == 0x29, "ProcessFocusKeyInfo::Initialized offset");
 
-// Partial view of the movie.
-class GFxMovieRoot
+// A partial view of the movie: its flags and its focus groups.
+class GFxMovieRoot_d47b50
 {
 public:
     static constexpr std::uint32_t kFocusRectChanged = 0x400;
-    static constexpr std::int32_t  CharacterDefTextField = 4;
-    static constexpr std::int32_t  GFx_FocusMovedByKeyboard = 2;
+    static constexpr std::uint32_t FocusMovedByKeyboard = 2;
 
     // Moves the focus to the object that was chosen for the key.
     void ApplyFocusMoveEvent(const ProcessFocusKeyInfo* pfocusInfo);  // compared: 0xd47b50
 
-    void QueueSetFocusTo(InteractiveObject* a_object, InteractiveObject* a_old, std::uint32_t controllerIdx, std::int32_t fmt);  // callee at 0xd4f710
+    void SetFocusWithEvents(GFxMovieRoot_d51eb0Character* a_character, std::uint32_t a_unused, std::uint32_t a_controller,
+        std::uint32_t a_method);  // callee at 0xd4f710
 
-    std::uint8_t    unk0000[0x25E0];         // 0000
-    std::uint32_t   Flags;                   // 25E0
-    std::uint8_t    unk25E4[0x64];           // 25E4
-    FocusGroupDescr FocusGroups[16];         // 2648
-    std::uint32_t   FocusGroupsCnt;          // 2B48
-    std::uint8_t    FocusGroupIndexes[16];   // 2B4C
+    std::uint8_t                  unk0000[0x25E0];       // 0000
+    std::uint32_t                 flags;                 // 25E0
+    std::uint8_t                  unk25E4[0x64];         // 25E4
+    GFxMovieRoot_d47b50FocusGroup focusGroups[16];       // 2648
+    std::uint32_t                 focusGroupCount;       // 2B48
+    std::uint8_t                  controllerGroups[16];  // 2B4C
 };
-static_assert(offsetof(GFxMovieRoot, FocusGroups) == 0x2648, "GFxMovieRoot::FocusGroups offset");
-static_assert(offsetof(GFxMovieRoot, FocusGroupIndexes) == 0x2B4C, "GFxMovieRoot::FocusGroupIndexes offset");
+static_assert(offsetof(GFxMovieRoot_d47b50, focusGroups) == 0x2648, "GFxMovieRoot_d47b50::focusGroups offset");
+static_assert(offsetof(GFxMovieRoot_d47b50, controllerGroups) == 0x2B4C, "GFxMovieRoot_d47b50::controllerGroups offset");

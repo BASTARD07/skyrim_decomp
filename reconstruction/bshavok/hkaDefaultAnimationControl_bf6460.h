@@ -4,19 +4,22 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1418e0050.cpp:1
 // hkaDefaultAnimationControl, hkaDefaultAnimationControl::SampleTracks, hkaAnimation::SampleTracks, localTime, binding, mapper, a_transformTracksOut, a_floatTracksOut, a_cache, hkaChunkCache: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkaAnimationbf6460, hkaSkeleton, hkaSkeletonMapper, hkaDefaultAnimationControlMapperData: EXE_RTTI STANDIN; partial views, only what this function reads
+// hkaSkeletonMapperData, mapping: GUESS(low) STANDIN; as in bshavok/hkbAuxiliaryNodeInfo_b9ca20.h
+// masterWeight, playbackSpeed, overflowCount, underflowCount, maxCycles, easeInCurve, easeOutCurve, easeInvDuration, easeT, easeStatus, cropStartAmountLocalTime, cropEndAmountLocalTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkaDefaultAnimationControl_bf61f0.h
+// listeners: GUESS(low) STANDIN; as in bshavok/hkaDefaultAnimationControl_bf5d80.h
 // mapPoseLocalSpace, numTracks, numUnmapped, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // skeletonA, skeletonB: GUESS(low)
 // hkaAnimationControl, hkaAnimationBinding, hkaAnimation, animation, blendHint, numberOfTransformTracks: declared in the included merged headers, labelled there
 // referencePose: OBSERVED; as in bshavok/hkaSkeleton_bfb070.h
 // name, parentIndices, bones: GUESS(low) STANDIN; the names the merged headers of this class use
 // srcBoneToTrackIndices, dstBoneToTrackIndices, dstTrackToBoneIndices: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkaDefaultAnimationControlMapperData_bf6700.h
-// GetClassType, CalcContentStatistics, LocalPose, data, size, unk58, a_size, a_collector, a_class, a_time, a_poseA, a_poseB, a_partitionA, a_partitionB, a_additive, block, numBytes, temp, kAdditiveDeprecated: GUESS(low)
+// GetClassType, CalcContentStatistics, LocalPose, data, size, unk10, unkA4, a_size, a_collector, a_class, a_time, a_poseA, a_poseB, a_partitionA, a_partitionB, a_additive, block, numBytes, temp, kAdditiveDeprecated: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkStackAllocator_bf6460.h"
+#include "hkLifoAllocator_bf6460.h"
 #include "hkaAnimationControl_bfd240.h"
 
 class hkaChunkCache;
@@ -42,6 +45,14 @@ public:
 };
 static_assert(offsetof(hkaSkeleton, referencePose) == 0x38, "reference pose offset");
 
+// The part of a skeleton mapper that holds its two skeletons, the start of the mapping.
+struct hkaSkeletonMapperData
+{
+    const hkaSkeleton* skeletonA;    // 00
+    const hkaSkeleton* skeletonB;    // 08
+    std::uint8_t       unk10[0x70];  // 10
+};
+
 // Partial view of hkaSkeletonMapper: carries a pose from one skeleton to another.
 class hkaSkeletonMapper : public hkReferencedObject
 {
@@ -50,9 +61,9 @@ public:
     void mapPoseLocalSpace(const hkQsTransform* a_poseA, hkQsTransform* a_poseB, const std::int16_t* a_partitionA, const std::int16_t* a_partitionB,
         bool a_additive) const;
 
-    const hkaSkeleton* skeletonA;  // 10
-    const hkaSkeleton* skeletonB;  // 18
+    hkaSkeletonMapperData mapping;  // 10
 };
+static_assert(sizeof(hkaSkeletonMapper) == 0x90, "hkaSkeletonMapper size");
 
 // Partial view of hkaDefaultAnimationControlMapperData.
 class hkaDefaultAnimationControlMapperData : public hkReferencedObject
@@ -64,14 +75,28 @@ public:
     hkArray<std::int16_t>    dstTrackToBoneIndices;  // 38
 };
 
-// Partial view of hkaDefaultAnimationControl: what sampling reads. The merged hkaDefaultAnimationControl_bf5ca0.h declares
-// the class without this function, so it is declared again here on the same merged base.
+// Partial view of hkaDefaultAnimationControl. The merged views of the class declare no sampling function, so it is declared
+// again here on a merged base, with the member names of those views. In the image the function is virtual (slot 5 of the
+// class's table); it is declared as a plain member because the slots before it are not declared here.
 class hkaDefaultAnimationControl : public hkaAnimationControl
 {
 public:
     void SampleTracks(hkQsTransform* a_transformTracksOut, float* a_floatTracksOut, hkaChunkCache* a_cache) const;  // compared: 0xbf6460
 
-    std::uint8_t                                unk58[0x60];  // 58
-    const hkaDefaultAnimationControlMapperData* mapper;       // B8
+    float                                       masterWeight;              // 58
+    float                                       playbackSpeed;             // 5C
+    std::uint32_t                               overflowCount;             // 60
+    std::uint32_t                               underflowCount;            // 64
+    std::int32_t                                maxCycles;                 // 68
+    hkVector4                                   easeInCurve;               // 70
+    hkVector4                                   easeOutCurve;              // 80
+    float                                       easeInvDuration;           // 90
+    float                                       easeT;                     // 94
+    std::int32_t                                easeStatus;                // 98
+    float                                       cropStartAmountLocalTime;  // 9C
+    float                                       cropEndAmountLocalTime;    // A0
+    std::uint8_t                                unkA4[0x4];                // A4
+    hkArray<void*>                              listeners;                 // A8
+    const hkaDefaultAnimationControlMapperData* mapper;                    // B8
 };
 static_assert(offsetof(hkaDefaultAnimationControl, mapper) == 0xB8, "mapper offset");
