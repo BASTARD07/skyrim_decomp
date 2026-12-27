@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?WriteMoppBranch@@YAHAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@2AEBUFourValues_112ddc0@@@Z": {
+      "rva": 18006880,
+      "size": 242
+    },
+    "?Mark_112d510@@YAXAEAVhkpMoppDefaultAssembler@@PEAUDataA112d510@@AEBUMoppState112df50@@2@Z": {
+      "rva": 18011408,
+      "size": null
+    },
+    "?Classify_112df90@@YAHAEAVhkpMoppDefaultAssembler@@PEBM@Z": {
+      "rva": 18014096,
+      "size": null
+    },
+    "?GetRange_112ce60@@YAXAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@AEAH3@Z": {
+      "rva": 18009696,
+      "size": null
+    },
+    "?WriteRange_112e050@@YAXAEAVhkpMoppDefaultAssembler@@HHHHH@Z": {
+      "rva": 18014288,
+      "size": null
+    },
+    "?WriteDelta_112dea0@@YAXAEAVhkpMoppDefaultAssembler@@H@Z": {
+      "rva": 18013856,
+      "size": null
+    },
+    "?Function112df50@hkpMoppDefaultAssembler@@QEAAXPEBUDataA112d510@@AEBUMoppState112df50@@1@Z": {
+      "rva": 18014032,
+      "size": null
+    },
+    "?WriteState_112e5f0@@YAXAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@@Z": {
+      "rva": 18015728,
+      "size": null
+    },
+    "?WriteFour_112ddc0@@YAXAEAVhkpMoppDefaultAssembler@@AEBUFourValues_112ddc0@@@Z": {
+      "rva": 18013632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?WriteMoppBranch@@YAHAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@2AEBUFourValues_112ddc0@@@Z",
+        "rva": "0x112c360",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Mark_112d510@@YAXAEAVhkpMoppDefaultAssembler@@PEAUDataA112d510@@AEBUMoppState112df50@@2@Z",
+        "rva": "0x112d510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Classify_112df90@@YAHAEAVhkpMoppDefaultAssembler@@PEBM@Z",
+        "rva": "0x112df90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRange_112ce60@@YAXAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@AEAH3@Z",
+        "rva": "0x112ce60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteRange_112e050@@YAXAEAVhkpMoppDefaultAssembler@@HHHHH@Z",
+        "rva": "0x112e050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteDelta_112dea0@@YAXAEAVhkpMoppDefaultAssembler@@H@Z",
+        "rva": "0x112dea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function112df50@hkpMoppDefaultAssembler@@QEAAXPEBUDataA112d510@@AEBUMoppState112df50@@1@Z",
+        "rva": "0x112df50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteState_112e5f0@@YAXAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@@Z",
+        "rva": "0x112e5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteFour_112ddc0@@YAXAEAVhkpMoppDefaultAssembler@@AEBUFourValues_112ddc0@@@Z",
+        "rva": "0x112ddc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

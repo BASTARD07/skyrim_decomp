@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf7b1dbe8a86ea509941609febf3056234fe08637bb9d7880edfd8a5b382e4e1.json",
+  "versions": [
+    {
+      "sha256": "bf7b1dbe8a86ea509941609febf3056234fe08637bb9d7880edfd8a5b382e4e1",
+      "base": null,
+      "added": [
+        "?Validate@hkbTwistModifier@@QEBA_NAEAVhkStringPtr@@@Z",
+        "?g_path19d7a88@@3QBDB",
+        "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "?g_path19d7b80@@3QBDB",
+        "?g_vector19ba670@@3UhkVector4@@B",
+        "?g_absolute17f3db0@@3T__m128@@B",
+        "?g_tolerance17f4250@@3T__m128@@B",
+        "?g_error19e4e40@@3QBDB",
+        "?g_error19e4e08@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z"
+      ]
+    }
+  ]
+}

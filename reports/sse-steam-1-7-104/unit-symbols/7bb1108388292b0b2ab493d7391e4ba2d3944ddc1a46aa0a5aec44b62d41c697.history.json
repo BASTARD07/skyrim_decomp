@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7bb1108388292b0b2ab493d7391e4ba2d3944ddc1a46aa0a5aec44b62d41c697.json",
+  "versions": [
+    {
+      "sha256": "7bb1108388292b0b2ab493d7391e4ba2d3944ddc1a46aa0a5aec44b62d41c697",
+      "base": null,
+      "added": [
+        "?Function6efd80@FreeFunction_6efd80@@QEAAXPEAVTESBoundObject@@PEAVTESObjectREFR@@_K@Z",
+        "?HasValue_49dca0@@YA_NPEAVTESBoundObject@@I@Z",
+        "?Function2f3d30@TESObjectREFR@@QEBAPEAVTESForm@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e640@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "?GetItemCount@InventoryChanges@@QEAAHPEAVTESBoundObject@@@Z",
+        "?Add@?$BSTArray@UElement6efce0@@VBSScrapArrayAllocator@@@@QEAAIAEBUElement6efce0@@@Z"
+      ]
+    }
+  ]
+}
