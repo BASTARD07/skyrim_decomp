@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141330000_8_o2.cpp:92 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141390000_9_o2.cpp:78 resembles TypeInfo::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_2_o2.cpp:962 resembles SimpleArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSScript, NF_util, StaticFunctionTag, NativeFunction0, NativeFunction1, NativeFunction2, NativeLatentFunction1: EXE_RTTI
+// BSScript, NF_util, StaticFunctionTag, NativeFunction0, NativeFunction1, NativeFunction2, NativeFunction3, NativeLatentFunction1, NativeLatentFunction3: EXE_RTTI
 // NativeFunctionBase, NativeFunctionBase::NativeFunctionBase, _name, _objName, _stateName, _retType, _descTable, _isStatic, _isCallableFromTasklet, _isLatent, _userFlags, _docString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SimpleArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these constructors use is declared
 // VDescTable, _ptr, get, entries, paramCount, totalEntries, TypeInfo, TypeInfo::RawType, GetRawType, IVirtualMachine, BSFixedString, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -232,6 +232,27 @@ namespace BSScript
         Stub _stub;  // 50
     };
 
+    template <class Base, class R, class A0, class A1, class A2>
+    class NativeFunction3 : public NF_util::NativeFunctionBase
+    {
+    public:
+        using Stub = void*;
+
+        NativeFunction3(const char* a_fnName, const char* a_className, Stub a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
+            NativeFunctionBase(a_fnName, a_className, IsStatic<Base>::value, 3),
+            _stub(a_callback)
+        {
+            AutoMemContext context(kNativeFunctionContext);
+            _retType = GetRawType<R>(a_vm.get());
+            _descTable.entries[0].type = GetRawType<A0>(a_vm.get());
+            _descTable.entries[1].type = GetRawType<A1>(a_vm.get());
+            _descTable.entries[2].type = GetRawType<A2>(a_vm.get());
+        }
+        ~NativeFunction3() override;
+
+        Stub _stub;  // 50
+    };
+
     // A function that returns to the script later: the callback only says whether the work was started.
     template <class Base, class R, class A0>
     class NativeLatentFunction1 : public NativeFunction1<Base, bool, A0>
@@ -244,5 +265,17 @@ namespace BSScript
             this->_isLatent = true;
         }
         ~NativeLatentFunction1() override;
+    };
+    template <class Base, class R, class A0, class A1, class A2>
+    class NativeLatentFunction3 : public NativeFunction3<Base, bool, A0, A1, A2>
+    {
+    public:
+        NativeLatentFunction3(const char* a_fnName, const char* a_className, void* a_callback, const BSTSmartPointer<IVirtualMachine>& a_vm) :
+            NativeFunction3<Base, bool, A0, A1, A2>(a_fnName, a_className, a_callback, a_vm)
+        {
+            this->_retType = GetRawType<R>(a_vm.get());
+            this->_isLatent = true;
+        }
+        ~NativeLatentFunction3() override;
     };
 }
