@@ -2,9 +2,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x7e8b50 Explosion::GetMagicCaster
+// CI hash: 0x7e8b50 ?GetMagicCaster@Explosion@@UEAAPEAVMagicCaster@@W4CastingSource@MagicSystem@@@Z
 // 0x7e5720 Explosion::FinishLoadGame
+// CI hash: 0x7e5720 ?FinishLoadGame@Explosion@@UEAAXXZ
 // 0x64cea0 Explosion::SetActorCause
+// CI hash: 0x64cea0 ?SetActorCause@Explosion@@UEAAXPEAVActorCause@@@Z
 // 0x7e9ca0 Explosion::~Explosion
+// CI hash: 0x7e9ca0 ??_GExplosion@@UEAAPEAXI@Z
 // 0x7e53d0 Explosion::LoadGame
 // CI hash: 0x7e53d0 ?LoadGame@Explosion@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 // kExplosionLoadContext, ReadWeapon, a_buffer, a_buf, formID, causeID, hasCaster, context: GUESS(low)
@@ -71,7 +75,7 @@ void* Explosion::GetActorCause() const
     return cause108;
 }
 
-// RVA 0x7e53d0, 765 bytes, Explosion::LoadGame.
+// 0x7e53d0
 // Reads the state of an explosion from a saved game, after the part that every reference has.
 void Explosion::LoadGame(BGSLoadFormBuffer* a_buf)
 {

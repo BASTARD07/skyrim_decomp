@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the included skyrim/magic/ActiveEffect_5bbc00.h, bscore/AutoMemContext.h, skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h, skyrim_shared/tempeffects/ReferenceEffect_36d190.h, skyrim_shared/refs/TESObjectREFR_36d190.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, bscore/BSTEventSink.h, gamebryo/nimain/NiAVObject_6a30c0.h, gamebryo/nimain/NiPoint3_7ab700.h, gamebryo/nimain/NiPointer_2df840.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the included skyrim/magic/ActiveEffect_5bbc00.h and the headers it includes, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none known
