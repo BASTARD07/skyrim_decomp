@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names, only in an included header; declarations from the included FreeFunction_1322c70.h and ServiceRequest_13bdb80.h).
+// Source exposure: mixed (class names from the executable's run-time type information; the pinned image listing and its strings; CrashLogger PDB names, only in an included header; declarations from the included FreeFunction_1322c70.h and ServiceRequest_13bdb80.h).
 // Code origin: adapted from unmapped/support/FreeFunction_1322c70.h and .cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1322e50, from Function1322c70 in unmapped/support/FreeFunction_1322c70.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0

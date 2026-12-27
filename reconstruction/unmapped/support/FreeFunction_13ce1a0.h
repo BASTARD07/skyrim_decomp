@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function13ce1a0, HeapStore13ce1a0, OneInPlace13ce1a0, Items13ce1a0, Records13ce1a0, Convert13ce1a0, heap, size, local, capacity, Append_13d0740: GUESS(low)
 // a_reader, a_key, a_convert, a_out, a_quietMissing, a_quietType, a_records, a_item, a_state, a_message: GUESS(low)
-// Element13ced80, HookAllocator1268750, JsonFieldExtractors1, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, ServiceRequest, StdAllocator13d09b0, begin, end, gLogChannel_20d5040, text: GUESS(low) STANDIN; declared in the included header
+// Element13ced80, HookAllocator1268750, JsonFieldExtractors1, JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, ServiceRequest, StdAllocator13d09b0, begin, end, gLogChannel_20d5040, text: GUESS(low) STANDIN; declared in the included HookedText_1268750.h, JsonFieldExtractors1.h, Owner13ced80_13ced80.h, ServiceRequest.h and StdAllocator13d09b0.h
 // Back_13d06f0, ConfigNode, Function139e5c0, a_path, a_root, clear: GUESS(low)
-// JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, reserve: GUESS(low) STANDIN; declared in the included header
+// JsonFormatErr_13a06d0, LogConsole_12d7c70, LogSink_12d7cb0, reserve: GUESS(low) STANDIN; declared in the included JsonFieldExtractors1.h
 // items, item: GUESS(low)
 // LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, name: GUESS(low) STANDIN; declared in the included unmapped/wrappers/JsonFieldExtractors1.h
 // result: GUESS(low) STANDIN; placeholder names

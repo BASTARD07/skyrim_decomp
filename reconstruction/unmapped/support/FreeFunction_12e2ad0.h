@@ -1,4 +1,4 @@
-// Source exposure: mixed (class names from the executable's RTTI; CrashLogger PDB names, only in an included header; the pinned image listing and its strings; declarations from the included CuratedListInfo.h and FreeFunction_1305bc0.h and FreeFunction_1320610.h and ServiceRequest_13cd230.h).
+// Source exposure: mixed (class names from the executable's run-time type information; CrashLogger PDB names, only in an included header; the pinned image listing and its strings; declarations from the included CuratedListInfo.h and FreeFunction_1305bc0.h and FreeFunction_1320610.h and ServiceRequest_13cd230.h).
 // Code origin: adapted from unmapped/support/FreeFunction_12e2510.h and .cpp (this project, CC0-1.0); the session part follows unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // Adapted bodies: Function12e2ad0, from SendGetCuratedList in unmapped/support/FreeFunction_12e2510.cpp and Function1326060 in unmapped/support/FreeFunction_1325c60.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
@@ -9,9 +9,9 @@
 // FailRequest, DeleteRequest_12d7280, CuratedListCallback: GUESS(low); names of unmapped/support/FreeFunction_12e1aa0.h and FreeFunction_12e2510.h
 // bnet::Mods::GetCuratedListResponse: EXE_RTTI
 // ServiceRequest: from the included headers, labelled there
-// CloneForService, CuratedListInfo, FindSession_13050d0, Function1305bc0, GetContext_12fc5f0, IsReady_12fce70, MakeUnique, Session, ids, kNoSession, kNotReady, memory, session: GUESS(low); declared in the included header
-// bnet::AsyncOperationProxy: EXE_RTTI STANDIN; declared in the included header
-// Response13cd230, Submit_13485b0, callback, client: GUESS(low) STANDIN; declared in the included header
+// CloneForService, CuratedListInfo, FindSession_13050d0, Function1305bc0, GetContext_12fc5f0, IsReady_12fce70, MakeUnique, Session, ids, kNoSession, kNotReady, memory, session: GUESS(low); declared in the included CuratedListInfo.h, FreeFunction_1305bc0.h and FreeFunction_1320610.h
+// bnet::AsyncOperationProxy: EXE_RTTI STANDIN; declared in the included FreeFunction_1320610.h
+// Response13cd230, Submit_13485b0, callback, client: GUESS(low) STANDIN; declared in the included FreeFunction_1320610.h and ServiceRequest_13cd230.h
 // Callback, Unk_03, Unk_04, a_request, a_result: GUESS(low)
 // a_platforms: GUESS(low)
 #pragma once

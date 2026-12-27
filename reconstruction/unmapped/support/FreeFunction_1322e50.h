@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names, only in an included header; declarations from the included FreeFunction_1322c70.h and ServiceRequest_13bdb80.h).
+// Source exposure: mixed (class names from the executable's run-time type information; the pinned image listing and its strings; CrashLogger PDB names, only in an included header; declarations from the included FreeFunction_1322c70.h and ServiceRequest_13bdb80.h).
 // Code origin: adapted from unmapped/support/FreeFunction_1322c70.h and .cpp (this project, CC0-1.0); the layout and the calls come from the pinned image listing.
 // Adapted bodies: Function1322e50, from Function1322c70 in unmapped/support/FreeFunction_1322c70.cpp (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
@@ -9,10 +9,10 @@
 // g_noSession_3358f98: from unmapped/support/FreeFunction_1320610.h, labelled there
 // Function1322e50, a_session, a_service, a_callback, a_result: GUESS(low)
 // ServiceRequest: from the included headers, labelled there
-// MakeRequest, callback, memory, session: GUESS(low); declared in the included header
-// Response13bdb80: GUESS(low) STANDIN; declared in the included header
+// MakeRequest, callback, memory, session: GUESS(low); declared in the included FreeFunction_1322c70.h
+// Response13bdb80: GUESS(low) STANDIN; declared in the included ServiceRequest_13bdb80.h
 // Unk_03, Unk_04: GUESS(low)
-// CloneForService, FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included header
+// CloneForService, FindSession_13050d0, GetContext_12fc5f0: GUESS(low) STANDIN; declared in the included FreeFunction_1322c70.h
 // bnet: EXE_RTTI; the namespace of the class names in the image
 #pragma once
 
