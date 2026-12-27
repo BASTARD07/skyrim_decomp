@@ -15,7 +15,8 @@ LocalizedText_1792af0::LocalizedText_1792af0(const char* a_file, const char* a_t
     unk78(a_file),
     unk88(a_title)
 {
-    // Each key is destroyed again before the next one is read.
+    // A key that has been read owns two strings and is only needed until it has been copied, so each one is given
+    // back before the next text is read.
     {
         const TextTarget_125ac30 key(a_key0);
         unk00 = key;
