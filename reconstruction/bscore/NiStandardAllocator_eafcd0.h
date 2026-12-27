@@ -39,10 +39,12 @@ static_assert(offsetof(NiStandardAllocatorBlock, chunks) == 0x10, "chunk list of
 static_assert(offsetof(NiStandardAllocatorBlock, lock) == 0x80, "lock offset");
 static_assert(sizeof(NiStandardAllocatorBlock) == 0x100, "block allocator size");
 
+// The pool is an array of 0x100 block allocators and holds nothing besides: in the listing the constructor builds 0x100
+// objects of 0x100 bytes, Shutdown destroys as many, and both functions here handle 0x10000 bytes of heap.
 class NiStandardAllocatorPool
 {
 public:
-    // Sets up one allocator for each block size from 1 to 0x100; the body is out of unit.
+    // Sets up one allocator for each block size from 1 to 0x100, as the listing counts them; callee at 0xeb0ad0.
     NiStandardAllocatorPool(std::uint32_t a_chunkSize);
 
     // The pool is taken from the engine heap; defined by the unit that creates the pool.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; the included declarations/TESForm.h, labelled there).
+// Source exposure: mixed (community declarations; the pinned image listing; the included declarations/TESForm.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

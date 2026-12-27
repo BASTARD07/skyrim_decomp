@@ -15,7 +15,7 @@ bool BGSEntryPointFunctionDataSpellItem::Function38e4d0(TESFileView38e4d0* a_fil
     std::uint32_t value = 0;
     Func1cdd10_38e4d0(a_file, &value, 4);
     if (a_file->flag2E9 != 0) {
-        ByteOrder::Swap(value);  // the file flag marks payloads of the other byte order
+        ByteOrder::Swap(value);  // guess: the file flag marks payloads of the other byte order
     }
     field08 = value;
     return true;

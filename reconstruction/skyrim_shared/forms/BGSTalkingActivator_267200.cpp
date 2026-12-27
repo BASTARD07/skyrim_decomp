@@ -23,7 +23,7 @@ bool BGSTalkingActivator::ReadFromFileStream_140212B20(TESFile* a_file)
             std::uint32_t value = 0;
             a_file->ReadData(&value, 4);
             if (a_file->unk2E9 != 0) {
-                ByteOrder::Swap(value);  // the file flag marks payloads of the other byte order
+                ByteOrder::Swap(value);  // guess: the file flag marks payloads of the other byte order
             }
             unkD0 = value;
         }
