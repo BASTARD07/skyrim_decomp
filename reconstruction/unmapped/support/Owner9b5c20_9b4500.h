@@ -3,7 +3,7 @@
 // Code origin: written from the pinned image listing, adapted from 0x9b40a0 (unmapped/support/Owner9b5c20_9b40a0.h).
 // Adapted bodies: FindShared9b4500, from 0x9b40a0 (FindShared9b40a0).
 // FindShared9b4500, a_table, T, Tag: GUESS(low)
-// a_key, a_value, node, hash, Node9b40a0, key, next: from unmapped/support/Owner9b5c20_9b40a0.h, labelled there
+// a_key, a_value, node, hash, Node9b40a0, key, next, Node9b40a0::value: from unmapped/support/Owner9b5c20_9b40a0.h, labelled there
 // Map9b5c20, SharedPtr9b5c20, table, entries, size, sentinel, ptr: from unmapped/support/Owner9b5c20_9b5c20.h, labelled there
 // HashKey: from bscore/ModelLoader_196d50.h, labelled there
 #pragma once

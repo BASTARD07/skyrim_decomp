@@ -11,6 +11,13 @@
 #include <algorithm>
 #include <utility>
 
+// The name of the product in a new list starts empty.
+inline ProductName_13ffb50::ProductName_13ffb50()
+{
+    length = 0;
+    text[0] = 0;
+}
+
 // Reads the reply: takes the list out of it and puts its entries in order, or reports what went wrong.
 FinishedResponse GetCuratedListRequest_135a400::Read(ServiceReply& a_reply)
 {

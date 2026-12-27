@@ -3,12 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // GetCuratedListRequest_135a400: OBSERVED; the message that Read logs names a GetCuratedListRequest
 // ListEntryKind_135a400, Content, Bundle, Collection, ListEntry_135a400, ListEntry_135a400::kind, ListEntry_135a400::order, OrderedCuratedList_135a400, entries: GUESS(low)
-// Text_1af52a0: GUESS(low) STANDIN; named by address
 // GuardedDestroyCallbacks: from leaves/GuardedDestroyCallbacks.h, labelled there
-// Destroy1358cc0: GUESS(low) STANDIN; a method of that class
-// CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
-// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, Fail, SetValue, TakeResponse, SetResponseText, AsHttpResponse, Function135abf0, Function133fbb0, Get, IsError, JsonMessage, JsonState, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
-// kMissingError, FindJson_13e6bd0, HttpResponse_GetData, bnet::impl::StdAllocator, JsonFieldExtractors1JsonErrorState: from unmapped/support/JsonText.h, unmapped/support/FreeFunction_13e05f0.h, unmapped/support/StdAllocator.h and unmapped/wrappers/JsonFieldExtractors1.h, labelled there
+// Destroy1358cc0, Text_1af52a0: GUESS(low) STANDIN; named by address, Destroy1358cc0 as a method of that class
+// CuratedList_13ffb50, ProductName_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
+// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, Fail, SetValue, TakeResponse, SetResponseText, AsHttpResponse, Function135abf0, Function133fbb0, Get, IsError, JsonMessage, JsonState, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, length, text: from unmapped/support/ReplyRequest.h, labelled there
+// kMissingError, FindJson_13e6bd0, HttpResponse_GetData, bnet::impl::StdAllocator, JsonFieldExtractors1JsonErrorState, unk0C, unk10: from unmapped/support/JsonText.h, unmapped/support/FreeFunction_13e05f0.h, unmapped/support/StdAllocator.h, unmapped/support/Obj13e0e90.h and unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, position, result, state, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -47,7 +46,7 @@ public:
 static_assert(sizeof(OrderedCuratedList_135a400) == 0xCF8, "OrderedCuratedList_135a400 size");
 
 extern "C" {
-extern const char Text_1af52a0[];  // the error line for a reply without the answer
+extern const char Text_1af52a0[];  // guess: the line that is logged for a reply without the answer
 }
 
 // A request for a curated list.

@@ -85,7 +85,7 @@ public:
     BSFixedString       partName;                   // 18
     BSFixedString       goreObjectName;             // 20
     ModelMember_38aca0  explosionSpecialDebris;     // 28
-    ModelMember_38aca0  poseMatching;               // 50, a TESModelPSA in CommonLibSSE-NG
+    ModelMember_38aca0  poseMatching;               // 50; CommonLibSSE-NG types it TESModelPSA, here it has the stand-in for TESModel
     BodyPartData_38aca0 data;                       // 78
 };
 static_assert(offsetof(BGSBodyPart_38aca0, explosionSpecialDebris) == 0x28, "BGSBodyPart_38aca0::explosionSpecialDebris offset");

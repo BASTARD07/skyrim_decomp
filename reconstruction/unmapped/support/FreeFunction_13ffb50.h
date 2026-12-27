@@ -20,12 +20,7 @@
 class ProductName_13ffb50 : public FixedText<0x100>
 {
 public:
-    // Starts empty.
-    ProductName_13ffb50()
-    {
-        length = 0;
-        text[0] = 0;
-    }
+    ProductName_13ffb50();  // leaves the text empty; defined where a list is made
 };
 
 // A list of contents that somebody put together. Its texts have constructors that leave them empty.

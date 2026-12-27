@@ -430,8 +430,8 @@ public:
     virtual const char* GetResponseText() const;                // 05
     virtual void SetResponseText(const char* a_text) = 0;       // 06
 
-    // Called first with every reply. Each keeps the reply's codes and its text as the error of the response. The merged code of these
-    // functions is SetError of FailingRequest (FailingRequest_134ae70.h), a partial view of the same requests.
+    // Called first with every reply. guess: each keeps the reply's codes and its text as the error of the response, going by the name
+    // of their merged code, SetError of FailingRequest (FailingRequest_134ae70.h), a partial view of the same requests.
     void Function134ae70(ServiceReply& a_reply);
     void Function1351b60(ServiceReply& a_reply);
     void Function135abf0(ServiceReply& a_reply);
