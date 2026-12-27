@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged twin 0x1226870 (bscore/BSScrapArray_1226870) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RefObject_4d2b70, Element_4d2b70, Element_6ba3b0, unk00, unk08, unk18: GUESS(low) STANDIN; neither the elements nor the object are identified
-// BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted: declared and labelled in the included headers
+// BSScrapArray: from bscore/BSScrapArray_9c5200.h, labelled there
 // BSIntrusiveRefCounted, BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1226870 (bscore/BSScrapArray_1226870).
 #pragma once
