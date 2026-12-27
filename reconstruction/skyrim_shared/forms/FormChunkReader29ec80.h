@@ -22,8 +22,8 @@ public:
     // Form IDs occupy a word on disk and a pointer-sized slot until resolution.
     void ReadReference(TESForm*& a_slot)
     {
-        const auto* next = cursor + sizeof(std::uint32_t);
-        if (next <= begin + length) {
+        const auto next = reinterpret_cast<std::uintptr_t>(cursor) + sizeof(std::uint32_t);
+        if (next <= reinterpret_cast<std::uintptr_t>(begin) + length) {
             std::uint32_t id;
             std::memcpy(&id, cursor, sizeof(id));
             if (swapped) {
@@ -37,8 +37,8 @@ public:
     // Leave the destination unchanged if the last word is missing.
     void ReadWord(std::uint32_t& a_word)
     {
-        const auto* next = cursor + sizeof(a_word);
-        if (next <= begin + length) {
+        const auto next = reinterpret_cast<std::uintptr_t>(cursor) + sizeof(a_word);
+        if (next <= reinterpret_cast<std::uintptr_t>(begin) + length) {
             std::memcpy(&a_word, cursor, sizeof(a_word));
             if (swapped) {
                 ByteOrder::Swap(a_word);
