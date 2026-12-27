@@ -12,7 +12,7 @@
 // Writes a short text about this target for the editor and the console.
 void PackageTarget::GetDescription(BSString& a_description, TESForm* a_parent)
 {
-    BSString valueText;
+    LocalBSString valueText;
     switch (targType) {
     case PTT_REFERENCE: {
         ObjectRefHandlePtr reference(GetTargReference());

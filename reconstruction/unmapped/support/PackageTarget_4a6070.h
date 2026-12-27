@@ -8,7 +8,10 @@
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSString, Function127190, Set, c_str: from unmapped/support/PackageLocation_4a48c0.h, labelled there
+// BSString, Function127190, Set, _data, _size, _capacity: from unmapped/support/PackageLocation_4a48c0.h, labelled there
+// LocalBSString: STANDIN GUESS(low); BSString has this constructor, destructor and c_str in the community header, but the merged class is declared without them and other merged units make arrays of it, so they stand in a class of their own here
+// LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the BSStringT of the community header
+// operator delete[], a_block: GUESS(low); the array delete that the string uses, as in bscore/BSString.h
 // a_description, a_parent, g_packageObjectTypeNames, g_interruptTargetNames: GUESS(low)
 #pragma once
 
@@ -16,6 +19,35 @@
 #include <cstdint>
 
 #include "PackageLocation_4a48c0.h"
+
+// The game's array delete: it gives the block back to the process heap.
+inline void operator delete[](void* a_block)
+{
+    MemoryManager::Instance().Deallocate(a_block, false);
+}
+
+// A text that starts empty and gives its block back at the end of its scope.
+class LocalBSString : public BSString
+{
+public:
+    LocalBSString()
+    {
+        _data = nullptr;
+        _size = 0;
+        _capacity = 0;
+    }
+
+    ~LocalBSString()
+    {
+        if (_data) {
+            delete[] _data;
+            _data = nullptr;
+        }
+    }
+
+    // Returns the text, or an empty one while the string holds none.
+    const char* c_str() const { return _data ? _data : ""; }
+};
 
 // The kinds of thing that a package can act on.
 enum PACK_TARG_TYPE
