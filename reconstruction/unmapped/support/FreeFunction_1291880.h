@@ -21,7 +21,7 @@ struct FixedText_1291880
 {
     static constexpr std::uint16_t kCapacity = 0x28;
 
-    // Replaces the text with the first a_count characters of a_text; a string without storage takes its own buffer.
+    // Replaces the text with the first a_count characters of a_text; a string without storage takes its own buffer. A text that is too long for the buffer is not copied, only its length is set.
     void Set(const char* a_text, std::uint16_t a_count)
     {
         const std::uint16_t needed = static_cast<std::uint16_t>(a_count + 1);

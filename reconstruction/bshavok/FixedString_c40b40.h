@@ -40,7 +40,7 @@ static_assert(offsetof(Owner_c40b40, name38) == 0x38, "name38 offset");
 class FixedString_c40b40 : public BSStringT_3bacf0
 {
 public:
-    // Replaces the text with the first a_count characters of a_text; a string without storage takes its own buffer.
+    // Replaces the text with the first a_count characters of a_text; a string without storage takes its own buffer. A text that is too long for the buffer is not copied, only its length is set.
     void SetText(const char* a_text, std::uint16_t a_count)
     {
         const std::uint16_t needed = static_cast<std::uint16_t>(a_count + 1);
