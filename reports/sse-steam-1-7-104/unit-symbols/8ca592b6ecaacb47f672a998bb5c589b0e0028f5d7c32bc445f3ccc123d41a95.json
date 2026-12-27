@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function51ada0@BGSQueuedTerrainInitialLoad@@QEAAXXZ": {
+      "rva": 5352864,
+      "size": 117
+    },
+    "?Function51c570@BGSQueuedTerrainInitialLoad@@QEAAXXZ": {
+      "rva": 5358960,
+      "size": 26
+    },
+    "?Slot5@BGSQueuedTerrainInitialLoad@@UEBAIXZ": {
+      "rva": 5359440,
+      "size": 6
+    },
+    "?Unknown5111E0@@YAXPEAX@Z": {
+      "rva": 5312992,
+      "size": null
+    },
+    "?Unknown514E00@@YAXPEAX@Z": {
+      "rva": 5328384,
+      "size": null
+    },
+    "?ReleaseQueuedTerrain@@YAXPEAX@Z": {
+      "rva": 5328384,
+      "size": null
+    },
+    "?Func3_1404B8340@BGSQueuedTerrainInitialLoad@@QEAA_NXZ": {
+      "rva": 5359216,
+      "size": 71
+    }
+  },
+  "folds": [
+    [
+      "?Unknown514E00@@YAXPEAX@Z",
+      "?ReleaseQueuedTerrain@@YAXPEAX@Z"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function51ada0@BGSQueuedTerrainInitialLoad@@QEAAXXZ",
+        "rva": "0x51ada0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function51c570@BGSQueuedTerrainInitialLoad@@QEAAXXZ",
+        "rva": "0x51c570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot5@BGSQueuedTerrainInitialLoad@@UEBAIXZ",
+        "rva": "0x51c750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unknown5111E0@@YAXPEAX@Z",
+        "rva": "0x5111e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unknown514E00@@YAXPEAX@Z",
+        "rva": "0x514e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseQueuedTerrain@@YAXPEAX@Z",
+        "rva": "0x514e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Func3_1404B8340@BGSQueuedTerrainInitialLoad@@QEAA_NXZ",
+        "rva": "0x51c670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
