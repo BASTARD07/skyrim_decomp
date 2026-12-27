@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name, among them bsscaleform/GFxMovieView_907130.h, bsscaleform/GFxValue.h, bsmain/Setting_116fda0.h, bshavok/bhkRigidBody_10572a0.h and bscore/AutoMemContext.h).
 // Code origin: declarations; one helper is adapted from the cited sibling body, the others are original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScaleformManager::LoadMovieDef follows the loading step inside LoadMovie at momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0); GetMovieFilename, InitMovieViewport and ClampAlpha are written from the pinned image listing
@@ -12,11 +12,14 @@
 // the 16-byte alignment of HeapDesc: OBSERVED
 // GFxLoader::CreateMovie, BSScaleformFileOpener, BSScaleformFileOpener::ExistsIn, GFxResource::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScaleformManager::GetMovieFilename, BSScaleformManager::InitMovieViewport: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// FixedString260: declared in the included merged header bshavok/bhkRigidBody_10572a0.h
 // g_screenWidth, g_screenHeight, a_url, a_flags, a_arena: GUESS(low); the names the merged units use
 // BSScaleformManager::LoadMovieDef, Function116f2a0, Function116ef00, g_width33363cc, g_height33363d0, g_flag3336401, g_value20d6870, g_value20d6874, g_setting20d2f70, g_setting20d2f88, g_setting20d2fa0, g_setting20d2fb8, g_string1a9ac78, g_string1a9ac90, g_string1a9ac50, g_string1a9ac60: GUESS(low); named by address
 // a_path, a_def, a_movie, a_arg1, a_arg2, kLoadFlags, kScaleformContext, kWideAspect, ClampAlpha, path, movieDef, view, value, loaded, result, frame, aspect, safeX, safeY, safeRect, viewport, unk00, unk04, unk10, unk4C, Unk_01 to Unk_17: GUESS(low)
-// GPtr, GFxMovieView, GViewport, GRectF: from bsscaleform/GFxMovieView_907130.h; Setting: from bsmain/Setting_116fda0.h; GFxValue: from bsscaleform/GFxValue.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
+// GPtr, GFxMovieView, GViewport, GRectF, Advance, Functiond00200, GetVariable, GetVisibleFrameRect, IsAvailable, SetBackgroundAlpha, SetSafeRect, SetViewScaleMode, SetViewport, object, left, right, top, bottom: from bsscaleform/GFxMovieView_907130.h, labelled there
+// Setting, GetFloat: from bsmain/Setting_116fda0.h, labelled there
+// GFxValue, number: from bsscaleform/GFxValue.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// FixedString260, Format: from bshavok/bhkRigidBody_10572a0.h, labelled there
 // a_alpha, height, top, width: GUESS(low) STANDIN; placeholder names
 #pragma once
 
