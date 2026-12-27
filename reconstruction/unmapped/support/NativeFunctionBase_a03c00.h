@@ -10,7 +10,8 @@
 // Stub, stub, stack, base, success, result, a_base, a_baseValue, a_stackID, a_resultValue, a_frame: GUESS(low); names as in bsscript/NativeFunction0.h
 // AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h; MemoryManager: from bscore/MemoryManager.h, labelled there
 // ScriptRegistryContext: GUESS(low); the number is the one the image stores
-// NativeMemoryContext, MemoryContextScope_a03c00, MemoryContextScope_a03c00::Slot, MemoryContextScope_a03c00::Set, MemoryContextScope_a03c00::previous: GUESS(low); names chosen here
+// NativeMemoryContext: GUESS(low); name chosen here
+// MemoryContextScope_a03c00, MemoryContextScope_a03c00::Slot, MemoryContextScope_a03c00::Set, MemoryContextScope_a03c00::previous: GUESS(low); names chosen here
 // NativeFunctionBase_a03c00::Memory: GUESS(low); name chosen here
 // NativeFunctionBase_a03c00::SetReturnType: GUESS(low); name chosen here
 // The numbers given as ScriptTypeID<T>::value: OBSERVED; ScriptTypeOf passes them to GetScriptObjectType2 in the pinned image
@@ -94,6 +95,7 @@ namespace BSScript
             Set(a_context);
         }
 
+        // Puts the former context in force again.
         ~MemoryContextScope_a03c00() { Slot() = previous; }
 
         // The place where the thread keeps its memory context.
@@ -110,6 +112,7 @@ namespace BSScript
     class NativeMemoryContext : public MemoryContextScope_a03c00
     {
     public:
+        // Opens the scope with the context a_context.
         explicit NativeMemoryContext(std::uint32_t a_context) : MemoryContextScope_a03c00(a_context) {}
     };
 

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; AutoMemContext through the included bscore/AutoMemContext.h, which draws on FO4 PDB hints and sibling sources; the table constructor of unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: written from the pinned image listing; the constructor of Part_a4f440 follows this project's unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h.
 // Adapted bodies: the constructor of Part_a4f440 follows FootIkTableCore::InitTable in unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h (this project, CC0-1.0); the table without entries for a count of zero is original
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
@@ -38,7 +38,7 @@ public:
     static constexpr std::uint32_t kMaxDoublings = 31;
 
     // Builds an empty table with room for at least a_count entries, a_count being the number of entries to make room
-    // for. It takes the memory for the entries and marks each of them as free; a table for no entries takes none.
+    // for. It takes the memory for the entries and leaves each of them without a next entry; a table for no entries takes none.
     explicit Part_a4f440(std::uint32_t a_count)
     {
         const std::uint32_t size = RoundUp(a_count);
@@ -102,6 +102,7 @@ static_assert(sizeof(PartMap_a4f440) == 0x30, "the map is its table behind one w
 class Holder_a4f440
 {
 public:
+    // A holder without a handle policy and with an empty table.
     Holder_a4f440() :
         handlePolicy(nullptr),
         unk10(0)
