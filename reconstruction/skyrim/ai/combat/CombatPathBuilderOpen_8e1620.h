@@ -63,7 +63,7 @@ public:
 class CombatPathBuilder
 {
 public:
-    CombatPathBuilder();                // callee at 0x8dec00; the pinned image listing shows that it sets unk08 and takes a reference on it
+    CombatPathBuilder();                // callee at 0x8dec00, not compared; it sets unk08 and takes a reference on it
     virtual ~CombatPathBuilder();  // 00
     CountedObject* unk08;  // 08
 };
