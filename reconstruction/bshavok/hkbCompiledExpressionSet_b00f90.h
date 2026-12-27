@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; through the included header, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; the sibling symbol map; through the included header, CommonLibSSE-NG declarations).
 // Code origin: declarations follow the cited sibling and main's views of these classes; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_0_o2.cpp:267
@@ -173,9 +173,10 @@ inline void AddNames(NameToIdMap& a_map, const hkArray<hkStringPtr>& a_names)
     }
 }
 
-// The library's own pointer operation that takes over the caller's reference instead of adding one. It has the steps of
-// TakeOver in the merged hkRefPtr.h; it is a free function because the header included here brings an hkRefPtr without it. It releases the old object only when that is another one than the new, so the
-// release can never destroy the object being stored. Both uses here stand where the pointer is known to be null.
+// Takes over the caller's reference on an object instead of adding one. It has the steps of TakeOver in the merged
+// hkRefPtr.h; it is a free function because the header included here brings an hkRefPtr without it. The old object is
+// released only when it is another one than the new. Both uses here stand where the pointer is known to be null, so
+// nothing is released there.
 template <class T>
 inline void TakeOver(hkRefPtr<T>& a_pointer, T* a_object)
 {
