@@ -9,25 +9,22 @@
 // CI hash: 0xecf170 ?FindFile_ecf170@@YAXPEBDPEAX@Z
 #include "FreeFunction_ecf090.h"
 
-// The index for an extension; each thread keeps the last one.
-// NOTE: the original does not test whether the new index was found; the thread then keeps the one of the extension before.
-static inline ExtensionIndex_ecf090* GetIndex(std::uint32_t a_extension)
-{
-    if (t_lastExtension != a_extension) {
-        t_lastExtension = a_extension;
-        FindIndex_ed2250(g_extensionTable331b540, a_extension, &t_lastIndex);
-    }
-    return t_lastIndex;
-}
-
 // Looks a file up in the index of its extension and in the archives; tells whether the index has it.
+// Each thread keeps the last extension and its index.
+// NOTE: the original does not test whether the new index was found; the thread then keeps the one of the extension before.
 bool FindFile_ecf090(const char* a_path, void* a_entry)
 {
-    bool                         found = false;
-    const BSResource::ID_ed3e80  id(a_path);
-    ExtensionIndex_ecf090* const index = GetIndex(id.ext);
-    if (index) {
-        found = LookUp_ecd6d0(index, id, a_entry) == 0;
+    static thread_local ExtensionIndex_ecf090* lastIndex;
+    static thread_local std::uint32_t          lastExtension;
+
+    bool                        found = false;
+    const BSResource::ID_ed3e80 id(a_path);
+    if (lastExtension != id.ext) {
+        lastExtension = id.ext;
+        FindIndex_ed2250(g_extensionTable331b540, id.ext, &lastIndex);
+    }
+    if (lastIndex) {
+        found = LookUp_ecd6d0(lastIndex, id, a_entry) == 0;
     }
     ArchiveSearch_ecf090 search;
     search.Find(id, a_entry);
@@ -35,12 +32,20 @@ bool FindFile_ecf090(const char* a_path, void* a_entry)
 }
 
 // Looks a file up in the index of its extension and in the archives.
+// Each thread keeps the last extension and its index, apart from those of FindFile_ecf090.
+// NOTE: the original does not test here either whether the new index was found.
 void FindFile_ecf170(const char* a_path, void* a_stream)
 {
-    const BSResource::ID_ed3e80  id(a_path);
-    ExtensionIndex_ecf090* const index = GetIndex(id.ext);
-    if (index) {
-        LookUp_ecd7b0(index, id, a_stream);
+    static thread_local ExtensionIndex_ecf090* lastIndex;
+    static thread_local std::uint32_t          lastExtension;
+
+    const BSResource::ID_ed3e80 id(a_path);
+    if (lastExtension != id.ext) {
+        lastExtension = id.ext;
+        FindIndex_ed2250(g_extensionTable331b540, id.ext, &lastIndex);
+    }
+    if (lastIndex) {
+        LookUp_ecd7b0(lastIndex, id, a_stream);
     }
     ArchiveSearch_ecf090 search;
     search.Find(id, a_stream);
