@@ -11,6 +11,9 @@
 #include <cstdint>
 
 class BSExtraData;
+template <class T> class NiPointer;
+class ArrowModel;
+class ArrowProjectile;
 
 class BSReadWriteLock
 {
@@ -52,6 +55,12 @@ public:
 
     // Links the record into the list; the caller holds the lock.
     BSExtraData* AddExtraDataUnsafe(BSExtraData* record);
+
+    // The record of one type, or null.
+    BSExtraData* GetByType(std::uint32_t type) const;  // callee at 0x17e840
+
+    // Puts an arrow into the list's attached-arrows record, which it makes first if there is none.
+    void Function172460(const NiPointer<ArrowModel>& a_model, ArrowProjectile* a_projectile);  // compared: 0x172460
 
     // 00
     std::uint64_t list[0x3];

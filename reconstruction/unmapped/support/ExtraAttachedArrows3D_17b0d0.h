@@ -18,9 +18,12 @@
 #include <cstdint>
 
 #include "../../bscore/BSTArray_ce0a20.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../gamebryo/nimain/NiPointer.h"
 
 class BGSProjectile;
+class ArrowModel;
+class ArrowProjectile;
 
 class NiAVObject : public NiRefObject
 {
@@ -52,7 +55,12 @@ public:
     };
     static_assert(sizeof(DataItem) == 0x18, "DataItem size");
 
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     explicit ExtraAttachedArrows3D(std::uint32_t a_count);  // compared: 0x17b0d0
+
+    // Stores an arrow in the next slot.
+    void Function18a010(ArrowModel* a_model, ArrowProjectile* a_projectile);  // callee at 0x18a010
     ~ExtraAttachedArrows3D() override;                      // 00
     std::uint32_t GetType() const override;                 // 01
     bool          IsNotEqual(const BSExtraData* a_rhs) const override;  // 02
