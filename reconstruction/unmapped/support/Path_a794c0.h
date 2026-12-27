@@ -1,5 +1,5 @@
 // Source exposure: mixed (community library source: JsonCpp 9cb88d2c, MIT, through unmapped/support/Value.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (JsonCpp, Copyright (c) 2007-2010 Baptiste Lepilleur; full text: licenses/jsoncpp.txt)
 // Code origin: the function is the compiler's own standard library template, instantiated for JsonCpp's PathArgument.
 // Labels: v2
 // Json, PathArgument: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT); declared in unmapped/support/Value.h
