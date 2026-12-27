@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; a CrashLogger PDB name; F3 and F4 sibling names in the resemblance credits only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; a CrashLogger PDB name; gamebryo/nianimation/NiOldAnimationConverter_f722e0.h for the static type test; F3 and F4 sibling names in the resemblance credits only).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysUpdateCtlr, NiPSysUpdateCtlr::Update: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -82,8 +82,14 @@ public:
         return false;
     }
 
-    // The same question for a pointer; no object is of no type.
-    static bool IsKindOf(const NiRTTI* a_rtti, const NiObject* a_object) { return a_object && a_object->IsKindOf(a_rtti); }
+    // The same test for a pointer that may be null.
+    static bool IsKindOf(const NiRTTI* a_rtti, const NiObject* a_object)
+    {
+        if (!a_object) {
+            return false;
+        }
+        return a_object->IsKindOf(a_rtti);
+    }
 
     std::uint32_t refCount;  // 08
     std::uint32_t unk0C;     // 0C
