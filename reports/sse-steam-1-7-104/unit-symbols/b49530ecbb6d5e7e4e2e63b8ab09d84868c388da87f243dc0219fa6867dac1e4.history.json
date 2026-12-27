@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b49530ecbb6d5e7e4e2e63b8ab09d84868c388da87f243dc0219fa6867dac1e4.json",
+  "versions": [
+    {
+      "sha256": "b49530ecbb6d5e7e4e2e63b8ab09d84868c388da87f243dc0219fa6867dac1e4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Accept@HUDMenu@@UEAAXPEAVCallbackProcessor@@@Z",
+        "?g_playSoundName184ce08@@3QBDB",
+        "??0MethodName@@QEAA@PEBD@Z",
+        "?PlayMenuSound@MessageBoxMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "?g_registerHUDComponentsName19769c0@@3QBDB",
+        "?RegisterHUDComponents@HUDMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_getButtonFromUserEventName19769d8@@3QBDB",
+        "?GetButtonFromUserEvent@HUDMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_myLogName19769f0@@3QBDB",
+        "?MyLog@HUDMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "??1MethodName@@QEAA@XZ"
+      ]
+    }
+  ]
+}

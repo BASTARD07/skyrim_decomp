@@ -9,6 +9,8 @@
 // GFxMovieView::Functiond00200, a_script, a_format, LevelUpMenu::LevelUpMenu, GetLevelUpMusic, manager, PlayMusic, a_manager, a_music, request: GUESS(low)
 // g_inputDeviceManager3204b30, g_musicManager31a57a0, g_levelUpMovieName1978978, g_captureFocusName1978988, g_emptyText1b58020, kLevelUpMenuFlags: GUESS(low)
 // IMenu, BSMusicManager, BGSDefaultObjectManager, TESForm: from skyrim/interface/IMenu_929240.h, bsaudio/BSMusicManager_11b46e0.h and skyrim_shared/world/BGSDefaultObjectManager.h, labelled there
+// LevelUpMenu::Accept, CallbackProcessor, a_processor, FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LevelUpMenu::AddHealth, LevelUpMenu::AddMagicka, LevelUpMenu::AddStamina: GUESS(low); named after the text each callback is registered under
 #pragma once
 
 #include <cstddef>
@@ -89,12 +91,19 @@ inline void PlayMusic(BSMusicManager* a_manager, BSIMusicType* a_music)
     a_manager->ProcessEvent(&request, nullptr);
 }
 
+class FxDelegateArgs;
+
 // The menu that opens when the player gains a level.
 class LevelUpMenu : public IMenu
 {
 public:
     LevelUpMenu();  // compared: 0x94a920
     ~LevelUpMenu() override;
+    void Accept(CallbackProcessor* a_processor) override;  // 01, compared: 0x94aa80
+
+    static void AddHealth(const FxDelegateArgs& a_params);  // callee at 0x94abe0
+    static void AddMagicka(const FxDelegateArgs& a_params);  // callee at 0x94ac00
+    static void AddStamina(const FxDelegateArgs& a_params);  // callee at 0x94ac20
 
     bool unk30;  // 30
 };

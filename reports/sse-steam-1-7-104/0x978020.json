@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "701e64f453d9be1b63ea90de60e4d5a681c50ade417d54e0d762dc943fa2802e",
+        "object_sha256": "29bacfb3b94bbb89041fc0d80473c9f754e616956501623409214377cf426abb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/skyrim/interface/CallbackProcessor.h",
           "reconstruction/skyrim/interface/Console_909ad0.cpp",
           "reconstruction/skyrim/interface/Console_909ad0.h",
           "reconstruction/skyrim/interface/IMenu.h",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bfa14c4b34887100fcb79a8ea4292c2a75627be1",
+    "base_sha": "823f9bfddcb52ef25f49f3a9f27636b36e42a821",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "a17430b7d0aea0d35733ae73d7515a1788015101",
+    "head_sha": "777ef38aedb6391fc0d54ee351f9df726eafa187",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52023678198,
+    "run_id": 52044269318,
     "rva": "0x978020",
     "schema": 2,
-    "source_sha256": "2c986543314f39eee3a70c4ec11b2d6c065454073739aab90a987948922c0a38",
+    "source_sha256": "dccb61bcba460c913b86d1a30f382eb5fd054db73887606a48641ae732f47c24",
     "status": "pass",
     "symbols": [
       "?Accept@StatsMenu@@UEAAXPEAVCallbackProcessor@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "55c7714c0ef681e00fb1ddadeb451d66bc13dad982c6574336213cf0e858f218",
           "code_sections": 3,
-          "object_sha256": "701e64f453d9be1b63ea90de60e4d5a681c50ade417d54e0d762dc943fa2802e"
+          "object_sha256": "29bacfb3b94bbb89041fc0d80473c9f754e616956501623409214377cf426abb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/Console_909ad0.cpp",
-          "source_revision": "2c986543314f39eee3a70c4ec11b2d6c065454073739aab90a987948922c0a38"
+          "source_revision": "dccb61bcba460c913b86d1a30f382eb5fd054db73887606a48641ae732f47c24"
         },
         "symbol_map_sha256": "94ea3f04c99b41a1d1dcaae891781449688978b7cf68cd37d369b00efe9236e0",
         "target": {
@@ -207,10 +208,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/Console_909ad0.cpp",
-    "digest": "2c986543314f39eee3a70c4ec11b2d6c065454073739aab90a987948922c0a38",
+    "digest": "dccb61bcba460c913b86d1a30f382eb5fd054db73887606a48641ae732f47c24",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/skyrim/interface/CallbackProcessor.h",
       "reconstruction/skyrim/interface/Console_909ad0.cpp",
       "reconstruction/skyrim/interface/Console_909ad0.h",
       "reconstruction/skyrim/interface/IMenu.h",
