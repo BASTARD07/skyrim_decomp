@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/597466245bd91d677034001d1ad098ede7e26b5a081ca6f1807f3c62133eecc1.json",
+  "versions": [
+    {
+      "sha256": "597466245bd91d677034001d1ad098ede7e26b5a081ca6f1807f3c62133eecc1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ApplyMorphByPart@BSFaceGenManager@@QEAAXPEAVBSFaceGenNiNode@@PEAVBGSHeadPart@@AEBVBSFixedString@@M@Z",
+        "?HasValue@BSFixedString@@QEBAHXZ",
+        "?GetFaceGenModel@BSFaceGenManager@@QEAAXPEBD0AEAV?$NiPointer@VBSFaceGenModel@@@@_N2@Z",
+        "?ApplyRaceMorph@BSFaceGenModel@@QEAA_NAEBVBSFixedString@@PEAVTESModelTri@@AEBV?$NiPointer@VBSTriShape@@@@M_N@Z",
+        "??1?$NiPointer@VBSTriShape@@@@QEAA@XZ",
+        "??1?$NiPointer@VBSFaceGenModel@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

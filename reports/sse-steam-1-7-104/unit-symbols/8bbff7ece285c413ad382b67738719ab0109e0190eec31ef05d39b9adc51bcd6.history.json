@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8bbff7ece285c413ad382b67738719ab0109e0190eec31ef05d39b9adc51bcd6.json",
+  "versions": [
+    {
+      "sha256": "8bbff7ece285c413ad382b67738719ab0109e0190eec31ef05d39b9adc51bcd6",
+      "base": null,
+      "added": [
+        "?removeTriangle@hkgpMesh@@QEAAXPEAUTriangle@hkgpMeshBase@@@Z",
+        "?Release@?$MeshList@UTriangle@hkgpMeshBase@@@@QEAAXPEAUTriangle@hkgpMeshBase@@@Z"
+      ]
+    }
+  ]
+}

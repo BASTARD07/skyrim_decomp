@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a875e4226b9543fbf34af3176c74e6f2fe60bba953d74fcb7eace57bce1378e.json",
+  "versions": [
+    {
+      "sha256": "7a875e4226b9543fbf34af3176c74e6f2fe60bba953d74fcb7eace57bce1378e",
+      "base": null,
+      "added": [
+        "__real@3eaaaaab",
+        "__real@41000000",
+        "?ComputeBoxProperties@@YAHAEBUhkVector4@@MAEAUMassPropertiesc36420@@@Z"
+      ]
+    }
+  ]
+}
