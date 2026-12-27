@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a8c46f3ddbe9cae473ca6021841bbc59051397c44a0f07b5c98bdc97e8aefca.json",
+  "versions": [
+    {
+      "sha256": "9a8c46f3ddbe9cae473ca6021841bbc59051397c44a0f07b5c98bdc97e8aefca",
+      "base": null,
+      "added": [
+        "?CopyPoseByName@@YAXAEBVbhkPoseArray@@PEAUhkQsTransform@@AEBUhkaSkeleton@@I@Z"
+      ]
+    }
+  ]
+}

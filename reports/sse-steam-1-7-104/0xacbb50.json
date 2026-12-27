@@ -1,0 +1,214 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "0bde2718c4889df9705678e4e8e0900e2aa375763aba56e10560329e52f7ba40",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkArrayUtil.h",
+          "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+          "reconstruction/bshavok/hkbBehaviorGraph_accb40.h",
+          "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.cpp",
+          "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.h",
+          "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+          "reconstruction/unmapped/support/Objaa6680.h",
+          "reconstruction/unmapped/support/StringPtraa7820.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "fd0eac8cc4788b0500a4ade99df0303180a647e5",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "f2f485aa19a433898fa179aaa3180321ebf3e13c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "28b364a3ed4d5cdca13420a51a2bb6e0168932b033f033c677cedf4b815a7e0d",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "fa7fa0714ce042a1706b18d54ec222c73e1e633073921fc7e5e9a4d601383643",
+    "os": "windows",
+    "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52070900118,
+    "rva": "0xacbb50",
+    "schema": 2,
+    "source_sha256": "4260dc3164cc0ad4de97c17eccd4a5da59692af7f2c9141dec663541a1af4e7e",
+    "status": "pass",
+    "symbols": [
+      "?Activate@hkbBehaviorGraph_accb40@@QEAAXAEAUhkbContext_accb40@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "28b364a3ed4d5cdca13420a51a2bb6e0168932b033f033c677cedf4b815a7e0d",
+      "normalized_sha256": "fa7fa0714ce042a1706b18d54ec222c73e1e633073921fc7e5e9a4d601383643",
+      "rva": 11320144,
+      "size": 261
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gpt-6.3-astra",
+  "function_id": "sse-steam-1-7-104-0xacbb50",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+    "sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "6099125f4ded86ef9c435cb0bf7d3cd4c785849e747eba25d81443891fd0b0e2",
+          "code_sections": 1,
+          "object_sha256": "0bde2718c4889df9705678e4e8e0900e2aa375763aba56e10560329e52f7ba40"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 229,
+          "code_bytes_total": 261,
+          "eh": {
+            "bytes": 48,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 11320144,
+          "size": 261,
+          "symbol": "?Activate@hkbBehaviorGraph_accb40@@QEAAXAEAUhkbContext_accb40@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.cpp",
+          "source_revision": "4260dc3164cc0ad4de97c17eccd4a5da59692af7f2c9141dec663541a1af4e7e"
+        },
+        "symbol_map_sha256": "a517456ab7cea69ba6fe07014e00991813520994cd94e03fabdf3676d3b608c0",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xacbb50"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.cpp",
+    "digest": "4260dc3164cc0ad4de97c17eccd4a5da59692af7f2c9141dec663541a1af4e7e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkArrayUtil.h",
+      "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+      "reconstruction/bshavok/hkbBehaviorGraph_accb40.h",
+      "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.cpp",
+      "reconstruction/bshavok/hkbBehaviorGraph_accb40_acbb50.h",
+      "reconstruction/bshavok/hkbModifierGenerator_b03a80.h",
+      "reconstruction/unmapped/support/Objaa6680.h",
+      "reconstruction/unmapped/support/StringPtraa7820.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a517456ab7cea69ba6fe07014e00991813520994cd94e03fabdf3676d3b608c0.json",
+    "sha256": "a517456ab7cea69ba6fe07014e00991813520994cd94e03fabdf3676d3b608c0"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

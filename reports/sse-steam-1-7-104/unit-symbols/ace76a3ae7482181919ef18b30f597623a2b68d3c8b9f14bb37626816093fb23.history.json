@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ace76a3ae7482181919ef18b30f597623a2b68d3c8b9f14bb37626816093fb23.json",
+  "versions": [
+    {
+      "sha256": "ace76a3ae7482181919ef18b30f597623a2b68d3c8b9f14bb37626816093fb23",
+      "base": null,
+      "added": [
+        "__real@3e26810a",
+        "?isOk@TrackCompressionParams@hkaSplineCompressedAnimation@@QEBA?AUhkBool@@XZ",
+        "?validQuantization@TrackCompressionParams@hkaSplineCompressedAnimation@@SA?AUhkBool@@I@Z",
+        "?validRotationQuantization@TrackCompressionParams@hkaSplineCompressedAnimation@@SA?AUhkBool@@I@Z",
+        "?Functionc4c950@Objc4c950@@SAMI@Z",
+        "?g_sourceFile1a15e50@@3QBDB",
+        "??0hkErrStream@@QEAA@PEAXH@Z",
+        "?g_text1a15dc0@@3QBDB",
+        "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "??1hkOstream@@QEAA@XZ",
+        "?g_text1a15e90@@3QBDB",
+        "?g_text1a15f10@@3QBDB",
+        "?Functionc4c8f0@HavokObj_c4c8f0@@SAMH@Z",
+        "?g_text1a15f90@@3QBDB"
+      ]
+    }
+  ]
+}
