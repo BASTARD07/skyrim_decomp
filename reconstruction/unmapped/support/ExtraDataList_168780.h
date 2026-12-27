@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through bscore/BSSimpleList.h and bscore/MemoryManager.h, community declarations, symbol-file names and sibling sources, labelled there, of which no text stands in this file).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // ExtraDataList, ExtraDataList::SetActivateParent: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataScope, ExtraDataScope::ExtraDataScope, ExtraDataScope::~ExtraDataScope, g_extraDataContext_tls_0x768, saved, ExtraDataLock, Lock, Unlock, ExtraDataGuard, ExtraDataGuard::ExtraDataGuard, ExtraDataGuard::~ExtraDataGuard, lock, ExtraDataReference, ExtraDataHeap, Initialize, Allocate, g_extraDataHeap, g_extraDataState, ExtraDataAllocated, operator new, ExtraDataActivationHandle, ExtraDataActivationHandle::ExtraDataActivationHandle, value, ExtraDataParent, ExtraDataParent::ExtraDataParent, handle, delay, g_extraDataInvalid, ExtraDataActivationEntry, ExtraDataActivationEntry::ExtraDataActivationEntry, ExtraDataActivationEntry::AddHead, parent, next, ExtraDataActivationBase, ExtraDataActivationBase::ExtraDataActivationBase, ExtraDataParents, ExtraDataParents::ExtraDataParents, table, sibling, head, flags, Find, g_extraDataParentsTable, Handle, GetHandle, lookupData, Lookup, Add: GUESS(low)
-// Item, entry, guard, parents, reference, result, scope, tag: GUESS(low) STANDIN; placeholder names
+// ExtraDataScope, ExtraDataScope::ExtraDataScope, ExtraDataScope::~ExtraDataScope, g_extraDataContext_tls_0x768, saved, ExtraDataLock, Lock, Unlock, ExtraDataGuard, ExtraDataGuard::ExtraDataGuard, ExtraDataGuard::~ExtraDataGuard, lock, ExtraDataReference, ExtraDataAllocated, operator new, ExtraDataActivationHandle, ExtraDataActivationHandle::ExtraDataActivationHandle, value, ExtraDataParent, ExtraDataParent::ExtraDataParent, handle, delay, g_extraDataInvalid, parent, ExtraDataActivationBase, ExtraDataActivationBase::ExtraDataActivationBase, ExtraDataParents, ExtraDataParents::ExtraDataParents, table, sibling, head, flags, Find, g_extraDataParentsTable, Handle, GetHandle, lookupData, Lookup, Add: GUESS(low)
+// Item, guard, parents, reference, result, scope, tag: GUESS(low) STANDIN; placeholder names
+// BSSimpleList, BSSimpleList::AddHead, MemoryManager, Instance, Allocate: from bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
 #pragma once
+
+#include "../../bscore/BSSimpleList.h"
+#include "../../bscore/MemoryManager.h"
 
 extern __declspec(thread) unsigned g_extraDataContext_tls_0x768;
 
@@ -43,24 +47,13 @@ struct ExtraDataGuard
     }
 };
 
-struct ExtraDataHeap
-{
-    void Initialize(unsigned*);
-    void* Allocate(unsigned long long, unsigned, bool);
-};
-
-extern ExtraDataHeap g_extraDataHeap;
-extern unsigned g_extraDataState;
-
 template <class Item>
 struct ExtraDataAllocated
 {
     // Takes its memory from the game heap.
     static void* operator new(decltype(sizeof(0)) size)
     {
-        if (g_extraDataState != 2)
-            g_extraDataHeap.Initialize(&g_extraDataState);
-        return g_extraDataHeap.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -91,27 +84,6 @@ struct ExtraDataParent : ExtraDataAllocated<ExtraDataParent>
     ExtraDataParent() : delay(0.0f) {}
 };
 
-struct ExtraDataActivationEntry : ExtraDataAllocated<ExtraDataActivationEntry>
-{
-    ExtraDataParent* parent;
-    ExtraDataActivationEntry* next;
-    // A link of the list of parents.
-    explicit ExtraDataActivationEntry(ExtraDataParent* value) : parent(value), next(nullptr) {}
-
-    // Puts an item in front of the others; a null item is left out.
-    void AddHead(ExtraDataParent* value)
-    {
-        if (!value)
-            return;
-        if (parent) {
-            ExtraDataActivationEntry* const entry = new ExtraDataActivationEntry(parent);
-            entry->next = next;
-            next = entry;
-        }
-        parent = value;
-    }
-};
-
 extern void* g_extraDataParentsTable[];
 struct ExtraDataActivationBase
 {
@@ -123,11 +95,11 @@ struct ExtraDataActivationBase
 
 struct ExtraDataParents : ExtraDataActivationBase, ExtraDataAllocated<ExtraDataParents>
 {
-    ExtraDataActivationEntry head;
+    BSSimpleList<ExtraDataParent*> head;
     unsigned char flags;
 
     // The extra data that lists a reference's activation parents.
-    ExtraDataParents() : head(nullptr), flags(0) {}
+    ExtraDataParents() : flags(0) {}
 
     ExtraDataParent* Find(ExtraDataReference*);
 };

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through bscore/BSSimpleList.h and bscore/MemoryManager.h, community declarations, symbol-file names and sibling sources, labelled there, of which no text stands in this file).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x168780 ExtraDataList::SetActivateParent
 // CI hash: 0x168780 ?SetActivateParent@ExtraDataList@@QEAAXPEAUExtraDataReference@@M@Z

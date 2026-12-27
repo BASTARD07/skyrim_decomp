@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing; the sources the included headers name, among them bsscaleform/GFxMovieView_907130.h, bsscaleform/GFxValue.h, bsmain/Setting_116fda0.h, bshavok/bhkRigidBody_10572a0.h and bscore/AutoMemContext.h).
 // Code origin: declarations; one helper is adapted from the cited sibling body, the others are original
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSScaleformManager::LoadMovieDef follows the loading step inside LoadMovie at momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0); GetMovieFilename, InitMovieViewport and ClampAlpha are written from the pinned image listing
+// Adapted bodies: BSScaleformManager::LoadMovie (in the .cpp) and its loading step BSScaleformManager::LoadMovieDef (in this header), both from LoadMovie at momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248 (CC0-1.0); GetMovieFilename, InitMovieViewport and ClampAlpha are written from the pinned image listing
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxMovieDef.cpp:5 (MemoryParams::MemoryParams, the same three values; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_o2.cpp:72 (the same step as BSScaleformManager::LoadMovieDef, as a method of its own with the same tests of the path; read for comparison; CC0-1.0)
