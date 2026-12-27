@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bbb65642f3eb7ebaa2d19cd863a83a4621dbeb3b3ce9cc36ebff498f56b31693.json",
+  "versions": [
+    {
+      "sha256": "bbb65642f3eb7ebaa2d19cd863a83a4621dbeb3b3ce9cc36ebff498f56b31693",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-v5abozfj-e5unrddx-4wtqqzhv-wcxmz2ps-z4vwe4pm-slkzs6uj-iqfa",
+        "?g_reference32307f0@@3V?$NiPointer@VTESObjectREFR@@@@A",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
