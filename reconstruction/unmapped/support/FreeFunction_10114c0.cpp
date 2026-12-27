@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the sources the included headers name; the sources of unmapped/support/FreeFunction_1011620.h and bsshader/Renderer_100fc10.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1011620 (unmapped/support/FreeFunction_1011620) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10114c0 Function10114c0
 // CI hash: 0x10114c0 ?Function10114c0@@YAXPEBUVertexShader@BSGraphics@@PEAUShaderFile1011620@@@Z
 // Adapted bodies: 0x1011620 (reconstruction/unmapped/support/FreeFunction_1011620.cpp).

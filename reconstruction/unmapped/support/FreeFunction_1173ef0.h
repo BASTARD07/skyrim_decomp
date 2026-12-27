@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header; the sources of bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from this project's reconstructions of 0x9b2150 (unmapped/support/FreeFunction_9b2150) and 0x9f6180 and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1173ef0, RefValue_1173ef0, RefValueEntry_1173ef0, RefValueTable_1173ef0: GUESS(low)
+// Function1173ef0, SharedObject_1173ef0, Release, RefValue_1173ef0, RefValueEntry_1173ef0, RefValueTable_1173ef0: GUESS(low)
 // unk08, unk10, unk18, unk00, capacity, freeCount, sentinel, entries, key, value, next, object: GUESS(low)
 // a_key, a_table, entry, found, hash, link, previous, removed: GUESS(low) STANDIN; placeholder names
-// BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h, labelled there
+// CountedObject, DecRef: from bscore/BSTSmartPointer.h, labelled there
 // HashKey: from bscore/BSTScatterTable.h, labelled there
 #pragma once
 
@@ -15,12 +15,33 @@
 #include "../../bscore/BSTScatterTable.h"
 #include "../../bscore/BSTSmartPointer.h"
 
+// The counted object the table holds; the last owner deletes it.
+class SharedObject_1173ef0 : public CountedObject
+{
+public:
+    // Gives up one reference.
+    void Release()
+    {
+        if (DecRef() == 0) {
+            delete this;
+        }
+    }
+};
+
 // What is stored under a key: a reference and two numbers.
 struct RefValue_1173ef0
 {
-    BSTSmartPointer<CountedObject> object;  // 00
-    std::uint64_t                  unk08;   // 08
-    std::uint64_t                  unk10;   // 10
+    // Gives the reference up.
+    ~RefValue_1173ef0()
+    {
+        if (object != nullptr) {
+            object->Release();
+        }
+    }
+
+    SharedObject_1173ef0* object;  // 00
+    std::uint64_t         unk08;   // 08
+    std::uint64_t         unk10;   // 10
 };
 
 // One place of the table. It is free while next is null.
