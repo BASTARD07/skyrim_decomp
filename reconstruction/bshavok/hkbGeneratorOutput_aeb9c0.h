@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included headers; CrashLogger names, the public Fallout 3 sibling decompilation, the public New Vegas sibling decompilation through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information, community declarations through the referenced hkVector4 definition).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbGeneratorOutput: EXE_RTTI STANDIN; merged headers declare it with other partial views
@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
+struct hkVector4;
 
 // Describes one track of an animation pose.
 struct TrackHeader_aeb9c0

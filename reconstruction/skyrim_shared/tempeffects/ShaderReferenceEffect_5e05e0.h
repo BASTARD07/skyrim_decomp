@@ -12,6 +12,7 @@
 // TextureHandle, entry: GUESS(low); as the merged unit bssystem/EntryDBBase_20bd20.h has them
 // SetFlag, a_on, TextureRequest::handle, TextureRequest::texture, Function26c030, Function5e1440, ModelHandle, kTexturesLoaded, kStarted, kReplaceEmitters, unk05, a_bit, a_texture, a_handle, a_emitter, a_property: GUESS(low)
 // TESEffectShader, NiTexture, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderEmitter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// ShaderReferenceEffect::ShaderReferenceEffect, a_controller: GUESS(low); the constructor the load of an active effect calls
 #pragma once
 
 #include <cstddef>
@@ -116,6 +117,8 @@ public:
         kStarted = 4,
         kReplaceEmitters = 5
     };
+
+    explicit ShaderReferenceEffect(ReferenceEffectController* a_controller);  // callee at 0x5de270
 
     bool CheckTextures();  // compared: 0x5e05e0
 
