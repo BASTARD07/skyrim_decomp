@@ -1,39 +1,43 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; sources of skyrim_shared/pathfinding/BSPathingLocation.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through BSPathingLocation.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, Actor, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function74b720, unk20, unk98, unk2B0, PathEntry74b720, PathLockData74b720, PathingMgr74b720, MakeFromPlayer, MakeFromRef, RequestPath, g_player74b720, g_pathing74b720, g_lockVal74b720, RefQuery74b720, RefAction74b720, a_ref, a_arg, a_flag, a_out, a_target, a_val, a_from, a_to, a_lock, a_mode, a_extra, objFrom, objTo, lockData, val: GUESS(low)
+// BSPathingLocation: from skyrim_shared/pathfinding/BSPathingLocation.h, labelled there
+// Function74b720, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk98, unk2B0, PathLockData74b720, PathingMgr74b720, MakeFromPlayer, MakeFromRef, RequestPath, g_player74b720, g_pathing74b720, g_lockVal74b720, RefQuery74b720, RefAction74b720, a_ref, a_arg, a_flag, a_target, a_val, a_from, a_to, a_lock, a_mode, a_extra, objFrom, objTo, lockData, val: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include "declarations/TESForm.h"
+#include "skyrim_shared/pathfinding/BSPathingLocation.h"
 
 class TESObjectREFR;
 class PlayerCharacter;
-
-struct PathEntry74b720
-{
-    ~PathEntry74b720();  // 0x11b6ab0
-
-    std::uint8_t unk00[0x30];
-};
-static_assert(sizeof(PathEntry74b720) == 0x30, "PathEntry74b720 size");
 
 struct PathLockData74b720
 {
     PathLockData74b720(const std::uint32_t& a_val, bool a_flag);  // 0x4e2480
     ~PathLockData74b720();                                         // 0x4e2550
 
-    std::uint8_t unk00[0x48];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
 };
+static_assert(sizeof(PathLockData74b720) == 0x48, "PathLockData74b720 size");
 
 struct PathingMgr74b720
 {
-    PathEntry74b720 MakeFromPlayer(PlayerCharacter* a_target);  // 0x4d71a0
-    PathEntry74b720 MakeFromRef(TESObjectREFR* a_target);       // 0x4d7280
-    bool RequestPath(PathEntry74b720* a_from, PathEntry74b720* a_to, void* a_arg,
-        PathLockData74b720* a_lock, std::uint32_t a_mode, bool a_extra);                 // 0x4d9c30
+    BSPathingLocation MakeFromPlayer(PlayerCharacter* a_target);  // 0x4d71a0
+    BSPathingLocation MakeFromRef(TESObjectREFR* a_target);       // 0x4d7280
+    bool RequestPath(BSPathingLocation* a_from, BSPathingLocation* a_to, void* a_arg,
+        PathLockData74b720* a_lock, std::uint32_t a_mode, bool a_extra);  // 0x4d9c30
 };
 
 extern PlayerCharacter* g_player74b720;

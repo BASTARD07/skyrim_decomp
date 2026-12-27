@@ -7,7 +7,7 @@
 #include "PlayerCharacter_751870.h"
 
 // Runs Function157020 while holding the extra-data write lock.
-void ExtraDataList::Function157020Locked(std::uint32_t a_type)
+inline void ExtraDataList::Function157020Locked(std::uint32_t a_type)
 {
     BSWriteLockGuard guard(&lock);
     Function157020(a_type);

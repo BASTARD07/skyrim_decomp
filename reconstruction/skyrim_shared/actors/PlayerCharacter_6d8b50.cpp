@@ -16,7 +16,8 @@ static inline ActorHandle GetActorHandle6d8b50(const AIProcess* a_process)
 }
 
 // Finds the summoned-actor active effect on the actor referenced by currentProcess.
-ActiveEffect* Actor::Function6d8d00(bool a_flag)
+// Inline copy of Actor::Function6d8d00 (matched separately on main in skyrim_shared/actors/Actor_6d8d00).
+inline ActiveEffect* Actor::Function6d8d00(bool a_flag)
 {
     CheckSummonedActorEffect visitor(this, a_flag);
     const ActorRefPtr        other(GetActorHandle6d8b50(currentProcess));

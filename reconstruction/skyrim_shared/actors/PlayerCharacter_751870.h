@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing; upstream sibling resemblance noted after drafting, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::AddChange, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::extraList, ExtraDataList, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, NiAVObject, bhkCollisionObject, bhkRigidBody, hkpRigidBody, hkpMotion, Actor, Character, PlayerCharacter, PlayerCharacter::StartGrabObject, a_changeFlags, a_lock, a_type, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::AddChange, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::extraList, ExtraDataList, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, LockForWrite, UnlockForWrite, BSWriteLockGuard, NiAVObject, bhkCollisionObject, bhkRigidBody, hkpRigidBody, hkpMotion, Actor, Character, PlayerCharacter, PlayerCharacter::StartGrabObject, a_changeFlags, a_lock, a_type, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefPtr17ed00: STANDIN GUESS(low); local alias for the shared handle smart pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -88,8 +88,10 @@ public:
     void LockForWrite();    // compared callee: 0xce32d0
     void UnlockForWrite();  // compared callee: 0xce3520
 
-    std::uint8_t unk00[8];  // 00
+    std::uint32_t          _writerThread;  // 00
+    volatile std::uint32_t _lock;          // 04
 };
+static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 class BSWriteLockGuard
 {
@@ -101,7 +103,7 @@ public:
         lock->LockForWrite();
     }
 
-    // Releases the write lock if held.
+    // Releases the write lock if still held (matches bscore/BSReadWriteLock.h).
     ~BSWriteLockGuard()
     {
         if (lock) {
