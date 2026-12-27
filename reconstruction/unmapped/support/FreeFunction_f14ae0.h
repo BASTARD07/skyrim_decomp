@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling decompilation, rewritten after the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bd0000_3_f2.cpp:7
 // 0xf14ae0 Functionf14ae0
-// Functionf14ae0, IndexSorter_f14ae0, indexes, values, sorter, begin, end, left, right, lo, hi, pivot, pivotValue: GUESS(low); names chosen here; the body is adapted from the file named in the .cpp
+// Functionf14ae0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// IndexSorter_f14ae0, indexes, values, sorter, begin, end, left, right, lo, hi, pivot, pivotValue: GUESS(low); names chosen here; the body is adapted from the file named in the .cpp
 // unk00, unk20: GUESS(low); names chosen here for members whose use is unknown
 // Adapted bodies: Functionf14ae0, from src/f4staging/f4blk_141bd0000_3_f2.cpp (0x141bd3460) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once

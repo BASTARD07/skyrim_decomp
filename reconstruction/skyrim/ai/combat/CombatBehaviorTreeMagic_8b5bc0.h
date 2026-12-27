@@ -8,10 +8,10 @@
 // CombatBehaviorCastConcentrationSpell, CombatBehaviorCastImmediateSpell, CombatBehaviorPrepareDualCast: EXE_RTTI
 // CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; a view of the node class of CombatBehaviorTreeCreateContextNode1_55f2f0.h, whose base declares no constructor and which cannot be included beside CombatBehaviorTree_8c4bd0.h
 // CreateContextNode, RandomNode, a_name, a_chance, a_node, a_arg0, arg0, kCastingTypeFireAndForget, kCastingTypeConcentration, kText_1961970, kText_1961980, kText_1961998, kText_19619b0, kText_19619d0, kText_19619f0, kText_1961a10, kText_1961a28, kText_1961a48, kText_1961a68, kText_1961a90, kText_1961ab0, kText_1961ad0, kText_1961af0: GUESS(low)
-// CombatBehaviorTreeCloseMovement, CombatBehaviorTreeCloseMovement::RandomNode: from skyrim/ai/combat/CombatBehaviorTreeCloseMovement_885fa0.h, labelled there
-// CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// MagicSystem, MagicSystem::CastingType: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
-// CombatBehaviorChildSelector, CombatBehaviorEquipContext, CombatBehaviorFallbackSelector, NextChildSelector, ValueChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatInventoryItem: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// CombatBehaviorChildSelector, CombatBehaviorTreeCloseMovement, CombatBehaviorTreeCloseMovement::RandomNode: from skyrim/ai/combat/CombatBehaviorTreeCloseMovement_885fa0.h, labelled there
+// CombatBehaviorTreeHeapNode, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
+// MagicSystem, MagicSystem::CastingType, CombatBehaviorExpression, CombatBehaviorMemberFunc: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
+// CombatBehaviorEquipContext, CombatBehaviorFallbackSelector, NextChildSelector, ValueChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, CombatInventoryItem, Function55fc90: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"
@@ -80,6 +80,7 @@ public:
         return new CombatBehaviorTreeCreateContextNode1<T, ARG0>(a_arg0);
     }
 
+    // 0x8b65c0
     // Adds a node that is entered with the given chance, which a member function of the magic context works out.
     // noinline: the game has this wrapper out of line at 0x8b65c0, and BuildTree calls it there, four times.
     __declspec(noinline) static TreeBuilder RandomNode(const char* a_name,

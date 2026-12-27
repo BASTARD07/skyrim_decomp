@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; declarations of bscore/BSTArray.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
+// Adapted bodies: none.
 // 0x733f00 Obj733f00::Function733f00
-// Obj733f00, Lists733f00, lists288, lists, unk00: GUESS(low); unk names say the place, the others the use
+// Obj733f00, Lists733f00, lists288, lists, block, unk00: GUESS(low); unk names say the place, the others the use
 // Function733f00: GUESS(low)
-// BSTArray: from bscore/BSTArray.h, labelled there
+// BSTArray, Clear: from bscore/BSTArray.h, labelled there
 #pragma once
 
 #include "bscore/BSTArray.h"

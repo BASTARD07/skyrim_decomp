@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community declarations in the included headers).
+// Source exposure: mixed (the pinned image listing; declarations of skyrim_shared/world/TESRegion_24fc50.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
+// Adapted bodies: none.
 // 0x2599f0 TESRegionPointList::~TESRegionPointList
 // CI hash: 0x2599f0 ??1TESRegionPointList@@QEAA@XZ
 // Labels: TESRegionPointList_2599f0.h.
