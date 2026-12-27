@@ -10,10 +10,22 @@
 #include <cstddef>
 
 #include <cstdint>
+#include <cstring>
 
 // One slider of the race menu. The compared function is called by RaceSexMenu::LoadSliders at 0x96d6d0, which fills the members.
 struct RaceMenuSlider
 {
+    // Copies the name of the callback; the four numbers start at zero and are set after it.
+    RaceMenuSlider(float a_min, float a_max, float a_value, float a_interval, std::uint32_t a_filterFlag, std::uint32_t a_type, const char* a_name, const char* a_callback, std::uint32_t a_index, std::uint32_t a_id, std::uint32_t a_unk12C, bool a_unk134) :
+        min(0.0f), max(0.0f), value(0.0f), interval(0.0f), filterFlag(a_filterFlag), type(a_type), name(a_name), index(a_index), id(a_id), unk12C(a_unk12C), currentValue(0.0f), unk134(a_unk134)
+    {
+        strcpy_s(callback, sizeof(callback), a_callback);
+        min = a_min;
+        max = a_max;
+        value = a_value;
+        interval = a_interval;
+    }
+
     float         min;            // 000
     float         max;            // 004
     float         value;          // 008
