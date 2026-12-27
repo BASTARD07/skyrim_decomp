@@ -93,6 +93,7 @@ public:
     BSFixedString showList;             // 218
 };
 static_assert(offsetof(InterfaceStrings, hudMenu) == 0xA0, "InterfaceStrings::hudMenu offset");
+static_assert(offsetof(InterfaceStrings, unk168) == 0x168, "InterfaceStrings::unk168 offset");
 static_assert(offsetof(InterfaceStrings, kinectMenu) == 0x1C0, "InterfaceStrings::kinectMenu offset");
 static_assert(offsetof(InterfaceStrings, showList) == 0x218, "InterfaceStrings::showList offset");
 

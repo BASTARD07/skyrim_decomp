@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the included header
 // SPDX-License-Identifier: CC0-1.0
 // ExtraReflectedRefs, ExtraDataArray, TESObjectREFR, AutoMemContext, kExtraDataMemoryContext: declared and labelled in the included headers
-// ExtraReflectedRefs::RemoveReference: GUESS(low); named after ExtraReflectorRefs::RemoveReference (0x1839c0), a function of the same shape
+// ExtraReflectedRefs::RemoveReference: GUESS(low); named for what it does, it takes one reference out of the list
 // a_ref, context, index: GUESS(low)
 #pragma once
 

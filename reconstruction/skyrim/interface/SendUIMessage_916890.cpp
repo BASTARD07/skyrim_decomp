@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "SendUIMessage_916890.h"
 
-// Sends a text to a menu, if there is one.
-// NOTE: the payload is used without a null test.
+// Queues an update message that carries a copy of the text, when a text is given.
+// NOTE: original uses the new message data without a null test.
 void Function916890(void*, const char* a_text)
 {
     if (a_text) {

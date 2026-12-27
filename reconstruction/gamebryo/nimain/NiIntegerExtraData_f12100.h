@@ -13,7 +13,7 @@ class NiIntegerExtraData : public NiExtraData
 {
 public:
     NiIntegerExtraData();
-    // The same with a given value, for a derived class that gives the value itself.
+    // The same with a given value; the placement vector data starts with 0.
     explicit NiIntegerExtraData(std::int32_t a_value) :
         value(a_value)
     {
