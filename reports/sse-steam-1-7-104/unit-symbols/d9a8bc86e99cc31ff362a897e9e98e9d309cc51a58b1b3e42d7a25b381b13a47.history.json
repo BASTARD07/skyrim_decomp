@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9a8bc86e99cc31ff362a897e9e98e9d309cc51a58b1b3e42d7a25b381b13a47.json",
+  "versions": [
+    {
+      "sha256": "d9a8bc86e99cc31ff362a897e9e98e9d309cc51a58b1b3e42d7a25b381b13a47",
+      "base": null,
+      "added": [
+        "?push_back@?$FixedVector@UValue1412a60@@$00$00$00V?$GrowthAllocator@UValue1412a60@@@@@impl@bnet@@QEAAXAEBUValue1412a60@@@Z",
+        "??$_Emplace_reallocate@AEBUValue1412a60@@@?$vector@UValue1412a60@@V?$GrowthAllocator@UValue1412a60@@@@@std@@QEAAPEAUValue1412a60@@QEAU2@AEBU2@@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?g_capacityExceeded_1acf9a0@@3QBDB",
+        "?g_fixedVectorWarning_1acf9f0@@3QBDB",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "?_Reallocate_exactly@?$vector@UValue1412a60@@V?$GrowthAllocator@UValue1412a60@@@@@std@@AEAAX_K@Z",
+        "?_Xlength@?$vector@UValue1412a60@@V?$GrowthAllocator@UValue1412a60@@@@@std@@CAXXZ",
+        "??$_Emplace_reallocate@UValue1412a60@@@?$vector@UValue1412a60@@V?$GrowthAllocator@UValue1412a60@@@@@std@@QEAAPEAUValue1412a60@@QEAU2@$$QEAU2@@Z"
+      ]
+    }
+  ]
+}

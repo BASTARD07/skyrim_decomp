@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/abdee142290ce88916ff5f2721c1f2727b1bfe54eea7f76dfd15edd6942be2ff.json",
+  "versions": [
+    {
+      "sha256": "abdee142290ce88916ff5f2721c1f2727b1bfe54eea7f76dfd15edd6942be2ff",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?BuildTree@CombatBehaviorTreeHide@@UEAAXXZ",
+        "??$CreateNode@VCombatBehaviorHide@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195de50@@3QBDB",
+        "??0TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAA@PEBDPEAVCombatBehaviorTreeNode@@@Z",
+        "??$CreateNode@VCombatBehaviorTrackTarget@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f038@@3QBDB",
+        "??$CreateNode@VCombatBehaviorParallel@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f028@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatBehaviorTreeNode@@QEAA@XZ",
+        "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorForceSuccess@@@@6B@",
+        "?kText_195f0e0@@3QBDB",
+        "??$CreateNode@VCombatBehaviorFlee@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f0c8@@3QBDB",
+        "??$CreateNode@VCombatBehaviorFleeToCover@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f0b0@@3QBDB",
+        "??$CreateNode@V?$CombatBehaviorFallbackSelector@VNextChildSelector@@@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f058@@3QBDB",
+        "??$CreateNode@VCombatBehaviorSequence@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f0a0@@3QBDB",
+        "??$CreateNode@VCombatBehaviorRepeat@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "?kText_195f090@@3QBDB",
+        "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorEnableBlackboardFlag@@PEAVCombatBlackboardFlag@@@@6B@",
+        "?g_hidingFlag32551d8@@3VCombatBlackboardFlag@@A",
+        "?kText_195f078@@3QBDB",
+        "??_7?$CombatBehaviorTreeCreateContextNode@VCombatBehaviorContextHide@@@@6B@",
+        "?kText_195f068@@3QBDB",
+        "??6TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAAEAV01@AEBV01@@Z",
+        "??ATreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAAEAV01@AEBV01@@Z",
+        "?GetNode@TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAPEAVCombatBehaviorTreeNode@@XZ",
+        "?CreateTree@CombatBehaviorTree_8c4bd0@@QEAAXPEAVCombatBehaviorTreeNode@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

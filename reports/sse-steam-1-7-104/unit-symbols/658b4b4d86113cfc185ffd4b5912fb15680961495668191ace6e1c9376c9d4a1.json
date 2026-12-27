@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SayForceGoodbyeGreetingToPlayer@TESObjectREFR@@QEAAXPEAVTESTopic@@_N@Z": {
+      "rva": 3016288,
+      "size": 516
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?CreateDialogueItem@TESTopic@@QEAAPEAVDialogueItem@@PEAVTESObjectREFR@@0PEAVTESTopicInfo@@PEAV1@PEAX@Z": {
+      "rva": 4125232,
+      "size": null
+    },
+    "?g_playerHandle3230774@@3V?$BSPointerHandle@VTESObjectREFR@@@@B": {
+      "rva": 52627316,
+      "size": null
+    },
+    "?IsGreetingPlayer@ActorProcess@@QEBA_NXZ": {
+      "rva": 7295568,
+      "size": null
+    },
+    "?EndInterruptPackage@Actor@@QEAAX_N@Z": {
+      "rva": 6844544,
+      "size": null
+    },
+    "?CreateFollownoEscort@ActorProcess@@QEAAXPEAVActor@@_N1@Z": {
+      "rva": 7287664,
+      "size": null
+    },
+    "?ProcessGreet@ActorProcess@@QEAA_NPEAVActor@@PEAVTESTopic@@PEAVTESTopicInfo@@_N333@Z": {
+      "rva": 7249296,
+      "size": null
+    },
+    "?FirstResponse@DialogueItem@@QEAAXXZ": {
+      "rva": 6211408,
+      "size": null
+    },
+    "?RunResult@DialogueItem@@QEAAXW4TOPIC_INFO_RESULT_SCRIPT@@_N@Z": {
+      "rva": 6211504,
+      "size": null
+    },
+    "?g_subtitleManager21a05b0@@3PEAVSubtitleManager@@EA": {
+      "rva": 35259824,
+      "size": null
+    },
+    "?Function6f4030@ActorProcess@@QEBAPEBDXZ": {
+      "rva": 7290928,
+      "size": null
+    },
+    "?Function983e80@SubtitleManager@@QEAAXPEAVTESObjectREFR@@PEBD_N@Z": {
+      "rva": 9977472,
+      "size": null
+    },
+    "?Function300c60@TESObjectREFR@@QEAAXPEAVTESTopic@@@Z": {
+      "rva": 3148896,
+      "size": null
+    },
+    "?Function300c30@TESObjectREFR@@QEAAXPEAVDialogueItem@@@Z": {
+      "rva": 3148848,
+      "size": null
+    },
+    "?VoiceSoundFunction@TESObjectREFR@@QEAAXAEAVBSSoundHandle@@PEAVTESTopic@@PEAV1@PEAX@Z": {
+      "rva": 3014384,
+      "size": null
+    },
+    "?Function1e5f10@TESObjectREFR@@QEAAX_N@Z": {
+      "rva": 1990416,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SayForceGoodbyeGreetingToPlayer@TESObjectREFR@@QEAAXPEAVTESTopic@@_N@Z",
+        "rva": "0x2e0660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateDialogueItem@TESTopic@@QEAAPEAVDialogueItem@@PEAVTESObjectREFR@@0PEAVTESTopicInfo@@PEAV1@PEAX@Z",
+        "rva": "0x3ef230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerHandle3230774@@3V?$BSPointerHandle@VTESObjectREFR@@@@B",
+        "rva": "0x3230774",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsGreetingPlayer@ActorProcess@@QEBA_NXZ",
+        "rva": "0x6f5250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EndInterruptPackage@Actor@@QEAAX_N@Z",
+        "rva": "0x687080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateFollownoEscort@ActorProcess@@QEAAXPEAVActor@@_N1@Z",
+        "rva": "0x6f3370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessGreet@ActorProcess@@QEAA_NPEAVActor@@PEAVTESTopic@@PEAVTESTopicInfo@@_N333@Z",
+        "rva": "0x6e9d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FirstResponse@DialogueItem@@QEAAXXZ",
+        "rva": "0x5ec750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RunResult@DialogueItem@@QEAAXW4TOPIC_INFO_RESULT_SCRIPT@@_N@Z",
+        "rva": "0x5ec7b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_subtitleManager21a05b0@@3PEAVSubtitleManager@@EA",
+        "rva": "0x21a05b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6f4030@ActorProcess@@QEBAPEBDXZ",
+        "rva": "0x6f4030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function983e80@SubtitleManager@@QEAAXPEAVTESObjectREFR@@PEBD_N@Z",
+        "rva": "0x983e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function300c60@TESObjectREFR@@QEAAXPEAVTESTopic@@@Z",
+        "rva": "0x300c60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function300c30@TESObjectREFR@@QEAAXPEAVDialogueItem@@@Z",
+        "rva": "0x300c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VoiceSoundFunction@TESObjectREFR@@QEAAXAEAVBSSoundHandle@@PEAVTESTopic@@PEAV1@PEAX@Z",
+        "rva": "0x2dfef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1e5f10@TESObjectREFR@@QEAAX_N@Z",
+        "rva": "0x1e5f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c546baa8bf672515e5494122ddf3586eed1748e553fa4fcd26f0746ebcabd0e3.json",
+  "versions": [
+    {
+      "sha256": "c546baa8bf672515e5494122ddf3586eed1748e553fa4fcd26f0746ebcabd0e3",
+      "base": null,
+      "added": [
+        "__real@42c80000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitFollowers@BGSProcedureEscort@@QEBAXAEAVBGSProcessContext@@@Z",
+        "?GetProcessLevel@Actor@@QEAAHXZ",
+        "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z",
+        "?GetPackageThatIsRunning@ActorProcess@@QEAAPEAVTESPackage@@XZ",
+        "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?Begin@ObjectListIterInterface@@QEAA?AVIterator@1@XZ",
+        "?End@ObjectListIterInterface@@QEBA?AVConstIterator@1@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetActorHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?Function467e70@@YAIAEAUActorHandleArray@@AEBV?$BSPointerHandle@VActor@@@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?SetEscortingPlayer@ActorProcess@@QEAAX_N@Z",
+        "?sub_1404055A0@BGSProcedureEscort@@QEBAXPEAVActor@@0PEAVIPackageDataAIWorldLocationHandle@@PEAVTESPackage@@MM_N@Z",
+        "?SetTarget@ActorProcess@@QEAAXPEAVActor@@AEBV?$BSPointerHandle@VActor@@@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

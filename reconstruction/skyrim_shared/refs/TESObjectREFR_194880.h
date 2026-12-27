@@ -8,6 +8,8 @@
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units of references, with all bases, slots and the full size, the bases as the run-time type information of the image has them
 // TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last members lie 8 bytes further on in this build
 // Get3D1, Get3D2, GetBiped2, BipedAnim, GetFireNode, GetCurrent3D, AsProjectile, Projectile, NiAVObject, BSTSmartPointer, a_firstPerson, ObjectRefHandle, TESObjectREFR::FinishLoadGame, a_buf, CreateAnimNoteReceiver, GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateInDialogue, DialogueResponse, TESTopic, TESTopicInfo, a_response, a_unused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function300c30, Function300c60: GUESS(low)
 // GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, MoveRefToNewSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/actors/SceneActor.cpp calls the function UpdateScene, on a view of its own
@@ -36,10 +38,13 @@
 class Actor;
 class BSAnimNoteReceiver;
 class BipedAnim;
+class DialogueResponse;
 class NiAVObject;
 class Projectile;
 class TESAmmo;
 class TESObjectCELL;
+class TESTopic;
+class TESTopicInfo;
 class TESWorldSpace;
 class bhkWorldObject;
 struct BGSHavokSaveData;
@@ -76,7 +81,7 @@ public:
     virtual void Slot49();  // 49
     virtual void Slot4A();  // 4A
     virtual void Slot4B();  // 4B
-    virtual void Slot4C();  // 4C
+    virtual bool UpdateInDialogue(DialogueResponse* a_response, bool a_unused);  // 4C
     virtual void Slot4D();  // 4D
     virtual void Slot4E();  // 4E
     virtual void Slot4F();  // 4F
@@ -186,6 +191,8 @@ public:
     void            SetPositionBase(const NiPoint3& a_pos);                                  // callee at 0x2f0ef0
     void            MoveRefToNewSpace(TESObjectCELL* a_newCell, TESWorldSpace* a_newSpace);  // callee at 0x2f1e50
     void            SetCurrentSceneActionComplete(std::uint32_t a_stage);                    // callee at 0x2e6ab0
+    void            Function300c30(TESTopicInfo* a_topicInfo);                               // callee at 0x300c30
+    void            Function300c60(TESTopic* a_topic);                                       // callee at 0x300c60
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
