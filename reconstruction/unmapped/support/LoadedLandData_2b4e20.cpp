@@ -8,7 +8,7 @@
 // Adapted bodies: the emission helper follows DeleteLandData_2b6120 of unmapped/support/LoadedLandData_2b6120.cpp.
 #include "LoadedLandData_2b4e20.h"
 
-// emission helper, not compared: makes the compiler emit the destructor of the merged class.
+// emission helper, not compared: deletes the data with the destructor of the merged class.
 void DeleteLandData_2b4e20(LoadedLandData* a_data)
 {
     delete a_data;
