@@ -36,6 +36,7 @@ struct Sub_242ac0
 
     bool Lookup(const Key_242ac0* a_key, void** a_outHandle, std::uint32_t a_flags);
     std::uint32_t Load(std::uint32_t a_flags, void* a_handle, void* a_outBuf, std::uint32_t* a_outSize);
+    std::uint32_t LoadWithCount(std::uint32_t a_flags, void* a_handle, void* a_outBuf, std::uint32_t a_count, std::uint32_t* a_outSize);  // callee at 0x2474c0
 };
 
 struct Manager_242ac0
