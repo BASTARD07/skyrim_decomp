@@ -7,6 +7,7 @@
 // bhkWorld::unk0020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); longer here, up to the counter
 // bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkRigidBody.h
+// AttachConstraint, a_constraint: GUESS(low); the callee at 0x1049ef0 queues or attaches the constraint
 // bhkWorld::AttachAction: GUESS(low); the name the merged unmapped/support/bhkAction_10931e0.h gives this address
 // bhkWorld::Function104b6d0: GUESS(low); the merged unmapped/support/FreeFunction_104b6d0.h has it as a free function over its own view of the world
 // bhkWorld::refCount: GUESS(low); the name the merged unmapped/support/bhkWorld_104df60.h gives this member
@@ -152,6 +153,7 @@ public:
 class bhkWorld : public bhkSerializable
 {
 public:
+    void            AttachConstraint(hkReferencedObject* a_constraint);  // callee at 0x1049ef0
     void            AttachAction(void* a_action);  // callee at 0x104a040, presumably adds the action to the Havok world
     hkpWorldObject* Function104b6d0();             // callee at 0x104b6d0, returns the body the Havok world keeps at 0x38, by the reflection data its fixed one
 
