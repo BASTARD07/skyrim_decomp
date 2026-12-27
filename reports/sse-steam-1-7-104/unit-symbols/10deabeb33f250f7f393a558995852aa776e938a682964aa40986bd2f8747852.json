@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadCell@TES@@QEAA_NHHPEAVTESWorldSpace@@I@Z": {
+      "rva": 1704656,
+      "size": 259
+    },
+    "?GetOrCreateCell@TESWorldSpace@@QEAAPEAVTESObjectCELL@@HH@Z": {
+      "rva": 3199200,
+      "size": null
+    },
+    "?FinishAttach@TESObjectCELL@@QEAAX_N@Z": {
+      "rva": 2891616,
+      "size": null
+    },
+    "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ": {
+      "rva": 2870256,
+      "size": null
+    },
+    "?LoadLand@TESObjectLAND@@QEAA_N_N0@Z": {
+      "rva": 2806960,
+      "size": null
+    },
+    "?GetMinimumHeight@TESObjectLAND@@QEAAXPEAM@Z": {
+      "rva": 2820176,
+      "size": null
+    },
+    "?GetExteriorWaterHeight@TESObjectCELL@@QEBAMXZ": {
+      "rva": 2878976,
+      "size": null
+    },
+    "?BufferCell@TES@@QEAAXPEAVTESObjectCELL@@@Z": {
+      "rva": 1750112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadCell@TES@@QEAA_NHHPEAVTESWorldSpace@@I@Z",
+        "rva": "0x1a02d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOrCreateCell@TESWorldSpace@@QEAAPEAVTESObjectCELL@@HH@Z",
+        "rva": "0x30d0e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishAttach@TESObjectCELL@@QEAAX_N@Z",
+        "rva": "0x2c1f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
+        "rva": "0x2bcbf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadLand@TESObjectLAND@@QEAA_N_N0@Z",
+        "rva": "0x2ad4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMinimumHeight@TESObjectLAND@@QEAAXPEAM@Z",
+        "rva": "0x2b0850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExteriorWaterHeight@TESObjectCELL@@QEBAMXZ",
+        "rva": "0x2bee00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BufferCell@TES@@QEAAXPEAVTESObjectCELL@@@Z",
+        "rva": "0x1ab460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

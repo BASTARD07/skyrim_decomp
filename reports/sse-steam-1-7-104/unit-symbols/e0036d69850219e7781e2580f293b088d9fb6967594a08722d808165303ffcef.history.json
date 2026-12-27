@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0036d69850219e7781e2580f293b088d9fb6967594a08722d808165303ffcef.json",
+  "versions": [
+    {
+      "sha256": "e0036d69850219e7781e2580f293b088d9fb6967594a08722d808165303ffcef",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TESWaterForm@@QEAA@XZ",
+        "??0TESForm@@QEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??0Unk20d030@@QEAA@XZ",
+        "??0TESAttackDamageForm@@QEAA@XZ",
+        "??_7TESWaterForm@@6BTESForm@@@",
+        "??_7TESWaterForm@@6BTESFullName@@@",
+        "??_7TESWaterForm@@6BTESAttackDamageForm@@@",
+        "??0TESTexture@@QEAA@XZ",
+        "?Function305f40@WaterShaderData@@QEAAXXZ",
+        "?g_unk331c458@@3MB",
+        "?g_unk331c45c@@3MB",
+        "?g_unk331c460@@3MB",
+        "??1TESForm@@UEAA@XZ",
+        "??1TESFullName@@UEAA@XZ",
+        "??1TESAttackDamageForm@@UEAA@XZ",
+        "??1TESTexture@@UEAA@XZ",
+        "??1BaseFormComponent@@UEAA@XZ"
+      ]
+    }
+  ]
+}

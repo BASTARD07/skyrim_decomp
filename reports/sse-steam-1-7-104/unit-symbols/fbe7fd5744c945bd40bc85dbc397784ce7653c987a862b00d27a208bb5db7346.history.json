@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fbe7fd5744c945bd40bc85dbc397784ce7653c987a862b00d27a208bb5db7346.json",
+  "versions": [
+    {
+      "sha256": "fbe7fd5744c945bd40bc85dbc397784ce7653c987a862b00d27a208bb5db7346",
+      "base": null,
+      "added": [
+        "?GenerateFromPath@ID@BSResource@@QEAAXPEBD@Z",
+        "?GetRemapTable@BSResource@@YAPEBDXZ",
+        "?HashName@BSResource@@YAIAEAIPEBDI1@Z"
+      ]
+    }
+  ]
+}

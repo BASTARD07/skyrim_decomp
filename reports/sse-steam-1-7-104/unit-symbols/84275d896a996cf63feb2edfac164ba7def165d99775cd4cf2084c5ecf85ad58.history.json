@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84275d896a996cf63feb2edfac164ba7def165d99775cd4cf2084c5ecf85ad58.json",
+  "versions": [
+    {
+      "sha256": "84275d896a996cf63feb2edfac164ba7def165d99775cd4cf2084c5ecf85ad58",
+      "base": null,
+      "added": [
+        "??1GFxMovieBindProcess@@UEAA@XZ",
+        "??_7GFxMovieBindProcess@@6B@",
+        "?AddRef@GRefCountImpl@@QEAAXXZ",
+        "?Lock@BindMutex@@QEAAXXZ",
+        "?NotifyAll@BindWaitCondition@@QEAAXXZ",
+        "?Unlock@BindMutex@@QEAAXXZ",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "??1GFxLoaderTask@@UEAA@XZ"
+      ]
+    }
+  ]
+}
