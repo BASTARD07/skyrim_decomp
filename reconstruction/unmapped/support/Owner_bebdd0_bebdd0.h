@@ -2,18 +2,17 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Item_bebdd0, ItemArray_bebdd0, Owner_bebdd0: GUESS(low) STANDIN
-// unk00, unk08, static_assert, BSTArrayHeapAllocator, BSTArrayBase, Clear, item, data, count, size, i, Free, items, unk18, unk20, BSTSmartPointer, CountedObject, unk28, Reset: GUESS(low)
+// BSFixedString, name, unk08, static_assert, BSTArrayHeapAllocator, BSTArrayBase, Clear, item, data, count, size, i, Free, items, unk18, unk20, BSTSmartPointer, CountedObject, unk28, Reset: GUESS(low)
 #pragma once
 
+#include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSTArray.h"
 #include "../../bscore/BSTSmartPointer.h"
 
-// An entry that begins with a counted text.
+// A text and something that belongs to it.
 struct Item_bebdd0
 {
-    ~Item_bebdd0();  // callee at 0xeb1100
-
-    std::uint64_t unk00;  // 00
+    BSFixedString name;   // 00
     std::uint64_t unk08;  // 08
 };
 static_assert(sizeof(Item_bebdd0) == 0x10, "Item_bebdd0 size");
@@ -39,6 +38,7 @@ public:
     }
 };
 
+// The owner of the entries and of one shared object; which class it is is not known.
 class Owner_bebdd0
 {
 public:

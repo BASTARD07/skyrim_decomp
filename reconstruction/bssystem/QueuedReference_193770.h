@@ -8,12 +8,15 @@
 // QueuedModel, QueuedReference, TESModelDB, TESQueuedHandles, BSModelDB::QueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // GetRefHandle, BackgroundClone, DoRequestHandles, CreateAnimationGraph, PopulateProjectToLoadArray, QueueModels, UseDistant3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hRef, spCloned3D, uiModelHandleIndex, aspHolder, arRef, apObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kNoModel, Unk14 to Unk19, unk8C, unk90, unk2C4, unk2D0, unk2D8: GUESS(low)
+// ProjectToLoadA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged QueuedReference_194880.h
+// BSStaticStringT: from bscore/BSStaticStringT_2fc9e0.h, labelled there
+// kNoModel, Unk14 to Unk19, a_ref, a_priority, unk8C, unk2C4, unk2D0, unk2D8: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 #include "../bscore/AutoMemContext.h"
+#include "../bscore/BSStaticStringT_2fc9e0.h"
 #include "../gamebryo/nimain/NiAVObject_193770.h"
 #include "../skyrim_shared/refs/TESObjectREFR_180a90.h"
 #include "../bsmain/TaskQueueInterface_65b1f0.h"
@@ -54,18 +57,6 @@ protected:
 };
 static_assert(sizeof(QueuedModel) == 0x90, "QueuedModel size");
 
-// guess: the name of an animation project that has to be loaded. The merged QueuedReference_194880.h has a text of 260 characters here;
-// the merged IAnimationGraphManagerLoadingTask_555dc0.h has the class as Element19aa10, with a destructor only.
-class AnimationProject
-{
-public:
-    AnimationProject();   // callee at 0x19a060
-    ~AnimationProject();  // callee at 0x19aa10
-
-    std::uint64_t unk00[35];  // 00
-};
-static_assert(sizeof(AnimationProject) == 0x118, "AnimationProject size");
-
 // A reference whose model is loaded in the background.
 class QueuedReference : public QueuedModel
 {
@@ -89,7 +80,7 @@ protected:
     void CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHolder);                      // callee at 0x194880
     bool PopulateProjectToLoadArray(const TESObjectREFR& arRef, const NiAVObject* apObject);  // callee at 0x1942d0
 
-    AnimationProject      projects[2];         // 090
+    BSStaticStringT<260>  ProjectToLoadA[2];   // 090
     ObjectRefHandle       hRef;                // 2C0
     std::uint32_t         unk2C4;              // 2C4
     NiPointer<NiAVObject> spCloned3D;          // 2C8

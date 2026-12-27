@@ -6,7 +6,7 @@
 // 0x62b820 SaveEntryArray62b820::SaveEntryArray62b820
 #include "SaveEntryArray62b820_62b820.h"
 
-// Makes the room first; without memory the array stays empty.
+// Leaves the work to the base class.
 SaveEntryArray62b820::SaveEntryArray62b820(std::uint32_t a_capacity, std::uint32_t a_size) : SaveEntryArrayBase62b820(a_capacity, a_size)
 {
 }

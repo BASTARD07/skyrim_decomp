@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Entry_beb520, SharedTable_beb520, EntryHandle_beb520, Loaderbeb520: GUESS(low) STANDIN
-// Sleep, a_milliseconds, ProbeKey, kStateMask, kReady, kFailed, state, static_assert, offsetof, g_tombstone20c5a50, ProbeTable, kReaderMask, kShortWaits, LockForReading, waits, seen, lock, acquired, readers, _InterlockedCompareExchange, Unlock, _mm_mfence, _InterlockedDecrement, FindReady, a_key, unk10, hitCount, unk18, result, slot, Functionbc93d0, entry, tag, Value, _InterlockedIncrement, Find, a_handle, unk000, table, found, old, Functionbc8780, Entrybc8780: GUESS(low)
+// Sleep, a_milliseconds, ProbeKey, kStateMask, kReady, kFailed, state, static_assert, offsetof, g_tombstone20c5a50, ProbeTable, kReaderMask, kShortWaits, Unlock, _mm_mfence, _InterlockedDecrement, lock, FindReady, a_key, unk10, hitCount, unk18, waits, seen, result, acquired, readers, _InterlockedCompareExchange, slot, Functionbc93d0, entry, tag, Value, _InterlockedIncrement, Find, a_handle, unk000, table, found, old, Functionbc8780, Entrybc8780: GUESS(low)
 #pragma once
 
 #include "FreeFunction_bc93d0.h"
@@ -34,28 +34,7 @@ public:
     static constexpr std::uint32_t kReaderMask = 0x7FFFFFFF;
     static constexpr std::uint32_t kShortWaits = 10000;
 
-    // Adds a reader; waits while a writer has the table.
-    void LockForReading()
-    {
-        std::uint32_t waits = 0;
-        std::uint32_t seen = static_cast<std::uint32_t>(lock);
-        bool          acquired = false;
-        while (!acquired) {
-            const std::uint32_t readers = seen & kReaderMask;
-            // Readers on other threads change the number too.
-            seen = static_cast<std::uint32_t>(_InterlockedCompareExchange(&lock, static_cast<long>(readers + 1), static_cast<long>(readers)));
-            if (seen == readers) {
-                acquired = true;
-            } else if (waits < kShortWaits) {
-                ++waits;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-    }
-
-    // Takes the reader away again.
+    // Takes a reader away again.
     void Unlock()
     {
         // The reads of the table come before the number changes.
@@ -76,10 +55,11 @@ static_assert(offsetof(SharedTable_beb520, lock) == 0x1C, "SharedTable_beb520::l
 
 inline Entry_beb520* SharedTable_beb520::FindReady(const ProbeKey& a_key)
 {
+    // Adds a reader, and waits while a writer has the table.
     std::uint32_t waits = 0;
     std::uint32_t seen = static_cast<std::uint32_t>(lock);
     Entry_beb520* result = nullptr;
-    bool acquired = false;
+    bool          acquired = false;
     while (!acquired) {
         const std::uint32_t readers = seen & kReaderMask;
         // Readers on other threads change the number too.
@@ -93,6 +73,7 @@ inline Entry_beb520* SharedTable_beb520::FindReady(const ProbeKey& a_key)
             Sleep(1);
         }
     }
+
     ProbeKey** const slot = Functionbc93d0(this, &a_key, &g_tombstone20c5a50);
     if (slot) {
         Entry_beb520* const entry = static_cast<Entry_beb520*>(*slot);

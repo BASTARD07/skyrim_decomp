@@ -16,12 +16,13 @@ extern const char g_value1aed6dc[];    // data at 0x1aed6dc
 extern const char g_name1af2d08[];     // data at 0x1af2d08
 extern const char g_separator1b0fde6;  // data at 0x1b0fde6
 
-// What the caller asks for. It starts like the parameters of the other list requests, whose merged view has 0x160 unnamed bytes there.
+// What the caller asks for. The merged ContentsParams1360ce0 (bssystem/CollectionContentsRequest1360ce0.h) has the same start for
+// another request, with other values after it.
 struct ListParams136a5e0
 {
     std::uint8_t                unk000[0x160];  // 000
-    bool                        fromGame;       // 160
-    RangeList<std::uint64_t, 1> platforms;      // 168
+    bool                        fromGame;       // 160, guess: from the value it puts into the address
+    RangeList<std::uint64_t, 1> platforms;  // 168
 };
 static_assert(offsetof(ListParams136a5e0, platforms) == 0x168, "ListParams136a5e0::platforms offset");
 

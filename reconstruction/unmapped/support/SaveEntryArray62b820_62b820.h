@@ -10,7 +10,8 @@
 
 #include <new>
 
-// The memory of an array.
+// The memory of an array. The merged BSTArrayHeapAllocator and BSTArrayBase (bscore/BSTArray_ce0a20.h) are not used for this array, because
+// InitialReserve gives back a number there; here only the lowest byte of the answer is tested.
 class HeapStorage62b820
 {
 public:
@@ -34,11 +35,11 @@ public:
     std::uint32_t size;  // 00
 };
 
-// The array of the descriptions of the saves.
+// An array of the descriptions of saves.
 class SaveEntryArrayBase62b820 : public HeapStorage62b820, public ElementCount62b820
 {
 public:
-    // Makes the room and then the entries.
+    // Makes the room and then the entries; without memory the array stays empty.
     SaveEntryArrayBase62b820(std::uint32_t a_capacity, std::uint32_t a_size)
     {
         size = 0;
@@ -53,11 +54,15 @@ public:
         }
     }
 
+private:
+    // Makes the first room; false without memory.
     bool Reserve(std::uint32_t a_count)
     {
         return InitialReserve(array_reserve::BSTArrayAllocatorFunctor<HeapStorage62b820>(*this), a_count, sizeof(BSSaveDataSystemUtility::Entry));
     }
 };
+
+// The class whose constructor the image keeps as a function; it adds nothing.
 class SaveEntryArray62b820 : public SaveEntryArrayBase62b820
 {
 public:

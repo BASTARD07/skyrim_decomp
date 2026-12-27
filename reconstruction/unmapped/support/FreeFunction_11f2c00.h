@@ -2,13 +2,12 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // QueueGuard_11f2c00: GUESS(low) STANDIN
-// CopyOut2, Item_11f2cc0, a_dst, a_src, Erase2, SmallArr_11f2cc0, a_arr, a_index, a_count, Acquire1b4d80, SpinLock_11f2cc0, a_lock, a_pauses, lock, Unlock, TakeFirst, a_items, a_out, first, cap00, inline08, heap08, Erase_11f81d0, Function11f2c00, Queue_11f2cc0, a_queue, guard, lock28, found, arr08, size18: GUESS(low)
+// Acquire1b4d80, SpinLock_11f2cc0, a_lock, a_pauses, lock, Unlock, TakeFirst, SmallArr_11f2cc0, a_items, Item_11f2cc0, a_out, first, cap00, inline08, heap08, CopyOut_11f2a40, Erase_11f81d0, Function11f2c00, Queue_11f2cc0, a_queue, guard, lock28, found, arr08, size18: GUESS(low)
 #pragma once
 
 #include "FreeFunction_11f2cc0.h"
 
-void CopyOut2(Item_11f2cc0* a_dst, const Item_11f2cc0* a_src) noexcept;
-void Erase2(SmallArr_11f2cc0* a_arr, std::uint32_t a_index, std::uint32_t a_count) noexcept;
+// noexcept: the exception data of the compared function has no state for this call either; the merged TESObjectCELL_2c1720.h has it so too
 void Acquire1b4d80(SpinLock_11f2cc0* a_lock, std::uint32_t a_pauses) noexcept;  // callee at 0x1b4d80
 
 // Holds the lock of the queue while it lives.
@@ -31,7 +30,7 @@ private:
 inline void TakeFirst(SmallArr_11f2cc0& a_items, Item_11f2cc0* a_out)
 {
     const Item_11f2cc0* const first = (static_cast<std::int32_t>(a_items.cap00) < 0) ? a_items.inline08 : a_items.heap08;
-    CopyOut2(a_out, first);
+    CopyOut_11f2a40(a_out, first);
     Erase_11f81d0(&a_items, 0, 1);
 }
 

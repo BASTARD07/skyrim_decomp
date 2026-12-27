@@ -6,16 +6,16 @@
 // 0x6e58a0 Function6e58a0
 #include "FreeFunction_6e58a0.h"
 
-// Lets the script machine queue its jobs on their job list, then submits the list, finishes it and clears it.
+// Lets the script machine put its jobs on their job list, then submits the list, finishes it and clears it.
 void Function6e58a0(void*)
 {
-    g_scriptSystem21a36e0->Function9d8520(0.5f);
-    ScriptMachinePtr_6e58a0 machine;
-    machine = g_scriptSystem21a36e0->machine;
+    g_21a36e0->Function9d8520(0.5f);
+    BSTSmartPointer<BSScript::IVirtualMachine> machine;
+    machine = g_21a36e0->impl;
     JobList* const list = GetJobListByIndex(kScriptJobList);
     {
         JobScope scope(list);
-        machine.machine->QueueJobs(list);
+        machine->TasksToJobs(*list);
     }
     list->Submit(nullptr, false);
     list->Finish();
