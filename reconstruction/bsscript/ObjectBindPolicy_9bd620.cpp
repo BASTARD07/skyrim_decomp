@@ -106,19 +106,19 @@ BSContainer::ForEachResult GameScript::ConvertPropertyFunctor::operator()(const 
 {
     if (arValue.eDiffType != BSScript::BoundScript::DIFF_DELETE) {
         BSScript::PropertyTypeInfo propType = pObjType->GetProperty(arName, true);
-        if (propType.kType.GetRawType() == BSScript::TypeInfo::NONE) {
+        if (propType.GetType().GetRawType() == BSScript::TypeInfo::NONE) {
             BSTSmartPointer<BSScript::ObjectTypeInfo> pParent;
             pParent = pObjType->QParent();
-            while (pParent.GetPtr() && propType.kType.GetRawType() == BSScript::TypeInfo::NONE) {
+            while (pParent.GetPtr() && propType.GetType().GetRawType() == BSScript::TypeInfo::NONE) {
                 propType = pParent->GetProperty(arName, true);
                 pParent = pParent->QParent();
             }
         }
 
         AutoMemContext memContext(MC_VM_OBJECT);
-        if (propType.kType.GetRawType() != BSScript::TypeInfo::NONE) {
-            if (propType.kType.GetRawType() == arValue.eType) {
-                if (propType.kType.IsArray()) {
+        if (propType.GetType().GetRawType() != BSScript::TypeInfo::NONE) {
+            if (propType.GetType().GetRawType() == arValue.eType) {
+                if (propType.GetType().IsArray()) {
                     BSScrapArray<BSScript::BoundScript::SimpleValue> elements;
                     arValue.AsArray(elements);
                     BSTSmartPointer<BSScript::Array> spArray;
@@ -129,7 +129,7 @@ BSContainer::ForEachResult GameScript::ConvertPropertyFunctor::operator()(const 
                                 (*spArray.GetPtr())[uiElement] = element;
                             }
                         }
-                        BSScript::Variable newVar(propType.kType);
+                        BSScript::Variable newVar(propType.GetType());
                         newVar.SetArray(spArray);
                         rTargetMap.SetAt(arName, newVar);
                     } else {
@@ -141,7 +141,7 @@ BSContainer::ForEachResult GameScript::ConvertPropertyFunctor::operator()(const 
                     }
                 } else {
                     BSScript::Variable newVar;
-                    if (ConvertSimpleValueToVar(arValue, propType.kType.GetObjectType(), arName, false, newVar)) {
+                    if (ConvertSimpleValueToVar(arValue, propType.GetType().GetObjectType(), arName, false, newVar)) {
                         rTargetMap.SetAt(arName, newVar);
                     }
                 }

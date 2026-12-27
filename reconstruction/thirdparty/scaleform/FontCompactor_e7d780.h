@@ -6,6 +6,8 @@
 // kPageMask, kEmpty, kMaxEdgeBytes, EntryType, g_edgeSizes1a3df20, unk<offset>: GUESS(low); names chosen here
 // AcquireDataPtr, AllocatePage, FindIndex, FindIndexCore: GUESS(low); the names of the sibling, written with a capital here
 // pBytes, uiHash, pEntry, uiIndex, iIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Shift, PoolGrowth, Elem, Hasher, Storage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// apPlace, arValue, auiIndex, uiPage, auiPage, apBuffer, auiSize, auiSeed, arData, arKey, auiHashValue, uiHashValue, auiPos, apData, uiCount, auiChar1, auiChar2, aiAdjustment, arCmpPath, auiCmpPos: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424276b0.cpp:17 holds the same helper as ConstructorPOD::Construct (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420a0000_0_o2.cpp:30 holds the same helper as HashSet::Get (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420a0000_0_o2.cpp:37 holds the same helper as HashSet::E (found by the origin check; CC0-1.0)

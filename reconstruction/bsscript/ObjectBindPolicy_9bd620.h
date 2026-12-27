@@ -289,8 +289,9 @@ public:
     // Puts the value under the key, whether the key is new or not.
     bool SetAt(const key_type& arKey, const mapped_type& arValue, const NoOpPreviousValueFunctor& arFunctor = NoOpPreviousValueFunctor());  // external: 0x9bf8f0
 
-    // Runs before an entry goes away.
-    // noexcept: the exception data of the target function gives this call no state of its own
+    // Runs before an entry goes away; it does nothing.
+    // noexcept: the function at 0x9c1390 is empty (merged as unmapped/leaves/Leaf9c1390), so it cannot throw, and the target's exception data has
+    // no entry at this call. Declared the same way in the merged bsscript/ScrapVariableTable9bffc0.h.
     static void DiscardEntry(const key_type& arKey, mapped_type& arValue) noexcept;  // external: 0x9c1390
 
     std::uint32_t unk00;      // 00
@@ -510,7 +511,7 @@ namespace BSScript
         ObjectTypeInfo* GetObjectType() const { return IsComplex() && !IsArray() ? uData.pComplexTypeInfo : nullptr; }
 
         // The script that the elements of the array are instances of.
-        // NOTE: original quirk: for an array of a simple type this gives the number of the type as an address; it is used only for a saved object.
+        // NOTE: original quirk: for an array of a simple type this gives the number of the type, without its low bit, as an address; it is used only for a saved object.
         ObjectTypeInfo* GetElementObjectType() const { return IsArray() ? reinterpret_cast<ObjectTypeInfo*>(uData.uiAddress & ~kObjectArrayFlag) : nullptr; }
 
         union
@@ -538,10 +539,10 @@ namespace BSScript
     class PropertyTypeInfo
     {
     public:
-        BSFixedString sParentObjName;            // 00
-        BSFixedString sPropertyName;             // 08
         TypeInfo GetType() const { return kType; }
 
+        BSFixedString sParentObjName;            // 00
+        BSFixedString sPropertyName;             // 08
         TypeInfo kType;                          // 10
         std::uint32_t uiPermissions;             // 18
         BSTSmartPointer<IFunction> spGetFunction;  // 20
@@ -618,7 +619,7 @@ namespace BSScript
             memcpy(&uiBits, &afValue, sizeof(uiBits));
             return uiBits;
         }
-        static Variable FromFloat(const float& afValue)
+        static Variable FromFloat(float afValue)
         {
             Variable result(TypeInfo{TypeInfo::FLOAT});
             result.uiValue = GetBits(afValue);
@@ -836,7 +837,7 @@ namespace GameScript
 
         BSContainer::ForEachResult operator()(const BSFixedString& arName, const BSScript::BoundScript::SimpleValue& arValue);  // compared: 0x9c02d0
 
-        // Makes a script value of the type of the property; false when the saved value does not fit.
+        // Makes a script value of a saved one; false when the script instance of a saved object can be neither found nor made.
         bool ConvertSimpleValueToVar(const BSScript::BoundScript::SimpleValue& arValue, BSScript::ObjectTypeInfo* apObjType, const BSFixedString& arName, bool abArrayElement,
                                      BSScript::Variable& arVar);  // compared: 0x9c0dc0
 

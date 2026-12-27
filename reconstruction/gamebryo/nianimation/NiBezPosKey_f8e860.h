@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiPoint3, NiAnimationKey, KeyType and its values, OkayToInsert, GetTime, m_fTime, NiPosKey, GetPos, GenInterpDefault, m_Pos, NiInterpScalar, AdjustBezier, NiMemcpy, NiBezPosKey, GetInTan, GetOutTan, SetInTan, SetOutTan, Insert, FillDerivedVals, m_InTan, m_OutTan, m_A, m_B: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_zeroPoint331c458: GUESS(low); names chosen here
+// arOther, NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// auiSize, afTime, apKeys, auiNumKeys, aruiInsertAt, aucSize, aeType, apDest, apSrc, auiBytes, afLastValue, afLastTime, arfLastOut, afNextValue, afNextTime, arfNextIn, afNewTime, afNewValue, arfNewIn, arfNewOut, arInTan, arOutTan, arpKeys, aruiNumKeys: GUESS(low); names chosen here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_e_f4.cpp:166 holds the same helper as NiMemcpy (found by the origin check; CC0-1.0)
@@ -17,6 +19,7 @@
 
 #include "bscore/MemoryManager.h"
 
+// Arrays come from the memory manager of the game.
 inline void* operator new[](std::size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 class NiPoint3

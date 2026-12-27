@@ -6,6 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_7_f4.cpp:12
 // Adapted bodies: NiControllerSequence::SortByBlendInterpolator, IDTag::operator= and NiPointer, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // kTempItem, kTempIDTag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// pkBlendInterp, uiEarlier: GUESS(low); names chosen here
 #include "NiControllerSequence_f594b0.h"
 
 // Sorts the tracks and their names by the address of the blend interpolator, the lowest first.

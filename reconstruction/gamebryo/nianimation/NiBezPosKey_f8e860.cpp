@@ -8,6 +8,7 @@
 // uiInsertAt, lastValue, nextValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // position: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pOldKeys, pNewKeys, pNewKey, pLastKey, lastOut, newValue, newIn, newOut, pNextKey, nextIn: GUESS(low); names chosen here
+// fLastTime, fNewTime, fNextTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "NiBezPosKey_f8e860.h"
 
 // Adds a key where the path already is at a time, so that the path keeps its shape, and makes the array one longer for it.
@@ -20,6 +21,7 @@ bool NiBezPosKey::Insert(float afTime, NiAnimationKey*& arpKeys, std::uint32_t& 
         NiBezPosKey* pNewKeys = new NiBezPosKey[aruiNumKeys + 1];
         memcpy(pNewKeys, pOldKeys, uiInsertAt * sizeof(NiBezPosKey));
         if (aruiNumKeys > uiInsertAt) {
+            // The keys behind the new one; their size is worked out in 32 bits, which is what NiMemcpy takes.
             NiMemcpy(&pNewKeys[uiInsertAt + 1], &pOldKeys[uiInsertAt], (aruiNumKeys - uiInsertAt) * sizeof(NiBezPosKey));
         }
 
