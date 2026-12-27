@@ -13,9 +13,7 @@
 // kText_1980518: GUESS(low); the name of the movie function that is called
 // Actor, ActorValue, ACTOR_VALUE_MODIFIER, FxDelegate, FxResponseArgs, GFxMovieView, GFxValue, TESNPC, Add, GetActorValue, GetActorValueModifier, GetLevel, GetReferenceName, Invoke, SetString, kDamage, kHealth, kMagicka, kStamina: from the included headers, labelled there
 // Adapted bodies: none
-// race: from skyrim_shared/actors/Actor_3308c0.h, labelled there
-// PlayerSkills, PlayerSkills::Function78dc60: from PlayerSkills_78dc10.h, labelled there
-// BGSPerk, BSTArray, TESFullName, TESFullName::GetFullName: from skyrim_shared/perks/BGSPerk.h, labelled there
+// race: from skyrim_shared/actors/Actor_3308c0.h, labelled there; PlayerSkills, PlayerSkills::Function78dc60: from unmapped/support/PlayerSkills_78dc10.h, labelled there; BGSPerk, BSTArray, TESFullName, TESFullName::GetFullName: from skyrim_shared/perks/BGSPerk.h, labelled there
 #pragma once
 
 #include <cstddef>

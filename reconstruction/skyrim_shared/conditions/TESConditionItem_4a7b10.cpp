@@ -7,7 +7,7 @@
 // Adapted bodies: TESConditionItem::IsTrue, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11 (CC0-1.0)
 #include "TESConditionItem_4a7b10.h"
 
-// Finds the reference that is asked and the two parameters, asks, and compares the answer.
+// Whether the condition holds for what it is asked with: finds the reference that is asked and the two parameters, asks, and compares the answer.
 bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
 {
     bool   isTrue = false;
