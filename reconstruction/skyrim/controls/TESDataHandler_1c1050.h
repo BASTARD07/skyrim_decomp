@@ -71,11 +71,7 @@
 // pad00, pad08, capacity, free, sentinel, allocatorPad00, entries, size, pad0C, unk48, HasHandle, CreateHandle: GUESS(low)
 // BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // T, a_position, a_item, index, a_size, a_index, a_rhs, a_ptr, a_other, old, get, GetSmartPointer, i: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap: from bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap, BSFixedString, NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/BSFixedString.h, skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
