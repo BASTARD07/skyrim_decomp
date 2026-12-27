@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Allocator_c127c0, Unk_00, Unk_01, Unk_02, BufAlloc, BufFree, gHeapAllocator_c127c0, gTempAllocator_c127c0, AllocTemp_c127c0, FreeTemp_c127c0, IntArray_c127c0, Reserve_c127c0, UnionFind_c127c0, SortByGroup, data, size, capacityAndFlags, parents00, numNodes08: GUESS(low)
+// MoveLargestGroupFirst, a_sizes: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -42,6 +43,8 @@ void Reserve_c127c0(Allocator_c127c0& a_alloc, IntArray_c127c0* a_array, std::in
 
 struct UnionFind_c127c0
 {
+    std::int32_t MoveLargestGroupFirst(IntArray_c127c0& a_sizes);
+
     // Writes node indices grouped by their assigned union-find component.
     void SortByGroup(const IntArray_c127c0& a_groupSizes, IntArray_c127c0& a_outSorted);
 
