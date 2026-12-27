@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <vector>
 
-#include "Element12ea460.h"  // the unit's own header: the vector class and its allocator
+#include "Element12ea460.h"
 #include "../../std/StdVector12dba20.h"
 
 // The item is StdVector12dba20, the element of the merged vector unit: it has the same size, and the same functions move and

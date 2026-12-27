@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the Fallout 4 sibling (f4_decomp) bodies named below; through the included headers, community declarations and sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the Fallout 4 sibling (f4_decomp) bodies named below; labelled declarations through skyrim/ai/BGSProcedureUseMagicExecState.h and skyrim/ai/BGSProcessContext.h).
 // Code origin: the low-level branch follows the opened Fallout 4 sibling body; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_c_o2.cpp:134 BGSProcedureUseMagic::ProcessLow (CC0-1.0)
@@ -6,6 +6,10 @@
 // CI hash: 0x48efa0 ?Process@BGSProcedureUseMagic@@UEAAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: ProcessLow of the sibling, which the image has inside Process
 // actor, state, location: GUESS(low)
+// ProcessLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSProcedureUseMagicExecState, IAIWorldLocation, pLocation: from skyrim/ai/BGSProcedureUseMagicExecState.h, labelled there
+// Actor, BGSProcessContext, GetActor, GetProcessLevel, IAIWorldLocation, IsInSameSpaceAs, IsValid, MoveTo, SetNodeFailed, currentProcess, rExecState: from skyrim/ai/BGSProcessContext.h, labelled there
+// a_context: GUESS(low)
 #include "BGSProcedureUseMagic_48efa0.h"
 #include "BGSProcedureUseMagicExecState.h"
 #include "BGSProcessContext.h"

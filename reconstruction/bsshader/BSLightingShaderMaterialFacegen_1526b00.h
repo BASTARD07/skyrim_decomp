@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the F3 sibling is cited only as a resemblance note and was not opened)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the executable's run-time type information; the Fallout 3 (f3_decomp) and Fallout 4 (f4_decomp) siblings are cited only in resemblance notes and were not opened)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,6 +12,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp resembles NiPointer::~NiPointer (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp resembles NiRefObject::DecRefCount (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp resembles NiRefObject::IncRefCount (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// _ptr: GUESS(low)
 #pragma once
 
 #include <cstddef>

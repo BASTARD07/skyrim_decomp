@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; bodies of the Fallout 4 sibling (f4_decomp); through the included headers, community declarations and sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; labelled declarations through skyrim/ai/BGSProcedureUseWeapon.h).
 // Code origin: original; the class is declared in the included header.
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureUseWeapon: EXE_RTTI; declared in BGSProcedureUseWeapon.h

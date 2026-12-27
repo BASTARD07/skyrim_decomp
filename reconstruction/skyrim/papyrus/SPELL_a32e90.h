@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor and queueing shape follows the merged unit skyrim/papyrus/ObjectReference_a44940.h
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the Fallout 4 sibling (f4_decomp) is cited only in resemblance notes and was not opened; labelled declarations through bscore/MemoryManager.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; the functor and queueing are written like the merged unit skyrim/papyrus/ObjectReference_a44940.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::SPELL::Cast, papyrus::SPELL::RemoteCast: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimScript::CastFunctor: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace inside SkyrimScript
@@ -13,6 +13,8 @@
 // refCount, SkyrimScript::CastFunctor::spell, SkyrimScript::CastFunctor::source, SkyrimScript::CastFunctor::target, SkyrimScript::CastFunctor::blameActor, SkyrimScript::CastFunctor::vm, BSTSmartPointer::ptr, value, a_bytes, a_stackID, a_spell, a_source, a_target, a_blameActor, a_blame, a_vm, a_stackId, sourceHandle, targetHandle, functor: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140800000_e_f4.cpp resembles BSTSmartPointer::~BSTSmartPointer (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// SPELL: GUESS(low)
 #pragma once
 
 #include <cstddef>
