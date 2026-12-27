@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; bscore/BSPointerHandleManagerInterface.h and gamebryo/nimain/NiPointer.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the classes of the game world come from the included header.
+// Code origin: original; one static object for each function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none written here; the included header names its own.
 // TESObjectREFR, DecRefCount: from bscore/BSPointerHandleManagerInterface.h, labelled there

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the counted pointer of the included merged header).
+// Source exposure: mixed (the pinned image listing; community declarations; the counted pointer of the included merged header; gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h, labelled there).
 // Code origin: explicit instantiation of the member in NiTObjectArray_ee3760.h, written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

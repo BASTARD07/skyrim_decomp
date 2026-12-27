@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTObjectArray_ee3760, RemoveAt, a_index, element, Elementee3760, Elementeecad0, Elementf53ca0, Elementfe1e70: GUESS(low); our names; the array has the layout of the engine's object arrays
 // NiPointer, NiRefObject: from gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h, labelled there
-// _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none.
 #pragma once
 

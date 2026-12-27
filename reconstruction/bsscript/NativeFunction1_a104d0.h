@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Actor, BGSLocation, TESFaction, TESObjectREFR: EXE_RTTI; the template arguments of the owning classes, as their RTTI records them
 // Adapted bodies: none in this file. Shared headers retain their own origin labels.
+// BSScript, NativeFunction1: from NativeFunction1.h, labelled there
 #pragma once
 
 #include "NativeFunction1.h"

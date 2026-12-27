@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community and sibling declarations through the included header).
+// Source exposure: mixed (the pinned image listing; unmapped/support/FreeFunction_582c40.h, labelled there).
 // Code origin: original; one static array for each function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

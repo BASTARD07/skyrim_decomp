@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of the included merged header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of the included merged header; bshavok/hkAabbTreeQueryUtils.h, labelled there).
 // Code origin: explicit instantiation of the constructors in hkAabbTreeQueryUtils.h, written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

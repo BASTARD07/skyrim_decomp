@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through NativeFunctionBase.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through NativeFunctionBase.h; NativeFunction1.h, NativeFunctionValues.h, Actor_a0d920.h, BGSLocation_a187e0.h, TESFaction_a365d0.h and TESObjectREFR_a56b20.h, labelled there).
 // Code origin: explicit instantiation of the dispatcher template, written from the pinned image listing on the community declarations in NativeFunctionBase.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverLocation: EXE_RTTI
 // MakeZeroPoint814900, point: GUESS(low)
-// CombatCoverSource814900, CombatCover_814900, g_pointOrigin331c458, kCoverFlag1, kCoverFlag2: from skyrim/ai/combat/CombatCoverLocation_816230.h, labelled there
+// SetFlag, cover, flags, unk68, unk6C, unk78, unk84, unk90, unk98, CombatCoverSource814900, CombatCover_814900, g_pointOrigin331c458, kCoverFlag1, kCoverFlag2: from skyrim/ai/combat/CombatCoverLocation_816230.h, labelled there
 #pragma once
 
 #include "CombatCoverLocation_816230.h"
