@@ -9,7 +9,8 @@
 #include "Inventory3DManager_93e9d0.h"
 
 // Scales the display model to the view (by its bound radius when that mode is on, by its own scale
-// data, and down for wide screens), then places it at the base position, centred on its bound.
+// data, and down for wide screens), then places it at the base position. In the bound radius mode the
+// model is centred there on its bound.
 void Inventory3DManager::FitDisplayModel(const NiPointer<NiAVObject>& model, float boundRadius)
 {
     const auto* scaleData = static_cast<const BSInvMarker*>(model->GetExtraData(g_invMarkerName332fe68));
