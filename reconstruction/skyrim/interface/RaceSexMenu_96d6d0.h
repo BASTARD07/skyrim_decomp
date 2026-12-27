@@ -1,13 +1,16 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: from the pinned image listing; the declarations and the bodies named on the next line follow merged headers
-// Adapted bodies: the tint lookup of TESRace at 0x973930, from the merged unmapped/support/TESRace_973930.cpp (CC0-1.0), with the community member names; RaceMenuArray::Iterator, from BSTArrayIterator in the merged bscore/BSTArray_ce0a20.h, compared by value like the iterator in the merged bscore/BSTArray_301750.h; RaceMenuArray::Clear, from the destructor in the merged bscore/OwningArray5b6ed0.h
+// Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h) and RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fce50.cpp:874 resembles Iterator::operator* (CC0-1.0, not opened while drafting; short helper, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b19c80.cpp:163 resembles Iterator::operator++ (CC0-1.0, not opened while drafting; short helper, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:446 resembles TESRace::GetHairColors (CC0-1.0, not opened while drafting; short helper, nothing adapted)
 // RaceSexMenu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged partial views (unmapped/support/RaceSexMenu_96c230.h, RaceSexMenu_96c340.h, RaceSexMenu_96c830.h, RaceSexMenu_96cbd0.h, RaceSexMenu_96cf10.h) have neither the base class with the movie nor arrays that can be filled; offsets as there
 // LoadSliders, ApplyHeadPartVariant, sub_1408B4580, sub_1408B4A70, DoubleMorphCallback, sub_14036C5A0, sliderData, RaceComponent, race: CRASHLOGGER_PDB(59818@2026.10.24)
 // headParts: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the menu's lists in the first, those of the actor and of the data handler in the second
 // sliders, raceIndex, sexIndex, SelectPreset: GUESS(low); the names of the merged views of RaceSexMenu named above
 // RaceMenuSlider, min, max, interval, filterFlag, name, callback, id, currentValue: from bscore/BSTArray_973210.h, labelled there
-// OwningArray5b6ed0, FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there; Setting, data, s: from bsmain/Setting_86b5d0.h, labelled there
+// OwningArray5b6ed0, FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there
+// Setting, data, s: from bsmain/Setting_86b5d0.h, labelled there
 // FxDelegate, FxResponseArgsList, IMenu, uiMovie, Invoke, Add, get: from skyrim/interface/IMenu_945050.h, labelled there
 // TESRace, FaceRelatedData, TESNPC, BGSHeadPart, PlayerCharacter, TESDataHandler, NiColor, BGSColorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of these classes use arrays of their own, which do not go with the array of bscore/BSTArray_ce0a20.h
 // faceRelatedData, numFlagsSet, tintMasks, faceDetailsTextureSets, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor, TintAsset, TintLayer, Presets, index, skinTone, presetDefault, colors, defaultValues, indices, texture, presets: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -454,7 +457,7 @@ public:
 };
 static_assert(offsetof(TESDataHandler, headParts) == 0x130, "TESDataHandler::headParts offset");
 
-// The names under which the movie reports a moved slider, and the one that takes the list; the texts stay in the image.
+// The names under which the movie reports a moved slider, and the one that takes the list; declared only, the texts stay in the image.
 extern const char g_changeHeadPartName197ee40[];
 extern const char g_changeSexName197ef18[];
 extern const char g_changeWeightName197ef28[];
@@ -467,7 +470,7 @@ extern const char g_changeTintingMaskName197efb8[];
 extern const char g_changeMaskName197efd0[];
 extern const char g_changeMaskColorName197efe0[];
 extern const char g_setOptionSlidersName197f0b8[];
-// The titles of the sliders, kept as settings so that they can be translated.
+// The titles of the sliders, kept as settings so that they can be translated; declared only.
 extern Setting sRSMSex_20ade18;
 extern Setting sRSMWeight_20ade30;
 extern Setting sRSMHeadPresets_20ade60;
@@ -515,7 +518,7 @@ extern Setting sRSMNoseColor_20af1f8;
 extern Setting sRSMChinColor_20af210;
 extern Setting sRSMNeckColor_20af228;
 extern Setting sRSMForeheadColor_20af240;
-// The player and the forms of the game.
+// The player and the forms of the game; declared only.
 extern PlayerCharacter* g_player3230778;
 extern TESDataHandler*  g_dataHandler219ded8;
 // Guess: set while the menu offers no choice of race and sex.
@@ -617,8 +620,8 @@ static_assert(offsetof(RaceSexMenu, sexIndex) == 0x198, "RaceSexMenu::sexIndex o
 struct HeadPartCollector
 {
     // Takes the menu's lists, one for each kind.
-    HeadPartCollector(TESRace* a_race, std::int32_t a_sex, RaceSexMenu* a_menu) :
-        race(a_race), sex(a_sex), parts{ &a_menu->headParts[0], &a_menu->headParts[1], &a_menu->headParts[2], &a_menu->headParts[3], &a_menu->headParts[4], &a_menu->headParts[5], &a_menu->headParts[6] }
+    HeadPartCollector(TESRace* a_race, std::int32_t a_sex, RaceSexMenu* a_menu) : race(a_race), sex(a_sex),
+        parts{ &a_menu->headParts[0], &a_menu->headParts[1], &a_menu->headParts[2], &a_menu->headParts[3], &a_menu->headParts[4], &a_menu->headParts[5], &a_menu->headParts[6] }
     {
     }
     // Whether the part is not kept for the other sex.

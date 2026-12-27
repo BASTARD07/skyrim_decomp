@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; through the included headers bscore/BSTArray_973210.h, bscore/OwningArray5b6ed0.h, bsmain/Setting_86b5d0.h and skyrim/interface/IMenu_945050.h: sibling game-code names and bodies, 2013 map names, type information of the image)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: from the pinned image listing; the declarations and the adapted bodies stand in the header, which names their origin
+// Code origin: from the pinned image listing; adapted from merged units, all in the header: the tint lookup of TESRace at 0x973930 (unmapped/support/TESRace_973930.cpp, CC0-1.0, here with the community member names), RaceMenuArray::Iterator (BSTArrayIterator in bscore/BSTArray_ce0a20.h, here compared by value like the iterator in bscore/BSTArray_301750.h) and RaceMenuArray::Clear (the destructor in bscore/OwningArray5b6ed0.h)
 // 0x96d6d0 RaceSexMenu::LoadSliders
 // 0x9713a0 RaceSexMenu::GetTintValues
 // CI hash: 0x96d6d0 ?LoadSliders@RaceSexMenu@@QEAAXPEAVTESNPC@@_N@Z
@@ -8,7 +8,6 @@
 // args, npc, list, count, part, collector, all, order, offered, current, headPreset, playerRace, last, lastDetail, details, detail, maxColor, selected, hair, morph, chosen, total, base, skin, oldPart, newPart, found, number, mask, layer: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Recipe reason: the comparisons of floats match only under the fast floating point model; the headers are included from the root of the reconstruction
-// Adapted bodies: none in this file
 #include "RaceSexMenu_96d6d0.h"
 
 // Fills the race menu for an actor, or for the player when there is none: sorts the head parts by kind, builds the sliders of the selected race and sex,
