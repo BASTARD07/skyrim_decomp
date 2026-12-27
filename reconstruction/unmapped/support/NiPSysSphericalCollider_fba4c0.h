@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through MemoryManager.h, the sources that header names).
 // Code origin: original reconstruction from the pinned image listing.
 // NiPSysSphericalCollider: CRASHLOGGER_PDB(59818@2026.10.24)
 // SphereColliderVec3, SphereColliderMat3, SphereColliderBase, g_sphereColliderZeroVec, g_sphereColliderIdentityMat, SphereColliderRawVec3, x, y, z, m, unk08, colliderObj40, radius48, flags4C, scaledRadius50, lastPos54, worldRot60, worldPos84, worldScale90, invWorldRot94, invWorldPosB8, invWorldScaleC4, a_bounce, a_spawnOnCollide, a_dieOnCollide, a_spawnModifier, a_colliderObj, a_radius, a_rhs: GUESS(low)

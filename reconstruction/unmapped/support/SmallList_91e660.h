@@ -14,7 +14,7 @@ constexpr std::uint32_t kInPlaceBytes91e660 = 4 * sizeof(std::uint32_t);
 
 using SmallListBase91e660 = List6b7650<std::uint32_t, SmallStorage6b7650<kInPlaceBytes91e660>>;
 
-// A list of 4-byte values; what they stand for is not known.
+// A list of 4-byte values; what they stand for is not known. The compared function is the member of its base.
 class SmallList : public SmallListBase91e660
 {
 };

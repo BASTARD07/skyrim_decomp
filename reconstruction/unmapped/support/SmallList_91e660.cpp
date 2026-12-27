@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x91e660 SmallList::Add
+// 0x91e660 List6b7650<std::uint32_t,SmallStorage6b7650<16>>::Add
 // CI hash: 0x91e660 ?Add@?$List6b7650@IV?$SmallStorage6b7650@$0BA@@@@@QEAAIAEBI@Z
 // Adapted bodies: none
 #include "SmallList_91e660.h"

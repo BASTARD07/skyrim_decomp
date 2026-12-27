@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through GameAllocation_10ec50.h, the sources those headers name).
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
 // Code origin: original; explicit instantiation of the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // 0x139730 std::basic_stringstream<char>::`vbase destructor'
@@ -10,5 +10,5 @@
 
 // The compared function comes with the destructor. It destroys a complete object: the stream with its basic_stringbuf,
 // then basic_iostream, then the virtual base basic_ios.
-// The deleting form that comes with it destroys the object the same way and frees it with the game's deallocation if asked.
+// The deleting form that comes with it destroys the object the same way and frees it with the program's own operator delete if asked.
 template std::basic_stringstream<char>::~basic_stringstream();
