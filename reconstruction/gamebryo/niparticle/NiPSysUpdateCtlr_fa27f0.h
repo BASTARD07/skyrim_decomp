@@ -149,7 +149,8 @@ public:
     // Replaces the cycle type and leaves the other flags as they are.
     void SetCycleType(CycleType a_type) { flags = static_cast<std::uint16_t>((flags & ~kCycleTypeMask) | (a_type << kCycleTypeShift)); }
 
-    // Says whether this update would change nothing; if it would, takes over the scaled time and drops the force flag.
+    // Returns true when this update would change nothing. Otherwise it takes over the scaled time, drops the force flag
+    // and returns false.
     bool ShouldSkipUpdate(float a_time)
     {
         if (!GetBit(kActiveBit) || (lastTime == a_time && !GetBit(kForceUpdateBit))) {
