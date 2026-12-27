@@ -6,7 +6,8 @@
 // Adapted bodies: none; the walk is the shared MoveTo of BGSProcessContext.h
 // kShoutFromAnywhere, GetBoolParameter, BoolPackageData, GetValue, value, a_parameters, a_index, a_list, actor, state, data: GUESS(low); BoolPackageData is a view of BGSPackageDataBool that reads the value as a half word
 // BGSProcedureShoutExecState, pLocation: from skyrim/ai/BGSProcedureShoutExecState.h, labelled there
-// Actor, BGSPackageDataList, BGSProcessContext, GetActor, GetPackageData, GetProcessLevel, IsInSameSpaceAs, IsValid, MoveTo, currentProcess, rExecState: from skyrim/ai/BGSProcessContext.h, labelled there
+// BGSPackageDataList: GUESS(low) STANDIN; only passed on to GetPackageData
+// Actor, BGSProcessContext, GetActor, GetPackageData, GetProcessLevel, IsInSameSpaceAs, IsValid, MoveTo, currentProcess, rExecState: from skyrim/ai/BGSProcessContext.h, labelled there
 // a_context: GUESS(low)
 #include "BGSProcedureShout_483950.h"
 #include "BGSProcedureShoutExecState.h"
