@@ -6,7 +6,8 @@
 // Function135abf0, Text_1af52a0: GUESS(low) STANDIN; named by address
 // GuardedDestroyCallbacks, Destroy1358cc0: from leaves/GuardedDestroyCallbacks.h, labelled there
 // CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
-// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, AsHttpResponse, Function133fbb0, Get, IsError, JsonMessage, JsonState, kMissingError, FindJson_13e6bd0, HttpResponse_GetData, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
+// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, AsHttpResponse, Function133fbb0, Get, IsError, JsonMessage, JsonState, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
+// kMissingError, FindJson_13e6bd0: from unmapped/support/JsonText.h, labelled there
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
 // a_lhs, a_reply, a_rhs, bundleCount, collectionCount, contentCount, i, json, message, next, position, result, state, value: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -56,6 +57,6 @@ public:
     FinishedResponse Read(ServiceReply& a_reply) override;  // 03, compared: 0x135a400
 
     // Called first with every reply. guess: keeps its codes and its text as the error of the response. main compares 0x135abf0 as SetError of
-    // FailingRequest<Response135abf0>, whose header declares a second ServiceReply and cannot be included here.
+    // FailingRequest, whose header declares a second ServiceReply and cannot be included here.
     void Function135abf0(ServiceReply& a_reply);  // callee at 0x135abf0
 };

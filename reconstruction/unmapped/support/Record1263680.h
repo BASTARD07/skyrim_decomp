@@ -5,7 +5,8 @@
 // Function1263680, a_memory, a_source, a_other: GUESS(low)
 // count, storage, list000, unk720, unk724, unk728, unk730, text738, unk798, text7A0: GUESS(low); a list, texts and values of unknown meaning
 // Element1477010, GrowthAllocator: from Element144a1d0_126c1e0.h; RecordText1263460: from TextRecord1263460.h; InlineText1270a00: from InlineText1270a00.h; labelled there
-// bnet::impl::FixedVectorHeap: from FixedVector_1404890.h; Function126f3f0, Buffer126f3f0: from FreeFunction_126f3f0.h; labelled there
+// bnet::impl::FixedVectorHeap: from unmapped/support/FixedVector_1404890.h, labelled there
+// Function126f3f0, Buffer126f3f0: from unmapped/support/FreeFunction_126f3f0.h, labelled there
 // Adapted bodies: the members of RecordList1263680 follow bnet::impl::FixedVector of the merged FixedVector_1404890.h; Function1263680 follows Function1263540 of the merged TextRecord1263460.cpp.
 #pragma once
 
@@ -34,7 +35,7 @@ public:
     {
         *this = a_other;
     }
-    ~RecordList1263680();  // callee at 0x126f090, compared on main as Obj126f090::~Obj126f090
+    ~RecordList1263680();  // callee at 0x126f090, compared on main as the destructor in Obj126f090.cpp
 
     // main compares 0x126f3f0 as Function126f3f0, which views the list as a Buffer126f3f0; this passes on to it.
     RecordList1263680& operator=(const RecordList1263680& a_other)
