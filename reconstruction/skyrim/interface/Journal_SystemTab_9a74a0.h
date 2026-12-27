@@ -130,6 +130,8 @@ class CallbackProcessor;
 class Journal_SystemTab
 {
 public:
+    virtual ~Journal_SystemTab();                           // 00
+    virtual void Accept(CallbackProcessor* a_processor);  // 01, compared: 0x9a5f60
     void Function9a81d0(CallbackProcessor* a_processor);  // compared: 0x9a81d0
     void Function9a8dd0(CallbackProcessor* a_processor);  // compared: 0x9a8dd0
 
