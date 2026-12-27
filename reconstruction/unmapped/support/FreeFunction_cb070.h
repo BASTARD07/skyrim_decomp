@@ -6,7 +6,7 @@
 // hkClassMembers: GUESS(medium); the class name is the one its description at startup carries, the suffix is a guess
 // hkClassFlagValuesEnum: GUESS(medium); the game names both the class and the enum, the suffix is a guess
 // hkClassClass, hkClassEnumClass, hkClassMemberClass, hkCustomAttributesClass: GUESS(medium); the game names the class, the suffix is a guess
-// kMemberAttributes, kMemberDeclaredEnums, kMemberDeclaredMembers, kMemberDefaults, kMemberDescribedVersion, kMemberFlags, kMemberName, kMemberNumImplementedInterfaces, kMemberObjectSize, kMemberParent: GUESS(low); the texts that name the members, called after what they say
+// kMemberAttributes, kMemberDeclaredEnums, kMemberDeclaredMembers, kMemberDefaults, kMemberDescribedVersion, kMemberFlags, kMemberName, kMemberNumImplementedInterfaces, kMemberObjectSize, kMemberParent, Functioncb070: GUESS(low); the texts that name the members, called after what they say
 #pragma once
 
 #include <cstdint>
@@ -77,6 +77,8 @@ struct hkClassMember
     const hkCustomAttributes* m_attributes;
 };
 static_assert(sizeof(hkClassMember) == 0x28, "hkClassMember size");
+
+void Functioncb070();
 
 extern const char kMemberAttributes[];  // data at 0x19bd3d0
 extern const char kMemberDeclaredEnums[];  // data at 0x19bd3a0
