@@ -3,7 +3,7 @@
 // Code origin: the constructors follow Obj79e930_79e930 and Obj79d610_79d610 of pull requests 4634 and 4687; checked against the pinned image listing.
 // Adapted bodies: TypeNames7a07d0::Write from TypeNames79e930::Write in Obj79e930_79e930.h, and the constructors from those of Obj79e930_79e930 and Obj79d610_79d610.
 // Append, BSFixedString, BSPathingStreamSimpleBufferWrite, BSPathingStreamWrite, BSTSingletonExplicit, BSTSmallArray, ClassTypeLeaf11d34e0, ClassTypeLeaf121b970, ClassTypeLeaf1223840, ClassTypeLeaf1224a00, ClassTypeLeaf1230c40, ClassTypeLeaf1233270, ClassTypeLeaf7a56f0, ClassTypeLeaf7aad00: from skyrim/ai/movement/Obj79e930_79e930.h, labelled there
-// Function7a15e0, Function7a1660, SetupBuffer79db30, SetupValue79e930, TypeEntry79db30, TypeEntryLists79db30, QClassType, QClassAgentType, Slot04, Slot0A, WriteText, Count, Write, a_stream, a_buffer, a_value, bytes, i, nameCount, push_back, size, typeNames: from skyrim/ai/movement/Obj79e930_79e930.h, labelled there
+// Function7a15e0, Function7a1660, SetupBuffer79db30, SetupValue79e930, TypeEntry79db30, TypeEntryLists79db30, QClassType, QClassAgentType, Slot04, Slot0A, WriteText, interfaceEntries, agentEntries, Count, Write, a_stream, a_buffer, a_value, bytes, i, nameCount, push_back, size, typeNames: from skyrim/ai/movement/Obj79e930_79e930.h, labelled there
 // Obj79caa0, Obj79cfc0, Obj79e1e0, Obj79eda0, Obj79f450, Obj7a07d0, Obj7a0e20: STANDIN GUESS(low); the image does not name these classes
 // TypeNames7a07d0, typeNameBuffer, valueBuffer, secondValueBuffer, thirdValueBuffer, fourthValueBuffer: GUESS(low)
 // ClassTypeLeaf7a78d0, ClassTypeLeaf11ca860, ClassTypeLeaf11cd050, ClassTypeLeaf121dc80, ClassTypeLeaf1221240, ClassTypeLeaf1222350, ClassTypeLeaf1227650, ClassTypeLeaf1227ff0, ClassTypeLeaf122af40, ClassTypeLeaf122b5e0, ClassTypeLeaf122bed0, ClassTypeLeaf122c550, ClassTypeLeaf122cac0, ClassTypeLeaf122cf50, ClassTypeLeaf122f680, ClassTypeLeaf12340c0: STANDIN GUESS(low); placeholder owners of the type-name accessors, named as in the merged units under unmapped/leaves; declared again because each of those headers declares a BSFixedString of its own
@@ -68,7 +68,7 @@ inline void WriteFlagged7a07d0(BSPathingStreamWrite& a_stream, std::uint32_t a_v
     a_stream.Slot0A(a_flag);
 }
 
-// Movement that passes speed and direction through, with an angle gain and flight path following.
+// guess, from the types it lists: movement that passes speed and direction through, with an angle gain and flight path following.
 class Obj79caa0 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj79caa0>
 {
 public:
@@ -79,7 +79,7 @@ public:
 static_assert(offsetof(Obj79caa0, typeNameBuffer) == 0x520, "Obj79caa0::typeNameBuffer offset");
 static_assert(sizeof(Obj79caa0) == 0x620, "Obj79caa0 size");
 
-// Movement with a sprint trigger, box and actor avoidance, animation driven movement and a fail-safe warp.
+// guess, from the types it lists: movement with a sprint trigger, box and actor avoidance, animation driven movement and a fail-safe warp.
 class Obj79cfc0 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj79cfc0>
 {
 public:
@@ -96,7 +96,7 @@ static_assert(offsetof(Obj79cfc0, secondValueBuffer) == 0x628, "Obj79cfc0::secon
 static_assert(offsetof(Obj79cfc0, thirdValueBuffer) == 0x630, "Obj79cfc0::thirdValueBuffer offset");
 static_assert(sizeof(Obj79cfc0) == 0x638, "Obj79cfc0 size");
 
-// Movement under direct planner control, with angle, strafing and translation controllers, sprinting and stairs.
+// guess, from the types it lists: movement under direct planner control, with angle, strafing and translation controllers, sprinting and stairs.
 class Obj79e1e0 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj79e1e0>
 {
 public:
@@ -109,7 +109,7 @@ static_assert(offsetof(Obj79e1e0, typeNameBuffer) == 0x520, "Obj79e1e0::typeName
 static_assert(offsetof(Obj79e1e0, valueBuffer) == 0x620, "Obj79e1e0::valueBuffer offset");
 static_assert(sizeof(Obj79e1e0) == 0x628, "Obj79e1e0 size");
 
-// Movement with horse controls and player action triggers, angle and translation controllers and sprinting.
+// guess, from the types it lists: movement with horse controls and player action triggers, angle and translation controllers and sprinting.
 class Obj79eda0 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj79eda0>
 {
 public:
@@ -122,7 +122,7 @@ static_assert(offsetof(Obj79eda0, typeNameBuffer) == 0x520, "Obj79eda0::typeName
 static_assert(offsetof(Obj79eda0, valueBuffer) == 0x620, "Obj79eda0::valueBuffer offset");
 static_assert(sizeof(Obj79eda0) == 0x628, "Obj79eda0 size");
 
-// Movement along paths, with actor and box avoidance, a loaded area monitor, sprinting and a fail-safe warp.
+// guess, from the types it lists: movement along paths, with actor and box avoidance, a loaded area monitor, sprinting and a fail-safe warp.
 class Obj79f450 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj79f450>
 {
 public:
@@ -141,7 +141,7 @@ static_assert(offsetof(Obj79f450, thirdValueBuffer) == 0x630, "Obj79f450::thirdV
 static_assert(offsetof(Obj79f450, fourthValueBuffer) == 0x638, "Obj79f450::fourthValueBuffer offset");
 static_assert(sizeof(Obj79f450) == 0x640, "Obj79f450 size");
 
-// Movement along paths, with angle, strafing and translation controllers and a stairs helper.
+// guess, from the types it lists: movement along paths, with angle, strafing and translation controllers and a stairs helper.
 class Obj7a07d0 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj7a07d0>
 {
 public:
@@ -154,7 +154,7 @@ static_assert(offsetof(Obj7a07d0, typeNameBuffer) == 0x520, "Obj7a07d0::typeName
 static_assert(offsetof(Obj7a07d0, valueBuffer) == 0x620, "Obj7a07d0::valueBuffer offset");
 static_assert(sizeof(Obj7a07d0) == 0x628, "Obj7a07d0 size");
 
-// Movement that keeps an offset, with angle, strafing and translation controllers and a stairs helper.
+// guess, from the types it lists: movement that keeps an offset, with angle, strafing and translation controllers and a stairs helper.
 class Obj7a0e20 : public TypeEntryLists79db30, public BSTSingletonExplicit<Obj7a0e20>
 {
 public:
