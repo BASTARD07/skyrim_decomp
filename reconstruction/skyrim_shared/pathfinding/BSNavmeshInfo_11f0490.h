@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; sibling sources; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
-// BSNavmeshInfo, navMeshID, approxLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, as in the merged skyrim_shared/pathfinding/BSPathingLocation.h, which brings another BSTArray
+// BSNavmeshInfo, navMeshID, approxLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, as in the merged skyrim_shared/pathfinding/BSPathingLocation.h, which brings another BSTArray
 // FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, BSNavmeshInfoMap, NavmeshInfoList: from BSNavmeshInfoMap_11eff00.h, labelled there
 #pragma once
 
