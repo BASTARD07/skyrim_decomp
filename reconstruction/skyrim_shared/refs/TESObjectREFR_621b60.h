@@ -103,6 +103,7 @@ public:
 
     TESWorldSpace* GetWorldSpace() const;
 
+    // Gives the parent a reference is saved under. Static, because the function itself checks whether there is a reference.
     static TESForm* sub_140586440(TESObjectREFR* a_ref);
 
     std::uint8_t  unk18[0x48];  // 18
