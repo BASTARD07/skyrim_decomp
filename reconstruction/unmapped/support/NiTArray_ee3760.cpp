@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the counted pointer of the included merged header; gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h, labelled there).
-// Code origin: explicit instantiation of the member in NiTObjectArray_ee3760.h, written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations; the image's run-time type information; the counted pointer of the included merged header; gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h, labelled there).
+// Code origin: explicit instantiation of the member in NiTArray_ee3760.h, written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xee3760 NiTArray_ee3760<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::RemoveAt
@@ -11,7 +11,7 @@
 // 0xfe1e70 NiTArray_ee3760<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::RemoveAt
 // CI hash: 0xfe1e70 ?RemoveAt@?$NiTArray_ee3760@V?$NiPointer@VNiAVObject@@@@V?$NiTMallocInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAA?AV?$NiPointer@VNiAVObject@@@@I@Z
 // Adapted bodies: none.
-#include "NiTObjectArray_ee3760.h"
+#include "NiTArray_ee3760.h"
 
 // Which policy: the particle emitter's array is the one that uses NiTMallocInterface (NiTArray_fe2070.cpp).
 template NiPointer<NiAVObject> NiTArray_ee3760<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::RemoveAt(std::uint32_t a_index);
