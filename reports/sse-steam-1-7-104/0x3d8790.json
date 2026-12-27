@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,14 +28,17 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7f9e57f9faaf705614d9e0a6c626e845a60a198c210b7ecf8f37ecb2a6ab9946",
+        "object_sha256": "6fcd132ec48b07c81439c21b24ff4657fb0869671f5a1485a468599bbd54b946",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/leaves/ScopedCtx_147420.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/TESQuest_3d8790.cpp",
           "reconstruction/skyrim_shared/quest/TESQuest_3d8790.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/refs/HeldReference.h"
         ]
@@ -43,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8bc50d58b948e96dc7eab03e568614ec16f6d3bf",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52007395494,
+    "run_id": 52058604022,
     "rva": "0x3d8790",
     "schema": 2,
-    "source_sha256": "ceb1ecc22b918a4eb8682e9df3ed3ccacb67e325362fbf5d92d53da3b21c7e1a",
+    "source_sha256": "ae3ac3a03c0400abbf5800f78bf5010825424c244a83bae7a3d4e3b6a8c77d2f",
     "status": "pass",
     "symbols": [
       "?GetGoodLocationsTestCharacter@TESQuest@@SA?AV?$HeldReference@VTESObjectREFR@@@@XZ"
@@ -99,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d42794c8910346f383ed77874b11f2a465c5dbb4861da6e444100f87444b8144",
           "code_sections": 3,
-          "object_sha256": "7f9e57f9faaf705614d9e0a6c626e845a60a198c210b7ecf8f37ecb2a6ab9946"
+          "object_sha256": "6fcd132ec48b07c81439c21b24ff4657fb0869671f5a1485a468599bbd54b946"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/TESQuest_3d8790.cpp",
-          "source_revision": "ceb1ecc22b918a4eb8682e9df3ed3ccacb67e325362fbf5d92d53da3b21c7e1a"
+          "source_revision": "ae3ac3a03c0400abbf5800f78bf5010825424c244a83bae7a3d4e3b6a8c77d2f"
         },
         "symbol_map_sha256": "ad2d3b72f5ec0148a560084e679249a569f821eb1d8dd7a39ac30aece13b785a",
         "target": {
@@ -204,14 +207,17 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/TESQuest_3d8790.cpp",
-    "digest": "ceb1ecc22b918a4eb8682e9df3ed3ccacb67e325362fbf5d92d53da3b21c7e1a",
+    "digest": "ae3ac3a03c0400abbf5800f78bf5010825424c244a83bae7a3d4e3b6a8c77d2f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/leaves/ScopedCtx_147420.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/TESQuest_3d8790.cpp",
       "reconstruction/skyrim_shared/quest/TESQuest_3d8790.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/refs/HeldReference.h"
     ]

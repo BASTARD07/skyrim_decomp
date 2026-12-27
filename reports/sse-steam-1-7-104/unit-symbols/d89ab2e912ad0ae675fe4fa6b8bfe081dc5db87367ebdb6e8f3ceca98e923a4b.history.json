@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d89ab2e912ad0ae675fe4fa6b8bfe081dc5db87367ebdb6e8f3ceca98e923a4b.json",
+  "versions": [
+    {
+      "sha256": "d89ab2e912ad0ae675fe4fa6b8bfe081dc5db87367ebdb6e8f3ceca98e923a4b",
+      "base": null,
+      "added": [
+        "?Function1294270@@YAPEAURecord_1294270@@PEAU1@PEBU1@@Z",
+        "Function12940b0",
+        "Function1293ef0",
+        "Function12716a0"
+      ]
+    }
+  ]
+}
