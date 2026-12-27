@@ -2,6 +2,7 @@
 // Code origin: adapted; the reading of the operands follows the merged bsscript/CodeTasklet_14d1e60.cpp; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// CI hash: 0x14d2110 ?ExecuteCompareLess@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
 // CI hash: 0x14d23f0 ?ExecuteCompareLessEqual@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
 // CI hash: 0x14d26d0 ?ExecuteCompareGreater@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
 // CI hash: 0x14d29b0 ?ExecuteCompareGreaterEqual@CodeTasklet_14d2110@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z
