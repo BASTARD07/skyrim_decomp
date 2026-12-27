@@ -8,7 +8,7 @@
 #pragma once
 
 #include "CombatPathingRequestGeneric_85eef0.h"
-#include "gamebryo/nimain/NiPointer.h"
+#include "../../../gamebryo/nimain/NiPointer.h"
 
 // A goal that only holds the combat object.
 class CombatPathingGoalPolicy_8d5d10
