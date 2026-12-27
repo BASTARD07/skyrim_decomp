@@ -6,15 +6,16 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c80000_o2.cpp:5505 (MemoryContextScope::~MemoryContextScope).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00c80000_o2.cpp:6643 (MemoryContextScope::~MemoryContextScope).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext).
-// NiNode, NiCamera, NiPointer, _ptr, BSTArray, BSTArrayBase, BSScrapArrayAllocator, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiNode, NiCamera, NiPointer, _ptr, BSTArray, BSTArrayBase, BSScrapArrayAllocator, ScrapHeap, IAllocatorFunctor, Allocate, Reallocate, Deallocate, capacity, head, tail, GetRTTI, GetAsNiNode, GetAsNiSwitchNode, GetAsBSFadeNode, GetAsBSMultiBoundNode, GetAsBSGeometry, GetAsNiTriStrips, GetAsBSTriShape, GetAsBSSegmentedTriShape, GetAsBSSubIndexTriShape, GetAsBSDynamicTriShape, GetAsNiGeometry, GetAsNiTriBasedGeom, GetAsNiTriShape, GetAsNiParticles, GetAsBSLines, GetAsBhkNiCollisionObject, GetAsBhkBlendCollisionObject, GetAsBhkAttachmentCollisionObject, GetAsBhkRigidBody, GetAsBhkLimitedHingeConstraint, Process1, Process2, AppendVirtual, AppendNonAccum: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiTPointerList::GetNext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // ShadowSceneNode, PropagateRoomVisibility, portalGraph, BSCullingProcess, portalGraphEntry, camera: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSMultiBoundRoom, portalList, occluderList, BSPortalGraph, occlusionShapes, portals, BSPortalSharedNode, BSPortal, entranceRoom, exitRoom, portalSharedNode, edgeFlags: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSPortalGraphEntry, AddVisibilityToMap, FindVisibility, AddRoomToAccumList, visibleUnboundSpace, compoundFrustum: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSCompoundFrustum, freeOp, firstOp, skipViewFrustum, prethreaded, AllocateFromPool, Reset, Prethread, ProcessPortal, SetCamera, StartGroupIntersection, PrependUnionGroupStart, Append, CopyForPortal, AddPortalOpening, AddOcclusionShapeToGroup, AddOcclusionShapeIfVisible, EndGroup: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// NiFrustumPlanes, BSOcclusionShape, BSOcclusionPlane, TestBaseVisibility2, BSCullingProcess virtual slots, NiTPointerList, NiTListItem, next, prev, element: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// MemoryContextScope, g_memoryContext, g_portalScratchFrustum, BSScrapArray, BSTArrayAllocatorFunctor, queue operations and partial layouts: GUESS(low) STANDIN
+// NiFrustumPlanes, BSOcclusionShape, BSOcclusionPlane, TestBaseVisibility1, TestBaseVisibility2, TestBaseVisibility3, NiTPointerList, NiTListItem, next, prev, element: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBound, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAVObject, NiBound, NiGeometry, NiParticles, NiRTTI, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, NiVisibleArray, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// MemoryContextScope, g_memoryContext, g_portalScratchFrustum, BSScrapArray, BSTArrayAllocatorFunctor, AddUninitialized, RemoveElements, iSize, heap, buffer, QBuffer, QAllocSize, pAllocator, Add, PopFront, Clear, saved, count, reserved14, planesAndViewState, reservedAfterPrethreaded, roomListsAndVisibilityMap, visibleSetState, planesAndCullQueue, planeAndCorners, planeAttributes, multiBoundNodeState, refObjectState, sceneAndLightingState: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -30,6 +31,7 @@ public:
         virtual bool Allocate(std::uint32_t, std::uint32_t) const = 0;
         virtual bool Reallocate(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t) const = 0;
         virtual void Deallocate() const = 0;
+        // Destroy the base allocator functor interface.
         virtual ~IAllocatorFunctor() {}
     };
 
@@ -191,15 +193,17 @@ class NiNode {};
 class BSMultiBoundRoom;
 class BSPortalSharedNode : public NiNode {};
 template <class T>
-struct NiPointer {
+class NiPointer
+{
+public:
     T* _ptr;
     // Implicitly convert to the underlying raw pointer.
     operator T*() const { return _ptr; }
 };
 class BSOcclusionShape;
 class NiFrustumPlanes;
-struct BSOcclusionPlane;
-struct BSPortal;
+class BSOcclusionPlane;
+class BSPortal;
 
 class BSCompoundFrustum
 {
@@ -250,11 +254,11 @@ struct BSGeometry;
 struct BSLines;
 struct BSMultiBound;
 struct BSMultiBoundNode;
-struct BSOcclusionPlane;
+class BSOcclusionPlane;
 struct BSSegmentedTriShape;
 struct BSSubIndexTriShape;
-struct BSTriShape;
-struct NiAVObject;
+class BSTriShape;
+class NiAVObject;
 struct NiBound;
 class NiCamera;
 struct NiGeometry;
@@ -313,15 +317,17 @@ public:
 static_assert(offsetof(BSCullingProcess, camera) == 0x18, "camera offset");
 static_assert(offsetof(BSCullingProcess, portalGraphEntry) == 0x30190, "portalGraphEntry offset");
 
-struct BSOcclusionPlane
+class BSOcclusionPlane
 {
+public:
     std::uint8_t planeAndCorners[0xF0];
     std::uint8_t edgeFlags[4];
     std::uint8_t planeAttributes[0x118 - 0xF4];
 };
 
-struct BSPortal : public BSOcclusionPlane
+class BSPortal : public BSOcclusionPlane
 {
+public:
     BSMultiBoundRoom* entranceRoom;
     BSMultiBoundRoom* exitRoom;
     NiPointer<BSPortalSharedNode> portalSharedNode;
@@ -335,8 +341,9 @@ public:
     NiTPointerList<BSOcclusionShape*> occluderList;
 };
 
-struct BSPortalGraph
+class BSPortalGraph
 {
+public:
     std::uint8_t refObjectState[0x10];
     NiTPointerList<BSOcclusionShape*> occlusionShapes;
     NiTPointerList<BSPortal*> portals;

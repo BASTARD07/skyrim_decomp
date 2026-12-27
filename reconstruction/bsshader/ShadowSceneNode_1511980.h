@@ -1,15 +1,17 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing; sibling resemblance lines below were added after drafting and those files were not opened).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, FNV and Fallout 3 sibling helpers, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none.
+// Adapted bodies: NiTPointerList::GetNext (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 (NiRefObject::IncRefCount; written independently, not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 (NiPointer::~NiPointer; written independently, not opened).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext; written independently, not opened).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList::GetNext).
 // NiRefObject, NiPointer, BSSpinLock, BSLight, NiAVObject, BSMultiBoundRoom, BSPortal, BSPortalSharedNode, BSOcclusionShape, BSPortalGraph, ShadowSceneNode, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, NiTListItem, NiTPointerList: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ResetScene, ClearLightArrays, ProcessQueuedLights, RemoveLightAssociations, activeLights, activeShadowLights, lightQueueAdd, lightQueueRemove, lightQueueLock, litGeometry, particleNodes, actorRootNodes, objectListLock, portalGraph, allowLightRemoveQueues: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk10, unk190: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayIterator, BSAutoLock, GetCurrentThreadId, reserved0C, reserved14, unk120, unk200, unk230, rooms, portals, portalSharedNodes, lights, portal, portalSharedNode, portalList, occluderList, joinedMultiBoundList, occlusionShapes, a_portalGraph: GUESS(low) STANDIN
+// portalSharedNode, portalList, occluderList, occlusionShapes, portals, next, prev, element: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// DeleteThis, DecRefCount, _ptr, begin, end, head, tail, unk10, unk190, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiTPointerList::GetNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
+// GetCurrentThreadId: OBSERVED
+// BSTArrayIterator, BSAutoLock, refCount, reserved0C, reserved14, Release, RemoveElements, iSize, Deallocate, QBuffer, pBuffer, iAllocSize, pCurrent, DestructItems, Clear, GetItemIndex, RemoveAt, DeleteAll, count, owningThread, lockCount, lock, unk120, unk200, unk230, rooms, portalSharedNodes, lights, portal, joinedMultiBoundList, a_portalGraph: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -27,13 +29,6 @@ public:
     long refCount;
     std::uint32_t reserved0C;
 
-    // Atomically increment the intrusive reference count.
-    void IncRefCount()
-    {
-        // atomic reference count increment on shared engine object
-        _InterlockedIncrement(&refCount);
-    }
-
     // Atomically decrement the intrusive reference count and destroy on zero.
     void DecRefCount()
     {
@@ -50,10 +45,8 @@ template <class T>
 class NiPointer
 {
 public:
-    // Initialize an empty intrusive pointer.
-    NiPointer() : m_pObject(nullptr) {}
     // Release the owned reference on destruction.
-    ~NiPointer() { Release(m_pObject); }
+    ~NiPointer() { Release(_ptr); }
 
     // Decrement the target reference count when non-null.
     void Release(T* a_obj)
@@ -64,11 +57,11 @@ public:
     }
 
     // Implicitly convert to the underlying raw pointer.
-    operator T*() const { return m_pObject; }
+    operator T*() const { return _ptr; }
     // Access members of the managed object.
-    T* operator->() const { return m_pObject; }
+    T* operator->() const { return _ptr; }
 
-    T* m_pObject;
+    T* _ptr;
 };
 
 class BSTArrayBase
@@ -193,7 +186,7 @@ template <class T>
 struct NiTListItem
 {
     NiTListItem* next;
-    NiTListItem* previous;
+    NiTListItem* prev;
     T element;
 };
 static_assert(sizeof(NiTListItem<void*>) == 0x18, "NiTListItem size");
@@ -202,9 +195,6 @@ template <class T>
 class NiTPointerList
 {
 public:
-    // Return the head node for forward list iteration.
-    NiTListItem<T>* GetHeadPos() const { return head; }
-
     // Return the current element and advance the cursor to the next node.
     T& GetNext(NiTListItem<T>*& a_pos) const
     {
@@ -214,7 +204,7 @@ public:
     }
 
     // Delete every node in the list and reset head, tail, and count.
-    void RemoveAll()
+    void DeleteAll()
     {
         NiTListItem<T>* curr = head;
         while (curr) {

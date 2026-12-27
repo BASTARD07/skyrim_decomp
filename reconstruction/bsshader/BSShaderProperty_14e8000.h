@@ -9,7 +9,7 @@
 
 #include <cstdint>
 
-struct BSShaderMaterial;
+class BSShaderMaterial;
 class NiTimeController;
 
 class ShaderMaterialManager

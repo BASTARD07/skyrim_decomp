@@ -1,10 +1,9 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, and the pinned image listing; sibling resemblance lines in the header were added after drafting and those files were not opened).
+// Source exposure: mixed (community declarations, CrashLogger PDB names, FNV and Fallout 3 sibling helpers, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Labels: v2
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1511980 ShadowSceneNode::ResetScene
-// Adapted bodies: none
+// Adapted bodies: NiTPointerList::GetNext (credited in ShadowSceneNode_1511980.h).
 #include "ShadowSceneNode_1511980.h"
 
 // Resets scene light and geometry queues, clears room and portal light associations on the current portal graph, and assigns the new portal graph.
@@ -34,7 +33,7 @@ void ShadowSceneNode::ResetScene(BSPortalGraph* a_portalGraph)
                             }
                         }
                         room->lights.Clear(true);
-                        auto pos = room->portalList.GetHeadPos();
+                        auto pos = room->portalList.head;
                         while (pos) {
                             BSPortal* portal = room->portalList.GetNext(pos);
                             if (portal) {
@@ -51,7 +50,7 @@ void ShadowSceneNode::ResetScene(BSPortalGraph* a_portalGraph)
                         }
                     }
                 }
-                portalGraph->occlusionShapes.RemoveAll();
+                portalGraph->occlusionShapes.DeleteAll();
             }
             allowLightRemoveQueues = true;
         }
