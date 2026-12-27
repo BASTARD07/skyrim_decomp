@@ -1,8 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; another repository unit; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; another repository unit; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: written from the pinned image listing; the settings loop, its message string and the array resize follow the merged unit unmapped/support/BGSShaderParticleGeometryData_29f370.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x29ef40 BGSShaderParticleGeometryData::BGSShaderParticleGeometryData
+// CI hash: 0x29ef40 ??0BGSShaderParticleGeometryData@@QEAA@XZ
 // Adapted bodies: the resize and the settings loop follow BGSShaderParticleGeometryData::InitializeData_140248430 of the merged unit unmapped/support/BGSShaderParticleGeometryData_29f370
 #include "BGSShaderParticleGeometryData_29ef40.h"
 
@@ -18,6 +19,7 @@ BGSShaderParticleGeometryData::BGSShaderParticleGeometryData()
         } else if (GetParticleSettingKind(index) != 3) {
             data[index].i = 0u;
         } else {
+            // Never reached: every number below kTotal is a setting. The image has the branch.
             ParticleErrStr err;
             FormatParticleErr(&err, g_particleErrFmt, index);
         }
