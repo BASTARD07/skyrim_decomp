@@ -28,7 +28,8 @@ struct SubObj_ab4f80
     void Release(Allocator_ab4f80* alloc);
     void Reset();
 
-    std::uint8_t data[0x10];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 class Base_ab4f80

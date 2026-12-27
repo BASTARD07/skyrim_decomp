@@ -25,7 +25,8 @@ struct RefObj_ae0c40
 
 struct Elem48_ae0c40
 {
-    std::uint8_t data[0x30];
+    std::uint64_t unk00;      // 00
+    std::uint8_t unk08[0x28]; // 08
 };
 
 template <class T>
@@ -48,7 +49,8 @@ struct HkArr_ae0c40
 struct Member38_ae0c40
 {
     ~Member38_ae0c40();
-    std::uint8_t data[0x18];
+    std::uint64_t unk00;      // 00
+    std::uint8_t unk08[0x10]; // 08
 };
 
 struct RefPtr_ae0c40
@@ -65,7 +67,8 @@ struct RefPtr_ae0c40
 struct Base_ae0c40
 {
     ~Base_ae0c40();
-    std::uint8_t data[0x38];
+    std::uint64_t unk00;      // 00
+    std::uint8_t unk08[0x30]; // 08
 };
 
 struct DerivedA_ae0c40 : public Base_ae0c40

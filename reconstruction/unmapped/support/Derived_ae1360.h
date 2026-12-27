@@ -23,6 +23,7 @@ struct HkArr_ae1360
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
+    // Inline helper clears size and frees backing buffer.
     __forceinline ~HkArr_ae1360()
     {
         size = 0;

@@ -25,7 +25,8 @@ struct Elem8_c47f70
 
 struct Elem64_c47f70
 {
-    std::uint8_t data[0x40];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint8_t unk08[0x38];  // 08
 };
 
 struct Ref_c47f70
@@ -40,6 +41,7 @@ struct HkArr_c47f70
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
+    // Inline helper destroys elements and frees backing buffer.
     __forceinline ~HkArr_c47f70()
     {
         T* d = data;
@@ -59,6 +61,7 @@ struct RefPtr_c47f70
 {
     Ref_c47f70* ptr;  // 00
 
+    // Inline helper releases ref pointer and nulls slot.
     __forceinline ~RefPtr_c47f70()
     {
         if (ptr)

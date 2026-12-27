@@ -13,30 +13,34 @@ struct ArrayField_abef20
     ~ArrayField_abef20() { Release(g_allocator_abef20); }
     void Release(void* alloc);
 
-    std::uint8_t data[0x10];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 struct Member30_abef20
 {
     ~Member30_abef20();
 
-    std::uint8_t data[0x70];
+    std::uint64_t unk00;      // 00
+    std::uint8_t unk08[0x68]; // 08
 };
 
 struct MemberB0_abef20
 {
     ~MemberB0_abef20();
 
-    std::uint8_t data[0x20];
+    std::uint64_t unk00;      // 00
+    std::uint8_t unk08[0x18]; // 08
 };
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 
 struct MemberD0_abef20
 {
-    ~MemberD0_abef20() { DeleteCriticalSection(data); }
+    ~MemberD0_abef20() { DeleteCriticalSection(&unk00); }
 
-    std::uint8_t data[0x28];
+    std::uint64_t unk00;      // 00
+    std::uint8_t unk08[0x20]; // 08
 };
 
 class NodeBase_abef20

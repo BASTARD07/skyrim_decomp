@@ -5,7 +5,6 @@
 #pragma once
 
 #include <cstdint>
-#include <new>
 #include <xmmintrin.h>
 
 extern std::uint8_t g_alloc_bf5550[];
@@ -24,15 +23,12 @@ struct alignas(16) Entry32_bf5550
         };
         __m128 hi;  // 10
     };
-
-    __forceinline Entry32_bf5550() = default;
-    __forceinline Entry32_bf5550(const Entry32_bf5550& o) : hi(o.hi), lo(o.lo) {}
 };
 
 struct Bounds_bf5550
 {
     void Update(const Entry32_bf5550* entry);
-    std::uint8_t data[1];  // 00
+    std::uint8_t unk00;  // 00
 };
 
 struct EntryPush_bf5550

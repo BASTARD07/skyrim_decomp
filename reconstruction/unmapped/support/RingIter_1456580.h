@@ -8,7 +8,8 @@
 
 struct RingEntry_1456580
 {
-    std::uint8_t data[0x900];
+    std::uint64_t unk00;       // 00
+    std::uint8_t unk08[0x8f8]; // 08
 };
 
 struct RingIter_1456580

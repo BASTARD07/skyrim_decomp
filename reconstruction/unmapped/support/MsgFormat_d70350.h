@@ -20,17 +20,16 @@ public:
 class MemPoolImmediateFree_d70350
 {
 public:
-    explicit MemPoolImmediateFree_d70350(MemoryHeap_d70350* pheap = nullptr) : pHeap(pheap) {}
-
-    MemoryHeap_d70350* pHeap;  // 00
+    MemoryHeap_d70350* pHeap = nullptr;  // 00
 };
 
 template <std::uint64_t N, std::uint64_t Align, class Base>
 class StackMemPool_d70350 : public Base
 {
 public:
-    explicit StackMemPool_d70350(MemoryHeap_d70350* pheap = nullptr) : Base(pheap)
+    explicit StackMemPool_d70350(MemoryHeap_d70350* pheap = nullptr)
     {
+        this->pHeap = pheap;
         BuffPtr = reinterpret_cast<char*>((((reinterpret_cast<std::uint64_t>(Buff) - 1) & ~(Align - 1)) + Align));
         BuffSize = Buff + sizeof(Buff) - BuffPtr;
     }

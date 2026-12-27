@@ -26,6 +26,7 @@ struct RefPtr_ae02c0
 {
     Ref_ae02c0* ptr;  // 00
 
+    // Inline helper releases ref pointer and nulls slot.
     __forceinline ~RefPtr_ae02c0()
     {
         if (ptr)
@@ -40,6 +41,7 @@ struct RefArr_ae02c0
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
+    // Inline helper destroys elements and frees backing buffer.
     __forceinline ~RefArr_ae02c0()
     {
         RefPtr_ae02c0* d = data;

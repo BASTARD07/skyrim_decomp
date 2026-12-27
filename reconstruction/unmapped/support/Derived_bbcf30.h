@@ -37,7 +37,7 @@ struct RefPtr_bbcf30
 struct Mem10_bbcf30
 {
     ~Mem10_bbcf30();
-    std::uint8_t data[0x08];
+    std::uint64_t unk00;  // 00
 };
 
 template <class T>

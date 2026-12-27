@@ -5,7 +5,6 @@
 // 0xbf5550 EntryPush_bf5550::Add
 // CI hash: 0xbf5550 ?Add@EntryPush_bf5550@@QEAAHPEAX0M@Z
 #include "EntryPush_bf5550.h"
-#include <cstring>
 
 // Computes an entry, updates bounds, appends it, and returns its new index.
 std::int32_t EntryPush_bf5550::Add(void* arg, void* ptr, float weight)

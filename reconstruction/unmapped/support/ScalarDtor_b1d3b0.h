@@ -45,6 +45,7 @@ struct HkArr_b1d3b0
     std::int32_t size;       // 08
     std::uint32_t capacity;  // 0c
 
+    // Inline helper destroys elements and frees backing buffer.
     __forceinline ~HkArr_b1d3b0()
     {
         for (std::int32_t i = size - 1; i >= 0; --i)

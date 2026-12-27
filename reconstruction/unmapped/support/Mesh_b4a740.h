@@ -46,6 +46,7 @@ struct HkArr16_b4a740
         size = newSize;
     }
 
+    // Inline helper clears size and frees backing buffer.
     __forceinline void ClearAndDeallocate()
     {
         size = 0;
