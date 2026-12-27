@@ -4,6 +4,7 @@
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // TextureSlot1554fe0: from unmapped/support/FreeFunction_1554fe0.h, labelled there
 // Function14ee060, ImageSpaceTexture_14ee060, ImageSpaceEffect_14ee060, RenderParam_14ee060, EffectManager_14ee060: GUESS(low)
+// slot00, field10, field14, flag18, field08, flag88, effects28, target48, target50, useAlt58, Slot00, Render_08, Init_1554f40, SetTexture_1554640, GetTarget: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +15,7 @@
 
 struct ImageSpaceTexture_14ee060
 {
-    // Initializes an unbound image-space texture handle with default filter settings.
+    // Makes a handle that holds no texture yet.
     inline ImageSpaceTexture_14ee060() :
         slot00{nullptr, -1, 0},
         field10(0u),

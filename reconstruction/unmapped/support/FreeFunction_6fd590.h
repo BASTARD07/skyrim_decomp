@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 // Function6fd590, FormBase_6fd590, Actor_6fd590, ActorSmartPtr_6fd590, PackageEvent_6fd590, PackageEventSource_6fd590, EventSourceHolder_6fd590, GetEventSourceHolder_6fd590, IdleForm_6fd590, Topic_6fd590, Package_6fd590, HighProcessData_6fd590, AIProcess_6fd590: GUESS(low)
-// MiddleHighData_6fd590, flag314, middleHigh08, idle78, unk80, Function727020, UpdateState139: GUESS(low)
+// MiddleHighData_6fd590, flag314, middleHigh08, high10, idle78, unk80, idleB8, formID14, actor00, packageID08, eventType0C, packageEventSource948, field20, GetTopic, SayTopic, Function727020, UpdateState139: GUESS(low)
+// CreateRefHandle, SendEvent, SetupSpecialIdle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateCachedValueData_1405ED420: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

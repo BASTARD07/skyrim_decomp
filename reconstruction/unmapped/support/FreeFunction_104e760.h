@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function104e760, g_tlsContext_104e760_tls_0x768, g_lockEnabled_104e760, TlsScopeGuard_104e760, ReadWriteLock_104e760, LockContainer_104e760, LockOwner_104e760, QueuedItem_104e760, PhysicsWorld_104e760, Self_104e760, WriteLockGuard_104e760: GUESS(low)
-// Body_104e760, unk130, bodyA28, bodyB30, AddConstraint, GetWorld, RemoveReference, items340, kQueue340Size, countC6EC, unkC6F0, countC6F4: GUESS(low)
+// Body_104e760, unk130, header00, world10, bodyA28, bodyB30, AddConstraint, GetWorld, GetLockOwner, RemoveItem, RemoveReference, items20, items340, kQueue340Size, countC6EC, unkC6F0, countC6F4: GUESS(low)
+// saved00, ownerThread00, lockCount04, LockForWrite, UnlockForWrite, UnlockForRead, lockC598, container430: GUESS(low)
 #pragma once
 
 #include <cstddef>
