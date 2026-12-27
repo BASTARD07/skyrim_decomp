@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing; momusdigital/f4_decomp@ac7151ed; FaceGenCoordinateFile_15a1240.h, FaceGenDetail_15a36f0.h and FreeFunction_15a1470.h, labelled there).
-// Code origin: the bodies follow the sibling decompilation; offsets, callees and the order of the reads are checked against the listing.
+// Source exposure: mixed (the pinned image listing; momusdigital/f4_decomp@ac7151ed; FaceGenCoordinateFile_15a1240.h, FaceGenDetail_15a36f0.h, FreeFunction_15a1470.h and unmapped/support/Obj43e230.cpp, labelled there).
+// Code origin: the bodies named under Adapted bodies follow the sibling decompilation and the merged unit Obj43e230; offsets, callees and the order of the reads are checked against the listing.
 // SPDX-License-Identifier: CC0-1.0
-// symmetricShape, asymmetricShape, symmetricTexture, asymmetricTexture, index, sum, row, column, value, out, element, i, a_file, hasImage, detailCount, buffer, detail, count, size, cursor, end, mark, target, ReadFromBuffer, ResizeMatrix, Element, BufferMessage, a_matrix, a_rows, a_columns, a_row, a_column, a_elements, a_size, a_count, a_cursor, a_end: GUESS(low)
-// FutBinaryFileC, Function159f770, kReadError, kFormatError: from FutBinaryFileC_15a0260.h, labelled there
+// symmetricShape, asymmetricShape, symmetricTexture, asymmetricTexture, index, sum, row, column, value, out, element, i, a_file, hasImage, detailCount, buffer, detail, count, size, cursor, end, length, mark, target, ReadFromBuffer, ResizeMatrix, Element, DetailMatrix, DetailElement, FromThousandths, BufferMessage, a_matrix, a_detail, a_index, a_value, a_rows, a_columns, a_row, a_column, a_elements, a_size, a_count, a_cursor, a_end: GUESS(low)
+// FutBinaryFileC, FutBinaryFileC::ReadElements, Function159f770, kReadError, kFormatError: from FutBinaryFileC_15a0260.h, labelled there
 // Function15a42f0: from FreeFunction_15a1470.h, labelled there
+// SumOfSquares: from unmapped/support/Obj43e230.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp and src/f4global/f4g_14292fa90.cpp hold the same two functions (CC0-1.0)
 // Adapted bodies: Function15a15c0, fanReadFgFromBuffer, ReadFromBuffer, ResizeMatrix, Element from these two files; SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
-// Owner: none established; both functions fill a FaceGenCoordinates and use no object of their own.
 // 0x15a15c0 Function15a15c0
 // 0x15a1ad0 fanReadFgFromBuffer
 // CI hash: 0x15a15c0 ?Function15a15c0@@YA_NAEAVFutBinaryFileC@@AEAVFaceGenCoordinates@@@Z
@@ -21,8 +21,22 @@ extern template void std::vector<FaceGenDetail>::clear() noexcept;
 extern template void std::vector<unsigned char>::resize(std::size_t);
 // noinline: 0x15a1ad0 calls the library's function at 0x15a46d0 for the nine characters of the mark
 extern template void std::vector<char>::resize(std::size_t);
-// noinline: 0x15a1ad0 calls the library's function at 0x10d1b0 for the characters of the message
-extern template std::string& std::string::assign(const char*, std::size_t);
+
+// The sum of the squares of all elements of a matrix.
+// noinline: own body at 0x43e230 (merged unit Obj43e230), which both functions call
+__declspec(noinline) inline float SumOfSquares(const FR2MatrixVTC<float>& a_matrix)  // callee at 0x43e230
+{
+    float sum = 0.0f;
+    for (std::uint32_t row = 0; row < a_matrix.numRows; ++row)
+    {
+        for (std::uint32_t column = 0; column < a_matrix.numCols; ++column)
+        {
+            const float value = a_matrix.At(row, column);
+            sum += value * value;
+        }
+    }
+    return sum;
+}
 
 // Gives a matrix its two sizes and room for all elements.
 inline void ResizeMatrix(FR2MatrixVTC<float>& a_matrix, int a_rows, int a_columns)
@@ -32,11 +46,30 @@ inline void ResizeMatrix(FR2MatrixVTC<float>& a_matrix, int a_rows, int a_column
     a_matrix.m_data.resize(a_rows * a_columns);
 }
 
-// The element in a row and column; the rows stand one after the other.
+// The element in a row and column, to be written; FR2MatrixVTC::At gives it only to be read. The address of the first
+// element is taken through begin(), as in the accessor of the sibling's matrix class.
 inline float& Element(FR2MatrixVTC<float>& a_matrix, std::size_t a_row, std::size_t a_column)
 {
     const std::size_t index = a_row * a_matrix.numCols + a_column;
     return (&*a_matrix.m_data.begin())[index];
+}
+
+// The matrix of a detail in a row and column of its 2 by 2 set.
+inline FR2MatrixVTC<float>& DetailMatrix(FaceGenDetail& a_detail, std::size_t a_row, std::size_t a_column)
+{
+    return a_detail.coefficients[a_row * 2 + a_column];
+}
+
+// One element of such a matrix. The matrices of a detail have a single row.
+inline float& DetailElement(FaceGenDetail& a_detail, int a_row, int a_column, std::uint32_t a_index)
+{
+    return Element(DetailMatrix(a_detail, a_row, a_column), 0, a_index);
+}
+
+// The files hold the elements as whole thousandths.
+inline float FromThousandths(std::int16_t a_value)
+{
+    return static_cast<float>(a_value * 0.001);
 }
 
 // The text that both errors of a buffer report.
@@ -46,8 +79,8 @@ inline std::string BufferMessage()
 }
 
 // Takes elements of one size from a buffer and moves the cursor behind them. False if the buffer ends before that; the
-// cursor then stays where it is. The unit that matches 0x15a4240 has plain pointers as the cursor; the
-// reader of a whole buffer hands over the iterators of the vector.
+// cursor then stays where it is. The cursor is the place of the next character in the buffer; fanReadFgFromBuffer hands
+// it over together with the end of its buffer.
 inline bool ReadFromBuffer(void* a_elements, std::uint32_t a_size, std::uint32_t a_count, BufferCursor& a_cursor, BufferCursor a_end)  // callee at 0x15a4240
 {
     if (static_cast<std::uint32_t>(a_end - a_cursor) < a_size * a_count)
@@ -92,7 +125,7 @@ bool Function15a15c0(FutBinaryFileC& a_file, FaceGenCoordinates& a_coordinates)
                 for (int column = 0; column < 2; ++column)
                 {
                     const std::uint32_t count = a_coordinates.coefficients[row][column].numRows;
-                    ResizeMatrix(a_coordinates.details[detail].coefficients[static_cast<std::size_t>(row) * 2 + column], 1, count);
+                    ResizeMatrix(DetailMatrix(a_coordinates.details[detail], row, column), 1, count);
                     buffer.resize(count);
                     if (!a_file.ReadElements(buffer.data(), sizeof(std::int16_t), count))
                     {
@@ -100,9 +133,9 @@ bool Function15a15c0(FutBinaryFileC& a_file, FaceGenCoordinates& a_coordinates)
                     }
                     for (std::uint32_t i = 0; i < count; ++i)
                     {
-                        (&*a_coordinates.details[detail].coefficients[static_cast<std::size_t>(row) * 2 + column].m_data.begin())[i] = static_cast<float>(buffer[i] * 0.001);
+                        DetailElement(a_coordinates.details[detail], row, column, i) = FromThousandths(buffer[i]);
                     }
-                    sum += SumOfSquares(a_coordinates.details[detail].coefficients[static_cast<std::size_t>(row) * 2 + column]);
+                    sum += SumOfSquares(DetailMatrix(a_coordinates.details[detail], row, column));
                 }
             }
             a_coordinates.details[detail].inverseLength = 1.0f / sum;
@@ -113,7 +146,8 @@ bool Function15a15c0(FutBinaryFileC& a_file, FaceGenCoordinates& a_coordinates)
         }
     }
 
-    a_coordinates.image.clear();
+    std::vector<unsigned char>& image = a_coordinates.image;
+    image.clear();
     if (hasImage == 1)
     {
         std::uint32_t size;
@@ -121,8 +155,8 @@ bool Function15a15c0(FutBinaryFileC& a_file, FaceGenCoordinates& a_coordinates)
         {
             return false;
         }
-        a_coordinates.image.resize(size);
-        if (!a_file.ReadElements(&*a_coordinates.image.begin(), 1, size))
+        image.resize(size);
+        if (!a_file.ReadElements(image.data(), 1, size))
         {
             return false;
         }
@@ -136,16 +170,18 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
     BufferCursor cursor = a_buffer.begin();
     BufferCursor end = a_buffer.end();
 
+    const std::size_t length = sizeof(kCoordinateMark) - 1;
     std::vector<char> mark;
-    mark.resize(sizeof(kCoordinateMark));
-    std::memset(mark.data(), 0, sizeof(kCoordinateMark));
-    if (!ReadFromBuffer(mark.data(), 1, sizeof(kCoordinateMark) - 1, cursor, end))
+    mark.resize(length + 1);
+    // NOTE: original clears the characters here although resize has just cleared them.
+    std::memset(mark.data(), 0, length + 1);
+    if (!ReadFromBuffer(mark.data(), 1, length, cursor, end))
     {
         return false;
     }
     if (StrCompare15a990c(mark.data(), kCoordinateMark) != 0)
     {
-        // NOTE: the original reports the text for a short buffer here, too.
+        // NOTE: original reports the text for a short buffer here, too.
         Function159f770(kFormatError, BufferMessage());
         return false;
     }
@@ -203,7 +239,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
         }
         for (std::uint32_t i = 0; i < symmetricShape; ++i)
         {
-            Element(a_coordinates.coefficients[0][0], i, 0) = static_cast<float>(buffer[i] * 0.001);
+            Element(a_coordinates.coefficients[0][0], i, 0) = FromThousandths(buffer[i]);
         }
     }
     if (asymmetricShape != 0)
@@ -215,7 +251,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
         }
         for (std::uint32_t i = 0; i < asymmetricShape; ++i)
         {
-            Element(a_coordinates.coefficients[0][1], i, 0) = static_cast<float>(buffer[i] * 0.001);
+            Element(a_coordinates.coefficients[0][1], i, 0) = FromThousandths(buffer[i]);
         }
     }
     if (symmetricTexture != 0)
@@ -227,7 +263,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
         }
         for (std::uint32_t i = 0; i < symmetricTexture; ++i)
         {
-            Element(a_coordinates.coefficients[1][0], i, 0) = static_cast<float>(buffer[i] * 0.001);
+            Element(a_coordinates.coefficients[1][0], i, 0) = FromThousandths(buffer[i]);
         }
     }
     if (asymmetricTexture != 0)
@@ -239,7 +275,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
         }
         for (std::uint32_t i = 0; i < asymmetricTexture; ++i)
         {
-            Element(a_coordinates.coefficients[1][1], i, 0) = static_cast<float>(buffer[i] * 0.001);
+            Element(a_coordinates.coefficients[1][1], i, 0) = FromThousandths(buffer[i]);
         }
     }
 
@@ -255,7 +291,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
                 for (int column = 0; column < 2; ++column)
                 {
                     const std::uint32_t count = a_coordinates.coefficients[row][column].numRows;
-                    ResizeMatrix(a_coordinates.details[detail].coefficients[static_cast<std::size_t>(row) * 2 + column], 1, count);
+                    ResizeMatrix(DetailMatrix(a_coordinates.details[detail], row, column), 1, count);
                     buffer.resize(count);
                     if (!ReadFromBuffer(buffer.data(), sizeof(std::int16_t), count, cursor, end))
                     {
@@ -263,10 +299,12 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
                     }
                     for (std::uint32_t i = 0; i < count; ++i)
                     {
+                        // Both sides have a name here: the detail that is filled and the number that goes into it.
                         FaceGenDetail& target = a_coordinates.details[detail];
-                        (&*target.coefficients[static_cast<std::size_t>(row) * 2 + column].m_data.begin())[i] = static_cast<float>(buffer[i] * 0.001);
+                        const float value = FromThousandths(buffer[i]);
+                        DetailElement(target, row, column, i) = value;
                     }
-                    sum += SumOfSquares(a_coordinates.details.data()[detail].coefficients[static_cast<std::size_t>(row) * 2 + column]);
+                    sum += SumOfSquares(DetailMatrix(a_coordinates.details[detail], row, column));
                 }
             }
             a_coordinates.details[detail].inverseLength = 1.0f / sum;
@@ -277,7 +315,8 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
         }
     }
 
-    a_coordinates.image.clear();
+    std::vector<unsigned char>& image = a_coordinates.image;
+    image.clear();
     if (hasImage == 1)
     {
         std::uint32_t size;
@@ -285,8 +324,8 @@ bool fanReadFgFromBuffer(const std::vector<char>& a_buffer, FaceGenCoordinates& 
         {
             return false;
         }
-        a_coordinates.image.resize(size);
-        if (!ReadFromBuffer(a_coordinates.image.data(), 1, size, cursor, end))
+        image.resize(size);
+        if (!ReadFromBuffer(image.data(), 1, size, cursor, end))
         {
             return false;
         }
