@@ -10,7 +10,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_1_f4.cpp:121 FindFirstGreaterEqualSorted (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_e_o2.cpp:377 CombatInventory::Equip (CC0-1.0)
 // Adapted bodies: CombatInventory::AddItem, CombatInventory::Equip, FindSortedPlace
-// FindSortedPlace, a_array, a_compare, place, first, middle, order, added, parent, FindEquippedItem, AddBuiltFrom, hands, equipped, items: GUESS(low)
+// FindSortedPlace, From, a_array, a_compare, place, first, middle, order, added, parent, FindEquippedItem, AddBuiltFrom, hands, equipped, items: GUESS(low)
+// a_from, size, last, found, index: GUESS(low)
 #include "CombatInventory_8269a0.h"
 
 // The place of an item in a sorted array: that of an equal element, or of the first one behind it.
