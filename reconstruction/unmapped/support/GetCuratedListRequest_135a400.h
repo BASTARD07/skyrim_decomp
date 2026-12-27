@@ -4,7 +4,8 @@
 // GetCuratedListRequest_135a400: OBSERVED; the message that Read logs names a GetCuratedListRequest
 // ListEntryKind_135a400, Content, Bundle, Collection, ListEntry_135a400, ListEntry_135a400::kind, ListEntry_135a400::order, OrderedCuratedList_135a400, entries: GUESS(low)
 // Function135abf0, Text_1af52a0: GUESS(low) STANDIN; named by address
-// GuardedDestroyCallbacks, Destroy1358cc0: from leaves/GuardedDestroyCallbacks.h, labelled there
+// GuardedDestroyCallbacks: from leaves/GuardedDestroyCallbacks.h, labelled there
+// Destroy1358cc0: GUESS(low) STANDIN; a method of that class
 // CuratedList_13ffb50, ConvertGetCuratedListResponse_13ffb50, bundles, collections, contents: from unmapped/support/FreeFunction_13ffb50.h, labelled there
 // ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, Read, AsHttpResponse, Function133fbb0, Get, IsError, JsonMessage, JsonState, LogError, MakeOwned, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
 // kMissingError, FindJson_13e6bd0, HttpResponse_GetData, bnet::impl::StdAllocator: from unmapped/support/JsonText.h, unmapped/support/FreeFunction_13e05f0.h and unmapped/support/StdAllocator.h, labelled there

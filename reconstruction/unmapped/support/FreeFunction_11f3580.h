@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, adapted from 0x11f5e60 (unmapped/support/FreeFunction_11f5e60.cpp).
 // Function11f3580, kDispatchContext, kNoTarget, ReadLockGuard_11f3580, Find_11f3580, DispatchTarget_11f4b40, DispatchTarget_11f4e90, a_holder, a_flag, a_arg3, a_arg4, a_arg5, a_lock, a_target, lock, entries, entry, hash, self: GUESS(low)
-// Target_11f5e60, RefPtr_11f5e60, Entry_11f5e60, Lock_11f5e60, Owner_11f5e60, LockForRead_11f5e60, UnlockForRead_11f5e60, HashKey_11f5e60, a_key, a_self, a_out, capacity10A4, entries10C0, key00, lock1090, next10, ptr, sentinel10B0, value08: from unmapped/support/FreeFunction_11f5e60.h, labelled there
+// Target_11f5e60, RefPtr_11f5e60, Entry_11f5e60, Lock_11f5e60, Owner_11f5e60, LockForRead_11f5e60, UnlockForRead_11f5e60, HashKey_11f5e60: from unmapped/support/FreeFunction_11f5e60.h, labelled there
+// a_key, a_self, a_out, capacity10A4, entries10C0, key00, lock1090, next10, ptr, sentinel10B0, value08: GUESS(low); members and parameters of those types
 // Adapted bodies: ReadLockGuard_11f3580 and Find_11f3580, from 0x11f5e60 (ReadLockGuard_11f5e60 and Find_11f5e60).
 #pragma once
 

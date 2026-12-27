@@ -4,9 +4,9 @@
 // Adapted bodies: ASGCReleasedd15af0::ReleaseChildren, from ASGCReleased698f0::ReleaseChildren of the merged thirdparty/scaleform/ASGCReleased698f0.cpp (MIT).
 // ASGCReleasedd15af0, ReleaseChildren, child68, child70, unk78, table: GUESS(low) STANDIN; the class is not identified, only that it derives from GASObject and holds two child nodes and a member table
 // a_collector, refCount: GUESS(low) STANDIN
-// GASObject, GASRefCountCollector: from thirdparty/scaleform/GASObject.h, labelled there
+// GASObject: from thirdparty/scaleform/GASObject.h, labelled there
 // GCMemberTable, Released159d0: from thirdparty/scaleform/GCMemberTable.h, labelled there
-// GCNode, Finalizecf6f90, InRing, LinkBeforeRoot, Releasecf6c80, kCountMask, kInRing, kVisited, root: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
+// GASRefCountCollector, GCNode, Finalizecf6f90, InRing, LinkBeforeRoot, Releasecf6c80, kCountMask, kInRing, kVisited, root: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
 // child: GUESS(low) STANDIN; placeholder names
 #pragma once
 
