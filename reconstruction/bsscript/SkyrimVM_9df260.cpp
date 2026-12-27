@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information).
-// Code origin: original reconstruction; names as labelled in the header.
+// Code origin: original reconstruction, except BSSpinLock::Unlock in the header, adapted as named there; names as labelled in the header.
 // 0x9df260 SkyrimVM::ProcessEvent
 // CI hash: 0x9df260 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESSleepStartEvent@@PEAV?$BSTEventSource@UTESSleepStartEvent@@@@@Z
 // Adapted bodies: none in this file; those of the header are named there

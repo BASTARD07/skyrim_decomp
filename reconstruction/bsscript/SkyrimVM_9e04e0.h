@@ -166,7 +166,7 @@ struct UpdateDataEvent
     VMHandle handle;         // 10
 };
 
-// noexcept: it only frees memory and is called from a destructor, like the standard deallocation functions.
+// noexcept: the compared exception data opens no unwind state around this call (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md); it only frees memory, and a destructor calls it.
 void FreeUpdateEvent(UpdateDataEvent* a_event, std::size_t a_size) noexcept;
 
 class UpdateEventPtr
