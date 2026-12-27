@@ -4,7 +4,7 @@
 // Actor::SetSneaking, ActorState::DoSetMoveModeBits, ActorState::DoClearMoveModeBits, Actor::sub_140632180, IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorState, IAnimationGraphManagerHolder, Actor::a_spell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// Actor, graphHolder, actorState, Function38cff0, a_sneaking, a_out: GUESS(low); actorState at 0xC0 and graphHolder at 0x38 from the pinned field accesses
+// Actor, graphHolder, actorState, Function38cff0, Text_191c218, a_sneaking, a_out: GUESS(low); actorState at 0xC0 and graphHolder at 0x38 from the pinned field accesses
 // Adapted bodies: none
 #pragma once
 
@@ -12,6 +12,8 @@
 #include <cstddef>
 
 #include "../../unmapped/support/FreeFunction_549640.h"
+
+extern const char Text_191c218[];
 
 class IAnimationGraphManagerHolder
 {

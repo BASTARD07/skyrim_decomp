@@ -8,7 +8,7 @@
 
 bool Actor::SetSneaking(bool a_sneaking)
 {
-    static const BSFixedStringCI sSneak("iIsInSneak");
+    static const BSFixedStringCI sSneak(Text_191c218);
     graphHolder.SetGraphVariable(sSneak, static_cast<std::int32_t>(a_sneaking));
     if (a_sneaking) {
         void* spell = nullptr;
