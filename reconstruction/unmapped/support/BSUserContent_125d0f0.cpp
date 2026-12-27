@@ -9,7 +9,7 @@
 #include "BSUserContent_125d0f0.h"
 
 // 0x125d0f0
-// Ends what the content still has under way; the members then give back what they hold.
+// Ends what the content still has under way; the members then release what they hold.
 BSPlatform::BSUserContent::~BSUserContent()
 {
     Function125e550();

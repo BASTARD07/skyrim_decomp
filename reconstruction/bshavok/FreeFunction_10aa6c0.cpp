@@ -3,6 +3,7 @@
 // Code origin: adapted from 0x10aa4c0 (reconstruction/bshavok/FreeFunction_10aa4c0.cpp); written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10aa6c0 CopyChunks
+// CI hash: 0x10aa6c0 ?CopyChunks@@YAXAEAU?$hkArray@UChunk@@@@PEBUChunk@@H@Z
 // Adapted bodies: CopyChunks from 0x10aa4c0 (reconstruction/bshavok/FreeFunction_10aa4c0.cpp).
 #include "FreeFunction_10aa6c0.h"
 
