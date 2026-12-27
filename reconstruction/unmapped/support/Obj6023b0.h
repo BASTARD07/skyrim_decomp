@@ -2,6 +2,8 @@
 // Code origin: adapted from the unit of the same name in pull request 4233 by CameronGBell (commit a0da967499, withdrawn there before the merge), and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj6023b0, Entry, Record, key, unk00, unk04, unk10, unk1C, unk08, unk50, unk58, records, defaults, SetPoints, slot, first, second, index, i, kNoRecord, CopyPoint6023b0, destination, source: GUESS(low)
+// NiPoint3, data, x, y, z: from bscore/BSPointerHandleManagerInterface.h, labelled there
+// BSTArray, size: from bscore/BSTArray.h, labelled there
 #pragma once
 
 #include <cstdint>

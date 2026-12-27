@@ -5,6 +5,7 @@
 // Functionfca5c0, Functionfd7110, RefObj_fca5c0, Item_fca5c0, Item_fd7110, Entry_fca5c0, Entry_fd7110, BaseTable_fca5c0, BaseTable_fd7110, Table_fca5c0, Table_fd7110: GUESS(low)
 // Call_fcb460, Call_fd8650, Free_fcae50, Free_fd7d40, unk00, unk08, unk18, bits10, ref20, held28, item, next, capacity, freeCount, freeIdx, entries: GUESS(low)
 // a_item, a_itemPtr, a_ptr, Release, observed, expected, desired, ClearEach, a_functor, a_freeMemory, entry, count, ClearItems, ClearAndFree, key, a_self: GUESS(low)
+// DecRefCount, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>

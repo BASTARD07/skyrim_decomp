@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xce1010 ScrapBlockce1010::Initialize
 // CI hash: 0xce1010 ?Initialize@ScrapBlockce1010@@QEAA_NII@Z

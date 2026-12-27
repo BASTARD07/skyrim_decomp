@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x838670 Function838670
 // CI hash: 0x838670 ?Function838670@@YAMPEAUObj838670@@PEAUEffect@@PEAUCost838670@@M@Z
-// Adapted bodies: none
+// Adapted bodies: Function838670, from the unit of the same name in pull request 4233 by CameronGBell
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "FreeFunction_838670.h"
 
@@ -13,7 +13,7 @@
 float Function838670(Obj838670* a_source, Effect* a_effect, Cost838670* a_cost, float a_scale)
 {
     float result = a_scale;
-    if (IsHostile838670(a_effect) && a_source->actor && a_effect->baseEffect->resistVariable != -1) {
+    if (IsHostile1489c0(a_effect) && a_source->actor && a_effect->baseEffect->resistVariable != -1) {
         result *= a_source->actor->CheckResistance(a_source->item, a_effect, nullptr);
     }
     if (result > 0.0f) {

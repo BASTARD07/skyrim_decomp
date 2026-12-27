@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6023b0 Obj6023b0::SetPoints
 // CI hash: 0x6023b0 ?SetPoints@Obj6023b0@@QEAAXPEBXIAEBVNiPoint3@@1@Z
-// Adapted bodies: none
+// Adapted bodies: Obj6023b0::SetPoints and CopyPoint6023b0, from the unit of the same name in pull request 4233 by CameronGBell
 #include "Obj6023b0.h"
 
 // Copies the three coordinates of a point one by one.
