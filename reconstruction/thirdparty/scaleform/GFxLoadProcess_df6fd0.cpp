@@ -42,7 +42,7 @@ GFxLoadStates::GFxLoadStates(GFxLoaderImpl* a_impl, GFxStateBag* a_states, GFxMo
     if (!a_states) {
         a_states = a_impl;
     }
-    movieBindStates = *(a_bindStates ? new GFxMovieDefBindStates(a_bindStates) : new GFxMovieDefBindStates(a_states));
+    movieBindStates.Reset(a_bindStates ? new GFxMovieDefBindStates(a_bindStates) : new GFxMovieDefBindStates(a_states));
     log = a_states->GetLogState();
     parseControl = a_states->GetParseControl();
     progressHandler = a_states->GetProgressHandler();

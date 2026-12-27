@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96e52210180b8369b6c0f33c183766e4fbf6e95e7942ab4eb79c85c64b5e0303.json",
+  "versions": [
+    {
+      "sha256": "96e52210180b8369b6c0f33c183766e4fbf6e95e7942ab4eb79c85c64b5e0303",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetMotionType@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@W4MotionType@@_N@Z",
+        "?kText19abad0@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAAPEAUObjectRefHandle@@PEAU2@@Z",
+        "??_7SetMotionTypeFunctor@SkyrimScript@@6B@",
+        "?g_skyrimVM21a36e0@@3PEAVSkyrimVM@@EA",
+        "?QueuePostRenderCall@SkyrimVM@@QEAA_NAEBV?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@@Z",
+        "?kText19aba90@@3QBDB",
+        "?kText19a8ec8@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z",
+        "?NoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
