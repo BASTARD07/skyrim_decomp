@@ -17,11 +17,9 @@
 NiPoint3 Function56a600(const CombatMathUtilities::Capsule& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
-    const float x = -a_direction.x;
-    const float y = -a_direction.y;
-    const float z = -a_direction.z;
-    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), NiPoint3(x, y, z));
-    if (Dot56a600(a_second.QTranslation(), NiPoint3(x, y, z)) > 0.0f) {
+    const NiPoint3 opposite = -a_direction;
+    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), -a_direction);
+    if (a_second.QTranslation().Dot(opposite) > 0.0f) {
         second += a_second.QTranslation();
     }
     return first - second;
@@ -31,11 +29,9 @@ NiPoint3 Function56a600(const CombatMathUtilities::Capsule& a_first, const Comba
 NiPoint3 Function56a730(const CombatMathUtilities::Capsule& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
-    const float x = -a_direction.x;
-    const float y = -a_direction.y;
-    const float z = -a_direction.z;
-    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), NiPoint3(x, y, z));
-    if (Dot56a600(a_second.QTranslation(), NiPoint3(x, y, z)) > 0.0f) {
+    const NiPoint3 opposite = -a_direction;
+    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), -a_direction);
+    if (a_second.QTranslation().Dot(opposite) > 0.0f) {
         second += a_second.QTranslation();
     }
     return first - second;
@@ -45,11 +41,9 @@ NiPoint3 Function56a730(const CombatMathUtilities::Capsule& a_first, const Comba
 NiPoint3 Function56acc0(const CombatMathUtilities::Cone& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
-    const float x = -a_direction.x;
-    const float y = -a_direction.y;
-    const float z = -a_direction.z;
-    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), NiPoint3(x, y, z));
-    if (Dot56a600(a_second.QTranslation(), NiPoint3(x, y, z)) > 0.0f) {
+    const NiPoint3 opposite = -a_direction;
+    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), -a_direction);
+    if (a_second.QTranslation().Dot(opposite) > 0.0f) {
         second += a_second.QTranslation();
     }
     return first - second;
@@ -59,11 +53,9 @@ NiPoint3 Function56acc0(const CombatMathUtilities::Cone& a_first, const CombatMa
 NiPoint3 Function56adf0(const CombatMathUtilities::Cone& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
-    const float x = -a_direction.x;
-    const float y = -a_direction.y;
-    const float z = -a_direction.z;
-    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), NiPoint3(x, y, z));
-    if (Dot56a600(a_second.QTranslation(), NiPoint3(x, y, z)) > 0.0f) {
+    const NiPoint3 opposite = -a_direction;
+    NiPoint3 second = CombatMathUtilities::CalculateSupport(a_second.QShape(), -a_direction);
+    if (a_second.QTranslation().Dot(opposite) > 0.0f) {
         second += a_second.QTranslation();
     }
     return first - second;
