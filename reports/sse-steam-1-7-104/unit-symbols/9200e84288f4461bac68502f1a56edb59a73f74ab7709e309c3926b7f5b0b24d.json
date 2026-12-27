@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0EffectSetting@@QEAA@XZ": {
+      "rva": 1350960,
+      "size": 480
+    },
+    "??0TESForm@@QEAA@XZ": {
+      "rva": 1978400,
+      "size": null
+    },
+    "??_7TESFullName@@6B@": {
+      "rva": 25039920,
+      "size": null
+    },
+    "??0Unk20d030@@QEAA@XZ": {
+      "rva": 2150448,
+      "size": null
+    },
+    "??0BGSMenuDisplayObject@@QEAA@XZ": {
+      "rva": 1937216,
+      "size": null
+    },
+    "??0BGSKeywordForm@@QEAA@XZ": {
+      "rva": 1934816,
+      "size": null
+    },
+    "??_7EffectSetting@@6BTESForm@@@": {
+      "rva": 25039976,
+      "size": null
+    },
+    "??_7EffectSetting@@6BTESFullName@@@": {
+      "rva": 25040456,
+      "size": null
+    },
+    "??_7EffectSetting@@6BBGSMenuDisplayObject@@@": {
+      "rva": 25040512,
+      "size": null
+    },
+    "??_7EffectSetting@@6BBGSKeywordForm@@@": {
+      "rva": 25040560,
+      "size": null
+    },
+    "??0BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??0TESCondition@@QEAA@XZ": {
+      "rva": 4876272,
+      "size": null
+    },
+    "??1TESForm@@UEAA@XZ": {
+      "rva": 1979216,
+      "size": null
+    },
+    "??1TESFullName@@UEAA@XZ": {
+      "rva": 1361536,
+      "size": null
+    },
+    "??1BGSMenuDisplayObject@@UEAA@XZ": {
+      "rva": 1937248,
+      "size": null
+    },
+    "??1BGSKeywordForm@@UEAA@XZ": {
+      "rva": 1934848,
+      "size": null
+    },
+    "??1?$BSSimpleList@PEAVEffectSetting@@@@QEAA@XZ": {
+      "rva": 1361232,
+      "size": null
+    },
+    "??1?$BSTArray@USoundPair@EffectSetting@@@@QEAA@XZ": {
+      "rva": 1361360,
+      "size": null
+    },
+    "??1Unk20d030@@QEAA@XZ": {
+      "rva": 1361520,
+      "size": null
+    },
+    "??1BaseFormComponent@@UEAA@XZ": {
+      "rva": 1336320,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0EffectSetting@@QEAA@XZ",
+        "rva": "0x149d30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TESForm@@QEAA@XZ",
+        "rva": "0x1e3020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TESFullName@@6B@",
+        "rva": "0x17e1430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Unk20d030@@QEAA@XZ",
+        "rva": "0x20d030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BGSMenuDisplayObject@@QEAA@XZ",
+        "rva": "0x1d8f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BGSKeywordForm@@QEAA@XZ",
+        "rva": "0x1d85e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7EffectSetting@@6BTESForm@@@",
+        "rva": "0x17e1468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7EffectSetting@@6BTESFullName@@@",
+        "rva": "0x17e1648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7EffectSetting@@6BBGSMenuDisplayObject@@@",
+        "rva": "0x17e1680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7EffectSetting@@6BBGSKeywordForm@@@",
+        "rva": "0x17e16b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TESCondition@@QEAA@XZ",
+        "rva": "0x4a67f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESForm@@UEAA@XZ",
+        "rva": "0x1e3350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESFullName@@UEAA@XZ",
+        "rva": "0x14c680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSMenuDisplayObject@@UEAA@XZ",
+        "rva": "0x1d8f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSKeywordForm@@UEAA@XZ",
+        "rva": "0x1d8600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSSimpleList@PEAVEffectSetting@@@@QEAA@XZ",
+        "rva": "0x14c550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray@USoundPair@EffectSetting@@@@QEAA@XZ",
+        "rva": "0x14c5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Unk20d030@@QEAA@XZ",
+        "rva": "0x14c670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BaseFormComponent@@UEAA@XZ",
+        "rva": "0x146400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
