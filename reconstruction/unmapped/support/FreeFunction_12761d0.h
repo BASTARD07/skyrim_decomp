@@ -1,7 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; F4 sibling resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Function12761d0, Header_12761d0, String_12761d0, Entry_12761d0, IAllocatorFunctor_12761d0, HeapAllocator_12761d0, ArrayBase_12761d0, AllocatorFunctor_12761d0, EntryArray_12761d0, Iterator, Owner_12761d0, Set, Allocate, Reallocate, Deallocate, AppendIndex, Begin, End, Add, unk00, unk08, unk10, unk18, unk20, data, size, capacity, head, field28, text, allocator, ptr, unk138, entries, a_other, a_str, a_maxLen, a_count, a_itemSize, a_minimum, a_frontCount, a_shiftCount, a_backCount, a_functor, a_capacity, a_allocator, a_rhs, a_value, a_self, a_out, it, idx: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409ea050.cpp (CC0-1.0)
+// Reported resemblance to Iterator::operator* and Iterator::operator++. No sibling source was consulted for this change.
+// Adapted bodies: none reported.
 #pragma once
 
 #include <cstddef>

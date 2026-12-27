@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1d8b6f884ba45309614aeeb75adc699df91bd8bb2dc12774c32d659bfafec11d",
+        "object_sha256": "9f9fe67f0e6f5aa322ccfaa847b588644930adec71abb835560c776d90c6f745",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkReferencedObjectInlineView.h",
           "reconstruction/bshavok/hkVector4_b06940.h",
+          "reconstruction/bshavok/hkpConvexListFilter.h",
           "reconstruction/bshavok/hkpWorldCinfo_2d0920.cpp",
           "reconstruction/bshavok/hkpWorldCinfo_2d0920.h"
         ]
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9faa4f620d98a5ba97f6c03aca1e6ecc6bc0b8c9",
+    "base_sha": "2d37fa7f271e9fe394af7fc43e8d61d13648e81c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "c409d690508225fb6e460447cff309dc3348f64e",
+    "head_sha": "7293b570239c1a285e8f318cc60f2d01c5537986",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52006206830,
+    "run_id": 52085897456,
     "rva": "0x2d0920",
     "schema": 2,
-    "source_sha256": "f27debc1db4944e6bcd64f2be747b88e4731cc986a8e68628b880c2d19e91951",
+    "source_sha256": "3a5ac7f369c137270eeaba37c3cdc145fd8afb18ea77a84f654c7590d6bda97c",
     "status": "pass",
     "symbols": [
       "??0hkpWorldCinfo@@QEAA@AEBV0@@Z"
@@ -83,9 +84,17 @@
     "unit": "reconstruction/bshavok/hkpWorldCinfo_2d0920.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "gpt-6.3-astra",
   "function_id": "sse-steam-1-7-104-0x2d0920",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "bencorbin91"
+    },
+    {
+      "handle": "computergiraffics"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -96,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "949d81efe30f5a835a7ea6aa7e8bd9ca960aa071cf8ee6d75214d75901630ea5",
+          "code_section_sha256": "2a2ee857fbc0aba49231958ddd4b7075e2de378ef85ce8691f9c9725cd41de61",
           "code_sections": 4,
-          "object_sha256": "1d8b6f884ba45309614aeeb75adc699df91bd8bb2dc12774c32d659bfafec11d"
+          "object_sha256": "9f9fe67f0e6f5aa322ccfaa847b588644930adec71abb835560c776d90c6f745"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,9 +199,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpWorldCinfo_2d0920.cpp",
-          "source_revision": "f27debc1db4944e6bcd64f2be747b88e4731cc986a8e68628b880c2d19e91951"
+          "source_revision": "3a5ac7f369c137270eeaba37c3cdc145fd8afb18ea77a84f654c7590d6bda97c"
         },
-        "symbol_map_sha256": "af0b78fd9dccff8c77d0c0ed1e4555ec5d2ee2e3b1c379303200cb5cfd80348f",
+        "symbol_map_sha256": "dd71c07d0d2048c2c2494923fdb537bbb202a36e130520900eef81c1edc56c8e",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -203,20 +212,21 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpWorldCinfo_2d0920.cpp",
-    "digest": "f27debc1db4944e6bcd64f2be747b88e4731cc986a8e68628b880c2d19e91951",
+    "digest": "3a5ac7f369c137270eeaba37c3cdc145fd8afb18ea77a84f654c7590d6bda97c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkReferencedObjectInlineView.h",
       "reconstruction/bshavok/hkVector4_b06940.h",
+      "reconstruction/bshavok/hkpConvexListFilter.h",
       "reconstruction/bshavok/hkpWorldCinfo_2d0920.cpp",
       "reconstruction/bshavok/hkpWorldCinfo_2d0920.h"
     ]
   },
-  "submitter": "computergiraffics",
+  "submitter": "bencorbin91",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/af0b78fd9dccff8c77d0c0ed1e4555ec5d2ee2e3b1c379303200cb5cfd80348f.json",
-    "sha256": "af0b78fd9dccff8c77d0c0ed1e4555ec5d2ee2e3b1c379303200cb5cfd80348f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/dd71c07d0d2048c2c2494923fdb537bbb202a36e130520900eef81c1edc56c8e.json",
+    "sha256": "dd71c07d0d2048c2c2494923fdb537bbb202a36e130520900eef81c1edc56c8e"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

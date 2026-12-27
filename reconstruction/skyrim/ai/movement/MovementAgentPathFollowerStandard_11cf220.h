@@ -28,7 +28,7 @@ public:
 
     std::uint8_t unk00[0xF0];         // 00
     std::uint32_t typeF0;            // F0
-    std::uint64_t unkF4;  // F4
+    std::uint32_t unkF4[2];  // F4
     std::uint32_t unkFC;  // FC
     Holder11cf220* holder100;        // 100
     std::uint64_t unk108;  // 108

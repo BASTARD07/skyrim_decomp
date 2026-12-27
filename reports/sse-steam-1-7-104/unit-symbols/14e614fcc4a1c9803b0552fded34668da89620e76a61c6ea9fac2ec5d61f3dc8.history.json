@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14e614fcc4a1c9803b0552fded34668da89620e76a61c6ea9fac2ec5d61f3dc8.json",
+  "versions": [
+    {
+      "sha256": "14e614fcc4a1c9803b0552fded34668da89620e76a61c6ea9fac2ec5d61f3dc8",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?FitDisplayModel@Inventory3DManager@@QEAAXAEBV?$NiPointer@VNiAVObject@@@@M@Z",
+        "?g_invMarkerName332fe68@@3VBSFixedString@@B",
+        "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?g_boundTargetRadius20bae98@@3MA",
+        "?g_unitScale1b5be28@@3MB",
+        "?g_displayWidth20d02b8@@3HA",
+        "?g_displayHeight20d02d0@@3HA",
+        "?g_maxAspectRatio1b5be34@@3MB",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B"
+      ]
+    }
+  ]
+}

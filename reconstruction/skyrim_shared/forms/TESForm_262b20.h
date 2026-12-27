@@ -9,6 +9,7 @@
 // TESFile, a_mod, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject: EXE_RTTI
 // TESForm::unk1B, ::unk1C: GUESS(low)
+// TESForm::LoadData, a_file, a_data, a_size: GUESS(low); as the merged unit skyrim_shared/forms/TESForm_1e37d0.cpp declares it
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -93,6 +94,7 @@ public:
     bool PrepareLoad(TESFile& a_mod);     // callee at 0x1e6900
     void LoadScriptData(TESFile* a_mod);  // callee at 0x1e6640
     void SetInitialized(bool a_set);      // callee at 0x1e60b0
+    void LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size);  // callee at 0x1e37d0
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClearStyle@StyleManager_e34c50@@QEAAXW4KeyType@StyleManagerBase_e34c50@@PEBD_K@Z": {
+      "rva": 14896208,
+      "size": 129
+    },
+    "?Functioncfc900@GString@@QEAAPEAV1@PEBD_K@Z": {
+      "rva": 13617408,
+      "size": null
+    },
+    "?ClearStyle@StyleManager_e34c50@@QEAAXW4KeyType@StyleManagerBase_e34c50@@AEBUString_e34c50@@@Z": {
+      "rva": 14895728,
+      "size": null
+    },
+    "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClearStyle@StyleManager_e34c50@@QEAAXW4KeyType@StyleManagerBase_e34c50@@PEBD_K@Z",
+        "rva": "0xe34c50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncfc900@GString@@QEAAPEAV1@PEBD_K@Z",
+        "rva": "0xcfc900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearStyle@StyleManager_e34c50@@QEAAXW4KeyType@StyleManagerBase_e34c50@@AEBUString_e34c50@@@Z",
+        "rva": "0xe34a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

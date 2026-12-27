@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,30 +27,34 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "41d4b44be5b855405c445fd6aea32f0386da3c2875f33255b35dbb219a9340b9",
+        "object_sha256": "6dc3b2cb74eb729f4b10c1d08120f4030cd60eb6d7ed7d9543e422dd9c4520ea",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkBool.h",
-          "reconstruction/bshavok/hkReferencedObject_aac9a0.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkReferencedObject_af3a50.h",
           "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.cpp",
-          "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.h"
+          "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.h",
+          "reconstruction/bshavok/hkpConvexVerticesShape_c3a870.h",
+          "reconstruction/bshavok/hkpShape_c56dc0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ff2f3cdbbb0f9e14a7246bec4a1b557e0aea77da",
+    "base_sha": "2d37fa7f271e9fe394af7fc43e8d61d13648e81c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "9e3f075ff15cc316d7df62d4d88ba550243b46b6",
+    "head_sha": "7293b570239c1a285e8f318cc60f2d01c5537986",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +67,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52011564160,
+    "run_id": 52085897456,
     "rva": "0x10f0080",
     "schema": 2,
-    "source_sha256": "5312d387ecc3b27f9d689c1fd3c379da213eef10cb3d7cb4568323dd57bbddf9",
+    "source_sha256": "daac9af83bfe9ea5bb82ce40320bc556d5855fbf6141f0264f66f887ec61b99d",
     "status": "pass",
     "symbols": [
       "?Function10f0080@hkpConvexVerticesShape@@SAMAEBV1@AEBUhkVector4@@@Z"
@@ -95,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "85a2293f501dfd649e7fef50f48212eb525b360f8ee22528309b0e8e5839cb67",
+          "code_section_sha256": "35461b1ca1179ff2f07c92906397dfe6a149744c20c0d40a290e151415d5178f",
           "code_sections": 1,
-          "object_sha256": "41d4b44be5b855405c445fd6aea32f0386da3c2875f33255b35dbb219a9340b9"
+          "object_sha256": "6dc3b2cb74eb729f4b10c1d08120f4030cd60eb6d7ed7d9543e422dd9c4520ea"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,9 +170,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.cpp",
-          "source_revision": "5312d387ecc3b27f9d689c1fd3c379da213eef10cb3d7cb4568323dd57bbddf9"
+          "source_revision": "daac9af83bfe9ea5bb82ce40320bc556d5855fbf6141f0264f66f887ec61b99d"
         },
-        "symbol_map_sha256": "487253ecd303728230715800049dfee82c54ca0c7d84faa4dcde44818106de82",
+        "symbol_map_sha256": "eb12ec2c95ec989223e4b4319aaeaf35d2dcbbd32aaac01b576e359a8ad58e17",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -179,19 +183,23 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.cpp",
-    "digest": "5312d387ecc3b27f9d689c1fd3c379da213eef10cb3d7cb4568323dd57bbddf9",
+    "digest": "daac9af83bfe9ea5bb82ce40320bc556d5855fbf6141f0264f66f887ec61b99d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkBool.h",
-      "reconstruction/bshavok/hkReferencedObject_aac9a0.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkReferencedObject_af3a50.h",
       "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.cpp",
-      "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.h"
+      "reconstruction/bshavok/hkpConvexVerticesShape_10f0080.h",
+      "reconstruction/bshavok/hkpConvexVerticesShape_c3a870.h",
+      "reconstruction/bshavok/hkpShape_c56dc0.h"
     ]
   },
   "submitter": "nathanhikarov",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/487253ecd303728230715800049dfee82c54ca0c7d84faa4dcde44818106de82.json",
-    "sha256": "487253ecd303728230715800049dfee82c54ca0c7d84faa4dcde44818106de82"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/eb12ec2c95ec989223e4b4319aaeaf35d2dcbbd32aaac01b576e359a8ad58e17.json",
+    "sha256": "eb12ec2c95ec989223e4b4319aaeaf35d2dcbbd32aaac01b576e359a8ad58e17"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned/19.00.23918.sha256",
