@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through skyrim_shared/facegen/FR2MatrixVTC_15a4970.h, skyrim_shared/facegen/FaceGenCoordinateFile_15a1240.h, the sources they name).
-// Code origin: adapted from 0x15a19e0 (reconstruction/skyrim_shared/facegen/FaceGenCoordinateFile_15a1240.cpp), checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from 0x15a19e0 (reconstruction/skyrim_shared/facegen/FaceGenCoordinateFile_15a1240.cpp), checked against the pinned image listing.
 // 0x15a1310 Function15a1310
 // CI hash: 0x15a1310 ?Function15a1310@@YA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAI1AEAV?$FR2MatrixVTC@M@@222@Z
 // Labels: in the header.

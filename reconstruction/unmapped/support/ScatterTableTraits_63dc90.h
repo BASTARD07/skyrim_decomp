@@ -1,10 +1,10 @@
 // Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
-// Code origin: adapted from the shared template in reconstruction/bscore/BSTScatterTable.h and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the shared template in reconstruction/bscore/BSTScatterTable.h and checked against the pinned image listing.
 // ScatterTableTraits_63dc90, GrowScatterTable, arTable: GUESS(low); stand-ins, the original names are not known
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 // ScatterTableTraits_1589f40: from unmapped/support/ScatterTableTraits_1589f40.h, labelled there
-// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash, Allocate, Free, GetKey, GetNewEntry, HashOf, kFirstSize, kStorage, pNext, pSentinel, pTable, uiFree, uiLastFree, uiSize: from bscore/BSTScatterTable.h, labelled there
+// Traits, BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash, Allocate, Free, GetKey, GetNewEntry, HashOf, kFirstSize, kStorage, pNext, pSentinel, pTable, uiFree, uiLastFree, uiSize: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: GrowScatterTable from BSTScatterTable<Traits>::Rehash in reconstruction/bscore/BSTScatterTable.h
 // pDest, pEntries, pEntry, pFree, pIdeal, pInit, pNewTable, pOldTable, uiHash, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names
 #pragma once

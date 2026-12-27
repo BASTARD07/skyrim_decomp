@@ -5,9 +5,8 @@
 // BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::Add, ExtraDataList::AddExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // list, writerOwner, readerCount, held, owner, record: GUESS(low)
-// ExtraDataList::GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::Function172460, ArrowModel, a_model, a_projectile, type: GUESS(low) STANDIN
-// ArrowProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI STANDIN; declared only
+// ExtraDataList::GetByType, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::Function172460, ArrowModel, ArrowProjectile, a_model, a_projectile: GUESS(low) STANDIN
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared only
 #pragma once
 
@@ -61,7 +60,7 @@ public:
     BSExtraData* AddExtraDataUnsafe(BSExtraData* record);
 
     // The record of one type, or null.
-    BSExtraData* GetByType(std::uint32_t type) const;  // callee at 0x17e840
+    BSExtraData* GetByType(std::uint32_t a_type) const;  // callee at 0x17e840
 
     // Puts an arrow into the list's attached-arrows record, which it makes first if there is none.
     void Function172460(const NiPointer<ArrowModel>& a_model, ArrowProjectile* a_projectile);  // compared: 0x172460

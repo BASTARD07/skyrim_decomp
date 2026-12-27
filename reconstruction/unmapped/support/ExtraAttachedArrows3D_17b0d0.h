@@ -7,8 +7,8 @@
 // BSTArray, BSTArrayHeapAllocator, NiPointer, NiRefObject: from the included headers, labelled there
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only its counted base matters here
 // a_count: GUESS(low)
-// ExtraAttachedArrows3D::Function18a010, ArrowModel, a_model, a_projectile, a_size: GUESS(low) STANDIN
-// ArrowProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI STANDIN; declared only
+// ExtraAttachedArrows3D::Function18a010: CRASHLOGGER_PDB(59818@2026.10.24); size only, the name and prototype of skyrim_shared/extradata/ExtraAttachedArrows3D_18a010.h, whose own view of the class cannot be included beside this one
+// ArrowModel, ArrowProjectile, a_model, a_projectile, size: GUESS(low) STANDIN; declared only
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, MIT)
 // Community source: powerof3/CommonLibSSE@654e55f src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, GPL-3.0)
@@ -58,7 +58,7 @@ public:
     };
     static_assert(sizeof(DataItem) == 0x18, "DataItem size");
 
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+    static void* operator new(std::size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     explicit ExtraAttachedArrows3D(std::uint32_t a_count);  // compared: 0x17b0d0
 

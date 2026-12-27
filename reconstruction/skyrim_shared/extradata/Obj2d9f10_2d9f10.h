@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list class of bscore/BSSimpleList.h; through bscore/AutoMemContext.h, the sources it names).
-// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
 // Obj2d9f10, Target2d9f10, Obj2d9f10::Function2d9f10, unk00, unk100, unk130, kContext2d9f10, a_id: GUESS(low); the classes and what the numbers name are not known
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AddHead, BSSimpleList: from bscore/BSSimpleList.h, labelled there

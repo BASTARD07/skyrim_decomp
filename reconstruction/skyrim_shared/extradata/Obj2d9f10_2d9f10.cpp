@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list class of bscore/BSSimpleList.h; through bscore/AutoMemContext.h, the sources it names).
-// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
 // 0x2d9f10 Obj2d9f10::Function2d9f10
 // CI hash: 0x2d9f10 ?Function2d9f10@Obj2d9f10@@QEAAXAEBI@Z
 // Labels: Obj2d9f10_2d9f10.h.
