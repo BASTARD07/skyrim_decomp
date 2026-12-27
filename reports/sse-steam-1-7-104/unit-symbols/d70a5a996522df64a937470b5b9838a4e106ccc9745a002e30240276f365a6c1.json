@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Accept@LevelUpMenu@@UEAAXPEAVCallbackProcessor@@@Z": {
+      "rva": 9742976,
+      "size": 337
+    },
+    "?g_addHealthName19789b8@@3QBDB": {
+      "rva": 26708408,
+      "size": null
+    },
+    "??0MethodName@@QEAA@PEBD@Z": {
+      "rva": 13617248,
+      "size": null
+    },
+    "?AddHealth@LevelUpMenu@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 9743328,
+      "size": null
+    },
+    "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?g_addMagickaName19789c8@@3QBDB": {
+      "rva": 26708424,
+      "size": null
+    },
+    "?AddMagicka@LevelUpMenu@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 9743360,
+      "size": null
+    },
+    "?g_addStaminaName19789d8@@3QBDB": {
+      "rva": 26708440,
+      "size": null
+    },
+    "?AddStamina@LevelUpMenu@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 9743392,
+      "size": null
+    },
+    "?g_playSoundName184ce08@@3QBDB": {
+      "rva": 25480712,
+      "size": null
+    },
+    "?PlayMenuSound@MessageBoxMenu@@SAXAEBVFxDelegateArgs@@@Z": {
+      "rva": 10034688,
+      "size": null
+    },
+    "??1MethodName@@QEAA@XZ": {
+      "rva": 1181328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Accept@LevelUpMenu@@UEAAXPEAVCallbackProcessor@@@Z",
+        "rva": "0x94aa80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_addHealthName19789b8@@3QBDB",
+        "rva": "0x19789b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0MethodName@@QEAA@PEBD@Z",
+        "rva": "0xcfc860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddHealth@LevelUpMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x94abe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_addMagickaName19789c8@@3QBDB",
+        "rva": "0x19789c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddMagicka@LevelUpMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x94ac00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_addStaminaName19789d8@@3QBDB",
+        "rva": "0x19789d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddStamina@LevelUpMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x94ac20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playSoundName184ce08@@3QBDB",
+        "rva": "0x184ce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlayMenuSound@MessageBoxMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "rva": "0x991e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MethodName@@QEAA@XZ",
+        "rva": "0x120690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
