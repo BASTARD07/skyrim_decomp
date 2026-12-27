@@ -56789,6 +56789,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Function_a140d0` | `Functiona140d0` (GUESS) | `sse-steam-1-7-104` / `0xa140d0` / 68 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa140d0.json` | matched | full | - |
 | `unmapped/support/Function_a14120` | `Functiona14120` (GUESS) | `sse-steam-1-7-104` / `0xa14120` / 68 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa14120.json` | matched | full | - |
 | `leaves/VPtrDispatch1` | `Functiona14170` (GUESS) | `sse-steam-1-7-104` / `0xa14170` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa14170.json` | matched | full | - |
+| `unmapped/support/FreeFunction_a14190` | `Functiona14190` (GUESS) | `sse-steam-1-7-104` / `0xa14190` / 3646 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xa14190.json` | matched | full | - |
 | `bsscript/TESQuest_a14fd0` | `Functiona14fd0` (GUESS) | `sse-steam-1-7-104` / `0xa14fd0` / 684 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa14fd0.json` | matched | full | - |
 | `skyrim/papyrus/NativeFunctionLayout` | `NativeFunctionLayout::~NativeFunctionLayout` (GUESS) | `sse-steam-1-7-104` / `0xa153d0` / 52 | `represented-wrapper-o2` | `reports/sse-steam-1-7-104/0xa153d0.json` | matched | family | open |
 | `skyrim/papyrus/NativeFunctionLayout` | `NativeFunctionLayout::~NativeFunctionLayout` (GUESS) | `sse-steam-1-7-104` / `0xa15410` / 52 | `represented-wrapper-o2` | `reports/sse-steam-1-7-104/0xa15410.json` | matched | family | open |
