@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling declarations; CommonLibSSE-NG declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling declarations; CommonLibSSE-NG declarations; skyrim_shared/world/TESLandTexture_2b68f0.h, labelled there).
 // Code origin: adapted from the merged twin 0x2b68f0 (skyrim_shared/world/TESLandTexture_2b68f0) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,6 +6,7 @@
 // 0x1846c0 ListOwner_1846c0::Clear
 // CI hash: 0x183e60 ?Clear@ListOwner_183e60@@QEAAXXZ
 // CI hash: 0x1846c0 ?Clear@ListOwner_1846c0@@QEAAXXZ
+// Labels: ListOwner_183e60.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x2b68f0 (skyrim_shared/world/TESLandTexture_2b68f0).
 #include "ListOwner_183e60.h"
 

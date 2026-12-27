@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; bscore/BSFixedString.h, labelled there).
 // Code origin: adapted from the merged twin 0x1792af0 (unmapped/support/LocalizedText_1792af0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,6 +8,7 @@
 // CI hash: 0x1747880 ??__Fg_texts31a56c0@@YAXXZ
 // CI hash: 0x178e340 ??__Fg_texts3203548@@YAXXZ
 // CI hash: 0x17c1190 ??__Fg_texts33d3dd0@@YAXXZ
+// Labels: BSFixedString_31a56c0.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1792af0 (unmapped/support/LocalizedText_1792af0).
 #include "BSFixedString_31a56c0.h"
 

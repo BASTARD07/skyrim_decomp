@@ -8,6 +8,7 @@
 // CI hash: 0x1748140 ??__Fg_table31db5d0@@YAXXZ
 // CI hash: 0x1748160 ??__Fg_table31cf0e0@@YAXXZ
 // CI hash: 0x17b2ae0 ??__Fg_table332e480@@YAXXZ
+// Labels: TableEntry_31db5d0.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1792af0 (unmapped/support/LocalizedText_1792af0).
 #include "TableEntry_31db5d0.h"
 

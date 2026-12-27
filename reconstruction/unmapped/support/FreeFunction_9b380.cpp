@@ -16,6 +16,7 @@
 // CI hash: 0x17480f0 ?Function17480f0@@YAXXZ
 // CI hash: 0x17c1730 ?Function17c1730@@YAXXZ
 // CI hash: 0x17c67d0 ?Function17c67d0@@YAXXZ
+// Labels: FreeFunction_9b380.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x4d1190 (unmapped/support/FreeFunction_4d1190).
 #include "FreeFunction_9b380.h"
 

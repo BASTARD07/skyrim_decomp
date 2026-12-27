@@ -1,10 +1,12 @@
-// Source exposure: mixed (this project's unit for 0xd40980; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0xd40980; the pinned image listing; unmapped/support/ScriptObject_d16710.h, labelled there).
 // Code origin: adapted from the merged twin 0xd16710 (unmapped/support/ScriptObject_d16710) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ScriptBase_dc0080, ScriptSink_dc0080, ScriptObject_dc0080, ScriptObjectOwner_dc0080, unk00, sink, Slot00, first, unk80, unk88, function, unkA8, DeleteObject, a_object, a_block: GUESS(low) STANDIN
-// NodeReference_d16710, FunctionReferenced15850, g_globalHeap, Free: declared and labelled in the included headers
+// NodeReference_d16710, FunctionReferenced15850, g_globalHeap, Free: from unmapped/support/ScriptObject_d16710.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0xd16710 (unmapped/support/ScriptObject_d16710).
 #pragma once
+
+#include <cstdint>
 
 #include "ScriptObject_d16710.h"
 
@@ -40,6 +42,6 @@ static_assert(sizeof(ScriptObject_dc0080) == 0xB0, "the size the deleting destru
 // Whatever keeps these objects.
 struct ScriptObjectOwner_dc0080
 {
-    // Destroys an object and frees it.
+    // Not compared: the delete in it brings in the scalar deleting destructor of the object.
     static void DeleteObject(ScriptObject_dc0080* a_object);
 };

@@ -1,8 +1,9 @@
-// Source exposure: mixed (2013 map names; the image's run-time type information; community headers; the pinned image listing).
+// Source exposure: mixed (2013 map names; the image's run-time type information; community headers; the pinned image listing; bscore/BSScrapArray_9c5200.h, labelled there; bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from the merged twin 0x1226870 (bscore/BSScrapArray_1226870) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RefObject_4d2b70, Element_4d2b70, Element_6ba3b0, unk00, unk08, unk18: GUESS(low) STANDIN; neither the elements nor the object are identified
 // BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted: declared and labelled in the included headers
+// BSIntrusiveRefCounted, BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1226870 (bscore/BSScrapArray_1226870).
 #pragma once
 
@@ -19,7 +20,7 @@ public:
     virtual ~RefObject_4d2b70();  // 00
 };
 
-// One element: a smart pointer behind 0x18 bytes that the destructor does not touch.
+// One element: a smart pointer behind three words that the destructor does not touch.
 struct Element_4d2b70
 {
     std::uint64_t unk00[3];                    // 00
@@ -27,7 +28,7 @@ struct Element_4d2b70
 };
 static_assert(sizeof(Element_4d2b70) == 0x20, "Element_4d2b70 size");
 
-// One element: a smart pointer behind 0x8 bytes that the destructor does not touch.
+// One element: a smart pointer behind one word that the destructor does not touch.
 struct Element_6ba3b0
 {
     std::uint64_t unk00[1];                    // 00

@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; unmapped/support/Objbc6cd0.h, labelled there).
 // Code origin: adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Base_1051470, Obj_1051470, unk08, unk0A, unk0C, unk10, a_ptr, a_size, memSize, sz: GUESS(low) STANDIN; neither class is identified
-// Routerbc6cd0, TlsGetValue, g_unkbc6cd0_0: declared and labelled in the included unmapped/support/Objbc6cd0.h
+// Routerbc6cd0, TlsGetValue, Vfunc02, g_unkbc6cd0_0: from unmapped/support/Objbc6cd0.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0xbc6cd0 (unmapped/support/Objbc6cd0).
 #pragma once
 
@@ -11,7 +11,7 @@
 
 #include "Objbc6cd0.h"
 
-// The base whose destructor does the real work; only the two words the release reads are known.
+// The base whose destructor does the real work; the release reads its first word; the other words only keep the offsets.
 class Base_1051470
 {
 public:
@@ -31,7 +31,7 @@ public:
     std::uint32_t unk0C;  // 0C
 };
 
-// An object of 0x440 bytes in the same pooled memory.
+// A larger object in the same pooled memory.
 class Obj_1051470 : public Base_1051470
 {
 public:

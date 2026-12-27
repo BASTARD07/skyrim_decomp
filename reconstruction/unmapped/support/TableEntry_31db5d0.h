@@ -14,6 +14,7 @@ struct TableEntry_31db5d0
     std::uint32_t unk00[0x5];  // 00
 };
 static_assert(sizeof(TableEntry_31db5d0) == 0x14, "TableEntry_31db5d0 size");
+// The global table of these elements.
 extern TableEntry_31db5d0 g_table31db5d0[0x2d5];
 
 // One element of a global table; only its size is known.

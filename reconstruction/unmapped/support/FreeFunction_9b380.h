@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-// Only the address of each of these is used here.
+// Globals of unknown use; only the address of each of these is used here.
 extern std::uint8_t g_unk3230738;
 extern std::uint8_t g_unk331dcb4;
 extern std::uint8_t g_unk331f1c4;

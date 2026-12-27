@@ -6,6 +6,7 @@
 // 0x14222c0 Obj_14222c0::Invoke
 // CI hash: 0x12d31b0 ?Invoke@Obj_12d31b0@@UEAAX$$QEAVPayload_12d31b0@@@Z
 // CI hash: 0x14222c0 ?Invoke@Obj_14222c0@@UEAAX$$QEAVPayload_14222c0@@@Z
+// Labels: Obj_12d31b0.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1284260 (unmapped/support/Obj1284260).
 #include "Obj_12d31b0.h"
 

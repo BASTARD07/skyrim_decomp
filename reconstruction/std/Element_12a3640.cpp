@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x12a3640 std::allocator<Element_12a3640>::deallocate
 // CI hash: 0x12a3640 ?deallocate@?$allocator@UElement_12a3640@@@std@@QEAAXQEAUElement_12a3640@@_K@Z
+// Labels: Element_12a3640.h.
 // Adapted bodies: the compared body is adapted from the merged twin 0xa81b90 (std/StdAllocatora81b90_a81b90).
 #include "Element_12a3640.h"
 
