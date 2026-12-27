@@ -5,6 +5,8 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd7cef0 Derived_d7cef0::~Derived_d7cef0
+// 0xd7bec0 Derived_d7cef0::~Derived_d7cef0
+// CI hash: 0xd7bec0 ??1Derived_d7cef0@@UEAA@XZ
 
 #include "FreeFunction_d7cef0.h"
 

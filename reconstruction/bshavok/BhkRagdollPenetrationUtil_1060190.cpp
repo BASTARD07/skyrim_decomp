@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1060190 BhkRagdollPenetrationUtil_1060190::Clear
+// 0x10602d0 PenetrationRecord_1060190::~PenetrationRecord_1060190
+// CI hash: 0x10602d0 ??1PenetrationRecord_1060190@@QEAA@XZ
 // Adapted bodies: none
 #include "BhkRagdollPenetrationUtil_1060190.h"
 

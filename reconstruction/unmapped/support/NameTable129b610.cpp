@@ -8,6 +8,8 @@
 // CI hash: 0x129bc10 ?FindFirst@NameTable129b610@@QEAA_NPEBDAEAVBSFixedString129b610@@@Z
 // 0x129c020 NameTable129b610::FindKey
 // CI hash: 0x129c020 ?FindKey@NameTable129b610@@QEAA_NPEBDAEAVBSFixedString129b610@@@Z
+// 0x129b9d0 NameTable129b610::Clear
+// CI hash: 0x129b9d0 ?Clear@NameTable129b610@@AEAAXXZ
 // Adapted bodies: none.
 #include "NameTable129b610.h"
 

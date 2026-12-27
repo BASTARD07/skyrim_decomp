@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1085d70 hkPackedNiTriStripsData::~hkPackedNiTriStripsData
 // CI hash: 0x1085d70 ??1hkPackedNiTriStripsData@@UEAA@XZ
+// 0x1087100 hkPackedNiTriStripsData::`scalar deleting destructor'
+// CI hash: 0x1087100 ??_GhkPackedNiTriStripsData@@UEAAPEAXI@Z
 // Adapted bodies: none
 // kHavokMemoryContext, context: GUESS(low); the value is the one the function sets
 #include "hkPackedNiTriStripsData_1085d70.h"

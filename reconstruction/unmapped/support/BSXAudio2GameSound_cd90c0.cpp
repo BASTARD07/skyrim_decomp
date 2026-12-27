@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xcd90c0 BSXAudio2GameSound::dtor_impl
 // CI hash: 0xcd90c0 ??1BSXAudio2GameSound@@UEAA@XZ
+// 0xcdb290 BSXAudio2GameSound::`scalar deleting destructor'
+// CI hash: 0xcdb290 ??_GBSXAudio2GameSound@@UEAAPEAXI@Z
 // Adapted bodies: none.
 #include "BSXAudio2GameSound_cd90c0.h"
 

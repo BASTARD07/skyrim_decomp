@@ -3,6 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; adapted from their compared units in this project: ActorIsBleedingOut_a00ea0 (skyrim/papyrus/Actor_a00ea0.cpp), ActorGetSitState_a01200 (skyrim/papyrus/Actor_a01200.cpp), ActorGetSleepState_a01260 (skyrim/papyrus/Actor_a01260.cpp), Functiona0d510 (unmapped/wrappers/FreeFunction_a0d510.cpp) and Functiona0d560 (bsscript/FreeFunction_a0d560.cpp).
 // 0xa03c00 RegisterActorNatives
 // CI hash: 0xa03c00 ?RegisterActorNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
+// 0xa0bb30 BSScript::NativeFunction1<Actor,bool,BGSKeyword * __ptr64>::NativeFunction1<Actor,bool,BGSKeyword * __ptr64>
+// CI hash: 0xa0bb30 ??0?$NativeFunction1@VActor@@_NPEAVBGSKeyword@@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
 // Adapted bodies: ActorIsBleedingOut_a00ea0, ActorGetSitState_a01200, ActorGetSleepState_a01260, Functiona0d510 and Functiona0d560 in FreeFunction_a03c00.h, from the units named above; RegisterActorNatives is not adapted.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a03c00.h"

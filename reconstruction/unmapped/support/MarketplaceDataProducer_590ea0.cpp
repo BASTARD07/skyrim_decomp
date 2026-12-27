@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x590ea0 MarketplaceDataProducer::~MarketplaceDataProducer
 // CI hash: 0x590ea0 ??1MarketplaceDataProducer@@UEAA@XZ
+// 0x5965a0 MarketplaceDataProducer::`scalar deleting destructor'
+// CI hash: 0x5965a0 ??_GMarketplaceDataProducer@@UEAAPEAXI@Z
 // Adapted bodies: none
 #include "MarketplaceDataProducer_590ea0.h"
 

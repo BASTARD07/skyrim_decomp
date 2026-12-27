@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x78ca60 RefrInteraction::Function78ca60
 // CI hash: 0x78ca60 ?Function78ca60@RefrInteraction@@SA_NPEAVActor@@AEBV?$BSTSmartPointer@VRefrInteraction@@@@_N@Z
+// 0x78d4a0 RefrInteraction::IsReadyFor
+// CI hash: 0x78d4a0 ?IsReadyFor@RefrInteraction@@QEAA_NPEAVActor@@@Z
 // Adapted bodies: none.
 #include "RefrInteraction_78ca60.h"
 

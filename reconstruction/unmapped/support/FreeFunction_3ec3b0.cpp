@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x3ec3b0 ReleaseRefObject_3ec3b0
+// 0x540f60 OwningArray_3ec3b0::~OwningArray_3ec3b0
+// CI hash: 0x540f60 ??1OwningArray_3ec3b0@@QEAA@XZ
 // Adapted bodies: none.
 #include "FreeFunction_3ec3b0.h"
 

@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x12233b0 BSTDerivedCreator<MovementHandlerArbiter,MovementArbiter>::Create
 // CI hash: 0x12233b0 ?Create@?$BSTDerivedCreator@VMovementHandlerArbiter@@VMovementArbiter@@@@UEBAPEAVMovementArbiter@@XZ
+// 0x1223630 MovementHandlerArbiter::MovementHandlerArbiter
+// CI hash: 0x1223630 ??0MovementHandlerArbiter@@QEAA@XZ
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 // Names as labelled in the header.

@@ -2,6 +2,8 @@
 // Code origin: original reconstruction written from the pinned image listing; pattern follows FreeFunction_1418040.cpp (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // 0x14181a0 Function14181a0
+// 0x1417b90 Item_1417890::Item_1417890
+// CI hash: 0x1417b90 ??0Item_1417890@@QEAA@V?$shared_ptr@UDep_1417890@@@std@@AEBQEAUCounter_1417890@@GG@Z
 // Adapted bodies: none.
 #include "FreeFunction_14181a0.h"
 

@@ -6,6 +6,8 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x109e660 (reconstruction/unmapped/support/bhkRagdollTemplate_109e660.cpp)
 // 0x10c2450 bhkExtraData::~bhkExtraData (deleting)
 // CI hash: 0x10c2450 ??_GbhkExtraData@@UEAAPEAXI@Z
+// 0x10c1f10 bhkExtraData::~bhkExtraData
+// CI hash: 0x10c1f10 ??1bhkExtraData@@UEAA@XZ
 #include "bhkExtraData_10c2450.h"
 
 // Releases every held reference and frees the array storage.

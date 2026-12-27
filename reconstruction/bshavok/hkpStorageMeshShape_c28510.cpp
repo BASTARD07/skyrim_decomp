@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc28510 hkpStorageMeshShape::hkpStorageMeshShape
 // CI hash: 0xc28510 ??0hkpStorageMeshShape@@QEAA@PEBVhkpMeshShape@@@Z
+// 0xc28fa0 hkpMeshShape::~hkpMeshShape
+// CI hash: 0xc28fa0 ??1hkpMeshShape@@UEAA@XZ
 // Adapted bodies: none.
 #include "hkpStorageMeshShape_c28510.h"
 

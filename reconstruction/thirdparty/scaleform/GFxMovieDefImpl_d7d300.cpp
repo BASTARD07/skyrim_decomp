@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd7d300 GFxMovieDefImpl_d7d300::`scalar deleting destructor'
 // CI hash: 0xd7d300 ??_GGFxMovieDefImpl_d7d300@@UEAAPEAXI@Z
+// 0xd7c3a0 GFxMovieDefImpl_d7d300::~GFxMovieDefImpl_d7d300
+// CI hash: 0xd7c3a0 ??1GFxMovieDefImpl_d7d300@@UEAA@XZ
 // Adapted bodies: none
 #include "GFxMovieDefImpl_d7d300.h"
 

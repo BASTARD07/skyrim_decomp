@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x878640 Function878640
 // CI hash: 0x878640 ?Function878640@@YAXAEAV?$BSTArray@UItem878640@@VBSTArrayHeapAllocator@@@@AEBUOrder878640@@II@Z
+// 0x878570 ArraySort_1c5400::PartitionBytes<Item878640,BSTArrayHeapAllocator,Order878640>
+// CI hash: 0x878570 ??$PartitionBytes@UItem878640@@VBSTArrayHeapAllocator@@UOrder878640@@@ArraySort_1c5400@@SAIAEAV?$BSTArray@UItem878640@@VBSTArrayHeapAllocator@@@@UOrder878640@@II@Z
 // Adapted bodies: none
 #include "FreeFunction_878640.h"
 

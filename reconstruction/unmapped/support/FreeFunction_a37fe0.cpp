@@ -3,6 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the shared header of the script-command lists.
 // 0xa37fe0 RegisterFormNatives
 // CI hash: 0xa37fe0 ?RegisterFormNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
+// 0xa38e30 BSScript::NativeFunction2<TESForm,void,Actor * __ptr64,TESObjectREFR * __ptr64>::NativeFunction2<TESForm,void,Actor * __ptr64,TESObjectREFR * __ptr64>
+// CI hash: 0xa38e30 ??0?$NativeFunction2@VTESForm@@XPEAVActor@@PEAVTESObjectREFR@@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a37fe0.h"

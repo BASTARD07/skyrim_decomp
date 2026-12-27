@@ -4,6 +4,8 @@
 // 0x788650 ProcessLists_788650::Function788650
 // Adapted bodies: Add and ConstructItems in List6b7650.h, from repository unit 0x27e540
 // CI hash: 0x788650 ?Function788650@ProcessLists_788650@@QEAAXAEBV?$Reference6b7650@VCountedObject@@@@@Z
+// 0xbd50a0 List6b7650<Reference6b7650<CountedObject>,BSTArrayHeapAllocator>::AddUnique
+// CI hash: 0xbd50a0 ?AddUnique@?$List6b7650@V?$Reference6b7650@VCountedObject@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBV?$Reference6b7650@VCountedObject@@@@@Z
 #include "ProcessLists_788650.h"
 
 // Puts a_object into the queue unless it is there already, under the lock and with the memory context of the queue.

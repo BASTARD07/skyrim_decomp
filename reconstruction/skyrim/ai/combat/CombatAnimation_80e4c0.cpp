@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ffa350.cpp:200
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_a_o2.cpp:354
 // 0x80e4c0 CombatAnimation::ConstructAndExecute
+// 0x80e020 CombatAnimation::CombatAnimation
+// CI hash: 0x80e020 ??0CombatAnimation@@QEAA@PEAVActor@@PEAVTESObjectREFR@@W4ANIM@0@@Z
 // Adapted bodies: CombatAnimation::CombatAnimation and CombatAnimation::ConstructAndExecute follow momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ffa350.cpp:200 and src/f4staging/f4blk_140ff0000_a_o2.cpp:354 (CC0-1.0); CombatAnimation::Start, in the header, is that of the second file
 #include "CombatAnimation_80e4c0.h"
 

@@ -5,6 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x288530 TESObjectTREE::dtor_deleting
 // CI hash: 0x288530 ??_GTESObjectTREE@@UEAAPEAXI@Z
+// 0x441230 TreeFormObjData::`scalar deleting destructor'
+// CI hash: 0x441230 ??_GTreeFormObjData@@QEAAPEAXI@Z
 #include "TESObjectTREE_288530.h"
 
 TESObjectTREE::~TESObjectTREE()
