@@ -52,7 +52,7 @@ void MemoryManager::EnsureInit(MemoryManager* a_self, std::uint32_t* a_state)
             status.dwLength = sizeof(status);
             if (GlobalMemoryStatusEx(&status) && status.ullAvailPageFile < 0x20000000)
             {
-                MessageBoxA(nullptr, "Not enough memory to run application.", "Memory Error", 0x10);
+                MessageBoxA(nullptr, g_memoryErrorText, g_memoryErrorTitle, 0x10);
                 exit(0);
             }
 

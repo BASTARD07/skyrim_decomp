@@ -6,7 +6,7 @@
 // MemoryManager, EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // initialized, numHeaps, numPhysicalHeaps, heaps, allowOtherContextAllocs, heapsByContext, threadScrapHeap, physicalHeaps, bigAllocHeap, emergencyHeap, smallBlockAllocator, compactingStore, externalHavokAllocator, specialHeaps, allowPoolUse, sysAllocBytes, mallocBytes, mainThreadMemoryProblemPassSignal, alignmentForPools, failedAllocationSize, numMemoryProblemPassesRun, defaultHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_memoryContext_tls_0x768, a_context, _saved, g_memoryManagerInitTls, reserved454, reserved45C, reserved464, reserved474, g_memoryManagerRegistry, g_memoryManagerRegistryPtr, BSThreadEvent_Initialize, InitializeHeaps, InitializePool, InitializeSubsystems: GUESS(low)
+// g_memoryContext_tls_0x768, a_context, _saved, g_memoryManagerInitTls, reserved454, reserved45C, reserved464, reserved474, g_memoryManagerRegistry, g_memoryManagerRegistryPtr, g_memoryErrorText, g_memoryErrorTitle, BSThreadEvent_Initialize, InitializeHeaps, InitializePool, InitializeSubsystems: GUESS(low)
 // MEMORYSTATUSEX, GlobalMemoryStatusEx, Sleep, MessageBoxA, exit: OBSERVED
 #pragma once
 
@@ -68,6 +68,8 @@ private:
 
 extern void* g_memoryManagerRegistry;
 extern void* g_memoryManagerRegistryPtr;
+extern const char g_memoryErrorText[];
+extern const char g_memoryErrorTitle[];
 extern void BSThreadEvent_Initialize();
 
 class MemoryManager
