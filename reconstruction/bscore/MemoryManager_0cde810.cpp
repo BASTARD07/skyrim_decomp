@@ -36,11 +36,8 @@ void MemoryManager::EnsureInit(MemoryManager* a_self, std::uint32_t* a_state)
         a_self->specialHeaps = true;
         a_self->allowPoolUse = true;
         a_self->mallocBytes = 0;
-        a_self->reserved454 = 0;
         a_self->mainThreadMemoryProblemPassSignal = 0;
-        a_self->reserved45C = 0;
         a_self->alignmentForPools = 4;
-        a_self->reserved464 = 0;
         a_self->failedAllocationSize = 0;
         a_self->numMemoryProblemPassesRun = 0;
         a_self->defaultHeap = nullptr;

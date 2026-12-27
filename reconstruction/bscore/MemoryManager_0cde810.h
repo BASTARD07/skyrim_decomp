@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // MemoryManager, EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// initialized, numHeaps, numPhysicalHeaps, heaps, allowOtherContextAllocs, heapsByContext, threadScrapHeap, physicalHeaps, bigAllocHeap, emergencyHeap, smallBlockAllocator, compactingStore, externalHavokAllocator, specialHeaps, allowPoolUse, sysAllocBytes, mallocBytes, mainThreadMemoryProblemPassSignal, alignmentForPools, failedAllocationSize, numMemoryProblemPassesRun, defaultHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_memoryContext_tls_0x768, a_context, _saved, g_memoryManagerInitTls, reserved454, reserved45C, reserved464, reserved474, g_memoryManagerRegistry, g_memoryManagerRegistryPtr, g_memoryErrorText, g_memoryErrorTitle, BSThreadEvent_Initialize, InitializeHeaps, InitializePool, InitializeSubsystems: GUESS(low)
+// IMemoryHeap, BSSmallBlockAllocator, CompactingStore, Store, ThreadScrapHeap, initialized, numHeaps, numPhysicalHeaps, heaps, allowOtherContextAllocs, heapsByContext, threadScrapHeap, physicalHeaps, bigAllocHeap, emergencyHeap, smallBlockAllocator, compactingStore, externalHavokAllocator, specialHeaps, allowPoolUse, sysAllocBytes, mallocBytes, mainThreadMemoryProblemPassSignal, alignmentForPools, failedAllocationSize, numMemoryProblemPassesRun, defaultHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_self, a_state, g_memoryContext_tls_0x768, a_context, _saved, g_memoryManagerInitTls, g_memoryManagerRegistry, g_memoryManagerRegistryPtr, g_memoryErrorText, g_memoryErrorTitle, BSThreadEvent_Initialize, InitializeHeaps, InitializePool, InitializeSubsystems: GUESS(low)
 // MEMORYSTATUSEX, GlobalMemoryStatusEx, Sleep, MessageBoxA, exit: OBSERVED
 #pragma once
 
@@ -52,11 +52,13 @@ extern "C"
 class AutoMemContext
 {
 public:
+    // Saves the current thread allocation context and switches to a_context.
     explicit AutoMemContext(std::uint32_t a_context) : _saved(g_memoryContext_tls_0x768)
     {
         g_memoryContext_tls_0x768 = a_context;
     }
 
+    // Restores the saved thread allocation context on scope exit.
     ~AutoMemContext()
     {
         g_memoryContext_tls_0x768 = _saved;
@@ -99,15 +101,11 @@ public:
     bool specialHeaps;                               // 448
     bool allowPoolUse;                               // 449
     std::uint32_t sysAllocBytes;                     // 44c
-    std::uint32_t mallocBytes;                       // 450
-    std::uint32_t reserved454;                       // 454
-    std::uint32_t mainThreadMemoryProblemPassSignal; // 458
-    std::uint32_t reserved45C;                       // 45c
-    std::uint32_t alignmentForPools;                 // 460
-    std::uint32_t reserved464;                       // 464
-    std::uint64_t failedAllocationSize;              // 468
+    std::size_t mallocBytes;                         // 450
+    std::size_t mainThreadMemoryProblemPassSignal;   // 458
+    std::size_t alignmentForPools;                   // 460
+    std::size_t failedAllocationSize;                // 468
     std::uint32_t numMemoryProblemPassesRun;         // 470
-    std::uint32_t reserved474;                       // 474
     IMemoryHeap* defaultHeap;                        // 478
 };
 

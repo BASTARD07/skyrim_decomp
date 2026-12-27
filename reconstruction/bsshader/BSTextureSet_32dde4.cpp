@@ -7,7 +7,8 @@
 // Adapted bodies: none
 #include "BSTextureSet_32dde4.h"
 
-// Emits the secondary-base vtable whose slot 0 is the 0x30 adjustor thunk to BGSTextureSet::~BGSTextureSet.
+// Not compared: emission helper; defined so the compiler emits the secondary-base vtable and
+// the 0x30 adjustor thunk to BGSTextureSet::~BGSTextureSet.
 BGSTextureSet::BGSTextureSet()
 {
 }
