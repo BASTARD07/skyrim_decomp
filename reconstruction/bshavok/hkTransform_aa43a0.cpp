@@ -34,6 +34,8 @@ namespace
 // Applies the left transform to the four columns of the right one, then adds the left translation.
 void hkTransform::setMul(const hkTransform& a_lhs, const hkTransform& a_rhs)
 {
+    // Four vectors: the three columns of the rotation and the translation, which follows them in memory. The fourth is
+    // therefore read and written past the end of the basis.
     RotatePoints(a_lhs.rotation, &a_rhs.rotation.x, 4, &rotation.x);
     // the two translations are added as whole vectors
     translation = _mm_add_ps(translation, a_lhs.translation);

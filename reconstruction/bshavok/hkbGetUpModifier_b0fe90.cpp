@@ -30,7 +30,7 @@ bool hkbGetUpModifier::isValid(hkStringPtr& a_errorString) const
     }
 
     const bool hasDuration = 0.0f < alignWithGroundDuration || IsMemberBound(bindings, g_alignDurationPath19dc558);
-    const bool hasNormal = !IsZero(groundNormal) || IsMemberBound(bindings, g_groundNormalPath19dc460);
+    const bool hasNormal = !IsWithinTolerance(groundNormal, g_vector19ba670) || IsMemberBound(bindings, g_groundNormalPath19dc460);
     if (hasDuration && !hasNormal) {
         a_errorString = g_missingGroundNormalError19e4830;
         return false;

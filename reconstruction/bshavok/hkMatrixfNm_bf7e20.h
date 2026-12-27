@@ -11,6 +11,8 @@
 #include "hkVector4.h"
 
 // Partial view of hkMatrixfNm: a matrix of any size, stored by columns that are padded to whole vectors.
+// The class is declared a second time: the merged hkMatrixfNm_bf6da0.h has it under an address name, with no setFpuMul.
+// Stride is spelled with a shift here, because with the merged (rowCount + 3) & ~3 this function does not match.
 class hkMatrixfNm
 {
 public:

@@ -5,6 +5,7 @@
 // 0xb028e0 hkbBlenderGenerator::computeEndInterval
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1418c0000_d_f2.cpp:88
 // numChildren, less, cyclic, low, high, value, end, first, last, beginWeight, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// lastPlace: GUESS(low); name chosen here
 // Adapted bodies: computeEndInterval follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "hkbBlenderGenerator_b028e0.h"
 
@@ -61,9 +62,9 @@ void hkbBlenderGenerator::computeEndInterval()
             endIntervalWeight = (value - last) / ((first - minCyclicBlendParameter) + (maxCyclicBlendParameter - last));
             end = 0;
         } else {
-            // The last place, taken as the 16-bit number that children are counted with in sortedChildren; the cited sibling
-            // narrows it the same way.
-            end = static_cast<std::int16_t>(numChildren - 1);
+            // The last place, in the 16-bit type that sortedChildren numbers the children with.
+            const std::int16_t lastPlace = numChildren - 1;
+            end = lastPlace;
             endIntervalWeight = 1.0f;
         }
     } else {

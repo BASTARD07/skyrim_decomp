@@ -6,12 +6,16 @@
 // 0xaa7200 SetTransformedInversePosition
 // Adapted bodies: none.
 // SetTransformedInversePosition: GUESS(low) STANDIN; the name the merged header bshavok/hkSimpleLocalFrame_ab5410.h uses
-// a_out, a_transform, a_point: GUESS(low)
+// a_out, a_transform, a_point, offset: GUESS(low)
 
 #include "FreeFunction_aa7200.h"
+
+#include "RotationMath.h"
 
 // The inverse of the transform is applied to the point.
 void SetTransformedInversePosition(hkVector4& a_out, const hkTransform& a_transform, const hkVector4& a_point)
 {
-    a_out.quad = a_transform.TransformedInversePosition(a_point.quad);
+    // the offset of the point from the origin of the transform, all lanes at once
+    const __m128 offset = _mm_sub_ps(a_point.quad, a_transform.translation.quad);
+    a_out.quad = RotationMath::RotateInverse(a_transform.rotation[0].quad, a_transform.rotation[1].quad, a_transform.rotation[2].quad, offset);
 }

@@ -45,7 +45,8 @@ public:
         FLAG_IS_PARAMETRIC_BLEND_CYCLIC = 32  // the blend parameter wraps between the two cyclic bounds
     };
 
-    // Orders two child numbers by the weight of the child.
+    // What sortByWeight gets to order the child numbers with: the children whose weights they stand for. The comparison itself
+    // is in the sort, which is not part of this unit, so only the data is declared.
     struct LessThan
     {
         hkbBlenderGeneratorChild** children;  // 00

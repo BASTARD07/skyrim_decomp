@@ -19,7 +19,8 @@ public:
     class Point
     {
     public:
-        Point() {}
+        // Empty, as the merged view in hkaNURBS_cb6eb0.h declares it.
+        ~Point() {}
         Point operator-(const Point& a_other) const;  // callee at 0xcb1fc0
         float mag() const;                            // callee at 0xcb20b0
 

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger PDB names; through the included headers, the sources named there).
 // Code origin: declarations follow the merged views of the movie and the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SetFocusWithEvents, focusGroups, controllerGroups, flags, lastFocused, modalClip, lastFocusKeyCode, focusRectShown: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetFocusWithEvents, focusGroups, controllerGroups, flags, lastFocused, modalClip, lastFocusKeyCode, focusRectShown, ApplyFocusMoveEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessFocusKeyInfo, CurFocusIdx, Prev_aRect, PrevKeyCode, KeyboardIndex, Initialized, LastFocusedRect, TabableArrayValid, FocusMovedByKeyboard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GFxMovieRoot_d47b50, GFxMovieRoot_d47b50WeakRef, GFxMovieRoot_d47b50FocusGroup, kFocusRectChanged, focusGroupCount, unk00, unk01, unk27, unk3A, unk4D, unk0000, unk25E4, a_character, a_unused, a_controller, a_method: GUESS(low)
 // GFxMovieRoot_d51eb0Character, GetObjectType, kTextFieldType, GFxMovieRoot_d51eb0WeakRef, GFxMovieRoot_d51eb0TabArray, GFxMovieRoot_d51eb0Handle, tabables, data, size, object, GPtr, _ptr, GRectF, SetRect, left, top, right, bottom: from the included headers, labelled there
@@ -16,11 +16,11 @@
 #include "thirdparty/scaleform/GRectF.h"
 
 // The merged weak reference, with the conversion that this function calls out of line. It does the work of the
-// merged Get, which is an inline body there.
+// merged Get, which is an inline body there: like it, it lets the proxy of a dead character go.
 struct GFxMovieRoot_d47b50WeakRef : GFxMovieRoot_d51eb0WeakRef
 {
     // An owner of the character; empty when the character is gone.
-    operator GPtr<GFxMovieRoot_d51eb0Character>() const;  // callee at 0xd405a0
+    operator GPtr<GFxMovieRoot_d51eb0Character>();  // callee at 0xd405a0
 };
 
 // The merged focus group, with the rectangle of the last focus declared as well.

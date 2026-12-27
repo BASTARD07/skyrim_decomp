@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and reflection data; the public Fallout 4 sibling decompilation; through the included header, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its run-time type information and reflection data; the public Fallout 4 sibling decompilation; through the included headers, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: names, members and layouts of the legs follow the merged bshavok/hkbFootIkModifier_b0ad40.h; offsets and the body come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbFootIkModifier_b0aaf0: EXE_RTTI STANDIN; partial view of hkbFootIkModifier with its copy constructor. bshavok/hkbFootIkModifier_b0ad40.h declares none and its bases cannot be copied, hence the suffix
 // gains, legs, raycastDistanceUp, raycastDistanceDown, originalGroundHeightMS, errorOut, errorOutTranslation, alignWithGroundRotation, verticalOffset, collisionFilterInfo, forwardAlignFraction, sidewaysAlignFraction, sidewaysSampleWidth, useTrackData, lockFeetWhenPlanted, useCharacterUpVector, alignMode, internalLegData, prevIsFootIkEnabled, isSetUp, isGroundPositionValid, timeStep: OBSERVED; as in bshavok/hkbFootIkModifier_b0ad40.h, from the image's reflection data
 // Leg, originalAnkleTransformMS, prevAnkleRotLS, kneeAxisLS, footEndLS, ungroundedEvent, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, maxKneeAngleDegrees, minKneeAngleDegrees, verticalError, maxAnkleAngleDegrees, hipIndex, kneeIndex, ankleIndex, hitSomething, isPlantedMS, isOriginalAnkleTransformMSSet: OBSERVED STANDIN; the same source
 // EventProperty, eventId, payload, InternalLegData, groundPosition, footIkSolver, FootIkSolver_b0ad40: OBSERVED STANDIN; the same source
-// hkbFootIkGains: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// onOffGain, groundAscendingGain, groundDescendingGain, footPlantedGain, footRaisedGain, footLockingGain, worldFromModelFeedbackGain, errorUpDownBias, alignWorldFromModelGain, hipOrientationGain, maxKneeAngleDifference, ankleOrientationGain: GUESS(low); the cited sibling's members without their prefix
+// hkbFootIkGains_b0aaf0: STANDIN GUESS(low); the hkbFootIkGains of bshavok/hkbFootIkModifier_b0a9b0.h without its 16-byte alignment, suffixed by its user
+// unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C: GUESS(low); as in that header
 // a_other: GUESS(low); name chosen here
 // hkbModifier, hkArray, hkRefPtr, hkVector4, hkReferencedObject, assign, g_vector19ba810, hkString::memCpy: from bshavok/hkReferencedObject_af3a50.h, labelled there
 #pragma once
@@ -18,25 +18,42 @@
 
 class FootIkSolver_b0ad40;
 
-// How fast the modifier follows the ground; one number for each step of the work. A new set holds these values.
-struct hkbFootIkGains
+// How fast the feet, the ankles and the pelvis follow the ground. bshavok/hkbFootIkModifier_b0a9b0.h declares this set as
+// hkbFootIkGains, aligned to 16 bytes; the copy of the set here does not fit that alignment.
+struct hkbFootIkGains_b0aaf0
 {
-    float onOffGain{ 0.2f };                  // 00
-    float groundAscendingGain{ 1.0f };        // 04
-    float groundDescendingGain{ 1.0f };       // 08
-    float footPlantedGain{ 1.0f };            // 0C
-    float footRaisedGain{ 1.0f };             // 10
-    float footLockingGain{ 1.0f };            // 14
-    float worldFromModelFeedbackGain{ 0.0f }; // 18
-    float errorUpDownBias{ 1.0f };            // 1C
-    float alignWorldFromModelGain{ 0.0f };    // 20
-    float hipOrientationGain{ 0.0f };         // 24
-    float maxKneeAngleDifference{ 0.0f };     // 28
-    float ankleOrientationGain{ 0.5f };       // 2C
-};
-static_assert(sizeof(hkbFootIkGains) == 0x30, "hkbFootIkGains size");
+    hkbFootIkGains_b0aaf0() :
+        unk00(0.2f),
+        unk04(1.0f),
+        unk08(1.0f),
+        unk0C(1.0f),
+        unk10(1.0f),
+        unk14(1.0f),
+        unk18(0.0f),
+        unk1C(1.0f),
+        unk20(0.0f),
+        unk24(0.0f),
+        unk28(0.0f),
+        unk2C(0.5f)
+    {}
 
-// Bends the legs of a character so that the feet meet the ground.
+    float unk00;  // 00
+    float unk04;  // 04
+    float unk08;  // 08
+    float unk0C;  // 0C
+    float unk10;  // 10
+    float unk14;  // 14
+    float unk18;  // 18
+    float unk1C;  // 1C
+    float unk20;  // 20
+    float unk24;  // 24
+    float unk28;  // 28
+    float unk2C;  // 2C
+};
+static_assert(sizeof(hkbFootIkGains_b0aaf0) == 0x30, "hkbFootIkGains_b0aaf0 size");
+
+// Bends the legs of a character so that the feet meet the ground. bshavok/hkbFootIkModifier_b0a9b0.h views the same class with its
+// default constructor, over the same bases, and names these members by offset.
 class hkbFootIkModifier_b0aaf0 : public hkbModifier
 {
 public:
@@ -83,7 +100,7 @@ public:
 
     hkbFootIkModifier_b0aaf0(const hkbFootIkModifier_b0aaf0& a_other);
 
-    hkbFootIkGains           gains;                    // 50
+    hkbFootIkGains_b0aaf0    gains;                    // 50
     hkArray<Leg>             legs;                     // 80
     float                    raycastDistanceUp;        // 90
     float                    raycastDistanceDown;      // 94

@@ -6,7 +6,9 @@
 // a_out, a_transform, a_point: GUESS(low)
 #pragma once
 
-#include "hkpConvexTransformShape_b41c60.h"
+// The merged caller's header, for its hkTransform (a struct, so that the name defined here is the one it calls). The merged
+// hkpPivotConstraintData_b8bb00.h calls the same function TransformInverse.
+#include "hkSimpleLocalFrame_ab5410.h"
 
 // Puts a point into the space a transform starts from.
 void SetTransformedInversePosition(hkVector4& a_out, const hkTransform& a_transform, const hkVector4& a_point);  // compared: 0xaa7200

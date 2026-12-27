@@ -7,9 +7,9 @@
 // Adapted bodies: hkaDefaultAnimationControl::SampleTracks.
 // hkaDefaultAnimationControl, hkaDefaultAnimationControl::SampleTracks, hkaAnimation::SampleTracks, localTime, binding, mapper, a_transformTracksOut, a_floatTracksOut, a_cache, hkaChunkCache: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkaAnimationbf6460, hkaSkeleton, hkaSkeletonMapper, hkaDefaultAnimationControlMapperData: EXE_RTTI STANDIN; partial views, only what this function reads
-// hkaSkeletonMapperData, mapping: GUESS(low) STANDIN; as in bshavok/hkbAuxiliaryNodeInfo_b9ca20.h
+// hkaSkeletonMapperData, mapping: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkbAuxiliaryNodeInfo_b9ca20.h
 // masterWeight, playbackSpeed, overflowCount, underflowCount, maxCycles, easeInCurve, easeOutCurve, easeInvDuration, easeT, easeStatus, cropStartAmountLocalTime, cropEndAmountLocalTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkaDefaultAnimationControl_bf61f0.h
-// listeners: GUESS(low) STANDIN; as in bshavok/hkaDefaultAnimationControl_bf5d80.h
+// listeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkaDefaultAnimationControl_bf5d80.h
 // mapPoseLocalSpace, numTracks, numUnmapped, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // skeletonA, skeletonB: GUESS(low)
 // hkaAnimationControl, hkaAnimationBinding, hkaAnimation, animation, blendHint, numberOfTransformTracks: declared in the included merged headers, labelled there

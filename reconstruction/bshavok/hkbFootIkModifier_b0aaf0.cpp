@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and reflection data; the public Fallout 4 sibling decompilation; through the included header, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its run-time type information and reflection data; the public Fallout 4 sibling decompilation; through the included headers, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: names and members follow the merged view of the class, the body follows the cited sibling; offsets and the body come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
@@ -12,7 +12,8 @@
 // The copy shares the settings; its running state starts over.
 hkbFootIkModifier_b0aaf0::hkbFootIkModifier_b0aaf0(const hkbFootIkModifier_b0aaf0& a_other) :
     hkbModifier(a_other),
-    // What a new rotation holds, the identity; the block copy below replaces it with the other modifier's.
+    // The gains and this rotation first hold what a new modifier holds (the gains by their default constructor, the rotation the
+    // identity); the assignment of the gains and the block copy below then replace them with the other modifier's.
     alignWithGroundRotation(g_vector19ba810),
     prevIsFootIkEnabled(0.0f),
     isSetUp(false),
