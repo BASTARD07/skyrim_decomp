@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; the included generated/crashlogger_pdb/types/ActorValue.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5e6dd0 ValueModifierEffect::ValueModifierEffect
