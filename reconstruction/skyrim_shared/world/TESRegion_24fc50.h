@@ -16,7 +16,7 @@
 // TESDataHandler, TESWorldSpace, loadingFiles, regionDataManager, Function30dc50: from skyrim/controls/TESDataHandler.h and TESWorldSpace_1bbc80.h, labelled there
 // BSSimpleList, AddTail, GetItem, IsEmpty, RemoveHead, item, next, NiPoint2: from bscore/BSSimpleList_2e6870.h and gamebryo/nimain/NiPoint3_2dfa60.h, labelled there
 // a_item, type, chunk, context, buffer, editorID, worldID, node: GUESS(low)
-// TESRegionDataList, TESRegionPointList, TESWorldSpace, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRegionDataList, TESRegionPointList, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk4C: GUESS(low)
 #pragma once
