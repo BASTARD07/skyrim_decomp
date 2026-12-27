@@ -17355,7 +17355,7 @@
 {"id":"sse-steam-1-7-104-0x14e77a0","build_id":"sse-steam-1-7-104","rva":21919648,"size":3,"status":"matched","name":"BSShaderProperty::SetupGeometry","name_origin":"COMMUNITY","name_source":"@a914e407","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x14e77a0.json","report":"reports/sse-steam-1-7-104/0x14e77a0.json"},
 {"id":"sse-steam-1-7-104-0x14e7ef0","build_id":"sse-steam-1-7-104","rva":21921520,"size":73,"status":"matched","named":false,"name":"BSShaderProperty::SetFlags","name_origin":"COMMUNITY","name_source":"@dba6f4ed","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x14e7ef0.json","report":"reports/sse-steam-1-7-104/0x14e7ef0.json"},
 {"id":"sse-steam-1-7-104-0x14e7fb0","build_id":"sse-steam-1-7-104","rva":21921712,"size":66,"status":"matched","named":false,"name":"BSShaderProperty::DoClearRenderPasses","name_origin":"COMMUNITY","name_source":"@81ecc34d","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x14e7fb0.json","report":"reports/sse-steam-1-7-104/0x14e7fb0.json"},
-{"id":"sse-steam-1-7-104-0x14e8000","build_id":"sse-steam-1-7-104","rva":21921792,"size":111,"status":"mapped","name":"BSShaderProperty::SetMaterial","name_origin":"COMMUNITY","name_source":"@182189fb","owner":"awarebayes","evidence":"findings/fourth-batch-selection.md"},
+{"id":"sse-steam-1-7-104-0x14e8000","build_id":"sse-steam-1-7-104","rva":21921792,"size":111,"status":"matched","name":"BSShaderProperty::SetMaterial","name_origin":"COMMUNITY","name_source":"@182189fb","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x14e8000.json","report":"reports/sse-steam-1-7-104/0x14e8000.json"},
 {"id":"sse-steam-1-7-104-0x14e8380","build_id":"sse-steam-1-7-104","rva":21922688,"size":3,"status":"matched","named":false,"name":"Leaf14e8380::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x14e8380.json"},
 {"id":"sse-steam-1-7-104-0x14e8520","build_id":"sse-steam-1-7-104","rva":21923104,"size":5,"status":"matched","named":false,"name":"LeafForward14e8520::Forward","name_origin":"GUESS","name_source":"@a2d28f99","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x14e8520.json"},
 {"id":"sse-steam-1-7-104-0x14e85f0","build_id":"sse-steam-1-7-104","rva":21923312,"size":6,"status":"matched","named":false,"name":"BSShaderProperty::ForEachTexture","name_origin":"COMMUNITY","name_source":"@91d7579c","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x14e85f0.json","report":"reports/sse-steam-1-7-104/0x14e85f0.json"},
@@ -117235,7 +117235,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T03:26:20Z",
+  "updated_at": "2026-12-27T03:36:37Z",
   "work_items": [
     {
       "id": "pin-target",

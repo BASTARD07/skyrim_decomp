@@ -101673,7 +101673,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsshader/BSEffectShaderProperty_14e7f40` | `BSEffectShaderProperty::Function14e7f40` (GUESS) | `sse-steam-1-7-104` / `0x14e7f40` / 46 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x14e7f40.json` | matched | full | - |
 | `gamebryo/nimain/NiNode_14e7f80` | `NiNode::sub` (GUESS) | `sse-steam-1-7-104` / `0x14e7f80` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14e7f80.json` | matched | full | open |
 | `bsshader/BSShaderProperty` | `BSShaderProperty::DoClearRenderPasses` (COMMUNITY) | `sse-steam-1-7-104` / `0x14e7fb0` / 66 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x14e7fb0.json` | matched | full | open |
-| - | `BSShaderProperty::SetMaterial` (COMMUNITY) | `sse-steam-1-7-104` / `0x14e8000` / 111 | - | - | mapped | - | - |
+| `bsshader/BSShaderProperty_14e8000` | `BSShaderProperty::SetMaterial` (COMMUNITY) | `sse-steam-1-7-104` / `0x14e8000` / 111 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14e8000.json` | matched | full | - |
 | `bsshader/BSShaderProperty_14e8080` | `Function14e8080` (GUESS) | `sse-steam-1-7-104` / `0x14e8080` / 71 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14e8080.json` | matched | full | - |
 | `unmapped/support/FreeFunction_14e80d0` | `Function14e80d0` (GUESS) | `sse-steam-1-7-104` / `0x14e80d0` / 127 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14e80d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_14e8160` | `Function14e8160` (GUESS) | `sse-steam-1-7-104` / `0x14e8160` / 136 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14e8160.json` | matched | full | - |
