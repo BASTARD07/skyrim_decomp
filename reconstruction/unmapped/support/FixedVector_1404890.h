@@ -144,7 +144,12 @@ public:
         if (newCount > N)
         {
             warnCapacityExceeded();
-            moveToHeap(newCount);
+            this->heap.reserve(newCount);
+            for (std::size_t i = 0; i < count; ++i)
+            {
+                this->heap.push_back(std::move(local()[i]));
+            }
+            destroyLocal();
             this->heap.emplace_back(std::forward<Args>(args)...);
             count = this->heap.size();
             return this->heap.back();
