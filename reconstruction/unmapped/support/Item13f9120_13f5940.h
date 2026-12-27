@@ -4,7 +4,7 @@
 // Item13f9120: GUESS(low) STANDIN; from Item13f9120.h, labelled there
 // HookAllocator139b460, HookedVector139b460: from unmapped/support/HookAllocator139b460.h, labelled there
 // std::allocator, std::allocator::construct: the standard library's own names; that 0x13f9120 is this member is a guess, from the first argument it is given and does not read
-// noexcept: the unwind data of 0x13f5940 does not enter the try block around the making of the new item, so 0x13f9120 cannot throw (the standard header declares this member so)
+// noexcept: 0x13f9120 only gives the members of a new item their first values, which cannot fail
 #pragma once
 
 #include <memory>
@@ -13,8 +13,9 @@
 #include "Item13f9120.h"
 
 // noinline: the game has this member of the standard library out of line at 0x13f9120, and _Emplace_reallocate calls it there.
-// noexcept: the standard header declares this member noexcept for an item made without throwing, and the unwind data of 0x13f5940
-// never enters the try block around the call.
+// noexcept: it only gives the members of a new item their first values (lists, texts and numbers that start empty), which cannot
+// fail, as in std/Element13f6940.h; the exception data of the compared function has no state around this call, as in
+// std/HookAllocator_12bba10.h.
 template <>
 template <>
 void std::allocator<Item13f9120>::construct<Item13f9120>(Item13f9120*) noexcept;
