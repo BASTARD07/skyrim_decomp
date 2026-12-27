@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its texts; CrashLogger PDB names through FixedVector1314070.h; declarations from NameTable_f84b0.h, FreeFunction_128ec10.h and FreeFunction_1317430.h).
+// Source exposure: mixed (the pinned image listing and its texts; the executable's run-time type information through FixedVector1314070.h; declarations from NameTable_f84b0.h, FreeFunction_128ec10.h and FreeFunction_1317430.h).
 // Code origin: original reconstruction from the pinned image listing; the sort is the compiler's standard header algorithm.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1314070 CountryListBuilder1314070::MakeList
-// CI hash: 0x1314070 ?MakeList@CountryListBuilder1314070@@QEBA?AV?$FixedVector1314070@UName_f84b0@@$0OO@$0A@@@XZ
+// CI hash: 0x1314070 ?MakeList@CountryListBuilder1314070@@QEBA?AV?$FixedVector@UName_f84b0@@$0OO@$0A@$0A@V?$GrowthAllocator@UName_f84b0@@@@@impl@bnet@@XZ
 // 0x1313d40 std::_Sort_unchecked<>
 // CI hash: 0x1313d40 ??$_Sort_unchecked@PEAUName_f84b0@@UCodeBefore1314070@@@std@@YAXPEAUName_f84b0@@0_JUCodeBefore1314070@@@Z
 // 0x13139b0 std::_Partition_by_median_guess_unchecked<>
@@ -24,13 +24,13 @@
 // The countries, each a two-letter code and a number (Name_f84b0). The number of places is that of main's NameTable_f84b0, one more
 // than there are countries; the list may not grow. NameTable_f84b0.h declares this list as a plain table and MakeList below as
 // NameTableBuilder_f84b0::Build1314070; here it is written as the list that it is filled as.
-using CountryList1314070 = FixedVector1314070<Name_f84b0, NameTable_f84b0::kNameCount, false>;
+using CountryList1314070 = bnet::impl::FixedVector<Name_f84b0, NameTable_f84b0::kNameCount, 0, 0, GrowthAllocator<Name_f84b0>>;
 static_assert(sizeof(CountryList1314070) == sizeof(NameTable_f84b0), "CountryList1314070 size");
 
 // Appends one country to the list; only this file fills it.
 static inline void AddCountry1314070(CountryList1314070& a_list, const Name_f84b0& a_country)
 {
-    a_list.emplace_back(a_country);
+    a_list.push_back(a_country);
 }
 
 // Orders two countries by their codes.

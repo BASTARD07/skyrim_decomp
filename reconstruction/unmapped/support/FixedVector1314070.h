@@ -1,11 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations from HookAllocator12655f0.h, InlineVector127af60.h and WarningLog12586a0.h).
-// Code origin: written from the pinned image listing; Add, MoveToHeap and the warning follow the merged unmapped/buffers/InlineVector127af60.h, clear the merged unmapped/support/FixedVectorOf_12a1a60.h.
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; declarations from GrowthAllocator.h and NullCheckedLogForwarders.h).
+// Code origin: adapted from the merged unmapped/support/FixedVector_1404890.h and unmapped/support/FixedVector_139e5c0.h, with the kind of list that may not grow; checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FixedVector1314070: CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::FixedVector there, with two switches and an allocator behind the element type and the number of places
-// NoHeap1314070, Heap, Growable, Capacity, T, Args, MoveToHeap, count, items, newCount, a_size, a_args, i: GUESS(low) STANDIN; what the two switches of the original stand for is not known, only one is kept here
-// emplace_back, clear, begin, end, empty, size, data, reserve: GUESS(low); the standard library's names for the same steps
-// HookAllocator12655f0, WRITE_WARNING_LOG, text1acf9f0, text1acf9a0: from HookAllocator12655f0.h, WarningLog12586a0.h and InlineVector127af60.h, labelled there
-// Adapted bodies: emplace_back and MoveToHeap, from Add and MoveToHeap of the merged unmapped/buffers/InlineVector127af60.h (this project, CC0-1.0); clear, from FixedVectorOf::clear of the merged unmapped/support/FixedVectorOf_12a1a60.h (this project, CC0-1.0).
+// bnet::impl::FixedVector: EXE_RTTI; the type names of the lists of legal documents give the item type, the number of places, two numbers (1 and 1) and the allocator
+// CanGrow, Unknown2: GUESS(low); one of the two numbers is taken for the choice between the two kinds of list. bnet::impl::FixedString has the same two behind its size, and the one text whose type name is known, with 1 and 1, is as large as a text with a heap block
+// NoHeap, Heap: GUESS(low) STANDIN
+// T, N, Allocator, count, storage, local, warnCapacityExceeded, destroyLocal, moveToHeap, push_back, clear, begin, end, empty, size, data, reserve, capacity, item, a_capacity, newCount, i, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0: GUESS(low); as in FixedVector_1404890.h or as in the standard library
+// Adapted bodies: warnCapacityExceeded, local, destroyLocal, moveToHeap and push_back, from FixedVector in unmapped/support/FixedVector_1404890.h; clear, capacity and reserve, from FixedVector in unmapped/support/FixedVector_139e5c0.h.
 #pragma once
 
 #include <cstddef>
@@ -14,113 +14,161 @@
 #include <utility>
 #include <vector>
 
-#include "../../std/HookAllocator12655f0.h"
-#include "../buffers/InlineVector127af60.h"
-#include "WarningLog12586a0.h"
+#include "../wrappers/NullCheckedLogForwarders.h"
+#include "GrowthAllocator.h"
 
-// Takes the place of the heap block in a list that may not grow. It is always empty and has no room to give.
+// The warning's format and its reason; the texts are not reproduced.
+extern const char g_fixedVectorWarning_1acf9f0[];
+extern const char g_capacityExceeded_1acf9a0[];
+
+namespace bnet
+{
+namespace impl
+{
+// Stands where a list that may grow has its vector. It never holds an item and has no room to give.
 template <class T>
-class NoHeap1314070
+class NoHeap
 {
 public:
+    // Always true.
     bool empty() const { return true; }
-    // No elements are ever held here.
+    // Always nothing.
     std::size_t size() const { return 0; }
     // There is no block.
     T* data() { return nullptr; }
-    // Nothing to destroy.
+    // There is nothing to destroy.
     void clear() {}
 
-    // A list that may not grow has no room to give, so asking it for room is an error.
-    // NOTE: that it throws std::bad_alloc, as a heap with no block would, is a guess; what the original does here is not known.
-    void reserve(std::size_t a_size)
+    // Asking for room is an error.
+    // guess: the kind of error; it is the one that a heap without a free block would give.
+    void reserve(std::size_t a_capacity)
     {
-        if (a_size > 0) {
+        if (a_capacity > 0)
+        {
             throw std::bad_alloc();
         }
     }
 
-    // Takes nothing; reserve has already refused.
-    template <class... Args>
-    void emplace_back(Args&&...)
-    {
-    }
+    // Takes no item; reserve has refused before.
+    void push_back(const T&) {}
 };
 
-// Keeps up to Capacity elements in place. There are two kinds. A list for a known number of elements is made with room for all of them
-// and leaves any further one out. A list that may grow moves all elements to a heap block when one more is added.
-// The heap block is a base class, so a list that may not grow has none and starts with its count.
-// Growable is the choice between the two. This list of countries has it off. The append at 0x1318ca0 (another element type, 8 places) does what
-// the growing kind does; main writes that one in another unit, in a shape that always has a heap block and so cannot serve a list of fixed room.
-template <class T, std::size_t Capacity, bool Growable>
-class FixedVector1314070 : private std::conditional<Growable, std::vector<T, HookAllocator12655f0<T>>, NoHeap1314070<T>>::type
+// Keeps up to N items in place. There are two kinds of list, and CanGrow tells them apart.
+// When one more item is added to a list that may grow, all items move to a vector, which holds them from then on.
+// A list that may not grow leaves the item out. It has no vector and begins with its count.
+// The merged class of this name in FixedVector_1404890.h is the list that may grow, with the vector as its first member.
+template <class T, std::size_t N, int CanGrow, int Unknown2, class Allocator>
+class FixedVector : private std::conditional<CanGrow != 0, std::vector<T, Allocator>, NoHeap<T>>::type
 {
-    using Heap = typename std::conditional<Growable, std::vector<T, HookAllocator12655f0<T>>, NoHeap1314070<T>>::type;
+    using Heap = typename std::conditional<CanGrow != 0, std::vector<T, Allocator>, NoHeap<T>>::type;
 
 public:
-    // Starts empty; the places for the elements are left as they are.
-    FixedVector1314070() :
+    // Starts empty; the places for the items are left as they are.
+    FixedVector() :
         count(0)
     {
     }
 
-    // Ends the lives of the elements.
-    ~FixedVector1314070() { clear(); }
+    ~FixedVector() { clear(); }
 
-    // Appends an element built from a_args.
-    template <class... Args>
-    void emplace_back(Args&&... a_args)
+    // The places inside the list.
+    T* local() { return reinterpret_cast<T*>(storage); }
+
+    // Writes a warning that the list has outgrown its places.
+    static void warnCapacityExceeded()
     {
-        if (!Heap::empty()) {
-            Heap::emplace_back(std::forward<Args>(a_args)...);
+        if (!LogFilter_128c360(gLogChannel_20d5024, 3))
+        {
+            if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5024) <= 3)
+            {
+                LogConsole_12586a0(3, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0);
+            }
+            if (LogSinkEn_128c1a0(3, gLogChannel_20d5024))
+            {
+                LogSink_12586e0(3, g_fixedVectorWarning_1acf9f0, g_capacityExceeded_1acf9a0);
+            }
+        }
+    }
+
+    // Destroys the items held in place.
+    void destroyLocal()
+    {
+        for (std::size_t i = 0; i < count; ++i)
+        {
+            local()[i].~T();
+        }
+    }
+
+    // Moves the items held in place to the vector.
+    void moveToHeap(std::size_t a_capacity)
+    {
+        Heap::reserve(a_capacity);
+        for (std::size_t i = 0; i < count; ++i)
+        {
+            Heap::push_back(std::move(local()[i]));
+        }
+        destroyLocal();
+    }
+
+    // Adds a copy of the item, if there is a place for it.
+    void push_back(const T& item)
+    {
+        if (!Heap::empty())
+        {
+            Heap::push_back(item);
             count = Heap::size();
             return;
         }
         const std::size_t newCount = count + 1;
-        if (newCount > Capacity) {
-            if (Growable) {
-                MoveToHeap(newCount);
-                Heap::emplace_back(std::forward<Args>(a_args)...);
+        if (newCount > N)
+        {
+            if (CanGrow)
+            {
+                warnCapacityExceeded();
+                moveToHeap(newCount);
+                Heap::push_back(item);
                 count = Heap::size();
             }
-        } else {
-            ::new (static_cast<void*>(&items[newCount - 1])) T(std::forward<Args>(a_args)...);
-            ++count;
+            return;
         }
+        ::new (static_cast<void*>(&local()[newCount - 1])) T(item);
+        ++count;
     }
 
-    // Destroys all elements, wherever they are.
+    // Destroys all items, wherever they are.
     void clear()
     {
-        if (Heap::empty()) {
-            for (std::size_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-        } else {
+        if (Heap::empty())
+        {
+            destroyLocal();
+        }
+        else
+        {
             Heap::clear();
         }
         count = 0;
     }
 
-    // The first element, in place or in the heap block.
-    T* begin() { return Heap::empty() ? items : Heap::data(); }
-    // Past the last element.
-    T* end() { return Heap::empty() ? items + count : Heap::data() + Heap::size(); }
+    // How many items the list holds without asking for more memory.
+    std::size_t capacity() const { return !Heap::empty() ? Heap::capacity() : N; }
 
-private:
-    // Moves the elements held in place to a heap block for a_size elements and ends their lives.
-    void MoveToHeap(std::size_t a_size)
+    // Makes room for a known number of items.
+    void reserve(std::size_t a_capacity)
     {
-        WRITE_WARNING_LOG(text1acf9f0, text1acf9a0);
-        Heap::reserve(a_size);
-        for (std::size_t i = 0; i < count; ++i) {
-            Heap::emplace_back(std::move(items[i]));
-        }
-        for (std::size_t i = 0; i < count; ++i) {
-            items[i].~T();
+        if (a_capacity > capacity())
+        {
+            Heap::reserve(a_capacity);
         }
     }
 
-    std::size_t count;  // 00, or 18 behind a heap block
-    T items[Capacity];  // 08, or 20
+    // The first item, in place or in the vector.
+    T* begin() { return Heap::empty() ? local() : Heap::data(); }
+    // Past the last item.
+    T* end() { return begin() + count; }
+
+private:
+    std::size_t                                   count;       // 00, or 18 behind the vector
+    std::aligned_storage_t<sizeof(T), alignof(T)> storage[N];  // 08, or 20
 };
+}  // namespace impl
+}  // namespace bnet
