@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none.
-// g_pointers369adc8, g_items3210e40: GUESS(low)
 // 0x173bd40 g_pointers369adc8 (teardown)
 // CI hash: 0x173bd40 ??__Fg_pointers369adc8@@YAXXZ
 // 0x1791420 g_items3210e40 (teardown)

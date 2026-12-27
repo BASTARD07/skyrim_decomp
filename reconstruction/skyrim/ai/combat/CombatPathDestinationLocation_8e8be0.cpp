@@ -8,8 +8,6 @@
 // CI hash: 0x8e95c0 ?Create@?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ
 // 0x8e9770 BSTDerivedCreator<CombatPathT<CombatPathRequestRotatePath, CombatPathDestinationLocation>, CombatObject>::Create
 // CI hash: 0x8e9770 ?Create@?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ
-// CombatPathDestinationLocation, CombatPathRequestStraightPath, CombatPathRequestRotatePath: EXE_RTTI
-// unk00, unk18: GUESS(low) STANDIN
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatPathDestinationLocation_8e8be0.h"
 

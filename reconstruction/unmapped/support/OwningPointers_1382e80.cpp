@@ -8,7 +8,6 @@
 // CI hash: 0x142b510 ?_Reallocate_exactly@?$vector@VOwningPointer142afd0@@V?$HookAllocator142afd0@VOwningPointer142afd0@@@@@std@@AEAAX_K@Z
 // 0x142b5b0 std::vector<OwningPointer142b090, HookAllocator142b090<OwningPointer142b090>>::_Reallocate_exactly
 // CI hash: 0x142b5b0 ?_Reallocate_exactly@?$vector@VOwningPointer142b090@@V?$HookAllocator142b090@VOwningPointer142b090@@@@@std@@AEAAX_K@Z
-// OwningPointers_1382e80: GUESS(low) STANDIN; the name of this group of functions
 // Adapted bodies: none
 #include "OwningPointers_1382e80.h"
 

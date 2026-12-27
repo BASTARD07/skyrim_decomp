@@ -8,7 +8,6 @@
 // CI hash: 0x1268810 ??$_Ucopy@PEBV?$HookedText@$0EA@@@@?$vector@V?$HookedText@$0EA@@@V?$HookAllocator1268750@V?$HookedText@$0EA@@@@@@std@@AEAAPEAV?$HookedText@$0EA@@@PEBV2@0PEAV2@@Z
 // 0x1268950 std::vector<HookedText<128>, HookAllocator1268750<HookedText<128>>>::_Ucopy<const HookedText<128>*>
 // CI hash: 0x1268950 ??$_Ucopy@PEBV?$HookedText@$0IA@@@@?$vector@V?$HookedText@$0IA@@@V?$HookAllocator1268750@V?$HookedText@$0IA@@@@@@std@@AEAAPEAV?$HookedText@$0IA@@@PEBV2@0PEAV2@@Z
-// HookedTextVector_1268750: GUESS(low) STANDIN; the name of this group of functions
 // Adapted bodies: none
 #include "HookedTextVector_1268750.h"
 

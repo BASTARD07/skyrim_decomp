@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the counted pointer of the included merged header).
+// Source exposure: mixed (the pinned image listing; community declarations; the counted pointer of the included merged header).
 // Code origin: explicit instantiation of the member in NiTObjectArray_ee3760.h, written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

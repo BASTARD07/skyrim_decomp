@@ -18,6 +18,7 @@
 // CI hash: 0x1138a70 ??0ClosestPointCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAA@AEBUhkVector4@@M@Z
 // CI hash: 0x1138a90 ??0ClosestPointCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@QEAA@AEBUhkVector4@@M@Z
 // CI hash: 0x1138ab0 ??0ClosestPointCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@QEAA@AEBUhkVector4@@M@Z
+// a_point, a_maxDistance: GUESS(low)
 // Adapted bodies: none.
 #include "hkAabbTreeQueryUtils_1138910.h"
 

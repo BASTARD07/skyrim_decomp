@@ -4,6 +4,7 @@
 // 0x814900 CombatCoverLocation::CombatCoverLocation
 // CI hash: 0x814900 ??0CombatCoverLocation@@QEAA@AEBUCombatCover_814900@@AEBUCombatCoverSource814900@@M@Z
 // Adapted bodies: CombatCoverLocation::CombatCoverLocation and MakeZeroPoint814900 follow that unit of pull request 4233.
+// a_cover, a_source, a_value: GUESS(low)
 #include "CombatCoverLocation_814900.h"
 
 // Returns a point with all three components zero.

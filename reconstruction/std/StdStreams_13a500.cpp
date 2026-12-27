@@ -8,7 +8,6 @@
 // CI hash: 0xa74630 ??1?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UEAA@XZ
 // 0xa745d0 std::basic_ifstream<char>::~basic_ifstream
 // CI hash: 0xa745d0 ??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UEAA@XZ
-// StdStreams_13a500: GUESS(low) STANDIN; the name of this group of functions
 // Adapted bodies: none
 #include "StdStreams_13a500.h"
 

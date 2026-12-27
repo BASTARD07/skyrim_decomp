@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none written here; the included header names its own.
 // TESObjectREFR, BSHandleRefObject: declared and labelled in the included header
-// HeldReference174b300, object: GUESS(low); a counted reference, named after the first function that releases one
+// HeldReference174b300, object, held: GUESS(low); a counted reference, named after the first function that releases one
 // g_reference31e0208, g_reference31e0778, g_player3230778, g_reference3255c68: GUESS(low); named after their addresses
 // g_reference3244c88: GUESS(low); the name under which unmapped/static/ResolvedReference_a6360.h declares this data
 #pragma once
@@ -14,6 +14,7 @@
 // Holds one reference of an object of the game world and gives it back.
 struct HeldReference174b300
 {
+    // Releases the reference when the holder is destroyed.
     ~HeldReference174b300()
     {
         if (TESObjectREFR* held = object) {
