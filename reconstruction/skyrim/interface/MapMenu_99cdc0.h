@@ -10,8 +10,8 @@
 // MapMenuHolder99ba30::ToggleMap, MapMenuHolder99ba30: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu: from skyrim/interface/IMenu.h, labelled there
-// a_processor: COMMUNITY(powerof3/CommonLibSSE@654e55f, MIT)
+// IMenu, a_cbReg: from skyrim/interface/IMenu.h, labelled there
+// MapMenu::Accept: GUESS(low)
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
@@ -34,7 +34,7 @@ extern const char g_getMouseButtonForSetDestinationName1987348[];  // data at 0x
 class LocalMapMenu_994510
 {
 public:
-    void Accept(CallbackProcessor* a_processor);  // callee at 0x994510
+    void Accept(CallbackProcessor* a_cbReg);  // callee at 0x994510
 };
 
 class MapMenuHolder99ba30
@@ -47,7 +47,7 @@ class MapMenu : public IMenu
 {
 public:
     // Registers the functions the movie of this menu calls.
-    void Accept(CallbackProcessor* a_processor) override;  // 01, compared: 0x99cdc0
+    void Accept(CallbackProcessor* a_cbReg) override;  // 01, compared: 0x99cdc0
 
     // Functions that the movie calls through the processor.
     static void Function99bac0(const FxDelegateArgs& a_params);  // callee at 0x99bac0

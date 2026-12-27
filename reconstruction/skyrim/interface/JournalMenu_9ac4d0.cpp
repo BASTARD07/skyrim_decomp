@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through bsinput/BSWin32GamerProfile_d02b10.h, skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, skyrim/interface/MainMenu_958690.h, unmapped/leaves/ReturnLeaf1599440.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through bsinput/BSWin32GamerProfile_d02b10.h, skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

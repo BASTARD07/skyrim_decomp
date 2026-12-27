@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // MainMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
-// g_cONTINUEName1b5ae78, g_nEWName197b874, g_continueLastSavedGameName197b888, g_startNewGameName197b8a0, g_endPressStartStateName197b8b0, g_onDisabledLoadPressName197b8c8, g_fadeOutStartedName197b8e0, g_openCreditsMenuName197b8f0, g_doLoadDLCPluginsName197b900, g_loadDLCName197b918, g_openMarketplaceName197b920, g_hELPName197b930, g_doDeleteSaveUISanityCheckName197b938, g_activateJoyConStrapInstructionName197b958, g_changeUserName197b978, g_mODName197b984, g_creationClubName197b988, g_downloadAllName197b998, g_sky10DLCPressedName197b9a8, g_onPS5DataTransferName197b9b8, g_onOunceDataTransferName197b9d0, g_firstTimeOunceDataTransferCheckName197b9e8, g_myLogName19769f0: GUESS(low) STANDIN; named after the texts
+// g_cONTINUEName1b5ae78, g_nEWName197b874, g_continueLastSavedGameName197b888, g_startNewGameName197b8a0, g_endPressStartStateName197b8b0, g_onDisabledLoadPressName197b8c8, g_fadeOutStartedName197b8e0, g_openCreditsMenuName197b8f0, g_doLoadDLCPluginsName197b900, g_loadDLCName197b918, g_openMarketplaceName197b920, g_hELPName197b930, g_doDeleteSaveUISanityCheckName197b938, g_activateJoyConStrapInstructionName197b958, g_changeUserName197b978, g_mODName197b984, g_creationClubName197b988, g_downloadAllName197b998, g_sky10DLCPressedName197b9a8, g_onPS5DataTransferName197b9b8, g_onOunceDataTransferName197b9d0, g_firstTimeOunceDataTransferCheckName197b9e8: GUESS(low) STANDIN; named after the texts
 // Function958f70, Function9598c0: GUESS(low) STANDIN; no merged header declares these addresses
 // Function9590f0, Function959770, Function959e80, Function959ea0: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // MainMenu::Function958de0, MainMenu::Function959310, MainMenu_959160::BeginNewGame, MainMenu_959160: GUESS(low) STANDIN; partial views under the names of the merged headers, which are not included here: each brings its own view of the argument record or of a class this unit declares
 // MainMenu::Function959270, MainMenu::Function959290, MainMenu::Function9590e0, MainMenu::Function9592e0, Obj9592d0::Function9592d0, Obj9592d0, Obj959760::Function959760, Obj959760, Obj9598b0::Function9598b0, Obj9598b0, Obj959f10::Function959f10, Obj959f10, Obj959af0::Function959af0, Obj959af0, Obj959b20::Function959b20, Obj959b20, Obj959e40::Function959e40, Obj959e40, Obj959f00::Function959f00, Obj959f00, Obj959f20::Function959f20, Obj959f20, Obj959f30::Function959f30, Obj959f30, Obj959f80::Function959f80, Obj959f80: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // g_quitToDesktopName197b878, UISaveLoadManager, UISaveLoadManager::RegisterCallbacks, g_uiSaveLoadManager31e0140: from skyrim/interface/UISaveLoadManager_9908a0.h, labelled there
-// g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound: from skyrim/interface/ContainerMenu_910e90.h, labelled there
+// g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound, g_myLogName19769f0: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // IMenu: from skyrim/interface/IMenu.h, labelled there
 // MainMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -42,7 +42,6 @@ extern const char g_sky10DLCPressedName197b9a8[];  // data at 0x197b9a8
 extern const char g_onPS5DataTransferName197b9b8[];  // data at 0x197b9b8
 extern const char g_onOunceDataTransferName197b9d0[];  // data at 0x197b9d0
 extern const char g_firstTimeOunceDataTransferCheckName197b9e8[];  // data at 0x197b9e8
-extern const char g_myLogName19769f0[];  // data at 0x19769f0
 
 class MainMenu_959160
 {

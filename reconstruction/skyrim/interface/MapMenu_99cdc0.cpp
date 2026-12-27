@@ -9,14 +9,14 @@
 #include "MapMenu_99cdc0.h"
 
 // Registers the functions the movie of this menu calls.
-void MapMenu::Accept(CallbackProcessor* a_processor)
+void MapMenu::Accept(CallbackProcessor* a_cbReg)
 {
-    a_processor->Process(g_markerClickName19872e0, Function99b4e0);
-    a_processor->Process(g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound);
-    a_processor->Process(g_clickCallbackName19872f0, Function99ba10);
-    a_processor->Process(g_toggleMapCallbackName1987300, MapMenuHolder99ba30::ToggleMap);
-    a_processor->Process(g_currentLocationCallbackName1987318, Function99ba90);
-    a_processor->Process(g_openJournalCallbackName1987330, Function99bab0);
-    a_processor->Process(g_getMouseButtonForSetDestinationName1987348, Function99bac0);
-    unk60.Accept(a_processor);
+    a_cbReg->Process(g_markerClickName19872e0, Function99b4e0);
+    a_cbReg->Process(g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound);
+    a_cbReg->Process(g_clickCallbackName19872f0, Function99ba10);
+    a_cbReg->Process(g_toggleMapCallbackName1987300, MapMenuHolder99ba30::ToggleMap);
+    a_cbReg->Process(g_currentLocationCallbackName1987318, Function99ba90);
+    a_cbReg->Process(g_openJournalCallbackName1987330, Function99bab0);
+    a_cbReg->Process(g_getMouseButtonForSetDestinationName1987348, Function99bac0);
+    unk60.Accept(a_cbReg);
 }

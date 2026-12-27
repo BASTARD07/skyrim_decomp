@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through bsinput/BSWin32GamerProfile_d02b10.h, skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, skyrim/interface/MainMenu_958690.h, unmapped/leaves/ReturnLeaf1599440.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through bsinput/BSWin32GamerProfile_d02b10.h, skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
 // JournalMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
@@ -7,10 +7,10 @@
 // Function9acc00: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // JournalMenu::Function9ac8b0, JournalMenu::Function9acc20: GUESS(low) STANDIN; partial views under the names of the merged headers, which are not included here: each brings its own view of the argument record or of a class this unit declares
 // Obj9acd40::Function9acd40, Obj9acd40: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
-// g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound, g_closeMenuName196f4b0: from skyrim/interface/ContainerMenu_910e90.h, labelled there
-// g_myLogName19769f0: from skyrim/interface/MainMenu_958690.h, labelled there
+// g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound, g_closeMenuName196f4b0, g_myLogName19769f0: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu: from skyrim/interface/IMenu.h, labelled there; BSWin32SystemUtility, BSWin32SystemUtility::Function1598ef0: from bsinput/BSWin32GamerProfile_d02b10.h, labelled there; ReturnLeaf1599440::Invoke: from unmapped/leaves/ReturnLeaf1599440.h, labelled there
+// IMenu: from skyrim/interface/IMenu.h, labelled there
+// BSWin32SystemUtility, BSWin32SystemUtility::Function1598ef0, ReturnLeaf1599440::Invoke: from bsinput/BSWin32GamerProfile_d02b10.h, labelled there
 // JournalMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -18,7 +18,6 @@
 #include "IMenu.h"
 #include "../../bsinput/BSWin32GamerProfile_d02b10.h"
 #include "ContainerMenu_910e90.h"
-#include "MainMenu_958690.h"
 
 // The names the movie uses, declared only.
 extern const char g_requestPlayerInfoName1978d98[];  // data at 0x1978d98
