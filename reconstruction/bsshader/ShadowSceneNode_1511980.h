@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names, FNV and Fallout 3 sibling helpers, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations, CrashLogger PDB names, Fallout 3 sibling helper, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing with an adapted list-traversal helper credited below.
 // Adapted bodies: NiTPointerList::GetNext (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -9,7 +9,7 @@
 // ResetScene, ClearLightArrays, ProcessQueuedLights, RemoveLightAssociations, activeLights, activeShadowLights, lightQueueAdd, lightQueueRemove, lightQueueLock, litGeometry, particleNodes, actorRootNodes, objectListLock, portalGraph, allowLightRemoveQueues: CRASHLOGGER_PDB(59818@2026.10.24)
 // portalSharedNode, portalList, occluderList, occlusionShapes, portals, next, prev, element: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // DeleteThis, DecRefCount, _ptr, begin, end, head, tail, unk10, unk190, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// NiTPointerList::GetNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
+// NiTPointerList::GetNext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
 // GetCurrentThreadId: OBSERVED
 // BSTArrayIterator, BSAutoLock, refCount, reserved0C, reserved14, Release, RemoveElements, iSize, Deallocate, QBuffer, pBuffer, iAllocSize, pCurrent, DestructItems, Clear, GetItemIndex, RemoveAt, DeleteAll, count, owningThread, lockCount, lock, unk120, unk200, unk230, rooms, portalSharedNodes, lights, portal, joinedMultiBoundList, a_portalGraph: GUESS(low) STANDIN
 #pragma once
