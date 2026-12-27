@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?RegisterBGSProcedureOrbit_478010@@YAXXZ": {
+      "rva": 4685840,
+      "size": 332
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?g_procedureName_18c88bc@@3QBDB": {
+      "rva": 25987260,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "?g_procedureName_31ec8a8@@3VBSFixedString@@A": {
+      "rva": 52349096,
+      "size": null
+    },
+    "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z": {
+      "rva": 15405648,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?$TSS0@?1??RegisterBGSProcedureOrbit_478010@@YAXXZ@4HA": {
+      "rva": 52349112,
+      "size": null
+    },
+    "?registration@?1??RegisterBGSProcedureOrbit_478010@@YAXXZ@4V?$AutoRegisterCreator@VBGSProcedureOrbit@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@A": {
+      "rva": 34281664,
+      "size": null
+    },
+    "?instance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV2@XZ@4V2@A": {
+      "rva": 52342288,
+      "size": null
+    },
+    "?SetAtImpl_45c9f0@ProcedureCreatorTable_45c9f0@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedure@@@@AEAUNoOpPreviousValueFunctor_45c9f0@@@Z": {
+      "rva": 4573680,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureOrbit@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@": {
+      "rva": 26011096,
+      "size": null
+    },
+    "??__Fregistration@?1??RegisterBGSProcedureOrbit_478010@@YAXXZ@YAXXZ": {
+      "rva": 24688720,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV2@XZ@4HA": {
+      "rva": 52348472,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Sentinel_20b10b8@@3PAPEAXA": {
+      "rva": 34279608,
+      "size": null
+    },
+    "??__Finstance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV1@XZ@YAXXZ": {
+      "rva": 24687600,
+      "size": null
+    },
+    "_Init_thread_abort": {
+      "rva": 22707324,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureOrbit@@VIProcedure@@@@UEAA@XZ": {
+      "rva": 4689680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterBGSProcedureOrbit_478010@@YAXXZ",
+        "rva": "0x478010",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_procedureName_18c88bc@@3QBDB",
+        "rva": "0x18c88bc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_procedureName_31ec8a8@@3VBSFixedString@@A",
+        "rva": "0x31ec8a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "rva": "0xeb1250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??RegisterBGSProcedureOrbit_478010@@YAXXZ@4HA",
+        "rva": "0x31ec8b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?registration@?1??RegisterBGSProcedureOrbit_478010@@YAXXZ@4V?$AutoRegisterCreator@VBGSProcedureOrbit@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@A",
+        "rva": "0x20b18c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV2@XZ@4V2@A",
+        "rva": "0x31eae10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl_45c9f0@ProcedureCreatorTable_45c9f0@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedure@@@@AEAUNoOpPreviousValueFunctor_45c9f0@@@Z",
+        "rva": "0x45c9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureOrbit@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
+        "rva": "0x18ce5d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Fregistration@?1??RegisterBGSProcedureOrbit_478010@@YAXXZ@YAXXZ",
+        "rva": "0x178b850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV2@XZ@4HA",
+        "rva": "0x31ec638",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel_20b10b8@@3PAPEAXA",
+        "rva": "0x20b10b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Finstance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@SAAEAV1@XZ@YAXXZ",
+        "rva": "0x178b3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_abort",
+        "rva": "0x15a7c7c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureOrbit@@VIProcedure@@@@UEAA@XZ",
+        "rva": "0x478f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-ytcfvh6r-uhnawgaz-kdurer6w-vidbdtwr-mbtbveag-2676ve2c-lpxa": {
+      "rva": 24859216,
+      "size": 15
+    },
+    "??_7IConvexOverlap@hkgpMesh@@6B@": {
+      "rva": 27889488,
+      "size": null
+    },
+    "?g_obj17b5250@@3UIConvexOverlapImpl@@A": {
+      "rva": 34418480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-ytcfvh6r-uhnawgaz-kdurer6w-vidbdtwr-mbtbveag-2676ve2c-lpxa",
+        "rva": "0x17b5250",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IConvexOverlap@hkgpMesh@@6B@",
+        "rva": "0x1a98f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obj17b5250@@3UIConvexOverlapImpl@@A",
+        "rva": "0x20d2f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

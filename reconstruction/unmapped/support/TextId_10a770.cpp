@@ -5,6 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x10a770 g_textIds_20d9890 (initialiser)
 // CI hash: 0x10a770 ??__Eg_textIds_20d9890@@YAXXZ
+// 0x17c74c0 g_textIds_20d9890 (teardown)
+// CI hash: 0x17c74c0 ??__Fg_textIds_20d9890@@YAXXZ
 // Adapted bodies: none.
 #include "TextId_10a770.h"
 

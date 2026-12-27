@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Invoke_c2b2f0@@YAPEAXPEAX000H@Z": {
+      "rva": 12759680,
+      "size": 98
+    },
+    "?InvokeIdx_c2b2f0@@YAPEAXPEAXI000H@Z": {
+      "rva": 12759792,
+      "size": 93
+    },
+    "??0ScopedGuard_c2b2f0@@QEAA@PEAX@Z": {
+      "rva": 12950880,
+      "size": null
+    },
+    "?InnerCall@ScopedTarget_c2b2f0@@QEAAPEAXPEAX00H@Z": {
+      "rva": 12759072,
+      "size": null
+    },
+    "??1ScopedGuard_c2b2f0@@QEAA@XZ": {
+      "rva": 12951216,
+      "size": null
+    },
+    "??0ScopedGuardIdx_c2b2f0@@QEAA@PEAXI@Z": {
+      "rva": 12950944,
+      "size": null
+    },
+    "??1ScopedGuardIdx_c2b2f0@@QEAA@XZ": {
+      "rva": 12951216,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??1ScopedGuard_c2b2f0@@QEAA@XZ",
+      "??1ScopedGuardIdx_c2b2f0@@QEAA@XZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Invoke_c2b2f0@@YAPEAXPEAX000H@Z",
+        "rva": "0xc2b280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InvokeIdx_c2b2f0@@YAPEAXPEAXI000H@Z",
+        "rva": "0xc2b2f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ScopedGuard_c2b2f0@@QEAA@PEAX@Z",
+        "rva": "0xc59d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InnerCall@ScopedTarget_c2b2f0@@QEAAPEAXPEAX00H@Z",
+        "rva": "0xc2b020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScopedGuard_c2b2f0@@QEAA@XZ",
+        "rva": "0xc59eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ScopedGuardIdx_c2b2f0@@QEAA@PEAXI@Z",
+        "rva": "0xc59da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScopedGuardIdx_c2b2f0@@QEAA@XZ",
+        "rva": "0xc59eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

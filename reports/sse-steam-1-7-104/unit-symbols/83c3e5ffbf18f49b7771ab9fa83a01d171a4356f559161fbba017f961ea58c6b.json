@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0ActorMediator_6dfb70@@QEAA@XZ": {
+      "rva": 7207792,
+      "size": 42
+    },
+    "?s_instance@?$SingletonBase_6dfb70@VActorMediator_6dfb70@@@@2PEAVActorMediator_6dfb70@@EA": {
+      "rva": 52628024,
+      "size": null
+    },
+    "??_7ActorMediator_6dfb70@@6B@": {
+      "rva": 26337920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0ActorMediator_6dfb70@@QEAA@XZ",
+        "rva": "0x6dfb70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_instance@?$SingletonBase_6dfb70@VActorMediator_6dfb70@@@@2PEAVActorMediator_6dfb70@@EA",
+        "rva": "0x3230a38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ActorMediator_6dfb70@@6B@",
+        "rva": "0x191e280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

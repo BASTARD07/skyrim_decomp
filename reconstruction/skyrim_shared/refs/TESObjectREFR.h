@@ -1,17 +1,18 @@
 // Code origin: original; the listing and community declarations only
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers; two short helpers resemble Fallout 3 and Fallout 4 sibling bodies that the origin check found, see the Sibling source lines).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names; sibling source lines named by the origin check, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT) and powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), and callee names from meh321/AddressLibraryDatabase 0379cb6 (used with the author's permission as reported by the maintainer).
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Adapted bodies: none declared. tools/check_origin.py reports the short helpers of the Sibling source lines as similar to those lines.
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
 // TESForm, FormType, TESDataHandler, ExtraDataList, DoorTeleportData, InventoryChanges, TESContainer, ContainerObject, TESBoundObject, IsMarker, BSHandleRefObject: declared and labelled in the included forms/TESForm.h (InventoryChanges only declared there; its model is inventory/InventoryChanges.h), forms/TESContainer.h (TESBoundObject and IsMarker too) and BSHandleRefObject.h
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check when this header was merged; the body predates the merge and is unchanged; nothing was adapted from it here; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check when this header was merged; the body predates the merge and is unchanged; nothing was adapted from it here; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_6_o2.cpp:703 resembles As (found by the origin check when this header was merged; the body predates the merge and is unchanged; nothing was adapted from it here; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_6_o2.cpp:703 resembles TESObjectREFR::As, a short helper of main's text here (reported by the origin check; not opened; nothing added by this change comes from it; CC0-1.0)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "../forms/TESForm.h"
@@ -238,7 +239,7 @@ public:
     virtual void Unk_87();
     virtual void Unk_88();
     virtual void Unk_89();
-    virtual void Unk_8A();
+    virtual void Unk_8A(bool a_arg);  // 8A
     virtual void Unk_8B();
     virtual void Unk_8C();
     virtual void Unk_8D();
@@ -346,13 +347,53 @@ public:
     bool Function2e4ae0() const;
     bool Function2e49c0() const;
     bool Function2e4800() const;
+
+    void Function2f1e50(TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace);  // callee at 0x2f1e50
+    void Function17fcd0(bool a_first, bool a_second);                         // callee at 0x17fcd0
+    void Function2f0ef0(const NiPoint3* a_position);                          // callee at 0x2f0ef0
+    void Function2dfbd0(void* a_first, void* a_second);                       // callee at 0x2dfbd0
 };
 
+class ActorProcess;
+
+// Unk_8A, Unk_98 to Unk_AB, unkA0, Function2f1e50, Function17fcd0, Function2f0ef0, Function2dfbd0, Function693200, Function691a40, Function67f510, Function678a50, a_arg, a_cell, a_worldSpace, a_position, a_first, a_second, a_state, a_target: GUESS(low); slot numbers and places read from the pinned image
+// currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); the name bsscript/Actor_6acb10.h uses
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the character reference type that GetTransform tests for.
 class Actor : public TESObjectREFR {
 public:
     static constexpr FormType FORMTYPE = FormType::ActorCharacter;
+
+    virtual void Unk_98();            // 98
+    virtual bool Unk_99(bool a_arg);  // 99
+    virtual void Unk_9A();  // 9A
+    virtual void Unk_9B();  // 9B
+    virtual void Unk_9C();  // 9C
+    virtual void Unk_9D();  // 9D
+    virtual void Unk_9E();  // 9E
+    virtual void Unk_9F();  // 9F
+    virtual void Unk_A0();  // A0
+    virtual void Unk_A1();  // A1
+    virtual void Unk_A2();  // A2
+    virtual void Unk_A3();  // A3
+    virtual void Unk_A4();  // A4
+    virtual void Unk_A5();  // A5
+    virtual void Unk_A6();  // A6
+    virtual void Unk_A7();  // A7
+    virtual void Unk_A8();  // A8
+    virtual void Unk_A9(const NiPoint3* a_position, bool a_arg);  // A9
+    virtual void Unk_AA();  // AA
+    virtual void Unk_AB(bool a_first, bool a_second);  // AB
+
+    void Function693200(std::uint32_t a_state);     // callee at 0x693200
+    void Function691a40();                          // callee at 0x691a40
+    void Function67f510(TESObjectREFR* a_target);  // callee at 0x67f510
+    void Function678a50(std::int32_t a_arg);        // callee at 0x678a50
+
+    std::uint8_t  unkA0[0x58];     // A0
+    ActorProcess* currentProcess;  // F8
 };
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 template <class T>
 const T* TESObjectREFR::As() const
