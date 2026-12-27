@@ -17,8 +17,8 @@ hkpCylinderShape::hkpCylinderShape(const hkVector4& a_unk30, const hkVector4& a_
     if (g_truncationOffset20c2ec0 < 0.0f) {
         g_truncationOffset20c2ec0 = 1.0f - FindFirstNonZeroInteger();
     }
-    unk30.quad = a_unk30.quad;
-    unk40.quad = a_unk40.quad;
+    endpoints[0].quad = a_unk30.quad;
+    endpoints[1].quad = a_unk40.quad;
     Functionb42a50(a_unk28);
     Functionb43930();
     unk2C = 0.8f;
