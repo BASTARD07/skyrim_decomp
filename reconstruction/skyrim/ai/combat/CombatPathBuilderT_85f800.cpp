@@ -32,7 +32,7 @@
 #include "CombatPathBuilderT_85f800.h"
 
 // One creator for each request class; the body is in the template.
-// GUESS(low): the request classes of 0x8874b0, 0x891260, 0x8a5690, 0x8a5ab0, 0x8c0f60, 0x8cd950, 0x8cdd70, 0x8d6100 and 0x8e6f70. Each is that of
+// The request classes of 0x8874b0, 0x891260, 0x8a5690, 0x8a5ab0, 0x8c0f60, 0x8cd950, 0x8cdd70, 0x8d6100 and 0x8e6f70 are guesses. Each is that of
 // the open-builder creator before it; the table of no request class leads to these nine.
 template CombatPathBuilder* NewCombatPathBuilder<CombatPathBuilderStandard, CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard, CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>*, const CombatPathBuilderContext&);
 template CombatPathBuilder* NewCombatPathBuilder<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard, CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>>(CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>*, const CombatPathBuilderContext&);
