@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; EXE_RTTI; the pinned image listing; FNV, FO3 and FO4 sibling resemblances named in the header).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; the pinned image listing; FNV, FO3 and FO4 sibling resemblances named in the header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

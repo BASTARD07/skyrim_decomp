@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; EXE_RTTI; the pinned image listing; FO3 sibling helper named in the .cpp; labelled there: skyrim_shared/forms/TESForm.h).
+// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing; FO3 sibling helper named in the .cpp; labelled there: skyrim_shared/forms/TESForm.h).
 // Code origin: original body from the pinned image listing; names and declarations follow CommonLibSSE-NG, except TestBit, which is close to the sibling helper named in the .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.

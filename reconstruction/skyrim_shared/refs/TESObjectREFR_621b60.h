@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; EXE_RTTI; the pinned image listing; FO3 and FO4 sibling resemblances named in the header).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; the image's run-time type information; the pinned image listing; FO3 and FO4 sibling resemblances named in the header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace: EXE_RTTI

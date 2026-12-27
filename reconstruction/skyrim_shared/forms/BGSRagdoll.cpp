@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; EXE_RTTI; the pinned image listing; FO3 sibling helper named in the .cpp; labelled there: skyrim_shared/forms/TESForm.h).
+// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing; FO3 sibling helper named in the .cpp; labelled there: skyrim_shared/forms/TESForm.h).
 // 0x39e610 BGSRagdoll::InitItemImpl
 // CI hash: 0x39e610 ?InitItemImpl@BGSRagdoll@@UEAAXXZ
 // Code origin: original body from the pinned image listing; names and declarations follow CommonLibSSE-NG, except TestBit, which is close to the sibling helper named below
