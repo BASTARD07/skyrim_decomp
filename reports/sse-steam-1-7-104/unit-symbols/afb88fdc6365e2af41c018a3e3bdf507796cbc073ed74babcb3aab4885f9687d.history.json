@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afb88fdc6365e2af41c018a3e3bdf507796cbc073ed74babcb3aab4885f9687d.json",
+  "versions": [
+    {
+      "sha256": "afb88fdc6365e2af41c018a3e3bdf507796cbc073ed74babcb3aab4885f9687d",
+      "base": null,
+      "added": [
+        "?FreeHeapMemoryTillRuntimeBlockIsAvailable@hkpDefaultWorldMemoryWatchDog@@UEAAXPEAUIslandArrays@@@Z",
+        "?ReduceConstraints@@YAXPEAVhkpSimulationIsland@@HHAEAH@Z",
+        "?GetInstance@hkMemorySystem@@SAAEAV1@XZ"
+      ]
+    }
+  ]
+}

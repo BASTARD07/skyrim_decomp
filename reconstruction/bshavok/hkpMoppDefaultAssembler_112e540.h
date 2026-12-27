@@ -7,6 +7,7 @@
 // MoppState112df50::unk00, MoppState112df50::unk34, MoppState112df50::unk38: GUESS(low)
 // MoppState112df50::unk40, MoppState112df50::unk44, Callee112ecf0, Callee112ea80: GUESS(low)
 // hkReferencedObject, DataA112d510, Callee112ebf0: from bshavok/hkReferencedObject.h, unmapped/support/Obj112d510.h and unmapped/support/Obj112e350.h, labelled there
+// AxisRange, lower, upper, ranges, shift, offsets: GUESS(low); per-axis limits and their relative encoding
 #pragma once
 
 #include <cstddef>
@@ -19,9 +20,18 @@
 void Callee112ecf0(void*, std::uint32_t, std::uint32_t);  // callee at 0x112ecf0, declared only
 void Callee112ea80(void*, std::uint32_t, std::uint32_t);  // callee at 0x112ea80, declared only
 
+struct AxisRange
+{
+    std::int32_t lower;
+    std::int32_t upper;
+};
+
 struct MoppState112df50
 {
-    std::uint8_t unk00[0x34];  // 00
+    std::uint8_t unk00[0xC];    // 00
+    AxisRange    ranges[3];     // 0C
+    std::int32_t shift;         // 24
+    std::int32_t offsets[3];    // 28
     std::int32_t unk34;        // 34
     std::uint8_t unk38[8];     // 38
     std::int32_t unk40;        // 40

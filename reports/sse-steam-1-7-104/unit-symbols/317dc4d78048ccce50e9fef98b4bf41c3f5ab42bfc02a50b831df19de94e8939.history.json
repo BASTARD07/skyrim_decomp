@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/317dc4d78048ccce50e9fef98b4bf41c3f5ab42bfc02a50b831df19de94e8939.json",
+  "versions": [
+    {
+      "sha256": "317dc4d78048ccce50e9fef98b4bf41c3f5ab42bfc02a50b831df19de94e8939",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GBGSMusicTrackFormWrapper@@UEAAPEAXI@Z",
+        "??_7BGSMusicTrackFormWrapper@@6BTESForm@@@",
+        "??_7BGSMusicTrackFormWrapper@@6BBGSMusicTrackSecondary@@@",
+        "?Op3276e0@StaticZeroTable@@SAPEAUTable_3276e0@@XZ",
+        "?HashKey@@YAXPEAII@Z",
+        "??_7BGSMusicTrackSecondary@@6B@",
+        "??1TESForm@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ struct PathContainer
 {
     std::uint8_t unk00[0x80];
     std::uint32_t count80;    // 80
-    std::uint64_t unk84;  // 84
+    std::uint32_t unk84[2];  // 84
     std::uint32_t count8C;    // 8C
     Element72* data90;       // 90
     std::uint64_t unk98;  // 98

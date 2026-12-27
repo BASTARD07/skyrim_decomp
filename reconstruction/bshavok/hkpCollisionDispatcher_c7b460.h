@@ -17,7 +17,7 @@
 
 #include <cstdint>
 
-class hkpCdBody;
+struct hkpCdBody;
 class hkpCollisionAgent;
 class hkpContactMgr;
 class hkpCdBodyPairCollector;

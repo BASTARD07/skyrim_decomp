@@ -4,6 +4,7 @@
 // 0x87ff30 CombatBehaviorAction_87ff30::Enter
 // CI hash: 0x87ff30 ?Enter@CombatBehaviorAction_87ff30@@QEAAXXZ
 // 0x8805a0 CombatBehaviorAction_8805a0::Enter
+// CI hash: 0x8805a0 ?Enter@CombatBehaviorAction_8805a0@@QEAAXXZ
 // Adapted bodies: the attacker lock statement, from 0x8b9770 (skyrim/ai/combat/CombatBehaviorAttack_8b9770.cpp, MIT)
 #include "CombatBehaviorAction_87ff30.h"
 

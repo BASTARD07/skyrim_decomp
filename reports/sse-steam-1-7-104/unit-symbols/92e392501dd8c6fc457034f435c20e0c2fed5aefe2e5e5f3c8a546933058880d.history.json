@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/92e392501dd8c6fc457034f435c20e0c2fed5aefe2e5e5f3c8a546933058880d.json",
+  "versions": [
+    {
+      "sha256": "92e392501dd8c6fc457034f435c20e0c2fed5aefe2e5e5f3c8a546933058880d",
+      "base": null,
+      "added": [
+        "?Function52d2d0@TESWaterSystem@@QEAA_N_N0@Z",
+        "?WaterEnableRequested@@3_NA",
+        "?ReleaseWaterArray0@@YAXPEAX_N@Z",
+        "?ReleaseWaterArray1@@YAXPEAX_N@Z",
+        "?ReleaseWaterArray2@@YAXPEAX_N@Z"
+      ]
+    }
+  ]
+}
