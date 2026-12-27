@@ -4,10 +4,11 @@
 // 0xa7fe0 Functiona7fe0
 // Adapted bodies: none
 #include "FreeFunction_a7fe0.h"
+#include <new>
 
-// Installs gVtable_20b8040 into gTarget_324ea28 and registers Cleanup_179d870 with RegisterAtExit_15a7930.
+// Construct the global instance and register its exit handler.
 int Functiona7fe0()
 {
-    gTarget_324ea28 = gVtable_20b8040;
+    new (&gTarget_324ea28) Singletona7fe0;
     return RegisterAtExit_15a7930(&Cleanup_179d870);
 }

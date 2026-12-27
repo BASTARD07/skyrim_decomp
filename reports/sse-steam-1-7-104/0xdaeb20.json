@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "db39bba16ffa740bca9717da3a29c7c8a2385a1f6b7214a675e63c5ad5bc08a7",
+        "object_sha256": "54251f9256494ba570a6445e5e716753f67a79407ae112b14a25ee50fbf52563",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASPointProto_daeb20.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "base_sha": "c8fd136bc57e4dc1ddc46cf7bc4accb041e8f94e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "head_sha": "952cae9c72eb1ba8da5a23a5f7e2cd0948e196e1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52005098994,
+    "run_id": 52028955822,
     "rva": "0xdaeb20",
     "schema": 2,
-    "source_sha256": "3625aafe577d74217e223825239bc4af73d6828cf7ab0a536d52d4fd80ea6450",
+    "source_sha256": "671ee95a69213cbf00e98b89dd89590defb86d2da5d80f4dc479b7b372b72f53",
     "status": "pass",
     "symbols": [
       "??0GASPointProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "c3236a2b6019132cb250b3400ffa57b248c08e4b21ec36f6b164a9fbe0a06414",
           "code_sections": 1,
-          "object_sha256": "db39bba16ffa740bca9717da3a29c7c8a2385a1f6b7214a675e63c5ad5bc08a7"
+          "object_sha256": "54251f9256494ba570a6445e5e716753f67a79407ae112b14a25ee50fbf52563"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASPointProto_daeb20.cpp",
-          "source_revision": "3625aafe577d74217e223825239bc4af73d6828cf7ab0a536d52d4fd80ea6450"
+          "source_revision": "671ee95a69213cbf00e98b89dd89590defb86d2da5d80f4dc479b7b372b72f53"
         },
         "symbol_map_sha256": "b5e437f095e8ff5bbfeefd2bdaf47be4582cc44186c28a09cd02a8bb8009ea86",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASPointProto_daeb20.cpp",
-    "digest": "3625aafe577d74217e223825239bc4af73d6828cf7ab0a536d52d4fd80ea6450",
+    "digest": "671ee95a69213cbf00e98b89dd89590defb86d2da5d80f4dc479b7b372b72f53",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASPointProto_daeb20.cpp",
