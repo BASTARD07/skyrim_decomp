@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations and sibling type-name accessors through Obj79e930_79e930.h, labelled there; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations through Obj79e930_79e930.h; permitted sibling game code through that header and the merged type-name accessors; the image's run-time type information; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: the constructors follow Obj79e930_79e930 and Obj79d610_79d610; checked against the pinned image listing.
+// Code origin: the constructors follow Obj79e930_79e930 and Obj79d610_79d610 of pull requests 4634 and 4687; checked against the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x79caa0 Obj79caa0::Obj79caa0
 // CI hash: 0x79caa0 ??0Obj79caa0@@QEAA@XZ
@@ -16,7 +16,7 @@
 // CI hash: 0x7a07d0 ??0Obj7a07d0@@QEAA@XZ
 // 0x7a0e20 Obj7a0e20::Obj7a0e20
 // CI hash: 0x7a0e20 ??0Obj7a0e20@@QEAA@XZ
-// Adapted bodies: TypeNames7a07d0::Write from TypeNames79e930 in Obj79e930_79e930.h, and the constructors from those of Obj79e930_79e930 and Obj79d610_79d610, same contributor, MIT.
+// Adapted bodies: TypeNames7a07d0::Write from TypeNames79e930::Write in Obj79e930_79e930.h, and the constructors from those of Obj79e930_79e930 and Obj79d610_79d610.
 // Labels: Obj7a07d0_7a07d0.h.
 #include "Obj7a07d0_7a07d0.h"
 
@@ -99,7 +99,7 @@ Obj79e1e0::Obj79e1e0()
 // Writes five type names into one buffer and the number 0 into another, then lists five interfaces, the third with the names, and six agents, the fifth with the number.
 Obj79eda0::Obj79eda0()
 {
-    // NOTE: original has room for six names and adds five.
+    // NOTE: original makes room for six names and adds only five.
     TypeNames7a07d0<6> typeNames;
     typeNames.push_back(ClassTypeLeaf122cf50::QClassType());
     typeNames.push_back(MovementHandlerAgentSprintActionTrigger::QClassAgentType());
