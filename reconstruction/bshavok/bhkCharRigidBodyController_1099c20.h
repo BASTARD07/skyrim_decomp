@@ -9,7 +9,7 @@
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk51, unk52, unk54: GUESS(low)
 // SendEvent: as in leaves/EventSourceSend_02.cpp, labelled there
-// GetReal, ToNiPoint3, g_havokToGame17f423c, IsNotSimulated, GetGamePosition, position, a_position, Unk_01, unk00C, unk00, unk068, unk21C, refCount, CountedObject_1099c20, a_world, a_body, a_vector, a_scale, a_event: GUESS(low)
+// GetReal, ToNiPoint3, g_havokToGame17f423c, IsNotSimulated, GetGamePosition, position, a_position, Unk_01, Unk_02, unk00C, unk00, unk068, unk21C, refCount, CountedObject_1099c20, a_world, a_body, a_vector, a_scale, a_event: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -129,19 +129,20 @@ static_assert(offsetof(bhkCharacterController, unk068) == 0x68, "the event sourc
 static_assert(offsetof(bhkCharacterController, flags) == 0x218, "bhkCharacterController::flags offset");
 static_assert(sizeof(bhkCharacterController) == 0x330, "bhkCharacterController size");
 
-// Its own bases are left out; the slots are those of the whole class.
+// Partial view: its base hkReferencedObject is left out, and the slots 00 to 02 that it brings are declared here.
 class hkpCharacterRigidBodyListener
 {
 public:
-    virtual ~hkpCharacterRigidBodyListener();                                                   // 00
-    virtual void Unk_01();                                                                      // 01
-    virtual void CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_body);  // 02, compared: 0x10df6d0 in its own unit
+    virtual ~hkpCharacterRigidBodyListener();                                          // 00
+    virtual void Unk_01();                                                             // 01
+    virtual void Unk_02();                                                             // 02
+    virtual void CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_body);  // 03, compared: 0x10df6d0 in its own unit
 };
 
 class bhkCharRigidBodyController : public bhkCharacterController, public hkpCharacterRigidBodyListener
 {
 public:
-    void CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_body) override;  // 02, compared: 0x1099c20
+    void CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_body) override;  // 03 of the listener's table, compared: 0x1099c20
 
     void sub_140DF35B0();  // callee at 0x109bec0: counts the contacts with other characters and stops the character at them
 };

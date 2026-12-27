@@ -11,7 +11,8 @@
 void hkpBreakableConstraintData::SetBroken(hkpConstraintInstance* a_instance, hkBool a_broken, float a_impulse)
 {
     hkBool* broken = reinterpret_cast<hkBool*>(a_instance->internal->runtime + brokenOffset);
-    // NOTE: original compares both flags as the numbers 0 and 1, so any byte but zero counts as set.
+    // NOTE: original compares both flags as the numbers 0 and 1, so any byte but zero counts as set; a plain comparison of the two
+    // truth values does not match.
     if ((a_broken ? 1 : 0) == (*broken ? 1 : 0)) {
         return;
     }
