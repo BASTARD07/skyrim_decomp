@@ -7,27 +7,7 @@
 // StdVector12dba20: from std/StdVector12dba20.h, labelled there
 // FixedVector, push_back: from unmapped/support/FixedVector_1404890.h, labelled there
 // GrowthAllocator: from unmapped/support/GrowthAllocator.h, labelled there
-#include <cstddef>
-#include <vector>
-
-#include "../../std/StdVector12dba20.h"
-#include "FixedVector_1404890.h"
-#include "GrowthAllocator.h"
-
-// The item is StdVector12dba20, the element of the merged vector unit: it has the same size, and the same functions move and
-// destroy it.
-
-// Functions of the library that the image has as functions of their own. They are declared here so that they are called, and are
-// not written in this unit.
-template <>
-void std::vector<StdVector12dba20, GrowthAllocator<StdVector12dba20>>::_Xlength();  // callee at 0x12ea390
-
-template <>
-void std::vector<StdVector12dba20, GrowthAllocator<StdVector12dba20>>::_Reallocate_exactly(const std::size_t);  // callee at 0x12ea2d0
-
-template <>
-template <>
-StdVector12dba20* std::vector<StdVector12dba20, GrowthAllocator<StdVector12dba20>>::_Emplace_reallocate<StdVector12dba20>(StdVector12dba20* const, StdVector12dba20&&);  // callee at 0x12dba20
+#include "FixedVector_12ea460.h"
 
 // Moves an item into the list.
 template void bnet::impl::FixedVector<StdVector12dba20, 16, 1, 1, GrowthAllocator<StdVector12dba20>>::push_back(StdVector12dba20&&);
