@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; Fallout 3, New Vegas and Fallout 4 sibling names in the resemblance credits only; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (community headers; CrashLogger PDB names and sizes; FNV, F3 and F4 sibling names in the resemblance credits only; the pinned image listing; the executable's RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLensFlareSpriteRenderData, NiRefObject: EXE_RTTI; the class derives directly from NiRefObject
