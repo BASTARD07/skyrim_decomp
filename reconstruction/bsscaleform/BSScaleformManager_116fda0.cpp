@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142110ad0.cpp:248
-// BSScaleformManager::LoadMovie: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and its parameters, as in the header
+// Names as labelled in the header; its COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) ones are why the line above says MIT.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x116fda0 BSScaleformManager::LoadMovie
 // CI hash: 0x116fda0 ?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@GFxMovieView@@M@Z
