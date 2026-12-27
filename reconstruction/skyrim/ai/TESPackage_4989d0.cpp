@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the executable's run-time type information; merged units of this project; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; the pinned image listing; the headers named in TESPackage_4989d0.h, labelled there).
 // Code origin: the order of the subrecords follows the cited sibling function; the bodies are written from the pinned image listing; names as labelled in this unit's header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4989d0 TESPackage::Load
 // CI hash: 0x4989d0 ?Load@TESPackage@@UEAA_NPEAVTESFile@@@Z
@@ -15,108 +15,108 @@
 
 // Reads a package from its record: the general data, where and when it runs, what it is aimed at, the data of its own
 // kind, its conditions and idles, and what happens when it begins, ends or changes.
-bool TESPackage::Load(TESFile* a_mod)
+bool TESPackage::Load(TESFile* a_file)
 {
-    if (static_cast<std::uint8_t>(a_mod->GetFormType()) != kPackageForm) {
+    if (static_cast<std::uint8_t>(a_file->GetFormType()) != kPackageForm) {
         return false;
     }
-    PrepareLoad(*a_mod);
+    PrepareLoad(*a_file);
     for (;;) {
-        switch (a_mod->GetCurrentSubRecordType()) {
-        case ChunkID("EDID"): {
+        switch (a_file->GetCurrentSubRecordType()) {
+        case kEDID: {
             AutoMemContext  context(kFormTextContext);
-            AutoScrapBuffer buffer(a_mod->GetChunkSize(), kScratchAlignment);
+            AutoScrapBuffer buffer(a_file->GetChunkSize(), kScratchAlignment);
             char*           editorID = static_cast<char*>(buffer.QPtr());
-            a_mod->ReadData(editorID, kEditorIDReadLimit);
+            a_file->ReadData(editorID, kEditorIDReadLimit);
             SetFormEditorID(editorID);
             break;
         }
-        case ChunkID("VMAD"):
-            LoadScriptData(a_mod);
+        case kVMAD:
+            LoadScriptData(a_file);
             break;
-        case ChunkID("OBND"):
-            LoadObjectBound(a_mod);
+        case kOBND:
+            LoadObjectBound(a_file);
             break;
-        case ChunkID("PKDT"):
-            if (a_mod->formVersion < kOldPackageVersion) {
+        case kPKDT:
+            if (a_file->formVersion < kOldPackageVersion) {
                 OldPackageRecord record = {};
-                a_mod->ReadData(&record, sizeof(record));
-                packData.interruptOverrideType = record.interruptOverrideType;
-                packData.packType = record.packType;
-                packData.foBehaviorFlags = record.foBehaviorFlags;
-                packData.packageSpecificFlags = record.packageSpecificFlags;
-                packData.packFlags = record.packFlags;
+                a_file->ReadData(&record, sizeof(record));
+                packData.interruptOverrideType = record.interruptOverride;
+                packData.packType = record.type;
+                packData.foBehaviorFlags = record.behaviorFlags;
+                packData.packageSpecificFlags = record.specificFlags;
+                packData.packFlags = record.flags;
                 packData.maxSpeed = kDefaultMaxSpeed;
             } else {
                 std::memset(&packData, 0, sizeof(packData));
-                a_mod->ReadData(&packData, sizeof(packData));
+                a_file->ReadData(&packData, sizeof(packData));
             }
-            if (a_mod->isBigEndian) {
+            if (a_file->isBigEndian) {
                 packData.Endian();
             }
             SetPackageType(packData.packType);
             break;
-        case ChunkID("PLDT"): {
+        case kPLDT: {
             PackageLocationRecord record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             PackageLocation location(record);
             SetPackageLocation(&location);
             break;
         }
-        case ChunkID("PKDD"): {
+        case kPKDD: {
             PACK_DIALOGUE_DATA record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             delete data;
             data = nullptr;
             data = new TESDialoguePackageData(record);
             break;
         }
-        case ChunkID("PKFD"): {
+        case kPKFD: {
             PackageFollowRecord record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             delete data;
             data = nullptr;
             data = new TESFollowPackageData(record);
             break;
         }
-        case ChunkID("PKE2"): {
+        case kPKE2: {
             PackageEscortRecord record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             delete data;
             data = nullptr;
             data = new TESEscortPackageData(record);
             break;
         }
         // NOTE: original quirk: the next two kinds do not clear the pointer before the new data is made.
-        case ChunkID("PKW3"): {
+        case kPKW3: {
             PACK_USE_WEAPON_DATA_PKW3 record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             delete data;
             data = new TESUseWeaponPackageData(record);
             break;
         }
-        case ChunkID("PKPT"): {
+        case kPKPT: {
             PackagePatrolRecord record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             delete data;
             data = new TESPatrolPackageData(record);
             break;
         }
-        case ChunkID("PKCU"): {
+        case kPKCU: {
             PackageCustomRecord record = {};
-            a_mod->ReadData(&record, sizeof(record));
-            a_mod->SeekNextSubrecord();
-            if (a_mod->isBigEndian) {
+            a_file->ReadData(&record, sizeof(record));
+            a_file->SeekNextSubrecord();
+            if (a_file->isBigEndian) {
                 record.Endian();
             }
             delete data;
             data = nullptr;
-            data = new TESCustomPackageData(a_mod, record);
+            data = new TESCustomPackageData(a_file, record);
             continue;  // the data has read its own subrecords, the file stands at the next one already
         }
-        case ChunkID("PLD2"): {
+        case kPLD2: {
             PackageLocationRecord record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             switch (packData.packType) {
             case kDialogue:
             case kInGameDialogue: {
@@ -137,9 +137,9 @@ bool TESPackage::Load(TESFile* a_mod)
             }
             break;
         }
-        case ChunkID("PTD2"): {
+        case kPTD2: {
             PackageTargetRecord record = {};
-            ReadTargetRecord(a_mod, record);
+            ReadTargetRecord(a_file, record);
             if (packData.packType == kUseWeapon) {
                 TESUseWeaponPackageData* useWeaponData = static_cast<TESUseWeaponPackageData*>(data);
                 delete useWeaponData->pAttackTarget;
@@ -147,9 +147,9 @@ bool TESPackage::Load(TESFile* a_mod)
             }
             break;
         }
-        case ChunkID("PT2A"): {
+        case kPT2A: {
             ShortPackageTargetRecord record = {};
-            ReadTargetRecord(a_mod, record);
+            ReadTargetRecord(a_file, record);
             if (packData.packType == kUseWeapon) {
                 TESUseWeaponPackageData* useWeaponData = static_cast<TESUseWeaponPackageData*>(data);
                 delete useWeaponData->pAttackTarget;
@@ -157,73 +157,73 @@ bool TESPackage::Load(TESFile* a_mod)
             }
             break;
         }
-        case ChunkID("PSDT"): {
+        case kPSDT: {
             PACK_SCHED_DATA record = {};
-            ReadRecord(a_mod, record);
+            ReadRecord(a_file, record);
             PackageSchedule schedule(record);
             SetPackageSchedule(&schedule);
             break;
         }
-        case ChunkID("PTDT"): {
+        case kPTDT: {
             PackageTargetRecord record = {};
-            ReadTargetRecord(a_mod, record);
+            ReadTargetRecord(a_file, record);
             PackageTarget target(record);
             SetPackageTarget(&target);
             break;
         }
-        case ChunkID("PTDA"): {
+        case kPTDA: {
             ShortPackageTargetRecord record = {};
-            ReadTargetRecord(a_mod, record);
+            ReadTargetRecord(a_file, record);
             PackageTarget target(record);
             SetPackageTarget(&target);
             break;
         }
-        case ChunkID("CNAM"): {
+        case kCNAM: {
             std::uint32_t formID = 0;
-            a_mod->ReadData(&formID, sizeof(formID));
-            if (a_mod->isBigEndian) {
+            a_file->ReadData(&formID, sizeof(formID));
+            if (a_file->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
             FormIDStorage::Store(combatStyle, formID);
             break;
         }
-        case ChunkID("QNAM"): {
+        case kQNAM: {
             std::uint32_t formID = 0;
-            a_mod->ReadData(&formID, sizeof(formID));
-            if (a_mod->isBigEndian) {
+            a_file->ReadData(&formID, sizeof(formID));
+            if (a_file->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
             FormIDStorage::Store(ownerQuest, formID);
             break;
         }
-        case ChunkID("CTDA"):
-            packConditions.Load(a_mod);
+        case kCTDA:
+            packConditions.Load(a_file);
             break;
-        case ChunkID("IDLA"):
-        case ChunkID("IDLB"):
-        case ChunkID("IDLC"):
-        case ChunkID("IDLF"):
-        case ChunkID("IDLN"):
-        case ChunkID("IDLT"):
+        case kIDLA:
+        case kIDLB:
+        case kIDLC:
+        case kIDLF:
+        case kIDLN:
+        case kIDLT:
             if (!idleCollection) {
                 idleCollection = new BGSIdleCollection();
             }
-            idleCollection->Load(a_mod);
+            idleCollection->Load(a_file);
             break;
-        case ChunkID("POBA"):
-            a_mod->SeekNextSubrecord();
-            onBegin.Load(a_mod);
+        case kPOBA:
+            a_file->SeekNextSubrecord();
+            onBegin.Load(a_file);
             break;
-        case ChunkID("POEA"):
-            a_mod->SeekNextSubrecord();
-            onEnd.Load(a_mod);
+        case kPOEA:
+            a_file->SeekNextSubrecord();
+            onEnd.Load(a_file);
             break;
-        case ChunkID("POCA"):
-            a_mod->SeekNextSubrecord();
-            onChange.Load(a_mod);
+        case kPOCA:
+            a_file->SeekNextSubrecord();
+            onChange.Load(a_file);
             break;
         }
-        if (!a_mod->SeekNextSubrecord()) {
+        if (!a_file->SeekNextSubrecord()) {
             break;
         }
     }

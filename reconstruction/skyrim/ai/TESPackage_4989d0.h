@@ -1,20 +1,27 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the executable's run-time type information; merged units of this project; the pinned image listing).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; the pinned image listing; bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim/ai/TESPackage_680db0.h, skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESFile_262b20.h, labelled there).
 // Code origin: the order of the subrecords follows the cited sibling function; the bodies are written from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: TESPackage::Load, its list of subrecords with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999 (CC0-1.0); SetPackageSchedule, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195 (CC0-1.0)
-// TESDialoguePackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseWeaponPackageData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESDialoguePackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseWeaponPackageData, pTargetLocation, useWeaponData, Endian: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
-// pTargetLocation, useWeaponData, Endian: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// PACK_DIALOGUE_DATA, PACK_USE_WEAPON_DATA_PKW3 and their members: as in skyrim/ai/TESDialoguePackageData_4a0030.h and skyrim/ai/TESUseWeaponPackageData_4a1770.h, labelled there
-// ChunkID, a_name, ReadRecord, ReadTargetRecord, Record, a_size, a_file, a_record: GUESS(low)
-// context, buffer, editorID, record, location, dialogueData, schedule, target, formID, empty: GUESS(low)
+// PACK_DIALOGUE_DATA, fFov, iTopicID, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType: GUESS(low); the names the merged header for 0x4a0030 gives this record
+// PACK_USE_WEAPON_DATA_PKW3, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, iWeapon: GUESS(low); the names the merged header for 0x4a1770 gives this record
 // PackageLocationRecord, PackageTargetRecord, ShortPackageTargetRecord, PackageCustomRecord, PackageEscortRecord, PackageFollowRecord, PackagePatrolRecord, OldPackageRecord: GUESS(low)
-// type, value, radius, amount, flags, pAttackTarget, kOldPackageVersion, kDefaultMaxSpeed, kPackageForm, unk00, unk04, unk08, unk0A, unk0C, unk10, unk18, unk20, unk28, unk30, unk38: GUESS(low)
-// Every other name comes from an included header and is labelled there.
+// type, value, radius, amount, flags, interruptOverride, behaviorFlags, specificFlags, pAttackTarget, kOldPackageVersion, kDefaultMaxSpeed, kPackageForm, unk00, unk04, unk08, unk0A, unk0C, unk10, unk18, unk20, unk28, unk30, unk38: GUESS(low)
+// ChunkID, PackageChunk, kEDID, kVMAD, kOBND, kPKDT, kPLDT, kPKDD, kPKFD, kPKE2, kPKW3, kPKPT, kPKCU, kPLD2, kPTD2, kPT2A, kPSDT, kPTDT, kPTDA, kCNAM, kQNAM, kCTDA, kIDLA, kIDLB, kIDLC, kIDLF, kIDLN, kIDLT, kPOBA, kPOEA, kPOCA: GUESS(low); after the four letters of the subrecords
+// ReadRecord, ReadTargetRecord, Record, a_name, a_size, a_file, a_record, a_location, a_target, a_schedule: GUESS(low)
+// context, buffer, editorID, record, location, dialogueData, schedule, target, formID, empty: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// TESPackage, PACKAGE_DATA, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PACK_SCHED_DATA, PackageSchedule, PackageTarget, BGSIdleCollection, TESPackageData, Copy, SetPackageLocation, SetPackageTarget, SetPackageSchedule: from skyrim/ai/TESPackage_680db0.h, labelled there
+// FormIDStorage, Store: from skyrim_shared/forms/FormIDStorage.h, labelled there
+// TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -39,6 +46,40 @@ constexpr std::int32_t ChunkID(const char (&a_name)[5])
 {
     return a_name[0] | (a_name[1] << 8) | (a_name[2] << 16) | (a_name[3] << 24);
 }
+
+// The subrecords of a package.
+enum PackageChunk : std::int32_t
+{
+    kEDID = ChunkID("EDID"),
+    kVMAD = ChunkID("VMAD"),
+    kOBND = ChunkID("OBND"),
+    kPKDT = ChunkID("PKDT"),
+    kPLDT = ChunkID("PLDT"),
+    kPKDD = ChunkID("PKDD"),
+    kPKFD = ChunkID("PKFD"),
+    kPKE2 = ChunkID("PKE2"),
+    kPKW3 = ChunkID("PKW3"),
+    kPKPT = ChunkID("PKPT"),
+    kPKCU = ChunkID("PKCU"),
+    kPLD2 = ChunkID("PLD2"),
+    kPTD2 = ChunkID("PTD2"),
+    kPT2A = ChunkID("PT2A"),
+    kPSDT = ChunkID("PSDT"),
+    kPTDT = ChunkID("PTDT"),
+    kPTDA = ChunkID("PTDA"),
+    kCNAM = ChunkID("CNAM"),
+    kQNAM = ChunkID("QNAM"),
+    kCTDA = ChunkID("CTDA"),
+    kIDLA = ChunkID("IDLA"),
+    kIDLB = ChunkID("IDLB"),
+    kIDLC = ChunkID("IDLC"),
+    kIDLF = ChunkID("IDLF"),
+    kIDLN = ChunkID("IDLN"),
+    kIDLT = ChunkID("IDLT"),
+    kPOBA = ChunkID("POBA"),
+    kPOEA = ChunkID("POEA"),
+    kPOCA = ChunkID("POCA"),
+};
 
 // Reads a record from the current subrecord and puts its numbers in the machine's order.
 template <class Record>
@@ -74,12 +115,12 @@ constexpr std::uint8_t kDefaultMaxSpeed = 2;
 // The general data of such a record.
 struct OldPackageRecord
 {
-    std::uint32_t packFlags;              // 00
-    std::int8_t   packType;               // 04
-    std::uint8_t  interruptOverrideType;  // 05
-    std::uint16_t foBehaviorFlags;        // 06
-    std::uint16_t packageSpecificFlags;   // 08
-    std::uint16_t unk0A;                  // 0A
+    std::uint32_t flags;              // 00
+    std::int8_t   type;               // 04
+    std::uint8_t  interruptOverride;  // 05
+    std::uint16_t behaviorFlags;      // 06
+    std::uint16_t specificFlags;      // 08
+    std::uint16_t unk0A;              // 0A
 };
 static_assert(sizeof(OldPackageRecord) == 0xC, "OldPackageRecord size");
 

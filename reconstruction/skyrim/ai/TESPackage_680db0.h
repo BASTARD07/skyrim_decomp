@@ -12,7 +12,7 @@
 // TESPackage::Load, kDialogue, kUseWeapon, kInGameDialogue, idleFlags, idleCount, idles, timerCheckForIdle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Endian, SetPackageType, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageSchedule: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSIdleCollection::Load, PackageSchedule::Copy, TESCondition::Load, PackageEventAction::Load, PackageTargetRecord, ShortPackageTargetRecord, a_file, a_record, a_data, a_type, a_location, a_target, a_schedule: GUESS(low)
-// PackageTarget::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim/ai/PackageTarget_4a5d10.h
+// PackageTarget::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name in the merged unit for 0x4a5d10
 #pragma once
 
 #include <cstddef>
@@ -169,7 +169,7 @@ class TESPackage : public TESForm
 {
 public:
     ~TESPackage() override;             // 00, the function at 0x496dd0
-    bool Load(TESFile* a_mod) override;  // 06, the function at 0x4989d0
+    bool Load(TESFile* a_file) override;  // 06, the function at 0x4989d0
 
     static TESPackage* CreatePackage(PACKAGE_PROCEDURE_TYPE a_packageType);  // callee at 0x496a80
     void               CalculateProcedureType(Actor* a_owner);               // callee at 0x49c530
