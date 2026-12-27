@@ -4,7 +4,6 @@
 // symmetricShape, asymmetricShape, symmetricTexture, asymmetricTexture, index, sum, row, column, value, out, element, i, a_file, hasImage, detailCount, buffer, detail, count, size, cursor, end, mark, target, ReadFromBuffer, ResizeMatrix, Element, BufferMessage, a_matrix, a_rows, a_columns, a_row, a_column, a_elements, a_size, a_count, a_cursor, a_end: GUESS(low)
 // FutBinaryFileC, Function159f770, kReadError, kFormatError: from FutBinaryFileC_15a0260.h, labelled there
 // Function15a42f0: from FreeFunction_15a1470.h, labelled there
-// FR2MatrixVTC, FR2MatrixVTC::At, m_data, numRows, numCols: from FR2MatrixVTC_15a4970.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp and src/f4global/f4g_14292fa90.cpp hold the same two functions (CC0-1.0)
 // Adapted bodies: Function15a15c0, fanReadFgFromBuffer, ReadFromBuffer, ResizeMatrix, Element from these two files; SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
 // Owner: none established; both functions fill a FaceGenCoordinates and use no object of their own.
