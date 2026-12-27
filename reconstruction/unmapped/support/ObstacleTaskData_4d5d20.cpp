@@ -9,7 +9,6 @@
 #include "ObstacleTaskData_4d5d20.h"
 
 // Applies the queued obstacle changes to a new copy of the mesh and hands the task back.
-// kContext, pSrcMesh, spmesh, i, spdoor: GUESS(low)
 void ObstacleTaskData_4d5d20::Process()
 {
     AutoMemContext kContext(0x4f);

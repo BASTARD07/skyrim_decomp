@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
 // ObstacleTaskData_4d5d20, Process, SortOperations, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, NavMeshCut_4d5d20, BSPathingDoor_4d5d20, BSNavmeshObstacleData_4d5d20, ObstacleRef_4d5d20: GUESS(low)
-// SharedUses_4d5d20, SharedUses_4d5d20::Acquire, SharedUses_4d5d20::Release, SharedPointer_4d5d20, SortItems, apObject, uiSize, apArray, arItems, aiFirst, aiLast, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
+// SharedUses_4d5d20, SharedUses_4d5d20::Acquire, SharedUses_4d5d20::Release, SharedPointer_4d5d20, SortItems, apObject, uiSize, apArray, arItems, aiFirst, aiLast, aLeft, aRight, apCompare, kContext, pSrcMesh, spmesh, i, spdoor, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
@@ -48,7 +48,6 @@ struct ObstacleRef_4d5d20
     std::uint32_t uiFormID;
 };
 
-// ObstacleRef_4d5d20: GUESS(low)
 // pad00, pReference: GUESS(low)
 struct BSNavmeshObstacleData_4d5d20
 {
@@ -69,7 +68,7 @@ class BSPathingDoor_4d5d20
 typedef int (*CompareOperations_4d5d20)(const void* aLeft, const void* aRight);
 
 // One entry of the two lists of changes that a task collects.
-// pInfo, uiUnknown08, uiUnknown10, NavMeshCut_4d5d20: GUESS(low)
+// pInfo, uiUnknown08, uiUnknown10: GUESS(low)
 struct NavMeshCut_4d5d20
 {
     class BSNavmeshInfo_4d5d20* pInfo;

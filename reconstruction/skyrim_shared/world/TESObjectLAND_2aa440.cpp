@@ -18,6 +18,7 @@ void TESObjectLAND::Function2aa440(TESObjectLAND** a_lands, bool a_forceLoad, bo
     }
     std::int32_t cellX, cellY;
     GetCellCoordinates(cellX, cellY);
+    // NOTE: original asks every neighbour for its loaded data a second time after finding it missing; kept.
     {
         TESObjectCELL* cell = dataHandler->CreateCellAt(static_cast<std::int16_t>(cellX - 1), static_cast<std::int16_t>(cellY + 1), GetWorldSpace(), false);
         if (cell) {

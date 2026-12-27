@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Function635bb0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 // FileEntry_635bb0, FileList_635bb0, path, total, compare, a, b, left, right, list, name, first, second, entry, firstNode, inserted, node, previous: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// unk00, files: GUESS(low); names chosen here
+// unk00, files, Node: GUESS(low); names chosen here
 // BSSimpleList: from bscore/BSSimpleList.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
