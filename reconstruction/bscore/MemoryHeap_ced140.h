@@ -7,8 +7,7 @@
 // MemoryHeap::sub_140C0F5B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // HeapBlock, HeapBlock::memSize, HeapBlock::nextFree: CRASHLOGGER_PDB(59818@2026.10.24)
 // HeapBlock::prevFree, UnlinkLargeBlock: GUESS(low); pointer stored in the free-list slot at offset 0x10
-// AbstractHeap: CRASHLOGGER_PDB(59818@2026.10.24); declared by the generated header included below
-// AbstractHeap::smallFreeLists, AbstractHeap::numFreeBlocks: from generated/crashlogger_pdb/types/AbstractHeap.h, labelled there
+// AbstractHeap, AbstractHeap::smallFreeLists, AbstractHeap::numFreeBlocks: CRASHLOGGER_PDB(59818@2026.10.24); declared by the generated header included below
 // previous, unk2A8, a_block: GUESS(low)
 #pragma once
 

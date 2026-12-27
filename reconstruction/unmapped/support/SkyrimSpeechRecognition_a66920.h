@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the image's run-time type names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SkyrimSpeechRecognition, BSTEventSink, SpeechRecognitionEvents, MenuOpenCloseEvent: EXE_RTTI
+// SkyrimSpeechRecognition, BSTEventSink, SpeechRecognitionEvents, DeviceConnected, DeviceReady, Interference, Recognition, MenuOpenCloseEvent: EXE_RTTI
 // BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI
 // SkyrimSpeechRecognition::SkyrimSpeechRecognition: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSingletonSDMBase::instance, SkyrimSpeechRecognition::field29, field2C, field30, field38: GUESS(low)
