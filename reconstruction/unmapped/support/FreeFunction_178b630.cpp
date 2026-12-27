@@ -10,7 +10,7 @@
 // CI hash: 0x179fb90 ??__Fg_foundDoor3250790@@YAXXZ
 // 0x1796f20 g_reference32307f0 (teardown)
 // CI hash: 0x1796f20 ??__Fg_reference32307f0@@YAXXZ
-#include "FoundDoor_178b630.h"
+#include "FreeFunction_178b630.h"
 
 // Counted references released when the process ends. Each holds one reference of the game world.
 NiPointer<TESObjectREFR> g_foundDoor31ec7b0;  // 0x31ec7b0; the door a search for a way found
