@@ -6,7 +6,8 @@
 // Destination89be60: EXE_RTTI STANDIN; the base recorded as CombatPathDestinationLocation
 // Function89be60, Span89be60, Goal89be60, Where89be60: GUESS(low) STANDIN
 // a_owner, a_span, a_goal, a_where, a_flag, a_size, target, span, goal, start, end, radius, point, a_request, unk00, unk08, unk10, unk18, where, path: GUESS(low)
-// Path8c1190, Owner8c1190, TargetPtr8c1190, Point8c1190, GetAllocator8c1190: from unmapped/support/FreeFunction_8c1190.h, labelled there
+// GetAllocator8c1190: GUESS(low) STANDIN; declared in unmapped/support/FreeFunction_8c1190.h
+// Path8c1190, Owner8c1190, TargetPtr8c1190, Point8c1190: GUESS(low) STANDIN; from unmapped/support/FreeFunction_8c1190.h, labelled there
 // Allocate, Function8da190, Function8d95e0: GUESS(low); declared in unmapped/support/FreeFunction_8c1190.h
 // Adapted bodies: Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp.
 #pragma once

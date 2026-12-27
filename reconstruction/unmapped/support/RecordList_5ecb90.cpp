@@ -1,4 +1,4 @@
-// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; skyrim_shared/saveload/SavedFormData_633120.h, unmapped/support/Obj5ecff0.h and unmapped/support/RecordList_5ec1e0.h).
+// Source exposure: mixed (community, sibling and symbol declarations through project headers, among them FO4 PDB names; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; skyrim_shared/saveload/SavedFormData_633120.h, unmapped/support/Obj5ecff0.h and unmapped/support/RecordList_5ec1e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted; RecordList::Record::Load, LineAt and NodeOf follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp; the rest is original reconstruction from the pinned image listing.
 // 0x5ecb90 RecordList::Record::Load

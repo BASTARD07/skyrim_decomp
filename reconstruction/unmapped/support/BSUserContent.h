@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // BSPlatform::BNetResult, BSPlatform::BSUserContent, BSPlatform::BSUserContentCollection: EXE_RTTI
 // BSStringT_5f8e60 and its members: from BSStringT_5f8e60.h, labelled there
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray.h, labelled there
 // BSPlatform::BSUserContent::Function125e550: GUESS(low)
 // BSPlatform::ContentObject228: from bscore/BSUserContent_584ba0.h, labelled there
 // BSPlatform::NumberedText, BSPlatform::TextPair, number, text, first, second, unk00, unk04, unk0C, a_text, a_other, a_length: GUESS(low)

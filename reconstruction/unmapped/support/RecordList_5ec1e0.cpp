@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and community, sibling and symbol declarations through project headers).
+// Source exposure: mixed (the pinned image listing and community, sibling and symbol declarations through project headers, among them FO4 PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5ec1e0 RecordList::Load

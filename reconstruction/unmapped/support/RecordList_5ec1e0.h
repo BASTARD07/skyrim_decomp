@@ -1,8 +1,11 @@
-// Source exposure: mixed (the pinned image listing and community, sibling and symbol declarations through project headers).
+// Source exposure: mixed (the pinned image listing and community, sibling and symbol declarations through project headers, among them FO4 PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obj5ec460, BSSimpleList, MemoryManager: from Obj5ec460.h and InventoryEntryData_227f70.h, labelled there
+// BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
+// MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
+// Instance: SYMBOLS(fo4-pdb); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
 // RecordList, Record, Input, Node, head, selected, IsEnd, Load, ReadCount, ReadData, kNoSelection: GUESS(low) STANDIN
+// dest, size, swapSize, source, node, a_formID: GUESS(low)
 // Line, lines, current, info, topic, quest, speaker, unk00, unk40: GUESS(low) STANDIN; the members that the loader of a record at 0x5ecb90 fills
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
@@ -27,6 +30,7 @@ public:
         bool ReadFormID(std::uint32_t& a_formID);  // 0x637ab0
     };
 
+    // Its members are declared here because the loader at 0x5ecb90 fills them by name.
     struct Record
     {
         Record();  // 0x5ec460
