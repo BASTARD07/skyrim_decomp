@@ -1,8 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations from the included headers).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations from HookAllocator12655f0.h, InlineVector127af60.h and WarningLog12586a0.h).
 // Code origin: written from the pinned image listing; Add, MoveToHeap and the warning follow the merged unmapped/buffers/InlineVector127af60.h, clear the merged unmapped/support/FixedVectorOf_12a1a60.h.
 // SPDX-License-Identifier: CC0-1.0
 // FixedVector1314070: CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::FixedVector there, with two switches and an allocator behind the element type and the number of places
-// NoHeap1314070, Heap, Growable, Capacity, T, Args, MoveToHeap, count, items, newCount, a_size, a_args: GUESS(low) STANDIN; what the two switches of the original stand for is not known, only one is kept here
+// NoHeap1314070, Heap, Growable, Capacity, T, Args, MoveToHeap, count, items, newCount, a_size, a_args, i: GUESS(low) STANDIN; what the two switches of the original stand for is not known, only one is kept here
 // emplace_back, clear, begin, end, empty, size, data, reserve: GUESS(low); the standard library's names for the same steps
 // HookAllocator12655f0, WRITE_WARNING_LOG, text1acf9f0, text1acf9a0: from HookAllocator12655f0.h, WarningLog12586a0.h and InlineVector127af60.h, labelled there
 // Adapted bodies: emplace_back and MoveToHeap, from Add and MoveToHeap of the merged unmapped/buffers/InlineVector127af60.h (this project, CC0-1.0); clear, from FixedVectorOf::clear of the merged unmapped/support/FixedVectorOf_12a1a60.h (this project, CC0-1.0).
@@ -46,7 +46,7 @@ public:
 // Keeps up to Capacity elements in place. There are two kinds. A list for a known number of elements is made with room for all of them
 // and leaves any further one out. A list that may grow moves all elements to a heap block when one more is added.
 // The heap block is a base class, so a list that may not grow has none and starts with its count.
-// The unit unmapped/support/Value1318ca0.cpp uses the growing kind, written as bnet::impl::FixedVector of FixedVector_1404890.h; that class always has a heap block, so it cannot serve here.
+// main has the growing kind in another unit, in a shape that always has a heap block, so that one cannot serve a list of fixed room.
 template <class T, std::size_t Capacity, bool Growable>
 class FixedVector1314070 : private std::conditional<Growable, std::vector<T, HookAllocator12655f0<T>>, NoHeap1314070<T>>::type
 {
