@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the included skyrim/magic/ActiveEffect_5bbc00.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there; sibling source f4_decomp, cited for a resemblance only).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5e4330 SummonCreatureEffect::LoadGame
 // ActiveEffect, ActiveEffect::LoadGame, hitEffectController, Actor, BGSLoadFormBuffer, TESObjectREFR, kLoadContext, LoadValue, ReadFormAs, HandleOf, ReferenceEffect, controller, MemoryManager, Allocate, Instance: from skyrim/magic/ActiveEffect_5bbc00.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h and bscore/MemoryManager.h, labelled there
 // SummonCreatureEffect::LoadGame, location, rotation, commandedActor, a_buf, summonPlacementEffect, unkAC, unkB8, unkB9: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
