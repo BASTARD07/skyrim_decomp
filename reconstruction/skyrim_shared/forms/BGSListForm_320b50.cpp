@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x320b50 BGSListForm_320b50::~BGSListForm_320b50
 // CI hash: 0x320b50 ??_GBGSListForm_320b50@@UEAAPEAXI@Z
+// 0x31fc30 BGSListForm_320b50::~BGSListForm_320b50
+// CI hash: 0x31fc30 ??1BGSListForm_320b50@@UEAA@XZ
 // Adapted bodies: none.
 #include "BGSListForm_320b50.h"
 

@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5d5f90 CastWornEnchantmentsVisitor::`scalar deleting destructor'
 // CI hash: 0x5d5f90 ??_GCastWornEnchantmentsVisitor@@UEAAPEAXI@Z
+// 0x5d5df0 CastWornEnchantmentsVisitor::~CastWornEnchantmentsVisitor
+// CI hash: 0x5d5df0 ??1CastWornEnchantmentsVisitor@@UEAA@XZ
 // Adapted bodies: none
 // Emission helper, not compared (docs/declaration-kit.md): constructing the class makes the compiler emit its
 // vftable and the deleting destructor beside it.

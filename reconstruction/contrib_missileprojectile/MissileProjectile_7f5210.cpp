@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7f5210 MissileProjectile_7f5210::`scalar deleting destructor'
 // CI hash: 0x7f5210 ??_GMissileProjectile_7f5210@@UEAAPEAXI@Z
+// 0x7f2080 MissileProjectile_7f5210::~MissileProjectile_7f5210
+// CI hash: 0x7f2080 ??1MissileProjectile_7f5210@@UEAA@XZ
 // Adapted bodies: none
 #include "MissileProjectile_7f5210.h"
 

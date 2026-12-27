@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfa2290 NiPSysMeshUpdateModifier::~NiPSysMeshUpdateModifier
 // CI hash: 0xfa2290 ??_GNiPSysMeshUpdateModifier@@UEAAPEAXI@Z
+// 0xf9e2c0 NiPSysMeshUpdateModifier::~NiPSysMeshUpdateModifier
+// CI hash: 0xf9e2c0 ??1NiPSysMeshUpdateModifier@@UEAA@XZ
 // Adapted bodies: none
 #include "NiPSysMeshUpdateModifier_fa2290.h"
 

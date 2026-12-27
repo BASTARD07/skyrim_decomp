@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14ca280 BSTHashMap<VMHandle, AttachedScriptArray>::Lookup
 // CI hash: 0x14ca280 ?Lookup@?$BSTHashMap@_KV?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@@@QEBA_NAEB_KAEAV?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@@Z
+// 0x14c7d60 BSTSmallSharedArray<BSScript::Internal::AttachedScript>::operator=
+// CI hash: 0x14c7d60 ??4?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@QEAAAEAV0@AEBV0@@Z
 // Adapted bodies: the lookup loop follows the merged unmapped/support/Map5414f0.cpp (Map5414f0::Find, 0x5414f0), itself adapted from Map7c82f0.cpp (MIT) and bssystem/UIntMap3df830_3df830.cpp (CC0-1.0); through the included headers BSTSmartPointer (:8, :13, :42, :59, :66, :107, :113, :166 and :178 of include/RE/B/BSTSmartPointer.h; an assignment and a reset share the new object before the old one is let go); AttachedScript copy constructor, operator=, destructor and get (include/RE/B/BSTPointerAndFlags.h:15, :25, :32 and :58; they keep the flag) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 #include "BSTHashMap_14ca280.h"
 

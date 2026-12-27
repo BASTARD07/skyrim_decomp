@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2bd4b0 TESObjectCELL::GetOrCreateCell3D
 // CI hash: 0x2bd4b0 ?GetOrCreateCell3D@TESObjectCELL@@QEAAPEAVNiNode@@XZ
+// 0x2caf40 TESObjectCELL::GetPortalGraph
+// CI hash: 0x2caf40 ?GetPortalGraph@TESObjectCELL@@QEAAPEAVBSPortalGraph@@XZ
 // Adapted bodies: none
 // Labels: TESObjectCELL_2bd4b0.h.
 #include "TESObjectCELL_2bd4b0.h"

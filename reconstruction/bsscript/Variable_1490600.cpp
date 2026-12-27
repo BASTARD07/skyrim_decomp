@@ -8,6 +8,8 @@
 // CI hash: 0x1490780 ?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ
 // 0x14909a0 BSScript::Variable::GetArray
 // CI hash: 0x14909a0 ?GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ
+// 0x17c0450 `BSScript::Variable::GetObject'::`2'::`dynamic atexit destructor for 'none''
+// CI hash: 0x17c0450 ??__Fnone@?1??GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ@YAXXZ
 // Adapted bodies: through the included headers TypeInfo::GetUnmangledRawType, IsArray, IsLiteralArray, IsObject and IsString (src/RE/T/TypeInfo.cpp:91 to :154); a BSTSmartPointer constructor (include/RE/B/BSTSmartPointer.h:59) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 #include "Variable_1490600.h"
 

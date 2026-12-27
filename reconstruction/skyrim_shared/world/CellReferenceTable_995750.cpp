@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x995750 CellReferenceTable::ForEachImpl<CellReferenceTable::Shim<PlacedObjectCollector>>
 // CI hash: 0x995750 ??$ForEachImpl@V?$Shim@VPlacedObjectCollector@@@CellReferenceTable@@@CellReferenceTable@@QEBA?AW4ForEachResult@BSContainer@@AEAV?$Shim@VPlacedObjectCollector@@@0@@Z
+// 0x2cdac0 AddReference
+// CI hash: 0x2cdac0 ?AddReference@@YAIAEAV?$BSScrapArray@PEAVTESObjectREFR@@@@V?$NiPointer@VTESObjectREFR@@@@@Z
 // Adapted bodies: none in this file.
 #include "CellReferenceTable_995750.h"
 

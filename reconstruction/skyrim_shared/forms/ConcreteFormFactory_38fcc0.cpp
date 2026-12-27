@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x38fcc0 ConcreteFormFactory<BGSHeadPart, 12>::CreateImpl
 // CI hash: 0x38fcc0 ?CreateImpl@?$ConcreteFormFactory@VBGSHeadPart@@$0M@@@UEAAPEAVTESForm@@XZ
+// 0x38ff30 BGSHeadPart::BGSHeadPart
+// CI hash: 0x38ff30 ??0BGSHeadPart@@QEAA@XZ
 // Adapted bodies: none in this unit; CreateImpl is the merged template body of ConcreteFormFactory_320d70.h
 #include "ConcreteFormFactory_38fcc0.h"
 

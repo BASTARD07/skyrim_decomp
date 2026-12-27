@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbe7170 AnimationFileManagerSingleton::AnimationFileManagerSingleton
 // CI hash: 0xbe7170 ??0AnimationFileManagerSingleton@@QEAA@XZ
+// 0x9ebf60 ArrayHolder_be7170<AnimationFileManagerSingleton::QueuedAnimation>::ArrayHolder_be7170<AnimationFileManagerSingleton::QueuedAnimation>
+// CI hash: 0x9ebf60 ??0?$ArrayHolder_be7170@UQueuedAnimation@AnimationFileManagerSingleton@@@@QEAA@I@Z
 // Adapted bodies: the constructor of BSTArray_be7170, from BSTArray_14e9100 (reconstruction/bscore/BSTreeNode_14e9100.h, merged, MIT); the bases of BSTSingletonSDM, from reconstruction/bsscript/PathingCallbackMgr_9c1cd0.h (merged, MIT).
 #include "AnimationFileManagerSingleton_be7170.h"
 

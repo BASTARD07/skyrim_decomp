@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142710000_d_f4.cpp:203
 // 0x14a4130 BSScript::CompiledScriptLoader14a4130::Clone
 // CI hash: 0x14a4130 ?Clone@CompiledScriptLoader14a4130@BSScript@@UEBAPEAVLoaderBase14a4130@2@XZ
+// 0x14a40b0 BSScript::CompiledScriptLoader14a4130::CompiledScriptLoader14a4130
+// CI hash: 0x14a40b0 ??0CompiledScriptLoader14a4130@BSScript@@QEAA@AEAVErrorLogger14a4130@@_N1@Z
 // Adapted bodies: Clone follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "CompiledScriptLoader14a4130.h"
 

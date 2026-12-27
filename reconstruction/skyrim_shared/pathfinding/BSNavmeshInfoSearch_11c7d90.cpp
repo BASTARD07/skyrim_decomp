@@ -5,6 +5,8 @@
 // CI hash: 0x11c8a20 ??0BSPrecomputedNavmeshInfoSearch_11c7d90@@QEAA@XZ
 // 0x11c7d90 BSNavmeshInfoSearch_11c7d90::BSNavmeshInfoSearch_11c7d90
 // 0x11c8a20 BSPrecomputedNavmeshInfoSearch_11c7d90::BSPrecomputedNavmeshInfoSearch_11c7d90
+// 0x11c9180 AStarSearch_11c7d90::AStarSearch_11c7d90
+// CI hash: 0x11c9180 ??0AStarSearch_11c7d90@@QEAA@XZ
 // Adapted bodies: none
 #include "BSNavmeshInfoSearch_11c7d90.h"
 

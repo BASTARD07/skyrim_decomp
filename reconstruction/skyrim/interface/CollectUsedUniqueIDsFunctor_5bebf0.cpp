@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5bebf0 CollectUsedUniqueIDsFunctor::`scalar deleting destructor'
 // CI hash: 0x5bebf0 ??_GCollectUsedUniqueIDsFunctor@@UEAAPEAXI@Z
+// 0x5be3a0 CollectUsedUniqueIDsFunctor::~CollectUsedUniqueIDsFunctor
+// CI hash: 0x5be3a0 ??1CollectUsedUniqueIDsFunctor@@UEAA@XZ
 // The CrashLogger PDB (59818@2026.10.24) has CreditsMenu::PostCreate at this address; the vftable this destructor stores names the class used here.
 #include "CollectUsedUniqueIDsFunctor_5bebf0.h"
 

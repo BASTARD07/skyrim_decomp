@@ -7,6 +7,8 @@
 // AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // 0xf9a970 NiPSysEmitterCtlr::CreateObject
 // CI hash: 0xf9a970 ?CreateObject@NiPSysEmitterCtlr@@SAPEAVNiObject@@XZ
+// 0xf9c0a0 NiPSysEmitterCtlr::`scalar deleting destructor'
+// CI hash: 0xf9c0a0 ??_GNiPSysEmitterCtlr@@UEAAPEAXI@Z
 // Adapted bodies: none known. The header's NiTSet destructor and NiRefObject::DecRefCount follow, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTSet.h:29 (NiTSet::~NiTSet), src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount) (MIT); those bodies were not opened.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "NiPSysEmitterCtlr_f9a970.h"

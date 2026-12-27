@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9c4030 SkyrimScript::Profiler::StackFramePushQueued
 // CI hash: 0x9c4030 ?StackFramePushQueued@Profiler@SkyrimScript@@UEAAXIIAEBV?$BSTSmartPointer@VIFuncCallQuery@Internal@BSScript@@@@@Z
+// 0x9c54f0 ProfileCallQueryTranslator::~ProfileCallQueryTranslator
+// CI hash: 0x9c54f0 ??1ProfileCallQueryTranslator@@QEAA@XZ
 // Adapted bodies: SkyrimScript::Profiler::StackFramePushQueued, from momusdigital/f4_decomp
 // src/f4staging/f4blk_141340000_3_f4.cpp, revision ac7151ed, CC0-1.0.
 #include "Profiler_9c4030.h"

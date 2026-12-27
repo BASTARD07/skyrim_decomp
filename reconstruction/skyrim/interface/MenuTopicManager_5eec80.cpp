@@ -7,6 +7,8 @@
 // CI hash: 0x5efe90 ?AdvanceToNextLine@MenuTopicManager@@QEAAXXZ
 // 0x5f2420 MenuTopicManager::Dialogue::`scalar deleting destructor'
 // CI hash: 0x5f2420 ??_GDialogue@MenuTopicManager@@QEAAPEAXI@Z
+// 0x5edc00 MenuTopicManager::Dialogue::~Dialogue
+// CI hash: 0x5edc00 ??1Dialogue@MenuTopicManager@@QEAA@XZ
 // Adapted bodies: MenuTopicManager::ClearTopicList from the cited sibling; MenuTopicManager::AdvanceToNextLine from the project's draft drafts/sse-steam-1-7-104/5efe90.cpp
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/dialogue/menutopic.cpp:404
 #include "MenuTopicManager_5eec80.h"

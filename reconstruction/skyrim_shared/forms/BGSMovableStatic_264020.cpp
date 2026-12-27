@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0x264020 BGSMovableStatic::~BGSMovableStatic
 // CI hash: 0x264020 ??1BGSMovableStatic@@UEAA@XZ
+// 0x264470 BGSMovableStatic::`scalar deleting destructor'
+// CI hash: 0x264470 ??_GBGSMovableStatic@@UEAAPEAXI@Z
 #include "BGSMovableStatic_264020.h"
 
 // Hands over to TESFullName, BGSDestructibleObjectForm and TESObjectSTAT.
