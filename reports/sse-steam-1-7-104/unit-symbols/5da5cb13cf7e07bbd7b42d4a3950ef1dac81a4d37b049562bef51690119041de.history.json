@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5da5cb13cf7e07bbd7b42d4a3950ef1dac81a4d37b049562bef51690119041de.json",
+  "versions": [
+    {
+      "sha256": "5da5cb13cf7e07bbd7b42d4a3950ef1dac81a4d37b049562bef51690119041de",
+      "base": null,
+      "added": [
+        "?Function10eedf0@hkpConvexVerticesShape@@QEBAPEAXXZ",
+        "?GetOriginalVertices@hkpConvexVerticesShape@@QEBAXAEAV?$hkArray@UhkVector4@@@@@Z",
+        "?GetUnk78@hkpConvexVerticesShape@@QEBAAEBV?$hkArray@UhkVector4@@@@XZ",
+        "??0Work_10eedf0@@QEAA@XZ",
+        "?Helper_1118490@@YAXPEBUhkVector4@@HAEAUWork_10eedf0@@AEAV?$hkArray@UhkVector4@@@@H@Z",
+        "?Helper_10f0290@@YAPEAXAEBV?$hkArray@UhkVector4@@@@00AEBUWork_10eedf0@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+      ]
+    }
+  ]
+}

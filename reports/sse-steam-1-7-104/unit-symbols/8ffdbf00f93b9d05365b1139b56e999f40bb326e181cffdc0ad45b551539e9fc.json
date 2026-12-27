@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function108da10@@YAXPEAUPhantom_108da10@@PEAUCollidable_108da10@@@Z": {
+      "rva": 17357328,
+      "size": 368
+    },
+    "?g_alloc_108da10@@3UAllocator_108da10@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveMore_108da10@@YAXPEAUAllocator_108da10@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?g_filterFn_108da10@@3P6A_NPEAUPhantom_108da10@@PEAUCollidable_108da10@@H@ZEA": {
+      "rva": 53705216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function108da10@@YAXPEAUPhantom_108da10@@PEAUCollidable_108da10@@@Z",
+        "rva": "0x108da10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_alloc_108da10@@3UAllocator_108da10@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveMore_108da10@@YAXPEAUAllocator_108da10@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_filterFn_108da10@@3P6A_NPEAUPhantom_108da10@@PEAUCollidable_108da10@@H@ZEA",
+        "rva": "0x3337a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

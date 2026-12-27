@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function10eedf0@hkpConvexVerticesShape@@QEBAPEAXXZ": {
+      "rva": 17755632,
+      "size": 345
+    },
+    "?GetOriginalVertices@hkpConvexVerticesShape@@QEBAXAEAV?$hkArray@UhkVector4@@@@@Z": {
+      "rva": 12823504,
+      "size": null
+    },
+    "?GetUnk78@hkpConvexVerticesShape@@QEBAAEBV?$hkArray@UhkVector4@@@@XZ": {
+      "rva": 12823696,
+      "size": null
+    },
+    "??0Work_10eedf0@@QEAA@XZ": {
+      "rva": 17923008,
+      "size": null
+    },
+    "?Helper_1118490@@YAXPEBUhkVector4@@HAEAUWork_10eedf0@@AEAV?$hkArray@UhkVector4@@@@H@Z": {
+      "rva": 17925264,
+      "size": null
+    },
+    "?Helper_10f0290@@YAPEAXAEBV?$hkArray@UhkVector4@@@@00AEBUWork_10eedf0@@@Z": {
+      "rva": 17760912,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function10eedf0@hkpConvexVerticesShape@@QEBAPEAXXZ",
+        "rva": "0x10eedf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOriginalVertices@hkpConvexVerticesShape@@QEBAXAEAV?$hkArray@UhkVector4@@@@@Z",
+        "rva": "0xc3abd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetUnk78@hkpConvexVerticesShape@@QEBAAEBV?$hkArray@UhkVector4@@@@XZ",
+        "rva": "0xc3ac90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Work_10eedf0@@QEAA@XZ",
+        "rva": "0x1117bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Helper_1118490@@YAXPEBUhkVector4@@HAEAUWork_10eedf0@@AEAV?$hkArray@UhkVector4@@@@H@Z",
+        "rva": "0x1118490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Helper_10f0290@@YAPEAXAEBV?$hkArray@UhkVector4@@@@00AEBUWork_10eedf0@@@Z",
+        "rva": "0x10f0290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
