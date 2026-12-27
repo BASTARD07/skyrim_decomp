@@ -32,8 +32,8 @@ for (std::uint32_t i = 0; i < kSetCount; ++i) {
 }
 ```
 
-For single form ids the same helper, a local for each case and `FormIDStorage::Store(member, formID)` matched the loaders
-at 0x25dec0, 0x27f870, 0x31d800 and 0x3280e0. The helper alone was enough for the number in 0x265790. The loader at
+For form ids the same helper and `FormIDStorage::Store(member, formID)` matched the loaders at 0x25dec0 and 0x27f870 (a
+local in each case), 0x31d800 (one local for the whole function) and 0x3280e0 (the elements of an array). The helper alone was enough for the number in 0x265790. The loader at
 0x28f600 reads through the shared `ChunkReader` instead, and 0x25f530 needed neither.
 
 A subrecord reader that the target expands in the loader (the container part of 0x25dec0) had to be written in the case
