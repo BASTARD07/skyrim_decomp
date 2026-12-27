@@ -4,8 +4,8 @@
 // Adapted bodies: CombatAimController::Function80a310 and CombatAimController::Function80a4b0 follow CombatAimController::GetTargetLastVisibleLocation of CombatAimController_80a650.cpp.
 // CombatAimController: EXE_RTTI
 // GetTargetHandle: from skyrim/ai/combat/CombatAimController_80a650.h, labelled there
+// CombatAimController::GetAttacker, CombatAimController::GetTarget, CombatActorLock, combatController: from skyrim/ai/combat/CombatAimController_80a650.h, labelled there
+// Actor::Function6a2460: from bsscript/Actor_6c5220.h, labelled there
 #pragma once
 
 #include "CombatAimController_80a650.h"
-
-bool Function6a2460(Actor* a_attacker, Actor* a_target, std::int32_t a_kind);  // callee at 0x6a2460

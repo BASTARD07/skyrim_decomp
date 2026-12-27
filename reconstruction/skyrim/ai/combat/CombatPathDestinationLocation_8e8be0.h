@@ -5,7 +5,7 @@
 // unk00, unk18: GUESS(low) STANDIN
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 // CombatObject, CombatPathDestination, CombatPathRequest, CombatPathRequestStandard, CombatPathT, CombatPathingRequest, DestinationPlace, g_float19675c0: from skyrim/ai/combat/CombatPathT_8e8d90.h, labelled there
-// Create: from bssystem/BSTDerivedCreator.h, labelled there
+// BSTDerivedCreator::Create: SIBLING(fo4-private@1b765c70, author-permission); defined in bssystem/BSTDerivedCreator.h
 #pragma once
 
 #include <cstddef>
@@ -17,6 +17,7 @@
 class CombatPathDestinationLocation : public CombatPathDestination
 {
 public:
+    // Starts with an empty place and the shared float value.
     CombatPathDestinationLocation() :
         unk18(g_float19675c0)
     {

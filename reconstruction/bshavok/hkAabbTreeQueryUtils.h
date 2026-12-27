@@ -77,7 +77,7 @@ struct hkAabbTreeQueryUtils
     {
         ClosestPointCollector(const hkVector4& a_point, float a_maxDistance);
         ~ClosestPointCollector() override {}       // 00
-        float Slot01(const Node* a_node) override;  // 01
+        float Slot01(const Node* a_node) override;  // 01, declared only: no definition here
 
         hkVector4 point;        // 10
         float     maxDistance;  // 20
@@ -133,7 +133,6 @@ hkAabbTreeQueryUtils<Aabb, Index>::ClosestPointCollector::ClosestPointCollector(
 
 // Appends the node to the caller's array, growing it first when it is full. Always returns 1.
 // Compared: 0x11397d0, 0x1139830, 0x1139890, 0x11398f0, one for each pair of template arguments.
-
 template <class Aabb, class Index>
 float hkAabbTreeQueryUtils<Aabb, Index>::AllHitsNodeCollector::Slot01(const Node* a_node)
 {

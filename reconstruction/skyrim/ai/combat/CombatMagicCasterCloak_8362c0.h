@@ -16,7 +16,7 @@
 // CombatController::startedCombat, stoppedCombat, ignoringCombat, inactive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController::CacheActorHandles, UpdateTarget, ShouldStopCombat, CombatController::Update, UpdateLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatState::targetLost: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatState::unk08, CombatState::unk09, CombatState::unk0A: GUESS(low)
+// CombatState::unk08, CombatState::unk09, CombatState::unk0A: GUESS(low); flags, as CombatController.h declares them; the merged CombatState_8564d0.cpp assigns true and false to all three
 // CombatController::ReleaseCachedActors: GUESS(low); the name the merged skyrim/ai/combat/CombatController_561970.h gives 0x563770
 // every member named unkNN or unkNNN: GUESS(low); named by offset
 // TESForm, TESObjectREFR, Actor, ActorHandle, AITimeStamp, NiPoint3, BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface with GetSmartPointer, BSTArray, CombatObject: from the included headers, labelled there
@@ -155,9 +155,9 @@ public:
     bool          isDetected;                   // 05
     bool          targetLost;                   // 06
     bool          unk07;                        // 07
-    std::uint8_t  unk08;                        // 08
+    bool          unk08;                        // 08
     bool          unk09;                        // 09
-    std::uint16_t unk0A;                        // 0A
+    bool          unk0A;                        // 0A
     std::uint32_t unk0C;                        // 0C
     NiPoint3      unk10;                        // 10
     AITimeStamp   activeCombatantLastSeenTime;  // 1C

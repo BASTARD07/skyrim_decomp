@@ -11,6 +11,6 @@
 #include "NameArray582c40_173bd40.h"
 
 // Arrays of pointers whose storage is freed when the process ends.
-// NOTE: other units name the first pointer of the array at 0x369adc8 by itself.
+// NOTE: the merged unit unmapped/support/Obj121420.cpp reads the first pointer of the array at 0x369adc8 as g_first369adc8.
 std::vector<void*> g_pointers369adc8;        // 0x369adc8
 std::vector<Item582c40*> g_items3210e40;     // 0x3210e40
