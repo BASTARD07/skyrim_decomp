@@ -4,11 +4,8 @@
 // BSScript, TESNPC, NativeFunction1: EXE_RTTI
 // Variable, IVirtualMachine, StackFrame, MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsscript/NativeFunctionBase.h, labelled there
 // ResolveNPC, HoldsForm, FormOf, kNPCType, result, handle: GUESS(low) STANDIN; follow ResolveLocation of the merged bsscript/NativeFunction1_a17610.h
-// UnpackArgument: from bsscript/NativeFunction1_a17610.h, labelled there
-// TESObjectCELL: from bsscript/TESObjectCELL_a3ffc0.h, labelled there
+// UnpackArgument, TESObjectCELL, BSTSmartPointer, type, IsObject, GetObject, GetStackFrameVariable, parent, size, UnpackObject, Object, get, GetHandle, HandleIsType, IsHandleObjectAvailable, GetObjectForHandle, VMHandle, VMTypeID, g_objectHandlePolicy: from bsscript/NativeFunction1_a17610.h, bsscript/TESObjectCELL_a3ffc0.h, bsscript/NativeFunctionBase.h, bsscript/IVirtualMachine.h, labelled there
 // a_value, a_frame, a_index, a_page, a_type, a_object, ptr: GUESS(low)
-// BSTSmartPointer, type, IsObject, GetObject, GetStackFrameVariable, parent, size, UnpackObject: from bsscript/NativeFunctionBase.h, labelled there
-// Object, get, GetHandle, HandleIsType, IsHandleObjectAvailable, GetObjectForHandle, VMHandle, VMTypeID, g_objectHandlePolicy: from bsscript/IVirtualMachine.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0xa17610 (bsscript/NativeFunction1_a17610).
 #pragma once
 
