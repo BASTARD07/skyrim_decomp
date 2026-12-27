@@ -1,16 +1,14 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSSimpleList.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSMessage: EXE_RTTI; class name and base list as the image's type descriptors give them
-// MESSAGEBOX_BUTTON, text, conditions, icon, ownerQuest, menuButtons, flags, displayTime, BGSMenuIcon, TESQuest, TESCondition, TESCondition::head, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); text is a plain BSFixedString there
+// MESSAGEBOX_BUTTON, text, conditions, icon, ownerQuest, menuButtons, flags, displayTime, BGSMenuIcon, TESQuest, TESCondition, head, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); text is a plain BSFixedString there
 // BGSMessage::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSLocalizedString, BGSLocalizedString::data, LoadLocalizedString, TESCondition::LoadConditions: GUESS(low); BGSLocalizedString is a string class of its own, with its own constructor and destructor
-// a_mod, a_size, button, buffer, context, editorID, questID, iconID, chunkID: GUESS(low)
-// kCTDA, kDESC, kDNAM, kEDID, kFULL, kINAM, kITXT, kOBND, kQNAM, kTNAM, kVMAD, kButtonContext: GUESS(low)
-// TESFile, kEditorIDReadLimit, kFormTextContext, AutoScrapBuffer, kScratchAlignment, AutoMemContext, ByteOrder: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoScrapBuffer_117f070.h, bscore/AutoMemContext.h and bscore/ByteOrder.h, labelled there
-// BSSimpleList, MemoryManager: from bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
-// TESForm, TESFullName, TESDescription: from skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESFullName_3c8410.h, labelled there
+// BGSLocalizedString, BGSLocalizedString::data, LoadLocalizedString, LoadConditions, kButtonContext, a_mod, a_size, button, buffer, context, editorID, questID, iconID, chunkID, kCTDA, kDESC, kDNAM, kEDID, kFULL, kINAM, kITXT, kOBND, kQNAM, kTNAM, kVMAD: GUESS(low)
+// TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment, AutoMemContext, ByteOrder, Swap, BSSimpleList, AddTail, MemoryManager, Instance, Allocate: from bscore/AutoScrapBuffer_117f070.h and bscore/AutoMemContext.h and bscore/ByteOrder.h and bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
+// TESForm, PrepareLoad, SetInitialized, LoadScriptData, LoadObjectBound, SetFormEditorID, TESFullName, LoadFullNameChunk, TESDescription, LoadDescriptionChunk: from skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESFullName_3c8410.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -65,6 +63,7 @@ class BGSMessage :
 public:
     struct MESSAGEBOX_BUTTON
     {
+        // Buttons come from the heap of the game.
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         BGSLocalizedString text;        // 00

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h; the pinned image listing).
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

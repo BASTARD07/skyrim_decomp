@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectBOOK_280760.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -84,7 +84,7 @@ bool BGSApparatus::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);  // the file keeps its numbers in the other byte order
             }
-            pickupSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<std::uintptr_t>(soundID));  // the form id; the form is looked up later
+            pickupSound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);  // the form id; the form is looked up later
             break;
         }
         case kZNAM:
@@ -94,7 +94,7 @@ bool BGSApparatus::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);
             }
-            putdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<std::uintptr_t>(soundID));
+            putdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);
             break;
         }
         case kDATA:

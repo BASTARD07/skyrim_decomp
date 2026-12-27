@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSSimpleList.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -76,7 +76,7 @@ bool BGSMessage::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(questID);
             }
-            ownerQuest = reinterpret_cast<TESQuest*>(static_cast<std::uintptr_t>(questID));  // the form id; the form is looked up later
+            ownerQuest = reinterpret_cast<TESQuest*>(questID);  // the form id; the form is looked up later
             break;
         }
         case kINAM:
@@ -86,7 +86,7 @@ bool BGSMessage::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(iconID);
             }
-            icon = reinterpret_cast<BGSMenuIcon*>(static_cast<std::uintptr_t>(iconID));
+            icon = reinterpret_cast<BGSMenuIcon*>(iconID);
             break;
         }
         case kDNAM:

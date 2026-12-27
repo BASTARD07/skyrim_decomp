@@ -1,16 +1,14 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling symbol map; merged units of this project and, through their headers, sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESObjectBOOK_280760.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESObjectMISC, TESQualityForm, BGSApparatus: EXE_RTTI; class names and base lists as the image's type descriptors give them
 // BGSApparatus::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// Quality, TESQualityForm::quality: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQualityForm::unk0C, soundID, value, size, data, buffer, context, editorID, chunkID: GUESS(low)
-// kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kQUAL, kVMAD, kYNAM, kZNAM: GUESS(low)
-// TESFile, kEditorIDReadLimit, kFormTextContext, AutoScrapBuffer, kScratchAlignment, AutoMemContext, ByteOrder: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoScrapBuffer_117f070.h, bscore/AutoMemContext.h and bscore/ByteOrder.h, labelled there
-// TESModel, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, BGSMessageIcon, BGSPickupPutdownSounds: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
-// TESFullName, TESTexture, TESDescription, BGSDestructibleObjectForm, BGSKeywordForm: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
-// TESForm, TESBoundObject: from skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESBoundObject_3c8410.h, labelled there
+// Quality, kNovice, kApprentice, kJourneyman, kExpert, kMaster, quality: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kQUAL, kVMAD, kYNAM, kZNAM, unk0C, a_mod, soundID, value, size, data, buffer, context, editorID, chunkID: GUESS(low)
+// TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, isBigEndian, formVersion, kEditorIDReadLimit, kFormTextContext, AutoScrapBuffer, QPtr, kScratchAlignment, AutoMemContext, ByteOrder, Swap: from skyrim_shared/forms/TESFile_262b20.h and bscore/AutoScrapBuffer_117f070.h and bscore/AutoMemContext.h and bscore/ByteOrder.h, labelled there
+// TESForm, PrepareLoad, SetInitialized, LoadScriptData, LoadObjectBound, SetFormEditorID, LoadData, TESBoundObject, TESFullName, LoadFullNameChunk, TESTexture, ReadTextureData, TESDescription, LoadDescriptionChunk, BGSDestructibleObjectForm, LoadDestructibleChunk, BGSKeywordForm: from skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESBoundObject_3c8410.h and skyrim_shared/forms/TESFullName_3c8410.h, labelled there
+// TESModel, LoadSubrecord, TESModelTextureSwap, LoadTextureSwaps, TESIcon, TESValueForm, TESWeightForm, BGSMessageIcon, LoadMessageIconChunk, BGSPickupPutdownSounds, pickupSound, putdownSound, BGSSoundDescriptorForm: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
 #pragma once
 
 #include <cstddef>
