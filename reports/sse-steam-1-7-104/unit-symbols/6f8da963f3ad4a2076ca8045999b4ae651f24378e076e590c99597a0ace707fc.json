@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ChangeMotion@@YAXAEAVbhkCollisionObject@@W4BodyMotionType@@PEAVbhkWorldObject@@_N@Z": {
+      "rva": 17159472,
+      "size": 316
+    },
+    "?NiRTTI_bhkRigidBody@@3UNiRTTILink@@B": {
+      "rva": 53704312,
+      "size": null
+    },
+    "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ": {
+      "rva": 3121552,
+      "size": null
+    },
+    "?IsMovingMotion105a590@@YA_NAEBW4BodyMotionType@@@Z": {
+      "rva": 17147280,
+      "size": null
+    },
+    "?SetMotion_10586b0@bhkRigidBody@@QEAA_NW4BodyMotionType@@@Z": {
+      "rva": 17139376,
+      "size": null
+    },
+    "?setActivated@bhkRigidBody@@QEAAX_N@Z": {
+      "rva": 17140944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ChangeMotion@@YAXAEAVbhkCollisionObject@@W4BodyMotionType@@PEAVbhkWorldObject@@_N@Z",
+        "rva": "0x105d530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_bhkRigidBody@@3UNiRTTILink@@B",
+        "rva": "0x3337678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "rva": "0x2fa190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsMovingMotion105a590@@YA_NAEBW4BodyMotionType@@@Z",
+        "rva": "0x105a590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMotion_10586b0@bhkRigidBody@@QEAA_NW4BodyMotionType@@@Z",
+        "rva": "0x10586b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?setActivated@bhkRigidBody@@QEAAX_N@Z",
+        "rva": "0x1058cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
