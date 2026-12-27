@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing and community declarations through hkpMoppDefaultAssembler_112e540.h).
 // Code origin: original reconstruction from the pinned image listing.
-// MoppBranch, unk40, position, direction, unk70, left, right: GUESS(low) STANDIN; a node with a direction and two child offsets
+// MoppBranch, unk48, position, direction, unk70, left, right: GUESS(low) STANDIN; a node with a direction and two child offsets
 // WriteMoppBranch, a_writer, a_node, a_outer, a_current, a_extra, start, first, second, delta: GUESS(low)
 // Mark_112d510, Classify_112df90, GetRange_112ce60, WriteRange_112e050, WriteDelta_112dea0, WriteState_112e5f0, WriteFour_112ddc0: GUESS(low)
 // hkpMoppDefaultAssembler, MoppState112df50, DataA112d510: from hkpMoppDefaultAssembler_112e540.h and Obj112d510.h, labelled there
@@ -14,7 +14,7 @@
 
 struct MoppBranch : DataA112d510
 {
-    std::uint8_t unk40[0x20];  // 40
+    std::uint8_t unk48[0x18];  // 48
     std::int32_t position;     // 60
     const float* direction;    // 68
     std::uint8_t unk70[0x10];  // 70
