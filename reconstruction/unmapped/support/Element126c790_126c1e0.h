@@ -1,12 +1,8 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
-// Element144a1d0: from Element144a1d0.h, labelled there
-// Element1477010: from Element1477010.h, labelled there
-// Element12ea460: from Element12ea460.h, labelled there
-// Element13f49d0: from Element13f49d0.h, labelled there
-// Element13f6cf0: from Element13f6cf0.h, labelled there
-// GrowthAllocator: from GrowthAllocator.h, labelled there
+// Element144a1d0, Element1477010, Element12ea460: from Element144a1d0.h, Element1477010.h and Element12ea460.h, labelled there
+// Element13f49d0, Element13f6cf0, GrowthAllocator: from Element13f49d0.h, Element13f6cf0.h and GrowthAllocator.h, labelled there
 // Element126c790, Element13350d0, Element126bfa0, unk00: GUESS(low) STANDIN; only the sizes of these items are known here
 // _Ucopy, _Xlength: GUESS(low); the names of the standard template's own members
 #pragma once
