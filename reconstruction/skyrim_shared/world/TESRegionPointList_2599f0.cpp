@@ -10,16 +10,14 @@
 
 #include <cfloat>
 
-// 0x2599f0
-// Takes every point off the list, freeing those the list owns, empties the bounds and frees the last result.
-// NOTE: original sets the count to 0 once more after the loop, which has already counted it down.
-TESRegionPointList::~TESRegionPointList()
+// Empties the list: takes every entry off, frees the point it holds when the list owns its points, and gives the count
+// and the bounds the values the constructor sets. The game also has these steps as a function of their own, at 0x25a220.
+inline void TESRegionPointList::Clear()
 {
     while (count > 0) {
         TESRegionPoint* first = GetItem();
         RemoveHead(nullptr, nullptr);
         --count;
-        // NOTE: original tests the point before delete, which would accept a null pointer itself.
         if (first && ownsPointMemory) {
             delete first;
         }
@@ -27,8 +25,12 @@ TESRegionPointList::~TESRegionPointList()
     count = 0;
     minimums.x = minimums.y = FLT_MAX;
     maximums.x = maximums.y = -FLT_MAX;
-    // NOTE: original tests the pointer before delete, which would accept a null pointer itself.
-    if (lastScaleResult) {
-        delete lastScaleResult;
-    }
+}
+
+// 0x2599f0
+// Empties the list and frees the last scale result.
+TESRegionPointList::~TESRegionPointList()
+{
+    Clear();
+    delete lastScaleResult;
 }

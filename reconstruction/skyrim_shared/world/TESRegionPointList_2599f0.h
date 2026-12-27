@@ -4,8 +4,8 @@
 // Adapted bodies: none.
 // 0x2599f0 TESRegionPointList::~TESRegionPointList
 // point, dist, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// first: GUESS(low)
-// TESRegionPoint, TESRegionScaleResult, TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count: from skyrim_shared/world/TESRegion_24fc50.h, labelled there
+// first, TESRegionPoint::~TESRegionPoint: GUESS(low)
+// TESRegionPoint, TESRegionScaleResult, TESRegionPointList, lastScaleResult, ownsPointMemory, minimums, maximums, count, Clear: from skyrim_shared/world/TESRegion_24fc50.h, labelled there
 // NiPoint2, BSSimpleList, GetItem, RemoveHead: from NiPoint3_2dfa60.h and BSSimpleList_2e6870.h, labelled there
 #pragma once
 
@@ -16,6 +16,9 @@
 // One point of an outline.
 struct TESRegionPoint
 {
+    // A point holds nothing that needs freeing.
+    ~TESRegionPoint() {}
+
     NiPoint2 point;  // 00
 };
 static_assert(sizeof(TESRegionPoint) == 0x8, "TESRegionPoint size");
