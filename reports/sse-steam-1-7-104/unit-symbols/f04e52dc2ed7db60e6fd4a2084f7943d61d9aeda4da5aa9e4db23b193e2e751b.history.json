@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f04e52dc2ed7db60e6fd4a2084f7943d61d9aeda4da5aa9e4db23b193e2e751b.json",
+  "versions": [
+    {
+      "sha256": "f04e52dc2ed7db60e6fd4a2084f7943d61d9aeda4da5aa9e4db23b193e2e751b",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Allocate@VertexIndexBuffer@@QEAAXH@Z",
+        "?g_memoryRouterTlsSlot@@3IA"
+      ]
+    }
+  ]
+}

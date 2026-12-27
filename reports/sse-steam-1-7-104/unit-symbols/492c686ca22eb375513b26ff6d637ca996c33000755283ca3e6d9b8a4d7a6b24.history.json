@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/492c686ca22eb375513b26ff6d637ca996c33000755283ca3e6d9b8a4d7a6b24.json",
+  "versions": [
+    {
+      "sha256": "492c686ca22eb375513b26ff6d637ca996c33000755283ca3e6d9b8a4d7a6b24",
+      "base": null,
+      "added": [
+        "?CastRay@hkpSampledHeightFieldShape@@QEBA?AUhkBool@@AEBUhkpShapeRayCastInput@@AEAUhkpShapeRayCastOutput@@@Z",
+        "??_7NearestHitCollector@@6B@",
+        "?CastRayInternal@hkpSampledHeightFieldShape@@QEBAXAEBUhkpShapeRayCastInput@@PEBVhkpCdBody@@PEBXMPEAVhkpRayHitCollector@@@Z"
+      ]
+    }
+  ]
+}

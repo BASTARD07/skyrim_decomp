@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9647dd89b773c19c578696ded541fd9a9a832a5cadecc8d115060eb0971cdf15.json",
+  "versions": [
+    {
+      "sha256": "9647dd89b773c19c578696ded541fd9a9a832a5cadecc8d115060eb0971cdf15",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?ComputeBoundingBox@hkpInertiaTensorComputer@@SAXAEBUVertexCloud@@MAEAUhkpMassProperties@@@Z",
+        "?ComputeExtents@@YAXPEBXHAEAUhkVector4@@1@Z",
+        "?ComputeBoxVolume@@YAXAEBUhkVector4@@MAEAUhkpMassProperties@@@Z"
+      ]
+    }
+  ]
+}

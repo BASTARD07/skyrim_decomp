@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7013e91b2925766fcaae33f242c7b67fb0bebf79f77bddcf0334e47fdd5e8253.json",
+  "versions": [
+    {
+      "sha256": "7013e91b2925766fcaae33f242c7b67fb0bebf79f77bddcf0334e47fdd5e8253",
+      "base": null,
+      "added": [
+        "?Function1056820@@YAPEBDPEBUSelection1056820@@@Z",
+        "__ImageBase",
+        "g_label0_1056820",
+        "g_label1_1056820",
+        "g_label2_1056820",
+        "g_label3_1056820",
+        "g_label4_1056820",
+        "g_label5_1056820",
+        "g_label6_1056820",
+        "g_label7_1056820"
+      ]
+    }
+  ]
+}

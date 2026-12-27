@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Split@hkpMoppNode@@QEAAPEAV1@PEAX000@Z": {
+      "rva": 17926928,
+      "size": 136
+    },
+    "?SplitNodes@@YAXPEADPEAX111PEAVhkpMoppNode@@1PEAUSplitList@@@Z": {
+      "rva": 17930944,
+      "size": null
+    },
+    "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Split@hkpMoppNode@@QEAAPEAV1@PEAX000@Z",
+        "rva": "0x1118b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SplitNodes@@YAXPEADPEAX111PEAVhkpMoppNode@@1PEAUSplitList@@@Z",
+        "rva": "0x1119ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

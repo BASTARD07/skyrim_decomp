@@ -4,6 +4,9 @@
 // Console, LoadingMenu, MessageBoxMenu, StatsMenu, TrainingMenu, TutorialMenu, ContainerMenu, HUDMenu, LockpickingMenu, MistMenu, RaceSexMenu, MapMenu: EXE_RTTI; partial views with only what the functions here use, their own members are left out
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Console::ExecuteCommand: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_menu: GUESS(low)
+// IMenu: from skyrim/interface/IMenu.h, labelled there
+// GMemory, pGlobalHeap, GMemoryHeap::Alloc, GMemoryHeap::Free: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // MethodName: GUESS(low); Scaleform's GString by its layout
 // CreateMenu, kMenuMemoryContext, unk30, unk38: GUESS(low)
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
@@ -96,11 +99,20 @@ public:
 class MessageBoxMenu : public IMenu
 {
 public:
+    // Loads the box's movie; when the device manager's test fails it also asks for the cursor to be updated, and it records the new menu.
+    MessageBoxMenu();
+    // The menu lives in Scaleform's global heap.
+    static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
+    // Gives the menu back to that heap; the new expression in CreateMenu calls it when the constructor throws.
+    static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
     void Accept(CallbackProcessor* a_processor) override;  // 01
 
     static void ButtonPress(const FxDelegateArgs& a_params);  // callee at 0x962f50
     static void PlayMenuSound(const FxDelegateArgs& a_params);  // callee at 0x991e00
+
+    std::uint8_t unk30;  // 30
 };
+static_assert(sizeof(MessageBoxMenu) == 0x38, "the size its creator allocates");
 
 class StatsMenu : public IMenu
 {

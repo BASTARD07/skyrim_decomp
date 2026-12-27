@@ -1,11 +1,16 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; declarations of bscore/AbstractHeap_cebe70.h and unmapped/support/FreeFunction_10149a0.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; declarations of bscore/AbstractHeap_cebe70.h and unmapped/support/FreeFunction_10149a0.h, labelled there; FO4 sibling, which the origin check alone names).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_3_o2.cpp:172 resembles RendererShadowState::SetAlphaBlendMode (short helper, reported by the origin check; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports RendererShadowState::SetAlphaBlendMode as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_3_o2.cpp:172 (CC0-1.0)
 // BSGraphics, Renderer, KillWindow, UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RenderTargetData, DepthStencilData, RendererData, CubemapRenderTargetData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, adapter, desiredRefreshRate, actualRefreshRate, scaleMode, scanlineOrdering, isNotWindowed, fullScreen, borderlessDisplay, readOnlyDepth, instantiated, requestedWindowSizeChange, newWidth, newHeight, presentInterval, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState, depthStencilDepthMode, depthStencilDepthModePrevious, depthStencilStencilMode, stencilRef, rasterStateDepthBiasMode, DIRTY_RENDERTARGET, DIRTY_DEPTH_MODE, DIRTY_DEPTH_STENCILREF_MODE, DIRTY_RASTER_DEPTH_BIAS: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // SetDepthMode, SetStencilMode, SetDepthBiasMode, SetTexture, unknown98, unknownA4, g_renderer, a_mode, a_slot, a_stencilRef, a_texture: GUESS(low)
+// UpdateViewPort, SetClearColors, ClearRenderTargetViewNone, UpdateOrAssignCSUnorderedAccessView, UpdateOrAssignShadowCSTexture: CRASHLOGGER_PDB(59818@2026.10.24); without parameters
+// SetDepthStencilRenderTarget, SetAlphaBlendMode, SetTextureAddressMode, SetTextureFilterMode, DIRTY_ALPHA_BLEND, depthStencilTarget, depthStencilSlice, depthStencilMode, alphaBlendMode, unknown40, unknown6C, unknownAC: GUESS(low)
+// SetClearColorFromArray, SetComputeSamplerMode, UpdateComputeConstants, a_target, a_slice, a_width, a_height, a_fullResolution, a_red, a_green, a_blue, a_alpha, a_address, a_filter, a_data, a_size: GUESS(low)
 // IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
 #pragma once
 
@@ -218,7 +223,8 @@ namespace BSGraphics
             DIRTY_RENDERTARGET = 0x1,
             DIRTY_DEPTH_MODE = 0x4,
             DIRTY_DEPTH_STENCILREF_MODE = 0x8,
-            DIRTY_RASTER_DEPTH_BIAS = 0x40
+            DIRTY_RASTER_DEPTH_BIAS = 0x40,
+            DIRTY_ALPHA_BLEND = 0x80
         };
 
         // Chooses how pixels are tested against the depth buffer.
@@ -262,17 +268,62 @@ namespace BSGraphics
             }
         }
 
+        // Chooses the depth target that is drawn to.
+        void SetDepthStencilRenderTarget(std::int32_t a_target, std::uint32_t a_mode, std::uint32_t a_slice)
+        {
+            if (depthStencilTarget != a_target || depthStencilMode != a_mode || depthStencilSlice != a_slice) {
+                depthStencilTarget = a_target;
+                depthStencilSlice = a_slice;
+                depthStencilMode = a_mode;
+                unknown00 |= DIRTY_RENDERTARGET;
+            }
+        }
+
+        // Chooses how new colours are mixed with the ones already drawn.
+        void SetAlphaBlendMode(std::uint32_t a_mode)
+        {
+            if (alphaBlendMode != a_mode) {
+                alphaBlendMode = a_mode;
+                unknown00 |= DIRTY_ALPHA_BLEND;
+            }
+        }
+
+        // Chooses how a pixel shader slot treats coordinates outside its texture.
+        void SetTextureAddressMode(std::uint32_t a_slot, std::uint32_t a_mode)
+        {
+            if (textureAddressMode[a_slot] != a_mode) {
+                textureAddressMode[a_slot] = a_mode;
+                psSamplerModifiedBits |= 1u << a_slot;
+            }
+        }
+
+        // Chooses how a pixel shader slot filters its texture.
+        void SetTextureFilterMode(std::uint32_t a_slot, std::uint32_t a_mode)
+        {
+            if (textureFilterMode[a_slot] != a_mode) {
+                textureFilterMode[a_slot] = a_mode;
+                psSamplerModifiedBits |= 1u << a_slot;
+            }
+        }
+
         std::uint32_t             unknown00;               // 000; the flags of the states that changed
         std::uint32_t             psResourceModifiedBits;  // 004
         std::uint32_t             psSamplerModifiedBits;   // 008
-        std::uint8_t              unknown0C[0x7C];         // 00C
+        std::uint8_t              unknown0C[0x2C];         // 00C
+        std::int32_t              depthStencilTarget;      // 038
+        std::uint32_t             depthStencilSlice;       // 03C
+        std::uint8_t              unknown40[0x28];         // 040
+        std::uint32_t             depthStencilMode;        // 068
+        std::uint8_t              unknown6C[0x1C];         // 06C
         std::uint32_t             depthStencilDepthMode;          // 088
         std::uint32_t             depthStencilDepthModePrevious;  // 08C
         std::uint32_t             depthStencilStencilMode;        // 090
         std::uint32_t             stencilRef;                     // 094
         std::uint8_t              unknown98[0x08];                // 098
         std::uint32_t             rasterStateDepthBiasMode;       // 0A0
-        std::uint8_t              unknownA4[0x18];                // 0A4
+        std::uint8_t              unknownA4[0x04];                // 0A4
+        std::uint32_t             alphaBlendMode;                 // 0A8
+        std::uint8_t              unknownAC[0x10];                // 0AC
         std::uint32_t             textureAddressMode[16];  // 0BC
         std::uint32_t             textureFilterMode[16];   // 0FC
         std::uint32_t             unknown13C;              // 13C
@@ -294,6 +345,14 @@ namespace BSGraphics
     public:
         void KillWindow(std::uint32_t a_windowId);
         void UpdateRenderTargetsAndStates(bool a_force);
+        void UpdateViewPort(std::uint32_t a_width, std::uint32_t a_height, bool a_fullResolution);  // callee at 0x1009960
+        void SetClearColors(float a_red, float a_green, float a_blue, float a_alpha);              // callee at 0x100a3f0
+        void SetClearColorFromArray();                                                             // callee at 0x100a460
+        void ClearRenderTargetViewNone();                                                          // callee at 0x100a4c0
+        void UpdateOrAssignCSUnorderedAccessView(std::uint32_t a_slot, std::int32_t a_target);      // callee at 0x100f930
+        void UpdateOrAssignShadowCSTexture(std::uint32_t a_slot, std::int32_t a_target);            // callee at 0x100f7e0
+        void SetComputeSamplerMode(std::uint32_t a_slot, std::uint32_t a_address, std::uint32_t a_filter);  // callee at 0x100f850
+        void UpdateComputeConstants(const void* a_data, std::uint32_t a_size);                      // callee at 0x1010570
 
         std::uint8_t unknown00[0x10];  // 00
         RendererData data;             // 10
