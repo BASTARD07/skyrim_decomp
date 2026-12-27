@@ -66,7 +66,8 @@
 // worldMapData, worldMapOffsetData, worldWater, x, y, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, unk0C, unk17C, unk1B4, unk21C, unk24, unk2C, unk34C, unk44, free, sentinel: GUESS(low)
 // T, a_position, a_item, index, a_size, a_index, a_rhs, i: GUESS(low)
-// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap, BSFixedString, NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0, GetSmartPointer, get, BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSReadWriteLock.h, bscore/MemoryManager.h, bscore/BSTSmartPointer_739a40.h, bscore/BSIntrusiveRefCounted.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/BSFixedString.h, skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap, BSFixedString, NiPointer, BSPointerHandle, HandleManager17ebe0, GetSmartPointer, get, BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSReadWriteLock.h, bscore/MemoryManager.h, bscore/BSTSmartPointer_739a40.h, bscore/BSIntrusiveRefCounted.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/BSFixedString.h, skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject, kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -82,6 +83,7 @@
 #include "../../bscore/BSTSmartPointer_739a40.h"
 #include "../../bscore/ByteOrder.h"
 #include "../../bscore/MemoryManager.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 // The classes of the game below are partial views of what this function uses. The declarations of the same names in
