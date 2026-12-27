@@ -25,6 +25,8 @@ class hkStringPtr
 {
 public:
     const char* _data;  // 00
+
+    hkStringPtr& operator=(const hkStringPtr& a_rhs);  // callee at 0xaa7820
 };
 static_assert(sizeof(hkStringPtr) == 0x8, "hkStringPtr size");
 
