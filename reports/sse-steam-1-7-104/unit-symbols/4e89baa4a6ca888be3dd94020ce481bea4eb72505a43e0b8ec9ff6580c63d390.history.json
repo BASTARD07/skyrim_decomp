@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e89baa4a6ca888be3dd94020ce481bea4eb72505a43e0b8ec9ff6580c63d390.json",
+  "versions": [
+    {
+      "sha256": "4e89baa4a6ca888be3dd94020ce481bea4eb72505a43e0b8ec9ff6580c63d390",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1hkaMirroredSkeleton@@UEAA@XZ",
+        "??_7hkaMirroredSkeleton@@6B@",
+        "??1PointerMap@@QEAA@XZ",
+        "??_7hkBaseObject@@6B@",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?FreeAligned_aa39e0@@YAXAEAVhkMemoryAllocator@@PEAX@Z"
+      ]
+    }
+  ]
+}

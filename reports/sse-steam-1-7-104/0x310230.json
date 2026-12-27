@@ -28,12 +28,13 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "cb3ecccb3d24af3a7b6b7312388d74c0af98f9c141be4c2e98ddb33bbdff1ea2",
+        "object_sha256": "f4d1b57a07121543ceda26360c70ef0da3f9e0f876c7d5847c7b719ec1109eb4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bscore/ZeroOverheadHeap.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
           "reconstruction/skyrim_shared/world/TESWorldSpace_310230.cpp",
@@ -43,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bb9d43581454ab08f5b697db22b8f34556f904f",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d1cc08ce3dd557054346c9e81ae387e655c487fe",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52048440944,
+    "run_id": 52058604022,
     "rva": "0x310230",
     "schema": 2,
-    "source_sha256": "2f3b8d540402308837308286c6107df5d6746a0c1b21093961222ceb1aba234a",
+    "source_sha256": "64d22ee608ddf64610fe7d5b38240ec76230beff5e7f1dcff9329c37fda93ed5",
     "status": "pass",
     "symbols": [
       "?Function310230@TESWorldSpace@@QEAAXXZ"
@@ -106,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "b406c2b8db272eb1b3ac5985bc993ae2bbaf8b8475c6aac20ee834a6d42032c3",
           "code_sections": 3,
-          "object_sha256": "cb3ecccb3d24af3a7b6b7312388d74c0af98f9c141be4c2e98ddb33bbdff1ea2"
+          "object_sha256": "f4d1b57a07121543ceda26360c70ef0da3f9e0f876c7d5847c7b719ec1109eb4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESWorldSpace_310230.cpp",
-          "source_revision": "2f3b8d540402308837308286c6107df5d6746a0c1b21093961222ceb1aba234a"
+          "source_revision": "64d22ee608ddf64610fe7d5b38240ec76230beff5e7f1dcff9329c37fda93ed5"
         },
         "symbol_map_sha256": "9ec438d8eff633f6a1741d3d9f82f14599536f1378935a360eb2be374161d131",
         "target": {
@@ -214,12 +215,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESWorldSpace_310230.cpp",
-    "digest": "2f3b8d540402308837308286c6107df5d6746a0c1b21093961222ceb1aba234a",
+    "digest": "64d22ee608ddf64610fe7d5b38240ec76230beff5e7f1dcff9329c37fda93ed5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bscore/ZeroOverheadHeap.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
       "reconstruction/skyrim_shared/world/TESWorldSpace_310230.cpp",

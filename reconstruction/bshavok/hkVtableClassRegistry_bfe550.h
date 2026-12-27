@@ -6,7 +6,7 @@
 // hkVtableClassRegistry: EXE_RTTI
 // hkVtableClassRegistry::merge, m_map, hkPointerMap, hkPointerMap::Iterator, getIterator, getNext, isValid, getKey, getValue, insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkPointerMap::m_elem, hkPointerMap::m_numElems, hkPointerMap::m_hashMod: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of hkMapInit there, and of hkMap in the CrashLogger PDB
-// firstFilled, Pair, Pair::key, Pair::value, kEmptyKey: GUESS(low)
+// AppendClasses, a_classes, firstFilled, Pair, Pair::key, Pair::value, kEmptyKey: GUESS(low)
 // memSizeAndFlags, referenceCount: CRASHLOGGER_PDB(59818@2026.10.24); members of hkReferencedObject, which the class derives from
 // hkContainerHeapAllocator, hkMemoryAllocator: from bshavok/hkContainerHeapAllocator.h
 #pragma once
@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "hkContainerHeapAllocator.h"
+#include "hkArray.h"
 
 class hkClass;
 
@@ -62,6 +63,8 @@ class hkVtableClassRegistry
 {
 public:
     virtual ~hkVtableClassRegistry();  // 00
+
+    void AppendClasses(hkArray<const hkClass*>& a_classes) const;
 
     // Takes over every entry of another registry; its entries win.
     void merge(const hkVtableClassRegistry& a_mergeFrom);  // compared: 0xbfe550

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9749dcd786a2f33c645f81a4eeecc404322c82094a739ac985825ab9623652a.json",
+  "versions": [
+    {
+      "sha256": "d9749dcd786a2f33c645f81a4eeecc404322c82094a739ac985825ab9623652a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SendRequest_5f4500@@YA_JPEAUManager_5f4380@@IPEBXIP8Platform_5f4380@@EAA_JURequestData_5f4380@@IV?$function@$$A6AXH_K@Z@std@@@Z@Z",
+        "?GetSysUtil_1598ef0@@YAPEAUSysUtil_5f4380@@XZ",
+        "?OnError_5f6f50@@YAXPEAUManager_5f4380@@IPEBXI@Z",
+        "??0RequestData_5f4380@@QEAA@PEBX@Z",
+        "??_7?$_Func_impl_no_alloc@P6AXH_K@ZXH_K@std@@6B@",
+        "?OnResult_5f9ea0@@YAXH_K@Z",
+        "?g_emptyStr_1b58020@@3QBDB",
+        "?Set@String_5f4380@@QEAAXPEBDG@Z",
+        "?g_platform_31e0138@@3PEAUPlatform_5f4380@@EA",
+        "?Function5f7140@@YAXPEAUQueue5f7140@@IPEAX1@Z",
+        "??1RequestData_5f4380@@QEAA@XZ",
+        "??1?$function@$$A6AXH_K@Z@std@@QEAA@XZ",
+        "??1String_5f4380@@QEAA@XZ"
+      ]
+    }
+  ]
+}
