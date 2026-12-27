@@ -10,7 +10,7 @@ void Function116ec00(const void* a_menuName, void* a_payload, std::uint32_t a_me
 
 extern "C" void save_data_set_state_word_9914d0(void* a_callbackOwner, const FxDelegateArgs& a_callArgs)
 {
-    g_saveLoadManager3223e60->sub_140588740(&g_saveLoadManager3223e60->saveKey);
+    g_saveLoadManager3223e60->Function588740(&g_saveLoadManager3223e60->saveKey);
     g_uiSaveLoadManager31e0140->unk58 = 0;
 
     const double slot = a_callArgs._args[1]._value.number;

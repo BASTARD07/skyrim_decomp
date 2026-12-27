@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // BSCompoundFrustum, BSCompoundFrustumOperator, NiFrustumPlanes, NiCamera, planes, functionOperators, viewFrustum, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded, activePlanes, basePlaneStates: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArray_BSCompoundFrustumOperator_c332d121, BSTArray_RE__NiFrustumPlanes_3b460d56, ActivePlane, cullingPlanes_raw, viewPosition_raw, clear_entries_range_a_ff91e0, unk*: GUESS(low)
+// BSTArrayBSCompoundFrustumOperator, BSTArrayNiFrustumPlanes, ActivePlane, cullingPlanes_raw, viewPosition_raw, clear_entries_range_a_ff91e0, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,7 @@ struct NiFrustumPlanes;
 
 struct NiCamera;
 
-struct BSTArray_BSCompoundFrustumOperator_c332d121 {
+struct BSTArrayBSCompoundFrustumOperator {
     BSCompoundFrustumOperator* _data;
     unsigned int _capacity;
     unsigned long unk0C;
@@ -23,7 +23,7 @@ struct BSTArray_BSCompoundFrustumOperator_c332d121 {
     unsigned long unk14;
 };
 
-struct BSTArray_RE__NiFrustumPlanes_3b460d56 {
+struct BSTArrayNiFrustumPlanes {
     NiFrustumPlanes* _data;
     unsigned int _capacity;
     unsigned int unk0C;
@@ -49,8 +49,8 @@ struct NiFrustumPlanes {
 };
 
 struct BSCompoundFrustum {
-    BSTArray_RE__NiFrustumPlanes_3b460d56 planes;
-    BSTArray_BSCompoundFrustumOperator_c332d121 functionOperators;
+    BSTArrayNiFrustumPlanes planes;
+    BSTArrayBSCompoundFrustumOperator functionOperators;
     NiFrustumPlanes viewFrustum;
     unsigned char viewPosition_raw[16];
     NiCamera* camera;
@@ -59,7 +59,6 @@ struct BSCompoundFrustum {
     unsigned int firstOp;
     bool skipViewFrustum;
     bool prethreaded;
-    unsigned char undefined_c6[2];
 };
 
 static_assert(sizeof(BSCompoundFrustum) == 200, "BSCompoundFrustum layout differs from the PDB");

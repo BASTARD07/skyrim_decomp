@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFixedString, GFxValue, FxDelegateArgs, BGSSaveLoadManager, BSWin32SaveDataSystemUtility, UISaveLoadManager, _objectInterface, _type, _value, _responseID, _handler, _movieView, _args, _numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ValueUnion, saveKey, entryList, menuName, batchSize, g_saveLoadManager3223e60, g_uiSaveLoadManager31e0140, sub_140588740, GetActive159a8d0, IsReady159aca0, Function116ec00, save_data_set_state_word_9914d0, gap00, head00, unk*: GUESS(low)
+// ValueUnion, saveKey, entryList, menuName, batchSize, g_saveLoadManager3223e60, g_uiSaveLoadManager31e0140, Function588740, GetActive159a8d0, IsReady159aca0, Function116ec00, save_data_set_state_word_9914d0, gap00, head00, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,7 +36,7 @@ struct FxDelegateArgs {
 
 class BGSSaveLoadManager {
 public:
-    void sub_140588740(const void* a_key);
+    void Function588740(const void* a_key);
     std::uint8_t gap00[0xD0];
     BSFixedString saveKey;
 };
