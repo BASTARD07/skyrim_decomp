@@ -40,7 +40,7 @@ namespace
     constexpr std::uint64_t kBillboard = 1ull << 45;
     constexpr std::uint64_t kWireframe = 1ull << 48;
 
-    void SetDepthMode(std::uint32_t a_mode)
+    inline void SetDepthMode(std::uint32_t a_mode)
     {
         if (g_depthMode != a_mode) {
             g_depthMode = a_mode;
@@ -52,7 +52,7 @@ namespace
         }
     }
 
-    void SetFillMode(std::uint32_t a_mode)
+    inline void SetFillMode(std::uint32_t a_mode)
     {
         if (g_fillMode != a_mode) {
             g_fillMode = a_mode;
@@ -60,7 +60,7 @@ namespace
         }
     }
 
-    void SetDepthBias(std::uint32_t a_bias)
+    inline void SetDepthBias(std::uint32_t a_bias)
     {
         if (g_depthBias != a_bias) {
             g_depthBias = a_bias;
@@ -68,7 +68,7 @@ namespace
         }
     }
 
-    void SetBlendWriteMode(std::uint32_t a_mode)
+    inline void SetBlendWriteMode(std::uint32_t a_mode)
     {
         if (g_blendWriteMode != a_mode) {
             g_blendWriteMode = a_mode;
@@ -76,7 +76,7 @@ namespace
         }
     }
 
-    void SetTexture(std::uint32_t a_index, RendererTexture* a_texture)
+    inline void SetTexture(std::uint32_t a_index, RendererTexture* a_texture)
     {
         void* const resource = a_texture ? a_texture->resource : nullptr;
         if (g_textures[a_index] != resource) {
@@ -85,7 +85,7 @@ namespace
         }
     }
 
-    void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_textureAddressMode[a_index] != a_mode) {
             g_textureAddressMode[a_index] = a_mode;
@@ -93,7 +93,7 @@ namespace
         }
     }
 
-    void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_textureFilterMode[a_index] != a_mode) {
             g_textureFilterMode[a_index] = a_mode;

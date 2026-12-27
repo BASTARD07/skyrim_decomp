@@ -24,7 +24,7 @@ namespace
     constexpr std::uint32_t kEarlyZDisabledFlag = 0x10000;
 
     // Returns the number of the shader for a technique.
-    std::uint32_t GetShaderTechnique(std::uint32_t a_technique)
+    inline std::uint32_t GetShaderTechnique(std::uint32_t a_technique)
     {
         std::uint32_t technique = 0;
         switch (a_technique) {
@@ -42,7 +42,7 @@ namespace
     }
 
     // Puts a texture in a pixel shader slot and marks the slot as changed.
-    void SetTexture(std::uint32_t a_index, ID3D11ShaderResourceView* a_resource)
+    inline void SetTexture(std::uint32_t a_index, ID3D11ShaderResourceView* a_resource)
     {
         if (g_shadowState.textures[a_index] != a_resource) {
             g_shadowState.textures[a_index] = a_resource;
@@ -51,7 +51,7 @@ namespace
     }
 
     // Sets how a slot treats coordinates outside the texture and marks its sampler as changed.
-    void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureAddressMode[a_index] != a_mode) {
             g_shadowState.textureAddressMode[a_index] = a_mode;
@@ -60,7 +60,7 @@ namespace
     }
 
     // Writes one four-float shader constant.
-    void SetConstant(float* a_destination, const NiColorA& a_value) { CopyNiColorAToFloat(a_destination, &a_value); }
+    inline void SetConstant(float* a_destination, const NiColorA& a_value) { CopyNiColorAToFloat(a_destination, &a_value); }
 }
 
 // Selects the technique's shaders and writes its fog, sun light and texture state.

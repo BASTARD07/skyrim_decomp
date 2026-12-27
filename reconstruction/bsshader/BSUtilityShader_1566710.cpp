@@ -14,7 +14,7 @@ namespace
     constexpr std::uint32_t kPerTechniqueSlot = 0;
     constexpr std::uint32_t kTechniqueBase = 0x2B;
 
-    void SetAlphaTest(bool a_enable)
+    inline void SetAlphaTest(bool a_enable)
     {
         if (g_shadowState.alphaTest != a_enable) {
             g_shadowState.alphaTest = a_enable;
@@ -22,7 +22,7 @@ namespace
         }
     }
 
-    void SetDepthMode(std::uint32_t a_mode)
+    inline void SetDepthMode(std::uint32_t a_mode)
     {
         if (g_shadowState.depthMode != a_mode) {
             g_shadowState.depthMode = a_mode;
@@ -34,7 +34,7 @@ namespace
         }
     }
 
-    void SetDepthBias(std::uint32_t a_bias)
+    inline void SetDepthBias(std::uint32_t a_bias)
     {
         if (g_shadowState.depthBias != a_bias) {
             g_shadowState.depthBias = a_bias;
@@ -42,7 +42,7 @@ namespace
         }
     }
 
-    void SetAlphaTestMode(std::uint32_t a_mode)
+    inline void SetAlphaTestMode(std::uint32_t a_mode)
     {
         if (g_shadowState.alphaTestMode != a_mode) {
             g_shadowState.alphaTestMode = a_mode;
@@ -50,7 +50,7 @@ namespace
         }
     }
 
-    void SetBlendMode(std::uint32_t a_mode)
+    inline void SetBlendMode(std::uint32_t a_mode)
     {
         if (g_shadowState.blendMode != a_mode) {
             g_shadowState.blendMode = a_mode;
@@ -58,7 +58,7 @@ namespace
         }
     }
 
-    void SetTexture(std::uint32_t a_index, ID3D11ShaderResourceView* a_resource)
+    inline void SetTexture(std::uint32_t a_index, ID3D11ShaderResourceView* a_resource)
     {
         if (g_shadowState.textures[a_index] != a_resource) {
             g_shadowState.textureModified |= 1 << a_index;
@@ -68,7 +68,7 @@ namespace
         }
     }
 
-    void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureAddressMode[a_index] != a_mode) {
             g_shadowState.textureAddressMode[a_index] = a_mode;
@@ -76,7 +76,7 @@ namespace
         }
     }
 
-    void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureFilterMode[a_index] != a_mode) {
             g_shadowState.textureFilterMode[a_index] = a_mode;
@@ -85,7 +85,7 @@ namespace
     }
 
     // Fades each focus light out towards the end of its range.
-    void GetFocusLightFades(float* a_fades)
+    inline void GetFocusLightFades(float* a_fades)
     {
         if (a_fades) {
             const float end = g_maxFocusShadowMapDistance.GetFloat() * g_maxFocusShadowMapDistance.GetFloat();

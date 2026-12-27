@@ -25,16 +25,16 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial* a_material)
     ConstantGroup& pixelGroup = pixelShader->constantGroups[kMaterialGroup];
     pixelGroup.Map();
 
-    NiColorA& normalsScroll0 = vertexGroup.GetConstant<NiColorA>(vertexShader->constantTable, kVSNormalsScroll0);
-    NiColorA& normalsScroll1 = vertexGroup.GetConstant<NiColorA>(vertexShader->constantTable, kVSNormalsScroll1);
-    NiColorA& normalsScale = vertexGroup.GetConstant<NiColorA>(vertexShader->constantTable, kVSNormalsScale);
+    BSWaterShaderMaterial::NormalScroll0& normalsScroll0 = vertexGroup.GetConstant<BSWaterShaderMaterial::NormalScroll0>(vertexShader->constantTable, kVSNormalsScroll0);
+    BSWaterShaderMaterial::NormalScroll1& normalsScroll1 = vertexGroup.GetConstant<BSWaterShaderMaterial::NormalScroll1>(vertexShader->constantTable, kVSNormalsScroll1);
+    BSWaterShaderMaterial::NormalsScale& normalsScale = vertexGroup.GetConstant<BSWaterShaderMaterial::NormalsScale>(vertexShader->constantTable, kVSNormalsScale);
     NiColorA& vertexFogParam = vertexGroup.GetConstant<NiColorA>(vertexShader->constantTable, kVSFogParam);
     NiColorA& vertexFogNearColor = vertexGroup.GetConstant<NiColorA>(vertexShader->constantTable, kVSFogNearColor);
     NiColorA& vertexFogFarColor = vertexGroup.GetConstant<NiColorA>(vertexShader->constantTable, kVSFogFarColor);
 
-    normalsScroll0 = material->vec100;
-    normalsScroll1 = material->vec110;
-    normalsScale = material->vec120;
+    normalsScroll0 = material->normalScroll0;
+    normalsScroll1 = material->normalScroll1;
+    normalsScale = material->normalsScale;
 
     NiColor nearColor = g_defaultFogColor;
     NiColor farColor = g_defaultFogColor;
@@ -58,19 +58,19 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial* a_material)
     vertexFogParam.Set(fogOffset, fogScale, material->aboveWaterFogDistFar, material->unk15C);
     vertexFogNearColor.Set(nearColor.red, nearColor.green, nearColor.blue, material->unk160);
     vertexFogFarColor.Set(farColor.red, farColor.green, farColor.blue, fogClamp);
-    normalsScale.alpha = fogPower;
+    normalsScale.fogPower = fogPower;
 
     NiColorA& shallowColor = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSShallowColor);
     NiColorA& deepColor = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSDeepColor);
     NiColorA& reflectionColor = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSReflectionColor);
     NiColorA& fresnel = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSFresnelRI);
     NiColorA& blendRadius = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSBlendRadius);
-    NiColorA& varAmounts = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSVarAmounts);
+    BSWaterShaderMaterial::VarAmounts& varAmounts = pixelGroup.GetConstant<BSWaterShaderMaterial::VarAmounts>(pixelShader->constantTable, kPSVarAmounts);
     NiColorA& fogParam = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSFogParam);
     NiColorA& fogNearColor = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSFogNearColor);
     NiColorA& fogFarColor = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSFogFarColor);
-    NiColorA& normalsAmplitude = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSNormalsAmplitude);
-    NiColorA& waterParams = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSWaterParams);
+    BSWaterShaderMaterial::NormalsAmplitude& normalsAmplitude = pixelGroup.GetConstant<BSWaterShaderMaterial::NormalsAmplitude>(pixelShader->constantTable, kPSNormalsAmplitude);
+    BSWaterShaderMaterial::WaterParams& waterParams = pixelGroup.GetConstant<BSWaterShaderMaterial::WaterParams>(pixelShader->constantTable, kPSWaterParams);
     NiColorA& depthControl = pixelGroup.GetConstant<NiColorA>(pixelShader->constantTable, kPSDepthControl);
     NiColorA* const ssrParams = pixelGroup.GetConstantPointer<NiColorA>(pixelShader->constantTable, kPSSSRParams);
     NiColorA* const ssrParams2 = pixelGroup.GetConstantPointer<NiColorA>(pixelShader->constantTable, kPSSSRParams2);
@@ -88,7 +88,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial* a_material)
         ssrParams2->alpha = 0.0f;
     }
     {
-        NiColorA color = material->vec060;
+        NiColorA color = material->shallowWaterColor;
         color *= g_waterColorScale;
         shallowColor = color;
     }
@@ -112,9 +112,9 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial* a_material)
     blendRadius.red = material->unk150;
     blendRadius.green = material->flowmapScale;
     blendRadius.blue = material->unk0A8;
-    varAmounts = material->vec090;
-    waterParams = material->vec0E0;
-    waterParams.alpha = 1.0f / g_20d694c;
+    varAmounts = material->varAmounts;
+    waterParams = material->waterParams;
+    waterParams.unk0EC = 1.0f / g_20d694c;
 
     fogParam.Set(fogOffset, fogScale, material->aboveWaterFogDistFar, material->unk15C);
     fogNearColor.Set(nearColor.red, nearColor.green, nearColor.blue, material->unk160);
@@ -123,7 +123,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial* a_material)
     fresnel.green = fogPower;
 
     depthControl = material->depthProperties;
-    normalsAmplitude = material->vec130;
+    normalsAmplitude = material->normalsAmplitude;
 
     vertexGroup.Unmap();
     pixelGroup.Unmap();

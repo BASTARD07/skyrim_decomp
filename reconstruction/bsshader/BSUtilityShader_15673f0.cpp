@@ -29,7 +29,7 @@ namespace
 {
     constexpr std::uint32_t kPerGeometrySlot = 2;
 
-    void SetDepthMode(std::uint32_t a_mode)
+    inline void SetDepthMode(std::uint32_t a_mode)
     {
         if (g_shadowState.depthMode != a_mode) {
             g_shadowState.depthMode = a_mode;
@@ -41,7 +41,7 @@ namespace
         }
     }
 
-    void SetStencilMode(std::uint32_t a_mode, std::uint32_t a_reference)
+    inline void SetStencilMode(std::uint32_t a_mode, std::uint32_t a_reference)
     {
         if (g_shadowState.stencilMode != a_mode || g_shadowState.stencilReference != a_reference) {
             g_shadowState.stencilMode = a_mode;
@@ -50,7 +50,7 @@ namespace
         }
     }
 
-    void SetDepthBias(std::uint32_t a_bias)
+    inline void SetDepthBias(std::uint32_t a_bias)
     {
         if (g_shadowState.depthBias != a_bias) {
             g_shadowState.depthBias = a_bias;
@@ -58,7 +58,7 @@ namespace
         }
     }
 
-    void SetBlendWriteMode(std::uint32_t a_mode)
+    inline void SetBlendWriteMode(std::uint32_t a_mode)
     {
         if (g_shadowState.blendModeExtra != a_mode) {
             g_shadowState.blendModeExtra = a_mode;
@@ -66,7 +66,7 @@ namespace
         }
     }
 
-    void SetTexture(std::uint32_t a_index, RendererTexture* a_texture)
+    inline void SetTexture(std::uint32_t a_index, RendererTexture* a_texture)
     {
         void* const resource = a_texture ? a_texture->resource : nullptr;
         if (g_shadowState.textures[a_index] != resource) {
@@ -75,7 +75,7 @@ namespace
         }
     }
 
-    void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureAddressMode[a_index] != a_mode) {
             g_shadowState.textureAddressMode[a_index] = a_mode;
@@ -83,7 +83,7 @@ namespace
         }
     }
 
-    void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureFilterMode[a_index] != a_mode) {
             g_shadowState.textureFilterMode[a_index] = a_mode;
@@ -91,19 +91,19 @@ namespace
         }
     }
 
-    float Saturate(float a_value)
+    inline float Saturate(float a_value)
     {
         const float capped = a_value < 1.0f ? a_value : 1.0f;
         return capped > 0.0f ? capped : 0.0f;
     }
 
     // Maps a view-space depth to the depth buffer's range.
-    float ProjectDepth(float a_viewDepth, float a_far, float a_near)
+    inline float ProjectDepth(float a_viewDepth, float a_far, float a_near)
     {
         return (a_viewDepth * a_far - a_far * a_near) / ((a_far - a_near) * a_viewDepth);
     }
 
-    float ClampUnit(float a_value)
+    inline float ClampUnit(float a_value)
     {
         if (a_value > 1.0f) {
             return 1.0f;
@@ -111,13 +111,13 @@ namespace
         return a_value >= 0.0f ? a_value : 0.0f;
     }
 
-    float Abs(float a_value)
+    inline float Abs(float a_value)
     {
         return a_value >= 0.0f ? a_value : -a_value;
     }
 
     // Approximate square root by one Newton step on the reciprocal root.
-    float FastSqrt(float a_value)
+    inline float FastSqrt(float a_value)
     {
         const float half = a_value * 0.5f;
         union
@@ -132,7 +132,7 @@ namespace
     }
 
     // Writes the depth bias of a shadow light to both stages.
-    void SetLightBias(const BSShadowLight* a_light, ConstantGroup* a_vertexGroup, ConstantGroup* a_pixelGroup)
+    inline void SetLightBias(const BSShadowLight* a_light, ConstantGroup* a_vertexGroup, ConstantGroup* a_pixelGroup)
     {
         const VertexShader* const vertexShader = g_currentVertexShader;
         const PixelShader* const pixelShader = g_currentPixelShader;

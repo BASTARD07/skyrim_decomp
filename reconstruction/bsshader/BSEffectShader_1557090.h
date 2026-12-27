@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiPoint3, NiColor, NiColorA, NiMatrix3, NiTransform, BSShader, BSShaderProperty::ShaderFlag, BSEffectShaderMaterial, RendererShadowState, ShadowSceneNode, BSGraphics, constantTable, particleData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSEffectShader, SetupGeometry, BSRenderPass, GetSceneLights, BSShaderProperty, BSEffectShaderProperty, BSGeometry, NiBound, modelBound, NiParticles, NiAlphaProperty, BSLight, NiLight, NiDirectionalLight, D3DXMatrixTranspose, D3DXVec3TransformCoord: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function*, ConstantGroup and its members, constantGroups, GetConstantGroup, constantTable, ParticleData, particleData, ProjectedGeometry, textureProjection, lightingOffset, emittanceColor, effectColor, EffectFadeNode, SceneState, ProjectedTextureState, DeviceContext, MappedBuffer, g_* globals, technique and flag names, slot names, unk*: GUESS(low)
 #pragma once

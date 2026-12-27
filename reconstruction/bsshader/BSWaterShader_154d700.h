@@ -5,7 +5,7 @@
 // BSWaterShader::SetupMaterial: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSShader declares the function in slot 04
 // Setting, NiColor, NiColorA, BSFogProperty, nearColor, farColor, nearDistance, farDistance, power, clamp, deepWaterColor, reflectionColor, depthProperties, specularPower, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: CRASHLOGGER_PDB(59818@2026.10.24)
 // VertexConstant and PixelConstant value names, g_waterSSR* globals: OBSERVED; after the constant and setting names in the executable
-// VertexConstant and PixelConstant indices, vec060, vec090, vec0E0, vec100, vec110, vec120, vec130, ConstantGroup, constantGroups, constantTable, VertexShader, PixelShader, DeviceContext, MappedBuffer, ReflectionState, SceneState, Function14ec040, slot names, other g_* globals, unk*: GUESS(low)
+// VertexConstant and PixelConstant indices, VarAmounts, WaterParams, NormalScroll0, NormalScroll1, NormalsScale, NormalsAmplitude, shallowWaterColor, sunSpecularPower, reflectionAmount, alpha, refractionMagnitude, noiseFalloff, reflectionMagnitude, sunSparkleMagnitude, normalScroll1, normalScroll2, normalScroll3, uvScaleA, amplitudeA, displacementDampener, ConstantGroup, constantGroups, constantTable, VertexShader, PixelShader, DeviceContext, MappedBuffer, ReflectionState, SceneState, Function14ec040, slot names, other g_* globals, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -145,23 +145,63 @@ public:
 class BSWaterShaderMaterial : public BSShaderMaterial
 {
 public:
-    std::uint8_t  unk038[0x28];          // 038
-    NiColorA      vec060;                // 060; shallowWaterColor, sunSparklePower
-    NiColorA      deepWaterColor;        // 070
-    NiColorA      reflectionColor;       // 080
-    NiColorA      vec090;                // 090; sunSpecularPower, reflectionAmount, alpha, refractionMagnitude
-    std::uint8_t  unk0A0[0x08];          // 0A0
-    float         unk0A8;                // 0A8
-    std::uint8_t  unk0AC[0x1C];          // 0AC
-    float         specularPower;         // 0C8
-    float         unk0CC;                // 0CC
-    std::uint8_t  unk0D0[0x10];          // 0D0
-    NiColorA      vec0E0;                // 0E0; noiseFalloff, reflectionMagnitude, sunSparkleMagnitude, unk0EC
-    NiColorA      depthProperties;       // 0F0
-    NiColorA      vec100;                // 100; normalScroll1, normalScroll2
-    NiColorA      vec110;                // 110; normalScroll3, unk118
-    NiColorA      vec120;                // 120; uvScaleA, unk12C
-    NiColorA      vec130;                // 130; amplitudeA, displacementDampener
+    struct VarAmounts
+    {
+        float sunSpecularPower;
+        float reflectionAmount;
+        float alpha;
+        float refractionMagnitude;
+    };
+
+    struct WaterParams
+    {
+        float noiseFalloff;
+        float reflectionMagnitude;
+        float sunSparkleMagnitude;
+        float unk0EC;
+    };
+
+    struct NormalScroll0
+    {
+        float normalScroll1[2];
+        float normalScroll2[2];
+    };
+
+    struct NormalScroll1
+    {
+        float normalScroll3[2];
+        float unk118[2];
+    };
+
+    struct NormalsScale
+    {
+        float uvScaleA[3];
+        float fogPower;
+    };
+
+    struct NormalsAmplitude
+    {
+        float amplitudeA[3];
+        float displacementDampener;
+    };
+
+    std::uint8_t     unk038[0x28];          // 038
+    NiColorA         shallowWaterColor;     // 060; alpha stores sunSparklePower
+    NiColorA         deepWaterColor;        // 070
+    NiColorA         reflectionColor;       // 080
+    VarAmounts       varAmounts;            // 090
+    std::uint8_t     unk0A0[0x08];          // 0A0
+    float            unk0A8;                // 0A8
+    std::uint8_t     unk0AC[0x1C];          // 0AC
+    float            specularPower;         // 0C8
+    float            unk0CC;                // 0CC
+    std::uint8_t     unk0D0[0x10];          // 0D0
+    WaterParams      waterParams;           // 0E0
+    NiColorA         depthProperties;       // 0F0
+    NormalScroll0    normalScroll0;         // 100
+    NormalScroll1    normalScroll1;         // 110
+    NormalsScale     normalsScale;          // 120
+    NormalsAmplitude normalsAmplitude;      // 130
     float         plane[4];              // 140
     float         unk150;                // 150
     float         flowmapScale;          // 154
@@ -176,7 +216,7 @@ public:
     std::uint32_t unk178;                // 178
     std::uint8_t  unk17C[4];             // 17C
 };
-static_assert(offsetof(BSWaterShaderMaterial, vec060) == 0x60, "vec060 offset");
+static_assert(offsetof(BSWaterShaderMaterial, shallowWaterColor) == 0x60, "shallowWaterColor offset");
 static_assert(offsetof(BSWaterShaderMaterial, fresnelAmount) == 0x170, "fresnelAmount offset");
 static_assert(sizeof(BSWaterShaderMaterial) == 0x180, "BSWaterShaderMaterial size");
 

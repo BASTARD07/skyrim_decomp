@@ -22,7 +22,7 @@ namespace
     constexpr std::uint32_t kSoft = 1 << 18;
 
     // Puts a texture in a pixel shader slot and marks the slot as changed.
-    void SetTexture(std::uint32_t a_index, ID3D11ShaderResourceView* a_resource)
+    inline void SetTexture(std::uint32_t a_index, ID3D11ShaderResourceView* a_resource)
     {
         if (g_shadowState.textures[a_index] != a_resource) {
             g_shadowState.textureModified |= 1 << a_index;
@@ -33,7 +33,7 @@ namespace
     }
 
     // Empties a texture slot.
-    void ClearTexture(std::uint32_t a_index)
+    inline void ClearTexture(std::uint32_t a_index)
     {
         if (g_shadowState.textures[a_index] != nullptr) {
             g_shadowState.textures[a_index] = nullptr;
@@ -42,7 +42,7 @@ namespace
     }
 
     // Sets how a slot treats coordinates outside the texture and marks its sampler as changed.
-    void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureAddressMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureAddressMode[a_index] != a_mode) {
             g_shadowState.textureAddressMode[a_index] = a_mode;
@@ -51,7 +51,7 @@ namespace
     }
 
     // Sets how a slot filters its texture and marks its sampler as changed.
-    void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
+    inline void SetTextureFilterMode(std::uint32_t a_index, std::uint32_t a_mode)
     {
         if (g_shadowState.textureFilterMode[a_index] != a_mode) {
             g_shadowState.textureFilterMode[a_index] = a_mode;

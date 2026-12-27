@@ -29,7 +29,7 @@ namespace
 
     constexpr std::uint64_t kDecalFlags = kDecal | kDynamicDecal;
 
-    bool IsBlended(const NiAlphaProperty* a_alphaProperty) { return a_alphaProperty && a_alphaProperty->GetAlphaBlending(); }
+    inline bool IsBlended(const NiAlphaProperty* a_alphaProperty) { return a_alphaProperty && a_alphaProperty->GetAlphaBlending(); }
 }
 
 BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry* a_geometry, RENDER_MODE a_renderMode, BSShaderAccumulator* a_accumulator)

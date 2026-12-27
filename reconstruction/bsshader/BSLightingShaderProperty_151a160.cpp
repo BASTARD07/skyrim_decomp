@@ -422,6 +422,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(BSG
                 if (alphaProperty && alphaProperty->GetAlphaTesting()) {
                     depthTechnique |= 0x80;
                 }
+                // Original code still checks isStippled here even though the earlier needsDepthPass branch cleared it (R36).
                 if (isStippled) {
                     depthTechnique |= 0x10000;
                 }

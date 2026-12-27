@@ -29,7 +29,7 @@ namespace
 }
 
 // The list with the single pass of the simple water.
-__forceinline BSShaderProperty::RenderPassArray* BSWaterShaderProperty::GetRenderPasses_Simple(BSGeometry* a_geometry)
+inline BSShaderProperty::RenderPassArray* BSWaterShaderProperty::GetRenderPasses_Simple(BSGeometry* a_geometry)
 {
     std::uint32_t technique = 0x4802 + (a_geometry->HasVertexColors() ? 1 : 0);
     if ((waterFlags & kUseReflections) > 0) {
@@ -49,7 +49,7 @@ __forceinline BSShaderProperty::RenderPassArray* BSWaterShaderProperty::GetRende
 }
 
 // The pass kept for the geometry, built on first use under the render context lock.
-__forceinline BSRenderPass* BSWaterShaderProperty::GetCachedRenderPass(BSGeometry* a_geometry)
+inline BSRenderPass* BSWaterShaderProperty::GetCachedRenderPass(BSGeometry* a_geometry)
 {
     if (!cachedPass) {
         const std::uint64_t description = a_geometry->vertexDesc;
@@ -64,7 +64,7 @@ __forceinline BSRenderPass* BSWaterShaderProperty::GetCachedRenderPass(BSGeometr
 }
 
 // The pass kept for the geometry, built on first use under the render context lock.
-__forceinline BSRenderPass* BSWaterShaderProperty::GetCachedRenderPass152cfb0(BSGeometry* a_geometry)
+inline BSRenderPass* BSWaterShaderProperty::GetCachedRenderPass152cfb0(BSGeometry* a_geometry)
 {
     if (!cachedPass) {
         const std::uint64_t description = a_geometry->vertexDesc;
