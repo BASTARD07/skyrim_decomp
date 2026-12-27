@@ -21,5 +21,5 @@ HeldReference174b300 g_reference31e0778;  // 0x31e0778
 // NOTE: other units read the pointer of this holder as the player character.
 HeldReference174b300 g_player3230778;     // 0x3230778
 HeldReference174b300 g_reference3255c68;  // 0x3255c68
-// NOTE: unmapped/static/ResolvedReference_a6360.h declares this data as a reference found from a handle.
+// NOTE: another unit declares this data as a reference found from a handle.
 NiPointer<TESObjectREFR> g_reference3244c88;  // 0x3244c88

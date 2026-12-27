@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the counted pointer of the included merged header).
+// Source exposure: mixed (the pinned image listing; community declarations; the counted pointer of the included merged header; gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h, labelled there).
 // Code origin: explicit instantiation of the member in NiTObjectArray_ee3760.h, written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTObjectArray_ee3760, RemoveAt, a_index, element, Elementee3760, Elementeecad0, Elementf53ca0, Elementfe1e70: GUESS(low); our names; the array has the layout of the engine's object arrays
-// NiPointer, NiRefObject: declared and labelled in gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h
+// NiPointer, NiRefObject: from gamebryo/nimain/NiTStringTemplateMap_f7e1e0.h, labelled there
 // _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none.
 #pragma once

@@ -4,6 +4,7 @@
 // CombatPathDestinationLocation, CombatPathRequestStraightPath, CombatPathRequestRotatePath: EXE_RTTI
 // unk00, unk18: GUESS(low) STANDIN
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
+// CombatObject, CombatPathDestination, CombatPathRequest, CombatPathRequestStandard, CombatPathT, CombatPathingRequest, DestinationPlace, g_float19675c0: from skyrim/ai/combat/CombatPathT_8e8d90.h, labelled there
 #pragma once
 
 #include <cstddef>

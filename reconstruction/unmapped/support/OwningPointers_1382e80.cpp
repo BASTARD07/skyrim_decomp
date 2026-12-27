@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; HookAllocator1382db0.h, HookAllocator142afd0.h and HookAllocator142b090.h, labelled there).
+// Source exposure: mixed (the pinned image listing; HookAllocator1382db0.h, HookAllocator142afd0.h and HookAllocator142b090.h, labelled there).
 // Code origin: original; explicit instantiation of one member of the standard vector over main's element classes
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

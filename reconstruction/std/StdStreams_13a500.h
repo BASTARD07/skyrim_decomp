@@ -9,11 +9,11 @@
 #include <sstream>
 
 template <>
-// noexcept: the specialisation keeps the exception specification of the standard destructor.
+// noexcept: as the standard headers <sstream> and <fstream> have it.
 std::basic_stringbuf<char>::~basic_stringbuf() noexcept;  // callee at 0x13ab60, declared only
 
 template <>
-// noexcept: as above.
+// noexcept: as the standard headers <sstream> and <fstream> have it.
 std::basic_filebuf<char>::~basic_filebuf() noexcept;  // callee at 0xa74560, declared only
 
 // Names the unit and holds nothing: the three streams are classes of the standard library.

@@ -1,8 +1,9 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names and sibling sources through the included header; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; skyrim/ai/combat/CombatAimController_80a650.h, labelled there).
 // Code origin: adapted from the merged unit skyrim/ai/combat/CombatAimController_80a650.cpp and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatAimController::Function80a310 and CombatAimController::Function80a4b0 follow CombatAimController::GetTargetLastVisibleLocation of CombatAimController_80a650.cpp.
 // CombatAimController: EXE_RTTI
+// GetTargetHandle: from skyrim/ai/combat/CombatAimController_80a650.h, labelled there
 #pragma once
 
 #include "CombatAimController_80a650.h"

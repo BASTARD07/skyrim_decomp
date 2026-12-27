@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; HookedText_1268750.h, labelled there).
+// Source exposure: mixed (the pinned image listing; HookedText_1268750.h, labelled there).
 // Code origin: original; explicit instantiation of the standard vector's copy step over the text class of HookedText_1268750.h
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

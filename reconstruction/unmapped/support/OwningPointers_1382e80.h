@@ -1,8 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing; HookAllocator1382db0.h, HookAllocator142afd0.h and HookAllocator142b090.h, labelled there).
+// Source exposure: mixed (the pinned image listing; HookAllocator1382db0.h, HookAllocator142afd0.h and HookAllocator142b090.h, labelled there).
 // Code origin: original; explicit instantiation of one member of the standard vector over main's element classes
 // SPDX-License-Identifier: CC0-1.0
 // OwningPointers_1382e80: GUESS(low) STANDIN; the name of this group of functions
 // Adapted bodies: none
+// OwningPointer1382db0, OwningPointers1382db0: from unmapped/support/HookAllocator1382db0.h, labelled there
+// OwningPointer142afd0, OwningPointers142afd0: from unmapped/support/HookAllocator142afd0.h, labelled there
+// OwningPointer142b090, OwningPointers142b090: from unmapped/support/HookAllocator142b090.h, labelled there
 #pragma once
 
 #include <cstddef>

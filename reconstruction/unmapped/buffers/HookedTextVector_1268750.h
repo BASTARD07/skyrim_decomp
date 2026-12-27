@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing; HookedText_1268750.h, labelled there).
+// Source exposure: mixed (the pinned image listing; HookedText_1268750.h, labelled there).
 // Code origin: original; explicit instantiation of the standard vector's copy step over the text class of HookedText_1268750.h
 // SPDX-License-Identifier: CC0-1.0
 // HookedTextVector_1268750: GUESS(low) STANDIN; the name of this group of functions
 // Adapted bodies: none
+// HookAllocator1268750, HookedText: from unmapped/buffers/HookedText_1268750.h, labelled there
 #pragma once
 
 #include <vector>

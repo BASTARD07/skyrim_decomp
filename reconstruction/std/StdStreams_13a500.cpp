@@ -12,11 +12,11 @@
 #include "StdStreams_13a500.h"
 
 // 0x13a500: destroys the stringstream and its buffer.
-template class std::basic_stringstream<char>;
+template std::basic_stringstream<char>::~basic_stringstream();
 
 // 0xa74630: destroys the ostringstream and its buffer.
-template class std::basic_ostringstream<char>;
+template std::basic_ostringstream<char>::~basic_ostringstream();
 
 // 0xa745d0: destroys the ifstream and its buffer.
-template class std::basic_ifstream<char>;
+template std::basic_ifstream<char>::~basic_ifstream();
 
