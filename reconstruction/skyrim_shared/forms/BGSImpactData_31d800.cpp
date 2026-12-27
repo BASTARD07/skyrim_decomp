@@ -38,6 +38,7 @@ bool BGSImpactData::Load(TESFile* a_mod)
         return false;
     }
     PrepareLoad(*a_mod);
+    // NOTE: the original turns the default values around too, before anything is read into them.
     if (a_mod->isBigEndian) {
         data.SwapBytes();
     }

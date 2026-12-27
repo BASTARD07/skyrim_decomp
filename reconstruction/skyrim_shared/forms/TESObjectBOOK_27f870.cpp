@@ -4,9 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x27f870 TESObjectBOOK::Load
 // CI hash: 0x27f870 ?Load@TESObjectBOOK@@UEAA_NPEAVTESFile@@@Z
-// Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
+// Adapted bodies: the form of the subrecord loop, the editor ID case and the texture swap case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
 // TESObjectBOOK::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// kCNAM, kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kINAM, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kYNAM, kZNAM, kBookForm, chunkID, buffer, context, editorID, formID: GUESS(low)
+// kCNAM, kDATA, kDESC, kDEST, kDSTD, kEDID, kFULL, kICON, kINAM, kKSIZ, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kYNAM, kZNAM, kBookForm, chunkID, buffer, context, editorID, size, swapData, formID: GUESS(low)
 #include "TESObjectBOOK_27f870.h"
 
 constexpr std::int32_t kCNAM = 0x4D414E43;  // four letters, first one lowest
@@ -71,11 +71,17 @@ bool TESObjectBOOK::Load(TESFile* a_mod)
         case kMODT:
         case kMOSD:
         case kMODD:
-            FormModelChunks::LoadModelChunk(this, a_mod);
+            TESModel::LoadSubrecord(this, a_mod);
             break;
         case kMODS:
-            FormModelChunks::LoadTextureSwapChunk(this, a_mod);
+        {
+            const std::uint32_t size = a_mod->GetChunkSize();
+            AutoScrapBuffer buffer(size, kScratchAlignment);
+            void* swapData = buffer.QPtr();
+            a_mod->ReadData(swapData, size);
+            TESModelTextureSwap::LoadTextureSwaps(this, swapData, size, a_mod->formVersion);
             break;
+        }
         case kICON:
             TESTexture::ReadTextureData(static_cast<TESIcon*>(this), a_mod);
             break;
@@ -126,7 +132,7 @@ bool TESObjectBOOK::Load(TESFile* a_mod)
         }
         }
         if (a_mod->isBigEndian && chunkID == kDATA) {
-            ByteOrder::Swap(data.teaches);  // the file keeps its numbers in the other byte order
+            ByteOrder::Swap(data.teaches);  // the whole eight-byte union
         }
         if (!a_mod->SeekNextSubrecord()) {
             break;

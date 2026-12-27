@@ -10,6 +10,5 @@
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "bscore/ByteOrder.h"
 #include "skyrim_shared/forms/FormIDStorage.h"
-#include "skyrim_shared/forms/FormModelChunks_27f870.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESObjectBOOK_280760.h"

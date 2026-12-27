@@ -49,7 +49,7 @@ static_assert(sizeof(DecalData) == 0x24, "DecalData size");
 
 struct IMPACT_DATA_DATA
 {
-    // Turns the bytes of each number around; the flags are single bytes.
+    // Turns the bytes of each number around, except those of the flags.
     void SwapBytes()
     {
         ByteOrder::Swap(effectDuration);

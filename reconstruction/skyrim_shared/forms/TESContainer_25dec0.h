@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling, through the merged unit; community declarations; merged units of this project: the included headers and skyrim_shared/forms/TESContainer_1e0450.h; the pinned image listing).
+// Source exposure: mixed (FNV sibling, through the merged skyrim_shared/forms/TESContainer_1e0450.h; community declarations; merged units of this project: the included headers and skyrim_shared/forms/TESContainer_1e0450.h; the pinned image listing).
 // Code origin: ContainerItemExtra follows skyrim_shared/forms/TESContainer_1e0450.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ContainerItemExtra::operator new, from the merged skyrim_shared/forms/TESContainer_1e0450.h
