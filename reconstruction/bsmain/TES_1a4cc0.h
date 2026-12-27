@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the classes come from the merged TES_1a4170.h and TESWaterSystem_52c540.h.
 // 0x1a4cc0 TES::Function1a4cc0
-// HasWater, ShowCellNode, ShowCellLayer, kLandLayer, kPortalLayer, kWaterLayer, g_waterSystem21a05e8, kText_17f4130, a_cell, a_updateCell, a_culled, a_flags, i, x, y, node, child, portals, portalNode, interior, sky, interiorCount, cell, ReconstructedTESWaterSystem, Function52c540: GUESS(low)
+// GetInteriorCell, a_tes, a_index, HasWater, ShowCellNode, ShowCellLayer, kLandLayer, kPortalLayer, kWaterLayer, g_waterSystem21a05e8, kText_17f4130, a_cell, a_updateCell, a_culled, a_flags, i, x, y, node, child, portals, portalNode, interior, sky, interiorCount, cell, ReconstructedTESWaterSystem, Function52c540: GUESS(low)
 // TESWaterSystem, flags: from skyrim_shared/world/TESWaterSystem_52c540.h, labelled there
 // SetAppCulled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the name of NiAVObject::SetAppCulled there, here a free helper over the flags word
 // g_landFlags, g_uGridsToLoad: from bsmain/TESGlobals.h, labelled there
