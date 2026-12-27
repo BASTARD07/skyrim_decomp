@@ -106761,6 +106761,10 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/Leaf15a6ba0` | `Leaf15a6ba0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x15a6ba0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a6ba0.json` | matched | full | checked |
 | `unmapped/leaves/Leaf15a6bb0` | `Leaf15a6bb0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x15a6bb0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a6bb0.json` | matched | family | open |
 | `unmapped/support/Obj15a6ce0` | `Function15a6ce0` (GUESS) | `sse-steam-1-7-104` / `0x15a6ce0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a6ce0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15a6f14` | `Function15a6f14` (GUESS) | `sse-steam-1-7-104` / `0x15a6f14` / 29 | `msvc-19.00.23918-o1` | `reports/sse-steam-1-7-104/0x15a6f14.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15a6f14` | `Function15a6f34` (GUESS) | `sse-steam-1-7-104` / `0x15a6f34` / 35 | `msvc-19.00.23918-o1` | `reports/sse-steam-1-7-104/0x15a6f34.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15a6f14` | `Function15a6f58` (GUESS) | `sse-steam-1-7-104` / `0x15a6f58` / 31 | `msvc-19.00.23918-o1` | `reports/sse-steam-1-7-104/0x15a6f58.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15a6f14` | `Function15a6f78` (GUESS) | `sse-steam-1-7-104` / `0x15a6f78` / 33 | `msvc-19.00.23918-o1` | `reports/sse-steam-1-7-104/0x15a6f78.json` | matched | full | - |
 | `unmapped/support/FreeFunction_15a6f9c` | `Function15a6f9c` (GUESS) | `sse-steam-1-7-104` / `0x15a6f9c` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a6f9c.json` | matched | full | - |
 | `unmapped/support/FreeFunction_15a6fa0` | `Function15a6fa0` (GUESS) | `sse-steam-1-7-104` / `0x15a6fa0` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a6fa0.json` | matched | full | - |
 | `std/Std_algo_char` | `Function15a72e4` (GUESS) | `sse-steam-1-7-104` / `0x15a72e4` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x15a72e4.json` | matched | full | - |
