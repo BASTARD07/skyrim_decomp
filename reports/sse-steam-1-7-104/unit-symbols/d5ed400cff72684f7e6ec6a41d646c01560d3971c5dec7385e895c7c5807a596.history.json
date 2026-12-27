@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d5ed400cff72684f7e6ec6a41d646c01560d3971c5dec7385e895c7c5807a596.json",
+  "versions": [
+    {
+      "sha256": "d5ed400cff72684f7e6ec6a41d646c01560d3971c5dec7385e895c7c5807a596",
+      "base": null,
+      "added": [
+        "??0GFxLoadProcess@@QEAA@PEAVGFxMovieDataDef@@PEAVGFxLoadStates@@I@Z",
+        "??0GFxLoadStates@@QEAA@PEAVGFxLoaderImpl@@PEAVGFxStateBag@@PEAVGFxMovieDefBindStates@@@Z",
+        "??0GFxLoaderTask@@QEAA@PEAVGFxLoadStates@@W4TaskId@GFxTask@@@Z",
+        "??_7GFxLoadProcess@@6BGFxLoaderTask@@@",
+        "??_7GFxLoadProcess@@6B?$GFxLogBase@VGFxLoadProcess@@@@@",
+        "??0GFxStream@@QEAA@PEAVGFile@@PEAVScaleformHeape43af0@@PEAVGFxState@@PEAVGFxParseControl@@@Z",
+        "??0GString@@QEAA@XZ",
+        "?AddRef@GRefCountImpl@@QEAAHXZ",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7GFxLoadStates@@6B@",
+        "?g_scaleformHeap3275ae0@@3PEAVScaleformHeape43af0@@EA",
+        "??0GFxMovieDefBindStates@@QEAA@PEAV0@@Z",
+        "??0GFxMovieDefBindStates@@QEAA@PEAVGFxStateBag@@@Z"
+      ]
+    }
+  ]
+}

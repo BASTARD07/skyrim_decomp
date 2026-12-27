@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ffd2152b58433432443d1b7665e5781d91d4454f247378005df52449622af12.json",
+  "versions": [
+    {
+      "sha256": "6ffd2152b58433432443d1b7665e5781d91d4454f247378005df52449622af12",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1PackageEventAction@@QEAA@XZ",
+        "?Function3ae600@BGSTopicSubtypeUnion@@QEAAXPEAX@Z",
+        "??1BGSTopicSubtypeUnion@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac915309d6150c56a468d65f3ab9523610f4262d68e4bccf31ec9979b121b461.json",
+  "versions": [
+    {
+      "sha256": "ac915309d6150c56a468d65f3ab9523610f4262d68e4bccf31ec9979b121b461",
+      "base": null,
+      "added": [
+        "?ReadTaggedRecord@@YAXAEAUTaggedRecord45b8b0@@AEAVTESFile@@@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

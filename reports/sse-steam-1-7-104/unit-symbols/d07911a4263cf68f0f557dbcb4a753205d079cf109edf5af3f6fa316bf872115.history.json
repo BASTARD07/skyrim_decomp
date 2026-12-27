@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d07911a4263cf68f0f557dbcb4a753205d079cf109edf5af3f6fa316bf872115.json",
+  "versions": [
+    {
+      "sha256": "d07911a4263cf68f0f557dbcb4a753205d079cf109edf5af3f6fa316bf872115",
+      "base": null,
+      "added": [
+        "?TargetIsRequiredType@BSDoorHavokController@@UEBA_NXZ"
+      ]
+    }
+  ]
+}
