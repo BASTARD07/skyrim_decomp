@@ -7,34 +7,6 @@
 // CI hash: 0x20c050 ?Function20c050@@YAXPEAUEntryDB20c050@@PEAUNode20c320@@@Z
 #include "FreeFunction_20c050.h"
 
-// Gives a load request back to the pool. It does the same as Function20b8d0 and serves an entry whose load is cancelled.
-inline void ReleaseArgs(Pool20b8d0* a_pool, Entry20b8d0* a_args)
-{
-    if (a_args == nullptr) {
-        return;
-    }
-    if (a_args < a_pool->entries || a_args >= a_pool->entries + 1024) {
-        return;
-    }
-
-    Functioneb1100(&a_args->unk10);
-
-    std::uint32_t spinCount = 0;
-    // atomic index increment into the free list
-    std::uint32_t slot = static_cast<std::uint32_t>(_InterlockedExchangeAdd(&a_pool->freeIndex, 1));
-    // atomic compare-exchange publishes the request once the slot is empty
-    while (_InterlockedCompareExchangePointer(&a_pool->freeList[slot], a_args, nullptr) != nullptr) {
-        if (spinCount < 10000u) {
-            ++spinCount;
-            Sleep(0);
-        } else {
-            Sleep(1);
-        }
-    }
-    // full barrier after the slot is filled
-    _mm_mfence();
-}
-
 // Carries out the step the entry's control word asks for: drop it, cancel its load, or load it.
 void Function20c050(EntryDB20c050* a_db, Node20c320* a_entry)
 {
@@ -59,7 +31,7 @@ void Function20c050(EntryDB20c050* a_db, Node20c320* a_entry)
             if (ctrl == old) {
                 Entry20b8d0* args = a_entry->args;
                 a_entry->args = nullptr;
-                ReleaseArgs(&a_db->argsPool, args);
+                a_db->argsPool.Release(args);
 
                 std::uint32_t expected;
                 do {
