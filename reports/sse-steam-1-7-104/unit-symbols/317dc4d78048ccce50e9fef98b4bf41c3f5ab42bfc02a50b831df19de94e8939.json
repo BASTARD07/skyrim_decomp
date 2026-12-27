@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??_GBGSMusicTrackFormWrapper@@UEAAPEAXI@Z": {
+      "rva": 3306848,
+      "size": 240
+    },
+    "??_7BGSMusicTrackFormWrapper@@6BTESForm@@@": {
+      "rva": 25378704,
+      "size": null
+    },
+    "??_7BGSMusicTrackFormWrapper@@6BBGSMusicTrackSecondary@@@": {
+      "rva": 25379184,
+      "size": null
+    },
+    "?Op3276e0@StaticZeroTable@@SAPEAUTable_3276e0@@XZ": {
+      "rva": 3307232,
+      "size": null
+    },
+    "?HashKey@@YAXPEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    },
+    "??_7BGSMusicTrackSecondary@@6B@": {
+      "rva": 25377992,
+      "size": null
+    },
+    "??1TESForm@@UEAA@XZ": {
+      "rva": 1979216,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_GBGSMusicTrackFormWrapper@@UEAAPEAXI@Z",
+        "rva": "0x327560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BGSMusicTrackFormWrapper@@6BTESForm@@@",
+        "rva": "0x1833f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BGSMusicTrackFormWrapper@@6BBGSMusicTrackSecondary@@@",
+        "rva": "0x1834170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op3276e0@StaticZeroTable@@SAPEAUTable_3276e0@@XZ",
+        "rva": "0x3276e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashKey@@YAXPEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BGSMusicTrackSecondary@@6B@",
+        "rva": "0x1833cc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESForm@@UEAA@XZ",
+        "rva": "0x1e3350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

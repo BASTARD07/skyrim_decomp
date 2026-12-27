@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c41b0afac188da14e080a089c6e2d9d82c9f5637a6b262cc883f4ab66ef272b0.json",
+  "versions": [
+    {
+      "sha256": "c41b0afac188da14e080a089c6e2d9d82c9f5637a6b262cc883f4ab66ef272b0",
+      "base": null,
+      "added": [
+        "?WriteSplineComponents@@YAXAEAVhkaSplineCompressedAnimation@@EHAEBUhkVector4@@11HAEBU?$hkArray@UhkVector4@@@@@Z",
+        "?Align_c4ec80@@YAXHAEAU?$hkArray@E@@@Z",
+        "?WriteFloat_c4ebe0@@YAXMAEAU?$hkArray@E@@@Z",
+        "?Quantize8_c50200@@YAEMMM@Z",
+        "?WriteByte_c4eb50@@YAXEAEAU?$hkArray@E@@@Z",
+        "?Quantize16_c50220@@YAGMMM@Z",
+        "?Write16@hkaSplineCompressedAnimation@@SAXGAEAU?$hkArray@E@@@Z"
+      ]
+    }
+  ]
+}
