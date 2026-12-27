@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names; declarations from reconstruction/unmapped/support/FreeFunction_20b8d0.h, reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h, labelled there).
+// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; declarations from reconstruction/unmapped/support/FreeFunction_20b8d0.h, reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp); layout from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json

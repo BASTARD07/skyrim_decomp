@@ -26,7 +26,7 @@ struct Node20c320
         return _InterlockedCompareExchange(&ctrl, a_new, a_old);
     }
 
-    void*         unk00;  // 00
+    std::uint64_t unk00;  // 00
     std::uint32_t unk08;  // 08
     // volatile: operand of _InterlockedCompareExchange, raced by other threads
     volatile long ctrl;  // 0C
