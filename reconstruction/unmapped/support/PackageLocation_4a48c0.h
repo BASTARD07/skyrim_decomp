@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:36
 // BSString, _data, _size, _capacity: STANDIN GUESS(low); as in bscore/BSString.h, after the BSStringT of the community header
 // TESCustomPackageData, TESCustomPackageData::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// operator delete[], a_block: GUESS(low); the array delete that the string uses, as in bscore/BSString.h
+// BSString::BSString, BSString::~BSString, BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the BSStringT of the community header
 // BSString::Set, a_str, a_len, BSString::VPrint, a_fmt, a_args, BSString::Function127190: GUESS(low); named as in the merged headers
 // TESCustomPackageData::GetName, a_data: GUESS(low); named as in skyrim/ai/TESCustomPackageData_49f2b0.h
 // g_packageTargetNames: GUESS(low)
@@ -24,10 +26,28 @@
 #include "TESPackage_499cf0.h"
 #include "bscore/MemoryManager.h"
 
+// The game's array delete: it gives the block back to the process heap.
+inline void operator delete[](void* a_block)
+{
+    MemoryManager::Instance().Deallocate(a_block, false);
+}
+
 // A text the engine can change, in its own heap block.
 class BSString
 {
 public:
+    // An empty text needs no block.
+    BSString() : _data(nullptr), _size(0), _capacity(0) {}
+
+    // Gives the block back.
+    ~BSString()
+    {
+        if (_data) {
+            delete[] _data;
+            _data = nullptr;
+        }
+    }
+
     // Copies a text in and takes a larger block first when the text does not fit; no length means the whole text.
     bool Set(const char* a_str, std::uint32_t a_len)
     {
@@ -85,6 +105,8 @@ public:
         return result;
     }
 
+    // Returns the text, or an empty one while the string holds none.
+    const char* c_str() const { return _data ? _data : ""; }
 
     char*         _data;      // 00
     std::uint16_t _size;      // 08
