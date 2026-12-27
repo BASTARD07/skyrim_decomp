@@ -6,7 +6,7 @@
 // Text_1af79f0, a_json, a_value, a_state, a_message, a_reply: GUESS(low)
 // Convert_14011a0: GUESS(low); merged as Obj14011a0::Function14011a0 (Obj14011a0.h), with other parameters
 // Function1350950: GUESS(low); merged as SetError of a FailingRequest (FailingRequest_1350950.cpp), whose response has another type
-// ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, ContentDetails_13500f0, Function134f2d0: from ReplyRequest.h and ContentDetails_13500f0.h, labelled there
+// Read, ReplyRequest, ObjectOwner, FinishedResponse, ServiceReply, ContentDetails_13500f0, Function134f2d0: from ReplyRequest.h and ContentDetails_13500f0.h, labelled there
 // result, value, state, message, json: GUESS(low)
 // Adapted bodies: the Read body, from unmapped/support/GetContentRequest_1354980.cpp (this project, CC0-1.0)
 #pragma once
