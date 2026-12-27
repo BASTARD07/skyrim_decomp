@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c126c6a11b84b55b24c5785f9477a8b60ba8757f4801d13e0c467962e9d6dd3.json",
+  "versions": [
+    {
+      "sha256": "7c126c6a11b84b55b24c5785f9477a8b60ba8757f4801d13e0c467962e9d6dd3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UnloadCell@TESDataHandler@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?gFlags_tls_0x670@@3IA",
+        "?g_cellUnloading@@3_NA",
+        "?gBGSSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA",
+        "?Function2c73b0@TESObjectCELL@@QEAAX_N@Z",
+        "?g_processLists@@3PEAVProcessLists@@EA",
+        "?RemoveTempEffectsForCell@ProcessLists@@QEAAXPEBVTESObjectCELL@@@Z",
+        "?Function786920@ProcessLists@@QEAAXXZ",
+        "?UnloadCellMopp@TESObjectCELL@@QEAAXXZ",
+        "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
+        "?sub_140256770@TESObjectLAND@@QEAAXXZ",
+        "?Function2c1400@TESObjectCELL@@QEAAXXZ",
+        "?Free@PairArrayAllocator@@QEAAXXZ",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ",
+        "?Function2c5890@TESObjectCELL@@QEAAXXZ",
+        "?Function2bb5d0@TESObjectCELL@@QEAA_NXZ",
+        "?Function2bb2d0@TESObjectCELL@@QEAAX_N@Z",
+        "?dataHandler@@3PEAVTESDataHandler@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function741350@PlayerCharacter@@QEBA_NXZ",
+        "?Function2c09a0@TESObjectCELL@@QEAAX_N0@Z",
+        "?Unload@TESObjectCELL@@QEAAXXZ",
+        "?g_grassManager21a05f8@@3PEAVGrassManager@@EA",
+        "?RemoveCellGrass@GrassManager@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?Function30d360@TESWorldSpace@@QEAAXPEAVTESObjectCELL@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
