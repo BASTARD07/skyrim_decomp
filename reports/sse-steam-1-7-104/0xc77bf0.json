@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,14 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9910f0ab5ac9d9ee04b864e7fdf2e0e37b88f4c3b432fdb012c7b2741cae25c4",
+        "object_sha256": "9fdce5110968fc68442b3d26b4f36e4668d02843a6477d22caf68e204fa78136",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSCriticalSection_cea7e0.h",
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkHeapArray_b96a60.h",
+          "reconstruction/bshavok/hkMapBase_b71400.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkRefPtr.h",
           "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
@@ -42,26 +43,28 @@
           "reconstruction/bshavok/hkTrackerScanSnapshot_ab9340.h",
           "reconstruction/bshavok/hkaAnimationContainer_bfb190.h",
           "reconstruction/bshavok/hkbBlenderGenerator_b01690.h",
+          "reconstruction/unmapped/support/FreeFunction_ab3030.h",
           "reconstruction/unmapped/support/Global20bce08.h",
           "reconstruction/unmapped/support/Objaa6680.h",
-          "reconstruction/unmapped/support/Objabba70.h"
+          "reconstruction/unmapped/support/Objabba70.h",
+          "reconstruction/unmapped/support/Ownerab2850_ab2850.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "8967898d0553eb88c718703f78a2330979bf6f3b",
+    "base_sha": "257a3c801a59e0a384f9dd1bd59293e2bd105698",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "8a7e308cd677c6b0c72d89921b5460de78a8ab12",
+    "head_sha": "bb5b55026ddbf97dbc6cfa7470648b08aee27b4d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +77,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52014484935,
+    "run_id": 52098836250,
     "rva": "0xc77bf0",
     "schema": 2,
-    "source_sha256": "f3daf18113dd0adbae9f0da9889698a9016dab8467e629e6ce7a02175757e1c4",
+    "source_sha256": "c20f8b6fe7c2aed7d3d13d47342f8d913ce19f699bf6f204e27d38be0f9671d6",
     "status": "pass",
     "symbols": [
       "??_GhkTempDetectAllocator@@UEAAPEAXI@Z"
@@ -106,14 +109,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "b0f174cf1dac272beeaafbbec49fa326305708615f517ffb6faf0344ef274b01",
           "code_sections": 1,
-          "object_sha256": "9910f0ab5ac9d9ee04b864e7fdf2e0e37b88f4c3b432fdb012c7b2741cae25c4"
+          "object_sha256": "9fdce5110968fc68442b3d26b4f36e4668d02843a6477d22caf68e204fa78136"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkTempDetectAllocator.cpp",
-          "source_revision": "f3daf18113dd0adbae9f0da9889698a9016dab8467e629e6ce7a02175757e1c4"
+          "source_revision": "c20f8b6fe7c2aed7d3d13d47342f8d913ce19f699bf6f204e27d38be0f9671d6"
         },
         "symbol_map_sha256": "ff2bb6d7d271e8a6809cc61c92e0569481ebff3b800a8c7a2d35700a2357f3bf",
         "target": {
@@ -190,13 +193,14 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkTempDetectAllocator.cpp",
-    "digest": "f3daf18113dd0adbae9f0da9889698a9016dab8467e629e6ce7a02175757e1c4",
+    "digest": "c20f8b6fe7c2aed7d3d13d47342f8d913ce19f699bf6f204e27d38be0f9671d6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSCriticalSection_cea7e0.h",
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkHeapArray_b96a60.h",
+      "reconstruction/bshavok/hkMapBase_b71400.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkRefPtr.h",
       "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
@@ -205,9 +209,11 @@
       "reconstruction/bshavok/hkTrackerScanSnapshot_ab9340.h",
       "reconstruction/bshavok/hkaAnimationContainer_bfb190.h",
       "reconstruction/bshavok/hkbBlenderGenerator_b01690.h",
+      "reconstruction/unmapped/support/FreeFunction_ab3030.h",
       "reconstruction/unmapped/support/Global20bce08.h",
       "reconstruction/unmapped/support/Objaa6680.h",
-      "reconstruction/unmapped/support/Objabba70.h"
+      "reconstruction/unmapped/support/Objabba70.h",
+      "reconstruction/unmapped/support/Ownerab2850_ab2850.h"
     ]
   },
   "submitter": "bencorbin91",
