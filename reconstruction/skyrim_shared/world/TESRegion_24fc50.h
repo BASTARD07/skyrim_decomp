@@ -8,6 +8,7 @@
 // TESRegionDataList, TESRegionPointList, TESWorldSpace, TESWeather, NiColor, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk4C: GUESS(low)
+// TESRegionScaleResult: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,6 +30,7 @@ struct TESRegionDataList
 static_assert(sizeof(TESRegionDataList) == 0x18, "TESRegionDataList size");
 
 struct TESRegionPoint;
+struct TESRegionScaleResult;
 
 // One outline of the region.
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*>
@@ -36,7 +38,7 @@ class TESRegionPointList : public BSSimpleList<TESRegionPoint*>
 public:
     ~TESRegionPointList();  // callee at 0x2599f0
 
-    void*         lastScaleResult;      // 10
+    TESRegionScaleResult* lastScaleResult;  // 10
     bool          ownsPointMemory;      // 18
     NiPoint2      minimums;             // 1C
     NiPoint2      maximums;             // 24
