@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScatterTableTraits_63dc90, GrowScatterTable, arTable: GUESS(low); stand-ins, the original names are not known
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
+// ScatterTableTraits_1589f40: from unmapped/support/ScatterTableTraits_1589f40.h, labelled there
 // Adapted bodies: GrowScatterTable from BSTScatterTable<Traits>::Rehash in reconstruction/bscore/BSTScatterTable.h
 // pDest, pEntries, pEntry, pFree, pIdeal, pInit, pNewTable, pOldTable, uiHash, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names
 #pragma once
