@@ -39,6 +39,7 @@ public:
         return *this;
     }
 
+    // Counts a new holder of the script.
     static void Acquire(T* a_object)
     {
         // Counts are updated atomically across the engine's threads.

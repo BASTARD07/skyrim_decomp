@@ -1,4 +1,4 @@
-// Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts through NiStream_ee3980.h; names from a sibling symbol file through NiAnimationKeyTables_e67e0.h; the pinned image listing; the included gamebryo/nianimation/KeyTypeReader_f89100.h, labelled there).
+// Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts through the included headers; names from a sibling symbol file through NiAnimationKeyTables_e67e0.h; the pinned image listing; the included gamebryo/nianimation/KeyTypeReader_f89100.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiUVData: EXE_RTTI

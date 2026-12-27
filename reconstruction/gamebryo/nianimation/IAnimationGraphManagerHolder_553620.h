@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; sibling symbol map; the included leaves/ScopedCtx_147420.h, unmapped/represented/BSTArrayReserve.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; sibling symbol map; the included leaves/ScopedCtx_147420.h, unmapped/represented/BSTArrayReserve.h, labelled there; the image's run-time type information; names from the 2013 linker map).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
@@ -35,6 +35,7 @@ public:
     {
         Set(a_other.GetText(), 0);
     }
+    // Clears the pointer; the characters live in the object itself.
     ~BSStaticStringT()
     {
         if (pString)
@@ -43,9 +44,9 @@ public:
         }
     }
 
-    // noexcept: the target's exception data has no entry at either call, although a temporary is alive there, so the
-    // game's callee is one that declares that it does not throw.
+    // noexcept: no unwind entry at either call although a temporary is alive, so the callee declares no throwing.
     bool        Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
+    // The characters, or an empty string when there are none.
     const char* GetText() const { return pString ? pString : ""; }
 
     char          cBuffer[N];  // 000
@@ -100,6 +101,7 @@ public:
     {
         Reserve(a_count);
     }
+    // Destroys the items and gives the storage back.
     ~ScrapArray553620()
     {
         if (data)

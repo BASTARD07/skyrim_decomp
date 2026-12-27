@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through NiStream_ee3980.h; names from a sibling symbol file through NiAnimationKeyTables_e67e0.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through the included headers; names from a sibling symbol file through NiAnimationKeyTables_e67e0.h; a sibling body named below, found by the origin check after drafting; the pinned image listing; the image's run-time type information).
 // Code origin: adapted from the sibling bodies cited below; the declarations and the layout come from the labelled sources and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niuvdata.cpp:95 (similar body: NiUVData::ReplaceUOffsetAnim, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)

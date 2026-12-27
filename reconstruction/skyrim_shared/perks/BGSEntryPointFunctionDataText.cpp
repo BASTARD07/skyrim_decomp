@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image and community declarations).
+// Source exposure: mixed (the pinned image and community declarations; the image's run-time type information).
 // Code origin: the existing GetType leaf and original reconstruction of LoadFunctionData.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x38eed0 BGSEntryPointFunctionDataText::GetType
@@ -6,7 +6,7 @@
 // 0x38e7b0 BGSEntryPointFunctionDataText::LoadFunctionData
 // CI hash: 0x38e7b0 ?LoadFunctionData@BGSEntryPointFunctionDataText@@UEAA_NPEAVTESFile@@@Z
 #include "BGSEntryPointFunctionDataText.h"
-// GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// The type number of this kind of function data.
 std::uint32_t BGSEntryPointFunctionDataText::GetType() const
 {
     return 0x7;
@@ -25,6 +25,7 @@ public:
         g_memoryContext_tls_0x768 = kFileMemoryContext;
     }
 
+    // Puts the context from before back.
     ~FileMemoryContext() { g_memoryContext_tls_0x768 = previous; }
 
 private:

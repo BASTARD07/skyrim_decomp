@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation; the included bscore/BSReadWriteLock.h, leaves/ScopedCtx_147420.h, unmapped/represented/BSTArrayReserve.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation; the included bscore/BSReadWriteLock.h, leaves/ScopedCtx_147420.h, unmapped/represented/BSTArrayReserve.h, labelled there; the image's run-time type information).
 // Code origin: declarations follow the cited sibling and the community layouts; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e40000_6_f4.cpp:528
@@ -54,11 +54,13 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Counts one more holder.
     void IncRefCount()
     {
         // the count is shared across threads
         _InterlockedIncrement(&refCount);
     }
+    // Counts one holder less and deletes the object after the last one.
     void DecRefCount()
     {
         // the count is shared across threads
@@ -101,6 +103,7 @@ public:
     {
         ptr = Acquire(ptr);
     }
+    // Lets go of the held object.
     ~NiPointer()
     {
         if (ptr)

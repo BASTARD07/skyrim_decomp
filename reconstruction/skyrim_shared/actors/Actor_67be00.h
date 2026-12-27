@@ -76,6 +76,7 @@ public:
         // the count is shared across threads
         return _InterlockedIncrement(&uiRefCount);
     }
+    // Counts one holder less and returns how many are left.
     std::uint32_t DecRef()
     {
         // the count is shared across threads
@@ -88,6 +89,7 @@ public:
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
 {
+    // Counts a new holder; accepts a null pointer.
     static T* Acquire(T* a_ptr)
     {
         if (a_ptr)
@@ -96,6 +98,7 @@ struct BSTSmartPointerIntrusiveRefCount
         }
         return a_ptr;
     }
+    // Counts a holder less and deletes the object after the last one; accepts a null pointer.
     static void Release(T* a_ptr)
     {
         if (a_ptr && a_ptr->DecRef() == 0)
@@ -114,9 +117,12 @@ public:
     {
         RefManager<T>::Acquire(a_other.pPtr);
     }
+    // Lets go of the held object.
     ~BSTSmartPointer() { RefManager<T>::Release(pPtr); }
 
+    // The held object, which may be null.
     T* GetPtr() const { return pPtr; }
+    // The held object.
     T* operator->() const { return pPtr; }
 
     T* pPtr;  // 00

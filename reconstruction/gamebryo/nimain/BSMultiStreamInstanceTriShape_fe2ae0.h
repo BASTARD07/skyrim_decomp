@@ -6,7 +6,7 @@
 // BSMultiStreamInstanceTriShape_fe2ae0, InstanceGroup_fe2ae0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; views of BSMultiStreamInstanceTriShape and its InstanceGroup, whose merged headers leave out what is used here
 // instanceGroups, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddGroup: CrashLogger names the function at this address AddGroupGIDBuffer; the name here is the one of the same body in the sibling
-// AddGroup, GroupHeader, boundCenter, boundExtent, triangleCount, floatsPerInstance, Find, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GroupHeader, boundCenter, boundExtent, triangleCount, floatsPerInstance, Find, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GroupPointerArray, kNoIndex, worldBoundRadius, kGroupsChanged, unk000, unk0F8, unk184, unk19C: GUESS(low)
 // a_size, a_center, a_extent, a_visible, a_triangleCount, a_instanceCount, a_instanceData, a_floatsPerInstance, a_group, a_index, a_header, count, found, i: GUESS(low)
@@ -60,6 +60,7 @@ class GroupPointerArray : public UniqueArray789d30<InstanceGroup_fe2ae0*, BSTArr
 public:
     static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
 
+    // The group in the given place.
     InstanceGroup_fe2ae0*& operator[](std::uint32_t a_index)
     {
         return static_cast<InstanceGroup_fe2ae0**>(QBuffer())[a_index];
