@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through the included headers, community declarations and sibling-build symbol names; sibling names through the included header hkBool.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through the included headers, community declarations and sibling-build symbol names; momusdigital/f4_decomp@ac7151ed for the member declarations of the layout calculator and the node kinds; sibling names through the included header hkBool.h).
+// Code origin: original reconstruction from the pinned image listing; getLayout, calcMembers, _calcMemberNames and the node kinds follow momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // hkTrackerTypeLayout, hkTrackerLayoutHandler, hkTrackerArrayLayoutHandler, hkTrackerRefPtrLayoutHandler, hkTrackerStringPtrLayoutHandler, hkTrackerStringMapLayoutHandler: EXE_RTTI
 // hkTrackerLayoutCalculator, hkTrackerTypeTreeCache: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
@@ -11,6 +11,7 @@
 // a_type, a_size, a_fullScan, a_name, a_offset, a_calculator, a_layout, a_tracker, a_object, a_blocks, a_cache: GUESS(low)
 // hkMemoryRouter, allocator58, ExpandOne: GUESS(low) STANDIN; the router as other merged Havok headers declare it
 // unk00: GUESS(low)
+// getLayout, calcMembers, _calcMemberNames, membersOut, baseIndex, baseName, buffer, namesOffset, TYPE_POINTER, TYPE_REFERENCE, TYPE_CLASS_TEMPLATE, TYPE_NAMED, TYPE_CLASS, TYPE_ARRAY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -145,11 +146,32 @@ public:
 // The type tree of a type given as text. Callee at 0xab9aa0, declared only.
 const hkTrackerTypeTreeNode* ParseTypeab9aa0(const char* a_name, hkTrackerTypeTreeCache& a_cache);
 
+class hkStringBuf;
+
 // A partial view of the object that works out layouts.
 class hkTrackerLayoutCalculator : public hkReferencedObject
 {
 public:
     std::int64_t SizeOf(const hkTrackerTypeTreeNode* a_type);  // callee at 0xac2cb0, declared only; 0 when it is not known
+
+    // The kinds of type node that the walks tell apart.
+    static constexpr std::int32_t TYPE_POINTER = 1;
+    static constexpr std::int32_t TYPE_REFERENCE = 2;
+    static constexpr std::int32_t TYPE_CLASS_TEMPLATE = 3;
+    static constexpr std::int32_t TYPE_NAMED = 16;
+    static constexpr std::int32_t TYPE_CLASS = 18;
+    static constexpr std::int32_t TYPE_ARRAY = 19;
+
+    const hkTrackerTypeLayout* getLayout(const hkTrackerTypeTreeNode* a_type);  // callee at 0xac2720, declared only
+
+    // Lists the members of a type that hold pointers or are of unknown make, with their places in the whole object.
+    void calcMembers(const hkTrackerTypeTreeNode* type, std::size_t size, hkTrackerArray<hkTrackerMember>& membersOut,
+        std::int32_t baseIndex, std::int32_t flags);  // compared: 0xac2dd0
+
+    // Writes one name path for every member that calcMembers lists, in the same order. The merged TypeParser_ac3020.h
+    // declares the function at this address as TypeParser::ParseInto.
+    void _calcMemberNames(const hkTrackerTypeTreeNode* type, hkStringBuf& baseName, hkArray<char>& buffer,
+        hkArray<std::int32_t>& namesOffset);  // compared: 0xac3ee0
 
     std::uint8_t            unk10[0x20];  // 10
     hkTrackerTypeTreeCache* nodeCache;    // 30
