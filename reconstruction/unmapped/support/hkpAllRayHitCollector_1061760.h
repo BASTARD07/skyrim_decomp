@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the array's destructor follows the merged unit unmapped/support/FreeFunction_202480 (0x202480). The array and its allocator come from the shared headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpAllRayHitCollector, hkpRayHitCollector: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpAllRayHitCollector::hits, hkpRayHitCollector::earlyOutHitFraction, hkpWorldRayCastOutput: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpAllRayHitCollector::hits, hkpRayHitCollector::earlyOutHitFraction, hkpWorldRayCastOutput, hkInplaceArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddRayHit, hkpCdBody, hkpShapeRayCastCollectorOutput: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim_shared/inventory/SpecificItemCollector_4042f0.h, which leaves the destructor out
 // hkpAllRayHitCollector::~hkpAllRayHitCollector, hkpRayHitCollector::~hkpRayHitCollector, HitArray1061760, storage: GUESS(low)
 // kDontDeallocate: GUESS(low); the name it has in the merged header bshavok/hkpWorld_b5a190.h
