@@ -13,7 +13,8 @@ namespace
 constexpr std::uint32_t kGrassMemoryContext = 0x22;
 
 // Returns the work buffer to the process allocator.
-void FreeGrassBuffer(void* a_buffer) noexcept
+// noexcept: the target exception data has a terminate state covering the allocator call.
+inline void FreeGrassBuffer(void* a_buffer) noexcept
 {
     if (a_buffer) {
         MemoryManager::Instance().Deallocate(a_buffer, false);

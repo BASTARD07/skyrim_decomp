@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x8d1b00 BehaviorStack_8d1b00::PushShoutContext
 // CI hash: 0x8d1b00 ?PushShoutContext@BehaviorStack_8d1b00@@QEAA?AUObjectPtr@CombatBehaviorStack@@AEBUItemGetter8d1b00@@@Z
-// Adapted bodies: none; the constructor in the header repeats a merged unit of this project
+// Adapted bodies: the inline constructor in the header is from skyrim/ai/combat/CombatBehaviorContextShout_8d0b00.cpp.
 #include "BehaviorStack_8d1b00.h"
 
 // Builds the context of a shout on top of the stack, from the item that the getter finds.

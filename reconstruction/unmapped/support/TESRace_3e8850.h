@@ -2,7 +2,7 @@
 // Code origin: reconstructed from the pinned image. The face data layout and constructor follow the merged skyrim_shared/actors/TESRace_3e6980.h (MIT).
 // Adapted bodies: FaceRelatedData::FaceRelatedData from that header, based on the merged Obj3eafe0 (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESRace, FaceRelatedData, faceRelatedData, headParts, BGSHeadPart, BGSTextureSet, BGSColorForm, TESNPC, availableMorphs, numFlagsSet, tintMasks, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor, Morph, morphFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRace, FaceRelatedData, faceRelatedData, headParts, BGSHeadPart, BGSTextureSet, BGSColorForm, TESNPC, availableMorphs, numFlagsSet, tintMasks, defaultFaceDetailsTextureSet, presetNPCs, availableHairColors, defaultHairColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddFaceDetail, TextureSetList3e8850, a_sex, a_texture, unk*: GUESS(low) STANDIN
 // BSTArray, BSTArrayHeapAllocator, MemoryManager: declared in the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140600000_2_f4_mbstarray.cpp:65 resembles FaceRelatedData::operatornew (origin check, CC0-1.0)
@@ -34,12 +34,6 @@ class FaceRelatedData
 public:
     struct TintAsset;
 
-    // One set of morph flags.
-    struct Morph
-    {
-        std::int32_t morphFlags[8];  // 00
-    };
-
     // Sets every morph flag and clears everything else; the merged unmapped/support/Obj3eafe0 compares this body at 0x3eafe0.
     // noinline: AddFaceDetail calls the separate constructor at 0x3eafe0, matched as Obj3eafe0.
     __declspec(noinline) FaceRelatedData()
@@ -54,7 +48,7 @@ public:
         for (std::int32_t i = 0; i < 4; ++i) {
             numFlagsSet[i] = 0;
             for (std::int32_t j = 0; j < 8; ++j) {
-                availableMorphs[i].morphFlags[j] = -1;
+                availableMorphs[i][j] = -1;
             }
         }
     }
@@ -62,7 +56,7 @@ public:
     // Takes the memory from the engine heap.
     void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    Morph                     availableMorphs[4];            // 00
+    std::int32_t              availableMorphs[4][8];            // 00
     std::uint32_t             numFlagsSet[4];                // 80
     BSTArray<TintAsset*, BSTArrayHeapAllocator>*     tintMasks;                     // 90
     TextureSetList3e8850*     faceDetailsTextureSets;        // 98

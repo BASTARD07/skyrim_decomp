@@ -20,7 +20,7 @@ static inline void AddNumbers(GASObjectInterface* a_object, GASStringContext* a_
         a_object->SetMember0A(
             a_context,
             InternName(a_context->globalContext->stringManager, a_numbers[entry].name),
-            NumberValue_db4670(a_numbers[entry].get()).value,
+            GASValue(a_numbers[entry].get()),
             a_flags);
     }
 }

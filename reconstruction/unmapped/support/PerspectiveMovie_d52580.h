@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PerspectiveMovie_d52580, SetPerspective, Matrix3D_d52580, Renderer_d52580, RenderConfig_d52580, CountedPtr_d52580, RenderStates_d52580, kRenderConfig, Slot00 to Slot17, SetPerspective3D, GetStateAddRef, GetRenderConfig, GetRenderer, Get, Counted_d52580, AddRefcf31e0, Releasecf3250, m, refCount, unk0C, unk10, renderer, object, unk000, states, unk018, viewMatrix, unk0E0, projectionMatrix, unk108, perspective, a_type, a_object, a_view, a_world, a_projection, a_perspective, a_isSet, config, world: GUESS(low) STANDIN; what the matrices are is a guess from their use together
+// PerspectiveMovie_d52580, SetPerspective, Matrix3D_d52580, Renderer_d52580, RenderConfig_d52580, CountedPtr_d52580, RenderStates_d52580, kRenderConfig, Slot00 to Slot17, SetPerspective3D, GetStateAddRef, GetRenderConfig, GetRenderer, Get, CountedData_d52580, AddRefcf31e0, Releasecf3250, row0, row1, row2, row3, refCount, unk0C, unk10, renderer, object, unk000, states, unk018, viewMatrix, unk0E0, projectionMatrix, unk108, perspective, a_type, a_object, a_view, a_world, a_projection, a_perspective, a_isSet, config, world: GUESS(low) STANDIN; what the matrices are is a guess from their use together
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,10 @@ struct Matrix3D_d52580
 {
     Matrix3D_d52580();  // callee at 0xd02350; starts as the identity
 
-    float m[4][4];  // 00
+    float row0[4];  // 00
+    float row1[4];  // 10
+    float row2[4];  // 20
+    float row3[4];  // 30
 };
 static_assert(sizeof(Matrix3D_d52580) == 0x40, "Matrix3D_d52580 size");
 
