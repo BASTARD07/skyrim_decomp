@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
-// InventoryMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
+// InventoryMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, Accept is slot 1, as IMenu.h declares it for FxDelegateHandler
 // g_showTweenMenuName1978260, g_closeTweenMenuName1978270, g_itemSelectName196f4c0, g_itemDropName1978280, g_showSoulGemListName1978290, g_itemCardListCallbackName19782a0, g_saveIndicesName19782b8: GUESS(low) STANDIN; named after the texts
 // Function9440d0, Function944590, Function9449e0, Function944b60: GUESS(low) STANDIN; no merged header declares these addresses
 // Function943f20: GUESS(low) STANDIN; name and parameter of the merged FreeFunction_943f20.h, which cannot be included beside IMenu.h

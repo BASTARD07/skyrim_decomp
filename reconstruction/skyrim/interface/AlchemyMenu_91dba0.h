@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
-// CraftingSubMenus::AlchemyMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
+// CraftingSubMenus::AlchemyMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, Accept is slot 1, as IMenu.h declares it for FxDelegateHandler
 // CraftingSubMenus: EXE_RTTI
 // g_setSelectedItemName1973bd8, g_chooseItemName1973be8, g_showItem3DName1973bf8, g_canFadeItemInfoName1973f48, g_craftButtonPressName1973c08: GUESS(low) STANDIN; named after the texts
 // Function9268e0, Function91f150, Function926bd0, Function916ac0, Function916af0: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over

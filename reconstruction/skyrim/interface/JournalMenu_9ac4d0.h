@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through bsinput/BSWin32GamerProfile_d02b10.h, skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, unmapped/leaves/ReturnLeaf1599440.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
-// JournalMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
+// JournalMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, Accept is slot 1, as IMenu.h declares it for FxDelegateHandler
 // g_requestPlayerInfoName1978d98, g_rememberCurrentTabIndexName1989e60, g_shouldShowModName1989e78: GUESS(low) STANDIN; named after the texts
 // Function9ac6d0: GUESS(low) STANDIN; no merged header declares these addresses
 // Function9acc00: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over

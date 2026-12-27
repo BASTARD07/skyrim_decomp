@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/IMenu.h, skyrim/interface/MessageBoxMenu_991e00.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
-// ContainerMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
+// ContainerMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, Accept is slot 1, as IMenu.h declares it for FxDelegateHandler
 // g_myLogName19769f0, g_playSoundName184ce08, g_updateItem3DName196f488, g_requestItemCardInfoName196f498, g_closeMenuName196f4b0, g_itemTransferName1971ae8, kEquipItemName_184e148, g_quantitySliderOpenName196f528, g_takeAllItemsName1971af8, kText_1971b08, g_disabledItemSelectName1971b18, g_startMouseRotationName196f4e8, g_stopMouseRotationName196f500, g_zoomItemModelName196f518, g_checkForMouseEquipName1971b30: GUESS(low) STANDIN; named after the texts
 // Function911310, Function9116b0, Function911810, Function911ac0: GUESS(low) STANDIN; no merged header declares these addresses
 // Function9112b0, Function911680, Function911a70, Function911a90, Function911aa0, Function905d20: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over

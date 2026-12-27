@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and names through skyrim/interface/CallbackProcessor.h, skyrim/interface/ContainerMenu_910e90.h, skyrim/interface/IMenu.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, after the merged SleepWaitMenu::Accept (0x975190, skyrim/interface/SleepWaitMenu_975190.cpp).
-// MapMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, the function is slot 1 of its table
+// MapMenu: EXE_RTTI STANDIN; partial view with only what the function here uses, Accept is slot 1, as IMenu.h declares it for FxDelegateHandler
 // LocalMapMenu_994510, LocalMapMenu_994510::Accept, unk30, unk60: GUESS(low) STANDIN; partial view; unmapped/support/LocalMapMenu_994510.h cannot be included beside CallbackProcessor.h, it declares a second CallbackProcessor
 // g_markerClickName19872e0, g_clickCallbackName19872f0, g_toggleMapCallbackName1987300, g_currentLocationCallbackName1987318, g_openJournalCallbackName1987330, g_getMouseButtonForSetDestinationName1987348: GUESS(low) STANDIN; named after the texts
 // Function99b4e0, Function99bab0: GUESS(low) STANDIN; no merged header declares these addresses
