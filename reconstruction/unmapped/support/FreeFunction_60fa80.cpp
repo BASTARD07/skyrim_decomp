@@ -13,7 +13,7 @@ void Function60fa80(std::uint32_t a_unk3220b18)
 {
     g_unk3220b18 = a_unk3220b18;
     if (Fn1598ef0()->flag11F) {
-        if (!g_platform31e0138->unk0A[0]) {
+        if (!g_platform31e0138->bEnablePlatform) {
             Function600210(0);
         } else {
             Function600300();

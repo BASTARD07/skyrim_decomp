@@ -49,6 +49,7 @@ namespace event_source_send
 
     // Appends one element and returns its index.
     template <class T>
+    // The functions compared here use 30 instantiations; all 30 were checked for the next line.
     // noinline: each of these has its own body in the image, such as the accepted 0x2f9a10, and RemoveEventSink calls it there.
     __declspec(noinline) unsigned int BSTArray<T>::Add(const T& arElement)
     {

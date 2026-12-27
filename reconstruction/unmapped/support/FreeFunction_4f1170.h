@@ -40,6 +40,7 @@ public:
     }
     ~NavMeshSearchSLPoint() override;
 
+    // guess: four pointers of one kind. The constructor clears them together and nothing here tells them apart.
     void*             unk1B0[4];  // 1B0
     std::uint32_t     unk1D0;     // 1D0
     SearchArea4f1170* area;       // 1D8

@@ -19,7 +19,8 @@ BGSShaderParticleGeometryData::BGSShaderParticleGeometryData()
         } else if (GetParticleSettingKind(index) != 3) {
             data[index].i = 0u;
         } else {
-            // Never reached: every number below kTotal is a setting. The image has the branch.
+            // Not reached from here, because every number below kTotal is a setting. The kind helper answers for any number,
+            // and InitializeData_140248430 reports one that is no setting in the same way.
             ParticleErrStr err;
             FormatParticleErr(&err, g_particleErrFmt, index);
         }
