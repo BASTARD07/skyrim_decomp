@@ -5,11 +5,12 @@
 // 0x14daa0 EnchantmentItem::EnchantmentItem
 // Adapted bodies: none
 #include "EnchantmentItem_14daa0.h"
+#include <cstring>
 
-EnchantmentItem::EnchantmentItem() :
-    field90(-1)
+EnchantmentItem::EnchantmentItem()
 {
-    reinterpret_cast<volatile std::uint8_t*>(this)[0x1A] = 0x15;
+    std::memset(&field90, 0xFF, sizeof(field90));
+    formTypeByte = 0x15;
     field90 = -1;
     field94 = 0;
     field9c = -1;
