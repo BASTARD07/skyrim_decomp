@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; a CrashLogger PDB name).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; a CrashLogger PDB name; F3 and F4 sibling names in the resemblance credits only).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysUpdateCtlr, NiPSysUpdateCtlr::Update: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,6 +14,9 @@
 // ShouldSkipUpdate, GetBit, GetCycleType, SetCycleType, kActiveBit, kComputeScaledTimeBit, kForceUpdateBit, kCycleTypeShift, kCycleTypeMask: GUESS(low)
 // VFunc03 to VFunc24, VFunc25 to VFunc37, FlagBit, unk0C, unk10, unk12, unk34, unk48, unk50, a_rtti, a_object, a_time, a_target, a_data, a_bit, a_type, computed: GUESS(low)
 // Adapted bodies: none known.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_3.cpp:308 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231 (NiObject::IsKindOf resembles it, found by the author's similarity scan after drafting; the body was not opened and nothing was adapted from it)
 #pragma once
 
 #include <cfloat>

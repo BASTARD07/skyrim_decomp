@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; a CrashLogger PDB name).
+// Source exposure: mixed (the pinned image listing; community headers; a CrashLogger PDB name; F3 and F4 sibling names in the header's resemblance credits only).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0xfa27f0 NiPSysUpdateCtlr::Update
