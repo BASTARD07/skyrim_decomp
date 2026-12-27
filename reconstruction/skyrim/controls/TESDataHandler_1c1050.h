@@ -52,13 +52,9 @@
 // kInteriorCell, kLandContext, kNavigationContext, kNavMeshContext, kNothingRead, kOwnedFormsChunk, kPartialRecord, kReadingForms, kReadingSettings: GUESS(low)
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, shared, used, value: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
-// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator: from bscore/BSTArray_ce0a20.h, labelled there
-// ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// NiPointer, get, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0, GetSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there; BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator: from bscore/BSTArray_ce0a20.h, labelled there; ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there; NiPointer, get, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0, GetSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
