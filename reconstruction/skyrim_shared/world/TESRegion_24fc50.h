@@ -7,8 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_7_o2.cpp:191 resembles TESRegion::IsBorderRegion (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESRegion, TESRegion::ClearData, TESRegion::Load, TESRegion::InitItemImpl, TESRegion::Validate, a_mod, dataList, pointLists, worldSpace, currentWeather, emittanceColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRegionDataManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataManager::LoadRegionData, a_count, a_region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, TESRegion::NotifyWorldSpace, kBorderRegionBit: GUESS(low)
+// TESRegionDataManager::LoadRegionData, a_region: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, TESRegion::NotifyWorldSpace, kBorderRegionBit, a_count: GUESS(low)
 // TESRegionPointList::TESRegionPointList: GUESS(low)
 // a_ownsPointMemory, a_rebuild, a_size, worldSpaceID, Slot*: GUESS(low)
 // TESForm, FormID, FormType, Region, TESFile, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, isBigEndian: from skyrim_shared/forms/TESForm_180a90.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
@@ -76,7 +76,7 @@ struct NiColor
 
 class TESRegion;
 
-// Partial view: the slots before the loader are not named here.
+// Partial view: the slots before the loader only stand in place, without their names.
 class TESRegionDataManager
 {
 public:
@@ -106,8 +106,8 @@ public:
     // Whether the region is the border of its world space (a guess).
     bool IsBorderRegion() const { return ((formFlags >> kBorderRegionBit) & 1) != 0; }
 
-    // Tells the world space that it has a border region. While files are loaded it is not told, since the member may still be a form ID.
-    // The setter at 0x24f780 and the linking at 0x24f6a0 end with the same step.
+    // Tells the region's world space that it has a border region, so that the world knows of its border whenever a region gets its
+    // world space. While files are loaded it is not told, since the member may still be a form ID.
     void NotifyWorldSpace()
     {
         if (worldSpace && IsBorderRegion() && !dataHandler->loadingFiles) {

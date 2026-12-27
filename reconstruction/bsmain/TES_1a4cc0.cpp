@@ -66,7 +66,7 @@ namespace
             if (NiNode* node = a_cell->GetCell3D()) {
                 if (NiAVObject* portals = node->GetChild1a6980(kPortalLayer)) {
                     SetAppCulled(portals->unkF4, false);
-                    // The cell's node holds one node for each layer, so the portal layer's object is a NiNode too.
+                    // The portal layer's object is gone through child by child, so it is taken to be a node (a guess).
                     NiNode* portalNode = static_cast<NiNode*>(portals);
                     for (std::uint32_t i = 0; i < portalNode->childrenSize; ++i) {
                         if (NiAVObject* child = portalNode->childrenData[i]) {
@@ -111,6 +111,7 @@ void TES::Function1a4cc0(std::uint32_t a_layer, bool a_show, bool a_attachedOnly
         }
     }
     const std::int32_t interiorCount = a_attachedOnly ? 0 : g_unk2077750;
+    // Index -1 stands for the current interior cell, ahead of the buffered ones.
     for (std::int32_t i = -1; i < interiorCount; ++i) {
         if (TESObjectCELL* cell = i == -1 ? interiorCell : interiorBuffer[i]) {
             ShowCellLayer(cell, a_layer, a_show, true);

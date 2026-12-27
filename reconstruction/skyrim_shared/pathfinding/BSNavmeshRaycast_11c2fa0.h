@@ -11,7 +11,7 @@
 #include "BSNavmeshRaycast.h"
 #include "BSNavmeshRaycast_120c9e0.h"
 
-// The kind of an edge that is no ledge. guess: it only leads into another navmesh.
+// The kind of an edge that is a portal and no ledge. guess: it only leads into another navmesh.
 constexpr EDGE_EXTRA_INFO_TYPE kPortal = static_cast<EDGE_EXTRA_INFO_TYPE>(0);
 
 // The store of the edges that the ray passes; only its call operator is used here. The merged unit for 0x1241580 in unmapped/support has its body, over
@@ -61,6 +61,7 @@ public:
 };
 
 // Keeps the ray on dry land and stores the edges that it passes.
+// The general ledge test of the straight way cannot refuse here: of the special edges only portals get that far.
 class DryLandFilter11c2fa0
 {
 public:

@@ -12,7 +12,7 @@
 // Obj12586e0, Function12586e0: GUESS(low); from unmapped/support/Obj12586e0.h, labelled there
 // CheckedCopy128e660, Copy: GUESS(low); from unmapped/buffers/CheckedCopy128e660.h, labelled there
 // InlineTextShared, Reserve1268070, text1acd350, text1acfa70: GUESS(low); from unmapped/buffers/InlineTextShared.h, labelled there
-// heapSize, oldLength, newLength, used, capacity, room: GUESS(low)
+// HeapSize, TextCapacity, heapSize, oldLength, newLength, room: GUESS(low)
 #pragma once
 
 #include "../support/FreeFunction_128c100.h"
@@ -28,6 +28,11 @@ class InlineText128bd80
 {
 public:
     static constexpr unsigned __int64 kInlineCapacity = 0x82f;
+
+    // The number of bytes of the heap block; zero while the text is in place.
+    unsigned __int64 HeapSize() const { return heapCapacityEnd - heapBegin; }
+    // The number of characters that fit without another heap block.
+    unsigned __int64 TextCapacity() const { return HeapSize() ? HeapSize() - 1 : kInlineCapacity; }
 
     // Appends a_count characters of a_text, moving the text to the heap once it no longer fits in place.
     void Append(const char* a_text, unsigned __int64 a_count);  // compared: 0x128bd80

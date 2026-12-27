@@ -8,5 +8,5 @@
 // Adapted bodies: none here; the included header has the body of Insert and names its source.
 #include "BSTArray_82bd20.h"
 
-// Puts a copy of a pair at an index of a small array with room for 128 of them in place.
+// Puts a copy of a pair at an index of a small array with 2048 bytes of room in place.
 template bool BSTArray<BSTTuple<float, CombatInventoryItem*>, BSTSmallArrayHeapAllocator<2048>>::Insert(std::uint32_t, const BSTTuple<float, CombatInventoryItem*>&);

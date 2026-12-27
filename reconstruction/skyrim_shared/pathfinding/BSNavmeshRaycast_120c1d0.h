@@ -15,6 +15,6 @@
 class PathTriangleTest120c1d0
 {
 public:
-    // Whether the triangle is on the path; it looks at the next one of the path first.
+    // Whether the triangle is on the path; it looks at the next one of the path first (a guess).
     bool operator()(const BSFastNavmeshTriHandle& a_handle, const BSNavmeshTriangle& a_triangle);  // callee at 0x120de60, declared only
 };

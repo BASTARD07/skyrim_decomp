@@ -39,14 +39,13 @@ inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a
     if (a_count == 0) {
         return;
     }
-    const unsigned __int64 heapSize = heapCapacityEnd - heapBegin;
+    const unsigned __int64 heapSize = HeapSize();
     const unsigned __int64 oldLength = length;
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
+        // NOTE: original passes the size check the test that chose this branch, so here it cannot fail.
         Check128c100(this, length + a_count <= kInlineCapacity, InlineTextShared::text1acd350);
-        const unsigned __int64 used = heapCapacityEnd - heapBegin;
-        const unsigned __int64 capacity = used ? used - 1 : kInlineCapacity;
-        unsigned __int64 room = capacity - length;
+        unsigned __int64 room = TextCapacity() - length;
         if (a_count < room) {
             room = a_count;
         }
@@ -59,10 +58,10 @@ inline void InlineText128bd80::AppendText(const char* a_text, unsigned __int64 a
     InlineTextShared::Reserve1268070(this, newLength + 1, this);
     if (heapSize == 0) {
         INLINETEXT_WARN(InlineTextShared::text1acfa70);
-        CheckedCopy128e660::Copy(heapBegin, heapCapacityEnd - heapBegin, inlineText, oldLength);
+        CheckedCopy128e660::Copy(heapBegin, HeapSize(), inlineText, oldLength);
         inlineText[0] = 0;
     }
-    CheckedCopy128e660::Copy(heapBegin + oldLength, heapCapacityEnd - heapBegin - oldLength, a_text, a_count);
+    CheckedCopy128e660::Copy(heapBegin + oldLength, HeapSize() - oldLength, a_text, a_count);
     heapBegin[newLength] = 0;
     length = newLength;
 }

@@ -4,7 +4,7 @@
 // 0x1a4cc0 TES::Function1a4cc0
 // HasWater, ShowCellNode, ShowCellLayer, kLandLayer, kPortalLayer, kWaterLayer, g_waterSystem21a05e8, kText_17f4130, a_cell, a_updateCell, a_culled, a_flags, i, x, y, node, child, portals, portalNode, interior, sky, interiorCount, cell: GUESS(low)
 // ReconstructedTESWaterSystem, TESWaterSystem, Function52c540, flags: from skyrim_shared/world/TESWaterSystem_52c540.h, labelled there
-// SetAppCulled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetAppCulled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of NiAVObject::SetAppCulled there, here a free helper over the flags word
 // g_landFlags: from bsmain/TESGlobals.h, labelled there
 // TES::Function1a4cc0, a_layer, a_show, a_attachedOnly, BSFixedString, Function227120, Function2aee30, Function2bcbf0, Function2cacc0, GetCell3D, GetChild1a6980, GetSkyCell, NiAVObject, NiNode, TESObjectCELL, cellFlags, name, childrenData, childrenSize, data, g_TES, g_unk2077750, g_unk2077768, gridCells, interiorCell, worldSpace, exteriorBuffer, interiorBuffer, unk124, unkF4: from bsmain/TES_1a4170.h, labelled there
 // Adapted bodies: none

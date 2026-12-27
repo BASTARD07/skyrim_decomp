@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and CombatBehaviorTreeNodeObject2_8d4770.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h, CombatBehaviorTreeNodeObject2_8d4770.h and CombatBehaviorContextFlee_89ef40.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
 // 0x8a1230 CombatBehaviorTreeFlee::BuildTree
@@ -10,6 +10,8 @@
 // passes, flees to one of several places.
 void CombatBehaviorTreeFlee::BuildTree()
 {
+    // NOTE: the image's type names of the nodes that take StartFlee and Function89edc0 hold pointers to const members. The class
+    // is main's, whose accepted StartFlee has no const.
     CreateTree(
         TreeBuilder(kText_195ef70, CreateContextNode<CombatBehaviorContextFlee>())
             [TreeBuilder(kText_195ef80, CreateNode<CombatBehaviorRepeat>())

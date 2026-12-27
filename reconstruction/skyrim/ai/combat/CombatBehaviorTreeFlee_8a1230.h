@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and CombatBehaviorTreeNodeObject2_8d4770.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h, CombatBehaviorTreeNodeObject2_8d4770.h and CombatBehaviorContextFlee_89ef40.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
 // CombatBehaviorTreeFlee: EXE_RTTI STANDIN; a second declaration of the class of the same name in CombatBehaviorTreeRanged_912d0.h, where it has a constructor and no BuildTree
@@ -7,12 +7,11 @@
 // CombatBehaviorTreeNodeEvaluateFunction, CombatBehaviorTreeNodeObject2: from skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h and skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h, labelled there
 // CombatState::BoostConfidence: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorTree_8c4bd0, CombatBehaviorTreeHeapNode, BuildTree, CreateTree, CreateNode, CreateContextNode, TreeBuilder, ConditionalNode, MemberFunc, CombatBehaviorExpression, GetNode, CombatBehaviorTreeNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h and skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h, labelled there
-// CombatBehaviorContextFlee: EXE_RTTI STANDIN; a view of the class of the same name in CombatBehaviorContextFlee_89ef40.h, which is not included here: its StartFlee is declared without const, while the image's type names of the nodes made here hold pointers to const members. The class there also has its data members.
-// CombatBehaviorContextFlee::StartFlee: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorContextFlee::Function89edc0: GUESS(low); the merged CombatBehaviorCondition_89edc0.h declares the same address as a static function of a class guessed there
+// CombatBehaviorContextFlee, CombatBehaviorContextFlee::StartFlee, CombatBehaviorContextFlee::Function89edc0: from skyrim/ai/combat/CombatBehaviorContextFlee_89ef40.h, labelled there
 // CombatState, CombatBehaviorFaceAngle, CombatBehaviorFallbackSelector, NextChildSelector, CombatBehaviorFlee, CombatBehaviorFleeToCover, CombatBehaviorHide, CombatBehaviorParallel, CombatBehaviorRepeat, CombatBehaviorSequence, CombatBehaviorTrackTarget: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 #pragma once
 
+#include "CombatBehaviorContextFlee_89ef40.h"
 #include "CombatBehaviorSavedData.h"
 #include "CombatBehaviorTreeActionEquipmentSelector_87a740.h"
 #include "CombatBehaviorTreeNodeObject2_8d4770.h"
@@ -20,14 +19,6 @@
 
 class CombatBehaviorFleeThroughDoor;
 class CombatBehaviorFleeToAlly;
-
-// What the nodes of the flee tree share. The nodes call its checks through pointers to const members.
-class CombatBehaviorContextFlee
-{
-public:
-    bool StartFlee() const;       // callee at 0x89ef40
-    bool Function89edc0() const;  // callee at 0x89edc0
-};
 
 // The texts are defined in the image; the tree only needs their addresses.
 extern const char kText_184e274[];  // 0x184e274, the name of a node for CombatBehaviorFlee
