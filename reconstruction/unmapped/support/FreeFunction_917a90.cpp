@@ -21,7 +21,7 @@ BSContainer::ForEachResult Function917a90(const BGSConstructibleObject* a_object
         if (index != BSTArrayBase::kNoIndex) {
             ItemCount917a90& entry = a_list->entries[index];
             entry.name = name;
-            entry.count = held > 0 ? held : 0;
+            entry.count = held >= 0 ? held : 0;
             entry.expected = expected > 0 ? expected : 0;
         }
     }
