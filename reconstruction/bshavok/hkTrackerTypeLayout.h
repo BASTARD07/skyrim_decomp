@@ -85,9 +85,7 @@ struct hkTrackerArray : public hkArray<T>
     // Adds an element, which the caller fills in, and returns it.
     T& ExpandOne()
     {
-        if (this->_size == (this->_capacityAndFlags & hkArrayUtil::kCapacityMask)) {
-            hkArrayUtil::_reserveMore(g_havokHeap20bce08, this, sizeof(T));
-        }
+        ReserveOne();
         T* const added = this->_data + this->_size;
         ++this->_size;
         return *added;

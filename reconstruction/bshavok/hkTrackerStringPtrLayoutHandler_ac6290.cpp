@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkTrackerStringPtrLayoutHandler_ac6290.h"
 
-// A text that belongs to its pointer is one block of characters. It begins at the start of the memory block, which may lie
+// A text that belongs to its pointer is one block of characters. guess: it begins at the start of the memory block, which may lie
 // before the text, and ends with the closing zero.
 void hkTrackerStringPtrLayoutHandler::AppendBlocks(const hkTrackerTypeLayout& a_layout, hkTrackerLayoutCalculator& a_calculator, void* a_tracker, const void* a_object, hkTrackerArray<hkTrackerBlock>& a_blocks)
 {
