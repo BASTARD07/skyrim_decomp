@@ -10,7 +10,7 @@
 // regionDataList, lastScaleResult, ownsPointMemory, minimums, maximums, distanceInsideAtMax, count, TESRegionData, TESRegionPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk4C: GUESS(low)
 // TESRegionDataManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionDataManager::LoadRegionData, TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, kBorderRegionBit: GUESS(low)
+// TESRegionDataManager::LoadRegionData, TESRegionPointList::LoadPoints, TESRegionPointList::SetCount, TESRegionPointList::ValidateOutline, TESRegion::IsBorderRegion, TESRegion::SetWorldSpace, a_worldSpace, kBorderRegionBit: GUESS(low)
 // TESRegionPointList::TESRegionPointList: GUESS(low)
 // a_ownsPointMemory, a_count, a_rebuild, a_region, a_size, Slot*: GUESS(low)
 // TESForm, FormID, FormType, Region: from skyrim_shared/forms/TESForm_180a90.h, labelled there
@@ -102,8 +102,17 @@ public:
     void InitItemImpl() override;       // 13
     virtual bool Validate();            // 3B
 
-    // Whether the region is the border of its world space.
+    // Whether the region is the border of its world space (a guess).
     bool IsBorderRegion() const { return ((formFlags >> kBorderRegionBit) & 1) != 0; }
+
+    // Sets the world space; outside the loading of files it is told at once that it has a border region (a guess).
+    void SetWorldSpace(TESWorldSpace* a_worldSpace)
+    {
+        worldSpace = a_worldSpace;
+        if (worldSpace && IsBorderRegion() && !dataHandler->loadingFiles) {
+            worldSpace->Function30dc50(true);
+        }
+    }
 
     TESRegionDataList*                 dataList;        // 20
     BSSimpleList<TESRegionPointList*>* pointLists;      // 28

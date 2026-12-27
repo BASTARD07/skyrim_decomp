@@ -15,7 +15,7 @@
 // RemovePointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // current, previous, moved: GUESS(low)
 // pointList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// RegionChunk, kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are the values the compared function tests
+// kDataHeader, kDataObjects, kScripts, kEditorID, kPoints, kObjectBounds, kDataSounds, kPointCount, kDataIncidental, kWorldSpace, kDataGrass, kDataLandscape, kDataImage, kDataMusic, kDataMap, kDataTitle, kDataAmbience, kDataWeather, invalid: GUESS(low); the numbers are the values the compared function tests
 // AutoMemContext, AutoScrapBuffer, ByteOrder, kFormTextContext, kEditorIDReadLimit, dataHandler: from the included bscore headers, forms/TESFile_262b20.h and skyrim/controls/TESDataHandler.h, labelled there
 #include "TESRegion_24fc50.h"
 
@@ -24,27 +24,24 @@
 #include "../../bscore/ByteOrder.h"
 
 // The parts of a region record.
-enum RegionChunk : std::int32_t
-{
-    kDataHeader = 0x41534452,
-    kDataObjects = 0x424F4452,
-    kScripts = 0x44414D56,
-    kEditorID = 0x44494445,
-    kPoints = 0x444C5052,
-    kObjectBounds = 0x444E424F,
-    kDataSounds = 0x44534452,
-    kPointCount = 0x494C5052,
-    kDataIncidental = 0x4A4F4452,
-    kWorldSpace = 0x4D414E57,
-    kDataGrass = 0x53474452,
-    kDataLandscape = 0x4E4C4452,
-    kDataImage = 0x4E4F4349,
-    kDataMusic = 0x4F4D4452,
-    kDataMap = 0x504D4452,
-    kDataTitle = 0x54414452,
-    kDataAmbience = 0x544F4452,
-    kDataWeather = 0x54574452
-};
+constexpr std::int32_t kDataHeader = 0x41534452;  // four letters, first one lowest
+constexpr std::int32_t kDataObjects = 0x424F4452;  // four letters, first one lowest
+constexpr std::int32_t kScripts = 0x44414D56;  // four letters, first one lowest
+constexpr std::int32_t kEditorID = 0x44494445;  // four letters, first one lowest
+constexpr std::int32_t kPoints = 0x444C5052;  // four letters, first one lowest
+constexpr std::int32_t kObjectBounds = 0x444E424F;  // four letters, first one lowest
+constexpr std::int32_t kDataSounds = 0x44534452;  // four letters, first one lowest
+constexpr std::int32_t kPointCount = 0x494C5052;  // four letters, first one lowest
+constexpr std::int32_t kDataIncidental = 0x4A4F4452;  // four letters, first one lowest
+constexpr std::int32_t kWorldSpace = 0x4D414E57;  // four letters, first one lowest
+constexpr std::int32_t kDataGrass = 0x53474452;  // four letters, first one lowest
+constexpr std::int32_t kDataLandscape = 0x4E4C4452;  // four letters, first one lowest
+constexpr std::int32_t kDataImage = 0x4E4F4349;  // four letters, first one lowest
+constexpr std::int32_t kDataMusic = 0x4F4D4452;  // four letters, first one lowest
+constexpr std::int32_t kDataMap = 0x504D4452;  // four letters, first one lowest
+constexpr std::int32_t kDataTitle = 0x54414452;  // four letters, first one lowest
+constexpr std::int32_t kDataAmbience = 0x544F4452;  // four letters, first one lowest
+constexpr std::int32_t kDataWeather = 0x54574452;  // four letters, first one lowest
 
 // Frees the data list and every outline of the region.
 TESRegion::~TESRegion()
@@ -146,11 +143,8 @@ bool TESRegion::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(worldID);
             }
-            // NOTE: original keeps the form ID in the pointer member; guess: InitItemImpl looks the form up later
-            worldSpace = reinterpret_cast<TESWorldSpace*>(worldID);
-            if (worldSpace && IsBorderRegion() && !dataHandler->loadingFiles) {
-                worldSpace->Function30dc50(true);
-            }
+            // The form ID stands in for the world space until the forms are linked (a guess).
+            SetWorldSpace(reinterpret_cast<TESWorldSpace*>(static_cast<std::uintptr_t>(worldID)));
             break;
         }
         case kDataHeader:

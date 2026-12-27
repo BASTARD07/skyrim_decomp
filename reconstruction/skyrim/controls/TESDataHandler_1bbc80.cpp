@@ -8,7 +8,7 @@
 // Adapted bodies: TESDataHandler::UnloadCell, from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104).
 #include "TESDataHandler_1bbc80.h"
 
-// Unloads a cell: detaches it from the process lists, releases its arrays, land and grass, and tells its world space.
+// Unloads a cell: takes its temporary effects out of the process lists, releases its arrays, land and grass, and tells its world space.
 void TESDataHandler::UnloadCell(TESObjectCELL* a_cell)
 {
     if (!a_cell || a_cell->IsDeleted()) {

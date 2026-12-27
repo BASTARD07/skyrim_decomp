@@ -49,9 +49,9 @@ void MenuTopicManager::AdvanceToNextLine()
 
         Dialogue* const last = lastSelectedDialogue;
         if (last && !advanceInProgress) {
-            TESTopicInfo* const topicInfo = last->parentTopicInfo;
-            DialogueResponse*   response;
-            if (last->currentResponse && (response = last->currentResponse->GetItem()) != nullptr) {
+            TESTopicInfo* const     topicInfo = last->parentTopicInfo;
+            DialogueResponse* const response = last->currentResponse ? last->currentResponse->GetItem() : nullptr;
+            if (response) {
                 currentTopicInfo = topicInfo;
                 ref->UpdateInDialogue(response, false);
             } else if (topicInfo && topicInfo->EndsRunningScene()) {
