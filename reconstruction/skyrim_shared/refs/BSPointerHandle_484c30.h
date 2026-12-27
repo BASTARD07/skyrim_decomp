@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the FNV sibling; the Fallout 3 sibling; the FO4 sibling; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; taken from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/HandleManager18ff80.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of skyrim_shared/refs/BSPointerHandleLookup.h, declared again because the counted base that header brings writes its release in another way, which gives the function compared here other registers
+// NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of skyrim_shared/refs/BSPointerHandleLookup.h, declared again because the counted base that header brings writes its release in another way
 // BSHandleRefObject: declared and labelled in unmapped/support/BSHandleRefObject_194050.h, whose release is written as in the community source: the count after an atomic decrement
 // NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out: STANDIN GUESS(low)
 // BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
@@ -25,6 +25,8 @@
 
 #include "../../unmapped/support/BSHandleRefObject_194050.h"
 
+// This handle header stands beside the shared one because the shared counted base writes its release in another way
+// than the community source, which BSHandleRefObject_194050.h follows.
 struct HandleEntry
 {
     std::uint32_t      flags;  // 00
@@ -113,9 +115,6 @@ public:
 };
 
 // Points the output at the object the handle names, or at nothing when the handle is empty or stale.
-// The body follows the listings of the lookups but is not compared: its register choice and block order
-// differ. The managers below keep it visible so the compiler sees that the output's address is not kept,
-// which the callers' code shows (they keep the pointer in a register across later calls and stores).
 class BSPointerHandleLookup
 {
 public:
