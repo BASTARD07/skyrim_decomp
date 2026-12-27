@@ -5,7 +5,7 @@
 // 0x466c20 BGSProcedureEscort::InitFollowers
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_f_o2.cpp:8
 // Adapted bodies: BGSProcedureEscort::InitFollowers and ActorHandleArray::Find, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// leader, state, process, running, execState, target, count, minData, minRadius, maxData, maxRadius, remaining, preferred, context, list, iter, end, targetHandle, followerRef, follower, destination, ride, kRadiusMargin, ReferencePointer: GUESS(low); names chosen here
+// leader, state, process, running, execState, target, count, minData, minRadius, maxData, maxRadius, remaining, preferred, context, context2, list, iter, end, targetHandle, followerRef, follower, destination, ride, kRadiusMargin, ReferencePointer: GUESS(low); names chosen here
 #include "BGSProcedureEscort_466c20.h"
 
 // How much wider than the place's own radius the outer distance is when the package gives none.
@@ -43,7 +43,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext& a_context) const
     BGSPackageDataFloat* maxData = parameters.GetParamAs<BGSPackageDataFloat>(5, a_context.rParams.pDataList);
     const float maxRadius = maxData ? maxData->fValue : execState->pDestination->GetAllowedRadius() + kRadiusMargin;
     std::int32_t remaining = (count ? count->iValue : 1) - execState->EscortedActorsA.size;
-    TargetHandle preferred;
+    BSPointerHandle<TESObjectREFR> preferred;
     preferred.handle = g_invalidHandle219e55c;
     AITargetContext context(*leader, a_context.rParams.pQuest);
     ObjectListIterInterface* list = target->GetIterInterface();
@@ -51,7 +51,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext& a_context) const
         ObjectListIterInterface::Iterator iter = list->Begin();
         ObjectListIterInterface::ConstIterator end = list->End();
         for (; iter.pItem != end.pItem && remaining > 0; ++iter.pItem) {
-            TargetHandle targetHandle = iter.pItem->GetRefOrContainer(context);
+            BSPointerHandle<TESObjectREFR> targetHandle = iter.pItem->GetRefOrContainer(context);
             ReferencePointer followerRef(targetHandle);
             if (followerRef) {
                 Actor* follower = followerRef->AsActor();
@@ -67,7 +67,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext& a_context) const
                             parameters.GetParamAs<IPackageDataAIWorldLocationHandle>(2, a_context.rParams.pDataList);
                         BGSPackageDataBool* ride = parameters.GetParamAs<BGSPackageDataBool>(6, a_context.rParams.pDataList);
                         sub_1404055A0(follower, leader, destination, running, minRadius, maxRadius, ride ? ride->GetValue() : false);
-                        // NOTE: original records the player's handle, or else the first follower's, and never reads it.
+                        // NOTE: original records the player's handle, or else the first follower's; it only decides its own next value.
                         if (preferred.handle == g_invalidHandle219e55c) {
                             preferred = targetHandle;
                         }
@@ -76,13 +76,14 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext& a_context) const
             }
         }
     } else {
+        // NOTE: original builds a second context from the same values for the single reference.
         AITargetContext context2(*leader, a_context.rParams.pQuest);
-        TargetHandle targetHandle = target->GetRefOrContainer(context2);
+        BSPointerHandle<TESObjectREFR> targetHandle = target->GetRefOrContainer(context2);
         ReferencePointer followerRef(targetHandle);
         Actor* follower = followerRef ? followerRef->AsActor() : nullptr;
         if (follower) {
             Function467e70(execState->EscortedActorsA, follower->GetActorHandle());
-            process->SetTarget(leader, targetHandle);
+            process->SetTarget(leader, BSPointerHandle<Actor>{ targetHandle.handle });
             if (follower == g_actor31df300) {
                 process->SetEscortingPlayer(true);
             }

@@ -9,7 +9,7 @@
 // GetAllowedRadius: GUESS(low); name chosen here
 // BGSProcedureEscort::sub_1404055A0, Function467e70: GUESS(low); the names the merged units for these addresses give
 // found, i, a_handle, a_array, a_context, a_follower, a_leader, a_destination, a_running, a_minRadius, a_maxRadius, a_ride, unk<offset>, Slot<number>: GUESS(low); names chosen here
-// ParameterArray, IPackageData, IAITarget, IPackageDataAIWorldLocationHandle, TargetHandle, AITargetContext, BGSPackageDataBool, BGSProcessContext: from skyrim/ai/BGSProcedureSay_482fb0.h, labelled there
+// ParameterArray, IPackageData, IAITarget, IPackageDataAIWorldLocationHandle, AITargetContext, BGSPackageDataBool, BGSProcessContext: from skyrim/ai/BGSProcedureSay_482fb0.h, labelled there
 // TESObjectREFR, Actor, ActorProcess, g_player3230778, g_invalidHandle219e55c, g_actor31df300: from skyrim_shared/refs/TESObjectREFR_2e0660.h, labelled there
 // AIProcess::SetTarget (ActorProcess::SetTarget here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
@@ -89,6 +89,8 @@ public:
 };
 
 // The handles of the actors that are being escorted.
+// The merged array of BGSProcedureEscortExecState.h is searched for an actor's handle; this search takes the
+// handle of whatever reference the package's target gives, so the array is declared here.
 struct ActorHandleArray
 {
     static constexpr std::uint32_t kNotFound = 0xFFFFFFFF;

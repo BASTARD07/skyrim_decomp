@@ -5,14 +5,14 @@
 // 0x47b840 BGSProcedurePatrol::ProcessStaticPath
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_f4.cpp:10
 // Adapted bodies: BGSProcedurePatrol::ProcessStaticPath and InSameSpace, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// state, actor, request, mover, data, start, refs, points, path, addToArray, cellA, cellB, spaceB, index, kMovementSpeed, ReferencePointer, repeatable: GUESS(low); names chosen here
+// state, actor, needsPath, request, mover, data, start, refs, points, path, addToArray, cellA, cellB, spaceB, index, kSlowSpeedIndex, ReferencePointer, repeatable: GUESS(low); names chosen here
 #include "BGSProcedurePatrol_47b840.h"
 
 // Holds a reference found by its handle for as long as it is looked at.
 using ReferencePointer = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
-// The speed the actor is set to after the path has been looked at.
-constexpr std::uint32_t kMovementSpeed = 0x41;
+// The speed index of a slow walk, set after the path has been looked at.
+constexpr std::uint32_t kSlowSpeedIndex = 65;
 
 // Whether two references are in the same interior, or outdoors in the same world.
 inline bool InSameSpace(TESObjectREFR* apA, TESObjectREFR* apB)
@@ -65,7 +65,11 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
     BGSProcedurePatrolExecState& state = static_cast<BGSProcedurePatrolExecState&>(arContext.rExecState);
     BSTSmartPointer<BSPathingRequest> request;
     actor->GetPathingRequest6a5bc0(request);
-    if (!request || request.get() != state.pathRequest.ptr || (actor->IsPathingComplete() && RestartPatrol(arContext, state))) {
+    bool needsPath = !request || request.get() != state.pathRequest.ptr;
+    if (!needsPath && actor->IsPathingComplete()) {
+        needsPath = RestartPatrol(arContext, state);
+    }
+    if (needsPath) {
         if (state.patrolData->eState == kInit) {
             if (ActorMover* mover = actor->GetActorMover()) {
                 InitExecState(arContext);
@@ -92,6 +96,6 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
         }
     }
     if (actor->currentProcess) {
-        actor->currentProcess->SetMovementSpeed(actor, kMovementSpeed, true);
+        actor->currentProcess->SetMovementSpeed(actor, kSlowSpeedIndex, true);
     }
 }

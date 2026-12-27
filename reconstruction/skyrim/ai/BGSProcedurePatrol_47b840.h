@@ -17,6 +17,7 @@
 // location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingCell, BSPathingLocation: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/pathfinding/BSPathingNode.h
 // BGSProcedurePatrol::InitExecState, PatrolStage, eState, kInit, kStartTravel, kTraveling, kAtReference, ActorMover::SetStaticPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IProcedureTreeExecState::bDone (BGSProcedurePatrolExecState::bDone here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmeshInfo: GUESS(low); the class is only named here, as the type of navMeshInfo
 #pragma once
 
 #include <cstddef>
@@ -124,7 +125,7 @@ class PatrolActorPackageData
 public:
     bool QHasPatrolPoints() const;  // external: 0x7bc510
 
-    std::uint8_t                              unk00[0x8];     // 00
+    virtual ~PatrolActorPackageData();                        // 00
     PatrolStage                               eState;         // 08
     std::uint8_t                              unk0C[0xC];     // 0C
     BSTArray<BSPointerHandle<TESObjectREFR>>  kPatrolPoints;  // 18

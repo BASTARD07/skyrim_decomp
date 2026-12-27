@@ -9,8 +9,9 @@
 #include "Script_3566d0.h"
 
 // Known as GameFunc__handler::SayTo_1402F97A0 in the PDB names; the name here is the sibling's.
-// The command that makes the reference say a topic to an actor: a near and able speaker greets the actor, any
-// other speaker runs the topic's answer at once, and a reference that is no actor speaks it as a sound.
+// The command that makes the reference say a topic to an actor. A near and able speaking actor greets the one it
+// was given, any other speaking actor runs the topic's answer at once, and a reference that is no actor, or a
+// command without a target, speaks the topic as a sound.
 bool Script::SayToFunction(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                            TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
                            std::uint32_t& a_opcodeOffsetPtr)
@@ -55,7 +56,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_sc
                 }
             }
         } else if (a_thisObj->Get3D2()) {
-            // NOTE: original has these lines for a speaker that is no actor in both this function and TESObjectREFR::SayForceGoodbyeGreetingToPlayer.
+            // NOTE: original has these lines both here and in TESObjectREFR::SayForceGoodbyeGreetingToPlayer.
             a_thisObj->Function300c60(topic);
             if (DialogueItem* item = topic->CreateDialogueItem(a_thisObj, nullptr, nullptr, nullptr, nullptr)) {
                 a_thisObj->Function300c30(item);

@@ -11,7 +11,7 @@
 // ActorState::SetSitSleepState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::IsInSittingSleepingState, ActorProcess, ActorProcess::CreateFollownoEscort, ActorProcess::ProcessGreet, Actor::GetCurrentProcessType, Actor::GetProcessLevel, Actor::GetActorHandle, ActorProcess::Function6fe7c0, ActorProcess::Function6fe6b0, ActorProcess::SetTarget, g_actor31df300, ExtraDataList::Function16e090, ExtraDataList::Function16e0c0, CreateRefHandle17e4b0, g_invalidHandle219e55c, g_subtitleManager21a05b0, g_player3230778, g_playerHandle3230774: GUESS(low); names as in the merged units for these addresses
 // TESObjectREFR::Function1e5f10, TESObjectREFR::Function300c30, TESObjectREFR::Function300c60, ActorProcess::Function6f4030, SubtitleManager::Function983e80: GUESS(low); placeholders after the addresses
-// ActorState::StateSlot<number>, DialogueItem::topicInfo, TESObjectREFR::IsUnreferenced, GetStoredHandle, RunResults, RunAtOnce, CanGreet, Function6f3e70, a_process, BSExtraData, writerThread, lock, a_reference, a_outHandle, handle, TESForm::kActorType, TESForm::unk08, Actor::kGreetingForced, TESObjectREFR::AsActor, a_topic, a_forceSubtitle, a_actor, a_speaker, a_target, a_info, a_topicInfo, a_stop, a_queue, a_sayCallback, a_keepSeat, a_force, a_item, a_type, a_parent, a_list, a_sound, a_includeProtected, a_flag, a_subtitle, a_rhs, unk<offset>, Slot<number>: GUESS(low); names chosen here
+// ActorState::StateSlot<number>, DialogueItem::topicInfo, TESObjectREFR::IsUnreferenced, GetStoredHandle, RunResults, RunAtOnce, CanGreet, Function6f3e70, a_process, BSExtraData, writerThread, lock, a_reference, a_outHandle, handle, TESForm::kActorType, TESForm::unk08, TESObjectREFR::AsActor, a_topic, a_forceSubtitle, a_actor, a_speaker, a_target, a_info, a_topicInfo, a_stop, a_queue, a_sayCallback, a_keepSeat, a_force, a_item, a_type, a_parent, a_list, a_sound, a_includeProtected, a_flag, a_subtitle, a_rhs, unk<offset>, Slot<number>: GUESS(low); names chosen here
 // TESObjectCELL, TESObjectCELL::cellFlags, TESWorldSpace, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMover, BSPathingRequest, BSTSmartPointer, ActorProcess::SetMovementSpeed, Actor::IsPathingComplete, Actor::GetPathingRequest6a5bc0, TESObjectCELL::kInterior, a_speedIdx, a_request: GUESS(low); names as in the merged units for these addresses, else chosen here
 // BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -30,6 +30,7 @@
 // TESObjectCELL::IsInterior: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectRefHandle::handle: GUESS(low); name as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // Actor::GetEssential: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as in the merged skyrim_shared/actors/Character_674000.h
+// Actor::kSoundFileDone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -39,7 +40,6 @@
 
 class Actor;
 class BSFixedString;
-struct TargetHandle;
 class TESPackage;
 class ActorMover;
 class BSPathingRequest;
@@ -346,10 +346,12 @@ public:
     void CreateFollownoEscort(Actor* a_actor, bool a_keepSeat, bool a_force);  // external: 0x6f3370
     // external: 0x6e9d90
     bool ProcessGreet(Actor* a_actor, TESTopic* a_topic, TESTopicInfo* a_topicInfo, bool a_forceSubtitle, bool a_stop, bool a_queue, bool a_sayCallback);
-    const BSFixedString& Function6f4030() const;  // external: 0x6f4030
+    const char* Function6f4030() const;  // external: 0x6f4030
     TESPackage* GetPackageThatIsRunning();                       // external: 0x6e9a80
     void SetEscortingPlayer(bool a_flag);                        // external: 0x6e97a0
-    void SetTarget(Actor* a_actor, TargetHandle a_target);       // external: 0x6e9750
+    // The merged ActorProcess_3ac6e0.h takes the handle of an actor here, the merged ActorProcess_6e9330.h the handle of any
+    // reference; skyrim/ai/AIProcess_6ed650.h follows the second one. A handle is the same number in both.
+    void SetTarget(Actor* a_actor, const BSPointerHandle<Actor>& a_target);   // external: 0x6e9750
     void SetMovementSpeed(Actor* a_actor, std::uint32_t a_speedIdx, bool a_flag);  // external: 0x6f5b00
     void ClearLipAnim(Actor* a_actor);                                        // external: 0x6f6130
     void Function6fe7c0(bool a_flag);                                         // external: 0x6fe7c0
@@ -442,7 +444,7 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState
 {
 public:
-    static constexpr std::uint32_t kGreetingForced = 1u << 7;
+    static constexpr std::uint32_t kSoundFileDone = 1u << 7;
 
     virtual void Slot9A();
     virtual void Slot9B();
@@ -548,7 +550,7 @@ class SubtitleManager
 public:
     static SubtitleManager* GetSingleton();
 
-    void Function983e80(TESObjectREFR* a_speaker, const BSFixedString& a_subtitle, bool a_flag);  // external: 0x983e80
+    void Function983e80(TESObjectREFR* a_speaker, const char* a_subtitle, bool a_flag);  // external: 0x983e80
 };
 
 extern SubtitleManager*               g_subtitleManager21a05b0;  // external: 0x21a05b0

@@ -129,6 +129,7 @@ namespace
 
     // Brings an angle into the range of half a turn to either side.
     // NOTE: original: an angle above half a turn comes back mirrored (a turn less the angle). Its caller uses only the size.
+    // NOTE: original: the test for an angle that is not zero has no effect; zero would come back unchanged without it as well.
     inline float NormalizeAngle(float afAngle)
     {
         if (afAngle != 0.0f) {
@@ -232,7 +233,8 @@ namespace
         return iCount;
     }
 
-    // Gives a node of a list another item; as when an item is added, an empty one is not stored.
+    // Gives a node of a list another item. It stands for the list's own way of storing one, which leaves an empty item out, as BSSimpleList::AddHead does.
+    // NOTE: original: the test has no effect here, because ComesAfter has already used both items.
     template <class T>
     inline void SetItem(BSSimpleList<T>& arNode, const T& aItem)
     {

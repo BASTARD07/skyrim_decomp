@@ -16,6 +16,8 @@
 
 #include "bhkRigidBody.h"
 
+// Moves bytes to a place that may overlap the old one: the function only calls the runtime library's memmove. The merged
+// Owneraa5f80.cpp reads the same function as a comparison of texts.
 void MoveMemoryBlock(void* a_to, const void* a_from, std::int32_t a_numBytes);  // external: 0xaa5f80
 
 // What the solver needs for a constraint, or for all constraints of an owner together.

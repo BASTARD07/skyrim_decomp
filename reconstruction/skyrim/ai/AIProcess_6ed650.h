@@ -8,7 +8,7 @@
 // Actor, InitiateAvoidPackage, BuildRequest, SetPathfindingGoal, RequestRotate, nMoveMode, pCurrentProcess, PlayerCharacter, IsSleepingorResting, InterruptSleep: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESPackage, IsActorAtLocation, GetLocationCoord, GetLocationRadius, GetPackageRadiusActorToRefTarget, GetPackageRadiusActorToLocation, pPackLoc, pPackTarg, PTYPE, PackageTarget, GetTargType, PACK_TARG_TYPE, PACK_TARG_TYPE_REF, PACK_TARG_TYPE_ALIAS, PackageLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESDataHandler, EnumReferencesCloseToPoint, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IsActorAtRefTarget, ActivateRef, headTrackTarget, headTracked, IsDeleted, GetSitSleepState, GetParentCell, GetWaterHeight, GetFloat, TESDataHandler::GetSingleton, PackageLocation::kInCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsActorAtRefTarget, ActivateRef, headTrackTarget, headTracked, IsDeleted, GetSitSleepState, GetParentCell, GetWaterHeight, GetFloat, TESDataHandler::GetSingleton, PackageLocation::kInCell, CombatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathToReference, TESObjectREFR::GetDistanceBetweenSquared, GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // PTYPE_ESCORT, PTYPE_EAT, PTYPE_AMBUSH: GUESS(low); after kEscort, kEat and kAmbush of PACKAGE_PROCEDURE_TYPE, which have the same values in CommonLibSSE-NG
 // SetTarget, ClearRunOncePackage, hourLastProcessed, dateLastProcessed, cachedValues, CachedValues, Setting: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -52,6 +52,7 @@ class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSPathingCell;
 class BSPathingLockData;
+class CombatGroup;
 class IMovementParameters;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -375,7 +376,7 @@ public:
     void SetTargeted(bool abTargeted);     // external: 0x2e4920
     TESWorldSpace* GetWorldSpace() const;  // external: 0x2f3e00
     float GetWaterHeight() const;          // external: 0x2f5860
-    TESForm* GetOwner() const;             // external: 0x300440
+    TESForm* GetOwner();                   // external: 0x300440
     // Lets an actor use this reference, or take a number of objects from it.
     bool ActivateRef(TESObjectREFR* apActivator, std::uint8_t auiArg2, TESBoundObject* apObject, std::int32_t aiCount, bool abDefaultProcessingOnly);  // external: 0x2f11b0
     float GetDistanceBetweenSquared(const TESObjectREFR* apRef, bool abIgnoreDisabled, bool abIgnoreWorldspace) const;  // external: 0x2f41e0
@@ -406,8 +407,9 @@ class Actor : public TESObjectREFR
 public:
     std::int32_t GetCurrentProcessType() const;                                                                   // external: 0x675520
     bool InitiateAvoidPackage(TESObjectREFR* apRef, float afTimeToExpire);                                        // external: 0x6809a0
+    // Tells whether a path is being looked for. The merged unit declares no result, but ProcessActivate_Low goes by it.
     bool PathToReference(TESObjectREFR* apReference, float afTargetRadius, BSPathingAvoidNodeArray* apAvoidNodes);  // external: 0x6a58b0
-    bool PathToReference(TESObjectREFR* apReference, float afTargetRadius, float afAngleTolerance, BSPathingAvoidNodeArray* apAvoidNodes);  // external: 0x6a5a40
+    void PathToReference(TESObjectREFR* apReference, float afTargetRadius, float afAngleTolerance, BSPathingAvoidNodeArray* apAvoidNodes);  // external: 0x6a5a40
     bool RequestRotate(float afTargetAngle, float afAngleTolerance);                                              // external: 0x6a5cc0
     bool IsPathing() const;                                                                                       // external: 0x6a6980
     bool DidPathingFail() const;                                                                                  // external: 0x6a69e0
@@ -534,7 +536,8 @@ static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 class ObjectstoAcquire
 {
 public:
-    // The sibling gives this class a destructor of its own; no member that is known here needs releasing.
+    // Stands for the destructor of the handle in hRef, which the shared BSPointerHandle lacks; the merged bssystem/QueuedReference_194050.h and
+    // skyrim/ai/AIProcess_6ff0a0.h declare it, empty as here. The game releases no other member when it deletes such an object.
     ~ObjectstoAcquire() {}
 
     BSPointerHandle<TESObjectREFR> hRef;  // 00
@@ -605,15 +608,19 @@ static_assert(offsetof(HighProcessData, pAvoidAreas) == 0x208, "HighProcessData:
 class AIProcess
 {
 public:
+    // Takes the handle of any reference, as the merged ActorProcess_6e9330.h does; the merged ActorProcess_3ac6e0.h has the handle of an actor.
     void SetTarget(Actor* apActor, const BSPointerHandle<TESObjectREFR>& arTarget);  // external: 0x6e9750
     TESPackage* GetPackageThatIsRunning();                                           // external: 0x6e9a80
     void AddToProcedureIndexRunning(Actor* apActor, std::int32_t aiDelta);           // external: 0x6e9b70
-    void EnterCombat(Actor* apActor, Actor* apTarget, Actor* apOther);               // external: 0x6f5520
+    // Starts a fight with an actor or, when none is given, with a combat group. Merged headers declare a number or a flag as the last parameter, because their
+    // callers pass zero; the caller at 0x71e380 passes the combat group of an actor there and goes by the result.
+    bool EnterCombat(Actor* apActor, Actor* apTarget, CombatGroup* apGroup);         // external: 0x6f5520
     // Works out how fast an actor walks for the distance that is left.
     std::uint32_t ComputeSpeedIndex(Actor* apActor, float afDistanceSq, float afShortDistSq, float afLongDistSq, bool abAlarmCombat, bool abPureTravel);  // external: 0x6f59a0
     void SetMovementSpeed(Actor* apActor, std::uint32_t auiSpeedIndex, bool abCheckAlwaysRun);  // external: 0x6f5b00
     bool SetTargetForPackage(Actor* apActor);                                        // external: 0x7200b0
     void ClearTarget_MiddleHigh();                                                   // external: 0x720580
+    // Its callers pass the actor, as in the merged skyrim/ai/Actor.h; the function does not read it, so its own merged unit has no parameter.
     void ClearRunOncePackage(Actor* apActor);                                        // external: 0x722000
 
     // Makes an actor walk out of an area around a point and stay away from it for a while.

@@ -19,6 +19,8 @@ struct hkContactPoint
     Vector4b670d0 separatingNormal;  // 10
 };
 
+// Partial view of a rigid body. The merged bhkRigidBody.h has the whole class; the two members of the motion that are read
+// here are declared in the vector type that this function computes with.
 class hkpRigidBody
 {
 public:

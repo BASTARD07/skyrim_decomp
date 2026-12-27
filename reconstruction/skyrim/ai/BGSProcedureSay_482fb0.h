@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureSay, BGSProcedureSay::Process, BGSPackageDataTopic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESTopicInfo, TESTopicInfo::parentTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IPackageData, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle, IAITarget, IAITarget::GetRefOrContainer, IAITarget::GetIterInterface, AITargetContext, rUser, pQuest, BGSPackageDataBool, BGSPackageDataBool::GetValue, ParameterArray, ParameterArray::GetParam, ParametersA, bPointerMode, BGSProcessContext, BGSProcessContext::SetNodeSucceeded, BGSProcessContext::SetNodeFailed, BGSProcessParams, pActor, pDataList, BGSPackageDataList, TESQuest, rParams, rExecState: GUESS(low); names as in the merged units for these addresses and classes
-// TargetHandle, BGSPackageDataTopic::Function454530, ParameterArray::GetParamAs, ObjectListIterInterface, BGSProcedureSayExecState, BGSProcedureSayExecState::started, parameters, BoolParam, a_context, a_index, a_list, a_speaker, a_target, a_dispositionFailure, a_default, a_user, a_quest, a_rhs, flags, unk<offset>, Slot<number>: GUESS(low); names chosen here
+// IPackageData, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle, IAITarget, IAITarget::GetRefOrContainer, IAITarget::GetIterInterface, AITargetContext, rUser, pQuest, BGSPackageDataBool, BGSPackageDataBool::GetValue, ParameterArray, ParameterArray::GetParam, ParametersA, bPointerMode, BGSProcessContext, BGSProcessContext::SetNodeSucceeded, BGSProcessContext::SetNodeFailed, BGSProcessParams, pActor, pDataList, BGSPackageDataList, TESQuest, rParams, rExecState, IProcedure, BGSProcedureBase, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B: GUESS(low); names as in the merged units for these addresses and classes
+// BGSPackageDataTopic::Function454530, ParameterArray::GetParamAs, ObjectListIterInterface, BGSProcedureSayExecState, BGSProcedureSayExecState::started, parameters, BoolParam, a_context, a_index, a_list, a_speaker, a_target, a_dispositionFailure, a_default, a_user, a_quest, flags, unk<offset>, Slot<number>: GUESS(low); names chosen here
 // IProcedureTreeExecState: from skyrim/ai/IProcedureTreeExecState.h, labelled there
 // TESForm, TESObjectREFR, Actor, ActorProcess, TESTopic, DialogueItem, GetStoredHandle, RunAtOnce, CanGreet, Function6f3e70: from skyrim_shared/refs/TESObjectREFR_2e0660.h, labelled there
 #pragma once
@@ -56,13 +56,6 @@ public:
     const TESQuest* pQuest;  // 08
 };
 
-// The handle of a target's reference.
-struct TargetHandle : public BSPointerHandle<TESObjectREFR>
-{
-    TargetHandle() {}
-    TargetHandle(const TargetHandle& a_rhs) { handle = a_rhs.handle; }
-};
-
 class ObjectListIterInterface;
 
 // A place that a package can name.
@@ -83,7 +76,7 @@ class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public 
 class IAITarget : public IPackageDataAIWorldLocationHandle
 {
 public:
-    virtual TargetHandle             GetRefOrContainer(AITargetContext& a_context) const;  // 04
+    virtual BSPointerHandle<TESObjectREFR> GetRefOrContainer(AITargetContext& a_context) const;  // 04
     virtual void                     Slot05();
     virtual void                     Slot06();
     virtual void                     Slot07();
@@ -139,13 +132,35 @@ public:
     IProcedureTreeExecState& rExecState;  // 08
 };
 
-// The procedure that has the actor say a topic.
-class BGSProcedureSay
+// What every package procedure answers to.
+class IProcedure
 {
 public:
-    virtual ~BGSProcedureSay();  // 00
+    virtual ~IProcedure();  // 00
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Process(BGSProcessContext& a_context) const;  // 0C
+};
 
-    void Process(BGSProcessContext& a_context) const;
+// The base of the procedures that a package tree runs.
+class BGSProcedureBase : public IProcedure
+{
+};
+
+// The procedure that has the actor say a topic.
+class BGSProcedureSay : public BGSProcedureBase
+{
+public:
+    void Process(BGSProcessContext& a_context) const override;  // 0C
 
     // Reads a yes/no parameter; a missing one gives the default.
     bool BoolParam(const BGSProcessContext& a_context, std::uint32_t a_index, bool a_default) const
