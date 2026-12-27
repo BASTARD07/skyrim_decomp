@@ -7,7 +7,8 @@
 // TESFullName, TESDescription, TESTexture, TESIcon, TESCondition, BSFixedString, BSTArray, BGSPerkEntry, PerkData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESFullName::fullName, TESDescription::fileOffset, TESDescription::descriptionText, TESTexture::textureName, PerkData::trait, PerkData::level, PerkData::numRanks, PerkData::playable, PerkData::hidden, BGSPerk::data, BGSPerk::pad55, BGSPerk::pad56, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSFixedString::_data, TESCondition::head, BSTArray::_data, BSTArray::_capacity, BSTArray::_pad0C, BSTArray::_size, BSTArray::_pad14: STANDIN GUESS(low); layout-only placeholders
-// TESForm, TESFile, BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/TESForm.h, labelled there
+// TESForm, TESFile: from declarations/TESForm.h, labelled there
+// BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/BaseFormComponent.h, labelled there
 // TESFullName::GetFullNameLength, TESFullName::GetFullName, TESDescription::GetDescription, TESTexture::GetMaxAllowedSize, TESTexture::GetAsNormalFile, TESTexture::GetDefaultPath, TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString, BGSPerk::Function397900, a_dest, a_size, a_open, a_close, a_field, a_mod, a_out, a_owner, a_rhs: GUESS(low)
 #pragma once

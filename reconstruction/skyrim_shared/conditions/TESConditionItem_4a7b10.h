@@ -22,7 +22,7 @@
 
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // CompareOperation4a6eb0, CompareValues4a6eb0: from unmapped/support/FreeFunction_4a6eb0.h, labelled there
-// ActorCharacter, FormType, TESForm, formType: from skyrim_shared/forms/TESForm.h, labelled there
+// FormType::ActorCharacter, TESForm, formType: from skyrim_shared/forms/TESForm.h, labelled there
 // ConditionFunction, GetParamIsReference, GetParamIsTESForm, TESParameters, functionIndex, g_scriptFunctions, needsReference: from skyrim_shared/forms/TESParameters_4a8dc0.h, labelled there
 // BSHandleRefObject, DecRefCount, IncRefCount: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #include "../../bscore/BSFixedString.h"
