@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141fc0000_6_o2.cpp:162
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141fc15b0.cpp:242 resembles hkaNURBS::UpdateFit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkaNURBS, hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit, hkaNURBS::ClosestPoint, hkaNURBS::CurvePoint, Point, mag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// UniqueKnotCount, x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, numUnique, newLast, i, j, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
+// UniqueKnotCount, numUnique, i, j: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, newLast, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
 #pragma once
 
 #include "hkArray.h"

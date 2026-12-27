@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xb0fe90 hkbGetUpModifier::isValid
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ed0000_e_f2.cpp:9
-// a_errorString, bindings, hasRoot, hasOther, hasAnother, hasDuration, hasNormal: GUESS(low); names chosen here
+// hasRoot, hasOther, hasAnother, hasNormal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_errorString, bindings, hasDuration: GUESS(low); names chosen here
 // Adapted bodies: isValid follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "hkbGetUpModifier_b0fe90.h"
 
@@ -12,6 +13,7 @@
 // The CrashLogger PDB has only a name made from the slot, Func10_140A33EF0.
 bool hkbGetUpModifier::isValid(hkStringPtr& a_errorString) const
 {
+    // the merged node class holds its bindings as a plain referenced object
     hkbVariableBindingSet* const bindings = reinterpret_cast<hkbVariableBindingSet*>(variableBindingSet._ptr);
     const bool hasRoot = rootBoneIndex >= 0 || IsMemberBound(bindings, g_rootBoneIndexPath19dd2e0);
     const bool hasOther = otherBoneIndex >= 0 || IsMemberBound(bindings, g_otherBoneIndexPath19d0958);

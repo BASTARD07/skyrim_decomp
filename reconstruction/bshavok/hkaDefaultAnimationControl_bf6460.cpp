@@ -11,12 +11,13 @@
 // masterWeight, playbackSpeed, overflowCount, underflowCount, maxCycles, easeInCurve, easeOutCurve, easeInvDuration, easeT, easeStatus, cropStartAmountLocalTime, cropEndAmountLocalTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkaDefaultAnimationControl_bf61f0.h
 // listeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkaDefaultAnimationControl_bf5d80.h
 // mapPoseLocalSpace, numTracks, numUnmapped, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// skeletonA, skeletonB: GUESS(low)
+// skeletonA, skeletonB: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkaAnimationControl, hkaAnimationBinding, hkaAnimation, animation, blendHint, numberOfTransformTracks: declared in the included merged headers, labelled there
 // referencePose: OBSERVED; as in bshavok/hkaSkeleton_bfb070.h
 // name, parentIndices, bones: GUESS(low) STANDIN; the names the merged headers of this class use
 // srcBoneToTrackIndices, dstBoneToTrackIndices, dstTrackToBoneIndices: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkaDefaultAnimationControlMapperData_bf6700.h
-// GetClassType, CalcContentStatistics, LocalPose, data, size, unk10, unkA4, a_size, a_collector, a_class, a_time, a_poseA, a_poseB, a_partitionA, a_partitionB, a_additive, block, numBytes, temp, kAdditiveDeprecated: GUESS(low)
+// kAdditiveDeprecated: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetClassType, CalcContentStatistics, LocalPose, data, size, unk10, unkA4, a_size, a_collector, a_class, a_time, a_poseA, a_poseB, a_partitionA, a_partitionB, a_additive, block, numBytes, temp: GUESS(low)
 
 #include "hkaDefaultAnimationControl_bf6460.h"
 

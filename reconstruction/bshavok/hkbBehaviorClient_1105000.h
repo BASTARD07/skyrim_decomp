@@ -2,7 +2,7 @@
 // Code origin: names follow the cited sibling and other views of the class; offsets and the body come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorClient, clearCharacters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// characterRemoved: GUESS(low); named as the cited sibling names this call on its view of a listener
+// characterRemoved: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // characterStates, listeners, unk10, hkbClientCharacterState: GUESS(low); as in bshavok/hkbBehaviorClient_1105bd0.h
 // characterId, instanceName: OBSERVED; names and offsets from the image's reflection data
 // ClientListener1105000: STANDIN GUESS(low); the interface of ClientListener1105bd0 in bshavok/hkbBehaviorClient_1105bd0.h with the parameters of slot 02

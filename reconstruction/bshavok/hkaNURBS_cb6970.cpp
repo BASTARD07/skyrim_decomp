@@ -9,7 +9,8 @@
 // 0xcb7d60 hkaNURBS::UpdateFit
 // Adapted bodies: hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit.
 // hkaNURBS, hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit, hkaNURBS::ClosestPoint, hkaNURBS::CurvePoint, Point, mag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// UniqueKnotCount, x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, numUnique, newLast, i, j, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
+// UniqueKnotCount, numUnique, i, j: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, newLast, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
 
 #include "hkaNURBS_cb6970.h"
 

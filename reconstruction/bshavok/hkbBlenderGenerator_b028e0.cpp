@@ -10,7 +10,8 @@
 #include "hkbBlenderGenerator_b028e0.h"
 
 // Sorts the children by weight and finds the two that the blend parameter lies between.
-// The CrashLogger PDB has only a name made from the address, sub_140A26940; this one is the sibling's.
+// The CrashLogger PDB has only a name made from the address, sub_140A26940; this one is the sibling's. The merged
+// hkbBlenderGenerator_b027f0.h calls the function UpdateSortedOrder.
 void hkbBlenderGenerator::computeEndInterval()
 {
     const std::int32_t numChildren = children._size;

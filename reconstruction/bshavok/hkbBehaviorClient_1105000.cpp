@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0x1105000 hkbBehaviorClient::clearCharacters
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f40000_4_o2.cpp:559
-// numCharacters, state, i, j: GUESS(low); names chosen here
+// numCharacters, i, j: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// state: GUESS(low); names chosen here
 // Adapted bodies: clearCharacters follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "hkbBehaviorClient_1105000.h"
 

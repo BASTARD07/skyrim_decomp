@@ -7,7 +7,9 @@
 // Adapted bodies: hkxMeshSection::collectVertexPositions.
 // hkxMeshSection: EXE_RTTI
 // hkxMeshSection::collectVertexPositions, hkxVertexBuffer, hkxVertexDescription, ElementDecl, getElementDecl, getVertexDataPtr, usage, vertexBuffer, getVertexDesc, getNumVertices, buffer, positionDecl, numVerts, vertexData, oldSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// byteStride, i, byteOffset, type, numElements, decls, a_verticesInOut, description, unk00, unk64, a_usage, a_index, a_decl, numFound, kPositionUsage, newSize: GUESS(low)
+// byteStride, i, newSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// byteOffset, type, numElements, decls: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_verticesInOut, description, unk00, unk64, a_usage, a_index, a_decl, numFound, kPositionUsage: GUESS(low)
 
 #include "hkxMeshSection_cc7630.h"
 

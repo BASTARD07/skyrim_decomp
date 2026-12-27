@@ -2,12 +2,14 @@
 // Code origin: member names from the reflection data as in the merged views, the body follows the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBlenderGenerator, computeEndInterval, childWeight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// LessThan: GUESS(low); named as the cited sibling file names it
+// LessThan: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // referencePoseWeightThreshold, blendParameter, minCyclicBlendParameter, maxCyclicBlendParameter, indexOfSyncMasterChild, flags, subtractLastChild, children, childrenInternalStates, sortedChildren, endIntervalWeight, numActiveChildren, beginIntervalIndex, endIntervalIndex, initSync, doSubtractiveBlend: OBSERVED; the member names in the image's reflection data
 // FLAG_IS_PARAMETRIC_BLEND_CYCLIC: OBSERVED; the name in the image's reflection data
 // BlenderFlags: GUESS(low); name chosen here
-// hkbBlenderGeneratorChild, generator, boneWeights, weight, worldFromModelWeight: GUESS(low); as in bshavok/hkbBlenderGeneratorChild_b01230.h
-// ChildInternalState, isActive, syncNextFrame: GUESS(low); as in bshavok/hkbBlenderGenerator_b02f20.h
+// hkbBlenderGeneratorChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// generator, boneWeights, weight, worldFromModelWeight: GUESS(low); as in bshavok/hkbBlenderGeneratorChild_b01230.h
+// ChildInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// isActive, syncNextFrame: GUESS(low); as in bshavok/hkbBlenderGenerator_b02f20.h
 // sortByWeight, a_indices, a_size, a_less, a_index: GUESS(low); names chosen here
 // hkbBindable, hkbGenerator, hkArray, hkBool, _data: from bshavok/hkReferencedObject_af3a50.h, labelled there
 #pragma once
@@ -42,7 +44,7 @@ public:
     // Bits of flags; the name is the one in the image's reflection data.
     enum BlenderFlags : std::int16_t
     {
-        FLAG_IS_PARAMETRIC_BLEND_CYCLIC = 32  // the blend parameter wraps between the two cyclic bounds
+        FLAG_IS_PARAMETRIC_BLEND_CYCLIC = 0x20  // the blend parameter wraps between the two cyclic bounds
     };
 
     // What sortByWeight gets to order the child numbers with: the children whose weights they stand for. The comparison itself

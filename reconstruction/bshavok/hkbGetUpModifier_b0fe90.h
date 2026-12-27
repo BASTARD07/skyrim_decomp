@@ -2,7 +2,7 @@
 // Code origin: member names follow the cited sibling; offsets and the body come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbGetUpModifier: CRASHLOGGER_PDB(59818@2026.10.24)
-// groundNormal, alignWithGroundDuration, rootBoneIndex, otherBoneIndex, anotherBoneIndex: GUESS(low); as in GetUpMod, the view of this node in the sibling momusdigital/f4_decomp@ac7151ed
+// groundNormal, alignWithGroundDuration, rootBoneIndex, otherBoneIndex, anotherBoneIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // isValid: GUESS(low); as hkbPoseMatchingGenerator::isValid in bshavok/hkbPoseMatchingGenerator_b049b0.cpp
 // IsWithinTolerance, duration, a_errorString, a_vector, a_other, difference, magnitude: GUESS(low); names chosen here
 // g_rootBoneIndexPath19dd2e0, g_otherBoneIndexPath19d0958, g_anotherBoneIndexPath19d0968, g_repeatedBoneIndicesError19e4400: GUESS(low); as in bshavok/hkbPoseMatchingGenerator_b049b0.cpp

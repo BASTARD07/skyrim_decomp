@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SetFocusWithEvents, focusGroups, controllerGroups, flags, lastFocused, modalClip, lastFocusKeyCode, focusRectShown, ApplyFocusMoveEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessFocusKeyInfo, CurFocusIdx, Prev_aRect, PrevKeyCode, KeyboardIndex, Initialized, LastFocusedRect, TabableArrayValid, FocusMovedByKeyboard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GFxMovieRoot_d47b50, GFxMovieRoot_d47b50WeakRef, GFxMovieRoot_d47b50FocusGroup, kFocusRectChanged, focusGroupCount, unk00, unk01, unk27, unk3A, unk4D, unk0000, unk25E4, a_character, a_unused, a_controller, a_method: GUESS(low)
+// GFxMovieRoot_d47b50, GFxMovieRoot_d47b50WeakRef, GFxMovieRoot_d47b50FocusGroup, kFocusRectChanged, focusGroupCount, unk00, unk01, unk27, unk3A, unk4D, unk0000, unk25E4, a_character, a_unk2, a_controller, a_method: GUESS(low)
 // GFxMovieRoot_d51eb0Character, GetObjectType, kTextFieldType, GFxMovieRoot_d51eb0WeakRef, GFxMovieRoot_d51eb0TabArray, GFxMovieRoot_d51eb0Handle, tabables, data, size, object, GPtr, _ptr, GRectF, SetRect, left, top, right, bottom: from the included headers, labelled there
 // Partial views: GFxMovieRoot_d47b50
 #pragma once
@@ -65,7 +65,7 @@ public:
     // Moves the focus to the object that was chosen for the key.
     void ApplyFocusMoveEvent(const ProcessFocusKeyInfo* pfocusInfo);  // compared: 0xd47b50
 
-    void SetFocusWithEvents(GFxMovieRoot_d51eb0Character* a_character, std::uint32_t a_unused, std::uint32_t a_controller,
+    void SetFocusWithEvents(GFxMovieRoot_d51eb0Character* a_character, std::uint32_t a_unk2, std::uint32_t a_controller,
         std::uint32_t a_method);  // callee at 0xd4f710
 
     std::uint8_t                  unk0000[0x25E0];       // 0000
