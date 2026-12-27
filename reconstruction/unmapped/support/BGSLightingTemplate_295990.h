@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BGSLightingTemplate::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLightingTemplate, BGSLightingTemplateFile, BGSLightingTemplateOps, BGSLightingTemplateBuffer, ~BGSLightingTemplateBuffer, BGSLightingTemplateScope, ~BGSLightingTemplateScope, BGSLightingTemplateContext_tls_0x768, BGSLightingTemplateData, BGSLightingTemplateAmbient, prefix, size, gap, adjust, type, record, next, read, reserved, bounds, unused, setName, data, previous, color, other, fallback, tail, convert, load, ops, base, lighting, ambient, loadForm, loadScript, readData: GUESS(low)
-// alignment, destination, file, limit, name, scope, tag: GUESS(low) STANDIN; placeholder names
+// alignment, buffer, destination, file, limit, name, scope, tag: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 struct BGSLightingTemplateFile
