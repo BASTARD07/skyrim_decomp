@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/73578c77707dc94d3a8fa7e04260e8572af0e70f40d44f8b4369dae996b99ae4.json",
+  "versions": [
+    {
+      "sha256": "73578c77707dc94d3a8fa7e04260e8572af0e70f40d44f8b4369dae996b99ae4",
+      "base": null,
+      "added": [
+        "?getWithDefault@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEBA_K_K0@Z",
+        "?remove@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAX_J@Z"
+      ]
+    }
+  ]
+}
