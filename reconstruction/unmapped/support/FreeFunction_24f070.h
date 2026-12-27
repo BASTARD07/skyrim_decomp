@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through bscore/BSSimpleList.h: community headers, FO4 PDB names and the sibling projects that header names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TESForm_24f070, TESRegion_24f070: EXE_RTTI; the suffix marks this unit's partial declarations
+// TESForm_24f070, TESRegion_24f070: GUESS(low)
 // DataList_24f070, PointList_24f070, unk00, unk08, unk10, unk18, unk20, unk28, unk30, dataList20, pointLists28, item, DeletePointLists_24f070, a_region: GUESS(low)
 // BSSimpleList, RemoveHead, m_item: from bscore/BSSimpleList.h, labelled there
 #pragma once
