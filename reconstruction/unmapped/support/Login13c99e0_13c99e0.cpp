@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_13199c0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/ExternalLinkRequest1437c80.h, unmapped/support/RequestJob1446840.h and unmapped/support/SourcedOperation13af5d0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled.
+// Code origin: adapted from Login13b7260's constructor in unmapped/support/Login13b7260_13b7260.cpp; what differs in this login is read from the pinned image listing; names as labelled.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x13c99e0 Login13c99e0::Login13c99e0
 // CI hash: 0x13c99e0 ??0Login13c99e0@@QEAA@V?$shared_ptr@VSession@@@std@@0AEBUParams13219b0@@PEAVClientBase08@@AEBVCallbackQueues@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@@bnet@@@Z

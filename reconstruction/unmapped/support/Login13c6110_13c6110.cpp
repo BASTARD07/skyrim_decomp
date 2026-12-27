@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_13199c0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/LinkAccountRequest_1437200.h, unmapped/support/RequestJob1446840.h and unmapped/support/SourcedOperation13af5d0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled.
+// Code origin: adapted from Login13b7260's constructor in unmapped/support/Login13b7260_13b7260.cpp; what differs in this login is read from the pinned image listing; names as labelled.
 // 0x13c6110 Login13c6110::Login13c6110
 // CI hash: 0x13c6110 ??0Login13c6110@@QEAA@V?$shared_ptr@VSession@@@std@@0PEBDPEAVClientBase08@@AEBVCallbackQueues@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@@bnet@@@Z
 // a_secondSession, a_firstSession, a_text, a_client, a_queues, a_callback, a_reply: GUESS(low)

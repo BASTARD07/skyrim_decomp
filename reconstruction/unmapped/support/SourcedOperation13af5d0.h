@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included unmapped/support/Callback.h, unmapped/support/Holder1305a60.h and unmapped/support/Object130a390.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled.
+// Code origin: Slot00 is adapted from the merged Function13af5d0 in unmapped/support/FreeFunction_13af5d0.cpp; the rest is read from the pinned image listing; names as labelled.
 // SourcedOperation13af5d0, source, unk148, unk180, LoginReply1434090, LoginReplyCallback: GUESS(low) STANDIN
 // Slot00, a_child: from unmapped/support/Object130a390.h, labelled there
 // Function1305a60: from unmapped/support/Holder1305a60.h, labelled there

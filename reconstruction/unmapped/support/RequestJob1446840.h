@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_1305850.h, unmapped/support/FreeFunction_14261c0.h, unmapped/support/RefreshSessionRequest1413ff0.h and unmapped/support/SourcedOperation13af5d0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled.
+// Code origin: MakeLoginReply and MakeLoginRequest are adapted from the merged MakeUnique in unmapped/support/FreeFunction_1321020.h; the declarations are read from the pinned image listing; names as labelled.
 // Session, RequestJob1446840, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0, DeleteReplyCallback_130b720: GUESS(low) STANDIN
 // a_handler, a_deleter, a_callback, a_request, a_release, a_args, a_queues, memory: GUESS(low)
 // Adapted bodies: MakeLoginReply and MakeLoginRequest follow MakeUnique of FreeFunction_1321020.h (this project, CC0-1.0).

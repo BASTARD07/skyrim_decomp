@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_1320610.h, unmapped/support/LoginRequest1437000.h, unmapped/support/RequestJob1446840.h and unmapped/support/SourcedOperation13af5d0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from the pinned image listing; names as labelled.
+// Code origin: adapted from Login13b7260's constructor in unmapped/support/Login13b7260_13b7260.cpp; what differs in this login is read from the pinned image listing; names as labelled.
 // DeleteRequest_13c8200, DestroyHandler_13c8a10, a_request, a_handler: GUESS(low)
 // Login13c8410, Login1431f40, AuthCallback, CallbackQueues, ClientBase08, bnet: from unmapped/support/FreeFunction_1320610.h, labelled there
 // GameAccountLoginRequest14378b0: from unmapped/support/LoginRequest1437000.h, labelled there
