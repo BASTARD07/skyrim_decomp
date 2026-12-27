@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a8aec97e97c1a8a98d693f3476800cce474f75f27281552635c8632d4f21b385",
+        "object_sha256": "a2223046aa5f1807a030771587453cf0918f9d5e034db9cf86be165319adddd6",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/CollisionInput.h",
           "reconstruction/bshavok/hkBool.h",
           "reconstruction/bshavok/hkpCdBody_b3fce0.h",
           "reconstruction/bshavok/hkpShapePhantom_b65e30.cpp",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3dbc78bcddc10e716e12b75e726248cec5d4c382",
+    "base_sha": "2c65817f5ce0a8d8060d2f1b11035f3c15f800a6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "406ef15bf0abfbbe80d38374d7912f888a276303",
+    "head_sha": "f98a4d16d4327ee2a21f1c8a933834410d6eb081",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52063053099,
+    "run_id": 52082168725,
     "rva": "0xb65e30",
     "schema": 2,
-    "source_sha256": "8b3f0e588f1883079ce493797ff87a8a5f915d6d21f7c3af5202ff65793d70aa",
+    "source_sha256": "a25bee2d2018ceab6c63d8aa9a57e5ae296ba41736af4536d84a6875cf108d44",
     "status": "pass",
     "symbols": [
       "?SetTransform@hkpShapePhantom@@QEAAXAEBUhkTransform@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "35de35636558b742eafa9fc91f45de2f4c8572cb48cdbc0ab04d80b9b5cd2a2b",
           "code_sections": 1,
-          "object_sha256": "a8aec97e97c1a8a98d693f3476800cce474f75f27281552635c8632d4f21b385"
+          "object_sha256": "a2223046aa5f1807a030771587453cf0918f9d5e034db9cf86be165319adddd6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpShapePhantom_b65e30.cpp",
-          "source_revision": "8b3f0e588f1883079ce493797ff87a8a5f915d6d21f7c3af5202ff65793d70aa"
+          "source_revision": "a25bee2d2018ceab6c63d8aa9a57e5ae296ba41736af4536d84a6875cf108d44"
         },
         "symbol_map_sha256": "64757aab1b15b4df6fb8501339ecd37b7ded117cbf5825d95e2aee2e3490edab",
         "target": {
@@ -180,9 +181,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpShapePhantom_b65e30.cpp",
-    "digest": "8b3f0e588f1883079ce493797ff87a8a5f915d6d21f7c3af5202ff65793d70aa",
+    "digest": "a25bee2d2018ceab6c63d8aa9a57e5ae296ba41736af4536d84a6875cf108d44",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/CollisionInput.h",
       "reconstruction/bshavok/hkBool.h",
       "reconstruction/bshavok/hkpCdBody_b3fce0.h",
       "reconstruction/bshavok/hkpShapePhantom_b65e30.cpp",
