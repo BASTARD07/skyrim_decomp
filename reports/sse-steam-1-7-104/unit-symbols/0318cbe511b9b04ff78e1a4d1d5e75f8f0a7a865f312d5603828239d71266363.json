@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function2aaa10@TESObjectLAND@@QEBAMXZ": {
+      "rva": 2796048,
+      "size": 40
+    },
+    "__real@c5000000": {
+      "rva": 25300536,
+      "size": null
+    },
+    "?GetDefaultLandHeight@TESWorldSpace@@QEAAMXZ": {
+      "rva": 3202608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function2aaa10@TESObjectLAND@@QEBAMXZ",
+        "rva": "0x2aaa10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@c5000000",
+        "rva": "0x1820e38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultLandHeight@TESWorldSpace@@QEAAMXZ",
+        "rva": "0x30de30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

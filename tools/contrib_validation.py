@@ -109,7 +109,9 @@ def screen_diagnostics(blob, name, *, headers=contrib_screen.STANDARD_HEADERS, c
     # Locate single-line offences; whole-file resource findings point to the file's first line.
     locations = {}
     if codes:
-        for number, line in enumerate(blob.splitlines(), 1):
+        text = blob.decode('utf-8', 'surrogateescape')
+        cleared = contrib_screen.without_library_literals(text, text).encode('utf-8', 'surrogateescape')
+        for number, line in enumerate(cleared.splitlines(), 1):
             for code in contrib_screen.screen(line, name, headers=headers):
                 if code not in codes:
                     continue

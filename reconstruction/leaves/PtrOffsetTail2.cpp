@@ -6,8 +6,6 @@
 // PtrOffsetTail2: GUESS(low) STANDIN; stand-in helper definitions
 // 0x1159270 PtrOffsetTail2::Op1159270
 // CI hash: 0x1159270 ?Op1159270@PtrOffsetTail2@@SAXPEAUSelf_Pot2_460@@@Z
-// 0x11768d0 PtrOffsetTail2::Op11768d0
-// CI hash: 0x11768d0 ?Op11768d0@PtrOffsetTail2@@SAXPEAUSelf_Pot2_d0@@@Z
 // 0x124b070 PtrOffsetTail2::Op124b070
 // CI hash: 0x124b070 ?Op124b070@PtrOffsetTail2@@SAXPEAUSelf_Pot2_4@@@Z
 // 0x125dd10 PtrOffsetTail2::Op125dd10
@@ -22,12 +20,6 @@
 void PtrOffsetTail2::Op1159270(Self_Pot2_460* self)
 {
     Target_11506c0(&self->field_460);
-}
-
-// Stand-in reconstructed helper.
-void PtrOffsetTail2::Op11768d0(Self_Pot2_d0* self)
-{
-    Target_1176670(&self->field_d0);
 }
 
 // Stand-in reconstructed helper.

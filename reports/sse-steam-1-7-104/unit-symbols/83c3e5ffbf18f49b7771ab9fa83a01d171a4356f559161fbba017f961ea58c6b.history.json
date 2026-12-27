@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/83c3e5ffbf18f49b7771ab9fa83a01d171a4356f559161fbba017f961ea58c6b.json",
+  "versions": [
+    {
+      "sha256": "83c3e5ffbf18f49b7771ab9fa83a01d171a4356f559161fbba017f961ea58c6b",
+      "base": null,
+      "added": [
+        "??0ActorMediator_6dfb70@@QEAA@XZ",
+        "?s_instance@?$SingletonBase_6dfb70@VActorMediator_6dfb70@@@@2PEAVActorMediator_6dfb70@@EA",
+        "??_7ActorMediator_6dfb70@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-sfs7eewp-7c7ybp74-7eddx3f6-3y7rkm4q-v7n36gyi-j35r6w3m-tpja": {
+      "rva": 24847264,
+      "size": 14
+    },
+    "?g_lock332df10@@3VLock174a460@@A": {
+      "rva": 53665552,
+      "size": null
+    },
+    "__imp_DeleteCriticalSection": {
+      "rva": 24937032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-sfs7eewp-7c7ybp74-7eddx3f6-3y7rkm4q-v7n36gyi-j35r6w3m-tpja",
+        "rva": "0x17b23a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lock332df10@@3VLock174a460@@A",
+        "rva": "0x332df10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_DeleteCriticalSection",
+        "rva": "0x17c8248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

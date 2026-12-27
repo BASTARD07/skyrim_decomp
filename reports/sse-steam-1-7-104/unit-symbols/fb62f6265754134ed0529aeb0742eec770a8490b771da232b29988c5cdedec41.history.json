@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb62f6265754134ed0529aeb0742eec770a8490b771da232b29988c5cdedec41.json",
+  "versions": [
+    {
+      "sha256": "fb62f6265754134ed0529aeb0742eec770a8490b771da232b29988c5cdedec41",
+      "base": null,
+      "added": [
+        "?DisableCollisionsBetween@hkpPairCollisionFilter@@QEAAH_K0@Z",
+        "?GetWithDefault@PairMap@@QEBA_JUPairKey@@_J@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?Insert@PairMap@@QEAAXAEAVhkMemoryAllocator@@UPairKey@@_J@Z"
+      ]
+    }
+  ]
+}

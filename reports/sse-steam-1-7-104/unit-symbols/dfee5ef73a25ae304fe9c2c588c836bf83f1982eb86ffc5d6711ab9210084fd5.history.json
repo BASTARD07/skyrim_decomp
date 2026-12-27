@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfee5ef73a25ae304fe9c2c588c836bf83f1982eb86ffc5d6711ab9210084fd5.json",
+  "versions": [
+    {
+      "sha256": "dfee5ef73a25ae304fe9c2c588c836bf83f1982eb86ffc5d6711ab9210084fd5",
+      "base": null,
+      "added": [
+        "?UpdateIndices@hkpSortedOverlaps@@QEAAXXZ",
+        "?IsLess@@YA_NAEBUOverlapEntry@@0@Z",
+        "?QuickSort@@YAXPEAUOverlapEntry@@HHP6A_NAEBU1@1@Z@Z"
+      ]
+    }
+  ]
+}

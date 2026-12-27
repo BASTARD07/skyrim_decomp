@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b5e1751c5fe473c77dfcef856d7f6040c7e02816a4e7f733c8601f07b8df729.json",
+  "versions": [
+    {
+      "sha256": "9b5e1751c5fe473c77dfcef856d7f6040c7e02816a4e7f733c8601f07b8df729",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?OnClose@StateClose_5814f0@@QEAAXXZ",
+        "?g_eventStrings_21a05c8@@3PEAUEventStrings_5814f0@@EA",
+        "?g_eventQueue_21a05c0@@3PEAVEventQueue_5814f0@@EA",
+        "?Enqueue@EventQueue_5814f0@@QEAAXPEAXI0@Z",
+        "?g_poolState_369ac98@@3IA",
+        "?g_pool_369a810@@3UPool_369a810@@A",
+        "?InitPool_cde810@@YAXPEAXPEAI@Z",
+        "?Alloc_cde250@@YAPEAXPEAX_KI_N@Z",
+        "??0MsgObj_5814f0@@QEAA@XZ",
+        "?g_argA_20ae810@@3PEAXEA",
+        "?SetFromA@TextField_5814f0@@QEAAXPEAXI@Z",
+        "?g_argB_20abc78@@3PEAXEA",
+        "?SetFromB@ButtonList_5814f0@@QEAAXPEAX@Z",
+        "?DispatchMsg_962a90@@YAXPEAVMsgObj_5814f0@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

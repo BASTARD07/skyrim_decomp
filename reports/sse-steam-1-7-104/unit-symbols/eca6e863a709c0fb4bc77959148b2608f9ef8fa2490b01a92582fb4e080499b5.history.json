@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eca6e863a709c0fb4bc77959148b2608f9ef8fa2490b01a92582fb4e080499b5.json",
+  "versions": [
+    {
+      "sha256": "eca6e863a709c0fb4bc77959148b2608f9ef8fa2490b01a92582fb4e080499b5",
+      "base": null,
+      "added": [
+        "?SetStaticBuffer@hkMonitorStream@@QEAAXPEADH@Z",
+        "?Resize@hkMonitorStream@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

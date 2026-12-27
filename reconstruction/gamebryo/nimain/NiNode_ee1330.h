@@ -87,6 +87,10 @@
 // NiAVObject::Cull: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiNode::Functionee2d60, GetCenter, GetFlag, SetFlag, SetParent: GUESS(low)
 // NiAlphaProperty, NiCullingProcess, NiExtraData, NiLines, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET::SetName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); used with the author's permission as reported by the maintainer
+// NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
+// kHidden, kAlwaysDraw, kFixedBound, kNoDismemberValidity, kMaterialsApplied, NiAVObject::SetAppCulled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetAlwaysDraw, SetFixedBound, SetMaterialsApplied, a_cull, a_fixed: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -496,6 +500,8 @@ public:
     void ProcessClone(NiCloningProcess& a_cloning) override;// 1D
     void PostLinkObject(NiStream& a_stream) override;       // 1E
 
+    void SetName(const BSFixedString& a_name);  // callee at 0xeeac80, declared only
+
     BSFixedString               name;           // 10
     NiPointer<NiTimeController> controllers;    // 18
     NiExtraData**               extra;          // 20
@@ -543,6 +549,48 @@ public:
     void CopyMembers(NiAVObject* a_dest, NiCloningProcess& a_cloning);
     void SetParent(NiNode* a_parent);
     void Cull(NiCullingProcess& a_culler, std::int32_t a_alphaGroupIndex);
+    void UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930, declared only
+
+    // Bits of flags.
+    enum : std::uint32_t
+    {
+        kHidden = 1u << 0,
+        kAlwaysDraw = 1u << 11,
+        kFixedBound = 1u << 13,
+        kNoDismemberValidity = 1u << 21,
+        kMaterialsApplied = 1u << 23
+    };
+
+    // Hides the object, or shows it again.
+    void SetAppCulled(bool a_cull)
+    {
+        if (a_cull) {
+            flags |= kHidden;
+        } else {
+            flags &= ~kHidden;
+        }
+    }
+
+    // Sets the flag for an object that is always drawn, and a bound of radius 1.
+    void SetAlwaysDraw()
+    {
+        flags |= kAlwaysDraw;
+        worldBound.radius = 1.0f;
+    }
+
+    // Keeps the bound as it was set, or lets updates work it out again.
+    void SetFixedBound(bool a_fixed)
+    {
+        if (a_fixed) {
+            flags |= kFixedBound;
+        } else {
+            flags &= ~kFixedBound;
+        }
+    }
+
+    // Marks the object as one whose materials are in place.
+    void SetMaterialsApplied() { flags |= kMaterialsApplied; }
+
     bool GetFlagBit(std::uint32_t a_bit) const
     {
         return (flags >> a_bit) & 1u;

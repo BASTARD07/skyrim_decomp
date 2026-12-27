@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1ec2cdab3761a108f43570e2abaded740e51545fdbbf1efb55d8d5ce25c3e512.json",
+  "versions": [
+    {
+      "sha256": "1ec2cdab3761a108f43570e2abaded740e51545fdbbf1efb55d8d5ce25c3e512",
+      "base": null,
+      "added": [
+        "__real@37800080",
+        "?WriteTimes@KeyframeWriter@@QEAAXAEBUKeyTimeArray@@@Z",
+        "?Align@KeyframeWriter@@QEAAXH@Z",
+        "?Write32@KeyframeWriter@@QEAAXAEBM@Z"
+      ]
+    }
+  ]
+}

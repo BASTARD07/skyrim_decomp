@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9fed8d6aef8bc16ed613119eba6d55183e12fc04235450ea82a7e0e4c67a96b4.json",
+  "versions": [
+    {
+      "sha256": "9fed8d6aef8bc16ed613119eba6d55183e12fc04235450ea82a7e0e4c67a96b4",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Function4ad4b0@BSTempEffectGeometryDecal@@SAXPEAE0PEBUVec3_4ad4b0@@PEBGI_K@Z",
+        "memcpy",
+        "memset",
+        "?FloatToHalf4ad4b0@@YAGM@Z"
+      ]
+    }
+  ]
+}

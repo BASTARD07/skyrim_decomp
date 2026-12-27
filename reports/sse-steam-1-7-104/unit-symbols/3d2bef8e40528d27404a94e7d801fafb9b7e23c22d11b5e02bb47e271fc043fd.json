@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PrintAllocation@hkTrackerReport@@QEBAXPEBVAllocationTable@@PEBXAEAVhkOstream@@@Z": {
+      "rva": 11274336,
+      "size": 135
+    },
+    "?Find@AllocationTable@@QEBAPEBUAllocation@@PEBX@Z": {
+      "rva": 11242464,
+      "size": null
+    },
+    "?g_textAllocation@@3QBDB": {
+      "rva": 27001992,
+      "size": null
+    },
+    "??6hkOstream@@QEAAAEAV0@PEBD@Z": {
+      "rva": 11202560,
+      "size": null
+    },
+    "??6hkOstream@@QEAAAEAV0@PEBX@Z": {
+      "rva": 11202368,
+      "size": null
+    },
+    "?g_textNotFound@@3QBDB": {
+      "rva": 27002008,
+      "size": null
+    },
+    "?PrintTrace@hkTrackerReport@@QEBAXPEBVAllocationTable@@HAEAVhkOstream@@@Z": {
+      "rva": 11274672,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PrintAllocation@hkTrackerReport@@QEBAXPEBVAllocationTable@@PEBXAEAVhkOstream@@@Z",
+        "rva": "0xac0860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@AllocationTable@@QEBAPEBUAllocation@@PEBX@Z",
+        "rva": "0xab8be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_textAllocation@@3QBDB",
+        "rva": "0x19c0488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xaaf000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??6hkOstream@@QEAAAEAV0@PEBX@Z",
+        "rva": "0xaaef40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_textNotFound@@3QBDB",
+        "rva": "0x19c0498",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrintTrace@hkTrackerReport@@QEBAXPEBVAllocationTable@@HAEAVhkOstream@@@Z",
+        "rva": "0xac09b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

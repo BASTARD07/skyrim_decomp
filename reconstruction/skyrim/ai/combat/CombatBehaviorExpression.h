@@ -8,7 +8,7 @@
 // TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatPath, MagicSystem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // GetCurrentObject, EvaluateOperand: GUESS(low); helper templates
 // TESObjectREFR::~TESObjectREFR, TESObjectREFR::unk08, IMovementState::~IMovementState, ActorState::unk08, CombatBehaviorFunc::function, CombatBehaviorFunc1::function, CombatBehaviorFunc1::arg0, CombatBehaviorFunc2::function, CombatBehaviorFunc2::arg0, CombatBehaviorFunc2::arg1, CombatBehaviorMemberFunc::function, CombatBehaviorMemberFunc1::function, CombatBehaviorMemberFunc1::arg0, OpNot::Apply, OpAnd::Apply, OpOr::Apply, OpEquals::Apply, OpNotEquals::Apply, OpLessThan::Apply, OpGreaterThan::Apply, CombatBehaviorUnaryExpression::operand, CombatBehaviorBinaryExpression::left, CombatBehaviorBinaryExpression::right, CombatBehaviorExpression::Result, CombatBehaviorExpression::expression: GUESS(low); the offsets, sizes, order and constants are from the listing
-// IMovementState::Function11d69f0, ActorState::Function8b0db0, ActorState::Function8b0dc0, Actor::Function673bb0, a_expression: GUESS(low)
+// IMovementState::Function11d69f0, ActorState::Function8b0db0, ActorState::Function8b0dc0, Actor::Function673bb0, Actor::Function6a6a40, Actor::Function673b60, Actor::Function8c3cc0, Actor::Function8c3ce0, CombatGroup::Function8b3de0, a_expression: GUESS(low)
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
@@ -50,11 +50,17 @@ class Actor : public TESObjectREFR, public ActorState
 public:
 
     bool Function673bb0();  // callee at 0x673bb0, declared only
+    bool Function6a6a40() const;  // callee at 0x6a6a40, declared only
+    bool Function673b60();        // callee at 0x673b60, declared only
+    bool Function8c3cc0() const;  // callee at 0x8c3cc0, declared only
+    bool Function8c3ce0() const;  // callee at 0x8c3ce0, declared only
 };
 
 // Complete, so that a pointer to a member function of one of them has its final size.
 class CombatGroup
 {
+public:
+    bool Function8b3de0() const;  // callee at 0x8b3de0, declared only
 };
 
 class GameSettingCollection;
