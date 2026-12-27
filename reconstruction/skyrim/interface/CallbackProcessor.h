@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through GArrayDataBase_e5f480.h, more of them, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params, a_methodName, a_method, capacity, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_methodName, a_method, capacity, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); of FxDelegateHandler::CallbackFn there
 // MethodName, MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc: GUESS(low) STANDIN; Scaleform's string by its layout; GString in bsscaleform/FreeFunction_1178880.h has that layout too and no constructor from a text
 // MethodName::DataDesc::Release, SharedCount, SharedCount::count, a_count, a_text, Callback: GUESS(low)
 // Adapted bodies: none; CommonLibSSE-NG declares Release of the string without a body, the body here is original.
