@@ -6,7 +6,7 @@
 // BSTSmartPointer4f2b30, ScrapStorage4f2b30, ElementCount4f2b30, SolutionArray4f2b30, GoalArray4f2b30, InitialReserve, Free, Reserve, goals, object, heap, data, capacity, size, a_allocator, a_count, a_elementSize, a_index, a_other, a_request, a_solution, unk00, unk08, unk14, unk2C, unk88, unk11C: GUESS(low) STANDIN
 // IPathBuilderFactoryBase: EXE_RTTI STANDIN; as in AutoRegisterPathBuilderFactory_4fa260.h
 // ClosestGoalPathBuilderFactory4f2790: GUESS(low) STANDIN; the image's records name it as an instance of AutoRegisterPathBuilderFactory
-// BSPathingRequest::Slot01, refCount, StaticType, IsType, g_typeHash31ee920, HashTextce2240, a_hash, a_text, a_seed, a_object, unk0C, unk04: GUESS(low)
+// BSPathingRequest::Slot01, refCount, StaticType, IsType, g_typeHash31ee920, g_typeName18def90, HashTextce2240, a_hash, a_text, a_seed, a_object, unk0C, unk04: GUESS(low)
 // IAllocatorFunctor, BSTArrayAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
 #pragma once
 
@@ -182,6 +182,7 @@ struct GoalArray4f2b30
 };
 
 extern std::uint32_t g_typeHash31ee920;
+extern const char    g_typeName18def90[];  // the name of the request type
 
 // Works out the hash of a text.
 void HashTextce2240(std::uint32_t& a_hash, const char* a_text, std::uint32_t a_seed);  // callee at 0xce2240
@@ -201,8 +202,7 @@ public:
     static std::uint32_t StaticType()
     {
         if (g_typeHash31ee920 == 0) {
-            // literal: OBSERVED; the name of the request type, which the image hashes here
-            HashTextce2240(g_typeHash31ee920, "PathingRequestClosestGoal", 0);
+            HashTextce2240(g_typeHash31ee920, g_typeName18def90, 0);
         }
         return g_typeHash31ee920;
     }

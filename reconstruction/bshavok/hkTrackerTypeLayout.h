@@ -6,10 +6,10 @@
 // hkReferencedObject_ac6040: STANDIN GUESS(low); hkReferencedObject with the inline constructor the shared header leaves out
 // hkTrackerMember, hkTrackerBlock: GUESS(low) STANDIN
 // CreateLayout, AppendBlocks, Set, AddMember, SizeOf, NewNode: GUESS(low); named for what the compared code does with them
-// type, offset, size, name, flags, members, parents, alignment, unk3C, fullScan, unk10, nodeCache, count, data, start, byteCount: GUESS(low)
+// type, offset, size, name, flags, characterType, members, parents, alignment, unk3C, fullScan, unk10, nodeCache, count, data, start, byteCount: GUESS(low)
 // g_name19bf378, g_name19bf3d4, g_name19c070c, g_name19c0718, g_name19c0760, g_name19c07a0, g_havokHeap20bce08: GUESS(low); type and member names and the heap of Havok's arrays, named by address; the merged unmapped/support/Global20bce08.h declares the heap as Global20bce08::unk
 // a_type, a_size, a_fullScan, a_name, a_offset, a_calculator, a_layout, a_tracker, a_object, a_blocks, a_cache: GUESS(low)
-// hkMemoryRouter, allocator58, ExpandOne: GUESS(low) STANDIN; the router as other merged Havok headers declare it
+// hkMemoryRouter, allocator58, ExpandOne, ReserveOne: GUESS(low) STANDIN; the router as other merged Havok headers declare it
 // unk00: GUESS(low)
 // getLayout, calcMembers, _calcMemberNames, membersOut, baseIndex, baseName, buffer, namesOffset, TYPE_POINTER, TYPE_REFERENCE, TYPE_CLASS_TEMPLATE, TYPE_NAMED, TYPE_CLASS, TYPE_ARRAY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
@@ -72,6 +72,14 @@ struct hkTrackerArray : public hkArray<T>
         this->_data = nullptr;
         this->_size = 0;
         this->_capacityAndFlags = static_cast<std::int32_t>(0x80000000);  // no storage of its own yet
+    }
+
+    // Makes room for one more element.
+    void ReserveOne()
+    {
+        if (this->_size == (this->_capacityAndFlags & hkArrayUtil::kCapacityMask)) {
+            hkArrayUtil::_reserveMore(g_havokHeap20bce08, this, sizeof(T));
+        }
     }
 
     // Adds an element, which the caller fills in, and returns it.
@@ -141,7 +149,11 @@ class hkTrackerTypeTreeCache
 {
 public:
     hkTrackerTypeTreeNode* NewNode(std::int32_t a_type);  // callee at 0xabe170, declared only
+
+    std::uint8_t                 unk00[0x30];    // 00
+    const hkTrackerTypeTreeNode* characterType;  // 30; guess: the type of one character, which the blocks of texts are given
 };
+static_assert(offsetof(hkTrackerTypeTreeCache, characterType) == 0x30, "hkTrackerTypeTreeCache::characterType offset");
 
 // The type tree of a type given as text. Callee at 0xab9aa0, declared only.
 const hkTrackerTypeTreeNode* ParseTypeab9aa0(const char* a_name, hkTrackerTypeTreeCache& a_cache);
@@ -215,6 +227,7 @@ class hkTrackerStringPtrLayoutHandler : public hkTrackerLayoutHandler
 {
 public:
     hkTrackerTypeLayout* CreateLayout(const hkTrackerTypeTreeNode* a_type, hkTrackerLayoutCalculator& a_calculator) override;  // 03, compared: 0xac6180
+    void AppendBlocks(const hkTrackerTypeLayout& a_layout, hkTrackerLayoutCalculator& a_calculator, void* a_tracker, const void* a_object, hkTrackerArray<hkTrackerBlock>& a_blocks) override;  // 04, compared: 0xac6290
 };
 
 class hkTrackerStringMapLayoutHandler : public hkTrackerLayoutHandler
