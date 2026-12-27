@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; class layouts from CommonLibSSE-NG declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESBoundObject, TESFullName, TESModel, TESModelTextureSwap, TESTexture, TESIcon, TESEnchantableForm, TESValueForm, TESWeightForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName, TESTexture, TESIcon, TESEnchantableForm, TESValueForm, TESWeightForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESAttackDamageForm, BGSDestructibleObjectForm, BGSEquipType, BGSPreloadable, BGSMessageIcon, BGSPickupPutdownSounds, BGSBlockBashData, BGSKeywordForm, TESDescription, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InitializeDataComponent, ClearDataComponent, CopyComponent, InitializeData, ClearData, Load, LoadPartial, LoadEdit, CreateDuplicateForm, AddChange, RemoveChange, FindInFileFast, CheckSaveGame, SaveGame, LoadGame, InitLoadGame, FinishLoadGame, Revert, InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, boundMin, boundMax, fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, textureName, formEnchanting, castingType, amountofEnchantment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,7 +18,8 @@
 // a_slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name of that source, signature as read here
 // StoredFormID, ImpactEffectData, impactEffectData, effectShader, CopyFromTemplateWeapon, AttachImpactShader, HasInitializedFlag, ResolveFormPointer, ResolveSound, ResolveEffectShader, a_template, a_shader, a_pointer: GUESS(low)
 // BaseFormComponent: from reconstruction/declarations/BaseFormComponent.h, labelled there
-// TESForm, TESBoundObject, TESModel, TESModelTextureSwap: STANDIN; declarations/TESForm.h has no component bases, which this unit needs in order
+// TESForm, TESBoundObject, TESModel, TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/TESForm.h has no component bases, which this unit needs in order
+// T, a_arg2, a_buf, a_changeFlags, a_createEditorID, a_mod, a_rhs, pad04, pad13, pad14, pad2C, pointer, unk0A, unk0C, unk14, unk18, unk1C, unk24, unk34, unk37: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -355,6 +356,7 @@ public:
     void CopyFromTemplateWeapon(TESObjectWEAP* a_template);  // callee at 0x28b6c0
     void AttachImpactShader(TESEffectShader* a_shader);   // callee at 0x28c040
 
+    // Whether the form is initialised already.
     bool HasInitializedFlag() const { return (formFlags >> 3) & 1; }
 
     Data weaponData;                          // 168
@@ -374,6 +376,7 @@ public:
     std::uint32_t soundLevel;                 // 218
 
 private:
+    // Turns the form id held in a pointer into the form.
     template <class T>
     void ResolveFormPointer(T*& a_slot)
     {
@@ -394,6 +397,7 @@ private:
         }
     }
 
+    // Turns the form id held in a sound pointer into the descriptor.
     void ResolveSound(BGSSoundDescriptorForm*& a_slot)
     {
         std::uint32_t formID = StoredFormID(a_slot);

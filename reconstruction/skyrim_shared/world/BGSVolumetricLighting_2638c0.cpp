@@ -23,6 +23,7 @@ constexpr std::int32_t kNNAM = 0x4D414E4E;  // four letters, first one lowest
 constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
 constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 
+// Reads the lighting subrecords from the file.
 bool BGSVolumetricLighting::Load(TESFile* a_file)
 {
     InitLoad1e6900(a_file);

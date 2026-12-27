@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling symbol map; merged units of this project; the pinned image listing).
+// Source exposure: mixed (a 2013 map name; community headers; CrashLogger PDB names and layouts; sibling symbol map; merged units of this project; the pinned image listing).
 // Code origin: adapted from the project's earlier draft of 0x2351b0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges::GetWorstAmmo, TESAmmo::data, AMMO_DATA, AMMO_DATA::flags, AMMO_DATA::pa09, TESContainer::HasItem, ContainerObject, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formID, TESForm::formType, TESBoundObject, TESAmmo, AMMO_DATA::projectile, AMMO_DATA::damage, BGSProjectile, ExtraDataList, TESObjectREFR, TESObjectREFR::GetContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESContainer, TESContainer::containerObjects, TESContainer::numContainerObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::formID, TESForm::formType, TESBoundObject, AMMO_DATA::projectile, AMMO_DATA::damage, BGSProjectile, TESObjectREFR::GetContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainer::containerObjects, TESContainer::numContainerObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit skyrim_shared/extradata/ExtraDataList_164c80
 // ExtraDataList::HasLeveledItem: SYMBOLS(tesv-2013-map); name as in the merged unit skyrim_shared/extradata/ExtraDataList_164840
 // TESContainer::GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/forms/TESContainer
@@ -15,8 +15,8 @@
 // ObjectRefHandle: GUESS(low); the community headers have this name as an alias of BSPointerHandle<TESObjectREFR>
 // unk00, unk08, unk10, unk18, unk1B, unk20: GUESS(low)
 // Adapted bodies: InventoryChanges::GetWorstAmmo, from the project's earlier draft of 0x2351b0 (drafts/sse-steam-1-7-104); InventoryChanges::GetObjectInList, after FindInventoryEntryByRefFormID_234120 of the merged unit unmapped/support/FreeFunction_234120.cpp
-// TESForm, TESAmmo, TESContainer, InventoryEntryData, InventoryChanges, ExtraDataList, TESObjectREFR: STANDIN; skyrim_shared/inventory/InventoryChanges.h,
-// skyrim_shared/forms/TESAmmo.h and skyrim_shared/forms/TESContainer.h declare other members than the ones this function reads
+// InventoryChanges, InventoryEntryData, TESForm, TESAmmo, ExtraDataList, TESObjectREFR, TESContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/inventory/InventoryChanges.h, skyrim_shared/forms/TESAmmo.h and skyrim_shared/forms/TESContainer.h declare other members than the ones this function reads
+// AddHead, Allocate, a_ammo, a_bolts, a_formID, a_holder, a_item, a_object, a_size, a_wornIgnore, entry, memContext, reference, searching: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -65,6 +65,7 @@ public:
     static constexpr std::uint8_t kAmmoFormType = 0x2A;
     static constexpr std::uint8_t kNonBoltBit = 2;
 
+    // Whether the ammo is a bolt.
     bool IsBoltAmmo() const { return ((data.flags >> kNonBoltBit) & 1) == 0; }
 
     // True for ammo of the asked kind; null is never a match.

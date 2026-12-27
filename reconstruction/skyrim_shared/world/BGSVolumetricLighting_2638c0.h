@@ -10,6 +10,7 @@
 // TESFile: from reconstruction/skyrim_shared/forms/TESFile_262b20.h, labelled there
 // AutoScrapBuffer: from reconstruction/bscore/AutoScrapBuffer_117f070.h, labelled there
 // TESForm: from reconstruction/declarations/TESForm.h, labelled there
+// LoadObjectBound, ReadData, ReadValue, SetFormEditorID, buffer, context: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

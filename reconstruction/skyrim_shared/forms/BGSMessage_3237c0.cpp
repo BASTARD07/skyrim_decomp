@@ -1,5 +1,5 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names and layouts; a sibling symbol-file name and a sibling source through the included shared headers bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names and layouts; a sibling symbol-file name and a sibling source through the included shared headers bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there; F4 sibling bodies named by the origin check only, not opened).
+// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3237c0 BGSMessage::Load

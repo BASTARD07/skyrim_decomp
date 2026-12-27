@@ -1,9 +1,9 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, a 2013 map name; through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESLevItem, TESLevItem::Load, TESBoundObject, TESLeveledList, TESLeveledList::entries, TESLeveledList::chanceNone, TESLeveledList::llFlags, TESLeveledList::numEntries, TESLeveledList::unk13, TESLeveledList::unk18, TESLeveledList::chanceGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LEVELED_OBJECT::form (and the struct LEVELED_OBJECT itself), LEVELED_OBJECT::count, LEVELED_OBJECT::level, LEVELED_OBJECT::itemExtra, ContainerItemExtra, ContainerItemExtra::owner, ContainerItemExtra::healthMult, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LEVELED_OBJECT, LEVELED_OBJECT::form, LEVELED_OBJECT::count, LEVELED_OBJECT::level, LEVELED_OBJECT::itemExtra, ContainerItemExtra, ContainerItemExtra::owner, ContainerItemExtra::healthMult, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::Load, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFile, TESFile::GetFormType, TESFile::ReadData, TESFile::SeekNextSubrecord, TESFile::isBigEndian, FormType, FormType::LeveledItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetCurrentSubRecordType, AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESLeveledList::SetChanceNone: SYMBOLS(tesv-2013-map)
@@ -11,6 +11,7 @@
 // LeveledObjectRecord::level, LeveledObjectRecord::formID, LeveledObjectRecord::count, LeveledObjectRecord::unk02, LeveledObjectRecord::unk0A, SwapInPlace: GUESS(low)
 // TESFile::unk000, TESFile::unk2A4, TESForm::unk08, TESBoundObject::unk20, LEVELED_OBJECT::unk0C, ContainerItemExtra::unk08: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4.cpp:175 resembles ContainerItemExtra::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Allocate, QPtr, Slot01, Slot02, Slot03, Slot04, Slot05, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Swap, alignment, buffer, chance, ctx, editorID, editorIDCtx, entryCount, extra, file, ptr_, record, set, size, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -62,7 +63,8 @@ public:
     AutoScrapBuffer(std::size_t size, std::uint32_t alignment);  // callee at 0xcddf40
     ~AutoScrapBuffer();                                          // callee at 0xcddfd0
 
-    void* QPtr() const noexcept { return ptr_; }
+    // The scratch block.
+    void* QPtr() const { return ptr_; }
 
 private:
     void* ptr_;  // 00
@@ -75,6 +77,7 @@ class TESGlobal;
 // Extra data of a leveled list entry (owner, condition, health), loaded from its own subrecord.
 struct ContainerItemExtra
 {
+    // Takes the memory from the game heap.
     static void* operator new(std::size_t size) throw()
     {
         return MemoryManager::Instance().Allocate(size, 0, false);
@@ -91,6 +94,7 @@ static_assert(sizeof(ContainerItemExtra) == 0x18, "item extra size");
 
 struct LEVELED_OBJECT
 {
+    // Takes the memory from the game heap.
     static void* operator new[](std::size_t size) throw()
     {
         return MemoryManager::Instance().Allocate(size, 0, false);

@@ -1,13 +1,15 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names and layouts; a sibling symbol-file name and a sibling source through the included shared headers bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there; F4 sibling bodies named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSMessage, BGSMessage::Load, BGSMessage::MESSAGEBOX_BUTTON, MESSAGEBOX_BUTTON::text, MESSAGEBOX_BUTTON::conditions, BGSMessage::icon, BGSMessage::ownerQuest, BGSMessage::menuButtons, BGSMenuIcon, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESFullName::fullName, TESDescription, BaseFormComponent, TESCondition, TESCondition::head, TESConditionItem, BSSimpleList, BSSimpleList::Node, Node::item, Node::next, BSSimpleList::_listHead, BGSLocalizedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::LoadObjectBound, TESForm::SetFormEditorID, TESFullName, TESFullName::fullName, TESDescription, BaseFormComponent, TESCondition, TESCondition::head, TESConditionItem, BSSimpleList, BSSimpleList::Node, Node::item, Node::next, BSSimpleList::_listHead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile, TESFile::ReadData, TESFile::SeekNextSubrecord, TESFile::isBigEndian, TESFile::unk2EA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetCurrentSubRecordType, AutoScrapBuffer, TESFullName::LoadFullNameChunk, BGSMessage::flags, BGSMessage::displayTime: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetInitialized, TESForm::Function1e6900, TESForm::Function1e6640, TESDescription::LoadDescription, TESCondition::LoadConditions, BGSLocalizedString::Function20d450, BSSimpleList::push_back, TESFile::chunkSize, TESFile::ReadSwapped, SwapInPlace, TESForm::unk08, TESDescription::unk08, TESFile::unk000, TESFile::unk2A4: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 resembles Node::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BGSLocalizedString: GUESS(low); the string class of the button text, with its own destructor
+// Allocate, QPtr, Slot01, Slot02, Slot03, Slot04, Slot05, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Swap, T, alignment, buffer, button, buttonCtx, editorID, editorIDCtx, file, form, last, ptr_, set, size, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -60,7 +62,8 @@ public:
     AutoScrapBuffer(std::size_t size, std::uint32_t alignment);  // callee at 0xcddf40
     ~AutoScrapBuffer();                                          // callee at 0xcddfd0
 
-    void* QPtr() const noexcept { return ptr_; }
+    // The scratch block.
+    void* QPtr() const { return ptr_; }
 
 private:
     void* ptr_;  // 00
@@ -106,6 +109,7 @@ public:
             return MemoryManager::Instance().Allocate(size, 0, false);
         }
 
+        // A node with its item and the node behind it.
         Node(T value, Node* following) : item(value), next(following) {}
 
         // 00

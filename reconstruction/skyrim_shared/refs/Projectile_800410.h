@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened; F4 sibling bodies named by the origin check only, not opened).
 // Code origin: adapted from the project's earlier draft of 0x800410 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Projectile, Projectile::AddImpact, Projectile::ImpactData, Projectile::impacts, Projectile::velocity, Projectile::shooter, Projectile::desiredTarget, Projectile::spell, Projectile::castingSource, Projectile::avEffect, Projectile::weaponSource, Projectile::flags, Projectile::projectileDBFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the projectile members sit 8 bytes later than the community header's base layout, as in the merged unit FlameProjectile_7ea3d0
+// Projectile::AddImpact, Projectile::ImpactData, Projectile::impacts, Projectile::velocity, Projectile::shooter, Projectile::desiredTarget, Projectile::spell, Projectile::castingSource, Projectile::avEffect, Projectile::weaponSource, Projectile::flags, Projectile::projectileDBFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the projectile members lie further on than in the community header layout, as in the merged unit FlameProjectile_7ea3d0
 // ImpactData::desiredTargetLoc, ImpactData::negativeVelocity, ImpactData::collidee, ImpactData::material, ImpactData::damageRootNodeType, ImpactData::collidedLayer, ImpactData::damageRootNode, ImpactData::impactResult, ImpactData::unk44, ImpactData::unk46, ImpactData::unk48, ImpactData::unk49: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, MagicItem, MagicItem::GetCastingType, EffectSetting, TESObjectWEAP, TESObjectWEAP::impactDataSet, BGSImpactDataSet, BGSImpactData, BGSMaterialType, VATS, VATS::VATSMode, VATS::unk28, VATS::unk48, VATS::unk50, VATS::unk58, VATS::target, VATS::kKillCam, TESWaterSystem, TESWaterSystem::AddRipple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formType, TESBoundObject, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::Unitize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members this unit reaches
-// NiObject, NiObject::AsNode, NiAVObject, NiAVObject::collisionObject, NiNode, NiCollisionObject, bhkNiCollisionObject, bhkNiCollisionObject::body, bhkRefObject, bhkRefObject::referencedObject, bhkWorldObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members this unit reaches
-// hkReferencedObject, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount, hkpWorldObject, hkpCollidable, hkpCollidable::ownerOffset, hkpCollidable::broadPhaseHandle, hkpCollidable::GetOwner, hkpCollidable::GetCollisionLayer, hkpTypedBroadPhaseHandle, hkpTypedBroadPhaseHandle::id, hkpTypedBroadPhaseHandle::type, hkpTypedBroadPhaseHandle::ownerOffset, hkpTypedBroadPhaseHandle::objectQualityType, hkpTypedBroadPhaseHandle::collisionFilterInfo, BSSimpleList, BSSimpleList::Node, BSSimpleList::Node::item, BSSimpleList::Node::next, BSSimpleList::_listHead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem, MagicItem::GetCastingType, EffectSetting, TESObjectWEAP, TESObjectWEAP::impactDataSet, BGSImpactDataSet, BGSImpactData, BGSMaterialType, VATS, VATS::VATSMode, VATS::unk28, VATS::unk48, VATS::unk50, VATS::unk58, VATS::target, VATS::kKillCam, TESWaterSystem, TESWaterSystem::AddRipple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::formType, TESBoundObject, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::Unitize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members this unit reaches
+// NiObject::AsNode, NiAVObject::collisionObject, NiCollisionObject, bhkNiCollisionObject, bhkNiCollisionObject::body, bhkRefObject, bhkRefObject::referencedObject, bhkWorldObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members this unit reaches
+// hkReferencedObject, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount, hkpWorldObject, hkpCollidable, hkpCollidable::ownerOffset, hkpCollidable::broadPhaseHandle, hkpCollidable::GetOwner, hkpCollidable::GetCollisionLayer, hkpTypedBroadPhaseHandle, hkpTypedBroadPhaseHandle::id, hkpTypedBroadPhaseHandle::type, hkpTypedBroadPhaseHandle::ownerOffset, hkpTypedBroadPhaseHandle::objectQualityType, hkpTypedBroadPhaseHandle::collisionFilterInfo, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSImpactData::data, IMPACT_DATA_DATA, IMPACT_DATA_DATA::effectDuration, IMPACT_DATA_DATA::orient, IMPACT_DATA_DATA::angleThreshold, IMPACT_DATA_DATA::placementRadius, IMPACT_DATA_DATA::soundLevel, IMPACT_DATA_DATA::flags, IMPACT_DATA_DATA::resultOverride, IMPACT_DATA_DATA::unk16, Projectile::muzzleFlashDBHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindCollidableObject, IsTaskPoolRequired, TaskQueueInterface, TaskQueueInterface::QueueAddRipple, VATS::AdvanceCommand, hkReferencedObject::AddReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of the shared header skyrim_shared/refs/BSPointerHandleLookup.h, copied into this unit
@@ -14,7 +14,7 @@
 // BSPointerHandleSmartPointer, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: STANDIN GUESS(low); the names the same shared header gives these lookups
 // ObjectRefHandle, RefPtr17ebe0, RefPtr17ed00: STANDIN GUESS(low); local names for the handle and the smart pointers over the lookups at 0x17ebe0 and 0x17ed00
 // Projectile::kAlwaysHitBit, Projectile::kIsDualBit: GUESS(low); bit indexes of the flags the community header calls kAlwaysHit and kIsDual
-// Projectile::IsFlagSet, Projectile::GetShooterHandle, TESObjectREFR::AsActor, TESObjectREFR::kActorFormType, TESObjectREFR::Function2e4920, GetRefHandle, CreateRefHandle, ImpactData::collidedObject, bhkWorldObject::GetWorldObject, BSSimpleList::PushFront, NiPoint3::operator-: GUESS(low)
+// Projectile::IsFlagSet, Projectile::GetShooterHandle, TESObjectREFR::AsActor, TESObjectREFR::kActorFormType, TESObjectREFR::Function2e4920, GetRefHandle, CreateRefHandle, ImpactData::collidedObject, bhkWorldObject::GetWorldObject, NiPoint3::operator-: GUESS(low)
 // Actor::Function697030, Actor::Function6972a0, EffectSetting::Function14b780, BGSImpactDataSet::Function31e680, Function7ff170, kNullHandle, g_pointZero331c458, g_playerHandle3230774, g_flag20b94d8, g_vats31a5720, g_waterSystem21a05e8, g_taskQueue3242650: GUESS(low)
 // kRippleSize, kEntityHandle, kBipedLayer, kWaterLayer, kBipedNoCCLayer, kDeadBipLayer, kConcentration: GUESS(low)
 // Slot01 through SlotBC, Slot01 through Slot54: GUESS(low); placeholder virtual slots
@@ -39,8 +39,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 resembles Node::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_9_o2.cpp:1782 resembles Projectile::IsFlagSet (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Projectile::AddImpact, from the project's earlier draft of 0x800410 (drafts/sse-steam-1-7-104). The header's BSHandleRefObject::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT); that body was not opened. The handle smart pointer and its lookup body are copied from this project's shared header skyrim_shared/refs/BSPointerHandleLookup.h, with the release's decremented count named, as in the merged unit skyrim/ai/AIProcess_6f0a20.h. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (CC0-1.0), NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0), and NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:53 (MIT), momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager_ob1_variant.cpp:7 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectsunbeams.cpp:194 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// NiPoint3, TESForm, TESObjectREFR, Actor, Projectile, NiObject, NiAVObject, NiNode, NiPointer, BSHandleRefObject, BSPointerHandle: STANDIN; main has partial views only
-// (skyrim_shared/refs/Projectile.h, gamebryo/nimain/NiAVObject.h, skyrim_shared/refs/BSPointerHandleLookup.h), none with the members this function uses
+// Projectile, Actor, TESForm, TESObjectREFR, NiPoint3, NiObject, NiAVObject, NiNode, NiPointer, BSHandleRefObject, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); main has partial views only (skyrim_shared/refs/Projectile.h, gamebryo/nimain/NiAVObject.h, skyrim_shared/refs/BSPointerHandleLookup.h), none with the members this function uses
+// AddHead, Allocate, Manager, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83, Slot84, Slot85, Slot86, Slot87, Slot88, Slot89, Slot8A, Slot8B, Slot8C, Slot8D, Slot8E, Slot8F, Slot90, Slot91, Slot92, Slot93, Slot94, Slot95, Slot96, Slot97, Slot98, Slot99, Slot9A, Slot9B, Slot9C, Slot9D, Slot9E, Slot9F, SlotA0, SlotA1, SlotA2, SlotA3, SlotA4, SlotA5, SlotA6, SlotA7, SlotA8, SlotA9, SlotAA, SlotAB, SlotAC, SlotAD, SlotAE, SlotAF, SlotB0, SlotB1, SlotB2, SlotB3, SlotB4, SlotB5, SlotB6, SlotB7, SlotB8, SlotB9, SlotBA, SlotBB, SlotBC, T, bit, collidable, context, desired, direction, dual, first, handleIn, impact, keepWithRef, lookedUp, materialArg, materialType, node, out, point, position, radius, ref, second, source, targetLoc, third, value_type: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -61,6 +61,7 @@ public:
     virtual ~BSHandleRefObject();  // 00
     virtual void DeleteThis();     // 01
 
+    // Takes one more reference.
     void IncRefCount()
     {
         // the count is shared across threads
@@ -106,6 +107,7 @@ class NiPointer
 {
 public:
     NiPointer() : ptr(nullptr) {}
+    // Drops the reference held.
     ~NiPointer()
     {
         if (ptr) {
@@ -128,6 +130,7 @@ public:
         return *this;
     }
 
+    // Holds another object instead.
     void reset()
     {
         T* const old = ptr;
@@ -137,8 +140,11 @@ public:
         }
     }
 
+    // The object held.
     T* get() const { return ptr; }
+    // The object held.
     T* operator->() const { return ptr; }
+    // Whether an object is held.
     explicit operator bool() const { return ptr != nullptr; }
 
 private:
@@ -157,6 +163,7 @@ public:
 class BSPointerHandleLookup
 {
 public:
+    // Finds the object a handle names.
     template <class T>
     static bool Lookup(const BSPointerHandle<T>& handleIn, NiPointer<T>& out)
     {
@@ -226,7 +233,9 @@ class NiNode;
 // A point or direction in game units.
 struct NiPoint3
 {
+    // Leaves the coordinates unset.
     NiPoint3() = default;
+    // Takes the three coordinates.
     NiPoint3(float first, float second, float third) : x(first), y(second), z(third) {}
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 
@@ -238,6 +247,7 @@ struct NiPoint3
         return *this;
     }
 
+    // The point turned round.
     NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
 
     // Scales the point to unit length; returns the old length.
@@ -595,6 +605,7 @@ inline ObjectRefHandle GetRefHandle(TESObjectREFR* ref)
     return handle;
 }
 
+// This reference as an actor, or null.
 inline Actor* TESObjectREFR::AsActor()
 {
     return formType == kActorFormType ? static_cast<Actor*>(this) : nullptr;
@@ -785,6 +796,7 @@ public:
     // What the projectile hit and how.
     struct ImpactData
     {
+        // Takes the memory from the game heap.
         static void* operator new(std::size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 
         ImpactData() :
@@ -857,6 +869,7 @@ public:
     // The handle of the reference that fired the projectile.
     ObjectRefHandle GetShooterHandle() const { return shooter; }
 
+    // Whether one flag bit is set.
     bool IsFlagSet(std::uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
 
     BSSimpleList<ImpactData*> impacts;        // A0
