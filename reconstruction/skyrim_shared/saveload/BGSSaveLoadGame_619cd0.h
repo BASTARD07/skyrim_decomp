@@ -10,10 +10,12 @@
 // BGSLoadFormData::GetForm, TESObjectCELL::RemoveReference, TESObjectREFR::IsReferenceFormType, TESObjectREFR::GetPermanentlyPersistent, TES::IsCellLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceInitialData::GetLocationCellAndWorld, ReferenceInitialData::GetOriginalLocationCellAndWorld, BGSSaveLoadInitialData::LoadInitialDataStruct, BGSSaveLoadInitialData::CreateReference, CreateFormOfType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLoadFormData::formInfo, BGSUnloadedFormBuffer::buffer, ReferenceInitialData::locationID, ReferenceInitialData::baseID, ReferenceInitialData::originalCellX, ReferenceInitialData::originalCellY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
-// ReferenceInitialData::location, ReferenceInitialData::angle, ReferenceInitialData::flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
+// ReferenceInitialData::location, ReferenceInitialData::angle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
 // BGSSaveLoadInitialData::GetInitialDataType, InitialDataType, kRefCreated, kRefCellChangedData: GUESS(low); the names of the merged BGSSaveLoadInitialData_6205b0.h
 // TESObjectREFR::Function2f0b40: GUESS(low); the name of the merged skyrim_shared/refs/TESObjectREFR_2f0b40.h
-// kCellFormType, kWorldSpaceFormType, kRefPromotedBit, kPersistent, ReferenceInitialData::originalLocationID: GUESS(low)
+// kCellFormType, kWorldSpaceFormType, kRefPromotedBit, kPersistent, ReferenceInitialData::originalLocationID, ReferenceInitialData::referenceFlags: GUESS(low)
+// FormType, SetFormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Win32FileType: CRASHLOGGER_PDB(59818@2026.10.24)
 // kEmptyBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a mask with the name kEmpty there
 // TESObjectCELL::IsEmpty: GUESS(low)
 // BGSLoadFormData::unk0C, TESObjectCELL::unk20, TESObjectREFR::Slot3B, TESObjectREFR::Slot3C, TESObjectREFR::unk30: GUESS(low); placeholders, purpose unknown
@@ -21,8 +23,8 @@
 // uiResult, pForm, eDataType, refData, pRef, bHasLocation, bPersistent, pNewForm, unloadedFormBuffer, apFile, apLoadFormData, apOldFormIDMap, apRef, apCell, abIncludeBuffer, arpCell, arpWorld, auiFormID, auiFormType, aChangeFlags, aeType, arBuffer, apData, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_outPos, a_outRot, a_outWorldOrCell, a_fallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiFormType, uiFormID, newChanges, oldChanges, pCell, pWorld, pSpace, editorLocation, editorAngle, unrevertible, a_rhs, auiCompressedSize: GUESS(low)
-// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, Win32FileType, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, AddMovedReference, a_referenceID, unk08, TESWorldSpace, GetCellByPosition, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
-// AsReference2, FormType, IsTemporaryFormID, SetFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton, BSHandleRefObject, Function632d80: from skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
+// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, AddMovedReference, a_referenceID, unk08, TESWorldSpace, GetCellByPosition, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton, BSHandleRefObject, Function632d80: from skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
 // Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:7 (CC0-1.0)
 #pragma once
 
@@ -131,9 +133,9 @@ struct ReferenceInitialData
     std::int32_t  originalCellY;       // 10
     NiPoint3      location;            // 14
     NiPoint3      angle;               // 20
-    std::uint8_t  flags;               // 2C
+    std::uint8_t  referenceFlags;      // 2C
 };
-static_assert(offsetof(ReferenceInitialData, flags) == 0x2C, "ReferenceInitialData::flags offset");
+static_assert(offsetof(ReferenceInitialData, referenceFlags) == 0x2C, "ReferenceInitialData::referenceFlags offset");
 
 class BGSSaveLoadInitialData
 {

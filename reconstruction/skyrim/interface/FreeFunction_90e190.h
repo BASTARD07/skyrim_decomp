@@ -12,7 +12,8 @@
 // g_array_3256038: GUESS(low); the name that unmapped/support/Elementb46d0.cpp gives to the same array
 // BSString, _data, BSTArray_ce0cb0: from bscore/BSString.h, bscore/BSTArray_ce0cb0.h, labelled there
 // Elementb46d0, argumentCount, isCommand, lineCount, name: from unmapped/support/Elementb46d0.h, labelled there
-// IsWhitespace_ce7660, RecordUpdates: from leaves/RecordUpdates.h, labelled there
+// RecordUpdates: from leaves/RecordUpdates.h, labelled there
+// IsWhitespace_ce7660: GUESS(low)
 // Adapted bodies: ProcessMacros, GetNextWord, Find, FindMacro, IsEmpty, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_o2_mbstarrayheap.cpp:10 (CC0-1.0)
 #pragma once
 

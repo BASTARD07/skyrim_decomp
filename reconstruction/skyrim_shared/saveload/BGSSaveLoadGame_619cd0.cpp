@@ -53,7 +53,7 @@ std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFo
             TESWorldSpace* pWorld = nullptr;
             refData.GetLocationCellAndWorld(pCell, pWorld);
             const bool bHasLocation = pCell || pWorld;
-            const bool bPersistent = (refData.flags & ReferenceInitialData::kPersistent) != 0 || apLoadFormData->changeFlags.IsSet(kRefPromotedBit) ||
+            const bool bPersistent = (refData.referenceFlags & ReferenceInitialData::kPersistent) != 0 || apLoadFormData->changeFlags.IsSet(kRefPromotedBit) ||
                                      (pRef && pRef->GetPermanentlyPersistent());
             if (bHasLocation && ((pCell && g_tes32303b8->IsCellLoaded(pCell, false)) || bPersistent)) {
                 if (eDataType == BGSSaveLoadInitialData::kRefCreated) {
