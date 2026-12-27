@@ -12,7 +12,7 @@
 // MagicTarget::GetMagicTargetByNumericID: STANDIN GUESS(low); the name the merged skyrim_shared/magic/MagicTarget_5d2e80.h gives it
 // ActiveEffect::LoadGame, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, TESForm, TESObjectREFR, Actor, BSHandleRefObject, kRefCountMask, TESBoundObject, MagicItem, MagicTarget, usUniqueID, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadVariable637e10, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_controller, a_size, formID: GUESS(low)
-// a_buf, count, effect, handle, i, kind, targetID: GUESS(low)
+// a_buf, count, effect, handle, i, kind, targetID, context: GUESS(low)
 #pragma once
 
 #include <cstddef>

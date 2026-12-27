@@ -8,7 +8,7 @@
 // Explosion, TESObjectREFR, ExplosionCasterHolder, MagicCaster, ActorCause, ReleaseActorCause, caster, refCount, TESForm, BGSLoadGameBuffer, BGSLoadFormBuffer, AutoMemContext: from skyrim_shared/refs/Explosion.h, skyrim_shared/forms/TESForm.h and bscore/AutoMemContext.h, labelled there
 // TESBoundObject, TESObjectWEAP: EXE_RTTI STANDIN
 // ReadSavedFormID637ab0, LoadReferenceHandle17a940, LookupByID1e5860, FreeFunction_441fb0, kLoadContext, LoadValue, ReadFormAs, a_buffer, a_value, a_formID, a_handle, a_causeID, formID: GUESS(low)
-// a_buf, cause, causeID, hasCaster, previous: GUESS(low)
+// a_buf, cause, causeID, hasCaster, previous, context: GUESS(low)
 #pragma once
 
 #include <cstddef>

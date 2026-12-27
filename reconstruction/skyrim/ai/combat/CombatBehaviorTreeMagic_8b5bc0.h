@@ -1,6 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCloseMovement_885fa0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and Obj55fc90.h, labelled there; the form of the tree from CombatBehaviorTreeRangedMovement_8c4bd0.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
+// Adapted bodies: none known
 // CombatBehaviorTreeMagic: EXE_RTTI STANDIN; the class of CombatBehaviorTreeLowCombat_afad0.h, which declares only its constructor there and not BuildTree
 // CombatBehaviorContextMagic: EXE_RTTI STANDIN; a view of the class of CombatBehaviorContextMagic.h with the functions the tree names. They cannot be declared there: MagicSystem::CastingType stands in CombatBehaviorExpression.h, whose TESObjectREFR and Actor clash with those of CombatActorLock.h in units that use both
 // CombatBehaviorContextMagic::Function8b4840: GUESS(low); main compares 0x8b4840 as Obj8b4840::Function8b4840, declared void there, while this node reads a casting type from it

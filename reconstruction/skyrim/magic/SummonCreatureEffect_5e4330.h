@@ -11,7 +11,7 @@
 // SummonCreatureEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim/magic/SummonCreatureEffect_5e3a50.h declares it on ActiveEffect_5bd8f0.h, which cannot stand beside ReferenceEffect_5dafd0.h, and has unkBA as a 16-bit word, of which the saved game holds one byte
 // BSTEventSink_BSAnimationGraphEvent: STANDIN GUESS(low); the third base, named as in the merged SummonPlacementEffect_5e5120.h
 // SummonPlacementEffect::SummonPlacementEffect, SummonPlacementEffect::operator new, unk08, unk68, unkBA, a_size, a_slot, a_value, old: GUESS(low)
-// effect, hasEffect: GUESS(low)
+// effect, hasEffect, context: GUESS(low)
 #pragma once
 
 #include <cstddef>

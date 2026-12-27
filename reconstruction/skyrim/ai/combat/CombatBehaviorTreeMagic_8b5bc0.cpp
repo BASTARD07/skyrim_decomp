@@ -5,7 +5,7 @@
 // 0x8b65c0 CombatBehaviorTreeMagic::RandomNode
 // CI hash: 0x8b5bc0 ?BuildTree@CombatBehaviorTreeMagic@@UEAAXXZ
 // CI hash: 0x8b65c0 ?RandomNode@CombatBehaviorTreeMagic@@SA?AVTreeBuilder@CombatBehaviorTree_8c4bd0@@PEBDAEBV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextMagic@@P81@EBAMXZ@@@@PEAVCombatBehaviorTreeNode@@@Z
-// Adapted bodies: CombatBehaviorTreeRangedMovement_8c4bd0 (the form of the tree)
+// Adapted bodies: none known
 #include "CombatBehaviorTreeMagic_8b5bc0.h"
 
 #include "CombatBehaviorTree_8c4bd0.h"
