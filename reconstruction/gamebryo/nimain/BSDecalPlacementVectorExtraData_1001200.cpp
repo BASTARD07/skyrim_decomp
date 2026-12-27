@@ -1,0 +1,29 @@
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x1000fb0 BSDecalPlacementVectorExtraData::CreateDefault
+// 0x1001200 BSDecalPlacementVectorExtraData::CreateObject
+// CI hash: 0x1000fb0 ?CreateDefault@BSDecalPlacementVectorExtraData@@SAPEAV1@XZ
+// CI hash: 0x1001200 ?CreateObject@BSDecalPlacementVectorExtraData@@SAPEAV1@XZ
+// Labels: BSDecalPlacementVectorExtraData_1001200.h.
+// Adapted bodies: none
+#include "BSDecalPlacementVectorExtraData_1001200.h"
+
+// Makes an empty object with its name. Nothing refers to this copy in the image.
+// NOTE: the original sets the name without a test of the allocation.
+BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateDefault()
+{
+    BSDecalPlacementVectorExtraData* const data = new BSDecalPlacementVectorExtraData();
+    data->SetName(g_fixedString331d820);
+    return data;
+}
+
+// The same for the table of classes a stream can load.
+// NOTE: the original sets the name without a test of the allocation.
+BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateObject()
+{
+    BSDecalPlacementVectorExtraData* const data = new BSDecalPlacementVectorExtraData();
+    data->SetName(g_fixedString331d820);
+    return data;
+}

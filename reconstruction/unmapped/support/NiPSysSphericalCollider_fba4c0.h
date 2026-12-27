@@ -90,6 +90,11 @@ public:
         void* a_spawnModifier,
         void* a_colliderObj,
         float a_radius);
+
+    static void* operator new(std::size_t a_size);
+
+    static NiPSysSphericalCollider* CreateDefault();  // compared: 0xfba400
+    static NiPSysSphericalCollider* CreateObject();   // compared: 0xfbae50
 };
 
 static_assert(offsetof(NiPSysSphericalCollider, colliderObj40) == 0x40, "layout");
