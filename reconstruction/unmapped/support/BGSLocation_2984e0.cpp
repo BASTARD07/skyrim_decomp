@@ -36,7 +36,7 @@ bool BGSLocation::Load(TESFile* a_file)
             AutoMemContext editorContext(0x65);
             AutoScrapBuffer scrap(a_file->actualChunkSize, 8);
             char* name = ScrapArray<char>(scrap);
-            a_file->ReadData(name, 0x200);
+            a_file->ReadData(name, 0x200);  // NOTE: the original asks for 0x200 bytes, whatever the size of the chunk
             SetFormEditorID(name);
             break;
         }

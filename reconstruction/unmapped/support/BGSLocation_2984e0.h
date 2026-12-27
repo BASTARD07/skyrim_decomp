@@ -9,7 +9,8 @@
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AutoScrapBuffer, QPtr: from bscore/AutoScrapBuffer_117f070.h, labelled there
 // BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, SetAllocSize, QAllocSize, Add, Remove, _size: from bscore/BSTArray_3c39c0.h, labelled there
-// BSTHashMap, SetAt: from bscore/BSTHashMap_3c3ec0.h, labelled there
+// BSTHashMap, SetAt, SetAtImpl: from bscore/BSTHashMap_3c3ec0.h, labelled there
+// IsRefDisabled, named in a comment: skyrim_shared/world/BGSLocation_29a4d0.h, labelled there
 // ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
 // MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
 // FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
