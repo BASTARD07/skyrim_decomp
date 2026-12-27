@@ -104,7 +104,7 @@ namespace BSScript
     public:
         virtual ~IProfilePolicy();  // 00
         virtual void StackFramePushQueued(std::uint32_t a_stackID, std::uint32_t a_depth, const BSTSmartPointer<Internal::IFuncCallQuery>& a_query) = 0;  // 01
-        virtual void StackFramePushed() = 0;  // 02
+        virtual void StackFramePushed(std::uint32_t a_stackID, std::uint32_t a_depth, const Variable& a_self, const PooledString& a_script, const PooledString& a_state, const PooledString& a_function) = 0;  // 02
         virtual void StackFramePopQueued(std::uint32_t a_stackID, std::uint32_t a_depth, const Variable& a_self, const PooledString& a_script, const PooledString& a_state, const PooledString& a_function) = 0;  // 03
         virtual void StackFramePopped() = 0;  // 04
     };
@@ -122,7 +122,7 @@ namespace SkyrimScript
     {
     public:
         void StackFramePushQueued(std::uint32_t a_stackID, std::uint32_t a_depth, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery>& a_query) override;  // 01, compared: 0x9c4030
-        void StackFramePushed() override;  // 02
+        void StackFramePushed(std::uint32_t a_stackID, std::uint32_t a_depth, const BSScript::Variable& a_self, const PooledString& a_script, const PooledString& a_state, const PooledString& a_function) override;  // 02, compared: 0x9c4190
         void StackFramePopQueued(std::uint32_t a_stackID, std::uint32_t a_depth, const BSScript::Variable& a_self, const PooledString& a_script, const PooledString& a_state, const PooledString& a_function) override;  // 03, compared: 0x9c42c0
         void StackFramePopped() override;  // 04
 
