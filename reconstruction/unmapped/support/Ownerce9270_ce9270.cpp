@@ -9,9 +9,9 @@
 
 // Sets the page's links to null, then cuts the block area in front of the page header into blocks of the
 // pool's element size and chains them into the page's free list (nothing is cut when the element size
-// exceeds the area). Stores the block count as the page's total and free counts. Adds that count to the
-// pool's free block total, the page's total minus that count to the pool's allocated block total and the
-// page amount to the pool's byte total. Makes the page the first page of the pool's circular page list
+// exceeds the area). Stores the block count as the page's total and free counts. Adds the page's free blocks
+// to the pool's free block total, its other blocks to the pool's allocated block total and the page amount
+// to the pool's byte total. Makes the page the first page of the pool's circular page list
 // (linked in front of the old first page, or linked to itself when there was none) and the pool's current
 // page when it had none.
 void Ownerce9270::AddBlockPage(BSSmallBlockAllocatorUtil::Pool* a_pool, BSSmallBlockAllocatorUtil::BlockPage* a_page)
@@ -38,9 +38,10 @@ void Ownerce9270::AddBlockPage(BSSmallBlockAllocatorUtil::Pool* a_pool, BSSmallB
     a_page->totalElem = count;
     a_page->freeElem = count;
     a_page->blocks = chain;
-    a_pool->totalFreeBlocks += count;
-    // NOTE: original reads the page's total just after storing it, so this adds zero.
-    a_pool->totalAllocatedBlocks += a_page->totalElem - count;
+    // The pool counts the free blocks of the page and those in use; a new page has none in use.
+    const std::uint32_t freeBlocks = a_page->freeElem;
+    a_pool->totalFreeBlocks += freeBlocks;
+    a_pool->totalAllocatedBlocks += a_page->totalElem - freeBlocks;
     a_pool->totalBytes += kPageBytes;
     if (a_pool->pageList) {
         a_page->right = a_pool->pageList;

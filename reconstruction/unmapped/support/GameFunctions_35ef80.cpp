@@ -8,6 +8,12 @@
 // Adapted bodies: GameFunctions::DuplicateAllItems, from src/f4staging/f4blk_140520000_a_o2.cpp (0x14052ad70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "GameFunctions_35ef80.h"
 
+// The inventory changes in a list of extra data, or null when there is no list or it has none.
+static inline InventoryChanges* FindChanges(ExtraDataList* a_list)
+{
+    return a_list ? a_list->GetInventoryChanges() : nullptr;
+}
+
 // Reads a reference and a number and, when this reference has inventory changes, passes itself and the read reference
 // to them. Returns false when the parameters cannot be read, otherwise true.
 bool GameFunctions::DuplicateAllItems(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
@@ -21,13 +27,9 @@ bool GameFunctions::DuplicateAllItems(const SCRIPT_PARAMETER* a_paramInfo, Scrip
         return false;
     }
     if (a_thisObj) {
-        ExtraDataList* extraList = &a_thisObj->extraList;
-        // NOTE: original tests the address of a member, which is never null; the function does not match without the test.
-        if (extraList) {
-            InventoryChanges* changes = extraList->GetInventoryChanges();
-            if (changes) {
-                changes->Function23ad40(a_thisObj, target);
-            }
+        InventoryChanges* changes = FindChanges(&a_thisObj->extraList);
+        if (changes) {
+            changes->Function23ad40(a_thisObj, target);
         }
     }
     return true;

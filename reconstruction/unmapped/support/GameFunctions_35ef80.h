@@ -7,7 +7,7 @@
 // TESObjectREFR, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared
 // ExtraDataList, ExtraDataList::GetInventoryChanges: from skyrim_shared/extradata/ExtraDataList_163470.h, labelled there
 // extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryChanges::Function23ad40, a_source, a_target, unk00, target, option, changes: GUESS(low)
+// InventoryChanges::Function23ad40, a_source, a_target, unk00, target, option, changes, FindChanges, a_list: GUESS(low)
 #pragma once
 
 #include <cstddef>
