@@ -7,6 +7,9 @@
 // unk00, unk33, numEntities: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 // Bases left out: hkpSimulationIsland (hkpConstraintOwner)
+// hkpAction: EXE_RTTI
+// actionListCleanupNeeded: CRASHLOGGER_PDB(59818@2026.10.24)
+// RemoveAction_b7be10: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,9 +17,13 @@
 
 #include "hkpCdBody_b3fce0.h"
 
+class hkpAction;
+
 class hkpSimulationIsland
 {
 public:
+    void RemoveAction_b7be10(hkpAction*);
+
     std::uint8_t  unk00[0x28];             // 00
     std::int32_t  numConstraints;          // 28
     std::uint16_t storageIndex;            // 2C
@@ -24,7 +31,8 @@ public:
     std::uint8_t  splitCheckFrameCounter;  // 30
     std::uint8_t  splitCheckRequested : 2;          // 31, bit 0
     std::uint8_t  isSparse : 2;                     // 31, bit 2
-    std::uint8_t  : 4;
+    std::uint8_t  actionListCleanupNeeded : 2;
+    std::uint8_t  : 2;
     std::uint8_t  isInActiveIslandsArray : 2;       // 32, bit 0
     std::uint8_t  activeMark : 2;                   // 32, bit 2
     std::uint8_t  tryToIncreaseIslandSizeMark : 2;  // 32, bit 4
