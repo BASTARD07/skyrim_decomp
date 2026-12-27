@@ -4,6 +4,8 @@
 // NiRefObject, DeleteThis, IncRefCount, DecRefCount, m_uiRefCount, NiPointer, Acquire, Release, m_pObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTObjectArray, GetSize, GetAt, RemoveAt, m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy, NiAVObject, DetachParent, NiNode, DetachChildAt, m_kChildren: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNoParentIndex, unk<offset>, pkParent, uiParentIndex: GUESS(low); names chosen here
+// apObject, arspOther, auiIndex, spRemoved: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// pPrevious, uiCount: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 holds the same helper as NiPointer::~NiPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 holds the same helper as NiPointer::operator= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:33 holds the same helper as NiPointer::operator= (found by the origin check; CC0-1.0)
@@ -36,7 +38,8 @@ public:
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }  // atomic: several threads hold references
     void DecRefCount()
     {
-        std::uint32_t uiCount = _InterlockedDecrement(&m_uiRefCount);  // atomic: other threads release references too
+        // The exchange gives the count from before; one less is what is left.
+        std::uint32_t uiCount = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;  // atomic: other threads release references too
         if (uiCount == 0) {
             DeleteThis();
         }
@@ -53,14 +56,7 @@ class NiPointer
 {
 public:
     NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& arspOther)
-    {
-        T* pObject = arspOther.m_pObject;
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-        m_pObject = pObject;
-    }
+    NiPointer(const NiPointer& arspOther) : m_pObject(arspOther.m_pObject) { m_pObject = Acquire(arspOther.m_pObject); }
     ~NiPointer() { Release(m_pObject); }
 
     NiPointer& operator=(const NiPointer& arspOther)
@@ -116,17 +112,18 @@ public:
     const T& GetAt(std::uint32_t auiIndex) const { return m_pBase[auiIndex]; }
 
     // Empties a place and gives back what was there; the array ends earlier when it was the last one.
+    // DetachChildAt calls the copy at 0xee3760, which this unit does not compare.
     T RemoveAt(std::uint32_t auiIndex)  // external: 0xee3760
     {
         if (auiIndex >= m_usSize) {
             return T();
         }
         T spRemoved = m_pBase[auiIndex];
-        m_pBase[auiIndex] = nullptr;
+        m_pBase[auiIndex] = T();
         if (spRemoved) {
             --m_usESize;
         }
-        if (auiIndex == m_usSize - 1u) {
+        if (auiIndex == static_cast<std::uint16_t>(m_usSize - 1)) {
             --m_usSize;
         }
         return spRemoved;

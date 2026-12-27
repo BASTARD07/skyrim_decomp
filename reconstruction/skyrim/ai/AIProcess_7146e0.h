@@ -4,7 +4,7 @@
 // AIProcess, AIProcess::ProcessDialogueActivate_High, AIProcess::GetPackageThatIsRunning, AIProcess::SetTargetForPackage, AIProcess::AddToProcedureIndexRunning, hTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, IsActor, iFormFlags, iFormID, sInGameFormFlags, cFormType, TESObjectREFR, GetCurrentScene, IsDead, GetDistanceSqFromReference, pObjectReference, Angle, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, GetPackageSetAsPcurrent, GetLocationOnActor, IsPathing, DidPathingFail, GetCurrentPathfindingGoal, BuildRequest, SetPathfindingGoal, RequestRotate, InitiateDialogue, EndDialogue, InitiateGetUpPackage, GetSitSleepState, nMoveMode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetClientByte, SetClientByte, pHeld, pPtr: GUESS(low)
+// GetClientByte, SetClientByte, pHeld: GUESS(low)
 // SIT_SLEEP_STATE, SIT_SLEEP_NORMAL, PTYPE, PTYPE_IN_GAME_DIALOGUE, PackageTarget, GetTargValue, PackageLocation, TESPackage, GetPackType, GetPackageTarget, SetNeverRun, iPackFlags, cPackType, pPackTarg: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DialoguePackage, QSceneGenerated, SetSceneGenerated, GetTargetOfConversation, GetActorStartedConversation, bSceneGenerated, BGSScene: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, SetClientByteMasked, uiClientData, BSPathingGoal, GOAL_RADIUS_TYPE, SetRadiusType, BSPathingRequest, SetActorAvoidanceParametersIgnoreOneActor, PathingRequest, Pathing, MakePathingLocation, BSTSmartPointer, Goal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -15,6 +15,7 @@
 // bShowAllText: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); after the flag ShowAllTextInEditor of the sibling
 // Setting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetFloat, fValue, pName: GUESS(low)
+// pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:113 holds the same helper as NiPoint3::operator-= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dad3c0.cpp:113 holds the same helper as BSPathingRequest::IncRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e30a70.cpp:683 holds the same helper as TESForm::IsActor (found by the origin check; CC0-1.0)

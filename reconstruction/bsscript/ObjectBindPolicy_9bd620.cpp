@@ -12,7 +12,8 @@
 // Adapted bodies: ObjectBindPolicy::ConvertProperties, ConvertPropertyFunctor::ConvertPropertyFunctor, ConvertPropertyFunctor::operator(), ConvertPropertyFunctor::ConvertSimpleValueToVar, BSTScatterTableBase, SwapValue, AutoMemContext and BSTSmartPointer, from the sibling files above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // kContext, pobjType, tempProperties, kmergedProperties, kfunctor, kIter, kEnd, eResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // sobjAttachedToString, propType, pParent, memContext, element, newVar: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// bFound, pEntry, pTableEnd, kMessageSize, bResult, iValue, sValue, bValue, pHandlePolicy, hObject, findObject, uiTypeID, buffer, sobjString, elements, spArray: GUESS(low)
+// bFound, pTableEnd, kMessageSize, bResult, iValue, sValue, bValue, pHandlePolicy, hObject, findObject, uiTypeID, buffer, sobjString, elements, spArray: GUESS(low)
+// pEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "ObjectBindPolicy_9bd620.h"
 
 namespace
@@ -99,7 +100,8 @@ bool GameScript::ConvertPropertyFunctor::ConvertSimpleValueToVar(const BSScript:
     return bResult;
 }
 
-// Turns one saved property value into a script value of the type that the script gives the property, and counts the ones that cannot be used.
+// Turns one saved property value into a script value of the type that the script gives the property. Counts the values that do not fit that type;
+// an array that cannot be created is only reported.
 BSContainer::ForEachResult GameScript::ConvertPropertyFunctor::operator()(const BSFixedString& arName, const BSScript::BoundScript::SimpleValue& arValue)
 {
     if (arValue.eDiffType != BSScript::BoundScript::DIFF_DELETE) {
@@ -120,10 +122,10 @@ BSContainer::ForEachResult GameScript::ConvertPropertyFunctor::operator()(const 
                     BSScrapArray<BSScript::BoundScript::SimpleValue> elements;
                     arValue.AsArray(elements);
                     BSTSmartPointer<BSScript::Array> spArray;
-                    if (rVM.CreateArray(BSScript::TypeInfo(propType.kType), elements.QSize(), spArray)) {
+                    if (rVM.CreateArray(propType.GetType(), elements.QSize(), spArray)) {
                         for (std::uint32_t uiElement = 0; uiElement < elements.QSize(); ++uiElement) {
                             BSScript::Variable element;
-                            if (ConvertSimpleValueToVar(elements[uiElement], BSScript::TypeInfo(propType.kType).GetElementObjectType(), arName, true, element)) {
+                            if (ConvertSimpleValueToVar(elements[uiElement], propType.GetType().GetElementObjectType(), arName, true, element)) {
                                 (*spArray.GetPtr())[uiElement] = element;
                             }
                         }

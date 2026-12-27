@@ -6,15 +6,17 @@
 // BSTScatterTableKernel, BSTScatterTableBase, BSTScatterTableEntry, BSTScatterTableTraits, BSTScatterTableScrapAllocator, BSTScrapHashMap, uiSize, uiFree, uiLastFree, pTerminator, pThreadScrapHeap, kAllocator, pTable, pNext, key, value, Swap, SwapValue, Clear, GetOccupied, ForEach, iterator, pCur, pEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MemoryManager, Instance, GetThreadScrapHeap, ScrapHeap, Deallocate, MEM_CONTEXT, MC_VM_OBJECT, AutoMemContext, Enter, Leave, BSTSmartPointer, Acquire, Release, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, DiscardEntry, BSTScatterTableHeader, g_kEmptyChain, g_eMemContext_tls_0x768, eOldMemContext, ahObject, Slot<number>, unk<offset>: GUESS(low); names chosen here
-// QString, arString, apBuffer, apFormat, apMemory, apPtr, DecRef, Stop, Continue, BSTArrayBase, QSize, BSScrapArrayAllocator, BSScrapArray, QBuffer, pElement, uiCount, tmp, TKey, TValue, key_type, mapped_type, entry_type, TTraits,: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NoOpPreviousValueFunctor, SetAt, arKey, arValue, arFunctor, apEntry, apEnd, pEntry, arOther, begin, end, kIter, kEnd, eResult, auiCount, TypeInfo, RawType, NONE, OBJECT, STRING, INT, FLOAT, BOOL, ARRAY_OBJECT, ARRAY_STRING, ARRAY_INT, ARRAY_FLOAT,: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ARRAY_BOOL, ARRAY_TYPE_MAX, uData, pComplexTypeInfo, eRawType, aeRawType, apObjType, GetRawType, IFunction, PropertyTypeInfo, GetProperty, abSearchParents, sName, Object, Array, VarType, arType, arsValue, FromInt, aiValue, FromFloat, afValue, uiBits,: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// FromBool, abValue, FromString, FromObject, DiffType, eType, AsObjectHandle, AsInt, AsFloat, AsString, AsBool, AsArray, arValues, eDiffType, arProperties, Severity, ERR_ERROR, ERR_WARNING, PostError, apMessage, arpType, GetTypeIDForScriptObject, CreateObject,: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QString, arString, apBuffer, apFormat, apMemory, apPtr, DecRef, Stop, Continue, BSTArrayBase, QSize, BSScrapArrayAllocator, BSScrapArray, QBuffer, pElement, uiCount, tmp, TKey, TValue, key_type, mapped_type, entry_type, TTraits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NoOpPreviousValueFunctor, SetAt, arKey, arValue, arFunctor, apEntry, apEnd, pEntry, arOther, begin, end, kIter, kEnd, eResult, auiCount, TypeInfo, RawType, NONE, OBJECT, STRING, INT, FLOAT, BOOL, ARRAY_OBJECT, ARRAY_STRING, ARRAY_INT, ARRAY_FLOAT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ARRAY_BOOL, ARRAY_TYPE_MAX, uData, pComplexTypeInfo, eRawType, aeRawType, apObjType, GetRawType, IFunction, PropertyTypeInfo, GetProperty, abSearchParents, sName, Object, Array, VarType, arType, arsValue, FromInt, aiValue, FromFloat, afValue, uiBits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// FromBool, abValue, FromString, FromObject, DiffType, eType, AsObjectHandle, AsInt, AsFloat, AsString, AsBool, AsArray, arValues, eDiffType, arProperties, Severity, ERR_ERROR, ERR_WARNING, PostError, apMessage, arpType, GetTypeIDForScriptObject, CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CreateArray, ForEachBoundObject, GetObjectHandlePolicy, GetObjectBindPolicy, BindObject, ahCObjHandle, arVM, apBindInterface, arTargetMap, ConvertSimpleValueToVar, arVar, auiCObjTarget, akMergedScript, arkProperties, aruiNonConvertedProperties: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSsprintf, auiSize, g_arrayNotCreatedFormat198b8a0, g_wrongTypeFormat198b900, g_noPropertyFormat198b970, g_objectNotCreatedFormat198ba10, g_wrongObjectFormat198ba80, g_elementOfProperty198b9e8, g_property198ba00, aeMemContext, abAligned, arspOther, GetPtr,: GUESS(low); names chosen here
-// pOld, pNew, IncRef, iSize, pHeap, pBuffer, uiAllocSize, uiElement, arA, arB, bFound, pTableEnd, kObjectArrayFlag, IsComplex, IsLiteralArray, IsArray, uiAddress, GetObjectType, GetElementObjectType, sParentObjName, sPropertyName, kType, uiPermissions,: GUESS(low); names chosen here
-// spGetFunction, spSetFunction, uiAutoVarIndex, uiUserFlags, sDocString, arName, QName, QParent, spParentTypeInfo, apMem, QType, spTypeInfo, SetString, SetObject, arspObject, SetArray, arspArray, fValue, kElementType, DIFF_ADD, DIFF_EDIT, DIFF_INHERITED,: GUESS(low); names chosen here
+// BSsprintf, auiSize, g_arrayNotCreatedFormat198b8a0, g_wrongTypeFormat198b900, g_noPropertyFormat198b970, g_objectNotCreatedFormat198ba10, g_wrongObjectFormat198ba80, g_elementOfProperty198b9e8, g_property198ba00, aeMemContext, abAligned, arspOther: GUESS(low); names chosen here
+// pOld, pNew, uiElement, arA, arB, bFound, pTableEnd, kObjectArrayFlag, IsComplex, IsLiteralArray, uiAddress, GetObjectType, GetElementObjectType, sParentObjName, sPropertyName, kType, uiPermissions: GUESS(low); names chosen here
+// spGetFunction, spSetFunction, uiAutoVarIndex, uiUserFlags, sDocString, arName, QParent, spParentTypeInfo, apMem, spTypeInfo, SetString, SetObject, arspObject, SetArray, arspArray, fValue, kElementType, DIFF_ADD, DIFF_EDIT, DIFF_INHERITED: GUESS(low); names chosen here
 // DIFF_DELETE, ahHandle, uiData, IForEachScriptObjectFunctor, aeSeverity, aruiTypeID, apFunctor, TypeCanBeBound, arTypeName, FindObjectFunctor, sTypeName, spObject, abArrayElement, auiIndex, TFunctor, result, spType: GUESS(low); names chosen here
+// GetPtr, IncRef, IsArray, QName, QType, iSize, pBuffer, pHeap, uiAllocSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetBits: GUESS(low); names chosen here
 // IObjectHandlePolicy, VMHandle, VMTypeID: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // Resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44, for Variable::~Variable (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
@@ -233,8 +235,9 @@ public:
     }
 };
 
+// Exchanges two values.
 template <class T>
-void SwapValue(T& arA, T& arB)
+inline void SwapValue(T& arA, T& arB)
 {
     T tmp = arA;
     arA = arB;
@@ -287,6 +290,7 @@ public:
     bool SetAt(const key_type& arKey, const mapped_type& arValue, const NoOpPreviousValueFunctor& arFunctor = NoOpPreviousValueFunctor());  // external: 0x9bf8f0
 
     // Runs before an entry goes away.
+    // noexcept: the exception data of the target function gives this call no state of its own
     static void DiscardEntry(const key_type& arKey, mapped_type& arValue) noexcept;  // external: 0x9c1390
 
     std::uint32_t unk00;      // 00
@@ -456,7 +460,7 @@ namespace BSScript
 
         TypeInfo()
         {
-            // NOTE: original clears the address and then sets the type.
+            // Clears all eight bytes first, because the type covers only the low four.
             uData.pComplexTypeInfo = nullptr;
             uData.eRawType = NONE;
         }
@@ -506,6 +510,7 @@ namespace BSScript
         ObjectTypeInfo* GetObjectType() const { return IsComplex() && !IsArray() ? uData.pComplexTypeInfo : nullptr; }
 
         // The script that the elements of the array are instances of.
+        // NOTE: original quirk: for an array of a simple type this gives the number of the type as an address; it is used only for a saved object.
         ObjectTypeInfo* GetElementObjectType() const { return IsArray() ? reinterpret_cast<ObjectTypeInfo*>(uData.uiAddress & ~kObjectArrayFlag) : nullptr; }
 
         union
@@ -535,6 +540,8 @@ namespace BSScript
     public:
         BSFixedString sParentObjName;            // 00
         BSFixedString sPropertyName;             // 08
+        TypeInfo GetType() const { return kType; }
+
         TypeInfo kType;                          // 10
         std::uint32_t uiPermissions;             // 18
         BSTSmartPointer<IFunction> spGetFunction;  // 20
@@ -604,13 +611,17 @@ namespace BSScript
             result.uiValue = static_cast<std::uint32_t>(aiValue);
             return result;
         }
+        // The bits of a number, as a script value keeps them.
+        static std::uint32_t GetBits(float afValue)
+        {
+            std::uint32_t uiBits;
+            memcpy(&uiBits, &afValue, sizeof(uiBits));
+            return uiBits;
+        }
         static Variable FromFloat(const float& afValue)
         {
             Variable result(TypeInfo{TypeInfo::FLOAT});
-            float fValue = afValue;
-            std::uint32_t uiBits;
-            memcpy(&uiBits, &fValue, sizeof(uiBits));
-            result.uiValue = uiBits;
+            result.uiValue = GetBits(afValue);
             return result;
         }
         static Variable FromBool(bool abValue)

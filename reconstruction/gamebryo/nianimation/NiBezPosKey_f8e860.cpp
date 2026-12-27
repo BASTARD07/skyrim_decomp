@@ -6,6 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c4ba30.cpp:130
 // Adapted bodies: NiBezPosKey::Insert, NiPoint3::operator= and operator new[], from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // uiInsertAt, lastValue, nextValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// position: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// pOldKeys, pNewKeys, pNewKey, pLastKey, lastOut, newValue, newIn, newOut, pNextKey, nextIn: GUESS(low); names chosen here
 #include "NiBezPosKey_f8e860.h"
 
 // Adds a key where the path already is at a time, so that the path keeps its shape, and makes the array one longer for it.

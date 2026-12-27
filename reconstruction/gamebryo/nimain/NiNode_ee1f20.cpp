@@ -5,7 +5,7 @@
 // 0xee1f20 NiNode::DetachChildAt
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b90000_8_f4.cpp:423
 // Adapted bodies: NiNode::DetachChildAt, NiTObjectArray::RemoveAt and NiPointer, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// spObject: GUESS(low); the names of the sibling with the prefixes used here
+// spObject: GUESS(low); names chosen here
 #include "NiNode_ee1f20.h"
 
 // Takes the child at an index out of the node and hands it to the caller, who gets nothing for an index past the end.

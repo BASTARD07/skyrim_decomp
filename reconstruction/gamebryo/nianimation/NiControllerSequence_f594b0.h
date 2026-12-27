@@ -5,6 +5,8 @@
 // NiInterpolator, NiInterpController, NiBlendInterpolator, NiControllerSequence, InterpArrayItem, m_spInterpolator, m_spInterpCtlr, m_pkBlendInterp, m_ucBlendIdx, m_ucPriority, IDTag, m_kAVObjectName, m_kPropertyType, m_kCtlrType, m_kCtlrID, m_kInterpolatorID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SortByBlendInterpolator, m_kName, m_uiArraySize, m_uiArrayGrowBy, m_pkInterpArray, m_pkIDTagArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk<offset>: GUESS(low); names chosen here
+// apObject, arspOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// pPrevious, uiCount, pObject: GUESS(low); names chosen here
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 holds the same helper as NiPointer::~NiPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 holds the same helper as NiPointer::operator= (found by the origin check; CC0-1.0)

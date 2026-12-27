@@ -5,7 +5,8 @@
 // TypeInfo, RawType and its values, GetRawType, IsArray, uData, eRawType, pComplexTypeInfo, Object, GetHandle, IncRef, DecRef, pHandlePolicy, Variable, VarType, uiValue, QType, AsObjectReference, CastToString, Cleanup: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectTypeInfo, QName, sName, QString, Internal, IFuncCallQuery, CallType and its values, GetFunctionCallInfo, BSTSmartPointer, Acquire, Release, pPtr, GetPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase, BSScrapArrayAllocator, BSScrapArray, Deallocate, Clear, pHeap, pBuffer, uiAllocSize, iSize, QSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PostError, BSsprintf, g_selfFormat1b24de0, g_unknownSelf1b24de8, g_nameSeparator17f5da0, g_unknownObject1b24b18, g_requestedCall1b24e00, g_paramFormat1b24e18, uiAddress, kObjectFlag, apMessage, uiRefCount, pElement, unk<offset>: GUESS(low); names chosen here
+// BSsprintf, g_selfFormat1b24de0, g_unknownSelf1b24de8, g_nameSeparator17f5da0, g_unknownObject1b24b18, g_requestedCall1b24e00, g_paramFormat1b24e18, uiAddress, kObjectFlag, unk<offset>: GUESS(low); names chosen here
+// PostError, apMessage, pElement, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IObjectHandlePolicy, VMHandle: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there

@@ -24,7 +24,7 @@ void Scaleform::GFx::FontCompactor::AddKerningPair(std::uint32_t auiChar1, std::
     }
 }
 
-// Tells whether two outlines have the same edges; each outline starts with twice the number of its edges.
+// Tells whether two outlines have the same edges; each outline starts with a number that holds the count of its edges above the low bit.
 bool Scaleform::GFx::FontCompactor::PathsEqual(std::uint32_t auiPos, const FontCompactor& arCmpPath, std::uint32_t auiCmpPos) const
 {
     std::uint32_t uiSize1;
