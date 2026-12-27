@@ -18,6 +18,7 @@ void ResolveFace(PairQuery_cc4c40& a_query, FaceSet_cc5f90& a_faces, PairFace_cc
         if (weights(0) >= 0.0f && weights(1) >= 0.0f && weights(2) >= 0.0f) {
             break;
         }
+        // NOTE: original advances even on the last attempt, keeping the weights of the face just tested.
         a_face = NextFace_cc8300(a_faces, a_face);
     }
     const auto& first = *a_face->first;
