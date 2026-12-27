@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/227b3ad66c8b0cd36e071e0d0c3646a3909f2a03bcd661ddc81e4cebccb1ada5.json",
+  "versions": [
+    {
+      "sha256": "227b3ad66c8b0cd36e071e0d0c3646a3909f2a03bcd661ddc81e4cebccb1ada5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Accept@DialogueMenu@@UEAAXPEAVCallbackProcessor@@@Z",
+        "?g_skipTextName1974a18@@3QBDB",
+        "??0MethodName@@QEAA@PEBD@Z",
+        "?SkipTextCallback@DialogueMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "?g_topicClickedName1974a28@@3QBDB",
+        "?TopicClickedCallback@DialogueMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_fadeDoneName1974a38@@3QBDB",
+        "?Function92ac00@DialogueMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_closeMenuName196f4b0@@3QBDB",
+        "?Function92ac70@DialogueMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_playSoundName184ce08@@3QBDB",
+        "?PlayMenuSound@MessageBoxMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "??1MethodName@@QEAA@XZ"
+      ]
+    }
+  ]
+}
