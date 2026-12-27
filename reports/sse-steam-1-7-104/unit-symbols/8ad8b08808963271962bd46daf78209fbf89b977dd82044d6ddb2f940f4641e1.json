@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CheckPoisonWeapon@PlayerCharacter@@QEAAXPEAUPoisonItem@@@Z": {
+      "rva": 7639440,
+      "size": 361
+    },
+    "?GetEquippedWeapon@PoisonProcess@@QEAAPEAUPoisonEntryData@@_N@Z": {
+      "rva": 7472736,
+      "size": null
+    },
+    "??_R0?AVTESObjectWEAP@@@8": {
+      "rva": 34469448,
+      "size": null
+    },
+    "??_R0?AVTESBoundObject@@@8": {
+      "rva": 34454144,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "?g_msgCannotPoison@@3PEBDEB": {
+      "rva": 34272776,
+      "size": null
+    },
+    "?GetPoison@PoisonEntryData@@QEAAPEAXXZ": {
+      "rva": 2264240,
+      "size": null
+    },
+    "?g_msgAlreadyPoisoned@@3PEBDEB": {
+      "rva": 34259432,
+      "size": null
+    },
+    "?g_msgConfirmPoison@@3PEBDEB": {
+      "rva": 34259456,
+      "size": null
+    },
+    "?GetDisplayName@PoisonEntryData@@QEAAPEBDXZ": {
+      "rva": 2266736,
+      "size": null
+    },
+    "?g_poisonFmt@@3QBDB": {
+      "rva": 26387992,
+      "size": null
+    },
+    "?FormatPoisonMsg@@YAXPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?g_btnNo@@3PEBDEB": {
+      "rva": 34258088,
+      "size": null
+    },
+    "?PoisonPromptCallback@@YAXE@Z": {
+      "rva": 7639808,
+      "size": null
+    },
+    "?g_btnYes@@3PEBDEB": {
+      "rva": 34258064,
+      "size": null
+    },
+    "?ShowPoisonMsgBox@@YAXPEBDP6AXE@ZIII00ZZ": {
+      "rva": 9840112,
+      "size": null
+    },
+    "?g_msgNoWeapon@@3PEBDEB": {
+      "rva": 34259408,
+      "size": null
+    },
+    "?g_btnOk@@3PEBDEB": {
+      "rva": 34258040,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CheckPoisonWeapon@PlayerCharacter@@QEAAXPEAUPoisonItem@@@Z",
+        "rva": "0x749190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedWeapon@PoisonProcess@@QEAAPEAUPoisonEntryData@@_N@Z",
+        "rva": "0x720660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESObjectWEAP@@@8",
+        "rva": "0x20df648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESBoundObject@@@8",
+        "rva": "0x20dba80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_msgCannotPoison@@3PEBDEB",
+        "rva": "0x20af608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPoison@PoisonEntryData@@QEAAPEAXXZ",
+        "rva": "0x228cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_msgAlreadyPoisoned@@3PEBDEB",
+        "rva": "0x20ac1e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_msgConfirmPoison@@3PEBDEB",
+        "rva": "0x20ac200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDisplayName@PoisonEntryData@@QEAAPEBDXZ",
+        "rva": "0x229670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poisonFmt@@3QBDB",
+        "rva": "0x192a618",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FormatPoisonMsg@@YAXPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_btnNo@@3PEBDEB",
+        "rva": "0x20abca8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PoisonPromptCallback@@YAXE@Z",
+        "rva": "0x749300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_btnYes@@3PEBDEB",
+        "rva": "0x20abc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowPoisonMsgBox@@YAXPEBDP6AXE@ZIII00ZZ",
+        "rva": "0x9625f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_msgNoWeapon@@3PEBDEB",
+        "rva": "0x20ac1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_btnOk@@3PEBDEB",
+        "rva": "0x20abc78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

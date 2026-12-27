@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/12e87b56cece42df909c864bb221024936ad7d8336b08ce860a9305a0ae56410.json",
+  "versions": [
+    {
+      "sha256": "12e87b56cece42df909c864bb221024936ad7d8336b08ce860a9305a0ae56410",
+      "base": null,
+      "added": [
+        "__real@40afede0",
+        "__real@bf490fdb",
+        "__real@40c90fdb",
+        "__real@3f490fdb",
+        "__real@4016cbe4",
+        "__real@407b53d2",
+        "__xmm@80000000800000008000000080000000",
+        "__real@3f800000",
+        "?GetMovementSpeedPercents@@YA_NPEAUIMovementState@@AEAM1@Z",
+        "fmodf",
+        "cosf",
+        "sinf"
+      ]
+    }
+  ]
+}

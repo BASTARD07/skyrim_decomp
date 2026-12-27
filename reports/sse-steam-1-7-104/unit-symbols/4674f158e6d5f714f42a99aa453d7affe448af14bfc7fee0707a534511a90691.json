@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveContactPoint@hkpSimpleConstraintContactMgr@@QEAAXGAEAVhkpConstraintOwner@@@Z": {
+      "rva": 12048176,
+      "size": 255
+    },
+    "?Functionb6c9a0@@YAXPEAVhkpWorld@@AEAUhkpContactPointRemovedEvent@@@Z": {
+      "rva": 11979168,
+      "size": null
+    },
+    "?Functionb68c30@@YAXPEAVhkpEntity@@AEAUhkpContactPointRemovedEvent@@@Z": {
+      "rva": 11963440,
+      "size": null
+    },
+    "?RemovePoint@hkpSimpleContactConstraintData@@QEAAHAEAVhkpConstraintOwner@@G@Z": {
+      "rva": 12046352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveContactPoint@hkpSimpleConstraintContactMgr@@QEAAXGAEAVhkpConstraintOwner@@@Z",
+        "rva": "0xb7d730",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6c9a0@@YAXPEAVhkpWorld@@AEAUhkpContactPointRemovedEvent@@@Z",
+        "rva": "0xb6c9a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb68c30@@YAXPEAVhkpEntity@@AEAUhkpContactPointRemovedEvent@@@Z",
+        "rva": "0xb68c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemovePoint@hkpSimpleContactConstraintData@@QEAAHAEAVhkpConstraintOwner@@G@Z",
+        "rva": "0xb7d010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function5b2690@@YAXAEAVGFxValue@@@Z": {
+      "rva": 5973648,
+      "size": 385
+    },
+    "?Function5b2820@@YAXAEAVGFxValue@@@Z": {
+      "rva": 5974048,
+      "size": 385
+    },
+    "?Function5b29b0@@YAXAEAVGFxValue@@@Z": {
+      "rva": 5974448,
+      "size": 385
+    },
+    "?Function5b2b40@@YAXAEAVGFxValue@@@Z": {
+      "rva": 5974848,
+      "size": 385
+    },
+    "?g_string18eee40@@3QBDB": {
+      "rva": 26144320,
+      "size": null
+    },
+    "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z": {
+      "rva": 13589056,
+      "size": null
+    },
+    "?g_string18f4810@@3QBDB": {
+      "rva": 26167312,
+      "size": null
+    },
+    "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z": {
+      "rva": 13599568,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?Function1254e20@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z": {
+      "rva": 19222048,
+      "size": null
+    },
+    "?instance_32049c0@BNETRequester@@2PEAV1@EA": {
+      "rva": 52447680,
+      "size": null
+    },
+    "?Function5f4380@@YA_JPEAUManager_5f4380@@IPEBXP8Platform_5f4380@@EAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z@Z": {
+      "rva": 6243200,
+      "size": null
+    },
+    "??1GFxValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    },
+    "?Function1254f60@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z": {
+      "rva": 19222368,
+      "size": null
+    },
+    "?g_string18f4828@@3QBDB": {
+      "rva": 26167336,
+      "size": null
+    },
+    "?Function12550a0@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z": {
+      "rva": 19222688,
+      "size": null
+    },
+    "?Function12551e0@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z": {
+      "rva": 19223008,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b2690@@YAXAEAVGFxValue@@@Z",
+        "rva": "0x5b2690",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b2820@@YAXAEAVGFxValue@@@Z",
+        "rva": "0x5b2820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b29b0@@YAXAEAVGFxValue@@@Z",
+        "rva": "0x5b29b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b2b40@@YAXAEAVGFxValue@@@Z",
+        "rva": "0x5b2b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string18eee40@@3QBDB",
+        "rva": "0x18eee40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "rva": "0xcf5a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string18f4810@@3QBDB",
+        "rva": "0x18f4810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "rva": "0xcf8350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1254e20@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "rva": "0x1254e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance_32049c0@BNETRequester@@2PEAV1@EA",
+        "rva": "0x32049c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5f4380@@YA_JPEAUManager_5f4380@@IPEBXP8Platform_5f4380@@EAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z@Z",
+        "rva": "0x5f4380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1254f60@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "rva": "0x1254f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string18f4828@@3QBDB",
+        "rva": "0x18f4828",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12550a0@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "rva": "0x12550a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12551e0@Platform5b2690@@QEAA_JURequestData_5f4380@@V?$function@$$A6AXH_K@Z@std@@@Z",
+        "rva": "0x12551e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
