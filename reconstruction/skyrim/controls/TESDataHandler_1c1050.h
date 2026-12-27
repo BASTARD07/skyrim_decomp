@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/BSTSmartPointer_739a40.h, bscore/BSFixedString.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
-// Code origin: the bodies are written from the pinned image listing; the class declarations follow CommonLibSSE-NG where the lines below say so; the other names are placeholders.
+// Code origin: the bodies are written from the pinned image listing, except TESObjectREFR::CreateRefHandle, which follows CommonLibSSE-NG; the class declarations follow CommonLibSSE-NG where the lines below say so; the other names are placeholders.
+// Adapted bodies: TESObjectREFR::CreateRefHandle returns GetHandle(), as in src/RE/T/TESObjectREFR.cpp of CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:26628 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c540.cpp:195 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f4_mbsscraparray-bstarray.cpp:166 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_1_f4_mbsfixedstring.cpp:24 resembles ObjectRefHandle::ObjectRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports TESForm::IsDeleted and ObjectRefHandle's constructors as similar to the sibling lines above (CC0-1.0); those files were not opened.
 // a_activatorRef, a_allowParentGroups, a_arg2, a_arg3, a_buf, a_bufLen, a_cell, a_changeFlags, a_createEditorID, a_currentOnly, a_file, a_flag, a_form: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_group, a_handle, a_id, a_mod, a_name, a_object, a_set, a_srcData, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_typeID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_updateFile, Activate, Actor, AddChange, AddFormToDataHandler, alreadyRun, Array, AsReference1, AsReference2, badForms, BelongsInGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,7 +20,7 @@
 // IVirtualMachine, Load, LoadEdit, LoadGame, LoadObjectBound, LoadPartial, LookupByID, NavMesh, NavMeshArray, navMeshes: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTPrimitiveArray, ObjectBindPolicy, parentCell, PlayerCharacter, ProcessLists, QAvailableInGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QHasCurrents, QIsLODLandObject, RemoveChange, Revert, SaveGame, SaveObjectBound, SetAltered, SetDelete, SetFormEditorID, SetFormID, SetOnLocalMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetParentCell, SkyrimVM, TESBoundObject, TESDataHandler, TESFile, TESForm, TESObjectCELL, TESObjectLAND, TESObjectREFR, TESQuest, TESTopic: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetParentCell, SkyrimVM, TESBoundObject, TESDataHandler, TESFile, TESForm, TESObjectCELL, TESObjectLAND, TESObjectREFR, TESQuest, TESTopic: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here: main's headers of these names lack members used here
 // TESTopicInfo, TESWorldSpace, unk2EA, Unk_07, Unk_3B, Unk_67, Unk_68, Unk_69, Unk_6E, Unk_75, Unk_78, Unk_83, Unk_84, Unk_94, Unk_96: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AttachReference, ConstructObject, CreateReference, FixFormIdForThisFile, GetCellByPosition, GetFormType, IsActive, IsDefaultForm, IsESM, QRunning: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -47,6 +47,7 @@
 // kReferenceContext, kRefFlag2, kRefFlag40, kRemovalProcessType, kSettingContext, kTopicContext, kTopicDialogueType, kTopicInfoContext, kWorldContext: GUESS(low)
 // length, locker, pos, used, value: GUESS(low)
 // kOwnedFormsChunk, kEditorIDChunk: GUESS(low) OBSERVED; the names are guesses, the values are the numbers in the image
+// CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // subtype, BGSDialogueBranch, BGSEncounterZone, BGSLargeRefData, BGSLightingTemplate, BGSLocation, BGSMusicType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPortalGraph, BGSTerrainManager, BSString, BSTHashMap, CameraData, CellID, DIALOGUE_DATA, Flag, FavorLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadedLandData, NiNode, NiPoint2, NiTPointerMap, BSSimpleList, OBJ_LAND, ParentUseFlag, QueuedFile, ShortPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -63,7 +64,7 @@
 // seCellX, seCellY, skyCell, terrainManager, textureName, textures, timeUntilReset, topicFlags, topicInfos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk0A1, unk138, unk140, unk180, unk1D0, unk2E0, unk2E8, unk318, usableHeight, usableWidth, waterEnvMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // worldMapData, worldMapOffsetData, worldWater, x, y, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, unk0C, unk17C, unk1B4, unk21C, unk24, unk2C, unk34C, unk44, free, sentinel, EnsureHandle: GUESS(low)
+// unk00, unk0C, unk17C, unk1B4, unk21C, unk24, unk2C, unk34C, unk44, free, sentinel: GUESS(low)
 // T, a_position, a_item, index, a_size, a_index, a_rhs, i: GUESS(low)
 // AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSTArray, BSTArrayHeapAllocator, Begin, IndexOf, InsertAt, Iterator, ByteOrder, Swap, BSFixedString, NiPointer, BSPointerHandle, BSHandleRefObject, kRefCountMask, HandleManager17ebe0, GetSmartPointer, get, BSReadWriteLock, BSWriteLockGuard, MemoryManager, Instance, Allocate, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSReadWriteLock.h, bscore/MemoryManager.h, bscore/BSTSmartPointer_739a40.h, bscore/BSIntrusiveRefCounted.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/BSFixedString.h, skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -231,6 +232,8 @@ class TESWorldSpace;
 
 class TESObjectREFR;
 
+class ObjectRefHandle;
+
 // A form that can be placed in the world. It counts the references that use it.
 class TESBoundObject : public TESForm
 {
@@ -362,8 +365,10 @@ public:
     std::uint32_t unk68[2];
     ExtraDataList extraList;  // 70
 
-    // Sees to it that the reference has a handle, and says whether it has one now.
-    bool EnsureHandle();
+    // The handle of the reference.
+    ObjectRefHandle GetHandle();
+    // Sees to it that the reference has a handle.
+    ObjectRefHandle CreateRefHandle();
 
     void SetRefPersists(bool a_set);
     void Function1e6b60(std::uint16_t a_flag, bool a_set);
@@ -869,40 +874,37 @@ public:
     virtual void LoadSetting(TESFile* a_file, const char* a_name);  // 0A
 };
 
-// A handle of a reference that is empty at first. The class of BSPointerHandleLookup.h has no constructor.
+// A handle of a reference. The class of BSPointerHandleLookup.h has no constructor.
 class ObjectRefHandle : public BSPointerHandle<TESObjectREFR>
 {
 public:
-    ObjectRefHandle() { handle = 0; }
     // A handle of a known value.
     explicit ObjectRefHandle(std::uint32_t a_handle) { handle = a_handle; }
 };
 
 extern const std::uint32_t g_nullHandle219e55c;  // 219E55C
 
-// Gives the handle of an object. An object without one gets one, unless nobody holds the object any more.
+// Makes the handles of game objects.
 template <class T>
 class HandleManager17e640
 {
 public:
-    static ObjectRefHandle GetHandle(T* a_object)
-    {
-        if ((a_object->refCount & BSHandleRefObject::kRefCountMask) == 0) {
-            return ObjectRefHandle(g_nullHandle219e55c);
-        }
-        return Create(a_object);
-    }
     static ObjectRefHandle Create(T* a_object);  // 17e640
 };
 
-// Asks the handle manager for the handle, which it makes when there is none. While no place is free in the table of
-// handles it has none to give, so the reference gets a second try before the answer is no.
-inline bool TESObjectREFR::EnsureHandle()
+// An object without a handle gets one, unless nobody holds the object any more.
+inline ObjectRefHandle TESObjectREFR::GetHandle()
 {
-    if (HandleManager17e640<TESObjectREFR>::GetHandle(this).handle != 0) {
-        return true;
+    if ((refCount & BSHandleRefObject::kRefCountMask) == 0) {
+        return ObjectRefHandle(g_nullHandle219e55c);
     }
-    return HandleManager17e640<TESObjectREFR>::GetHandle(this).handle != 0;
+    return HandleManager17e640<TESObjectREFR>::Create(this);
+}
+
+// As in CommonLibSSE-NG, the same as asking for the handle.
+inline ObjectRefHandle TESObjectREFR::CreateRefHandle()
+{
+    return GetHandle();
 }
 
 // Growing array of plain values that counts the places in use.
@@ -919,18 +921,22 @@ public:
 
 // Stores a value at a position, lets the array grow if needed and keeps count of the places in use.
 template <class T>
-// noinline: the game calls it out of line; this is 0x1c96c0, which is compared in its own unit, not here
+// noinline: the game calls NiTPrimitiveArray<TESObjectCELL*>::SetAtGrow out of line, at 0x1c96c0, which main compares in a
+// unit of its own, not here
 __declspec(noinline) unsigned NiTPrimitiveArray<T>::SetAtGrow(unsigned index, const T& value)
 {
-    if (index >= capacity)
+    if (index >= capacity) {
         Grow(index + growth);
+    }
     if (index >= length) {
         length = static_cast<unsigned short>(index + 1);
-        if (value)
+        if (value) {
             ++used;
+        }
     } else if (value) {
-        if (!entries[index])
+        if (!entries[index]) {
             ++used;
+        }
     } else if (entries[index]) {
         --used;
     }

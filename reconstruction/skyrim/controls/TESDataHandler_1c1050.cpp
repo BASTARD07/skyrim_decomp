@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources f3_decomp and f4_decomp, only named by the origin check; through bscore/BSTSmartPointer_739a40.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSReadWriteLock.h, bscore/BSTArray_ce0a20.h, bscore/ByteOrder.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h, the sources named there).
-// Code origin: the bodies are written from the pinned image listing; the class declarations follow CommonLibSSE-NG where the lines below say so; the other names are placeholders.
+// Code origin: the bodies are written from the pinned image listing, except TESObjectREFR::CreateRefHandle, which follows CommonLibSSE-NG; the class declarations follow CommonLibSSE-NG where the lines below say so; the other names are placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known; see TESDataHandler_1c1050.h.
+// Adapted bodies: none in this file; TESDataHandler_1c1050.h has TESObjectREFR::CreateRefHandle after CommonLibSSE-NG.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1c1050 TESDataHandler::ConstructObject
 // CI hash: 0x1c1050 ?ConstructObject@TESDataHandler@@QEAA_NPEAVTESFile@@_NPEAVTESForm@@1@Z
@@ -209,11 +209,14 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
                 HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(handle, ref);
             }
             if (FailsToRead(ref.get(), a_file)) {
-                // guess: the reference should have a handle before it is put into the cell
-                ref->EnsureHandle();
+                // guess: the reference must have a handle before it goes into the cell
+                if (ref->GetHandle().handle == 0) {
+                    ref->CreateRefHandle();
+                }
                 if (!ref->objectReference) {
                     ref->formType = static_cast<std::uint8_t>(type);
                 }
+                // NOTE: original asks the current cell without a check, though a forced call may have none (read from the program)
                 if (g_cell21a3670->IsPersistentCell()) {
                     ref->extraList.Function161ed0(g_cell21a3670);
                 } else {
@@ -356,7 +359,7 @@ bool TESDataHandler::ConstructObject(TESFile* a_file, bool a_checkExisting, TESF
     case kFormNavMesh:
         {
             AutoMemContext navContext(kNavMeshContext);
-            // a record with the highest flag is left out
+            // a record with bit 31 of its header flags set is left out; what the bit stands for is not known
             if (a_file->flags >= 0) {
                 if (!form) {
                     BSTSmartPointer<NavMesh> mesh(new NavMesh);

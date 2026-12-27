@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xbe7300 AnimationFileManagerSingleton::~AnimationFileManagerSingleton
 // CI hash: 0xbe7300 ??1AnimationFileManagerSingleton@@UEAA@XZ
+// AnimationFileManagerSingleton::~AnimationFileManagerSingleton: from AnimationFileManagerSingleton_be7170.h, labelled there
 // 0xbeb220 AnimationFileManagerSingleton::~AnimationFileManagerSingleton
 // CI hash: 0xbeb220 ??_GAnimationFileManagerSingleton@@UEAAPEAXI@Z
 // Adapted bodies: AnimationHandle::~AnimationHandle, from QueuedEntryHandle::~QueuedEntryHandle (unmapped/support/QueuedEntryHandle_beaf00.h).

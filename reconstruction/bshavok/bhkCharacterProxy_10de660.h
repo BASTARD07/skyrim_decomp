@@ -52,6 +52,6 @@ public:
 
     bhkCharacterPointCollector ignoredCollisionStartCollector;  // 20
 
-    static std::uint32_t instanceCount;
+    static std::uint32_t instanceCount;  // at 0x3339990; a global of the game that no unit defines
 };
 static_assert(sizeof(bhkCharacterProxy) == 0x260, "the allocation size CreateClone requests");
