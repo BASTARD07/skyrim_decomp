@@ -31,7 +31,7 @@ public:
     ~Actor_6fd590() override;
 
     BSPointerHandle<Actor_6fd590>& CreateRefHandle(BSPointerHandle<Actor_6fd590>& a_out);
-    void                           UpdateCachedValueData_1405ED420();  // callee at 0x692580
+    void                           UpdateCachedValueData_1405ED420();  // callee at 0x692580; the number in the name is part of the symbol, not an address of this image
 };
 static_assert(offsetof(Actor_6fd590, refCount) == 0x28, "Actor_6fd590::refCount offset");
 

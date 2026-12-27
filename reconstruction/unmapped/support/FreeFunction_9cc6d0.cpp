@@ -7,7 +7,6 @@
 #include "FreeFunction_9cc6d0.h"
 
 #include <cstring>
-#include <intrin.h>
 
 // Removes the entry matching a_key from the scatter table, releasing its reference-counted value and compacting the chain.
 bool Function9cc6d0(ScatterTable_9cc6d0* a_self, const std::uint32_t& a_key)
@@ -32,24 +31,11 @@ bool Function9cc6d0(ScatterTable_9cc6d0* a_self, const std::uint32_t& a_key)
                         if (prev) {
                             prev->next10 = a_self->sentinel18;
                         }
-                        Item_9cc6d0* const obj = entry->value08.ptr00;
-                        nextSlot = nullptr;
-                        if (obj) {
-                            // Atomically decrement the intrusive reference count and destroy on the final release.
-                            if (_InterlockedDecrement(&obj->refCount00) == 0) {
-                                delete obj;
-                            }
-                        }
+                        EmptyEntry(nextSlot, entry->value08.ptr00);
                     } else {
                         Entry_9cc6d0* const next = nextSlot;
-                        Item_9cc6d0* const  obj = entry->value08.ptr00;
-                        nextSlot = nullptr;
-                        if (obj) {
-                            // Atomically decrement the intrusive reference count and destroy on the final release.
-                            if (_InterlockedDecrement(&obj->refCount00) == 0) {
-                                delete obj;
-                            }
-                        }
+                        EmptyEntry(nextSlot, entry->value08.ptr00);
+                        // The next entry of the chain moves into the place that became free.
                         memcpy_s(entry, sizeof(Entry_9cc6d0), next, sizeof(Entry_9cc6d0));
                         next->next10 = nullptr;
                     }

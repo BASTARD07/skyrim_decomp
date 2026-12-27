@@ -1,13 +1,15 @@
 // Source exposure: mixed (the pinned image listing; this project's unmapped/support/FreeFunction_14ccc00.cpp and its header).
 // Code origin: adapted from unmapped/support/FreeFunction_14ccc00.cpp; offsets and the release from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function9cc6d0, Item_9cc6d0, ItemData_9cc6d0, ItemPtr_9cc6d0, Entry_9cc6d0, ScatterTable_9cc6d0, HashKey_ce2570: GUESS(low)
+// Function9cc6d0, EmptyEntry, a_next, a_item, Item_9cc6d0, ItemData_9cc6d0, ItemPtr_9cc6d0, Entry_9cc6d0, ScatterTable_9cc6d0, HashKey_ce2570: GUESS(low)
 // unk00, refCount00, unk04, unk08, data10, ptr00, key00, value08, next10, capacity0C, freeCount10, unk14, sentinel18, unk20, entries28, a_outHash, a_key, a_self: GUESS(low)
 // hash, removed, entries, entry, prev, nextSlot, obj, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include <intrin.h>
 
 // The part of a counted object that has its own destructor.
 struct ItemData_9cc6d0
@@ -42,6 +44,18 @@ struct Entry_9cc6d0
 static_assert(offsetof(Entry_9cc6d0, value08) == 0x08, "Entry_9cc6d0::value08 offset");
 static_assert(offsetof(Entry_9cc6d0, next10) == 0x10, "Entry_9cc6d0::next10 offset");
 static_assert(sizeof(Entry_9cc6d0) == 0x18, "Entry_9cc6d0 size");
+
+// Empties an entry. Its link is cleared first, so that the entry counts as free while the destructor of its item runs.
+inline void EmptyEntry(Entry_9cc6d0*& a_next, Item_9cc6d0* a_item)
+{
+    a_next = nullptr;
+    if (a_item) {
+        // Atomically decrement the intrusive reference count and destroy on the final release.
+        if (_InterlockedDecrement(&a_item->refCount00) == 0) {
+            delete a_item;
+        }
+    }
+}
 
 struct ScatterTable_9cc6d0
 {
