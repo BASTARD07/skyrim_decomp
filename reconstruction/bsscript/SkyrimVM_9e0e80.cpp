@@ -4,6 +4,7 @@
 // CI hash: 0x9e0e80 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESPlayerBowShotEvent@@PEAV?$BSTEventSource@UTESPlayerBowShotEvent@@@@@Z
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// args, eventName: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9e0e80.h"
 
 // g_text_19920a0: GUESS(low) STANDIN

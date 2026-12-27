@@ -4,6 +4,7 @@
 // CI hash: 0x9e0340 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESTriggerLeaveEvent@@PEAV?$BSTEventSource@UTESTriggerLeaveEvent@@@@@Z
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// args, eventName: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9e0340.h"
 
 // g_text_1845c48: GUESS(low) STANDIN

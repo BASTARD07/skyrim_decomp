@@ -3,6 +3,7 @@
 // 0x9df260 SkyrimVM::ProcessEvent
 // CI hash: 0x9df260 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESSleepStartEvent@@PEAV?$BSTEventSource@UTESSleepStartEvent@@@@@Z
 // Adapted bodies: none in this file; those of the header are named there
+// arguments: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9df260.h"
 
 // Tells every script registered for sleep events that sleeping has started.
