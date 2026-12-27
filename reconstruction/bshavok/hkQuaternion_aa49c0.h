@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkQuaternion::vec: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkRotation, hkQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// a_rotation: GUESS(low)
+// RotationColumns, a_rotation: GUESS(low); the three axes have the same type as the rotation in hkTransform
 // SumOfLanes, InverseLength, SetAndNormalize, Set: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
@@ -31,10 +31,13 @@ inline __m128 InverseLength(const __m128& a_lengthSquared)
     const __m128 result = _mm_andnot_ps(isZero, better);  // zero for a length of zero
     return _mm_shuffle_ps(result, result, 0);  // the first lane everywhere
 }
+
+using RotationColumns = decltype(hkTransform::rotation);
+
 struct hkRotation;
 struct hkQuaternion
 {
     void SetAndNormalize(const hkRotation& a_rotation);
-    void Set(const hkRotation& a_rotation);  // callee at 0xaa5260
+    void Set(const RotationColumns& a_rotation);  // callee at 0xaa5260
     hkVector4 vec;  // 00
 };

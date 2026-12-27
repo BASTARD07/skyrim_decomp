@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkQuaternion: declared and labelled in hkQuaternion_aa49c0.h
+// hkQuaternion, RotationColumns: declared and labelled in hkQuaternion_aa49c0.h
 // hkQTransform, rotation, translation, SetFromQuaternion, columns, g_firstThreeLanes, g_ones, ClearLast, SetLast, hkMatrixTransform, SetFromQTransform: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
@@ -21,7 +21,7 @@ struct hkRotation
 {
     void SetFromQuaternion(const hkQuaternion& a_quaternion);  // callee at 0xaa3f40
 
-    hkVector4 columns[3];  // 00
+    RotationColumns columns;  // 00
 };
 
 extern const __m128 g_firstThreeLanes;  // all bits in the first three lanes

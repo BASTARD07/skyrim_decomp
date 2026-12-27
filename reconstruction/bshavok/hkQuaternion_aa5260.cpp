@@ -3,14 +3,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xaa5260 hkQuaternion::Set
-// CI hash: 0xaa5260 ?Set@hkQuaternion@@QEAAXAEBUhkRotation@@@Z
+// CI hash: 0xaa5260 ?Set@hkQuaternion@@QEAAXAEAY02$$CBUhkVector4@@@Z
 // Adapted bodies: none.
 #include "hkQuaternion_aa5260.h"
 
 // Recover a unit quaternion from the three columns of a rotation.
-void hkQuaternion::Set(const hkRotation& a_rotation)
+void hkQuaternion::Set(const RotationColumns& a_rotation)
 {
-    const auto& m = a_rotation.columns;
+    const auto& m = a_rotation;
     const float trace = m[0](0) + m[1](1) + m[2](2);
     hkVector4 result;
     if (trace > 0.0f) {

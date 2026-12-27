@@ -24,6 +24,7 @@ class hkpExtendedMeshShape : public hkpShapeCollection
 public:
     struct Subpart
     {
+        // Set the subpart type and start with one material and no material arrays.
         explicit Subpart(std::int8_t a_type = 0) :
             type(a_type),
             materialIndexStridingType(1),
@@ -73,6 +74,7 @@ public:
 
     struct ShapesSubpart : Subpart
     {
+        // Default construction leaves the child shape array empty.
         ShapesSubpart() = default;
         ShapesSubpart(hkReferencedObject* const* a_shapes, int a_count, const hkTransform& a_transform);
         ShapesSubpart& operator=(const ShapesSubpart& a_rhs);
