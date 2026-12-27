@@ -1,24 +1,27 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: mixed (the pinned image listing, CrashLogger PDB and sibling symbol map names through hkTrackerTypeTreeNode_abb5c0.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TypeFilter_ac0c90, Allocator_ac0c90, Item_ac0c90, ItemList_ac0c90, CacheNode_ac0c90, TypeCache_ac0c90, ItemMap_ac0c90, CollectMarked, Clear, Insert, GetNode, ArrayReserveMore_ac0c90, g_allocator_ac0c90, unk00, type, data, size, capacityAndFlags, marked, items, unk20, cache, a_outMap, a_outList, a_alloc, a_key, a_val, a_type, a_list, a_elemSize: GUESS(low)
+// hkTrackerTypeTreeNode, HeapAllocator20bce08: declared and labelled in the included headers
+// unk08, state, Find_aa6700, entries, count, mask, CollectNamed, Visit_ac0480: GUESS(low)
 #pragma once
 
+#include "../unmapped/support/Global20bce08.h"
+#include "hkTrackerTypeTreeNode_abb5c0.h"
 #include <cstddef>
 #include <cstdint>
 
 // Allocator passed to map and array growth helpers.
-struct Allocator_ac0c90
-{
-    std::uint64_t unk00;  // 00
-};
+using Allocator_ac0c90 = HeapAllocator20bce08;
 
 extern Allocator_ac0c90 g_allocator_ac0c90;  // external: 0x20bce08
 
 // Entry carrying a type pointer at offset 0.
 struct Item_ac0c90
 {
-    const void* type;  // 00
+    const hkTrackerTypeTreeNode* type;
+    std::uint8_t unk08[0x10];
+    int state;
 };
 
 // Dynamic array of item pointers.
@@ -50,6 +53,10 @@ class ItemMap_ac0c90
 {
 public:
     void Clear();                                                                        // external: 0xaa6680
+    int Find_aa6700(const Item_ac0c90*) const;
+    void* entries;
+    int count;
+    int mask;
     void Insert(Allocator_ac0c90* a_alloc, Item_ac0c90* a_key, std::int64_t a_val);      // external: 0xaa6a60
 };
 
@@ -60,6 +67,8 @@ class TypeFilter_ac0c90
 {
 public:
     void CollectMarked(ItemMap_ac0c90* a_outMap, ItemList_ac0c90* a_outList) const;  // compared: 0xac0c90
+    void CollectNamed(ItemMap_ac0c90*, void*, ItemMap_ac0c90*, ItemList_ac0c90*) const;
+    void Visit_ac0480(ItemList_ac0c90*, ItemMap_ac0c90*, void*, ItemMap_ac0c90*) const;
 
     std::uint8_t      unk00[0x10];   // 00
     ItemList_ac0c90   items;         // 10

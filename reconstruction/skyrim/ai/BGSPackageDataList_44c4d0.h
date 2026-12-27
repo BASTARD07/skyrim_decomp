@@ -1,20 +1,23 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation; the included skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:495
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:476
-// BSFixedString, BSFixedString::operator==, BSFixedString::data, BGSSaveGameBuffer::SaveDataEndian, IPackageData::InitPackage, IPackageData::LoadPackage, IPackageData::Assign, IPackageData::IsNotEqual, IPackageData::LoadBuffer, IPackageData::GetDataAsString, IPackageData::GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, BSFixedString::operator==, BSFixedString::c_str, BSFixedString::data, IPackageData::InitPackage, IPackageData::LoadPackage, IPackageData::Assign, IPackageData::IsNotEqual, IPackageData::LoadBuffer, IPackageData::GetDataAsString, IPackageData::GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPackageDataList::SaveGame, BGSPackageDataList::data, BGSPackageDataList::uids, BGSPackageDataList::dataSize, BGSPackageDataList::nextUID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveGameBuffer, BGSSaveFormBuffer, IPackageData, BGSPackageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// BGSSaveGameBuffer::StartVariableSizedValue, BGSSaveGameBuffer::SaveVariableSizedValue, BGSSaveGameBuffer::SaveString, BGSSaveGameBuffer::SaveData, IPackageData::SaveGame, BGSPackageDataList::GetByUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSSaveFormBuffer, IPackageData, BGSPackageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// IPackageData::SaveGame, BGSPackageDataList::GetByUID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IPackageData::Unk05, IPackageData::Unk06, IPackageData::Unk09: GUESS(low); placeholders, purpose unknown
-// a_other, a_value, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_position, a_swapSize, a_flags, a_text, a_file, a_buffer, a_baseline, a_uid: GUESS(low)
+// BGSSaveGameBuffer, BGSSaveGameBuffer::BGSSaveGameBuffer, BGSSaveGameBuffer::~BGSSaveGameBuffer, BGSSaveGameBuffer::StartVariableSizedValue, BGSSaveGameBuffer::SaveVariableSizedValue, BGSSaveGameBuffer::SaveString, BGSSaveGameBuffer::SaveData: from skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, labelled there
+// a_other: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_file, a_buffer, a_baseline, a_uid: GUESS(low)
 // BGSPackageDataList::SaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of SaveGame, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:495 (CC0-1.0); the loop of GetByUID, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:476 (CC0-1.0)
+// Adapted bodies: the steps of SaveGame, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:495 (CC0-1.0); the loop of GetByUID, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:476 (CC0-1.0); BSFixedString::c_str, treated as adapted, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:123 (MIT)
 #pragma once
 
 #include <cstdint>
+
+#include "../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 
 class TESFile;
 class BGSLoadFormBuffer;
@@ -25,19 +28,10 @@ class BSFixedString
 public:
     bool operator==(const BSFixedString& a_other) const { return data == a_other.data; }
 
+    // The characters of the text.
+    const char* c_str() const { return data; }
+
     const char* data;  // 00
-};
-
-class BGSSaveGameBuffer
-{
-public:
-    std::uint32_t StartVariableSizedValue();                                                                               // callee at 0x639c70
-    void          SaveVariableSizedValue(std::uint32_t a_value, std::uint32_t a_position);                                 // callee at 0x639de0
-    void          SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);  // callee at 0x639f00
-    void          SaveString(const char* a_text, std::uint32_t a_flags);                                                   // callee at 0x639b90
-
-    // Writes one byte.
-    void SaveData(const std::uint8_t& a_value) { SaveDataEndian(&a_value, sizeof(a_value), sizeof(a_value), 0); }
 };
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
