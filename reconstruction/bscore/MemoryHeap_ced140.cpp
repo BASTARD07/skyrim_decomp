@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xced140 MemoryHeap::sub_140C0F5B0
+// CI hash: 0xced140 ?sub_140C0F5B0@MemoryHeap@@QEAAXPEAUHeapBlock@@@Z
 // Adapted bodies: none
+// a_block, pages, index: GUESS(low)
+// MemoryHeap::sub_140C0F5B0: CRASHLOGGER_PDB(59818@2026.10.24)
 #include "MemoryHeap_ced140.h"
 
 // Unlinks a free block from its small free list (or hands large blocks to the slow path) and clears its header flags.

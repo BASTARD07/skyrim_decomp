@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Function1284e80, Mutex1284e80, RefMutex1284e80, ScopedMutex1284e80, Target1284e80, Owner1284e80, FreeCallback1284e80, g_freeGuard1284e80, g_freeFn1284e80, ReleaseRefMutex1284e80: GUESS(low)
+// refCount, unk0C, mutex, owner, target, a_object, a_owner, a_self: GUESS(low)
+// a_block: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -72,6 +74,7 @@ inline void ReleaseRefMutex1284e80(RefMutex1284e80* a_object)
 {
     // Atomically decrement the shared mutex object reference count.
     if (_InterlockedExchangeAdd(&a_object->refCount, -1) - 1 <= 0) {
+        // NOTE: original tests the pointer for null after the count has already been read through it.
         if (a_object != nullptr) {
             a_object->~RefMutex1284e80();
             if (g_freeGuard1284e80 != 0 && g_freeFn1284e80 != nullptr) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; the included generated/crashlogger_pdb/types/AbstractHeap.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the AbstractHeap base is the generated CrashLogger layout named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,9 +6,10 @@
 // MemoryHeap, MemoryHeap::~MemoryHeap, MemoryHeap::Size, MemoryHeap::Allocate, MemoryHeap::Deallocate, MemoryHeap::TotalSize, MemoryHeap::GetHeapStats, MemoryHeap::DoHeapAllocation, MemoryHeap::DoHeapFree, MemoryHeap::CreateMorePages, MemoryHeap::CleanExtraPages, MemoryHeap::DecommitPages: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryHeap::sub_140C0F5B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // HeapStats: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown2A8: GUESS(low)
 // HeapBlock, HeapBlock::memSize, HeapBlock::nextFree: CRASHLOGGER_PDB(59818@2026.10.24)
 // HeapBlock::prevFree, UnlinkLargeBlock: GUESS(low); pointer stored in the free-list slot at offset 0x10
+// AbstractHeap: CRASHLOGGER_PDB(59818@2026.10.24); declared by the generated header included below
+// previous, unk2A8, a_block, a_size, a_alignment, a_pointer, a_stats, a_fullBlockInfo, a_initialSize, a_ptr, a_memory, a_currentSize, a_requestedBytes, a_freeBytes: GUESS(low)
 #pragma once
 
 #include <cstdint>

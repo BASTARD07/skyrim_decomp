@@ -2,7 +2,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1098b80 Function1098b80
+// CI hash: 0x1098b80 Function1098b80
 // Adapted bodies: none.
+// owner, output, entry: GUESS(low)
 #include "FreeFunction_1098b80.h"
 
 // Resolve the source and extract its optional link.
@@ -18,6 +20,7 @@ unsigned* Function1098b80(Owner_1098b80* owner, unsigned* output)
     if (GetLink_1098b80(owner)) {
 // NOTE: The repeated lookup assumes a stable link.
         Record_1098b80* record = GetLink_1098b80(owner)->record;
+        // NOTE: original tests the address of the member field as well, which cannot be null in a record.
         Value_1098b80* field = record ? &record->field : nullptr;
         *output = record && field ? field->value : 0;
     } else {

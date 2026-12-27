@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateRefHandle, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // papyrus::Actor::SetForcedLandingMarker, ObjectRefHandle, TESObjectREFR::MakeHandle, kNullRefHandle, refCount, VM, Actor: GUESS(low)
+// native, ExtraDataList, TESObjectREFR, unk08, unk2C, a_native, a_rhs, a_handle, a_changeFlags, a_ref, a_vm, a_stackId, a_self, a_marker, a_out: GUESS(low)
+// made: GUESS(low)
 #pragma once
 
 #include <cstddef>

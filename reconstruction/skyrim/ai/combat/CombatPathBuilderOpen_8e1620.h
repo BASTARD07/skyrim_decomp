@@ -1,11 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathBuilder, CombatPathBuilderOpen: EXE_RTTI; class names as the image's type descriptors give them
-// CombatPathBuilderOpen::ctor: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class and was not used
-// CombatPathBuilder::CombatPathBuilder, PathSlot8e3330, PathSlot8e3330::PathSlot8e3330, CountedObject, SharedPointer: GUESS(low) STANDIN
-// CombatPathBuilderOpen::unk08, CombatPathBuilderOpen::unk10, CombatPathBuilderOpen::unk50, CombatPathBuilderOpen::unk58, refCount, unk0C, held: GUESS(low)
+// CombatPathBuilderOpen::CombatPathBuilderOpen: CRASHLOGGER_PDB(59818@2026.10.24); the PDB prototype names an unrelated class and was not used
+// CombatPathBuilder::CombatPathBuilder, PathSlot8e3330, PathSlot8e3330::PathSlot8e3330, CountedObject: GUESS(low) STANDIN
+// CombatPathBuilder::unk08, CombatPathBuilderOpen::unk10, CombatPathBuilderOpen::unk50, CombatPathBuilderOpen::unk58, refCount, unk0C, held: GUESS(low)
 // Origin note: AssignCounted resembles the intrusive smart pointer in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that file was not opened while drafting and nothing was adapted from it.
+// a_dest, a_source, old: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -62,6 +63,7 @@ class CombatPathBuilder
 public:
     CombatPathBuilder();
     virtual ~CombatPathBuilder();  // 00
+    CountedObject* unk08;  // 08
 };
 
 class CombatPathBuilderOpen : public CombatPathBuilder
@@ -70,7 +72,6 @@ public:
     CombatPathBuilderOpen();  // compared: 0x8e1620
     ~CombatPathBuilderOpen() override;  // 00
 
-    CountedObject* unk08;  // 08
     std::uint8_t   unk10[0x40];  // 10
     PathSlot8e3330 unk50;  // 50
     std::uint8_t   unk58[0x80];  // 58

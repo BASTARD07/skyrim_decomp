@@ -1,10 +1,12 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the included bscore/MemoryManagerExterns.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // NiStandardAllocator, NiStandardAllocator::Initialize, NiStandardAllocatorPool: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, EnsureInit, Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiStandardAllocatorBlock, items, unk00, g_pool, g_memoryManager, g_memoryManagerState: GUESS(low)
+// NiStandardAllocatorBlock, items, unk00, g_pool: GUESS(low)
+// g_memoryManager, g_memoryManagerState: from bscore/MemoryManagerExterns.h, labelled there
 // The heap guard and the pool pointer are the ones the matched 0xeafcd0 twin names
+// a_state, a_size, a_alignment, a_alignmentRequired, a_blockSize: GUESS(low)
 #pragma once
 
 

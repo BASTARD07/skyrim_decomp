@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // ActorMover::sub_1406E7860: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorMover, TESObjectREFR_78ffb0, Function78fd60: GUESS(low)
+// unk00, field54, field60, a_actor, a_speed, a_arg, a_self, a_pos, a_field60, a_world: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +15,7 @@ public:
     void* GetWorldSpace();
 
     std::uint8_t unk00[0x54];  // 00
-    std::uint8_t field54[0x0C];// 54
+    float field54[3];   // 54
     void* field60;             // 60
 };
 static_assert(offsetof(TESObjectREFR_78ffb0, field54) == 0x54, "TESObjectREFR_78ffb0::field54 offset");
