@@ -1,13 +1,13 @@
 // Source exposure: mixed (names and declarations from community headers; the image's run-time type information; the pinned image listing; the included bscore/MemoryManager.h and skyrim_shared/forms/TESForm.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, LoadDataEndian, Actor, BGSLoadFormBuffer, BGSLoadGameBuffer, MemoryManager, Allocate, Instance: from skyrim_shared/forms/TESForm.h and bscore/MemoryManager.h, labelled there
+// TESForm, LoadDataEndian, BGSLoadFormBuffer, BGSLoadGameBuffer, MemoryManager, Allocate, Instance: from skyrim_shared/forms/TESForm.h and bscore/MemoryManager.h, labelled there
 // Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectREFR: STANDIN EXE_RTTI
 // Explosion::GetMagicCaster, Explosion::SetActorCause, Explosion::~Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its Explosion.h declares them
 // Explosion::FinishLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its TESObjectREFR.h declares it; the function takes nothing beyond this, so the declaration drops the buffer parameter
 // MagicSystem::CastingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster, MagicCaster::~MagicCaster, CastSpellImmediate, FindTouchTarget, RequestCastImpl, StartChargeImpl, StartReadyImpl, StartCastImpl, FinishCastImpl, InterruptCastImpl, SpellCast, CheckCast, GetCasterStatsObject, GetCasterAsActor, GetCasterObjectReference, GetMagicNode, ClearMagicNode, SetCurrentSpellImpl, SelectSpellImpl, DeselectSpellImpl, SetSkipCheckCast, SetCastingTimerForCharge, GetCastingSource, GetIsDualCasting, SetDualCasting, SaveGame, LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its MagicCaster.h lists these functions in this order
-// CannotCastReason, BGSSaveGameBuffer, MagicItem, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as types
+// Actor, CannotCastReason, BGSSaveGameBuffer, MagicItem, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as types
 // ExplosionCasterHolder, ExplosionCasterHolder::caster: GUESS(low); the object at the pointer stored at +0x110, with the caster at +0x10
 // ActorCause: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorCause::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the 32-bit count at +0x14 that SetActorCause increments

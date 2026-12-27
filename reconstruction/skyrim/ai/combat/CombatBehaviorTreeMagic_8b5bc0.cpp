@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCloseMovement_885fa0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h and Obj55fc90.h, labelled there; the form of the tree from CombatBehaviorTreeRangedMovement_8c4bd0.cpp).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeCloseMovement_885fa0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorExpression.h, CombatBehaviorSavedData.h, and CombatBehaviorTreeActionEquipmentSelector_87a740.h, labelled there; the form of the tree from CombatBehaviorTreeRangedMovement_8c4bd0.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // 0x8b5bc0 CombatBehaviorTreeMagic::BuildTree
@@ -13,12 +13,12 @@
 // Builds the tree. Guess from the names of its nodes: a branch is picked by the casting type of the spell and repeated. In it
 // the actor, by chance, casts with both hands or, by another chance, with one, and otherwise takes the idle node, which is
 // made with the value 0.25.
-// The context is a CombatBehaviorContextMagic, built from what Function55fc90 hands out. The run-time type information of the
-// node gives that getter to another class, CombatBehaviorEquipContext; main has it only under the stand-in Obj55fc90.
+// The context is a CombatBehaviorContextMagic, built from the item that Function55fc90 of the equip context hands out; the
+// run-time type information of the node names both classes and the type of that getter.
 void CombatBehaviorTreeMagic::BuildTree()
 {
     CreateTree(
-        TreeBuilder(kText_1961970, CreateContextNode<CombatBehaviorContextMagic>(MemberFunc<Obj55fc90>(&Obj55fc90::Function55fc90)))
+        TreeBuilder(kText_1961970, CreateContextNode<CombatBehaviorContextMagic>(MemberFunc<CombatBehaviorEquipContext>(&CombatBehaviorEquipContext::Function55fc90)))
             [ValueNode(kText_1961980, MemberFunc<CombatBehaviorContextMagic>(&CombatBehaviorContextMagic::Function8b4840), CreateNode<CombatBehaviorChildSelector<ValueChildSelector>>())
                  [ValueNode(kText_1961998, kCastingTypeFireAndForget, CreateNode<CombatBehaviorRepeat>())
                       [TreeBuilder(kText_19619b0, CreateNode<CombatBehaviorFallbackSelector<NextChildSelector>>())
