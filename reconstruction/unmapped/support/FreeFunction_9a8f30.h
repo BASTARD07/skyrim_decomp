@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information, with the texts of the settings' names; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers unmapped/support/FreeFunction_9aa0f0.h, bsinput/BSInputDeviceManager_cf97b0.h and bsmain/SettingT.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information, with the texts of the settings' names; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers unmapped/support/FreeFunction_9aa0f0.h, unmapped/support/FreeFunction_9924d0.h, unmapped/support/FreeFunction_581ba0.h, bsinput/BSInputDeviceManager_cf97b0.h and bsmain/SettingT_a9ce0.h, SettingT_a9fb0.h, SettingT_c32f0.h, SettingT_c3390.h, SettingT_c3430.h, SettingT_c34d0.h, SettingT_c3570.h (bsmain/SettingT.h), labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // Adapted bodies: none

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information, with the texts of the settings' names; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers unmapped/support/FreeFunction_9aa0f0.h, bsinput/BSInputDeviceManager_cf97b0.h and bsmain/SettingT.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information, with the texts of the settings' names; community declarations and names, CrashLogger PDB names, FO4 PDB names and sibling sources through the included headers unmapped/support/FreeFunction_9aa0f0.h, unmapped/support/FreeFunction_9924d0.h, unmapped/support/FreeFunction_581ba0.h, bsinput/BSInputDeviceManager_cf97b0.h and bsmain/SettingT_a9ce0.h, SettingT_a9fb0.h, SettingT_c32f0.h, SettingT_c3390.h, SettingT_c3430.h, SettingT_c34d0.h, SettingT_c3570.h (bsmain/SettingT.h), labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // 0x9a8f30 RequestGameplayOptions
@@ -22,7 +22,8 @@ void RequestGameplayOptions(const FxDelegateArgs& a_arguments)
         rows.SetValue(g_prefSetting20b83c8.data.b ? 1.0 : 0.0);
         rows.SetDefault(g_prefSettingDefault18a6e14);
 
-        // The gamepad and the mouse have a setting each; the row shows the one of the device in use.
+        // The gamepad and the mouse have a setting each.
+        // guess: Functioncf97b0 tells whether the gamepad is in use, and the row shows the setting of the device in use.
         rows.MoveNext();
         rows.SetID(kLookSensitivity);
         if (g_inputDeviceManager3204b30->Functioncf97b0()) {
@@ -83,7 +84,8 @@ void RequestGameplayOptions(const FxDelegateArgs& a_arguments)
         rows.SetValue(g_prefSetting20bc7b8.data.b ? 1.0 : 0.0);
         rows.SetDefault(g_prefSettingDefault18a6e40);
 
-        // One number stands for two settings: 0 to 5 for the minutes between two saves, 6 when saving is turned off.
+        // One number stands for two settings, bSaveOnPause and fAutosaveEveryXMins: 6 when the first is off, otherwise 0 to 5
+        // for the minutes that the second holds.
         // NOTE: original has no case for any other number of minutes. value then still holds what SetID put there, so the
         // row shows the number of the option, 11.
         rows.MoveNext();

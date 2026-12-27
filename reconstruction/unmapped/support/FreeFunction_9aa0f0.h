@@ -47,20 +47,21 @@ enum DisplayOption
 // The options of the gameplay page, which RequestGameplayOptions (FreeFunction_9a8f30.h) describes. The numbers are the
 // ones that the function writes into the rows.
 // guess: each is named after the setting whose value the row shows; 4 and 5 show no setting and keep their numbers.
+// Beside each stands the text of its setting's name.
 enum GameplayOption
 {
-    kInvertY = 0,
-    kLookSensitivity = 1,
-    kVibration = 2,
-    kGamepad = 3,
+    kInvertY = 0,              // bInvertYValues
+    kLookSensitivity = 1,      // fGamepadHeadingSensitivity or fMouseHeadingSensitivity
+    kVibration = 2,            // bGamePadRumble
+    kGamepad = 3,              // bGamepadEnable
     kGameplayOption4 = 4,
     kGameplayOption5 = 5,
-    kDifficulty = 6,
-    kFloatingQuestMarkers = 7,
-    kSaveOnRest = 8,
-    kSaveOnWait = 9,
-    kSaveOnTravel = 10,
-    kSaveOnPause = 11
+    kDifficulty = 6,           // iDifficulty
+    kFloatingQuestMarkers = 7, // bShowFloatingQuestMarkers
+    kSaveOnRest = 8,           // bSaveOnRest
+    kSaveOnWait = 9,           // bSaveOnWait
+    kSaveOnTravel = 10,        // bSaveOnTravel
+    kSaveOnPause = 11          // bSaveOnPause and fAutosaveEveryXMins
 };
 
 // The settings behind the options.
