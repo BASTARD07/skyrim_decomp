@@ -9,7 +9,7 @@
 // TESActorBaseData, TESActorBaseData::factions, FACTION_RANK, faction, rank, TESFaction, TESActorBase, TESBoundAnimObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
 // TESActorBaseData::AddFaction: GUESS(low); the name the unit reconstruction/bsscript/GameFunctions_3659e0.h uses
 // FACTION_RANK::FACTION_RANK: GUESS(low); both constructors are written here
-// base, it, FactionPosition, BeginFaction, EndFaction, unk00, unk08, a_faction, a_rank, a_rhs, a_array, a_entry, index: GUESS(low)
+// base, found, it, FactionPosition, BeginFaction, EndFaction, unk00, unk08, a_faction, a_rank, a_rhs, a_array, a_entry, index: GUESS(low)
 #pragma once
 
 #include <cstddef>
