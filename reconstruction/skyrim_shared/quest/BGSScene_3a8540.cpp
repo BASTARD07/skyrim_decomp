@@ -1,0 +1,89 @@
+// Source exposure: mixed (community declarations; the pinned image listing; the header of this unit).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing
+// Adapted bodies: none known
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x3a8540 BGSScene::Function3a8540
+// CI hash: 0x3a8540 ?Function3a8540@BGSScene@@QEAAXXZ
+// first, second, allActors, aliasID, ref, actor, secondLocked: GUESS(low)
+#include "BGSScene_3a8540.h"
+
+// Starts a conversation between the first two actors the scene's aliases hold. It needs both actors, no alias may hold a
+// reference that is not an actor, and the shared delay must have run out. An actor that is in another scene
+// puts the delay back to one second.
+void BGSScene::Function3a8540()
+{
+    if (!unkB5) {
+        return;
+    }
+    Actor* first = nullptr;
+    Actor* second = nullptr;
+    bool   allActors = true;
+    for (const std::uint32_t aliasID : actors) {
+        if (aliasID != kNoAlias) {
+            const ObjectRefHandlePtr ref(parentQuest->CreateRefHandleByAliasID(aliasID));
+            if (ref) {
+                Actor* actor = ref->AsActor();
+                if (actor) {
+                    if (!first) {
+                        first = actor;
+                    } else if (!second) {
+                        second = actor;
+                    }
+                } else {
+                    allActors = false;
+                }
+            }
+        }
+        if (!allActors) {
+            break;
+        }
+    }
+    if (!first || !second) {
+        return;
+    }
+    if (!g_flag31e02a8) {
+        g_sceneFloat -= g_float3275608;
+    }
+    if (g_sceneFloat > 0.0f) {
+        return;
+    }
+    if (first->GetCurrentScene() || second->GetCurrentScene()) {
+        // NOTE: original asks for the delay a second time here, although the test above has just answered it
+        if (g_sceneFloat > 0.0f) {
+            return;
+        }
+        g_sceneFloat = 1.0f;
+        Obj1b5300::Function1b5300(kText_18594f8, first->GetFormEditorID(), second->GetFormEditorID());
+        return;
+    }
+    if (!first->TryLock()) {
+        return;
+    }
+    // both aliases may hold the same actor, whose lock is taken once
+    bool secondLocked = first == second;
+    if (!secondLocked) {
+        secondLocked = second->TryLock();
+    }
+    if (!secondLocked) {
+        first->Unlock();
+        return;
+    }
+    if (first->currentProcess && second->currentProcess &&
+        first->currentProcess->Function6f3610(second, first, nullptr)) {
+        if (first->currentProcess && first->currentProcess->Function6f7280()) {
+            first->InitiateDialogue(second, nullptr, nullptr);
+        } else if (second->currentProcess) {
+            second->InitiateDialogue(first, nullptr, nullptr);
+        }
+        fRandomSceneTimer = g_float209f950;
+        unkB2 = true;
+        Obj1b5300::Function1b5300(kText_18594d0, first->GetFormEditorID(), second->GetFormEditorID());
+    } else {
+        SetSceneActive(false);
+    }
+    if (first != second) {
+        second->Unlock();
+    }
+    first->Unlock();
+}

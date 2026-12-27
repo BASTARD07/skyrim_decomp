@@ -1,0 +1,136 @@
+// Source exposure: mixed (community declarations; the pinned image listing; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h and unmapped/support/Obj1b5300.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x3a8540 BGSScene::Function3a8540
+// BGSScene, TESObjectREFR, ObjectRefHandlePtr, FormType, Obj1b5300: declared and labelled in the included headers
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared again because skyrim_shared/actors/Actor_785fe0.h leaves slot D8 unnamed and has a point where this function takes a lock
+// AIProcess, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the functions called here are declared
+// PackageLocation, Actor::InitiateDialogue, Actor::currentProcess, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest::CreateRefHandleByAliasID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::SlotA*, Actor::SlotB*, Actor::SlotC*, Actor::SlotD*, Actor::unkA0, Actor::unk100: GUESS(low); slots and gaps that are not used here
+// Actor::lock, Actor::TryLock, Actor::Unlock, locked: GUESS(medium); an atomic exchange of 0 against 1 with a fence takes it, a store of 0 with a fence frees it
+// AIProcess::Function6f3610, AIProcess::Function6f7280, a_actor, a_other, a_arg: GUESS(low)
+// g_sceneFloat: GUESS(low); the global float skyrim_shared/quest/BGSScene.h gives this name
+// g_flag31e02a8, g_float3275608, g_float209f950, kText_18594d0, kText_18594f8: GUESS(low); named after their place in the image
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include <intrin.h>
+
+#include "../../unmapped/support/Obj1b5300.h"
+#include "../refs/TESObjectREFR_785fe0.h"
+#include "BGSScene_3a7de0.h"
+
+class Actor;
+class PackageLocation;
+
+class AIProcess
+{
+public:
+    bool Function6f3610(Actor* a_actor, Actor* a_other, void* a_arg);  // callee at 0x6f3610
+    bool Function6f7280();                                              // callee at 0x6f7280
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    virtual void SlotA2();  // A2
+    virtual void SlotA3();  // A3
+    virtual void SlotA4();  // A4
+    virtual void SlotA5();  // A5
+    virtual void SlotA6();  // A6
+    virtual void SlotA7();  // A7
+    virtual void SlotA8();  // A8
+    virtual void SlotA9();  // A9
+    virtual void SlotAA();  // AA
+    virtual void SlotAB();  // AB
+    virtual void SlotAC();  // AC
+    virtual void SlotAD();  // AD
+    virtual void SlotAE();  // AE
+    virtual void SlotAF();  // AF
+    virtual void SlotB0();  // B0
+    virtual void SlotB1();  // B1
+    virtual void SlotB2();  // B2
+    virtual void SlotB3();  // B3
+    virtual void SlotB4();  // B4
+    virtual void SlotB5();  // B5
+    virtual void SlotB6();  // B6
+    virtual void SlotB7();  // B7
+    virtual void SlotB8();  // B8
+    virtual void SlotB9();  // B9
+    virtual void SlotBA();  // BA
+    virtual void SlotBB();  // BB
+    virtual void SlotBC();  // BC
+    virtual void SlotBD();  // BD
+    virtual void SlotBE();  // BE
+    virtual void SlotBF();  // BF
+    virtual void SlotC0();  // C0
+    virtual void SlotC1();  // C1
+    virtual void SlotC2();  // C2
+    virtual void SlotC3();  // C3
+    virtual void SlotC4();  // C4
+    virtual void SlotC5();  // C5
+    virtual void SlotC6();  // C6
+    virtual void SlotC7();  // C7
+    virtual void SlotC8();  // C8
+    virtual void SlotC9();  // C9
+    virtual void SlotCA();  // CA
+    virtual void SlotCB();  // CB
+    virtual void SlotCC();  // CC
+    virtual void SlotCD();  // CD
+    virtual void SlotCE();  // CE
+    virtual void SlotCF();  // CF
+    virtual void SlotD0();  // D0
+    virtual void SlotD1();  // D1
+    virtual void SlotD2();  // D2
+    virtual void SlotD3();  // D3
+    virtual void SlotD4();  // D4
+    virtual void SlotD5();  // D5
+    virtual void SlotD6();  // D6
+    virtual void SlotD7();  // D7
+    virtual void InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLocation* a_loc2);  // D8
+
+    // Takes the actor's lock if it is free.
+    bool TryLock()
+    {
+        const bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;  // only one thread may hold the lock
+        if (locked) {
+            _mm_mfence();  // the lock is held before the guarded work starts
+        }
+        return locked;
+    }
+
+    // Frees the lock.
+    void Unlock()
+    {
+        lock = 0;
+        _mm_mfence();  // the freed lock is seen by the other threads at once
+    }
+
+    std::uint8_t  unkA0[0x58];     // 0A0
+    AIProcess*    currentProcess;  // 0F8
+    std::uint8_t  unk100[0x180];   // 100
+    volatile long lock;            // 280; volatile: other threads change it
+};
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
+static_assert(offsetof(Actor, lock) == 0x280, "Actor::lock offset");
+
+inline Actor* TESObjectREFR::AsActor()
+{
+    return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;
+}
+
+class TESQuest
+{
+public:
+    ObjectRefHandle CreateRefHandleByAliasID(std::uint32_t a_aliasID);  // callee at 0x3d8590
+};
+
+extern float      g_sceneFloat;  // at 0x31e0310
+extern bool       g_flag31e02a8;
+extern float      g_float3275608;
+extern float      g_float209f950;
+extern const char kText_18594d0[];
+extern const char kText_18594f8[];

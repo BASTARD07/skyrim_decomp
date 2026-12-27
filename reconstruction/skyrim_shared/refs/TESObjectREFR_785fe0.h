@@ -14,6 +14,8 @@
 // TESObjectREFR::AddLockChange, TESObjectREFR::GetMyLock, TESObjectREFR::GetObjectReference, TESObjectREFR::GetHandle, TESObjectREFR::DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::DetachAllChildRef3D: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::GetItemCount, TESObjectREFR::GetRotationMatrix, TESObjectREFR::GetTransform, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::sub_140556E30: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// TESObjectREFR::GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 
@@ -27,6 +29,7 @@
 #include "BSPointerHandle_4792c0.h"
 
 class BGSArtObject;
+class BGSScene;
 class BSAnimationGraphManager;
 class BipedAnim;
 class MagicCaster;
@@ -116,7 +119,7 @@ public:
     virtual void Slot47();  // 47
     virtual void Slot48();  // 48
     virtual void Slot49();  // 49
-    virtual void Slot4A();  // 4A
+    virtual BGSScene* GetCurrentScene() const;  // 4A
     virtual void Slot4B();  // 4B
     virtual void Slot4C();  // 4C
     virtual void Slot4D();  // 4D
