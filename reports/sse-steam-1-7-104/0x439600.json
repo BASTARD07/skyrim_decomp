@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "206d8a4d641c50bc36af3b379a357c9fdf12fca5ccdf30926f31c0d23ec2c215",
+        "object_sha256": "b797961e2e0a0aadb4d71840ce5a1577f15c135431aae12d40c8b4880cb66e46",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7a028bffb7bd9e6ea0d0c87dc4138c4e51eecf57",
+    "base_sha": "94803461aacc663006aa4ce2744632a33d408029",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2e7f3094133f6139cfcbd4fc77af9adebea5b542",
+    "head_sha": "abfbd5b7633c255974977eb9de3be8ae39197646",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52035298197,
+    "run_id": 52040355393,
     "rva": "0x439600",
     "schema": 2,
-    "source_sha256": "6e14ca975554e6c9f47a43bd43cc43bb41579f0713c56d6cfc31f8f35199bb65",
+    "source_sha256": "74cc70e451b76fcfc9190340a75cdae6580bcde25857d61a779b449ade2c0f7a",
     "status": "pass",
     "symbols": [
       "?SetBaseRotation@@YAXAEAVBSFaceGenNiNode@@AEBUNiMatrix3@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "26e3b3038817c8906e62fb1ac36c46299b604845136258feb056263318d4830e",
           "code_sections": 1,
-          "object_sha256": "206d8a4d641c50bc36af3b379a357c9fdf12fca5ccdf30926f31c0d23ec2c215"
+          "object_sha256": "b797961e2e0a0aadb4d71840ce5a1577f15c135431aae12d40c8b4880cb66e46"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_439600.cpp",
-          "source_revision": "6e14ca975554e6c9f47a43bd43cc43bb41579f0713c56d6cfc31f8f35199bb65"
+          "source_revision": "74cc70e451b76fcfc9190340a75cdae6580bcde25857d61a779b449ade2c0f7a"
         },
         "symbol_map_sha256": "01bf382dbd38b88a772573ebdc24c0f1e4cff2fcac255c8783571f1acc67a7ab",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_439600.cpp",
-    "digest": "6e14ca975554e6c9f47a43bd43cc43bb41579f0713c56d6cfc31f8f35199bb65",
+    "digest": "74cc70e451b76fcfc9190340a75cdae6580bcde25857d61a779b449ade2c0f7a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
