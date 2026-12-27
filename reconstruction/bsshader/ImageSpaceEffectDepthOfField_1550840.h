@@ -8,12 +8,17 @@
 // NiTArray, NiTPrimitiveArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the array and its set-at routine, written from the listing
 // NiTArray::SetAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, the body is written from the listing
 // FreeArrayStorage, NiTArray::data, NiTArray::maxSize, NiTArray::size, NiTArray::elementCount, NiTArray::growBy: GUESS(low); the storage callee at 0xeaca30 and member names
+// NiTArray::SetSize, a_newSize, previous, ImageSpaceEffect::Function1553df0: GUESS(low)
+// Unlockeac790, Unlockeac790::Functioneac790, Unlockeaca30, Unlockeaca30::Functioneaca30: from bscore/Unlockeac790.h and bscore/Unlockeaca30.h, labelled there
 // Adapted bodies: none. The origin check reports NiTArray::~NiTArray as similar to bodies cited below (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nivbset.cpp:447
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+
+#include "../bscore/Unlockeac790.h"
+#include "../bscore/Unlockeaca30.h"
 
 class ImageSpaceTexture
 {
@@ -45,6 +50,39 @@ public:
         data = nullptr;
     }
     virtual ~NiTArray() { FreeArrayStorage(data); }
+
+    // Gives the array room for the new number of entries; entries past it are dropped.
+    // __forceinline: guess: a small resize the engine wants without a call; 0x1553df0 expands it for four arrays.
+    __forceinline void SetSize(std::uint32_t a_newSize)
+    {
+        if (a_newSize == maxSize) {
+            return;
+        }
+        if (a_newSize < size) {
+            for (std::uint16_t i = static_cast<std::uint16_t>(a_newSize); i < size; ++i) {
+                if (data[i] != T()) {
+                    data[i] = T();
+                    --elementCount;
+                }
+            }
+            size = static_cast<std::uint16_t>(a_newSize);
+        }
+
+        T* const previous = data;
+        maxSize = static_cast<std::uint16_t>(a_newSize);
+        if (a_newSize != 0) {
+            data = static_cast<T*>(Unlockeac790::Functioneac790(sizeof(T) * static_cast<std::uint16_t>(a_newSize)));
+            for (std::uint16_t i = 0; i < size; ++i) {
+                data[i] = previous[i];
+            }
+            for (std::uint16_t i = size; i < maxSize; ++i) {
+                data[i] = T();
+            }
+        } else {
+            data = nullptr;
+        }
+        Unlockeaca30::Functioneaca30(previous);
+    }
 
     void SetAt(std::uint32_t a_index, T a_element)
     {
@@ -83,6 +121,8 @@ public:
 
     ImageSpaceEffect();
     virtual ~ImageSpaceEffect();  // callee at 0x1553a30, not compared here
+
+    void Function1553df0(std::uint32_t a_newSize);  // compared: 0x1553df0
 
     bool active;                                             // 08
     bool unk09;                                              // 09

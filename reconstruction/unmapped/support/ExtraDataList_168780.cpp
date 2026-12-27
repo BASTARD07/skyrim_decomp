@@ -2,6 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x168780 ExtraDataList::SetActivateParent
+// CI hash: 0x168780 ?SetActivateParent@ExtraDataList@@QEAAXPEAUExtraDataReference@@M@Z
 // Adapted bodies: none.
 #include "ExtraDataList_168780.h"
 
@@ -20,7 +21,7 @@ void ExtraDataList::SetActivateParent(ExtraDataReference* reference, float delay
             parent = parents->Find(reference);
         }
 
-// NOTE: The list assumes allocation succeeds before dereferencing each new node.
+        // NOTE: original: a failed allocation is tested before the parent is linked in, but its handle and delay are written without that test.
         if (!parent) {
             parent = new ExtraDataParent;
             if (parent) {

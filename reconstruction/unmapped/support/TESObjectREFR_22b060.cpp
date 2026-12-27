@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x22b060 TESObjectREFR::InitInventoryIfRequired
+// CI hash: 0x22b060 ?InitInventoryIfRequired@TESObjectREFR@@QEAA_N_N@Z
 // Adapted bodies: none.
 #include "TESObjectREFR_22b060.h"
 
@@ -10,7 +11,7 @@
 bool TESObjectREFR::InitInventoryIfRequired(bool skipRefresh)
 {
     bool required = false;
-// NOTE: The original also checks for a null reference before container lookup.
+    // NOTE: original: this is tested for null before the container is asked for, although a method's object is never null.
     if (auto container = this ? Container() : nullptr) {
         const auto count = container->count;
         auto entries = container->entries;
@@ -34,6 +35,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool skipRefresh)
 
     if (required) {
         TESObjectREFRChanges* changes = nullptr;
+        // NOTE: original: the address of the extra data member is tested, although it can never be null.
         if (&extra && Container()) {
             changes = extra.Find();
             if (!changes) {
@@ -42,7 +44,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool skipRefresh)
                 extra.Attach(changes);
             }
         }
-// NOTE: Required inventories assume the changes object is available.
+        // NOTE: original: the changes object is used without a test, also when there is no container to make it from.
         changes->Populate();
         if (!skipRefresh) {
             changes->Refresh();
