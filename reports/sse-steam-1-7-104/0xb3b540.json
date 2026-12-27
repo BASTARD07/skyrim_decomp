@@ -27,7 +27,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "dc2948e15f3eb639bdd729fc39bca91e7757d93197a7b8cda2715f44756d4916",
+        "object_sha256": "2bcc1113bad4c32b9235ce176cd5454a0bdfa146b4066cd9b023577eff1298df",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/IndexedVertex_b3b540.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ba0676334794de804fe15b5156b3689ac7e77ee2",
+    "base_sha": "3dbc78bcddc10e716e12b75e726248cec5d4c382",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "495d427682199a7526b573e2fb5ae464e3f84d19",
+    "head_sha": "406ef15bf0abfbbe80d38374d7912f888a276303",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52059378606,
+    "run_id": 52063053099,
     "rva": "0xb3b540",
     "schema": 2,
-    "source_sha256": "3862960001837c5316e7f870ab56aa6adb94755bb3147dd09b77c3ea6739b8ab",
+    "source_sha256": "0d8c83a212f03b5df83c3312be030a7e2f61dc932331f423b15a49736763afb8",
     "status": "pass",
     "symbols": [
       "?Free@VertexIndexBuffer@@QEAAXXZ"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "870aa3e708f27b9c5711b4b00fa61829aac3ac0b8b18a42cf6ef9ee418e00a87",
           "code_sections": 1,
-          "object_sha256": "dc2948e15f3eb639bdd729fc39bca91e7757d93197a7b8cda2715f44756d4916"
+          "object_sha256": "2bcc1113bad4c32b9235ce176cd5454a0bdfa146b4066cd9b023577eff1298df"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/VertexIndexBuffer_b3b540.cpp",
-          "source_revision": "3862960001837c5316e7f870ab56aa6adb94755bb3147dd09b77c3ea6739b8ab"
+          "source_revision": "0d8c83a212f03b5df83c3312be030a7e2f61dc932331f423b15a49736763afb8"
         },
         "symbol_map_sha256": "6b8fbd871b14104d68d5a4a1a5c9fb41b34d55ba2e6840bb0ed2ef3df7e0e14f",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/VertexIndexBuffer_b3b540.cpp",
-    "digest": "3862960001837c5316e7f870ab56aa6adb94755bb3147dd09b77c3ea6739b8ab",
+    "digest": "0d8c83a212f03b5df83c3312be030a7e2f61dc932331f423b15a49736763afb8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/IndexedVertex_b3b540.h",
