@@ -8,7 +8,7 @@
 // value, weight, attackDamage, data, equipSlot, icon, pickupSound, putdownSound, blockBashImpactDataSet, altBlockMaterialType, keywords, numKeywords, fileOffset, descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Data, rangedData, speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV, animationType, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CriticalData, prcntMult, effect, damage, weaponData, criticalData, attackSound, attackSound2D, attackLoopSound, attackFailSound, idleSound, equipSound, unequipSound, impactDataSet, firstPersonModelObject, templateWeapon, embeddedNode, soundLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SpellItem, TESEffectShader, TESObjectSTAT, BGSImpactDataSet: OBSERVED; run-time type descriptors passed to the cast
+// SpellItem, TESEffectShader, TESObjectSTAT, BGSImpactDataSet: EXE_RTTI; run-time type descriptors passed to the cast
 // TESFile, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSEquipSlot, BGSMaterialType, BGSSoundDescriptorForm, BGSKeyword, DestructibleObjectData, EnchantmentItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled as a free function
 // AddCompileIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name of that source, signature as read here
@@ -384,6 +384,25 @@ private:
         if (formID != 0) {
             AddCompileIndex(formID, GetFile(this, -1));
             a_slot = dynamic_cast<T*>(LookupFormByID(formID));
+        }
+    }
+
+    // Takes over the components of the template, when the weapon has one.
+    void CopyTemplateComponents()
+    {
+        if (templateWeapon) {
+            TESModelTextureSwap::CopyComponent(static_cast<TESModelTextureSwap*>(templateWeapon));
+            TESIcon::CopyComponent(static_cast<TESIcon*>(templateWeapon));
+            TESWeightForm::CopyComponent(static_cast<TESWeightForm*>(templateWeapon));
+            TESAttackDamageForm::CopyComponent(static_cast<TESAttackDamageForm*>(templateWeapon));
+            BGSDestructibleObjectForm::CopyComponent(static_cast<BGSDestructibleObjectForm*>(templateWeapon));
+            BGSEquipType::CopyComponent(static_cast<BGSEquipType*>(templateWeapon));
+            BGSMessageIcon::CopyComponent(static_cast<BGSMessageIcon*>(templateWeapon));
+            BGSPickupPutdownSounds::CopyComponent(static_cast<BGSPickupPutdownSounds*>(templateWeapon));
+            BGSBlockBashData::CopyComponent(static_cast<BGSBlockBashData*>(templateWeapon));
+            BGSKeywordForm::CopyComponent(static_cast<BGSKeywordForm*>(templateWeapon));
+            TESDescription::CopyComponent(static_cast<TESDescription*>(templateWeapon));
+            CopyFromTemplateWeapon(templateWeapon);
         }
     }
 

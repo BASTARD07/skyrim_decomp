@@ -68,6 +68,8 @@ InventoryEntryData* InventoryChanges::GetWorstAmmo(bool a_bolts)
         }
     }
 
+    // NOTE: original looks the entry up before it asks whether any ammo was found at all; the copy below
+    // relies on it that no entry is kept without an object.
     InventoryEntryData* found = GetObjectInList(worst, true, 0);
     InventoryEntryData* result = nullptr;
     if (worst) {

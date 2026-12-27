@@ -1,15 +1,15 @@
-// Source exposure: mixed (community declarations; the merged unit of 0x262b20 through skyrim_shared/forms/TESFile_262b20.h; merged units of this project: declarations/TESForm.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the executable's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSVolumetricLighting: OBSERVED; run-time type information of the table that holds 0x2638c0 in slot 6
+// BGSVolumetricLighting: EXE_RTTI; run-time type information of the table that holds 0x2638c0 in slot 6
 // Load, CustomColor, Density, PhaseFunction, SamplingRepartition, intensity, customColor, red, green, blue, density, phaseFunction, samplingRepartition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // contribution, size, windSpeed, fallingSpeed, scattering, rangeFactor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InitLoad1e6900, LoadScripts1e6640, SetInitialized1e60b0: GUESS(low); spelled as in reconstruction/skyrim_shared/forms/BGSColorForm_31b550.h
-// a_initialized: GUESS(low)
 // a_file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile, AutoScrapBuffer, TESForm, AutoMemContext, QPtr, kScratchAlignment, GetChunkSize, GetCurrentSubRecordType, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext: from reconstruction/skyrim_shared/forms/TESFile_262b20.h and reconstruction/bscore/AutoScrapBuffer_117f070.h and reconstruction/declarations/TESForm.h and bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
-// LoadObjectBound, ReadData, ReadValue, SetFormEditorID, buffer, context: GUESS(low) STANDIN; placeholder names
-// kCNAM, kDNAM, kEDID, kENAM, kFNAM, kGNAM, kHNAM, kINAM, kJNAM, kKNAM, kLNAM, kMNAM, kNNAM, kOBND, kVMAD, chunk, editorID: GUESS(low)
+// TESForm, PrepareLoad, LoadScriptData, SetInitialized, LoadObjectBound, SetFormEditorID: from skyrim_shared/forms/TESForm_262b20.h, labelled there
+// TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, ReadValue, GetChunkSize, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// kCNAM, kDNAM, kEDID, kENAM, kFNAM, kGNAM, kHNAM, kINAM, kJNAM, kKNAM, kLNAM, kMNAM, kNNAM, kOBND, kVMAD, buffer, chunk, context, editorID: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,17 +17,13 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/AutoScrapBuffer_117f070.h"
-#include "../../declarations/TESForm.h"
 #include "../forms/TESFile_262b20.h"
+#include "../forms/TESForm_262b20.h"
 
 class BGSVolumetricLighting : public TESForm
 {
 public:
     bool Load(TESFile* a_file) override;  // 06
-
-    void InitLoad1e6900(TESFile* a_file);     // callee at 0x1e6900
-    void LoadScripts1e6640(TESFile* a_file);  // callee at 0x1e6640
-    void SetInitialized1e60b0(bool a_initialized);  // callee at 0x1e60b0
 
     struct CustomColor
     {
@@ -57,7 +53,6 @@ public:
     float blue;                                // 30
     Density density;                           // 34
     PhaseFunction phaseFunction;               // 44
-    SamplingRepartition samplingRepartition;  // 4C
-
+    SamplingRepartition samplingRepartition;   // 4C
 };
 static_assert(sizeof(BGSVolumetricLighting) == 0x50, "BGSVolumetricLighting size");

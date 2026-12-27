@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the merged unit of 0x262b20 through skyrim_shared/forms/TESFile_262b20.h; merged units of this project: declarations/TESForm.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the executable's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -26,8 +26,8 @@ constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 // Reads the lighting subrecords from the file.
 bool BGSVolumetricLighting::Load(TESFile* a_file)
 {
-    InitLoad1e6900(a_file);
-    SetInitialized1e60b0(false);
+    PrepareLoad(*a_file);
+    SetInitialized(false);
     for (std::int32_t chunk = a_file->GetCurrentSubRecordType(); chunk != 0; chunk = a_file->GetCurrentSubRecordType()) {
         switch (chunk) {
         case kOBND:
@@ -42,7 +42,7 @@ bool BGSVolumetricLighting::Load(TESFile* a_file)
             break;
         }
         case kVMAD:
-            LoadScripts1e6640(a_file);
+            LoadScriptData(a_file);
             break;
         case kCNAM:
             a_file->ReadValue(intensity);
@@ -85,5 +85,6 @@ bool BGSVolumetricLighting::Load(TESFile* a_file)
             break;
         }
     }
+    // NOTE: original gives false here too, after a record that was read to its end.
     return false;
 }

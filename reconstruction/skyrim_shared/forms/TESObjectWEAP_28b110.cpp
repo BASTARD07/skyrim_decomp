@@ -21,20 +21,7 @@ void TESObjectWEAP::InitItemImpl()
         if (!templateWeapon->HasInitializedFlag()) {
             templateWeapon->InitItemImpl();
         }
-        if (templateWeapon) {
-            TESModelTextureSwap::CopyComponent(static_cast<TESModelTextureSwap*>(templateWeapon));
-            TESIcon::CopyComponent(static_cast<TESIcon*>(templateWeapon));
-            TESWeightForm::CopyComponent(static_cast<TESWeightForm*>(templateWeapon));
-            TESAttackDamageForm::CopyComponent(static_cast<TESAttackDamageForm*>(templateWeapon));
-            BGSDestructibleObjectForm::CopyComponent(static_cast<BGSDestructibleObjectForm*>(templateWeapon));
-            BGSEquipType::CopyComponent(static_cast<BGSEquipType*>(templateWeapon));
-            BGSMessageIcon::CopyComponent(static_cast<BGSMessageIcon*>(templateWeapon));
-            BGSPickupPutdownSounds::CopyComponent(static_cast<BGSPickupPutdownSounds*>(templateWeapon));
-            BGSBlockBashData::CopyComponent(static_cast<BGSBlockBashData*>(templateWeapon));
-            BGSKeywordForm::CopyComponent(static_cast<BGSKeywordForm*>(templateWeapon));
-            TESDescription::CopyComponent(static_cast<TESDescription*>(templateWeapon));
-            CopyFromTemplateWeapon(templateWeapon);
-        }
+        CopyTemplateComponents();
     } else {
         InitDestructibleForm(this, this);
         TESModelTextureSwap::Function1ed110(this);
