@@ -3,9 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateRefHandle, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // papyrus::Actor::SetForcedLandingMarker, ObjectRefHandle, TESObjectREFR::MakeHandle, kNullRefHandle, refCount, VM, Actor: GUESS(low)
-// native, ExtraDataList, TESObjectREFR, unk08, unk2C, a_native, a_rhs, a_handle, a_changeFlags, a_ref, a_vm, a_stackId, a_self, a_marker, a_out: GUESS(low)
-// made, StoreForcedLandingMarker, a_owner, a_list, handle: GUESS(low)
-// TESObjectREFR::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -65,19 +62,6 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, refCount) == 0x28, "ref count offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "extra list offset");
-
-// Stores the marker in the list and reports the change to its owner; without a list nothing is done. A reference that
-// is already released counts as no marker.
-inline void StoreForcedLandingMarker(TESObjectREFR* a_owner, ExtraDataList* a_list, TESObjectREFR* a_marker)
-{
-    if (a_list) {
-        ObjectRefHandle handle = (a_marker && (a_marker->refCount & 0x3FF) == 0)
-                               ? ObjectRefHandle(kNullRefHandle)
-                               : TESObjectREFR::MakeHandle(a_marker);
-        a_list->SetForcedLandingMarker(handle);
-        a_owner->AddChange(0x80000000);
-    }
-}
 
 class Actor : public TESObjectREFR
 {

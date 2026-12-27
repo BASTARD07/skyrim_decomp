@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the image's run-time type names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SkyrimSpeechRecognition, BSTEventSink, SpeechRecognitionEvents, DeviceConnected, DeviceReady, Interference, Recognition, MenuOpenCloseEvent: EXE_RTTI
+// SkyrimSpeechRecognition, BSTEventSink, SpeechRecognitionEvents, MenuOpenCloseEvent: EXE_RTTI
 // BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI
-// SkyrimSpeechRecognition::SkyrimSpeechRecognition: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSingletonSDMBase::instance, BSTSingletonSDMBase::SetInstance, a_self, SkyrimSpeechRecognition::field29, field2C, field30, field38: GUESS(low)
+// SkyrimSpeechRecognition::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTSingletonSDMBase::instance, SkyrimSpeechRecognition::field29, field2C, field30, field38: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,19 +43,16 @@ struct BSTSingletonSDMBase : public BSTSDMTraits<class SkyrimSpeechRecognition, 
 {
     static Traits* instance;
 
-    // Records the singleton, or clears the record when there is none.
-    static void SetInstance(BSTSingletonSDMBase* a_self)
-    {
-        if (a_self) {
-            instance = static_cast<Traits*>(a_self);
-        } else {
-            instance = nullptr;
-        }
-    }
-
     BSTSingletonSDMBase()
     {
-        SetInstance(this);
+        if (this)
+        {
+            instance = static_cast<Traits*>(this);
+        }
+        else
+        {
+            instance = nullptr;
+        }
     }
 };
 
