@@ -1,0 +1,84 @@
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included headers, the sources named there).
+// Code origin: declarations follow the cited sibling; offsets and slot numbers come from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkPackfileHeader, hkPackfileSectionHeader, hkPackfileObject, m_magic, m_userTag, m_fileVersion, m_layoutRules, m_numSections, m_sectionTag, m_dataStart, m_dataSize, m_padding, m_signature, m_type, m_name, strCmp, getClass, getSectionHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetClassByName: GUESS(low); as in hkClassNameRegistry_b2e110.h
+// hkClassNameRegistry, hkBuiltinTypeRegistry, getClassNameRegistry, a_first, a_second, a_name, a_data, a_index, g_typeRegistry3260f70, g_typesSection20c8bd8, FreeFunction_c2c180: GUESS(low)
+// hkBool, hkString, hkClass: from the included headers, labelled there
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkBool.h"
+#include "hkClass_ab16c0.h"
+#include "hkString.h"
+
+// Compares two texts as strcmp does.
+int strCmp(const char* a_first, const char* a_second);  // callee at 0xaa58f0
+
+// A partial view of the finder of a class by its name. Slot 04 has the name that the merged
+// hkClassNameRegistry_b2e110.h gives it; here it gives the class as its own type.
+class hkClassNameRegistry
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual const hkClass* GetClassByName(const char* a_name) const;  // 04
+};
+
+// A partial view of the registry of the types that are built into the program. The merged
+// hkBuiltinTypeRegistry_b2e7a0.h leaves slot 04 unnamed.
+class hkBuiltinTypeRegistry
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual hkClassNameRegistry* getClassNameRegistry();  // 04
+};
+
+extern hkBuiltinTypeRegistry* g_typeRegistry3260f70;  // external: 0x3260f70
+extern const char*            g_typesSection20c8bd8;  // external: 0x20c8bd8
+
+// One part of a packfile.
+struct hkPackfileSectionHeader
+{
+    char m_sectionTag[20];  // 00
+    int  m_dataStart;       // 14
+    int  m_dataSize;        // 18
+    int  m_padding[5];      // 1C
+};
+static_assert(sizeof(hkPackfileSectionHeader) == 0x30, "hkPackfileSectionHeader size");
+
+// The start of a packfile, followed by one header for each part.
+struct hkPackfileHeader
+{
+    // The header of the part with this number.
+    const hkPackfileSectionHeader* getSectionHeader(const void* a_data, int a_index) const
+    {
+        return reinterpret_cast<const hkPackfileSectionHeader*>(static_cast<const char*>(a_data) + sizeof(hkPackfileHeader)) + a_index;
+    }
+
+    int           m_magic[2];        // 00
+    int           m_userTag;         // 08
+    int           m_fileVersion;     // 0C
+    unsigned char m_layoutRules[4];  // 10
+    int           m_numSections;     // 14
+    int           m_padding[10];     // 18
+};
+static_assert(sizeof(hkPackfileHeader) == 0x40, "hkPackfileHeader size");
+
+// The record of one class in the part that lists the types.
+struct hkPackfileObject
+{
+    unsigned int  m_signature;  // 00
+    unsigned char m_type;       // 04
+    unsigned char m_name[1];    // 05
+};
+
+// Whether every class that the packfile lists is known here with the same signature.
+hkBool FreeFunction_c2c180(const void* data);  // compared: 0xc2c180
