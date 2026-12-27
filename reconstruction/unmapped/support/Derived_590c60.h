@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x5900b0; the pinned image listing).
-// Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_5900b0.h.
+// Code origin: adapted from reconstruction/unmapped/support/FreeFunction_5900b0.h and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Derived_590c60: GUESS(low) STANDIN
 // unkE0: GUESS(low)

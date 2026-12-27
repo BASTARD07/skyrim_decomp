@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0xa2ea70; the pinned image listing).
-// Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_a2ea70.cpp.
+// Code origin: adapted from reconstruction/unmapped/support/FreeFunction_a2ea70.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: Function2fec90, from Functiona2ea70 (reconstruction/unmapped/support/FreeFunction_a2ea70.cpp)

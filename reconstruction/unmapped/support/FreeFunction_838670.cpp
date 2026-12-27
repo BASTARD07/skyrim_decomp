@@ -27,6 +27,7 @@ float Function838670(Obj838670* a_source, Effect* a_effect, Cost838670* a_cost, 
                 }
                 break;
             case kMagickaValue838670:
+                // QueryActor is QueryProcess.h's own partial view of the same actor object, which is handed over as it is.
                 if (!P2071::QueryProcessFlag1(reinterpret_cast<P2071::QueryActor*>(a_source->actor))) {
                     result = 0.0f;
                 }

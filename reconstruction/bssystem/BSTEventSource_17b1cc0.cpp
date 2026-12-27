@@ -6,5 +6,5 @@
 // CI hash: 0x17b1cc0 ??__Fg_eventSource331c3c0@@YAXXZ
 #include "BSTEventSource_17b1cc0.h"
 
-// The event source at 0x331c3c0; its three sink lists are released when the process ends.
+// The event source at 0x331c3c0, destroyed when the process ends.
 BSTEventSource<Event331c3c0> g_eventSource331c3c0;

@@ -11,7 +11,7 @@
 // CI hash: 0x1796f20 ??__Fg_reference32307f0@@YAXXZ
 #include "TESObjectREFR_178b630.h"
 
-// Counted references released when the process ends. Each holds one reference of the game world.
+// Counted references, released when the process ends.
 NiPointer<TESObjectREFR> g_foundDoor31ec7b0;  // 0x31ec7b0; the door a search for a way found
 NiPointer<TESObjectREFR> g_foundDoor3250790;  // 0x3250790; the same, of the other search
 NiPointer<TESObjectREFR> g_reference32307f0;  // 0x32307f0

@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's unit for 0x3db5b0; HeapSortArray_ce0f40.h, labelled there; the pinned image listing).
-// Code origin: original, from the pinned image listing; adapted from reconstruction/unmapped/support/FreeFunction_3db5b0.cpp.
+// Code origin: adapted from reconstruction/unmapped/support/FreeFunction_3db5b0.cpp and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Item3af8f0, Order3af8f0: GUESS(low) STANDIN
 // unk00, rank, Function3af8f0, a_left, a_right, a_array, a_compare, a_low, a_high, middle: GUESS(low)
