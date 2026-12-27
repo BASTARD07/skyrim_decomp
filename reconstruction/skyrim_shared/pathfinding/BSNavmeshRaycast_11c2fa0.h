@@ -19,7 +19,7 @@ constexpr EDGE_EXTRA_INFO_TYPE kPortal = static_cast<EDGE_EXTRA_INFO_TYPE>(0);
 class PassedEdges11c2fa0
 {
 public:
-    // Stores the crossing with the height of the navmesh there, and answers true, as the merged body shows.
+    // Stores the crossing with the height of the navmesh there. Like every filter of a ray it answers whether the ray may go on.
     bool operator()(const BSFastNavmeshEdgeLocation& from, const BSFastNavmeshEdgeHandle& to, const BSNavmeshEdgeExtraInfo* info);  // callee at 0x1241580, declared only
 };
 

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h, CombatBehaviorSavedData.h, CombatBehaviorTreeActionEquipmentSelector_87a740.h, CombatBehaviorTreeNodeObject2_8d4770.h and CombatBehaviorContextFlee_89ef40.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information
+// Code origin: follows the merged unit CombatBehaviorTreeAcquireWeapon_877a00 (skyrim/ai/combat) in the form of the tree; the nodes, their order and their arguments are from the pinned image listing, the class names and template arguments from the image's run-time type information, except for the const of the two member functions that BuildTree names in a note
 // 0x8a1230 CombatBehaviorTreeFlee::BuildTree
 // CI hash: 0x8a1230 ?BuildTree@CombatBehaviorTreeFlee@@UEAAXXZ
 // Adapted bodies: the form of the compared body, from the merged unit 0x877a00 (skyrim/ai/combat/CombatBehaviorTreeAcquireWeapon_877a00.cpp)
@@ -10,8 +10,8 @@
 // passes, flees to one of several places.
 void CombatBehaviorTreeFlee::BuildTree()
 {
-    // NOTE: the image's type names of the nodes that take StartFlee and Function89edc0 hold pointers to const members. The class
-    // is main's, whose accepted StartFlee has no const.
+    // NOTE: StartFlee and Function89edc0 are const members by the image's type names. This class declares both without const, as
+    // the merged unit of StartFlee does, so the two nodes that take them have pointers to members without const here.
     CreateTree(
         TreeBuilder(kText_195ef70, CreateContextNode<CombatBehaviorContextFlee>())
             [TreeBuilder(kText_195ef80, CreateNode<CombatBehaviorRepeat>())
