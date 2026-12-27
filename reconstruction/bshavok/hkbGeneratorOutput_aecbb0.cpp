@@ -5,6 +5,7 @@
 // 0xaecbb0 hkbGeneratorOutputUtils::initTracks
 // Align16, kPoseTrack, offset, info, header, a_size: GUESS(low)
 // StateQueries::AlignedByteCount_aedb60: from leaves/StateQueries.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141880000_b_o2.cpp:161 (CC0-1.0); the function of the same name is partly similar (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it)
 // Adapted bodies: none
 #include "hkbGeneratorOutput_aecbb0.h"
 

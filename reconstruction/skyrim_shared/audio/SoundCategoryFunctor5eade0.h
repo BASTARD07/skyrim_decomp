@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SoundCategoryFunctor5eade0, ActorSound5eade0, operator(), center, squaredRadius, nearCount, actor, sound, a_sound, kContinue: GUESS(low) STANDIN; the owner is unknown
 // BSSoundHandle, soundID, assumeSuccess, state: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSoundHandle::SetSoundCategory: GUESS(low); the name from the merged skyrim_shared/audio/BGSMusicSingleTrack_3267c0.h, whose sound category is another view
+// BSSoundHandle::SetSoundCategory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name, from the merged skyrim_shared/audio/BGSMusicSingleTrack_3267c0.h, whose sound category is another view
 // Function672e00: GUESS(low); as in the merged skyrim/papyrus/ObjectReference_a46240.h
 // g_fadeSeconds20b4b80: GUESS(low)
 // NonDialogSubCategory, BSISoundCategory: from unmapped/support/NonDialogSubCategory_930b0.h; BSPointerHandle, ActorPointer18ff80, Actor: from skyrim_shared/refs/HandleManager18ff80_18ff80.h; labelled there
@@ -19,6 +19,7 @@
 class BSSoundHandle
 {
 public:
+    // The merged unit of the callee takes 16 bits; this caller passes 32, as the declaration in the merged BGSMusicSingleTrack_3267c0.h does.
     void SetSoundCategory(BSISoundCategory* a_category, std::uint32_t a_fadeMilliseconds);  // callee at 0xcc9790
 
     std::uint32_t soundID;        // 00

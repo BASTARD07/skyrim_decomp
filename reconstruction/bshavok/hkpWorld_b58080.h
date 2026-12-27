@@ -6,7 +6,7 @@
 // hkpContinuousSimulation, hkpToiResourceMgr: EXE_RTTI STANDIN; partial views; the one in the merged hkpContinuousSimulation_10d4140.h has other views of hkpWorld and hkpEntity
 // toiResourceMgr: GUESS(low); name and offset as in the merged hkpContinuousSimulation_10d4140.h
 // hkpSimulationIsland, hkpConstraintInfo: from bshavok/hkpSimulationIsland_b7bb50.h; hkArray: from bshavok/hkArray.h; labelled there
-// hkpWorld::CalcSolverMemory, hkpWorld::CleanUpDirtyIslands, SolverMemoryb58080, largestIslandSize, totalSize, largestIsland, a_memory: GUESS(low); CrashLogger lists both functions under this class without a real name
+// hkpWorld::CalcSolverMemory, hkpWorld::CleanUpDirtyIslands, SolverMemoryb58080, largestIslandSize, totalSize, largestIsland, a_memory: GUESS(low); CrashLogger lists both functions under ahkpWorld without a real name; the merged AhkpWorld_b7c320.h guesses another meaning for 0xb58080, GetNextOp, and has another view of the 16 bytes it fills in
 // hkpToiResourceMgr::GetMemorySize, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, unk000, unk018, unk050, unk00: GUESS(low)
 #pragma once
 
@@ -25,7 +25,7 @@ struct SolverMemoryb58080
 };
 static_assert(sizeof(SolverMemoryb58080) == 0x10, "SolverMemoryb58080 size");
 
-// Hands out the memory that handling a time of impact takes.
+// Hands out the memory that handling a time of impact takes. Its base, hkReferencedObject, is left out.
 class hkpToiResourceMgr
 {
 public:

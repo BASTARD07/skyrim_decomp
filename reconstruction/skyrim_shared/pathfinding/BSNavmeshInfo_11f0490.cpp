@@ -5,6 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11f0490 FindPreferredConnectedNavmeshInfosWithinRadiusVisitor::TraversePortal
 // Difference, Append, SquaredDistance, kSkip, kEnter, info, index, result, a_first, a_second, a_x, a_y, a_z, a_list, a_info: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_4_o2.cpp:601 (CC0-1.0); the function of the same name has the same steps (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it)
 // Adapted bodies: none
 #include "BSNavmeshInfo_11f0490.h"
 

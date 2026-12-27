@@ -35,7 +35,7 @@ class OverlapArrayc10610 : public hkArray<T>
 {
 public:
     // Constructs a_count elements, last one first.
-    // __forceinline: the image has no function for this one
+    // __forceinline: Havok declares the construction helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h says
     __forceinline static void ConstructElements(T* a_elements, std::int32_t a_count)
     {
         for (std::int32_t i = a_count - 1; i >= 0; i--) {
