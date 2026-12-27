@@ -189,7 +189,8 @@ void BuildQuantizedAnimation(hkaQuantizedAnimationBuilder& builder, const Bindin
         builder.Pad(64);
     }
 
-    // Report source and packed sizes including the animation object.
+    // NOTE: original reports 64 bytes per source transform, though the three sampled vectors occupy 48.
+    // Both reported sizes include the animation object.
     const int original = (clip->transforms.size * 16 + clip->floats.size) * 4 + 88;
     const int packed = builder.output.size + 88;
     reporter->Begin(0x1e663ab1, beginLabel);
