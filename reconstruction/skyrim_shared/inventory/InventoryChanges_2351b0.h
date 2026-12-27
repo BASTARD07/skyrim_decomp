@@ -9,8 +9,7 @@
 // ExtraDataList::HasLeveledItem: SYMBOLS(tesv-2013-map); name as in the merged unit skyrim_shared/extradata/ExtraDataList_164840
 // TESContainer::GetItemCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/forms/TESContainer
 // InventoryChanges::GetObjectInList: GUESS(low); the image has the same steps as a function of their own at 0x234120
-// BSSimpleList, MemoryManager, AutoMemContext: from the headers of the same names in bscore/, labelled there
-// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSSimpleList, MemoryManager, AutoMemContext, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, m_item, m_pkNext, Instance, handle: from the headers of the same names in bscore/ and skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there
 // TESAmmo::IsBoltAmmo, TESAmmo::kAmmoFormType, TESAmmo::kNonBoltBit, TESAmmo::IsKind, InventoryChanges::GetOwnerContainer, ExtraDataList::IsExtraDefaultforContainer, ContainerOf: GUESS(low)
 // ObjectRefHandle: GUESS(low); the community headers have this name as an alias of BSPointerHandle<TESObjectREFR>
 // unk00, unk08, unk10, unk18, unk1B, unk20: GUESS(low)
@@ -18,9 +17,6 @@
 // InventoryChanges, InventoryEntryData, TESForm, TESAmmo, ExtraDataList, TESObjectREFR, TESContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/inventory/InventoryChanges.h, skyrim_shared/forms/TESAmmo.h and skyrim_shared/forms/TESContainer.h declare other members than the ones this function reads
 // AddHead, Allocate, a_ammo, a_bolts, a_formID, a_holder, a_item, a_object, a_size, a_wornIgnore, entry, memContext, reference, searching: GUESS(low) STANDIN; placeholder names
 // worstDamage, worst, container, recordCount, records, i, record, ammo, link, leveled, found, result, lists, changed, carried, node, extraNode, extra: GUESS(low)
-// m_item, m_pkNext: from bscore/BSSimpleList.h, labelled there
-// Instance: from bscore/MemoryManager.h, labelled there
-// handle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
 #include <cstddef>
