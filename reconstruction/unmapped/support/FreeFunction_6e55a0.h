@@ -7,7 +7,7 @@
 // g_processLists219e570: GUESS(low); the process lists pointer, as named in the merged unit bsscript/GameFunctions_3510d0.h
 // Manager3243338, Manager3243338::Function7dbe30, g_manager3243338: STANDIN GUESS(low); the class of the global object is not identified
 // kRagdollJobList, kRagdollStartEvent, kRagdollDoneEvent, kWaitSlot, a_list, list, scope, threadBitScope: GUESS(low)
-// JobList, JobScope, GetJobListByIndex: from FreeFunction_6e6250.h, labelled there
+// JobList, JobList::Submit, JobList::Finish, JobList::CallClear, JobScope, GetJobListByIndex: from FreeFunction_6e6250.h, labelled there
 // Functionec1dd0: from the merged FreeFunction_ec1dd0.h, labelled there
 // Functionec1d30: from the merged FreeFunction_ec1d30.h, labelled there
 // ThreadBitScope, ChangeThreadBit: from the merged FreeFunction_6e54d0.h, labelled there
