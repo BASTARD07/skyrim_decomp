@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/87054b74fe6612776ed2eb0f0b57e61ba37594f8fb46e4716f3dc6068ce47050.json",
+  "versions": [
+    {
+      "sha256": "87054b74fe6612776ed2eb0f0b57e61ba37594f8fb46e4716f3dc6068ce47050",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2e3690@@YAIPEAUSourceRef_2e3690@@@Z",
+        "?GetRefObj_2e3690@@YAPEAURefObj_2e3690@@PEAUSourceRef_2e3690@@@Z"
+      ]
+    }
+  ]
+}

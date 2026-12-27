@@ -46,7 +46,7 @@ public:
     std::uint8_t unk010[0x2A0];       // 010
     std::uint8_t agentTypes[32][32];  // 2B0
     std::uint8_t unk6B0[0x3F8];       // 6B0
-    AgentFuncs   agentFuncs[1];       // AA8
+    AgentFuncs   agentFuncs[];        // AA8, trailing table indexed by agent type. Count unknown.
 };
 
 struct hkpCollisionInput

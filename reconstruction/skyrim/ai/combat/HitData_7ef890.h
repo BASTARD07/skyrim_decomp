@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; F3 sibling, only as the resemblance named below; the pinned image listing; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
+// Source exposure: mixed (FO4 symbol names via MemoryManager.h; CrashLogger PDB names; community declarations; F3 sibling, only as the resemblance named below; the pinned image listing; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -8,8 +8,11 @@
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140520000_3_f4.cpp:39 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_d_f4.cpp:727 resembles HitData::operatornew (origin check only, not opened while drafting, no body taken from it, CC0-1.0)
 #pragma once
 
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+#include "../../../bscore/MemoryManager.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -99,6 +102,13 @@ public:
 class HitData
 {
 public:
+    // The queued copy at 0x667e60 is allocated on the engine heap.
+    // throw(): allocation failure returns a null payload to the queue.
+    static void* operator new(std::size_t a_size) throw()
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
     HitData(const HitData& a_other);  // compared: 0x7ef890
 
     HitData& operator=(const HitData& a_rhs)
