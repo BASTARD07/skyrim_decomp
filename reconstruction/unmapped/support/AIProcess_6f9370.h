@@ -13,14 +13,12 @@
 // BSIntrusiveRefCounted, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in an included header
 // BSTArray, BSTArrayHeapAllocator: EXE_RTTI; declared in an included header
-// FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there
-// QItems, QSize, SetSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
+// FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there; QItems, QSize, SetSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
 // AddHead: from bscore/BSSimpleList.h, labelled there
 // Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // ACTIONPRIORITY, kTry: from skyrim/ai/ActionInput_6a4840.h, labelled there
-// Function246fe0: from unmapped/support/FreeFunction_246fe0.h, labelled there
 // MemoryContextScope, Owner72bae0, Owner72bae0::Function72bae0: GUESS(low); declared in the included header
-// Entry246fe0: GUESS(low) STANDIN; declared in the included header
+// Entry246fe0, Function246fe0: GUESS(low) STANDIN; declared in the included header
 // BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared in the included header
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
