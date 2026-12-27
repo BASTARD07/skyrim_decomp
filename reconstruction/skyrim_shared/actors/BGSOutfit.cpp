@@ -1,10 +1,11 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// image; the executable's run-time type information; labelled declarations through bscore/MemoryContextScope.h).
 // Code origin: original reconstruction; names as labelled in the header.
 // Adapted bodies: none
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // 0x264820 BGSOutfit::ClearData
 // 0x264d80 BGSOutfit::~BGSOutfit
+// CI hash: 0x264820 ?ClearData@BGSOutfit@@UEAAXXZ
 // CI hash: 0x264d80 ??_GBGSOutfit@@UEAAPEAXI@Z
 #include "BGSOutfit.h"
 

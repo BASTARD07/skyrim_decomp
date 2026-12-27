@@ -8,7 +8,7 @@
 // EarlierVMSinks, ScriptEventName, ReportMissingEventName: GUESS(low); slot placeholders, padding and remaining stand-in declarations
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// a_args, a_arguments, a_context, a_event, a_filter, a_form, a_handle, a_name, a_source, a_type, a_vm, caster, event, eventName, handle, impl, kScriptMemoryContext, memory, policy, type, vm, unk000, unk008, unk140: GUESS(low) STANDIN; placeholder names
+// a_args, a_arguments, a_event, a_filter, a_form, a_handle, a_name, a_source, a_type, a_vm, caster, event, eventName, handle, impl, kScriptMemoryContext, memory, policy, type, vm, unk000, unk008, unk140: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include "../bscore/BSFixedString.h"
@@ -161,6 +161,7 @@ public:
     std::uint32_t ProcessEvent(const TESSpellCastEvent* a_event, BSTEventSource<TESSpellCastEvent>* a_source) override;
     void RelayEvent(VMHandle a_handle, const BSFixedString* a_event, BSScript::IFunctionArguments* a_args, ISendEventFilter* a_filter);
 
+    // Sends the event to the scripts of the handle and relays it.
     void SendAndRelayEvent(VMHandle a_handle, const BSFixedString* a_event, BSScript::IFunctionArguments* a_args)
     {
         impl->SendEvent(a_handle, *a_event, a_args);
