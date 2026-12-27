@@ -8,8 +8,6 @@
 // The PDB prototype of this function takes no parameters; the code takes an actor, a speed and a pointer it passes on.
 // a_actor, a_speed, a_arg: GUESS(low)
 // ActorMover::sub_1406E7860: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::GetWorldSpace, OBJ_REFR::location, TESObjectCELL, TESWorldSpace: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
-// NiPoint3: from gamebryo/nimain/NiPoint3_7ab700.h, labelled there
 #include "ActorMover_78ffb0.h"
 
 // Hands the position, cell and world space of the reference to Function78fd60, along with the speed and the argument.
