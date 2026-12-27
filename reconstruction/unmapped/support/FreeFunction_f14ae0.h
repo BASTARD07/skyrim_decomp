@@ -15,6 +15,7 @@
 template <class T>
 struct Array_f14ae0
 {
+    // The item at an index.
     T& operator[](std::uint32_t a_index) { return data[a_index]; }
 
     std::uint64_t unk00[3];  // 00
