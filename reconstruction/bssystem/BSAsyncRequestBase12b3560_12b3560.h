@@ -34,10 +34,12 @@ namespace BSPlatform
     };
     static_assert(sizeof(BSAsyncRequestBase12b3560) == 0x48, "base layout size");
 
+    // Abstract intermediate request base; concrete subclasses install the derived vtable.
     class __declspec(novtable) BSAsyncRequest12b3560 : public BSAsyncRequestBase12b3560
     {
     public:
         ~BSAsyncRequest12b3560() override;
+        virtual void Slot01() = 0;
 
         std::function<void()> unk48;  // 48
     };
