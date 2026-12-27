@@ -1,6 +1,6 @@
-// Source exposure: mixed (the executable's run-time type information and strings; community declarations through bsscaleform/GFxValue.h, unmapped/support/BNETRequester_5f8e60.h and unmapped/support/FreeFunction_5f4380.h, labelled there; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information and strings; community declarations and CrashLogger PDB names through skyrim/interface/GFxValue_918c30.h, unmapped/support/BNETRequester_5f8e60.h and unmapped/support/FreeFunction_5f4380.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: written from the pinned image listing over the script value of bsscaleform/GFxValue.h; Function5b2690 is the model, and Function5b2820, Function5b29b0 and Function5b2b40 repeat its body for other requests.
+// Code origin: written from the pinned image listing over the script value of skyrim/interface/GFxValue_918c30.h; Function5b2690 is the model, and Function5b2820, Function5b29b0 and Function5b2b40 repeat its body for other requests.
 // Adapted bodies: Function5b2820, Function5b29b0 and Function5b2b40, after Function5b2690 of this unit.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5b2690 Function5b2690
@@ -20,10 +20,10 @@ void Function5b2690(GFxValue& a_data)
     GFxValue syncing;
     a_data.GetMember(g_string18eee40, &contentId);
     a_data.GetMember(g_string18f4810, &syncing);
-    if ((contentId.type & GFxValue::kTypeMask) == GFxValue::kString &&
-        !((syncing.type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing.boolean)) {
+    if ((contentId._type & GFxValue::kTypeMask) == GFxValue::kString &&
+        !((syncing._type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing._value.boolean)) {
         a_data.SetMember(g_string18f4810, GFxValue(true));
-        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 1, GetString5b2690(contentId),
+        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 1, contentId.GetString(),
             static_cast<PlatformMethod_5f4380>(&Platform5b2690::Function1254e20));
     }
 }
@@ -35,10 +35,10 @@ void Function5b2820(GFxValue& a_data)
     GFxValue syncing;
     a_data.GetMember(g_string18eee40, &contentId);
     a_data.GetMember(g_string18f4810, &syncing);
-    if ((contentId.type & GFxValue::kTypeMask) == GFxValue::kString &&
-        !((syncing.type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing.boolean)) {
+    if ((contentId._type & GFxValue::kTypeMask) == GFxValue::kString &&
+        !((syncing._type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing._value.boolean)) {
         a_data.SetMember(g_string18f4810, GFxValue(true));
-        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 2, GetString5b2690(contentId),
+        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 2, contentId.GetString(),
             static_cast<PlatformMethod_5f4380>(&Platform5b2690::Function1254f60));
     }
 }
@@ -50,10 +50,10 @@ void Function5b29b0(GFxValue& a_data)
     GFxValue syncing;
     a_data.GetMember(g_string18eee40, &contentId);
     a_data.GetMember(g_string18f4828, &syncing);
-    if ((contentId.type & GFxValue::kTypeMask) == GFxValue::kString &&
-        !((syncing.type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing.boolean)) {
+    if ((contentId._type & GFxValue::kTypeMask) == GFxValue::kString &&
+        !((syncing._type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing._value.boolean)) {
         a_data.SetMember(g_string18f4828, GFxValue(true));
-        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 3, GetString5b2690(contentId),
+        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 3, contentId.GetString(),
             static_cast<PlatformMethod_5f4380>(&Platform5b2690::Function12550a0));
     }
 }
@@ -65,10 +65,10 @@ void Function5b2b40(GFxValue& a_data)
     GFxValue syncing;
     a_data.GetMember(g_string18eee40, &contentId);
     a_data.GetMember(g_string18f4828, &syncing);
-    if ((contentId.type & GFxValue::kTypeMask) == GFxValue::kString &&
-        !((syncing.type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing.boolean)) {
+    if ((contentId._type & GFxValue::kTypeMask) == GFxValue::kString &&
+        !((syncing._type & GFxValue::kTypeMask) == GFxValue::kBoolean && syncing._value.boolean)) {
         a_data.SetMember(g_string18f4828, GFxValue(true));
-        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 4, GetString5b2690(contentId),
+        Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), 4, contentId.GetString(),
             static_cast<PlatformMethod_5f4380>(&Platform5b2690::Function12551e0));
     }
 }
