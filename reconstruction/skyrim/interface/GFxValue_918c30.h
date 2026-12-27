@@ -1,14 +1,15 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: taken from skyrim/interface/GFxValue_9a8880.h of pull request 4634 at 25741b858b (same contributor, MIT); operator== is original; names as labelled below
+// Code origin: taken from skyrim/interface/GFxValue_9a8880.h of pull request 4634 at 25741b858b (same contributor, MIT); names as labelled below
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: GFxValue::GFxValue (src/RE/G/GFxValue.cpp:476, :485, :494 and :525, MIT), GFxValue::operator= (include/RE/G/GFxValue.h:318, MIT), GFxValue::SetMember, GFxValue::PushBack and GFxValue::ReleaseManagedValue (src/RE/G/GFxValue.cpp:824, :902 and :1008, MIT), GFxValue::IsString, GFxValue::IsObject, GFxValue::IsArray, GFxValue::GetMember and GFxValue::SetArraySize (src/RE/G/GFxValue.cpp:681, :692, :704, :818 and :884, MIT), GFxValue::GetString, GFxValue::Invoke, GFxValue::GetArraySize, GFxValue::GetElement and GFxValue::SetElement (src/RE/G/GFxValue.cpp:735, :829, :877, :889 and :895, MIT); all through SmithingMenu_9270f0.h of pull request 4603 at b1d25081d4 (same contributor, MIT); the copy assignment follows skyrim/interface/FreeFunction_991670.h of pull request 4577 at 5a0fb00bf7 (same contributor, MIT)
+// Adapted bodies: GFxValue::operator==, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:632 (MIT). Changes: defined inside the class, on the plain constants of this header, without the wide text case (the class declares no wide text).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ValueUnion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // GFxValue::GFxValue, GFxValue::~GFxValue, IsManagedValue, IsDisplayObject, ReleaseManagedValue, _objectInterface, _type, _value, number, boolean, string, obj, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kUndefined, kBoolean, kNumber, kString, kObject, kArray, kDisplayObject, kTypeMask, a_val, a_obj, a_data, a_name, a_value, a_isDObj, a_result, a_args, a_numArgs, a_size, a_idx, a_count, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectInterface::ObjectAddRef, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::SetMember, ObjectInterface::Invoke, ObjectInterface::SetArraySize, ObjectInterface::GetElement, ObjectInterface::SetElement, ObjectInterface::PushBack, ObjectInterface::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectInterface::GetArraySize, GFxValue::GetArraySize, GFxValue::GetElement, GFxValue::SetElement, GFxValue::GetString, GFxValue::Invoke, GFxValue::GetMember, GFxValue::SetMember, GFxValue::SetArraySize, GFxValue::PushBack, IsString, IsArray, IsObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kNull: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue::operator==, kManagedBitIndex, GFxValue::unk0C, a_characters, a_truth, a_number: GUESS(low)
+// GFxValue::operator==: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kManagedBitIndex, GFxValue::unk0C, a_characters, a_truth, a_number: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,7 +38,6 @@ public:
     };
 
     static constexpr std::uint32_t kUndefined = 0x00;
-    static constexpr std::uint32_t kNull = 0x01;
     static constexpr std::uint32_t kBoolean = 0x02;
     static constexpr std::uint32_t kNumber = 0x03;
     static constexpr std::uint32_t kString = 0x04;
@@ -132,16 +132,13 @@ public:
         return *this = static_cast<double>(a_number);
     }
 
-    // A comparison for any two values, not only numbers: first the kind, then what a value of that kind holds; texts by their characters, objects by identity.
+    // A comparison for any two values, not only numbers: first the kind, then what a value of that kind holds; texts by their characters, the rest by identity.
     bool operator==(const GFxValue& a_rhs) const
     {
         if (_type != a_rhs._type) {
             return false;
         }
-        switch (a_rhs._type & kTypeMask) {
-        case kUndefined:
-        case kNull:
-            return true;
+        switch (_type & kTypeMask) {
         case kBoolean:
             return _value.boolean == a_rhs._value.boolean;
         case kNumber:
