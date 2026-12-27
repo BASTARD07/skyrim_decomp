@@ -1,64 +1,36 @@
-// Source exposure: mixed (the pinned image listing; engine names through the included headers).
-// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
-// SPDX-License-Identifier: CC0-1.0
-// Resource1173b50, ResourcePtr1173b50, Value1173b50, Table1173b50: GUESS(low) STANDIN
-// AddRef, refCount, Release, a_other, object, resource, unk08, unk10, Find, a_key, a_value, hash, found, entry, key: GUESS(low)
-// BSTHashMap, BSTScatterTableKernel, Entry, value, next, table, entries, capacity, sentinel, HashKey: from the included header, labelled there
+// Source exposure: mixed (the community source of an adapted body; the pinned image listing; community names, sibling names through the included headers).
+// Code origin: original, from the pinned image listing; the forms follow the units named under Adapted bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: Value1173b50::operator= repeats RefPtr11739e0::Assign of the merged unmapped/support/RefPtr11739e0.cpp, which is shaped like NiPointer::operator= (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:78, MIT).
+// Value1173b50, Table1173b50: GUESS(low) STANDIN
+// Find, a_key, a_value, hash, found, entry, key: GUESS(low)
+// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name it has in NiPointer::operator= there
+// BSTHashMap, BSTScatterTableKernel, Entry, value, next, table, entries, capacity, sentinel, HashKey, RefPtr11739e0, ptr, value08, value10, AddRef, Release: from the included headers, labelled there
 #pragma once
 
 #include "../../bscore/BSTScatterTableKernel_640b30.h"
+#include "RefPtr11739e0.h"
 
 #include <cstdint>
-#include <intrin.h>
 
-// An object that counts its owners and has a virtual destructor.
-class Resource1173b50
+// What the table keeps under a number. guess: the merged RefPtr11739e0 is this value; its Assign is a function of its own, and here the
+// same steps are part of the compared code.
+struct Value1173b50 : public RefPtr11739e0
 {
-public:
-    virtual ~Resource1173b50();  // 00
-
-    // the count is shared between threads
-    void AddRef() { _InterlockedExchangeAdd(&refCount, 1); }
-
-    // The last owner deletes the object.
-    void Release()
-    {
-        // the count is shared between threads
-        if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-            delete this;
-        }
-    }
-
-    volatile long refCount;  // 08  // volatile: changed only through the interlocked intrinsics
-};
-
-// Holds one reference to such an object.
-class ResourcePtr1173b50
-{
-public:
     // Takes the new object before it drops the old one.
-    ResourcePtr1173b50& operator=(const ResourcePtr1173b50& a_other)
+    Value1173b50& operator=(const Value1173b50& a_rhs)
     {
-        if (a_other.object) {
-            a_other.object->AddRef();
+        if (a_rhs.ptr) {
+            a_rhs.ptr->AddRef();
         }
-        if (object) {
-            object->Release();
+        if (ptr) {
+            ptr->Release();
         }
-        object = a_other.object;
+        ptr = a_rhs.ptr;
+        value08 = a_rhs.value08;
+        value10 = a_rhs.value10;
         return *this;
     }
-
-    Resource1173b50* object;  // 00
-};
-
-// What the table keeps under a number. The merged Value_11736b0 (unmapped/support/ScatterTableTraits_11736b0.h) has the same layout; its
-// assignment is a function that is only declared, and here the assignment is part of the compared code.
-struct Value1173b50
-{
-    ResourcePtr1173b50 resource;  // 00
-    std::uint64_t      unk08;     // 08
-    std::uint32_t      unk10;     // 10
 };
 
 // A table of those values. It adds only this lookup: the merged GetAt finds the entry first and copies its value afterwards, this

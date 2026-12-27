@@ -16,7 +16,7 @@ std::int64_t SendRequest_5f4500(Manager_5f4380* a_self, std::uint32_t a_code, co
     const RequestData_5f4380 data(a_input);
     const std::int64_t       handle = (g_platform_31e0138->*a_method)(data, a_number, &OnResult_5f9ea0);
     if (handle != -1) {
-        // the merged callee names its parameters by their size only: the last one is the number of the request
+        // the merged callee declares the number of the request as a pointer
         Function5f7140(reinterpret_cast<Queue5f7140*>(&a_self->sub08), a_code, const_cast<void*>(a_input), reinterpret_cast<void*>(handle));
     } else {
         OnError_5f6f50(a_self, a_code, a_input, 2);

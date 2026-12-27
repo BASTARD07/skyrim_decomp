@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; engine names through the included headers).
-// Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the community source of an adapted body; the pinned image listing; community names, sibling names through the included headers).
+// Code origin: original, from the pinned image listing; the forms follow the units named under Adapted bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: Table1173b50::Find repeats Function9b7520 of the merged unmapped/support/FreeFunction_9b7520.cpp.
+// Adapted bodies: Table1173b50::Find repeats Function9b7520 of the merged unmapped/support/FreeFunction_9b7520.cpp; Value1173b50::operator= repeats RefPtr11739e0::Assign of the merged unmapped/support/RefPtr11739e0.cpp, which is shaped like NiPointer::operator= (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:78, MIT).
 // 0x1173b50 Table1173b50::Find
 #include "Table1173b50_1173b50.h"
 

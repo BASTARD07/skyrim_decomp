@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: LoadItems repeats Function870740 of the merged unmapped/support/FreeFunction_870740.cpp.
-// 0x870a80 SavedItems_870a80::LoadGame
-#include "SavedItems_870a80.h"
+// 0x870a80 CombatBehaviorSpawnParallel_870a80::LoadGame
+#include "CombatBehaviorSpawnParallel_870a80.h"
 
-// Reads the head and the items, as Function870740 does.
+// Reads the flags and the threads, as Function870740 does.
 static inline void LoadItems(Owner_870740* a_self, LoadBuffer_870740* a_buffer)
 {
     a_buffer->LoadDataEndian(&a_self->header18, sizeof(a_self->header18), sizeof(a_self->header18));
@@ -31,9 +31,9 @@ static inline void LoadItems(Owner_870740* a_self, LoadBuffer_870740* a_buffer)
     }
 }
 
-// Reads the object from a saved game.
-void SavedItems_870a80::LoadGame(LoadBuffer_870740* a_buffer)
+// Reads the flags, the threads and the number of a child from a saved game.
+void CombatBehaviorSpawnParallel_870a80::LoadGame(LoadBuffer_870740* a_buffer)
 {
     LoadItems(this, a_buffer);
-    a_buffer->LoadDataEndian(&unk20, sizeof(unk20), sizeof(unk20));
+    a_buffer->LoadDataEndian(&child, sizeof(child), sizeof(child));
 }

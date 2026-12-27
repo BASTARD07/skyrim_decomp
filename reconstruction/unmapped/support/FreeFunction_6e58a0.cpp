@@ -6,7 +6,7 @@
 // 0x6e58a0 Function6e58a0
 #include "FreeFunction_6e58a0.h"
 
-// Empties a queue of the script machine, lets the machine put its jobs on their job list, then submits the list, finishes it and clears it.
+// Works through a queue of the script machine for a limited time, lets the machine put its jobs on their job list, then submits the list, finishes it and clears it.
 void Function6e58a0(void*)
 {
     g_21a36e0->DrainPostRenderQueue(kQueueBudget);

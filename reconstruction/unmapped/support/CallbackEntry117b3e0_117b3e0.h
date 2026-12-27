@@ -1,27 +1,21 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community names through the included headers).
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
-// CallbackDefn117b3e0, CallbackNode117b3e0, CallbackEntry117b3e0: GUESS(low) STANDIN
-// function, object, name, definition, node: GUESS(low)
-// GPtr, GRefCountImpl, StringHandle, kEmpty, Clear, next, hash: from the included headers, labelled there
+// CallbackNode117b3e0, CallbackEntry117b3e0: GUESS(low) STANDIN
+// kEmpty, Clear, next, hash, name, definition, node: GUESS(low)
+// CallbackDefn117b440, StringHandle: from the included headers, labelled there
 #pragma once
 
 #include "../../thirdparty/scaleform/StringHandle_d07300.h"
-#include "../../bsscaleform/GPtr_cf3250.h"
-#include "../../bsscaleform/BSScaleformMovieLoadTask_117f570.h"
+#include "AddCallbackVisitor.h"
 
-// guess: a callback, with the object it is called on and the function. The compared code only drops the object.
-struct CallbackDefn117b3e0
-{
-    GPtr<GRefCountImpl> object;    // 00
-    void*               function;  // 08
-};
+#include <cstddef>
 
 // guess: a callback under the name of its method
 struct CallbackNode117b3e0
 {
     StringHandle        name;        // 00
-    CallbackDefn117b3e0 definition;  // 08
+    CallbackDefn117b440 definition;  // 08
 };
 
 // One slot of a table; guess: the callbacks by name.

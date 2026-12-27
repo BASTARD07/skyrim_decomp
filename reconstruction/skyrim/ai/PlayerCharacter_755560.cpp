@@ -5,9 +5,10 @@
 // followers: GUESS(low)
 // Adapted bodies: none
 // 0x755560 PlayerCharacter::IsPlayerFollower
-#include "ProcessLists_219e570.h"
+#include "PlayerCharacter_755560.h"
 
 // Looks for the handle of the actor in the extra data of the player.
+// NOTE: the original reads the global player here and not its own object.
 bool PlayerCharacter::IsPlayerFollower(Actor* a_actor)
 {
     bool found = false;

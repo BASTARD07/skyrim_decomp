@@ -38,7 +38,7 @@ private:
 };
 static_assert(sizeof(BSSaveDataSystemUtility::Entry) == 0x1A0, "Entry size");
 
-// The class whose constructor the image keeps as a function; it adds nothing.
+// guess: a class that only forwards to its base, as the merged BSScrapArray does.
 class SaveEntryArray62b820 : public SaveEntryArrayBase62b820
 {
 public:

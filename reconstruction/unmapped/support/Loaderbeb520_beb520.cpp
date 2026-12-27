@@ -6,6 +6,7 @@
 // 0xbeb520 Loaderbeb520::Find
 #include "Loaderbeb520_beb520.h"
 
+// NOTE: when the handle already holds the entry that is found, the new reference is not given back; the original does the same.
 // Puts the entry into the handle and gives back what the handle held; the answer is false when there is no such entry.
 bool Loaderbeb520::Find(const BSResource::ID& a_name, EntryHandle_beb520& a_handle)
 {

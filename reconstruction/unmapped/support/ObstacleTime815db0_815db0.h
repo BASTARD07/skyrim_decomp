@@ -13,7 +13,8 @@
 extern std::uint32_t g_counterValue3275610;  // data at 0x3275610, guess: a clock in thousandths of a second
 extern float         g_currentTime324430c;   // data at 0x324430c
 
-// The time at which an obstacle on a navigation mesh was last moved.
+// The time at which an obstacle on a navigation mesh was last moved. guess: its value is what the merged AITimeStamp
+// (skyrim/ai/combat/CombatBehaviorSavedData.h) holds.
 struct ObstacleTime815db0
 {
     // Looks the time up for a triangle; the lowest number stands for "never".

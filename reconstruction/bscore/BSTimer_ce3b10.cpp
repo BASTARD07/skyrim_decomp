@@ -5,9 +5,7 @@
 // AllocateSmoothingBuffer, a_timer, count, i, a_size: GUESS(low)
 // Adapted bodies: AllocateSmoothingBuffer repeats Functionce3ca0 of the merged unmapped/support/FreeFunction_ce3ca0.cpp.
 // 0xce3b10 BSTimer_17ac770::SetSmoothingSampleCount
-#include "BSTimer_17ac770.h"
-#include "MemoryManager.h"
-#include "MemoryManager.h"
+#include "BSTimer_ce3b10.h"
 
 // Arrays come from the game heap, as in the merged unmapped/support/FreeFunction_ce3ca0.h.
 inline void* operator new[](std::size_t a_size)

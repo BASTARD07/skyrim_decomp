@@ -20,7 +20,8 @@ struct EntryHandle_beb520
     DatabaseEntrybeb520* entry;  // 00
 };
 
-// The owner of the database. Partial view; the merged bssystem/EntryDB_246390.h has the database at the same place in EntryDB.
+// The owner of the database. Partial view; the merged bssystem/EntryDB_246390.h has the database at the same place in EntryDB,
+// but its partial views cannot be used together with those of the header included here.
 class Loaderbeb520
 {
 public:
