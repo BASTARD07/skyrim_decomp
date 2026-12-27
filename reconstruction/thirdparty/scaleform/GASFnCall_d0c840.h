@@ -6,6 +6,8 @@
 // GASValue::ToNumber_d0e090, GASFnCall::CheckThisPtr_d0c840, GASFnCall::ThisPtrError_d0dd80: SYMBOLS(tesv-2013-map)
 // g_globalHeap3275ae0, StringBuffer::AppendText_cfdf30, StringBuffer::GetText, StringBuffer::GetLength, StringBuffer::kMeasure, StringBuffer::text, StringBuffer::length, StringBuffer::capacity, StringBuffer::growBy, StringBuffer::heap, GString::DataDesc::size, GString::kFlagBits, GString::kSizeMask, GString::GetLength_cfeb40, GString::Remove_cff160, GString::GetData, GString::GetText, GString::GetSize, GString::bits, GASStringNode::AddReference, GASStringNode::RemoveReference, GASStringNode::text, GASStringNode::next, GASStringNode::refCount, GASStringNode::hashAndFlags, GASStringNode::length, ASConstString::GetText, ASConstString::GetSize, ASConstString::GetCharAt_d0a410, ASConstString::CompareLocale_d0a4e0, ASConstString::Assign_d08eb0, ASConstString::AppendChar_d09a50, ASConstString::node, GASStringManager::CreateConstNode_d09b20, GASStringManager::CreateNode_d0a130, GASStringManager::CreateConstString, GASStringManager::CreateString, GASGlobalContext::BuiltinIndex, GASGlobalContext::kEmpty, GASGlobalContext::kObjectName, GASGlobalContext::kArrayName, GASGlobalContext::kListeners, GASGlobalContext::kFunctionText, GASGlobalContext::kObjectText, GASGlobalContext::kX, GASGlobalContext::kY, GASGlobalContext::kBuiltinCount, GASGlobalContext::GetBuiltin, GASGlobalContext::kExtensionsOn, GASGlobalContext::builtins, GASGlobalContext::extensions, GASStringContext::GetBuiltin, GASStringContext::CreateString, GASStringContext::CreateConstString, GASEnvironment::NewObject_d2c5e0, GASEnvironment::SetTarget_d2e4f0, GASEnvironment::FindTargetByValue_d24e70, GASEnvironment::target, GASEnvironment::stringContext, GASValue::Type, GASValue::kUndefined, GASValue::kNull, GASValue::kBoolean, GASValue::kNumber, GASValue::kInteger, GASValue::kString, GASValue::kCharacter, GASValue::kType0A, GASValue::ToObject_d0e3b0, GASValue::ToInt32_d0dfc0, GASValue::ToObjectInterface_d0e5f0, GASValue::ToString, GASValue::ToStringOfCharacter_d0cf70, GASValue::ToFunction_d0df40, GASValue::SetAsObject_d0d6d0, GASValue::SetAsObjectInterface_d0d810, GASValue::SetAsNumber_d2e430, GASValue::SetAsString_d2e4b0, GASValue::IsNumber, GASValue::IsUndefined, GASValue::SetFrom, GASValue::Add_d0c350, GASValue::Subtract, GASValue::Multiply, GASValue::SetUndefined, GASValue::SetNull, GASValue::SetBoolean, GASValue::SetNumber, GASValue::SetInteger, GASValue::SetString, GASValue::type, GASValue::propertyFlags, GASValue::boolean, GASValue::integer, GASValue::number, GASValue::string, GASValue::ReleaseOld, MemberValue::PropertyFlags, MemberValue::kNotEnumerable, ScriptObjectType, kObjectType_Character, kObjectType_LastCharacter, kObjectType_TextField, kObjectType_Array, kObjectType_String, kObjectType_Number, kObjectType_Boolean, kObjectType_Matrix, kObjectType_Point, kObjectType_Rectangle, kObjectType_Color, kObjectType_Function, kObjectType_LoadVars, kObjectType_TextFormat, kObjectType_StyleSheet, kObjectType_Date, kObjectType_TextSnapshot, kObjectType_SharedObject, MemberVisitor::Visit, IsCharacterType, GASObjectInterface::GetObjectType, GASObjectInterface::FindMember, GASObjectInterface::VisitMembers, GASObjectInterface::HasMember, GASObjectInterface::SetMember, GASObjectInterface::GetMember, GASObjectInterface::IsPrototypeOf, GASObjectInterface::Watch, GASObjectInterface::Unwatch, GASObjectInterface::GetMember_d12890, GASObjectInterface::GetConstMember, GASObjectInterface::SetConstMember, GASObjectInterface::proto, GASRefCountBase::kCountMask, GASRefCountBase::kKeptBits, GASRefCountBase::AddRef, GASRefCountBase::Release, GASRefCountBase::ReleaseInternal_cf6c80, GASObject::GetValue, CollectedPtr::Share, CollectedPtr::get, CollectedPtr::object, BoundFunction::kBorrowedScope, BoundFunction::kBorrowedFunction, BoundFunction::function, BoundFunction::scope, BoundFunction::flags, GASFnCall::result, GASFnCall::thisPtr, GASFnCall::env, GASFnCall::argCount, GASFnCall::firstArgBottomIndex: GUESS(low)
 // MemberValue, MemberVisitor, CollectedPtr, BoundFunction: GUESS(low) STANDIN
+// GASStringContext::version, GASObjectInterface::Set__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASGlobalContext::FindPrototyped27de0, MemberValue::kNotDeletable: GUESS(low)
 // Adapted bodies, all MIT and treated as adapted: GString::~GString and GString::DataDesc::Release, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:84 and src/RE/G/GString.cpp:24; CollectedPtr::~CollectedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142240000_f_f4.cpp:149 resembles GString::DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_5_o2.cpp:185 resembles GASRefCountBase::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -196,6 +198,9 @@ public:
 
     static constexpr std::uint8_t kExtensionsOn = 1;
 
+    // The prototype object that new script objects of one type get.
+    GASObject* FindPrototyped27de0(std::int32_t a_type);  // callee at 0xd27de0
+
     std::uint64_t unk000[2];                 // 000
     GASStringNode* builtins[kBuiltinCount];  // 010
     GASStringManager* stringManager;         // 4F8
@@ -219,6 +224,7 @@ public:
     ASConstString CreateConstString(const char* a_text, std::size_t a_length) { return globalContext->stringManager->CreateConstString(a_text, a_length); }
 
     GASGlobalContext* globalContext;  // 00
+    std::uint8_t      version;        // 08, the version of the movie file that runs
 };
 
 class GFxASCharacter;
@@ -259,6 +265,7 @@ public:
     };
 
     GASValue() : type(kUndefined) {}
+    explicit GASValue(Type a_type) : type(a_type) {}
     explicit GASValue(double a_number) : type(kNumber), number(a_number) {}
     explicit GASValue(GASObject* a_object);            // callee at 0xd0bb00
     explicit GASValue(GFxASCharacter* a_character);  // callee at 0xd0bc90
@@ -375,6 +382,7 @@ public:
     enum PropertyFlags : std::uint8_t
     {
         kNotEnumerable = 0x01,
+        kNotDeletable = 0x02,
     };
 
     MemberValue() { propertyFlags = 0; }
@@ -430,7 +438,7 @@ public:
     virtual bool SetMember(GASStringContext* a_context, const ASConstString& a_name, const GASValue& a_value, const std::uint8_t& a_flags = 0);  // 0A
     virtual bool GetMember(GASStringContext* a_context, const ASConstString& a_name, GASValue* a_value);                                         // 0B
     virtual void Slot0C();
-    virtual void Slot0D();
+    virtual void Set__proto__(GASStringContext* a_context, GASObject* a_prototype);  // 0D, callee at 0xcf8630
     virtual void Slot0E();
     virtual void Slot0F();
     virtual void Slot10();
@@ -445,6 +453,7 @@ public:
     void GetConstMember(GASStringContext* a_context, const char* a_name, std::size_t a_nameLength, GASValue* a_value) { GetMember(a_context, a_context->CreateConstString(a_name, a_nameLength), a_value); }
     void GetConstMember(GASEnvironment* a_env, const char* a_name, std::size_t a_nameLength, GASValue* a_value) { GetMember_d12890(a_env, a_env->stringContext.CreateConstString(a_name, a_nameLength), a_value); }
     void SetConstMember(GASStringContext* a_context, const char* a_name, std::size_t a_nameLength, const GASValue& a_value) { SetMember(a_context, a_context->CreateConstString(a_name, a_nameLength), a_value); }
+    void SetConstMember(GASStringContext* a_context, const char* a_name, std::size_t a_nameLength, const GASValue& a_value, const std::uint8_t& a_flags) { SetMember(a_context, a_context->CreateConstString(a_name, a_nameLength), a_value, a_flags); }
 
     std::uint64_t unk08;  // 08
     GASObject* proto;     // 10
@@ -484,6 +493,9 @@ public:
 class GASObject : public GASRefCountBase, public GASObjectInterface
 {
 public:
+    GASObject() = default;
+    explicit GASObject(GASEnvironment* a_environment);  // callee at 0xd10f50
+
     virtual void ObjectSlot03();
     virtual GASValue GetValue();  // 04
     virtual void ObjectSlot05();

@@ -2,6 +2,8 @@
 // Code origin: adapted from the merged 0xc6eca0 (reconstruction/bshavok/XmlIntArrayReader_c6eca0.cpp), the same loop with other element functions.
 // SPDX-License-Identifier: CC0-1.0
 // Lexeme_c6f280, ParseReal, ElemHandle_c6f280, SetReal, ArrayView_c6f280, GetCount, GetElem, XmlRealArrayReader_c6f280, SkipWhiteSpace, ParseElement, GetLexeme, Advance, ReadRealArray, data, len, obj00, idx08, tokenTypeB0, unk00, kTokenStartElement, kTokenText, a_out, a_value, a_index, a_ctx, a_array: GUESS(low)
+// AsInt, AsInt64, AsReal, AsObject, AsVec, AsReals, a_numReals: GUESS(low)
+// Node_cbd1f0: from ClassResolver_cbd1f0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,6 +20,8 @@ struct Lexeme_c6f280
 };
 static_assert(sizeof(Lexeme_c6f280) == 0x10, "Lexeme_c6f280 size");
 
+struct Node_cbd1f0;
+
 // One place of an array.
 struct ElemHandle_c6f280
 {
@@ -25,6 +29,19 @@ struct ElemHandle_c6f280
     std::int32_t idx08;  // 08
 
     void SetReal(float a_value);  // callee at 0xc5af00
+
+    std::int32_t AsInt() const;                         // callee at 0xc5afb0
+    std::int64_t AsInt64() const;                       // callee at 0xc5afd0
+    float        AsReal() const;                        // callee at 0xc5aff0
+    Node_cbd1f0  AsObject() const;                      // callee at 0xc5b010
+    const float* AsVec(std::int32_t a_numReals) const;  // callee at 0xc5b0b0
+
+    // The numbers of the element as a vector or as the columns of a matrix.
+    template <class T>
+    const T& AsReals() const
+    {
+        return *reinterpret_cast<const T*>(AsVec(static_cast<std::int32_t>(sizeof(T) / sizeof(float))));
+    }
 };
 static_assert(sizeof(ElemHandle_c6f280) == 0x10, "ElemHandle_c6f280 size");
 
@@ -32,6 +49,8 @@ struct ArrayView_c6f280
 {
     std::int32_t      GetCount() const;               // callee at 0xc5b160
     ElemHandle_c6f280 GetElem(std::int32_t a_index);  // callee at 0xc5b1a0
+
+    ElemHandle_c6f280 operator[](std::int32_t a_index) const;  // callee at 0xc5b1c0
 };
 
 class XmlRealArrayReader_c6f280

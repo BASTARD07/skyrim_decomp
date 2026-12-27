@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e44f58fe0128b2a6e8b94397ac0b98a06c11fc8b8c2e8f99309e29c73c2c205.json",
+  "versions": [
+    {
+      "sha256": "3e44f58fe0128b2a6e8b94397ac0b98a06c11fc8b8c2e8f99309e29c73c2c205",
+      "base": null,
+      "added": [
+        "?Functioncf5d10@ObjectInterface_cf5d10@@QEBAPEAXPEAX_N@Z",
+        "?ResolveCharacter@@YAPEAVGFxASCharacter@@PEAXPEAVGFxMovieRoot@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Cmd_ResetReference_Execute_34fb00@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z": {
+      "rva": 3472128,
+      "size": 610
+    },
+    "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ": {
+      "rva": 3427488,
+      "size": null
+    },
+    "?Function693200@Actor@@QEAAXI@Z": {
+      "rva": 6894080,
+      "size": null
+    },
+    "?Function691a40@Actor@@QEAAXXZ": {
+      "rva": 6888000,
+      "size": null
+    },
+    "?Function67f510@Actor@@QEAAXPEAVTESObjectREFR@@@Z": {
+      "rva": 6812944,
+      "size": null
+    },
+    "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ": {
+      "rva": 3096064,
+      "size": null
+    },
+    "?Function2f1e50@TESObjectREFR@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z": {
+      "rva": 3087952,
+      "size": null
+    },
+    "?Function678a50@Actor@@QEAAXH@Z": {
+      "rva": 6785616,
+      "size": null
+    },
+    "?Function17fcd0@TESObjectREFR@@QEAAX_N0@Z": {
+      "rva": 1572048,
+      "size": null
+    },
+    "?Function2f0ef0@TESObjectREFR@@QEAAXPEBUNiPoint3@@@Z": {
+      "rva": 3084016,
+      "size": null
+    },
+    "?Function2dfbd0@TESObjectREFR@@QEAAXPEAX0@Z": {
+      "rva": 3013584,
+      "size": null
+    },
+    "?g_tes32303b8@@3PEAUTES_34fb00@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Function1a2200@TES_34fb00@@QEAA_NPEAVTESObjectCELL@@_N@Z": {
+      "rva": 1712640,
+      "size": null
+    },
+    "?g_219e5e8@@3PEAUCellLoadManager_34fb00@@EA": {
+      "rva": 35251688,
+      "size": null
+    },
+    "?Function1a3b50@TES_34fb00@@QEAAIPEAVTESObjectCELL@@H@Z": {
+      "rva": 1719120,
+      "size": null
+    },
+    "?Function195c90@CellLoadManager_34fb00@@QEAAXPEAVTESObjectREFR@@I_N@Z": {
+      "rva": 1662096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Cmd_ResetReference_Execute_34fb00@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
+        "rva": "0x34fb00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "rva": "0x344ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function693200@Actor@@QEAAXI@Z",
+        "rva": "0x693200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function691a40@Actor@@QEAAXXZ",
+        "rva": "0x691a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function67f510@Actor@@QEAAXPEAVTESObjectREFR@@@Z",
+        "rva": "0x67f510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "rva": "0x2f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2f1e50@TESObjectREFR@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z",
+        "rva": "0x2f1e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function678a50@Actor@@QEAAXH@Z",
+        "rva": "0x678a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function17fcd0@TESObjectREFR@@QEAAX_N0@Z",
+        "rva": "0x17fcd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2f0ef0@TESObjectREFR@@QEAAXPEBUNiPoint3@@@Z",
+        "rva": "0x2f0ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2dfbd0@TESObjectREFR@@QEAAXPEAX0@Z",
+        "rva": "0x2dfbd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAUTES_34fb00@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a2200@TES_34fb00@@QEAA_NPEAVTESObjectCELL@@_N@Z",
+        "rva": "0x1a2200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_219e5e8@@3PEAUCellLoadManager_34fb00@@EA",
+        "rva": "0x219e5e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a3b50@TES_34fb00@@QEAAIPEAVTESObjectCELL@@H@Z",
+        "rva": "0x1a3b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function195c90@CellLoadManager_34fb00@@QEAAXPEAVTESObjectREFR@@I_N@Z",
+        "rva": "0x195c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

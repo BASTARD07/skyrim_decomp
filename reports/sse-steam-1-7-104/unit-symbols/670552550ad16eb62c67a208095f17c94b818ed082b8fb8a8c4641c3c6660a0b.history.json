@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/670552550ad16eb62c67a208095f17c94b818ed082b8fb8a8c4641c3c6660a0b.json",
+  "versions": [
+    {
+      "sha256": "670552550ad16eb62c67a208095f17c94b818ed082b8fb8a8c4641c3c6660a0b",
+      "base": null,
+      "added": [
+        "??1Derived_bbcf30@@UEAA@XZ",
+        "?g_alloc_bbcf30@@3PAEA",
+        "?Release@RefObj_bbcf30@@QEAAXXZ",
+        "??1Mem10_bbcf30@@QEAA@XZ",
+        "??_7Base_bbcf30@@6B@"
+      ]
+    }
+  ]
+}
