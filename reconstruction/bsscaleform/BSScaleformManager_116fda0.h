@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_o2.cpp:72 (the same step as BSScaleformManager::LoadMovieDef, as a method of its own with the same tests of the path; read for comparison; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_1_f2.cpp:92 resembles BSScaleformManager::InitMovieViewport (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSScaleformManager, BSScaleformManager::LoadMovie, BSScaleformManager::loader, BSScaleformManager::ScaleModeType, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, IMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxResource, GFxResource::AddRef, GFxMovieDef, GFxMovieDef::CreateInstance, a_memParams, a_initFirstFrame, GFxLoader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots agree with the listing
+// GFxResource, GFxResource::AddRef, GFxMovieDef, GFxMovieDef::CreateInstance, a_memParams, a_initFirstFrame, GFxLoader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the slots agree with the pinned image
 // HeapDesc, HeapDesc::flags, minAlign, granularity, reserve, threshold, HeapDesc::limit, heapID, arena, MemoryParams, desc, heapLimitMultiplier, maxCollectionRoots, framesBetweenCollections, a_memoryArena: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nested there in GMemoryHeap and GFxMovieDef
 // the 16-byte alignment of HeapDesc: OBSERVED
 // GFxLoader::CreateMovie, BSScaleformFileOpener, BSScaleformFileOpener::ExistsIn, GFxResource::Release: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -15,11 +15,7 @@
 // g_screenWidth, g_screenHeight, a_url, a_flags, a_arena: GUESS(low); the names the merged units use
 // BSScaleformManager::LoadMovieDef, Function116f2a0, Function116ef00, g_width33363cc, g_height33363d0, g_flag3336401, g_value20d6870, g_value20d6874, g_setting20d2f70, g_setting20d2f88, g_setting20d2fa0, g_setting20d2fb8, g_string1a9ac78, g_string1a9ac90, g_string1a9ac50, g_string1a9ac60: GUESS(low); named by address
 // a_path, a_def, a_movie, a_arg1, a_arg2, kLoadFlags, kScaleformContext, kWideAspect, ClampAlpha, path, movieDef, view, value, loaded, result, frame, aspect, safeX, safeY, safeRect, viewport, unk00, unk04, unk10, unk4C, Unk_01 to Unk_17: GUESS(low)
-// GPtr, GFxMovieView, GViewport, GRectF, Advance, Functiond00200, GetVariable, GetVisibleFrameRect, IsAvailable, SetBackgroundAlpha, SetSafeRect, SetViewScaleMode, SetViewport, object, left, right, top, bottom: from bsscaleform/GFxMovieView_907130.h, labelled there
-// Setting, GetFloat: from bsmain/Setting_116fda0.h, labelled there
-// GFxValue, number: from bsscaleform/GFxValue.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// FixedString260, Format: from bshavok/bhkRigidBody_10572a0.h, labelled there
+// GPtr, GFxMovieView, GViewport, GRectF, Advance, Functiond00200, GetVariable, GetVisibleFrameRect, IsAvailable, SetBackgroundAlpha, SetSafeRect, SetViewScaleMode, SetViewport, object, left, right, bottom: from bsscaleform/GFxMovieView_907130.h; Setting, GetFloat: from bsmain/Setting_116fda0.h; GFxValue, number: from bsscaleform/GFxValue.h; AutoMemContext: from bscore/AutoMemContext.h; FixedString260, Format, c_str: from bshavok/bhkRigidBody_10572a0.h; labelled there
 // a_alpha, height, top, width: GUESS(low) STANDIN; placeholder names
 #pragma once
 
