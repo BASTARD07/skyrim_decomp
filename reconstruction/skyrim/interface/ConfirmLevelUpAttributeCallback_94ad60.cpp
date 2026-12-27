@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "ConfirmLevelUpAttributeCallback_94ad60.h"
 
-// Raises the attribute that the player chose, when the choice is confirmed, and closes the skills menu.
+// Raises the attribute that the player chose, when the choice is confirmed, and closes the stats menu.
 void ConfirmLevelUpAttributeCallback::Run(Message a_msg)
 {
     if (g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->levelUpMenu)) {
@@ -20,6 +20,6 @@ void ConfirmLevelUpAttributeCallback::Run(Message a_msg)
             g_player->GetSkills()->AdvanceLevel(false);
             g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->statsMenu, UI_MESSAGE_TYPE::kHide, nullptr);
         }
-        skillsMenu->waitingForConfirm = false;
+        levelUpMenu->waitingForConfirm = false;
     }
 }

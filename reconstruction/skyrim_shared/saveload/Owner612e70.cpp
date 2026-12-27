@@ -13,14 +13,9 @@ void Owner612e70::Function612e70(void* a_buffer)
     g_flags_tls_0x670 |= kActiveFlag;
     Function1fbec0(a_buffer);
     for (std::uint32_t i = 0; i < 3; ++i) {
-        const std::uint32_t size = entries[i].size;
-        if (size) {
-            Entry612f20* const first = entries[i].data;
-            Entry612f20* const last = first + size;
-            for (Entry612f20* entry = first; entry != last; ++entry) {
-                if (Function612f20(entry) != 1) {
-                    break;
-                }
+        for (Entry612f20& entry : entries[i]) {
+            if (Function612f20(&entry) != 1) {
+                break;
             }
         }
     }

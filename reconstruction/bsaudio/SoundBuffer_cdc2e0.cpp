@@ -12,7 +12,7 @@ bool SoundBuffer_cdc2e0::Read(SoundChunk& a_chunk)
 {
     AutoMemContext      context(0x2D);
     std::uint64_t       offset = position + a_chunk.offset;
-    const std::uint32_t room = a_chunk.capacity - 2 * stream->margin;
+    const std::uint32_t room = a_chunk.memory.capacity - 2 * stream->margin;
     std::uint64_t       size = room;
     // Only whole blocks are read.
     size -= size % blockSize;
@@ -20,5 +20,6 @@ bool SoundBuffer_cdc2e0::Read(SoundChunk& a_chunk)
         size = stream->size - offset;
     }
     a_chunk.read = static_cast<std::uint32_t>(size);
-    return Prepare() == 0 && !stream->busy && stream->Read(&a_chunk.data, size, static_cast<std::uint32_t>(offset)) == 0;
+    // NOTE: original quirk, the offset is cut to 32 bits although the call takes 64; a sound is never that long, as its size has 32.
+    return Prepare() == 0 && !stream->busy && stream->Read(&a_chunk.memory, size, static_cast<std::uint32_t>(offset)) == 0;
 }

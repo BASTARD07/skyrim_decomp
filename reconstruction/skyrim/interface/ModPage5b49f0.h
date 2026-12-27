@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Translator, ModPage5b49f0: GUESS(low) STANDIN; only what these functions need is declared
-// g_showErrorName18f49d0, Translate, g_modMenuView32111a8, g_modMenu32111b0, ShowError: GUESS(low); offsets and sizes are from the listing
+// g_showErrorName18f49d0, Translate, g_translator32111a8, g_modMenu32111b0, ShowError: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -20,7 +20,7 @@ public:
     void Translate(GFxValue& a_value, const char* a_text);  // callee at 0x116f100
 };
 
-extern Translator* g_modMenuView32111a8;  // data at 0x32111a8
+extern Translator* g_translator32111a8;  // data at 0x32111a8
 extern GFxValue    g_modMenu32111b0;      // data at 0x32111b0
 
 // Only holds the function.

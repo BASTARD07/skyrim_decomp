@@ -6,7 +6,7 @@
 // TextFormat, ParagraphFormat: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what these functions need is declared
 // FormatPointer, CursorManager, TextSystem, TextOwner, LineList, HighlightList, TextDocument_e50940: GUESS(low) STANDIN; only what these functions need is declared
 // GRefCountImpl::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, format, object, Functione76d50, Functione48c80, unk00, system, Functione3e8c0, kNumCursors, textFormat, owner, unk20, lines, paragraphFormat, highlights, cursors: GUESS(low); offsets and sizes are from the listing
+// refCount, format, object, Functione76d50, Functione48c80, unk00, system, Functione3e8c0, data, size, capacity, kNumCursors, textFormat, owner, unk20, lines, paragraphFormat, highlights, cursors: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -95,7 +95,9 @@ public:
     ~LineList();  // callee at 0xe3b7a0
     void Functione3e8c0(GRefCountImpl* a_object);  // callee at 0xe3e8c0
 
-    std::uint8_t unk00[0x18];  // 00
+    void*         data;      // 00
+    std::uint64_t size;      // 08
+    std::uint64_t capacity;  // 10
 };
 
 // guess: the marked parts of the text

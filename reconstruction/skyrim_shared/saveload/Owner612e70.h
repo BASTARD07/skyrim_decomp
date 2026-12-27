@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Entry612f20, EntryArray, Owner612e70: GUESS(low) STANDIN; only what these functions need is declared
-// unk00, Function612f20, data, capacity, unk0C, size, kActiveFlag, Function612e70, Function1fbec0, entries: GUESS(low); offsets and sizes are from the listing
+// unk00, Function612f20, begin, end, data, capacity, unk0C, size, kActiveFlag, Function612e70, Function1fbec0, entries: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -22,6 +22,9 @@ std::uint32_t Function612f20(Entry612f20* a_entry);  // callee at 0x612f20
 class EntryArray
 {
 public:
+    Entry612f20* begin() const { return size ? data : nullptr; }
+    Entry612f20* end() const { return size ? data + size : nullptr; }
+
     Entry612f20*  data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C

@@ -62,7 +62,7 @@ inline const std::int8_t* GetIndices(const TrackEntry* a_entries, const TrackHea
     return reinterpret_cast<const std::int8_t*>(a_entries) + numBytes;
 }
 
-// Looks for a bone that has a weight, unless the answer is known already. An index of -1 means that a bone has no element.
+// guess: a helper of the original. Looks for a bone that has a weight, unless the answer is known already. An index of -1 means that a bone has no element.
 inline void FindWeight(const TrackEntry* a_entries, const std::int8_t* a_indices, std::int32_t a_count, bool& a_isActive)
 {
     if (a_entries && a_indices) {

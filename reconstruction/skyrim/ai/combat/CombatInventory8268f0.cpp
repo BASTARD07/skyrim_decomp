@@ -10,7 +10,7 @@
 // Gives every item of the seven lists a new score and sorts each list with the function at 0x82a100.
 void CombatInventory8268f0::UpdateScores()
 {
-    for (std::uint32_t slot = 0; slot < 7; ++slot) {
+    for (std::uint32_t slot = 0; slot < kNumLists; ++slot) {
         for (std::uint32_t i = 0; i < items[slot].GetSize(); ++i) {
             items[slot][i]->score = items[slot][i]->CalculateScore(owner);
         }

@@ -4,14 +4,15 @@
 // CombatInventoryItem: EXE_RTTI STANDIN; only what these functions need is declared
 // ItemArray, CombatInventory8268f0: GUESS(low) STANDIN; only what these functions need is declared
 // CombatInventoryItem::CalculateScore: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, unk08, score, GetSize, data, capacity, unk0C, size, CompareFunction, CompareItems, SortRange, SortArray, UpdateScores, owner, items: GUESS(low); offsets and sizes are from the listing
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, unk08, score, GetSize, data, capacity, unk0C, size, CompareFunction, CompareItems, SortRange, SortArray, kNumLists, UpdateScores, owner, items: GUESS(low); offsets and sizes are from the listing
+// CombatOwner8268f0: GUESS(low); declared only
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class CombatInventory8268f0;
+class CombatOwner8268f0;
 
 // An item that a fighter can use. Partial view: the slots after 0C are left out.
 class CombatInventoryItem
@@ -29,7 +30,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual float CalculateScore(CombatInventory8268f0* a_owner);  // 0C
+    virtual float CalculateScore(CombatOwner8268f0* a_owner);  // 0C
 
     std::uint8_t unk08[0x10];  // 08
     float        score;        // 18
@@ -64,8 +65,10 @@ inline void SortArray(ItemArray& a_array, CompareFunction a_compare)
 class CombatInventory8268f0
 {
 public:
+    static constexpr std::uint32_t kNumLists = 7;
+
     void UpdateScores();
 
-    CombatInventory8268f0* owner;     // 00
-    ItemArray              items[7];  // 08
+    CombatOwner8268f0* owner;     // 00
+    ItemArray              items[kNumLists];  // 08
 };

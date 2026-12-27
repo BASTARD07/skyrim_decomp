@@ -11,9 +11,8 @@
 void HavokShutdown104bcf0::Run()
 {
     AutoMemContext context(0x38);
-    if (g_object3338b08) {
-        delete g_object3338b08;
-    }
+    delete g_object3338b08;
+    // The rest of the work counts as another kind of memory use; the end of the scope restores the one before this function.
     g_memoryContext_tls_0x768 = 0x30;
     ReleaseSharedObject10637e0();
     Function1063840();

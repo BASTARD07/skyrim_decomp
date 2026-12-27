@@ -17,5 +17,5 @@ void Draw_deffa0::Begin(void* a_arg1, void* a_arg2, Texturedeffa0* a_texture, co
     unk54 = a_arg6;
     xScale = static_cast<float>(matrix.Functiond03910());
     yScale = static_cast<float>(matrix.Functiond03940());
-    Functiondf00a0(unk30, a_arg1, a_arg2, true);
+    Functiondf00a0(&unk30, a_arg1, a_arg2, true);
 }

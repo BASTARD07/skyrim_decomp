@@ -11,9 +11,7 @@
 void ModPage5b49f0::ShowError(const char* a_text)
 {
     GFxValue argument;
-    {
-        const BSString text(a_text);
-        g_modMenuView32111a8->Translate(argument, text.c_str());
-        g_modMenu32111b0.Invoke(g_showErrorName18f49d0, nullptr, &argument, 1);
-    }
+    const BSString text(a_text);
+    g_translator32111a8->Translate(argument, text.c_str());
+    g_modMenu32111b0.Invoke(g_showErrorName18f49d0, nullptr, &argument, 1);
 }

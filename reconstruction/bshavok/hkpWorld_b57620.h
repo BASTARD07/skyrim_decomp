@@ -28,8 +28,9 @@ struct hkpCollidable
     hkpTypedBroadPhaseHandle broadPhaseHandle;  // 24
 };
 
-struct hkpWorldObject
+class hkpWorldObject
 {
+public:
     std::uint8_t  unk00[0x20];  // 00
     hkpCollidable collidable;   // 20
 };

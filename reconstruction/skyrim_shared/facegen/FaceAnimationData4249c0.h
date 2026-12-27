@@ -1,17 +1,18 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through BSSpinLockGuard_4249c0.h and BSTArray_3aa130.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through BSCriticalSection_5eec80.h and BSTArray_3aa130.h and SpinLock6437f0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FaceData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // FaceDataPool, FaceAnimationData4249c0: GUESS(low) STANDIN; only what these functions need is declared
 // free, lock, g_faceDataPool31e1128, ReleaseData, unk000, data, unk020, keepsData: GUESS(low); offsets and sizes are from the listing
+// FaceData: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSSpinLockGuard_4249c0.h"
+#include "bscore/BSCriticalSection_5eec80.h"
 #include "bscore/BSTArray_3aa130.h"
+#include "skyrim_shared/world/SpinLock6437f0.h"
 
 // guess: the state of an animated face
 class FaceData

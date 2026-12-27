@@ -18,7 +18,6 @@ class BSFixedString
 {
 public:
     BSFixedString(const char* a_text);            // callee at 0xeb0f90
-    BSFixedString(const BSFixedString& a_other);  // callee at 0xeb1040
     ~BSFixedString();                             // callee at 0xeb1100
 
     const char* data;  // 00

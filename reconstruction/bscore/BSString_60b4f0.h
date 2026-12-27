@@ -30,7 +30,8 @@ inline void FreeMemory(void* a_memory) noexcept
 
 extern const char g_emptyText1b58020[];  // data at 0x1b58020
 
-// The engine's owning string, with the bodies that these units need to see.
+// The engine's owning string. guess: Set, VPrint and Format were defined in
+// the header of the class, so their bodies are here; the image also has them as functions of their own.
 class BSString
 {
 public:

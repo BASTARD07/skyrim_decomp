@@ -5,10 +5,10 @@
 // FormArrayTail, FormArray: GUESS(low) STANDIN; only what these functions need is declared
 // TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicFavorites::SetFavorite: CRASHLOGGER_PDB(59818@2026.10.24)
-// kSpell, kShout, unk00, InsertSlot, kNoIndex, Contains, GetData, Compare, GetSortedIndex, InsertSorted: GUESS(low); offsets and sizes are from the listing
+// kSpell, kShout, unk00, InsertSlot, kNoIndex, GetData, IndexOf, Compare, Find, InsertAt, InsertSorted: GUESS(low); offsets and sizes are from the listing
 // spells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Compare, GetSortedIndex: the steps are those of BSTArray::Compare and BSTArray::FindSorted in skyrim_shared/magic/MagicFavorites_951150.h, labelled there
-// Adapted bodies: FormArray::Compare and FormArray::GetSortedIndex from skyrim_shared/magic/MagicFavorites_951150.h of this project.
+// Compare, Find, IndexOf: the steps are those of SortedPointerArray951ab0 in bscore/SortedPointerArray951ab0.h, labelled there
+// Adapted bodies: FormArray::Contains, IndexOf, Find and Compare from bscore/SortedPointerArray951ab0.h of this project.
 #pragma once
 
 #include <cstddef>
@@ -39,54 +39,70 @@ class FormArray : public BSTArrayHeapAllocator, public FormArrayTail
 public:
     static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
 
-    // noexcept: the target's exception data has no state change at this call
-    bool Contains(TESForm* const& a_form) const noexcept;  // callee at 0x951ab0
+    // noinline: own body at 0x951ab0, compared by the merged unit bscore/SortedPointerArray951ab0.cpp; the image calls it out of line
+    __declspec(noinline) bool Contains(TESForm* const& a_form) const { return IndexOf(a_form) != kNoIndex; }
     TESForm** GetData() const { return static_cast<TESForm**>(pBuffer); }
+    std::uint32_t IndexOf(TESForm* const& a_form) const
+    {
+        std::uint32_t index;
+        return Find(a_form, index) ? index : kNoIndex;
+    }
+    // Orders two pointers: 1, 0 or -1.
     static std::int32_t Compare(TESForm* const& a_left, TESForm* const& a_right)
     {
         if (a_left > a_right) {
             return 1;
         }
-        return a_left < a_right ? -1 : 0;
+        if (a_left < a_right) {
+            return -1;
+        }
+        return 0;
     }
-    // Where the form is, or where it belongs.
-    std::uint32_t GetSortedIndex(TESForm* const& a_form) const
+    // Binary search: true and the index of the form, else false and the index where it belongs.
+    bool Find(TESForm* const& a_form, std::uint32_t& a_index) const
     {
-        std::uint32_t found = kNoIndex;
-        std::uint32_t total = iSize;
-        if (total == 0) {
-            found = 0;
+        bool          found = false;
+        std::uint32_t index = kNoIndex;
+        if (iSize == 0) {
+            index = 0;
         } else {
             std::int32_t low = 0;
-            std::int32_t high = static_cast<std::int32_t>(total) - 1;
-            while (low <= high && found == kNoIndex) {
-                const std::uint32_t   middle = low + ((high - low) >> 1);
-                TESForm* const* const entry = GetData() + middle;
-                const std::int32_t    order = Compare(a_form, *entry);
+            std::int32_t high = static_cast<std::int32_t>(iSize) - 1;
+            while (low <= high && index == kNoIndex) {
+                const std::uint32_t middle = low + ((high - low) >> 1);
+                const std::int32_t  order = Compare(a_form, GetData()[middle]);
                 if (order < 0) {
                     high = middle - 1;
                 } else if (order == 0) {
-                    found = middle;
+                    index = middle;
+                    found = true;
                 } else {
                     low = middle + 1;
                 }
             }
-            if (found == kNoIndex) {
-                found = low;
+            if (index == kNoIndex) {
+                index = low;
             }
         }
+        a_index = index;
         return found;
+    }
+    // Puts a form at an index; kNoIndex stands for no place and adds nothing.
+    void InsertAt(std::uint32_t a_index, TESForm* const& a_form)
+    {
+        if (a_index == kNoIndex) {
+            return;
+        }
+        if (InsertSlot(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), pBuffer, iAllocSize, a_index, sizeof(TESForm*))) {
+            GetData()[a_index] = a_form;
+        }
     }
     // Adds the form at its place.
     void InsertSorted(TESForm* const& a_form)
     {
-        const std::uint32_t index = GetSortedIndex(a_form);
-        if (index == kNoIndex) {
-            return;
-        }
-        if (InsertSlot(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), pBuffer, iAllocSize, index, sizeof(TESForm*))) {
-            GetData()[index] = a_form;
-        }
+        std::uint32_t index;
+        Find(a_form, index);
+        InsertAt(index, a_form);
     }
 };
 

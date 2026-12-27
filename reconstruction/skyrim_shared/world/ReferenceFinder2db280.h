@@ -96,7 +96,17 @@ class TESObjectCELL
 public:
     void EnterReferenceListLock();  // callee at 0x2cbed0
     void ExitReferenceListLock();   // callee at 0x2cbef0
-    ReferencePtr FindReference(TESObject* a_base, bool a_loaded);
+    // Finds a reference with this base form. The walk gets the addresses of the two conditions.
+    // NOTE: original quirk, the counted pointer lets go of the reference before the plain pointer is returned.
+    TESObjectREFR* FindReference(TESObject* a_base, bool a_loaded)
+    {
+        ReferencePtr found;
+        EnterReferenceListLock();
+        FindVisit visit = { &found, &a_base, &a_loaded };
+        references.Walk2dba60(FindVisitRef{ &visit });
+        ExitReferenceListLock();
+        return found.object;
+    }
 
     std::uint8_t     unk00[0x90];  // 00
     ReferenceEntries references;   // 90

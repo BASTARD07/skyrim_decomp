@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through AutoMemContext.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// SoundStream, SoundChunk, SoundBuffer_cdc2e0: GUESS(low) STANDIN; only what these functions need is declared
-// Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Read, Slot08, Slot09, Prepare, size, unk0C, busy, unk14, margin, read, offset, unk08, data, capacity, unk00, stream, unk18, blockSize, unk2E, position: GUESS(low); offsets and sizes are from the listing
+// SoundMemory, SoundStream, SoundChunk, SoundBuffer_cdc2e0: GUESS(low) STANDIN; only what these functions need is declared
+// data, capacity, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Read, Slot08, Slot09, Prepare, size, unk0C, busy, unk14, margin, read, offset, unk08, memory, unk00, stream, unk18, blockSize, unk2E, position: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -10,6 +10,13 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+
+// A block that sound bytes are read into.
+struct SoundMemory
+{
+    std::uint8_t* data;      // 00
+    std::uint32_t capacity;  // 08
+};
 
 // Where the bytes of a sound come from. Partial view: the slots after 0A are left out.
 class SoundStream
@@ -22,7 +29,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual std::int32_t Read(void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset);
+    virtual std::int32_t Read(SoundMemory* a_memory, std::uint64_t a_size, std::uint64_t a_offset);
     virtual void Slot08();
     virtual void Slot09();
     virtual std::int32_t Prepare(std::uint64_t& a_result, std::uint32_t a_flags);
@@ -40,8 +47,7 @@ struct SoundChunk
     std::uint32_t read;            // 00000
     std::uint32_t offset;          // 00004
     std::uint8_t  unk08[0x10100];  // 00008
-    std::uint8_t* data;            // 10108
-    std::uint32_t capacity;        // 10110
+    SoundMemory   memory;          // 10108
 };
 
 class SoundBuffer_cdc2e0

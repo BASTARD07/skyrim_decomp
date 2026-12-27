@@ -1,12 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through BSCriticalSection_5eec80.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject: EXE_RTTI STANDIN; only what these functions need is declared
-// NiObjectf12ed0, ObjectPointerf12ed0, ObjectArrayf12ed0, ListLock: GUESS(low) STANDIN; only what these functions need is declared
+// NiObjectf12ed0, ObjectPointerf12ed0, ObjectArrayf12ed0: GUESS(low) STANDIN; only what these functions need is declared
 // NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RemoveFromList, object, RemoveAt, unk00, data, maxSize, size, section, g_objects20cf180, g_objectLock331db00: GUESS(low); offsets and sizes are from the listing
+// RemoveFromList, object, RemoveAt, unk00, data, maxSize, size, g_objects20cf180, g_objectLock331db00: GUESS(low); offsets and sizes are from the listing
 // NiRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled with a leading underscore there
-// EnterCriticalSection, LeaveCriticalSection: Windows API names
 // Adapted bodies: none
 #pragma once
 
@@ -14,8 +13,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* a_section);
+#include "bscore/BSCriticalSection_5eec80.h"
 
 class NiRefObject
 {
@@ -62,10 +60,5 @@ public:
     std::uint16_t   size;      // 12
 };
 
-struct ListLock
-{
-    std::uint8_t section[0x28];  // 00
-};
-
 extern ObjectArrayf12ed0 g_objects20cf180;     // data at 0x20cf180
-extern ListLock    g_objectLock331db00;  // data at 0x331db00
+extern BSCriticalSection   g_objectLock331db00;  // data at 0x331db00

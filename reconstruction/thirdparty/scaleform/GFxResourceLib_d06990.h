@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore: EXE_RTTI STANDIN; only what these functions need is declared
 // HeapDesc, GMemoryHeap, GLock, GFxResourceWeakLib, GFxResourceLib: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// RTL_CRITICAL_SECTION: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what these functions need is declared
 // ResourcePtr: GUESS(low) STANDIN; only what these functions need is declared
-// HeapDesc::flags, HeapDesc::limit, GMemoryHeap::CreateHeap, GMemoryHeap::Release, GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HeapDesc::flags, HeapDesc::limit, GMemoryHeap::CreateHeap, GMemoryHeap::Release, GMemoryHeap::Alloc, GLock::cs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResourceWeakLib::resources: CRASHLOGGER_PDB(59818@2026.10.24)
-// kThreadUnsafe, kThreadUnsafeDebug, heapId, Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, Unk09, g_globalHeap3275ae0, unk00, refCount, g_heapName1a27a38, SetHeap, owner, lock, heap, object, unk18, debugHeap: GUESS(low); offsets and sizes are from the listing
+// kThreadUnsafe, kThreadUnsafeDebug, heapId, Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, Unk09, g_globalHeap3275ae0, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, refCount, g_heapName1a27a38, SetHeap, owner, lock, heap, object, unk18, debugHeap: GUESS(low); offsets and sizes are from the listing
 // minAlign, granularity, reserve, threshold, arena, weakLib: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
@@ -60,12 +61,22 @@ public:
 
 extern GMemoryHeap* g_globalHeap3275ae0;  // data at 0x3275ae0
 
+struct RTL_CRITICAL_SECTION
+{
+    void*          debugInfo;       // 00
+    std::int32_t   lockCount;       // 08
+    std::int32_t   recursionCount;  // 0C
+    void*          owningThread;    // 10
+    void*          lockSemaphore;   // 18
+    std::uintptr_t spinCount;       // 20
+};
+
 class GLock
 {
 public:
     explicit GLock(std::uint32_t a_spinCount = 0);  // callee at 0xd6eb10
 
-    std::uint8_t unk00[0x28];  // 00
+    RTL_CRITICAL_SECTION cs;  // 00
 };
 
 class GRefCountImplCore
@@ -74,7 +85,7 @@ public:
     GRefCountImplCore() : refCount(1) {}
     virtual ~GRefCountImplCore() {}
 
-    // volatile: other threads change the count, and the compared code stores it before the table
+    // volatile: other threads change the count
     volatile std::int32_t refCount;  // 08
 };
 

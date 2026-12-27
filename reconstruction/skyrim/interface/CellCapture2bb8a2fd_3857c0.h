@@ -13,7 +13,8 @@
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
 
 // Returns the first place where the part occurs in the text, or null; upper and lower case count as equal.
-// noexcept: the terminate state of the target's exception data starts after this call
+// noexcept: a guess about the callee; the terminate state in the target's exception data covers only the later calls,
+// which suggests that this one cannot throw
 const char* FindTextIgnoreCase_226a70(const char* a_text, const char* a_part) noexcept;  // callee at 0x226a70
 
 extern ConsoleLog* g_consoleLog31dfb70;       // data at 0x31dfb70
@@ -27,6 +28,7 @@ struct CellCapture2bb8a2fd
     const char* filter;        // 00
     bool*       titlePrinted;  // 08
 
+    // noexcept: the target's exception data has a terminate state that covers the calls of this function
     void operator()(const char* a_editorID, const char* a_name) const noexcept
     {
         if (a_editorID && FindTextIgnoreCase_226a70(a_editorID, filter)) {

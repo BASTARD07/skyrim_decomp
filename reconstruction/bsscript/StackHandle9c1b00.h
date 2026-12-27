@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; through SkyrimVM.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through SkyrimVM.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StackHandle9c1b00: GUESS(low) STANDIN; only what these functions need is declared
 // WriteValue, Save, stackID, vm: GUESS(low); offsets and sizes are from the listing
+// BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Adapted bodies: none
 #pragma once
 

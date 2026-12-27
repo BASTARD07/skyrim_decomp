@@ -10,15 +10,15 @@
 // Removes cached textures while that frees memory and there is not enough room, and raises the limit of the heap when there still is not.
 bool TextureCacheLimitdf2090::MakeRoom(GMemoryHeap* a_heap, std::size_t a_size)
 {
-    const std::size_t limit = a_heap->GetFootprint();
+    const std::size_t allowed = a_heap->GetFootprint();
     std::size_t       before;
     std::size_t       after;
     do {
         before = a_heap->GetFootprint();
         cache->RemoveOldest();
         after = a_heap->GetFootprint();
-    } while (after < before && after + a_size > limit);
-    if (after + a_size > limit) {
+    } while (after < before && after + a_size > allowed);
+    if (after + a_size > allowed) {
         a_heap->SetLimit(a_heap->limit + a_size);
     }
     return true;

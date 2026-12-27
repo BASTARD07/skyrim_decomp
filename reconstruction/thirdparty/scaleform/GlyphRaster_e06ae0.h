@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through GMemoryHeap_3275ae0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CellBuffer, RasterOutput, GlyphRaster_e06ae0: GUESS(low) STANDIN; only what these functions need is declared
-// Flush, Sort, Start, SortInto, Reset, hasCell, unk04, x, y, unk1C, cells, unk28, unk30, count, minimum, maximum, unk44, sorted, unk46, kUnkFlag10, Render, unk00, flags, unk39, rows, Finish, output, buffer, unk60, again: GUESS(low); offsets and sizes are from the listing
+// CellBuffer, RasterArray, RasterOutput, GlyphRaster_e06ae0: GUESS(low) STANDIN; only what these functions need is declared
+// Flush, Sort, Start, SortInto, Reset, hasCell, unk04, x, y, unk1C, cells, unk28, unk30, count, minimum, maximum, unk44, sorted, unk46, data, size, capacity, kUnkFlag10, Render, unk00, flags, unk39, rows, Finish, output, buffer, unk60, again: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -14,7 +14,8 @@
 #include "bsscaleform/GMemoryHeap_3275ae0.h"
 
 class RasterOutput;
-#pragma pack(push, 4)
+struct RasterArray;
+
 // Collects the cells that the outline of a shape crosses.
 class CellBuffer
 {
@@ -22,7 +23,7 @@ public:
     CellBuffer();  // callee at 0xe247a0
     ~CellBuffer() { g_globalHeap3275ae0->Free(cells); }
     void Flush();                                         // callee at 0xe27050
-    void Sort(void* a_cells, void* a_rows);               // callee at 0xe29220
+    void Sort(RasterArray& a_cells, RasterArray& a_rows);               // callee at 0xe29220
     void Start(std::int32_t a_x, std::int32_t a_y, std::uint32_t a_flags);  // callee at 0xe2b620
     // Sorts the cells for the output when there are any.
     void SortInto(RasterOutput* a_output);
@@ -51,7 +52,14 @@ public:
     std::uint8_t  unk46[2];   // 46
 };
 
-#pragma pack(pop)
+// One of the two arrays of the output that the sorted cells go to.
+struct RasterArray
+{
+    void*         data;      // 00
+    std::uint64_t size;      // 08
+    std::uint64_t capacity;  // 10
+};
+
 // Where the cells are drawn.
 class RasterOutput
 {
@@ -63,8 +71,8 @@ public:
     std::uint8_t unk00[0x38];  // 00
     std::uint8_t flags;        // 38
     std::uint8_t unk39[7];     // 39
-    std::uint8_t cells[0x18];  // 40
-    std::uint8_t rows[0x18];   // 58
+    RasterArray  cells;        // 40
+    RasterArray  rows;         // 58
 };
 
 inline void CellBuffer::SortInto(RasterOutput* a_output)

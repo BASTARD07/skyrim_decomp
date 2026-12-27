@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // IntRange, SplitInput, SplitRanges, SplitState: GUESS(low) STANDIN; only what these functions need is declared
-// low, high, unk00, begin, end, numSplits, offsets, Split, Convert, Finish, level, isLeaf, numBits, ranges, unk24, numItems, numSplits, starts, counts, splits: GUESS(low); offsets and sizes are from the listing
+// low, high, unk00, begin, end, numSplits, offsets, Split, Convert, Finish, level, isLeaf, numBits, ranges, unk24, numItems, starts, counts, splits: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -27,11 +27,12 @@ struct SplitInput
 };
 
 // Where the splits of a part start and how many items they get, with room for a fixed number of splits.
+// guess: that the room is a parameter; the only size seen here is one split.
 template <std::int32_t MAX_SPLITS>
 struct SplitRanges
 {
     std::int32_t starts[MAX_SPLITS];  // 00
-    std::int32_t counts[MAX_SPLITS];
+    std::int32_t counts[MAX_SPLITS];  // after starts
 };
 
 // A part of a tree of quantized boxes. Its size of 0x48 leaves room for one split.

@@ -14,12 +14,5 @@ TESObjectREFR* ReferenceFinder2db280::FindReference(TESObjectCELL* a_cell, const
     if (!wanted) {
         return nullptr;
     }
-    bool            loaded = a_loaded;
-    TESObject* base = wanted;
-    ReferencePtr    found;
-    a_cell->EnterReferenceListLock();
-    FindVisit visit = { &found, &base, &loaded };
-    a_cell->references.Walk2dba60(FindVisitRef{ &visit });
-    a_cell->ExitReferenceListLock();
-    return found.object;
+    return a_cell->FindReference(wanted, a_loaded);
 }

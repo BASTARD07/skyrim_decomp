@@ -75,11 +75,11 @@ class Draw_deffa0
 {
 public:
     void Begin(void* a_arg1, void* a_arg2, Texturedeffa0* a_texture, const Rectangle& a_area, std::uint32_t a_arg5, std::uint32_t a_arg6);
-    void Functiondf00a0(void* a_target, void* a_arg1, void* a_arg2, bool a_flag);  // callee at 0xdf00a0
+    void Functiondf00a0(void** a_target, void* a_arg1, void* a_arg2, bool a_flag);  // callee at 0xdf00a0
 
     void*          unk00;        // 00
     std::uint8_t   unk08[0x28];  // 08
-    std::uint8_t   unk30[8];     // 30
+    void*          unk30;        // 30
     void*          unk38;        // 38
     Rectangle      area;         // 40
     std::uint32_t  unk50;        // 50

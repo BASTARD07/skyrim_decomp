@@ -5,8 +5,10 @@
 // hkpShapeCollection, hkpSingleShapeContainer, hkpMoppBvTreeShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpShapeRayBundleCastOutput, hkVector4Comparison, MoppCodeBytes, MoppCodeData, hkpShapeRayCastInput, hkpMoppRayMachine: GUESS(low) STANDIN; only what these functions need is declared
 // hkpShapeRayCastInput::from, hkpShapeRayCastInput::to, hkpShapeRayCastInput::rayShapeCollectionFilter: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// hkpShapeRayCastOutput::extraInfo, hkpShapeRayCastOutput::shapeKeys, hkpShapeRayCastOutput::shapeKeyIndex, hkVector4Comparison::mask, MoppCodeData::buildType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpShapeRayCastOutput::normal, hkpShapeRayCastOutput::hitFraction, MoppCodeData::offset, MoppCodeBytes::data: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpShapeRayCastOutput::extraInfo, hkpShapeRayCastOutput::shapeKeys, hkpShapeRayCastOutput::shapeKeyIndex, hkVector4Comparison::mask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MoppCodeData::buildType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a member of hkpMoppCode
+// hkpShapeRayCastOutput::normal, hkpShapeRayCastOutput::hitFraction: CRASHLOGGER_PDB(59818@2026.10.24)
+// MoppCodeData::offset, MoppCodeBytes::data: CRASHLOGGER_PDB(59818@2026.10.24); there members of hkpMoppCode and of the array in it
 // g_timerMopp, g_timerBundleMopp, unk18, unk44, outputs, g_laneBits, IsSet, child, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector, CastRayBundle, unk20, codeData, codeSize, codeOffset, container, header, bytes, size, capacityAndFlags, SetData, BuildCode, filterInfo, QueryRay, QueryRayWithCollector, unk00, code, inverseScale, input, hasHit, earlyOut, output, collector, body, unk88: GUESS(low); offsets and sizes are from the listing
 // hkpShapeRayCastOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpShapeRayCastOutput::ChangeLevel, hkpShapeRayCastOutput::SetKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -73,7 +75,7 @@ struct MoppCodeBytes
     std::int32_t  capacityAndFlags;  // 0C
 };
 
-// The program that finds the triangles a query can touch, as plain data. A query needs nothing else of a hkpMoppCode, so
+// The program that finds the triangles a query can touch, as plain data. guess: a query needs nothing else of a hkpMoppCode, so
 // the space of its hkReferencedObject part stays unset.
 struct MoppCodeData
 {

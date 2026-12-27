@@ -10,8 +10,7 @@
 // Adds a spell or a shout to the sorted list of favourites unless it is there already.
 void MagicFavorites::SetFavorite(TESForm* a_form)
 {
-    TESForm* const form = a_form;
-    if (!spells.Contains(a_form) && (form->formType == TESForm::kSpell || form->formType == TESForm::kShout)) {
-        spells.InsertSorted(form);
+    if (!spells.Contains(a_form) && (a_form->formType == TESForm::kSpell || a_form->formType == TESForm::kShout)) {
+        spells.InsertSorted(a_form);
     }
 }

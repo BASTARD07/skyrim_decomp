@@ -13,7 +13,8 @@ SplitState SplitState::Split(const SplitState& a_parent, const SplitInput& a_inp
     SplitState child = a_parent;
     child.numItems = a_input.end - a_input.begin;
     child.numSplits = a_input.numSplits;
-    // The input never has more splits than there is room for.
+    // NOTE: original quirk, the result is only 0x48 bytes long, so it has room for one split, but the number is not checked;
+    // the start of a second split would overwrite the count of the first.
     for (std::int32_t i = 0; i < a_input.numSplits; i++) {
         child.splits.starts[i] = a_input.offsets[i];
         child.splits.counts[i] = a_input.offsets[i + 1] - a_input.offsets[i];
