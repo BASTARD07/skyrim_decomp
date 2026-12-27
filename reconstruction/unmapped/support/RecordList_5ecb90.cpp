@@ -1,11 +1,11 @@
-// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a sibling resemblance found by the origin check).
+// Source exposure: mixed (community, sibling and symbol declarations through project headers; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; skyrim_shared/saveload/SavedFormData_633120.h, unmapped/support/Obj5ecff0.h and unmapped/support/RecordList_5ec1e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted; RecordList::Record::Load and LineAt follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp; the rest is original reconstruction from the pinned image listing.
 // 0x5ecb90 RecordList::Record::Load
 // CI hash: 0x5ecb90 ?Load@Record@RecordList@@QEAAXPEAUInput@2@@Z
-// Labels: RecordList_5ecb90.h.
+// Labels: in the header.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 resembles ReadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: RecordList::Record::Load and LineAt follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 (CC0-1.0)
+// Adapted bodies: RecordList::Record::Load and LineAt follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to the body named in the Sibling source line (CC0-1.0); ours is a short form written from the pinned image listing.
 #include "RecordList_5ecb90.h"
 
 // 0x5ecb90
