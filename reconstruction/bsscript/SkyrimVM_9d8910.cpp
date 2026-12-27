@@ -1,7 +1,10 @@
-// Source exposure: mixed (pinned image listing and labelled names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction.
 // 0x9d8910 SkyrimVM::OpenUserLog
-// Adapted bodies: none
+// CI hash: 0x9d8910 ?OpenUserLog@SkyrimVM@@QEAA_NAEBQEBD@Z
+// Adapted bodies: the unlock in SpinLockGuard's destructor has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SpinLockGuard: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor has the branches of the community Unlock
 #include "SkyrimVM_9d8910.h"
 
 #include <intrin.h>
@@ -94,6 +97,7 @@ inline void UserLogMap::SetLog(const char* const& a_name, SkyrimScript::Logger* 
     InsertUserLog(&tableState, a_name, a_logger, previous);
 }
 
+// Opens a user log for a name made of letters, digits, spaces and underscores; false for another name or an open log.
 bool SkyrimVM::OpenUserLog(const char* const& a_name)
 {
     bool valid = true;

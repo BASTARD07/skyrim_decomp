@@ -1,15 +1,20 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information).
 // Code origin: original declaration view; name sources are labelled below.
+// Adapted bodies: BSSpinLock::Unlock has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl, SkyrimVM::registeredSleepEventsLock: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, TESSleepStartEvent, BSTEventSink, BSTEventSource, ProcessEvent, BSFixedString, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredSleepEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, TESSleepStartEvent, BSTEventSink, BSTEventSource, ProcessEvent, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredSleepEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepStartEventFunctor: EXE_RTTI
-// SkyrimVM: GUESS(low); Spin-lock fields, registered handle view, argument members and remaining declaration names
+// owner, count, entries, capacity, Entry, Iterator, FirstOccupied: GUESS(low); also the argument members and the remaining declaration names
 // ScriptEventName, ReportMissingEventName: GUESS(low)
-// SkyrimVM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Scatter-table iterator shape
+// begin, end, Iterator::operator++: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the table iterator
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// a_args, a_arguments, a_context, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
+
+#include "../bscore/BSFixedString.h"
 #include <intrin.h>
 
 // g_text_1992998: GUESS(low) STANDIN
@@ -17,20 +22,9 @@ extern const char g_text_1992998[];
 
 using VMHandle = std::uint64_t;
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
 void ReportMissingEventName();
 
-// A script event name. The missing-name check is folded away when the name is a literal.
+// A script event name. The constructor reports a missing text.
 class ScriptEventName :
     public BSFixedString
 {

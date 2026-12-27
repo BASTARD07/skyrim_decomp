@@ -1,7 +1,8 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
-// Code origin: adapted from labelled sibling or community source; target layout observed
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
+// Code origin: original reconstruction from the pinned image listing; SendAndRelayEvent is like the community function named below
 // 0x9e0990 SkyrimVM::ProcessEvent
-// Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
+// CI hash: 0x9e0990 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESAmiiboTouchEvent@@PEAV?$BSTEventSource@UTESAmiiboTouchEvent@@@@@Z
+// Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "SkyrimVM_9e0990.h"
 
@@ -15,6 +16,7 @@ inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_even
     RelayEvent(a_handle, a_event, a_args, a_filter);
 }
 
+// Sends the script event for a touched amiibo figure.
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESAmiiboTouchEvent* a_event, BSTEventSource<TESAmiiboTouchEvent>*)
 {
     static ScriptEventName eventName(g_text_184c8e0);

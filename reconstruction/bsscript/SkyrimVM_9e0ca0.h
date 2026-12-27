@@ -1,16 +1,18 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: original reconstruction with the labelled declarations below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, BSScript::StatsEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::debugInterface, SkyrimVM::logger, SkyrimVM::memoryPagePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, UpdateTasklets, SetOverstressed, IVMDebugInterface, DumpRunningStacksToLog, suspendedStacksCount, SimpleAllocMemoryPagePolicy, ignoreMemoryLimit, currentVMOverstressTimeLock, currentVMOverstressTime, lastVMStackDumpTime, BSSpinLock, Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, owningThread, lockCount, Logger, PostMessage, ReadClockMilliseconds, DumpOverstressedStacks, g_stackDumpTimeoutScale, g_stackDumpTimeoutMilliseconds, GetVMTime, FreezeScripts, IsFrozen, Update, SlotNN: GUESS(low)
+// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, UpdateTasklets, SetOverstressed, IVMDebugInterface, DumpRunningStacksToLog, suspendedStacksCount, SimpleAllocMemoryPagePolicy, ignoreMemoryLimit, currentVMOverstressTimeLock, currentVMOverstressTime, lastVMStackDumpTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, Logger, PostMessage, ReadClockMilliseconds, DumpOverstressedStacks, g_stackDumpTimeoutScale, g_stackDumpTimeoutMilliseconds, GetVMTime, FreezeScripts, IsFrozen, Update, SlotNN: GUESS(low)
+// BSSpinLock: from bscore/BSSpinLock.h, labelled there
+// a_budget, a_event, a_freeze, a_lock, a_set, a_severity, a_text, kDumpIntervalMilliseconds, kOverstressGraceMilliseconds, kSuspendedStackLimit, now, shouldDump, started, timedOut, timeout: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+#include "../bscore/BSSpinLock.h"
+#include <intrin.h>
 
 enum class BSEventNotifyControl
 {
@@ -35,34 +37,6 @@ public:
     virtual ~VMInterfacePrefix();
 
     std::uint8_t prefixInterfaces[0x1A0];  // 008
-};
-
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t a_pauseAttempts);
-
-    void Unlock()
-    {
-        // Load fence orders the lock state reads.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Full fence publishes the released owner.
-                _mm_mfence();
-                // Atomic exchange releases the lock word.
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // The atomic release updates the shared count.
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-private:
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
 };
 
 class SpinLockGuard

@@ -1,9 +1,11 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information).
 // Code origin: original reconstruction; names as labelled in the header.
 // 0x9df260 SkyrimVM::ProcessEvent
-// Adapted bodies: none
+// CI hash: 0x9df260 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESSleepStartEvent@@PEAV?$BSTEventSource@UTESSleepStartEvent@@@@@Z
+// Adapted bodies: none in this file; those of the header are named there
 #include "SkyrimVM_9df260.h"
 
+// Tells every script registered for sleep events that sleeping has started.
 std::uint32_t SkyrimVM::ProcessEvent(const TESSleepStartEvent* a_event, BSTEventSource<TESSleepStartEvent>*)
 {
     BSSpinLockGuard lock(registeredSleepEventsLock);

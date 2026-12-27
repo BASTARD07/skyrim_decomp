@@ -1,17 +1,19 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: original reconstruction with the labelled declarations below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, TESUniqueIDChangeEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::handlePolicy, SkyrimVM::objectBindPolicy, SkyrimVM::profiler, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, GetHandleForFormID: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSpinLock, Lock, BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, owningThread, lockCount, ScriptMemoryContext, g_memoryContext_tls_0x768, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, FreeUpdateEvent, SlotNN, previous, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
+// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, ScriptMemoryContext, g_memoryContext_tls_0x768, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, FreeUpdateEvent, SlotNN, previous, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
+// BSSpinLock: from bscore/BSSpinLock.h, labelled there
+// a_baseID, a_entry, a_event, a_formID, a_found, a_handle, a_index, a_lock, a_missing, a_new, a_object, a_old, a_other, a_size, a_uniqueID, baseID, data, found, i, incoming, index, kScriptMemoryContext, memoryContext, newHandle, newMissing, old, oldHandle, oldMissing: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+#include "../bscore/BSSpinLock.h"
+#include <intrin.h>
 
 using VMHandle = std::uint64_t;
 
@@ -40,34 +42,6 @@ public:
     std::uint8_t prefixInterfaces[0x168];  // 008
 };
 
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t a_pauseAttempts);
-
-    void Unlock()
-    {
-        // Load fence orders the lock state reads.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Full fence publishes the released owner.
-                _mm_mfence();
-                // Atomic exchange releases the lock word.
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // The atomic release updates the shared count.
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-private:
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
-};
-
 class SpinLockGuard
 {
 public:
@@ -85,12 +59,14 @@ private:
 
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
+constexpr std::uint32_t kScriptMemoryContext = 20;
+
 class ScriptMemoryContext
 {
 public:
     ScriptMemoryContext() : previous(g_memoryContext_tls_0x768)
     {
-        g_memoryContext_tls_0x768 = 0x14;
+        g_memoryContext_tls_0x768 = kScriptMemoryContext;
     }
 
     ~ScriptMemoryContext() { g_memoryContext_tls_0x768 = previous; }
