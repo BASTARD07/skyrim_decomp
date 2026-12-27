@@ -14,7 +14,6 @@
 // CI hash: 0x1403730 ?_Reallocate_exactly@?$vector@UStdRecord_1403730@@V?$StdAllocator12dba20@UStdRecord_1403730@@@@@std@@AEAAX_K@Z
 // CI hash: 0x1403e40 ?_Reallocate_exactly@?$vector@UStdRecord_1403e40@@V?$StdAllocator12dba20@UStdRecord_1403e40@@@@@std@@AEAAX_K@Z
 // CI hash: 0x144c5e0 ?_Reallocate_exactly@?$vector@UStdRecord_144c5e0@@V?$StdAllocator12dba20@UStdRecord_144c5e0@@@@@std@@AEAAX_K@Z
-// Labels: StdRecord_14031c0.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x13a0330 (std/StdVector13a0330).
 #include "StdRecord_14031c0.h"
 

@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4982d0 TargetOwner_4982d0::SetTarget
 // CI hash: 0x4982d0 ?SetTarget@TargetOwner_4982d0@@QEAAXPEAVPackageTarget@@@Z
-// Labels: TargetOwner_4982d0.h.
 // Adapted bodies: the compared body is adapted from the merged twin 0x4a1c40 (skyrim/ai/TESUseWeaponPackageData_4a1c40).
 #include "TargetOwner_4982d0.h"
 

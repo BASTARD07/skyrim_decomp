@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x179d90 Function179d90
 // CI hash: 0x179d90 ?Function179d90@@YAXPEAUOut_179d90@@PEAUForm_3ec750@@@Z
-// Labels: FreeFunction_179d90.h.
 // Adapted bodies: the compared body is adapted from the merged twin 0x3ec750 (unmapped/support/FreeFunction_3ec750).
 #include "FreeFunction_179d90.h"
 

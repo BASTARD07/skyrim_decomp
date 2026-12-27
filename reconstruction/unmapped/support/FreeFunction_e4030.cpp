@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xe4030 Functione4030
 // CI hash: 0xe4030 ?Functione4030@@YAXXZ
-// Labels: FreeFunction_e4030.h.
 // Adapted bodies: the compared body is adapted from the merged twin 0xce4380 (unmapped/support/FreeFunction_ce4380).
 #include "FreeFunction_e4030.h"
 

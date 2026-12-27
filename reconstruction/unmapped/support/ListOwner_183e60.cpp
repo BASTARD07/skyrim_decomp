@@ -6,7 +6,6 @@
 // 0x1846c0 ListOwner_1846c0::Clear
 // CI hash: 0x183e60 ?Clear@ListOwner_183e60@@QEAAXXZ
 // CI hash: 0x1846c0 ?Clear@ListOwner_1846c0@@QEAAXXZ
-// Labels: ListOwner_183e60.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x2b68f0 (skyrim_shared/world/TESLandTexture_2b68f0).
 #include "ListOwner_183e60.h"
 

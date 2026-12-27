@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x929ca0 Function929ca0
 // CI hash: 0x929ca0 ?Function929ca0@@YAXPEAVMenu_929ca0@@PEBDHAEAVGFxValue@@@Z
-// Labels: FreeFunction_929ca0.h.
 // Adapted bodies: the compared body is adapted from the merged twin 0x57fd40 (unmapped/support/FreeFunction_57fd40).
 #include "FreeFunction_929ca0.h"
 

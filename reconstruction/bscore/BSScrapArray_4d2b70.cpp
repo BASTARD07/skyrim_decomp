@@ -6,7 +6,6 @@
 // 0x6ba3b0 BSScrapArray<Element_6ba3b0>::~BSScrapArray
 // CI hash: 0x4d2b70 ??1?$BSScrapArray@UElement_4d2b70@@@@QEAA@XZ
 // CI hash: 0x6ba3b0 ??1?$BSScrapArray@UElement_6ba3b0@@@@QEAA@XZ
-// Labels: BSScrapArray_4d2b70.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x1226870 (bscore/BSScrapArray_1226870).
 #include "BSScrapArray_4d2b70.h"
 

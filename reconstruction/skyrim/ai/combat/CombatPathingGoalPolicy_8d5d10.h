@@ -1,12 +1,14 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; 2013 map names; CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations through CombatBehaviorSavedData.h; skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; 2013 map names; CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations through CombatBehaviorSavedData.h; skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there; gamebryo/nimain/NiPointer.h, labelled there).
 // Code origin: adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathingGoalPolicy_8d5d10, unk00, LoadGame, a_buffer: GUESS(low) STANDIN; which goal of the image this is is not known
-// CombatPathingRequestGeneric_85eef0, CombatPathingSearchPolicyStandard_85eef0, NiPointer, LoadObject: from skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there
+// CombatPathingRequestGeneric_85eef0, CombatPathingSearchPolicyStandard_85eef0, LoadObject: from skyrim/ai/combat/CombatPathingRequestGeneric_85eef0.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // Adapted bodies: the compared body is adapted from the merged twin 0x85eef0 (skyrim/ai/combat/CombatPathingRequestGeneric_85eef0).
 #pragma once
 
 #include "CombatPathingRequestGeneric_85eef0.h"
+#include "gamebryo/nimain/NiPointer.h"
 
 // A goal that only holds the combat object.
 class CombatPathingGoalPolicy_8d5d10

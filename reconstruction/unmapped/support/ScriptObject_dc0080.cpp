@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xdc0080 ScriptObject_dc0080::`scalar deleting destructor'
 // CI hash: 0xdc0080 ??_GScriptObject_dc0080@@QEAAPEAXI@Z
-// Labels: ScriptObject_dc0080.h.
 // Adapted bodies: the compared body is adapted from the merged twin 0xd16710 (unmapped/support/ScriptObject_d16710).
 #include "ScriptObject_dc0080.h"
 

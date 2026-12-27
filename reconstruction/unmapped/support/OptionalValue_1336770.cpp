@@ -8,7 +8,6 @@
 // CI hash: 0x1336770 ??1?$CheckedOptional@UOptionalValue_1336770@@@@QEAA@XZ
 // CI hash: 0x1336c10 ??1?$CheckedOptional@UOptionalValue_1336c10@@@@QEAA@XZ
 // CI hash: 0x1336c30 ??1?$CheckedOptional@UOptionalValue_1336c30@@@@QEAA@XZ
-// Labels: OptionalValue_1336770.h.
 // Adapted bodies: the compared bodies are adapted from the merged twin 0x12592c0 (unmapped/support/OptionalWord12592c0).
 #include "OptionalValue_1336770.h"
 
