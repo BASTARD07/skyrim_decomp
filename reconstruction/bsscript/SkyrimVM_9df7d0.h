@@ -9,7 +9,7 @@
 // BSHandleRefObject::ReleaseHandle: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
-// a_alignment, a_alignmentRequired, a_args, a_arguments, a_callback, a_class, a_context, a_entry, a_event, a_form, a_formID, a_handle, a_method, a_object, a_other, a_pointer, a_policy, a_ref, a_result, a_size, a_source, a_state, a_storage, a_type, a_vm, className, dispatched, form, found, handle, incoming, kReferenceCountMask, kScriptHeapReady, kScriptMemoryContext, methodName, old, policy: GUESS(low) STANDIN; placeholder names
+// a_alignment, a_alignmentRequired, a_args, a_arguments, a_callback, a_class, a_context, a_entry, a_event, a_form, a_formID, a_handle, a_method, a_object, a_other, a_pointer, a_policy, a_ref, a_result, a_size, a_source, a_state, a_storage, a_type, a_vm, className, dispatched, form, found, handle, incoming, kReferenceCountMask, kScriptHeapReady, kScriptMemoryContext, methodName, old, policy, unk08, unk10, unk18, unk01B, referenceCount, ObjectPtr, pointer, TopicClassName, entry, IntrusivePtr, ScriptMemoryScope, previous, callback, pendingResult, formID, reference, vm, EarlierVMSinks, unk008, unk148, unk218, unk3A9: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

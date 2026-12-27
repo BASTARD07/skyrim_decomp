@@ -1,10 +1,11 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
-// Code origin: original reconstruction.
+// Code origin: original reconstruction, except the unlock in SpinLockGuard's destructor, adapted as named below.
 // 0x9d8910 SkyrimVM::OpenUserLog
 // CI hash: 0x9d8910 ?OpenUserLog@SkyrimVM@@QEAA_NAEBQEBD@Z
 // Adapted bodies: the unlock in SpinLockGuard's destructor has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpinLockGuard: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor has the branches of the community Unlock
+// lock, previous: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9d8910.h"
 
 #include <intrin.h>

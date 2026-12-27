@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h).
 // Code origin: original declaration view; name sources are labelled below.
 // Adapted bodies: BSSpinLock::Unlock has the branches of CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -9,7 +9,7 @@
 // ScriptEventName, ReportMissingEventName: GUESS(low)
 // begin, end, Iterator::operator++: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shape of the table iterator
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// a_args, a_arguments, a_context, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start: GUESS(low) STANDIN; placeholder names
+// a_args, a_arguments, a_context, a_end, a_event, a_first, a_handle, a_last, a_lock, a_name, a_other, a_pauseAttempts, a_source, a_start, a_vm, a_wake, current, currentThread, first, handle, kScriptMemoryContext, last, occupied, start, ScriptMemoryScope, previous, lock, RegisteredHandles, unk000, unk010, next, entry, startTime, desiredWakeTime, EarlierVMSinks, unk008, unk130, unk218, unk76C, vm: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
@@ -129,7 +129,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
-    // noexcept: non-throwing operation matching the target signature
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw; the compared function has no terminate state or unwind step for this call.
     void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;
 
     void Unlock()

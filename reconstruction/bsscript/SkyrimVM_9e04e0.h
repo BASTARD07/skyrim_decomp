@@ -1,12 +1,12 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSSpinLock.h).
 // Code origin: original reconstruction with the labelled declarations below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, TESUniqueIDChangeEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::handlePolicy, SkyrimVM::objectBindPolicy, SkyrimVM::profiler, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, GetHandleForFormID: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, MoveBoundObjects, VMHandle, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, EmptyHandle, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, ScriptMemoryContext, g_memoryContext_tls_0x768, HandlePolicy, ObjectBindPolicy, VMProfiler, GetHandleForUniqueID, RegisterHandle, RecordHandle, MoveHandle, UpdateBinding, UpdateRegistration, RetainHandle, ReleaseHandle, UpdateEventPtr, UpdateEventList, FreeUpdateEvent, SlotNN, previous, refCount, handle, entry, entries, count, Find, kNotFound, Acquire, Release, At: GUESS(low)
-// BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// a_baseID, a_entry, a_event, a_formID, a_found, a_handle, a_index, a_lock, a_missing, a_new, a_object, a_old, a_other, a_size, a_uniqueID, baseID, data, found, i, incoming, index, kScriptMemoryContext, memoryContext, newHandle, newMissing, old, oldHandle, oldMissing: GUESS(low) STANDIN; placeholder names
+// BSSpinLock, Lock: from bscore/BSSpinLock.h, labelled there
+// a_baseID, a_entry, a_event, a_formID, a_found, a_handle, a_index, a_lock, a_missing, a_new, a_object, a_old, a_other, a_size, a_uniqueID, baseID, data, found, i, incoming, index, kScriptMemoryContext, memoryContext, newHandle, newMissing, old, oldHandle, oldMissing, lock, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk04, unk14, unk178, unk218, unk3A9, unk5A1, unk72C: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -177,7 +177,7 @@ struct UpdateDataEvent
     VMHandle handle;         // 10
 };
 
-// noexcept: non-throwing operation matching the target signature
+// noexcept: it only frees memory and is called from a destructor, like the standard deallocation functions.
 void FreeUpdateEvent(UpdateDataEvent* a_event, std::size_t a_size) noexcept;
 
 class UpdateEventPtr

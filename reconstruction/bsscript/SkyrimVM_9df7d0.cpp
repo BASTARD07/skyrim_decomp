@@ -3,6 +3,7 @@
 // 0x9df7d0 SkyrimVM::ProcessEvent
 // CI hash: 0x9df7d0 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESTopicInfoEvent@@PEAV?$BSTEventSource@UTESTopicInfoEvent@@@@@Z
 // Adapted bodies: none
+// vm: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9df7d0.h"
 
 // Runs the script fragment of a topic line and calls the finished callback when none was started.

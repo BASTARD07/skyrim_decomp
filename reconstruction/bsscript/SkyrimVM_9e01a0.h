@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSFixedString.h).
 // Code origin: original reconstruction with the labelled declarations below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
@@ -7,7 +7,7 @@
 // TESObjectREFR, TESTriggerEnterEvent, BSScript::SingleObjectRefrHandleArgument: EXE_RTTI
 // ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, target, activator, vm, previous, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_ptr, a_reference, a_rhs, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object: GUESS(low) STANDIN; placeholder names
+// a_args, a_arguments, a_event, a_filter, a_handle, a_name, a_object, a_ptr, a_reference, a_rhs, a_type, a_vm, handle, handlePolicy, kScriptMemoryContext, memoryContext, object, unk0C, ptr, unk000, unk01B, unk168: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names; labelled declarations through bscore/BSFixedString.h).
 // Code origin: original reconstruction.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Lock, userLogMapLock, userLogMap, SkyrimScript::Logger, logName, logPath: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,7 +7,7 @@
 // BSScript::ErrorLogger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // owningThread, lockCount, OpenUserLog, UserLogMap, UserLogEntry, Find, SetLog, HashLogName, name, logger, next, capacity, freeCount, sentinel, entries, state, tableState, InsertUserLog, IgnorePreviousUserLog, g_memoryManager, g_memoryManagerState, g_userLogDirectory, ScriptAllocationScope, allocationContext_tls_0x768: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// a_aligned, a_alignment, a_ch, a_hash, a_initState, a_lock, a_logger, a_mapData, a_name, a_path, a_pauseAttempts, a_previous, a_size, allocation, ch, entry, hash, opened, p, valid: GUESS(low) STANDIN; placeholder names
+// a_aligned, a_alignment, a_ch, a_hash, a_initState, a_lock, a_logger, a_mapData, a_name, a_path, a_pauseAttempts, a_previous, a_size, allocation, ch, entry, hash, opened, p, valid, unk08, unk00, unk14, unk20, unk0000: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,7 @@
 class BSSpinLock
 {
 public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw; the unwind data of the image has no state for this call.
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw; the compared function has no terminate state or unwind step for this call.
     void Lock(std::uint32_t a_pauseAttempts) noexcept;
 
     unsigned long owningThread;  // 00

@@ -1,12 +1,12 @@
-// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
+// Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information; labelled declarations through bscore/BSSpinLock.h).
 // Code origin: original reconstruction with the labelled declarations below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, BSScript::StatsEvent: EXE_RTTI
 // SkyrimVM::impl, SkyrimVM::debugInterface, SkyrimVM::logger, SkyrimVM::memoryPagePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, UpdateTasklets, SetOverstressed, IVMDebugInterface, DumpRunningStacksToLog, suspendedStacksCount, SimpleAllocMemoryPagePolicy, ignoreMemoryLimit, currentVMOverstressTimeLock, currentVMOverstressTime, lastVMStackDumpTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VMInterfacePrefix, prefixInterfaces, SpinLockGuard, Unlock, Logger, PostMessage, ReadClockMilliseconds, DumpOverstressedStacks, g_stackDumpTimeoutScale, g_stackDumpTimeoutMilliseconds, GetVMTime, FreezeScripts, IsFrozen, Update, SlotNN: GUESS(low)
-// BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// a_budget, a_event, a_freeze, a_lock, a_set, a_severity, a_text, kDumpIntervalMilliseconds, kOverstressGraceMilliseconds, kSuspendedStackLimit, now, shouldDump, started, timedOut, timeout: GUESS(low) STANDIN; placeholder names
+// BSSpinLock, Lock: from bscore/BSSpinLock.h, labelled there
+// a_budget, a_event, a_freeze, a_lock, a_set, a_severity, a_text, kDumpIntervalMilliseconds, kOverstressGraceMilliseconds, kSuspendedStackLimit, now, shouldDump, started, timedOut, timeout, lock, unk00, unk15, unk1B0, unk218, unk250, unk289: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
