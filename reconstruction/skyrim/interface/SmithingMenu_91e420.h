@@ -8,7 +8,7 @@
 // g_closeMenuName196f4b0, g_startMouseRotationName196f4e8, Obj905d10::Function905d10, g_stopMouseRotationName196f500, Function905d20: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
 // FxDelegateHandler: from skyrim/interface/IMenu.h, labelled there
-// CraftingSubMenus::SmithingMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_processor: GUESS(low)
 #pragma once
 
 #include "CallbackProcessor.h"

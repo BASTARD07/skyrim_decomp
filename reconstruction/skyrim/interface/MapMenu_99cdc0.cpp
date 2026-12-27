@@ -18,5 +18,5 @@ void MapMenu::Accept(CallbackProcessor* a_processor)
     a_processor->Process(g_currentLocationCallbackName1987318, Function99ba90);
     a_processor->Process(g_openJournalCallbackName1987330, Function99bab0);
     a_processor->Process(g_getMouseButtonForSetDestinationName1987348, Function99bac0);
-    localMapMenu.Accept(a_processor);
+    unk60.Accept(a_processor);
 }
