@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and one body from momusdigital/f4_decomp@ac7151ed; community headers and CrashLogger PDB names through GFxMovieRoot.h; the pinned image listing).
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
-// Labels: GFxMovieRoot_d4b5c0.h and GFxMovieRoot.h.
+// Labels: in this unit's header and in the header it includes.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_3_o2.cpp:643
 // Adapted bodies: GFxMovieRoot::IsFocused, from src/f4staging/f4blk_142100000_3_o2.cpp:643 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x58ef50 Element58f0e0::operator=
 // CI hash: 0x58ef50 ??4Element58f0e0@@QEAAAEAU0@AEBU0@@Z
-// Labels: BSTArray_58f0e0.h.
+// Labels: in this unit's header and in the header it includes.
 // Adapted bodies: none in this file; BSString::operator= is expanded from BSString_10d710.h, named there.
 #include "Element58f0e0_58ef50.h"
 

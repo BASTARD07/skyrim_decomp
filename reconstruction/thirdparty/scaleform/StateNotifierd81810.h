@@ -5,8 +5,9 @@
 // StateNotifierd81810::unk28, StateNotifierd81810::lockA, StateNotifierd81810::unk70, StateNotifierd81810::pendingA, StateNotifierd81810::unk80: GUESS(low) STANDIN
 // StateNotifierd81810::lockB, StateNotifierd81810::unkC0, StateNotifierd81810::state, StateNotifierd81810::unkDC, StateNotifierd81810::canceled: GUESS(low) STANDIN
 // SyncOwnerd81810, SyncOwnerd81810::unk00, SyncOwnerd81810::sync, SyncOwnerHolderd81810, SyncOwnerHolderd81810::unk00, SyncOwnerHolderd81810::target: GUESS(low) STANDIN
+// target: GUESS(low)
 // RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: declared in bscore/BSCriticalSection_5eec80.h
-// StateSyncd82720, StateLockHolderd82720, StateChangedd82720: declared in thirdparty/scaleform/LoadStateOwnerd82720.h
+// StateSyncd82720, StateLockHolderd82720: declared in thirdparty/scaleform/LoadStateOwnerd82720.h
 #pragma once
 
 #include <cstddef>
