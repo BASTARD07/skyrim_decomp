@@ -28,6 +28,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1a2050.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Early interior return, negated exterior bounds, a result flag, and named upper bounds."
+      ],
+      "still_differs": "The true return is shared at the end instead of at the interior test. The second coordinate loads late.",
+      "suspected_cause": "The optimizer may see separate bounds and coordinate helpers in the original.",
+      "best_similarity": 53.66,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
