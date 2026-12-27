@@ -7,6 +7,7 @@
 // BGSTalkingActivator::ReadFromFileStream_140212B20: CRASHLOGGER_PDB(59818@2026.10.24)
 // ByteOrder, Swap: from bscore/ByteOrder.h, labelled there
 // unknown30, unknownC8, unkD0, unk2E9: GUESS(low)
+// VNAM: GUESS(low), the subrecord code named in the comments of the .cpp: the four letters of the value it is compared with, first one lowest
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the three methods and the flag byte the body reads are declared
 // TESFile::GetCurrentSubRecordType, TESFile::ReadData, TESFile::SeekNextSubrecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectACTI::InitBase267200, TESObjectACTI::LoadChunk279900, SetInitialized: GUESS(low); member names read from the task symbol index
