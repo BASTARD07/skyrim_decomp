@@ -39,7 +39,7 @@ struct Variable {
     TypeInfo varType;
     Value value;
 
-    __forceinline explicit Variable(const TypeInfo& a_type) : varType(a_type) {  // inline constructor needed for exact member initialization codegen
+    inline explicit Variable(const TypeInfo& a_type) : varType(a_type) {
         value = Value{};
     }
     ~Variable();

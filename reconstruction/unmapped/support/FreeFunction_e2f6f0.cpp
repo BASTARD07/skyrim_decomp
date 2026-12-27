@@ -25,6 +25,6 @@ extern "C" void bs_resource_wait_and_process_e2f6f0(ResourceTask* task)
     if (task->m_refCounted != nullptr) {
         release_reference_counted(task->m_refCounted);
     }
-    release_resource_helper(task->m_helper);
+    release_resource_helper(&task->m_helper);
     g_resource_dispatcher->process(task->m_target);
 }

@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xff9230 clear_entries_range_b_ff9230
+// 0xff9230 BSCompoundFrustum::SetActivePlaneState
 // Adapted bodies: none
 #include "BSCompoundFrustum_ff9230.h"
 
 // Implements clear_entries_range_b_ff9230 matching the pinned binary behavior.
-// BSCompoundFrustum::SetActivePlaneState: GUESS(low)
 void BSCompoundFrustum::SetActivePlaneState(unsigned int* states)
 {
     int count = freePlane;

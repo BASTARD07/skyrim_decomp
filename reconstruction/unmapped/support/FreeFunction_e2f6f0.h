@@ -26,6 +26,10 @@ struct Dispatcher {
 
 extern Dispatcher* g_resource_dispatcher;
 
+struct ResourceHelper {
+    std::uint8_t unk00[0x40];
+};
+
 struct ResourceTask {
     void* m_target;
     std::uint32_t m_count;
@@ -36,7 +40,7 @@ struct ResourceTask {
     unsigned char m_reserved28[0x60];
     std::uint8_t m_flags;
     unsigned char m_reserved89[0x37];
-    unsigned char m_helper[0x40];
+    ResourceHelper m_helper;
     void* m_refCounted;
 };
 

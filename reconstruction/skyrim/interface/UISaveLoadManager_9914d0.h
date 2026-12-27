@@ -6,7 +6,11 @@
 #include <cstddef>
 #include <cstdint>
 
-// save_data_set_state_word_9914d0: GUESS(low)
+// BSFixedString, GFxValue, FxDelegateArgs, BGSSaveLoadManager, UISaveLoadManager, BSWin32SaveDataSystemUtility, save_data_set_state_word_9914d0: GUESS(low)
+struct BSFixedString {
+    const char* data;
+};
+
 class GFxValue {
 public:
     GFxValue& operator=(const GFxValue& a_rhs);
@@ -33,7 +37,7 @@ class BGSSaveLoadManager {
 public:
     void sub_140588740(const void* a_key);
     std::uint8_t gap00[0xD0];
-    std::uint8_t gapD0[0x8];
+    BSFixedString saveKey;
 };
 
 extern BGSSaveLoadManager* g_saveLoadManager3223e60;
@@ -48,7 +52,7 @@ class UISaveLoadManager {
 public:
     std::uint8_t head00[0x30];
     GFxValue entryList;
-    std::uint8_t menuName[0x8];
+    BSFixedString menuName;
     std::uint64_t unk50;
     std::uint64_t unk58;
     std::int8_t batchSize;
