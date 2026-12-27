@@ -76,7 +76,7 @@ public:
     virtual ~BSGameSound();                                   // 01
     virtual void Unk_02();                                    // 02
     virtual void Unk_03(bool a_arg1);                         // 03
-    virtual void Unk_04();                                    // 04
+    virtual std::uint32_t Unk_04();                           // 04, playback position (guess)
     virtual void Unk_05();                                    // 05
     virtual void Unk_06();                                    // 06
     virtual void Unk_07();                                    // 07
