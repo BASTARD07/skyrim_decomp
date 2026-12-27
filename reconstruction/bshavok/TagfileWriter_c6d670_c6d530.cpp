@@ -4,10 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // Recipe reason: Havok was built with the older compiler and without exception handling; the functions match only that way.
 // 0xc6d530 TagfileWriter_c6d670::WriteObjectNow
-// GetNumberOrDefault, a_map, a_key, a_default, a_object, resolved, slot, entry, dataClass, kObjectTag: GUESS(low)
 // CI hash: 0xc6d530 ?WriteObjectNow@TagfileWriter_c6d670@@QEAAXAEBVDataObject_c6d670@@@Z
 // Adapted bodies: none.
-#include "TagfileWriter_c6d530.h"
+#include "TagfileWriter_c6d670_c6d530.h"
 
 // The number a map of texts keeps for a key, or a_default when the map does not have the key.
 inline std::int32_t GetNumberOrDefault(hkCachedHashMap& a_map, const char* a_key, std::int32_t a_default)

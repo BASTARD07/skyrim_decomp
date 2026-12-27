@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through CombatNavmeshSearchT_85d510.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through CombatNavmeshSearchT_85d510.h, labelled there).
 // Code origin: explicit instantiation of the merged template CombatNavmeshSearchT of CombatNavmeshSearchT.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

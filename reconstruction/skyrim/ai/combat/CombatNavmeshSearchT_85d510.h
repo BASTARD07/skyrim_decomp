@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through skyrim/ai/combat/CombatPathingGoalPolicyFindTargetLocation.h, skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through skyrim/ai/combat/CombatPathingGoalPolicyFindTargetLocation.h, skyrim/ai/combat/CombatPathingGoalPolicy.h, skyrim/ai/combat/CombatNavmeshSearchT.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: CC0-1.0
-// Every name is declared and labelled in the included headers.
 // CombatPathingGoalPolicyFindTargetLocation: from skyrim/ai/combat/CombatPathingGoalPolicyFindTargetLocation.h, labelled there
 // BSFastNavmeshEdgeHandle, BSFastNavmeshTriLocation, CombatPathingSearchPolicyStandard: from skyrim/ai/combat/CombatPathingGoalPolicy.h, labelled there
+// CombatNavmeshSearchT: EXE_RTTI
+// AStarNode, AddNeighbor: from skyrim/ai/combat/CombatNavmeshSearchT.h, labelled there
 #pragma once
 
+#include "CombatNavmeshSearchT.h"
 #include "CombatPathingGoalPolicyFindTargetLocation.h"
 #include "CombatPathingGoalPolicy.h"

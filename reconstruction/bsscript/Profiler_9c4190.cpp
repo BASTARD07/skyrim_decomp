@@ -2,8 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; the body has the shape of the merged Profiler_9c42c0.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9c4190 SkyrimScript::Profiler::StackFramePushed
-// kText198c3b4: GUESS(low)
-// a_stackID, a_depth, a_self, a_script, a_state, a_function: GUESS(low)
 // CI hash: 0x9c4190 ?StackFramePushed@Profiler@SkyrimScript@@UEAAXIIAEBVVariable@BSScript@@AEBVPooledString@@11@Z
 // Adapted bodies: SkyrimScript::Profiler::StackFramePushed follows SkyrimScript::Profiler::StackFramePopQueued of bsscript/Profiler_9c42c0.cpp.
 #include "Profiler_9c4190.h"

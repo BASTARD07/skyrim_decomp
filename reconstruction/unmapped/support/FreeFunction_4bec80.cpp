@@ -3,9 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:15
-// a_array, a_index, a_left, a_right, a_functor, a_low, a_high, left, right, item, low, high, pivot, middle: GUESS(low)
 // CI hash: 0x4bec80 ?ArrayQuickSortRecursive@@YAXAEAUScrapIndexArray4bebd0@@AEBUArrayQuickSortFunctor@@II@Z
-// ArrayPartitionRecursive, Swap, At: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: ArrayQuickSortRecursive follows the function of that name in skyrim_shared/pathfinding/FreeFunction_11ddf30.cpp, and ArrayPartitionRecursive, Swap and At follow FreeFunction_4bebd0.cpp (from momusdigital/f4_decomp@ac7151ed, CC0-1.0).
 // 0x4bec80 ArrayQuickSortRecursive
 #include "FreeFunction_4bec80.h"

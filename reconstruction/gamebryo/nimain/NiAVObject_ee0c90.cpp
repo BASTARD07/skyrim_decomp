@@ -2,13 +2,10 @@
 // Code origin: adapted from NiAVObject_ee0bb0.cpp, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niavobject.cpp:1137
-// ranControllers, controller: GUESS(low)
 // CI hash: 0xee0c90 ?UpdateRigidDownwardPass@NiAVObject@@UEAAXAEAVNiUpdateData@@I@Z
-// SetDataFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Adapted bodies: NiAVObject::UpdateRigidDownwardPass and SetDataFlag follow NiAVObject_ee0bb0.cpp and NiAVObject_ee0bb0.h (from momusdigital/fnv_decomp@2b07cb3e, CC0-1.0).
 // 0xee0c90 NiAVObject::UpdateRigidDownwardPass
 // NiAVObject::UpdateRigidDownwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_data, a_mask, a_on, kRunControllers, kSkipWorldDataBit, kSelectiveUpdateTransformsBit, kSelectiveUpdateControllerBit: GUESS(low)
 #include "NiAVObject_ee0c90.h"
 
 // Sets or clears the bits of a mask in the pass data.
