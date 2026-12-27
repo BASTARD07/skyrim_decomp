@@ -13,7 +13,7 @@
 // a_other, a_value, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_position, a_swapSize, a_flags, a_text, a_file, a_buffer, a_baseline, a_uid: GUESS(low)
 // BGSPackageDataList::SaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of SaveGame, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:495 (CC0-1.0); the loop of GetByUID, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:476 (CC0-1.0)
+// Adapted bodies: the steps of SaveGame, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:495 (CC0-1.0); the loop of GetByUID, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_7_o2.cpp:476 (CC0-1.0); BSFixedString::c_str, treated as adapted, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:123 (MIT)
 #pragma once
 
 #include <cstdint>
