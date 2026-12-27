@@ -4,9 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xdf3e20 GFxLoaderImpl_df3e20::`scalar deleting destructor'
 // CI hash: 0xdf3e20 ??_GGFxLoaderImpl_df3e20@@UEAAPEAXI@Z
-// 0xdf3c4c GFxLoaderImpl_df3e20::dtor
-// CI hash: 0xdf3c4c ??_EGFxLoaderImpl_df3e20@@WBA@EAAPEAXI@Z
-// The destructor entry for the interface at offset 0x10 delegates to the deleting destructor above.
 // Adapted bodies: none.
 #include "GFxLoaderImpl_df3e20.h"
 
