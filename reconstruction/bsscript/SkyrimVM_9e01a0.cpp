@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB layout; CrashLogger PDB names; the executable's run-time type information).
-// Code origin: original reconstruction from the pinned image listing; SendAndRelayEvent is like the community function named below
+// Code origin: adapted; SendAndRelayEvent follows the community function named below, the rest is written from the pinned image listing
 // 0x9e01a0 SkyrimVM::ProcessEvent
 // CI hash: 0x9e01a0 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESTriggerEnterEvent@@PEAV?$BSTEventSource@UTESTriggerEnterEvent@@@@@Z
-// Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
+// Adapted bodies: SkyrimVM::SendAndRelayEvent, from CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // args, eventName: GUESS(low) STANDIN; placeholder names
 #include "SkyrimVM_9e01a0.h"

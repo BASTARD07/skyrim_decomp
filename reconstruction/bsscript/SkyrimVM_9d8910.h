@@ -18,7 +18,7 @@
 class BSSpinLock
 {
 public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw; the compared function has no terminate state or unwind step for this call.
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw.
     void Lock(std::uint32_t a_pauseAttempts) noexcept;
 
     unsigned long owningThread;  // 00
