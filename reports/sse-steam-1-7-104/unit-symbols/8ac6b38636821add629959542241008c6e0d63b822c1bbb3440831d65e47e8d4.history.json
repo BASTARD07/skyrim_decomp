@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ac6b38636821add629959542241008c6e0d63b822c1bbb3440831d65e47e8d4.json",
+  "versions": [
+    {
+      "sha256": "8ac6b38636821add629959542241008c6e0d63b822c1bbb3440831d65e47e8d4",
+      "base": null,
+      "added": [
+        "?Find@Table1173b50@@QEBA_NAEBIAEAUValue1173b50@@@Z",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z"
+      ]
+    }
+  ]
+}

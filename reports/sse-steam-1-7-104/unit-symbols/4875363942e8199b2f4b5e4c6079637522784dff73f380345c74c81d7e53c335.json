@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$rotate@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UVectorElement11cb40@@@std@@@std@@@std@@@std@@YA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UVectorElement11cb40@@@std@@@std@@@0@V10@00@Z": {
+      "rva": 1317280,
+      "size": 155
+    },
+    "??$_Reverse_unchecked@PEAUVectorElement11cb40@@@std@@YAXQEAUVectorElement11cb40@@0@Z": {
+      "rva": 1320752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$rotate@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UVectorElement11cb40@@@std@@@std@@@std@@@std@@YA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UVectorElement11cb40@@@std@@@std@@@0@V10@00@Z",
+        "rva": "0x1419a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Reverse_unchecked@PEAUVectorElement11cb40@@@std@@YAXQEAUVectorElement11cb40@@0@Z",
+        "rva": "0x142730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
