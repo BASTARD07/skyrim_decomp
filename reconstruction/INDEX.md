@@ -45451,6 +45451,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/controls/PlayerControls_7ae130` | `PlayerControls::Function7ae130` (GUESS) | `sse-steam-1-7-104` / `0x7ae130` / 25 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ae130.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7ae150` | `PlayerControls::Function7ae150` (GUESS) | `sse-steam-1-7-104` / `0x7ae150` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ae150.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7ae170` | `PlayerControls::Function7ae170` (GUESS) | `sse-steam-1-7-104` / `0x7ae170` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ae170.json` | matched | full | - |
+| `skyrim/controls/PlayerControls_7ae190` | `PlayerControls::Function7ae190` (GUESS) | `sse-steam-1-7-104` / `0x7ae190` / 118 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ae190.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7ae210` | `PlayerControls::Function7ae210` (GUESS) | `sse-steam-1-7-104` / `0x7ae210` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ae210.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7ae280` | `PlayerControls::Function7ae280` (GUESS) | `sse-steam-1-7-104` / `0x7ae280` / 441 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ae280.json` | matched | full | - |
 | - | `Function7ae440` (GUESS) | `sse-steam-1-7-104` / `0x7ae440` / 1097 | - | - | mapped | - | - |
