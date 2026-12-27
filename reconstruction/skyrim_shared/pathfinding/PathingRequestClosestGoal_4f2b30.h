@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; community headers through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the public Fallout 4 sibling decompilation; community headers through the included header).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:265
@@ -6,7 +6,8 @@
 // BSTSmartPointer4f2b30, ScrapStorage4f2b30, ElementCount4f2b30, SolutionArray4f2b30, GoalArray4f2b30, InitialReserve, Free, Reserve, goals, object, heap, data, capacity, size, a_allocator, a_count, a_elementSize, a_index, a_other, a_request, a_solution, unk00, unk08, unk14, unk2C, unk88, unk11C: GUESS(low) STANDIN
 // IPathBuilderFactoryBase: EXE_RTTI STANDIN; as in AutoRegisterPathBuilderFactory_4fa260.h
 // ClosestGoalPathBuilderFactory4f2790: GUESS(low) STANDIN; the image's records name it as an instance of AutoRegisterPathBuilderFactory
-// BSPathingRequest::Slot01, refCount, StaticType, IsType, g_typeHash31ee920, g_typeName18def90, HashTextce2240, a_hash, a_text, a_seed, a_object, unk0C, unk04: GUESS(low)
+// BSPathingRequest::GetType: CRASHLOGGER_PDB(59818@2026.10.24)
+// refCount, StaticType, IsType, g_typeHash31ee920, g_typeName18def90, HashTextce2240, a_hash, a_text, a_seed, a_object, unk0C, unk04: GUESS(low)
 // IAllocatorFunctor, BSTArrayAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
 #pragma once
 
@@ -72,7 +73,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
 
-    virtual std::uint32_t Slot01() const;  // 01
+    virtual std::uint32_t GetType() const;  // 01
 
     void CopyTo(BSPathingRequest* a_other) const;  // callee at 0x11cbb10
 
@@ -211,7 +212,7 @@ public:
     static bool IsType(const BSPathingRequest* a_request)
     {
         const std::uint32_t type = StaticType();
-        return a_request->Slot01() == type;
+        return a_request->GetType() == type;
     }
 
     GoalArray4f2b30 goals;          // 100

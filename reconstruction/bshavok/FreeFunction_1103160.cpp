@@ -21,7 +21,7 @@ void Function1103160(PairArray1103160& a_pairs)
             if (a_pairs._data[i].second) {
                 a_pairs._data[i].second->RemoveReference();
             }
-            a_pairs.RemoveRange(i, 1);
+            a_pairs.DestroyAt(i);
         }
     }
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; community headers through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the merged AutoRegisterPathBuilderFactory_4fa260.h; the public Fallout 4 sibling decompilation; community headers through the included header).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
