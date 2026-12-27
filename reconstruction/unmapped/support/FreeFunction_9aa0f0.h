@@ -6,6 +6,7 @@
 // SettingT, data, f, b, g_defaultValue_18a6e54: from bsmain/SettingT.h and bsmain/SettingT_c3a80.h, labelled there
 // SubtitleManager, ShowDialogueSubtitles, ShowGeneralSubtitles, g_subtitleManager21a05b0: from skyrim/interface/SendUIMessage_98df90.h, labelled there
 // DisplayOption, kBrightness, kHUDOpacity, kActorFade, kItemFade, kObjectFade, kGrassFade, kShadowFade, kLightFade, kSpecularityFade, kTreeFade, kCrosshair, kDialogueSubtitles, kGeneralSubtitles, kDepthOfField: GUESS(low); guess: named after the options of the display page in the settings movie, in the order in which that page has them
+// GameplayOption, kInvertY, kLookSensitivity, kVibration, kGamepad, kGameplayOption4, kGameplayOption5, kDifficulty, kFloatingQuestMarkers, kSaveOnRest, kSaveOnWait, kSaveOnTravel, kSaveOnPause: GUESS(low); guess: named after the settings whose values 0x9a8f30 writes into the rows
 // fGamma_20d0340, fHUDOpacity_20bc818, fLODFadeOutMultActors_2077bf8, fLODFadeOutMultItems_2077c10, fLODFadeOutMultObjects_2077c28, fGrassStartFadeDistance_20793e0, bCrosshairEnabled_20bc8c0, fGammaMin_20bc7e8, fGammaMax_20bc800, fActorLODMin_20bc890, fActorLODMax_20bc8a8, fItemLODMin_20bc860, fItemLODMax_20bc878, fObjectLODMin_20bc830, fObjectLODMax_20bc848, fGrassMinStartFadeDistance_20793b0, fGrassMaxStartFadeDistance_20793c8: GUESS(low); each named after the text of the setting's name
 // g_dynamicDOFBlurMultiplier_34364e4: GUESS(low); 0x9ab260 writes it together with the setting of that name
 // g_defaultValue_18a6e50, g_defaultValue_18a6e58, g_defaultValue_18a6e5c, g_defaultValue_18a6e60, g_defaultValue_18a6e64, g_defaultValue_18a6e68, g_defaultValue_18a6e6c, g_defaultValue_18a6e70, g_defaultValue_18a6e74: GUESS(low); default values of the options, named by their addresses
@@ -41,6 +42,25 @@ enum DisplayOption
     kDialogueSubtitles = 24,
     kGeneralSubtitles = 25,
     kDepthOfField = 26
+};
+
+// The options of the gameplay page, which RequestGameplayOptions (FreeFunction_9a8f30.h) describes. The numbers are the
+// ones that the function writes into the rows.
+// guess: each is named after the setting whose value the row shows; 4 and 5 show no setting and keep their numbers.
+enum GameplayOption
+{
+    kInvertY = 0,
+    kLookSensitivity = 1,
+    kVibration = 2,
+    kGamepad = 3,
+    kGameplayOption4 = 4,
+    kGameplayOption5 = 5,
+    kDifficulty = 6,
+    kFloatingQuestMarkers = 7,
+    kSaveOnRest = 8,
+    kSaveOnWait = 9,
+    kSaveOnTravel = 10,
+    kSaveOnPause = 11
 };
 
 // The settings behind the options.
@@ -98,6 +118,7 @@ public:
     // Tells the movie the number of the option.
     // guess: 0x9ab260 gets it back when the player changes the option.
     void SetID(DisplayOption a_id) { Write(kText_1989920, a_id); }
+    void SetID(GameplayOption a_id) { Write(kText_1989920, a_id); }
 
     // Tells the movie where the option stands now.
     void SetValue(double a_number) { Write(kText_1978594, a_number); }
