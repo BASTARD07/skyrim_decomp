@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; AutoMemContext through the included bscore/AutoMemContext.h, which draws on FO4 PDB hints and sibling sources; the table constructor of unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Adapted bodies: Part_a4f440::Build follows FootIkTableCore::InitTable in unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h (this project, CC0-1.0); the table without entries for a count of zero is original
+// Adapted bodies: the constructor of Part_a4f440 follows FootIkTableCore::InitTable in unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h (this project, CC0-1.0); the table without entries for a count of zero is original
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// Ownera4f440, Ownera4f440::ReleaseHeldObject, Ownera4f440::kContext, Holder_a4f440, Holder_a4f440::GetSingleton, Holder_a4f440::Create, Holder_a4f440::unk00, Holder_a4f440::handlePolicy, Holder_a4f440::unk10, Holder_a4f440::part, Part_a4f440, Part_a4f440::Build, Part_a4f440::RoundUp, Part_a4f440::Callee_a54850, PartEntry_a4f440, PartMapHeader_a4f440, PartMap_a4f440, key, value, next, unk00, capacity, freeCount, goodCount, sentinel, unk18, entries, g_holder_3258ee8, g_holderStorage_325a200, g_tableSentinel_20bccb0: GUESS(low) STANDIN; Holder_a4f440 is a partial view, only what the code uses is declared
+// Ownera4f440, Ownera4f440::ReleaseHeldObject, Ownera4f440::kContext, Holder_a4f440, Holder_a4f440::GetSingleton, Holder_a4f440::Create, Holder_a4f440::unk00, Holder_a4f440::handlePolicy, Holder_a4f440::unk10, Holder_a4f440::part, Part_a4f440, Part_a4f440::kMaxDoublings, Part_a4f440::RoundUp, Part_a4f440::Callee_a54850, PartEntry_a4f440, PartMapHeader_a4f440, PartMap_a4f440, key, value, next, unk00, capacity, freeCount, goodCount, sentinel, unk18, entries, g_holder_3258ee8, g_holderStorage_325a200, g_tableSentinel_20bccb0: GUESS(low) STANDIN; Holder_a4f440 is a partial view, only what the code uses is declared
 // IObjectHandlePolicy: from bsscript/IVirtualMachine.h, labelled there (declared by name only)
 // context, a_count, size, triesLeft: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -34,27 +34,12 @@ struct PartEntry_a4f440
 class Part_a4f440
 {
 public:
-    // Builds a table with room for at least a_count entries.
-    explicit Part_a4f440(std::uint32_t a_count) { Build(a_count); }
+    // How often the size is doubled at most: up to the highest bit of the count.
+    static constexpr std::uint32_t kMaxDoublings = 31;
 
-    // Not reconstructed here; guess: tears down or releases the table.
-    void Callee_a54850();
-
-    // The first power of two that is not below a_count, at most the highest bit; zero stays zero.
-    static std::uint32_t RoundUp(std::uint32_t a_count)
-    {
-        if (a_count == 0) {
-            return 0;
-        }
-        std::uint32_t size = 1;
-        for (std::uint32_t triesLeft = 31; size < a_count && triesLeft != 0; --triesLeft) {
-            size *= 2;
-        }
-        return size;
-    }
-
-    // Takes the memory for the entries and marks each of them as free; a table for no entries takes none.
-    void Build(std::uint32_t a_count)
+    // Builds an empty table with room for at least a_count entries, a_count being the number of entries to make room
+    // for. It takes the memory for the entries and marks each of them as free; a table for no entries takes none.
+    explicit Part_a4f440(std::uint32_t a_count)
     {
         const std::uint32_t size = RoundUp(a_count);
         capacity = size;
@@ -70,6 +55,22 @@ public:
                 }
             }
         }
+    }
+
+    // Not reconstructed here; guess: tears down or releases the table.
+    void Callee_a54850();
+
+    // The first power of two that is not below a_count, at most the highest bit; zero stays zero.
+    static std::uint32_t RoundUp(std::uint32_t a_count)
+    {
+        if (a_count == 0) {
+            return 0;
+        }
+        std::uint32_t size = 1;
+        for (std::uint32_t triesLeft = kMaxDoublings; size < a_count && triesLeft != 0; --triesLeft) {
+            size *= 2;
+        }
+        return size;
     }
 
     std::uint32_t     unk00;      // 00

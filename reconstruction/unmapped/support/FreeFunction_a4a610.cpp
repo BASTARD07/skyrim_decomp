@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, FreeFunction_a45d70.h, FreeFunction_a45d80.h, FreeFunction_a45d90.h, FreeFunction_a5d6d0.h, FreeFunction_a5d6e0.h, FreeFunction_a5d730.h, ObjectReference_a45f90.h, PapyrusObjectReference_a446e0.h, FreeFunction_a44e20.h, Ownera4f440_a4f440.h, FreeFunction_a45810.h, FreeFunction_a45830.h, FreeFunction_a45850.h, FreeFunction_a45870.h, FreeFunction_a45ca0.h, FreeFunction_a49760.h, FreeFunction_a5d6a0.h, FreeFunction_a5d710.h: labelled there.
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations); NativeFunctionBase_a03c00.h, IVirtualMachine.h, FreeFunction_a45d70.h, FreeFunction_a45d80.h, FreeFunction_a45d90.h, FreeFunction_a5d6d0.h, FreeFunction_a5d6e0.h, FreeFunction_a5d730.h, ObjectReference_a45f90.h, PapyrusObjectReference_a446e0.h, FreeFunction_a44e20.h, Ownera4f440_a4f440.h, FreeFunction_a45810.h, FreeFunction_a45830.h, FreeFunction_a45850.h, FreeFunction_a45870.h, FreeFunction_a45ca0.h, FreeFunction_a49760.h, FreeFunction_a5d6a0.h, FreeFunction_a5d710.h, FreeFunction_a5d740.h, FreeFunction_a5d750.h, FreeFunction_a5d760.h, FreeFunction_a45bc0.h, FreeFunction_a46090.h, FreeFunction_a48140.h, FreeFunction_a45510.h, FreeFunction_a456f0.h, FreeFunction_a46020.h, FreeFunction_a46040.h, FreeFunction_a5d6b0.h, FreeFunction_a5d770.h, FreeFunction_a5d780.h: labelled there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the registration is an original reconstruction from the pinned image listing, on the community declarations named in the header and the shared header of the script-command lists; the three getters in the header are adapted from the units named in the Adapted bodies line.
 // 0xa4a610 RegisterObjectReferenceNatives
@@ -7,7 +7,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a4a610.h"
 
-// Binds 121 native functions and lets 9 of them run from tasklets.
+// Binds 121 native functions and lets 9 of them run from tasklets. Before that it keeps the handle policy of the script
+// machine in the holder, which is built at its first use.
 void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& a_vm)
 {
     using namespace BSScript;
@@ -33,14 +34,14 @@ void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& 
     a_vm->BindNativeMethod(new NativeFunction2<TESObjectREFR, void, Actor*, std::uint32_t>(kCreateDetectionEventName_184d458, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceCreateDetectionEvent_a451f0), a_vm));
     a_vm->BindNativeMethod(new NativeLatentFunction1<TESObjectREFR, void, float>(kDamageObjectName_184ef58, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceDamageObject_a45250), a_vm));
     a_vm->BindNativeMethod(new NativeLatentFunction0<TESObjectREFR, void>(kDeleteName_1b585e8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceDelete_a45360), a_vm));
-    a_vm->BindNativeMethod(new NativeLatentFunction1<TESObjectREFR, void, bool>(kDisableName_184cde0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceDisable_a45510), a_vm));
+    a_vm->BindNativeMethod(new NativeLatentFunction1<TESObjectREFR, void, bool>(kDisableName_184cde0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona45510), a_vm));
     a_vm->SetCallableFromTasklets2(kObjectReferenceScriptName_19abc68, kDisableName_184cde0, true);
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kDisableNoWaitName_19af850, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceDisableNoWait_a45540), a_vm));
     a_vm->SetCallableFromTasklets2(kObjectReferenceScriptName_19abc68, kDisableNoWaitName_19af850, true);
     a_vm->BindNativeMethod(new NativeLatentFunction2<TESObjectREFR, TESObjectREFR*, TESForm*, std::uint32_t>(kDropObjectName_19af860, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceDropObject_a45570), a_vm));
-    a_vm->BindNativeMethod(new NativeLatentFunction1<TESObjectREFR, void, bool>(kEnableName_184cdd8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceEnable_a456f0), a_vm));
+    a_vm->BindNativeMethod(new NativeLatentFunction1<TESObjectREFR, void, bool>(kEnableName_184cdd8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona456f0), a_vm));
     a_vm->SetCallableFromTasklets2(kObjectReferenceScriptName_19abc68, kEnableName_184cdd8, true);
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kEnableFastTravelName_184e640, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceEnableFastTravel_a45720), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kEnableFastTravelName_184e640, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(PapyrusObjectReference::EnableFastTravel), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kEnableNoWaitName_19af870, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceEnableNoWait_a457b0), a_vm));
     a_vm->SetCallableFromTasklets2(kObjectReferenceScriptName_19abc68, kEnableNoWaitName_19af870, true);
     a_vm->BindNativeMethod(new NativeLatentFunction0<TESObjectREFR, void>(kForceAddRagdollToWorldName_19af880, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceForceAddRagdollToWorld_a444e0), a_vm));
@@ -58,9 +59,9 @@ void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& 
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, BGSLocation*>(kGetCurrentLocationName_19af978, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetCurrentLocation_a5d690), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, BGSScene*>(kGetCurrentSceneName_19af990, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d6a0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, float, TESObjectREFR*>(kGetDistanceName_184cb08, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetDistance_a45b40), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, BGSLocation*>(kGetEditorLocationName_19af9a0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetEditorLocation_a5d6b0), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, BGSLocation*>(kGetEditorLocationName_19af9a0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d6b0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, TESFaction*>(kGetFactionOwnerName_19a7bb0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetFactionOwner_a45b90), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, float, TESObjectREFR*>(kGetHeadingAngleName_184d400, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetHeadingAngle_a45bc0), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, float, TESObjectREFR*>(kGetHeadingAngleName_184d400, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona45bc0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, float>(kGetHeightName_19af9b8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetHeight_a45df0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, std::uint32_t, TESForm*>(kGetItemCountName_184cf10, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona45ca0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, float>(kGetItemHealthPercentName_18515a0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceGetItemHealthPercent_a5d6c0), a_vm));
@@ -86,14 +87,14 @@ void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& 
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kIgnoreFriendlyHitsName_19afaa0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIgnoreFriendlyHits_a45f60), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, void>(kInterruptCastName_18511c8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(papyrus::ObjectReference::InterruptCast), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIs3DLoadedName_19afab8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIs3DLoaded_a45ff0), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, bool, TESObjectREFR*>(kIsActivateChildName_19afac8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsActivateChild_a46020), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsActivationBlockedName_19afad8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsActivationBlocked_a46040), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, bool, TESObjectREFR*>(kIsActivateChildName_19afac8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona46020), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsActivationBlockedName_19afad8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona46040), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsContainerEmptyName_19afaf0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsContainerEmpty_a46060), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsDeletedName_19afb08, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsDeleted_a5d740), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsDisabledName_19afb18, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsDisabled_a5d750), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, bool, bool>(kIsFurnitureInUseName_19afb28, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsFurnitureInUse_a46090), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsDeletedName_19afb08, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d740), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsDisabledName_19afb18, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d750), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, bool, bool>(kIsFurnitureInUseName_19afb28, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona46090), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<TESObjectREFR, bool, std::uint32_t, bool>(kIsFurnitureMarkerInUseName_19afb40, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsFurnitureMarkerInUse_a461f0), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsIgnoringFriendlyHitsName_19afb58, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsIgnoringFriendlyHits_a5d760), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsIgnoringFriendlyHitsName_19afb58, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d760), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsInDialogueWithPlayerName_184e300, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsInDialogueWithPlayer_a46240), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsLockBrokenName_19afb70, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsLockBroken_a462a0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, bool>(kIsLockedName_19afb80, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceIsLocked_a462d0), a_vm));
@@ -118,7 +119,7 @@ void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& 
     a_vm->BindNativeMethod(new NativeFunction0<TESObjectREFR, void>(kRemoveAllInventoryEventFiltersName_1993698, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceRemoveAllInventoryEventFilters_a48080), a_vm));
     a_vm->SetCallableFromTasklets2(kObjectReferenceScriptName_19abc68, kRemoveAllInventoryEventFiltersName_1993698, true);
     a_vm->BindNativeMethod(new NativeFunction3<TESObjectREFR, void, TESObjectREFR*, bool, bool>(kRemoveAllItemsName_184d9e0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceRemoveAllItems_a480d0), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, TESObjectREFR*>(kRemoveAllStolenItemsName_19afc88, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceRemoveAllStolenItems_a48140), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, TESObjectREFR*>(kRemoveAllStolenItemsName_19afc88, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona48140), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, bool, TESObjectREFR*>(kRemoveDependentAnimatedObjectReferenceName_19afca0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceRemoveDependentAnimatedObjectReference_a481a0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, TESForm*>(kRemoveInventoryEventFilterName_19936b8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceRemoveInventoryEventFilter_a482d0), a_vm));
     a_vm->SetCallableFromTasklets2(kObjectReferenceScriptName_19abc68, kRemoveInventoryEventFilterName_19936b8, true);
@@ -132,12 +133,12 @@ void RegisterObjectReferenceNatives(BSTSmartPointer<BSScript::IVirtualMachine>& 
     a_vm->BindNativeMethod(new NativeFunction2<TESObjectREFR, void, const BSFixedString&, bool>(kSetAnimationVariableBoolName_19afcd8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetAnimationVariableBool_a48ce0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<TESObjectREFR, void, const BSFixedString&, std::int32_t>(kSetAnimationVariableIntName_19afcf8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetAnimationVariableInt_a48da0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction2<TESObjectREFR, void, const BSFixedString&, float>(kSetAnimationVariableFloatName_19afd10, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetAnimationVariableFloat_a48e60), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kSetDestroyedName_184dc88, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetDestroyed_a5d770), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kSetDestroyedName_184dc88, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d770), a_vm));
     a_vm->BindNativeMethod(new NativeLatentFunction1<TESObjectREFR, void, float>(kSetScaleName_184eac8, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetScale_a49be0), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, TESFaction*>(kSetFactionOwnerName_19a7bf0, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetFactionOwner_a48f20), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, std::uint32_t>(kSetLockLevelName_19afd30, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(PapyrusObjectReference::SetLockLevel), a_vm));
     a_vm->BindNativeMethod(new NativeLatentFunction2<TESObjectREFR, void, std::uint32_t, bool>(kSetMotionTypeName_19afd40, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetMotionType_a491d0), a_vm));
-    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kSetNoFavorAllowedName_19afd50, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetNoFavorAllowed_a5d780), a_vm));
+    a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kSetNoFavorAllowedName_19afd50, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(Functiona5d780), a_vm));
     a_vm->BindNativeMethod(new NativeFunction1<TESObjectREFR, void, bool>(kSetOpenName_19afd68, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetOpen_a493d0), a_vm));
     a_vm->BindNativeMethod(new NativeLatentFunction3<TESObjectREFR, void, float, float, float>(kSetPositionName_19afd70, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceSetPosition_a49470), a_vm));
     a_vm->BindNativeMethod(new NativeFunction8<TESObjectREFR, void, float, float, float, float, float, float, float, float>(kTranslateToName_19afd80, kObjectReferenceScriptName_19abc68, reinterpret_cast<void*>(ObjectReferenceTranslateTo_a49780), a_vm));

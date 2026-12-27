@@ -83,7 +83,8 @@ namespace BSScript
 
 namespace BSScript
 {
-    // Switches the memory context of the thread and puts the former one back at the end of the scope.
+    // A scope for any memory context: while it lives, the allocations of the thread are made in that context; at its end
+    // the former context is in force again.
     class MemoryContextScope_a03c00
     {
     public:
@@ -104,7 +105,8 @@ namespace BSScript
         std::uint32_t previous;  // 00
     };
 
-    // The scope the native functions are registered in.
+    // The memory scope of the script system. The registration of the native functions of a script class opens one, so that
+    // what it creates is allocated in the context it names.
     class NativeMemoryContext : public MemoryContextScope_a03c00
     {
     public:
