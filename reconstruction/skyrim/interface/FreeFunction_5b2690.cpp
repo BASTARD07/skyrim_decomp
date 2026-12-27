@@ -1,7 +1,7 @@
-// Source exposure: mixed (the executable's run-time type information and strings; community declarations through bsscaleform/GFxValue.h; the pinned image listing).
-// Code origin: written from the pinned image listing; Function5b2690 is the model, and Function5b2820, Function5b29b0 and Function5b2b40 repeat its body for other requests.
-// Adapted bodies: Function5b2820, Function5b29b0 and Function5b2b40, after Function5b2690 of this unit.
+// Source exposure: mixed (the executable's run-time type information and strings; community declarations through bsscaleform/GFxValue.h and unmapped/support/BNETRequester_5f8e60.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: written from the pinned image listing over the script value of bsscaleform/GFxValue.h; Function5b2690 is the model, and Function5b2820, Function5b29b0 and Function5b2b40 repeat its body for other requests.
+// Adapted bodies: Function5b2820, Function5b29b0 and Function5b2b40, after Function5b2690 of this unit.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5b2690 Function5b2690
 // CI hash: 0x5b2690 ?Function5b2690@@YAXAEAVGFxValue@@@Z

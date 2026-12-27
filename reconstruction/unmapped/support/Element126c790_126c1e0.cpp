@@ -1,7 +1,7 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; Element12ea460.h, Element13f49d0.h, Element13f6cf0.h, Element144a1d0.h, Element1477010.h and GrowthAllocator.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template; the vector of 0x126c1e0 is the model and the other seven are the same template for other items.
 // Adapted bodies: none; the eight copy constructors are instantiations of the standard header template.
-// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x126c1e0 std::vector<Element144a1d0, GrowthAllocator<Element144a1d0>>::vector
 // CI hash: 0x126c1e0 ??0?$vector@UElement144a1d0@@V?$GrowthAllocator@UElement144a1d0@@@@@std@@QEAA@AEBV01@@Z

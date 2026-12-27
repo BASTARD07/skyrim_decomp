@@ -1,7 +1,7 @@
 // Source exposure: mixed (the image's RTTI and strings; community declarations and CrashLogger PDB names through skyrim/interface/IMenu.h, FxDelegateArgs_924f20.h, GFxValue_918c30.h and unmapped/support/Inventory3DManager_93d7b0.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing; Function901a30 is the model, and Function911ac0, Function92fd90 and Function944b60 repeat its body for other menus.
 // Adapted bodies: Function911ac0, Function92fd90 and Function944b60, after Function901a30 of this unit.
-// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x901a30 Function901a30
 // CI hash: 0x901a30 ?Function901a30@@YAXAEBVFxDelegateArgs@@@Z
