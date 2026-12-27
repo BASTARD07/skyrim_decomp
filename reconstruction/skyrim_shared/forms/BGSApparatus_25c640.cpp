@@ -27,7 +27,7 @@ constexpr std::int32_t kYNAM = 0x4D414E59;  // four letters, first one lowest
 constexpr std::int32_t kZNAM = 0x4D414E5A;  // four letters, first one lowest
 
 // Reads the apparatus subrecords: editor ID, scripts, bounds, name, model and texture swaps,
-// icons, destruction data, pick-up and put-down sounds, value and weight data, quality and description.
+// icons, destruction data, pick-up and put-down sounds, quality and description. The DATA subrecord is left to LoadData.
 bool BGSApparatus::Load(TESFile* a_mod)
 {
     PrepareLoad(*a_mod);
