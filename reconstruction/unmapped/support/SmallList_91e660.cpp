@@ -1,10 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through List6b7650.h, the sources those headers name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x91e660 SmallList::Add
 // CI hash: 0x91e660 ?Add@?$List6b7650@IV?$SmallStorage6b7650@$0BA@@@@@QEAAIAEBI@Z
-// Labels: SmallList_91e660.h.
 // Adapted bodies: none
 #include "SmallList_91e660.h"
 

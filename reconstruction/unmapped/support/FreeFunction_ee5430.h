@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTArray_ce0a20.h, the sources those headers name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// BSTArray, BSScrapArrayAllocator: declared and labelled in the included BSTArray_ce0a20.h
 // t_array_ee5430, AddToThreadArray_ee5430, a_unused, a_value: GUESS(low) STANDIN
+// Add, BSScrapArrayAllocator, BSTArray: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include "../../bscore/BSTArray_ce0a20.h"

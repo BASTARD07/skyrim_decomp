@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTArray_ce0a20.h, the sources those headers name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// BSTArray, BSTSmallArrayHeapAllocator: declared and labelled in the included BSTArray_ce0a20.h
-// Element82bd20, unk00, unk08: GUESS(low) STANDIN; the element type is not known
+// Element82bd20, unk00, unk08, a_other: GUESS(low) STANDIN; the element type is not known
+// BSTArray, BSTSmallArrayHeapAllocator, InsertAt: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include "BSTArray_ce0a20.h"

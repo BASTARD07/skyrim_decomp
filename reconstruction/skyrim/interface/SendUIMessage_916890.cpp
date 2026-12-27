@@ -1,10 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community headers (CommonLibSSE-NG) and the other names of the shared headers SendUIMessage_98df90.h and UIMessageQueue.h, labelled there).
+// Source exposure: mixed (the pinned image listing; through SendUIMessage_98df90.h, Obj17a58d0.h, the sources those headers name).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x916890 Function916890
 // CI hash: 0x916890 ?Function916890@@YAXPEAXPEBD@Z
-// Labels: SendUIMessage_916890.h.
 // Adapted bodies: none
 #include "SendUIMessage_916890.h"
 

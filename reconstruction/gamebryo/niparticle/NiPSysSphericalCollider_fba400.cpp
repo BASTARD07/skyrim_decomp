@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through AutoMemContext.h, MemoryManager.h, NiPSysSphericalCollider_fba4c0.h, the sources those headers name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,7 +6,6 @@
 // 0xfbae50 NiPSysSphericalCollider::CreateObject
 // CI hash: 0xfba400 ?CreateDefault@NiPSysSphericalCollider@@SAPEAV1@XZ
 // CI hash: 0xfbae50 ?CreateObject@NiPSysSphericalCollider@@SAPEAV1@XZ
-// Labels: NiPSysSphericalCollider_fba400.h.
 // Adapted bodies: none
 #include "NiPSysSphericalCollider_fba400.h"
 

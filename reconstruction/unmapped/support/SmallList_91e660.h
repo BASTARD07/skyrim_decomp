@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through List6b7650.h, the sources those headers name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// List6b7650, SmallStorage6b7650: declared and labelled in the included List6b7650.h
-// SmallList, SmallListBase91e660, kInPlaceBytes91e660: GUESS(low) STANDIN
+// SmallList, SmallListBase91e660, kInPlaceBytes91e660, a_value: GUESS(low) STANDIN
+// Add, List6b7650, SmallStorage6b7650: from unmapped/support/List6b7650.h, labelled there
 #pragma once
 
 #include <cstdint>

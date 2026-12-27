@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through MemoryManager.h, the sources that header names).
+// Source exposure: mixed (the pinned image listing; through GameAllocation_10ec50.h, the sources those headers name).
 // Code origin: original; explicit instantiation of the compiler's standard header template
 // SPDX-License-Identifier: CC0-1.0
 // 0x13ac50 std::basic_stringstream<char>::`scalar deleting destructor'

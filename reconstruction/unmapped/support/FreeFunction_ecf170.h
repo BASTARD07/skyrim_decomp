@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_ecf090.h, the sources those headers name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// ArchiveSearch_ecf090, ExtensionIndex_ecf090, ExtensionTable_ecf090, g_extensionTable331b540, FindIndex_ed2250, t_lastIndex, t_lastExtension, BSResource, ID_ed3e80: declared and labelled in the included FreeFunction_ecf090.h
 // LookUp_ecd7b0, FindFile_ecf170, a_index, a_id, a_stream, a_path, a_extension, index, id, search: GUESS(low)
+// ArchiveSearch_ecf090, ExtensionIndex_ecf090, Find, FindIndex_ed2250, g_extensionTable331b540: from unmapped/support/FreeFunction_ecf090.h, labelled there
+// ExtensionTable_ecf090, t_lastIndex, t_lastExtension, BSResource, ID_ed3e80: declared and labelled in the included headers
 #pragma once
 
 #include "FreeFunction_ecf090.h"
