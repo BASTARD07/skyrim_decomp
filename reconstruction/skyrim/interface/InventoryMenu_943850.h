@@ -10,8 +10,8 @@
 // Obj943ed0::Function943ed0, Obj943ed0: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound, g_updateItem3DName196f488, g_requestItemCardInfoName196f498, g_closeMenuName196f4b0, g_quantitySliderOpenName196f528, g_startMouseRotationName196f4e8, Obj905d10::Function905d10, g_stopMouseRotationName196f500, Function905d20, g_zoomItemModelName196f518, g_checkForMouseEquipName1971b30: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
-// a_processor: GUESS(low)
+// IMenu: from skyrim/interface/IMenu.h, labelled there
+// InventoryMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 

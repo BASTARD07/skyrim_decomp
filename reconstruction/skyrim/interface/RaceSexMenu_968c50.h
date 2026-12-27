@@ -7,8 +7,8 @@
 // Function969360, Function969430, Function969af0, Function969b80, Function969c10, Function969ca0, Function96a120, Function96a1e0, Function96a320, Function96a390, Function96a400: GUESS(low) STANDIN; the merged headers of these addresses declare them over other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
-// a_processor: GUESS(low)
+// IMenu: from skyrim/interface/IMenu.h, labelled there
+// RaceSexMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 

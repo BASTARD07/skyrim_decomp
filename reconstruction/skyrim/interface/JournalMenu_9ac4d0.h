@@ -10,10 +10,10 @@
 // g_playSoundName184ce08, MessageBoxMenu::PlayMenuSound, g_closeMenuName196f4b0: from skyrim/interface/ContainerMenu_910e90.h, labelled there
 // g_myLogName19769f0: from skyrim/interface/MainMenu_958690.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
+// IMenu: from skyrim/interface/IMenu.h, labelled there
 // BSWin32SystemUtility, BSWin32SystemUtility::Function1598ef0: from bsinput/BSWin32GamerProfile_d02b10.h, labelled there
 // ReturnLeaf1599440::Invoke: from unmapped/leaves/ReturnLeaf1599440.h, labelled there
-// a_processor: GUESS(low)
+// JournalMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 

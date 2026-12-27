@@ -9,8 +9,8 @@
 // ContainerMenu::OnQuantitySliderOpen, Obj905d10::Function905d10, Obj905d10: GUESS(low) STANDIN; partial views under the names of the merged headers, which declare these functions with other parameters; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // MessageBoxMenu, MessageBoxMenu::PlayMenuSound: from skyrim/interface/MessageBoxMenu_991e00.h, labelled there
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
-// a_processor: GUESS(low)
+// IMenu: from skyrim/interface/IMenu.h, labelled there
+// ContainerMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: the registering function follows SleepWaitMenu::Accept.
 #pragma once
 
