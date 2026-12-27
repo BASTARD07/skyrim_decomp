@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, sibling sources and solved units through skyrim_shared/forms/TESObjectBOOK_280760.h, TESBoundObject_3c8410.h, TESForm_262b20.h, TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations, CrashLogger PDB names, sibling sources and solved units through skyrim_shared/forms/TESObjectBOOK_280760.h, TESBoundObject_3c8410.h, TESForm_262b20.h, TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x27b750 (skyrim_shared/forms/TESObjectANIO_27b750.cpp)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
