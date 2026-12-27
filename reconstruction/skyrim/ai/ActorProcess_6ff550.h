@@ -99,8 +99,10 @@ public:
         }
     }
     NiPointer(const NiPointer& a_other) :
-        ptr(Acquire(a_other.ptr))
+        ptr(a_other.ptr)
     {
+        // NOTE: original stores the pointer first and then stores what Acquire hands back.
+        ptr = Acquire(ptr);
     }
     // Lets go of the held object.
     ~NiPointer()
