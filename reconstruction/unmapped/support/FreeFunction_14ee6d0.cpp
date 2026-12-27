@@ -1,4 +1,4 @@
-// Source exposure: mixed (this project's unit for 0x14ee060; unmapped/support/FreeFunction_14ee870.h, labelled there; the pinned image listing).
+// Source exposure: mixed (this project's unit for 0x14ee060; unmapped/support/FreeFunction_1554fe0.h, labelled there; the pinned image listing).
 // Code origin: original, from the pinned image listing; the form follows FreeFunction_14ee060.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in the unit's header.
@@ -16,8 +16,9 @@ void Function14ee6d0(EffectManager_14ee060* a_self, std::uint32_t a_effectIndex,
     ImageSpaceTexture_14ee060 texA;
     ImageSpaceTexture_14ee060 texB;
     ImageSpaceTexture_14ee060 texC;
-    Function1554fe0(&texA, a_sourceA);
-    Function1554fe0(&texB, a_sourceB);
+    // The texture handle begins with the reference and the two numbers of the slot that the setter takes.
+    Function1554fe0(reinterpret_cast<TextureSlot1554fe0*>(&texA), a_sourceA);
+    Function1554fe0(reinterpret_cast<TextureSlot1554fe0*>(&texB), a_sourceB);
     texC.Init_1554f40(a_texIdC);
     if (effect) {
         effect->SetTexture_1554640(0u, &texC, 0u);

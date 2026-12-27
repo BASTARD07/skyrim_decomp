@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; this project's unmapped/support/FreeFunction_610d20.h).
 // Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry, EnchantmentEntry, CreateEffectFunctor, BSTEventSink, TESFurnitureEvent: EXE_RTTI STANDIN; only the members the compared code uses are named; the two menus are declared again because skyrim/interface/CraftingSubMenu_917de0.h gives them no virtual functions and no members after the selections, and its movie class clashes with the one that the callback arguments need

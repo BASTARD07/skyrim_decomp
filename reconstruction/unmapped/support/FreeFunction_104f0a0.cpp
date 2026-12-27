@@ -8,7 +8,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_104f0a0.h"
 
-// Adds all queued physics items of a_self to its world under TLS and write-lock guards, then empties the queue.
+// Under a TLS and a write-lock guard, adds each queued item that has no world yet and whose bodies are set up to the world, releases every queued item and empties the queue.
 void Function104f0a0(Self_104e760* a_self)
 {
     TlsScopeGuard_104e760 tlsGuard(0x32);
@@ -17,6 +17,7 @@ void Function104f0a0(Self_104e760* a_self)
     if (initialCount == 0 || a_self->countC6F4 != 0) {
         return;
     }
+    // NOTE: original stores 200 also when the count already is 200.
     if (initialCount >= 200) {
         a_self->countC6EC = 200;
     }

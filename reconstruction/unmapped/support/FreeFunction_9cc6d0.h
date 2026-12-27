@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; this project's unmapped/support/FreeFunction_14ccc00.cpp and its header).
 // Code origin: adapted from unmapped/support/FreeFunction_14ccc00.cpp; offsets and the release from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function9cc6d0, Item_9cc6d0, ItemData_9cc6d0, ItemPtr_9cc6d0, Entry_9cc6d0, ScatterTable_9cc6d0, HashKey_ce2570: GUESS(low)

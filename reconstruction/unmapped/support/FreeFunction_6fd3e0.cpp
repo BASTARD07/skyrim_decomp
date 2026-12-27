@@ -8,7 +8,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_6fd3e0.h"
 
-// Sends a package event for the actor, starts any package idle, speaks a package topic and updates the actor's cached values.
+// Sends a package event for the actor, starts any package idle, speaks a package topic and, with an actor, calls Function692580 on it.
 void Function6fd3e0(AIProcess_6fd590* a_process, Actor_6fd590* a_actor, Package_6fd590* a_package)
 {
     if (a_package) {

@@ -16,7 +16,8 @@ void RenderEffect_14ee870(EffectManager_14ee060* a_self, ImageSpaceEffect_14ee06
     AutoMemContext context(0x21u);
     ImageSpaceTexture_14ee060 texA;
     ImageSpaceTexture_14ee060 texB;
-    Function1554fe0(&texA, a_sourceA);
+    // The texture handle begins with the reference and the two numbers of the slot that the setter takes.
+    Function1554fe0(reinterpret_cast<TextureSlot1554fe0*>(&texA), a_sourceA);
     texB.Init_1554f40(a_texIdB);
     if (a_effect) {
         a_effect->SetTexture_1554640(0u, &texB, 0u);
