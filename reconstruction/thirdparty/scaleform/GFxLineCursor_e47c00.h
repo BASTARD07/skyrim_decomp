@@ -28,7 +28,7 @@ namespace Scaleform
                 std::uint64_t                  ParaLength;                     // 38
             };
 
-            // A cursor with the members of the GFxLineCursor in GFxLineCursor_e47e10.h, whose characters are held as ScriptBinding_e47b20<1>.
+            // A cursor like the accepted one, whose characters are held as ScriptBinding_e47b20<1>.
             class GFxLineCursor_e47c00
             {
             public:

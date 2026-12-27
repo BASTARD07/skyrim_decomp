@@ -5,7 +5,6 @@
 // 0x10ab8a0 hkpCompressedMeshShape::Chunk::operator=
 // CI hash: 0x10ab8a0 ??4Chunk@hkpCompressedMeshShape@@QEAAAEAV01@AEBV01@@Z
 // Adapted bodies: none.
-// hkpCompressedMeshShape, Chunk, operator=, a_rhs, offset, vertices, indices, stripLengths, weldingInfo, materialInfo, reference, transformIndex: from bshavok/hkpCompressedMeshShape_10d0940.h, labelled there
 // HavokArrayCopy: from bshavok/HavokArrayCopy.h, labelled there
 #include "hkpCompressedMeshShape_10ab8a0.h"
 

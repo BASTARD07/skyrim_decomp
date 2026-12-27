@@ -6,7 +6,6 @@
 // 0xadc3d0 ValueListsadc3d0::Assign
 // CI hash: 0xadc3d0 ?Assign@ValueListsadc3d0@@QEAAXAEBV1@@Z
 // Adapted bodies: none.
-// ValueListsadc3d0, Assign, words, quads, a_other: from ValueListsadc3d0.h, labelled there
 #include "ValueListsadc3d0.h"
 
 // Assigns both lists from another object.

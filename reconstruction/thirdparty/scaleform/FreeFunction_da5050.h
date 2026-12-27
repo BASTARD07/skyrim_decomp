@@ -8,8 +8,8 @@
 
 #include "GASFnCall_d0c840.h"
 
-// The names of the eight members. GASColorTransformProto_da4830.h declares them too; its script classes and those of
-// GASFnCall_d0c840.h cannot be included together.
+// The names of the eight members. The accepted unit of the color transform prototype declares them too, among script
+// classes that cannot be included together with the ones used here.
 extern const char g_text1a31680[14];
 extern const char g_text1a31690[16];
 extern const char g_text1a316a0[15];
