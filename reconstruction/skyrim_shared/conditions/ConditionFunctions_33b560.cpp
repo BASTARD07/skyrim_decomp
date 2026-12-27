@@ -14,7 +14,6 @@ bool ConditionFunctions::GetCurrentShoutVariation(TESObjectREFR* a_thisObj, void
     Actor* const actor = a_thisObj ? a_thisObj->AsActor() : nullptr;
     // BUG: original uses the actor without testing it, although it is null when the reference is missing or not an actor.
     if (actor->currentProcess) {
-        // NOTE: original converts the variation through float before widening it to double.
         a_result = static_cast<float>(actor->currentProcess->Function700080());
     }
     if (Script_tls_0x600) {

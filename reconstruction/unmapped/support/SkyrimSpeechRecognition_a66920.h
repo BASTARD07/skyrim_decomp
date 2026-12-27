@@ -4,7 +4,7 @@
 // SkyrimSpeechRecognition, BSTEventSink, SpeechRecognitionEvents, DeviceConnected, DeviceReady, Interference, Recognition, MenuOpenCloseEvent: EXE_RTTI
 // BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI
 // SkyrimSpeechRecognition::SkyrimSpeechRecognition: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSingletonSDMBase::instance, SkyrimSpeechRecognition::field29, field2C, field30, field38: GUESS(low)
+// BSTSingletonSDMBase::instance, BSTSingletonSDMBase::SetInstance, a_self, SkyrimSpeechRecognition::field29, field2C, field30, field38: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,17 +43,19 @@ struct BSTSingletonSDMBase : public BSTSDMTraits<class SkyrimSpeechRecognition, 
 {
     static Traits* instance;
 
-    BSTSingletonSDMBase()
+    // Records the singleton, or clears the record when there is none.
+    static void SetInstance(BSTSingletonSDMBase* a_self)
     {
-        // NOTE: original tests this for null here, although an object under construction never is.
-        if (this)
-        {
-            instance = static_cast<Traits*>(this);
-        }
-        else
-        {
+        if (a_self) {
+            instance = static_cast<Traits*>(a_self);
+        } else {
             instance = nullptr;
         }
+    }
+
+    BSTSingletonSDMBase()
+    {
+        SetInstance(this);
     }
 };
 

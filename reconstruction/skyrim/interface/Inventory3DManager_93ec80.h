@@ -7,6 +7,7 @@
 // TESForm, formType, FormType, ExtraDataList, TESObjectREFR, tempRef, originalExtra, UpdateItem3D, SetOriginal, SetCount: GUESS(low); stand-in views of engine types
 // unk00, itemBase, modelObj, unknown18, unk04, loadedModels, unk150, a_count, a_original, a_model, a_form, a_extra: GUESS(low)
 // FormType::MagicEffect, FormType::Spell, FormType::Shout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetExtraCount, a_list: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -45,6 +46,15 @@ public:
     ExtraDataList extraList;  // 70
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "the extra data list sits at 0x70");
+
+// Sets the stack count kept in a list; callers that reach the list through a pointer may have none, and then there is
+// nothing to count.
+inline void SetExtraCount(ExtraDataList* a_list, std::uint16_t a_count)
+{
+    if (a_list) {
+        a_list->SetCount(a_count);
+    }
+}
 
 struct ModelNode
 {

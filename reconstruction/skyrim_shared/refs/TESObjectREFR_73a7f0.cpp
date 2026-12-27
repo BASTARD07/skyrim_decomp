@@ -13,7 +13,6 @@ float TESObjectREFR::Function73a7f0()
     if (inventory) {
         WornItemVisitor visitor(g_wornParamA, g_wornParamB);
         inventory->VisitWorn(visitor);
-        // NOTE: original clears the total as an integer (totalBits) and reads it back as a float.
         float value = visitor.total;
         return value < g_wornMaxCap ? value : g_wornMaxCap;
     }

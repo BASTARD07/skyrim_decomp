@@ -28,10 +28,6 @@ void Inventory3DManager::Function93ec80(TESForm* a_form, ExtraDataList* a_extra)
         }
         tempRef->UpdateItem3D(model, a_form, a_extra ? a_extra : &originalExtra);
         originalExtra.SetOriginal(true);
-        ExtraDataList* extraList = &tempRef->extraList;
-        // NOTE: original tests the address of the member extraList, which cannot be null.
-        if (extraList) {
-            extraList->SetCount(100);
-        }
+        SetExtraCount(&tempRef->extraList, 100);
     }
 }
