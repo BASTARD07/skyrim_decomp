@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Obj20c320, Node20c320, Queue20c320, Obj20c320::Push, a_node: GUESS(low)
-// Node20c320::unk00, Node20c320::unk08, Node20c320::ctrl, Node20c320::args, a_new, a_old, Node20c320::next, Queue20c320::lock, Queue20c320::head, Queue20c320::tail, Queue20c320::Lock, Queue20c320::Unlock, Queue20c320::Append: GUESS(low)
-// Node20c320::CASCtrl: SYMBOLS(tesv-2013-map); the name of the BSResource::EntryDBBase member with this role
+// Node20c320::unk00, Node20c320::unk08, Node20c320::ctrl, Node20c320::args, Node20c320::CASCtrl, a_new, a_old, Node20c320::next, Queue20c320::lock, Queue20c320::head, Queue20c320::tail, Queue20c320::Lock, Queue20c320::Unlock, Queue20c320::Append: GUESS(low)
 // Sleep, a_milliseconds: GUESS(low); the Windows import, declared as the platform documents it
 // Obj20c320::unk00, Obj20c320::queuePair, DoubleQueue20c320, DoubleQueue20c320::queues, DoubleQueue20c320::current, DoubleQueue20c320::Pending, kQueueCount: GUESS(low)
 #pragma once

@@ -4,7 +4,7 @@
 // Entry20b8d0, Function20b8d0, Pool20b8d0, Release: from unmapped/support/FreeFunction_20b8d0.h, labelled there
 // ResourceEntry50ee90, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/FreeFunction_50ee90.h, labelled there
 // Append, CASCtrl, Node20c320, Obj20c320, Pending, Push, args, ctrl, queuePair: from unmapped/support/Obj20c320.h, labelled there
-// Function20c050, EntryDB20c050, ReleaseArgs, unk160, releaseQueues, argsPool, a_args, a_db, a_entry, a_name, a_state, current, error, expected, locked, old, refs, state, unlocked: GUESS(low)
+// Function20c050, EntryDB20c050, unk160, releaseQueues, argsPool, a_args, a_db, a_entry, a_name, a_state, current, error, expected, locked, old, refs, state, unlocked: GUESS(low)
 // LoadEntry_20bed0: GUESS(low); it has the role of BSResource::EntryDBBase's load member, a name of the TESV 2013 symbol map
 // LipSynchAnimDB::ProcessStatus: CRASHLOGGER_PDB(59818@2026.10.24); the name of the function at 0x246c20, which takes the same steps for another database; not a name of this function
 #pragma once
