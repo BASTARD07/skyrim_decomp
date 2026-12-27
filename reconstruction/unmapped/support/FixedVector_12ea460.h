@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none in this file; those of the included headers are named there
 // StdVector12dba20: from std/StdVector12dba20.h, labelled there
-// FixedVector: from unmapped/support/FixedVector_1404890.h, labelled there
+// bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24)
+// bnet, impl, push_back: from unmapped/support/FixedVector_1404890.h, labelled there
 // GrowthAllocator: from unmapped/support/GrowthAllocator.h, labelled there
 #pragma once
 
