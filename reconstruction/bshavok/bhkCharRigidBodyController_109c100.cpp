@@ -5,6 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none here; see the header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_9_f4.cpp:268
+// 0x1099af0 bhkCharRigidBodyController::~bhkCharRigidBodyController
+// CI hash: 0x1099af0 ??1bhkCharRigidBodyController@@UEAA@XZ
 // 0x109c100 bhkCharRigidBodyController::~bhkCharRigidBodyController
 // CI hash: 0x109c100 ??_GbhkCharRigidBodyController@@UEAAPEAXI@Z
 #include "bhkCharRigidBodyController_109c100.h"

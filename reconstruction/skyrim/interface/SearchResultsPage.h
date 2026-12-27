@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SearchResultsPage: EXE_RTTI
-// Kind, kKind_Tile, kKind_ScrollingList, kKind_InfiniteList, kKind_Arrow, Draw, Tick, HitTest, Press, SelectNextColumn, list, unk70, unk71, request, contents: GUESS(low)
+// Kind, kKind_Tile, kKind_ScrollingList, kKind_InfiniteList, kKind_Arrow, Draw, Tick, HitTest, Press, SelectNextColumn, list, unk70, unk71, request, contents, RefreshResults, Function1615970, a_text, a_items, a_mode, a_index, unk98, query, unkB0, mode, index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,11 +37,21 @@ public:
 
     void SelectNextColumn();  // callee at 0x1613ba0
 
+    void RefreshResults(int a_mode, int a_index);
+    void Function1615970(const char* a_text, const std::vector<CreationInfo*>& a_items);  // callee at 0x1615970
+
     InfiniteList*              list;      // 68
     bool                       unk70;     // 70
     bool                       unk71;     // 71
     CreationsRequest*          request;   // 78
     std::vector<CreationInfo*> contents;  // 80
+    std::uint64_t              unk98[2];  // 98
+    UI_Text*                   query;     // A8
+    std::uint64_t              unkB0[3];  // B0
+    int                        mode;      // C8
+    int                        index;     // CC
 };
 static_assert(offsetof(SearchResultsPage, list) == 0x68, "SearchResultsPage::list");
 static_assert(offsetof(SearchResultsPage, contents) == 0x80, "SearchResultsPage::contents");
+static_assert(offsetof(SearchResultsPage, query) == 0xA8, "SearchResultsPage::query");
+static_assert(offsetof(SearchResultsPage, mode) == 0xC8, "SearchResultsPage::mode");
