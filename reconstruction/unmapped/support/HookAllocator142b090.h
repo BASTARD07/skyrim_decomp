@@ -63,6 +63,12 @@ public:
         }
     }
 
+    // Takes a block for the given number of elements from the global hook, which is not tested.
+    T* allocate(std::size_t a_count)
+    {
+        return static_cast<T*>(g_allocator3356368.acquire(a_count * sizeof(T)));
+    }
+
     // Gives a block back when both hooks are set.
     void deallocate(T* a_block, std::size_t)
     {
