@@ -86,8 +86,8 @@ struct DoubleQueue20c320
     }
 
     Queue20c320   queues[kQueueCount];  // 00
-    // volatile: 0x19ca40 swaps this value of an object laid out like this one with an interlocked exchange, without taking a queue's lock;
-    // 0xfcb0f0 calls both 0x19ca40 and 0x20c050, the function that calls Push
+    // 0xfcb0f0 calls both 0x19ca40 and 0x20c050, the function that calls Push.
+    // volatile: 0x19ca40 swaps this value of an object laid out like this one with an interlocked exchange, without taking a queue's lock
     volatile std::uint32_t current;  // 30
 };
 static_assert(offsetof(DoubleQueue20c320, current) == 0x30, "current offset");

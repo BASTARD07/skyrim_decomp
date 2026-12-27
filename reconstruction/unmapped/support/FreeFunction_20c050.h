@@ -1,10 +1,16 @@
+// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names; declarations from reconstruction/unmapped/support/FreeFunction_20b8d0.h, reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names; declarations from reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h).
-// Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.h); layout from the pinned image listing.
-// Function20c050, EntryDB20c050, unk160, releaseQueues, argsPool: GUESS(low)
-// Obj20c320, Node20c320: from reconstruction/unmapped/support/Obj20c320.h, labelled there
-// LoadEntry_20bed0, ReleaseArgs: GUESS(low); LoadEntry_20bed0 has the role of BSResource::EntryDBBase's load member
+// Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp); layout from the pinned image listing.
+// Entry20b8d0, Function20b8d0, Functioneb1100, Pool20b8d0, Sleep, entries, freeIndex, freeList: from unmapped/support/FreeFunction_20b8d0.h, labelled there
+// ResourceEntry50ee90, kCancelled, kFailed, kLoaded, kLocked, kQueued, kRefCountMask, kReleasing, kReloading, kStateMask, kUpdating: from unmapped/support/FreeFunction_50ee90.h, labelled there
+// Append, CASCtrl, Node20c320, Obj20c320, Pending, Push, args, ctrl, queuePair: from unmapped/support/Obj20c320.h, labelled there
+// Function20c050, EntryDB20c050, ReleaseArgs, unk160, releaseQueues, argsPool, a_args, a_db, a_entry, a_name, a_pool, a_state, current, error, expected, locked, old, refs, slot, spinCount, state, unlocked: GUESS(low)
+// LoadEntry_20bed0: GUESS(low); it has the role of BSResource::EntryDBBase's load member, a name of the TESV 2013 symbol map; no name of this unit is taken from the CrashLogger PDB names
 #pragma once
+
+#include <cstddef>
+#include <cstdint>
+
 #include "FreeFunction_20b8d0.h"
 #include "FreeFunction_50ee90.h"
 #include "Obj20c320.h"

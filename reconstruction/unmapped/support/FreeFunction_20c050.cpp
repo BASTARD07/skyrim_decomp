@@ -1,13 +1,13 @@
+// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names; declarations from reconstruction/unmapped/support/FreeFunction_20b8d0.h, reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names; declarations from reconstruction/unmapped/support/FreeFunction_50ee90.h and reconstruction/unmapped/support/Obj20c320.h).
-// Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp).
+// Code origin: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp); layout from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: adapted from this project's reconstruction of 0x50ee90 (reconstruction/unmapped/support/FreeFunction_50ee90.cpp) and of 0x20b8d0 (reconstruction/unmapped/support/FreeFunction_20b8d0.cpp).
 // 0x20c050 Function20c050
 // CI hash: 0x20c050 ?Function20c050@@YAXPEAUEntryDB20c050@@PEAUNode20c320@@@Z
 #include "FreeFunction_20c050.h"
 
-// Returns a load request to the pool. It does the same as Function20b8d0 and serves an entry whose load is cancelled.
+// Gives a load request back to the pool. It does the same as Function20b8d0 and serves an entry whose load is cancelled.
 inline void ReleaseArgs(Pool20b8d0* a_pool, Entry20b8d0* a_args)
 {
     if (a_args == nullptr) {
