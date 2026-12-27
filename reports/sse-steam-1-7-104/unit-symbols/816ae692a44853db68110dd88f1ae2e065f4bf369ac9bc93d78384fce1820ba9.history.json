@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/816ae692a44853db68110dd88f1ae2e065f4bf369ac9bc93d78384fce1820ba9.json",
+  "versions": [
+    {
+      "sha256": "816ae692a44853db68110dd88f1ae2e065f4bf369ac9bc93d78384fce1820ba9",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "??0ActorCause@@QEAA@XZ",
+        "??0ActorCause@@QEAA@PEAVActor@@@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?g_nextCauseID31e7738@@3IA",
+        "?g_lock31e7750@@3VBSSpinLock@@A",
+        "?g_list31e7740@@3V?$BSSimpleList@PEAVActorCause@@@@A",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "?CreateHandle687400@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?g_invalidHandle219e55c@@3IB"
+      ]
+    }
+  ]
+}
