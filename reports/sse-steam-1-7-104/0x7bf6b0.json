@@ -26,12 +26,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "74fc2a26f8ca19cf3494ade2c9a927a1252d64a77757d19574298b4c813c2f72",
+        "object_sha256": "7c9d7fed4f178a4716b03660945120f4ca4edd47763693a420b923311b490812",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_79b410.h",
           "reconstruction/skyrim/ai/SandBoxActorPackageData_7bf6b0.cpp",
           "reconstruction/skyrim/ai/SandBoxActorPackageData_7bf6b0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
         ]
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bb9d43581454ab08f5b697db22b8f34556f904f",
+    "base_sha": "5b2884fc16fbb091c765058ec8cb9cf06bc1912b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d1cc08ce3dd557054346c9e81ae387e655c487fe",
+    "head_sha": "4a3bc730a6f5f1a7342d2ba0245ac1ba820d1b33",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52048440944,
+    "run_id": 52058604022,
     "rva": "0x7bf6b0",
     "schema": 2,
-    "source_sha256": "d3a389e4c23e2d949d2afd6c65861aaddeb20e3861b5229c74caf416dbc227e3",
+    "source_sha256": "10bc6c7613be08d50bf48883164a4740d71c5c9887bbd70898d1ad6ab583d84c",
     "status": "pass",
     "symbols": [
       "?LoadGame@SandBoxActorPackageData@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "4a8051f42d4f0d737d5191f41156bcbab0e966c0c8c5160710f513041a306205",
           "code_sections": 1,
-          "object_sha256": "74fc2a26f8ca19cf3494ade2c9a927a1252d64a77757d19574298b4c813c2f72"
+          "object_sha256": "7c9d7fed4f178a4716b03660945120f4ca4edd47763693a420b923311b490812"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/SandBoxActorPackageData_7bf6b0.cpp",
-          "source_revision": "d3a389e4c23e2d949d2afd6c65861aaddeb20e3861b5229c74caf416dbc227e3"
+          "source_revision": "10bc6c7613be08d50bf48883164a4740d71c5c9887bbd70898d1ad6ab583d84c"
         },
         "symbol_map_sha256": "4765dcbabbd22b45a262d8d933970f3630fcfdbf82b971238c1960fcd4edc429",
         "target": {
@@ -178,12 +179,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/SandBoxActorPackageData_7bf6b0.cpp",
-    "digest": "d3a389e4c23e2d949d2afd6c65861aaddeb20e3861b5229c74caf416dbc227e3",
+    "digest": "10bc6c7613be08d50bf48883164a4740d71c5c9887bbd70898d1ad6ab583d84c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_79b410.h",
       "reconstruction/skyrim/ai/SandBoxActorPackageData_7bf6b0.cpp",
       "reconstruction/skyrim/ai/SandBoxActorPackageData_7bf6b0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
     ]

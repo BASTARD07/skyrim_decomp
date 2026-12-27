@@ -154,6 +154,8 @@ namespace BSPlatform
     {
     public:
         BSUploadRequest(BSUploadRequest&& a_other);
+        // Takes over the result and the callback; the two blocks start empty and the numbers at zero.
+        BSUploadRequest(RequestResult12b3440&& a_result, UploadCallback&& a_callback);
         ~BSUploadRequest() override;
 
         RequestBlock12b2560 unk88;  // 88

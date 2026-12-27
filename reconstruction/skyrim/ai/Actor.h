@@ -146,6 +146,7 @@
 // PlayerCharacter, PlayerCharacter::combatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // PlayerCharacter::SetPursuer, PlayerCharacter::pursuer, PlayerCharacter::isPursued: GUESS(low); as in the merged header with ProcessLists_780fd0
 // PlayerCharacter::IsActorFollowingPlayer, PlayerCharacter::IsSleepingorResting: SYMBOLS(tesv-2013-map)
+// PlayerCharacter::IsPlayerFollower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
 // PlayerCharacter::SetNewCombatGroup, PlayerCharacter::GetOrCreateCombatGroup: GUESS(low)
 // PlayerCharacter::unk208, PlayerCharacter::unk9E8, PlayerCharacter::unkA08, PlayerCharacter::unkB00, PlayerCharacter::unkB20, PlayerCharacter::unkBE8, PlayerCharacter::unkBEB0, PlayerCharacter::unkBEB7: GUESS(low); purpose unknown
 // PlayerCharacter::advanceObject, PlayerCharacter::advanceSkill, PlayerCharacter::advanceAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; at the offsets of this build
@@ -1275,6 +1276,7 @@ public:
     void SetPursuer(void* a_pursuer, void* a_reason);  // callee at 0x75a890
     bool IsActorFollowingPlayer(Actor* a_actor);               // callee at 0x749de0
     bool IsSleepingorResting() const;                  // callee at 0x741350
+    bool IsPlayerFollower(Actor* a_actor);             // compared: 0x755560
     void SetNewCombatGroup();
     // The group the player fights in; it is made when there is none.
     CombatGroup* GetOrCreateCombatGroup()

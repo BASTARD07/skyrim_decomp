@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?SetSubGraphFloatVariable@Actor@@SAXPEAVIVirtualMachine@BSScript@@IPEAV1@AEBVBSFixedString@@M@Z": {
+      "rva": 10496928,
+      "size": 248
+    },
+    "??0BSFixedString@@QEAA@AEBV0@@Z": {
+      "rva": 15405120,
+      "size": null
+    },
+    "?Functiona0b040@BSAnimationGraphManager@@QEAAXAEBUSetSubGraphFloatVarRequest@@@Z": {
+      "rva": 10530880,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?kText19957d8@@3QBDB": {
+      "rva": 26826712,
+      "size": null
+    },
+    "?WritePapyrusLog@@YAXPEAVActor@@PEBDPEAVIVirtualMachine@BSScript@@II@Z": {
+      "rva": 10286816,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ": {
+      "rva": 1555504,
+      "size": null
+    },
+    "??1BSFixedStringCI@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    },
+    "??1SetSubGraphFloatVarRequest@@QEAA@XZ": {
+      "rva": 10535696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSubGraphFloatVariable@Actor@@SAXPEAVIVirtualMachine@BSScript@@IPEAV1@AEBVBSFixedString@@M@Z",
+        "rva": "0xa02ba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "rva": "0xeb1040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona0b040@BSAnimationGraphManager@@QEAAXAEBUSetSubGraphFloatVarRequest@@@Z",
+        "rva": "0xa0b040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText19957d8@@3QBDB",
+        "rva": "0x19957d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WritePapyrusLog@@YAXPEAVActor@@PEBDPEAVIVirtualMachine@BSScript@@II@Z",
+        "rva": "0x9cf6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ",
+        "rva": "0x17bc30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedStringCI@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SetSubGraphFloatVarRequest@@QEAA@XZ",
+        "rva": "0xa0c310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

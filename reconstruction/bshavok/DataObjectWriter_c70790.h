@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// DataObjectWriter_c70790, DataObjectResolver_c70790, DataObject_c70790, DataClass_c70790, DataHandle_c70790, HandleMap_c70790, PointerSet_c70790: GUESS(low) STANDIN; the classes are unknown, only what the three functions use is declared
+// DataObjectWriter_c70790, DataObjectResolver_c70790, DataObject_c70790, DataClass_c70790, DataHandle_c70790, HandleMap_c70790, PointerSet_c70790: GUESS(low) STANDIN; the classes are unknown, only what these functions use is declared
+// operator=, operator!=: GUESS(low)
 // first, second, Insert, Get, ClearAndDeallocate, entries, numEntries, hashMod, table, count, mask, impl, GetHandle, GetClass, IsNull, Resolve, AddClass, AddMembers, Add, indices, handles, resolver, objects, classes, written, a_other, a_allocator, a_handle, a_index, a_default, a_object, a_class, a_resolver, a_tag, none, object, index: GUESS(low); offsets and sizes are from the listing
 // AllocatorTagaaa600: from bshavok/FreeFunction_aaa600.h, labelled there
 // hkArray, hkArrayUtil, hkMemoryAllocator, hkContainerHeapAllocator: from bshavok/hkReferencedObject_af3a50.h, labelled there
@@ -33,6 +34,10 @@ public:
 class DataObject_c70790
 {
 public:
+    DataObject_c70790();                                       // callee at 0xc5a8d0
+    DataObject_c70790(const DataObject_c70790& a_other);       // callee at 0xc5a910
+    void operator=(const DataObject_c70790& a_other);          // callee at 0xc5a930
+    bool operator!=(const DataObject_c70790& a_other) const;   // callee at 0xc5a9f0
     ~DataObject_c70790();  // callee at 0xc5aa10
 
     DataHandle_c70790 GetHandle() const;  // callee at 0xc5adb0

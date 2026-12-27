@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "891de3f67387897b1f46952c70477f6ef27241a8f26bc8867469a03aae979a97",
+        "object_sha256": "7af1945269d5ef481ad61780beadaac687082d6fdc626dc5fe4b085a80948576",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/std/HookAllocator12655f0.h",
@@ -55,18 +55,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3228b0f75ffe87fab2f9db7b9ca91ef4e1156533",
+    "base_sha": "36bcc2335f640c197ed6a96d2367b9052bb32e3c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "d91382b816cb59c8552f278f101c0565f1ec94af",
+    "head_sha": "b71a3dda1698fb0c76ebed9463502ecdd7c6e97b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +79,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52020307706,
+    "run_id": 52069916871,
     "rva": "0x14573a0",
     "schema": 2,
-    "source_sha256": "7ba81d199a7c9f88238af883dc99fdf73e3079c1897d92a9024c2ad11af29c49",
+    "source_sha256": "acf651f7ccb30ad680a043b72e15f4c71fbdf26016797919c969eb8bbcbbca04",
     "status": "pass",
     "symbols": [
       "?Add@?$InlineVector139c0d0@UItem1455f70@@$02@@QEAAX$$QEAUItem1455f70@@@Z"
@@ -98,7 +98,7 @@
     "unit": "reconstruction/unmapped/buffers/InlineVector139c0d0_14573a0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "drafter_model": "claude-sonnet-5-6",
   "function_id": "sse-steam-1-7-104-0x14573a0",
   "match_record_schema": 2,
   "notes": [
@@ -111,14 +111,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d2c42c3780bc5d3778262984975741bc1ac81284f67547bcf086ca4756a276a8",
           "code_sections": 1,
-          "object_sha256": "891de3f67387897b1f46952c70477f6ef27241a8f26bc8867469a03aae979a97"
+          "object_sha256": "7af1945269d5ef481ad61780beadaac687082d6fdc626dc5fe4b085a80948576"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/buffers/InlineVector139c0d0_14573a0.cpp",
-          "source_revision": "7ba81d199a7c9f88238af883dc99fdf73e3079c1897d92a9024c2ad11af29c49"
+          "source_revision": "acf651f7ccb30ad680a043b72e15f4c71fbdf26016797919c969eb8bbcbbca04"
         },
         "symbol_map_sha256": "6c6178e5bb430185e8bb3296a16d109e59fe041894001dd74d1b7804aab0e070",
         "target": {
@@ -196,7 +196,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/buffers/InlineVector139c0d0_14573a0.cpp",
-    "digest": "7ba81d199a7c9f88238af883dc99fdf73e3079c1897d92a9024c2ad11af29c49",
+    "digest": "acf651f7ccb30ad680a043b72e15f4c71fbdf26016797919c969eb8bbcbbca04",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/std/HookAllocator12655f0.h",

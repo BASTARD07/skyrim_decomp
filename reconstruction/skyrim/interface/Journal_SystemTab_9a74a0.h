@@ -12,6 +12,8 @@
 // CallbackProcessor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_processor: GUESS(low)
 // Journal_SystemTab::Function9a81d0, Journal_SystemTab::Function9a8dd0: GUESS(low)
+// Journal_SystemTab::Accept: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Journal_SystemTab::~Journal_SystemTab: GUESS(low); the first slot of the class's table
 // Journal_SystemTab::RequestInputMappings, Journal_SystemTab::StartRemapMode, Journal_SystemTab::ResetControlsToDefaults, Journal_SystemTab::ResetControlsToDefaultsOunce, Journal_SystemTab::RequestGameplayOptions, Journal_SystemTab::RequestDisplayOptions, Journal_SystemTab::RequestAudioOptions, Journal_SystemTab::OptionChange: GUESS(low); named after the text each callback is registered under
 #pragma once
 
@@ -130,6 +132,8 @@ class CallbackProcessor;
 class Journal_SystemTab
 {
 public:
+    virtual ~Journal_SystemTab();                           // 00
+    virtual void Accept(CallbackProcessor* a_processor);  // 01, compared: 0x9a5f60
     void Function9a81d0(CallbackProcessor* a_processor);  // compared: 0x9a81d0
     void Function9a8dd0(CallbackProcessor* a_processor);  // compared: 0x9a8dd0
 
