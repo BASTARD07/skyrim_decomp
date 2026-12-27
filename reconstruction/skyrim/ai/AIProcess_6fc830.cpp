@@ -173,7 +173,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* a_buffer)
                 high->cachedActorHeight = 0.0f;
                 high->clearTalkToListTimer = fAItalktosameNPCtimer.GetFloat();
                 high->pathLookAtTarget = g_nullHandle219e55c;
-                high->greetTopic.Release();
+                high->greetTopic.reset();
                 ClearMuzzleFlashes();
                 high->voiceSubtitle = "";
                 Function71dc90(&high->unk208);

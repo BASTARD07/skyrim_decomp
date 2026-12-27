@@ -17,7 +17,7 @@
 // Function703260, ClearLastSpokenToArray, Function7246a0: GUESS(low); as in the merged units that hold or call these functions
 // GetActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fAItalktosameNPCtimer: OBSERVED; the setting name the image stores with this object
-// KnowledgeEntry, KnowledgeArray, DialogueItemPtr, DialogueItemPtr::Release, swap, item, KnowledgeArray::Clear, ClearReanimation, HasFlag2, kInventoryChanges, kNoFurnitureMarker, kHeadTrackTypes, kLowProcessContext, kMiddleHighProcessContext, kHighProcessContext: GUESS(low)
+// KnowledgeEntry, KnowledgeArray, DialogueItemPtr, DialogueItemPtr::reset, DialogueItemPtr::swap, swap, item, KnowledgeArray::Clear, ClearReanimation, HasFlag2, kInventoryChanges, kNoFurnitureMarker, kHeadTrackTypes, kLowProcessContext, kMiddleHighProcessContext, kHighProcessContext: GUESS(low)
 // ObjectRefHandle::handle, fValue, formData, g_nullHandle219e55c, g_zeroPoint331c458: GUESS(low)
 // Function5bc790, Function6e0da0, Function733e40, Function733f00, Function720cd0, Function6eb430, Function6f4b40, Function71a3b0, Function7211e0, Function723ff0: GUESS(low); 0x6e0da0 and 0x733e40 are merged as free functions with other names for their classes
 // a_buffer, a_effects, a_other, a_item, a_left, a_force, a_entry, a_inLeftHand, a_state, a_furniture, a_marker, old, empty, entries, count, i, guard, context, middleHighContext, highContext, actor, furniture, controller: GUESS(low)
@@ -218,8 +218,7 @@ public:
 };
 static_assert(sizeof(DialogueItem) == 0x48, "DialogueItem size");
 
-// Holds one reference to something an actor can say. BSTSmartPointer gives its reference back in place;
-// here the old item leaves with an empty pointer that changes places with this one.
+// Holds one reference to something an actor can say.
 class DialogueItemPtr
 {
 public:
@@ -242,12 +241,12 @@ public:
         a_other.item = old;
     }
 
-    // Lets go of the item, if there is one.
-    void Release()
+    // Lets go of the item. As in std::shared_ptr::reset, an empty pointer takes its place, and the old item
+    // goes with the temporary.
+    void reset()
     {
         if (item) {
-            DialogueItemPtr empty;
-            swap(empty);
+            DialogueItemPtr().swap(*this);
         }
     }
 
