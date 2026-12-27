@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the executable's run-time type information; CrashLogger PDB names through the included header).
+// Source exposure: mixed (the pinned image listing; community declarations; the executable's run-time type information; CrashLogger PDB names and sibling sources through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the base class and the particle types come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSWindModifier: EXE_RTTI

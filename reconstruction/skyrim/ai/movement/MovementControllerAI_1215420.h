@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the merged unmapped/support/MovementControllerAI_1215690.h with its sibling names and guesses).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; the merged unmapped/support/MovementControllerAI_1215690.h with its sibling names and guesses).
 // Code origin: original reconstruction from the pinned image listing; the arrays and pointers come from the merged unmapped/support/MovementControllerAI_1215690.h.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementControllerAI_1215420: STANDIN GUESS(low); the class MovementControllerAI_1215690 of the included header with the three lookups added
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared here
 // FindArbiterByType, FindArbiterByName, FindAgentByType, HasTypeArbiter1216070, HasNameArbiter1216030, HasTypeAgent12160b0: GUESS(low); CrashLogger names the callee at 0x1216030 FindArbiterByNameFunctor, the other two compare another text of the object

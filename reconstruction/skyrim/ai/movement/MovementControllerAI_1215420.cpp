@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the merged unmapped/support/MovementControllerAI_1215690.h with its sibling names and guesses).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; the merged unmapped/support/MovementControllerAI_1215690.h with its sibling names and guesses).
 // Code origin: original reconstruction from the pinned image listing; the arrays and pointers come from the merged unmapped/support/MovementControllerAI_1215690.h.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1215420 MovementControllerAI_1215420::FindArbiterByType
 // 0x12154f0 MovementControllerAI_1215420::FindArbiterByName
 // 0x12155c0 MovementControllerAI_1215420::FindAgentByType
