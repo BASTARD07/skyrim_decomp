@@ -6,12 +6,16 @@
 // type, SetMotionTypeOperation, body, motionType, preferredActivation, collisionFilterUpdate, QueueOperation, unk010, UpdateSolver, UpdateBody, SetMotionType, SetMotionTypeNow: GUESS(low); offsets and sizes are from the listing
 // WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpRigidBody (hkpEntity, hkpWorldObject)
+// PrepareBuffer, FinishBuffer_b4b750, a_world, a_shape, dispatcher, unkE0, unk18, buffer, unk88: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+#include "IndexedVertex_b3b540.h"
+#include "hkpBvTreeStreamAgent_c7f530.h"
+#include "hkpCollisionDispatcher_b361f0.h"
 
 struct WorldOperation
 {
@@ -33,7 +37,9 @@ class hkpWorld : public hkReferencedObject
 public:
     void QueueOperation(const WorldOperation& a_operation);  // callee at 0xb5c280
 
-    std::uint8_t unk010[0xE8];                 // 010
+    std::uint8_t unk010[0xC8];                 // 010
+    hkpCollisionDispatcher* dispatcher;           // 0D8
+    std::uint8_t unkE0[0x18];                  // 0E0
     std::int32_t criticalOperationsLockCount;  // 0F8
 };
 
@@ -46,5 +52,12 @@ public:
     void SetMotionType(std::uint8_t a_motionType, std::uint8_t a_preferredActivation, std::uint8_t a_collisionFilterUpdate);
     void SetMotionTypeNow(std::uint8_t a_motionType, std::uint8_t a_preferredActivation, std::uint8_t a_collisionFilterUpdate);  // callee at 0xb60eb0
 
-    hkpWorld* world;  // 10
+    void PrepareBuffer(const hkpWorld* a_world, const CollectionShape* a_shape);
+    void FinishBuffer_b4b750();
+
+    hkpWorld* world;           // 10
+    std::uint8_t unk18[0x38];  // 18
+    VertexIndexBuffer buffer;  // 50
+    std::uint8_t unk88[0xD8];  // 88
+    std::uint8_t motionType;   // 160
 };

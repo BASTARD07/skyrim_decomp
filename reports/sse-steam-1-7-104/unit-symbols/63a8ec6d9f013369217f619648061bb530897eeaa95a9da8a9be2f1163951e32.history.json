@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63a8ec6d9f013369217f619648061bb530897eeaa95a9da8a9be2f1163951e32.json",
+  "versions": [
+    {
+      "sha256": "63a8ec6d9f013369217f619648061bb530897eeaa95a9da8a9be2f1163951e32",
+      "base": null,
+      "added": [
+        "?IsHostileToActor@Actor@@QEAA_NPEAV1@@Z",
+        "?IsInCombatWithActor@Actor@@QEAA_NPEAV1@@Z",
+        "?GetShouldAttackActor@Actor@@QEAA_NPEAV1@HC@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?HasPlayerHostilityOverride@AIProcess@@QEAA_NXZ",
+        "?HasAnAggroRadius@TESAIForm@@QEAA_NXZ",
+        "?GetAggroRadius@TESAIForm@@QEAAII@Z",
+        "?GetFactionFightReaction@Actor@@QEAA?AW4FIGHT_REACTION@@PEAV1@@Z",
+        "?HasAggroRadiusOverride@AIProcess@@QEAA_NXZ",
+        "?GetActorPackageThatIsRunning@AIProcess@@QEAAPEAVActorPackage@@XZ"
+      ]
+    }
+  ]
+}

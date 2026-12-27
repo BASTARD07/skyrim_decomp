@@ -4,14 +4,14 @@
 // ObjectBindPolicy, ConvertProperties, pVM, pBindInterface, IVirtualMachine, GetScriptObjectType, IVMObjectBindInterface, MergedBoundScript, GetType, GetProperties, GetPropertyCount, pkChildScript, pkParentScript, BoundScript, SimpleValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ConvertPropertyFunctor, hCObjHandle, pObjType, rVM, rTargetMap, uiNonConvertedProperties, Variable, Cleanup, uiValue, ObjectTypeInfo, uiRefCount, BSContainer, ForEachResult and its values, BSScript, GameScript: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTScatterTableKernel, BSTScatterTableBase, BSTScatterTableEntry, BSTScatterTableTraits, BSTScatterTableScrapAllocator, BSTScrapHashMap, uiSize, uiFree, uiLastFree, pTerminator, pThreadScrapHeap, kAllocator, pTable, pNext, key, value, Swap, SwapValue, Clear, GetOccupied, ForEach, iterator, pCur, pEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MemoryManager, Instance, GetThreadScrapHeap, ScrapHeap, Deallocate, MEM_CONTEXT, MC_VM_OBJECT, AutoMemContext, Enter, Leave, BSTSmartPointer, Acquire, Release, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, DiscardEntry, BSTScatterTableHeader, g_kEmptyChain, g_eMemContext_tls_0x768, eOldMemContext, ahObject, Slot<number>, unk<offset>: GUESS(low); names chosen here
+// MemoryManager, Instance, GetThreadScrapHeap, ScrapHeap, Deallocate, MEM_CONTEXT, MC_VM_OBJECT, BSTSmartPointer, Acquire, Release, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, DiscardEntry, BSTScatterTableHeader, g_kEmptyChain, ahObject, Slot<number>, unk<offset>: GUESS(low); names chosen here
 // QString, arString, apBuffer, apFormat, apMemory, apPtr, DecRef, Stop, Continue, BSTArrayBase, QSize, BSScrapArrayAllocator, BSScrapArray, QBuffer, pElement, uiCount, tmp, TKey, TValue, key_type, mapped_type, entry_type, TTraits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NoOpPreviousValueFunctor, SetAt, arKey, arValue, arFunctor, apEntry, apEnd, pEntry, arOther, begin, end, kIter, kEnd, eResult, auiCount, TypeInfo, RawType, NONE, OBJECT, STRING, INT, FLOAT, BOOL, ARRAY_OBJECT, ARRAY_STRING, ARRAY_INT, ARRAY_FLOAT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ARRAY_BOOL, ARRAY_TYPE_MAX, uData, pComplexTypeInfo, eRawType, aeRawType, apObjType, GetRawType, IFunction, PropertyTypeInfo, GetProperty, abSearchParents, sName, Object, Array, VarType, arType, arsValue, FromInt, aiValue, FromFloat, afValue, uiBits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FromBool, abValue, FromString, FromObject, DiffType, eType, AsObjectHandle, AsInt, AsFloat, AsString, AsBool, AsArray, arValues, eDiffType, arProperties, Severity, ERR_ERROR, ERR_WARNING, PostError, apMessage, arpType, GetTypeIDForScriptObject, CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CreateArray, ForEachBoundObject, GetObjectHandlePolicy, GetObjectBindPolicy, BindObject, ahCObjHandle, arVM, apBindInterface, arTargetMap, ConvertSimpleValueToVar, arVar, auiCObjTarget, akMergedScript, arkProperties, aruiNonConvertedProperties: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSsprintf, auiSize, g_arrayNotCreatedFormat198b8a0, g_wrongTypeFormat198b900, g_noPropertyFormat198b970, g_objectNotCreatedFormat198ba10, g_wrongObjectFormat198ba80, g_elementOfProperty198b9e8, g_property198ba00, aeMemContext, abAligned, arspOther: GUESS(low); names chosen here
+// BSsprintf, auiSize, g_arrayNotCreatedFormat198b8a0, g_wrongTypeFormat198b900, g_noPropertyFormat198b970, g_objectNotCreatedFormat198ba10, g_wrongObjectFormat198ba80, g_elementOfProperty198b9e8, g_property198ba00, abAligned, arspOther: GUESS(low); names chosen here
 // pOld, pNew, uiElement, arA, arB, bFound, pTableEnd, kObjectArrayFlag, IsComplex, IsLiteralArray, uiAddress, GetObjectType, GetElementObjectType, sParentObjName, sPropertyName, kType, uiPermissions: GUESS(low); names chosen here
 // spGetFunction, spSetFunction, uiAutoVarIndex, uiUserFlags, sDocString, arName, QParent, spParentTypeInfo, apMem, spTypeInfo, SetString, SetObject, arspObject, SetArray, arspArray, fValue, kElementType, DIFF_ADD, DIFF_EDIT, DIFF_INHERITED: GUESS(low); names chosen here
 // DIFF_DELETE, ahHandle, uiData, IForEachScriptObjectFunctor, aeSeverity, aruiTypeID, apFunctor, TypeCanBeBound, arTypeName, FindObjectFunctor, sTypeName, spObject, abArrayElement, auiIndex, TFunctor, result, spType: GUESS(low); names chosen here
@@ -19,8 +19,8 @@
 // GetBits: GUESS(low); names chosen here
 // IObjectHandlePolicy, VMHandle, VMTypeID: from bsscript/IObjectHandlePolicy.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44, for Variable::~Variable (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; GPL-3.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:33 holds the same helper as AutoMemContext::~AutoMemContext (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019a8e0.cpp:43 holds the same helper as BSScrapArray::QBuffer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14019a8e0.cpp:44 holds the same helper as BSScrapArray::operator[] (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140242360.cpp:108 holds the same helper as BSScrapArray::~BSScrapArray (found by the origin check; CC0-1.0)
@@ -30,7 +30,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 holds the same helper as Variable::~Variable (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d3dc10.cpp:618 holds the same helper as BSTSmartPointer::BSTSmartPointer (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da4a00.cpp:253 holds the same helper as AutoMemContext::AutoMemContext (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e4ea40.cpp:162 holds the same helper as BSTSmartPointer::Acquire (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141314cf0.cpp:116 holds the same helper as ObjectTypeInfo::IncRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141314cf0.cpp:149 holds the same helper as IFunction::IncRef (found by the origin check; CC0-1.0)
@@ -47,7 +46,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_3_o2.cpp:751 holds the same helper as TypeInfo::IsArray (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_2_f4.cpp:163 holds the same helper as IFunction::DecRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_a_o2.cpp:87 holds the same helper as BSTScatterTableBase::ForEach (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryusagetracker.cpp:6 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_od.cpp:218 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -56,6 +54,7 @@
 #include <cstring>
 #include <intrin.h>
 
+#include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bsscript/IObjectHandlePolicy.h"
 
@@ -76,26 +75,6 @@ extern const char g_property198ba00[];               // external: 0x198ba00
 enum MEM_CONTEXT : std::uint32_t
 {
     MC_VM_OBJECT = 0x16
-};
-
-extern __declspec(thread) MEM_CONTEXT g_eMemContext_tls_0x768;
-
-// Marks the memory that the thread asks for with what it is for.
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(MEM_CONTEXT aeMemContext) { Enter(aeMemContext); }
-    ~AutoMemContext() { Leave(); }
-
-    void Enter(MEM_CONTEXT aeMemContext)
-    {
-        eOldMemContext = g_eMemContext_tls_0x768;
-        g_eMemContext_tls_0x768 = aeMemContext;
-    }
-    void Leave() { g_eMemContext_tls_0x768 = eOldMemContext; }
-
-private:
-    MEM_CONTEXT eOldMemContext;
 };
 
 class ScrapHeap

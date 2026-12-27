@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14131d7d0.cpp:365
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141310000_f_f4.cpp:354
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14131f870.cpp:898
-// Adapted bodies: ObjectBindPolicy::ConvertProperties, ConvertPropertyFunctor::ConvertPropertyFunctor, ConvertPropertyFunctor::operator(), ConvertPropertyFunctor::ConvertSimpleValueToVar, BSTScatterTableBase, SwapValue, AutoMemContext and BSTSmartPointer, from the sibling files above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// Adapted bodies: ObjectBindPolicy::ConvertProperties, ConvertPropertyFunctor::ConvertPropertyFunctor, ConvertPropertyFunctor::operator(), ConvertPropertyFunctor::ConvertSimpleValueToVar, BSTScatterTableBase, SwapValue and BSTSmartPointer, from the sibling files above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // kContext, pobjType, tempProperties, kmergedProperties, kfunctor, kIter, kEnd, eResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // sobjAttachedToString, propType, pParent, memContext, element, newVar: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // bFound, pTableEnd, kMessageSize, bResult, iValue, sValue, bValue, pHandlePolicy, hObject, findObject, uiTypeID, buffer, sobjString, elements, spArray: GUESS(low)

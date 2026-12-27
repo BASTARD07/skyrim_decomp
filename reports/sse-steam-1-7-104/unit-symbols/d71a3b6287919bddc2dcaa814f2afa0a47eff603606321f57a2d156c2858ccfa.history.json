@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d71a3b6287919bddc2dcaa814f2afa0a47eff603606321f57a2d156c2858ccfa.json",
+  "versions": [
+    {
+      "sha256": "d71a3b6287919bddc2dcaa814f2afa0a47eff603606321f57a2d156c2858ccfa",
+      "base": null,
+      "added": [
+        "?Request_132b830@ContentRequests_132b830@@QEAAHPEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Request_132bbd0@ContentRequests_132b830@@QEAAHPEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Request_132df90@ContentRequests_132b830@@QEAAHPEAV?$BSTArray@VBSUserContentCollection@BSPlatform@@@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?Check@ContentService_132b830@@QEAA_NXZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_4035e180ad5765ced216aefecbeb240c>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "?Wait@Request_132b830Handle@@QEAAXXZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_4c7fb1cf8596200f85a46e9c8c1935e6>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "??_7?$_Func_impl_no_alloc@V<lambda_9d0810fc30eca958ff78949dd2e1346b>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContentCollection@BSPlatform@@@@@std@@6B@"
+      ]
+    }
+  ]
+}

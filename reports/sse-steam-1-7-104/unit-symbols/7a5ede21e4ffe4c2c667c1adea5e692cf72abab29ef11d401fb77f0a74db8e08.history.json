@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a5ede21e4ffe4c2c667c1adea5e692cf72abab29ef11d401fb77f0a74db8e08.json",
+  "versions": [
+    {
+      "sha256": "7a5ede21e4ffe4c2c667c1adea5e692cf72abab29ef11d401fb77f0a74db8e08",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function94b8a0@LoadingMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "??_7?$FxResponseArgs@$00@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?Function3416b0@TESLoadScreen@@QEAAPEBDXZ",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@CountingInterface911cb0@@QEAAXPEAVGFxValue@@PEAX@Z",
+        "?Respond@FxDelegateArgs@@QEBAXAEAVFxResponseArgsBase@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "?Function1b53a0@@YAII@Z",
+        "?Op94cd60@BSTArrayEraseOrdered3@@SAXPEAUBSTArrayHeap@@II@Z",
+        "?g_flag20baf28@@3_NA",
+        "??1?$FxResponseArgs@$00@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

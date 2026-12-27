@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6813fa155bc0c88839bb6b15ba3f7ec124b29c2252386cf0cb7547bf8d28dc1e.json",
+  "versions": [
+    {
+      "sha256": "6813fa155bc0c88839bb6b15ba3f7ec124b29c2252386cf0cb7547bf8d28dc1e",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "??$ReadShapeVector@$0A@@@YAAEBT__m128@@PEAUShapeVector_b884a0@@@Z",
+        "?ReadChildShape_b884a0@@YAPEAUShapeVector_b884a0@@PEAU1@@Z",
+        "?g_vector19ba670@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

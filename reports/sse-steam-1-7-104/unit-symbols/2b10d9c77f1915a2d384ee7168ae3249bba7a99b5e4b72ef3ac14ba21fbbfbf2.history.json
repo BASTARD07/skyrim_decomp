@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b10d9c77f1915a2d384ee7168ae3249bba7a99b5e4b72ef3ac14ba21fbbfbf2.json",
+  "versions": [
+    {
+      "sha256": "2b10d9c77f1915a2d384ee7168ae3249bba7a99b5e4b72ef3ac14ba21fbbfbf2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Setup@ImageSpaceEffectRefraction@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function1553df0@ImageSpaceEffect@@QEAAXI@Z",
+        "?Functioneac790@Unlockeac790@@SAPEAX_K@Z",
+        "?Functioneaca30@Unlockeaca30@@SAXPEAX@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0ImageSpaceShaderParam@@QEAA@XZ",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Function1554310@ImageSpaceEffect@@QEAAXIIIII@Z",
+        "?Function1554150@ImageSpaceEffect@@QEAAXIPEAV1@PEAVImageSpaceShaderParam@@I@Z",
+        "?SetRenderTarget@ImageSpaceTexture@@QEAAXH@Z",
+        "?g_refractionFlag1@@3_NA",
+        "??3@YAXPEAX_K@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

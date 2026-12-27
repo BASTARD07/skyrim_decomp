@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/963f20e65045fe725b2abf73ee65f2aa174a54b73df8018e14e2c6e9f4ac536f.json",
+  "versions": [
+    {
+      "sha256": "963f20e65045fe725b2abf73ee65f2aa174a54b73df8018e14e2c6e9f4ac536f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SaveGame@PatrolActorPackageData@@UEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?LoadGame@PatrolActorPackageData@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?SaveVariable639cd0@@YAXPEAVBGSSaveGameBuffer@@I@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SaveForm@BGSSaveGameBuffer@@QEAAXPEAVTESForm@@I@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?LoadVariable637e10@@YAIPEAVBGSLoadGameBuffer@@@Z",
+        "?ResizeZeroed1b5890@@YA_NPEAUBSTArrayHeap@@I@Z",
+        "?ReadSavedFormID637ab0@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z",
+        "?LookupByID1e5860@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESObjectREFR@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?kNullHandle@@3IA",
+        "?CreateRefHandle17e640@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

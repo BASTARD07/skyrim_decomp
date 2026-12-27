@@ -1,0 +1,206 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "5f05a229e773c9db5fffd19ba9419b6af047199978de2b211c0014ae3ccedeae",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/SphericalCoordinates_bfe300.h",
+          "reconstruction/bshavok/SphericalCoordinates_bfe390.cpp",
+          "reconstruction/bshavok/SphericalCoordinates_bfe390.h",
+          "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkSimpleLocalFrame_ab5410.h",
+          "reconstruction/bshavok/hkpCdBody_b3fce0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3dbc78bcddc10e716e12b75e726248cec5d4c382",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "406ef15bf0abfbbe80d38374d7912f888a276303",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1d796fca2b6d4fa2476cc7a69b408a1c3883645639594eca883a14ebc38da72d",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "968e64f11b922d589150888907233c4c84ff06360a304d4680ab0c92ba7993cb",
+    "os": "windows",
+    "recipe_sha256": "c563bcb9b557d2293710a3a62df8972be42f84ef45dd8e50e437206e4a3b982b",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52063053099,
+    "rva": "0xbfe390",
+    "schema": 2,
+    "source_sha256": "b164c5c59279c99dc363d748b0d69ae51fc15e38d59fcd96da55b85ae8e66961",
+    "status": "pass",
+    "symbols": [
+      "?FromCartesian@SphericalCoordinates@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1d796fca2b6d4fa2476cc7a69b408a1c3883645639594eca883a14ebc38da72d",
+      "normalized_sha256": "968e64f11b922d589150888907233c4c84ff06360a304d4680ab0c92ba7993cb",
+      "rva": 12575632,
+      "size": 219
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/SphericalCoordinates_bfe390.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gpt-6.3-astra",
+  "function_id": "sse-steam-1-7-104-0xbfe390",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json",
+    "sha256": "c563bcb9b557d2293710a3a62df8972be42f84ef45dd8e50e437206e4a3b982b"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b9e52d42c5294b5bb901c2f9eac86f782c134d267bc6aa7f6fd2fbf618348efc",
+          "code_sections": 1,
+          "object_sha256": "5f05a229e773c9db5fffd19ba9419b6af047199978de2b211c0014ae3ccedeae"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 28,
+          "code_bytes_exact": 191,
+          "code_bytes_total": 219,
+          "eh": {
+            "bytes": 20,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 7
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 12575632,
+          "size": 219,
+          "symbol": "?FromCartesian@SphericalCoordinates@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "c563bcb9b557d2293710a3a62df8972be42f84ef45dd8e50e437206e4a3b982b"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/SphericalCoordinates_bfe390.cpp",
+          "source_revision": "b164c5c59279c99dc363d748b0d69ae51fc15e38d59fcd96da55b85ae8e66961"
+        },
+        "symbol_map_sha256": "14981ce7522e02ce05cdc88f7cdd7d548529ac040d46823fc40ef10eb7d23108",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xbfe390"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/SphericalCoordinates_bfe390.cpp",
+    "digest": "b164c5c59279c99dc363d748b0d69ae51fc15e38d59fcd96da55b85ae8e66961",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/SphericalCoordinates_bfe300.h",
+      "reconstruction/bshavok/SphericalCoordinates_bfe390.cpp",
+      "reconstruction/bshavok/SphericalCoordinates_bfe390.h",
+      "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkSimpleLocalFrame_ab5410.h",
+      "reconstruction/bshavok/hkpCdBody_b3fce0.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/14981ce7522e02ce05cdc88f7cdd7d548529ac040d46823fc40ef10eb7d23108.json",
+    "sha256": "14981ce7522e02ce05cdc88f7cdd7d548529ac040d46823fc40ef10eb7d23108"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}
