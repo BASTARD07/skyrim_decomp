@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; this project's unmapped/support/FreeFunction_610d20.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry, EnchantmentEntry, CreateEffectFunctor, BSTEventSink, TESFurnitureEvent: EXE_RTTI STANDIN; only the members the compared code uses are named; the two menus are declared again because skyrim/interface/CraftingSubMenu_917de0.h gives them no virtual functions and no members after the selections, and its movie class clashes with the one that the callback arguments need
@@ -9,10 +9,8 @@
 // ItemCard, ItemCard::obj: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged unmapped/support/ItemCard_948740.h keeps its script value private and of another type
 // InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CraftingSubMenu::Function9174d0: GUESS(low); CrashLogger lists it without a name under ConstructibleObjectMenu, but this menu calls it as well, so it is declared on their base
-// text130, Function9262d0: GUESS(low)
-// String_610d20: from unmapped/support/FreeFunction_610d20.h, labelled there
 // EnchantConstructMenu::Function926720, a_callback, a_entry: GUESS(low)
-// CraftingSubMenu::unk050, EnchantConstructMenu::unk100, EnchantConstructMenu::unk140, Selections::unk00, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, Inventory3DManager::unk000, EnchantConstructMenu::unk21F, CategoryListEntry::unk12: GUESS(low)
+// CraftingSubMenu::unk050, EnchantConstructMenu::unk100, Selections::unk00, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, Inventory3DManager::unk000, EnchantConstructMenu::unk21F, CategoryListEntry::unk12: GUESS(low)
 // g_inventory3DManager, g_string19739bc, g_string1973e78, g_string1973e88, g_string1973e98, g_string1973af0: GUESS(low)
 // BSTArray, BSIntrusiveRefCounted, FxDelegateArgs, FxDelegateHandler, GFxMovieView, CallbackProcessor, GFxValue: from bscore/BSTArray.h, bscore/BSIntrusiveRefCounted.h, skyrim/interface/FxResponseArgs_94bb30.h, skyrim/interface/IMenu.h and skyrim/interface/GFxValue_9a8880.h, labelled there
 #pragma once
@@ -24,7 +22,6 @@
 #include "../../bscore/BSTArray.h"
 #include "GFxValue_9a8880.h"
 #include "FxResponseArgs_94bb30.h"
-#include "../../unmapped/support/FreeFunction_610d20.h"
 
 class BSFixedString;
 class EnchantmentItem;
@@ -167,13 +164,10 @@ namespace CraftingSubMenus
         void SetItemCardInfo(ItemCard* a_itemCard) override;      // compared: 0x924080
 
         void UpdateInterface();  // callee at 0x928890
-        void Function9262d0(InventoryEntryData* a_entry);  // compared: 0x9262d0
 
         static void Function926720(const FxDelegateArgs& a_callback);  // compared: 0x926720
 
-        std::uint8_t        unk100[0x30];            // 100
-        String_610d20       text130;                 // 130
-        std::uint8_t        unk140[0x30];            // 140
+        std::uint8_t        unk100[0x70];            // 100
         Selections          selected;                // 170
         InventoryEntryData* craftItemPreview;        // 1A0
         CreateEffectFunctor createEffectFunctor;     // 1A8
