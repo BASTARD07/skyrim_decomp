@@ -117653,7 +117653,9 @@
 {"id":"sse-steam-1-7-104-0xa54760","build_id":"sse-steam-1-7-104","rva":10831712,"size":226,"status":"matched","name":"Functiona54760","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xa54760.json","report":"reports/sse-steam-1-7-104/0xa54760.json"},
 {"id":"sse-steam-1-7-104-0xbb9c10","build_id":"sse-steam-1-7-104","rva":12295184,"size":242,"status":"matched","name":"Functionbb9c10","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xbb9c10.json","report":"reports/sse-steam-1-7-104/0xbb9c10.json"},
 {"id":"sse-steam-1-7-104-0xbc49c0","build_id":"sse-steam-1-7-104","rva":12339648,"size":394,"status":"matched","name":"Functionbc49c0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xbc49c0.json","report":"reports/sse-steam-1-7-104/0xbc49c0.json"},
-{"id":"sse-steam-1-7-104-0xbeb220","build_id":"sse-steam-1-7-104","rva":12497440,"size":295,"status":"matched","name":"AnimationFileManagerSingleton::Functionbeb220","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xbeb220.json","report":"reports/sse-steam-1-7-104/0xbeb220.json"}
+{"id":"sse-steam-1-7-104-0xbeb220","build_id":"sse-steam-1-7-104","rva":12497440,"size":295,"status":"matched","name":"AnimationFileManagerSingleton::Functionbeb220","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xbeb220.json","report":"reports/sse-steam-1-7-104/0xbeb220.json"},
+{"id":"sse-steam-1-7-104-0x96d6d0","build_id":"sse-steam-1-7-104","rva":9885392,"size":15120,"status":"matched","name":"Function96d6d0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x96d6d0.json","report":"reports/sse-steam-1-7-104/0x96d6d0.json"},
+{"id":"sse-steam-1-7-104-0x9713a0","build_id":"sse-steam-1-7-104","rva":9900960,"size":661,"status":"matched","name":"RaceSexMenu::Function9713a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9713a0.json","report":"reports/sse-steam-1-7-104/0x9713a0.json"}
   ],
   "milestones": [
     {
@@ -117695,7 +117697,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-27T08:00:48Z",
+  "updated_at": "2026-12-27T08:04:27Z",
   "work_items": [
     {
       "id": "pin-target",
