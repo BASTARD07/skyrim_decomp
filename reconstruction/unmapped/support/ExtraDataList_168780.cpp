@@ -21,17 +21,9 @@ void ExtraDataList::SetActivateParent(ExtraDataReference* reference, float delay
             parent = parents->Find(reference);
         }
 
-        // NOTE: original: a failed allocation is tested before the parent is linked in, but its handle and delay are written without that test.
         if (!parent) {
             parent = new ExtraDataParent;
-            if (parent) {
-                if (parents->head.parent) {
-                    ExtraDataActivationEntry* entry = new ExtraDataActivationEntry(parents->head.parent);
-                    entry->next = parents->head.next;
-                    parents->head.next = entry;
-                }
-                parents->head.parent = parent;
-            }
+            parents->head.AddHead(parent);
             parent->handle.value = reference->Handle();
         }
         parent->delay = delay;
