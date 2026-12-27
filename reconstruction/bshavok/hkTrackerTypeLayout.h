@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through the included headers, community declarations and sibling-build symbol names; sibling names through the included header hkBool.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through the included headers, community declarations and sibling-build symbol names; momusdigital/f4_decomp@ac7151ed for the member declarations of the layout calculator and the node kinds; sibling names through the included header hkBool.h).
+// Code origin: original reconstruction from the pinned image listing; getLayout, calcMembers, _calcMemberNames and the node kinds follow momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // hkTrackerTypeLayout, hkTrackerLayoutHandler, hkTrackerArrayLayoutHandler, hkTrackerRefPtrLayoutHandler, hkTrackerStringPtrLayoutHandler, hkTrackerStringMapLayoutHandler: EXE_RTTI
 // hkTrackerLayoutCalculator, hkTrackerTypeTreeCache: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
