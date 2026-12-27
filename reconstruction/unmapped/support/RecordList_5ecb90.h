@@ -1,14 +1,13 @@
-// Source exposure: mixed (community, sibling and symbol declarations through project headers, among them FO4 PDB names; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; skyrim_shared/saveload/SavedFormData_633120.h, unmapped/support/Obj5ecff0.h and unmapped/support/RecordList_5ec1e0.h).
+// Source exposure: mixed (community, sibling and symbol declarations through project headers, among them FO4 PDB names; the pinned image listing; the image's run-time type information; a similar sibling body found by the origin check; skyrim_shared/inventory/InventoryEntryData_227f70.h, skyrim_shared/saveload/SavedFormData_633120.h, unmapped/support/Obj5ecff0.h and unmapped/support/RecordList_5ec1e0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted; RecordList::Record::Load, LineAt and NodeOf follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp; the rest is original reconstruction from the pinned image listing.
 // RecordList, Record, Input, lines, current, info, topic, quest, speaker, IsEnd, Load, ReadCount, ReadData, kNoSelection: GUESS(low) STANDIN; from unmapped/support/RecordList_5ec1e0.h, labelled there
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); from unmapped/support/RecordList_5ec1e0.h, labelled there
-// MemoryManager, Allocate, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
+// MemoryManager, Allocate, BSSimpleList, next, item: from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
 // Instance: SYMBOLS(fo4-pdb); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
-// next, item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
 // Append: GUESS(low); from skyrim_shared/inventory/InventoryEntryData_227f70.h, labelled there
 // Obj5ecff0: GUESS(low) STANDIN; from unmapped/support/Obj5ecff0.h, labelled there
-// TESForm, TESObjectREFR, TESQuest, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/saveload/SavedFormData_633120.h, labelled there
+// TESForm, TESObjectREFR, TESQuest, TESTopic, TESTopicInfo: from skyrim_shared/saveload/SavedFormData_633120.h, labelled there
 // RecordList::Line, LookupFormByID, ReadForm, LineAt, NodeOf, a_line, a_head, a_index, a_source, a_formID, a_size, count, line, index, position, formID, node, i: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_1_f4.cpp:691 resembles ReadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: RecordList::Record::Load, LineAt and NodeOf follow RecordList::Load in unmapped/support/RecordList_5ec1e0.cpp. The origin check reports ReadForm as similar to the body named in the Sibling source line (CC0-1.0); ours is a short form written from the pinned image listing.

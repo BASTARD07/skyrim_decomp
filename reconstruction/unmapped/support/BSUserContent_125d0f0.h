@@ -4,8 +4,8 @@
 // BSPlatform::BSUserContent: EXE_RTTI; from BSUserContent.h, labelled there
 // BSPlatform::TextPair: GUESS(low); from BSUserContent.h, labelled there
 // BSPlatform::BSUserContent::Function125e550: GUESS(low); from BSUserContent.h, labelled there
-// BSPlatform::ContentObject228: GUESS(low); from bscore/BSUserContent_584ba0.h, labelled there
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/BSTArray.h, labelled there
+// BSPlatform::ContentObject228: GUESS(low); from BSUserContent.h, labelled there
+// BSTArray: from bscore/BSTArray.h, labelled there
 // BSStringT_5f8e60: STANDIN GUESS(low); from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClearShared575d80, ClearShared1272350, a_array, a_release: GUESS(low) STANDIN; the two functions empty an array of shared pointers and give the storage back
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_0_f4_mbstarray.cpp:137 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
