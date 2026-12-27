@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the merged unit of 0x262b20 through its header; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the merged unit of 0x262b20 through skyrim_shared/forms/TESFile_262b20.h; merged units of this project: declarations/TESForm.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h; the executable's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSVolumetricLighting: OBSERVED; run-time type information of the table that holds 0x2638c0 in slot 6
@@ -12,6 +12,9 @@
 // TESForm: from reconstruction/declarations/TESForm.h, labelled there
 // LoadObjectBound, ReadData, ReadValue, SetFormEditorID, buffer, context: GUESS(low) STANDIN; placeholder names
 // kCNAM, kDNAM, kEDID, kENAM, kFNAM, kGNAM, kHNAM, kINAM, kJNAM, kKNAM, kLNAM, kMNAM, kNNAM, kOBND, kVMAD, chunk, editorID: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>

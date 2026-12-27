@@ -1,10 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared header).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names; merged units of this project: bscore/AutoMemContext.h, bscore/ByteOrder.h).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x25c640 BGSApparatus::Load
 // CI hash: 0x25c640 ?Load@BGSApparatus@@UEAA_NPEAVTESFile@@@Z
-// Labels: BGSApparatus_25c640.h.
 #include "BGSApparatus_25c640.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest
@@ -85,7 +84,7 @@ bool BGSApparatus::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);  // _byteswap_ulong: the file stores big-endian values
             }
-            pickupSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<std::uintptr_t>(soundID));
+            pickupSound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);
             break;
         }
         case kZNAM:
@@ -95,7 +94,7 @@ bool BGSApparatus::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(soundID);  // _byteswap_ulong: same big-endian conversion as above
             }
-            putdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<std::uintptr_t>(soundID));
+            putdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(soundID);
             break;
         }
         case kDATA:

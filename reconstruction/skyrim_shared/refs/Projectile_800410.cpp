@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened; F4 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened; F4 sibling bodies named by the origin check only, not opened; merged units of this project: bscore/AutoMemContext.h, bscore/BSSimpleList.h, bscore/MemoryManager.h).
 // Code origin: adapted from the project's earlier draft of 0x800410 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

@@ -1,10 +1,9 @@
-// Source exposure: mixed (2013 linker map; binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names; 2013 linker map; merged units of this project: bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/ByteOrder.h).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x271c30 TESLevItem::Load
 // CI hash: 0x271c30 ?Load@TESLevItem@@UEAA_NPEAVTESFile@@@Z
-// Labels: TESLevItem_271c30.h.
 #include "TESLevItem_271c30.h"
 
 constexpr std::int32_t kCOED = 0x44454F43;  // four letters, first one lowest
@@ -59,7 +58,7 @@ bool TESLevItem::Load(TESFile* file)
             if (file->isBigEndian) {
                 SwapInPlace(globalID);
             }
-            chanceGlobal = reinterpret_cast<TESGlobal*>(static_cast<std::uintptr_t>(globalID));
+            chanceGlobal = reinterpret_cast<TESGlobal*>(globalID);
             break;
         }
         case kLLCT:
@@ -85,7 +84,7 @@ bool TESLevItem::Load(TESFile* file)
                     SwapInPlace(record.formID);
                     SwapInPlace(record.count);
                 }
-                g_lastLoadedEntry31a5488 = AddEntry(record.level, record.count, reinterpret_cast<TESForm*>(static_cast<std::uintptr_t>(record.formID)), nullptr);
+                g_lastLoadedEntry31a5488 = AddEntry(record.level, record.count, reinterpret_cast<TESForm*>(record.formID), nullptr);
                 break;
             }
             case kCOED:

@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; the merged unit of 0x262b20 through its header; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the merged unit of 0x262b20 through skyrim_shared/forms/TESFile_262b20.h; merged units of this project: declarations/TESForm.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h; the executable's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; the loop and the editor-id part follow the merged record readers (reconstruction/skyrim_shared/forms/BGSColorForm_31b550.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x2638c0 BGSVolumetricLighting::Load
 // CI hash: 0x2638c0 ?Load@BGSVolumetricLighting@@UEAA_NPEAVTESFile@@@Z
-// Labels: BGSVolumetricLighting_2638c0.h.
+// Adapted bodies: none.
 #include "BGSVolumetricLighting_2638c0.h"
 
 constexpr std::int32_t kCNAM = 0x4D414E43;  // four letters, first one lowest

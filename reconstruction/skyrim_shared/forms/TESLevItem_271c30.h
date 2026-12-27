@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 linker map; binary-analysis of the pinned image listing, community declarations, CrashLogger PDB names, through bscore/AutoMemContext.h and bscore/MemoryManager.h; F4 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names; 2013 linker map; merged units of this project: bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/ByteOrder.h).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -13,6 +13,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140150000_c_f4.cpp:175 resembles ContainerItemExtra::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Allocate, QPtr, Slot01, Slot02, Slot03, Slot04, Slot05, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Swap, alignment, buffer, chance, ctx, editorID, editorIDCtx, entryCount, extra, file, ptr_, record, set, size, value: GUESS(low) STANDIN; placeholder names
 // kCOED, kEDID, kLLCT, kLVLD, kLVLF, kLVLG, kLVLO, kOBND, kVMAD, chunkId, globalID, entryChunkId: GUESS(low)
+// ByteOrder: from bscore/ByteOrder.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>
