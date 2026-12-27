@@ -12,7 +12,7 @@
 // NiPoint3, x, y, z, g_pointOrigin331c458: from gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h, labelled there
 // Function1204080, Holder_1204080: from unmapped/support/FreeFunction_1204080.h, labelled there
 // Unk120e4a0, Function120e4a0: from unmapped/leaves/Unk120e4a0_120e4a0.h, labelled there
-// Function11cb3c0, Source_11cb3c0, Result_11cb3c0: from unmapped/support/FreeFunction_11cb3c0.h, labelled there
+// Function11cb3c0, Source_11cb3c0, Result_11cb3c0, flags: from unmapped/support/FreeFunction_11cb3c0.h, labelled there
 #pragma once
 
 #include <cstddef>

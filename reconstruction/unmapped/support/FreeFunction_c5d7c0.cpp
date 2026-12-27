@@ -8,7 +8,8 @@
 // Adapted bodies: Object_c5d7c0::Object_c5d7c0, from src/f4staging/f4blk_1417c0000_d_o2.cpp (0x1417cda10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_c5d7c0.h"
 
-// The base gives its two words their first values; see the header for the rest.
+// Takes its owner from apArg2, lets Functionc61840 fill the member at 18 from the owner's pointer10 with apArg3 and
+// apArg4, keeps apArg4 and leaves the three arrays empty.
 Object_c5d7c0::Object_c5d7c0(Object2_c5d7c0* apArg2, void* apArg3, std::uint32_t apArg4) : unk10(apArg2)
 {
     auto first = apArg2->pointer10;
