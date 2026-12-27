@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names and FO4 PDB layout through BSIOStreamTraits_fe4600.h; Fallout 4 PDB names through the included header).
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names and FO4 PDB layout through BSIOStreamTraits.h; Fallout 4 PDB names through the included header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGraphics::PixelShader::id, BSGraphics::PixelShader::shader, BSGraphics::PixelShader::constantBuffers, BSGraphics::PixelShader::constantTable, ID3D11Buffer, ID3D11PixelShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,10 +6,10 @@
 // PixelShader1011620: GUESS(low) STANDIN; the accepted views of the pixel shader lack the constant buffers; its members are those of BSGraphics::PixelShader above
 // Function1011620, ShaderFile1011620, stream, unk00, a_shader, a_file, kBufferGroupCount, FindBuffer1011620, buffers, count, a_group, a_buffer, a_position: GUESS(low) STANDIN
 // g_constantBuffers3331c80, g_constantBuffers3331d20, g_constantBuffers3331dc0: GUESS(low) STANDIN
-// BSIOStreamTraits: from bssystem/BSIOStreamTraits_fe4600.h, labelled there
+// BSIOStreamTraits: from bssystem/BSIOStreamTraits.h, labelled there
 #pragma once
 
-#include "../../bssystem/BSIOStreamTraits_fe4600.h"
+#include "../../bssystem/BSIOStreamTraits.h"
 
 #include <cstddef>
 #include <cstdint>

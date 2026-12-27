@@ -1,13 +1,16 @@
-// Source exposure: mixed (the pinned image listing; through hkReferencedObject_aac9a0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and shared names from hkReferencedObject_aac9a0.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NodeMap, ClearAndDeallocate, Destroy, data, numElems, hashMod, hkbNodeCollector, Collect, CollectInto: GUESS(low); offsets and sizes are from the listing
+// hkMemoryAllocator: EXE_RTTI; forward declaration following hkReferencedObject_aac9a0.h
+// g_containerHeapAllocator: GUESS(low); same allocator as in hkReferencedObject_aac9a0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkReferencedObject_aac9a0.h"
+class hkMemoryAllocator;
+extern hkMemoryAllocator g_containerHeapAllocator;
 
 struct NodeMap
 {
