@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpBreakableConstraintData: EXE_RTTI; the partial view of hkpBreakableConstraintData_b76750.h ends before the members used here
 // hkpConstraintData, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because its merged header declares the shorter hkpBreakableConstraintData
-// hkpConstraintOwner, hkpConstraintInfo, constraintInfo, hkConstraintInternal, callbackRequest, runtime, hkpConstraintBrokenEvent, hkpConstraintRepairedEvent, hkClass, hkpConstraintTrackerData, world, constraintInstance, eventSource, eventSourceDetails, actualImpulse, impulseLimit: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpConstraintOwner, hkpConstraintInfo, constraintInfo, hkConstraintInternal, callbackRequest, runtime, hkpConstraintBrokenEvent, hkpConstraintRepairedEvent, hkClass, hkpConstraintTrackerData, world, constraintInstance, eventSource, eventSourceDetails, actualImpulse, impulseLimit, maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpSimulationIsland: GUESS(medium); the constraint owner that has a world
 // hkpWorld: EXE_RTTI
-// SetBroken, OnConstraintBroken, OnConstraintRepaired, brokenOffset, solverResultLimit, unk18, unk3A, unk00, unk23, maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps, kCallbackRequest04, a_instance, a_broken, a_impulse, a_event: GUESS(low)
+// SetBroken, OnConstraintBroken, OnConstraintRepaired, brokenOffset, solverResultLimit, unk18, unk3A, unk00, unk23, kCallbackRequest04, a_instance, a_broken, a_impulse, a_event: GUESS(low)
 // Ownerb82550, Ownerb82550::Functionb82550, Ownerb826b0, Ownerb826b0::Functionb826b0: GUESS(low) STANDIN; declared again because their headers bring another hkpConstraintInstance
 // g_unk3263b30: GUESS(low) STANDIN; from unmapped/support/Objb50b90.h
 #pragma once
