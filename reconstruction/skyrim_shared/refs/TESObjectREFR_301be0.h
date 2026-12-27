@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; the merged skyrim_shared/refs/BSPointerHandleLookup.h for the lookup steps; the FNV, Fallout 3 and public Fallout 4 siblings, named by the origin check only).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; the merged skyrim_shared/refs/BSPointerHandleLookup.h for the lookup steps; the FNV, Fallout 3 and public Fallout 4 siblings, named by the origin check only; the included header bscore/BSReadWriteLock.h).
 // Code origin: original reconstruction from the pinned image listing; the handle lookup follows the merged skyrim_shared/refs/BSPointerHandleLookup.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -17,13 +17,16 @@
 // TESForm::formFlags, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::extraList, NiPointer, NiPointer::reset, BSSimpleList, BSSimpleList::Node, Node::item, Node::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle: GUESS(low); a reference handle named after the community alias of that name
 // TESObjectREFR::GetMultiBound301be0, TESForm::kDeleted301be0, ObjectRefHandle::native, ObjectRefHandle::ObjectRefHandle, NiPointer::ptr, RefPointer17ebe0, RefPointer17ed00, LookupReference17ebe0, LookupReference17ed00, LookupHandle301be0, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::object, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, CreateRefHandle17e640, CreateMultiBound190fa0, g_invalidHandle219e55c, g_multiBoundBase31df240, g_multiBoundBase31df250: GUESS(low)
-// ExtraDataList::HasMultiBoundRefs16ba20, ExtraDataList::GetMultiBound16ad60, ExtraDataList::SetMultiBound16ad90, ExtraDataList::GetMultiBoundRefs16bf70, ExtraDataList::AddMultiBoundRef16b520, MultiBoundRefs301be0, MultiBoundRefs301be0::unk00, MultiBoundRefs301be0::refs, TESForm::unk08, TESForm::unk14, TESObjectREFR::unk30, TESObjectREFR::unk48, ExtraDataList::unk00: GUESS(low)
+// ExtraDataList::HasMultiBoundRefs16ba20, ExtraDataList::GetMultiBound16ad60, ExtraDataList::SetMultiBound16ad90, ExtraDataList::GetMultiBoundRefs16bf70, ExtraDataList::AddMultiBoundRef16b520, MultiBoundRefs301be0, MultiBoundRefs301be0::unk00, MultiBoundRefs301be0::refs, TESForm::unk08, TESForm::unk14, TESObjectREFR::unk30, TESObjectREFR::unk48: GUESS(low)
+// BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+
+#include "../../bscore/BSReadWriteLock.h"
 
 // The counted base of objects that handles name. The low ten bits of the count word are the
 // references; the bits above them hold the handle table index.
@@ -97,6 +100,21 @@ struct MultiBoundRefs301be0
     BSSimpleList<ObjectRefHandle> refs;
 };
 
+struct BSExtraData;
+
+// The pieces of extra data and which kinds there are.
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
 class ExtraDataList
 {
 public:
@@ -107,8 +125,11 @@ public:
     void AddMultiBoundRef16b520(ObjectRefHandle handle);
 
     // 00
-    std::uint8_t unk00[0x18];
+    BaseExtraList _extraData;
+    // 18
+    mutable BSReadWriteLock _lock;
 };
+static_assert(0x20 == sizeof(ExtraDataList), "the extra data list takes 0x20 bytes");
 
 class TESForm
 {

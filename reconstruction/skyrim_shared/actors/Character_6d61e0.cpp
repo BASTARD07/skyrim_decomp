@@ -6,7 +6,7 @@
 #include "Character_6d61e0.h"
 
 // The spell at an index of a spell list, or none past its end.
-static SpellItem* SpellAt(const TESSpellList& a_list, std::uint32_t a_index)
+static inline SpellItem* SpellAt(const TESSpellList& a_list, std::uint32_t a_index)
 {
     const TESSpellList::SpellData* spells = a_list.actorEffects;
     if (!spells || a_index >= spells->numSpells) {

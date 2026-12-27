@@ -6,7 +6,7 @@
 // GetRandomNumber, CRC32Calculator, CRC32Calculator::SizeOf64: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerIDMap624840::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the chain link of a scatter table entry
 // BGSSaveLoadManager::CharacterKey, BGSSaveLoadManager::CharacterKey::characterID, BGSSaveLoadManager::CharacterKey::isModded, BGSSaveLoadManager::CharacterKey::kFlagBit0, BGSSaveLoadManager::CharacterKey::HasFlagBit0, BGSSaveLoadManager::CharacterKey::Function632c20, BGSSaveLoadManager::Function629e70, SaveProfileKey, SaveProfileKey::id, SaveProfileKey::flag, GetSaveDataSystemUtility: GUESS(low); the names the merged units of this class use
-// BGSSaveLoadManager::Function624840, BGSSaveLoadManager::SetDisplayPlayerID, BGSSaveLoadManager::CharacterKey::Matches, BGSSaveLoadManager::CharacterKey::AsBits, BGSSaveLoadManager::kNoCharacter, BGSSaveLoadManager::unk000, BGSSaveLoadManager::unknown0A0, BGSSaveLoadManager::lastPlayerID, PlayerIDMap624840, PlayerIDMap624840::Entry, PlayerIDMap624840::Entry::key, PlayerIDMap624840::Entry::playerName, PlayerIDMap624840::Contains, PlayerIDMap624840::unk00, PlayerIDMap624840::unk08, PlayerIDMap624840::capacity, PlayerIDMap624840::freeCount, PlayerIDMap624840::goodCount, PlayerIDMap624840::sentinel, PlayerIDMap624840::unk20, PlayerIDMap624840::entries, RandomGenerator624840, GetRandomGenerator1ea850, Function1bfa00, g_dataHandler219ded8, BSWin32SaveDataSystemUtility::unk000, a_key, a_other, a_generator, a_limit, a_crc, a_data, a_handler, a_checkState: GUESS(low)
+// BGSSaveLoadManager::Function624840, BGSSaveLoadManager::SetDisplayPlayerID, BGSSaveLoadManager::CharacterKey::Matches, BGSSaveLoadManager::CharacterKey::AsBits, BGSSaveLoadManager::kNoCharacter, BGSSaveLoadManager::unk000, BGSSaveLoadManager::unknown0A0, BGSSaveLoadManager::lastPlayerID, PlayerIDMap624840, PlayerIDMap624840::Entry, PlayerIDMap624840::Entry::key, PlayerIDMap624840::Entry::playerName, PlayerIDMap624840::Contains, PlayerIDMap624840::unk00, PlayerIDMap624840::unk08, PlayerIDMap624840::capacity, PlayerIDMap624840::freeCount, PlayerIDMap624840::goodCount, PlayerIDMap624840::sentinel, PlayerIDMap624840::unk20, PlayerIDMap624840::entries, RandomGenerator624840, RandomGenerator624840::unk000, RandomGenerator624840::state, RandomGenerator624840::position, RandomGenerator624840::seeded, GetRandomGenerator1ea850, Function1bfa00, g_dataHandler219ded8, BSWin32SaveDataSystemUtility::unk000, a_key, a_other, a_generator, a_limit, a_crc, a_data, a_handler, a_checkState: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,20 +21,28 @@ extern TESDataHandler* g_dataHandler219ded8;
 bool Function1bfa00(TESDataHandler* a_handler, bool a_checkState);
 
 // A random number generator with its state; only its construction and draws are used here.
+// The member layout is that of Statece4400 in the merged reconstruction/bscore/Unlockce4400.h.
 class RandomGenerator624840
 {
 public:
     RandomGenerator624840();   // callee at 0xce4400
     ~RandomGenerator624840();  // run at exit for the local generator
 
-    // 00, the generator state
-    std::uint32_t state[0x272];
+    // 000, cleared by the constructor
+    std::uint32_t unk000;
+    // 004, guess: the state words of a Mersenne Twister
+    std::uint32_t state[624];
+    // 9C4, guess: the next word to draw; the constructor sets it past the last word
+    std::uint32_t position;
+    // 9C8, guess: false until the generator has been seeded
+    bool seeded;
 };
+static_assert(sizeof(RandomGenerator624840) == 0x9CC, "generator size");
 
 // The generator the game keeps for general draws; callee at 0x1ea850.
 RandomGenerator624840* GetRandomGenerator1ea850();
 
-// A draw in [0, a_limit]; callee at 0xce44e0.
+// A draw below a_limit, or from the whole 32-bit range for 0xFFFFFFFF; callee at 0xce44e0.
 std::uint32_t GetRandomNumber(RandomGenerator624840* a_generator, std::uint32_t a_limit);
 
 class CRC32Calculator

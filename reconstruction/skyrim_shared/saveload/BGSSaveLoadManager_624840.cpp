@@ -16,6 +16,8 @@ void BGSSaveLoadManager::Function624840()
     const std::uint32_t modded = hasFlag ? 1 : 0;
     key.isModded = modded;
 
+    // NOTE: original draws again only while the id is both in the table and kNoCharacter,
+    // so an id that is merely taken is kept.
     while (playerIDNameMap.Contains(key) && id == kNoCharacter) {
         static RandomGenerator624840 s_generator;
         id = GetRandomNumber(&s_generator, 0xFFFFFFFF);

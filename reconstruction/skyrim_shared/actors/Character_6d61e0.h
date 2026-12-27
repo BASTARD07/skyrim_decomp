@@ -4,7 +4,7 @@
 // MagicItem, SpellItem, MagicTarget, TESObjectREFR, Actor, Character, DispelAliasSpellVisitor: EXE_RTTI; partial views
 // The unit carries the task's Character name; the function is an Actor member, as the merged bsscript/Actor_6ad970.cpp calls it on an actor
 // MagicTarget::Dispel, Actor::DispelWornItemEnchantments: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicItem::GetSpellType, MagicItem::GetData1, MagicItem::IsPermanent, MagicItem::Data, SpellItem::Data, SpellItem::Data::costOverride, SpellItem::Data::flags, SpellItem::kPCStartSpell, MagicSystem::SpellType, kDisease, kAbility, kAddiction, ActiveEffect, ExtraAliasInstanceArray, SpellItem::Data::unk08, BGSBaseAlias, BSContainer::ForEachResult, kStop, kContinue, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::GetSpellType, MagicItem::GetData1, MagicItem::IsPermanent, MagicItem::Data, SpellItem::Data, SpellItem::Data::costOverride, SpellItem::Data::flags, SpellItem::kPCStartSpell, MagicSystem::SpellType, kDisease, kAbility, kAddiction, ActiveEffect, ExtraAliasInstanceArray, SpellItem::Data::unk08, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, MagicTarget::postUpdateDispelList, MagicTarget::flags, SpellDispelData, BGSBaseAlias, BSContainer::ForEachResult, kStop, kContinue, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraAliasInstanceArray::ForEachAlias: SYMBOLS(tesv-2013-map); the name the merged unit skyrim_shared/extradata/ExtraAliasInstanceArray_187920.h gives the callee
 // ExtraDataList::GetAliasInstanceArray: GUESS(low); the name the merged bsscript/Actor_6c5220.h gives the callee
 // ActorHandle, AliasFunctor, AliasFunctor::Visit, DispelAliasSpellVisitor::actor, ActorHandle::native, g_invalidHandle219e55c, Actor::DispelPermanentMagic6d61e0, abActorBase, abRace, abEvery, abWornEnchantments, MagicItem::SlotNN, MagicTarget::SlotNN, TESObjectREFR::unk*, OBJ_REFR::unk*, Actor::unk*: GUESS(low)
@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSReadWriteLock.h"
 #include "../forms/BGSDefaultObjectManager_6a4840.h"
 #include "../forms/TESForm_6b3a20.h"
 #include "TESNPC_675e50.h"
@@ -141,7 +142,9 @@ public:
     std::uint32_t native;  // 00
 };
 
-// What magic can act on. Partial view: the slots after the first are not used here and the members are left out.
+struct SpellDispelData;
+
+// What magic can act on. Partial view: the slots after the first are not used here.
 class MagicTarget
 {
 public:
@@ -150,7 +153,8 @@ public:
     // Ends the effects of a magic item on this target; the effect given is kept.
     bool Dispel(MagicItem* a_item, const ActorHandle& a_caster, ActiveEffect* a_exception);  // callee at 0x5d0ed0
 
-    std::uint8_t unk08[0x10];  // 08
+    SpellDispelData* postUpdateDispelList;  // 08
+    std::uint8_t     flags;                 // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
@@ -169,14 +173,31 @@ public:
     void ForEachAlias(AliasFunctor& a_functor);  // callee at 0x187920
 };
 
-// The extra data of a reference. Partial view: the members are left out.
+struct BSExtraData;
+
+// The pieces of extra data and which kinds there are.
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
+// The extra data of a reference.
 class ExtraDataList
 {
 public:
     ExtraAliasInstanceArray* GetAliasInstanceArray() const;  // callee at 0x1728d0
 
-    std::uint8_t unk00[0x18];  // 00
+    BaseExtraList           _extraData;  // 00
+    mutable BSReadWriteLock _lock;       // 18
 };
+static_assert(0x20 == sizeof(ExtraDataList), "the extra data list takes 0x20 bytes");
 
 // The base object, position and angle of a reference.
 struct OBJ_REFR
@@ -194,7 +215,7 @@ public:
     OBJ_REFR      data;         // 40
     std::uint8_t  unk60[0x10];  // 60
     ExtraDataList extraList;    // 70
-    std::uint8_t  unk88[0x18];  // 88
+    std::uint8_t  unk90[0x10];  // 90
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
