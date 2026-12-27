@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:229 (declares InitExecState)
@@ -6,7 +6,6 @@
 // BGSProcedurePatrol, BGSProcedurePatrol::ProcessStaticPath, PatrolActorPackageData, PatrolActorPackageData::kPatrolPoints, PatrolActorPackageData::QHasPatrolPoints, BuildPathingLocationArrayFromRefs, BSPathing::MakeSimplePathFromPoints, Pathing, BSPathing, InSameSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedurePatrolExecState: GUESS(low); names as in the merged patrol units
 // patrolData, pathRequest: GUESS(low); names and values as in the merged patrol units
-// BSNavmeshInfo: GUESS(low); members as in the merged skyrim_shared/pathfinding/BSPathingNode.h
 // Pathing::MakePathingLocation, g_pathing31df208, g_pathing31ec8d8: GUESS(low); names as in the merged units for these addresses, else after the address
 // Function47c5d0: GUESS(low); named after the address here
 // BGSProcedurePatrol::RestartPatrol, AppendLocation, pPoints, apActor, arContext, arState, arPoints, arPath, arRequest, arFunctor, apA, apB, a_points, a_location, unk<offset>, Slot<number>: GUESS(low); names chosen here

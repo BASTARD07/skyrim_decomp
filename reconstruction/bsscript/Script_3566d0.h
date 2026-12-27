@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Script, Script::SayToFunction, Script::ParseParameters, SCRIPT_PARAMETER: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -29,7 +29,7 @@ public:
                               std::uint32_t& a_opcodeOffsetPtr);
 };
 
-// A handle that fills itself with the one to store for an actor.
+// A handle that fills itself with the one to store for an actor. It does what GetStoredHandle does, as a function of its own.
 class Obj36d8a0 : public BSPointerHandle<TESObjectREFR>
 {
 public:

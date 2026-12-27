@@ -1,11 +1,11 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository, one with a sibling symbol map label; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository, one with a sibling symbol map label; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_f_o2.cpp:8 (the name ActorState::SetSitSleepState)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_a_f4.cpp:7 (names of the dialogue, sound, process and player members; also the source of the unit bsscript/Script_3566d0)
-// TESObjectREFR, TESObjectREFR::SayForceGoodbyeGreetingToPlayer, TESTopic, TESTopicInfo, DialogueItem, TESTopic::CreateDialogueItem, DialogueItem::FirstResponse, DialogueItem::RunResult, TOPIC_INFO_RESULT_SCRIPT, TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END, TESObjectREFR::VoiceSoundFunction, BSSoundHandle, PlayerCharacter::IsSleepingorResting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectREFR, TESObjectREFR::SayForceGoodbyeGreetingToPlayer, TESTopic, DialogueItem, TESTopic::CreateDialogueItem, DialogueItem::FirstResponse, DialogueItem::RunResult, TOPIC_INFO_RESULT_SCRIPT, TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END, TESObjectREFR::VoiceSoundFunction, BSSoundHandle, PlayerCharacter::IsSleepingorResting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESForm::formType, TESObjectREFR::IsDead, TESObjectREFR::Get3D2, NiAVObject, ObjectRefHandle, Actor, Actor::currentProcess, Actor::dialogueItemTarget, Actor::boolBits, Actor::actorState1, Actor::GetSitSleepState, Actor::GetLifeState, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kEssentialDown, TESObjectREFR::PauseCurrentDialogue, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, PlayerCharacter, BSFixedString, SubtitleManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::IsDeleted, TESForm::kDeleted, TESForm::kDisabled, TESForm::formFlags, MagicTarget, ActorValueOwner, ActorState, Actor::InitiateGetUpPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::IsDeleted, TESForm::kDeleted, TESForm::kDisabled, TESForm::formFlags, TESTopicInfo, MagicTarget, ActorValueOwner, ActorState, Actor::InitiateGetUpPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::SetEscortingPlayer: GUESS(low); the name of the merged unit for this address
 // SubtitleManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::SetSitSleepState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -324,7 +324,7 @@ public:
     TESObjectCELL* parentCell;   // 60
     std::uint8_t   unk68[0x8];   // 68
     ExtraDataList  extraList;  // 70
-    std::uint8_t  unk90[0x8];  // 90
+    std::uint8_t  unk90[0x10];  // 90
 
     TESWorldSpace* GetWorldSpace() const;  // external: 0x2f3e00
 
@@ -391,8 +391,9 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint8_t unk08[0x10];  // 08
 };
+static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 // The part of an actor that holds its numbers.
 class ActorValueOwner
@@ -534,6 +535,7 @@ public:
     ObjectRefHandle                dialogueItemTarget;  // 100
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, dialogueItemTarget) == 0x100, "Actor::dialogueItemTarget offset");

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Script::SayToFunction and the inline helpers of the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,7 +8,7 @@
 // target, topic, subtitle, noHeadTrack, forceSubtitle, speaker, speakerHandle, item: GUESS(low); names chosen here
 #include "Script_3566d0.h"
 
-// Known as GameFunc__handler::SayTo_1402F97A0 in the PDB names; the name here is the sibling's.
+// Known as GameFunc__handler::SayTo_1402F97A0 in the CrashLogger PDB names; the name here is the sibling's.
 // The command that makes the reference say a topic to an actor. A near and able speaking actor greets the one it
 // was given, any other speaking actor runs the topic's answer at once, and a reference that is no actor, or a
 // command without a target, speaks the topic as a sound.

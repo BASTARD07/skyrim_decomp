@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BGSProcedurePatrol::ProcessStaticPath and the inline helpers of this file.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -33,7 +33,7 @@ inline bool InSameSpace(TESObjectREFR* apA, TESObjectREFR* apB)
     return apA->GetWorldSpace() == spaceB;
 }
 
-// Appends a copy of a place to the list.
+// Appends a copy of a place to the list. Unlike the Add of the shared array, the original does not test here whether there was room.
 inline void AppendLocation(BSScrapArray<BSPathingLocation>& a_points, const BSPathingLocation& a_location)
 {
     const std::uint32_t index =

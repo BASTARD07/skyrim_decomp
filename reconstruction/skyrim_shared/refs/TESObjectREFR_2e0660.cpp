@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: TESObjectREFR::SayForceGoodbyeGreetingToPlayer.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,7 +8,7 @@
 // actor, item, node, sound: GUESS(low); names chosen here
 #include "TESObjectREFR_2e0660.h"
 
-// Known as Character::sub_140286A60 in the PDB names; the name here is the sibling's, which says what it does.
+// Known as Character::sub_140286A60 in the CrashLogger PDB names; the name here is the sibling's, which says what it does.
 // Says the given topic as a parting greeting: an actor that is alive greets the player and turns to them.
 // Nothing is said for a reference that is no actor.
 void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* a_topic, bool a_forceSubtitle)

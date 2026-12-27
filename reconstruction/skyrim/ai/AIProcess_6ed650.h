@@ -536,8 +536,8 @@ static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
 class ObjectstoAcquire
 {
 public:
-    // Stands for the destructor of the handle in hRef, which the shared BSPointerHandle lacks; the merged bssystem/QueuedReference_194050.h and
-    // skyrim/ai/AIProcess_6ff0a0.h declare it, empty as here. The game releases no other member when it deletes such an object.
+    // Stands for the destructor of the handle in hRef, which the shared BSPointerHandle lacks; the merged bssystem/QueuedReference_194050.h
+    // declares it, empty as here, and skyrim/ai/AIProcess_6ff0a0.h does so for ObjectRefHandle. The game releases no other member when it deletes such an object.
     ~ObjectstoAcquire() {}
 
     BSPointerHandle<TESObjectREFR> hRef;  // 00
