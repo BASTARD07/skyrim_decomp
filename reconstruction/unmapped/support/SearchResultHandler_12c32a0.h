@@ -19,6 +19,7 @@
 // An element of the second array. Its type is not known; the image destroys that array in a function of its own.
 struct Value12c32a0;
 
+// noinline: The handler calls the second array destructor out of line at 0x585690.
 extern template BSTArray<Value12c32a0>::~BSTArray();  // callee at 0x585690
 
 namespace BSPlatform

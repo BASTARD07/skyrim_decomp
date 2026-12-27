@@ -14,8 +14,9 @@
 
 using PairVector14158e0 = std::vector<TextPair12f99b0, HookAllocator1281c90<TextPair12f99b0>>;
 
-// The image keeps both as functions of their own.
+// noinline: Both store routines call vector::clear out of line at 0x1417160.
 extern template void PairVector14158e0::clear() noexcept;  // noexcept: std::vector::clear declaration, callee at 0x1417160
+// noinline: Both store routines call the vector destructor out of line at 0x12f9c40.
 extern template PairVector14158e0::~vector();     // callee at 0x12f9c40
 
 // Pairs of texts, kept in place while they fit and on the heap otherwise. The merged Owner1416a80_1416a80.h has a view of it.
