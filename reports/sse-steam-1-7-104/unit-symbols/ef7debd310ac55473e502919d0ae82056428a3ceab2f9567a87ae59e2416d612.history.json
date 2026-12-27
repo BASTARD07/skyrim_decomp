@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef7debd310ac55473e502919d0ae82056428a3ceab2f9567a87ae59e2416d612.json",
+  "versions": [
+    {
+      "sha256": "ef7debd310ac55473e502919d0ae82056428a3ceab2f9567a87ae59e2416d612",
+      "base": null,
+      "added": [
+        "?CreateMemoryContext@GFxMovieDefImpl@@UEAAPEAVMemoryContext@GFxMovieDef@@PEBDAEBUMemoryParams@3@_N@Z",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7MemoryContextImpl@GFxMovieDef@@6B@",
+        "??_7HeapLimit@MemoryContextImpl@GFxMovieDef@@6B@",
+        "??0GASRefCountCollector@@QEAA@XZ",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "?Functiond2e480@@YAXPEAUStated2e480@@HH@Z",
+        "??0GASStringManager@@QEAA@PEAVGMemoryHeap@@@Z",
+        "?ReleaseOnFree@GMemoryHeap@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

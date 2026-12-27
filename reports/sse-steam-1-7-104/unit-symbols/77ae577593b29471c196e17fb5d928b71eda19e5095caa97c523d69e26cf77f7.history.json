@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77ae577593b29471c196e17fb5d928b71eda19e5095caa97c523d69e26cf77f7.json",
+  "versions": [
+    {
+      "sha256": "77ae577593b29471c196e17fb5d928b71eda19e5095caa97c523d69e26cf77f7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateImpl@?$ConcreteFormFactory@VBGSProjectile@@$0DC@@@UEAAPEAVTESForm@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESBoundObject@@QEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??0Unk20d030@@QEAA@XZ",
+        "??0TESModel@@QEAA@XZ",
+        "??_7BGSPreloadable@@6B@",
+        "??0BGSDestructibleObjectForm@@QEAA@XZ",
+        "??_7BGSProjectile@@6BTESBoundObject@@@",
+        "??_7BGSProjectile@@6BTESFullName@@@",
+        "??_7BGSProjectile@@6BTESModel@@@",
+        "??_7BGSProjectile@@6BBGSPreloadable@@@",
+        "??_7BGSProjectile@@6BBGSDestructibleObjectForm@@@",
+        "?DefaultProjectileRelaunch@@3MA",
+        "??3@YAXPEAX_K@Z",
+        "??1TESBoundObject@@UEAA@XZ",
+        "??1TESFullName@@UEAA@XZ",
+        "??1TESModel@@UEAA@XZ",
+        "??1BGSPreloadable@@UEAA@XZ",
+        "??1BGSDestructibleObjectForm@@UEAA@XZ",
+        "??1BaseFormComponent@@UEAA@XZ"
+      ]
+    }
+  ]
+}
