@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1144ba5d4e8af30d141e1efa3ac761102069613dff0567e2ac7f1a41b4aa76c7.json",
+  "versions": [
+    {
+      "sha256": "1144ba5d4e8af30d141e1efa3ac761102069613dff0567e2ac7f1a41b4aa76c7",
+      "base": null,
+      "added": [
+        "?WriteState_112e5f0@@YAXAEAVhkpMoppDefaultAssembler@@PEAUMoppBranch@@AEBUMoppState112df50@@@Z",
+        "?Flush@ReverseByteWriter_112ed60@@QEAAXXZ",
+        "?Write24@ReverseByteWriter_112ed60@@QEAAXH@Z"
+      ]
+    }
+  ]
+}
