@@ -3,7 +3,7 @@
 // Adapted bodies: Function56a730, Function56acc0 and Function56adf0, after Function56a600 of this unit.
 // SPDX-License-Identifier: CC0-1.0
 // CombatMathUtilities, CalculateSupport, Capsule, Cone, SweptShape, SweptShape::QShape, SweptShape::QTranslation, NiPoint3, x, y, z: from skyrim/ai/SweptShape_56b580.h, labelled there
-// Dot56a600, a_lhs, a_rhs, sum, Function56a600, Function56a730, Function56acc0, Function56adf0, a_first, a_second, a_direction: GUESS(low); that the functions give the point where
+// Dot56a600, a_lhs, a_rhs, sum, Function56a600, Function56a730, Function56acc0, Function56adf0, a_first, a_second, a_direction, first, second: GUESS(low); that the functions give the point where
 // two shapes' difference reaches furthest in a direction is a guess from the negated direction and the subtraction
 #pragma once
 

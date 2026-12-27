@@ -5,7 +5,7 @@
 // GFxValue, GFxValue::kTypeMask, GFxValue::kString, GFxValue::kBoolean, GFxValue::IsManaged, GFxValue::GetMember, GFxValue::SetMember, GFxValue::value, GFxValue::string, GFxValue::boolean, GFxValue::type: from bsscaleform/GFxValue.h, labelled there
 // BNETRequester, BNETRequester::Function5f4380, BNETRequester::instance_32049c0: from unmapped/support/BNETRequester_5f8e60.h, labelled there
 // Platform5b2690, PlatformInterface5b2690, PlatformPart5b2690, Platform5b2690::Function1254e20, Platform5b2690::Function1254f60, Platform5b2690::Function12550a0, Platform5b2690::Function12551e0: GUESS(low); two bases, as in the merged skyrim/interface/ContentMenu_572d50.h, so that a pointer to one of its functions also carries an offset
-// ContentRequest5b2690, GetString5b2690, a_callback, a_value, a_data, contentId, subscribeSyncing, followSyncing: GUESS(low)
+// ContentRequest5b2690, GetString5b2690, a_callback, a_value, a_data, contentId, syncing, subscribeSyncing, followSyncing: GUESS(low)
 // Function5b2690, Function5b2820, Function5b29b0, Function5b2b40: GUESS(low)
 #pragma once
 
