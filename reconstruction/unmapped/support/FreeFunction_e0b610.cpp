@@ -4,7 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe0b610 Functione0b610
 // CI hash: 0xe0b610 ?Functione0b610@@YAXPEAULoader@Font_e0b610@@AEBUTag@2@@Z
+// GPtr, Adopt, get: from bsscaleform/GPtr_cf3250.h, labelled there
 #include "FreeFunction_e0b610.h"
+#include "../../bsscaleform/GPtr_cf3250.h"
 
 using namespace Font_e0b610;
 
@@ -24,23 +26,20 @@ void Functione0b610(Loader* loader, const Tag& tag)
         unpacked = true;
     }
 
-    Font* font;
+    GPtr<Font> font;
     if (tag.type == kCompacted) {
         auto data = loader->Make<Compacted>();
         data->Read(loader, tag);
-        font = data;
+        font.Adopt(data);
     } else if ((tag.type == kDefineFont2 || tag.type == kDefineFont3) &&
         !unpacked && loader->state->settings->packer) {
         auto data = loader->Make<Packed>();
         data->Read(loader, tag);
-        font = data;
+        font.Adopt(data);
     } else {
         auto data = loader->Make<Basic>();
         data->Read(loader, tag);
-        font = data;
+        font.Adopt(data);
     }
-    loader->Add(id, font);
-    if (font) {
-        font->Release();
-    }
+    loader->Add(id, font.get());
 }
