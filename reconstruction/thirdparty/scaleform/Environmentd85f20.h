@@ -45,6 +45,15 @@ struct Stringd85f20
     Stringd85f20(const Stringd85f20& a_other) : node(a_other.node) { node->refCount++; }
     ~Stringd85f20() { node->AddReferences(-1); }
 
+    Stringd85f20& operator=(const Stringd85f20& a_other)
+    {
+        StringNoded0a7e0* const other = a_other.node;
+        other->refCount++;
+        node->AddReferences(-1);
+        node = other;
+        return *this;
+    }
+
     const char*   GetText() const { return node->text; }
     std::uint32_t GetLength() const;  // callee at 0xd0a470, compared as ASConstString::GetLength
 
@@ -83,8 +92,11 @@ struct GlobalContextd85f20
 {
     std::uint8_t         unk000[0x4F8];  // 000
     StringManagerd09b20* stringManager;  // 4F8
+    std::uint64_t        unk500[0xB];    // 500
+    bool                 extensions;     // 558; as in GASFnCall_d0c840.h
 };
 static_assert(offsetof(GlobalContextd85f20, stringManager) == 0x4F8, "string manager offset");
+static_assert(offsetof(GlobalContextd85f20, extensions) == 0x558, "extensions offset");
 
 // Where a script runs: its stack and the shared context.
 struct Environmentd85f20

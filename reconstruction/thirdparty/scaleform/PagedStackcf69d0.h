@@ -8,7 +8,7 @@
 // PageArraycf69d0, Reserve, ResizeNoConstruct, a_heapAddr, a_newSize, a_newCapacity, data, size, capacity: GUESS(low) STANDIN; its Reserve is compared as Arraycf7020::Reserve for pages of values and as Arrayd173e0::Reserve for pages of pointers
 // GASValuecf69d0, SetUndefined, SetString, ToString, ToStringImpl, kUndefined, kBoolean, kString, kFirstReferenceType, type, unk01, boolean, string, unk10: GUESS(low) STANDIN; a partial view of GASValue
 // GASValue::DropRefs: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_boolean, a_character, a_string, a_environment, a_precision, a_forDebug, Characterd0bc90: GUESS(low) STANDIN
+// a_boolean, a_other, a_character, a_string, a_environment, a_precision, a_forDebug, Characterd0bc90: GUESS(low) STANDIN
 // StringNoded0a7e0, Stringd85f20, Environmentd85f20: declared in Environmentd85f20.h, which also holds the bodies of ToString and SetString
 // Adapted bodies: PageArraycf69d0::ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT); PageArraycf69d0::Resize follows include/RE/G/GArrayData.h:38 to 45 there (GArrayData::Resize, MIT).
 #pragma once
@@ -35,6 +35,7 @@ public:
     GASValuecf69d0() : type(kUndefined) {}
     explicit GASValuecf69d0(bool a_boolean) : boolean(a_boolean), type(kBoolean) {}
     explicit GASValuecf69d0(Characterd0bc90* a_character);  // callee at 0xd0bc90, compared as Functiond0bc90
+    GASValuecf69d0(const GASValuecf69d0& a_other);          // callee at 0xd0b700, compared as GASValue::AssignFrom
     ~GASValuecf69d0();                                      // callee at 0xd0be30, compared as GASValue::~GASValue
 
     void DropRefs();  // callee at 0xd0cd70
