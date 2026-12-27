@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ef9e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reorder assignment operations",
+        "Adjust temporary lifetimes",
+        "Check branch fallthrough"
+      ],
+      "still_differs": "Candidate is four bytes longer with a two-register swap and assignment ordering difference.",
+      "suspected_cause": "Smart-pointer assignment ordering and register allocation.",
+      "best_similarity": 76.48,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

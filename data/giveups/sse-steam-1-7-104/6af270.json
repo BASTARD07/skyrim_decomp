@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6af270",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Reorder local declarations",
+        "Adjust branch layout and temporaries",
+        "Check unwind frame slot order"
+      ],
+      "still_differs": "Prologue spill slots skip the first home slot with two registers swapped, causing an unwind-info mismatch.",
+      "suspected_cause": "Frame home-slot spilling heuristic and callee-saved register assignment.",
+      "best_similarity": 90.97,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
