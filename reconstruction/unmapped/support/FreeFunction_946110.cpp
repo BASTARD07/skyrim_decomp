@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; this project's header of 0x913fe0; the sources of skyrim/interface/InventoryMenu_9457b0.h, labelled there; the sources the included headers name).
+// Source exposure: mixed (the pinned image listing; this project's header of 0x913fe0; the sources of skyrim_shared/inventory/InventoryEntryData_2284d0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x913fe0 (unmapped/support/FreeFunction_913fe0) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,7 +8,7 @@
 #include "FreeFunction_946110.h"
 
 // 0x946110
-// Collects inventory entries from a_changes, adds the listable ones to a_list, and deletes the others.
+// Collects inventory entries from a_changes, adds those the menu shows to a_list, and deletes the others.
 void Function946110(ItemList_913fe0* a_list, InventoryChanges_913fe0* a_changes, void* a_arg)
 {
     if (!a_changes) {
@@ -27,9 +27,8 @@ void Function946110(ItemList_913fe0* a_list, InventoryChanges_913fe0* a_changes,
 
     a_changes->CollectEntries(a_arg, &entries);
 
-    for (InventoryEntry_913fe0** it = entries.begin(); it != entries.end(); ++it) {
-        // The same object, seen here through the entry view this unit uses.
-        if (Function940d00(reinterpret_cast<InventoryEntryData*>(*it))) {
+    for (InventoryEntryData** it = entries.begin(); it != entries.end(); ++it) {
+        if ((*it)->Function940d00()) {
             ListItem_913fe0* item = a_list->AddItem(*it, handle);
             SetupEntry_913fe0(*it, &item->unk18);
         } else {

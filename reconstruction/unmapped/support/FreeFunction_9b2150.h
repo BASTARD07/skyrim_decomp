@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; this project's BSTScatterTable header; the sources of bscore/BSTSmartPointer.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x9f6180 (unmapped/support/FreeFunction_9f6180) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function9b2150, Function9b1ff0, Function11f82d0, WideCountedObject_11f82d0, DecRef, RefEntry, RefTable, EraseByKey: GUESS(low)
-// refCount, unk08, unk00, capacity, freeCount, unk14, sentinel, unk20, entries, key, value, next, DestroyPlace: GUESS(low)
-// a_entry, a_key, a_next, a_table, entry, found, hash, link, object, previous, removed: GUESS(low) STANDIN; placeholder names
+// Function9b2150, Function9b1ff0, Function11f82d0, DecRef, RefEntry, RefTable, EraseByKey: GUESS(low)
+// WideCountedObject_11f82d0: GUESS(low) STANDIN; only its destructor and its count are used here
+// refCount, unk08, unk00, capacity, freeCount, unk14, sentinel, unk20, entries, key, value, next, EmptyEntry, MoveEntry, RemoveEntry: GUESS(low)
+// a_entry, a_key, a_next, a_object, a_place, a_previous, a_table, entry, hash, link, previous, removed: GUESS(low) STANDIN; placeholder names
 // HashKey, KeysEqual: from bscore/BSTScatterTable.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // CountedObject: from bscore/BSTSmartPointer.h, labelled there
@@ -21,12 +22,12 @@
 class WideCountedObject_11f82d0
 {
 public:
-    virtual ~WideCountedObject_11f82d0();  // 00
+    virtual ~WideCountedObject_11f82d0();  // 00, declared only
 
     // Gives up one reference and returns how many are left.
     std::uint32_t DecRef()
     {
-        // Counts are updated atomically across engine threads.
+        // Counts are updated atomically.
         return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));
     }
 
@@ -45,23 +46,50 @@ struct RefEntry
     RefEntry* next;   // 10
 };
 
-// Frees a place of the table: the link is cleared, the reference is given up and the entry is destroyed, its key with it.
+// Empties the place of an entry that leaves the table: the reference is given up and the key is destroyed. The link is
+// cleared first, so that the place already counts as free while the destructor of the object runs.
 template <class K, class T>
-inline void DestroyPlace(RefEntry<K, T>& a_entry, RefEntry<K, T>*& a_next)
+inline void EmptyEntry(RefEntry<K, T>*& a_next, K& a_key, T* a_object)
 {
-    T* const object = a_entry.value;
     a_next = nullptr;
     // Drops one reference and tests for the last owner.
-    if (object != nullptr && object->DecRef() == 0) {
-        delete object;
+    if (a_object != nullptr && a_object->DecRef() == 0) {
+        delete a_object;
     }
-    a_entry.~RefEntry();
+    a_key.~K();
+}
+
+// Moves an entry into a free place and leaves its own place free. Nothing in an entry depends on where it lies, so its
+// bytes are copied.
+template <class K, class T>
+inline void MoveEntry(RefEntry<K, T>* a_place, RefEntry<K, T>* a_entry)
+{
+    memcpy_s(a_place, sizeof(*a_place), a_entry, sizeof(*a_entry));
+    a_entry->next = nullptr;
 }
 
 // A chained hash table of counted references.
 template <class K, class T>
 struct RefTable
 {
+    // Takes an entry out of its chain. If it is the last one, the chain ends with the entry before it; otherwise the next
+    // entry of the chain moves into its place.
+    void RemoveEntry(RefEntry<K, T>* a_entry, RefEntry<K, T>* a_previous)
+    {
+        RefEntry<K, T>*& link = a_entry->next;
+        if (link == sentinel) {
+            if (a_previous) {
+                a_previous->next = sentinel;
+            }
+            EmptyEntry(link, a_entry->key, a_entry->value);
+        } else {
+            RefEntry<K, T>* const next = link;
+            EmptyEntry(link, a_entry->key, a_entry->value);
+            MoveEntry(a_entry, next);
+        }
+        ++freeCount;
+    }
+
     std::uint8_t      unk00[0x0C];  // 00
     std::uint32_t     capacity;     // 0C
     std::uint32_t     freeCount;    // 10
@@ -83,31 +111,15 @@ inline bool EraseByKey(RefTable<K, T>& a_table, const K& a_key)
         RefEntry<K, T>* entry = &a_table.entries[hash & (a_table.capacity - 1)];
         if (entry->next) {
             RefEntry<K, T>* previous = nullptr;
-            bool            found = false;
             do {
                 if (KeysEqual(entry->key, a_key)) {
-                    found = true;
                     removed = true;
-                    RefEntry<K, T>*& link = entry->next;
-                    if (link == a_table.sentinel) {
-                        if (previous) {
-                            previous->next = a_table.sentinel;
-                        }
-                        DestroyPlace(*entry, link);
-                    } else {
-                        RefEntry<K, T>* const next = link;
-                        // The next entry of the chain moves into the place that became free.
-                        // The entry is freed by the same step in both branches, so the copy then overwrites a link just cleared.
-                        DestroyPlace(*entry, link);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = nullptr;
-                    }
-                    ++a_table.freeCount;
+                    a_table.RemoveEntry(entry, previous);
                 } else {
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!found && entry != a_table.sentinel);
+            } while (!removed && entry != a_table.sentinel);
         }
     }
     return removed;

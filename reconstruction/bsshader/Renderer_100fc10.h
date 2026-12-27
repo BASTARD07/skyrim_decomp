@@ -6,7 +6,7 @@
 // ID3D11Device, CreateVertexShader, ID3D11Buffer, ID3D11ClassLinkage, ID3D11VertexShader, a_classLinkage, a_vertexShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); order and parameters as in the platform's public headers
 // ConstantGroup::Bind, VertexShader::GetByteCode, a_pool, a_index, a_byteCode, a_byteCodeLength, Slot<number>: GUESS(low); names chosen here
 // BSGraphics::g_device: GUESS(low); as in the merged bsshader/Renderer_100c980.h
-// g_constantBuffers3331ab0, g_constantBuffers3331b50, g_constantBuffers3331ba0, g_spareConstants3334ab0: GUESS(low); the merged unmapped/support/FreeFunction_10130f0.h has the first three as g_table<address> without a type
+// g_constantBuffers3331ab0, g_constantBuffers3331b50, g_constantBuffers3331ba0, g_spareConstants3334ab0: GUESS(low); the merged unmapped/support/FreeFunction_10130f0.h has the first three as g_table<address> without a type; the third has 28 places, as many as 0x10114c0 searches
 // BSGraphics::Renderer, BSGraphics::Renderer::Function100fc10, BSShader: from bsshader/Renderer_1578e50.h; BSIOStreamTraits: from bssystem/BSIOStreamTraits.h; labelled there
 #pragma once
 

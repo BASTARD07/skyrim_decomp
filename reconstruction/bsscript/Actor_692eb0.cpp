@@ -43,7 +43,7 @@ void Actor::SetRotationX(float a_angle)
 }
 
 // 0x693050
-// Turns the player up or down by a step, within the limits of Actor::SetRotationX.
+// Turns the player up or down by a step; Actor::SetRotationX sets the new angle.
 void PlayerCharacter::ModifyRotationX(float a_delta)
 {
     const float current = data.angle.x;

@@ -7,7 +7,8 @@
 #include "FreeFunction_876dd0.h"
 
 // 0x876dd0
-// Updates the frame's behaviour object and either fails and ascends or copies the chosen entry before ascending.
+// Updates the frame's behaviour object. In state 4 the chosen entry is copied to where the thread's slice points; in state 5
+// nothing is copied and Call_8732d0 is called with true. Both end with Call_872fa0.
 void Function876dd0(Frame_87a240* a_frame)
 {
     Call_8d8da0(a_frame->obj18.ptr);
@@ -20,6 +21,7 @@ void Function876dd0(Frame_87a240* a_frame)
             Call_8732d0(thread, true);
             Call_872fa0(thread);
         } else {
+            // NOTE: the original gives a slice without a base a null place and then writes through it without a test.
             const Slice_87a240 slice = g_tlsThread6a0->slice128;
             auto*              dst = slice.basePtr
                 ? reinterpret_cast<Entry38_87a240*>(*slice.basePtr + slice.offset)

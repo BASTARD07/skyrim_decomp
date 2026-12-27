@@ -7,8 +7,9 @@
 // Adapted bodies: 0x1011620 (reconstruction/unmapped/support/FreeFunction_1011620.cpp).
 #include "FreeFunction_10114c0.h"
 
-// Stores the index of a buffer in the table of its group. No buffer, a buffer that is not in the table and the buffer at
-// index 0 are all stored as 0.
+// Stores the index of a buffer in the table of its group. No buffer and a buffer that is not in the table are stored as 0.
+// NOTE: the original goes on searching as long as the stored index is 0. A match at index 0 therefore does not end the
+// search, and if the table held the same buffer a second time, that later index would be stored.
 static inline void FindBuffer10114c0(std::uint32_t a_group, const ID3D11Buffer* a_buffer, std::uint8_t& a_position)
 {
     a_position = 0;

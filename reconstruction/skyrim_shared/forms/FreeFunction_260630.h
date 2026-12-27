@@ -7,7 +7,8 @@
 // BGSExplosionData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in skyrim_shared/forms/BGSExplosion.h
 // TESFile, TESForm: from skyrim_shared/forms/BGSExplosion.h, labelled there
 // FormChunkReader29ec80, ReadReference, ReadWord: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
-// BGSExplosionData_2618f0, BGSExplosionData_261700: GUESS(low); older layouts that the loader of the explosion reads
+// BGSExplosionData_2618f0: GUESS(low); an older layout that the loader of the explosion reads. That its members are those of the newer record, in the same order and without the projectile, is a guess too
+// BGSExplosionData_261700: GUESS(low); another older layout that the loader reads. Its pointers are references to forms: the reader takes them with ReadReference
 // Function260630, a_data, Read2618f0, Read261700, a_file, stream, unk00, unk04, unk08, unk10, unk18, unk20, unk24, unk28, unk30, unk38, unk40: GUESS(low)
 #pragma once
 
@@ -38,7 +39,7 @@ struct BGSExplosionData_2618f0
 };
 static_assert(offsetof(BGSExplosionData_2618f0, eSoundLevel) == 0x40, "record layout");
 
-// Another older form of the record; what its members hold is not known.
+// Another older form of the record; which forms and which values its members hold is not known.
 struct BGSExplosionData_261700
 {
     void Read261700(TESFile* a_file);
