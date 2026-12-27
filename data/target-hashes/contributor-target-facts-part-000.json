@@ -8431,6 +8431,16 @@
     "size": 233
    }
   },
+  "0x295900": {
+   "crashlogger": {
+    "class": "TESObjectCELL",
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "TESObjectCELL::GetDataClipDist",
+    "prototype": "void (TESObjectCELL*)",
+    "size": 158719
+   }
+  },
   "0x296110": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9270,16 +9280,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 348
-   }
-  },
-  "0x2beb40": {
-   "crashlogger": {
-    "class": "TESObjectCELL",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESObjectCELL::RayCastForHitNode",
-    "prototype": "void (TESObjectCELL*)",
-    "size": 187
    }
   },
   "0x2c08": {
