@@ -258,7 +258,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
 
     apLoadGameBuffer->LoadDataEndian(&pController->outVelocity, sizeof(pController->outVelocity), sizeof(float));
     apLoadGameBuffer->LoadDataEndian(&pController->initialVelocity, sizeof(pController->initialVelocity), sizeof(float));
-    apLoadGameBuffer->LoadDataEndian(pController->unk180, sizeof(pController->unk180), sizeof(float));
+    apLoadGameBuffer->LoadDataEndian(&pController->velocity, sizeof(pController->velocity), sizeof(float));
 
     NiPoint3 linearVelocity;
     apLoadGameBuffer->LoadDataEndian(&linearVelocity, sizeof(linearVelocity), sizeof(float));

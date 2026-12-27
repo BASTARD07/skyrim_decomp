@@ -23,6 +23,7 @@
 // Setting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fAISocialTimerToWaitForEvent, iNumberActorsAllowedToFollowPlayer, fAIMoveDistanceToRecalcFollowPath, fAmbushOverRideRadiusforPlayerDetection: GUESS(low); the name that each setting holds in the image
+// bhkCharacterController::velocity: GUESS(medium); from what 0x1064d20 stores there, see the member
 // GetLocationWorld, GetLocationCell, IsOwner, uiIndex: GUESS(low); other merged units use these names for the same addresses
 // RequestLOS, bAmbushing, bBlocksSleepInterrupt, bUsesCover, PTYPE_FOLLOW, DETECTION_PRIORITY_3, kFlag0, kFlag9, GetInt, fValue, iValue, pName: GUESS(low)
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
@@ -538,7 +539,7 @@ public:
     hkVector4 unk0B0[6];                  // 0B0
     hkVector4 supportNorm;                // 110
     hkVector4 unk120[6];                  // 120
-    float unk180[3];                      // 180
+    NiPoint3 velocity;                    // 180, in game units: 0x1064d20 stores the moved way per second here and scales it into outVelocity
     std::uint32_t unk18C[29];             // 18C
     hkpCharacterStateType currentState;   // 200
     std::uint32_t unk204[5];              // 204
