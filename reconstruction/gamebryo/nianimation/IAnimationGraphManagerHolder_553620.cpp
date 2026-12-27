@@ -8,7 +8,7 @@
 // Adapted bodies: the function and the array and string helpers follow the cited ones of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "IAnimationGraphManagerHolder_553620.h"
 
-// Puts the file into a list of one and passes it on.
+// Puts the file into a list of one and returns what the overload that takes a list makes of it.
 bool IAnimationGraphManagerHolder::CreateAnimationGraphManager(const char* a_projectFile)
 {
     ScopedCtx_147420                    context(kMemoryContext3A);

@@ -29,9 +29,10 @@ class EffectSetting
 public:
     std::uint8_t unk00[0x68];  // 00
     std::uint32_t flags;       // 68
-    std::uint64_t unk6C_q[11];
+    std::uint8_t unk6C[0x58];  // 6C
     ActorValue actorValue;     // C4
 };
+static_assert(offsetof(EffectSetting, actorValue) == 0xC4, "EffectSetting::actorValue offset");
 
 class Effect
 {

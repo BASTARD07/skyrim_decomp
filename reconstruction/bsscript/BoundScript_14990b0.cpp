@@ -18,7 +18,8 @@ constexpr std::uint32_t kScriptContext = 0x18;
 
 namespace BSScript
 {
-    // Makes the script while the thread has a memory tag of its own set, and hands it to the result.
+    // Makes the script while the thread has a memory tag of its own set, and hands it to the result. Without values the
+    // script gets no data pointer.
     void BoundScript::Create(ScriptPointer14990b0<BoundScript>& a_result, const BSFixedString& a_type, DiffType a_diffType,
         SettingArray14990b0<PropertySetting>& a_values)
     {

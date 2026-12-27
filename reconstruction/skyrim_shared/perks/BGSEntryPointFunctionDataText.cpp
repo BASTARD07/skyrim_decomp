@@ -11,9 +11,6 @@ std::uint32_t BGSEntryPointFunctionDataText::GetType() const
     return 0x7;
 }
 
-// Provide the constructor for the class vtable and owned text.
-BGSEntryPointFunctionDataText::BGSEntryPointFunctionDataText() {}
-
 namespace
 {
 // FileMemoryContext: GUESS(low); select the memory context while reading a record.
