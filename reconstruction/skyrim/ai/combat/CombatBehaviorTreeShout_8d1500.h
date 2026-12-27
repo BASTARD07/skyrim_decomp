@@ -19,8 +19,9 @@
 
 class CombatBehaviorCastShout;
 
-// A node that makes the context its children work in from one argument. T is the type of that context.
-template <class T, class ARG0>
+// A node that keeps the one argument its context is built with. The first argument of the template is the type of that
+// context, part of the class name in the run-time type information; no member declared here needs it.
+template <class, class ARG0>
 class CombatBehaviorTreeCreateContextNode1 : public CombatBehaviorTreeHeapNode
 {
 public:

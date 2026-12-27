@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through AutoRegisterMovementAgentCreator_a83b0.h, included here; skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.h, labelled there).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community declarations through AutoRegisterFactory.h; sibling symbol data and a sibling game-code body through AutoRegisterMovementAgentCreator_a83b0.h, included here; skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.h, labelled there; the sibling name of MovementHandlerAgentPlayerControls.h for the called function).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged twin 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp) and written from the pinned image listing.
 // Adapted bodies: the form of the compared initialiser, from the merged unit 0xa83b0 (skyrim/ai/movement/AutoRegisterMovementAgentCreator_a83b0.cpp)
@@ -9,4 +9,4 @@
 
 // Registers a creator of MovementHandlerAgentPlayerControls objects with the agent manager and registers its type number.
 static AutoRegisterMovementAgentCreator_a83b0<MovementHandlerAgentPlayerControls> g_MovementHandlerAgentPlayerControlsRegistration(
-    kPlayerControlsAgentType, GetMovementHandlerAgentPlayerControlsName_7a3f10());
+    kPlayerControlsAgentType, MovementHandlerAgentPlayerControls::QClassAgentType());
