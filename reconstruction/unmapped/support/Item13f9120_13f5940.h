@@ -1,10 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Item13f9120.h and unmapped/support/HookAllocator139b460.h, labelled there).
 // Code origin: the vector is the compiler's standard header template with the allocator of HookAllocator139b460.h; the item is Item13f9120 of Item13f9120.h.
 // SPDX-License-Identifier: CC0-1.0
-// Item13f9120: from Item13f9120.h, labelled there
-// HookedVector139b460: from unmapped/support/HookAllocator139b460.h, labelled there
+// Item13f9120: GUESS(low) STANDIN; from Item13f9120.h, labelled there
+// HookAllocator139b460, HookedVector139b460: from unmapped/support/HookAllocator139b460.h, labelled there
 // std::allocator, std::allocator::construct: the standard library's own names; that 0x13f9120 is this member is a guess, from the first argument it is given and does not read
-// noexcept: the unwind data of 0x13f5940 does not enter the try block around the making of the new item, so 0x13f9120 cannot throw
+// noexcept: the unwind data of 0x13f5940 does not enter the try block around the making of the new item, so 0x13f9120 cannot throw (the standard header declares this member so)
 #pragma once
 
 #include <memory>
@@ -12,7 +12,9 @@
 #include "HookAllocator139b460.h"
 #include "Item13f9120.h"
 
-// The library step that makes an empty item in the memory given: callee at 0x13f9120, declared only.
+// noinline: the game has this member of the standard library out of line at 0x13f9120, and _Emplace_reallocate calls it there.
+// noexcept: the standard header declares this member noexcept for an item made without throwing, and the unwind data of 0x13f5940
+// never enters the try block around the call.
 template <>
 template <>
 void std::allocator<Item13f9120>::construct<Item13f9120>(Item13f9120*) noexcept;
