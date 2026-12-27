@@ -7,7 +7,7 @@
 // hkpDebugInfoOnPendingOperationQueues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpPendingOperation_b58150, hkpBodyOperation_b58150, storage, m_pending, m_next, m_bodyOperations, m_islandMerges, m_config, a_collector, a_class: GUESS(low) STANDIN
 // hkStatisticsCollector, PopDir, PushDir, addChildObject, m_clientData: from hkStatisticsCollector.h, labelled there
-// g_*Name: GUESS(low); texts of the game, referred to by address
+// g_activeIslandsName, g_activeName, g_inactiveIslandsName, g_inactiveName, g_fixedName, g_phantomPtrsName, g_phantomsName, g_modifyConstraintCriticalSectionName, g_islandDirtyListCriticalSectionName, g_propertyMasterLockName, g_multithreadedSimulationJobDataName, g_pendingOperationQueuesName, g_pendingOperationQueuesArrayName, g_internalName, g_simulationName, g_dirtyIslPtrName, g_maintnceMgrName, g_opQueueName, g_islandMergesName, g_bodyOperationsName, g_broadPhaseBorderName, g_collideName, g_broadphaseName, g_bpDispatchName, g_collInputName, g_collisionAgentConfigName, g_filterName, g_convexListFilterName, g_dispatcherName, g_listenersName, g_entLisPtrName, g_phantLisPtrName, g_constrLisPtrName, g_wldDelLisPtrName, g_islActLisPtrName, g_pstSimLisPtrName, g_pstIntLisPtrName, g_pstColLisPtrName, g_collLisPtrName: GUESS(low); texts of the game, referred to by address
 // kCriticalSectionSize, kSimulationJobDataSize, kPendingQueuesInfoSize, kOperationQueueSize, kBroadPhaseDispatcherSize, kEntityListenerSize, kPhantomListenerSize, kBorderListenerSize, kCollisionInputSize, kAgentConfigSize: GUESS(low)
 // unk00, unk08, queue, pending, i: GUESS(low)
 // Adapted bodies: none
