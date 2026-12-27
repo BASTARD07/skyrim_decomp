@@ -15,7 +15,8 @@
 // ChunkID, PackageChunk, kEDID, kVMAD, kOBND, kPKDT, kPLDT, kPKDD, kPKFD, kPKE2, kPKW3, kPKPT, kPKCU, kPLD2, kPTD2, kPT2A, kPSDT, kPTDT, kPTDA, kCNAM, kQNAM, kCTDA, kIDLA, kIDLB, kIDLC, kIDLF, kIDLN, kIDLT, kPOBA, kPOEA, kPOCA: GUESS(low); after the four letters of the subrecords
 // ReadRecord, ReadTargetRecord, Record, a_name, a_size, a_file, a_record, a_location, a_target, a_schedule: GUESS(low)
 // context, buffer, editorID, record, location, dialogueData, schedule, target, formID, empty: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h; ByteOrder, Swap: from bscore/ByteOrder.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; FormIDStorage, Store: from skyrim_shared/forms/FormIDStorage.h; TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h; labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Swap, MemoryManager, Instance, Allocate: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h and bscore/MemoryManager.h, labelled there
+// FormIDStorage, Store, TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESPackage, PACKAGE_DATA, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PACK_SCHED_DATA, PackageSchedule, PackageTarget, BGSIdleCollection, TESPackageData, Copy, SetPackageLocation, SetPackageTarget, SetPackageSchedule: from skyrim/ai/TESPackage_680db0.h, labelled there
 #pragma once
 
