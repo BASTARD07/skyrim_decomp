@@ -8,11 +8,7 @@
 // CombatBehaviorCastConcentrationSpell, CombatBehaviorCastImmediateSpell, CombatBehaviorPrepareDualCast: EXE_RTTI
 // CombatBehaviorTreeCreateContextNode1: EXE_RTTI STANDIN; a view of the node class of CombatBehaviorTreeCreateContextNode1_55f2f0.h, whose base declares no constructor and which cannot be included beside CombatBehaviorTree_8c4bd0.h
 // CreateContextNode, RandomNode, a_name, a_chance, a_node, a_arg0, arg0, kCastingTypeFireAndForget, kCastingTypeConcentration, kText_1961970, kText_1961980, kText_1961998, kText_19619b0, kText_19619d0, kText_19619f0, kText_1961a10, kText_1961a28, kText_1961a48, kText_1961a68, kText_1961a90, kText_1961ab0, kText_1961ad0, kText_1961af0: GUESS(low)
-// CombatBehaviorChildSelector, CombatBehaviorTreeCloseMovement, CombatBehaviorTreeCloseMovement::RandomNode: from skyrim/ai/combat/CombatBehaviorTreeCloseMovement_885fa0.h, labelled there
-// CombatBehaviorTreeHeapNode, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, MemberFunc, GetNode: from skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, labelled there
-// MagicSystem, MagicSystem::CastingType, CombatBehaviorExpression, CombatBehaviorMemberFunc: from skyrim/ai/combat/CombatBehaviorExpression.h, labelled there
-// CombatBehaviorFallbackSelector, NextChildSelector, ValueChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
-// Obj55fc90, Function55fc90: from unmapped/support/Obj55fc90.h, labelled there
+// CombatBehaviorChildSelector, CombatBehaviorTreeCloseMovement, CombatBehaviorTreeCloseMovement::RandomNode, CombatBehaviorTreeHeapNode, CombatBehaviorTree_8c4bd0, BuildTree, CreateTree, CreateNode, TreeBuilder, ValueNode, MemberFunc, GetNode, MagicSystem, MagicSystem::CastingType, CombatBehaviorExpression, CombatBehaviorMemberFunc, CombatBehaviorFallbackSelector, NextChildSelector, ValueChildSelector, CombatBehaviorIdle, CombatBehaviorRepeat, Obj55fc90, Function55fc90: from skyrim/ai/combat/CombatBehaviorTreeCloseMovement_885fa0.h, skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h, skyrim/ai/combat/CombatBehaviorExpression.h, skyrim/ai/combat/CombatBehaviorSavedData.h and unmapped/support/Obj55fc90.h, labelled there
 #pragma once
 
 #include "CombatBehaviorExpression.h"

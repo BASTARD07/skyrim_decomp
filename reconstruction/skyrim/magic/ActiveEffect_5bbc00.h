@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included headers; the executable's run-time type information; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, skyrim_shared/saveload/FreeFunction_614100.h, labelled there).
+// Source exposure: mixed (community declarations; the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSSimpleList_183cb0.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, skyrim_shared/saveload/FreeFunction_614100.h, labelled there; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_6_f4_mbsuntypedpointerhandle.cpp:92 resembles ModelReferenceEffect::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -6,16 +6,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5bbc00 ActiveEffect::LoadGame
-// ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there
-// BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
-// ActiveEffectReferenceEffectController, ReferenceEffectController: from skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, labelled there
-// BSSimpleList, AddHead: from bscore/BSSimpleList_183cb0.h, labelled there
-// LogLoadGameError: from skyrim_shared/saveload/FreeFunction_614100.h, labelled there
-// MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// MagicTarget::GetMagicTargetByNumericID: from skyrim_shared/magic/MagicTarget_5d2e80.h, labelled there
-// ActiveEffect, ActiveEffect::LoadGame, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, TESForm, TESObjectREFR, Actor, BSHandleRefObject, kRefCountMask, TESBoundObject, MagicItem, MagicTarget, usUniqueID, ShaderReferenceEffect, ModelReferenceEffect, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadVariable637e10, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_format, a_controller, a_size, formID: GUESS(low)
+// ReferenceEffect, BGSLoadGameBuffer, ActiveEffectReferenceEffectController, ReferenceEffectController, BSSimpleList, AddHead, LogLoadGameError, MemoryManager, Allocate, Deallocate, Instance, AutoMemContext: from skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, skyrim_shared/tempeffects/BSTempEffect.h, skyrim_shared/tempeffects/ActiveEffectReferenceEffectController_5dc8e0.h, bscore/BSSimpleList_183cb0.h, skyrim_shared/saveload/FreeFunction_614100.h, bscore/MemoryManager.h and bscore/AutoMemContext.h, labelled there
+// ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim/magic/ActiveEffect_5bd8f0.h declares the whole class, but its BSPointerHandle template clashes with the BSPointerHandle of ReferenceEffect_5dafd0.h, which the hit effects need
+// ShaderReferenceEffect, ModelReferenceEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again for the constructor from a controller, which ShaderReferenceEffect.h and ModelReferenceEffect.h do not declare
+// MagicTarget::GetMagicTargetByNumericID: STANDIN GUESS(low); the name the merged skyrim_shared/magic/MagicTarget_5d2e80.h gives it
+// ActiveEffect::LoadGame, hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, castingSource, TESForm, TESObjectREFR, Actor, BSHandleRefObject, kRefCountMask, TESBoundObject, MagicItem, MagicTarget, usUniqueID, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ShaderReferenceEffect::operator new, ModelReferenceEffect::operator new, unk08, unk28, unk38, unk48, refCount, g_invalidHandle219e55c, kText_18f5c90, CreateRefHandle17e4b0, ReadSavedFormID637ab0, LookupByID1e5860, LoadVariable637e10, kLoadContext, kShaderEffect, kModelEffect, LoadValue, ReadFormAs, HandleOf, a_outHandle, a_ref, a_buffer, a_value, a_formID, a_controller, a_size, formID: GUESS(low)
 // a_buf, count, effect, handle, i, kind, targetID: GUESS(low)
 #pragma once
 
@@ -87,8 +83,7 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-// Partial views of the two hit effects: the merged ShaderReferenceEffect.h and ModelReferenceEffect.h declare no constructor
-// that takes a controller.
+// The two kinds of hit effect a saved game can hold.
 class ShaderReferenceEffect : public ReferenceEffect
 {
 public:
@@ -119,8 +114,7 @@ public:
 };
 static_assert(sizeof(ModelReferenceEffect) == 0xD8, "ModelReferenceEffect size");
 
-// The merged skyrim/magic/ActiveEffect_5bd8f0.h declares the whole class, but its BSPointerHandle template clashes with the
-// BSPointerHandle of ReferenceEffect_5dafd0.h, which the hit effects need here.
+// The effect, with the members the load fills.
 class ActiveEffect
 {
 public:

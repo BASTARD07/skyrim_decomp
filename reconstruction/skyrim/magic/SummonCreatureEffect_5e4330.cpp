@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the executable's run-time type information; the pinned image listing; the included skyrim/magic/ActiveEffect_5bbc00.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there).
+// Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing; the included skyrim/magic/ActiveEffect_5bbc00.h, bscore/MemoryManager.h, skyrim_shared/tempeffects/ReferenceEffect_5dafd0.h, labelled there; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 resembles LoadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:807 (CC0-1.0)
