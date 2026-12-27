@@ -13,7 +13,8 @@
 // CI hash: 0x56adf0 ?Function56adf0@@YA?AVNiPoint3@@AEBVCone@CombatMathUtilities@@AEBV?$SweptShape@VCone@CombatMathUtilities@@@3@AEBV1@@Z
 #include "SweptShape_56a600.h"
 
-// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction.
+// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction;
+// the swept shape reaches further by its translation where that points the same way.
 NiPoint3 Function56a600(const CombatMathUtilities::Capsule& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
@@ -25,7 +26,8 @@ NiPoint3 Function56a600(const CombatMathUtilities::Capsule& a_first, const Comba
     return first - second;
 }
 
-// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction.
+// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction;
+// the swept shape reaches further by its translation where that points the same way.
 NiPoint3 Function56a730(const CombatMathUtilities::Capsule& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
@@ -37,7 +39,8 @@ NiPoint3 Function56a730(const CombatMathUtilities::Capsule& a_first, const Comba
     return first - second;
 }
 
-// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction.
+// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction;
+// the swept shape reaches further by its translation where that points the same way.
 NiPoint3 Function56acc0(const CombatMathUtilities::Cone& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);
@@ -49,7 +52,8 @@ NiPoint3 Function56acc0(const CombatMathUtilities::Cone& a_first, const CombatMa
     return first - second;
 }
 
-// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction.
+// The furthest point of the first shape in a_direction, less the furthest point of the swept shape in the opposite direction;
+// the swept shape reaches further by its translation where that points the same way.
 NiPoint3 Function56adf0(const CombatMathUtilities::Cone& a_first, const CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>& a_second, const NiPoint3& a_direction)
 {
     const NiPoint3 first = CombatMathUtilities::CalculateSupport(a_first, a_direction);

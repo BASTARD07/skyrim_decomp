@@ -13,7 +13,7 @@
 // CI hash: 0x5b2b40 ?Function5b2b40@@YAXAEAVGFxValue@@@Z
 #include "FreeFunction_5b2690.h"
 
-// Sends request 1 for the content that a_data names with its contentId, unless its subscribeSyncing is already true; subscribeSyncing is set true first.
+// guess: sends request 1 for the content whose id a_data holds, unless a_data says under g_string18f4810 that such a request is already on its way; that mark is set first.
 void Function5b2690(GFxValue& a_data)
 {
     GFxValue contentId;
@@ -28,7 +28,7 @@ void Function5b2690(GFxValue& a_data)
     }
 }
 
-// Sends request 2 for the content that a_data names with its contentId, unless its subscribeSyncing is already true; subscribeSyncing is set true first.
+// guess: sends request 2 for the content whose id a_data holds, unless a_data says under g_string18f4810 that such a request is already on its way; that mark is set first.
 void Function5b2820(GFxValue& a_data)
 {
     GFxValue contentId;
@@ -43,7 +43,7 @@ void Function5b2820(GFxValue& a_data)
     }
 }
 
-// Sends request 3 for the content that a_data names with its contentId, unless its followSyncing is already true; followSyncing is set true first.
+// guess: sends request 3 for the content whose id a_data holds, unless a_data says under g_string18f4828 that such a request is already on its way; that mark is set first.
 void Function5b29b0(GFxValue& a_data)
 {
     GFxValue contentId;
@@ -58,7 +58,7 @@ void Function5b29b0(GFxValue& a_data)
     }
 }
 
-// Sends request 4 for the content that a_data names with its contentId, unless its followSyncing is already true; followSyncing is set true first.
+// guess: sends request 4 for the content whose id a_data holds, unless a_data says under g_string18f4828 that such a request is already on its way; that mark is set first.
 void Function5b2b40(GFxValue& a_data)
 {
     GFxValue contentId;
