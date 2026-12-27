@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; unmapped/support/FreeFunction_8c1190.h).
-// Code origin: original reconstruction from the pinned image listing; the shape follows the merged unit unmapped/support/FreeFunction_8c1190.h.
+// Code origin: adapted; Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x89be60 Function89be60
 // CI hash: 0x89be60 ?Function89be60@@YAPEAVFlankDistantPath89be60@@PEAUOwner8c1190@@PEBUSpan89be60@@PEBUGoal89be60@@PEBUWhere89be60@@I@Z

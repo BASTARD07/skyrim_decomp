@@ -1,20 +1,17 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; unmapped/support/FreeFunction_8c1190.h).
-// Code origin: original reconstruction from the pinned image listing; the shape follows the merged unit unmapped/support/FreeFunction_8c1190.h.
+// Code origin: adapted; Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function89be60, Span89be60, Goal89be60, Request89be60, Where89be60, Destination89be60, FlankDistantPath89be60: GUESS(low) STANDIN
-// a_owner, a_span, a_goal, a_where, a_flag, a_size, target, span, goal, start, end, radius, unk00, unk04, unk08, unk10, unk18, where: GUESS(low)
-// Path8c1190, Owner8c1190, TargetPtr8c1190, Point8c1190, GetAllocator8c1190: from unmapped/support/FreeFunction_8c1190.h, labelled there
+// a_owner, a_span, a_goal, a_where, a_flag, a_size, target, span, goal, start, end, radius, point, unk00, unk08, unk10, unk18, where, path: GUESS(low)
+// Path8c1190, Owner8c1190, TargetPtr8c1190, Point8c1190, GetAllocator8c1190, Function8da190, Function8d95e0: from unmapped/support/FreeFunction_8c1190.h, labelled there
 // Adapted bodies: Function89be60 follows Function8c1190 in unmapped/support/FreeFunction_8c1190.cpp.
 #pragma once
 
 #include "FreeFunction_8c1190.h"
 
-// Two points and a distance, copied value by value.
+// Two points and a distance.
 struct Span89be60
 {
-    // Copies the values one by one.
-    Span89be60(const Span89be60& a_other) : start(a_other.start), end(a_other.end), radius(a_other.radius) {}
-
     Point8c1190 start;   // 00
     Point8c1190 end;     // 0C
     float       radius;  // 18
@@ -41,16 +38,10 @@ struct Request89be60
 };
 static_assert(sizeof(Request89be60) == 0x38, "Request89be60 size");
 
-// A place, copied value by value.
+// A place: a point and what goes with it.
 struct Where89be60
 {
-    Where89be60(const Where89be60& a_other) :
-        unk00(a_other.unk00), unk04(a_other.unk04), unk08(a_other.unk08), unk10(a_other.unk10), unk18(a_other.unk18)
-    {}
-
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-    std::uint32_t unk08;  // 08
+    Point8c1190   point;  // 00
     std::uint64_t unk10;  // 10
     std::uint32_t unk18;  // 18
 };

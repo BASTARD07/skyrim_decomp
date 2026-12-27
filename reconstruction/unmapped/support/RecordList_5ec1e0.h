@@ -3,15 +3,23 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj5ec460, BSSimpleList, MemoryManager: from Obj5ec460.h and InventoryEntryData_227f70.h, labelled there
 // RecordList, Record, Input, Node, head, selected, IsEnd, Load, ReadCount, ReadData, kNoSelection: GUESS(low) STANDIN
+// Line, lines, current, info, topic, quest, speaker, unk00, unk40: GUESS(low) STANDIN; the members that the loader of a record at 0x5ecb90 fills
+// ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 
 #include <cstdint>
-#include "Obj5ec460.h"
 #include "../../skyrim_shared/inventory/InventoryEntryData_227f70.h"
+
+class TESTopicInfo;
+class TESTopic;
+class TESQuest;
+class TESObjectREFR;
 
 class RecordList
 {
 public:
+    struct Line;
+
     struct Input
     {
         unsigned ReadCount();  // 0x637e10
@@ -19,7 +27,7 @@ public:
         bool ReadFormID(std::uint32_t& a_formID);  // 0x637ab0
     };
 
-    struct Record : Obj5ec460
+    struct Record
     {
         Record();  // 0x5ec460
         void Load(Input* source);  // 0x5ecb90
@@ -28,11 +36,21 @@ public:
         {
             return MemoryManager::Instance().Allocate(size, 0, false);
         }
+
+        std::uint32_t        unk00;    // 00
+        BSSimpleList<Line*>  lines;    // 08
+        BSSimpleList<Line*>* current;  // 18
+        TESTopicInfo*        info;     // 20
+        TESTopic*            topic;    // 28
+        TESQuest*            quest;    // 30
+        TESObjectREFR*       speaker;  // 38
+        std::uint64_t        unk40;    // 40
     };
     static_assert(sizeof(Record) == 0x48, "record allocation size");
 
     using Node = BSSimpleList<Record*>;
-    static bool IsEnd(const Node* node)
+    template <class T>
+    static bool IsEnd(const BSSimpleList<T>* node)
     {
         return !node->next && !node->item;
     }
