@@ -16,7 +16,8 @@
 // One slider of the race menu. The compared function is called by RaceSexMenu::LoadSliders at 0x96d6d0, which fills the members.
 struct RaceMenuSlider
 {
-    // Copies the name of the callback, then takes over the four numbers of the scale. NOTE: original has them at 0 until the name is copied.
+    // Copies the name of the callback, then takes over the four numbers of the scale.
+    // NOTE: original sets the four numbers to 0 first, and to the values handed in only after the copy.
     RaceMenuSlider(float a_min, float a_max, float a_value, float a_interval, std::int32_t a_filterFlag, std::int32_t a_type, const char* a_name, const char* a_callback, std::uint32_t a_index, std::uint32_t a_id, std::uint32_t a_unk12C, bool a_unk134) :
         filterFlag(a_filterFlag), type(a_type), name(a_name), index(a_index), id(a_id), unk12C(a_unk12C), unk134(a_unk134)
     {
@@ -27,19 +28,19 @@ struct RaceMenuSlider
         interval = a_interval;
     }
 
-    float         min = 0.0f;            // 000
-    float         max = 0.0f;            // 004
-    float         value = 0.0f;          // 008
-    float         interval = 0.0f;       // 00C
-    std::int32_t  filterFlag;     // 010
-    std::int32_t  type;           // 014
-    const char*   name;           // 018
-    char          callback[260];  // 020, a text that is copied in with this limit
-    std::uint32_t index;          // 124
-    std::uint32_t id;             // 128
-    std::uint32_t unk12C;         // 12C
-    float         currentValue = 0.0f;   // 130
-    bool          unk134;         // 134
+    float         min = 0.0f;           // 000
+    float         max = 0.0f;           // 004
+    float         value = 0.0f;         // 008
+    float         interval = 0.0f;      // 00C
+    std::int32_t  filterFlag;           // 010
+    std::int32_t  type;                 // 014
+    const char*   name;                 // 018
+    char          callback[260];        // 020, a text that is copied in with this limit
+    std::uint32_t index;                // 124
+    std::uint32_t id;                   // 128
+    std::uint32_t unk12C;               // 12C
+    float         currentValue = 0.0f;  // 130
+    bool          unk134;               // 134
 };
 static_assert(offsetof(RaceMenuSlider, index) == 0x124, "RaceMenuSlider::index offset");
 static_assert(offsetof(RaceMenuSlider, currentValue) == 0x130, "RaceMenuSlider::currentValue offset");
