@@ -59,8 +59,7 @@ inline int CompareText14261e0(const ConfigNode& a_node, const ConfigText& a_word
     return a_node.textLength > a_word.length ? 1 : -1;
 }
 
-// True when a node's text is the word.
-// NOTE: original compares the lengths and then asks the whole ordering above, though with equal lengths only its characters can differ.
+// True when a node's text is the word: both have the same length, and the ordering finds no difference.
 inline bool HasText14261e0(const ConfigNode& a_node, const ConfigText& a_word)
 {
     return a_node.textLength == a_word.length && CompareText14261e0(a_node, a_word) == 0;
