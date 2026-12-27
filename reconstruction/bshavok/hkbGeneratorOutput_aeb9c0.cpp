@@ -5,6 +5,7 @@
 // 0xaeb9c0 hkbGeneratorOutput::ClearTracks
 // CI hash: 0xaeb9c0 ?ClearTracks@hkbGeneratorOutput@@QEAAXXZ
 // Adapted bodies: none.
+#include "hkpCdBody_b3fce0.h"
 #include "hkbGeneratorOutput_aeb9c0.h"
 
 // Takes the weight from every track after the first three and fills its data with a value near the largest float. A list track becomes empty instead.
