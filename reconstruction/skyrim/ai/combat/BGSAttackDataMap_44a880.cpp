@@ -6,7 +6,7 @@
 // CI hash: 0x44a880 ?Copy@BGSAttackDataMap@@QEAAXPEBV1@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_4_f4.cpp:315 BGSAttackDataMap::Copy (CC0-1.0)
 // Adapted bodies: BGSAttackDataMap::Copy (here), BGSAttackData::operator new (in the header)
-// source, attack, previous: GUESS(low)
+// source, attack, previous, it: GUESS(low)
 #include "BGSAttackDataMap_44a880.h"
 
 // Replaces the attacks by copies of another map's.
