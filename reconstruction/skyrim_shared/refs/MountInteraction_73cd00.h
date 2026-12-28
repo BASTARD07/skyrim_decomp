@@ -10,7 +10,8 @@
 // TESActionData::Process, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::SetGraphVariableBool, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationGraphManager::RemoveDependentManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit skyrim_shared/refs/MountInteraction_73d090.h declares it
-// Actor::GetRotationX, Actor::SetRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::SetRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::GetRotationX: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); listed there and in merged units as a member of Character
 // RefrInteraction::rider, RefrInteraction::mountHandle, a_instant, a_name, a_value, a_state, a_furniture, a_marker, a_manager, a_channels: GUESS(low)
 // MountInteraction::CopyOnMountChannelA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_actor, a_angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
