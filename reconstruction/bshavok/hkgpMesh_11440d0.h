@@ -11,11 +11,13 @@
 // AddressAddressMap, m_elem, m_numElems, m_hashMod, a_alloc, a_key, a_value, a_default: from bshavok/hkMapBase_aa6700.h and the header it includes, labelled there
 // clearAndDeallocate, destroy, ExpandBy: from bshavok/hkReferencedObject_af3a50.h and bshavok/hkpEaseConstraintsAction_c41000.h, labelled there
 // ContainerArray, hkContainerHeapAllocator, hkMemoryAllocator, hkgpMesh: from bshavok/ContainerArray.h and bshavok/hkgpMesh_114cdb0.h, labelled there
-// first, a_array, a_count, a_allocator, T, K, V: GUESS(low)
+// CopyVector: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// first, a_array, a_count, a_allocator, a_to, a_from, T, K, V: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "bshavok/ContainerArray.h"
 #include "bshavok/hkMapBase_aa6700.h"
@@ -39,10 +41,15 @@ struct hkGeometry
 static_assert(sizeof(hkGeometry::Triangle) == 0x10, "hkGeometry::Triangle size");
 static_assert(offsetof(hkGeometry, triangles) == 0x10, "hkGeometry::triangles offset");
 
+// Copies all four numbers of a vector at once.
+inline void CopyVector(hkVector4& a_to, const hkVector4& a_from)
+{
+    _mm_store_ps(a_to.quad, _mm_load_ps(a_from.quad));  // one load and one store of the four numbers
+}
+
 // Adds elements that are not set yet; returns the first of them.
 template <class T>
-// forced inline: hot path: a small helper of the array library that would only add a call; both uses here have it expanded. That it was declared so is a guess
-__forceinline T* ExpandBy(ContainerArray<T>& a_array, std::int32_t a_count)
+static inline T* ExpandBy(ContainerArray<T>& a_array, std::int32_t a_count)
 {
     const std::int32_t first = a_array._size;
     a_array.Reserve(first + a_count);

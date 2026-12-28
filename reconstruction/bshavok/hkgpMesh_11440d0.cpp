@@ -6,10 +6,10 @@
 // 0x11440d0 hkgpMesh::appendToGeometry
 // Adapted bodies: hkgpMesh::appendToGeometry, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // kMissing: GUESS(low)
+// position: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after the member m_position there
 // baseVertexIndex, vertices, triangles, indices, v, t: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "hkgpMesh_11440d0.h"
 
-#include <intrin.h>
 #include <utility>
 
 // Stands for a corner that the mesh does not have in its list.
@@ -30,8 +30,10 @@ void hkgpMesh::appendToGeometry(hkGeometry& a_geometry, bool a_flipOrientation) 
         indices.reserve(m_vertices.m_numUsed + 1);
         for (const hkgpMeshBase::Vertex* v = m_vertices.m_used; v; v = v->m_next) {
             indices.insert(v, indices.getSize() + baseVertexIndex);
-            // copies the four numbers of the position at once
-            _mm_store_ps((vertices++)->quad, _mm_load_ps(v->m_position.quad));
+            // The corner goes into the next free place of the geometry.
+            hkVector4& position = *vertices;
+            ++vertices;
+            CopyVector(position, v->m_position);
         }
 
         for (const hkgpMeshBase::Triangle* t = m_triangles.m_used; t; t = t->m_next) {

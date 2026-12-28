@@ -9,5 +9,7 @@
 #include "gamebryo/nimain/TriangleSweep_f295d0.h"
 
 // Whether the second triangle can reach the first along the axis that lies in the plane of the first triangle, square to
-// its third edge.
+// its third edge. The merged gamebryo/nimain/NiTriIntersect.h declares the function too, as the member FindNxE2 of a class
+// with the same layout. Here it is a free function with the name that the sibling has, like the other tests on
+// TriangleSweep.
 bool TestFirstTriangleNormalCrossEdge2(TriangleSweep* sweep);  // compared: 0xf2bcc0

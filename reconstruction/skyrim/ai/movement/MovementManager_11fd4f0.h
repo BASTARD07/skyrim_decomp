@@ -1,22 +1,23 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names and layout; the executable's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: declarations from the CrashLogger layout, the run-time type information and the pinned image listing; the order of the work follows the cited sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations, through the included Pathing_11be0f0.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_8_o2.cpp:404
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524 resembles MovementMessage::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14087ff20.cpp:143 resembles BSPathingSolution::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_7_o2.cpp:453 resembles BSTSingletonExplicit::BSTSingletonExplicit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:48 resembles BSTSmartPointerIntrusiveRefCount::Acquire (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:51 resembles BSTSmartPointerIntrusiveRefCount::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:9, for BSTSmartPointerIntrusiveRefCount::Acquire, and include/RE/B/BSTSmartPointer.h:14, for BSTSmartPointerIntrusiveRefCount::Release (through the merged header named below; MIT)
 // Adapted bodies: BSTSmartPointerIntrusiveRefCount's two functions for IMovementPlayIdleResult follow those of bscore/BSTSmartPointer_73cb60.h, BSTSingletonExplicit's constructor the one of skyrim/ai/movement/Obj79b960_79b960.h (both MIT)
-// MovementManager, floatAverage, vectorMaxWeight, parametersMaxWeight, movementBlockedMessage, nullPlayIdleResult, emptySolution, MovementMessageBlocked, BSPathingSolution, BSTSingletonExplicit: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementMessage, MovementArbitrationVectorAdd, MovementArbitrationAverageFloat, MovementArbitrationAverage, MovementArbitrationMaxWeightPoint, MovementArbitrationMaxWeightParameters, MovementArbitrationMaxWeight, MovementArbitrationScheme, MovementVector, NiPoint3, IMovementParameters, NullMovementSelectIdleResult, IMovementPlayIdleResult: EXE_RTTI
+// MovementManager, floatAverage, vectorMaxWeight, parametersMaxWeight, movementBlockedMessage, nullPlayIdleResult, emptySolution, MovementMessageBlocked, BSTSingletonExplicit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MovementMessage, MovementArbitrationVectorAdd, MovementArbitrationAverageFloat, MovementArbitrationAverage, MovementArbitrationMaxWeightPoint, MovementArbitrationMaxWeightParameters, MovementArbitrationMaxWeight, MovementArbitrationScheme, MovementVector, IMovementParameters, NullMovementSelectIdleResult, IMovementPlayIdleResult: EXE_RTTI
 // Arbitrate, MovementArbitrationSource: GUESS(low); as in the merged skyrim/ai/movement/MovementArbitrationMaxWeightParameters_11fdd50.h
 // IncRef, DecRef, Slot01: GUESS(low); as in the merged skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.h
 // instance: GUESS(low); as in the merged skyrim/ai/movement/Obj79b960_79b960.h
-// vectorSum, a_source, a_result, a_size, unk04: GUESS(low)
+// vectorSum: GUESS(low); the CrashLogger layout leaves the place of this pointer open, which the listing and the cited sibling fill
+// a_source, a_result, a_size: GUESS(low)
 // BSIntrusiveRefCounted, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, a_ptr: from bscore/BSTSmartPointer_73cb60.h, labelled there
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; BSPathingSolution, NiPoint3: from skyrim_shared/pathfinding/Pathing_11be0f0.h and the header it includes; labelled there
 #pragma once
 
 #include <cstddef>
@@ -24,10 +25,10 @@
 
 #include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim_shared/pathfinding/Pathing_11be0f0.h"
 
 class IMovementParameters;
 class MovementVector;
-class NiPoint3;
 template <class T>
 class MovementArbitrationSource;
 
@@ -152,19 +153,6 @@ public:
 };
 static_assert(sizeof(NullMovementSelectIdleResult) == 0x8, "NullMovementSelectIdleResult size");
 
-// The path found for a request. Partial view: the merged Pathing_4d8700.h lists the nodes that are left out here.
-class BSPathingSolution : public BSIntrusiveRefCounted
-{
-public:
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    BSPathingSolution();   // external: 0x11d7270
-    ~BSPathingSolution();  // external: 0x11d7300
-
-    std::uint8_t unk04[0xAC];  // 04
-};
-static_assert(sizeof(BSPathingSolution) == 0xB0, "BSPathingSolution size");
-
 // Keeps the address of the one object of a class.
 template <class T>
 struct BSTSingletonExplicit
@@ -177,7 +165,9 @@ struct BSTSingletonExplicit
     static T* instance;  // data at 0x3350a00 for the movement manager
 };
 
-// The shared objects that the movement code works with.
+// The shared objects that the movement code works with. The merged skyrim_shared/pathfinding/Pathing_4d6b80.h declares the
+// class too, with untyped pointers, and the merged unmapped/support/Holder_11fd7a0.h has its destructor, as that of
+// Holder_11fd7a0.
 class MovementManager : public BSTSingletonExplicit<MovementManager>
 {
 public:

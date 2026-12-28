@@ -35,16 +35,18 @@ extern Setting fCombatMusicUpdateTime;  // data at 0x20a5040
 extern Setting fCombatMusicStopTime;  // data at 0x20a5058
 
 // A moment on the combat clock; -FLT_MAX stands for never.
-struct AITimeStamp
+class AITimeStamp
 {
+public:
     bool IsSet() const { return timeStamp != -FLT_MAX; }
 
     float timeStamp;  // 00
 };
 
 // A wait that starts at one point of the running time. A length of zero means that no wait is on.
-struct AITimer
+class AITimer
 {
+public:
     bool IsSet() const { return timer != 0.0f; }
     bool IsElapsed() const { return g_clock324430c - aiTimer > timer; }
 
@@ -75,8 +77,8 @@ static_assert(offsetof(BGSSaveLoadGame, globalFlags) == 0x340, "BGSSaveLoadGame:
 
 extern BGSSaveLoadGame* gBGSSaveLoadGame;  // data at 0x3223e18
 
-// Keeps all fights. Partial view, declared again because the merged CombatManager_851200.h, which has the members left
-// out here, does not declare these functions.
+// Keeps all fights. Partial view: the merged CombatManager_851200.h has the members left out here. It is not
+// included, because its two timer types have only their constructors, not the tests and the start that are used here.
 class CombatManager
 {
 public:

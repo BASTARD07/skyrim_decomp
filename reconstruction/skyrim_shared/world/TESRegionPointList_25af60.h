@@ -14,7 +14,9 @@
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/world/TESRegionPointList_25a0e0.h"
 
-// The point and the distance that the last scale was worked out for, and that scale.
+// The point and the distance that the last scale was worked out for, and that scale. The merged
+// unmapped/support/ScaleResult_259950.h declares this type too and calls the member at 08 the scale; it is the distance,
+// and the scale follows at 0C, as TESRegionScaleResult in the merged TESRegionPointList_2599f0.h has them.
 struct TESRegionPointList::ScaleResult : public TESRegionPoint
 {
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
