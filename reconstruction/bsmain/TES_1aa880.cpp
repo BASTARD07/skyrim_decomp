@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "TES_1aa880.h"
 
-// True when every cell of the grid around a place is already in the exterior buffer.
+// True when every cell of the grid is already in the exterior buffer. An empty grid slot stands for the world's cell
+// at that place around the given one.
 bool TES::Function1aa880(TESWorldSpace* a_world, std::int32_t a_x, std::int32_t a_y)
 {
     if (!a_world) {

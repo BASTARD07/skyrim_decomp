@@ -39,6 +39,7 @@ public:
     std::uint8_t  unk00[0x10];  // 00
     std::uint32_t formFlags;  // 10
 
+    // Whether the flag that allows its use is set.
     bool IsUsable() const { return (formFlags >> 3) & 1; }
 };
 
@@ -51,6 +52,7 @@ struct CellEntry1aa880
 
 struct CellMap1aa880
 {
+    // Looks a cell up by its key.
     bool find(std::uint32_t a_key, TESObjectCELL*& a_value) const
     {
         std::uint32_t hash;

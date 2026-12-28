@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources of the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; FO3 sibling and Fallout 4 sibling, cited for a resemblance only; the pinned image listing; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue: declared and labelled in the included bsscaleform/GFxValue.h
@@ -133,8 +133,10 @@ public:
 };
 
 // The part of the menu manager that says whether a menu pauses the game.
-struct UI
+// The menu manager, as far as this unit asks it whether a menu pauses the game.
+class UI
 {
+public:
     std::uint8_t  unk00[0x160];    // 000
     std::uint32_t numPausesGame;   // 160
 
@@ -153,6 +155,7 @@ extern std::int32_t            g_lastValueC20bac44;
 extern std::int32_t            g_lastValueD20bac48;
 extern std::int32_t            g_lastValueE20bac4c;
 
+// The smaller of two numbers.
 inline float Min(float a_lhs, float a_rhs)
 {
     return a_lhs < a_rhs ? a_lhs : a_rhs;

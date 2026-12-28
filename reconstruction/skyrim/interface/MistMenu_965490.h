@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and size; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and size; sibling sources through the included merged headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESModel, BSFixedString: from skyrim_shared/forms/TESModel_1939e0.h and bscore/BSFixedString.h; labelled there
