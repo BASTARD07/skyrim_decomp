@@ -5,7 +5,6 @@
 // 0xf0eab0 NiSkinData::CreateObject
 // CI hash: 0xf0eab0 ?CreateObject@NiSkinData@@SAPEAVNiObject@@XZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_c_o2.cpp:701 resembles NiSkinData::CreateObject (found by the origin check after drafting; no text was taken from it; CC0-1.0)
-// NiSkinData::CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: NiSkinData::CreateObject from the accepted gamebryo/nimain/NiUVData_f89950.cpp (0xf89f80).
 #include "NiSkinData_f0eab0.h"
 

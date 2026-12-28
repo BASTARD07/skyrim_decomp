@@ -6,7 +6,7 @@
 // Adapted bodies: EnchantmentItem::Data::InitFromChunk from the accepted skyrim_shared/forms/FreeFunction_260630.cpp (0x260630).
 #include "EnchantmentItem_14e3a0.h"
 
-// Reads the record of an enchantment; the two forms stay plain numbers until they are looked up.
+// Reads the record of an enchantment, the two forms last.
 void EnchantmentItem::Data::InitFromChunk(TESFile* a_file)
 {
     FormChunkReader29ec80 stream(a_file);

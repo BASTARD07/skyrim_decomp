@@ -55,6 +55,7 @@ namespace BSGraphics
         ID3D11ComputeShader* shader;              // 60
         std::uint32_t        id;                  // 68
         std::uint32_t        byteCodeSize;        // 6C
+        // Filled at run time from the shader's file.
         std::uint8_t         constantTable[32];   // 70, for each constant its place in its group, counted in floats
     };
     static_assert(offsetof(ComputeShader, shader) == 0x60, "ComputeShader::shader offset");

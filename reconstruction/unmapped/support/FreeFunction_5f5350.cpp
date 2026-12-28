@@ -15,7 +15,7 @@ std::int64_t SendReport_5f5350(Owner5f6f50* a_self, std::uint32_t a_code, const 
     }
     RequestData_5f4380 checked;
     checked.Read125ad40(a_name);
-    // NOTE: original does not use the result of this call; guess: the assertions that checked it are not part of this build.
+    // NOTE: original asks whether the data is valid and does not use the answer.
     RequestData_5f4380::IsValid125b1d0(checked);
     const std::int64_t handle = g_platform_31e0138->Report1255450(RequestData_5f4380(a_name), a_number, a_text, &OnResult_5f9ea0);
     if (handle != -1) {

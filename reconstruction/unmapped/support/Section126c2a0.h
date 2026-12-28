@@ -18,7 +18,7 @@
 #include "unmapped/buffers/InlineText126bc50.h"
 
 // The item that Item126c5e0.h lists as Item126c2a0 with raw blocks, here with the types of its members, which the copy needs.
-// That header cannot take these types: its unit is built without the folder that the text headers name their own includes from.
+// The copy of the list needs these member types; that header keeps the blocks raw.
 struct Section126c2a0
 {
     Section126c2a0(const Section126c2a0& a_other) = default;
@@ -40,6 +40,6 @@ static_assert(sizeof(Section126c2a0) == 0x108, "Section126c2a0 size");
 
 using Sections126c2a0 = std::vector<Section126c2a0, HookAllocator126c5e0<Section126c2a0>>;
 
-// The game has this member of the standard library out of line, and the copy constructor calls it there.
+// noinline: the game calls it out of line at 0x1274200 from the copy constructor 0x126c2a0.
 template <>
 void Sections126c2a0::_Xlength();  // callee at 0x1274200, declared only

@@ -14,7 +14,7 @@
 #include "FreeFunction_597590.h"
 #include "FreeFunction_610d20.h"
 
-// An entry of the marketplace; the virtual slots are listed by number only.
+// guess: an entry of the marketplace; the virtual slots are listed by number only.
 class Content59b270
 {
 public:

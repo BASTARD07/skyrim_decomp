@@ -2,9 +2,8 @@
 // Code origin: adapted from the accepted unit of 0xf89f80 (gamebryo/nimain/NiUVData_f89950.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_c_o2.cpp:701 resembles NiSkinData::CreateObject (found by the origin check after drafting; no text was taken from it; CC0-1.0)
-// NiSkinData::CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_zeroPoint331c458: GUESS(low); the accepted declarations of this point belong to other NiPoint3 types than the one used here
-// NiSkinData, NiTransform, NiMatrix3, NiPoint3, AutoMemContext, NiObject, boneData, bones, rootParentToSkin, skinPartition, kIdentityMatrix, rotate, scale, translate: from the included headers, labelled there
+// NiSkinData, NiSkinData::CreateObject, NiTransform, NiMatrix3, NiPoint3, AutoMemContext, NiObject, boneData, bones, rootParentToSkin, skinPartition, kIdentityMatrix, rotate, scale, translate: from the included headers, labelled there
 // context: GUESS(low)
 // Adapted bodies: NiSkinData::CreateObject from the accepted gamebryo/nimain/NiUVData_f89950.cpp (0xf89f80).
 #pragma once
