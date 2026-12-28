@@ -12,10 +12,10 @@ void Ownerfdf160::Functionfdf160(const NiTransform& a_transform, std::uint32_t a
 {
     for (std::uint32_t i = 0; i < a_count; ++i) {
         if (a_outPoints) {
-            const NiMatrix3& rotate = a_transform.rotate;
-            a_outPoints[i].x = RotatedAxis(rotate, 0, a_points[i]) * a_transform.scale + a_transform.translate.x;
-            a_outPoints[i].y = RotatedAxis(rotate, 1, a_points[i]) * a_transform.scale + a_transform.translate.y;
-            a_outPoints[i].z = RotatedAxis(rotate, 2, a_points[i]) * a_transform.scale + a_transform.translate.z;
+            const NiMatrix3& rotation = a_transform.rotate;
+            a_outPoints[i].x = RotatedAxis(rotation, 0, a_points[i]) * a_transform.scale + a_transform.translate.x;
+            a_outPoints[i].y = RotatedAxis(rotation, 1, a_points[i]) * a_transform.scale + a_transform.translate.y;
+            a_outPoints[i].z = RotatedAxis(rotation, 2, a_points[i]) * a_transform.scale + a_transform.translate.z;
         }
         if (a_outNormals) {
             const NiPoint3& normal = a_normals[i];

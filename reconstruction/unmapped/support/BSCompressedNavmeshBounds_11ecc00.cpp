@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; a sibling decompilation; CrashLogger PDB names; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; a sibling decompilation; CrashLogger PDB names; through bscore/MemoryManager.h and gamebryo/nimain/NiPoint3_f23b90.h, community and sibling declarations).
 // Code origin: adapted from the sibling decompilation.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142510f30.cpp:1
 // SPDX-License-Identifier: CC0-1.0

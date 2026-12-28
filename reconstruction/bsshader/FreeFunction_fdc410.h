@@ -4,7 +4,7 @@
 // NiPlane, normal, constant, NiFrustumPlanes, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetRelativeClipPlanes, a_planes, a_origin, i: GUESS(low)
 // g_points332de60: GUESS(low) STANDIN; the name of unmapped/static/PointSet_e8180.h, typed here as the planes that the function writes
-// NiPoint3: declared and labelled in gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3, x, y, z: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
 // Adapted bodies: none
 #pragma once
 
