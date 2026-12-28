@@ -76,6 +76,7 @@ inline NiQuaternion& operator+=(NiQuaternion& a_left, const NiQuaternion& a_righ
     return a_left;
 }
 
+// The dot product of two rotations.
 inline float Dot(const NiQuaternion& a_left, const NiQuaternion& a_right)
 {
     return a_left.w * a_right.w + a_left.x * a_right.x + a_left.y * a_right.y + a_left.z * a_right.z;
@@ -94,11 +95,13 @@ inline bool IsTranslateValid(const NiQuatTransform& a_transform)
     return a_transform.translate.x != -FLT_MAX;
 }
 
+// Tells whether the rotation is set.
 inline bool IsRotateValid(const NiQuatTransform& a_transform)
 {
     return a_transform.rotate.x != -FLT_MAX;
 }
 
+// Tells whether the scale is set.
 inline bool IsScaleValid(const NiQuatTransform& a_transform)
 {
     return a_transform.scale != -FLT_MAX;
@@ -110,6 +113,7 @@ inline bool IsTransformInvalid(const NiQuatTransform& a_transform)
     return !(IsScaleValid(a_transform) || IsRotateValid(a_transform) || IsTranslateValid(a_transform));
 }
 
+// Marks the position as unset when a_valid is false; a set one keeps its value.
 inline void SetTranslateValid(NiQuatTransform& a_transform, bool a_valid)
 {
     if (!a_valid) {
@@ -117,6 +121,7 @@ inline void SetTranslateValid(NiQuatTransform& a_transform, bool a_valid)
     }
 }
 
+// Marks the rotation as unset when a_valid is false; a set one keeps its value.
 inline void SetRotateValid(NiQuatTransform& a_transform, bool a_valid)
 {
     if (!a_valid) {
@@ -124,6 +129,7 @@ inline void SetRotateValid(NiQuatTransform& a_transform, bool a_valid)
     }
 }
 
+// Marks the scale as unset when a_valid is false; a set one keeps its value.
 inline void SetScaleValid(NiQuatTransform& a_transform, bool a_valid)
 {
     if (!a_valid) {
@@ -131,11 +137,13 @@ inline void SetScaleValid(NiQuatTransform& a_transform, bool a_valid)
     }
 }
 
+// Reads the scale.
 inline float GetScale(const NiQuatTransform& a_transform)
 {
     return a_transform.scale;
 }
 
+// Writes the scale.
 inline void SetScale(NiQuatTransform& a_transform, float a_scale)
 {
     a_transform.scale = a_scale;
