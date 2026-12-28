@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; merged units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: TES::PurgeInteriorBuffer from the merged bsmain/TES.cpp
 // TES, TES::gridCells, TES::objRoot, TES::interiorCell, TES::interiorBuffer, TES::worldSpace, GridCellArray, GridCellArray::DetachAll, TESWorldSpace, TESWorldSpace::GetSkyCell, TESObjectCELL, TESDataHandler, BGSEncounterZone, BGSLargeRefData, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::singleton, TESDataHandler::UnloadCell, TESObjectCELL::IsReferenceListLocked: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWorldSpace::Function30f620, TESWorldSpace::Function311fb0, TESWorldSpace::Function312140, TESWorldSpace::GetPortalGraph, TESObjectCELL::Function2c73b0, TESObjectCELL::Function2c52d0, TESObjectCELL::SetWorldSpace, TESObjectCELL::Function2bcef0, TESObjectCELL::Function2caf00, TESObjectCELL::RegisterWithPortalGraph, BGSEncounterZone::Function28fa70, BGSLargeRefData::Function291f50, TES::SetWorldSpace, TES::Function1ab800, TES::UnloadInteriorBuffer, TES::unk0E4, TES::allowUnusedPurge, g_useExteriorBuffers2077738, g_interiorBufferSize2077750, kUnsetGrid: GUESS(low)
+// TESWorldSpace::Function30f620, TESWorldSpace::Function311fb0, TESWorldSpace::Function312140, TESWorldSpace::GetPortalGraph, TESObjectCELL::Function2c73b0, TESObjectCELL::Function2c52d0, TESObjectCELL::SetWorldSpace, TESObjectCELL::Function2bcef0, TESObjectCELL::Function2caf00, TESObjectCELL::RegisterWithPortalGraph, BGSEncounterZone::Function28fa70, BGSLargeRefData::Function291f50, TES::SetWorldSpace, TES::Function1ab800, TES::PurgeInteriorBuffer, TES::unk0E4, TES::allowUnusedPurge, g_useExteriorBuffers2077738, g_interiorBufferSize2077750, kUnsetGrid: GUESS(low)
 // TESWorldSpace::largeRefData, TESWorldSpace::encounterZone, TES::unk0E0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -94,20 +94,22 @@ public:
     void          SetWorldSpace(TESWorldSpace* a_worldSpace, bool a_resetGrid);  // compared: 0x1a2620
     std::uint32_t Function1ab800(bool a_flag, TESWorldSpace* a_worldSpace);       // callee at 0x1ab800, declared only
 
-    // Unloads every buffered interior cell except the current one and the ones whose reference list
-    // is locked, and returns how many it unloaded.
-    std::uint32_t UnloadInteriorBuffer()
+    // Unloads the buffered interior cells whose reference list is not locked, all but the current one when asked, and
+    // returns how many it unloaded. The body of the merged bsmain/TES.cpp (0x1ab660), which the compiler expands here.
+    std::uint32_t PurgeInteriorBuffer(bool a_checkAttached)
     {
-        std::uint32_t unloaded = 0;
+        std::uint32_t purged = 0;
         for (std::uint32_t i = 0; i < g_interiorBufferSize2077750; ++i) {
-            if (interiorBuffer[i] && (!interiorCell || interiorBuffer[i] != interiorCell) &&
-                !interiorBuffer[i]->IsReferenceListLocked()) {
-                TESDataHandler::singleton->UnloadCell(interiorBuffer[i]);
-                interiorBuffer[i] = nullptr;
-                ++unloaded;
+            TESObjectCELL* cell = interiorBuffer[i];
+            if (cell) {
+                if ((!a_checkAttached || !interiorCell || cell != interiorCell) && !cell->IsReferenceListLocked()) {
+                    TESDataHandler::singleton->UnloadCell(interiorBuffer[i]);
+                    interiorBuffer[i] = nullptr;
+                    ++purged;
+                }
             }
         }
-        return unloaded;
+        return purged;
     }
 
     std::uint8_t    unk000[0x78];

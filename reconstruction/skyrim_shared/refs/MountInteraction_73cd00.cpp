@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the Fallout 4 sibling decompilation; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; the Fallout 4 sibling decompilation; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -17,8 +17,8 @@ bool MountInteraction::EndInteractionImpl(TESActionData& a_actionData, bool a_in
         BSTSmartPointer<BSAnimationGraphManager> mountGraphs;
         BSTSmartPointer<BSAnimationGraphManager> riderGraphs;
         if (mount->GetAnimationGraphManagerImpl(mountGraphs) && actor->GetAnimationGraphManagerImpl(riderGraphs)) {
-            mountGraphs->RemoveDependentManager(riderGraphs, copyOnMountChannels);
-            copyOnMountChannels.Clear();
+            mountGraphs->RemoveDependentManager(riderGraphs, CopyOnMountChannelA);
+            CopyOnMountChannelA.Clear();
         }
         result = a_actionData.Process();
         mount->Function6a51b0()->Slot0C();

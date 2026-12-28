@@ -9,6 +9,7 @@
 
 // Maps a time of the source sequence onto this sequence: places it between two morph keys of the
 // source and interpolates between the keys of the same names here.
+// BUG: a source without morph keys, or names that are missing here, leads to a null key being read, as in the sibling.
 float NiControllerSequence::FindCorrespondingMorphFrame(NiControllerSequence* pkSourceSequence, float fSourceSequenceTime)
 {
     float fPartnerTime = pkSourceSequence->ComputeScaledTime(fSourceSequenceTime, false);
@@ -59,6 +60,7 @@ float NiControllerSequence::FindCorrespondingMorphFrame(NiControllerSequence* pk
     std::uint32_t uiNumKeys;
     NiTextKey* pkKeys = m_spTextKeys->GetKeys(uiNumKeys);
 
+    // NOTE: original: both keys are set by now, so nothing counts as found yet; the sibling has the same two tests.
     bool bFoundPrev = (pkPrevKey == nullptr);
     bool bFoundNext = (pkNextKey == nullptr);
     NiTextKey* pkMatchPrev = nullptr;

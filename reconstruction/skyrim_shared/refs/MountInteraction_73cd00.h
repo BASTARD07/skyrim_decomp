@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; the Fallout 4 sibling decompilation; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; the Fallout 4 sibling decompilation; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_3_f4.cpp:842
-// MountInteraction, RefrInteraction, Actor, TESForm, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI
+// MountInteraction, RefrInteraction, Actor, TESObjectREFR, TESForm, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI
 // MountInteraction::EndInteractionImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RefrInteraction::GetTargetAsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_actionData: GUESS(low)
@@ -11,7 +11,8 @@
 // IAnimationGraphManagerHolder::SetGraphVariable: GUESS(low)
 // BSAnimationGraphManager::RemoveDependentManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit skyrim_shared/refs/MountInteraction_73d090.h declares it
 // Actor::GetRotationX, Actor::SetRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
-// RefrInteraction::rider, RefrInteraction::mountHandle, MountInteraction::copyOnMountChannels, a_instant, a_name, a_value, a_state, a_furniture, a_marker, a_manager, a_channels: GUESS(low)
+// RefrInteraction::rider, RefrInteraction::mountHandle, a_instant, a_name, a_value, a_state, a_furniture, a_marker, a_manager, a_channels: GUESS(low)
+// MountInteraction::CopyOnMountChannelA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_actor, a_angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6a51b0, Actor::Function6d25c0, AIProcess::Function7246a0, AIProcess::Function701cf0, MovementControllerNPC::Slot0C: GUESS(low); named by address or slot, purpose unknown
 // BSPointerHandle, NiPointer, BSPointerHandleManagerInterface, BSHandleRefObject: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
@@ -164,6 +165,6 @@ class MountInteraction : public RefrInteraction
 public:
     bool EndInteractionImpl(TESActionData& a_actionData, bool a_instant) override;  // 0F; compared: 0x73cd00
 
-    ChannelArray copyOnMountChannels;  // 20
+    ChannelArray CopyOnMountChannelA;  // 20
 };
-static_assert(offsetof(MountInteraction, copyOnMountChannels) == 0x20, "MountInteraction::copyOnMountChannels offset");
+static_assert(offsetof(MountInteraction, CopyOnMountChannelA) == 0x20, "MountInteraction::CopyOnMountChannelA offset");

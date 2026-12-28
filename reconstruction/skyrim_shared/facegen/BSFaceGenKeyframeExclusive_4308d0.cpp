@@ -20,8 +20,8 @@ bool BSFaceGenKeyframeExclusive::Function4308d0(BSTArray<BSFaceGenKeyframeExclus
         const std::uint32_t ownType = GetType();
         sameType = firstType == ownType;
         if (sameType) {
-            if (a_list._size == 1 && a_list[0]->timer != 0.0f) {
-                a_list[0]->timer = 0.0f;
+            if (a_list._size == 1) {
+                a_list[0]->SetTimer(0.0f);
             }
             const std::uint32_t lastIndex = a_list._size - 1;
             BSFaceGenKeyframeExclusive* const lastKeyframe = a_list[lastIndex];
@@ -34,8 +34,8 @@ bool BSFaceGenKeyframeExclusive::Function4308d0(BSTArray<BSFaceGenKeyframeExclus
                 Function4322e0(a_list, closer);
             }
         }
-        // NOTE: original: the two kinds are compared again, on the values read before the closing keyframe was added;
-        // testing the stored result or joining the two blocks gives other code
+        // The copy itself is a step of its own, for the same kind only.
+        // NOTE: original: the kinds are compared again here instead of testing the stored result.
         if (firstType == ownType) {
             BSFaceGenKeyframeExclusive* const copy = new BSFaceGenKeyframeExclusive(GetType());
             copy->SetTimer(time);

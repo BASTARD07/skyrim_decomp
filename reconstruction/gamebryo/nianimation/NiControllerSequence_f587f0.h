@@ -8,7 +8,7 @@
 // Adapted bodies: NiControllerSequence::FindCorrespondingMorphFrame, NiTextKeyExtraData::GetKeys
 // NiControllerSequence, FindCorrespondingMorphFrame, NiTextKeyExtraData, GetKeys, ms_kMorphTextKey, ms_iMorphTextKeyLength, pkSourceSequence, fSourceSequenceTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ComputeScaledTime, NiTextKey, GetTime, GetText: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// m_pcText, m_uiNumKeys, m_pKeys: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// m_kText, m_uiNumKeys, m_pKeys: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // m_fTime, m_spTextKeys, m_fBeginKeyTime, m_fEndKeyTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
@@ -22,11 +22,12 @@ extern "C" int __cdecl _strnicmp(const char* a_left, const char* a_right, std::s
 class NiTextKey
 {
 public:
+    // The time and the text of the key.
     float       GetTime() const { return m_fTime; }
-    const char* GetText() const { return m_pcText; }
+    const char* GetText() const { return m_kText; }
 
     float       m_fTime;   // 00
-    const char* m_pcText;  // 08
+    const char* m_kText;  // 08
 };
 static_assert(sizeof(NiTextKey) == 0x10, "NiTextKey size");
 
@@ -34,6 +35,7 @@ static_assert(sizeof(NiTextKey) == 0x10, "NiTextKey size");
 class NiTextKeyExtraData
 {
 public:
+    // The keys and how many there are.
     NiTextKey* GetKeys(std::uint32_t& a_count) const
     {
         a_count = m_uiNumKeys;

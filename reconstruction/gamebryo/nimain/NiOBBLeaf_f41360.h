@@ -35,8 +35,8 @@ public:
         std::int32_t a_depth1, std::int32_t a_stamp0, std::int32_t a_stamp1);  // 02
     virtual int FindCollisions(NiOBBNode* a_other, NiOBBRoot* a_root0, NiOBBRoot* a_root1, NiAVObject* a_object0,
         NiAVObject* a_object1, std::int32_t a_depth0, std::int32_t a_depth1, std::int32_t a_stamp0,
-        std::int32_t a_stamp1, void* a_results);  // 03
-    virtual int FindIntersections(const NiPoint3& a_origin, const NiPoint3& a_direction, void* a_pick, void* a_results,
+        std::int32_t a_stamp1, bool& a_collision);  // 03
+    virtual int FindIntersections(const NiPoint3& a_origin, const NiPoint3& a_direction, void* a_pick, bool& a_collision,
         NiAVObject* a_object, std::int32_t a_stamp);  // 04
 
     bool HasChildren() const { return m_pLeft || m_pRight; }
@@ -60,7 +60,7 @@ static_assert(sizeof(NiOBBNode) == 0xA0, "NiOBBNode size");
 
 // The shared test for a pair that ends the descent.
 int Functionf40680(NiOBBNode* a_node, NiOBBNode* a_other, NiOBBRoot* a_root, NiOBBRoot* a_otherRoot, NiAVObject* a_object,
-    NiAVObject* a_otherObject, void* a_results);  // callee at 0xf40680
+    NiAVObject* a_otherObject, bool& a_collision);  // callee at 0xf40680
 
 // What one contact between two leaves reports.
 struct Intersect_f41360
@@ -90,7 +90,7 @@ class NiOBBLeaf : public NiOBBNode
 public:
     int FindCollisions(NiOBBNode* a_other, NiOBBRoot* a_root, NiOBBRoot* a_otherRoot, NiAVObject* a_object,
         NiAVObject* a_otherObject, std::int32_t a_depth, std::int32_t a_otherDepth, std::int32_t a_stamp,
-        std::int32_t a_otherStamp, void* a_results) override;  // compared: 0xf41360
+        std::int32_t a_otherStamp, bool& a_collision) override;  // compared: 0xf41360
 
     // Reports the contact of this leaf's triangle with the other leaf's, when the two meet.
     int FaceFaceCollision(NiOBBLeaf* a_leaf, NiOBBRoot* a_root, NiOBBRoot* a_otherRoot, NiAVObject* a_object,

@@ -27,7 +27,7 @@ void TES::SetWorldSpace(TESWorldSpace* a_worldSpace, bool a_resetGrid)
         }
         std::uint32_t unloaded = Function1ab800(true, worldSpace);
         if (!interiorCell) {
-            unloaded += UnloadInteriorBuffer();
+            unloaded += PurgeInteriorBuffer(true);
         }
         if (unloaded && allowUnusedPurge) {
             Functionfd6590(0);
