@@ -44,9 +44,6 @@
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
 // Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 holds the same helper as TestBit (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 holds the same helper as TestBit (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_6_o2.cpp:859 holds the same helper as Actor::GetBodyPartData (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

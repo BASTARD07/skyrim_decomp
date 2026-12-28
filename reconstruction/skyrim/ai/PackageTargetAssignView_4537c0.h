@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; the pinned image listing; sibling source).
 // Code origin: adapted from the matched 0x44f310 (reconstruction/unmapped/support/IPackageData_44f310.cpp); names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // IAITarget: EXE_RTTI; its base is the one the image's class hierarchy gives

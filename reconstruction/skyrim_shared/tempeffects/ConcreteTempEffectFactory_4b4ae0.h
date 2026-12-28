@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; the image's run-time type information; the pinned image listing; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the node creation follows the merged unit for 0x1002670 and the constructor the merged unit for 0x4b4bd0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Note: the merged factory headers pair the factory with an empty effect class, and the merged views of BSTempEffectSPG lack the inline constructor and the heap.

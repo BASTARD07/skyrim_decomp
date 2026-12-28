@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; accepted units of this repository; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; accepted units of this repository; the pinned image listing; sibling source).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSEffectShaderProperty_11899b0, BSEffectShaderProperty_11899b0::CreateEntry, BSEffectShaderProperty_11899b0::ReleaseObjects, BSEffectShaderProperty_11899b0::Function118eaf0: GUESS(low) STANDIN

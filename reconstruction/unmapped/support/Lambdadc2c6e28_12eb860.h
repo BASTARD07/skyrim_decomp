@@ -1,4 +1,4 @@
-// Source exposure: mixed (executable RTTI; the pinned image listing; through MemoryManager.h, community headers).
+// Source exposure: mixed (executable RTTI; the pinned image listing; through MemoryManager.h, community headers; sibling source).
 // Template from the compiler's standard headers; the source is our own instantiation.
 // Code origin: stamped as a twin of 0x1280eb0 (unmapped/support/Lambda407b4391_1280eb0, same change); only the lambda differs
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

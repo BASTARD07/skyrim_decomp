@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations through the included shared headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations through the included shared headers; the pinned image listing; sibling source).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges_22b760: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged InventoryChanges does not declare this constructor

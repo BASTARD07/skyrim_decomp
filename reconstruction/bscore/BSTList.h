@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; 2013 map names; CrashLogger PDB names; through MemoryManager.h, community declarations).
+// Source exposure: mixed (the pinned image listing; 2013 map names; CrashLogger PDB names; through MemoryManager.h, community declarations; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the class shape follows the CrashLogger symbol file; names as labelled below
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, partly through the included shared header; the pinned image listing; one name in the shared header is from the fo4-pdb symbols).
+// Source exposure: mixed (community declarations, partly through the included shared header; the pinned image listing; one name in the shared header is from the fo4-pdb symbols; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the list follows the merged header for 0x323e90
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PointerList4a2670: STANDIN GUESS(low); an instantiation of the engine's simple list whose item type is not known

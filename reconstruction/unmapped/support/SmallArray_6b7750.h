@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the shape follows the matched twin 0x61ff20.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayAllocatorFunctor, BSTSmallArrayHeapAllocator: EXE_RTTI; the functor's type information spells both

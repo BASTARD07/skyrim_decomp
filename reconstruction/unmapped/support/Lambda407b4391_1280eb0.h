@@ -1,4 +1,4 @@
-// Source exposure: mixed (executable RTTI; the pinned image listing; through MemoryManager.h, community headers).
+// Source exposure: mixed (executable RTTI; the pinned image listing; through MemoryManager.h, community headers; sibling source).
 // Template from the compiler's standard headers; the source is our own instantiation.
 // Code origin: original; explicit instantiation of a standard template, types as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

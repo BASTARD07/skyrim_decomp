@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; file names in assertion texts of the pinned image; declarations from the included FixedVector1281c90.h).
+// Source exposure: mixed (the pinned image listing; file names in assertion texts of the pinned image; declarations from the included FixedVector1281c90.h; sibling source).
 // Code origin: written from the pinned image listing; the allocator comes from the included FixedVector1281c90.h, and the text class follows InlineText in the merged unmapped/support/ServiceRequest.h.
 // Adapted bodies: DigestText::DigestText, from InlineText::InlineText in unmapped/support/ServiceRequest.h (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0

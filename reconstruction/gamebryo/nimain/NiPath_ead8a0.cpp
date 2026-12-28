@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "NiPath_ead8a0.h"
 
-#include <direct.h>
+extern "C" __declspec(dllimport) char* __cdecl _getcwd(char* a_buffer, int a_size);
 
 // ImportPointerStandIn: GUESS(low) STANDIN; a no-argument import returning a pointer.
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community headers; CrashLogger PDB names; through MemoryManager.h, sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community headers; CrashLogger PDB names; through MemoryManager.h, sibling symbol-file names; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the construction follows the matched constructor 0x5dafd0 (reconstruction/skyrim_shared/tempeffects/ReferenceEffect_5dafd0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffect, ITempEffectFactory, ConcreteTempEffectFactory: EXE_RTTI

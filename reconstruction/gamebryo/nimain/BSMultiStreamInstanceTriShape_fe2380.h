@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the form of the destructor follows the matched 0xfe4280 (reconstruction/unmapped/support/BSMultiStreamInstanceTriShape_fe4280.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // BSMultiStreamInstanceTriShape, BSInstanceTriShape: EXE_RTTI

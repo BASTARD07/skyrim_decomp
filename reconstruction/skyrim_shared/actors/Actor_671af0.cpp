@@ -10,7 +10,6 @@
 // 0x671af0 Actor::GetBodyPartData
 // 0x6c90b0 Actor::GetCombatState
 // 0x677330 Actor::OnAddCellPerformQueueReference
-// CI hash: 0x677330 ?OnAddCellPerformQueueReference@Actor@@UEBA_NAEAVTESObjectCELL@@@Z
 // 0x6b1620 Actor::UpdateFadeSettings
 // 0x67f620 Actor::CheckForCurrentAliasPackage
 // 0x31e0180

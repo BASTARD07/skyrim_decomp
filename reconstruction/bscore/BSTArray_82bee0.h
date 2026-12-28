@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; 2013 map symbol names; community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; 2013 map symbol names; community declarations; sibling source).
 // Code origin: written from the pinned image listing; the growth step follows InsertSorted in the merged gamebryo/nimain/BSBoneLODExtraData_fffbf0.h (0xfffbf0), whose array types it uses.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: InsertUninitialized, after the growth step of InsertSorted in reconstruction/gamebryo/nimain/BSBoneLODExtraData_fffbf0.h

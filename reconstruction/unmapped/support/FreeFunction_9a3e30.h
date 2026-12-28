@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; symbol files; community declarations).
+// Source exposure: mixed (the pinned image listing; symbol files; community declarations; sibling source).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ArrayPartitionRecursive, TupleUtils::SecondObjectSortingFunctor, MagicItem: SYMBOLS(tesv-2013-map); the sort of the journal's statistics page, which the map instantiates for three pointer types

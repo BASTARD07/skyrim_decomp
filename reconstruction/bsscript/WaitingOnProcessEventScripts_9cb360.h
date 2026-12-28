@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; 2013 map names; declarations from the included merged headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; 2013 map names; declarations from the included merged headers; sibling source).
 // Code origin: written from the pinned image listing; the shape of the lookup loop follows the merged unit bssystem/UIntMap3df830_3df830 (0x3df830), which has a plain value.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimScript: EXE_RTTI

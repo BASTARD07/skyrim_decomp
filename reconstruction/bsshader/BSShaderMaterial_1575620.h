@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; sibling source).
 // Code origin: original declarations from the pinned image listing; the class layout and its constructor are copied from the merged header named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSShaderMaterial::BSShaderMaterial, from reconstruction/bsshader/BSShaderMaterial_1575830.h.

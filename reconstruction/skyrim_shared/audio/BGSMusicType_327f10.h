@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing and its RTTI).
+// Source exposure: mixed (community declarations; the pinned image listing and its RTTI; sibling source).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMusicType, BSIMusicType, BSTArray, formEditorID, flags, priority, ducksOtherMusicBy, fadeTime, currentTrackIndex, trackHistory, tracks, typeStatus: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the executable's RTTI; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; the executable's RTTI; CrashLogger PDB names; the pinned image listing; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the stand-in names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NeedToUpdateCreationClubCallback: EXE_RTTI

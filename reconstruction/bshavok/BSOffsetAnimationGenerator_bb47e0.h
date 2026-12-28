@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
+// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; sibling source).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; the member shapes follow the matched 0xbb5360 (reconstruction/gamebryo/nianimation/BSOffsetAnimationGenerator_bb5360.h).
 // BSOffsetAnimationGenerator: EXE_RTTI STANDIN; the class of the table that its constructor stores; partial view straight on hkbNode, because hkbGenerator between them has no loaded-object constructor in this repository

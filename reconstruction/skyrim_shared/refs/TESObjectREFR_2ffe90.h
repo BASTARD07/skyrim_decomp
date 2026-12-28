@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the pinned image listing; sibling source).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR_2ffe90::formFlags, TESObjectREFR_2ffe90::loadedData, TESObjectREFR_2ffe90::extraList, TESBoundObject_2ffe90::formType, TESObjectLIGH_2ffe90::radius, LOADED_REF_DATA_2ffe90::cachedRadius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
