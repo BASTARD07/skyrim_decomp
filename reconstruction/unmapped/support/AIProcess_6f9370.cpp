@@ -6,6 +6,7 @@
 // CI hash: 0x6f9370 ?LoadGame@AIProcess@@QEAAXAEAVActor@@PEAVBGSLoadFormBuffer@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
 // Adapted bodies: AIProcess::LoadGame, from src/f4staging/f4blk_140e30000_f_o2.cpp (0x140e3f8b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// AIProcess::LoadGame (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only its name comes from the CrashLogger PDB, as the header labels it
 #include "AIProcess_6f9370.h"
 
 // Reads the state of the process back from a saved game.
@@ -91,8 +92,8 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     buffer->Load(middleHigh->unk314);
     LoadForm(buffer, middleHigh->lastIdlePlayed);
     LoadForm(buffer, middleHigh->unk210);
-    LoadActorHandle442b40(buffer, middleHigh->commandingActor);
-    LoadReferenceHandle17a940(buffer, middleHigh->occupiedFurniture);
+    buffer->LoadHandle(middleHigh->commandingActor);
+    buffer->LoadHandle(middleHigh->occupiedFurniture);
     LoadForm(buffer, middleHigh->furnitureIdle);
     buffer->Load(middleHigh->furniturePathPoint);
     buffer->Load(middleHigh->currentFurnitureSubgraphID);
@@ -106,7 +107,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         LoadHandleItem(buffer, middleHigh->deadDetectList[i]);
     }
     middleHigh->runOncePackage.LoadGame(buffer);
-    middleHigh->update3DModel |= 1;
+    middleHigh->update3DModel |= kModel;
     if (buffer->HasChange(TESObjectREFR::kInventory | TESObjectREFR::kLeveledInventory)) {
         InventoryChanges* inventory = loadedActor->extraList.GetInventoryChanges();
         if (inventory) {
@@ -165,7 +166,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     buffer->Load(middleHigh->bleedoutRate);
     buffer->Load(middleHigh->unk2B0);
     buffer->Load(middleHigh->unk2B8);
-    LoadHandle(buffer, middleHigh->bleedoutAttacker);
+    buffer->LoadHandle(middleHigh->bleedoutAttacker);
     buffer->Load(middleHigh->wardState);
     buffer->Load(middleHigh->maximumWardPower);
     buffer->Load(middleHigh->soulTrapped);
@@ -229,7 +230,8 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk44E);
         buffer->Load(high->unk44E);
         buffer->Load(high->unk3D0);
-        high->unk3D0 %= 12;  // only the remainder is kept
+        // NOTE: original keeps only the remainder of the saved value.
+        high->unk3D0 %= 12;
         buffer->Load(high->takeBackTimer);
         buffer->Load(high->unk450);
         buffer->Load(high->maxAlpha);
@@ -253,15 +255,15 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         if (IsLipSynching() || hadLipSynch) {
             ClearLipAnim(nullptr);
         }
-        LoadHandle(buffer, high->greetActor);
+        buffer->LoadHandle(high->greetActor);
         ObjectRefHandle unusedHandle;
-        LoadHandle(buffer, unusedHandle);
+        buffer->LoadHandle(unusedHandle);
         LoadForm(buffer, high->fadeTrigger);
-        LoadHandle(buffer, high->lastTarget);
-        LoadHandle(buffer, high->unk36C);
+        buffer->LoadHandle(high->lastTarget);
+        buffer->LoadHandle(high->unk36C);
         LoadForm(buffer, high->currentProcessIdle);
-        LoadHandle(buffer, high->idleTarget);
-        LoadHandle(buffer, high->pathLookAtTarget);
+        buffer->LoadHandle(high->idleTarget);
+        buffer->LoadHandle(high->pathLookAtTarget);
         for (std::uint32_t i = 0; i < 6; ++i) {
             LoadHandleItem(buffer, high->headTrackTarget[i]);
             buffer->Load(high->headTracked[i]);
@@ -326,7 +328,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         high->bumpTimer.LoadGame(buffer);
         high->unk1F8.LoadGame(buffer);
         LoadForm(buffer, high->unk358);
-        LoadHandle(buffer, high->lastExtDoorActivated);
+        buffer->LoadHandle(high->lastExtDoorActivated);
         BSFixedString attackEvent(EmptyString17eed0());
         buffer->LoadString(attackEvent);
         if (attackEvent != NoAttackEvent545380()) {
@@ -341,7 +343,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             high->unk430 = nullptr;
             middleHigh->weaponSetCallback = nullptr;
             middleHigh->unk230 = nullptr;
-            bool hasCallback = false;  // whether the save holds the callback that comes next
+            bool hasCallback = false;  // whether the save holds the callback that comes next; read once for each of the two
             buffer->Load(hasCallback);
             if (hasCallback) {
                 middleHigh->weaponSetCallback = new WeaponAnimationLoadedCallback(this, &actor, &middleHigh->animationSets[1]);
@@ -396,7 +398,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->allowRotation);
         buffer->Load(high->dyingTimer);
         buffer->Load(high->doorActivated);
-        high->unk2AC = 0.0f;
+        high->unk2AC = 0.0f;  // not part of the save
         buffer->Load(high->inCommandState);
         buffer->Load(high->unk2B4);
         high->reanimateData.LoadGame(buffer);
