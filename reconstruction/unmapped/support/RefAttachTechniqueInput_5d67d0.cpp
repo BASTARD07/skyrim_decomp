@@ -1,13 +1,13 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// 0x5d67d0 RefAttachTechniqueInput::ctor
-// CI hash: 0x5d67d0 ??0RefAttachTechniqueInput@@QEAA@XZ
+// 0x5d67d0 ModelReferenceEffect::ctor
+// CI hash: 0x5d67d0 ??0ModelReferenceEffect@@QEAA@XZ
 // Adapted bodies: none
 #include "RefAttachTechniqueInput_5d67d0.h"
 
 // Initializes base interfaces, attach node state, and zeroed member fields.
-RefAttachTechniqueInput::RefAttachTechniqueInput()
+ModelReferenceEffect::ModelReferenceEffect()
     : field88(0)
     , field90(0)
     , field98(0)

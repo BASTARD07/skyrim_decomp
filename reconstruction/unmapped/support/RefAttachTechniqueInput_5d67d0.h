@@ -1,44 +1,44 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
 // Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// RefAttachTechniqueInput: CRASHLOGGER_PDB(59818@2026.10.24)
-// AttachTechniqueBase, AttachEventSinkA, AttachEventSinkB, AttachNodeBase, AttachNode, Slot00, unk08, field08, field10, field18, unk1C, node, field88, field90, field98, fieldA0, unkA4, fieldA8, fieldB0, fieldB8, fieldC0, fieldC8, fieldD0, unkD4: GUESS(low)
+// ModelReferenceEffect: CRASHLOGGER_PDB(59818@2026.10.24)
+// ReferenceEffect, SimpleAnimationGraphManagerHolder, AnimationGraphEventSink, AttachTechniqueInput, RefAttachTechniqueInput, Slot00, unk08, field08, field10, field18, unk1C, node, field88, field90, field98, fieldA0, unkA4, fieldA8, fieldB0, fieldB8, fieldC0, fieldC8, fieldD0, unkD4: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class AttachTechniqueBase
+class ReferenceEffect
 {
 public:
-    AttachTechniqueBase();
-    virtual ~AttachTechniqueBase();
+    ReferenceEffect();
+    virtual ~ReferenceEffect();
 
     std::uint8_t unk08[0x40];  // 0x08
 };
-static_assert(sizeof(AttachTechniqueBase) == 0x48, "AttachTechniqueBase size");
+static_assert(sizeof(ReferenceEffect) == 0x48, "ReferenceEffect size");
 
-class AttachEventSinkA
+class SimpleAnimationGraphManagerHolder
 {
 public:
-    AttachEventSinkA();
+    SimpleAnimationGraphManagerHolder();
     virtual void Slot00();
 
     std::uint8_t unk08[0x10];  // 0x08
 };
-static_assert(sizeof(AttachEventSinkA) == 0x18, "AttachEventSinkA size");
+static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
 
-class AttachEventSinkB
+class AnimationGraphEventSink
 {
 public:
     virtual void Slot00();
 };
-static_assert(sizeof(AttachEventSinkB) == 0x08, "AttachEventSinkB size");
+static_assert(sizeof(AnimationGraphEventSink) == 0x08, "AnimationGraphEventSink size");
 
-class __declspec(novtable) AttachNodeBase
+class __declspec(novtable) AttachTechniqueInput
 {
 public:
-    AttachNodeBase()
+    AttachTechniqueInput()
         : field08(0)
         , field10(0)
         , field18(0)
@@ -51,24 +51,24 @@ public:
     std::uint32_t field18;  // 0x18
     std::uint32_t unk1C;    // 0x1C
 };
-static_assert(sizeof(AttachNodeBase) == 0x20, "AttachNodeBase size");
+static_assert(sizeof(AttachTechniqueInput) == 0x20, "AttachTechniqueInput size");
 
-class AttachNode : public AttachNodeBase
+class RefAttachTechniqueInput : public AttachTechniqueInput
 {
 public:
-    AttachNode() {}
+    RefAttachTechniqueInput() {}
 };
-static_assert(sizeof(AttachNode) == 0x20, "AttachNode size");
+static_assert(sizeof(RefAttachTechniqueInput) == 0x20, "RefAttachTechniqueInput size");
 
-class RefAttachTechniqueInput
-    : public AttachTechniqueBase
-    , public AttachEventSinkA
-    , public AttachEventSinkB
+class ModelReferenceEffect
+    : public ReferenceEffect
+    , public SimpleAnimationGraphManagerHolder
+    , public AnimationGraphEventSink
 {
 public:
-    RefAttachTechniqueInput();  // compared: 0x5d67d0
+    ModelReferenceEffect();  // compared: 0x5d67d0
 
-    AttachNode node;        // 0x68
+    RefAttachTechniqueInput node;        // 0x68
     std::uint64_t field88;  // 0x88
     std::uint64_t field90;  // 0x90
     std::uint64_t field98;  // 0x98
@@ -82,7 +82,7 @@ public:
     std::uint32_t fieldD0;  // 0xD0
     std::uint32_t unkD4;    // 0xD4
 };
-static_assert(offsetof(RefAttachTechniqueInput, node) == 0x68, "node offset");
-static_assert(offsetof(RefAttachTechniqueInput, field88) == 0x88, "field88 offset");
-static_assert(offsetof(RefAttachTechniqueInput, fieldD0) == 0xD0, "fieldD0 offset");
-static_assert(sizeof(RefAttachTechniqueInput) == 0xD8, "RefAttachTechniqueInput size");
+static_assert(offsetof(ModelReferenceEffect, node) == 0x68, "node offset");
+static_assert(offsetof(ModelReferenceEffect, field88) == 0x88, "field88 offset");
+static_assert(offsetof(ModelReferenceEffect, fieldD0) == 0xD0, "fieldD0 offset");
+static_assert(sizeof(ModelReferenceEffect) == 0xD8, "ModelReferenceEffect size");
