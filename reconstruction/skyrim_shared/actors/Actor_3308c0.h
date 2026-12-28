@@ -56,11 +56,6 @@
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
 // Licence: the three member names with a powerof3/CommonLibSSE label below come from that library, which is released under GPL-3.0-or-later (its own vcpkg.json), so this file is GPL-3.0-or-later.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kHealth, kMagicka, kStamina, kVoicePoints, kPermanent, kTemporary, kDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// sourceFiles, formFlags, formType, pad1B, pad1C, postUpdateDispelList, flags, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function69f920, BGSPerk, inGameFlags, a_arg3, a_av, a_list, a_modifier, a_notEssential, a_outfit, a_perk, a_points, a_rank, a_set, a_shout, a_value: GUESS(low)
-// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, Unk_31, Unk_32, Unk_33, Unk_34, Unk_35, Unk_36, Unk_37, Unk_38, Unk_39, Unk_3A, Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65, Unk_66, Unk_67, Unk_68, Unk_69, Unk_6A, Unk_6B, Unk_6C, Unk_6D, Unk_6E, Unk_6F, Unk_70, Unk_71, Unk_72, Unk_73, Unk_74, Unk_75, Unk_76, Unk_77, Unk_78, Unk_79, Unk_7A, Unk_7B, Unk_7C, Unk_7D, Unk_7E, Unk_7F, Unk_80, Unk_81, Unk_82, Unk_83, Unk_84, Unk_85, Unk_86, Unk_87, Unk_88, Unk_89, Unk_8A, Unk_8B, Unk_8C, Unk_8D, Unk_8E, Unk_8F, Unk_90, Unk_91, Unk_92, Unk_93, Unk_94, Unk_95, Unk_96, Unk_97, Unk_98, unk00, unk05, unk08, unk100, unk20, unk60, unkD0, unkEC: GUESS(low); places without a known name
 #pragma once
 
 #include <cstddef>
@@ -352,8 +347,6 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(unsigned int);
-    virtual float GetPermanentActorValue(unsigned int);
-    virtual float GetBaseActorValue(unsigned int);
 };
 
 enum class ACTOR_LIFE_STATE : std::uint32_t {
@@ -429,7 +422,6 @@ public:
     std::uint16_t GetLevel() const;
     bool          IsAttacking() const;
     bool          HasShout(TESShout* a_shout) const;
-    std::uint8_t Function69f920(BGSPerk* a_perk);  // compared: 0x69f920
     float         GetMoveDirectionRelativeToFacing();
     float         GetVoiceRecoveryTime();
     bool          IsInRagdollState() const;

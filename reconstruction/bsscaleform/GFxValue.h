@@ -20,7 +20,6 @@
 // GFxValue::ObjectInterface::ObjectAddRef, GFxValue::ObjectInterface::GetElement, GFxValue::GetElement, GFxValue::IsArray, GFxValue::SetNumber, GFxValue::operator=, GFxValue::SetString, GFxValue::kBoolean, GFxValue::kArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ObjectInterface::GetMember, GFxValue::ObjectInterface::SetElement, GFxValue::ObjectInterface::Invoke, GFxValue::GetMember, GFxValue::SetElement, GFxValue::Invoke, GFxValue::IsObject, GFxValue::kObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ReleaseManaged, GFxValue::Contents, GFxValue::Contents::object, GFxValue::Contents::number, GFxValue::contents, GFxValue::boolean: GUESS(low)
-// a_args, a_boolean, a_idx, a_index, a_numArgs, a_number, a_other, a_result, a_val: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -81,7 +80,7 @@ public:
     {}
 
     // Holds a string that the caller keeps alive.
-    GFxValue(const char* a_string) :
+    explicit GFxValue(const char* a_string) :
         objectInterface(nullptr),
         type(kString),
         string(a_string)

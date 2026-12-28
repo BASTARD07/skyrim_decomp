@@ -2,16 +2,15 @@
 // Code origin: adapted from the cited sibling body, with the cases and the call that this game has, and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_6_f4.cpp:43 resembles NiPointer::NiPointer (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14040e690.cpp:136 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_6_f4.cpp:43 resembles NiPointer::NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14040e690.cpp:136 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (named by the origin check; the body here is the one of the unit cited first; CC0-1.0)
 // TESConditionItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESConditionItem::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name from the first, the body from the second
-// BSPointerHandleSmartPointer::BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body resembles the one named above
 // CONDITIONITEMOBJECT, kSelf, kTarget, kRef, kCombatTarget, kLinkedRef, kQuestAlias, kPackData, kEventData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESConditionItem::next, TESConditionItem::data, CONDITION_ITEM_DATA, GlobalOrFloat, GlobalOrFloat::g, GlobalOrFloat::f, comparisonValue, runOnRef, dataID, functionData, flags, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FUNCTION_DATA, FUNCTION_DATA::function, FUNCTION_DATA::params, TESGlobal, TESGlobal::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,15 +21,15 @@
 // StoryEventArray, StoryEventIdTable, StoryEventLock, values, capacity, unk0C, size, unk14, freeCount, freeIndex, sentinel, unk20, entries, owningThread, lockCount: GUESS(low); the layout is the one of the merged header skyrim_shared/quest/BGSStoryEventManager_36dc90.h
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, BGSPackageDataList, BGSPackageDataBool, IPackageData, InitPackage, LoadPackage, Assign, IsNotEqual, LoadBuffer, GetDataAsString, GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_05, Unk_06, Unk_07, Unk_09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; as in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer, BSPointerHandleSmartPointer::BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // FindMember_533280: GUESS(low) STANDIN; the name that bsscript/StoryEventArguments.h gives to the same function
 // AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPointer::NiPointer, NiPointer::~NiPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); similar bodies, named in the lines above
+// NiPointer::NiPointer, NiPointer::~NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/refs/BSPointerHandleLookup.h
 // GetRef_5329f0, BGSPackageDataRef, Unk_00, Unk_01, Unk_02, Unk_03, ConditionFlag, kUsesAliases, kGlobal, kUsePackData, kSwapTarget, GetFlag, GetOperation, bits, ParameterToNumber, NumberToParameter, a_parameter, a_number, kNoMember: GUESS(low)
 // a_params, instance, answer, ptr, handle, ref, id, unused, number, flag, unk00, unk08, unk30, a_rhs, a_handle, a_out, a_ref, a_flag, a_keyword, a_aliasID, a_index, a_event, a_member, a_uid, a_context, a_quest: GUESS(low)
 // result, subject, target, reference, isTrue, actor, packageRef, packageData, packageTarget, contextRef, context, eventIndex, member, oldSubject, param0, param1, uid0, uid1, list, typeName, aliasRef, condition, global, comparison: GUESS(low)
 // g_typeNameInt31e91a8, g_typeNameFloat31e9198, g_typeNameBool31e91a0: GUESS(low); the type names of package data, with their addresses
-// Adapted bodies: TESConditionItem::IsTrue, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11 (CC0-1.0)
+// Adapted bodies: TESConditionItem::IsTrue and AsActor, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11 (CC0-1.0); the first two constructors and the destructor of NiPointer and the constructor of BSPointerHandleSmartPointer, from the merged skyrim_shared/refs/BSPointerHandleLookup.h; the copy constructor of NiPointer is written here.
 #pragma once
 
 // BSFixedString: from bscore/BSFixedString.h, labelled there
