@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f87331f90978cb943c500d1818aa3bac6dc18888b67bd17b919573d5d167e7a6",
+        "object_sha256": "70205b70121844b817f9b48000b71f5e183eda2a77baab1fc21b07425a4ca58b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -36,15 +36,18 @@
           "reconstruction/bscore/BSTScatterTable.h",
           "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.cpp",
-          "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h"
+          "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h",
+          "reconstruction/skyrim_shared/saveload/TESWorldSpace_30e860.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "f062482a6bf2478e099221f8167a006ac827d33f",
+    "base_sha": "ebc7b6ca70162a0bbc2a5d49b3213101ff74ccb8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +58,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8a1b1516f58c97035ac4695896389b9b026e9bd5",
+    "head_sha": "addd255739d21be52823fbb5ede0ff41bd6b1b77",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52170392430,
+    "run_id": 52264879662,
     "rva": "0x631740",
     "schema": 2,
-    "source_sha256": "dad6d122237aa021e595f2b0ac9353e335e7fd5f1793b4c4b2342e007a3517d4",
+    "source_sha256": "8934e8d4606e9dd177602eb5def35f658494c13b403a73dd414f179760ac7b1d",
     "status": "pass",
     "symbols": [
       "??1BGSSaveLoadReferencesMap@@QEAA@XZ"
@@ -107,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "11d6f4042d1e5b7065ca8911740a7bdea7d37413ff401bdac385fb0fa6b8a729",
           "code_sections": 1,
-          "object_sha256": "f87331f90978cb943c500d1818aa3bac6dc18888b67bd17b919573d5d167e7a6"
+          "object_sha256": "70205b70121844b817f9b48000b71f5e183eda2a77baab1fc21b07425a4ca58b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.cpp",
-          "source_revision": "dad6d122237aa021e595f2b0ac9353e335e7fd5f1793b4c4b2342e007a3517d4"
+          "source_revision": "8934e8d4606e9dd177602eb5def35f658494c13b403a73dd414f179760ac7b1d"
         },
         "symbol_map_sha256": "ac75bea4d7de2ee8871e6c0555f0d5663b335f7b28abc319e4a0ea33a6085a1f",
         "target": {
@@ -199,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.cpp",
-    "digest": "dad6d122237aa021e595f2b0ac9353e335e7fd5f1793b4c4b2342e007a3517d4",
+    "digest": "8934e8d4606e9dd177602eb5def35f658494c13b403a73dd414f179760ac7b1d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -209,9 +212,12 @@
       "reconstruction/bscore/BSTScatterTable.h",
       "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.cpp",
-      "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h"
+      "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h",
+      "reconstruction/skyrim_shared/saveload/TESWorldSpace_30e860.h"
     ]
   },
   "submitter": "bencorbin91",

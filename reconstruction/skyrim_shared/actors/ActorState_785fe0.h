@@ -8,6 +8,7 @@
 // IMovementState::GetMovementHeading: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorState::ActorState1, ActorState::ActorState2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24)
+// ACTOR_VALUE_MODIFIER::kPermanent, ActorValueOwner::RestoreActorValue, a_modifier, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -23,6 +24,7 @@ enum class ActorValue : std::uint32_t
 
 enum class ACTOR_VALUE_MODIFIER : std::int32_t
 {
+    kPermanent = 0,
     kDamage = 2
 };
 
@@ -65,7 +67,7 @@ public:
     virtual void Slot03();  // 03
     virtual void Slot04();  // 04
     virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
+    virtual void RestoreActorValue(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_akValue, float a_value);  // 06
     virtual void Slot07();  // 07
     virtual void Slot08();  // 08
 };
