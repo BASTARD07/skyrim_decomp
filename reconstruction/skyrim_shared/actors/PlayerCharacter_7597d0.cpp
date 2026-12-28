@@ -7,6 +7,7 @@
 // 0x759990 PlayerCharacter_7597d0::AddWitnessedStolenValue
 // CI hash: 0x759990 ?AddWitnessedStolenValue@PlayerCharacter_7597d0@@QEAAXPEBVTESFaction@@H@Z
 // Adapted bodies: see the header
+// value: GUESS(low)
 #include "PlayerCharacter_7597d0.h"
 
 // Adds to the value of the goods stolen from the faction without a witness.

@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter_7597d0: EXE_RTTI STANDIN; PlayerCharacter with only the table of stolen values
 // TESFaction, StolenItemValueStruct, unwitnessed, witnessed, stolenItemValueMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// StolenItemValueTraits, StolenItemValueTable, Find, SetAt, AddUnwitnessedStolenValue, AddWitnessedStolenValue, a_owner, a_amount, a_key, a_value, hash, entry, noPrevious, unk000: GUESS(low)
+// StolenItemValueTraits, StolenItemValueTable, Find, SetAt, AddUnwitnessedStolenValue, AddWitnessedStolenValue, a_owner, a_amount, a_crc, a_key, a_value, hash, entry, noPrevious, unk000: GUESS(low)
 // GetUnwitnessedStolenValue, GetWitnessedStolenValue, SetUnwitnessedStolenValue, SetWitnessedStolenValue, stolen: GUESS(low)
-// KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
+// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey, Key, Value, pNext, pTable, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -124,7 +124,7 @@ public:
         }
     }
 
-    // The map begins at 420, as in the merged PlayerCharacter_759680.h; the table class used here leaves out its first eight bytes.
+    // The map begins at 420, as in the merged header of 0x759680; the table class used here leaves out its first eight bytes.
     std::uint8_t         unk000[0x428];       // 000
     StolenItemValueTable stolenItemValueMap;  // 428
 };
