@@ -4,7 +4,7 @@
 // TextPair1337080, first, second, CopyText, TextPairList1337080, heap, count, storage, clear, local: GUESS(low) STANDIN
 // FixedText125a110, GrowthAllocator: from the included headers, labelled there
 // a_from, a_to, a_other, i: GUESS(low)
-// Append, length, text: from buffers/FixedText125a110.h, labelled there; empty, _Buy, _Ucopy: names of the compiler's standard library
+// Append, length, text: from buffers/FixedText125a110.h, labelled there; empty, _Buy, _Ucopy: names from the standard library
 #pragma once
 
 #include <cstddef>

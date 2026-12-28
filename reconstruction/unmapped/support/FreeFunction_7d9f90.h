@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image, included community declarations and CrashLogger PDB names).
+// Source exposure: mixed (pinned image, included community declarations and CrashLogger PDB names; unmapped/support/FreeFunction_7d9dc0.h).
 // Code origin: adapted from unmapped/support/FreeFunction_7d9dc0.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RequestAnimationWithResult7d9f90, CollectFiles7d9f90: GUESS(low) STANDIN; RequestAnimation7d9dc0 with another collector and the manager's request that reports a result
@@ -12,4 +12,4 @@
 bool CollectFiles7d9f90(AnimationFileSource31e09f8*, AnimationProvider7d9dc0*, const BSFixedString&,
     AnimationGraph7d9dc0*, AnimationFileList7da400&);
 void* RequestAnimationWithResult7d9f90(AnimationActor7d9dc0* actor, const int* action, AnimationGraph7d9dc0* graph,
-    unsigned priority, unsigned flags, void* context, void* callback, void* a_result, bool queued);
+    unsigned int priority, unsigned int flags, void* context, void* callback, void* a_result, bool queued);

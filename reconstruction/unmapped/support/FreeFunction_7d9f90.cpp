@@ -9,7 +9,7 @@
 
 // Request the graph's files if an event resolves or the graph has entries of its own; the manager reports to a_result.
 void* RequestAnimationWithResult7d9f90(AnimationActor7d9dc0* actor, const int* action, AnimationGraph7d9dc0* graph,
-    unsigned priority, unsigned flags, void* context, void* callback, void* a_result, bool queued)
+    unsigned int priority, unsigned int flags, void* context, void* callback, void* a_result, bool queued)
 {
     void* result = nullptr;
     IdleName event;
