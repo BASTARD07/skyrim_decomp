@@ -4,9 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_2_o2.cpp:213 resembles TESObjectLAND::GetCellCoordinates (found by the origin check after drafting; CC0-1.0)
 // TESObjectLAND::GetCellCoordinates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
 // TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad: GUESS(low)
-// TESObjectLAND, TESObjectCELL, GetLand, LoadLand, loadedData, StoreNeighborLand, kIsInteriorCell, worldSpace, a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index: from skyrim/controls/TESDataHandler_1bbc80.h, labelled there
-// TESDataHandler, dataHandler, CreateCellAt: from skyrim/controls/TESDataHandler.h, labelled there
-// LandOffset_2aa440, LandOffset_2aa440::x, LandOffset_2aa440::y, kNeighborOffsets_2aa440, offset, cell, cellX, cellY: GUESS(low)
+// TESObjectLAND, TESObjectCELL, GetLand, LoadLand, loadedData, StoreNeighborLand, kIsInteriorCell, worldSpace, GetCoordinates, cellFlags, a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index: from skyrim/controls/TESDataHandler_1bbc80.h, labelled there
+// TESDataHandler, dataHandler, CreateCellAt, TESWorldSpace: from skyrim/controls/TESDataHandler.h, labelled there
+// LandOffset_2aa440, LandOffset_2aa440::x, LandOffset_2aa440::y, kNeighborOffsets_2aa440, offset, cell, cellX, cellY, a_x, a_y: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,6 +28,7 @@ constexpr LandOffset_2aa440 kNeighborOffsets_2aa440[8] = {
     { -1, -1 }, { 0, -1 }, { 1, -1 }
 };
 
+// The cell of the loaded data comes first; without either source the place is 0, 0.
 inline void TESObjectLAND::GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const
 {
     if (loadedData) {
@@ -41,11 +42,13 @@ inline void TESObjectLAND::GetCellCoordinates(std::int32_t& a_x, std::int32_t& a
     }
 }
 
+// Null without a parent cell, too.
 inline TESWorldSpace* TESObjectLAND::GetWorldSpace() const
 {
     return (parentCell && !(parentCell->cellFlags & TESObjectCELL::kIsInteriorCell)) ? parentCell->worldSpace : nullptr;
 }
 
+// Loading is left alone unless it is forced.
 inline bool TESObjectLAND::NeedsLoad(bool a_forceLoad) const
 {
     return !loadedData && a_forceLoad;

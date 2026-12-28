@@ -4,7 +4,6 @@
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::parentCell, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad: from skyrim_shared/world/TESObjectLAND_2aa440.h, labelled there
 // TESObjectLAND::Function2aa440, TESObjectLAND::StoreNeighborLand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the bodies, which stand in TESObjectLAND_2aa440.cpp and .h; the number in the name is the address
 // LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
 // a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index, a_load, a_refresh, a_x, a_y, unk0000, unk20, unk38: GUESS(low)
@@ -20,7 +19,7 @@
 // unk000, unk20, unk42, unk46, unk48, unkD8, unk108, unk120: GUESS(low)
 // Adapted bodies: TESDataHandler::UnloadCell, from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104).
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skyrim_shared/world/TESObjectCELL_2be420.h declares it too, but its arrays cannot be released and it has no world space, cell state or deleted test
-// TESForm, formFlags: from skyrim_shared/forms/TESForm_2e1810.h, labelled there
+// TESForm, formFlags, TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad: from skyrim_shared/forms/TESForm_2e1810.h and skyrim_shared/world/TESObjectLAND_2aa440.h, labelled there
 // PlayerCharacter, TESWorldSpace, g_player3230778, Function741350, Function30d360: from skyrim_shared/actors/PlayerCharacter_741350.h and skyrim_shared/world/TESWorldSpace_1bbc80.h, labelled there
 // __declspec, a_cell, a_arg, a_arg1, a_arg2, cell: GUESS(low)
 #pragma once

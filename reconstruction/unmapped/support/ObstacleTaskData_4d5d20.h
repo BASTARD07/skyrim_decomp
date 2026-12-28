@@ -1,19 +1,18 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; main headers reconstruction/skyrim_shared/pathfinding/NavMesh_4bc2b0.h, reconstruction/skyrim_shared/pathfinding/PathingDoor_4e1950.h, reconstruction/bsscript/Actor_6c5220.h, reconstruction/bscore/BSTArray_ce0a20.h and reconstruction/bscore/AutoMemContext.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; main headers reconstruction/skyrim_shared/pathfinding/NavMesh_4bc2b0.h, reconstruction/skyrim_shared/pathfinding/PathingDoor_4e1950.h, reconstruction/bsscript/Actor_6c5220.h, reconstruction/bscore/BSTArray_ce0a20.h and reconstruction/bscore/AutoMemContext.h and reconstruction/bscore/MemoryManager.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
 // ObstacleTaskData_4d5d20::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, adapted from the file named in the .cpp
 // ObstacleTaskData_4d5d20: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the number in the name is the address
 // SortOperations, SortItems, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, spSrcMesh, spNewNavMesh, Operations, NavMeshCut_4d5d20, Cuts, Cuts00, Cuts18, spObstacle, eType, eResult, uiFormID, uiUnknown08, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
 // pInfo, unk00, unk08, uiUnknown10: GUESS(low)
-// GetNavMesh, MakePathingDoor, AddProcessedTask, a_mesh, auiDoorID, apTask, aLeft, aRight, apCompare, apArray, arItems, aiFirst, aiLast, uiSize, kContext, pSrcMesh, spmesh, i, spdoor: GUESS(low)
+// GetNavMesh, MakePathingDoor, AddProcessedTask, a_mesh, auiDoorID, apTask, aLeft, aRight, apCompare, apArray, arItems, aiFirst, aiLast, uiSize, a_size, kContext, pSrcMesh, spmesh, i, spdoor: GUESS(low)
 // BSNavmeshInfo_4d5d20, Pathing_4d5d20, NavMeshObstacleManager_4d5d20: STANDIN GUESS(low); partial views of the classes of those names
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_6_f4.cpp:164 resembles NavMesh::operator new (found by the origin check after drafting; CC0-1.0)
 // NavMesh::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Instance, Allocate, QSize: from bscore/MemoryManager.h and bscore/BSTArray_ce0a20.h, labelled there
 // NavMesh, BSNavmesh, CopyNavMeshDataTo, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, NavMeshCuts_4d5d20, ObstacleOwner_4d5d20, BSNavmeshObstacleData, ObstacleDataPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
 // BSPathingDoor: from skyrim_shared/pathfinding/PathingDoor_4e1950.h, labelled there
 // BSTSmartPointer: from bsscript/Actor_6c5220.h, labelled there
-// QSize: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include <cstddef>
