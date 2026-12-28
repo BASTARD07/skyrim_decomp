@@ -4,10 +4,12 @@
 // Adapted bodies: TES::PurgeInteriorBuffer from the merged bsmain/TES.cpp
 // TES, TES::gridCells, TES::objRoot, TES::interiorCell, TES::interiorBuffer, TES::worldSpace, GridCellArray, GridCellArray::DetachAll, TESWorldSpace, TESWorldSpace::GetSkyCell, TESObjectCELL, TESDataHandler, BGSEncounterZone, BGSLargeRefData, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::singleton, TESDataHandler::UnloadCell, TESObjectCELL::IsReferenceListLocked: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWorldSpace::Function30f620, TESWorldSpace::Function311fb0, TESWorldSpace::Function312140, TESWorldSpace::GetPortalGraph, TESObjectCELL::Function2c73b0, TESObjectCELL::Function2c52d0, TESObjectCELL::SetWorldSpace, TESObjectCELL::Function2bcef0, TESObjectCELL::Function2caf00, BGSEncounterZone::Function28fa70, BGSLargeRefData::Function291f50, TES::Function1ab800, TES::unk0E4, TES::allowUnusedPurge, g_useExteriorBuffers2077738, g_interiorBufferSize2077750, kUnsetGrid: GUESS(low)
+// TESWorldSpace::Function30f620, TESWorldSpace::Function311fb0, TESWorldSpace::Function312140, TESWorldSpace::GetPortalGraph, TESObjectCELL::Function2c73b0, TESObjectCELL::Function2c52d0, TESObjectCELL::SetWorldSpace, TESObjectCELL::Function2bcef0, TESObjectCELL::Function2caf00, BGSEncounterZone::Function28fa70, BGSLargeRefData::Function291f50, TES::Function1ab800, g_useExteriorBuffers2077738, g_interiorBufferSize2077750, kUnsetGrid: GUESS(low)
+// TES::saveGridY, TES::allowUnusedPurge: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::SetWorldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only
 // TESObjectCELL::RegisterWithPortalGraph, TES::PurgeInteriorBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWorldSpace::largeRefData, TESWorldSpace::encounterZone, TES::unk0E0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace::largeRefData, TESWorldSpace::encounterZone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TES::saveGridX: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::currentGridX, TES::currentGridY, TES::currentQueuedX, TES::currentQueuedY: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -126,8 +128,8 @@ public:
     TESObjectCELL*  interiorCell;      // 0C0
     TESObjectCELL** interiorBuffer;    // 0C8
     std::uint8_t    unk0D0[0x10];
-    std::int32_t    unk0E0;            // 0E0
-    std::int32_t    unk0E4;            // 0E4
+    std::int32_t    saveGridX;            // 0E0
+    std::int32_t    saveGridY;            // 0E4
     std::uint8_t    unk0E8[0x54];
     bool            allowUnusedPurge;  // 13C
     std::uint8_t    unk13D[0xB];

@@ -69,7 +69,7 @@ void TES::SetWorldSpace(TESWorldSpace* a_worldSpace, bool a_resetGrid)
         currentGridY = kUnsetGrid;
         currentQueuedX = kUnsetGrid;
         currentQueuedY = kUnsetGrid;
-        unk0E0 = kUnsetGrid;
-        unk0E4 = kUnsetGrid;
+        saveGridX = kUnsetGrid;
+        saveGridY = kUnsetGrid;
     }
 }
