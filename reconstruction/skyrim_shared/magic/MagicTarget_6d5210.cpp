@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class tables from the image's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x6d5210 Actor::CheckAbsorb

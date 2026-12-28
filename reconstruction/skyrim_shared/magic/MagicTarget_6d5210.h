@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class tables from the image's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget, MagicTarget::CheckResistance, MagicTarget::CheckAbsorb, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValueOwner::ModActorValue, Effect, Effect::GetCost, Actor, BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
