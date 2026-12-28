@@ -33,7 +33,7 @@ static_assert(sizeof(BSLookAtModifierBoneData) == 0x40, "BSLookAtModifierBoneDat
 
 // Makes one list of bones equal to another: assigns over the bones that are there, destroys those that are left over, from the last one
 // down, and constructs those that are missing. hkArray::assign does the same, but destroys before it assigns.
-// hot path: Havok inlines array copies into the copy constructors of its objects
+// forced inline: Havok declares the copy and construction helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h has them
 __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hkArray<BSLookAtModifierBoneData>& a_from)
 {
     const int oldSize = a_to._size;
@@ -50,6 +50,7 @@ __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hk
     const int lacking = newSize - assigned;
     const int surplus = oldSize - newSize;
     if (surplus > 0) {
+        // The last one goes first.
         BSLookAtModifierBoneData* const rest = a_to._data + newSize;
         int i = surplus - 1;
         do {
