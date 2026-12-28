@@ -7,7 +7,8 @@
 // GetHeight685a30: CRASHLOGGER_PDB(59818@2026.10.24); Actor::GetHeight with the address appended
 // UpdateCapsules6722b0, GetRadius, UpdateCachedRadius6a7910, GetCapsuleOwner728e30, GetCapsule728e70, SetPoints6023b0, GetBoneCapsule6bd990, GetSingleton1544f0, GetLCalf, GetRCalf: GUESS(low); descriptive names, some shared with merged units
 // flags, kRadiusValid, IsRadiusStale, g_capsuleSystem3211b68, g_verticalCapsuleOffset20b6de8, SlotNN, unk00, unk04, unk08, unk60, firstPerson, slot, owner, actor, other, capsule, first, second, boneName, pointA, pointB, radius: GUESS(low); fields, unknown ranges and roles
-// Get3D1, GetFloat, cachedRadius, cachedValues, currentProcess, data, location, npcLCalf, npcRCalf, x, y, z: GUESS(low)
+// Get3D1, GetFloat, cachedValues, currentProcess, location, npcLCalf, npcRCalf, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// cachedRadius, data: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

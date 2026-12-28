@@ -8,7 +8,8 @@
 // GetBoneFromNamefddac0: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); NiAVObject::GetBoneFromName with the address appended
 // AttachCape671fe0, FindBone, GetRadius, UpdateCachedRadius6a7910, SetCapeMesh728e50, SetCapsule728ea0, AddMesh601320, AddCapsule602010, GetBoneCapsule6bd990, GetSingleton1544f0, GetLCalf, GetRCalf: GUESS(low); descriptive names, some shared with merged units
 // flags, kRadiusValid, IsRadiusStale, g_capeSystem3211b68, g_capeSetting20b6e00, g_capeMeshName2079d98, SlotNN, unk00, unk04, unk08, unk60, firstPerson, root, searchChildren, text, name, slot, mesh, setting, process, cache, capsule, leftCalf, rightCalf, body, first, second, boneName, pointA, pointB, radius: GUESS(low); fields, unknown ranges and roles
-// Get3D1, GetInteger, cachedRadius, cachedValues, currentProcess, data, location, npcLCalf, npcRCalf, x, y, z: GUESS(low)
+// Get3D1, GetInteger, cachedValues, currentProcess, location, npcLCalf, npcRCalf, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// cachedRadius, data: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

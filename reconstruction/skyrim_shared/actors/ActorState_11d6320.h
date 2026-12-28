@@ -7,7 +7,7 @@
 // NiPoint3, x, y, z, NiPoint3::NiPoint3, NiMatrix3, entry, NiMatrix3::operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMatrix3::FromEulerAnglesZXY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiMatrix3::ToEulerAnglesZXY: SYMBOLS(tesv-2013-map)
-// g_zeroPoint331c458, a_angles: GUESS(low); the zero point is named as in the merged unit of 0x11d6040
+// g_zeroPoint331c458, a_angles: GUESS(low); the zero point is named as in skyrim_shared/actors/ActorState_11d6040.h (added in this PR)
 // a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

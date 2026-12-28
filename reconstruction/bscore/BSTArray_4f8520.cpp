@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
-// Code origin: original; the element is written from the pinned image listing, the array comes from the included header.
+// Code origin: explicit instantiation of BSTArray::CopyTo from bscore/BSTArray_ce0a20.h with adapted bodies listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4f8520 BSTArray<Element4f8520,BSTArrayHeapAllocator>::CopyTo<BSTArrayHeapAllocator>
 // CI hash: 0x4f8520 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement4f8520@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z
