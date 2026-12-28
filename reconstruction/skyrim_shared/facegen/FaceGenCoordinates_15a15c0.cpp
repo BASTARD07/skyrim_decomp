@@ -7,7 +7,7 @@
 // SumOfSquares: from unmapped/support/Obj43e230.h, labelled there; written again here because that unit has it on a stand-in class
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp and src/f4global/f4g_14292fa90.cpp hold the same two functions (CC0-1.0)
 // Function15a15c0 (body), ReadFromBuffer (body), ResizeMatrix (body), Element (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Adapted bodies: Function15a15c0, fanReadFgFromBuffer, ReadFromBuffer, ResizeMatrix, Element from these two files; SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
+// Adapted bodies: Function15a15c0, fanReadFgFromBuffer, ReadFromBuffer, ResizeMatrix, Element from these two files, SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
 // 0x15a15c0 Function15a15c0
 // 0x15a1ad0 fanReadFgFromBuffer
 // CI hash: 0x15a15c0 ?Function15a15c0@@YA_NAEAVFutBinaryFileC@@AEAVFaceGenCoordinates@@@Z
