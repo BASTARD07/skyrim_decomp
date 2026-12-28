@@ -12,20 +12,21 @@
 #include "FreeFunction_142c980.h"
 #include "FreeFunction_142ef70.h"
 #include "JsonText.h"
+#include "ReplyRequest.h"
 
 // What the service answers when the player signs in.
 class InternalAuthResult_142fb20
 {
 public:
-    InlineText<char, 0x7D0> sessionToken;         // 000
+    ServiceText<0x7D0>  sessionToken;         // 000
     unsigned sessionType;                         // 7F0
-    std::int64_t timeToExpire;                    // 7F8
-    std::int64_t timeToRefresh;                   // 800
-    InlineText<char, 0x60> siteAddress;           // 808
-    InlineText<char, 0x28> applicationID;         // 888
-    InlineText<char, 0x28> buid;                  // 8D0
-    InlineText<char, 0x28> masterAccountID;       // 918
-    InlineText<char, 0x40> userName;              // 960
+    std::int64_t timeToExpire = 0;                // 7F8
+    std::int64_t timeToRefresh = 0;               // 800
+    ServiceText<0x60>  siteAddress;           // 808
+    ServiceText<0x28>  applicationID;         // 888
+    ServiceText<0x28>  buid;                  // 8D0
+    ServiceText<0x28>  masterAccountID;       // 918
+    ServiceText<0x40>  userName;              // 960
     ExternalAccountInfo_142ef70 externalAccount;  // 9C0
 };
 static_assert(offsetof(InternalAuthResult_142fb20, externalAccount) == 0x9C0, "InternalAuthResult_142fb20 externalAccount offset");
