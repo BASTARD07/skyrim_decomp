@@ -112,6 +112,7 @@ namespace BSResource
             return result;
         }
 
+        // Loads the resource straight into the entry.
         void Load(StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, EntryT* a_entry, LoadsIntoEntry)
         {
             Traits::Load(a_stream, a_path, a_args, a_entry->data);
