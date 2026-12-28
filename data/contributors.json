@@ -268,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2061,
-      "matched_bytes": 257893
+      "verified_matches": 2219,
+      "matched_bytes": 284221
     },
     "orstedra": {
       "handle": "orstedra",
@@ -367,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5326,
-      "matched_bytes": 1833176
+      "verified_matches": 5336,
+      "matched_bytes": 1836433
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -376,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 308,
-      "matched_bytes": 6151
+      "verified_matches": 312,
+      "matched_bytes": 6703
     },
     "sirenbrink": {
       "handle": "sirenbrink",
