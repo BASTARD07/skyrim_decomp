@@ -126,9 +126,9 @@
 // TESObjectCELL::unk020, TESObjectCELL::unk042, TESObjectCELL::unk048, TESObjectCELL::unk0C0: GUESS(low); purpose unknown
 // CombatState, CombatState::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatState::unk1C: GUESS(low); purpose unknown
-// CombatController, CombatController::combatGroup, CombatController::state, CombatController::inventory, CombatController::blackboard, CombatController::behaviorController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::previousTargetHandle, CombatController::unk34, CombatController::startedCombat, CombatController::unk36, CombatController::unk37, CombatController::combatStyle, CombatController::stoppedCombat, CombatController::unk41, CombatController::ignoringCombat, CombatController::inactive, CombatController::unk44, CombatController::unk4C, CombatController::aimControllers, CombatController::aimControllerLock, CombatController::currentAimController, CombatController::previousAimController, CombatController::areas, CombatController::currentArea, CombatController::targetSelectors, CombatController::currentTargetSelector, CombatController::previousTargetSelector, CombatController::handleCount, CombatController::unkCC, CombatController::cachedAttacker, CombatController::cachedTarget, CombatInventory, CombatBlackboard, CombatBehaviorController, TESCombatStyle, CombatAimController, CombatAreaStandard, CombatTargetSelectorStandard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatController, CombatController::combatGroup, CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController::Function5610b0: GUESS(low); named by address or slot, purpose unknown
-// CombatController::operator new, a_attacker, a_combatGroup: GUESS(low)
+// CombatController::operator new, CombatController::unk10, a_attacker, a_combatGroup: GUESS(low)
 // kNormalPriority: GUESS(low); the value of DETECTION_PRIORITY::kNormal in CommonLibSSE-NG; that it is meant here is a guess
 // Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // Actor::unk0D0, Actor::unk0EC, Actor::unk108, Actor::unk168, Actor::Unk0A2 to Actor::Unk0F8: GUESS(low); purpose unknown
@@ -1045,59 +1045,21 @@ public:
     float         unk1C;     // 1C
 };
 
-class CombatInventory;
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
-class CombatAimController;
-class CombatAreaStandard;
-class CombatTargetSelectorStandard;
-
 // The part of an actor that fights.
 class CombatController
 {
 public:
     CombatController(Actor* a_attacker, CombatGroup* a_combatGroup);  // callee at 0x55fee0
 
-    static void* operator new(std::size_t a_size);  // the engine heap; body in CombatManager_8521a0.h
+    static void* operator new(std::size_t a_size);  // body in CombatManager_8521a0.h
 
     void Function5610b0(TESObjectREFR* a_target);  // callee at 0x5610b0
 
-    CombatGroup*                                                   combatGroup;             // 00
-    CombatState*                                                   state;                   // 08
-    CombatInventory*                                               inventory;               // 10
-    CombatBlackboard*                                              blackboard;              // 18
-    CombatBehaviorController*                                      behaviorController;      // 20
-    ActorHandle                                                    attackerHandle;          // 28
-    ActorHandle                                                    targetHandle;            // 2C
-    ActorHandle                                                    previousTargetHandle;    // 30
-    std::uint8_t                                                   unk34;                   // 34
-    bool                                                           startedCombat;           // 35
-    std::uint8_t                                                   unk36;                   // 36
-    std::uint8_t                                                   unk37;                   // 37
-    TESCombatStyle*                                                combatStyle;             // 38
-    bool                                                           stoppedCombat;           // 40
-    bool                                                           unk41;                   // 41
-    bool                                                           ignoringCombat;          // 42
-    bool                                                           inactive;                // 43
-    float                                                          unk44[2];                // 44
-    float                                                          unk4C;                   // 4C
-    BSTArray<CombatAimController*, BSTArrayHeapAllocator>          aimControllers;          // 50
-    BSSpinLock                                                     aimControllerLock;       // 68
-    CombatAimController*                                           currentAimController;    // 70
-    CombatAimController*                                           previousAimController;   // 78
-    BSTArray<CombatAreaStandard*, BSTArrayHeapAllocator>           areas;                   // 80
-    CombatAreaStandard*                                            currentArea;             // 98
-    BSTArray<CombatTargetSelectorStandard*, BSTArrayHeapAllocator> targetSelectors;         // A0
-    CombatTargetSelectorStandard*                                  currentTargetSelector;   // B8
-    CombatTargetSelectorStandard*                                  previousTargetSelector;  // C0
-    std::uint32_t                                                  handleCount;             // C8
-    std::int32_t                                                   unkCC;                   // CC
-    NiPointer<Actor>                                               cachedAttacker;          // D0
-    NiPointer<Actor>                                               cachedTarget;            // D8
+    CombatGroup* combatGroup;  // 00
+    CombatState* state;        // 08
+    std::uint8_t unk10[0xD0];  // 10
 };
-static_assert(offsetof(CombatController, aimControllers) == 0x50, "CombatController::aimControllers offset");
-static_assert(sizeof(CombatController) == 0xE0, "the size its creator asks the heap for");
+static_assert(sizeof(CombatController) == 0xE0, "CombatController size");
 
 // The priority the callers give when they ask how well an actor detects another one.
 constexpr std::int32_t kNormalPriority = 3;
