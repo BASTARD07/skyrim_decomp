@@ -1,9 +1,14 @@
-// Source exposure: mixed (community declarations, public New Vegas sibling decompilation, shared project headers and pinned image analysis).
+// Source exposure: mixed (CrashLogger PDB names; community declarations, public New Vegas sibling decompilation, shared project headers and pinned image analysis).
 // Code origin: original reconstruction from the pinned image; declarations as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x23bcd0 InventoryChanges::AddCountToExistingEntry
 // InventoryChanges::AddCountToExistingEntry: GUESS(low); adds the supplied count to the first matching entry
 // InventoryChanges, InventoryChanges::entryList, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges::GetGoldAmount: CRASHLOGGER_PDB(59818@2026.10.24)
+// InventoryChanges::owner, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainer: from skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
+// InventoryChanges::GetContainer, GetContainer_2e8660, IsGold, a_object, a_reference: GUESS(low); spelled as in the merged InventoryChanges_239cd0.h
+// InventoryChanges::FindObjectOfType, Function49dca0, a_type, a_count: GUESS(low); the type is one of the kinds of object that the merged unmapped/support/FreeFunction_49dca0.h lists
 // SimpleListNode_234120: from unmapped/support/FreeFunction_234120.h, labelled there
 // InventoryChanges::FindEntry, a_unused, a_refFormID, searching, node, extraNode, extra, ref: GUESS(low); the image also has this lookup out of line at 0x234120
 // Ref_234120, ExtraDataList_234120, GetRefHandle: from unmapped/support/FreeFunction_234120.h, labelled there
@@ -17,8 +22,15 @@
 #include <cstdint>
 
 #include "../../unmapped/support/FreeFunction_234120.h"
+#include "../forms/TESContainer_1e0a10.h"
 
 class TESBoundObject;
+class TESObjectREFR;
+
+TESContainer* GetContainer_2e8660(TESObjectREFR* a_reference);  // callee at 0x2e8660
+
+bool IsGold(TESBoundObject* a_object);                               // callee at 0x1e0d00
+bool Function49dca0(TESBoundObject* a_object, std::uint32_t a_type);  // callee at 0x49dca0
 
 class InventoryEntryData
 {
@@ -70,5 +82,12 @@ public:
     // Adds the count to the object's entry. Does nothing when the object has no entry.
     void AddCountToExistingEntry(TESBoundObject* object, std::int32_t count);  // compared: 0x23bcd0
 
+    std::int32_t    GetGoldAmount();                                                    // compared: 0x239b70
+    TESBoundObject* FindObjectOfType(std::uint32_t a_type, std::int32_t& a_count);  // compared: 0x234e50
+
+    // The container of the owning reference, if there is an owner.
+    TESContainer* GetContainer() const { return owner ? GetContainer_2e8660(owner) : nullptr; }
+
     SimpleListNode_234120<InventoryEntryData*>* entryList;  // 00
+    TESObjectREFR*                              owner;      // 08
 };
