@@ -32,9 +32,6 @@ void NiStream::Save1(NiBinaryStream* a_stream)
     oStr = nullptr;
 }
 
-// kPlatformLittleEndian: GUESS(low); the byte order of the machine that the game runs on
-static constexpr bool kPlatformLittleEndian = true;
-
 // SaveHeader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); writes the NIF header line,
 // the two version words, the endian flag, the object count and the three author/process/export
 // strings, then restores the stream's endian setting. The field offsets come from the listing.
@@ -69,7 +66,7 @@ void NiStream::SaveHeader()
         oStr->write(header.exportScript, ucLength);
     }
 
-    oStr->set_endian_swap(saveLittleEndian != kPlatformLittleEndian);
+    oStr->set_endian_swap(saveLittleEndian ^ true);
 }
 
 // LoadObjectSizeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
