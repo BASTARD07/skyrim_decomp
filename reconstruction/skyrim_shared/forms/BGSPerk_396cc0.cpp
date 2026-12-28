@@ -6,7 +6,7 @@
 // CI hash: 0x396cc0 ?Load@BGSPerk@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
 // BGSPerk::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// kCTDA, kDATA, kDESC, kEDID, kFULL, kICON, kNNAM, kOBND, kPRKE, kVMAD, kPerkForm, chunkID, buffer, context, editorID, formID, perk, size, oldData, header, entry: GUESS(low)
+// kCTDA, kDATA, kDESC, kEDID, kFULL, kICON, kNNAM, kOBND, kPRKE, kVMAD, kPerkForm, chunkID, buffer, context, editorID, formID, size, oldData, header, entry: GUESS(low)
 #include "BGSPerk_396cc0.h"
 
 constexpr std::int32_t kCTDA = 0x41445443;  // four letters, first one lowest
@@ -32,7 +32,6 @@ bool BGSPerk::Load(TESFile* a_mod)
     }
     PrepareLoad(*a_mod);
     SetInitialized(false);
-    BGSPerk* const perk = this;
 
     for (std::int32_t chunkID = a_mod->GetCurrentSubRecordType(); chunkID != 0; chunkID = a_mod->GetCurrentSubRecordType()) {
         switch (chunkID) {
@@ -52,16 +51,16 @@ bool BGSPerk::Load(TESFile* a_mod)
             LoadObjectBound(a_mod);
             break;
         case kFULL:
-            TESFullName::LoadFullNameChunk(perk, a_mod);
+            TESFullName::LoadFullNameChunk(this, a_mod);
             break;
         case kDESC:
-            TESDescription::LoadDescriptionChunk(perk, a_mod);
+            TESDescription::LoadDescriptionChunk(this, a_mod);
             break;
         case kICON:
-            TESTexture::ReadTextureData(perk, a_mod);
+            TESTexture::ReadTextureData(this, a_mod);
             break;
         case kCTDA:
-            perkConditions.Load(a_mod);
+            perkConditions.LoadConditions(a_mod);
             break;
         case kDATA:
         {

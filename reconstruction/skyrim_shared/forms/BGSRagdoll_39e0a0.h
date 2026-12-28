@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSRagdoll, InitializeData, ClearData, Load, InitItemImpl, BGSBodyPartData, TESActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RagdollData, dynamicBoneCount, count2, count4, count6, flags, FeedbackData, PoseMatchingData, unk00 to unk14, numbers, SwapBytes: GUESS(low)
+// RagdollData, dynamicBoneCount, count2, count4, count6, flag0A, flag0B, flag0C, FeedbackData, PoseMatchingData, unk00 to unk38, SwapBytes: GUESS(low)
 // RagdollArray39ec80, RagdollArray39ee30, RagdollArray39ed60, SetSize, a_size: STANDIN GUESS(low); arrays whose elements are not known here
 // feedbackEnabled, feedback, dynamicBones, dynamicBonesEnabled, array0D0 to array158, flag100, flag138, flag170, deathPose, poseMatching, bodyPartData, actor, unk048, unk050, unk0B8, unk1A0: GUESS(low)
 // Every other name comes from an included header and is labelled there.
@@ -72,7 +72,11 @@ public:
         std::uint16_t count2;            // 02
         std::uint16_t count4;            // 04
         std::uint16_t count6;            // 06
-        std::uint8_t  flags[5];          // 08
+        std::uint8_t  feedbackEnabled;      // 08
+        std::uint8_t  dynamicBonesEnabled;  // 09
+        std::uint8_t  flag0A;               // 0A
+        std::uint8_t  flag0B;               // 0B
+        std::uint8_t  flag0C;               // 0C
     };
     static_assert(sizeof(RagdollData) == 0xE, "RagdollData size");
 
@@ -81,24 +85,38 @@ public:
         // Turns the bytes of every number around.
         void SwapBytes()
         {
-            ByteOrder::Swap(numbers[0]);
-            ByteOrder::Swap(numbers[1]);
-            ByteOrder::Swap(numbers[2]);
-            ByteOrder::Swap(numbers[3]);
-            ByteOrder::Swap(numbers[4]);
-            ByteOrder::Swap(numbers[5]);
-            ByteOrder::Swap(numbers[6]);
-            ByteOrder::Swap(numbers[7]);
-            ByteOrder::Swap(numbers[8]);
-            ByteOrder::Swap(numbers[9]);
-            ByteOrder::Swap(numbers[10]);
-            ByteOrder::Swap(numbers[11]);
-            ByteOrder::Swap(numbers[12]);
-            ByteOrder::Swap(numbers[13]);
-            ByteOrder::Swap(numbers[14]);
+            ByteOrder::Swap(unk00);
+            ByteOrder::Swap(unk04);
+            ByteOrder::Swap(unk08);
+            ByteOrder::Swap(unk0C);
+            ByteOrder::Swap(unk10);
+            ByteOrder::Swap(unk14);
+            ByteOrder::Swap(unk18);
+            ByteOrder::Swap(unk1C);
+            ByteOrder::Swap(unk20);
+            ByteOrder::Swap(unk24);
+            ByteOrder::Swap(unk28);
+            ByteOrder::Swap(unk2C);
+            ByteOrder::Swap(unk30);
+            ByteOrder::Swap(unk34);
+            ByteOrder::Swap(unk38);
         }
 
-        float numbers[15];  // 00
+        float         unk00;  // 00
+        float         unk04;  // 04
+        float         unk08;  // 08
+        float         unk0C;  // 0C
+        float         unk10;  // 10
+        float         unk14;  // 14
+        float         unk18;  // 18
+        float         unk1C;  // 1C
+        float         unk20;  // 20
+        float         unk24;  // 24
+        float         unk28;  // 28
+        float         unk2C;  // 2C
+        float         unk30;  // 30
+        std::uint32_t unk34;  // 34
+        std::uint32_t unk38;  // 38
     };
     static_assert(sizeof(FeedbackData) == 0x3C, "FeedbackData size");
 

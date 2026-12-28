@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ChunkNumbers, HasBytes, ReadNumber, ReadFormID, a_reader, a_size, a_value, a_form, formID: GUESS(low)
-// ChunkReader, FormIDStorage: from the included headers, labelled there. ChunkReader::Read compares the addresses in the
-// other order, which the loaders that include this header do not do.
+// ChunkNumbers, HasBytes, ReadNumber, ReadFormID, ReadByte, SkipByte, a_reader, a_size, a_value, a_form, formID: GUESS(low)
+// ChunkReader, FormIDStorage: from the included headers, labelled there. The members of ChunkReader copy a value out
+// first; these read it in place.
 #pragma once
 
 #include <cstddef>
@@ -19,7 +19,7 @@ struct ChunkNumbers
     // Tells whether so many bytes are left in the contents.
     static bool HasBytes(const ChunkReader& a_reader, std::size_t a_size)
     {
-        return reinterpret_cast<std::uintptr_t>(a_reader.next) + a_size <= reinterpret_cast<std::uintptr_t>(a_reader.data) + a_reader.size;
+        return a_reader.next + a_size <= a_reader.data + a_reader.size;
     }
 
     // Reads one four-byte number. It stays as it was when too few bytes are left.
@@ -47,6 +47,23 @@ struct ChunkNumbers
             }
             FormIDStorage::Store(a_form, formID);
             a_reader.next += sizeof(formID);
+        }
+    }
+
+    // Reads one byte. It stays as it was when none is left.
+    static void ReadByte(ChunkReader& a_reader, std::uint8_t& a_value)
+    {
+        if (HasBytes(a_reader, sizeof(a_value))) {
+            a_value = *a_reader.next;
+            a_reader.next += sizeof(a_value);
+        }
+    }
+
+    // Leaves one byte out.
+    static void SkipByte(ChunkReader& a_reader)
+    {
+        if (HasBytes(a_reader, 1)) {
+            a_reader.next += 1;
         }
     }
 };

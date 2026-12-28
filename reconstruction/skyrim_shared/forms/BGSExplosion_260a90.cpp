@@ -5,7 +5,7 @@
 // 0x260a90 BGSExplosion::Load
 // CI hash: 0x260a90 ?Load@BGSExplosion@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
-// BGSExplosion::Load: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSExplosion::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger table has a placeholder name here
 // kANAM, kDATA, kEAMT, kEDID, kEITM, kENAM, kFULL, kMNAM, kMODL, kMODT, kOBND, kVMAD, kExplosionForm, chunkID, buffer, context, editorID, formID, amount, oldData: GUESS(low)
 #include "BGSExplosion_260a90.h"
 

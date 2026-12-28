@@ -99,16 +99,12 @@ bool BGSNote::Load(TESFile* a_mod)
                 break;
             case kPicture:
                 if (NotePicture::IsTextureChunk(chunkID)) {
-                    if (cType == kPicture && picture) {
-                        TESTexture::ReadTextureData(picture, a_mod);
-                    }
+                    LoadPicture(a_mod);
                 }
                 break;
             case kText:
                 if (chunkID == kTNAM) {
-                    if (cType == kText && text) {
-                        TESDescription::LoadDescriptionChunk(text, a_mod);
-                    }
+                    LoadText(a_mod);
                 }
                 break;
             case kSound:

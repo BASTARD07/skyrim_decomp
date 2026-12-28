@@ -2,8 +2,8 @@
 // Code origin: Find, GetInsertIndex, InsertAt and AddEntry adapted from skyrim_shared/perks/BGSPerk_397260.h and its .cpp, MakePerkEntry from skyrim_shared/perks/BGSPerkEntry_395990.cpp; the rest are declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Find, GetInsertIndex, InsertAt, from skyrim_shared/perks/BGSPerk_397260.h; AddEntry, from skyrim_shared/perks/BGSPerk_397260.cpp (BGSPerk::Function397260); MakePerkEntry, from skyrim_shared/perks/BGSPerkEntry_395990.cpp (BGSPerkEntry::CreatePerkEntryOfType)
-// BGSPerk, InitializeData, ClearData, Load, InitItemImpl, data, perkConditions, perkEntries, nextPerk, PerkData, trait, level, numRanks, playable, hidden, TESCondition, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PerkEntryList, Find, GetInsertIndex, InsertAt, kInvalidIndex, found, count, low, high, middle, order, index, ComparePerkEntries, AddEntry, MakePerkEntry, TESCondition::Load, unk55, PerkDataSize3, PerkDataSize4, PerkEntryHeader, a_entry, a_other, a_index, a_type, a_perk: GUESS(low)
+// BGSPerk, InitializeData, ClearData, Load, InitItemImpl, data, perkConditions, perkEntries, nextPerk, PerkData, trait, level, numRanks, playable, hidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PerkEntryList, Find, GetInsertIndex, InsertAt, kInvalidIndex, found, count, low, high, middle, order, index, ComparePerkEntries, AddEntry, MakePerkEntry, unk55, PerkDataSize3, PerkDataSize4, PerkEntryHeader, a_entry, a_other, a_index, a_type, a_perk: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -15,22 +15,12 @@
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "bscore/BSTArray_3ac6e0.h"
 #include "bscore/ByteOrder.h"
+#include "skyrim_shared/forms/BGSMessage_3237c0.h"
 #include "skyrim_shared/forms/FormIDStorage.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
 #include "skyrim_shared/forms/TESObjectBOOK_280760.h"
 #include "skyrim_shared/perks/BGSPerkEntry_395990.h"
-
-struct TESConditionItem;
-
-// A list of conditions.
-class TESCondition
-{
-public:
-    void Load(TESFile* a_mod);  // callee at 0x4a6870
-
-    TESConditionItem* head;  // 00
-};
 
 // The order in which a perk keeps its entries: below zero when the first goes before the second.
 std::int32_t ComparePerkEntries(const BGSPerkEntry* a_entry, const BGSPerkEntry* a_other);  // callee at 0x397550
@@ -150,6 +140,7 @@ public:
             return false;
         }
         const std::uint32_t index = perkEntries.GetInsertIndex(a_entry);
+        // NOTE: the search always gives an index, so this test never fails.
         if (index != PerkEntryList::kInvalidIndex) {
             perkEntries.InsertAt(index, a_entry);
         }

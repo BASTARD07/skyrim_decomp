@@ -47,10 +47,10 @@ bool TESLoadScreen::Load(TESFile* a_mod)
             LoadObjectBound(a_mod);
             break;
         case kDESC:
-            loadingText.Load(a_mod);
+            loadingText.LoadLocalizedString(a_mod);
             break;
         case kCTDA:
-            conditions.Load(a_mod);
+            conditions.LoadConditions(a_mod);
             break;
         case kNNAM:
         {

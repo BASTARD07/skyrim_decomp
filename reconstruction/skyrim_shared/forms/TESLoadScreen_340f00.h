@@ -2,8 +2,8 @@
 // Code origin: declarations and one small inline member
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// TESLoadScreen, InitializeData, ClearData, Load, InitItemImpl, conditions, loadNIFData, loadingText, LoadNIFData, loadNIF, initialScale, rotationConstraints, rotationOffsetConstraints, initialTranslationOffset, cameraPath, TESCondition, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LoadScreenText, LoadScreenText::Load, LoadScreenText::text, TESCondition::Load, unk16, unk24, a_size: GUESS(low)
+// TESLoadScreen, InitializeData, ClearData, Load, InitItemImpl, conditions, loadNIFData, loadingText, LoadNIFData, loadNIF, initialScale, rotationConstraints, rotationOffsetConstraints, initialTranslationOffset, cameraPath: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk16, unk24, a_size: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -15,28 +15,11 @@
 #include "bscore/BSTArray_301750.h"
 #include "bscore/ByteOrder.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim_shared/forms/BGSMessage_3237c0.h"
 #include "skyrim_shared/forms/FormIDStorage.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
 #include "skyrim_shared/forms/TESModelPath.h"
-
-struct TESConditionItem;
-
-// A list of conditions.
-struct TESCondition
-{
-    void Load(TESFile* a_mod);  // callee at 0x4a6870
-
-    TESConditionItem* head;  // 00
-};
-
-// The text shown while loading.
-struct LoadScreenText
-{
-    void Load(TESFile* a_mod);  // callee at 0x20d450
-
-    BSFixedString text;  // 00
-};
 
 // The model shown while loading.
 struct LoadNIFData
@@ -66,6 +49,6 @@ public:
 
     TESCondition   conditions;   // 20
     LoadNIFData*   loadNIFData;  // 28
-    LoadScreenText loadingText;  // 30
+    BGSLocalizedString loadingText;  // 30
 };
 static_assert(sizeof(TESLoadScreen) == 0x38, "TESLoadScreen size");

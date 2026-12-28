@@ -78,6 +78,7 @@ bool TESTopicInfo::Load(TESFile* a_mod)
         case kDATA:
         {
             OldInfoData oldData;
+            // NOTE: the numbers have no value yet when a short chunk turns them around here, as in the image; see ENAM below.
             if (a_mod->isBigEndian && a_mod->GetChunkSize() < sizeof(oldData)) {
                 oldData.SwapBytes();
             }
@@ -92,6 +93,7 @@ bool TESTopicInfo::Load(TESFile* a_mod)
             break;
         }
         case kENAM:
+            // NOTE: what a short chunk leaves out keeps its value, because the second swap undoes the first one.
             if (a_mod->isBigEndian && a_mod->GetChunkSize() < sizeof(data)) {
                 data.SwapBytes();
             }
@@ -173,12 +175,12 @@ bool TESTopicInfo::Load(TESFile* a_mod)
             break;
         }
         case kCTDA:
-            objConditions.Load(a_mod);
+            objConditions.LoadConditions(a_mod);
             break;
         case kRNAM:
         {
             InfoText text;
-            text.Load(a_mod);
+            text.LoadLocalizedString(a_mod);
             NoOpPreviousValueFunctor previous;
             g_infoTexts209deb0.SetAt(this, text, previous);
             break;

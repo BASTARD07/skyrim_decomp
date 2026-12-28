@@ -7,7 +7,7 @@
 // SetNoteType, NOTE_TYPE, aeVal, cType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NoteText, NotePicture: STANDIN GUESS(low); TESDescription and TESTexture with their constructors, which the shared declarations leave out
 // TESTexture::IsTextureChunk, a_chunkID: GUESS(low)
-// kSound, kText, kPicture, kVoice, sound, text, picture, topic, speaker, quests, unkB1, SetSound, SetTopic, SetSpeaker, a_sound, a_topic, a_speaker, a_size: GUESS(low)
+// kSound, kText, kPicture, kVoice, sound, text, picture, topic, speaker, quests, unkB1, SetSound, SetTopic, SetSpeaker, LoadPicture, LoadText, a_mod, a_sound, a_topic, a_speaker, a_size: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -121,6 +121,20 @@ public:
     {
         if (cType == kVoice) {
             speaker = a_speaker;
+        }
+    }
+
+    // Each of these reads from the current subrecord into the part that a note of that type has.
+    void LoadPicture(TESFile* a_mod)
+    {
+        if (cType == kPicture && picture) {
+            TESTexture::ReadTextureData(picture, a_mod);
+        }
+    }
+    void LoadText(TESFile* a_mod)
+    {
+        if (cType == kText && text) {
+            TESDescription::LoadDescriptionChunk(text, a_mod);
         }
     }
 

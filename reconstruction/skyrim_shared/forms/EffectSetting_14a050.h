@@ -5,12 +5,10 @@
 // EffectSetting, ClearData, Load, InitItemImpl, Copy, GetObjectTypeName, a_srcForm, BGSMenuDisplayObject, menuDispObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSettingData and its members, SoundPair, id, sound, filterValidationFunction, filterValidationItem, data, counterEffects, effectSounds, magicItemDescription, effectLoadedCount, associatedItemLoadedCount, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); enumerations are kept as plain integers
 // BGSArtObject, BGSDualCastData, BGSExplosion, BGSImpactDataSet, BGSPerk, BGSProjectile, BGSReferenceEffect, SpellItem, TESEffectShader, TESImageSpaceModifier, TESObjectLIGH: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCondition, TESConditionItem, head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectText, text: STANDIN GUESS(low); the text loader is the one that loading screens use
-// ScrapMemory, ScrapHeap, Allocate, Deallocate, GetThreadScrapHeap: STANDIN GUESS(low); the memory manager with the heap of each thread, as bscore/ScrapHeapAllocator1d04c0.h describes it
 // AddCompileIndexTo, LookupFormByID, a_formID, a_file: GUESS(low); the names merged units give these functions
-// a_size, a_alignment, a_block, a_unk, GetSound, a_id: GUESS(low)
-// EffectSettingData::Load, TESCondition::Load, EffectText::Load, EffectSetting::Function1e6150, a_set: GUESS(low)
+// ThreadScrapHeap, Instance, GetScrapHeap, a_index: STANDIN GUESS(low); as in bshavok/bhkSerializable_10828c0.h
+// GetSound, a_id: GUESS(low)
+// EffectSettingData::Load, EffectSetting::SetFlagBit6, a_on: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -24,6 +22,8 @@
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/ByteOrder.h"
 #include "bscore/MemoryManager.h"
+#include "bscore/ThreadScrapBlock_3280e0.h"
+#include "skyrim_shared/forms/BGSMessage_3237c0.h"
 #include "skyrim_shared/forms/ChunkNumbers.h"
 #include "skyrim_shared/forms/FormIDStorage.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
@@ -39,41 +39,17 @@ class BGSReferenceEffect;
 class TESEffectShader;
 class TESImageSpaceModifier;
 class TESObjectLIGH;
-struct TESConditionItem;
 
 void     AddCompileIndexTo(std::uint32_t& a_formID, TESFile* a_file);  // callee at 0x1e6d00
 TESForm* LookupFormByID(std::uint32_t a_formID);                       // callee at 0x1e5860
 
-// A heap for short-lived blocks.
-class ScrapHeap
+// A second view of the memory manager, as merged units declare it: the accessor that stays a call, and the getter of the
+// scrap heap of the running thread as a member.
+class ThreadScrapHeap
 {
 public:
-    void* Allocate(std::size_t a_size, std::uint32_t a_alignment);  // callee at 0xcdf660
-    void  Deallocate(void* a_block);                                // callee at 0xcdfc60
-};
-
-// The memory manager, for the heap that each thread has.
-class ScrapMemory : public MemoryManager
-{
-public:
-    static ScrapMemory& Instance();                      // callee at 0x10b9b0
-    ScrapHeap*          GetThreadScrapHeap(std::uint32_t a_unk);  // callee at 0xcdd7e0
-};
-
-// A list of conditions.
-struct TESCondition
-{
-    void Load(TESFile* a_mod);  // callee at 0x4a6870
-
-    TESConditionItem* head;  // 00
-};
-
-// The text that describes an effect.
-struct EffectText
-{
-    void Load(TESFile* a_mod);  // callee at 0x20d450
-
-    BSFixedString text;  // 00
+    static ThreadScrapHeap& Instance();                        // callee at 0x10b9b0
+    ScrapHeap*              GetScrapHeap(std::uint32_t a_index);  // callee at 0xcdd7e0
 };
 
 // What the menus show in place of an effect.
@@ -156,7 +132,7 @@ public:
     void        Copy(TESForm* a_srcForm) override;   // 2F
     const char* GetObjectTypeName() const override;  // 39
 
-    void Function1e6150(bool a_set);  // callee at 0x1e6150; a function of TESForm
+    void SetFlagBit6(bool a_on);  // callee at 0x1e6150; guess: a function of TESForm, whose shared declaration leaves it out
 
     // The sound of an occasion, or none.
     BGSSoundDescriptorForm* GetSound(std::uint32_t a_id)
@@ -175,7 +151,7 @@ public:
     EffectSettingData                          data;                       // 068
     BSSimpleList<EffectSetting*>               counterEffects;             // 158
     BSTArray<SoundPair, BSTArrayHeapAllocator> effectSounds;               // 168
-    EffectText                                 magicItemDescription;       // 180
+    BGSLocalizedString                         magicItemDescription;       // 180
     std::int32_t                               effectLoadedCount;          // 188
     std::int32_t                               associatedItemLoadedCount;  // 18C
     TESCondition                               conditions;                 // 190

@@ -49,7 +49,7 @@ bool EffectSetting::Load(TESFile* a_mod)
         case kSNDD:
         {
             const std::uint32_t count = a_mod->GetChunkSize() / kSoundPairFileSize;
-            SoundPair* const    pairs = static_cast<SoundPair*>(ScrapMemory::Instance().GetThreadScrapHeap(0)->Allocate(count * sizeof(SoundPair), alignof(SoundPair)));
+            SoundPair* const    pairs = static_cast<SoundPair*>(ThreadScrapHeap::Instance().GetScrapHeap(0)->Allocate(count * sizeof(SoundPair), alignof(SoundPair)));
             {
                 ChunkReader reader(a_mod);
                 for (std::uint32_t i = 0; i < count; ++i) {
@@ -62,7 +62,7 @@ bool EffectSetting::Load(TESFile* a_mod)
                     effectSounds.Add(pairs[i]);
                 }
             }
-            static_cast<ScrapMemory&>(MemoryManager::Instance()).GetThreadScrapHeap(0)->Deallocate(pairs);
+            ThreadScrapBlock::Deallocate(pairs);
             break;
         }
         case kVMAD:
@@ -97,16 +97,16 @@ bool EffectSetting::Load(TESFile* a_mod)
             } else if (a_mod->formVersion < 32) {
                 data.perk = nullptr;
             }
-            Function1e6150(false);
+            SetFlagBit6(false);
             break;
         case kCTDA:
-            conditions.Load(a_mod);
+            conditions.LoadConditions(a_mod);
             break;
         case kKSIZ:
             LoadKeywords(a_mod);
             break;
         case kDNAM:
-            magicItemDescription.Load(a_mod);
+            magicItemDescription.LoadLocalizedString(a_mod);
             break;
         case kFULL:
             TESFullName::LoadFullNameChunk(this, a_mod);

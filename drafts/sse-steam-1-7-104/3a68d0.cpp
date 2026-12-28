@@ -1,3 +1,4 @@
+// Near miss: 57.0% | control-flow
 // Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/forms/BGSApparatus_25c640.cpp; the pinned image listing).
 // Code origin: the form of the subrecord loop adapted from skyrim_shared/forms/BGSApparatus_25c640.cpp; the cases are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -6,8 +7,8 @@
 // CI hash: 0x3a68d0 ?Load@BGSScene@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
 // BGSScene::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// kALID, kANAM, kCTDA, kDNAM, kEDID, kFNAM, kHNAM, kLNAM, kOBND, kPNAM, kVMAD, kVNAM, kNoAlias, chunkID, buffer, context, editorID, kSceneContext, LoadEditorData, ok, actorIndex, aliasID, kind, action, progressionFlags, actorFlag, formID, phase: GUESS(low)
-#include "BGSScene_3a68d0.h"
+// kALID, kANAM, kCTDA, kDNAM, kEDID, kFNAM, kHNAM, kLNAM, kOBND, kPNAM, kVMAD, kNoAlias, chunkID, buffer, context, editorID, kSceneContext, ok, actorIndex, aliasID, kind, action, progressionFlags, actorFlag, formID, phase: GUESS(low)
+#include "include/3a68d0/BGSScene_3a68d0.h"
 
 constexpr std::int32_t kALID = 0x44494C41;  // four letters, first one lowest
 constexpr std::int32_t kANAM = 0x4D414E41;  // four letters, first one lowest
@@ -20,23 +21,18 @@ constexpr std::int32_t kLNAM = 0x4D414E4C;  // four letters, first one lowest
 constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
 constexpr std::int32_t kPNAM = 0x4D414E50;  // four letters, first one lowest
 constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
-constexpr std::int32_t kVNAM = 0x4D414E56;  // four letters, first one lowest
 
 // The alias number that stands for "none".
 constexpr std::uint32_t kNoAlias = 0xFFFFFFFF;
 // guess: the allocation context of scene parts.
 constexpr std::uint32_t kSceneContext = 0x6E;
 
-// guess: this subrecord is for the editor only, and the game leaves this part empty. The order of the
-// comparisons in the image shows that the switch knows one more subrecord than it acts on; that one comes after the quest, and its letters are a guess.
-inline void LoadEditorData(TESFile*)
-{
-}
-
 // Reads the scene subrecords: editor ID, scripts, bounds, conditions, the actors with their flags, the actions, the phases,
 // the quest and the flags.
 bool BGSScene::Load(TESFile* a_mod)
 {
+    // Still open: the flag below is tested before a phase or an action is loaded, though nothing here can clear it by then,
+    // so one more case of the switch probably works on it.
     bool          ok = true;
     std::uint32_t actorIndex = 0;
     PrepareLoad(*a_mod);
@@ -61,7 +57,7 @@ bool BGSScene::Load(TESFile* a_mod)
             LoadScriptData(a_mod);
             break;
         case kCTDA:
-            conditions.Load(a_mod);
+            conditions.LoadConditions(a_mod);
             break;
         case kHNAM:
         {
@@ -140,9 +136,6 @@ bool BGSScene::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(flags);
             }
-            break;
-        case kVNAM:
-            LoadEditorData(a_mod);
             break;
         }
         ok = a_mod->SeekNextSubrecord();

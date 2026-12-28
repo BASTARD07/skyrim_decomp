@@ -6,7 +6,7 @@
 // CI hash: 0x32afa0 ?Load@BGSSoundOutput@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
 // BGSSoundOutput::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// kANAM, kEDID, kFNAM, kMNAM, kNAM1, kOBND, kONAM, kSNAM, kVMAD, kSoundOutputForm, chunkID, buffer, context, editorID, kOldReverbSendPct, kReverbSendPctMask, ReadNumber, a_reader, a_value, values, number, reader, unused, size, count, channels: GUESS(low)
+// kANAM, kEDID, kFNAM, kMNAM, kNAM1, kOBND, kONAM, kSNAM, kVMAD, kSoundOutputForm, chunkID, buffer, context, editorID, kOldReverbSendPct, kReverbSendPctMask, values, number, reader, unused, size, count, channels: GUESS(low)
 #include "BGSSoundOutput_32afa0.h"
 
 constexpr std::int32_t kANAM = 0x4D414E41;  // four letters, first one lowest
@@ -25,19 +25,6 @@ constexpr FormType kSoundOutputForm = static_cast<FormType>(131);
 constexpr std::uint32_t kOldReverbSendPct = 50u << 24;
 // The byte that holds the reverb share.
 constexpr std::uint32_t kReverbSendPctMask = 0xFF000000;
-
-// Reads one number. It stays as it was when too few bytes are left.
-template <class T>
-inline void ReadNumber(ChunkReader& a_reader, T& a_value)
-{
-    if (reinterpret_cast<std::uintptr_t>(a_reader.next) + sizeof(T) <= a_reader.size + reinterpret_cast<std::uintptr_t>(a_reader.data)) {
-        a_value = *reinterpret_cast<const T*>(a_reader.next);
-        if (a_reader.swapBytes) {
-            ByteOrder::Swap(a_value);
-        }
-        a_reader.next += sizeof(T);
-    }
-}
 
 // Reads the sound output subrecords: editor ID, scripts, bounds, the flags and the reverb share, the type, the attenuation
 // and the share of each speaker, the last two also in an older form.
@@ -118,15 +105,15 @@ bool BGSSoundOutput::Load(TESFile* a_mod)
             }
             ChunkReader reader(a_mod);
             std::uint32_t unused;
-            ReadNumber(reader, unused);
-            ReadNumber(reader, values.minDistance);
-            ReadNumber(reader, values.maxDistance);
+            ChunkNumbers::ReadNumber(reader, unused);
+            ChunkNumbers::ReadNumber(reader, values.minDistance);
+            ChunkNumbers::ReadNumber(reader, values.maxDistance);
             for (std::uint32_t i = 0; i < DynamicAttenuationCharacteristics::kCurveSize; ++i) {
-                reader.ReadByte(values.curve[i]);
+                ChunkNumbers::ReadByte(reader, values.curve[i]);
             }
-            reader.SkipByte();
-            reader.SkipByte();
-            reader.SkipByte();
+            ChunkNumbers::SkipByte(reader);
+            ChunkNumbers::SkipByte(reader);
+            ChunkNumbers::SkipByte(reader);
             attenuation->CopyValues(values);
             break;
         }

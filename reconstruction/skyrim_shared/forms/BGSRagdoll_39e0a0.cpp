@@ -61,11 +61,11 @@ bool BGSRagdoll::Load(TESFile* a_mod)
             array0E8.SetSize(data.count2);
             array120.SetSize(data.count4);
             array158.SetSize(data.count6);
-            feedbackEnabled = data.flags[0];
-            dynamicBonesEnabled = data.flags[1];
-            flag100 = data.flags[2];
-            flag138 = data.flags[3];
-            flag170 = data.flags[4];
+            feedbackEnabled = data.feedbackEnabled;
+            dynamicBonesEnabled = data.dynamicBonesEnabled;
+            flag100 = data.flag0A;
+            flag138 = data.flag0B;
+            flag170 = data.flag0C;
             break;
         }
         case kRAFD:

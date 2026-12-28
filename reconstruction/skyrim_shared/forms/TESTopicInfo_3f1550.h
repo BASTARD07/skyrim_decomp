@@ -2,16 +2,16 @@
 // Code origin: declarations and small inline members; the append of a linked info follows the merged skyrim_shared/dialogue/TESTopicInfo_3f2f20.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESTopicInfo::AddLinkedInfo, from the merged skyrim_shared/dialogue/TESTopicInfo_3f2f20.cpp
-// TESTopicInfo and its members up to fileOffset, TOPIC_INFO_DATA, flags, timeUntilReset, TESTopic, TESCondition, TESConditionItem, head, TESNPC, BGSSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTopicInfo and its members up to fileOffset, TOPIC_INFO_DATA, flags, timeUntilReset, TESTopic, TESNPC, BGSSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_buf, a_bufLen, a_form, a_allowParentGroups, a_currentOnly, a_group, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopicInfo::unk44, unk48: GUESS(low); the size is the one of the merged skyrim_shared/dialogue/TESTopicInfo_3f4a40.h
 // InfoList, InfoListMap, g_infoLists209df38: GUESS(low); as in the merged skyrim_shared/dialogue/TESTopicInfo_3f2f20.h
 // AddCompileIndexTo, a_formID, a_file: GUESS(low); as merged units declare it
-// InfoText, text, InfoText::InfoText, InfoText::~InfoText, InfoTextMap, SetAt, a_info, a_text, a_previous, g_infoTexts209deb0: STANDIN GUESS(low); a text of its own for a topic info
+// InfoText, text, InfoText::InfoText, InfoText::~InfoText, InfoText::LoadLocalizedString, InfoTextMap, SetAt, a_info, a_text, a_previous, g_infoTexts209deb0: STANDIN GUESS(low); a text of its own for a topic info
 // OldInfoData, unk00, resetDays, SwapBytes: GUESS(low); the layout older files use
 // IsDeleted, kDeletedBit, GetLinkedInfos, AddLinkedInfo, SetSpeaker, SetSoundOutput, SetWalkAwayTopic, a_speaker, a_output, a_topic, list, stored, previous: GUESS(low)
 // TESTopic::AddInfo, a_previousID, g_loadingTopic: GUESS(low); the function lies among those of TESTopic
-// TESCondition::Load, InfoText::Load, a_mod: GUESS(low)
+// a_mod: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -24,6 +24,7 @@
 #include "bscore/BSSimpleList.h"
 #include "bscore/BSTHashMap_3dad50.h"
 #include "bscore/ByteOrder.h"
+#include "skyrim_shared/forms/BGSMessage_3237c0.h"
 #include "skyrim_shared/forms/FormIDStorage.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
@@ -31,7 +32,6 @@
 class BGSSoundOutput;
 class TESNPC;
 class TESTopicInfo;
-struct TESConditionItem;
 
 using InfoList = BSSimpleList<TESTopicInfo*>;
 using InfoListMap = BSTHashMap<const TESTopicInfo*, InfoList*>;
@@ -40,22 +40,15 @@ extern InfoListMap g_infoLists209df38;  // the lists of linked infos
 
 void AddCompileIndexTo(std::uint32_t& a_formID, TESFile* a_file);  // callee at 0x1e6d00
 
-// A list of conditions.
-struct TESCondition
-{
-    void Load(TESFile* a_mod);  // callee at 0x4a6870
-
-    TESConditionItem* head;  // 00
-};
-
-// A text that takes the place of the one of the topic.
+// A text that takes the place of the one of the topic. BGSLocalizedString in the message header is the same kind of text,
+// but only declares its destructor, which is inline here.
 class InfoText
 {
 public:
     InfoText();   // callee at 0x20d030
     ~InfoText() {}  // compared callee: 0x14c670
 
-    void Load(TESFile* a_mod);  // callee at 0x20d450
+    void LoadLocalizedString(TESFile* a_mod);  // callee at 0x20d450
 
     BSFixedString text;  // 00
 };

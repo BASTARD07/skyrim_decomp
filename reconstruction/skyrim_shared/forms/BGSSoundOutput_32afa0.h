@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSSoundOutput, InitItemImpl, ClearData, Load, data, type, attenuation, speakerOutputs, DynamicAttenuationCharacteristics, GetMaxDistance, GetMinDistance, GetCurveValue, minDistance, maxDistance, curve, SpeakerArrays, Channel, l, r, c, lfe, rl, rr, bl, br, channels, BSISoundOutputModel, BSIAttenuationCharacteristics, DoGetUsesHRTF, DoGetHasSpeakerBias, DoGetSpeakerBias, DoGetAttenuatesWithDistance, DoGetAudibility, DoGetSupportedInputChannels, DoGetAttenuation, DoGetReverbSendLevel, DoGetSupportsMonitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kDefaultSpeakerArrays, CopyValues, a_from, a_size, a_idx, a_distance, a_arg1, a_arg2, a_arg3, kCurveSize: GUESS(low)
+// kDefaultOutputSettings, CopyValues, a_from, a_size, a_idx, a_distance, a_arg1, a_arg2, a_arg3, kCurveSize: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -15,6 +15,7 @@
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "bscore/ByteOrder.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim_shared/forms/ChunkNumbers.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
 #include "unmapped/support/ChunkReader.h"
@@ -47,8 +48,9 @@ public:
     virtual bool                                 DoGetSupportsMonitor(std::uint32_t a_arg1) const = 0;                           // 09
 };
 
-// The shares a speaker array starts with.
-extern const std::uint8_t kDefaultSpeakerArrays[0x18];
+// The shares a speaker array starts with: three rows of eight bytes. The merged audio/BGSSoundOutput_32b910.h declares the
+// same data as six numbers.
+extern const std::uint8_t kDefaultOutputSettings[0x18];
 
 class BGSSoundOutput :
     public TESForm,             // 00
@@ -101,7 +103,7 @@ public:
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         // Starts with the default shares.
-        SpeakerArrays() { memcpy_s(channels, sizeof(channels), kDefaultSpeakerArrays, sizeof(channels)); }  // callee at 0x32b910
+        SpeakerArrays() { memcpy_s(channels, sizeof(channels), kDefaultOutputSettings, sizeof(channels)); }  // callee at 0x32b910
 
         Channel channels[3];  // 00
     };

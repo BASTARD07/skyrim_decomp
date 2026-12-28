@@ -5,41 +5,27 @@
 // BGSScene, InitializeData, ClearData, Load, SaveGame, LoadGame, InitLoadGame, Revert, InitItemImpl, a_buf, TESQuest, BGSStoryManagerQuestNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // phases, actors, actorFlags, actorProgressionFlags, actions, parentQuest, flags, conditions, isPlaying, unkB1, unkB4, unkB8, unkBC, unkC0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flags are kept as plain integers
 // BGSScenePhase, startConditions, completionConditions, questNode, BGSSceneAction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCondition, TESConditionItem, head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCondition::Load, BGSScenePhase::Load, BGSSceneAction::Load, CreateSceneAction, a_kind, a_size, unkA4, unkC4, g_defaultProgressionFlags209a650: GUESS(low)
+// BGSScenePhase::Load, BGSSceneAction::Load, CreateSceneAction, a_kind, a_size, unkA4, unkC4, g_defaultProgressionFlags209a650: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/AutoScrapBuffer_117f070.h"
-#include "bscore/BSTArray_ce0a20.h"
-#include "bscore/ByteOrder.h"
-#include "bscore/MemoryManager.h"
-#include "skyrim_shared/forms/FormIDStorage.h"
-#include "skyrim_shared/forms/TESFile_262b20.h"
-#include "skyrim_shared/forms/TESForm_262b20.h"
+#include "../../../../reconstruction/bscore/AutoMemContext.h"
+#include "../../../../reconstruction/bscore/AutoScrapBuffer_117f070.h"
+#include "../../../../reconstruction/bscore/BSTArray_ce0a20.h"
+#include "../../../../reconstruction/bscore/ByteOrder.h"
+#include "../../../../reconstruction/bscore/MemoryManager.h"
+#include "../../../../reconstruction/skyrim_shared/forms/BGSMessage_3237c0.h"
+#include "../../../../reconstruction/skyrim_shared/forms/FormIDStorage.h"
+#include "../../../../reconstruction/skyrim_shared/forms/TESFile_262b20.h"
+#include "../../../../reconstruction/skyrim_shared/forms/TESForm_262b20.h"
 
 class BGSStoryManagerQuestNode;
 class TESQuest;
-struct TESConditionItem;
 
 extern const std::uint32_t g_defaultProgressionFlags209a650;  // data at 0x209a650
-
-// A list of conditions.
-class TESCondition
-{
-public:
-    TESCondition();   // callee at 0x4a67f0
-    ~TESCondition();  // callee at 0x4a6810
-
-    void Load(TESFile* a_mod);  // callee at 0x4a6870
-
-    TESConditionItem* head;  // 00
-};
-static_assert(sizeof(TESCondition) == 0x8, "TESCondition size");
 
 // One part of a scene, with the conditions that start and end it.
 class BGSScenePhase
