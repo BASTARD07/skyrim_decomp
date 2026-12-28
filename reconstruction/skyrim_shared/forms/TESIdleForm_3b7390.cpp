@@ -1,5 +1,5 @@
 // Source exposure: mixed (the public FNV sibling decompilation; CrashLogger PDB names; community declarations; the pinned image listing).
-// Code origin: written from the pinned image listing with the cited sibling body at hand; the steps agree.
+// Code origin: written from the pinned image listing with the cited sibling body at hand; the sibling treats a missing parent and a missing list differently.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3b7390 TESIdleForm::InitParents
@@ -8,7 +8,7 @@
 #include "TESIdleForm_3b7390.h"
 
 // Gives the place behind a form, or -1 when the array does not hold it.
-static std::int32_t IndexBehind(const NiFormArray* a_array, TESForm* a_form)
+inline std::int32_t IndexBehind(const NiFormArray* a_array, TESForm* a_form)
 {
     std::int32_t index = static_cast<std::int32_t>(a_array->GetIndexForForm(a_form));
     if (index != -1) {
@@ -36,6 +36,7 @@ bool TESIdleForm::InitParents()
         } else {
             result = false;
         }
+        return result;
     } else {
         std::int32_t index = 0;
         if (parent) {
@@ -51,7 +52,6 @@ bool TESIdleForm::InitParents()
                 FixNextIdles(siblings);
             }
         }
-        result = true;
     }
     return result;
 }

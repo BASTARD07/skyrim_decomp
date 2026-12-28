@@ -5,7 +5,7 @@
 // BSLightingShaderProperty: EXE_RTTI
 // BSLightingShaderProperty::CanMerge, emissiveColor, emissiveMult, NiColor, NiColor::red, NiColor::green, NiColor::blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiIsExactKindOf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiColor::operator==, a_rhs, a_rtti, a_object, g_lightingShaderRtti33d49d8, unk88, unkF9: GUESS(low)
+// NiColor::operator==, a_rhs, a_rtti, a_object, g_lightingShaderRtti33d49d8, unk88: GUESS(low)
 // a_other: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShaderProperty, NiObject, NiRTTI: from BSShaderProperty.h and the headers it includes, labelled there
 #pragma once

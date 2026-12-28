@@ -14,7 +14,7 @@ void MistMenu::PostDisplay()
         NiColor savedColors[6];
         Function14ec730(savedColors, true);
         Function14ec3b0(ambientColors, defaultMaterialColor, 0.0f);
-        g_uiSceneManager3230a00->Function9899c0(kSceneArg, nullptr, CanProcess(nullptr) && (iLoadingMenuShadowLightFlags.settingValue.i & ~kLastShadowLight) > 0);
+        g_uiSceneManager3230a00->Render(kSceneArg, nullptr, CanProcess(nullptr) && (iLoadingMenuShadowLightFlags.settingValue.i & ~kLastShadowLight) > 0);
         Function14ec3b0(savedColors, defaultMaterialColor, 0.0f);
     }
 }

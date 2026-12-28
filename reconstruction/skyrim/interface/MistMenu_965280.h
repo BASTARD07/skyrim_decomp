@@ -17,7 +17,8 @@
 // g_uiSceneManager3230a00, g_mistFovLowSetting20bb7a0, g_mistFovHighSetting20bb7b8: GUESS(low); the globals as the merged unit skyrim/interface/MistMenu_966890.h names them
 // g_mistStickRotateSetting20bb548, g_mistStickZoomSetting20bb5c0, g_mistMouseRotateSetting20bb518, g_mistMouseZoomSetting20bb5a8: GUESS(low); INI settings that scale the input
 // g_menuFrameSeconds325842c: GUESS(low); the factor that scales every input step, presumably the frame time
-// IMenu::~IMenu, SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder, IMenu::unk08, SimpleAnimationGraphManagerHolder::unk08, MistMenu::unkA0, MistMenu::unk104, IMenu::Slot03, UI3DSceneManager::Function9899c0, a_arg1, a_arg2, a_arg3, Setting::SettingValue::i, MistMenu::unk13C: GUESS(low)
+// UI3DSceneManager::Render: CRASHLOGGER_PDB(59818@2026.10.24)
+// IMenu::~IMenu, SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder, IMenu::unk08, SimpleAnimationGraphManagerHolder::unk08, MistMenu::unkA0, MistMenu::unk104, IMenu::Slot03, a_arg1, a_arg2, a_arg3, Setting::SettingValue::i, MistMenu::unk13C: GUESS(low)
 // rotateStep, zoomStep: GUESS(low)
 // InputEvent, IDEvent, IDEvent::idCode, ButtonEvent, MenuEventHandler: from the header of the controls unit QuickSaveLoadHandler_961dd0, labelled there
 #pragma once
@@ -85,7 +86,7 @@ class UI3DSceneManager
 {
 public:
     void SetCameraFOV(float a_fov);                                      // compared callee: 0x98b1d0
-    void Function9899c0(std::int32_t a_arg1, void* a_arg2, bool a_arg3);  // callee at 0x9899c0
+    void Render(std::int32_t a_arg1, void* a_arg2, bool a_arg3);  // callee at 0x9899c0
 };
 
 extern UI3DSceneManager* g_uiSceneManager3230a00;

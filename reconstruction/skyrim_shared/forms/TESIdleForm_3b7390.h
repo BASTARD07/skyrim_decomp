@@ -1,5 +1,5 @@
 // Source exposure: mixed (the public FNV sibling decompilation; CrashLogger PDB names; community declarations; the pinned image listing).
-// Code origin: written from the pinned image listing with the cited sibling body at hand; the steps agree.
+// Code origin: written from the pinned image listing with the cited sibling body at hand; the sibling treats a missing parent and a missing list differently.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesidleform.cpp:187
 // TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -9,8 +9,8 @@
 // TESIdleForm::CreateChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESIdleForm_3b7e00.h
 // TESIdleManager::GetLooseIdleArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESIdleForm::parentIdle, TESIdleForm::previousIdle, TESIdleForm::childIdles: CRASHLOGGER_PDB(59818@2026.10.24)
-// IDLE_DATA, loopMin, loopMax, flags, replayDelay, kParent, conditions, kDeleted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kIdleMemoryContext, g_idleManager21a05f0, a_array, a_idle, IndexBehind, a_form, unk03: GUESS(low)
+// IDLE_DATA, loopMin, loopMax, flags, replayDelay, kParent, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kDeletedBit, kIdleMemoryContext, g_idleManager21a05f0, a_array, a_idle, IndexBehind, a_form, unk03: GUESS(low)
 // NiFormArray, TESForm, AutoMemContext: from gamebryo/nimain/NiFormArray.h, TESForm_262b20.h and bscore/AutoMemContext.h, labelled there
 #pragma once
 
@@ -43,14 +43,14 @@ class TESIdleForm : public TESForm
 {
 public:
     // The bit of the form flags that marks a deleted form.
-    static constexpr std::uint32_t kDeleted = 5;
+    static constexpr std::uint32_t kDeletedBit = 5;
 
     bool InitParents();  // compared: 0x3b7390
 
     NiFormArray* CreateChildArray();                // callee at 0x3b8240
     void         FixNextIdles(NiFormArray* a_array);  // callee at 0x3b74c0
 
-    bool IsDeleted() const { return (formFlags >> kDeleted) & 1; }
+    bool IsDeleted() const { return (formFlags >> kDeletedBit) & 1; }
 
     void*        conditions;    // 20
     IDLE_DATA    data;          // 28

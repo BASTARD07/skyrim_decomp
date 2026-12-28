@@ -7,7 +7,7 @@
 #include "Pathing_4dad80.h"
 
 // The world space and cell of a pathing cell, which is always one of the game's.
-static const PathingCellInfo& InfoOf(const BSTSmartPointer<BSPathingCell>& a_cell)
+inline const PathingCellInfo& InfoOf(const BSTSmartPointer<BSPathingCell>& a_cell)
 {
     return static_cast<const PathingCell*>(a_cell.get())->pathingCellInfo;
 }
