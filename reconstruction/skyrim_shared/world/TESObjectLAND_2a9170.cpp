@@ -37,7 +37,7 @@ bool TESObjectLAND::Load(TESFile* a_mod)
     if (a_mod->IsActive() || TESObjectCELL::GetLoadingTempData() || replace) {
         if (!IsDataLoaded()) {
             loadData = true;
-            AllocateLoadedData();
+            AllocateLoadedData();  // NOTE: original ignores the result.
         }
     }
 
@@ -62,6 +62,7 @@ bool TESObjectLAND::Load(TESFile* a_mod)
             std::uint32_t size = a_mod->GetChunkSize();
             void* buffer = MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(size, kScratchAlignment);
             a_mod->ReadData(buffer, size);
+            // NOTE: original tests loadedData only here; the other branches use it untested.
             if (ProcessMPCD(buffer, size, loadedData ? &loadedData->moppCode : nullptr)) {
                 data.flags |= kMoppLoaded;
             }
@@ -221,8 +222,8 @@ bool TESObjectLAND::Load(TESFile* a_mod)
                         if (a_mod->isBigEndian) {
                             records[k].Swap();
                         }
-                        // Opacities above 1 are percentages.
-                if (records[k].opacity > 1.0f) {
+                        // An opacity above 1 is taken as a percentage.
+                        if (records[k].opacity > 1.0f) {
                             records[k].opacity = records[k].opacity / 100.0f;
                         }
                         Function2aaf70(static_cast<std::uint8_t>(lastQuadrant), records[k].position, static_cast<std::uint16_t>(lastLayer), records[k].opacity);
