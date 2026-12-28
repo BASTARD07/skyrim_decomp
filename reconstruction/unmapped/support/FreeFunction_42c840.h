@@ -11,6 +11,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_millisecon
 
 struct Entry42c840
 {
+    ~Entry42c840();  // callee at 0x42b220
+
     std::uint64_t unk00;  // 00
     void*         unk08;  // 08, the part the release call receives
 };
@@ -32,4 +34,5 @@ static_assert(offsetof(Pool42c840, freeIndex) == 0x3000, "freeIndex offset");
 
 void Functioneb1100(void* a_str);
 
-void Function42c840(Pool42c840* a_this, Entry42c840* a_entry);
+// nothrow: the exception data of 0x42ab00, a caller, treats this call as one that cannot throw; the spelling is a guess
+__declspec(nothrow) void Function42c840(Pool42c840* a_this, Entry42c840* a_entry);

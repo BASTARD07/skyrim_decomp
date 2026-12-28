@@ -4,12 +4,13 @@
 // BSResource, EntryDB, EntryDBBase, EntryDBTraits, CArgs, DBTraits, Entry, Directory, FileID, IEntryDB: EXE_RTTI; the database classes with their bases and scopes as the type descriptors name them
 // LipSynchAnimDB, BSFaceGenDB, FG, TRI, BGSBtoDB, BGSBttDB, BGSBtrDB, BGSTerrainVisibilityDataDB, BShkbHkxDB, BSModelDB, BSTextureDB, ScaleformFile: EXE_RTTI
 // LipSynchAnim, CoordData, TriData, BGSDistantObjectBlock, BGSDistantTreeBlock, BGSTerrainChunk, BGSTerrainVisibilityData, DBData, FileData, NiNode, NiTexture, NiPointer, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: EXE_RTTI; the resource types in the same descriptors
-// OpaqueLoadArgs, OpaqueLoadArgs::unk00, ::unk08, OpaqueLoadArgsPool, ::entries, ::freeList, ::freeIndex, Count, a_args, LoadArgs, LoadArgsPool, kSizeBeforePool, Value, Release, a_pool: GUESS(low); the pools with a header of their own are used through it
-// Entry::FailLoad, oldArgs, expected, unk00, unk08, ctrl, args, next, kRefCountMask, kFailed: GUESS(low)
+// OpaqueLoadArgs, OpaqueLoadArgs::unk00, ::unk08, OpaqueLoadArgsPool, ::entries, ::freeList, ::freeIndex, Count, a_args, LoadArgs, LoadArgsPool, kReleaseQueues, Value, Release, a_pool: GUESS(low); the pools with a header of their own are used through it
+// Entry::FailLoad, oldArgs, expected, failed, unk00, unk08, ctrl, args, next, kRefCountMask, kFailed: GUESS(low)
 // EntryQueueLock, Acquire, state, EntryQueueList, EntryQueueBucket, EntryLink, EntryLink::next, QueuedEntry, TakeAll, Append, PopFront, a_first, a_end, a_entry, taken, first, end, lock, head, tail: GUESS(low)
 // EntryQueue, Merge, Advance, a_oldCount, a_newCount, left, index, target, buckets, current: GUESS(low)
 // EntryDBBase::ReleaseNextBucket: GUESS(low); the name follows EntryStore19ca40 and EntryBucketQueue_51f400
-// ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, bucket, entry, queue, argsPool, unk38, unk128, unkAfterPool: GUESS(low)
+// ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, FailReleases, bucket, entry, table, queue, releaseQueue, argsPool, unk38, unkBeforePool, unkAfterPool: GUESS(low)
+// EntryTable, slots, FreeTable, a_table, DirectoryTable, destroyer, unk30: GUESS(low)
 // a_milliseconds, Slot01, Slot02, Slot03, MergeQueues, Flush, a_all: GUESS(low); CrashLogger puts 0x42d0c0 and 0x42d210 under BarrierProjectile, but both are in vtables of the databases
 #pragma once
 
@@ -20,10 +21,12 @@
 #include "../bscore/BSTSingletonSDM.h"
 #include "../unmapped/support/FreeFunction_20b8d0.h"
 #include "../unmapped/support/FreeFunction_245d60.h"
+#include "../unmapped/support/FreeFunction_42c840.h"
 #include "../unmapped/support/FreeFunction_50e210.h"
 #include "../unmapped/support/FreeFunction_51eea0.h"
 #include "../unmapped/support/FreeFunction_bc7860.h"
 #include "../unmapped/support/FreeFunction_fd47d0.h"
+#include "../unmapped/support/OwnerMaps4297f0.h"
 #include "IEntryDB_ecddb0.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
@@ -78,7 +81,7 @@ namespace LipSynchAnimDB
         using Value = LipSynchAnim*;
         using LoadArgs = Entry245d60;
         using LoadArgsPool = Pool245d60;
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Function245d60(&a_pool, a_args); }
     };
@@ -94,12 +97,12 @@ namespace BSFaceGenDB
         struct DBTraits
         {
             using Value = BSTSmartPointer<CoordData, BSTSmartPointerIntrusiveRefCount>;
-            using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
-            using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x200>;
+            using LoadArgs = Entry42c840;
+            using LoadArgsPool = Pool42c840;
             static_assert(sizeof(LoadArgsPool) == 0x3008, "LoadArgsPool size");
-            static constexpr std::size_t kSizeBeforePool = 0x40;
+            static constexpr std::uint32_t kReleaseQueues = 2;
 
-            static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
+            static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Function42c840(&a_pool, a_args); }
         };
     }
 
@@ -113,7 +116,7 @@ namespace BSFaceGenDB
             using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
             using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x200>;
             static_assert(sizeof(LoadArgsPool) == 0x3008, "LoadArgsPool size");
-            static constexpr std::size_t kSizeBeforePool = 0x40;
+            static constexpr std::uint32_t kReleaseQueues = 2;
 
             static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
         };
@@ -128,7 +131,7 @@ namespace BGSBtoDB
         using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
         using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x400>;
         static_assert(sizeof(LoadArgsPool) == 0x6008, "LoadArgsPool size");
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
     };
@@ -141,7 +144,7 @@ namespace BGSBttDB
         using Value = BGSDistantTreeBlock*;
         using LoadArgs = Entry50e210;
         using LoadArgsPool = Pool50e210;
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Function50e210(&a_pool, a_args); }
     };
@@ -155,7 +158,7 @@ namespace BGSBtrDB
         using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
         using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x400>;
         static_assert(sizeof(LoadArgsPool) == 0x6008, "LoadArgsPool size");
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
     };
@@ -168,7 +171,7 @@ namespace BGSTerrainVisibilityDataDB
         using Value = BGSTerrainVisibilityData*;
         using LoadArgs = Entry51eea0;
         using LoadArgsPool = Pool51eea0;
-        static constexpr std::size_t kSizeBeforePool = 0x190;
+        static constexpr std::uint32_t kReleaseQueues = 16;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Function51eea0(&a_pool, a_args); }
     };
@@ -183,7 +186,7 @@ namespace BShkbHkxDB
         using Value = DBData*;
         using LoadArgs = Entrybc7860;
         using LoadArgsPool = Poolbc7860;
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Functionbc7860(&a_pool, a_args); }
     };
@@ -196,7 +199,7 @@ namespace BSModelDB
         using Value = NiPointer<NiNode>;
         using LoadArgs = Entry20b8d0;
         using LoadArgsPool = Pool20b8d0;
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Function20b8d0(&a_pool, a_args); }
     };
@@ -209,7 +212,7 @@ namespace BSTextureDB
         using Value = NiPointer<NiTexture>;
         using LoadArgs = Entryfd47d0;
         using LoadArgsPool = Poolfd47d0;
-        static constexpr std::size_t kSizeBeforePool = 0x310;
+        static constexpr std::uint32_t kReleaseQueues = 32;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Functionfd47d0(&a_pool, a_args); }
     };
@@ -225,7 +228,7 @@ namespace ScaleformFile
         using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
         using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x40>;
         static_assert(sizeof(LoadArgsPool) == 0x608, "LoadArgsPool size");
-        static constexpr std::size_t kSizeBeforePool = 0x40;
+        static constexpr std::uint32_t kReleaseQueues = 2;
 
         static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
     };
@@ -250,8 +253,9 @@ namespace BSResource
             long expected;
             do {
                 expected = current;
+                const long failed = (expected & kRefCountMask) | kFailed;
                 // other threads change the reference count
-                current = _InterlockedCompareExchange(&ctrl, (current & kRefCountMask) | kFailed, current);
+                current = _InterlockedCompareExchange(&ctrl, failed, expected);
             } while (current != expected);
         }
 
@@ -299,6 +303,8 @@ namespace BSResource
     class EntryQueueList
     {
     public:
+        ~EntryQueueList();  // callees at 0x42b050, 0x51e650 and 0xfd7570
+
         // Moves the whole list to the caller; tells whether there was one.
         bool TakeAll(QueuedEntry*& a_first, QueuedEntry**& a_end)
         {
@@ -361,8 +367,8 @@ namespace BSResource
     };
     using EntryQueueBucket = EntryQueueList<EntryLink>;
 
-    // Eight lists used in turn.
-    template <class QueuedEntry>
+    // Lists used in turn; Count is a power of two.
+    template <class QueuedEntry, std::uint32_t Count>
     class EntryQueue
     {
     public:
@@ -375,7 +381,7 @@ namespace BSResource
                 EntryQueueList<QueuedEntry>& target = buckets[index];
                 while (left) {
                     --left;
-                    index = (index + 1) & 7;
+                    index = (index + 1) & (Count - 1);
                     QueuedEntry*  first = nullptr;
                     QueuedEntry** end = nullptr;
                     if (buckets[index].TakeAll(first, end)) {
@@ -392,14 +398,28 @@ namespace BSResource
             do {
                 index = static_cast<std::uint32_t>(current);
                 // two threads must not take the same bucket
-            } while (_InterlockedCompareExchange(&current, (index + 1) & 7, index) != static_cast<long>(index));
+            } while (_InterlockedCompareExchange(&current, (index + 1) & (Count - 1), index) != static_cast<long>(index));
             return buckets[index];
         }
 
     private:
-        EntryQueueList<QueuedEntry> buckets[8];  // 00
+        EntryQueueList<QueuedEntry> buckets[Count];  // 00
         // volatile: other threads change it with the same locked instruction
-        volatile long                 current;  // C0
+        volatile long                 current;
+    };
+
+    void FreeTable(void* a_table);  // callee at 0xecf9a0
+
+    // The hash table of a database's entries.
+    template <class QueuedEntry>
+    class EntryTable
+    {
+    public:
+        ~EntryTable() { FreeTable(slots); }
+
+    private:
+        QueuedEntry** slots;     // 00
+        std::uint64_t unk08[3];  // 08
     };
 
     struct FileID;
@@ -407,6 +427,8 @@ namespace BSResource
     template <class Key, class Value>
     struct Directory
     {
+        ~Directory();  // callees at 0x51e180 and 0xfd7060
+
         std::uint64_t unk00[7];  // 00
     };
 
@@ -424,13 +446,36 @@ namespace BSResource
         using EntryDirectory = Directory<std::uint32_t, Directory<FileID, QueuedEntry>>;
     };
 
+    template <class DBTraits>
+    class EntryDB;
+
+    struct DirectoryTable : public OwnerMaps4297f0
+    {
+        ~DirectoryTable();  // callee at 0x42a470
+    };
+
+    // The directory of the head parts.
+    template <>
+    struct Directory<std::uint32_t, Directory<FileID, EntryDBTraits<BSFaceGenDB::FG::DBTraits, EntryDB<BSFaceGenDB::FG::DBTraits>>::QueuedEntry>>
+    {
+        ~Directory()
+        {
+            MapDestroyer4297f0 destroyer;
+            table.ClearEach(destroyer, false);
+        }
+
+        std::uint64_t  unk00;  // 00
+        DirectoryTable table;  // 08
+        std::uint64_t  unk30;  // 30
+    };
+
     template <class Traits>
     struct EntryDBBase :
         public Traits,                  // 00
         public Traits::EntryDirectory,  // 00
         public Traits::ResourceTraits   // 39
     {
-        ~EntryDBBase();  // callee, declared only
+        ~EntryDBBase();  // compared: 0x42ab00, 0x51e3a0 and 0xfd72c0, in EntryDBBase_42ab00.h
         void ReleaseNextBucket();
 
         // Fails every load that has not started.
@@ -445,11 +490,25 @@ namespace BSResource
             }
         }
 
-        std::uint64_t                                   unk38[5];  // 38
-        EntryQueue<typename Traits::QueuedEntry>        queue;     // 60
-        std::uint8_t                                    unk128[Traits::ResourceTraits::kSizeBeforePool];  // 128
-        typename Traits::ResourceTraits::LoadArgsPool   argsPool;
-        std::uint64_t                                   unkAfterPool;
+        // The same for the entries of the second queue.
+        void FailReleases()
+        {
+            for (std::uint32_t i = 0; i < Traits::ResourceTraits::kReleaseQueues; ++i) {
+                EntryQueueList<typename Traits::QueuedEntry>& bucket = releaseQueue.Advance();
+                typename Traits::QueuedEntry*                   entry = nullptr;
+                while (bucket.PopFront(entry)) {
+                    entry->template FailLoad<typename Traits::ResourceTraits>(argsPool);
+                }
+            }
+        }
+
+        std::uint64_t                                  unk38;  // 38
+        EntryTable<typename Traits::QueuedEntry>       table;  // 40
+        EntryQueue<typename Traits::QueuedEntry, 8>    queue;  // 60
+        EntryQueue<typename Traits::QueuedEntry, Traits::ResourceTraits::kReleaseQueues> releaseQueue;  // 128
+        std::uint64_t                                  unkBeforePool;
+        typename Traits::ResourceTraits::LoadArgsPool  argsPool;
+        std::uint64_t                                  unkAfterPool;
     };
 
     template <class DBTraits>
