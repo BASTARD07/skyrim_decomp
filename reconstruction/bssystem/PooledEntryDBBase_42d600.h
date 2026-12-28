@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_152e60.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_152e60.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers and CrashLogger PDB names, none taken).
 // Code origin: LoadArgsPool::Free is adapted, see Adapted bodies; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, argsPool, EntryT: GUESS(low) STANDIN
@@ -29,7 +29,7 @@ namespace BSResource
     };
     static_assert(sizeof(NamedLoadArgs) == 0x10, "NamedLoadArgs size");
 
-    // A request to load a block of the distant landscape; it holds two textures until the block is loaded.
+    // A request to load a block of the distant landscape, with two textures.
     struct BlockLoadArgs
     {
         std::uint64_t             unk00;      // 00

@@ -11,13 +11,14 @@
 // Adapted bodies: StreamBase::IncRef and StreamBase::DecRef, treated as adapted: shaped like the members of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp:37 to 55 (MIT). Changes: the interlocked intrinsic in place of the atomic reference, and IncRef returns nothing.
 // StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
-// kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask, kUpdating, kLocked, kReleaseQueues, unk128: GUESS(low) STANDIN; the meaning of each state is inferred from its use
+// kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask, kUpdating, kLocked, kReleaseQueues: GUESS(low) STANDIN; the meaning of each state is inferred from its use
 // ptr, held, old, object, stored, previous, expected, desired, current, found, searched, slot, entry, mask, index, remaining: GUESS(low) STANDIN
-// CASCtrl: SYMBOLS(tesv-2013-map); a member of BSResource::EntryDBBase there
+// CASCtrl: SYMBOLS(tesv-2013-map); the map has it in BSResource::EntryDBBase, that it is a member of Entry here is a guess
+// EntryQueue, uiLock, pHead, ppTail, EntryQueueRing, Count, queues, uiTurn, loadQueues, releaseQueues: GUESS(low) STANDIN; the names the merged EntryDB_242720.h and EntryDB_246390.h give them
 // T, Traits, a_new, a_old, a_other, a_object, a_target, a_value, a_previous, a_name, a_size, a_table, a_tableSize, a_tombstone, a_entry, a_location, a_stream, a_state, a_begun, a_path, a_create: GUESS(low) STANDIN
 // Traits20b450, Traits245760, Traits42b810, Traits42bbb0, Traits5074e0, Traits50db50, Traits512f80, Traits51e8a0, Traitsbc70d0, Traitsfd4430, Traits11758a0: GUESS(low) STANDIN; one tag per instance, named by the address of its FindOrCreate
 // StreamBase::unk0C, EntryDBBase::unk00: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// LocationCursor::unk00, EntryDBBase::unk60: GUESS(low)
+// LocationCursor::unk00: GUESS(low)
 // entry, locations, location, state: GUESS(low) STANDIN; the locals of Acquire
 // The queue side of Entry, EntryDBBase and StreamBase is in EntryDB_246390.h, which also declares BSTSmartPointer with two parameters, as the run-time type information spells it; both are partial views that no unit uses together.
 #pragma once
@@ -170,6 +171,7 @@ namespace BSResource
     using StreamPtr = BSTSmartPointer<Stream>;
 
     // Puts a_value in a_target and the object it held in a_previous; false when another thread changed a_target meanwhile.
+    // a_value is a reference because it is read again after the exchange: a caller may pass the pointer of a_target itself.
     template <class T>
     bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
     {
@@ -421,6 +423,24 @@ namespace BSResource
     };
     static_assert(sizeof(LockedLocationCursor) == 0xC0, "LockedLocationCursor size");
 
+    // A list of entries behind a lock word.
+    template <class EntryT>
+    struct EntryQueue
+    {
+        std::uint32_t uiLock;  // 00
+        EntryT*       pHead;   // 08
+        EntryT**      ppTail;  // 10
+    };
+    static_assert(sizeof(EntryQueue<void>) == 0x18, "EntryQueue size");
+
+    // Queues used in turn, so that threads seldom wait for the same lock.
+    template <class EntryT, std::uint32_t Count>
+    struct EntryQueueRing
+    {
+        EntryQueue<EntryT> queues[Count];  // 00
+        std::uint32_t      uiTurn;
+    };
+
     // How many release queues a database has.
     template <class Traits>
     constexpr std::uint32_t kReleaseQueues = 2;
@@ -438,11 +458,11 @@ namespace BSResource
         // Gives the entry of a file; false when there is no such file.
         bool Acquire(const ID& a_name, Entry<Traits>*& a_entry, bool a_create);
 
-        std::uint8_t        unk00[0x40];                                // 00
-        REntryCache<Traits> cache;                                      // 40
-        std::uint8_t        unk60[0xC8];                                // 60
-        std::uint8_t        unk128[0x18 * kReleaseQueues<Traits> + 8];  // 128, the release queues
-        Location*           rootLocation;                               // 160 behind two queues
+        std::uint8_t                                          unk00[0x40];    // 000
+        REntryCache<Traits>                                   cache;          // 040
+        EntryQueueRing<Entry<Traits>, 8>                      loadQueues;     // 060
+        EntryQueueRing<Entry<Traits>, kReleaseQueues<Traits>> releaseQueues;  // 128
+        Location*                                             rootLocation;   // 160 with two release queues, 430 with 32
     };
 
     // Gives the entry of a file, made when it is new and the file exists; a_create makes it without looking for the file.
