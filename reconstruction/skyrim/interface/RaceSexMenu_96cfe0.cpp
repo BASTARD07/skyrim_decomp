@@ -1,10 +1,12 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the sources the included headers name).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the class names of CommonLibSSE-NG come with the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x96cfe0 RaceSexMenu::Function96cfe0
+// CI hash: 0x96cfe0 ?Function96cfe0@RaceSexMenu@@QEAAXXZ
 // Adapted bodies: none.
-#include "skyrim/interface/RaceSexMenu_96cfe0.h"
+// limited, args: GUESS(low)
+#include "RaceSexMenu_96cfe0.h"
 
 // Tells the movie whether the menu is limited, then sends it the list of slider categories: a name and a tab bit for each.
 void RaceSexMenu::Function96cfe0()
