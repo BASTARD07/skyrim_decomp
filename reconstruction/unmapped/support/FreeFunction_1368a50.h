@@ -5,6 +5,8 @@
 // g_path1af8258, g_name1af83e8: GUESS(low); texts of the image, named by address
 // collectionIds, authorName, authorId, categories: GUESS(low); from the query names
 // ContentFilters13d22f0, AppendList, AppendOptionalText, AppendCategories: declared and labelled in ContentFilters13d22f0.h
+// url, AddString, a_category, a_path: GUESS(low)
+// bnet::Url, QueryArray1406210, AddText, RangeList, count, OptionalText1334f00, InlineText1334f00, Category135f330, name, AppendArray, g_name1ae0c78, g_name1aed630, g_name1af8240, g_separator1b0fde6: declared and labelled in ContentFilters13d22f0.h and the headers it includes
 #pragma once
 
 #include "ContentFilters13d22f0.h"

@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's units for 0x549d10 and 0x555f30; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10.
+// Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10; MIT because the included headers carry CommonLibSSE-NG declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations through the included headers, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none

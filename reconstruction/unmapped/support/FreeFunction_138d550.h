@@ -4,6 +4,8 @@
 // OptionalNumber_138d550, value00, active08, a_value, Job_138d550, Function138d550, a_number: GUESS(low)
 // context40, firstText48, secondText90, portD8, numberE0, payloadF0, shared310, queue320, callback328: GUESS(low); as in FreeFunction_138d3c0.h
 // ByteSpan_138d3c0, SharedTarget_138d3c0, CallbackSource_138d3c0, CallbackTarget_138d3c0, JobBase_138d3c0, SecondBase_138d3c0, Text48_138d3c0, PayloadF0_138d3c0: from FreeFunction_138d3c0.h, labelled there
+// a_context, a_firstText, a_secondText, a_port, a_span, a_shared, a_queue, a_callback, memory: GUESS(low); as in FreeFunction_138d3c0.h
+// requestId08, requestId78, data, size, Clone, Get, load, acquire, g_allocator3356368, bnet::UniquePtr: declared and labelled in FreeFunction_138d3c0.h and the headers it includes
 #pragma once
 
 #include "FreeFunction_138d3c0.h"
