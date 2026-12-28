@@ -8,7 +8,7 @@
 // AddCompileIndexTo, LookupFormByID, a_formID, a_file: GUESS(low); the names merged units give these functions
 // ThreadScrapHeap, Instance, GetScrapHeap, a_index: STANDIN GUESS(low); as in bshavok/bhkSerializable_10828c0.h
 // GetSound, a_id: GUESS(low)
-// EffectSettingData::Load, EffectSetting::SetFlagBit6, a_on: GUESS(low)
+// EffectSettingData::Load, EffectSetting::SetFlagBit6, a_on, ReadFormID: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -64,6 +64,15 @@ public:
     TESBoundObject* menuDispObject;  // 08
 };
 static_assert(sizeof(BGSMenuDisplayObject) == 0x10, "BGSMenuDisplayObject size");
+
+// Reads the ID of a form from the current subrecord and puts its bytes in the machine's order.
+inline void ReadFormID(TESFile& a_file, std::uint32_t& a_formID)
+{
+    a_file.ReadData(&a_formID, sizeof(a_formID));
+    if (a_file.isBigEndian) {
+        ByteOrder::Swap(a_formID);
+    }
+}
 
 // What a magic effect does and how it looks and sounds.
 class EffectSetting :

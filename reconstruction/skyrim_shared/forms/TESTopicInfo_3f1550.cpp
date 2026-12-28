@@ -78,29 +78,14 @@ bool TESTopicInfo::Load(TESFile* a_mod)
         case kDATA:
         {
             OldInfoData oldData;
-            // NOTE: the numbers have no value yet when a short chunk turns them around here, as in the image; see ENAM below.
-            if (a_mod->isBigEndian && a_mod->GetChunkSize() < sizeof(oldData)) {
-                oldData.SwapBytes();
-            }
-            const bool read = a_mod->ReadData(&oldData, sizeof(oldData));
-            if (a_mod->isBigEndian) {
-                oldData.SwapBytes();
-            }
-            if (read) {
+            if (ReadNumbers(*a_mod, oldData)) {
                 data.flags = oldData.flags;
                 data.timeUntilReset = static_cast<std::uint16_t>(oldData.resetDays * kResetUnitsPerDay);
             }
             break;
         }
         case kENAM:
-            // NOTE: what a short chunk leaves out keeps its value, because the second swap undoes the first one.
-            if (a_mod->isBigEndian && a_mod->GetChunkSize() < sizeof(data)) {
-                data.SwapBytes();
-            }
-            a_mod->ReadData(&data, sizeof(data));
-            if (a_mod->isBigEndian) {
-                data.SwapBytes();
-            }
+            ReadNumbers(*a_mod, data);
             break;
         case kANAM:
         {

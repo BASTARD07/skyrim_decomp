@@ -27,7 +27,7 @@ constexpr std::uint32_t kOldReverbSendPct = 50u << 24;
 constexpr std::uint32_t kReverbSendPctMask = 0xFF000000;
 
 // Reads the sound output subrecords: editor ID, scripts, bounds, the flags and the reverb share, the type, the attenuation
-// and the share of each speaker, the last two also in an older form.
+// and the share of each speaker. The flags and the speaker shares also have an older form.
 bool BGSSoundOutput::Load(TESFile* a_mod)
 {
     DynamicAttenuationCharacteristics values;

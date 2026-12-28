@@ -8,7 +8,7 @@
 // InfoList, InfoListMap, g_infoLists209df38: GUESS(low); as in the merged skyrim_shared/dialogue/TESTopicInfo_3f2f20.h
 // AddCompileIndexTo, a_formID, a_file: GUESS(low); as merged units declare it
 // InfoText, text, InfoText::InfoText, InfoText::~InfoText, InfoText::LoadLocalizedString, InfoTextMap, SetAt, a_info, a_text, a_previous, g_infoTexts209deb0: STANDIN GUESS(low); a text of its own for a topic info
-// OldInfoData, unk00, resetDays, SwapBytes: GUESS(low); the layout older files use
+// OldInfoData, unk00, resetDays, SwapBytes, ReadNumbers, a_file, a_numbers, isRead: GUESS(low); the layout older files use, and how both layouts are read
 // IsDeleted, kDeletedBit, GetLinkedInfos, AddLinkedInfo, SetSpeaker, SetSoundOutput, SetWalkAwayTopic, a_speaker, a_output, a_topic, list, stored, previous: GUESS(low)
 // TESTopic::AddInfo, a_previousID, g_loadingTopic: GUESS(low); the function lies among those of TESTopic
 // a_mod: GUESS(low)
@@ -104,6 +104,22 @@ struct OldInfoData
 static_assert(sizeof(OldInfoData) == 0x8, "OldInfoData size");
 
 // One answer of a dialogue topic.
+// Reads numbers from the current subrecord and puts their bytes in the machine's order. A subrecord that is too short
+// leaves the last numbers as they were: they are turned around before as well, so that the second time undoes the first.
+// Returns whether the numbers were read.
+template <class T>
+inline bool ReadNumbers(TESFile& a_file, T& a_numbers)
+{
+    if (a_file.isBigEndian && a_file.GetChunkSize() < sizeof(a_numbers)) {
+        a_numbers.SwapBytes();
+    }
+    const bool isRead = a_file.ReadData(&a_numbers, sizeof(a_numbers));
+    if (a_file.isBigEndian) {
+        a_numbers.SwapBytes();
+    }
+    return isRead;
+}
+
 class TESTopicInfo : public TESForm
 {
 public:

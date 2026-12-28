@@ -81,7 +81,8 @@ bool EffectSetting::Load(TESFile* a_mod)
         case kDATA:
             std::memset(&data, 0, sizeof(data));
             data.Load(a_mod);
-            // Files of older form versions lack the later values.
+            // Files of older form versions lack some values.
+            // NOTE: only the values of the first range that fits are reset, not those that came later as well.
             if (a_mod->formVersion < 16) {
                 data.taperDuration = 0.0F;
                 data.secondAVWeight = 0.0F;
@@ -114,11 +115,8 @@ bool EffectSetting::Load(TESFile* a_mod)
         case kESCE:
         {
             std::uint32_t formID;
-            a_mod->ReadData(&formID, sizeof(formID));
-            if (a_mod->isBigEndian) {
-                ByteOrder::Swap(formID);
-            }
-            // NOTE: this turns the id back; presumably reading an id already turns it around, and the loader does so once more.
+            ReadFormID(*a_mod, formID);
+            // NOTE: the bytes of the ID are in order by now, so this turns them back.
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
