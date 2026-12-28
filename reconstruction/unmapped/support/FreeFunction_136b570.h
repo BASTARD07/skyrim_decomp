@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its strings; the included unmapped/support/FreeFunction_1351950.h and unmapped/support/FreeFunction_13d2940.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; the included unmapped/support/FreeFunction_1351950.h and unmapped/support/FreeFunction_13d2940.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function136b570, RequestData_136b570, fileName, slotName, platforms, noteId, contentLength, partCount, type, g_keyContentId_136b570, g_keyContentLength_136b570, g_keyFileName_136b570, g_keyPartCount_136b570, g_keyType_136b570, g_keyNoteId_136b570, g_keySlotName_136b570, a_owner, a_contentId, a_data: GUESS(low)
