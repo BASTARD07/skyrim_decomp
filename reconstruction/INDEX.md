@@ -72773,6 +72773,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/ASGCReleasedbe290` | `Functiondbe1d0` (GUESS) | `sse-steam-1-7-104` / `0xdbe1d0` / 191 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbe1d0.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCReleasedbe290` | `Functiondbe290` (GUESS) | `sse-steam-1-7-104` / `0xdbe290` / 263 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbe290.json` | matched | full | - |
 | `thirdparty/scaleform/ASGCScandbe3a0` | `Functiondbe3a0` (GUESS) | `sse-steam-1-7-104` / `0xdbe3a0` / 225 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbe3a0.json` | matched | full | - |
+| `thirdparty/scaleform/GASKeyCtorFunction_dbe490` | `Functiondbe490` (GUESS) | `sse-steam-1-7-104` / `0xdbe490` / 2265 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdbe490.json` | matched | full | - |
 | `thirdparty/scaleform/GASPrototype_dbed70` | `Functiondbed70` (GUESS) | `sse-steam-1-7-104` / `0xdbed70` / 359 | `msvc-19.16.27054-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xdbed70.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dbeee0` | `Functiondbeee0` (GUESS) | `sse-steam-1-7-104` / `0xdbeee0` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbeee0.json` | matched | full | - |
 | `unmapped/support/Objdbeef0` | `Functiondbeef0` (GUESS) | `sse-steam-1-7-104` / `0xdbeef0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbeef0.json` | matched | full | - |
