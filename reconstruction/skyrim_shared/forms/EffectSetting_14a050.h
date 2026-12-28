@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers, bshavok/bhkSerializable_10828c0.h, skyrim_shared/magic/EffectSetting_14a630.h and skyrim_shared/magic/EffectSetting_14b570.cpp; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol file; merged units of this project: the included headers, bshavok/bhkSerializable_10828c0.h, skyrim_shared/magic/EffectSetting_14a630.h and skyrim_shared/magic/EffectSetting_14b570.cpp; the pinned image listing).
 // Code origin: declarations and small inline members; GetSound is adapted from the merged unit named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: EffectSetting::GetSound, from skyrim_shared/magic/EffectSetting_14b570.cpp
