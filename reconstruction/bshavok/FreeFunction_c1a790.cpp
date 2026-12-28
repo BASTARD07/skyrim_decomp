@@ -36,12 +36,6 @@ inline SolverVector Abs(const SolverVector& a_vector)
     return MakeVector(_mm_and_ps(a_vector.quad, g_absolute17f3db0));  // clears the sign bits
 }
 
-// Writes a finished vector back.
-inline void Store(SolverVector& a_to, const SolverVector a_from)
-{
-    a_to.quad = a_from.quad;
-}
-
 // Resets a body whose velocity is no longer a sensible number, and slows down or stops one that hardly moves.
 // forced inline: hot path: runs for every body in every solver step
 __forceinline void SettleAccumulator(SolverAccumulator& a_accumulator, const hkpSolverInfo& a_info)
@@ -53,7 +47,8 @@ __forceinline void SettleAccumulator(SolverAccumulator& a_accumulator, const hkp
     const SolverVector angular = Abs(a_accumulator.angularVelocity);
     const SolverVector speed = SolverReal(record.linearSpeedWeight) * linear + SolverReal(record.angularSpeedWeight) * angular;
 
-    // A velocity that is not a number differs from itself.
+    // A velocity that is not a number differs from itself. Quirk of the original: such a body is not stopped, it gets
+    // a velocity of one along x.
     const SolverMask valid = (linear < g_speedLimit1a10060) & (angular < g_speedLimit1a10060) &
                              (a_accumulator.linearVelocity == a_accumulator.linearVelocity) &
                              (a_accumulator.angularVelocity == a_accumulator.angularVelocity);
@@ -78,8 +73,8 @@ __forceinline void SettleAccumulator(SolverAccumulator& a_accumulator, const hkp
     }
 }
 
-// Adds what this step changed to the sums. Between steps the velocity is prepared for the next one, after the last
-// step the sums are scaled to velocities instead.
+// Adds the body's velocity to the sums. Between steps the stored velocity has the sums added to it, so they are taken
+// off first. After the last step the velocity is stored alone and the sums are scaled instead.
 // forced inline: as above
 __forceinline void IntegrateAccumulator(SolverAccumulator& a_accumulator, const hkpSolverInfo& a_info, const SolverVector& a_gravity,
     bool a_isLastStep, const SolverReal& a_sumScale)
@@ -104,11 +99,11 @@ __forceinline void IntegrateAccumulator(SolverAccumulator& a_accumulator, const 
         a_accumulator.sums.linear.Mul(a_sumScale);
         a_accumulator.sums.angular.Mul(a_sumScale);
     }
-    Store(a_accumulator.linearVelocity, linear);
-    Store(a_accumulator.angularVelocity, angular);
+    linear.Store(&a_accumulator.linearVelocity);
+    angular.Store(&a_accumulator.angularVelocity);
 }
 
-// Ends one solver step for a range of accumulators and tells whether it was the last step.
+// Ends one solver step for a range of accumulators. The flag tells whether it was the last step; the result is always 1.
 int IntegrateAccumulators(const hkpSolverInfo& a_info, int a_step, SolverAccumulator* a_accumulator, SolverAccumulator* a_end,
     bool* a_isLastStep)
 {
@@ -147,7 +142,7 @@ int IntegrateAccumulators(const hkpSolverInfo& a_info, int a_step, SolverAccumul
             // fall through
 
         case kKeyframed:
-            IntegrateAccumulator(*a_accumulator, a_info, g_noGravity19ba670, isLastStep, sumScale);
+            IntegrateAccumulator(*a_accumulator, a_info, g_zero19ba670, isLastStep, sumScale);
             a_accumulator++;
             break;
 
@@ -156,6 +151,7 @@ int IntegrateAccumulators(const hkpSolverInfo& a_info, int a_step, SolverAccumul
             break;
 
         default:
+            // Quirk of the original: an unknown type is never passed over, so the loop would not end.
             break;
         }
     }

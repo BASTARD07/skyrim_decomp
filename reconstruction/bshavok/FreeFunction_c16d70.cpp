@@ -33,6 +33,7 @@ inline void Transpose(SolverVector& a_first, SolverVector& a_second, SolverVecto
 }
 
 // Builds a vector from four numbers: they become the rows of a matrix, and its first column is the result.
+// The first three are fresh values and come in registers, the last is a constant the caller keeps.
 inline SolverVector SetComponents(const SolverReal a_x, const SolverReal a_y, const SolverReal a_z, const SolverReal& a_w)
 {
     SolverVector x = MakeVector(a_x.quad);
@@ -97,7 +98,7 @@ __forceinline void SetFromAxes(SolverVector& a_quaternion, const RotationAxes& a
     const SolverVector& columnZ = a_axes.GetColumn(2);
 
     SolverReal zero;
-    zero.quad = g_zero19ba670;
+    zero.quad = g_zero19ba670.quad;
     SolverReal one;
     one.quad = g_ones19ba680;
     const SolverReal x = columnX.GetX();
@@ -113,7 +114,7 @@ __forceinline void SetFromAxes(SolverVector& a_quaternion, const RotationAxes& a
 
     // The sums and differences of the mirrored elements give the products of two components.
     const SolverVector upper = SetComponents(columnY.GetZ(), columnZ.GetX(), columnX.GetY(), zero);
-    const SolverReal   trace = squares.GetW();
+    const SolverReal   onePlusTrace = squares.GetW();
     const SolverVector lower = SetComponents(columnZ.GetY(), columnX.GetZ(), columnY.GetX(), zero);
     SolverVector       fromW = upper - lower;
     const SolverVector sum = upper + lower;
@@ -135,10 +136,12 @@ __forceinline void SetFromAxes(SolverVector& a_quaternion, const RotationAxes& a
     fromW.Mul(scale.GetW());
 
     // With a positive trace the real part is large enough, else the largest diagonal element decides.
+    // Quirk of the original: with three equal elements none is the largest, so the real part is used even for a half
+    // turn about the diagonal, where it is zero.
     const SolverMask yBelowX = y < x;
     const SolverMask zBelowY = z < y;
     const SolverMask xBelowZ = x < z;
-    const SolverMask smallTrace = trace <= one;
+    const SolverMask smallTrace = onePlusTrace <= one;
     const SolverMask useX = AndNot(smallTrace & yBelowX, xBelowZ);
     const SolverMask useY = AndNot(smallTrace & zBelowY, yBelowX);
     const SolverMask useZ = AndNot(smallTrace & xBelowZ, zBelowY);

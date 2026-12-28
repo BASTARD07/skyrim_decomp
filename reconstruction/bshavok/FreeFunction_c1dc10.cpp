@@ -26,8 +26,8 @@ inline SolverAccumulator& GetAccumulator(SolverAccumulator* a_accumulators, std:
     return *reinterpret_cast<SolverAccumulator*>(reinterpret_cast<std::uint8_t*>(a_accumulators) + a_distance);
 }
 
-// How much the velocity of a link has to change: the correction of its error, less the damped part of the velocity
-// gained in this step and the stabilised part of the sum over the earlier steps.
+// How much the velocity of a link has to change: the correction of its error, less the damped velocity and the
+// stabilised sum over the earlier steps. The stored velocities include the sums, so these are taken off first.
 // forced inline: hot path: runs for every link in every solver step
 __forceinline SolverReal GetVelocityError(const ChainLink& a_link, const SolverAccumulator& a_bodyA, const SolverAccumulator& a_bodyB,
     float a_tau, float a_damping, const hkpSolverInfo& a_info)
@@ -41,14 +41,14 @@ __forceinline SolverReal GetVelocityError(const ChainLink& a_link, const SolverA
     SolverVector summedB = a_bodyB.sums.angular;
     summedB.Mul(angularB);
     const SolverVector linearSum = linearSumA - a_bodyB.sums.linear;
-    SolverVector       gainedLinear = a_link.linear;
-    gainedLinear.Mul((a_bodyA.linearVelocity - linearSumA) - (a_bodyB.linearVelocity - a_bodyB.sums.linear));
-    SolverVector gainedB = a_bodyB.angularVelocity - a_bodyB.sums.angular;
-    gainedB.Mul(angularB);
+    SolverVector       currentLinear = a_link.linear;
+    currentLinear.Mul((a_bodyA.linearVelocity - linearSumA) - (a_bodyB.linearVelocity - a_bodyB.sums.linear));
+    SolverVector currentB = a_bodyB.angularVelocity - a_bodyB.sums.angular;
+    currentB.Mul(angularB);
 
-    const SolverVector gained = gainedLinear + (a_link.angularA * (a_bodyA.angularVelocity - angularSumA) + gainedB);
+    const SolverVector current = currentLinear + (a_link.angularA * (a_bodyA.angularVelocity - angularSumA) + currentB);
     const SolverVector summed = (a_link.angularA * angularSumA + summedB) + a_link.linear * linearSum;
-    const SolverVector velocity = gained * damping + stabilisation * summed;
+    const SolverVector velocity = current * damping + stabilisation * summed;
     return SolverReal(a_link.linear.quad.m128_f32[3] * a_tau - SumComponents(velocity).GetFloat());
 }
 
