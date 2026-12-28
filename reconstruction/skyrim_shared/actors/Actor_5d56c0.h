@@ -4,7 +4,7 @@
 // TESSwitchRaceCompleteEvent, TESSwitchRaceCompleteEvent::subject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: from skyrim/magic/ActorMagicCaster_5bfdd0.h, labelled there
 // BSTEventSource, GetScriptEventSourceHolder, ScriptEventSourceHolder, SendEvent: from skyrim/magic/ActorMagicCaster_5bfdd0.h, labelled there
-// Actor::SendSwitchRaceComplete5d56c0, SendSwitchRaceComplete, switchRaceEventPending, unkC0, unk27BHigh, a_object: GUESS(low)
+// Actor::SendSwitchRaceComplete5d56c0, SendSwitchRaceComplete, switchRaceEventPending, a_object: GUESS(low)
 // TESObjectREFR_Events, holder, event, reference: GUESS(low)
 #pragma once
 
