@@ -8,7 +8,7 @@
 #include "hkpAllRayHitCollector_6b9ee0.h"
 
 // Builds an empty collector with its eight in-place hits set to their defaults.
-hkpAllRayHitCollector::hkpAllRayHitCollector()
+hkpAllRayHitCollector::hkpAllRayHitCollector() noexcept
 {
     reset();
 }
