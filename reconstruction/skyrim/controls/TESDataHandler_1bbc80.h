@@ -1,14 +1,13 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; the public Fallout 4 sibling decompilation; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/actors/PlayerCharacter_741350.h, skyrim_shared/world/FlagWord.h, skyrim_shared/world/TESWorldSpace_1bbc80.h).
 // Code origin: adapted from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_2_o2.cpp:213 resembles TESObjectLAND::GetCellCoordinates (found by the origin check after drafting; CC0-1.0)
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::parentCell, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::GetCellCoordinates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
+// TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad: from skyrim_shared/world/TESObjectLAND_2aa440.h, labelled there
 // TESObjectLAND::Function2aa440, TESObjectLAND::StoreNeighborLand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the bodies, which stand in TESObjectLAND_2aa440.cpp and .h; the number in the name is the address
-// TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad, LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
-// a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index, a_load, a_refresh, a_x, a_y, unk0000, unk38: GUESS(low)
+// LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
+// a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index, a_load, a_refresh, a_x, a_y, unk0000, unk20, unk38: GUESS(low)
 // ProcessLists, ProcessLists::RemoveTempEffectsForCell, GrassManager, GrassManager::RemoveCellGrass: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::IsDeleted, TESObjectCELL::kDeleted, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -75,11 +74,11 @@ public:
     void Function2aa440(TESObjectLAND** a_lands, bool a_forceLoad, bool* a_loaded);
 
     // The place of the land in the world: from the loaded data, or else from the parent cell.
-    inline void GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const;
+    void GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const;
     // The world of the parent cell; an interior cell has none.
-    inline TESWorldSpace* GetWorldSpace() const;
+    TESWorldSpace* GetWorldSpace() const;
     // Whether the data has to be loaded now: it is missing and the caller forces it.
-    bool NeedsLoad(bool a_forceLoad) const { return !loadedData && a_forceLoad; }
+    bool NeedsLoad(bool a_forceLoad) const;
     // Stores the land of one of the eight cells around this one; defined in skyrim_shared/world/TESObjectLAND_2aa440.h.
     template <std::uint32_t Index>
     void StoreNeighborLand(const std::int32_t& a_cellX, const std::int32_t& a_cellY, TESObjectLAND** a_lands, bool a_forceLoad, bool* a_loaded) const;
@@ -136,24 +135,6 @@ static_assert(offsetof(TESObjectCELL, unkD8) == 0xD8, "TESObjectCELL::unkD8 offs
 static_assert(offsetof(TESObjectCELL, waterObjects) == 0xF0, "TESObjectCELL::waterObjects offset");
 static_assert(offsetof(TESObjectCELL, unk108) == 0x108, "TESObjectCELL::unk108 offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
-
-inline void TESObjectLAND::GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const
-{
-    if (loadedData) {
-        a_x = loadedData->cellX;
-        a_y = loadedData->cellY;
-    } else if (parentCell) {
-        parentCell->GetCoordinates(a_x, a_y);
-    } else {
-        a_x = 0;
-        a_y = 0;
-    }
-}
-
-inline TESWorldSpace* TESObjectLAND::GetWorldSpace() const
-{
-    return (parentCell && !(parentCell->cellFlags & TESObjectCELL::kIsInteriorCell)) ? parentCell->worldSpace : nullptr;
-}
 
 class ProcessLists
 {

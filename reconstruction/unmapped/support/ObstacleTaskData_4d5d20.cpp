@@ -14,7 +14,7 @@
 // Applies the queued obstacle changes to a new copy of the mesh and hands the task back.
 void ObstacleTaskData_4d5d20::Process()
 {
-    AutoMemContext kContext(0x4f);
+    AutoMemContext kContext(0x4f);  // 0x4f is a memory context number; which one is unknown
     if (pInfo->GetNavMesh(spSrcMesh)) {
         spNewNavMesh.reset(new NavMesh());
         {

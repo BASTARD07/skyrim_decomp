@@ -1,7 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; skyrim/controls/TESDataHandler.h and skyrim/controls/TESDataHandler_1bbc80.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation and written from the pinned image listing.
-// TESObjectLAND, TESObjectCELL, GetLand, LoadLand, loadedData, NeedsLoad, StoreNeighborLand, GetCellCoordinates, GetWorldSpace, kIsInteriorCell, worldSpace, a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index: from skyrim/controls/TESDataHandler_1bbc80.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_2_o2.cpp:213 resembles TESObjectLAND::GetCellCoordinates (found by the origin check after drafting; CC0-1.0)
+// TESObjectLAND::GetCellCoordinates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
+// TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad: GUESS(low)
+// TESObjectLAND, TESObjectCELL, GetLand, LoadLand, loadedData, StoreNeighborLand, kIsInteriorCell, worldSpace, a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index: from skyrim/controls/TESDataHandler_1bbc80.h, labelled there
 // TESDataHandler, dataHandler, CreateCellAt: from skyrim/controls/TESDataHandler.h, labelled there
 // LandOffset_2aa440, LandOffset_2aa440::x, LandOffset_2aa440::y, kNeighborOffsets_2aa440, offset, cell, cellX, cellY: GUESS(low)
 #pragma once
@@ -24,6 +27,29 @@ constexpr LandOffset_2aa440 kNeighborOffsets_2aa440[8] = {
     { -1, 0 }, { 1, 0 },
     { -1, -1 }, { 0, -1 }, { 1, -1 }
 };
+
+inline void TESObjectLAND::GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const
+{
+    if (loadedData) {
+        a_x = loadedData->cellX;
+        a_y = loadedData->cellY;
+    } else if (parentCell) {
+        parentCell->GetCoordinates(a_x, a_y);
+    } else {
+        a_x = 0;
+        a_y = 0;
+    }
+}
+
+inline TESWorldSpace* TESObjectLAND::GetWorldSpace() const
+{
+    return (parentCell && !(parentCell->cellFlags & TESObjectCELL::kIsInteriorCell)) ? parentCell->worldSpace : nullptr;
+}
+
+inline bool TESObjectLAND::NeedsLoad(bool a_forceLoad) const
+{
+    return !loadedData && a_forceLoad;
+}
 
 // Stores the land of one neighbour. It is null when the cell is not there, or when its land has no data and the caller does not
 // force the loading or keeps no list of the lands that were loaded. The step is written out for each neighbour, as the cited sibling

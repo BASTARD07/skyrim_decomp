@@ -7,6 +7,9 @@
 // pInfo, unk00, unk08, uiUnknown10: GUESS(low)
 // GetNavMesh, MakePathingDoor, AddProcessedTask, a_mesh, auiDoorID, apTask, aLeft, aRight, apCompare, apArray, arItems, aiFirst, aiLast, uiSize, kContext, pSrcMesh, spmesh, i, spdoor: GUESS(low)
 // BSNavmeshInfo_4d5d20, Pathing_4d5d20, NavMeshObstacleManager_4d5d20: STANDIN GUESS(low); partial views of the classes of those names
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_6_f4.cpp:164 resembles NavMesh::operator new (found by the origin check after drafting; CC0-1.0)
+// NavMesh::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // NavMesh, BSNavmesh, CopyNavMeshDataTo, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, NavMeshCuts_4d5d20, ObstacleOwner_4d5d20, BSNavmeshObstacleData, ObstacleDataPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
 // BSPathingDoor: from skyrim_shared/pathfinding/PathingDoor_4e1950.h, labelled there
 // BSTSmartPointer: from bsscript/Actor_6c5220.h, labelled there
@@ -17,9 +20,16 @@
 #include <cstdint>
 
 #include "bscore/BSTArray_ce0a20.h"
+#include "bscore/MemoryManager.h"
 #include "bsscript/Actor_6c5220.h"
 #include "skyrim_shared/pathfinding/NavMesh_4bc2b0.h"
 #include "skyrim_shared/pathfinding/PathingDoor_4e1950.h"
+
+// The engine heap.
+inline void* NavMesh::operator new(std::size_t a_size)
+{
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
 
 // What an obstacle belongs to, up to its number.
 struct ObstacleOwner_4d5d20
