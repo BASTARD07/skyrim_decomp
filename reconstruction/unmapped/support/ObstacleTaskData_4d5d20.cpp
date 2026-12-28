@@ -47,14 +47,14 @@ void ObstacleTaskData_4d5d20::Process()
                     }
                     break;
                 case 0x40:
-                    if (spNewNavMesh->RemoveClosedDoor(reinterpret_cast<const ObstacleOwner_4d5d20*>(Operations[i].spObstacle->unk10)->uiFormID)) {
+                    if (spNewNavMesh->RemoveClosedDoor(Operations[i].spObstacle->unk10->uiFormID)) {
                         Operations[i].eResult = 0;
                     } else {
                         Operations[i].eResult = 1;
                     }
                     break;
                 case 0x30: {
-                    BSTSmartPointer<BSPathingDoor> spdoor(g_pointer1_4d5d20->MakePathingDoor(reinterpret_cast<const ObstacleOwner_4d5d20*>(Operations[i].spObstacle->unk10)->uiFormID));
+                    BSTSmartPointer<BSPathingDoor> spdoor(g_pointer1_4d5d20->MakePathingDoor(Operations[i].spObstacle->unk10->uiFormID));
                     if (spNewNavMesh->AddClosedDoor(spdoor, Operations[i].spObstacle)) {
                         Operations[i].eResult = 0;
                     } else {

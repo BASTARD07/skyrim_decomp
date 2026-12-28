@@ -25,7 +25,7 @@
 // FindRandomPointWithinRadius, MoveAwayFromEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FindTriangleForLocationFilter: EXE_RTTI STANDIN
 // BSNavmesh::kNoTriangle, Function11e2ed0, a_center, a_radius, a_result, a_point, a_filter, a_distance: GUESS(low); the second as in the merged unit BSNavmesh_11e2ed0
-// BSNavmesh::AddObstacle, BSNavmesh::RemoveObstacle, BSNavmesh::AddClosedDoor, BSNavmesh::RemoveClosedDoor, NavMeshCut_4d5d20, a_obstacle, a_cuts, a_door, a_doorID, a_size: GUESS(low)
+// BSNavmesh::AddObstacle, BSNavmesh::RemoveObstacle, BSNavmesh::AddClosedDoor, BSNavmesh::RemoveClosedDoor, NavMeshCut_4d5d20, ObstacleOwner_4d5d20, a_obstacle, a_cuts, a_door, a_doorID, a_size: GUESS(low)
 // BSTArray, BSTScatterTable and its parts, MemoryManager: from the merged headers; TESForm, NiPoint3, BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; BSPathingCell, BSPathingDoor: from PathingDoor_4e1950.h; labelled there
 // Other units that need a navigation mesh include this header.
 // unk00C, unk0A, unk0C, unk24, unk7: GUESS(low); unknown members, named by their offsets
@@ -72,6 +72,7 @@ public:
 class bhkRigidBody;
 struct FindTriangleForLocationFilter;
 struct NavMeshCut_4d5d20;
+struct ObstacleOwner_4d5d20;
 
 // What an obstacle on the navigation meshes is made from.
 class BSNavmeshObstacleData : public NiRefObject
@@ -80,7 +81,7 @@ public:
     BSNavmeshObstacleData();            // callee at 0x11f2630
     ~BSNavmeshObstacleData() override;  // callee at 0x11f26f0
 
-    std::uint64_t                          unk10;      // 10
+    const ObstacleOwner_4d5d20*            unk10;      // 10
     NiPointer<bhkRigidBody>                rigidBody;  // 18
     std::uint64_t                          unk20;      // 20
     std::uint32_t                          unk28[28];  // 28

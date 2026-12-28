@@ -8,8 +8,9 @@
 // Adapted bodies: Function635bb0, from src/f4staging/f4blk_140d00000_1_o2.cpp (0x140d01f50) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_635bb0.h"
 
-// Adds an entry made of the name and the two numbers to the list: it goes into the first empty node; otherwise before the first node whose
-// sum of numbers is not above its own, or at the end of the list when every node's sum is above it.
+// Adds an entry made of the name and the two numbers to the list. The nodes are gone through from the front: an empty node takes the
+// entry, and a node whose sum of numbers is not above the entry's gets it put before itself, whichever comes first. The end of the list
+// takes it when no node does.
 void Function635bb0(FileList_635bb0* list, const char* name, std::uint32_t first, std::uint32_t second)
 {
     using Node = BSSimpleList<FileEntry_635bb0*>;

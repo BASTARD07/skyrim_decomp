@@ -48,6 +48,7 @@ struct FileList_635bb0
 };
 static_assert(offsetof(FileList_635bb0, files) == 0x20, "FileList_635bb0::files offset");
 
-// Adds an entry made of the name and the two numbers to the list: it goes into the first empty node; otherwise before the first node whose
-// sum of numbers is not above its own, or at the end of the list when every node's sum is above it.
+// Adds an entry made of the name and the two numbers to the list. The nodes are gone through from the front: an empty node takes the
+// entry, and a node whose sum of numbers is not above the entry's gets it put before itself, whichever comes first. The end of the list
+// takes it when no node does.
 void Function635bb0(FileList_635bb0* list, const char* name, std::uint32_t first, std::uint32_t second);

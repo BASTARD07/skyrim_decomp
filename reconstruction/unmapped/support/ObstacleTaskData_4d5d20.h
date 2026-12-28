@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
 // ObstacleTaskData_4d5d20, Process: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in the .cpp
-// SortOperations, SortItems, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, ObstacleOwner_4d5d20, spSrcMesh, spNewNavMesh, Operations, Cuts58, Cuts70, spObstacle, eType, eResult, uiFormID, uiUnknown08, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
+// SortOperations, SortItems, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, spSrcMesh, spNewNavMesh, Operations, Cuts58, Cuts70, spObstacle, eType, eResult, uiFormID, uiUnknown08, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
 // pInfo, unk00, unk08, uiUnknown10: GUESS(low)
 // GetNavMesh, MakePathingDoor, AddProcessedTask, a_mesh, auiDoorID, apTask, aLeft, aRight, apCompare, apArray, arItems, aiFirst, aiLast, uiSize, kContext, pSrcMesh, spmesh, i, spdoor: GUESS(low)
 // BSNavmeshInfo_4d5d20, Pathing_4d5d20, NavMeshObstacleManager_4d5d20: STANDIN GUESS(low); partial views of the classes of those names
-// NavMesh, BSNavmesh, CopyNavMeshDataTo, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, NavMeshCut_4d5d20, BSNavmeshObstacleData, ObstacleDataPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
+// NavMesh, BSNavmesh, CopyNavMeshDataTo, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, NavMeshCut_4d5d20, ObstacleOwner_4d5d20, BSNavmeshObstacleData, ObstacleDataPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
 // BSPathingDoor: from skyrim_shared/pathfinding/PathingDoor_4e1950.h, labelled there
 // BSTSmartPointer: from bsscript/Actor_6c5220.h, labelled there
 // QSize: from bscore/BSTArray_ce0a20.h, labelled there
@@ -20,7 +20,7 @@
 #include "skyrim_shared/pathfinding/NavMesh_4bc2b0.h"
 #include "skyrim_shared/pathfinding/PathingDoor_4e1950.h"
 
-// The owner of an obstacle, up to its number. The merged obstacle class has the pointer to it as a plain number, unk10.
+// What an obstacle belongs to, up to its number.
 struct ObstacleOwner_4d5d20
 {
     std::uint8_t  unk00[0x10];  // 00
