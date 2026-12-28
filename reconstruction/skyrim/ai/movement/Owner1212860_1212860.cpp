@@ -12,7 +12,7 @@ void Owner1212860::Function1212860()
 {
     BSSpinLockGuard guard(lock);
     for (std::uint32_t i = 0; i < items._size; ++i) {
-        items[i].item->isStopped = 1;
+        items[i].box->isStopped = 1;
     }
     items.Clear(false);
 }

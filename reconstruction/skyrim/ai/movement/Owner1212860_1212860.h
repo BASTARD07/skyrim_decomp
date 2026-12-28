@@ -2,60 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
-// Owner1212860, Function1212860, Item1212860, ItemPointer1212860, ItemList1212860, ItemPart1212860, refCount, list, isStopped, part, item, held, unk00, unk0C, unk08, lock, items, guard: GUESS(low) STANDIN; the object of the merged Owner1212790_1212790.h, whose items have no destructor
-// BSSpinLock, BSSpinLockGuard, BSTArray: from the included headers, labelled there
+// Owner1212860, Function1212860, unk00, unk0C, lock, items, guard: GUESS(low) STANDIN; the object of the merged Owner1212790_1212790.h, whose items have no destructor
+// BSSpinLock, BSSpinLockGuard, BSTArray, BoxPointer, Box1212ca0: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/BSTArray_3c39c0.h"
-
-// The small array at the start of an item: BSTSmallArray<Element1212bf0, 4> of the merged bscore/BSTSmallArray_19aa30.h. Only its size and
-// its destructor are needed here.
-struct ItemList1212860
-{
-    ~ItemList1212860();  // callee at 0x1212bf0
-
-    std::uint64_t unk00[0x56];  // 00
-};
-
-// The last part of an item.
-struct ItemPart1212860
-{
-    ~ItemPart1212860();  // callee at 0x11b6ab0
-
-    std::uint64_t unk00[7];  // 00
-};
-
-// An item that several owners share.
-struct Item1212860
-{
-    // volatile: changed by several threads through the interlocked intrinsics
-    volatile long   refCount;   // 000
-    ItemList1212860 list;       // 008
-    std::uint32_t   isStopped;  // 2B8, guess: set on every item before the owner lets go of it
-    ItemPart1212860 part;       // 2C0
-};
-static_assert(sizeof(Item1212860) == 0x2F8, "Item1212860 size");
-
-// Holds one reference to an item.
-struct ItemPointer1212860
-{
-    // The last holder deletes the item.
-    ~ItemPointer1212860()
-    {
-        Item1212860* held = item;
-        // atomic: the count is shared between threads
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            delete held;
-        }
-    }
-
-    Item1212860* item;  // 00
-};
+#include "bscore/BoxPointer_42a650.h"
 
 // The class is not known.
 class Owner1212860
@@ -67,7 +23,7 @@ public:
     std::uint32_t                unk00;  // 00
     BSSpinLock                   lock;   // 04
     std::uint32_t                unk0C;  // 0C
-    BSTArray<ItemPointer1212860> items;  // 10
+    BSTArray<BoxPointer<Box1212ca0>> items;  // 10
 };
 static_assert(offsetof(Owner1212860, lock) == 0x4, "Owner1212860::lock offset");
 static_assert(offsetof(Owner1212860, items) == 0x10, "Owner1212860::items offset");

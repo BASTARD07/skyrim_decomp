@@ -2,7 +2,7 @@
 
 <!-- tags: wall/register-schedule, construct/loop -->
 
-- Function: 0x9ba710 SkyrimScript::HandlePolicy::Function9ba710, with 0x9c2120 and 0xff5ad0
+- Function: 0x9ba710 SkyrimScript::HandlePolicy::Function9ba710, with 0x9c2120
 - Label: GUESS(low)
 - Outcome: fixed
 - Cause: register-allocation
@@ -35,8 +35,7 @@ while (left--) {
 }
 ```
 
-It is not a rule for every table: 0x9c3260 empties three tables of other classes, and there the raw pointer of the merged
-`bssystem/OwningMap_244f90.h` is right. In 0xff5ad0 only the running
-position is an iterator; the end stays a raw pointer that is wrapped in the comparison. So when a loop differs in nothing but the
-registers of its position and its counter, try both forms before any reordering. A plain local struct with the pointer as its member has the same
-effect as the class.
+It is not a rule for every table. 0x9c3260 empties three tables: for the first and the last the raw pointer of the merged
+`bssystem/OwningMap_244f90.h` is right, and for the middle one both forms give the same code, as in 0xff3f80. So when a loop
+differs in nothing but the registers of its position and its counter, try both forms before any reordering. A plain local struct
+with the pointer as its member has the same effect as the class.

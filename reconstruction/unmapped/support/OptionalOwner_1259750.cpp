@@ -8,6 +8,7 @@
 #include "OptionalOwner_1259750.h"
 
 // Forgets the pointer; the two numbers mark themselves as missing.
+// guess: the pointer may be a member with a destructor of its own that clears it.
 OptionalOwner_1259750::~OptionalOwner_1259750()
 {
     unk40 = nullptr;

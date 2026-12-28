@@ -2,11 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// ScatterTable_9ba710, ScatterTableEntry_9ba710, ScatterTableIterator_9ba710, Clear, DestroyEntries, Discard, Teardown, key, value, next, current, a_current, a_entries, a_discard, entry, left, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low) STANDIN; the engine's chained hash table; the merged bsscript/BSTScatterTable_7c8140.h and bsscript/SkyrimVM_9e3fb0.h can also empty a table and keep its block, but walk it with a plain pointer
+// MemoryManager, ScatterTableIterator_9ba710: from the included headers
+// ScatterTable_9ba710, ScatterTableEntry_9ba710, Clear, DestroyEntries, DiscardFunction, a_freeStorage, key, value, next, a_entries, a_discard, entry, left, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low) STANDIN; the engine's chained hash table; the merged bsscript/BSTScatterTable_7c8140.h and bsscript/SkyrimVM_9e3fb0.h can also empty a table and keep its block, but walk it with a plain pointer
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "bscore/MemoryManager.h"
+#include "bscore/ScatterTableIterator_9ba710.h"
 
 // One place of the table. It is free while next is null.
 template <class K, class V>
@@ -17,28 +21,8 @@ struct ScatterTableEntry_9ba710
     ScatterTableEntry_9ba710* next;
 };
 
-// A position in the block of entries.
-template <class Entry>
-class ScatterTableIterator_9ba710
-{
-public:
-    explicit ScatterTableIterator_9ba710(Entry* a_current) : current(a_current) {}
-
-    Entry* operator->() const { return current; }
-
-    // Moves to the next entry.
-    ScatterTableIterator_9ba710& operator++()
-    {
-        ++current;
-        return *this;
-    }
-
-private:
-    Entry* current;  // 00
-};
-
-// A hash table whose entries lie in one block. Teardown::Discard gets the key and the value of an entry before it goes away.
-template <class K, class V, class Teardown>
+// A hash table whose entries lie in one block.
+template <class K, class V>
 class ScatterTable_9ba710
 {
 public:
@@ -47,12 +31,17 @@ public:
 
     ~ScatterTable_9ba710();
 
-    // Empties the table and keeps its block.
-    // guess: a caller may give a callback in place of the teardown, as with ValueTable::Clear in the merged bssystem/OwningMap_244f90.h.
-    void Clear(DiscardFunction a_discard = nullptr)
+    // Empties the table, and gives its block back when that is asked for. The callback gets the key and the value of every used
+    // entry first. Both parameters are those of the separate copy at 0x9c2720, merged as unmapped/support/CallbackTable_9c2720.
+    void Clear(DiscardFunction a_discard, bool a_freeStorage)
     {
         if (entries) {
             DestroyEntries(entries, a_discard);
+            if (a_freeStorage) {
+                MemoryManager::Instance().Deallocate(entries, false);
+                capacity = 0;
+                entries = nullptr;
+            }
         } else {
             capacity = 0;
         }
@@ -68,11 +57,7 @@ private:
         std::uint32_t                      left = capacity;
         while (left--) {
             if (entry->next) {
-                if (a_discard) {
-                    a_discard(&entry->key, &entry->value);
-                } else {
-                    Teardown::Discard(&entry->key, &entry->value);
-                }
+                a_discard(&entry->key, &entry->value);
                 entry->next = nullptr;
                 entry->value.~V();
                 entry->key.~K();

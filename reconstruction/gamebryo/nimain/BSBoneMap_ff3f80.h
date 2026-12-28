@@ -29,7 +29,7 @@ public:
     ~BSBoneMap() override;  // 00, compared: 0xff3f80, the deleting destructor
 
     std::uint64_t                                                     unk18;  // 18
-    ScatterTable_9ba710<BSFixedString, std::uint64_t, Teardownf00b30> bones;  // 20
+    ScatterTable_9ba710<BSFixedString, std::uint64_t> bones;  // 20
 };
 static_assert(offsetof(BSBoneMap, bones) == 0x20, "BSBoneMap::bones offset");
 static_assert(sizeof(BSBoneMap) == 0x48, "BSBoneMap size");

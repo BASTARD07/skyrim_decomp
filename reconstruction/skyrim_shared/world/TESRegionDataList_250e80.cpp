@@ -5,17 +5,17 @@
 // 0x250e80 TESRegionDataList::~TESRegionDataList
 // CI hash: 0x250e80 ??1TESRegionDataList@@QEAA@XZ
 // Adapted bodies: none.
-#include "TESRegionDataList_250e80.h"
+#include "TESRegionDataList_251000.h"
 
-extern template class BSSimpleList<TESRegionData*>;  // noinline: target calls the list's destructor
+extern template BSSimpleList<TESRegionData*>::~BSSimpleList();  // noinline: target calls the list's destructor
 
 // Empties the list, and deletes the entries when they belong to it.
 TESRegionDataList::~TESRegionDataList()
 {
-    while (HasData()) {
-        TESRegionData* data = regionDataList.m_item;
-        regionDataList.RemoveHead();
-        if (ownsData) {
+    while (Count() != 0) {
+        TESRegionData* data = m_item;
+        RemoveHead(nullptr, nullptr);
+        if (ownsRegionData) {
             delete data;
         }
     }

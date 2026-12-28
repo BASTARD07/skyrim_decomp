@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// CheckedOptional_126e0b0, Text126e0b0, Text1299d70, characters, unk18: GUESS(low); a list of single bytes, so presumably a text
+// Text126e0b0, Text1299d70, characters, unk18: GUESS(low); a list of single bytes, so presumably a text
 // CheckedOptional, HookAllocator12655f0: from the included headers, labelled there
 #pragma once
 
@@ -28,5 +28,3 @@ struct Text1299d70
     std::uint64_t                                 unk18[5];    // 18
 };
 static_assert(sizeof(Text1299d70) == 0x40, "Text1299d70 size");
-
-using CheckedOptional_126e0b0 = CheckedOptional<Text126e0b0>;

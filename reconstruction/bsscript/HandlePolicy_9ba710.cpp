@@ -15,6 +15,6 @@ void SkyrimScript::HandlePolicy::Function9ba710()
 {
     AutoMemContext  context(kScriptContext);
     BSSpinLockGuard guard(lock);
-    first.Clear();
-    second.Clear();
+    first.Clear(&Teardown9bb600::Discard, false);
+    second.Clear(&Teardown9bb610::Discard, false);
 }

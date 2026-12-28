@@ -43,9 +43,9 @@ namespace SkyrimScript
 
         BSSpinLock                                                        lock;    // 08
         std::uint64_t                                                     unk10;   // 10
-        ScatterTable_9ba710<std::uint64_t, std::uint64_t, Teardown9bb600> first;   // 18
+        ScatterTable_9ba710<std::uint64_t, std::uint64_t> first;   // 18
         std::uint64_t                                                     unk40;   // 40
-        ScatterTable_9ba710<std::uint64_t, std::uint64_t, Teardown9bb610> second;  // 48
+        ScatterTable_9ba710<std::uint64_t, std::uint64_t> second;  // 48
     };
     static_assert(offsetof(HandlePolicy, first) == 0x18, "HandlePolicy::first offset");
     static_assert(offsetof(HandlePolicy, second) == 0x48, "HandlePolicy::second offset");

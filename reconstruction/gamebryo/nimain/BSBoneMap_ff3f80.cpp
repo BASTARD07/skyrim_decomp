@@ -10,5 +10,5 @@
 // Empties the table before the table's own destructor runs.
 BSBoneMap::~BSBoneMap()
 {
-    bones.Clear();
+    bones.Clear(&Teardownf00b30::Discard, false);
 }

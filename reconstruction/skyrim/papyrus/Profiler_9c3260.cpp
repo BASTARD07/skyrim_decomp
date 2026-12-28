@@ -12,6 +12,6 @@ void SkyrimScript::Profiler::Function9c3260()
 {
     BSSpinLockGuard guard(lock);
     stacks.Clear();
-    objects.Clear();
+    objects.Clear(&Teardown9c3260::Discard, false);
     scripts.Clear();
 }
