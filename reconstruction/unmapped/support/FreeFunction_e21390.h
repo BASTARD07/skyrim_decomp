@@ -72,6 +72,22 @@ struct HitCharacter
     void Remember(float x, float y, bool hit);  // 0xd37710
 };
 
+// What every kind of shape has: its virtual functions, its limits and a byte of flags.
+struct HitShapeBase
+{
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void GetBounds(HitBounds* result);
+    HitBounds bounds;
+    unsigned char unk18[0x20];
+    unsigned char flags;
+};
+static_assert(offsetof(HitShapeBase, flags) == 0x38, "shape flags");
+static_assert(sizeof(HitShapeBase) == 0x40, "shape base size");
+
 struct HitShape;
 struct HitPath
 {
@@ -99,19 +115,10 @@ struct HitPath
     unsigned char flags;        // 84
 };
 
-struct HitShape
+struct HitShape : HitShapeBase
 {
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void GetBounds(HitBounds* result);
-    HitBounds bounds;
-    unsigned char unk18[0x20];
-    unsigned char flags;
     const unsigned char* data;  // 40
     bool TestPaths(HitPath* path, HitTransform* transform, float x, float y);  // 0xe227b0
 };
-static_assert(offsetof(HitShape, flags) == 0x38, "shape flags");
+static_assert(offsetof(HitShape, data) == 0x40, "shape data");
 bool FreeFunction_e21390(HitShape* shape, const GPointF& point, bool precise, HitCharacter* character);

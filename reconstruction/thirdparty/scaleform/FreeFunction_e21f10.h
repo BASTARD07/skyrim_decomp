@@ -10,6 +10,10 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../unmapped/support/FreeFunction_e21390.h"
+
+class PathReadere21f10;
+
 // The packed paths of a shape.
 struct PathListe21f10
 {
@@ -20,15 +24,16 @@ struct PathListe21f10
 };
 static_assert(sizeof(PathListe21f10) == 0x18, "PathListe21f10 size");
 
-// A partial view of a shape.
-class ShapeDatae21f10
+// A shape that keeps its paths in a list of packed bytes.
+class ShapeDatae21f10 : public HitShapeBase
 {
 public:
     static constexpr std::uint8_t kInTwips = 2;   // the coordinates are twentieths of a pixel
     static constexpr std::uint8_t kSinkFlag = 8;  // passed on to the object that takes the paths
 
-    std::uint64_t  unk00[7];  // 00
-    std::uint8_t   flags;     // 38
+    // Tests a point against the paths that a_reader still has.
+    bool TestPaths(PathReadere21f10* a_reader, HitTransform* a_transform, float a_x, float a_y);  // callee at 0xe22050
+
     std::uint64_t  unk40[3];  // 40
     PathListe21f10 paths;     // 58
 };
