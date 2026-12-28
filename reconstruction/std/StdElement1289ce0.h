@@ -11,7 +11,7 @@
 // a_other, a_size: GUESS(low)
 // std::vector<>::_Reallocate_exactly, std::vector<>::_Umove_if_noexcept1: the C++ standard library
 // MemoryManager, Instance, Allocate, operator new: from bscore/MemoryManager.h, labelled there, and unmapped/support/BNETRequester_5f8e60.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
