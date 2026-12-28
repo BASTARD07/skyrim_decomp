@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits).
+// Source exposure: mixed (the pinned image listing; the included headers, which carry their own credits; the included leaves/GuardedDestroyCallbacks.h, labelled there).
 // Code origin: the body follows the accepted reader in reconstruction/unmapped/support/SessionValidateRequest_13bc6b0.cpp, written out from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
@@ -6,6 +6,7 @@
 // CI hash: 0x145a7b0 ?Read@SessionTokenRequest_145a7b0@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z
 // kUnknownError, LogReplyError: GUESS(low) STANDIN; original names are unknown
 // Adapted bodies: Read, after SessionValidateRequest_13bc6b0::Read (reconstruction/unmapped/support/SessionValidateRequest_13bc6b0.cpp).
+// Destroy145a100, GuardedDestroyCallbacks: from leaves/GuardedDestroyCallbacks.h, labelled there
 #include "SessionTokenRequest_145a7b0.h"
 #include "../../leaves/GuardedDestroyCallbacks.h"
 

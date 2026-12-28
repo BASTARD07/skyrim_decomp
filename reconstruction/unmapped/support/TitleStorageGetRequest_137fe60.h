@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included merged headers).
+// Source exposure: mixed (the pinned image listing; the declarations of the included merged headers; the included unmapped/support/ReplyRequest.h, unmapped/support/FreeFunction_1412e30.h and unmapped/support/JsonText.h, labelled there).
 // Code origin: original reconstruction written from the pinned image listing; the request classes are those of ReplyRequest.h and the value is the one of FreeFunction_1412e30.h.
 // SPDX-License-Identifier: CC0-1.0
 // TitleStorageGetRequest_137fe60: OBSERVED; the message that the function logs names the request TitleStorageGetRequest
-// Function1380680, Function1340070, Function137f3e0, UnescapeJson_137f030, a_text, MakeDownload_137fe60, DecodeText_137fe60, Text_1afcd60, Text_1afcda8, Text_1afcdb8, Text_1afcde0, a_status, a_serviceCode, a_bodyLength, a_value, a_url, a_node, a_value: GUESS(low) STANDIN
+// Function1380680, Function1340070, Function137f3e0, UnescapeJson_137f030, a_text, MakeDownload_137fe60, DecodeText_137fe60, Text_1afcd60, Text_1afcda8, Text_1afcdb8, Text_1afcde0, a_status, a_serviceCode, a_bodyLength, a_value, a_url, a_node, a_value, a_reply, address, json, memory, message, result, state, text, value: GUESS(low) STANDIN
 // Adapted bodies: none.
+// ConvertDownloadData_1412e30, DownloadData_1412e30: from unmapped/support/FreeFunction_1412e30.h, labelled there
+// FindJson_13e6bd0, FindText_13e71d0, Get, JsonText, data, kMissingError: from unmapped/support/JsonText.h, labelled there
 #pragma once
 
 #include <cstdint>
@@ -12,10 +14,11 @@
 #include "FreeFunction_1412e30.h"
 #include "JsonText.h"
 
-// Tells the result of a reply. The merged FreeFunction_1340070.h declares the same function with a pointer as the last parameter.
+// Tells the result of a reply. A merged header of unmapped/support declares the same function (0x1340070) with a pointer
+// as the last parameter.
 std::uint64_t Function1340070(std::int32_t a_status, std::int32_t a_serviceCode, std::size_t a_bodyLength);
 
-// Releases the value. The merged Owner137f3e0_137f3e0.h declares the same function with another parameter type.
+// Releases the value. A merged header of unmapped/support declares the same function (0x137f3e0) with another parameter type.
 void Function137f3e0(void* a_value);
 
 extern "C" {
@@ -25,8 +28,8 @@ extern const char Text_1afcdb8[];  // the message that the address is missing
 extern const char Text_1afcde0[];  // the error line for an answer without the address
 }
 
-// Writes the text of a value without its escapes. The merged JsonFieldExtractors1.h declares the same function as a C
-// function, which must not throw; the merged JsonText_142ad90.h has it under this name.
+// Writes the text of a value without its escapes. Declared as a C++ function, which may throw; the merged
+// JsonFieldExtractors1.h declares the same function as a C function.
 void UnescapeJson_137f030(JsonFieldExtractors1JsonNode* a_node, ServiceText<0x800>* a_text);
 
 // Reads a text value of the answer.
