@@ -1,24 +1,11 @@
-// NiPointer::~NiPointer body adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 (CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771
-// NiPointer::~NiPointer body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540
-// NiPointer::operator= body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36 (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36
-// NiRefObject::IncRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29
-// NiRefObject::DecRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626// Source exposure: mixed (local target analysis and permitted sibling).
+// Source exposure: mixed (local target analysis and permitted sibling).
 // Origin: independently reconstructed from target and sibling hints.
-// names: GUESS(low); signatures and type names are hypotheses.
-// TESLandTexture::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); adapted initialization.
-// Sibling source: fo4-private@1b765c70 src/Shared/TESForms/World/TESLandTexture.cpp:27
-// TESLandTexture and members: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted declarations.
-// Function2b71c0, FillTextureSet, BSTextureSet: GUESS(low) STANDIN; shapes follow CommonLibSSE-NG declarations
-// NiPointer::~NiPointer body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT)
-// NiPointer::operator= body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT)
-// NiRefObject::IncRefCount body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRefObject.h (MIT)
-// NiRefObject::DecRefCount body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRefObject.h (MIT)
-// NiPointer, NiRefObject, TESBoundObject, BSTextureSet, BGSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer::~NiPointer body adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 (CC0-1.0) Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771
+// NiPointer::~NiPointer body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 (CC0-1.0); NiPointer::operator= body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36 (CC0-1.0) Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36
+// NiRefObject::IncRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 (CC0-1.0) Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29
+// NiRefObject::DecRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 (CC0-1.0) Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626
+// TESLandTexture::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); adapted initialization. Sibling source: fo4-private@1b765c70 src/Shared/TESForms/World/TESLandTexture.cpp:27
+// names: GUESS(low); Function2b71c0, FillTextureSet, BSTextureSet: GUESS(low) STANDIN shapes follow CommonLibSSE-NG@b93280e NiSmartPointer.h/NiRefObject.h declarations (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include "../forms/TESForm_2b68d0.h"
