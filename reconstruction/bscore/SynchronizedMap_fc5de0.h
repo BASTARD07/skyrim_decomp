@@ -6,8 +6,9 @@
 // SynchronizedMap, BSTask, NiPointer: EXE_RTTI STANDIN; the class is named SynchronizedMap<__int64, NiPointer<BSTask>> in the type information
 // ScanForDeletedNodes, GetNextDelete, SetNextDelete, GetMaxThreads: SYMBOLS(tesv-2013-map); the names the merged queue header gives the same steps
 // MapNode, MapInterface: GUESS(low) STANDIN; a node of the map and the access of one thread to it
-// kHazardsPerThread, Slot02..Slot09, hazardPointers, unk10, unk18, deleteBatchSize, interfaceManager, key, value, nextDelete, next, map, unk08, deletedNodes, deletedCount, references, unk0C, object, held, remaining, sharedHazards: GUESS(low)
+// kHazardsPerThread, Slot02..Slot09, hazardPointers, unk10, unk18, deleteBatchSize, interfaceManager, key, value, nextDelete, next, map, deletedNodes, deletedCount, references, unk0C, object, held, remaining, sharedHazards: GUESS(low)
 // hazardCount, hazardBytes, buffer, hazards, keptNodes, keptCount, node, inUse, i, context, a_key, a_node, a_index: GUESS(low)
+// MapLink, GetNode, GetBits, SetMarked, CompareAndSwap, kMark, bits, Find, Remove, DeleteNode, ClearHazards, previous, current, Slot0A..Slot0F, a_object, a_marked, a_link, a_new, a_old, a_bucket, replaced, unmarked, marked, removed: GUESS(low)
 // AutoMemContext, AutoScrapBuffer, InterfacedClass, AllocateInterface, ThreadSpecificInterfaceManager: from unmapped/support/SynchronizedQueue_19e980.h and the headers it includes, labelled there
 #pragma once
 
@@ -33,6 +34,27 @@ template <class T>
 class NiPointer
 {
 public:
+    // Holds another object, or none, and gives the old one back.
+    NiPointer& operator=(T* a_object)
+    {
+        if (object != a_object) {
+            T* const held = object;
+            object = a_object;
+            if (a_object) {
+                // Threads share the counter.
+                _InterlockedIncrement(&a_object->references);
+            }
+            if (held) {
+                // The last holder deletes the object.
+                const long remaining = _InterlockedDecrement(&held->references);
+                if (remaining == 0) {
+                    delete held;
+                }
+            }
+        }
+        return *this;
+    }
+
     // Gives the reference back; the last holder deletes the object.
     ~NiPointer()
     {
@@ -57,6 +79,46 @@ class SynchronizedMap : public InterfacedClass
 public:
     static constexpr std::uint32_t kHazardsPerThread = 3;
 
+    class MapNode;
+
+    // The way from one node to the next. The lowest bit is set while the node that holds the link is taken out.
+    class MapLink
+    {
+    public:
+        MapLink(MapNode* a_node, bool a_marked) : bits(reinterpret_cast<std::int64_t>(a_node))
+        {
+            SetMarked(a_marked);
+        }
+
+        // The node behind the link, without the mark.
+        MapNode* GetNode() const { return reinterpret_cast<MapNode*>(bits & ~kMark); }
+
+        void SetMarked(bool a_marked)
+        {
+            if (a_marked) {
+                bits |= kMark;
+            } else {
+                bits &= ~kMark;
+            }
+        }
+
+        // Replaces a link if it still equals a_old; tells whether it did.
+        static bool CompareAndSwap(MapLink* a_link, std::int64_t a_new, std::int64_t a_old)
+        {
+            // One step for all threads: another one may change the same link.
+            const bool replaced = _InterlockedCompareExchange64(&a_link->bits, a_new, a_old) == a_old;
+            // No later read may come before the exchange.
+            _mm_mfence();
+            return replaced;
+        }
+
+        std::int64_t GetBits() const { return bits; }
+
+        static constexpr std::int64_t kMark = 1;
+
+        volatile std::int64_t bits;  // 00
+    };
+
     class MapNode
     {
     public:
@@ -76,7 +138,7 @@ public:
             T        value;       // 08
             MapNode* nextDelete;  // 08
         };
-        MapNode* next;  // 10
+        MapLink next;  // 10
     };
 
     // One thread's access to the map.
@@ -84,9 +146,35 @@ public:
     {
     public:
         void ScanForDeletedNodes();  // compared: 0xfc5de0
+        // Looks for the key in one bucket and sets previous, current and next.
+        bool Find(std::uint32_t a_bucket, const Key& a_key);  // callee at 0xfc49c0
+        // Takes the entry of a key out of one bucket; false when there is none.
+        bool Remove(std::uint32_t a_bucket, const Key& a_key);  // compared: 0xfc5c60
+
+        // Puts a removed node on the list of those that wait to be freed.
+        void DeleteNode(MapNode* a_node)
+        {
+            a_node->value = nullptr;
+            a_node->SetNextDelete(deletedNodes);
+            deletedNodes = a_node;
+            if (++deletedCount == map->deleteBatchSize) {
+                ScanForDeletedNodes();
+            }
+        }
+
+        // Announces no node any more.
+        void ClearHazards()
+        {
+            *hazards[0] = nullptr;
+            *hazards[1] = nullptr;
+            *hazards[2] = nullptr;
+        }
 
         SynchronizedMap* map;           // 00
-        std::uint64_t    unk08[6];      // 08
+        MapNode**        hazards[3];    // 08
+        MapLink*         previous;      // 20
+        MapLink          current;       // 28
+        MapLink          next;          // 30
         MapNode*         deletedNodes;  // 38
         std::uint32_t    deletedCount;  // 40
     };
@@ -102,6 +190,12 @@ public:
     virtual void Slot08();                                    // 08
     // guess: gives up a key whose node is about to be freed.
     virtual void Slot09(Key a_key);  // 09
+    virtual void Slot0A();           // 0A
+    virtual void Slot0B();           // 0B
+    virtual void Slot0C();           // 0C
+    virtual void Slot0D();           // 0D
+    virtual void Slot0E();           // 0E
+    virtual void Slot0F();           // 0F
 
     // The number of threads that can have an interface.
     std::uint32_t GetMaxThreads() const { return interfaceManager->GetMaxThreads(); }
@@ -115,6 +209,36 @@ public:
     std::uint32_t deleteBatchSize;                                   // 20
     ThreadSpecificInterfaceManager<MapInterface>* interfaceManager;  // 28
 };
+
+// Takes the entry of a key out of one bucket; false when there is none.
+template <class Key, class T>
+bool SynchronizedMap<Key, T>::MapInterface::Remove(std::uint32_t a_bucket, const Key& a_key)
+{
+    bool removed;
+    for (;;) {
+        if (!Find(a_bucket, a_key)) {
+            removed = false;
+            break;
+        }
+        MapLink unmarked(next.GetNode(), false);
+        MapLink marked(next.GetNode(), true);
+        if (!MapLink::CompareAndSwap(&current.GetNode()->next, marked.GetBits(), unmarked.GetBits())) {
+            continue;
+        }
+        MapLink node(current.GetNode(), false);
+        if (MapLink::CompareAndSwap(previous, unmarked.GetBits(), node.GetBits())) {
+            DeleteNode(current.GetNode());
+        } else {
+            // Another thread changed the chain; a new search takes the marked node out on its way.
+            Find(a_bucket, a_key);
+        }
+        map->Slot0F();
+        removed = true;
+        break;
+    }
+    ClearHazards();
+    return removed;
+}
 
 // Frees the removed nodes that no thread announces, and keeps the others for the next scan.
 template <class Key, class T>
