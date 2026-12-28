@@ -11,7 +11,8 @@ bool BGSConstructibleObject::Function25e420(FormType a_formType)
 {
     bool result = true;
     InventoryChanges* changes = PlayerCharacter::singleton->GetInventoryChanges(a_formType);
-    for (std::uint32_t i = 0; i < numContainerObjects; ++i) {
+    std::uint32_t i = 0;
+    while (i < numContainerObjects) {
         ContainerObject* entry = containerObjects[i];
         std::int32_t count = entry->count;
         {
@@ -19,8 +20,10 @@ bool BGSConstructibleObject::Function25e420(FormType a_formType)
             std::int32_t have = changes ? changes->Function239600(entry->obj, &filter) : 0;
             result = have >= std::abs(count);
         }
-        if (!result) {
-            i = numContainerObjects;
+        if (result) {
+            ++i;
+        } else {
+            i = numContainerObjects + 1;
         }
     }
     return result;
