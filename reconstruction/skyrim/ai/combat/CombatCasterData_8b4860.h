@@ -12,7 +12,7 @@
 // CombatObject: EXE_RTTI; declared only
 // Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the actor again, with two functions that CombatActorRef.h leaves out
 // Character::GetIsDualCasting: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatCasterData, CombatCasterData::magicCaster, CombatCasterData::unk08, CombatCasterData::caster, CombatCasterData::unk18, CombatCasterData::Function8b4860: STANDIN GUESS(low); the class and the names of the merged CombatBehaviorSavedData.h, declared again because that header and CombatActorRef.h each have a CombatController
+// CombatCasterData, CombatCasterData::magicCaster, CombatCasterData::unk08, CombatCasterData::caster, CombatCasterData::unk18, CombatCasterData::Function8b4860: STANDIN GUESS(low); the class and the names of the merged CombatBehaviorSavedData.h, which has an aim controller at unk18, not read here; declared again because that header and CombatActorRef.h each have a CombatController
 // GetCurrentCombatController: CRASHLOGGER_PDB(59818@2026.10.24); the name of the copy at 0x86ec00
 // Character::Function6cbc60, MagicCaster::unk08, a_source, thread, a_buffer, attacker, attackerActor, source, started: GUESS(low)
 #pragma once

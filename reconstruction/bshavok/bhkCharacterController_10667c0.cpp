@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from a sibling decompilation; through the included headers, sibling symbol-file names and sibling decompilation code).
-// Code origin: the function follows the merged ScatterTable_10687e0::Clear (reconstruction/bscore/ScatterTable_10687e0.cpp), without the part that frees the entries; the optional callback follows the merged bscore/StaticHashMap_3253b0.h.
+// Code origin: the function follows the merged ScatterTable_10687e0::Clear (reconstruction/bscore/ScatterTable_10687e0.cpp); the two parameters are those of that function.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
