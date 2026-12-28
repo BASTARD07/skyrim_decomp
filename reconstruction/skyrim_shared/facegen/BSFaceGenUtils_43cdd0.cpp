@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x43cdd0 BSFaceGenUtils::GenerateMipmapLevels
 // CI hash: 0x43cdd0 ?GenerateMipmapLevels@BSFaceGenUtils@@SAXPEAEII@Z
-// Labels: BSFaceGenUtils_43cdd0.h.
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_9_o2.cpp:143 (CC0-1.0)
 // Adapted bodies: GenerateMipmapLevels, from src/f4staging/f4blk_140680000_9_o2.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "BSFaceGenUtils_43cdd0.h"
 
-// Every pixel of a level is the mean of a two by two square of the level before, one byte at a time.
+// Appends smaller copies of a square image of four bytes per pixel, each half as wide, every byte the mean of the level before over two by two pixels.
 void BSFaceGenUtils::GenerateMipmapLevels(std::uint8_t* a_pixelBuffer, std::uint32_t a_dimensions, std::uint32_t a_mipmapLevels)
 {
     std::uint8_t* destination = a_pixelBuffer + 4 * a_dimensions * a_dimensions;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names through GHashSetBase.h and the other included headers).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names through GHashSetBase.h; thirdparty/scaleform/HashTypes_dec410.h and thirdparty/scaleform/HashTypes_e573a0.h, labelled there; an FO4 sibling body similar to operator!=, named below).
 // Code origin: adapted from the community header cited below and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GHashSetBase_e5aca0: STANDIN GUESS(low); the community GHashSetBase with an address suffix, because the merged GHashSetBase.h leaves the members below out
@@ -10,7 +10,8 @@
 // CountedSet_e5aca0, StringSet_e5aca0: STANDIN GUESS(low); the game's own names for these types are not known
 // GHashSetBase, GHashsetCachedEntry, SetRawCapacity, Add, Clear, table, entryCount, sizeMask, SPInt: from GHashSetBase.h, labelled there
 // HashTypes_dec410, HashTypes_e573a0, Table, Container, ValueType, NodeHashF, AutoHashAllocator, value, UPInt: from the included headers, labelled there
-// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h (MIT): :22 to :80 (const_iterator), :209 (Assign), :235 (IsEmpty), :370 (GetSize), :389 (SetCapacity), :398 to :424 (begin, end)
+// Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h (MIT): :22 to :80 (const_iterator with operator*, operator++, operator== and operator!=), :209 (Assign), :235 (IsEmpty), :370 (GetSize), :389 (SetCapacity), :398 to :424 (begin, end)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:1191 resembles operator!= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "GHashSetBase.h"
