@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 198 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 195 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 503 | 481 | 95.6% | 4 | 0 | 18 | 0 | 7887 |
 | B: Shaders and materials | 541 | 492 | 90.9% | 16 | 1 | 32 | 0 | 24716 |
 | C: Batching, passes, camera, culling | 376 | 346 | 92.0% | 22 | 1 | 7 | 0 | 4778 |
-| D: Image space, sky, water system | 861 | 824 | 95.7% | 13 | 0 | 24 | 0 | 33150 |
-| E: Shadows | 134 | 114 | 85.1% | 15 | 0 | 5 | 0 | 9145 |
-| **Total A-E** | 2415 | 2257 | 93.5% | 70 | 2 | 86 | 0 | 79676 |
-| Adjacent, not assigned | 1353 | 1275 | 94.2% | 42 | 0 | 36 | 0 | 49419 |
+| D: Image space, sky, water system | 863 | 826 | 95.7% | 13 | 0 | 24 | 0 | 33150 |
+| E: Shadows | 135 | 115 | 85.2% | 15 | 0 | 5 | 0 | 9145 |
+| **Total A-E** | 2418 | 2260 | 93.5% | 70 | 2 | 86 | 0 | 79676 |
+| Adjacent, not assigned | 1353 | 1275 | 94.2% | 45 | 0 | 33 | 0 | 48839 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -268,15 +268,15 @@ Scope: image space, sky, weather, fog, water.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| D2 Image space: manager, effects and image-space shaders | 705 | 692 | 4 | 0 | 9 | 0 | absent from the ready queue (9) | bsshader |
+| D2 Image space: manager, effects and image-space shaders | 706 | 693 | 4 | 0 | 9 | 0 | absent from the ready queue (9) | bsshader |
 | D3 Sky, sun, clouds, weather and fog | 107 | 90 | 7 | 0 | 10 | 0 | absent from the ready queue (9) | skyrim_shared |
-| D4 Water system, displacement and reflections | 49 | 42 | 2 | 0 | 5 | 0 | absent from the ready queue (5) | skyrim_shared |
+| D4 Water system, displacement and reflections | 50 | 43 | 2 | 0 | 5 | 0 | absent from the ready queue (5) | skyrim_shared |
 
 <details><summary>Classes of workstream D with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSImagespaceShader | D2 | 30 | 29 | 0 | 0 | 1 | 0 | 29 |
+| BSImagespaceShader | D2 | 31 | 30 | 0 | 0 | 1 | 0 | 29 |
 | ImageSpaceModifierInstanceForm | D2 | 10 | 7 | 0 | 0 | 3 | 0 | 19 |
 | ImageSpaceEffectNoise | D2 | 8 | 6 | 2 | 0 | 0 | 0 | 0 |
 | TESImageSpace | D2 | 8 | 7 | 0 | 0 | 1 | 0 | 0 |
@@ -292,7 +292,7 @@ Scope: image space, sky, weather, fog, water.
 | TESWeather | D3 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | Stars | D3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterSystem | D4 | 20 | 17 | 1 | 0 | 2 | 0 | 0 |
-| TESWaterForm | D4 | 17 | 16 | 0 | 0 | 1 | 0 | 134 |
+| TESWaterForm | D4 | 18 | 17 | 0 | 0 | 1 | 0 | 134 |
 | TESWaterDisplacement | D4 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
 | TESWaterReflections | D4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
 | TESWaterNormals | D4 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
@@ -305,14 +305,14 @@ Scope: shadow lights, shadow scene node, shadow-map setup and shadow passes.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| E1 Shadow lights, scene node, maps and passes | 134 | 114 | 15 | 0 | 5 | 0 | give-up record, register-schedule (3) | bsshader |
+| E1 Shadow lights, scene node, maps and passes | 135 | 115 | 15 | 0 | 5 | 0 | give-up record, register-schedule (3) | bsshader |
 
 <details><summary>Classes of workstream E with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | ShadowSceneNode | E1 | 62 | 55 | 2 | 0 | 5 | 0 | 120 |
-| BSShadowLight | E1 | 20 | 19 | 1 | 0 | 0 | 0 | 55 |
+| BSShadowLight | E1 | 21 | 20 | 1 | 0 | 0 | 0 | 55 |
 | BSShadowDirectionalLight | E1 | 18 | 13 | 5 | 0 | 0 | 0 | 10 |
 | BSShadowParabolicLight | E1 | 12 | 9 | 3 | 0 | 0 | 0 | 9 |
 | BSShadowFrustumLight | E1 | 7 | 6 | 1 | 0 | 0 | 0 | 10 |
@@ -328,7 +328,7 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 817 | 794 | 16 | 0 | 7 | 0 | absent from the ready queue (5) | gamebryo |
+| X1 Particle systems and emitters | 817 | 794 | 19 | 0 | 4 | 0 | absent from the ready queue (2) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 41 | 4 | 0 | 4 | 0 | absent from the ready queue (4) | unmapped |
 | X3 Game cameras and camera states | 184 | 168 | 5 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 303 | 272 | 17 | 0 | 14 | 0 | absent from the ready queue (12) | skyrim_shared |
@@ -339,11 +339,11 @@ Scope: listed for context, owned by the general rounds.
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | NiPSysEmitterCtlr | X1 | 28 | 25 | 3 | 0 | 0 | 0 | 30 |
 | NiParticleSystem | X1 | 26 | 24 | 2 | 0 | 0 | 0 | 0 |
-| BSParticleSystemManager | X1 | 23 | 18 | 1 | 0 | 4 | 0 | 0 |
+| BSParticleSystemManager | X1 | 23 | 18 | 3 | 0 | 2 | 0 | 0 |
 | NiPSysGravityModifier | X1 | 17 | 16 | 1 | 0 | 0 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 15 | 13 | 2 | 0 | 0 | 0 | 33 |
 | NiParticles | X1 | 15 | 14 | 1 | 0 | 0 | 0 | 24 |
-| BSPSysInheritVelocityModifier | X1 | 14 | 13 | 0 | 0 | 1 | 0 | 0 |
+| BSPSysInheritVelocityModifier | X1 | 14 | 13 | 1 | 0 | 0 | 0 | 0 |
 | BSPSysMultiTargetEmitterCtlr | X1 | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
 | NiParticleMeshes | X1 | 12 | 11 | 1 | 0 | 0 | 0 | 0 |
 | BSPSysArrayEmitter | X1 | 9 | 8 | 1 | 0 | 0 | 0 | 23 |
