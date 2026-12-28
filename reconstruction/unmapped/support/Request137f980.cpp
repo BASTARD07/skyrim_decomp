@@ -11,8 +11,7 @@
 
 // Starts the request with the path made from a_input, sets the usual headers and passes a_source on, which is required.
 Request137f980::Request137f980(std::shared_ptr<Holder1305930> a_source, const Input137f980& a_input, RequestCallback<Reply137f7f0>&& a_callback) :
-    // The image calls the constructor that takes the path as a plain void pointer, hence both casts.
-    WebRequest<Reply137f7f0>(kMethod12, static_cast<void*>(const_cast<char*>(MakePath1380320(a_input).text.Get())), kPriority0, std::move(a_callback), false, false)
+    WebRequest<Reply137f7f0>(kMethod12, MakePath1380320(a_input).GetPath(), kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
     SetSource13d48b0(this, a_source, false);

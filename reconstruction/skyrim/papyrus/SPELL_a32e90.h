@@ -3,7 +3,7 @@
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::SPELL::Cast, papyrus::SPELL::RemoteCast: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimScript::CastFunctor: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace inside SkyrimScript
+// SkyrimScript::CastFunctor: EXE_RTTI
 // SkyrimScript::DelayFunctor, SkyrimScript::DelayFunctor::stackID, SkyrimVM, TESObjectREFR, SpellItem, Actor, ObjectRefHandle, ActorHandle, a_functor, a_out, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG returns the handle by value, here it fills a_out and returns it, the form the merged unit skyrim/papyrus/ObjectReference_a44940.h gives the call at 0x2f60c0
@@ -97,6 +97,7 @@ namespace SkyrimScript
     static_assert(offsetof(DelayFunctor, refCount) == 0x08, "DelayFunctor::refCount offset");
     static_assert(offsetof(DelayFunctor, stackID) == 0x0C, "DelayFunctor::stackID offset");
 
+    // The queued work of casting one spell from one reference at another.
     class CastFunctor : public DelayFunctor
     {
     public:

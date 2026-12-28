@@ -8,8 +8,8 @@
 #include "BSLightingShaderMaterialFacegen_1526b00.h"
 
 // Takes a new texture set on a material that has no own diffuse texture yet and loads the subsurface, detail and tint textures from it.
-// The CrashLogger PDB prototype has two parameters. The image passes a third one, modelSpaceNormals, on to the base
-// function unchanged, so it is declared here.
+// The CrashLogger PDB prototype has two parameters; this function takes a third one and hands it on to the base function
+// unchanged. guess: it says whether the normals are in model space.
 void BSLightingShaderMaterialFacegen::OnLoadTextureSet(std::uint64_t loadContext, BSTextureSet* sourceSet, bool modelSpaceNormals)
 {
     NiSourceTexture* const diffuse = diffuseTexture._ptr;
