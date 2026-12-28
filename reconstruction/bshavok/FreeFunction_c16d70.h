@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// InitAccumulators, SetFromAxes, BeginSums, HalfInverseSqrt, TakeX, TakeY, TakeZ, TakeW, SetComponents, Transpose, Permute, GetSigns: GUESS(low)
+// InitAccumulators, SetFromAxes, BeginSums, HalfInverseSqrt, TakeX, TakeY, TakeZ, TakeW, SetXYZ, Transpose, Permute, GetSigns: GUESS(low)
 // kOrderWZYX, kOrderZWXY, kOrderYXWZ, kOrderYXZW, kOrderXZYW: GUESS(low)
 // g_ones19ba680, g_half19ba490, g_three19ba4a0, g_halves19ba760, g_signs19ba850: GUESS(low); constants in the image, named by address
 #pragma once

@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4451 resembles operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports the short operator+ as similar to the two sibling files named here; they were not opened while drafting.
 // type, context, deactivationClass, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24)
-// SolverAccumulator: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); hkpVelocityAccumulator there, which ends at 0x10. VelocityExport_10d9270.h has the whole record too, but only with the axes at 0x40
+// SolverAccumulator: GUESS(low) STANDIN; hkpVelocityAccumulator in CRASHLOGGER_PDB(59818@2026.10.24), which ends at 0x10. VelocityExport_10d9270.h has the whole record too, but only with the axes at 0x40
 // RotationAxes, StepSums: GUESS(low); the two uses of the space at 0x40
 // linearVelocity, angularVelocity, weight, axes, sums, linear, angular, rotation, unk70, columnX, columnY, columnZ, GetColumn, storage: GUESS(low)
 // AccumulatorType, kMoving, kKeyframed, kWeightless, kEnd, StoredAccumulatorType: GUESS(low)
@@ -77,6 +77,7 @@ struct SolverVector
 
 extern const __m128 g_zero19ba670;  // data at 0x19ba670, four zeros
 
+// Wraps four packed floats in a SolverVector.
 inline SolverVector MakeVector(const __m128& a_lanes)
 {
     SolverVector result;
@@ -84,46 +85,55 @@ inline SolverVector MakeVector(const __m128& a_lanes)
     return result;
 }
 
+// Adds two scalar broadcast values.
 inline SolverReal operator+(const SolverReal& a_left, const SolverReal& a_right)
 {
     return SolverReal(_mm_add_ps(a_left.quad, a_right.quad));  // four lanes at once
 }
 
+// Adds two vectors lane by lane.
 inline SolverVector operator+(const SolverVector& a_left, const SolverVector& a_right)
 {
     return MakeVector(_mm_add_ps(a_left.quad, a_right.quad));  // four lanes at once
 }
 
+// Subtracts two vectors lane by lane.
 inline SolverVector operator-(const SolverVector& a_left, const SolverVector& a_right)
 {
     return MakeVector(_mm_sub_ps(a_left.quad, a_right.quad));  // four lanes at once
 }
 
+// Multiplies two vectors lane by lane.
 inline SolverVector operator*(const SolverVector& a_left, const SolverVector& a_right)
 {
     return MakeVector(_mm_mul_ps(a_left.quad, a_right.quad));  // four lanes at once
 }
 
+// Scales a vector by a broadcast scalar.
 inline SolverVector operator*(const SolverReal& a_scale, const SolverVector& a_vector)
 {
     return MakeVector(_mm_mul_ps(a_scale.quad, a_vector.quad));  // four lanes at once
 }
 
+// Scales a vector by a broadcast scalar.
 inline SolverVector operator*(const SolverVector& a_vector, const SolverReal& a_scale)
 {
     return MakeVector(_mm_mul_ps(a_vector.quad, a_scale.quad));  // four lanes at once
 }
 
+// Combines two lane masks with bitwise AND.
 inline SolverMask operator&(const SolverMask& a_left, const SolverMask& a_right)
 {
     return SolverMask(_mm_and_ps(a_left.quad, a_right.quad));  // one mask per lane
 }
 
+// Compares two broadcast scalars for less-than in each lane.
 inline SolverMask operator<(const SolverReal& a_left, const SolverReal& a_right)
 {
     return SolverMask(_mm_cmplt_ps(a_left.quad, a_right.quad));  // one mask per lane
 }
 
+// Compares two broadcast scalars for less-than-or-equal in each lane.
 inline SolverMask operator<=(const SolverReal& a_left, const SolverReal& a_right)
 {
     return SolverMask(_mm_cmple_ps(a_left.quad, a_right.quad));  // one mask per lane

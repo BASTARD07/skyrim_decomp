@@ -32,17 +32,14 @@ inline void Transpose(SolverVector& a_first, SolverVector& a_second, SolverVecto
     _MM_TRANSPOSE4_PS(a_first.quad, a_second.quad, a_third.quad, a_fourth.quad);
 }
 
-// Builds a vector from four numbers: they become the rows of a matrix, and its first column is the result.
-// The first three are temporaries, taken by value; the last is a constant that the caller keeps for both of its calls,
-// taken by reference.
-inline SolverVector SetComponents(const SolverReal a_x, const SolverReal a_y, const SolverReal a_z, const SolverReal& a_w)
+// Replaces x, y and z of a vector with three numbers, keeping its w component.
+inline void SetXYZ(SolverVector& a_vector, const SolverReal a_x, const SolverReal a_y, const SolverReal a_z)
 {
     SolverVector x = MakeVector(a_x.quad);
     SolverVector y = MakeVector(a_y.quad);
     SolverVector z = MakeVector(a_z.quad);
-    SolverVector w = MakeVector(a_w.quad);
-    Transpose(x, y, z, w);
-    return x;
+    Transpose(x, y, z, a_vector);
+    a_vector = x;
 }
 
 // Replaces x with the first component of the other vector.
@@ -98,7 +95,7 @@ __forceinline void SetFromAxes(SolverVector& a_quaternion, const RotationAxes& a
     const SolverVector& columnY = a_axes.GetColumn(1);
     const SolverVector& columnZ = a_axes.GetColumn(2);
 
-    SolverReal zero;
+    SolverVector zero;
     zero.quad = g_zero19ba670;
     SolverReal one;
     one.quad = g_ones19ba680;
@@ -114,9 +111,11 @@ __forceinline void SetFromAxes(SolverVector& a_quaternion, const RotationAxes& a
     const SolverVector squares = MakeVector(_mm_add_ps(_mm_add_ps(_mm_add_ps(one.quad, signedX), signedY), signedZ));
 
     // The sums and differences of the mirrored elements give the products of two components.
-    const SolverVector upper = SetComponents(columnY.GetZ(), columnZ.GetX(), columnX.GetY(), zero);
-    const SolverReal   onePlusTrace = squares.GetW();
-    const SolverVector lower = SetComponents(columnZ.GetY(), columnX.GetZ(), columnY.GetX(), zero);
+    SolverVector upper = zero;
+    SetXYZ(upper, columnY.GetZ(), columnZ.GetX(), columnX.GetY());
+    const SolverReal onePlusTrace = squares.GetW();
+    SolverVector     lower = zero;
+    SetXYZ(lower, columnZ.GetY(), columnX.GetZ(), columnY.GetX());
     SolverVector       fromW = upper - lower;
     const SolverVector sum = upper + lower;
     SolverVector       fromX = Permute<kOrderWZYX>(sum);
