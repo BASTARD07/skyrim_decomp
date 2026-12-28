@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// 0x6d6930 PlayerCharacter::Function6d6930
+// 0x6d6930 Actor::Function6d6930
 // Adapted bodies: none
-#include "PlayerCharacter_6d6930.h"
+#include "Actor_6d6930.h"
 
 // guess: lets the held object act while no equip slot is taken and the perks allow it; tells whether it worked.
-bool PlayerCharacter::Function6d6930(void* a_arg)
+bool Actor::Function6d6930(void* a_arg)
 {
     bool                 result = false;
     MountedObject* const object = currentObject;
@@ -38,13 +38,13 @@ bool PlayerCharacter::Function6d6930(void* a_arg)
                 allowed = value != 0.0f;
             }
             if (allowed) {
-                if (process && currentObject && !currentObject->IsHeld()) {
-                    process->Function6f6400(true);
+                if (currentProcess && currentObject && !currentObject->IsHeld()) {
+                    currentProcess->Function6f6400(true);
                 }
                 MountedObject* const held = currentObject;
                 result = GetMagicCaster(0)->Function5ca260(held, a_arg, false);
-                if (process && currentObject && !currentObject->IsHeld()) {
-                    process->Function6f6400(result);
+                if (currentProcess && currentObject && !currentObject->IsHeld()) {
+                    currentProcess->Function6f6400(result);
                 }
             }
         }

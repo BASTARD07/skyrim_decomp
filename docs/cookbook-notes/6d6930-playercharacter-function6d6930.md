@@ -1,8 +1,8 @@
-# 0x6d6930 PlayerCharacter::Function6d6930
+# 0x6d6930 Actor::Function6d6930
 
 <!-- tags: method/diagnostic -->
 
-- Function: 0x6d6930 PlayerCharacter::Function6d6930
+- Function: 0x6d6930 Actor::Function6d6930
 - Label: none
 - Outcome: fixed
 - Cause: loop-shape

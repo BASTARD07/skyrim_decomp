@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, MagicCaster, PlayerCharacter::GetMagicCaster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots that the compared function uses
-// PlayerCharacter::Function6d6930, PlayerCharacter::~PlayerCharacter, ActorProcess, PlayerCharacter::process, PlayerCharacter::equipSlots, PlayerCharacter::currentObject, PlayerCharacter::expectedObject, PlayerCharacter::unk08, PlayerCharacter::unk100, MagicCaster::Function5ca260, ActorProcess::Function6f6400, EquipSlotObject, EquipSlotObject::GetSlotIndex, EquipSlotObject::unk08, EquipSlotObject::unk28, MountedObject, MountedObject::GetBlockingState, MountedObject::IsHeld, Slot01 to Slot5E, HandleEntryPoint, g_thePlayer31df300, g_dummyRef3230778, a_source, a_object, a_arg, a_flag, a_value, a_entryPoint, a_perkOwner, a_target: GUESS(low)
+// Actor, MagicCaster, Actor::GetMagicCaster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots that the compared function uses
+// Actor::Function6d6930, Actor::~Actor, ActorProcess, Actor::currentProcess, Actor::equipSlots, Actor::currentObject, Actor::expectedObject, Actor::unk08, Actor::unk100, MagicCaster::Function5ca260, ActorProcess::Function6f6400, EquipSlotObject, EquipSlotObject::GetSlotIndex, EquipSlotObject::unk08, EquipSlotObject::unk28, MountedObject, MountedObject::GetBlockingState, MountedObject::IsHeld, Slot01 to Slot5E, HandleEntryPoint, g_thePlayer31df300, g_dummyRef3230778, a_source, a_object, a_arg, a_flag, a_value, a_entryPoint, a_perkOwner, a_target: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -155,10 +155,10 @@ public:
     virtual bool IsHeld();  // 5F
 };
 
-class PlayerCharacter
+class Actor
 {
 public:
-    virtual ~PlayerCharacter();  // 00
+    virtual ~Actor();  // 00
     virtual void Slot01();  // 01
     virtual void Slot02();  // 02
     virtual void Slot03();  // 03
@@ -255,18 +255,18 @@ public:
     bool Function6d6930(void* a_arg);
 
     std::uint8_t     unk08[0xF0];       // 08
-    ActorProcess*    process;           // F8
+    ActorProcess*    currentProcess;           // F8
     std::uint8_t     unk100[0xA8];      // 100
     EquipSlotObject* equipSlots[4];     // 1A8
     MountedObject*   currentObject;     // 1C8
     MountedObject*   expectedObject;    // 1D0
 };
-static_assert(offsetof(PlayerCharacter, process) == 0xF8, "process offset");
-static_assert(offsetof(PlayerCharacter, equipSlots) == 0x1A8, "equipSlots offset");
-static_assert(offsetof(PlayerCharacter, currentObject) == 0x1C8, "currentObject offset");
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "currentProcess offset");
+static_assert(offsetof(Actor, equipSlots) == 0x1A8, "equipSlots offset");
+static_assert(offsetof(Actor, currentObject) == 0x1C8, "currentObject offset");
 
 // Runs the entry point of a perk; the result goes to a_value.
 void HandleEntryPoint(std::uint32_t a_entryPoint, void* a_perkOwner, void* a_target, float* a_value);  // callee at 0x38cff0
 
-extern PlayerCharacter* g_thePlayer31df300;  // pointer at 0x31df300
+extern Actor* g_thePlayer31df300;  // pointer at 0x31df300
 extern void*            g_dummyRef3230778;   // pointer at 0x3230778
