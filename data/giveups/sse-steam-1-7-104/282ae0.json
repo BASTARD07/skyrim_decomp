@@ -17,6 +17,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "an append helper taking the form by reference",
+        "the shared array's PushBack with a temporary",
+        "a type-punned form id",
+        "a union of form id and form",
+        "the append written in the case itself"
+      ],
+      "still_differs": "Only the append to the list of random targets: the target also keeps an unused copy of the new element on the stack, so the frame is 16 bytes larger. Everything else agrees with the shared byte-order helper",
+      "suspected_cause": "how the original array append takes its element",
+      "best_similarity": 72.56,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
