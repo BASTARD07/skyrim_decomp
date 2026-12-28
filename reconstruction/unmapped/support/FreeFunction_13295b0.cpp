@@ -11,8 +11,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 #include "FreeFunction_13295b0.h"
 
-// Reports an event about a bundle and returns the proxy for the request. guess, after the name of the event: it was looked at.
-// The callback gets an error instead when the service has no session.
+// Reports an event about a bundle and returns the proxy for the request. guess, after the name of the event: the bundle was viewed.
+// guess: when the service has no session that may be used, the callback gets an error instead.
 bnet::AsyncOperationProxy Function13295b0(Service_12e8b90* a_service, const BundleEvent13295b0& a_event, const VoidCallback& a_callback)
 {
     bnet::UniquePtr<VoidCallback> callback = CloneForService(a_callback, a_service);
@@ -34,7 +34,7 @@ bnet::AsyncOperationProxy Function13295b0(Service_12e8b90* a_service, const Bund
         MakeUnique<UpdateStatsRequest13d7540>(&DeleteRequest_1327d30, session, params, std::move(callback)));
 }
 
-// The same for a collection. guess, after the name of the event: it was enabled.
+// The same for a collection. guess, after the name of the event: the collection was switched on.
 bnet::AsyncOperationProxy Function1329900(Service_12e8b90* a_service, const CollectionEvent1329900& a_event, const VoidCallback& a_callback)
 {
     bnet::UniquePtr<VoidCallback> callback = CloneForService(a_callback, a_service);
@@ -56,7 +56,7 @@ bnet::AsyncOperationProxy Function1329900(Service_12e8b90* a_service, const Coll
         MakeUnique<UpdateStatsRequest13d7540>(&DeleteRequest_1327d30, session, params, std::move(callback)));
 }
 
-// The same for another event. guess, after its name: a collection was looked at.
+// The same for another event. guess, after its name: a collection was viewed.
 bnet::AsyncOperationProxy Function1329c50(Service_12e8b90* a_service, const CollectionEvent1329900& a_event, const VoidCallback& a_callback)
 {
     bnet::UniquePtr<VoidCallback> callback = CloneForService(a_callback, a_service);
