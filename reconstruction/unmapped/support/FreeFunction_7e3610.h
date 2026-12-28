@@ -4,7 +4,7 @@
 // AutoMemContext: SIBLING(fo4-private@1b765c70, author-permission); via bscore/AutoMemContext.h
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; via bscore/BSTArray_ce0a20.h
 // AddUnique: SYMBOLS(tesv-2013-map); via bscore/BSTArray_ce0a20.h
-// FreeFunction_7e3610, Function7e3610, Handle_7e3610, Item_7e3610, List_7e3610, g_nullHandle_219e55c, CreateHandle_7e9d90, handle, unk00, refCount28, handles08, a_self, a_item, a_other: GUESS(low) STANDIN
+// FreeFunction_7e3610, Function7e3610, Handle_7e3610, Item_7e3610, List_7e3610, g_nullHandle_7e3610, CreateHandle_7e9d90, handle, unk00, refCount28, handles08, a_self, a_item, a_other: GUESS(low) STANDIN
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -25,7 +25,7 @@ struct Handle_7e3610
 };
 static_assert(sizeof(Handle_7e3610) == 0x04, "Handle_7e3610 size");
 
-extern Handle_7e3610 g_nullHandle_219e55c;  // 0x219e55c
+extern Handle_7e3610 g_nullHandle_7e3610;  // 0x219e55c
 
 struct Item_7e3610
 {

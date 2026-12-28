@@ -14,7 +14,7 @@ void Function7e3610(List_7e3610* a_self, const Item_7e3610* a_item)
 
     const Handle_7e3610 created = CreateHandle_7e9d90(a_item);
     const Handle_7e3610 handle(created);
-    if (handle != g_nullHandle_219e55c) {
+    if (handle != g_nullHandle_7e3610) {
         a_self->handles08.AddUnique(handle);
     }
 }

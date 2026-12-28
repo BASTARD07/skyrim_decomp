@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FreeFunction_4a5de0, Function4a5de0, Handle_4a5de0, Target_4a5de0, g_nullHandle_219e55c, GetHandle, GetPtr1, GetId2, GetId4, GetPtr3, value, kind00, handle08, id08, ptr08, extra10, a_lhs, a_rhs, a_other: GUESS(low) STANDIN
+// FreeFunction_4a5de0, Function4a5de0, Handle_4a5de0, Target_4a5de0, g_nullHandle_4a5de0, GetHandle, GetPtr1, GetId2, GetId4, GetPtr3, value, kind00, handle08, id08, ptr08, extra10, a_lhs, a_rhs, a_other: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,7 @@ struct Handle_4a5de0
 };
 static_assert(sizeof(Handle_4a5de0) == 0x04, "Handle_4a5de0 size");
 
-extern Handle_4a5de0 g_nullHandle_219e55c;  // 0x219e55c
+extern Handle_4a5de0 g_nullHandle_4a5de0;  // 0x219e55c
 
 struct Target_4a5de0
 {
@@ -24,7 +24,7 @@ struct Target_4a5de0
         if (kind00 == 0u) {
             return handle08;
         }
-        return g_nullHandle_219e55c;
+        return g_nullHandle_4a5de0;
     }
     void*         GetPtr1() const { return kind00 == 1u ? ptr08 : nullptr; }
     std::uint32_t GetId2() const { return kind00 == 2u ? id08 : 0u; }
