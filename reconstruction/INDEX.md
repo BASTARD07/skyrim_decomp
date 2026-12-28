@@ -21653,6 +21653,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `gamebryo/nimain/BSFadeNode_223d10` | `BSFadeNode::Function223d10` (GUESS) | `sse-steam-1-7-104` / `0x223d10` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x223d10.json` | matched | full | - |
 | `gamebryo/nimain/BSFadeNode_223d90` | `BSFadeNode::Function223d90` (GUESS) | `sse-steam-1-7-104` / `0x223d90` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x223d90.json` | matched | full | - |
 | `gamebryo/nimain/BSFadeNode_223e00` | `BSFadeNode::Function223e00` (GUESS) | `sse-steam-1-7-104` / `0x223e00` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x223e00.json` | matched | full | - |
+| `gamebryo/nimain/BSFadeNode_223e40` | `BSFadeNode::Function223e40` (GUESS) | `sse-steam-1-7-104` / `0x223e40` / 68 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x223e40.json` | matched | full | - |
 | `gamebryo/nimain/BSFadeNode_223e90` | `BSFadeNode::Function223e90` (GUESS) | `sse-steam-1-7-104` / `0x223e90` / 56 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x223e90.json` | matched | full | - |
 | `unmapped/support/FreeFunction_223ed0` | `Function223ed0` (GUESS) | `sse-steam-1-7-104` / `0x223ed0` / 170 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x223ed0.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_223f80` | `Function223f80` (GUESS) | `sse-steam-1-7-104` / `0x223f80` / 45 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x223f80.json` | matched | full | - |
