@@ -18,7 +18,7 @@
 // Labels: in the header of this unit.
 #include "GFxDrawTextManager_1181d70.h"
 
-// Measures an HTML text in lines of the given width, with the images that it names.
+// Measures an HTML text, with the images that it names, in a field of the given width. The text is not wrapped at that width.
 TextSize GFxDrawTextManager::GetHtmlTextSize(const String& a_html, float a_width, const TextParams* a_params)
 {
     CheckFontStates();
@@ -81,7 +81,7 @@ TextSize GFxDrawTextManager::GetHtmlTextSize(const wchar_t* a_html, float a_widt
     return TextSize(TwipsToPixels(view->GetTextWidth()) + kGutter, TwipsToPixels(view->GetTextHeight()) + kGutter);
 }
 
-// Measures a plain text in lines of the given width.
+// Measures a plain text in a field of the given width. The text is not wrapped at that width.
 TextSize GFxDrawTextManager::GetTextSize(const String& a_text, float a_width, const TextParams* a_params)
 {
     CheckFontStates();
