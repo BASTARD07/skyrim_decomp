@@ -7,17 +7,7 @@
 // CONT_DATA, flags, TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm, HandleOpen, HandleClose, a_target, a_activator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/TESObjectCONT_281450.h
 // BGSSoundDescriptorForm, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // Slot03, unkBA, unkBC, a_size, g_lastContainerObject31a5608: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// ByteOrder: from bscore/ByteOrder.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// ContainerItemExtra: from skyrim_shared/forms/ContainerItemExtra_25dec0.h, labelled there
-// CONTAINER_OBJECT_FILE, ContainerItemExtra, ContainerObject, kContainerMemoryContext, objectID: from skyrim_shared/forms/ContainerObject_1e0610.h, labelled there
-// FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there
-// TESBoundAnimObject: from skyrim_shared/forms/TESBoundObject_3c8410.h, labelled there
-// GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// BGSDestructibleObjectForm, CONTAINER_OBJECT_FILE, ContainerObject, LoadDestructibleChunk, LoadFullNameChunk, TESContainer, TESFullName: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
-// LoadSubrecord, LoadTextureSwaps, TESModel, TESModelTextureSwap, TESWeightForm: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Allocate, Instance, MemoryManager, ContainerItemExtra, CONTAINER_OBJECT_FILE, ContainerObject, kContainerMemoryContext, objectID, FormIDStorage, TESBoundAnimObject, GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext, BGSDestructibleObjectForm, LoadDestructibleChunk, LoadFullNameChunk, TESContainer, TESFullName, LoadSubrecord, LoadTextureSwaps, TESModel, TESModelTextureSwap, TESWeightForm, LoadData, LoadObjectBound, LoadScriptData, PrepareLoad, SetFormEditorID, SetInitialized, Store, Swap: from bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h and bscore/ByteOrder.h and bscore/MemoryManager.h and skyrim_shared/forms/ContainerItemExtra_25dec0.h and skyrim_shared/forms/ContainerObject_1e0610.h and skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESBoundObject_3c8410.h and skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESFullName_3c8410.h and skyrim_shared/forms/TESObjectBOOK_280760.h and skyrim_shared/forms/TESForm_262b20.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

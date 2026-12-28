@@ -1,4 +1,4 @@
-// Source exposure: mixed (merged units of this project: the included headers, labelled there; the pinned image listing).
+// Source exposure: mixed (names from the sibling momusdigital/f4_decomp@ac7151ed; merged units of this project: the included headers, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

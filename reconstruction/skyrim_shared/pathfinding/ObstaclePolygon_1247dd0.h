@@ -5,8 +5,7 @@
 // ObstaclePolygon_1247dd0, ObstaclePolygon_1247dd0::Function1247dd0, StartsInside, PolygonKind, kOutline, kBorder, kind: GUESS(low)
 // ObstaclePolygon_1247dd0::CheckRay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name of the merged Polygon_1247310::CheckRay, declared again because that one has a point type of its own
 // a_point, a_origin, a_velocity, a_enter, a_exit, a_start, a_end, a_positiveOnly, a_result, result, inside: GUESS(low)
-// IsLeftOfClosestEdge12471c0, NavmeshPolygon12471c0: from skyrim_shared/pathfinding/FreeFunction_12471c0.h, labelled there
-// CheckRayResult, Polygon_1247310, bRetFirstIntersectionSign, bRetLastIntersectionSign, fRetFirstIntersection, fRetLastIntersection, x, y: from unmapped/support/Polygon_1247310.h, labelled there
+// IsLeftOfClosestEdge12471c0, NavmeshPolygon12471c0, CheckRayResult, Polygon_1247310, bRetFirstIntersectionSign, bRetLastIntersectionSign, fRetFirstIntersection, fRetLastIntersection, x, y: from skyrim_shared/pathfinding/FreeFunction_12471c0.h and unmapped/support/Polygon_1247310.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
