@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community headers; through the included headers, sibling sources named there).
 // Code origin: original reconstruction written from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, TESForm, TESWorldSpace, TESObjectREFR, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the header
 // 0x74cc30 PlayerCharacter::SetMarker74cc30
 // CI hash: 0x74cc30 ?SetMarker74cc30@PlayerCharacter@@QEAAXAEBUNiPoint3@@PEAVTESForm@@@Z
 // Adapted bodies: none
