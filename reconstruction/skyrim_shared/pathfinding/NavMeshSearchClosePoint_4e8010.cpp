@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; a public sibling body and sibling sources, 2013 map names, CrashLogger PDB names and community declarations through the included merged headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; a public sibling body and sibling sources, 2013 map names, CrashLogger PDB names and community declarations through the included merged headers skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h and skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h).
 // Code origin: adapted from the merged BSNavmeshSearch_11ffbc0.cpp (the traversal data and the loop) and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_a_f5_mbstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:241 (BSNavmeshSearch::GetNodeConnections, by way of the merged BSNavmeshSearch_11ffbc0.cpp; CC0-1.0)
@@ -9,6 +9,9 @@
 // Adapted bodies: NavMeshSearchClosePoint::GetNodeConnections follows the body of BSNavmeshSearch::GetNodeConnections in the merged BSNavmeshSearch_11ffbc0.cpp, after the sibling line cited here (CC0-1.0); the random first edge, the filter and the cost of this class come from the pinned image listing.
 // NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
 // step, generator, pick, edge, stride, i, offset, cost, id, node, reached, toTriangle, multiplier, x, y, z, distance, heuristic: GUESS(low)
+// ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, Add, FromNodeCenter, GetNeighborTriangle_11dfcc0, GetOffset, GetOrCreateAStarNode, SetFromNode, Location, NodeData, ParentLink, ToNodeCenter, fCost, fHeuristic, hFromTriAndEdge, hToTri, iEdge, pFromTriangle, pNavMesh, pToTriangle, usTriangle: from skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h, labelled there
+// GetTriangleCenter, GetRandomNumber, GetSingleton, QNavmeshID, triangles, triangleFlags: from skyrim_shared/pathfinding/Pathing_4d7ac0.h and the headers it includes, labelled there
+// flag138: from skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h, labelled there
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x4e8010 NavMeshSearchClosePoint::GetNodeConnections
 // CI hash: 0x4e8010 ?GetNodeConnections@NavMeshSearchClosePoint@@UEAA_NPEBUAStarNode@@AEAVNodeConnections@@@Z

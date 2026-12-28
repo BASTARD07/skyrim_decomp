@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; a public sibling body, CrashLogger PDB names and community declarations through the included merged headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; a public sibling body, CrashLogger PDB names and community declarations through the included merged headers skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h and skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h).
 // Code origin: adapted from the merged BSNavmeshSearch_11ffbc0.cpp (the traversal data and the loop) and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through the included Pathing_4d7ac0.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -11,6 +11,9 @@
 // g_float20d40d8: GUESS(low); as in the merged BSNavmeshSearch_11ff670.h
 // RandomGenerator, AStarSearch, AStarNode, NodeConnections, NavmeshSearchTraversalData, BSFastNavmeshTriLocation, BSNavmeshTriangle, PathingRequestClosePoint, NiPoint3: from the included headers, labelled there
 // NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
+// ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, Add, FromNodeCenter, GetNeighborTriangle_11dfcc0, GetOffset, GetOrCreateAStarNode, SetFromNode, Location, NodeData, ParentLink, ToNodeCenter, fCost, fHeuristic, hFromTriAndEdge, hToTri, iEdge, pFromTriangle, pNavMesh, pToTriangle, usTriangle: from skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h, labelled there
+// GetTriangleCenter, GetRandomNumber, GetSingleton, QNavmeshID, triangles, triangleFlags: from skyrim_shared/pathfinding/Pathing_4d7ac0.h and the headers it includes, labelled there
+// flag138: from skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h, labelled there
 #pragma once
 
 #include <cmath>

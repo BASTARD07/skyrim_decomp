@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations through the included headers std/StdElement1289ce0.h and unmapped/support/Item12888f0.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction written from the pinned image listing; the entry types of the two lists of the merged class Part1288d20.
 // Adapted bodies: none
