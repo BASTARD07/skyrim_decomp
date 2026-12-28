@@ -2,7 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // BSNavmesh: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmesh::Function11dfa20, NavmeshTriangle_11dfa20, EdgeLink_11dfa20, NavmeshInfo_11dfa20, NavmeshSource_11dfa20, triangles, links, linkCount, triangleCount, navmeshId, g_navmeshSource_31ecc58: GUESS(low) STANDIN
+// BSNavmesh::Function11dfa20, NavmeshTriangle_11dfa20, EdgeLink_11dfa20, NavmeshInfo_11dfa20, NavmeshSource_11dfa20, triangles, links, linkCount, triangleCount, navmeshId, g_navmeshSource_31ecc58, FindLink: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -54,6 +54,12 @@ public:
     // Resolves the mesh and triangle a triangle edge leads to: the same mesh for an inner
     // edge, or the linked mesh for a flagged edge. False when the edge has no target.
     static bool Function11dfa20(BSNavmesh_11dfa20* a_mesh, std::uint16_t a_triangle, int a_edge, BSNavmesh_11dfa20** a_outMesh, std::uint16_t* a_outTriangle);
+
+    // The edge link at an index, or null when the index is outside the table.
+    EdgeLink_11dfa20* FindLink(std::uint32_t a_index) const
+    {
+        return a_index < linkCount ? &links[a_index] : nullptr;
+    }
 
     std::uint8_t unk00[0x28];  // 00
     NavmeshTriangle_11dfa20* triangles;  // 28
