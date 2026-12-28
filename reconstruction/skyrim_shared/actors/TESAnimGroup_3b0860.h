@@ -1,7 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; community headers; a Fallout 4 symbol name through bscore/MemoryManager.h; the pinned image listing; one F4 sibling body named by the origin check only, not opened).
+// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; community headers; a Fallout 4 symbol name through bscore/MemoryManager.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // TESAnimGroup, TESAnimGroup::~TESAnimGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject: EXE_RTTI
 // NiRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
