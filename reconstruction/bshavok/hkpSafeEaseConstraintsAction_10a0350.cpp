@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/dynamics/phantom/hkpphantom.cpp:617
 // 0x10a0350 hkpSafeEaseConstraintsAction::hkpSafeEaseConstraintsAction
 // 0x10a0410 hkpSafeEaseConstraintsAction::~hkpSafeEaseConstraintsAction
+// CI hash: 0x10a0540 ??_GhkpSafeEaseConstraintsAction@@UEAAPEAXI@Z
 // 0x10a0540 hkpSafeEaseConstraintsAction::`scalar deleting destructor'
 // Adapted bodies: FindListener, after the merged bshavok/hkpConstraintInstance_b63bc0.cpp; operator delete, after DeallocateTagged of bshavok/hkReferencedObjectInlineView.h
 #include "hkpSafeEaseConstraintsAction_10a0350.h"
