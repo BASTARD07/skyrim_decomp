@@ -52,8 +52,7 @@ private:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-// One owner of a counted object, or of none. The NiPointer in NiPointer.h stores a copied pointer once; the functions that
-// include this header store it a second time when they attach it.
+// One owner of a counted object, or of none.
 template <class T>
 class NiPointer
 {
@@ -65,7 +64,7 @@ public:
             a_object->IncRefCount();
         }
     }
-    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr) { Attach(a_rhs._ptr); }
+    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr) { _ptr = Attach(a_rhs._ptr); }
     ~NiPointer()
     {
         if (_ptr) {
@@ -77,7 +76,7 @@ public:
     {
         if (_ptr != a_rhs._ptr) {
             T* const old = _ptr;
-            Attach(a_rhs._ptr);
+            _ptr = Attach(a_rhs._ptr);
             if (old) {
                 old->DecRefCount();
             }
@@ -91,13 +90,13 @@ public:
     T*   get() const { return _ptr; }
 
 private:
-    // Counts one more owner of an object and stores the pointer to it.
-    void Attach(T* a_object)
+    // Counts one more owner of an object and gives the pointer back.
+    static T* Attach(T* a_object)
     {
         if (a_object) {
             a_object->IncRefCount();
         }
-        _ptr = a_object;
+        return a_object;
     }
 
     T* _ptr;  // 00

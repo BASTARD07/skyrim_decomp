@@ -9,6 +9,7 @@ compare locally and open a pull request. Python 3.11+ standard library only; Lin
     ./sr claim 0x<rva>      # GitHub issue as a claim (or a prefilled link)
     ./sr start 0x<rva>      # branch, unit skeleton, local pack from your exe
     ./sr decomp 0x<rva>     # private Ghidra pseudo-C hint (once background analysis is ready)
+    ./sr odl <symptom>      # query Open Decompilation Library for MSVC x64 codegen rules (words only)
     ./sr compare            # compile with the pinned MSVC and run the comparator
     ./sr bind               # resolve bindings for the most recent compiled candidate
     ./sr preflight          # shared deterministic intake checks, before or after compare
@@ -5957,6 +5958,36 @@ def cmd_lessons(ctx, args):
     return OK, {'lessons': result, 'tags': sorted(tags)}, None
 
 
+def cmd_odl(ctx, args):
+    import odl_lookup
+    url = ctx.env.get('SR_ODL_URL') or odl_lookup.DEFAULT_BASE_URL
+    try:
+        data = odl_lookup.lookup(
+            args.query,
+            search=args.search,
+            claim_id=args.claim,
+            passes=args.passes is not None,
+            pass_id=args.passes or None,
+            toolchain=args.toolchain,
+            limit=args.limit,
+            url=url,
+        )
+        rendered = odl_lookup.format_result(data, url=url)
+    except odl_lookup.OdlPrivacyError as exc:
+        raise Stop(USAGE, str(exc),
+                   next_action=f'Describe the compiler diff in abstract words only '
+                               f'(e.g. `{ctx.cli} odl register-swap`), '
+                               'never game bytes, disassembly, RVAs, or paths.')
+    except odl_lookup.OdlUsageError as exc:
+        raise Stop(USAGE, str(exc),
+                   next_action=f'Run `{ctx.cli} odl --help` for valid options.')
+    except odl_lookup.OdlNetworkError as exc:
+        raise Stop(NETWORK, str(exc),
+                   next_action='Check network access or fall back to docs/matching-cookbook.md.')
+    ctx.say(rendered)
+    return OK, data, None
+
+
 def parser():
     p = agent_advice.ArgumentParser(prog='contrib.py', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--json', action='store_true', help='one JSON object on stdout; never prompts')
@@ -5972,6 +6003,16 @@ def parser():
     s.add_argument('--task', help='prepared task directory')
     s.add_argument('--tag', action='append', default=[], help='additional tag from docs/lesson-tags.md; repeat as needed')
     s.add_argument('--max-chars', type=int, default=12000)
+    s = sub.add_parser('odl', help='query Open Decompilation Library (odl.hashemlabs.com) for MSVC x64 codegen rules; abstract symptoms only')
+    s.add_argument('query', nargs='*', help='abstract compiler symptom(s) or search words (never bytes, disassembly, or RVAs)')
+    s.add_argument('--toolchain', default='x64/msvc-19.16', help='ODL toolchain slug (default: x64/msvc-19.16)')
+    s.add_argument('--search', action='store_true', help='full-text search instead of symptom lookup')
+    s.add_argument('--claim', metavar='ID', help='fetch one ODL claim in full (e.g. L2162), or filter --passes')
+    s.add_argument('--passes', nargs='?', const='', metavar='PASS_ID',
+                   help='list MSVC c2.dll backend passes (optionally one pass id, e.g. regalloc-ncolor)')
+    s.add_argument('--limit', type=int, default=5, help='maximum results per section, 1..50 (default: 5)')
+    s.add_argument('--json', action='store_true', default=argparse.SUPPRESS,
+                   help='one JSON object on stdout; also accepted before odl')
     s = sub.add_parser('doctor')
     s.add_argument('--exe')
     s = sub.add_parser('facts')
@@ -6129,7 +6170,7 @@ def parser():
     return p
 
 
-COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
+COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'odl': cmd_odl, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
             'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,

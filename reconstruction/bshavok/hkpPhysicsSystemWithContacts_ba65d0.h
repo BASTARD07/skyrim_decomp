@@ -5,7 +5,7 @@
 // copy, hkpRigidBody, hkpConstraintInstance, hkpAction, hkpPhantom, hkpSerializedAgentNnEntry: SYMBOLS(tesv-2013-map); the map lists copy beside addContact and removeContact
 // hkStringPtr, hkStringPtr::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rigidBodies, constraints, actions, phantoms, contacts: GUESS(low); as in hkpPhysicsSystem_b7afa0.h and hkpPhysicsSystemWithContacts_ba6700.h
-// name, userData, active, a_other: GUESS(low)
+// name, userData, active, a_other, a_rhs: GUESS(low)
 // hkArray, hkReferencedObject: from the included headers, labelled there
 #pragma once
 
@@ -25,6 +25,8 @@ class hkStringPtr
 {
 public:
     const char* _data;  // 00
+
+    hkStringPtr& operator=(const hkStringPtr& a_rhs);  // callee at 0xaa7820
 };
 static_assert(sizeof(hkStringPtr) == 0x8, "hkStringPtr size");
 

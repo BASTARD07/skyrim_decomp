@@ -35,6 +35,8 @@ public:
     // guess: the allocation context of the breadcrumbs.
     static constexpr std::uint32_t kMemoryContext = 0x61;
 
+    ~ExtraFollowerSwimBreadcrumbs() override;  // 00, compared: 0x187020
+
     void RemoveFirstCrumb();  // compared: 0x1872d0
 
     std::uint32_t                              leaderState;      // 10
