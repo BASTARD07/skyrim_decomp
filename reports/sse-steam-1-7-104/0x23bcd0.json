@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e4aec5bff40160318122bbfb0f5aacbcb62a75606e0b5699e4c610b844c31dba",
+        "object_sha256": "6e738f830707d72463c036076e3d8c6ca9c4baf05de29958bc3238b525755588",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.cpp",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -39,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4fb5eb87040b36b8e2a95898d4643b17b0e667b4",
+    "base_sha": "de36e8368080e0274c0c08e4e4d24ec1f8a888ed",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "ddb08992053b97b2bb1262d0fff59b6703ee981d",
+    "head_sha": "05c47f2406cdc3c40feaa0577877d1d89c54d6c5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52093539849,
+    "run_id": 52285422482,
     "rva": "0x23bcd0",
     "schema": 2,
-    "source_sha256": "08a22d8f2de5b3679b936e28a092cd46a8be2f1466f34d3b201350e156121af6",
+    "source_sha256": "e94da0c6e4eea253142ae268b0c203e8447b04b39806bfc213cef7808db379f7",
     "status": "pass",
     "symbols": [
       "?AddCountToExistingEntry@InventoryChanges@@QEAAXPEAVTESBoundObject@@H@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5ba0d592bfb61757062b9e4de17b9274a9e8ed34581af1146e10b7d985d6a527",
           "code_sections": 1,
-          "object_sha256": "e4aec5bff40160318122bbfb0f5aacbcb62a75606e0b5699e4c610b844c31dba"
+          "object_sha256": "6e738f830707d72463c036076e3d8c6ca9c4baf05de29958bc3238b525755588"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.cpp",
-          "source_revision": "08a22d8f2de5b3679b936e28a092cd46a8be2f1466f34d3b201350e156121af6"
+          "source_revision": "e94da0c6e4eea253142ae268b0c203e8447b04b39806bfc213cef7808db379f7"
         },
         "symbol_map_sha256": "c5ee0625b4766175417cf641bdaa1a680b9c17f0eabd2d6605cf3aa3791d0b3b",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.cpp",
-    "digest": "08a22d8f2de5b3679b936e28a092cd46a8be2f1466f34d3b201350e156121af6",
+    "digest": "e94da0c6e4eea253142ae268b0c203e8447b04b39806bfc213cef7808db379f7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.cpp",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

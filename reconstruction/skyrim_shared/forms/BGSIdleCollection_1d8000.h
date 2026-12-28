@@ -6,6 +6,7 @@
 // BGSIdleCollection, idleFlags, idleCount, idles, timerCheckForIdle, TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kIdleListContext, unk00, a_index, a_size, a_memory: GUESS(low) STANDIN
 // AutoMemContext, MemoryManager: declared in the included headers
+// BGSIdleCollection::InsertIdleAtIndex: GUESS(low); after RemoveIdleAtIndex
 #pragma once
 
 #include <cstddef>
@@ -32,6 +33,8 @@ class BGSIdleCollection
 public:
     // Takes one idle out of the list; a list that becomes empty is given back.
     void RemoveIdleAtIndex(std::uint32_t a_index);
+    // Puts an idle into the list at a place, or at its end when the place is behind it.
+    void InsertIdleAtIndex(TESIdleForm* a_idle, std::uint32_t a_index);  // compared: 0x1d7e60
 
     std::uint64_t unk00;              // 00
     std::uint8_t  idleFlags;          // 08
