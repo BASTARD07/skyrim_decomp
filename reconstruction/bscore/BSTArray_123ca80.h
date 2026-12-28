@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-// guess: a portal, an edge of a triangle of a navmesh. The triangle and the edge decide whether two elements are equal.
+// guess: a portal, an edge of a triangle of a navmesh. Two elements are equal when the navmesh, the triangle and the edge are the same.
 struct Element123ca80 : BSFastNavmeshEdgeHandle
 {
     bool operator==(const Element123ca80& a_other) const

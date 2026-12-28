@@ -76,5 +76,7 @@ static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class TESBoundAnimObject : public TESBoundObject
 {
+public:
+    ~TESBoundAnimObject() override;  // 00, callee at 0x279110
 };
 static_assert(sizeof(TESBoundAnimObject) == 0x30, "TESBoundAnimObject size");

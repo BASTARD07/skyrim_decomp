@@ -5,7 +5,7 @@
 // Adapted bodies: the point access follows the cited sibling.
 // IsLeftOfClosestEdge12471c0, NavmeshPolygon12471c0, a_polygon, a_location: GUESS(low) STANDIN
 // PolygonPoints12471c0, a_index, Items, capacity, heap, local, points, count: GUESS(low) STANDIN
-// boundsMin, boundsMax: GUESS(low); the corner points BoundsMin and BoundsMax of the merged ObstaclePolygon_12477d0.h
+// boundsMin, boundsMax: GUESS(low); the corner points BoundsMin and BoundsMax of the merged skyrim_shared/pathfinding/ObstaclePolygon_12477d0.h
 #pragma once
 
 #include "skyrim_shared/pathfinding/BSNavmeshMath_11f89b0.h"

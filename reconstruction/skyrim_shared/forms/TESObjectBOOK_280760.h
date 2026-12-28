@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectbook.cpp:344
 // BaseFormComponent, TESModel, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, BGSMessageIcon, BGSPickupPutdownSounds, TESObjectBOOK: EXE_RTTI
 // OBJ_BOOK, OBJ_BOOK::flags, OBJ_BOOK::type, OBJ_BOOK::Teaches, actorValueToAdvance, spell, teaches, SpellItem, TESObjectSTAT, TESObjectBOOK::data, inventoryModel, itemCardDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// model, textures, addons, numTextures, numAddons, AlternateTexture, alternateTextures, numAlternateTextures, icon, BGSSoundDescriptorForm, pickupSound, putdownSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModel::unk24, TESModelTextureSwap::unk34, TESValueForm::unk08, TESWeightForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
+// weight, model, textures, addons, numTextures, numAddons, AlternateTexture, alternateTextures, numAlternateTextures, icon, BGSSoundDescriptorForm, pickupSound, putdownSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::unk24, TESModelTextureSwap::unk34, TESValueForm::unk08, TESWeightForm::unk0C, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
 // TESModel::LoadSubrecord, a_model, a_file: GUESS(low); as the merged unit unmapped/support/TESModel_1eade0.cpp declares it
 // TESModelTextureSwap::LoadTextureSwaps, BGSMessageIcon::LoadMessageIconChunk, a_icon, a_data, a_size, a_version, a_mod: GUESS(low)
 // TESObjectBOOK::Load: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -86,8 +86,10 @@ class TESWeightForm : public BaseFormComponent
 public:
     virtual ~TESWeightForm();
 
-    std::uint64_t unk08;  // 08
+    float         weight;  // 08
+    std::uint32_t unk0C;   // 0C
 };
+static_assert(sizeof(TESWeightForm) == 0x10, "TESWeightForm size");
 
 class BGSMessageIcon : public BaseFormComponent
 {
