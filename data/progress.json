@@ -121997,7 +121997,9 @@
 {"id":"sse-steam-1-7-104-0x672e30","build_id":"sse-steam-1-7-104","rva":6762032,"size":1818,"status":"matched","name":"Actor::Function672e30","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x672e30.json","report":"reports/sse-steam-1-7-104/0x672e30.json"},
 {"id":"sse-steam-1-7-104-0x722e10","build_id":"sse-steam-1-7-104","rva":7482896,"size":936,"status":"matched","name":"ActorProcess::Function722e10","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x722e10.json","report":"reports/sse-steam-1-7-104/0x722e10.json"},
 {"id":"sse-steam-1-7-104-0x11b75a0","build_id":"sse-steam-1-7-104","rva":18576800,"size":1398,"status":"matched","name":"BSPathingLocation::Function11b75a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11b75a0.json","report":"reports/sse-steam-1-7-104/0x11b75a0.json"},
-{"id":"sse-steam-1-7-104-0x11dfdd0","build_id":"sse-steam-1-7-104","rva":18742736,"size":560,"status":"matched","name":"BSNavmesh::Function11dfdd0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11dfdd0.json","report":"reports/sse-steam-1-7-104/0x11dfdd0.json"}
+{"id":"sse-steam-1-7-104-0x11dfdd0","build_id":"sse-steam-1-7-104","rva":18742736,"size":560,"status":"matched","name":"BSNavmesh::Function11dfdd0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11dfdd0.json","report":"reports/sse-steam-1-7-104/0x11dfdd0.json"},
+{"id":"sse-steam-1-7-104-0x15f7f0","build_id":"sse-steam-1-7-104","rva":1439728,"size":294,"status":"matched","name":"ExtraDataList::Function15f7f0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x15f7f0.json","report":"reports/sse-steam-1-7-104/0x15f7f0.json"},
+{"id":"sse-steam-1-7-104-0x40b740","build_id":"sse-steam-1-7-104","rva":4241216,"size":515,"status":"matched","name":"Atmosphere::Function40b740","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x40b740.json","report":"reports/sse-steam-1-7-104/0x40b740.json"}
   ],
   "milestones": [
     {
@@ -122039,7 +122041,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T20:42:21Z",
+  "updated_at": "2026-12-28T20:44:46Z",
   "work_items": [
     {
       "id": "pin-target",

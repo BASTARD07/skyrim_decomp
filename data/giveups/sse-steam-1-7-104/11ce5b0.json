@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11ce5b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "array for the point list",
+        "element-wise vector copy",
+        "local target pointer",
+        "unsigned bit test"
+      ],
+      "still_differs": "saved-register assignment for the object, position and value pointers",
+      "suspected_cause": "register allocation only; the owner differs from the task class",
+      "best_similarity": 63.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
