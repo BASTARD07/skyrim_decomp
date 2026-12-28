@@ -1,32 +1,55 @@
-// Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h, BSTScatterTable.h and bssystem/ID_bea4f0.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the shared template in reconstruction/bscore/BSTScatterTable.h and checked against the pinned image listing.
-// ScatterTableTraits_63dc90, GrowScatterTable, arTable: GUESS(low); stand-ins, the original names are not known
-// KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
+// ScatterTableTraits_63dc90, ScatterTableFileHash_63dc90, GrowScatterTable, arTable, arHash, arKey, arLeft, arRight: GUESS(low); stand-ins, the original names are not known
+// BSResource, ID, file, dir, FileKey: from bssystem/ID_bea4f0.h, labelled there
 // ScatterTableTraits_1589f40: from unmapped/support/ScatterTableTraits_1589f40.h, labelled there
-// Traits, BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash, Allocate, Free, GetKey, GetNewEntry, HashOf, kFirstSize, kStorage, pNext, pSentinel, pTable, uiFree, uiLastFree, uiSize: from bscore/BSTScatterTable.h, labelled there
+// KeyType, ValueType, EntryType, HashPolicy, StorageType, Traits, KeysEqual, Generate, Value, BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableIdentityHash, Allocate, Free, GetKey, GetNewEntry, HashOf, kFirstSize, kStorage, pNext, pSentinel, pTable, uiFree, uiLastFree, uiSize: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: GrowScatterTable from BSTScatterTable<Traits>::Rehash in reconstruction/bscore/BSTScatterTable.h
 // pDest, pEntries, pEntry, pFree, pIdeal, pInit, pNewTable, pOldTable, uiHash, uiNewSize, uiOldSize: GUESS(low) STANDIN; placeholder names
 #pragma once
 
+#include "../../bssystem/ID_bea4f0.h"
 #include "ScatterTableTraits_1589f40.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 
-// The table of 0x63dc90: from a 32-bit number to a 64-bit number, like the one of 0x158a210. guess: the two are
-// two types, as the functions stand side by side in the game; what tells them apart is not known.
-struct ScatterTableTraits_63dc90
+namespace BSResource
 {
-    typedef std::uint32_t KeyType;
-    typedef std::uint64_t ValueType;
-    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
-    typedef ScatterTableIdentityHash<KeyType> HashPolicy;
-    typedef ScatterTableHeapStorage<EntryType> StorageType;
+    // Compares the directory of two files first, then the two hashes of the file together.
+    inline bool KeysEqual(const ID& arLeft, const ID& arRight)
+    {
+        return arLeft.dir == arRight.dir && arLeft.FileKey() == arRight.FileKey();
+    }
+}
+
+// The hash of a file's ID is the hash of the file's name.
+struct ScatterTableFileHash_63dc90
+{
+    // Takes the hash of the file's name.
+    static void Generate(std::uint32_t& arHash, const BSResource::ID& arKey)
+    {
+        arHash = arKey.file;
+    }
 };
 
+// The table from a file's ID to the number the file got in the registry of files.
+struct ScatterTableTraits_63dc90
+{
+    typedef BSResource::ID KeyType;
+    typedef std::uint32_t ValueType;
+    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
+    typedef ScatterTableFileHash_63dc90 HashPolicy;
+    typedef ScatterTableHeapStorage<EntryType> StorageType;
+};
+static_assert(sizeof(ScatterTableTraits_63dc90::EntryType) == 0x18, "file table entry size");
+static_assert(offsetof(ScatterTableTraits_63dc90::EntryType, Value) == 0x0C, "file table entry value");
+static_assert(offsetof(ScatterTableTraits_63dc90::EntryType, pNext) == 0x10, "file table entry next");
+
 // Grows the table and puts its entries into the new block: the work of BSTScatterTable<Traits>::Rehash, written again for
-// the two tables that hash a 32-bit number as the number itself. One thing differs from Rehash: the loop that clears
+// the two tables whose hash is one 32-bit number of the key, taken as it is. One thing differs from Rehash: the loop that clears
 // the new block counts down the local new size itself, not a copy, because uiSize already holds the size and the local
 // is not needed after the loop. The shared template is left as it is.
 template <class Traits>

@@ -13,7 +13,7 @@ void ExtraDataList::Function172460(const NiPointer<ArrowModel>& a_model, ArrowPr
 {
     // A guess: the allocation category of extra data.
     constexpr std::uint32_t kExtraDataContext = 0x61;
-    // The type number of the attached-arrows record.
+    // A guess: the type number of the attached-arrows record.
     constexpr std::uint32_t kAttachedArrows3DType = 0x98;
 
     AutoMemContext memoryContext(kExtraDataContext);

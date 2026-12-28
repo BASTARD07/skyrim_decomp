@@ -7,7 +7,7 @@
 // BSTArray, BSTArrayHeapAllocator, NiPointer, NiRefObject: from the included headers, labelled there
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only its counted base matters here
 // a_count, ExtraAttachedArrows3D::operator new: GUESS(low)
-// ExtraAttachedArrows3D::Function18a010: GUESS(low); the name and prototype of the merged skyrim_shared/extradata/ExtraAttachedArrows3D_18a010.h, whose own view of the class cannot be included beside this one
+// ExtraAttachedArrows3D::Function18a010: GUESS(low); a placeholder name and prototype, the same as in the merged skyrim_shared/extradata/ExtraAttachedArrows3D_18a010.h, whose view of the class cannot be included beside this one
 // ArrowModel, ArrowProjectile, a_model, a_projectile, size: GUESS(low) STANDIN; declared only
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, MIT)
 // Community source: powerof3/CommonLibSSE@654e55f src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, GPL-3.0)
@@ -60,7 +60,7 @@ public:
 
     explicit ExtraAttachedArrows3D(std::uint32_t a_count);  // compared: 0x17b0d0
 
-    // Stores an arrow in the next slot.
+    // guess: stores an arrow in the next slot.
     void Function18a010(ArrowModel* a_model, ArrowProjectile* a_projectile);  // callee at 0x18a010
     ~ExtraAttachedArrows3D() override;                      // 00
     std::uint32_t GetType() const override;                 // 01

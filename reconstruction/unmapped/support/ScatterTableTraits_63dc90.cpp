@@ -1,4 +1,4 @@
-// Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h and BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_1589f40.h, BSTScatterTable.h and bssystem/ID_bea4f0.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the shared template in reconstruction/bscore/BSTScatterTable.h and checked against the pinned image listing.
 // Adapted bodies: GrowScatterTable from BSTScatterTable<Traits>::Rehash in reconstruction/bscore/BSTScatterTable.h
