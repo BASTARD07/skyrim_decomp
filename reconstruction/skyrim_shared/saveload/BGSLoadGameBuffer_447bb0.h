@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (community declarations, CrashLogger PDB names, the pinned image listing and the merged TESNPC lookup unit).
+// Code origin: original reconstruction from the pinned image listing; FactoryTable::Find follows the pointer-keyed hash lookup of reconstruction/skyrim_shared/actors/TESNPC.cpp (FindOverlays); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLoadGameBuffer, BGSLoadGameBuffer::GetVersion, BGSLoadGameBuffer::LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadBSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::text, SavedObject, SavedObject::LoadGame, SavedObjectFactory, SavedObjectFactory::Create, FactoryEntry, FactoryTable, FactoryTable::Find, GetFactoryTable, LoadSavedObject, hasObject, name, hash, factory, object, result: GUESS(low)
+// BSFixedString, BSFixedString::BSFixedString, CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString::text, SavedObject, SavedObject::LoadGame, SavedObject::Slot01..Slot20, SavedObjectFactory, SavedObjectFactory::Create, FactoryEntry, FactoryEntry::key, FactoryEntry::value, FactoryEntry::next, FactoryTable, FactoryTable::Find, FactoryTable::capacity, FactoryTable::freeCount, FactoryTable::good, FactoryTable::sentinel, FactoryTable::inlineEntries, FactoryTable::entries, GetFactoryTable, LoadSavedObject, hasObject, name, hash, factory, object, result: GUESS(low)
+// Adapted bodies: FactoryTable::Find follows the pointer-keyed hash lookup of reconstruction/skyrim_shared/actors/TESNPC.cpp (FindOverlays), itself a reconstruction; only that lookup shape is reused.
 #pragma once
 
 #include <cstddef>
