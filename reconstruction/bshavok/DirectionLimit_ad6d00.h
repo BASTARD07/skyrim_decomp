@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DirectionLimit, TurnPartway: GUESS(low); the class is a neutral name for a function that belongs to no known class
+// a_share, a_previous, a_direction, turn, angle, axis: GUESS(low)
 #pragma once
 
 #include "hkpCdBody_b3fce0.h"

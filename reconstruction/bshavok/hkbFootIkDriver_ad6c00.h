@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkDriver: EXE_RTTI STANDIN; only what these functions need is declared
 // LegData, position, normal, unk20, unk28, unk2C, GetBlendedValue, legs, groundRotation: GUESS(low); offsets and sizes are from the listing
-// AlignToGround, FindGroundNormal, hkbFootIkGains_ad4a90, groundRotationShare, hkbRaycastInterface: GUESS(low)
+// AlignToGround, FindGroundNormal, hkbFootIkGains_ad4a90, groundRotationShare, unk00, hkbRaycastInterface, a_context, a_raycast, a_output, a_gains, a_worldFromModel, a_normal, direction, worldFromModel, modelUp, up, turn, rotation: GUESS(low)
+// hkbContext, hkbGeneratorOutput, hkQsTransform: labelled in bshavok/PoseContext_ad4a90.h, declared here by name only
 #pragma once
 
 #include <cstddef>

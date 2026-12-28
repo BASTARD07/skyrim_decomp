@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through hkQuaternion_ad7100.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; sibling decompilation names; through hkQuaternion_ad7100.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// hkbContext, hkbCharacter, hkbCharacterSetup, hkbCharacterData, hkbFootIkDriverInfo, hkbGeneratorOutput: EXE_RTTI STANDIN; only what these functions need is declared, on the vector class with lanes
-// hkQsTransform, translation, rotation, scale, animationSkeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Names and offsets of the tracks follow bshavok/hkbGenerator_bb1150.h, which stands on the vector class of four floats.
-// GetTrackData, GetTrackSize, fitsAllLegs, unk00, unk08, unk40, g_vector19ba670: GUESS(low); offsets and sizes are from the listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkbCharacterSetup, hkbCharacter, hkbCharacterData, hkbFootIkDriverInfo: EXE_RTTI STANDIN; only what these functions need is declared, on the vector class with lanes
+// hkbContext, character, setup, data, modelUpMS, footIkDriverInfo, hkQsTransform, translation, rotation, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// hkbGeneratorOutput: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// TrackHeader, Tracks, capacity, numData, dataOffset, elementSizeBytes, numBytes, numTracks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
+// TrackIndex, kWorldFromModel, kPose, tracks, headers, unk08, T, a_index, GetTrackData, GetTrackSize, fitsAllLegs, unk00, unk40, g_vector19ba670: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>

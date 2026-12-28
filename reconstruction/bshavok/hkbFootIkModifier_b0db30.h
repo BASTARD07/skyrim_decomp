@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkModifier_b0db30: EXE_RTTI STANDIN; hkbFootIkModifier as far as these functions need it; the merged classes of that name stand on other headers
-// hkbRaycastInterface, unk00, alignWithGroundRotation, AlignToGround, FindGroundNormal: GUESS(low); offsets are from the listing
+// hkbRaycastInterface, unk00, AlignToGround, FindGroundNormal, a_context, a_raycast, a_output, a_share, a_worldFromModel, a_normal, direction, worldFromModel, modelUp, up, turn, rotation: GUESS(low); offsets are from the listing
+// alignWithGroundRotation: OBSERVED; as in bshavok/hkbFootIkModifier_b0ad40.h, from the reflection data of the image
+// hkbContext, hkbGeneratorOutput, hkQsTransform: labelled in bshavok/PoseContext_ad4a90.h, declared here by name only
 #pragma once
 
 #include <cstddef>
