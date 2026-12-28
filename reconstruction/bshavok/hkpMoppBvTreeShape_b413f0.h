@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; the two helpers named under "Adapted bodies" are adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpShapeCollection, hkpMoppCode, hkpSingleShapeContainer, hkpMoppBvTreeShape: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpShapeRayBundleCastOutput, hkVector4Comparison, hkpShapeRayCastInput, hkpMoppRayMachine: GUESS(low) STANDIN; only what these functions need is declared
+// hkpShapeCollection, hkpSingleShapeContainer, hkpMoppBvTreeShape: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpShapeRayBundleCastOutput, hkVector4Comparison, MoppCodeBytes, MoppCodeData, hkpShapeRayCastInput, hkpMoppRayMachine: GUESS(low) STANDIN; only what these functions need is declared
 // hkpShapeRayCastInput::from, hkpShapeRayCastInput::to, hkpShapeRayCastInput::rayShapeCollectionFilter: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// hkpShapeRayCastOutput::extraInfo, hkpShapeRayCastOutput::shapeKeys, hkpShapeRayCastOutput::shapeKeyIndex, hkVector4Comparison::mask, hkpMoppCode::buildType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpShapeRayCastOutput::normal, hkpShapeRayCastOutput::hitFraction, hkpMoppCode::offset, hkpMoppCode::data: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_timerMopp, g_timerBundleMopp, unk18, unk44, outputs, g_laneBits, IsSet, child, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector, CastRayBundle, unk20, codeData, codeSize, codeOffset, container, SetData, BuildCode, filterInfo, QueryRay, QueryRayWithCollector, unk00, code, inverseScale, input, hasHit, earlyOut, output, collector, body, unk88: GUESS(low); offsets and sizes are from the listing
+// hkpShapeRayCastOutput::extraInfo, hkpShapeRayCastOutput::shapeKeys, hkpShapeRayCastOutput::shapeKeyIndex, hkVector4Comparison::mask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MoppCodeData::buildType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a member of hkpMoppCode
+// hkpShapeRayCastOutput::normal, hkpShapeRayCastOutput::hitFraction: CRASHLOGGER_PDB(59818@2026.10.24)
+// MoppCodeData::offset, MoppCodeBytes::data: CRASHLOGGER_PDB(59818@2026.10.24); there members of hkpMoppCode and of the array in it
+// g_timerMopp, g_timerBundleMopp, unk18, unk44, outputs, g_laneBits, IsSet, child, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector, CastRayBundle, unk20, codeData, codeSize, codeOffset, container, header, bytes, size, capacityAndFlags, SetData, BuildCode, filterInfo, QueryRay, QueryRayWithCollector, unk00, code, inverseScale, input, hasHit, earlyOut, output, collector, body, unk88: GUESS(low); offsets and sizes are from the listing
 // hkpShapeRayCastOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpShapeRayCastOutput::ChangeLevel, hkpShapeRayCastOutput::SetKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: hkpShapeRayCastOutput::ChangeLevel and hkpShapeRayCastOutput::SetKey are similar to CommonLibSSE-NG@b93280e include/RE/H/hkpShapeRayCastOutput.h:17-25 (MIT).
@@ -65,13 +67,22 @@ struct hkVector4Comparison
     __m128 mask;  // 00
 };
 
-// The program that finds the triangles a query can touch.
-class hkpMoppCode : public hkReferencedObject
+// The bytes of a program, laid out like a hkArray that does not own them.
+struct MoppCodeBytes
 {
-public:
-    hkVector4             offset;  // 10
-    hkArray<std::uint8_t> data;    // 20
-    std::uint8_t          buildType;  // 30, 2 in every code object made here
+    std::uint8_t* data;              // 00
+    std::int32_t  size;              // 08
+    std::int32_t  capacityAndFlags;  // 0C
+};
+
+// The program that finds the triangles a query can touch, as plain data. guess: a query needs nothing else of a hkpMoppCode, so
+// the space of its hkReferencedObject part stays unset.
+struct MoppCodeData
+{
+    std::uint8_t  header[0x10];      // 00
+    hkVector4     offset;            // 10
+    MoppCodeBytes bytes;             // 20
+    std::uint8_t  buildType;         // 30, 2 in every block made here
 };
 
 // A container with one child.
@@ -102,21 +113,21 @@ public:
     hkpSingleShapeContainer   container;    // 50
 };
 
-inline void SetData(hkArray<std::uint8_t>& a_array, std::uint8_t* a_data, std::int32_t a_size, std::int32_t a_capacity)
+inline void SetData(MoppCodeBytes& a_bytes, std::uint8_t* a_data, std::int32_t a_size, std::int32_t a_capacity)
 {
-    a_array._data = a_data;
-    a_array._size = a_size;
-    a_array._capacityAndFlags = a_capacity;
+    a_bytes.data = a_data;
+    a_bytes.size = a_size;
+    a_bytes.capacityAndFlags = a_capacity;
 }
 
-// Builds the code object that the machine wants from what the shape keeps. The buffer is a local of the caller,
-// larger than the object, and is aligned here by hand.
-inline const hkpMoppCode* BuildCode(void* a_buffer, const hkpMoppBvTreeShape& a_shape)
+// Describes the code of a shape for one query. The buffer is a local of the caller, larger than the block, and is aligned
+// here by hand.
+inline const MoppCodeData* BuildCode(void* a_buffer, const hkpMoppBvTreeShape& a_shape)
 {
-    hkpMoppCode* code = reinterpret_cast<hkpMoppCode*>((reinterpret_cast<std::uintptr_t>(a_buffer) + 15) & ~static_cast<std::uintptr_t>(15));
+    MoppCodeData*      code = reinterpret_cast<MoppCodeData*>((reinterpret_cast<std::uintptr_t>(a_buffer) + 15) & ~static_cast<std::uintptr_t>(15));
     const std::int32_t size = a_shape.codeSize;
     code->offset = a_shape.codeOffset;
-    SetData(code->data, a_shape.codeData, size, size);
+    SetData(code->bytes, a_shape.codeData, size, size);
     code->buildType = 2;
     return code;
 }
@@ -135,11 +146,11 @@ struct hkpShapeRayCastInput
 class hkpMoppRayMachine
 {
 public:
-    hkBool QueryRay(const hkpShapeContainer* a_container, const hkpMoppCode* a_code, const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output);                                        // callee at 0xb91060
-    void   QueryRayWithCollector(const hkpShapeContainer* a_container, const hkpMoppCode* a_code, const hkpShapeRayCastInput& a_input, const hkpCdBody& a_body, hkpRayHitCollector& a_collector);  // callee at 0xb91170
+    hkBool QueryRay(const hkpShapeContainer* a_container, const MoppCodeData* a_code, const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output);                                        // callee at 0xb91060
+    void   QueryRayWithCollector(const hkpShapeContainer* a_container, const MoppCodeData* a_code, const hkpShapeRayCastInput& a_input, const hkpCdBody& a_body, hkpRayHitCollector& a_collector);  // callee at 0xb91170
 
     std::uint8_t             unk00[0x18];   // 00
-    const hkpMoppCode*       code;          // 18
+    const MoppCodeData*       code;          // 18
     float                    inverseScale;  // 20
     hkpShapeRayCastInput     input;         // 30
     hkBool                   hasHit;        // 60
