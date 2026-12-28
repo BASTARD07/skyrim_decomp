@@ -1,6 +1,9 @@
 // Source exposure: mixed (community declarations and the sources of Actor_68ed00.h, labelled there; CrashLogger PDB names; sibling source fnv_decomp; the pinned image listing).
 // Code origin: see Actor_68ed00.h; names as labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:75050 resembles Actor::InitiateDialogue (CC0-1.0); read for the names of the steps, its body is not taken over
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; CC0-1.0)
+// Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x68ed00 ?InitiateDialogue@Actor@@UEAA_NPEAV1@PEAVPackageLocation@@1@Z
 // 0x68ed00 Actor::InitiateDialogue
