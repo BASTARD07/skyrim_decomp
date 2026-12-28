@@ -24,7 +24,7 @@ public:
     {
         value00 = std::forward<U>(a_value);
     }
-    ~OptionalNumber_138d550();
+    ~OptionalNumber_138d550();  // external
 
     std::uint64_t value00;
     bool          active08;
@@ -57,7 +57,7 @@ public:
         callback328.Get()->requestId78 = requestId08.load();
     }
 
-    ~Job_138d550() override;
+    ~Job_138d550() override;  // external
 
     void*                               context40;
     Text48_138d3c0                      firstText48;

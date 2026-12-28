@@ -15,7 +15,8 @@ bnet::Url MakeCollectionListUrl1368a50(const CollectionListParams1368a50& a_para
     AppendOptionalText(url, g_name1af8240, a_params.authorName);
     AppendOptionalText(url, g_name1aed630, a_params.authorId);
     if (a_params.categories.count) {
-        // The category names, written as AppendCategories writes them.
+        // The category names, as AppendCategories in ContentFilters13d22f0.h writes them. Every caller gives AddText the separator,
+        // although its body leaves that parameter unused.
         AppendArray(url, g_name1ae0c78, a_params.categories, [](QueryArray1406210& a_array, const Category135f330& a_category) {
             a_array.AddText(a_category.name, g_separator1b0fde6);
         });

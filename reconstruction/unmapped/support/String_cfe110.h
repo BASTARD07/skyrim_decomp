@@ -116,7 +116,7 @@ public:
     // Fills a new buffer of a string.
     struct InitStruct
     {
-        virtual ~InitStruct();
+        virtual ~InitStruct();  // external
         virtual void InitString(char* a_dest, UPInt a_size) const = 0;
     };
 
