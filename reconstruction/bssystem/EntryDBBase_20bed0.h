@@ -38,7 +38,7 @@ namespace BSResource
     }
 }
 
-// The database of models, as the merged function it creates with shows.
+// guess: the database of models, after the name of the merged function at 0xfc86e0.
 struct Traits152e60
 {
     static void Create(BSResource::StreamPtr& a_stream, const char* a_name, const BSResource::LoadArgs<Traits152e60>& a_args, void*& a_data, void*& a_userData);  // callee at 0xfc86e0
