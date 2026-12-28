@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // TESRegionNoiseFunction: EXE_RTTI
-// GetNoise, unk08, unk0A, kMaxUnk08, kMaxUnk0A, a_arg1, a_arg2: GUESS(low)
+// unk08, unk0A, kMaxUnk08, kMaxUnk0A, a_arg1, a_arg2: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,7 +16,7 @@ public:
     static constexpr std::uint16_t kMaxUnk0A = 4;
 
     TESRegionNoiseFunction(std::uint16_t a_arg1, std::uint16_t a_arg2);  // compared: 0x256290
-    virtual float GetNoise();                                            // 00
+    virtual ~TESRegionNoiseFunction();                                   // 00
 
     std::uint16_t unk08;  // 08
     std::uint16_t unk0A;  // 0A

@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // hkpGroupFilter: EXE_RTTI
 // the bases and the arguments: from the included header, labelled there
+// isCollisionEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
 // isCollisionEnabledFilter, a_infoA, a_infoB: GUESS(low)
 #pragma once
 

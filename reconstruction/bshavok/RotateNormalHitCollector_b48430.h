@@ -1,11 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // RotateNormalHitCollector: EXE_RTTI; the image keeps it in an unnamed namespace
-// hitFraction, shapeKey: from hkpShapeRayCastCollectorOutput in bshavok/hkpRayHitCollector_b47050.h, labelled there
+// hitFraction, earlyOutHitFraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QuadVector, QuadTransform: from the included header, labelled there
-// hkpRayHitCollector, addRayHit, Body_b48430, RayHit_b48430, transform, normal, unk18, unk00, unk08, collector, a_body, a_hit, hit: GUESS(low)
+// addRayHit, shapeKey: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpRayHitCollector: EXE_RTTI STANDIN; only what this function needs is declared
+// Body_b48430, RayHit_b48430, transform, normal, unk18, unk00, collector, a_body, a_hit, hit: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -34,7 +36,7 @@ class hkpRayHitCollector
 public:
     virtual void addRayHit(const Body_b48430& a_body, const RayHit_b48430& a_hit) = 0;  // 00
 
-    std::uint64_t unk08;  // 08
+    float earlyOutHitFraction;  // 08
 };
 
 // Passes hits on to another collector.

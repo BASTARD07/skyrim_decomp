@@ -1,10 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter: EXE_RTTI
 // hkBool: from the included header, labelled there
-// isCollisionEnabled, FilteredObject, FilteredRay, ReferencedPart, Slot00, filterInfo, unk00, unk08, a_first, a_second, a_ray, a_object: GUESS(low)
+// isCollisionEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
+// FilteredObject, FilteredRay, ReferencedPart, Slot00, filterInfo, unk00, unk08, a_first, a_second, a_ray, a_object: GUESS(low)
 #pragma once
 
 #include <cstdint>
