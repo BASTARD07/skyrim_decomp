@@ -84,9 +84,9 @@ differs, and the target-hash manifest still pins the index's exact bytes. Functi
 files under `.local/twins` and `.local/stamp-sweep`, passed as `--reserved-dir`) are skipped and, if not claimed,
 withdrawn from the window; the plans themselves are never published. The bot logs the slice and a line with
 claimable left, claimed and the daily burn rate. An open PR may also claim a function outside the window: when its header claims an RVA that has no
-row and the private table identifies a locally supported ordinary function or compiler-generated static
-initializer or teardown at that RVA, the bot passes it to
-`target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; at most 256 per run, kept
+row and the private table identifies a locally supported ordinary function, compiler-generated static
+initializer or teardown, pure thunk (`reasons == ['thunk']`), or pure import thunk (`reasons == ['import-thunk', 'thunk']`) at that RVA, the bot passes it to
+`target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; up to 2,000 per run, kept
 until recorded), and the head gets a fresh hash run against the new base. A published size stays even when the host's own
 table has another one, so an older table does not undo a correction; `--resize RVA` takes the table's size for that
 function. `NOT_A_START` in the tool lists table rows that start inside another function; they are never offered.
@@ -128,17 +128,27 @@ section offset in an access to a thread's TLS block, which is whatever is read b
 at `gs:[58h]`. A block access may encode the offset as a memory displacement, add it to the block
 pointer (either operand order) or use it as the index of a `[block + offset]` operand. The block and
 offset registers are followed along the control flow, through conditional and unconditional jumps to
-their targets and, for non-volatile registers, through calls (`secrel_offsets`). MSVC reads a global table through a register
+their targets and, for non-volatile registers, through calls (`followed_fields`). MSVC reads a global table through a register
 loaded by a RIP-relative `lea` of the image base (address 0). While a register holds the image base,
 the positive four-byte displacement of a memory operand that uses it as base or index is inferred as
-an image-relative (`ADDR32NB`) field. That register is followed down the listing only: through
-conditional branches and, when non-volatile, calls; an unconditional jump, a return or a write to it
-ends the run. Like every inferred field, an `ADDR32NB` field is masked, so host 1 does not see which table
-the function reads. Other internal branches and unrelated immediates stay unmasked.
+an image-relative (`ADDR32NB`) field. That register is followed the same way, and from the jump of a
+switch to its cases, and has to hold the image base on every path. An address may also be loaded as a
+plain number, with the image base added to it afterwards (#5327): the displacement of an eight-byte
+`lea` that does not use the base, at least 0x100000, is such a field when a later eight-byte `add` puts
+that register and the base together on every path. Other forms are not inferred. Like every inferred field, an
+`ADDR32NB` field is masked, so host 1 does not see which table the function reads. Other internal
+branches and unrelated immediates stay unmasked.
 
-On the candidate side a `jmp`/`jcc rel32` whose relocation names the function's own symbol and lands
-inside it (a self-recursive tail call) is resolved as the linker resolves it, so it compares with the
-target's in-range branch; a self call stays a REL32 field on both sides.
+The tables of a switch are read through the image base too, but they stand behind the code, inside the
+function's recorded range (#3514). Only the code in front of the first one is decoded. The tables and the
+displacements that read them are no fields: they hold addresses inside the function and stay exact bytes.
+
+The candidate's references to itself are resolved as the linker resolves them (`resolve_self_references`).
+A `jmp`/`jcc rel32` whose relocation names the function's own symbol and lands inside it (a self-recursive
+tail call) compares with the target's in-range branch; a self call stays a REL32 field on both sides. An
+`ADDR32NB` relocation to the function's own section (a case in a switch table, or the table an instruction
+reads) becomes the RVA that it has in the target, so a case that goes elsewhere is a `mismatch`. It is
+resolved wherever it leads, so it cannot pass for a field that refers to another section.
 
 A function that passes the local comparator but reports `no-target` or `mismatch` only because a
 field was not inferred is a normaliser defect: fix the normaliser and regenerate the rows. Such a
@@ -208,7 +218,8 @@ Results include public identities and digests, `hash-match`, `mismatch` or `no-t
 function, and `acceptance: not-evaluated`. A compile failure is a `mismatch` whose `reason` starts
 with `compile-failed`. When compiler errors are available, the CI log and the result row include
 up to five recent errors with repository-relative source locations, diagnostic codes and fixed
-messages. The bot retains the reason in its state. Raw diagnostic text, quoted source, host paths,
+messages; when the compiled object itself is refused (`tools/object_shape.py`), they give one of two
+fixed texts. The bot retains the reason in its state. Raw diagnostic text, quoted source, host paths,
 bytes and objects stay in scratch. Mismatches fail the advisory job, while absent coverage remains
 visibly `no-target`. No-target is never hash equality. The compiler's parser still receives untrusted
 C++, bounded by compile and job timeouts on a runner without private data.

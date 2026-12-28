@@ -24,7 +24,7 @@ public:
     std::uint64_t unk10;  // 10
     std::uint16_t unk18;  // 18
     std::uint8_t formType;        // 1A
-    std::uint32_t unk1B;  // 1B
+    std::uint8_t unk1B[4];  // 1B
     std::uint8_t unk1F;  // 1F
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");

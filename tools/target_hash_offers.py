@@ -14,6 +14,7 @@ import time
 
 import claimable
 import contrib
+from contrib_publication import MAX_FUNCTIONS
 from pecoff import PeImage
 import target_hashes as hashes
 
@@ -26,8 +27,8 @@ VERDICT_RANK = {'supported': 0, 'caution': 1}
 SIZE_TIERS = (64, 256, 1024)  # small, small-medium, medium; above is large
 UNNAMED_HOW = {'placeholder'}
 RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')  # private plans of internal workers, relative to the bot root
-ON_DEMAND_MAX = 256  # PR-claimed functions published per run; at least one PR's cap of new functions
-# Static initializers and teardowns can be claimed on demand outside the ordinary-only window.
+ON_DEMAND_MAX = MAX_FUNCTIONS  # PR-claimed functions published per run: all of the largest PR, since the bot asks once per head
+# Static initializers, teardowns, thunks and import thunks can be claimed on demand outside the ordinary-only window.
 ON_DEMAND_KINDS = claimable.ON_DEMAND_KINDS
 PLAN_IDLE_HOURS = 12  # a plan directory untouched this long is treated as abandoned and stops reserving
 # Rows a function table lists that start inside another function. Never offered, so no refill or PR header brings them back.
@@ -226,6 +227,20 @@ def plan_window(root, metadata, progress, known, wanted, reserved, low_water, sl
     return classes, added, left
 
 
+def on_demand_supported(fn):
+    """True when an on-demand row has a supported/caution verdict, or is a pure thunk or import thunk."""
+    v2 = fn.get('v2') or {}
+    verdict = v2.get('verdict')
+    if verdict in VERDICT_RANK:
+        return True
+    kind = fn.get('kind')
+    reasons = set(v2.get('reasons') or ())
+    if verdict != 'unsupported':
+        return False
+    return (kind == 'thunk' and reasons == {'thunk'}
+            or kind == 'import-thunk' and reasons == {'import-thunk', 'thunk'})
+
+
 def select_on_demand(metadata, known, extra, retained=()):
     """(accepted [rva], refused {rva: reason}) for RVAs an open PR claims that have no published row.
 
@@ -246,7 +261,7 @@ def select_on_demand(metadata, known, extra, retained=()):
             refused[rva] = 'outside-text'
         elif fn.get('kind') not in ON_DEMAND_KINDS or not fn.get('size'):
             refused[rva] = 'not-an-ordinary-function'
-        elif (fn.get('v2') or {}).get('verdict') not in VERDICT_RANK:
+        elif not on_demand_supported(fn):
             refused[rva] = 'locally-unsupported'
         else:
             accepted.add(rva)
@@ -264,7 +279,7 @@ def select_on_demand(metadata, known, extra, retained=()):
         # after a missed-function pass, say); dropping it would take the hash away from the PR that claims it.
         # A row the table has and no longer supports is dropped, as before.
         if fn is None or (not fn.get('outside_text') and fn.get('kind') in ON_DEMAND_KINDS and fn.get('size')
-                          and (fn.get('v2') or {}).get('verdict') in VERDICT_RANK):
+                          and on_demand_supported(fn)):
             kept.add(rva)
     return sorted(set(fresh) | kept), refused
 
@@ -375,8 +390,8 @@ def main(argv=None):
                    help='a --reserved-dir with no file written for this many hours stops reserving; 0 keeps every plan')
     p.add_argument('--range',dest='rva_range',type=lambda v:tuple(int(x,0) for x in v.split('-')),
                    help='LOW-HIGH: offer every qualifying function with LOW <= RVA < HIGH, ignoring the low-water mark')
-    p.add_argument('--extra-rva',action='append',default=[],type=lambda v:int(v,0),
-                   help='RVA an open PR claims that has no row yet; published when it is a real function start (repeatable)')
+    p.add_argument('--extra-rva',action='extend',default=[],type=lambda v:[int(x,0) for x in v.split(',')],
+                   help='RVA, or comma-separated RVAs, an open PR claims that have no row yet; published when they are real function starts (repeatable)')
     p.add_argument('--resize',action='append',default=[],type=lambda v:int(v,0),
                    help='published RVA whose size the function table replaces; otherwise a published size stays (repeatable)')
     a=p.parse_args(argv)

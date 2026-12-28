@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -250,15 +251,57 @@ class RefusalRowTest(unittest.TestCase):
         self.assertFalse([c for c in codes('#pragma warning(disable : 4100)\n' + in_function('    count = 1;'))
                           if c.startswith('R38')])
 
-    def test_decompiler_types_are_refused_and_names_advisory(self):
+    def test_decompiler_types_and_names_are_refused(self):
         for word in ('undefined4', 'undefined', 'CONCAT44(a, b)', 'SUB41(a)', 'ZEXT48(a)', 'SEXT48(a)', 'CARRY4(a, b)',
                      'SBORROW4(a, b)'):
             self.assertIn('R39 decompiler-type', codes(in_function(f'    x = {word};')), word)
-        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0;'))
+        found = codes(in_function('    int param_1 = 0; int iVar2 = 0; int local_8 = 0; int in_RAX = 0; int in_DIL = 0; int in_R8D = 0;'))
         self.assertIn('R39 decompiler-name', found)
+        self.assertEqual(found.count('R39 decompiler-name'), 6)
         self.assertNotIn('R39 decompiler-type', found)
-        self.assertFalse(rules.is_match('R39', 'decompiler-name'))
+        self.assertTrue(rules.is_match('R39', 'decompiler-name'))
         self.assertTrue(rules.is_match('R39', 'decompiler-type'))
+        # Normal C++ parameter/local names starting with `in_` or `local_` are not Ghidra placeholders.
+        self.assertNotIn('R39 decompiler-name', codes(in_function(
+            '    float in_near = 0.1f; float in_far = 100.0f; int in_ID = 1; int in_AABB = 2; int in_LOD = 3;\n'
+            '    int local_a = 1; int local_b = 2; int local_face = 3; int local_fade = 4;')))
+
+    def test_renamed_decompiler_dumps_are_refused(self):
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int var1 = 0; int var2 = 1; int var3 = var1 + var2;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int var1 = 0; int var2 = 1; int var3 = 2; int var10 = var1 + var2 + var3;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = v1 + v2 + v3 + v4;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int v1 = 0; int v2 = 1; int v3 = 2; int v4 = 3; int v5 = 4; int v12 = v1 + v5;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    auto v1 = reinterpret_cast<int*>(this); int v2 = *v1; int v3 = v2 + 1;')))
+        self.assertIn('R42 renamed-decompiler', codes(in_function('    int* v1 = (int*)this; int v2 = *v1; int v3 = v2 + 1;')))
+        # Function parameters named v1..v5 are excluded from R42.
+        self.assertNotIn('R42 renamed-decompiler', codes(
+            '// Param test.\nint Widget::Run(int v1, int v2, int v3, int v4, int v5)\n{\n    return v1 + v2 + v3 + v4 + v5;\n}\n'))
+        # R42 attaches only to the offending function in unit_status(), not the whole unit.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/area/Widget.h', HEADER)
+            write(root, 'reconstruction/area/Widget.cpp',
+                  '// 0x1000 Widget::Bad\n// 0x2000 Widget::Good\n#include "Widget.h"\n'
+                  '// Bad.\nint Widget::Bad() { int var1 = 1; int var2 = 2; int var3 = var1 + var2; return var3; }\n'
+                  '// Good.\nint Widget::Good() { return count; }\n')
+            st = rules.unit_status(rules.analyse(root))['reconstruction/area/Widget.cpp']
+            self.assertEqual(st[0x1000]['match'], ['R42 renamed-decompiler'])
+            self.assertEqual(st[0x2000]['match'], [])
+        # Ordinary 3D/SIMD vector math (v0..v3 without raw pointer casts) passes.
+        self.assertNotIn('R42 renamed-decompiler', codes(in_function('    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float v3 = v0 + v1 + v2;')))
+        # Member accesses, offset-named fields, sparse implicit-this offsets, separate math prefixes,
+        # generic arg0..arg2 dispatchers, ctor member initializers, sizeof(void*), fn pointers, and const_cast pass.
+        self.assertNotIn('R42 renamed-decompiler', codes(in_function(
+            '    entry->v00 = a_v00; entry->v04 = a_v04; entry->v08 = a_v08; entry->v10 = a_v10; entry->v14 = a_v14;\n'
+            '    a_self->ptr08 = nullptr; a_self->ptr00 = nullptr; a_self->val10 = 1; a_self->val18 = 2;\n'
+            '    ptr18 = nullptr; ptr28 = nullptr; ptr30 = nullptr;\n'
+            '    float v0 = 0.0f; float v1 = 1.0f; float v2 = 2.0f; float n0 = 0.0f; float n1 = 1.0f;\n'
+            '    int arg0 = 0; int arg1 = 1; int arg2 = 2;\n'
+            '    void (*fn)(int*) = nullptr; char* s = const_cast<char*>("x");\n'
+            '    int s2 = sizeof(void*) + sizeof(int*); void* p = (void*)this;\n'
+            '    (void)v0; (void)v1; (void)v2; (void)n0; (void)n1; (void)arg0; (void)arg1; (void)arg2; (void)fn; (void)s; (void)s2; (void)p;')))
+        ctor = 'struct Node { int arg0, arg1, arg2; Node(int a0, int a1, int a2) : arg0(a0), arg1(a1), arg2(a2) {} };\n'
+        self.assertNotIn('R42 renamed-decompiler', codes(ctor))
 
     def test_decompiler_words_in_comments_literals_and_longer_names_pass(self):
         found = codes(in_function('    // undefined4 once\n    const char* s = "CONCAT44";\n    int undefinedCount = 0;'))
@@ -290,9 +333,50 @@ class RefusalRowTest(unittest.TestCase):
         self.assertRegex(found[0], r'^reconstruction/area/Widget\.cpp:2: R39 decompiler-type: `undefined4`.*write the real')
         self.assertRegex(found[1], r'^reconstruction/area/Widget\.cpp:3: R40 comment: .*`Claude`.*describe what')
 
-    def test_refusals_skip_advisory_names_and_generated_trees(self):
-        self.assertEqual(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n'), [])
+    def test_refusals_enforce_decompiler_names_and_skip_generated_trees(self):
+        self.assertEqual(len(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n')), 1)
+        self.assertEqual(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n', 'int param_1;\n'), [])
         self.assertEqual(rules.refusals('reconstruction/generated/crashlogger_pdb/A.h', 'int undefined4;\n'), [])
+
+    def test_refusals_enforce_r2_r4_r13_r17_and_r1_include_closure_beyond_base(self):
+        name = 'reconstruction/area/Widget.cpp'
+        cases = (
+            ('R2 extern-outside-header', 'extern int gFlag;\n'),
+            ('R4 offset-cast', in_function('    int x = *(int*)((char*)this + 0x10);')),
+            ('R13 pad-virtual', 'class Base { virtual void Pad0(); };\n'),
+            ('R17 volatile-local', in_function('    volatile int x = 1;')),
+            ('R17 volatile', 'volatile int gFlag;\n'),
+            ('R17 padding-member', 'struct S { int pad04; };\n'),
+            ('R18 assembly', in_function('    __as' 'm { nop }')),
+            ('R42 renamed-decompiler', in_function('    int tmp1 = 1; int tmp2 = 2; int tmp3 = tmp1 + tmp2;')),
+        )
+        for expected, snippet in cases:
+            found = rules.refusals(name, snippet)
+            self.assertTrue(any(expected in line for line in found), (expected, found))
+            # Pre-existing debt in base_text is not blamed on edits to an existing file.
+            self.assertEqual(rules.refusals(name, snippet, snippet), [], expected)
+        # Renaming pre-existing debt (e.g. improving a variable name) is not rejected as new debt.
+        self.assertEqual(rules.refusals(name, 'extern int gRealName;\n', 'extern int gUnk;\n'), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/area/Widget.h', HEADER)
+            dup = '#include "Widget.h"\nclass Widget { public: int other; };\n'
+            same = '#include "Widget.h"\n' + HEADER.replace('#pragma once\n', '')
+            found = rules.refusals(name, dup, root=root)
+            self.assertTrue(any('R1 type-redefined' in line for line in found), found)
+            self.assertEqual(rules.refusals(name, dup, dup, root=root), [])
+            # Adding `#include "Widget.h"` to a file that already defined Widget differently is caught.
+            self.assertTrue(any('R1 type-redefined' in line for line in rules.refusals(name, dup, 'class Widget { public: int other; };\n', root=root)))
+            # Identical duplicate (advisory `R1 type-duplicated`) is not refused.
+            self.assertEqual(rules.refusals(name, same, root=root), [])
+            # Transitive include (`Widget.cpp -> Mid.h -> Leaf.h`) catches local redefinition; anonymous namespace passes.
+            write(root, 'reconstruction/area/Leaf.h', '#pragma once\nstruct Leaf { int a; };\n')
+            write(root, 'reconstruction/area/Mid.h', '#pragma once\n#include "Leaf.h"\n')
+            trans = '#include "Mid.h"\nstruct Leaf { float b; };\n'
+            self.assertTrue(any('R1 type-redefined' in line and 'Leaf.h' in line
+                                for line in rules.refusals(name, trans, root=root)))
+            anon = '#include "Mid.h"\nnamespace { struct Leaf { float b; }; }\n'
+            self.assertEqual(rules.refusals(name, anon, root=root), [])
 
     def test_a_comment_the_base_already_has_is_not_refused(self):
         name, old = 'reconstruction/area/Widget.cpp', '// Drafted by claude-x.\nint a;\n'
@@ -531,6 +615,23 @@ class IncludeClosureTest(unittest.TestCase):
             self.assertEqual(strict.returncode, 1, strict.stderr)
             self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', strict.stdout)
 
+    def test_list_prints_every_finding_and_the_default_only_the_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/a/Item.h', '#pragma once\nstruct Item { std::uint8_t pad[8]; };\n')
+            write(root, 'reconstruction/a/Use.cpp', '// 0x1000 Use::Run\n#include "Item.h"\nvoid Use::Run() { count = count; }\n')
+            env = {k: v for k, v in os.environ.items() if k != 'CI'}
+
+            def lines(*args):
+                done = subprocess.run([sys.executable, str(TOOL), '--root', str(root), *args, 'reconstruction/a/Use.cpp'],
+                                      capture_output=True, text=True, env=env)
+                return done.stdout.splitlines()
+            listed = lines('--list')
+            self.assertGreater(len(listed), 1)
+            self.assertEqual(listed, lines('--verbose'))
+            self.assertEqual(lines()[0], f'check_code_rules: {len(listed)} finding(s); match finding')
+            self.assertEqual(len(lines()), 2)
+
     def test_json_with_named_files_expands_include_closure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -543,6 +644,172 @@ class IncludeClosureTest(unittest.TestCase):
                                   capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', done.stdout)
+
+
+class IteratorNullTestTests(unittest.TestCase):
+    NAME = 'reconstruction/area/Widget.cpp'
+
+    @staticmethod
+    def loop(header, body):
+        return f'void Clear(Item* first, Item* last, std::uint32_t index)\n{{\n    for ({header}) {{\n        {body}\n    }}\n}}\n'
+
+    def test_a_loop_that_tests_its_own_pointer_is_refused(self):
+        for header, body in (('Item* it = first; it != last; ++it', 'if (it) it->~Item();'),
+                             ('; first != last; first++', 'if (first != nullptr) { Release(first); }'),
+                             ('auto it = first; it != last; it += 1', 'if (!it) continue;'),
+                             ('auto* it = first; it != last; ++it', 'if (nullptr == it || it->empty) continue;')):
+            found = rules.refusals(self.NAME, self.loop(header, body))
+            self.assertEqual(len(found), 1, header)
+            self.assertRegex(found[0], r'Widget\.cpp:3: R41 iterator-null-test: the loop in `Clear` .*move the test into the inline helper')
+
+    def test_ordinary_tests_in_a_loop_pass(self):
+        for header, body in (('Item* it = first; it != last; ++it', 'Destroy(it);'),
+                             ('Item* it = first; it != last; ++it', 'if (it->next) Release(it->next);'),
+                             ('Item** it = begin; it != end; ++it', 'if (*it) Release(*it);'),
+                             ('Item* it = first; it; it = it->next', 'if (it) Release(it);'),
+                             ('int i = 0; i != count; ++i', 'if (i) Separator();'),
+                             ('; index != count; ++index', 'if (!index) continue;')):
+            self.assertEqual(rules.refusals(self.NAME, self.loop(header, body)), [], header + body)
+
+    def test_only_a_loop_the_change_adds_is_refused(self):
+        old = self.loop('Item* it = first; it != last; ++it', 'if (it) it->~Item();')
+        self.assertEqual(rules.refusals(self.NAME, '// Moved down.\n' + old, old), [])
+        self.assertEqual(len(rules.refusals(self.NAME, old + old, old)), 1)
+
+    def test_a_counter_of_any_type_passes(self):
+        for header, body in (('Slot slot = Slot::Head; slot != Slot::Count; ++slot', 'if (slot) Separator();'),
+                             ('Index i = start; i != count; ++i', 'if (!i) continue;'),
+                             ('unsigned int i = start; i != count; ++i', 'if (i) Separator();'),
+                             ('unsigned i = start; i != count; ++i', 'if (i) Separator();'),
+                             ('NiUInt32 i = start; i < count; i++', 'if (i != 0) { Add(i); }'),
+                             ('auto i = kFirst; i != kLast; ++i', 'if (i) Separator();'),
+                             ('auto i = index; i != count; ++i', 'if (i) Separator();'),
+                             ('Index i = start; i != count; ++i', 'if (i) total = width * i;'),
+                             ('Index i = start; i != count; ++i', 'if (i) Add(width * i);')):
+            self.assertEqual(rules.refusals(self.NAME, self.loop(header, body)), [], header + body)
+        product = ('void Run(Index i, Index n)\n{\n    Use(n * i);\n    for (; i != n; ++i) {\n'
+                   '        if (i) Separator();\n    }\n}\n')
+        self.assertEqual(rules.refusals(self.NAME, product), [])
+
+    def test_a_pointer_known_from_its_use_or_type_is_refused(self):
+        for header, body in (('auto it = range->first; it != end; ++it', 'if (it) Release(it->next);'),
+                             ('auto it = range->first; it != end; ++it', 'if (it) { Release(*it); }'),
+                             ('auto it = range->first; it != end; ++it', 'if (it) new (it) Item();'),
+                             ('auto it = range->first; it != end; ++it', 'if (it) Release(it);'),
+                             ('auto it = list.begin(); it != end; ++it', 'if (it) Release(it);'),
+                             ('unsigned char* it = begin; it != end; ++it', 'if (it) Release(it);'),
+                             ('Item *const *it = begin; it != end; ++it', 'if (it) Release(it);'),
+                             ('List<Item>::iterator it = begin; it != end; ++it', 'if (it) Release(it);')):
+            self.assertEqual(len(rules.refusals(self.NAME, self.loop(header, body))), 1, header + body)
+
+    def test_a_pointer_known_from_its_initialiser_is_refused(self):
+        for start in ('auto it = list.begin(), e = list.end()', 'auto it = range->first, e = range->second',
+                      'auto it = first, e = last', 'Item* e = last, *it = first', 'auto it = &items[0]',
+                      'auto it = &list->items[0]', 'auto it = static_cast<Item*>(Memory(a, b))', 'auto it = items.data()',
+                      'auto it = std::begin(items)', 'auto it = begin()', 'auto it = first + 1', 'auto it{first}',
+                      'volatile Item* it = first', 'auto it = (Item*)memory', 'auto it = (std::uint8_t*)list->memory',
+                      'auto it = dynamic_cast<Item*>(memory)', 'auto it = static_cast<Pair<int, int>*>(memory)',
+                      'auto e = list.end(), it = list.begin()', 'auto e = last, it = first', 'auto it = &items[n - 1]',
+                      'auto it = &list->Get(n - 1)[n - (a - b)]'):
+            text = self.loop(f'{start}; it != e; ++it', 'if (it) Release(it);')
+            self.assertEqual(len(rules.refusals(self.NAME, text)), 1, start)
+
+    def test_every_spelling_of_a_dereference_is_a_pointer(self):
+        for body in ('if (it) *it = 0;', 'if (it != nullptr) *it = Item();', 'if (it) *it += 2;', 'if (it) { } else *it = 0;',
+                     'if (it) table[*it] = 0;', 'if (it) Use(**it);', 'if (it) ::new (static_cast<void*>(it)) Item();',
+                     'if (it) new ((void*)it) Item();', 'if (it) new (reinterpret_cast<void*>(it)) Item();',
+                     'if (it) delete *it;', 'if (it) delete[] *it;', 'if (it) throw *it;', 'if (it) *it++ = 0;'):
+            text = self.loop('auto it = range->start; it != e; ++it', body)
+            r41 = [line for line in rules.refusals(self.NAME, text) if ' R41 ' in line]
+            self.assertEqual(len(r41), 1, body)
+        for body in ('if (i) Use((a + b) * i);', 'if (i) Use(table[0] * i);', 'if ((i) && (a) * i == n) Use(a * i);',
+                     'if (i) new (Slot(i)) Item();'):
+            text = self.loop('Index i = start; i != n; ++i', body)
+            self.assertEqual(rules.refusals(self.NAME, text), [], body)
+
+    def test_a_value_reached_through_a_pointer_is_no_pointer(self):
+        for start in ('auto i = kFirst, n = list.size()', 'auto i = static_cast<Item*>(memory)->count', 'auto i = &a[1] - &a[0]',
+                      'auto i = list.size()', 'auto i = kFirst + 1', 'auto i{index}',
+                      'auto n = list.size(), i = kFirst', 'auto i = (Item*)last - (Item*)start', 'auto i = (Index)start',
+                      'auto i = (count * 2)', 'auto i = items.data()[0]', 'auto i = range.first[0]'):
+            text = self.loop(f'{start}; i != n; ++i', 'if (i) Separator();')
+            self.assertEqual(rules.refusals(self.NAME, text), [], start)
+        for use in ('mesh->index[index]', 'entry.index->next', 'table.index[0]'):
+            text = self.loop('Index index = start; index != count; ++index', f'if (index) Add({use});')
+            self.assertEqual(rules.refusals(self.NAME, text), [], use)
+
+    def test_a_lambda_parameter_is_a_declaration(self):
+        text = ('void Run()\n{\n    auto clear = [](int n, Item* it, Item* last) {\n        for (; it != last; ++it) {\n'
+                '            if (it) Release(it);\n        }\n    };\n}\n')
+        self.assertEqual(len(rules.refusals(self.NAME, text)), 1)
+        self.assertEqual(rules.refusals(self.NAME, text.replace('Item*', 'Index')), [])
+
+    def test_an_integer_of_the_same_name_elsewhere_does_not_hide_a_pointer(self):
+        other = 'void Count(int it)\n{\n    Use(it);\n}\n'
+        loop = self.loop('Item* it = first; it != last; ++it', 'if (it) Release(it);')
+        self.assertEqual(len(rules.refusals(self.NAME, other + loop)), 1)
+        shadowed = loop.replace('std::uint32_t index', 'int it')
+        self.assertEqual(len(rules.refusals(self.NAME, shadowed)), 1)
+
+    def test_a_renamed_loop_is_not_new(self):
+        old = self.loop('Item* it = first; it != last; ++it', 'if (it) it->~Item();')
+        renamed = (old.replace('Clear', 'DestroyAll'), old.replace('it', 'item'),
+                   old.replace('Clear', 'DestroyAll').replace('it', 'item'))
+        for text in renamed:
+            self.assertEqual(rules.refusals(self.NAME, text, old), [], text)
+            self.assertEqual(len(rules.refusals(self.NAME, text + old, old)), 1, text)
+            self.assertEqual(len(rules.refusals(self.NAME, text + text, old)), 1, text)
+
+
+class VtableSlotTests(unittest.TestCase):
+    NAME = 'reconstruction/area/Foo.h'
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        types = self.root / rules.VTABLE_TYPES
+        types.mkdir(parents=True)
+        for cls in ('Foo', 'GMemoryHeap'):
+            (types / f'{cls}_vtbl.h').write_text(
+                f'struct {cls}_vtbl {{\n  void (*_dtor_0)({cls}*);\n  int (*GetForm)({cls}*);\n'
+                f'  int (*GetActor)({cls}*);\n}};\n', encoding='utf-8')
+
+    def found(self, text, base=None):
+        return rules.refusals(self.NAME, text, base, root=self.root)
+
+    def test_order_is_refused_with_both_slots(self):
+        self.assertEqual(self.found('class Foo\n{\n virtual ~Foo() {}\n virtual A* GetForm();\n virtual B* GetActor() const;\n};\n'), [])
+        wrong = self.found('class Foo\n{\n virtual B* GetActor();\n};\n')
+        self.assertEqual(len(wrong), 1)
+        self.assertRegex(wrong[0], r'^reconstruction/area/Foo\.h:1: R13 vtable-slot: `Foo::GetActor` is in vtable slot 0, .* slot 2;')
+
+    def test_a_plain_member_and_an_operator_are_slots(self):
+        (self.root / rules.VTABLE_TYPES / 'Bar_vtbl.h').write_text(
+            'struct Bar_vtbl {\n  void (*_dtor_0)(void);\n  char32_t* fn_008;\n  bool (*CanSave)(void);\n'
+            '  void (*SetObject)(char32_t* );\n};\n', encoding='utf-8')
+        for second in ('virtual void F();', 'virtual bool operator==(const Bar&) const;'):
+            text = f'class Bar\n{{\n virtual ~Bar();\n {second}\n virtual bool CanSave();\n virtual void SetObject(char32_t*);\n}};\n'
+            self.assertEqual(self.found(text), [], second)
+        self.assertEqual(len(self.found('class Bar\n{\n virtual ~Bar();\n virtual bool CanSave();\n};\n')), 1)
+
+    def test_intake_passes_the_tree_to_the_check(self):
+        import contrib_validation
+        write(self.root, self.NAME, '#pragma once\nclass Foo\n{\n virtual B* GetActor();\n};\n')
+        problems = contrib_validation.source_problems(self.root, [self.NAME], 'build')
+        self.assertEqual(len([p for p in problems if 'vtable-slot' in p]), 1, problems)
+
+    def test_what_is_not_judged(self):
+        for text in ('class Foo : public Bar\n{\n virtual B* GetActor();\n};\n',
+                     'class Foo\n{\n // virtual B* GetActor();\n};\n',
+                     'class Foo\n{\n struct In { virtual void GetActor(); };\n};\n',
+                     'class GMemoryHeap\n{\n virtual B* GetActor();\n};\n'):
+            self.assertEqual(self.found(text), [], text)
+
+    def test_a_slot_already_wrong_at_the_base_is_not_refused(self):
+        old = 'class Foo\n{\n virtual B* GetActor();\n};\n'
+        self.assertEqual(self.found('// more\n' + old, old), [])
+        self.assertEqual(len(self.found(old + old, old)), 1)
 
 
 if __name__ == '__main__':

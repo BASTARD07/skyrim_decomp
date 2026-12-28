@@ -122,6 +122,34 @@ class HeaderClaims(Fixture):
         self.assertEqual(head_call.args[2], refs)
         self.assertEqual(base_call.args[2], [dict(refs[0], recipe=ci.DEFAULT_RECIPE)])
 
+    def test_only_the_bindings_of_the_requested_units_are_kept(self):
+        other = UNIT.replace('Fixture', 'Other')
+
+        def add(rva, unit, **report):
+            self.write(f'reports/b/0x{rva:x}.json', json.dumps(dict(
+                source=dict(compiled=unit), recipe=dict(path=RECIPE),
+                runs=[dict(report=dict(dict(contract_version=2, function=dict(symbol=f's{rva:x}')), **report))]), indent=2))
+            return dict(rva=rva, report=f'reports/b/0x{rva:x}.json')
+        rows = [add(0x30000, UNIT), add(0x1010, other), add(0x1020, UNIT), add(0x1030, UNIT, contract_version=3),
+                dict(rva=0x1040), dict(rva=0x1050, report='reports/b/0x1050.json')]
+        self.write('data/progress.json', json.dumps(dict(functions=rows)))
+        entry = lambda rva: dict(rva=rva, symbol=f's{rva:x}', recipe=RECIPE)
+        mine = {UNIT: [entry(0x30000), entry(0x1020)]}  # inventory order, whatever order the records are read in
+        self.assertEqual(ci.bindings(self.root), {**mine, other: [entry(0x1010)]})
+        self.assertEqual(ci.bindings(self.root, {UNIT}), mine)
+        self.assertEqual(ci.bindings(self.root, set()), {})
+
+    def test_bindings_are_asked_for_only_the_affected_units_and_not_at_all_without_changes(self):
+        asked = []
+
+        def known(units):
+            asked.append(units)
+            return {UNIT: [dict(rva=0x1010, symbol='Known', recipe=RECIPE)]}
+        self.assertEqual(ci.requests(self.root, [HEADER], known)[0]['symbol'], 'Known')
+        self.assertEqual(asked, [{UNIT}])
+        self.assertEqual(ci.requests(self.root, [], known), [])
+        self.assertEqual(len(asked), 1)
+
     def test_an_accepted_binding_wins_over_a_claim_and_other_claims_are_added(self):
         self.write(HEADER, '// 0x1010 f\n// 0x1020 g\nint f();\n')
         known = {UNIT: [dict(rva=0x1010, symbol='Known', recipe=RECIPE)]}
@@ -225,6 +253,55 @@ class Discovery(Fixture):
                            [dict(unit=UNIT, rva=0x1010, symbol='?Setup@Shader@@UEAAXXZ', recipe=RECIPE)],
                            [target_row()])
         self.assertEqual((row['result'], row['reason']), ('mismatch', 'no-matching-function'))
+
+    def recorded_with_claim(self, blob):
+        """A record's binding that also carries the display name of a header line."""
+        return self.rows(blob, [dict(unit=UNIT, rva=0x1010, symbol=fx.FUNCTION, recipe=RECIPE,
+                                     claim='Policy<Hide>::Load')], [target_row()])[0]
+
+    def test_a_display_claim_that_names_nothing_leaves_the_recorded_symbol(self):
+        # The header writes Policy<Hide> where the unit's classes are Policy_1010<Hide_1010> (#5265).
+        with patch.object(ci.bind, 'matches_claim', return_value=False):
+            row = self.recorded_with_claim(fx.coff_object())
+            self.assertEqual((row['result'], row['symbols']), ('hash-match', [fx.FUNCTION]))
+            row = self.recorded_with_claim(fx.coff_object(code=fx.CODE[:-1] + bytes([0x90])))
+            self.assertEqual(row['result'], 'mismatch')
+
+    def test_a_display_claim_that_names_another_definition_is_not_replaced_by_the_record(self):
+        other = '?Load@Policy@@QEAAXXZ'
+        unit = fx.Unit()
+        for symbol, code in ((fx.FUNCTION, fx.CODE), (other, fx.CODE[:-1] + bytes([0x90]))):
+            section = unit.section('.text$mn', code, 0x60001020)
+            unit.define(symbol, section, storage=fx.STORAGE_EXTERNAL, function=True)
+        with patch.object(ci.bind, 'matches_claim', side_effect=lambda name, claim, names: name == other):
+            row = self.recorded_with_claim(unit.coff())
+        self.assertEqual(row['result'], 'mismatch')
+
+    def test_a_record_the_unit_no_longer_defines_is_not_searched_for_by_hash(self):
+        rows = [dict(unit=UNIT, rva=0x1010, symbol='?Gone@@YAXXZ', recipe=RECIPE, claim='Policy<Hide>::Load')]
+        with patch.object(ci.bind, 'matches_claim', return_value=False):
+            row = self.rows(fx.coff_object(), rows, [target_row()])[0]
+        self.assertEqual(row['result'], 'mismatch')
+
+    def destructor_claim(self, plain, deleting):
+        """A record of a deleting destructor under a header line that names `plain` only."""
+        unit = fx.Unit()
+        for symbol, code in ((plain, fx.CODE[:-1] + bytes([0x90])), (deleting, fx.CODE)):
+            section = unit.section('.text$mn', code, 0x60001020)
+            unit.define(symbol, section, storage=fx.STORAGE_EXTERNAL, function=True)
+        refs = [dict(unit=UNIT, rva=0x1010, symbol=deleting, recipe=RECIPE, claim='Policy<Hide>::~Policy')]
+        with patch.object(ci.bind, 'matches_claim', side_effect=lambda name, claim, names: name == plain):
+            return self.rows(unit.coff(), refs, [target_row(relocs=(), unwind=False)])[0]
+
+    def test_a_destructor_claim_leaves_the_recorded_deleting_destructor(self):
+        for kind in 'GE':
+            deleting = f'??_{kind}?$Policy@H@@UEAAPEAXI@Z'
+            row = self.destructor_claim('??1?$Policy@H@@UEAA@XZ', deleting)
+            self.assertEqual((row['result'], row['symbols']), ('hash-match', [deleting]))
+
+    def test_the_destructor_of_another_class_is_not_replaced_by_the_record(self):
+        row = self.destructor_claim('??1?$Policy@M@@UEAA@XZ', '??_G?$Policy@H@@UEAAPEAXI@Z')
+        self.assertEqual(row['result'], 'mismatch')
 
 
 class CompileFailures(Fixture):

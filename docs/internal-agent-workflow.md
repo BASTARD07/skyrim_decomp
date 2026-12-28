@@ -112,7 +112,10 @@ Cargo/build/cache instructions here or modify its checkout as part of a research
 - After a push to `main`, a maintainer's merge included, wait for that exact commit's CI: list its
   runs with `gh run list --commit <full sha>` and wait on each with
   `gh run watch <run id> --exit-status`. A run can take a minute to appear; a pending or missing
-  workflow is not green. (`tools/ci_status.py` left with the lane in #225.) A red `main` is fixed,
+  workflow is not green. A commit's `Infrastructure checks` run is cancelled when a newer commit
+  overtook it while it waited, and skipped when the subject starts "Reconstruct ". In both cases wait
+  for the next `main` run that succeeds or fails on a commit that contains yours, and treat that result
+  as your commit's. (`tools/ci_status.py` left with the lane in #225.) A red `main` is fixed,
   or its cause reported to the maintainer, before any further push of unrelated work. Green CI
   proves publication hygiene only, never a match.
 - PRs describe evidence and limitations. Do not claim CI proves legality or gameplay parity.
@@ -135,9 +138,9 @@ The queue, claim and review-group duties in this table are superseded, pending d
 | Orchestrator (planning) | Claude Fable, latest available (`claude-fable-5-1` today) via `.claude/agents/orchestrator.md` | plans, splits work into tasks, chooses profiles and batch scope, decides the exceptions the routine orchestrator hands up, writes briefs for new kinds of work, triages failures, tracks spend against the cap, reports to the maintainer | writes reconstructions or tooling, judges a match, edits gates, posts publicly |
 | Orchestrator (routine) | Claude Sonnet via `.claude/agents/orchestrator-routine.md`, or the profile's orchestrator model through `docs/orchestrator-runbook.md` | runs `tools/flow.py next-actions` and does what it lists: starts Drafters and Reviewers with generated briefs, enqueues with `flow.py integrate`, runs `flow.py lane-run` (accept, checks, commit, push, CI), produces the friction report, stops on every exception the runbook lists | decides ordering or sampling, writes briefs by hand, edits files, judges a match, works around a refusal |
 | Direction check | the profile's strong model (Sol under `claude-low`, Opus otherwise) via `.claude/agents/direction-check.md`, fresh context | reads the friction report, pipeline status, recent handoffs and the census; writes `.local/handoffs/direction-check-<n>.md` with what to change | edits anything else, starts agents |
-| Engineer | Claude Opus 5.5 (`claude-opus-5-5`) by default; Sol through Codex under `claude-low`; Sonnet for routine merging and integration | tooling, comparator, Ghidra/import work, failure analysis on near-misses, integration of worker branches, recording `matched` once the acceptance rule is met, commit and push | marks `matched` without a reproduced pass and a Reviewer `approve` |
-| Reviewer | Claude Sonnet 5.5 (`claude-sonnet-5-5`) by default, Opus 5.5 (`claude-opus-5-5`) still admitted, via `.claude/agents/reviewer.md`; OpenAI `gpt-6.1-terra` as default first Reviewer and `gpt-6.1-sol` for any review and required strong review duties under `claude-low`; `claude-sonnet-5-5` for any review and the strong duties under every profile (any model: `docs/reviewer-runbook.md`; admitted classes are set by `docs/verification.md`), fresh context | approves, rejects or escalates reconstructed source per the checklist in `docs/verification.md`; rejects only on its blocking grounds and lists names, labels and wording as non-blocking naming findings | reviews in the run that drafted, engineered, triaged or first-reviewed the function, edits source, comparator, validator or reports, counts as match evidence |
-| Drafter | Claude Sonnet 5.5 (`claude-sonnet-5-5`) subagent | bounded high-volume tasks: reconstruction drafts, synthetic fixtures, report formatting, doc updates | decides scope or accepts its own output |
+| Engineer | Claude Opus 5.6 (`claude-opus-5-6`) by default; Sol through Codex under `claude-low`; Sonnet for routine merging and integration | tooling, comparator, Ghidra/import work, failure analysis on near-misses, integration of worker branches, recording `matched` once the acceptance rule is met, commit and push | marks `matched` without a reproduced pass and a Reviewer `approve` |
+| Reviewer | Claude Sonnet 5.6 (`claude-sonnet-5-6`) by default, Opus 5.6 (`claude-opus-5-6`) and the 5.5 versions of both still admitted, via `.claude/agents/reviewer.md`; OpenAI `gpt-6.1-terra` as default first Reviewer and `gpt-6.1-sol` for any review and required strong review duties under `claude-low`; `claude-sonnet-5-5` for any review and the strong duties under every profile (any model: `docs/reviewer-runbook.md`; admitted classes are set by `docs/verification.md`), fresh context | approves, rejects or escalates reconstructed source per the checklist in `docs/verification.md`; rejects only on its blocking grounds and lists names, labels and wording as non-blocking naming findings | reviews in the run that drafted, engineered, triaged or first-reviewed the function, edits source, comparator, validator or reports, counts as match evidence |
+| Drafter | Claude Sonnet 5.6 (`claude-sonnet-5-6`) subagent | bounded high-volume tasks: reconstruction drafts, synthetic fixtures, report formatting, doc updates | decides scope or accepts its own output |
 | Verifier | deterministic job on a runner host from the private runner config (independent machines with different OS loaders; Boat is retired) | compiles a pinned source revision with the pinned recipe and runs the comparator; emits a sanitized report | involves a model in the pass/fail decision |
 
 Pipeline state lives on disk, not in an orchestrator's context: `tools/flow.py` derives each
@@ -154,7 +157,7 @@ because weak-model drafting passes the same comparator gate; it stays default on
 friction report shows its pass rate at or above the threshold in `tools/profiles.json`. A profile
 never changes what counts as a match, and a Reviewer model the acceptance rule does not admit is
 refused whatever a profile says. The rule admits Opus by default and `gpt-6.1-terra` under
-`claude-low`. `claude-sonnet-5-5` is admitted for any review and the strong duties under every profile, without calibration. Under
+`claude-low`. `claude-sonnet-5-5` and `claude-sonnet-5-6` are admitted for any review and the strong duties under every profile, without calibration. Under
 `claude-low` Sol is admitted for any review, Terra is the default first Reviewer, and the strong
 Reviewer is exactly `gpt-6.1-sol`: sampling second passes, confirmation
 of non-Opus escalations, and reviews of comparator, validator, verifier and acceptance-rule

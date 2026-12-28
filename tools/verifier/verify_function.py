@@ -24,6 +24,7 @@ Exit status: 0 pass, 1 fail, 2 the comparator could not produce a report.
 """
 import argparse
 import hashlib
+import importlib
 import json
 from pathlib import Path
 import re
@@ -36,6 +37,12 @@ PRIVATE_ROOT = REPO / '.local'
 DEFAULT_DIAGNOSTICS = PRIVATE_ROOT / 'verifier' / 'diagnostics'
 TASK_SCHEMA = 1
 HEX_RUN = re.compile(r'[0-9a-fA-F]{16,}')
+# The engines' own leak check refuses a failed report whose text names a compiler-made constant such as
+# `__xmm@<32 hex digits>`, whose name spells its value. See `masked_engine`.
+DETAIL_REFUSED = "ValueError: report field 'detail' holds a long hex run"
+MASKED_ENGINE = '--masked-engine'
+LAMBDA_ENGINE = '0.6.3-lambda-names'
+LAMBDA_NAME = re.compile(r'<lambda_[0-9a-f]{32}>')
 HASH_KEYS = {'image_sha256', 'expected_image_sha256', 'object_sha256', 'code_section_sha256', 'recipe_sha256',
              'compiler_binary_sha256', 'source_sha256', 'source_revision',
              'symbol_map_sha256'}
@@ -130,6 +137,15 @@ def mask(text):
     return HEX_RUN.sub('<hex>', text)
 
 
+def shown_detail(report):
+    """The detail of a checked report for display, masked; a lambda name stays readable where the engine allowed it."""
+    text = str(report.get('detail'))
+    if (report.get('comparator') or {}).get('version') != LAMBDA_ENGINE:
+        return mask(text)
+    names = LAMBDA_NAME.findall(text) + ['']
+    return ''.join(mask(part) + name for part, name in zip(LAMBDA_NAME.split(text), names))
+
+
 def check_report(report):
     """Refuse to summarize anything that is not a well-formed, sanitized, non-accepting report."""
     if not isinstance(report, dict) or report.get('acceptance') != 'not-evaluated':
@@ -138,6 +154,12 @@ def check_report(report):
         raise ValueError('report result is neither pass nor fail')
     if (report['result'] == 'pass') != (report.get('reason') == 'all-checks-passed'):
         raise ValueError('report result and reason disagree')
+    scanned = report
+    if (report.get('comparator') or {}).get('version') == LAMBDA_ENGINE:
+        if str(COMPARE.parent) not in sys.path:
+            sys.path.insert(0, str(COMPARE.parent))
+        import compare_lambda
+        scanned = compare_lambda.without_names(report, compare_lambda.report_names(report))
 
     def walk(value, key=''):
         if isinstance(value, dict):
@@ -148,7 +170,7 @@ def check_report(report):
                 walk(v, key)
         elif isinstance(value, str) and key not in HASH_KEYS and HEX_RUN.search(value):
             raise ValueError(f'report field {key!r} holds a long hex run')
-    walk(report)
+    walk(scanned)
     return report
 
 
@@ -164,7 +186,7 @@ def summarize(report, report_path, diagnostics_path):
         f"verify_function: {report['result'].upper()}  reason={report['reason']}",
         f"  task        {report.get('task_id')}",
         f"  function    build={fn.get('build_id')} rva=0x{fn.get('rva', 0):x} size={fn.get('size')} symbol={fn.get('symbol')}",
-        f"  detail      {mask(str(report.get('detail')))}",
+        f"  detail      {shown_detail(report)}",
         f"  hint        {HINTS.get(report['reason'], 'see the comparator contract for this reason code')}",
         f"  coverage    total={cov.get('code_bytes_total')} exact={cov.get('code_bytes_exact')} "
         f"by_reference={cov.get('code_bytes_by_reference')} relocations={cov.get('relocations_by_type')}",
@@ -186,6 +208,26 @@ def error_record(task, exit_code, stderr):
             'detail': mask(stderr.strip())[-400:]}
 
 
+def masked_engine(engine, arguments):
+    """Run a comparator with every long hex run in its failure text replaced, and return its exit status.
+
+    Only the text of a refused comparison changes. A pass has a fixed text, so this can turn a report the
+    engine would not write into a fail report, and never into a pass. The engine files stay unchanged,
+    because match records pin their source hashes.
+    """
+    engine = Path(engine).resolve()
+    sys.path.insert(0, str(engine.parent))
+    import pecoff
+    plain = pecoff.Reject.__init__
+
+    def masked(self, reason, detail, raw=None):
+        plain(self, reason, mask(detail), raw)
+
+    pecoff.Reject.__init__ = masked
+    sys.argv = [str(engine), *arguments]
+    return importlib.import_module(engine.stem).main()
+
+
 def content_gate(report, task, obj, image, symbols_blob):
     """tools/literal_content.gate_report over the files of one comparison."""
     if report.get('result') != 'pass' and report.get('reason') != 'unresolved-symbol':
@@ -197,18 +239,36 @@ def content_gate(report, task, obj, image, symbols_blob):
 
 
 def ordinary_engine(task, obj):
-    """The script that compares an ordinary function (tools/compare_signed.py select)."""
+    """The script that compares an ordinary function (tools/compare_lambda.py select)."""
     if str(COMPARE.parent) not in sys.path:
         sys.path.insert(0, str(COMPARE.parent))
-    import compare_signed
+    import compare_lambda
     try:
-        engine = compare_signed.select(task, Path(obj).read_bytes())
+        engine = compare_lambda.select(task, Path(obj).read_bytes())
     except OSError:
         return COMPARE.with_name('compare_runtime.py')  # It reports the unreadable input.
     return COMPARE.with_name(Path(engine.__file__).name)
 
 
-def run(task_file, obj, build_record, image, report_path, diagnostics=None, python=sys.executable):
+def compare_built(task, recipe, symbols, manifest, obj, build_record, image, diagnostics):
+    """A unit host already has an isolated process and loose inputs. Give both checks the same bytes."""
+    import compare_internal
+    import compare_lambda
+    import literal_content
+
+    candidate, target, names = Path(obj).read_bytes(), Path(image).read_bytes(), symbols.read_bytes()
+    if 'internal_identity' in task:
+        # The CLI sorts the flat task. Diagnostics retain the key order of its nested identity.
+        task = json.loads(json.dumps(task, sort_keys=True))
+    engine = compare_internal if 'internal_identity' in task else compare_lambda.select(task, candidate)
+    report = engine.compare(task, json.loads(manifest.read_text()), recipe.read_bytes(),
+                            json.loads(Path(build_record).read_text()), candidate, target, names,
+                            diagnostics=diagnostics)
+    checked = literal_content.gate_report(check_report(report), task, candidate, target, names)
+    return check_report(checked)
+
+
+def run(task_file, obj, build_record, image, report_path, diagnostics=None, python=sys.executable, *, in_process=False):
     """Return (exit status, summary text). Writes the report (or an error record) to report_path."""
     task, recipe, symbols, manifest = load_task_file(task_file)
     report_path = Path(report_path).resolve()
@@ -228,6 +288,12 @@ def run(task_file, obj, build_record, image, report_path, diagnostics=None, pyth
     for stale in (report_path, diagnostics):
         if stale.exists():
             stale.unlink()
+    if in_process:
+        report = compare_built(task, recipe, symbols, manifest, obj, build_record, image, diagnostics)
+        text = json.dumps(report, indent=2, sort_keys=True) + '\n'
+        report_path.write_text(text)
+        # Summarized as written: the stored key order is what the separate process prints.
+        return (0 if report['result'] == 'pass' else 1), summarize(json.loads(text), report_path, diagnostics)
     # The comparator reads one plain task; the description's other fields only locate inputs.
     flat_task = diagnostics.with_name(diagnostics.stem + '.task.json')
     flat_task.parent.mkdir(parents=True, exist_ok=True)
@@ -254,6 +320,12 @@ def run(task_file, obj, build_record, image, report_path, diagnostics=None, pyth
            '--image', str(image), '--symbols', str(symbols), '--report', str(report_path),
            '--diagnostics', str(diagnostics)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode not in (0, 1) or not report_path.exists():
+        if (proc.stderr.strip().splitlines() or [''])[-1].strip() == DETAIL_REFUSED:
+            masked = subprocess.run([python, str(Path(__file__).resolve()), MASKED_ENGINE, *cmd[1:]],
+                                    capture_output=True, text=True)
+            if masked.returncode == 1 and report_path.exists():
+                proc = masked
     symbols_blob = None
     if proc.returncode in (0, 1):
         symbols_blob = symbols.read_bytes()
@@ -296,4 +368,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == [MASKED_ENGINE]:
+        raise SystemExit(masked_engine(sys.argv[2], sys.argv[3:]))
     raise SystemExit(main())
