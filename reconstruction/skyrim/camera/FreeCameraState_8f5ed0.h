@@ -1,4 +1,5 @@
 // Source exposure: mixed (pinned image listing; authorized sibling hints; community name list; CrashLogger PDB names).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: none
 // FreeCameraState: SIBLING(fo4-private@1b765c70, author-permission)
