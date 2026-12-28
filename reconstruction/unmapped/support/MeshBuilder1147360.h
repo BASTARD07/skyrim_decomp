@@ -24,6 +24,7 @@ struct Triangle1147360;
 struct TriangleLinks1147360
 {
     TriangleLinks1147360() = default;
+    // Takes nothing over: the list gives the copy its place.
     TriangleLinks1147360(const TriangleLinks1147360&) {}
 
     Triangle1147360* previous;  // 00

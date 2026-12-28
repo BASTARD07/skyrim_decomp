@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xed3410 BSTScatterTable<ScatterTableTraits_ed3410>::Rehash
 // CI hash: 0xed3410 ?Rehash@?$BSTScatterTable@UScatterTableTraits_ed3410@@@@QEAAXXZ
-// Labels: ScatterTableTraits_ed3410.h.
+// ScatterTableTraits_ed3410: from unmapped/support/ScatterTableTraits_ed3410.h, labelled there
+// BSTScatterTable, Rehash: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: none
 #include "ScatterTableTraits_ed3410.h"
 
