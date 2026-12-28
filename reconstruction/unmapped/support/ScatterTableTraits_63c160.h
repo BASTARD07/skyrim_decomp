@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ScatterTableTraits_63c160, ResourceName_63c160, FileHash_63c160: GUESS(low); stand-ins, the original types are not known
 // file, extension, directory, FileKey: GUESS(low); as in the ID of the merged bssystem/EntryDBBase_20bd20.h, which is compared in the same way
-// KeyType, ValueType, EntryType, HashPolicy, StorageType, ReplaceValueFunctor: from the included header, labelled there
+// BSTScatterTable, ConditionalSetAt, ScatterTableEntry, ScatterTableHeapStorage, KeyType, ValueType, EntryType, HashPolicy, StorageType, ReplaceValueFunctor: from bscore/BSTScatterTable.h, labelled there
 // Adapted bodies: the copy and the comparison of ResourceName_63c160 follow the ID of the merged bssystem/EntryDBBase_20bd20.h.
 // Generate, arOther, arHash, arKey: GUESS(low)
 #pragma once

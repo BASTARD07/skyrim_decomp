@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the reader comes from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // FormRecord146160, Load, unk00, unk04, unk08, unk10, unk18, Form146160, a_file: GUESS(low); which record this is, is not known
-// ChunkReader, TESFile: from unmapped/support/ChunkReader.h, labelled there
+// ChunkReader, Read, ReadForm, TESFile: from unmapped/support/ChunkReader.h, labelled there
 #pragma once
 
 #include "unmapped/support/ChunkReader.h"

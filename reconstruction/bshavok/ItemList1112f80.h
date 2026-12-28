@@ -4,7 +4,7 @@
 // ItemList1112f80, ListItem1112f80, AppendCopy, GetLast: GUESS(low) STANDIN; what the list stores is not known
 // prev, next, first, second, unk40, unk48, unk4C, unk50, unk54, unk58, block, unk68, a_source: GUESS(low)
 // ItemWords1151fd0: from ItemList1151fd0.h, labelled there
-// BlockList, current: from BlockList_10ebfc0.h, labelled there
+// BlockList, Block, Slot, freeSlots, item, nextFree, used, current: from bshavok/BlockList_10ebfc0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -32,7 +32,7 @@ struct ListItem1112f80
 static_assert(sizeof(ListItem1112f80) == 0x70, "ListItem1112f80 size");
 static_assert(offsetof(ListItem1112f80, block) == 0x60, "block offset");
 
-// The list that Item1113040 stands for in BlockList_10ebfc0.cpp, whose AddBlock is the callee at 0x1113040.
+// A list of these items. The callee at 0x1113040 is its AddBlock.
 class ItemList1112f80 : public BlockList<ListItem1112f80>
 {
 public:

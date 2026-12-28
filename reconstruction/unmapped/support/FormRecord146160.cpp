@@ -8,7 +8,7 @@
 // first, second, reader: GUESS(low)
 #include "FormRecord146160.h"
 
-// Reads the five values in the order in which the file has them.
+// Reads the record from the current subrecord of a file.
 void FormRecord146160::Load(TESFile* a_file)
 {
     ChunkReader reader(a_file);

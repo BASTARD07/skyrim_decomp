@@ -1,11 +1,15 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling-build symbol names and sibling sources through the included headers).
+// Source exposure: mixed (the pinned image listing; through bshavok/bhkRigidBody.h, bshavok/bhkRigidBody_10568d0.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, community headers, CrashLogger PDB names, sibling-build symbol names and sibling sources).
 // Code origin: the constant is written from the pinned image listing; the classes come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // kWrapperMemoryContext: GUESS(low)
-// bhkRigidBody, bhkRigidBodyCinfo, AutoMemContext, ScrapHeap, MemoryManager: from the included headers, labelled there
+// bhkRigidBody, bhkRigidBodyCinfo, cinfo, Unk_2B: from bshavok/bhkRigidBody.h, labelled there
+// ScrapHeap, Deallocate, GetThreadScrapHeap: from bshavok/bhkRigidBody_10568d0.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include "../bscore/AutoMemContext.h"
+#include "../bscore/MemoryManager.h"
 #include "bhkRigidBody.h"
 #include "bhkRigidBody_10568d0.h"
 
