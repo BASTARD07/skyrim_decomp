@@ -59,7 +59,7 @@ __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hk
     a_to._size = newSize;
 }
 
-// A second declaration of this class: the merged BSLookAtModifier_bba060.h has the two arrays as arrays of nothing and other member types.
+// A second declaration of this class: the merged header for BSLookAtModifier::Clone has the two arrays as arrays of nothing and other member types.
 class BSLookAtModifier : public hkbModifier
 {
 public:
