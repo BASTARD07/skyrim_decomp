@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names; community headers; the Fallout 4 sibling).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names; community headers; the Fallout 4 sibling, sibling bodies named below).
 // Code origin: the body is adapted from the Fallout 4 decompilation; layouts and offsets are checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScript::Internal::CodeTasklet::HandleIAdd, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp (CC0-1.0). The origin check reports TypeInfo::IsObject as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TypeInfo.cpp:145 (MIT); that file was not opened while drafting and nothing was adapted from it. The origin check reports Variable::~Variable as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0); that file was not opened while drafting and nothing was adapted from it. Object::GetVariable follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_d_f4.cpp (CC0-1.0).
@@ -17,7 +17,12 @@
 // GetFloat, SetFloat, value, a_type, a_rhs, a_index, a_frame, a_severity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetVariable: GUESS(low); takes an index; CommonLib's function of this name takes a text
 // size: GUESS(low); CommonLib gives the member a leading underscore and uses this name for a function
+// HandleFAdd, HandleFSubtract, HandleFMultiply, HandleFDivide, g_floatAddTypeError, g_floatSubtractTypeError, g_floatMultiplyTypeError, g_floatDivideByZeroError, g_floatDivideTypeError: GUESS(low)
 // g_addTypeError: GUESS(low); the text is not repeated here
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:735 resembles CodeTasklet::HandleFAdd (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:1243 resembles CodeTasklet::HandleFSubtract (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_0_f4.cpp:444 resembles CodeTasklet::HandleFMultiply (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_0_f4.cpp:875 resembles CodeTasklet::HandleFDivide (CC0-1.0); nothing was adapted from it
 #pragma once
 
 #include <cstddef>
@@ -274,6 +279,10 @@ namespace BSScript
 
         private:
             void HandleIAdd(BSBitReader& a_reader);             // compared: 0x14cfd70
+            void HandleFAdd(BSBitReader& a_reader);             // compared: 0x14d0030
+            void HandleFSubtract(BSBitReader& a_reader);        // compared: 0x14d05d0
+            void HandleFMultiply(BSBitReader& a_reader);        // compared: 0x14d0b70
+            void HandleFDivide(BSBitReader& a_reader);          // compared: 0x14d1120
             void HandleIntegerSubtract(BSBitReader& a_reader);  // compared: 0x14d0310
             void HandleIMultiply(BSBitReader& a_reader);        // compared: 0x14d08b0
             void HandleINegate(BSBitReader& a_reader);          // compared: 0x14d1820
@@ -303,3 +312,8 @@ namespace BSScript
 }
 
 extern const char g_addTypeError[];  // 0x1b2be78, the message for operands of another type
+extern const char g_floatAddTypeError[];       // 0x1b2bea8, the message for operands that are not floats
+extern const char g_floatSubtractTypeError[];  // 0x1b2bf00
+extern const char g_floatMultiplyTypeError[];  // 0x1b2bf68
+extern const char g_floatDivideByZeroError[];  // 0x1b2bfc8, the message for a divisor close to zero
+extern const char g_floatDivideTypeError[];    // 0x1b2bfe0
