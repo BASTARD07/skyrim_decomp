@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb741e0 hkpPointToPlaneConstraintData::SetInBodySpace
 // CI hash: 0xb741e0 ?SetInBodySpace@hkpPointToPlaneConstraintData@@QEAAXAEBUhkVector4@@00@Z

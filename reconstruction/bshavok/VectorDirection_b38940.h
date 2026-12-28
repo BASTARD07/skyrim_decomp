@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the wording of these helpers was found by testing several against it.
 // SPDX-License-Identifier: CC0-1.0
 // VectorDirection, Dot3, DotValue3, Cross, InverseLength, Normalize3, SetPerpendicular, g_ones19ba680, g_axisX19ba7e0: GUESS(low)
+// Vector, a_first, a_second, a_lengthSquared, a_vector, a_out, product, xy, sum, value, isZero, guess, three, half, better, result, zxy, yzx, withOnes, withAxis, onesLength, axisLength, useAxis: GUESS(low)
 #pragma once
 
 #include <intrin.h>
@@ -44,8 +45,8 @@ struct VectorDirection
     {
         const __m128 isZero = _mm_cmpeq_ss(a_lengthSquared, _mm_set_ss(0.0f));  // all bits set for a vector without length
         const __m128 guess = _mm_rsqrt_ss(a_lengthSquared);  // good to about 12 bits
-        const __m128 three = _mm_set_ss(3.0f);
-        const __m128 half = _mm_set_ss(0.5f);
+        const __m128 three = _mm_set_ss(3.0f);  // only the first lane counts
+        const __m128 half = _mm_set_ss(0.5f);  // only the first lane counts
         const __m128 better = _mm_mul_ss(_mm_mul_ss(half, guess), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(a_lengthSquared, guess), guess)));  // the Newton step
         const __m128 result = _mm_andnot_ps(isZero, better);  // 0 where the length is 0
         return _mm_shuffle_ps(result, result, 0);  // the first lane everywhere
@@ -63,7 +64,7 @@ struct VectorDirection
     static void SetPerpendicular(Vector& a_out, const Vector& a_vector)
     {
         const __m128 zxy = _mm_shuffle_ps(a_vector.quad, a_vector.quad, 0xD2);  // both products use the vector in these two orders
-        const __m128 yzx = _mm_shuffle_ps(a_vector.quad, a_vector.quad, 0xC9);
+        const __m128 yzx = _mm_shuffle_ps(a_vector.quad, a_vector.quad, 0xC9);  // the other order
         const __m128 withOnes = _mm_sub_ps(_mm_mul_ps(yzx, _mm_shuffle_ps(g_ones19ba680, g_ones19ba680, 0xD2)),  // yzx times zxy
             _mm_mul_ps(zxy, _mm_shuffle_ps(g_ones19ba680, g_ones19ba680, 0xC9)));  // zxy times yzx
         const __m128 withAxis = _mm_sub_ps(_mm_mul_ps(yzx, _mm_shuffle_ps(g_axisX19ba7e0, g_axisX19ba7e0, 0xD2)),  // yzx times zxy

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb776f0 hkpRagdollLimitsData::SetInWorldSpace
 // CI hash: 0xb776f0 ?SetInWorldSpace@hkpRagdollLimitsData@@QEAAXAEBUhkTransform@@0AEBUhkVector4@@1@Z
@@ -8,7 +8,7 @@
 // CI hash: 0xb778e0 ?SetInBodySpace@hkpRagdollLimitsData@@QEAAXAEBUhkVector4@@000@Z
 // Adapted bodies: none
 // SetInverseMul, a_out, a_left, a_right, row0, row1, row2, column, x, y, z, frame, rotationA, rotationB: GUESS(low)
-#include "bshavok/hkpRagdollLimitsData_b775b0.h"
+#include "bshavok/hkpRagdollLimitsData_b776f0.h"
 
 #include "bshavok/RotationMath.h"
 #include "bshavok/VectorDirection_b38940.h"

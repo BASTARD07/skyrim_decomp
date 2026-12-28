@@ -1,10 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpConstraintData_b4f760.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpConstraintData_b4f760.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpPointToPlaneConstraintData: EXE_RTTI STANDIN; only what this function needs is declared
-// Atoms, atoms, transforms, lin: GUESS(medium); as in the merged hkpPointToPlaneConstraintData_b73f00.h
+// Atoms, atoms, transforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same role in a sibling class there
+// lin: GUESS(medium); as in the merged hkpPointToPlaneConstraintData_b73f00.h
 // SetInBodySpace, a_pivotA, a_pivotB, a_planeNormalB: GUESS(low)
 // hkpConstraintData, hkpSetLocalTransformsConstraintAtom, LinearAtom, axisIndex: from bshavok/hkpConstraintData_b4f760.h, labelled there
+// setIdentity: from bshavok/hkpConstraintData_b4f760.h, labelled there
+// Cross, Normalize3, SetPerpendicular: from bshavok/VectorDirection_b38940.h, labelled there
 #pragma once
 
 #include <cstddef>
