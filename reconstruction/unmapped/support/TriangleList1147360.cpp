@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/BlockList_10ebfc0.h and bshavok/hkContainerHeapAllocator.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through MeshBuilder1147360.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: the body follows ItemList1151fd0::AppendCopy of bshavok/ItemList1151fd0.cpp, with the members from the pinned image listing; the block list comes from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0x11520d0 TriangleList1147360::Add
 // CI hash: 0x11520d0 ?Add@TriangleList1147360@@QEAAPEAUTriangle1147360@@AEBU2@@Z
 // Adapted bodies: TriangleList1147360::Add from ItemList1151fd0::AppendCopy of bshavok/ItemList1151fd0.cpp
-#include "MeshBuilder1147360.h"
+// a_triangle, block, slot, triangle: GUESS(low)
+#include "TriangleList1147360.h"
 
 #include <cstring>
 

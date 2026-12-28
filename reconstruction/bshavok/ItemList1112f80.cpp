@@ -5,6 +5,7 @@
 // 0x1112f80 ItemList1112f80::AppendCopy
 // CI hash: 0x1112f80 ?AppendCopy@ItemList1112f80@@QEAAPEAUListItem1112f80@@AEBU2@@Z
 // Adapted bodies: ItemList1112f80::AppendCopy from ItemList1151fd0::AppendCopy of ItemList1151fd0.cpp
+// block, slot, item: GUESS(low)
 #include "ItemList1112f80.h"
 
 // Takes a free slot from the first block, or from a new one when that block is full, and links the copy behind the last item.

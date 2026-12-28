@@ -5,13 +5,9 @@
 // 0x1058180 bhkRigidBody::Unk_2B
 // CI hash: 0x1058180 ?Unk_2B@bhkRigidBody@@UEAAX_N@Z
 // Adapted bodies: bhkRigidBody::Unk_2B from bhkCharacterRigidBody_10df370::Unk_2B of bshavok/bhkCharacterRigidBody_10df370.cpp
-// kWrapperMemoryContext: GUESS(low)
-#include "bhkRigidBody_10568d0.h"
-
-#include "../bscore/AutoMemContext.h"
-
-// The allocation context the wrapper objects switch to.
-const std::uint32_t kWrapperMemoryContext = 0x33;
+// a_free, context, info: GUESS(low)
+// cinfo: from bhkRigidBody.h, labelled there
+#include "bhkRigidBody_1058180.h"
 
 // Ends the stored settings record and gives it back to the thread's scrap heap when a_free is set.
 void bhkRigidBody::Unk_2B(bool a_free)

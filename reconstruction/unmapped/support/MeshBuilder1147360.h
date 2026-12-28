@@ -17,6 +17,7 @@ struct alignas(16) Vector41147360
     // Takes over all four numbers at once.
     Vector41147360& operator=(const Vector41147360& a_other)
     {
+        // One aligned load of all four numbers; the store does not ask for alignment.
         _mm_storeu_ps(&x, _mm_load_ps(&a_other.x));
         return *this;
     }

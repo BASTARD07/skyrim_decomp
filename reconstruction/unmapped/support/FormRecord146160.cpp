@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through ChunkReader.h and bscore/ByteOrder.h, the community name NiPoint3 and the New Vegas sibling source).
+// Source exposure: mixed (the pinned image listing; through ChunkReader.h, the community name NiPoint3 and the New Vegas sibling source).
 // Code origin: original, from the pinned image listing; the reader comes from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,8 +6,9 @@
 // CI hash: 0x146160 ?Load@FormRecord146160@@QEAAXPEAVTESFile@@@Z
 // Adapted bodies: none.
 // first, second, reader: GUESS(low)
-#include "FormRecord_146160.h"
+#include "FormRecord146160.h"
 
+// Reads the five values in the order in which the file has them.
 void FormRecord146160::Load(TESFile* a_file)
 {
     ChunkReader reader(a_file);
