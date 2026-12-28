@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling for a name and a resemblance; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
+// Source exposure: mixed (the pinned image listing and the run-time type information of the image; the Fallout 4 sibling for a name and a resemblance; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureSandbox, BGSVisitProceduresInitActorLocation, BGSProcessContext, BGSProcessParams, Actor, TESObjectREFR, TESForm, IAIWorldLocation: GUESS(low)
+// BGSProcedureSandbox, BGSVisitProceduresInitActorLocation, BGSProcessContext, BGSProcessParams, Actor, TESObjectREFR, TESForm, IAIWorldLocation, IAIWorldLocation::IsValid: GUESS(low)
 // BGSProcedureSandbox::InitActorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f4.cpp:880 resembles BGSProcedureSandbox::InitActorLocation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSProcedureBase, IProcedure, HandleManager17ebe0, BSPointerHandleSmartPointer, BSHandleRefObject: from the included headers, labelled there
 // BGSProcedureSandboxExecState, PickProcedure, bShouldPickNewProcedure, hCurrentTargetObject, pLocation: from skyrim/ai/BGSProcedureSandboxExecState.h, labelled there
 // UI, g_ui219e5c0, numPausesGame: from skyrim/interface/UI_62cd70.h, labelled there
+// Slot01 to Slot11 and Slot13 to Slot16: GUESS(low) STANDIN; virtual functions whose names are unknown, numbered by their slot in hex; the run-time type information of the image gives the table of IAIWorldLocation 23 slots
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, unk1B, unk1C, unk30, baseObject, unk48, actorState1, unkCC, currentProcess, pActor, unk08, pPackageData, RefrPointer17ebe0, rParams, rExecState, field08, unk10, unk18, unk1D, unk1E, field20: GUESS(low)
 // a_context, a_handle, a_location, a_visitor, handle, state: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -36,15 +37,19 @@ public:
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void Slot0F();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void Slot12();
+    virtual bool IsValid();  // 12
     virtual void Slot13();
     virtual void Slot14();
     virtual void Slot15();
     virtual void Slot16();
-    virtual void Slot17();
-    virtual bool IsValid();
 };
 
 class TESForm

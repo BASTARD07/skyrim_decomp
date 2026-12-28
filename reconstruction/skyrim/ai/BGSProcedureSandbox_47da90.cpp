@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling for a name and a resemblance; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
+// Source exposure: mixed (the pinned image listing and the run-time type information of the image; the Fallout 4 sibling for a name and a resemblance; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x47da90 BGSProcedureSandbox::InitActorLocation
