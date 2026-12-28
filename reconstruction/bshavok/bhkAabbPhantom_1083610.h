@@ -25,8 +25,7 @@ struct bhkAabbPhantomCinfo : bhkPhantomCinfo
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
     // Its partner, for a constructor that throws.
     static void operator delete(void*, void*) {}
-    // No known function calls this one. It is inferred from the exception table of Unk_2B (0x10837a0), which keeps the
-    // empty state that the explicit destructor call leaves when the record has this operator. The heap is a guess.
+    // guess: the record's own release from the game heap; Unk_2B (0x10837a0) frees to the scrap heap itself.
     static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, true); }
 
     hkAabb aabb;  // 30
