@@ -1,11 +1,13 @@
-// Source exposure: mixed (community headers and one community source file; CrashLogger PDB names, none taken; run-time type information; the pinned image listing; Fallout 4 sibling bodies seen only as scan results).
+// Source exposure: mixed (community headers and one community source file; CrashLogger PDB names, none taken; TESV 2013 symbol map names; run-time type information; the pinned image listing; Fallout 4 sibling bodies seen only as scan results).
 // Code origin: original reconstruction from the pinned image listing; class names and members after the community headers, reduced to what the compared functions need; two bodies are adapted, see Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource, Location, ErrorCode, kNone, kNotExist, kInvalidPath, kBusy, StreamBase, Stream, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // IncRef, DecRef, totalSize, flags, kRefCountBeg, kRefCountMask, ID, file, ext, dir: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DoOpen, DoClose, DoGetKey, DoGetInfo, DoClone, DoRead, DoWrite, DoSeek, DoSetEndOfStream, DoGetName, Info, SeekMode, a_info, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); DoGetName takes the name as CommonLibSSE-NG declares it
 // Entry, EntryDBBase: STANDIN EXE_RTTI
 // name, ctrl, userData, next, stream, data: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Entry::flags: GUESS(low); the parameter aruiFlags of BSModelDB::DBTraits::Create in bsmain/BSModelDB_fc86e0.h
 // REntryCache, table, tableSize, tombstoneCount, active, misses, cache, rootLocation: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the two templates take a tag instead of the engine's traits
 // Adapted bodies: StreamBase::IncRef and StreamBase::DecRef, treated as adapted: shaped like the members of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp:37 to 55 (MIT). Changes: the interlocked intrinsic in place of the atomic reference, and IncRef returns nothing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141349f00.cpp:43 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
@@ -17,12 +19,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c90580.cpp:105 resembles Entry::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
-// kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask: GUESS(low) STANDIN; the meaning of each state is inferred from its use
+// kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask, kUpdating, kLocked, kReleaseQueues: GUESS(low) STANDIN; the meaning of each state is inferred from its use
 // ptr, held, old, object, stored, previous, expected, desired, current, found, searched, slot, entry, mask, index, remaining: GUESS(low) STANDIN
-// T, Traits, a_other, a_object, a_target, a_value, a_previous, a_name, a_size, a_table, a_tableSize, a_tombstone, a_entry, a_location, a_stream, a_state, a_begun, a_path, a_create: GUESS(low) STANDIN
+// CASCtrl: SYMBOLS(tesv-2013-map); the map has it in BSResource::EntryDBBase, that it is a member of Entry here is a guess
+// EntryQueue, uiLock, pHead, ppTail, EntryQueueRing, Count, queues, uiTurn, loadQueues, releaseQueues: GUESS(low) STANDIN; the names the merged EntryDB_242720.h and EntryDB_246390.h give them
+// T, Traits, a_new, a_old, a_other, a_object, a_target, a_value, a_previous, a_name, a_size, a_table, a_tableSize, a_tombstone, a_entry, a_location, a_stream, a_state, a_begun, a_path, a_create: GUESS(low) STANDIN
 // Traits20b450, Traits245760, Traits42b810, Traits42bbb0, Traits5074e0, Traits50db50, Traits512f80, Traits51e8a0, Traitsbc70d0, Traitsfd4430, Traits11758a0: GUESS(low) STANDIN; one tag per instance, named by the address of its FindOrCreate
 // StreamBase::unk0C, EntryDBBase::unk00: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// EntryDBBase::unk60: GUESS(low)
 // LocationStep, node, seen, steps, indices, depth, LocationCursor::location, tree: GUESS(low) STANDIN; the members as the callees 0xec8700, 0xec9bc0 and 0xecb020 use them
 // entry, locations, location, state: GUESS(low) STANDIN; the locals of Acquire
 // The queue side of Entry, EntryDBBase and StreamBase is in EntryDB_246390.h, which also declares BSTSmartPointer with two parameters, as the run-time type information spells it; both are partial views that no unit uses together.
@@ -99,6 +102,8 @@ public:
     T* ptr;  // 00
 };
 
+class BSFixedString;
+
 namespace BSResource
 {
     class Location;
@@ -155,19 +160,34 @@ namespace BSResource
 
     class Stream : public StreamBase
     {
+    public:
+        struct Info;
+        enum class SeekMode : std::uint32_t;
+
+        virtual ErrorCode DoOpen();                                                                                  // 01
+        virtual void      DoClose();                                                                                 // 02
+        virtual std::uint64_t DoGetKey() const;                                                                      // 03
+        virtual ErrorCode DoGetInfo(Info& a_info);                                                                   // 04
+        virtual void      DoClone(BSTSmartPointer<Stream>& a_out) const;                                             // 05
+        virtual ErrorCode DoRead(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const;               // 06
+        virtual ErrorCode DoWrite(const void* a_buffer, std::uint64_t a_toWrite, std::uint64_t& a_written) const;    // 07
+        virtual ErrorCode DoSeek(std::uint64_t a_toSeek, SeekMode a_mode, std::uint64_t& a_sought) const;            // 08
+        virtual ErrorCode DoSetEndOfStream();                                                                        // 09
+        virtual bool      DoGetName(BSFixedString& a_name) const;                                                    // 0A
     };
 
     using StreamPtr = BSTSmartPointer<Stream>;
 
     // Puts a_value in a_target and the object it held in a_previous; false when another thread changed a_target meanwhile.
+    // a_value is a reference because it is read again after the exchange: a caller may pass the pointer of a_target itself.
     template <class T>
-    bool TryExchange(BSTSmartPointer<T>& a_target, const BSTSmartPointer<T>& a_value, BSTSmartPointer<T>& a_previous)
+    bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
     {
         T* const held = a_target.ptr;
         // volatile: operand of _InterlockedCompareExchangePointer, the pointer is shared between threads.
-        a_previous = static_cast<T*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&a_target.ptr), a_value.ptr, held));
+        a_previous = static_cast<T*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&a_target.ptr), a_value, held));
         if (a_previous.ptr == held) {
-            T* const stored = a_value.ptr;
+            T* const stored = a_value;
             if (held != stored) {
                 if (stored) {
                     stored->IncRef();
@@ -246,7 +266,9 @@ namespace BSResource
             kStateReleased = 0x50000000,
             kStateChanging = 0x70000000,
             kStateMask = 0x70000000,
-            kUseCountMask = 0x07FFFFFF
+            kUseCountMask = 0x07FFFFFF,
+            kUpdating = 0x08000000,  // a change of the entry is still to be finished
+            kLocked = static_cast<long>(0x80000000)
         };
 
         explicit Entry(const ID& a_name) :
@@ -264,9 +286,20 @@ namespace BSResource
             return MemoryManager::Instance().Allocate(a_size, 0, false);
         }
 
+        // Stores a_new when the control word still equals a_old; returns the value found there.
+        std::uint32_t CASCtrl(std::uint32_t a_new, std::uint32_t a_old)
+        {
+            // atomic compare-exchange: other threads change the reference count
+            return _InterlockedCompareExchange(&ctrl, a_new, a_old);
+        }
+
         ID        name;      // 00
         long      ctrl;      // 0C
-        void*     userData;  // 10
+        union
+        {
+            void*         userData;  // 10, the request while the entry is being loaded
+            std::uint32_t flags;     // 10, what the loader says about a model that is loaded
+        };
         Entry*    next;      // 18
         StreamPtr stream;    // 20
         void*     data;      // 28
@@ -415,6 +448,28 @@ namespace BSResource
     };
     static_assert(sizeof(LockedLocationCursor) == 0xC0, "LockedLocationCursor size");
 
+    // A list of entries behind a lock word.
+    template <class EntryT>
+    struct EntryQueue
+    {
+        std::uint32_t uiLock;  // 00
+        EntryT*       pHead;   // 08
+        EntryT**      ppTail;  // 10
+    };
+    static_assert(sizeof(EntryQueue<void>) == 0x18, "EntryQueue size");
+
+    // Queues used in turn, so that threads seldom wait for the same lock.
+    template <class EntryT, std::uint32_t Count>
+    struct EntryQueueRing
+    {
+        EntryQueue<EntryT> queues[Count];  // 00
+        std::uint32_t      uiTurn;
+    };
+
+    // How many release queues a database has.
+    template <class Traits>
+    constexpr std::uint32_t kReleaseQueues = 2;
+
     // What every resource database shares: its entries and where it loads them from.
     template <class Traits>
     struct EntryDBBase
@@ -428,10 +483,11 @@ namespace BSResource
         // Gives the entry of a file; false when there is no such file.
         bool Acquire(const ID& a_name, Entry<Traits>*& a_entry, bool a_create);
 
-        std::uint8_t        unk00[0x40];   // 00
-        REntryCache<Traits> cache;         // 40
-        std::uint8_t        unk60[0x100];  // 60
-        Location*           rootLocation;  // 160
+        std::uint8_t                                          unk00[0x40];    // 000
+        REntryCache<Traits>                                   cache;          // 040
+        EntryQueueRing<Entry<Traits>, 8>                      loadQueues;     // 060
+        EntryQueueRing<Entry<Traits>, kReleaseQueues<Traits>> releaseQueues;  // 128
+        Location*                                             rootLocation;   // 160 with two release queues, 430 with 32
     };
 
     // Gives the entry of a file, made when it is new and the file exists; a_create makes it without looking for the file.

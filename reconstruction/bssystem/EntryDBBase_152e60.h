@@ -45,7 +45,7 @@ namespace BSResource
         StreamPtr opened;
         StreamPtr current(a_entry->stream);
         for (;;) {
-            if (TryExchange(a_entry->stream, current, previous) && current) {
+            if (TryExchange(a_entry->stream, current.ptr, previous) && current) {
                 a_stream = current;
                 result = ErrorCode::kNone;
                 break;
@@ -85,3 +85,10 @@ struct Traits509070;
 struct Traits50e830;
 struct Traits5144f0;
 struct Traits5471e0;
+
+namespace BSResource
+{
+    // The texture database has more release queues than the others.
+    template <>
+    constexpr std::uint32_t kReleaseQueues<Traits509070> = 32;
+}
