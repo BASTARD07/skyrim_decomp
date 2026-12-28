@@ -4,7 +4,7 @@
 // FxResponseArgsBase, FxResponseArgs: EXE_RTTI STANDIN; the merged skyrim/interface/MagicMenu_954220.h has the same view over a value class whose members it only declares
 // FxResponseArgs::Add, FxResponseArgs::_values, FxDelegate, FxDelegate::Invoke, GFxMovieView: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue: from bsscaleform/GFxValue.h, labelled there
-// FxResponseArgs::_size, SIZE, a_value, a_movieView, a_methodName, a_args: GUESS(low)
+// FxResponseArgs::AddText, FxResponseArgs::_size, SIZE, a_value, a_text, text, a_movieView, a_methodName, a_args: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -33,6 +33,15 @@ public:
     {
         if (_size <= SIZE) {
             _values[_size++] = a_value;
+        }
+    }
+
+    // Appends a text, which it makes into a value; a text that does not fit is left out.
+    void AddText(const char* a_text)
+    {
+        const GFxValue& text = GFxValue(a_text);
+        if (_size <= SIZE) {
+            _values[_size++] = text;
         }
     }
 

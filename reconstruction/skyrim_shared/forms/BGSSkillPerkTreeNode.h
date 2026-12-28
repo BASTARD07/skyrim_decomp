@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names and the member layout come from CommonLibSSE-NG (MIT); no external implementation body is copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSkillPerkTreeNode, BGSSkillPerkTreeNode::~BGSSkillPerkTreeNode, index, children, parents, perk, perkGridX, perkGridY, associatedSkill, horizontalPosition, verticalPosition, unk0C, unk48, unk54, ActorValueInfo, BGSPerk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayAllocator, BSTArraySize, SkillPerkNodeArray: GUESS(low); the two halves of an array header, named after their callees; the array itself is not named BSTArray, so that the header goes together with those that declare the template of this name
+// BSTArrayAllocator, BSTArraySize, SkillPerkNodeArray: GUESS(low); the two halves of an array header, named after their callees; the array of nodes has a name of its own, because BSTArray is a template in the other headers
 // Deallocate, data, capacity, size, unk04, a_index, a_avInfo: GUESS(low)
 #pragma once
 

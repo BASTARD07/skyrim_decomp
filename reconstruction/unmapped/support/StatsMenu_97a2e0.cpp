@@ -1,10 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes StatsMenu.h, FreeFunction_443070.h, FreeFunction_1237c60.h, bscore/BSString.h, bsscaleform/ShaderManager_223650.h, skyrim_shared/actors/ActorValueInfo.h, skyrim_shared/forms/BGSSkillPerkTreeNode.h and skyrim_shared/perks/BGSPerk.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is read from the pinned image listing.
+// Code origin: original, written from the pinned image listing.
 // 0x97a2e0 StatsMenu::Function97a2e0
 // CI hash: 0x97a2e0 ?Function97a2e0@StatsMenu@@QEAAXXZ
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: AddCardText, from FxResponseArgs::Add in unmapped/support/FxResponseArgs_97da30.h
+// Adapted bodies: none
 
 #include "StatsMenu_97a2e0.h"
 
@@ -22,6 +22,14 @@ namespace
     constexpr std::uint32_t kCardSkill = 0;
     constexpr std::uint32_t kCardPerk = 1;
     constexpr std::uint32_t kCardEmpty = 2;
+
+    // Writes the title of a skill's card: the name of the skill and how far its owner has it. The format depends on whether
+    // the card also lists the requirements of a perk.
+    inline void FormatSkillTitle(char (&a_text)[kTitleSize], const char* a_requirements, const TESFullName& a_title, ActorValueOwner& a_owner, std::uint32_t a_skill)
+    {
+        const bool hasRequirements = std::strlen(a_requirements) != 0;
+        sprintf_s(a_text, kTitleSize, hasRequirements ? kText_19805e0 : kText_1980630, a_title.GetFullName(), a_owner.GetBaseActorValue(a_skill));
+    }
 }
 
 // Sends the card of the menu to the movie: the name and the values of a skill, the text of the perk that the view stands
@@ -136,17 +144,14 @@ void StatsMenu::Function97a2e0()
                             arguments.Add("");
                         } else {
                             current->Function397900(requirements, kTextSize, kText_1980598, kText_19783a0);
-                            AddCardText(arguments, GFxValue(requirements));
+                            arguments.AddText(requirements);
                         }
                         arguments.Add(level);
                         if (g_flag3258650) {
                             arguments.Add(node->associatedSkill->fullName.GetFullName());
                         } else {
-                            ActorValueOwner& owner = *g_player3230778;
-                            const TESFullName& title = node->associatedSkill->fullName;
-                            const std::size_t length = std::strlen(requirements);
-                            sprintf_s(text, kTitleSize, length != 0 ? kText_19805e0 : kText_1980630, title.GetFullName(), owner.GetBaseActorValue(skill));
-                            AddCardText(arguments, GFxValue(text));
+                            FormatSkillTitle(text, requirements, node->associatedSkill->fullName, *g_player3230778, skill);
+                            arguments.AddText(text);
                         }
                     }
                 }

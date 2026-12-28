@@ -33,6 +33,7 @@ public:
     void* unkB8[10];            // B8
     std::uint8_t unk108[0x20];  // 108
 };
+static_assert(offsetof(ActorValueInfo, fullName) == 0x20, "ActorValueInfo::fullName offset");
 static_assert(offsetof(ActorValueInfo, unkB0) == 0xB0, "ActorValueInfo::unkB0 offset");
 static_assert(offsetof(ActorValueInfo, unkB8) == 0xB8, "ActorValueInfo::unkB8 offset");
 static_assert(sizeof(ActorValueInfo) == 0x128, "ActorValueInfo size");

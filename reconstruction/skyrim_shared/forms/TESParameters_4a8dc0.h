@@ -35,6 +35,7 @@ struct ScriptFunctionInfo
     ConditionFunction* condition;  // 40; null for a function that is no condition
     std::uint64_t unk48;
 };
+static_assert(sizeof(ScriptFunctionInfo) == 0x50, "ScriptFunctionInfo size");
 
 extern ScriptFunctionInfo g_scriptFunctions[];
 
