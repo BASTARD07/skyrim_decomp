@@ -11,7 +11,7 @@
 
 #include "bshavok/hkpCdBody_b3fce0.h"
 
-// One number in a vector register. Only its first lane counts, so a vector operation has to spread it.
+// One number in a vector register. Only its first lane is sure to hold the number, so a vector operation that takes one spreads it itself.
 struct SimdReal
 {
     explicit SimdReal(float a_number) : value(_mm_set1_ps(a_number)) {}  // the same number in all four lanes
@@ -30,7 +30,7 @@ struct SimdReal
         return number;
     }
 
-    // One over the square root, or zero for zero.
+    // One over the square root, or zero for zero; the result stands in all four lanes.
     SimdReal InverseRoot() const
     {
         const __m128 isZero = _mm_cmpeq_ss(value, _mm_set_ss(0.0f));  // all bits set for zero
@@ -40,7 +40,7 @@ struct SimdReal
         // One step of Newton's method doubles the number of good bits.
         const __m128 better = _mm_mul_ss(_mm_mul_ss(half, guess), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(value, guess), guess)));
         const SimdReal inverse(_mm_andnot_ps(isZero, better));  // the root of zero has no inverse
-        return SimdReal(inverse.Broadcast());
+        return SimdReal(inverse.Broadcast());  // the root, copied to all lanes
     }
 
     __m128 value;  // 00
@@ -49,22 +49,22 @@ struct SimdReal
 // Lengths of vectors.
 struct VectorLength
 {
-    // The dot product of the first three lanes.
+    // The dot product of the first three lanes; the result stands in all four lanes.
     static SimdReal Dot3(const hkVector4& a_first, const hkVector4& a_second)
     {
         const __m128 product = _mm_mul_ps(a_first.quad, a_second.quad);  // multiplies all lanes at once
         const __m128 yx = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);  // the second and the first lane
         const SimdReal sum(_mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), yx));  // and the third one
-        return SimdReal(sum.Broadcast());
+        return SimdReal(sum.Broadcast());  // the sum, copied to all lanes
     }
 
-    // The dot product of all four lanes.
+    // The dot product of all four lanes; the result stands in all four lanes.
     static SimdReal Dot4(const hkVector4& a_first, const hkVector4& a_second)
     {
         const __m128 product = _mm_mul_ps(a_first.quad, a_second.quad);  // multiplies all lanes at once
         const __m128 pairs = _mm_add_ps(_mm_shuffle_ps(product, product, 0x4E), product);  // x + z and y + w
         const SimdReal sum(_mm_add_ps(_mm_shuffle_ps(pairs, pairs, 0xB1), pairs));  // both pairs together
-        return SimdReal(sum.Broadcast());
+        return SimdReal(sum.Broadcast());  // the sum, copied to all lanes
     }
 
     static void Scale(hkVector4& a_vector, const SimdReal& a_factor)
