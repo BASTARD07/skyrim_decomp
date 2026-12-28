@@ -7,12 +7,13 @@
 // Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0); operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
 // TESAmbushPackageData, TESEatPackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseItemPackageData, TESDialoguePackageData, TESUseWeaponPackageData, ploc: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); ploc is the one local its notes list for this function
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESPackage::SetPackageType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name and the body
 // pSearchLocation, iFollowPackRadius, fFov, ptopic, pTargetLocation, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType, pAttackTarget, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, pWeapon: SYMBOLS(fo4-pdb)
 // TESTopic, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // location, distance, searchLocation, flag08, flag09, unk08, unk10, unk18, unk20, unk28, unk30, unk38, operator new, a_size: GUESS(low); location, distance, searchLocation, flag08 and flag09 as in the merged headers for 0x4a0e50, 0x4a13e0 and 0x4a1070
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // PackageLocation: from skyrim/ai/PackageLocation_496dd0.h, labelled there
-// TESPackage, TESPackageData, PackageTarget, packLoc, packTarg, Copy, SetPackageLocation, SetPackageTarget, SetPackageType, SetPackageSecondLocation, GetPackageSecondLocation, GetTargType, SetTargType, PACKAGE_DATA, packData, packFlags, packType, packageSpecificFlags, data, a_type, a_location, a_packageTarget, kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: from skyrim/ai/TESPackage_680db0.h, labelled there
+// TESPackage, TESPackageData, PackageTarget, packLoc, packTarg, Copy, SetPackageLocation, SetPackageTarget, SetPackageSecondLocation, GetPackageSecondLocation, GetTargType, SetTargType, PACKAGE_DATA, packData, packFlags, packType, packageSpecificFlags, data, a_type, a_location, a_target, kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: from skyrim/ai/TESPackage_680db0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -142,7 +143,7 @@ public:
 static_assert(sizeof(TESCustomPackageData) == 0x40, "TESCustomPackageData size");
 
 // Copies a place into the package's own one; without a place the own one is deleted. The game also has this function by
-// itself, at 0x497dd0.
+// itself, at 0x497dd0. A merged header, the one for 0x4989d0 beside this file, holds the same body.
 inline void TESPackage::SetPackageLocation(const PackageLocation* a_location)
 {
     if (a_location) {
@@ -157,14 +158,14 @@ inline void TESPackage::SetPackageLocation(const PackageLocation* a_location)
 }
 
 // Copies a target into the package's own one; without a target the own one is deleted. The game also has this function by
-// itself, at 0x4982d0.
-inline void TESPackage::SetPackageTarget(const PackageTarget* a_packageTarget)
+// itself, at 0x4982d0. A merged header, the one for 0x4989d0 beside this file, holds the same body.
+inline void TESPackage::SetPackageTarget(const PackageTarget* a_target)
 {
-    if (a_packageTarget) {
+    if (a_target) {
         if (!packTarg) {
             packTarg = new PackageTarget();
         }
-        packTarg->Copy(*a_packageTarget);
+        packTarg->Copy(*a_target);
     } else {
         delete packTarg;
         packTarg = nullptr;

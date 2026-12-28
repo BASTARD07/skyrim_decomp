@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x497810 TESPackage::SetPackageType
 // CI hash: 0x497810 ?SetPackageType@TESPackage@@QEAAXH@Z
+// TESPackage::SetPackageType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name and the body
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (CC0-1.0); nothing was adapted from it
