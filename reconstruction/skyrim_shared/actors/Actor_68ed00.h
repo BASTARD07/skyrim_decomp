@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// Actor, ActorState, PackageLocation and ActorMover: from the included headers, labelled there
+// Actor, ActorState, PackageLocation: from skyrim_shared/actors/Actor_180a90.h, labelled there
+// ActorMover: from skyrim_shared/actors/ActorMover_78fc60.h, labelled there
 // TESPackage, PackageTarget: from skyrim/ai/TESPackage_680db0.h, labelled there
 // ActorKnowledge: from skyrim_shared/actors/Actor_180a90.h, labelled there
 // Target7c3eb0: from unmapped/support/ActorKnowledge_7c3eb0.h, labelled there
