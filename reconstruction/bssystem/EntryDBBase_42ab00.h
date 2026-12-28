@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryDBBase, Traits: from EntryDB_246130.h, labelled there
+// BSResource, EntryDBBase: EXE_RTTI
+// Traits, FailQueuedLoads, FailReleases: GUESS(low), declared in bssystem/EntryDB_246130.h
 #pragma once
 
 #include "EntryDB_246130.h"

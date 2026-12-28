@@ -1,12 +1,15 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_152e60.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, argsPool, EntryT: GUESS(low) STANDIN
 // NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, LoadArgs, LoadArgsPool, Count, Free, entries, freeList, freeIndex: GUESS(low) STANDIN
+// Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: GUESS(low) STANDIN; one tag per instance, named by the address of its OpenStream
 // ctrl, done, old, state, locked, unlocked, args, result, current, expected, stream, name, slot, backoff: GUESS(low)
 // a_entry, a_path, a_args, a_state, a_stream, a_data: GUESS(low)
-// Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: see EntryDBBase_152e60.h; the other shared names: see EntryDBBase_20bd20.h
+// OpenStream: from bssystem/EntryDBBase_152e60.h
+// BSResource, ErrorCode, Stream, StreamPtr, TryExchange, IncRef, DecRef, DoGetName, SpinBackoff, Pause, Entry, EntryDBBase, CASCtrl, userData, data, rootLocation: from bssystem/EntryDBBase_20bd20.h
+// BSFixedString, value: from bscore/BSFixedString.h
+// TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
 #pragma once
 
