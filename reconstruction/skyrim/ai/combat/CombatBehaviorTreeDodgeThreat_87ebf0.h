@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h and CombatBehaviorSavedData.h, labelled there; a sibling body).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h and CombatBehaviorSavedData.h, labelled there; the Fallout 4 sibling, named by the origin check only).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_e_f4.cpp:657 resembles CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3 (named by the origin check; nothing was adapted from it; CC0-1.0)

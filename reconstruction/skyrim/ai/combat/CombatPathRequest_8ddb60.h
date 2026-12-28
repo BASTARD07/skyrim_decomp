@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of skyrim/ai/combat/CombatPathT.h, labelled there).
 // Code origin: explicit instantiation of the request template in reconstruction/skyrim/ai/combat/CombatPathT.h.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathRequest, CombatPathingRequestAdapter, CombatPathingRequestMultiGoal: EXE_RTTI
+// CombatPathingRequest, LoadGame, BGSLoadGameBuffer: from skyrim/ai/combat/CombatPathT.h, labelled there
 // Adapted bodies: none
 #pragma once
 

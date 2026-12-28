@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; Fallout 4 PDB names; 2013 Skyrim map names through SweptShape_56b580.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers and Fallout 4 PDB names through skyrim/ai/SweptShape_56b580.h; the pinned image listing).
+// Code origin: adapted from the merged skyrim/ai/SweptShape_56b580.cpp (this project, MIT) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x56c160 CombatMathUtilities::CheckIntersection
@@ -11,6 +11,8 @@
 // 0x56daa0 CombatMathUtilities::CheckIntersection
 // CI hash: 0x56daa0 ??$CheckIntersection@VCone@CombatMathUtilities@@VCapsule@2@@CombatMathUtilities@@YA_NAEBVCone@0@AEBVCapsule@0@@Z
 // Adapted bodies: CheckIntersection, from the merged skyrim/ai/SweptShape_56b580.cpp (this project, MIT), which holds two other shape pairs
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim/ai/SweptShape_56b580.h, labelled there
+// a_shape1, a_shape2, dir, simplex, start, result, iterations, support: GUESS(low)
 #include "Capsule_56c160.h"
 
 #include <utility>
