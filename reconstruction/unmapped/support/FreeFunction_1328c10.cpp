@@ -11,8 +11,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 #include "FreeFunction_1328c10.h"
 
-// Reports that a download of a piece of content has started and returns the proxy for the request. The callback gets an error instead when
-// the service has no session.
+// Reports an event about a piece of content and returns the proxy for the request. guess, after the name of the event: a download of it has started.
+// The callback gets an error instead when the service has no session.
 bnet::AsyncOperationProxy Function1328c10(Service_12e8b90* a_service, const DownloadEvent1328c10& a_event, const VoidCallback& a_callback)
 {
     bnet::UniquePtr<VoidCallback> callback = CloneForService(a_callback, a_service);
@@ -40,7 +40,7 @@ bnet::AsyncOperationProxy Function1328c10(Service_12e8b90* a_service, const Down
         MakeUnique<UpdateStatsRequest13d7540>(&DeleteRequest_1327d30, session, params, std::move(callback)));
 }
 
-// Reports that a download has ended, in the same way.
+// The same for another event. guess, after its name: a download has ended.
 bnet::AsyncOperationProxy Function13290e0(Service_12e8b90* a_service, const DownloadEvent1328c10& a_event, const VoidCallback& a_callback)
 {
     bnet::UniquePtr<VoidCallback> callback = CloneForService(a_callback, a_service);
@@ -68,7 +68,7 @@ bnet::AsyncOperationProxy Function13290e0(Service_12e8b90* a_service, const Down
         MakeUnique<UpdateStatsRequest13d7540>(&DeleteRequest_1327d30, session, params, std::move(callback)));
 }
 
-// Reports that a piece of content was looked at, in the same way.
+// The same for another event. guess, after its name: a piece of content was looked at.
 bnet::AsyncOperationProxy Function132a3d0(Service_12e8b90* a_service, const ContentEvent132a3d0& a_event, const VoidCallback& a_callback)
 {
     bnet::UniquePtr<VoidCallback> callback = CloneForService(a_callback, a_service);

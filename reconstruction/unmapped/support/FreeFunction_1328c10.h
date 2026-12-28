@@ -57,14 +57,14 @@ struct DownloadEvent1328c10
 };
 static_assert(offsetof(DownloadEvent1328c10, hardwarePlatform) == 0x30, "DownloadEvent1328c10::hardwarePlatform offset");
 
-// What the request below sends. The merged UpdateStatsRequest13d7540.h declares this and the request over another view of the request classes,
-// which gives a constant of the included Callback.h another value.
+// What the request below sends.
 struct StatsParams13d7540
 {
     const char* eventName;  // 00, the last part of the path
     const char* text;       // 08, the text of the request
 };
 
+// Sends the text of an event to the service. It has the members of ServiceRequest and no others.
 class UpdateStatsRequest13d7540 : public ServiceRequest<Response134aa20>
 {
 public:
