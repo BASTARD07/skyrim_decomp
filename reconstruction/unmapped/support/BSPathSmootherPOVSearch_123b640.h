@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // PathAgent123b640, POVItem_123bfb0, kind, center, radius, unk00: GUESS(low) STANDIN; only what the compared function shows is known
-// BSTArray, BSScrapArrayAllocator, AddUnique, Element123ca80, NiPoint3: from bscore/BSTArray_ce0a20.h and bscore/BSTArray_123ca80.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
+// BSTArray, BSScrapArrayAllocator, AddUnique, QSize, Element123ca80, key, navmesh, triangle, edge, NiPoint3, x, y, z, BSNavmesh, Function11df7f0, BSPathSmootherPOVSearch, Function123b640, POVItemArray_123bfb0, data, count, agent, portals, closedPortals, arrays: from bscore/BSTArray_ce0a20.h and bscore/BSTArray_123ca80.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h and unmapped/support/BSPathSmootherPOVSearch_12389c0.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -29,5 +29,5 @@ public:
     float         radius;  // 10
 };
 
-// noinline: Function123b640 calls this instance of AddUnique out of line at 0x123ca80; bscore/BSTArray_123ca80.cpp holds it.
+// noinline: Function123b640 calls this AddUnique instantiation out of line at 0x123ca80, a compared function of its own.
 extern template std::uint32_t BSTArray<Element123ca80, BSScrapArrayAllocator>::AddUnique(const Element123ca80&);

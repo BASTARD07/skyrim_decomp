@@ -19,7 +19,7 @@ namespace
     constexpr float kObstacleMargin = 5.0f;
 
     // The squared distance of two points.
-    float SqrDistance(const NiPoint3& a_left, const NiPoint3& a_right)
+    inline float SqrDistance(const NiPoint3& a_left, const NiPoint3& a_right)
     {
         const NiPoint3 way = a_left - a_right;
         return way.x * way.x + way.y * way.y + way.z * way.z;
