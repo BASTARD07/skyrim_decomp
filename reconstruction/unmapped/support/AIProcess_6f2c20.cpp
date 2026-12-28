@@ -24,7 +24,7 @@ bool AIProcess::Function6f2c20(Actor* actor, bool arg2)
                 loaded = middleHigh->animationSets[kWeaponSet].objects.count != 0;
                 load = false;
             } else if (middleHigh->animationSets[kWeaponSet].object && middleHigh->animationSets[kWeaponSet].objects.count == 0) {
-                // NOTE: original tests the request here, although a set without objects always has one at this place.
+                // A request is still open and has brought no objects: it is taken back.
                 g_unk31e0b30->Functionbe7920(middleHigh->animationSets[kWeaponSet].object);
                 middleHigh->animationSets[kWeaponSet].object = nullptr;
                 middleHigh->weaponSetCallback = nullptr;

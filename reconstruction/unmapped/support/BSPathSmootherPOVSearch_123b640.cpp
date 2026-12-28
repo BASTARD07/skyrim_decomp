@@ -35,7 +35,7 @@ bool BSPathSmootherPOVSearch::Function123b640()
     for (std::uint32_t i = 0; i < portals->QSize(); ++i) {
         NiPoint3 first;
         NiPoint3 second;
-        (*portals)[i].key.navmesh->Function11df7f0((*portals)[i].key.triangle, (*portals)[i].edge, first, second);
+        (*portals)[i].navmesh->Function11df7f0((*portals)[i].triangle, (*portals)[i].edge, first, second);
         if (SqrDistance(first, second) < sqrPassage) {
             closedPortals->AddUnique((*portals)[i]);
             blocked = true;

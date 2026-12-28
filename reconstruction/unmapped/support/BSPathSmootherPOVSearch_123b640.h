@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // PathAgent123b640, POVItem_123bfb0, kind, center, radius, unk00: GUESS(low) STANDIN; only what the compared function shows is known
-// BSTArray, BSScrapArrayAllocator, AddUnique, QSize, Element123ca80, key, navmesh, triangle, edge, NiPoint3, x, y, z, BSNavmesh, Function11df7f0, BSPathSmootherPOVSearch, Function123b640, POVItemArray_123bfb0, data, count, agent, portals, closedPortals, arrays: from bscore/BSTArray_ce0a20.h and bscore/BSTArray_123ca80.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h and unmapped/support/BSPathSmootherPOVSearch_12389c0.h, labelled there
+// BSTArray, BSScrapArrayAllocator, AddUnique, QSize, Element123ca80, navmesh, triangle, edge, NiPoint3, x, y, z, BSNavmesh, Function11df7f0, BSPathSmootherPOVSearch, Function123b640, POVItemArray_123bfb0, data, count, agent, portals, closedPortals, arrays: from bscore/BSTArray_ce0a20.h and bscore/BSTArray_123ca80.h and skyrim_shared/pathfinding/BSNavmeshRaycast.h and unmapped/support/BSPathSmootherPOVSearch_12389c0.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
