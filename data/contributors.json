@@ -106,8 +106,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 508,
-      "matched_bytes": 49315
+      "verified_matches": 530,
+      "matched_bytes": 54113
     },
     "df4l": {
       "handle": "df4l",
@@ -358,8 +358,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5109,
-      "matched_bytes": 1715878
+      "verified_matches": 5111,
+      "matched_bytes": 1719366
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
