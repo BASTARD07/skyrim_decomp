@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ListQuery1367a70.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ContentFilters13d22f0.h, labelled there).
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json

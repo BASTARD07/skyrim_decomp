@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ListQuery1367a70.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ContentFilters13d22f0.h, labelled there).
 // Code origin: original, from the pinned image listing; written as the sister of 0x1367a70 (unmapped/support/FreeFunction_1367a70).
 // SPDX-License-Identifier: CC0-1.0
 // DownloadFilters13d2030, download, ContentListParams13694e0, contentIds, legacyContentIds, authorName, authorId, categories, statuses, reviewRevision: GUESS(low) STANDIN; after the names under which the values are sent
 // g_format1af4438, g_name1aed660, g_path1af83f8, MakeUrl13d2030, MakeContentListUrl13694e0, AppendContentIds, AppendLegacyContentIds: GUESS(low)
 // a_path, a_params, a_url, a_ids, a_array, a_id, url: GUESS(low)
-// AppendList, AppendCategories, AppendStatuses, AppendOptionalText, AppendOptionalFlag, ContentFilters13d22f0, text, g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240: from unmapped/support/ListQuery1367a70.h, labelled there
-// RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, QueryArray1406210, AddText, AddValue, bnet::Url, FormattedText1355310, g_separator1b0fde6: declared and labelled in the merged headers that ListQuery1367a70.h includes
+// AppendList, AppendCategories, AppendStatuses, AppendOptionalText, AppendOptionalFlag, ContentFilters13d22f0, text, g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240: from unmapped/support/ContentFilters13d22f0.h, labelled there
+// RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, QueryArray1406210, AddText, AddValue, bnet::Url, FormattedText1355310, g_separator1b0fde6: declared and labelled in the merged headers included there
 #pragma once
 
-#include "ListQuery1367a70.h"
+#include "ContentFilters13d22f0.h"
 
 #include <cstddef>
 #include <cstdint>

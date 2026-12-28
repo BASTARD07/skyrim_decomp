@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ListQuery1367a70.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ContentFilters13d22f0.h, labelled there).
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // BundleListParams1367a70, contentIds, authorName, authorId, categories, statuses, reviewRevision: GUESS(low) STANDIN; after the names under which the values are sent
 // g_path1af7e30, MakeUrl13d1ff0, MakeBundleListUrl1367a70, AppendPlainContentIds, a_path, a_params, a_url, a_ids, a_array, a_id, url: GUESS(low)
-// AppendList, AppendCategories, AppendStatuses, AppendOptionalText, AppendOptionalFlag, ContentFilters13d22f0, text, g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240: from unmapped/support/ListQuery1367a70.h, labelled there
-// RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, QueryArray1406210, AddText, AddValue, bnet::Url: declared and labelled in the merged headers that ListQuery1367a70.h includes
+// AppendList, AppendCategories, AppendStatuses, AppendOptionalText, AppendOptionalFlag, ContentFilters13d22f0, text, g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240: from unmapped/support/ContentFilters13d22f0.h, labelled there
+// RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, QueryArray1406210, AddText, AddValue, bnet::Url: declared and labelled in the merged headers included there
 #pragma once
 
-#include "ListQuery1367a70.h"
+#include "ContentFilters13d22f0.h"
 
 #include <cstddef>
 #include <cstdint>
