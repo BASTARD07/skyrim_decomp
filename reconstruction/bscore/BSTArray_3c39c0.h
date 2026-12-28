@@ -58,6 +58,9 @@
 // BSTArrayIterator, BSTArrayIterator::pCurrent, a_current: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the merged bsshader/ShadowSceneNode.h
 // BSTArrayBase::kNotFound, a_rhs, functor, BSTArrayAllocatorFunctor::_owner, BSTSmallArrayHeapAllocator::_heap, BSTSmallArrayHeapAllocator::QBuffer, a_functor, a_itemSize, a_allocSize, a_data, a_target, a_source, a_owner, a_item, a_index, a_freeMemory: GUESS(low)
 // BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, a_count, a_capacity, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::AddAsRun: GUESS(low)
+// BSTArray::ConstructItems: SYMBOLS(tesv-2013-map); as in the merged BSTArray_3def40.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_e_o2.cpp:524 resembles BSTArray::ConstructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -247,6 +250,26 @@ public:
         if (index != kNotFound) {
             T* item = QBuffer() + index;
             new (item) T(a_item);
+        }
+        return index;
+    }
+
+    // Makes copies of an element in a run of empty places.
+    void ConstructItems(std::uint32_t a_start, std::uint32_t a_count, const T& a_item)
+    {
+        T* item = QBuffer() + a_start;
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            new (item) T(a_item);
+            ++item;
+        }
+    }
+
+    // Appends a copy of an element as Add does, but makes it as a run of one; the image has both forms.
+    std::uint32_t AddAsRun(const T& a_item)
+    {
+        const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), QAllocSize(), sizeof(T));
+        if (index != kNotFound) {
+            ConstructItems(index, 1, a_item);
         }
         return index;
     }
