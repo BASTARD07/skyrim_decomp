@@ -9,7 +9,7 @@
 // DialoguePackage::speaker, DialoguePackage::target, a_speaker, a_listener, a_arg3, unkE0, unkE4, unkF0, unkF1, unkF4, unkF8, unkFC: GUESS(low)
 // iAISocialDistanceToTriggerEvent, iAIMaxSocialDistanceToTriggerEvent, fSandBoxExtraDialogueRange: OBSERVED; the setting names the image stores with these objects
 // ActorHandleOf, a_actor: GUESS(low)
-// CompareState, a_state, a_other: GUESS(low); a difference-style state comparison, as in the merged unit skyrim_shared/actors/Character_6a1120.h
+// CompareState, a_state, a_other: GUESS(low); a difference-style state comparison, as in the merged units skyrim_shared/actors/Character_6a1120.h and skyrim_shared/conditions/ConditionFunctions_33dc70.h (docs/matching-cookbook.md, rule 74)
 // operator new, a_size: GUESS(low)
 // sub_1407186C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
