@@ -1,4 +1,4 @@
-// Source exposure: mixed (powerof3/CommonLibSSE declarations, GPL-3.0; the pinned image listing and its run-time type information; community declarations, also through the included shared header).
+// Source exposure: mixed (powerof3/CommonLibSSE declarations, GPL-3.0; the pinned image listing and its run-time type information; community declarations, also through the included shared header; the sibling sources named below only for a resemblance, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)

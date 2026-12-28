@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and the sources named in the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations and the sources named in the included headers; the sibling sources named below only for a resemblance, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
