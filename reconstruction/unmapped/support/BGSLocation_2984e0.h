@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14037dbc0.cpp
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_7_o2.cpp:1189 resembles LookupForm (found by the origin check after drafting; CC0-1.0)
 // Adapted bodies: BGSLocation::Load, from src/f4global/f4g_14037dbc0.cpp there; the helpers it calls are written for this unit
 // BGSLocation::Load, SetLocationForCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLocation, parentLoc, unreportedCrimeFaction, musicType, worldLocMarker, worldLocRadius, horseLocMarker, specialRefs, uniqueNPCs, overrideData, fileOffset, SpecialRefData, UniqueNPCData, UnloadedRefData, OverrideData, addedData, removedData, type, refID, parentSpaceID, cellKey, editorLoc, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, actualChunkSize, filesize, isBigEndian, CreateRefHandle, ScrapHeap::Allocate, ScrapHeap::Deallocate, a_alignment, a_buf, a_file, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
