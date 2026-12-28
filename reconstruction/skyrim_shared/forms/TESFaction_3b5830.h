@@ -9,6 +9,7 @@
 // BSSimpleList, BSSimpleList::item, BSSimpleList::next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the list stores its first element in the head
 // TESFaction, rankData, RANK_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is a guess from the member offset and the neighbouring functions
 // TESFaction::Function3b5830, unk00, BSSimpleList::Remove, a_deleter, a_userData, a_item, a_rank, node, previous: GUESS(low)
+// TESFaction::ClearRankDataList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -79,6 +80,7 @@ class TESFaction
 public:
     // Takes the rank out of the faction's list without deleting it.
     void Function3b5830(RANK_DATA* a_rank);  // compared: 0x3b5830
+    void ClearRankDataList();                // compared: 0x3b5750
 
     std::uint8_t unk00[0xE0];          // 00
     BSSimpleList<RANK_DATA*> rankData;  // E0
