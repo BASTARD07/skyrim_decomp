@@ -4,7 +4,8 @@
 // TESIdleForm, TESForm, LoadData, LoadObjectBound, SetFormEditorID, TESFile, IDLE_DATA, IdleEventName, TESCondition: labelled in the included headers
 // TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// replayDelay, animEventName, animFileName, kIdleForm, parentIdle, prevIdle, unk06: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
+// animEventName, animFileName, parentIdle, prevIdle, replayDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/forms/TESIdleForm_3b6750.h
+// kIdleForm, unk06: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
 // a_idle, a_form, a_file, a_conditions, chunkID, editorID, kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD, formIDs, name: GUESS(low)
 // Function1e6900, Function1e6640, Function4a6870, TESIdleManager, TESIdleManager::Function3b8480, g_idleManager21a05f0: GUESS(low); the names that merged units use for these addresses
 #pragma once
