@@ -4,7 +4,8 @@
 // QueuedSend_ea67c0, handle, data, size, callback, next, g_sendSemaphore_3280850, g_sendLock_3280858, g_sendQueue_3280d80, g_freeSends_3280d88: GUESS(low); names chosen here
 // RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: from bscore/BSCriticalSection_5eec80.h, labelled there
 // ReleaseSemaphore, a_handle, a_releaseCount, a_previousCount: LIBRARY
-// SendPadCommand_ea67c0: from unmapped/support/FreeFunction_ea3440.h, labelled there
+// SendPadCommand_ea67c0: GUESS(low)
+// PadCommand_ea3440: from unmapped/support/FreeFunction_ea3440.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -30,3 +31,6 @@ extern void*              g_sendSemaphore_3280850;  // address 0x3280850
 extern RTL_CRITICAL_SECTION g_sendLock_3280858;   // address 0x3280858
 extern QueuedSend_ea67c0* g_sendQueue_3280d80;      // address 0x3280d80
 extern QueuedSend_ea67c0* g_freeSends_3280d88;      // address 0x3280d88
+
+// Queues a copy of the command for the sending thread.
+int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std::uint16_t size, void* callback);  // compared: 0xea67c0

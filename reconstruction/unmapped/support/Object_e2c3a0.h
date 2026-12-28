@@ -1,9 +1,9 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/MemoryContextImpl_d7d810.h, unmapped/support/Obje25250.h and unmapped/support/Obje251c0.h, labelled there).
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bscore/MemoryContextImpl_d7d810.h, unmapped/support/Obje25250.h and unmapped/support/Obje251c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Object_e2c3a0::~Object_e2c3a0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // TableRef_e2c3a0, Clear, table, lastIndex, entries, key, last, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Table_e2c3a0, TableEntry_e2c3a0, Object_e2c3a0, Member50_e2c3a0, Member108_e2c3a0, Functione2c540, Functione2c480, unk00, unk08, unk10, unk48, unk70, unk128, unk1F0, ref30, ref38, ref40, member50, member108, member1B0, member1D0, tableRef, kEmptyKey: GUESS(low); names chosen here
+// Table_e2c3a0, TableEntry_e2c3a0, Object_e2c3a0, Member50_e2c3a0, Member108_e2c3a0, Functione2c540, Functione2c480, unk00, unk08, unk10, unk48, unk1F0, ref30, ref38, ref40, member50, member108, member1B0, member1D0, tableRef, kEmptyKey: GUESS(low); names chosen here
 // GRefCountImplCore, GRefCountImpl, GPtr, g_globalHeap3275ae0, Free: from bscore/MemoryContextImpl_d7d810.h, labelled there
 // Obje25250, Functione25250: from unmapped/support/Obje25250.h, labelled there
 // Obje251c0, Functione251c0: from unmapped/support/Obje251c0.h, labelled there

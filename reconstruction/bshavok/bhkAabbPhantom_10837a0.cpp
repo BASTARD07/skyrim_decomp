@@ -9,6 +9,8 @@
 // 0x1096750 bhkCachingShapePhantom::Unk_2B
 // CI hash: 0x1096750 ?Unk_2B@bhkCachingShapePhantom@@UEAAX_N@Z
 // Adapted bodies: the three functions follow bhkCharacterRigidBody_10df370::Unk_2B in bhkCharacterRigidBody_10df370.cpp.
+// a_free, info: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "bhkAabbPhantom_10837a0.h"
 
 #include "../bscore/AutoMemContext.h"
