@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: CombatAimController::Function80a4b0 follows CombatAimController::GetTargetLastVisibleLocation of CombatAimController_80a650.cpp.
 // CombatAimController: EXE_RTTI
-// CombatAimController::Function80a4b0, result, attacker, targetLock: GUESS(low)
-// CombatAimController::GetAttacker, CombatAimController::GetTarget, GetTargetHandle, CombatActorLock, combatController: from skyrim/ai/combat/CombatAimController_80a650.h, labelled there
+// result, attacker, targetLock: GUESS(low)
+// CombatAimController::Function80a4b0, CombatAimController::GetAttacker, CombatAimController::GetTarget, GetTargetHandle, CombatActorLock, combatController: from skyrim/ai/combat/CombatAimController_80a650.h, labelled there
 // Actor::Function6a2460: from bsscript/Actor_6c5220.h, labelled there
 #pragma once
 

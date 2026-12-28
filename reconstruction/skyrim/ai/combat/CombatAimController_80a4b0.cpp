@@ -18,7 +18,7 @@ bool CombatAimController::Function80a4b0() const
         const CombatActorLock attacker(GetAttacker());
         const CombatActorLock targetLock(GetTarget());
         if (attacker.actor && targetLock.actor) {
-            result = attacker.actor->Function6a2460(targetLock.actor, 3);
+            result = attacker.actor->Function6a2460(targetLock.actor, 3);  // the kind 3; what it stands for is not known
         }
     }
     return result;

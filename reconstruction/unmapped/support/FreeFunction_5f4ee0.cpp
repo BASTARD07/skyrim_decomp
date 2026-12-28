@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the accepted headers FreeFunction_5f5350.h and FreeFunction_5f4380.h with what they include, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted from the merged unit unmapped/support/FreeFunction_5f5350.cpp and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x5f4ee0 SendReport_5f4ee0
 // CI hash: 0x5f4ee0 ?SendReport_5f4ee0@@YA_JPEAVOwner5f6f50@@IPEBD_N@Z
-// Adapted bodies: none; the form follows SendReport_5f5350 in FreeFunction_5f5350.cpp
+// Adapted bodies: SendReport_5f4ee0 follows SendReport_5f5350 of FreeFunction_5f5350.cpp.
 #include "FreeFunction_5f4ee0.h"
 
 // Sends a piece of content to the platform, by the one or the other method, and hands the request to the pending ones, or
