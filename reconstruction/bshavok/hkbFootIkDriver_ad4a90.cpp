@@ -1,0 +1,36 @@
+// Source exposure: mixed (the pinned image listing; through hkbFootIkDriver_ad6c00.h, PoseContext_ad4a90.h and RotationMath_ad6d00.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
+// 0xad4a90 hkbFootIkDriver::AlignToGround
+// CI hash: 0xad4a90 ?AlignToGround@hkbFootIkDriver@@QEAAXAEBVhkbContext@@PEAVhkbRaycastInterface@@AEAVhkbGeneratorOutput@@AEBUhkbFootIkGains_ad4a90@@@Z
+// Adapted bodies: none
+#include "hkbFootIkDriver_ad6c00.h"
+
+#include "../unmapped/support/FreeFunction_aa46d0.h"
+#include "PoseContext_ad4a90.h"
+#include "RotationMath_ad6d00.h"
+
+// Turns the model so that its up axis follows the ground under the feet.
+void hkbFootIkDriver::AlignToGround(const hkbContext& a_context, hkbRaycastInterface* a_raycast, hkbGeneratorOutput& a_output, const hkbFootIkGains_ad4a90& a_gains)
+{
+    if (a_gains.groundRotationShare > 0.0f) {
+        // First the normal of the ground, later the axis of the turn.
+        hkVector4 direction = g_vector19ba670;
+        const hkQsTransform& worldFromModel = *a_output.GetTrackData<hkQsTransform>(hkbGeneratorOutput::kWorldFromModel);
+        FindGroundNormal(a_context, worldFromModel, a_raycast, direction);
+        hkVector4 up;
+        up.quad = Rotate(worldFromModel.rotation.vec.quad, a_context.character->setup->data->modelUpMS.quad);
+        Normalize3(up);
+        if (!IsNear3(direction, up, 0.001f)) {
+            hkQuaternion turn;
+            SetShortestRotation(turn, up, direction);
+            if (AngleOf(turn) > 0.0f) {
+                GetAxis(turn, direction);
+                Functionaa46d0(groundRotation.vec.quad.m128_f32, direction.quad.m128_f32, AngleOf(turn) * a_gains.groundRotationShare);
+                hkQuaternion& rotation = a_output.GetTrackData<hkQsTransform>(hkbGeneratorOutput::kWorldFromModel)->rotation;
+                SetProduct(rotation, groundRotation, rotation);
+            }
+        }
+    }
+}
