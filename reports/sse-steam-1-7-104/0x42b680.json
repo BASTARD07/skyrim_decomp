@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0a03357f650a7e0811aecbea7bcf7eff2fd5636072111fe14774a61c7612c63d",
+        "object_sha256": "60b4611d520190d58d86bd8c968ed9d57e94ada806e6bb5257d378c801cd7bbb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTSingletonSDM.h",
@@ -36,16 +36,18 @@
           "reconstruction/bssystem/IEntryDB_ecddb0.h",
           "reconstruction/unmapped/support/FreeFunction_20b8d0.h",
           "reconstruction/unmapped/support/FreeFunction_245d60.h",
+          "reconstruction/unmapped/support/FreeFunction_42a830.h",
           "reconstruction/unmapped/support/FreeFunction_50e210.h",
           "reconstruction/unmapped/support/FreeFunction_51eea0.h",
           "reconstruction/unmapped/support/FreeFunction_bc7860.h",
-          "reconstruction/unmapped/support/FreeFunction_fd47d0.h"
+          "reconstruction/unmapped/support/FreeFunction_fd47d0.h",
+          "reconstruction/unmapped/support/OwnerMaps4297f0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "250eb055d7ebf3195c52f3ca6b918e8964d49d1f",
+    "base_sha": "67d8c917c5521e92ef8523a9cebdd64cff821959",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "43c9ce2dcefd65e02916e83dbcc6b2f7a6d28ca5",
+    "head_sha": "72168d5219af202327a998270cc476bb08b05cc8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52201592054,
+    "run_id": 52311203521,
     "rva": "0x42b680",
     "schema": 2,
-    "source_sha256": "ebab98909a90b97588b012656fe675eb1e09e08a1a027b6c908c3ac1f436a526",
+    "source_sha256": "324d8fed4ea2692864abb21e14ca9f8e1fb5f5075d476b0f68ebbbc4d0b03e5e",
     "status": "pass",
     "symbols": [
       "??_G?$EntryDB@UDBTraits@TRI@BSFaceGenDB@@@BSResource@@UEAAPEAXI@Z"
@@ -88,7 +90,7 @@
     "unit": "reconstruction/bssystem/EntryDB_42b680.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6",
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
   "function_id": "sse-steam-1-7-104-0x42b680",
   "match_record_schema": 2,
   "notes": [
@@ -108,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "034f8ebad6912efe90e5fac94ff1f7f1ce29bb7bf725902ef0fb8fb983cfc92e",
           "code_sections": 1,
-          "object_sha256": "0a03357f650a7e0811aecbea7bcf7eff2fd5636072111fe14774a61c7612c63d"
+          "object_sha256": "60b4611d520190d58d86bd8c968ed9d57e94ada806e6bb5257d378c801cd7bbb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/EntryDB_42b680.cpp",
-          "source_revision": "ebab98909a90b97588b012656fe675eb1e09e08a1a027b6c908c3ac1f436a526"
+          "source_revision": "324d8fed4ea2692864abb21e14ca9f8e1fb5f5075d476b0f68ebbbc4d0b03e5e"
         },
         "symbol_map_sha256": "f26c31022d74279f825c6205586078f6477be4e35729d99e40d540cda4c2edb6",
         "target": {
@@ -200,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/EntryDB_42b680.cpp",
-    "digest": "ebab98909a90b97588b012656fe675eb1e09e08a1a027b6c908c3ac1f436a526",
+    "digest": "324d8fed4ea2692864abb21e14ca9f8e1fb5f5075d476b0f68ebbbc4d0b03e5e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTSingletonSDM.h",
@@ -210,10 +212,12 @@
       "reconstruction/bssystem/IEntryDB_ecddb0.h",
       "reconstruction/unmapped/support/FreeFunction_20b8d0.h",
       "reconstruction/unmapped/support/FreeFunction_245d60.h",
+      "reconstruction/unmapped/support/FreeFunction_42a830.h",
       "reconstruction/unmapped/support/FreeFunction_50e210.h",
       "reconstruction/unmapped/support/FreeFunction_51eea0.h",
       "reconstruction/unmapped/support/FreeFunction_bc7860.h",
-      "reconstruction/unmapped/support/FreeFunction_fd47d0.h"
+      "reconstruction/unmapped/support/FreeFunction_fd47d0.h",
+      "reconstruction/unmapped/support/OwnerMaps4297f0.h"
     ]
   },
   "submitter": "schmuck176",
