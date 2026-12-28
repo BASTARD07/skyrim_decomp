@@ -55451,6 +55451,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Owner989140` | `Function989140` (GUESS) | `sse-steam-1-7-104` / `0x989140` / 236 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x989140.json` | matched | full | - |
 | `unmapped/support/UI3DSceneManager_9899c0` | `Function9899c0` (GUESS) | `sse-steam-1-7-104` / `0x9899c0` / 2546 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9899c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_98a3c0` | `Function98a3c0` (GUESS) | `sse-steam-1-7-104` / `0x98a3c0` / 671 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x98a3c0.json` | matched | full | - |
+| `bsshader/FreeFunction_98a670` | `Function98a670` (GUESS) | `sse-steam-1-7-104` / `0x98a670` / 952 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x98a670.json` | matched | full | - |
 | `skyrim/interface/UI3DSceneManager_98aa30` | `Function98aa30` (GUESS) | `sse-steam-1-7-104` / `0x98aa30` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x98aa30.json` | matched | full | - |
 | `skyrim/interface/UI3DSceneManager_98aae0` | `UI3DSceneManager::Function98aae0` (GUESS) | `sse-steam-1-7-104` / `0x98aae0` / 160 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x98aae0.json` | matched | full | - |
 | `skyrim/interface/UI3DSceneManager_98ab90` | `UI3DSceneManager::Function98ab90` (GUESS) | `sse-steam-1-7-104` / `0x98ab90` / 20 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x98ab90.json` | matched | full | - |
@@ -104931,6 +104932,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsshader/ShadowSceneNode_R5QB` | `ShadowSceneNode::Function150d120` (GUESS) | `sse-steam-1-7-104` / `0x150d120` / 281 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150d120.json` | matched | full | - |
 | `bsshader/ShadowSceneNode_R5A4` | `Function150d240` (GUESS) | `sse-steam-1-7-104` / `0x150d240` / 333 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150d240.json` | matched | full | - |
 | `unmapped/support/FreeFunction_150d3a0` | `Function150d3a0` (GUESS) | `sse-steam-1-7-104` / `0x150d3a0` / 98 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x150d3a0.json` | matched | full | - |
+| `bsshader/ShadowSceneNode_150dbf0` | `Function150dbf0` (GUESS) | `sse-steam-1-7-104` / `0x150dbf0` / 1094 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x150dbf0.json` | matched | full | - |
 | `bsshader/ShadowSceneNode_R5A2` | `BSGeometryListCullingProcess::Function150e040` (GUESS) | `sse-steam-1-7-104` / `0x150e040` / 74 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150e040.json` | matched | full | - |
 | `bsshader/ShadowSceneNode_R5Queue` | `ShadowSceneNode::RemoveAllLights` (COMMUNITY) | `sse-steam-1-7-104` / `0x150e090` / 343 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150e090.json` | matched | full | - |
 | `bsshader/ShadowSceneNode_Tls` | `ShadowSceneNode::Function150e1f0` (GUESS) | `sse-steam-1-7-104` / `0x150e1f0` / 253 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x150e1f0.json` | matched | full | - |
@@ -104979,7 +104981,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bscore/BSTArray_RE__NiPointer_RE__BSLight` | `ShadowSceneNode::Function1512410` (GUESS) | `sse-steam-1-7-104` / `0x1512410` / 93 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1512410.json` | matched | full | - |
 | `bscore/BSTArray_RE__NiPointer_RE__BSLight` | `ShadowSceneNode::Function1512470` (GUESS) | `sse-steam-1-7-104` / `0x1512470` / 102 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1512470.json` | matched | full | - |
 | `bscore/BSTArray_RE__NiPointer_RE__BSLight` | `ShadowSceneNode::Function15124e0` (GUESS) | `sse-steam-1-7-104` / `0x15124e0` / 93 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x15124e0.json` | matched | full | - |
-| - | `Function1512540` (GUESS) | `sse-steam-1-7-104` / `0x1512540` / 3404 | - | - | mapped | - | - |
+| `bsshader/ShadowSceneNode_1512540` | `Function1512540` (GUESS) | `sse-steam-1-7-104` / `0x1512540` / 3404 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1512540.json` | matched | full | - |
 | `unmapped/support/PointerArray1513fc0` | `Function1513fc0` (GUESS) | `sse-steam-1-7-104` / `0x1513fc0` / 110 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1513fc0.json` | matched | full | - |
 | `unmapped/support/Obj1514030` | `Function1514030` (GUESS) | `sse-steam-1-7-104` / `0x1514030` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1514030.json` | matched | full | - |
 | `unmapped/support/Obj1514040` | `Function1514040` (GUESS) | `sse-steam-1-7-104` / `0x1514040` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1514040.json` | matched | full | - |
