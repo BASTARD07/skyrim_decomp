@@ -2,7 +2,7 @@
 // Code origin: adapted from the accepted unmapped/support/FreeFunction_1018210.cpp; the class and its two constructors are from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:80
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) through unmapped/support/FreeFunction_1018210.cpp
+// CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through unmapped/support/FreeFunction_1018210.cpp
 // BSTriShape_1017bb0: GUESS(low) STANDIN; the image's BSTriShape
 // BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
 // BSTriShape, a_size, Allocate, ScrapHeap, Deallocate, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers

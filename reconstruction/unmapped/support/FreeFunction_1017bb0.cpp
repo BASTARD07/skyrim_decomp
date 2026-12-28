@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation through the included headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the accepted unmapped/support/FreeFunction_1018210.cpp, itself adapted from the sibling decompilation; adapted bodies: CreateTriShape_1017bb0.
-// CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) through unmapped/support/FreeFunction_1018210.cpp
+// CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through unmapped/support/FreeFunction_1018210.cpp
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1017bb0 CreateTriShape_1017bb0
 // CI hash: 0x1017bb0 ?CreateTriShape_1017bb0@@YAPEAVBSTriShape_1017bb0@@IPEAGIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@11133PEAE33PEAM@Z

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the accepted bsshader/FreeFunction_10187b0.h; the class and the offsets are from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:152
-// BSGraphics, Utility, CreateDynamicTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) through bsshader/FreeFunction_10187b0.h
+// BSGraphics, Utility, CreateDynamicTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through bsshader/FreeFunction_10187b0.h
 // BSDynamicTriShape_1017ee0, LockDynamicData, UnlockDynamicData: GUESS(low) STANDIN; the image's BSDynamicTriShape
 // unk158, unk164, dynamicDataSize, dynamicData: GUESS(low)
 // BSGeometry_10187b0: EXE_RTTI STANDIN; declared in the included headers

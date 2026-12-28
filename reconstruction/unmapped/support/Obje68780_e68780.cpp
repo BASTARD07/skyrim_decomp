@@ -8,7 +8,7 @@
 // Labels: in the header.
 // Obje68780, minX, kLargest, minY, maxX, maxY: STANDIN GUESS(low); declared in the included headers
 // unk00, unk04, unk08, unk10, unk28, unk40, unk58, unk78, unk98, unkB8, unkD8, unkF0, unk110, unk128, unk140, unk158, unk170, unk190, unk1A8, unk1C0, unk1C8, unk1E0, unk208, unk220, unk238, unk258, unk278, unk298, unk2B8, unk2D8, unk2F8, unk318, unk338, unk358, unk360: GUESS(low); declared in the included headers
-#include "Obje68510.h"
+#include "Obje68780_e68780.h"
 
 // Every list starts empty, the box starts inside out and the four switches at 004 start set.
 Obje68780::Obje68780() :
