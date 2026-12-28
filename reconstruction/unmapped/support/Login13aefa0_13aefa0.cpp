@@ -8,7 +8,7 @@
 // Adapted bodies: the constructor follows that of Login13b7260, 0x13b7260 (unmapped/support/Login13b7260_13b7260.cpp, this project, CC0-1.0).
 #include "Login13aefa0_13aefa0.h"
 
-// Sends a request in the name of the session and handles the reply. guess: the last argument of the base adds a step.
+// Sends a request in the name of the session and handles the reply.
 Login13aefa0::Login13aefa0(std::shared_ptr<Session> a_session, ClientBase08* a_client, const CallbackQueues& a_queues, bnet::UniquePtr<AuthCallback>&& a_callback) :
     Login1431f40(a_session, a_client, a_queues, std::move(a_callback), false)
 {
