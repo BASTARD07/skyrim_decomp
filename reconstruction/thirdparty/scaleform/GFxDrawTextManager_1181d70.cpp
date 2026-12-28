@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names).
-// Code origin: written from the pinned image listing; the string class of the included header follows the community bodies named there.
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names; FO4 sibling resemblances named in the header).
+// Code origin: the bodies named under Adapted bodies are adapted from community source; the rest is read from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0x1181d70 GFxDrawTextManager::GetHtmlTextSize
 // 0x1182040 GFxDrawTextManager::GetHtmlTextSize

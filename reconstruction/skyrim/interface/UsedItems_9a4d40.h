@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; community headers and sibling names through the included headers bscore/BSTArray_3c39c0.h, bscore/Unlockce0f40.h and skyrim/magic/ActiveEffect_5baf80.h, labelled there).
-// Code origin: written from the pinned image listing; the sort follows the merged bscore/RecordArray90bc40.h.
+// Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // UsedItems, UsedItems::GetMostUsed, UsedItems::items, UsedItems::unk00: GUESS(low) STANDIN
-// ItemCount, ItemCounts, CountedMore, PartitionByCount, SortByCount and their members, parameters and locals: GUESS(low) STANDIN
-// TESObjectWEAP, TESShout: GUESS(low); the callers show a spell between two other kinds of item that have a name
+// ItemCount, ItemCounts, CountedMore, PartitionByCount, SortByCount: GUESS(low) STANDIN
+// TESObjectWEAP, TESShout: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, MagicItem, MagicSystem::SpellType, Unlockce0f40: from the included headers, labelled there
 // AddNew, Array, At, Entry, Find, Order, Size, Swap, a_array, a_count, a_first, a_high, a_index, a_isAfter, a_item, a_left, a_low, a_right, a_second, count, counts, entries, found, high, i, index, isAfter, item, kNotFound, low, middle, pivot, temp: GUESS(low)
 // AddUninitialized, Functionce0f40, GetSpellType, QAllocSize, QBuffer, _size, kAbility, kLesserPower, kLeveledSpell, kPower, kScroll, kSpell: from the included headers, labelled there

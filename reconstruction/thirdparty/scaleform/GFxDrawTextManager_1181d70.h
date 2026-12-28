@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names; GFxDrawTextImpl_1181c50.h, labelled there).
-// Code origin: written from the pinned image listing; StringData::Release and String::GetData do what the community bodies named below do.
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names; GFxDrawTextImpl_1181c50.h, labelled there; FO4 sibling resemblances named below).
+// Code origin: the bodies named under Adapted bodies are adapted from community source; the rest is read from the pinned image listing.
 // GFxDrawText, GFxDrawTextManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxDrawText::ProcessImageTags: CRASHLOGGER_PDB(59818@2026.10.24)
 // Scaleform::String, Scaleform::StringDH, Scaleform::StringDH::StringDH, Scaleform::Render::Text::TextFormat: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -12,6 +12,8 @@
 // GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
 // a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, image, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b34ca0.cpp:87 resembles String::~String (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14221d100.cpp:8 resembles PixelsToTwips (found by the origin check after drafting; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -170,7 +172,7 @@ struct TextParams
     std::uint32_t     color;              // 00
     std::uint32_t     alignment;          // 04
     std::uint32_t     verticalAlignment;  // 08
-    std::uint32_t     fontStyle;          // 0C; bold, slanted or both
+    std::uint32_t     fontStyle;          // 0C; guess: bold, slanted or both
     float             fontSize;           // 10, in pixels
     Scaleform::String fontName;           // 18
     bool              underline;          // 20

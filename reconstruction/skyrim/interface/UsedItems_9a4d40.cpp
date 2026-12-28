@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; community headers and sibling names through the included headers).
-// Code origin: written from the pinned image listing; the sort of the included header follows the merged bscore/RecordArray90bc40.h.
+// Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9a4d40 UsedItems<TESObjectWEAP>::GetMostUsed
 // 0x9a4f70 UsedItems<TESShout>::GetMostUsed
