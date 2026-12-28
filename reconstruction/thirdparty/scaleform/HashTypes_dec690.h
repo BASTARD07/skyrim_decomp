@@ -13,7 +13,7 @@
 #include "GHashSetBase.h"
 #include "HeapString.h"
 
-// A map from a number of eight bytes to a string. The table of 0xe573a0 has the same key and value.
+// A map from a number of eight bytes to a string. The table in HashTypes_e573a0.h has the same key and value.
 struct HashTypes_dec690
 {
     // Hashes the bytes of the key as GFixedSizeHash does, but with the loop in the operator itself.

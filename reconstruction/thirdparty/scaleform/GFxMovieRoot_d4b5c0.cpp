@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd4b5c0 GFxMovieRoot::IsFocused
 // CI hash: 0xd4b5c0 ?IsFocused@GFxMovieRoot@@QEAA_NPEAVCharacterd50680@@@Z
-#include "GFxMovieRoot_d50680.h"
+#include "GFxMovieRoot_d4b5c0.h"
 
 // Says whether the character is the last focused one of any focus group.
 bool GFxMovieRoot::IsFocused(Characterd50680* a_character)
