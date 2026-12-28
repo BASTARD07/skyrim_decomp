@@ -1,13 +1,13 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling-build symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; SYMBOLS(tesv-2013-map) names; the pinned image listing; all also through bshavok/VelocityOperation_b5c280.h).
 // Code origin: original reconstruction from the pinned image listing; the same shape as hkpRigidBody_b4cff0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xb4d260 hkpRigidBody_b4d260::applyAngularImpulseAsCriticalOperation
 // CI hash: 0xb4d260 ?applyAngularImpulseAsCriticalOperation@hkpRigidBody_b4d260@@QEAAXAEBUhkVector4@@@Z
 // Adapted bodies: the compared body, after hkpRigidBody_b4cff0::setLinearVelocityAsCriticalOperation (bshavok/hkpRigidBody_b4cff0.cpp)
+// The CrashLogger PDB prototype lists no parameter; each body here reads its vector from the second argument register.
 #include "hkpRigidBody_b4d260.h"
 
-// The CrashLogger PDB prototype lists no parameter; the body reads the impulse from the second argument register.
 // Applies an angular impulse now, or queues it while the world is locked for critical operations.
 void hkpRigidBody_b4d260::applyAngularImpulseAsCriticalOperation(const hkVector4& a_impulse)
 {

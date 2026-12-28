@@ -1,8 +1,7 @@
-// Source exposure: mixed (community headers; the pinned image listing; through the included shared header, locations in the FO4 sibling reported by the origin check and not opened while drafting).
+// Source exposure: mixed (the pinned image listing; community headers and locations in the FO4 sibling through thirdparty/scaleform/GHashSetBase.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table, its lookup and its byte hash are those of thirdparty/scaleform/GHashSetBase.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GHash, GFixedSizeHash, GlobalHashAllocator, Set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included header
-// NAMES: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// GHash, GFixedSizeHash, GlobalHashAllocator, Set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from thirdparty/scaleform/GHashSetBase.h
 // Functione1f0f0, Resource_e1f0f0, ResourceHandle_e1f0f0, ResourceMap_e1f0f0, a_map, a_key, a_value, a_rhs, AddRef, Release, type, resource: GUESS(low) STANDIN
 #pragma once
 

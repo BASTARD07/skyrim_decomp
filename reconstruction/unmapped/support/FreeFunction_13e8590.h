@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through unmapped/support/ServiceRequest.h and unmapped/wrappers/JsonFieldExtractors1.h, labelled there).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: written from the pinned image listing; the function body is adapted from unmapped/support/FreeFunction_13e8e70.cpp.
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8e70.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13e8590, Text13e8590, Items13e8590, Texts13e8590, Convert13e8590, heap, size, local, begin, end, Capacity: GUESS(low)
 // JsonReadArray_13f1260, Append_1404f80, Back_14043c0: GUESS(low)
-// JsonFieldExtractors1 types, log functions and texts, HeapBlock, InlineText: GUESS(low) STANDIN; declared in ServiceRequest.h and ../wrappers/JsonFieldExtractors1.h
+// HeapBlock, Clear, InlineText, text: from unmapped/support/ServiceRequest.h, labelled there
+// JsonFieldExtractors1JsonErrorBuf, JsonFieldExtractors1JsonErrorState, JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, doc, name, errState, errBuf, code: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // a_convert, a_doc, a_item, a_items, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_state, a_texts, item, items, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 

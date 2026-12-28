@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing; the merged procedure headers through the included files; a SIBLING name, labelled in the header).
+// Source exposure: mixed (the pinned image listing; a name and a resemblance from the Fallout 4 sibling; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x47da90 BGSProcedureSandbox::InitActorLocation
+// CI hash: 0x47da90 ?InitActorLocation@BGSProcedureSandbox@@UEAAXAEAVBGSProcessContext@@AEAVBGSVisitProceduresInitActorLocation@@@Z
 // Adapted bodies: none
 #include "BGSProcedureSandbox_47da90.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing only; no community or external headers).
+// Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Functioneb93b0, Heap_eb93b0, Owner_eb93b0, g_heapState_eb93b0, g_heap_eb93b0, Init_cde810, Free_cde6a0, GetSingleton, Free, unk00, count1A0, unk1A4, flags208, unk209, buf220, list228, a_state, a_memory, a_aligned, a_self, a_keepArrays: GUESS(low) STANDIN

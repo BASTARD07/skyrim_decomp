@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and sibling declarations through bscore/MemoryManager.h and bscore/BSTArray_ce0a20.h; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing; community headers and sibling declarations through bscore/MemoryManager.h and bscore/BSTArray_ce0a20.h; FO4 sibling locations reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check; not opened for this file; CC0-1.0)

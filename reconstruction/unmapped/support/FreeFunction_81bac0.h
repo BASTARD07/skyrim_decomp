@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations and more through skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/TESObjectREFR_2f0b70.h, as their exposure lines name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, ReferencePositionInSpace, position: from skyrim_shared/refs/TESObjectREFR_2f0b70.h, labelled there
 // FormBase_81bac0, Actor_81bac0, ActorHandle_81bac0, ActorPtr_81bac0, MemberEntry_81bac0, CombatGroup_81bac0, g_player_81bac0, CalcDistSq_81bac0, Function81bac0: GUESS(low)
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: declared and labelled in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, get: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// unk00, unk04, unk08, unk28, entries: GUESS(low)
 // a_ignore, a_lhs, a_maxDist, a_out, a_pos, a_rhs, a_self, actor, best, bestDistSq, count, distSq, handle, i, place: GUESS(low) STANDIN; placeholder names
 #pragma once
 

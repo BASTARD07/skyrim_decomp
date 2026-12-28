@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; through the included shared header, locations in the FO4 sibling reported by the origin check and not opened while drafting).
+// Source exposure: mixed (the pinned image listing; community headers and locations in the FO4 sibling through thirdparty/scaleform/GHashSetBase.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

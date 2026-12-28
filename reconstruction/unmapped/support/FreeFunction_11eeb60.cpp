@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; through the included shared header, names and one body from the sibling fo4-private, through a solved unit, and other sibling decompilations as cited there).
+// Source exposure: mixed (the pinned image listing; through bscore/BSScrapArray.h: community declarations, CrashLogger PDB names, run-time type information and sibling sources, as cited there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
