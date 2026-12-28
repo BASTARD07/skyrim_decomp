@@ -63512,6 +63512,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/hkMotionState_b4f6a0` | `Functionb4f6a0` (GUESS) | `sse-steam-1-7-104` / `0xb4f6a0` / 187 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb4f6a0.json` | matched | full | - |
 | `bshavok/hkpPrismaticConstraintData_b4f760` | `Functionb4f760` (GUESS) | `sse-steam-1-7-104` / `0xb4f760` / 275 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb4f760.json` | matched | full | - |
 | `bshavok/Globals_b4f880` | `Functionb4f880` (GUESS) | `sse-steam-1-7-104` / `0xb4f880` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb4f880.json` | matched | full | - |
+| `bshavok/hkpPrismaticConstraintData_b4f8c0` | `Functionb4f8c0` (GUESS) | `sse-steam-1-7-104` / `0xb4f8c0` / 721 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb4f8c0.json` | matched | full | - |
+| `bshavok/hkpPrismaticConstraintData_b4fba0` | `Functionb4fba0` (GUESS) | `sse-steam-1-7-104` / `0xb4fba0` / 512 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb4fba0.json` | matched | full | - |
 | `bshavok/Ownerb4fdb0` | `Functionb4fdb0` (GUESS) | `sse-steam-1-7-104` / `0xb4fdb0` / 64 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xb4fdb0.json` | matched | full | - |
 | `bshavok/hkpPrismaticConstraintData_b4fe00` | `Functionb4fe00` (GUESS) | `sse-steam-1-7-104` / `0xb4fe00` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb4fe00.json` | matched | full | - |
 | `bshavok/Globals_b4fe40` | `Functionb4fe40` (GUESS) | `sse-steam-1-7-104` / `0xb4fe40` / 121 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb4fe40.json` | matched | full | - |
