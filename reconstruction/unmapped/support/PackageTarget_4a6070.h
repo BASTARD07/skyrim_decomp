@@ -9,8 +9,7 @@
 // BSString, Function127190, Set, _data, _size, _capacity, Package, TESForm, TESPackage, GetFormType, GetFormEditorID, parentCell, BGSBaseAlias, GetAlias, FormType, ownerQuest, ObjectRefHandlePtr, MemoryManager, Instance, Deallocate: from unmapped/support/PackageLocation_4a48c0.h, labelled there
 // ObjectRefHandle, kNullHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 // LocalBSString, LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSStringT of the community header under a name of its own, because the merged class is declared without these three and other merged units make arrays of it
-// operator delete[], a_block: GUESS(low); the array delete that the string uses, as in bscore/BSString.h
-// a_description, a_parent, g_packageObjectTypeNames, g_interruptTargetNames: GUESS(low)
+// FreeText_4a6070, a_block, a_description, a_parent, g_packageObjectTypeNames, g_interruptTargetNames: GUESS(low)
 // reference, valueText, formID, countText, aliasName, alias: GUESS(low)
 // 0x4a6070 PackageTarget::GetDescription
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -23,9 +22,9 @@
 
 #include "PackageLocation_4a48c0.h"
 
-// The game's array delete: it gives the block back to the process heap. It stands here because the destructor of the string
-// below uses it.
-inline void operator delete[](void* a_block)
+// Gives a text's block back to the game's memory manager.
+// noexcept: the target's exception data has a terminate state covering this call
+inline void FreeText_4a6070(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);
 }
@@ -34,6 +33,7 @@ inline void operator delete[](void* a_block)
 class LocalBSString : public BSString
 {
 public:
+    // Starts with no block.
     LocalBSString()
     {
         _data = nullptr;
@@ -45,7 +45,7 @@ public:
     ~LocalBSString()
     {
         if (_data) {
-            delete[] _data;
+            FreeText_4a6070(_data);
             _data = nullptr;
         }
     }

@@ -43,6 +43,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // Holds nothing.
     NiPointer() : ptr(nullptr) {}
 
     // Holds an object that the caller has as a plain pointer.
@@ -179,6 +180,7 @@ template <class Manager>
 class BSPointerHandleSmartPointer : public NiPointer<typename Manager::value_type>
 {
 public:
+    // Holds the object that the handle names, or nothing.
     explicit BSPointerHandleSmartPointer(const BSPointerHandle<typename Manager::value_type>& a_handle)
     {
         Manager::GetSmartPointer(a_handle, *this);

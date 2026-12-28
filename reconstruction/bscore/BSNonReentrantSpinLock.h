@@ -5,9 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_f_o2.cpp:32
 // Community source: BSNonReentrantSpinLock::Lock and BSNonReentrantSpinLock::Unlock resemble powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp:12 and :20 (found by the origin check after drafting; that file was not opened; nothing was adapted from it; GPL-3.0)
 // Adapted bodies: BSNonReentrantSpinLock::TryLock, the body of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_f_o2.cpp:32 (CC0-1.0)
-// a_milliseconds: GUESS(low)
+// a_milliseconds, taken: GUESS(low)
 // BSNonReentrantSpinLock::TryLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
-// taken: GUESS(low)
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock, BSNonReentrantSpinLock::uiLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling waits longer after many tries and frees the word in another way
 #pragma once
 
