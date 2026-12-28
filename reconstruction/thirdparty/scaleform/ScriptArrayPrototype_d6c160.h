@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptArrayPrototype, ScriptArrayWithLookup: GUESS(low) STANDIN; the prototype object of the script class Array, whose maker 0xd6cea0 stores the virtual table that holds this function; ScriptArrayMembers has only the function that sets a member
 // GASPrototypeBase: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the one in thirdparty/scaleform/GASPrototypeBase.h comes with another GASObject than GASValue.h and does not have the method at 0xd12b80; thirdparty/scaleform/ASBuiltinNameMember.h has that method on a class without members and without a result, which is returned here
-// GASPrototypeBase::Functiond12b80, unk08, kFirstName, kSecondName, kLengthName, a_owner, a_context, a_name, a_value, a_isFirst, isFirst, cursor, index, length: GUESS(low)
+// FunctionRef_d6c160, function, localFrame, flags, constructor, unk20, unk38: GUESS(low) STANDIN; the members of the merged thirdparty/scaleform/GASPrototypeBase.h, with plain pointers
+// GASPrototypeBase::Functiond12b80, kFirstName, kSecondName, kLengthName, a_owner, a_context, a_name, a_value, a_isFirst, isFirst, cursor, index, length: GUESS(low)
 // ScriptArrayMembers, ParseIndex, AssignValue, elements, size, explicitLength: from unmapped/support/ScriptArrayMembers_d6d9a0.h, labelled there
 // GASObject, GASString, GASValue, GASStringContext, IsSame, GetBuiltin, SetInteger, DropRefs: from thirdparty/scaleform/GASValue.h, labelled there
 // Adapted bodies: ScriptArrayWithLookup::FindMember, from Functiond6c330 in unmapped/support/FreeFunction_d6c330.cpp (CC0-1.0); ScriptArrayPrototype::FindMember, from ASObjectd61ac0::GASObjectInterface_0B in thirdparty/scaleform/ASObjectd61ac0.cpp (MIT)
@@ -52,6 +53,15 @@ public:
     }
 };
 
+// A script function together with the frame it was made in; a flag for each says that it is not counted.
+struct FunctionRef_d6c160
+{
+    void*        function;    // 00
+    void*        localFrame;  // 08
+    std::uint8_t flags;       // 10
+};
+static_assert(sizeof(FunctionRef_d6c160) == 0x18, "FunctionRef_d6c160 size");
+
 // The part of a prototype object that knows the constructor of its class.
 class GASPrototypeBase
 {
@@ -61,7 +71,9 @@ public:
     // Callee at 0xd12b80, declared only; presumably reads one of the two members with a built-in name.
     bool Functiond12b80(GASObject* a_owner, GASStringContext* a_context, const GASString& a_name, GASValue* a_value, bool a_isFirst);
 
-    std::uint64_t unk08[7];  // 08
+    FunctionRef_d6c160 constructor;  // 08
+    FunctionRef_d6c160 unk20;        // 20
+    std::uint64_t      unk38;        // 38
 };
 static_assert(sizeof(GASPrototypeBase) == 0x40, "GASPrototypeBase size");
 

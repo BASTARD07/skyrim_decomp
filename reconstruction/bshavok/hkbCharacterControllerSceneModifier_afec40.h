@@ -32,8 +32,8 @@ public:
 // The characters of a scene with their poses; a free place has the key -1.
 struct CharacterMap
 {
-    // The next place in use, from a_index on.
-    std::int32_t Next(std::int32_t a_index) const
+    // The next place in use, from a_index on, as an iterator of pointer size like the one of the merged RagdollScene.
+    std::intptr_t Next(std::int32_t a_index) const
     {
         std::int32_t index = a_index;
         for (; index <= mask; ++index) {

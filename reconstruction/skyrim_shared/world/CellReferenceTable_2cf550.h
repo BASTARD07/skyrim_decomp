@@ -8,8 +8,8 @@
 // BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again, like the walk, because the TESObjectREFR of the merged header named above has no extra data list and no result in slot 0x43
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, NiPointer::Retain, a_object: STANDIN GUESS(low); as in the merged header named above
-// TESForm, TESObjectREFR, FormType, FormType::ActorCharacter, formFlags, formID, formType, extraList, TESObjectREFR::GetFullLODRef, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the shared skyrim_shared/refs/TESObjectREFR_180a90.h gives slot 0x43 no result, and its ExtraDataList does not declare the callee at 0x164e50
-// IsActor2cf550, actor, TESObjectREFR::Slot01 to TESObjectREFR::Slot42, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, ExtraDataList::unk00: GUESS(low); a form type test like the one of the merged header unmapped/support/TESObjectCELL_2baf50.h, virtual slots whose names are not needed here, and members without a known use
+// TESForm, TESObjectREFR, FormType, FormType::ActorCharacter, formFlags, formID, formType, extraList, TESObjectREFR::GetFullLODRef, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, BaseExtraList, BaseExtraList::data, BaseExtraList::presence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the shared skyrim_shared/refs/TESObjectREFR_180a90.h gives slot 0x43 no result, and its ExtraDataList does not declare the callee at 0x164e50
+// IsActor2cf550, actor, TESObjectREFR::Slot01 to TESObjectREFR::Slot42, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30: GUESS(low); a form type test like the one of the merged header unmapped/support/TESObjectCELL_2baf50.h, virtual slots whose names are not needed here, and members without a known use
 // ExtraDataList::GetPersistentCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetStartingWorldOrCell: GUESS(low); the name the merged header skyrim_shared/extradata/ExtraDataList_2dfa60.h gives the callee
 // TESWorldSpace, TESObjectCELL: EXE_RTTI; partial views
@@ -128,6 +128,18 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectCELL;
 
+class BSExtraData;
+
+// What every list of extra data holds. Partial view: the virtual functions after the destructor are left out.
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
+
 // The extra data of a reference.
 class ExtraDataList
 {
@@ -135,8 +147,10 @@ public:
     TESObjectCELL* GetPersistentCell() const;  // callee at 0x164e50
     TESForm*       GetStartingWorldOrCell();   // callee at 0x1708d0
 
-    std::uint8_t unk00[0x20];  // 00
+    BaseExtraList _extraData;  // 00
+    std::uint64_t _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
