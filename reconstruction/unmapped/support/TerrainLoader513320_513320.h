@@ -4,7 +4,7 @@
 // TerrainLoad_510440, TerrainChunk510440, OpenTerrain, TerrainInput510440, TerrainStream510440, Load, Notify, Set, cellX, cellY, first, second, g_setting31fd0a0, grid, loaded, x, y: from unmapped/support/TerrainLoad_510440.h, labelled there
 // BSResource: declared through unmapped/support/TerrainLoad_510440.h, labelled there
 // Adapted bodies: none.
-// TerrainLoader513320, TerrainResult513320, chunk, unk00, a_input, a_path, a_args, a_result: GUESS(low)
+// TerrainLoader513320, TerrainResult513320, chunk, unk00, a_input, a_path, a_args, a_result, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@ class TerrainLoader513320
 {
 public:
     // Open a terrain resource and hand the chunk back in a result record.
+    // NOTE: original callers pass a flag as a last argument; the body does not read it.
     void OpenTerrain(BSResource::Stream* const& a_input, const char* a_path, TerrainLoad_510440& a_args,
-                     TerrainResult513320& a_result);
+                     TerrainResult513320& a_result, bool a_flag);
 };

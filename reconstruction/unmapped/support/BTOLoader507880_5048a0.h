@@ -1,8 +1,9 @@
-// Source exposure: mixed (pinned image listing; community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
+// Source exposure: mixed (pinned image listing, CrashLogger names; community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
-// BTOChunk5048a0, BTOResult507880, BTOLoader507880, target, loaded, chunk, unk00, unk08, a_input, a_path, a_args, a_result: GUESS(low)
+// LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
+// BTOChunk5048a0, BTOResult507880, BTOLoader507880, target, loaded, chunk, unk00, unk08, a_input, a_path, a_args, a_result, a_flag: GUESS(low)
 // BSShaderResourceManager, ProcessModel, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, NiAVObject, g_pShaderResourceManager: GUESS(low); spelled as in bsmain/BSModelDB_fc86e0.h
 // a_object, a_faceGenModel, a_size, a_target, a_stream: GUESS(low)
 // TerrainLoad_510440, TerrainTarget510440, TerrainStream510440, TerrainInput510440, Load, Set, first, second: from unmapped/support/TerrainLoad_510440.h, labelled there
@@ -41,7 +42,7 @@ extern BSShaderResourceManager* g_pShaderResourceManager;  // data at 0x331d7c0
 
 struct BTOChunk5048a0
 {
-    // Use the engine heap for mesh chunks.
+    // Chunks come from MemoryManager. guess: they hold mesh data.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -63,7 +64,7 @@ struct BTOResult507880
 };
 static_assert(offsetof(BTOResult507880, chunk) == 0x28, "BTOResult507880::chunk offset");
 
-// Open a block mesh resource directly.
+// Open a resource. guess: a block mesh, after the name LoadBTOMesh.
 void LoadBTOMesh(BSResource::Stream* const& a_input, const char* a_path, TerrainLoad_510440& a_args,
                  BTOChunk5048a0*& a_result);
 
@@ -71,6 +72,7 @@ class BTOLoader507880
 {
 public:
     // Open a block mesh resource and hand the chunk back in a result record.
+    // NOTE: original callers pass a flag as a last argument; the body does not read it.
     void LoadBTOMesh(BSResource::Stream* const& a_input, const char* a_path, TerrainLoad_510440& a_args,
-                     BTOResult507880& a_result);
+                     BTOResult507880& a_result, bool a_flag);
 };

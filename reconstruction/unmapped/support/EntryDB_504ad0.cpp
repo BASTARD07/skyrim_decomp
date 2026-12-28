@@ -8,10 +8,10 @@
 // Database, location, context, kMeshContext: GUESS(low)
 #include "EntryDB_504ad0.h"
 
-// Create the object mesh database once and register it at the current location.
+// Create the BGSBtoDB database once and register it at the current location.
 void BGSBtoDB::RegisterObjects()
 {
-    using Database = BSResource::EntryDB<DBTraits504ad0>;
+    using Database = BSResource::EntryDB<DBTraits>;
     constexpr unsigned kMeshContext = 88;
     AutoMemContext context(kMeshContext);
     BSResource::Location* location;

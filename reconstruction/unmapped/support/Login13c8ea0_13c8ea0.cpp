@@ -8,7 +8,7 @@
 // Adapted bodies: the constructor follows that of Login13b7260, 0x13b7260 (unmapped/support/Login13b7260_13b7260.cpp, this project, CC0-1.0).
 #include "Login13c8ea0_13c8ea0.h"
 
-// Sends the parameters and the option with the language and a value of the session and handles the reply.
+// Sends the parameters, the option and two values read from the session and handles the reply. guess: the first is its language.
 Login13c8ea0::Login13c8ea0(std::shared_ptr<Session> a_session, const Params1321750& a_params, std::uint64_t a_option, ClientBase08* a_client, const CallbackQueues& a_queues, bnet::UniquePtr<AuthCallback>&& a_callback) :
     Login1431f40(a_session, a_client, a_queues, std::move(a_callback), false)
 {

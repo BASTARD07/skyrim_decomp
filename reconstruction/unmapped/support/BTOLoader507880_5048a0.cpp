@@ -5,12 +5,11 @@
 // 0x5048a0 LoadBTOMesh
 // CI hash: 0x5048a0 ?LoadBTOMesh@@YAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAPEAUBTOChunk5048a0@@@Z
 // 0x507880 BTOLoader507880::LoadBTOMesh
-// CI hash: 0x507880 ?LoadBTOMesh@BTOLoader507880@@QEAAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAUBTOResult507880@@@Z
-// LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
+// CI hash: 0x507880 ?LoadBTOMesh@BTOLoader507880@@QEAAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAUBTOResult507880@@_N@Z
 // kMeshContext, context, input, stream, resultChunk: GUESS(low)
 #include "BTOLoader507880_5048a0.h"
 
-// Open a block mesh resource directly.
+// Open a resource. guess: a block mesh, after the name LoadBTOMesh.
 void LoadBTOMesh(BSResource::Stream* const& a_input, const char* a_path, TerrainLoad_510440& a_args,
                  BTOChunk5048a0*& a_result)
 {
@@ -30,7 +29,7 @@ void LoadBTOMesh(BSResource::Stream* const& a_input, const char* a_path, Terrain
 
 // Open a block mesh resource and hand the chunk back in a result record.
 void BTOLoader507880::LoadBTOMesh(BSResource::Stream* const& a_input, const char* a_path, TerrainLoad_510440& a_args,
-                                  BTOResult507880& a_result)
+                                  BTOResult507880& a_result, bool)
 {
     constexpr unsigned kMeshContext = 88;
     BTOChunk5048a0*& resultChunk = a_result.chunk;

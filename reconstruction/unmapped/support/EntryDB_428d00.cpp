@@ -25,6 +25,6 @@ void RegisterDatabases_428d00()
 {
     BSResource::Location* location;
     GetLocation_ece4c0(location, false);
-    RegisterOne_428d00<DBTraits428d00A>(g_storage31e43e0, g_extension31e115c, location);
-    RegisterOne_428d00<DBTraits428d00B>(g_storage31e1190, g_extension31e116c, location);
+    RegisterOne_428d00<BSFaceGenDB::TRI::DBTraits>(g_storage31e43e0, g_extension31e115c, location);
+    RegisterOne_428d00<BSFaceGenDB::FG::DBTraits>(g_storage31e1190, g_extension31e116c, location);
 }
