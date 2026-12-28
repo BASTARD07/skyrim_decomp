@@ -28,7 +28,7 @@ static inline void BroadcastEvent(Environmentd85f20* a_environment, GASObjectInt
     GASAsBroadcaster::BroadcastMessage(a_environment, a_object, &a_eventName, a_argumentCount, a_argumentIndex);
 }
 
-// Tells the listeners of the field that its text has changed. They get the field and, with the extensions on, the number at 0x1B0.
+// Tells the listeners of the field that its text has changed. They get the field and, with the extensions on, the index of its controller if it has one.
 void GFxEditTextCharacter_d95550::NotifyChanged()
 {
     Environmentd85f20* const environment = GetEnvironment();
