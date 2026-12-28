@@ -8,7 +8,7 @@
 // a_actionData: GUESS(low)
 // BSAnimationGraphManager, BSAnimationGraphChannel, MovementControllerNPC, TESActionData, AIProcess, SIT_SLEEP_STATE: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESActionData::Process, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::SetGraphVariableBool, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAnimationGraphManagerHolder::SetGraphVariable: GUESS(low)
+// IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationGraphManager::RemoveDependentManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit skyrim_shared/refs/MountInteraction_73d090.h declares it
 // Actor::GetRotationX, Actor::SetRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
 // RefrInteraction::rider, RefrInteraction::mountHandle, a_instant, a_name, a_value, a_state, a_furniture, a_marker, a_manager, a_channels: GUESS(low)

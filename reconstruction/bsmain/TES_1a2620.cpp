@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; merged units of this project; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; merged units of this project; the Fallout 4 sibling, for one name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: none
+// Adapted bodies: TES::PurgeInteriorBuffer in the header, from the merged bsmain/TES.cpp
 // 0x1a2620 TES::SetWorldSpace
 #include "TES_1a2620.h"
 

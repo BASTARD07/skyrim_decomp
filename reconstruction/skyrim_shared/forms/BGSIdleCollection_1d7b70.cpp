@@ -12,6 +12,7 @@
 void BGSIdleCollection::Load(TESFile* a_file)
 {
     const std::int32_t type = a_file->GetCurrentSubRecordType();
+    // NOTE: original: the filter lets through two kinds the switch does not handle; the sibling has the same filter.
     if (IsIdleChunk(type)) {
         switch (type) {
         case kIdleTimer:

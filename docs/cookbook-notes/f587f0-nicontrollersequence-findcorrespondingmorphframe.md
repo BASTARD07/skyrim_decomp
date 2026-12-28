@@ -21,8 +21,8 @@ of the loop that filters the keys, and which local got which register.
 
 ## Spelling that fixed it
 
-The fast-float recipe, a filter that skips with `continue`, and the four key pointers declared in the order in which the
-loop meets them:
+The fast-float recipe, a filter that skips with `continue`, and the four key pointers declared as
+first, previous, next and last:
 
 ```cpp
 if (!text || _strnicmp(text, ms_kMorphTextKey, ms_iMorphTextKeyLength) != 0) {

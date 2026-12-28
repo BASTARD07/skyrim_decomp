@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the New Vegas sibling, for one name; the pinned image listing; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json

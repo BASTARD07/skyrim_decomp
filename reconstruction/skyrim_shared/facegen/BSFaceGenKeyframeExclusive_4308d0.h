@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the New Vegas sibling, for one name; the pinned image listing; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenKeyframe, BSFaceGenKeyframe::type, Unk_01, Unk_03 to Unk_0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenKeyframe::timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFaceGenKeyframeExclusive: EXE_RTTI
-// BSFaceGenKeyframe::GetType, BSFaceGenKeyframe::SetTimer, BSFaceGenKeyframe::BlendWith, BSFaceGenKeyframeExclusive::kNoEntry, Function4324d0, Function432570, Function4324b0, Function432550, Function4308d0, Function4322e0, field10, unk11, field14, a_first, a_second, a_blend, a_type, a_time, a_entry, a_value, a_list, a_keyframe, kAllocContext: GUESS(low)
+// BSFaceGenKeyframe::GetType, BSFaceGenKeyframe::SetTimer, BSFaceGenKeyframeExclusive::kNoEntry, Function4324d0, Function432570, Function4324b0, Function432550, Function4308d0, Function4322e0, field10, unk11, field14, a_first, a_second, a_blend, a_type, a_time, a_entry, a_value, a_list, a_keyframe, kAllocContext: GUESS(low)
+// BSFaceGenKeyframe::BlendWith: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // From the included headers, labelled there: BSTArray (bscore/BSTArray_3c39c0.h); MemoryContextScope (bscore/MemoryContextScope.h); operator new (bscore/MemoryManager_63b950.h)
 #pragma once
 
