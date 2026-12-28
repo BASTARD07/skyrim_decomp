@@ -5,7 +5,7 @@
 // bnet::Account::ExternalAccountInfoResult: EXE_RTTI STANDIN; a partial view
 // unk000, text140, country: GUESS(low); the last two are what the callback receives, country goes through the function that names countries
 // AccountInfoReply_12afe20, AccountInfoParams_12afe20, AccountInfoRequest_12afe20, AccountInfoCallable_12afe20, AccountInfoHandler_12afe20::owner: GUESS(low) STANDIN
-// g_logTag1ad8c40, kSuccess: GUESS(low)
+// g_logTag1ad8c40, kSuccess, Forward_1257f80: GUESS(low)
 // a_params, a_reply, requestId, result, received, found, request, error, accountText, countryText, countryCode: GUESS(low)
 // g_emptyText1b58020, a_client, a_requestId: GUESS(low)
 // ExternalAccountCallback, Handler_1ad8900, TextsCallback_12a4600, AccountAgent, Obj1252f90, BSPlatform::BSAsyncRequest, BSPlatform::BSAsyncRequestBase, BSPlatform::BNetResult, InlineText, Optional1277fb0, Function12b2b60, Function12b4840, FreeFunction_1317430, Log_12b1ed0: declared and labelled in the included headers

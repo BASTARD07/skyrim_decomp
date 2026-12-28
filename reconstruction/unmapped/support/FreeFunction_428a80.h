@@ -4,7 +4,7 @@
 // Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through bssystem/EntryDBBase_20bd20.h, which states that licence; nothing in this file is adapted from them.
 // Adapted bodies: FindLoadedModel428a80 and FindLoadedModelfc93d0 follow TextureDBFind in unmapped/support/FreeFunction_fd4010.cpp (CC0-1.0).
 // ModelFileID428a80: GUESS(low) STANDIN; the merged ResourceID_ed3e80 has the same constructor, but is not the BSResource::ID that the cache is asked with
-// FindLoadedModel428a80, FindLoadedModelfc93d0, ModelDatabase428a80, unk000, database: GUESS(low) STANDIN; which kind of model each database keeps is not known
+// FindLoadedModel428a80, FindLoadedModelfc93d0, ModelDatabase428a80, unk000, database: GUESS(low) STANDIN; other units take the database at 0x31e1178 for one of face shapes and the one at 0x219dee8 for one of node models, which nothing here shows
 // a_path, a_entry, a_file, buffer, owner, found, previous: GUESS(low)
 // Callee20c650, a_ptr: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_20c650
 // FindLoaded, EntryDBBase, Entry, ID, REntryCache, Traits20b450, Traits42b810, PathBuffer, kPathBufferSize, FormatPathecdeb0, g_pathPrefix_17f75e0, Global219dee8, Global31e1178, Function42f150, Entry42f150: from the included headers, labelled there

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: hkbExpressionCondition::operator delete, from hkReferencedObjectInlineView::DeallocateTagged in bshavok/hkReferencedObjectInlineView.h (MIT).
 // hkbExpressionCondition, hkbCondition: EXE_RTTI STANDIN; partial views. hkbExpressionCondition is declared again because no merged header of it declares the class deallocator
-// hkbCompiledExpressionSet: from hkbCompiledExpressionSet_ae0a60.h, labelled there
+// hkbCompiledExpressionSet: EXE_RTTI STANDIN; only its base is needed here, to release it. Declared again because each merged header of it brings another definition of hkReferencedObject, which cannot stand beside hkReferencedObject_af3a50.h
 // expression, compiledExpressionSet: OBSERVED; names and offsets from the image's reflection data
 // hkbExpressionCondition::operator delete, kUntagged, a_ptr, a_size, tag, numBytes: GUESS(low)
 // hkReferencedObject, memSizeAndFlags, hkMemoryRouter, getBlockAllocator, BlockFree, hkStringPtr, hkRefPtr: from hkReferencedObject_af3a50.h, labelled there or in the header it includes
@@ -12,8 +12,14 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkbCompiledExpressionSet_ae0a60.h"
 #include "hkReferencedObject_af3a50.h"
+
+// The compiled form of a set of expressions.
+class hkbCompiledExpressionSet : public hkReferencedObject
+{
+public:
+    ~hkbCompiledExpressionSet() override;
+};
 
 // A test that a transition can wait for.
 class hkbCondition : public hkReferencedObject

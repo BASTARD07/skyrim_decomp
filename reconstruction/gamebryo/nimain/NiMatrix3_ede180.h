@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/console/nimatrix3.cpp:573 resembles NiMatrix3::ToEulerAnglesXYZ (as named by the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: ToEulerAnglesXYZ and ClampedAsin follow the merged NiMatrix3_eddc30. The origin check reports the first as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiMatrix3.cpp:37 (NiMatrix3::ToEulerAnglesXYZ, MIT), which was not opened.
-// NiMatrix3, entry: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiMatrix3, entry: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ToEulerAnglesXYZ, a_angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the overload that fills a point, matched to this address by its parameters and the turns it solves for, which is a guess
 // ClampedAsin, kHalfPi, turn: GUESS(low); the first two as in the merged NiMatrix3_eddc30.h
 // NiPoint3: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there
