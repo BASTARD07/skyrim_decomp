@@ -2,7 +2,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // hkVector4, quad: declared and labelled in bshavok/hkpCdBody_b3fce0.h
-// SimdReal, value, Broadcast, InverseRoot, VectorLength, Dot3, Dot4, Scale, Normalize3, Normalize4, a_number, a_value, a_first, a_second, a_vector, a_factor: GUESS(low)
+// SimdReal, value, Broadcast, GetReal, InverseRoot, VectorLength, Dot3, Dot4, Scale, Normalize3, Normalize4, a_number, a_value, a_first, a_second, a_vector, a_factor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +20,13 @@ struct SimdReal
     __m128 Broadcast() const
     {
         return _mm_shuffle_ps(value, value, 0);  // takes the first lane four times
+    }
+
+    float GetReal() const
+    {
+        float number;
+        _mm_store_ss(&number, value);  // only the first lane counts
+        return number;
     }
 
     // One over the square root, or zero for zero.

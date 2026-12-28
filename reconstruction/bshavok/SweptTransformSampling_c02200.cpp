@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through hkMotionState_b4f6a0.h; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xc02200 SampleTransformRough_c02200
+// 0xc023c0 SampleTransform_c023c0
+// 0xc02580 SampleTransform_c02580
 // Adapted bodies: none
 #include "bshavok/SweptTransformSampling.h"
 
@@ -13,11 +15,52 @@ void SampleTransformRough_c02200(const hkSweptTransform& a_swept, float a_time, 
     const SimdReal fraction((a_time - a_swept.centerOfMass0(3)) * a_swept.centerOfMass1(3));
 
     hkVector4 rotation;
-    Interpolate(rotation, a_swept.rotation0, a_swept.rotation1, fraction);
+    Interpolate(rotation, a_swept.rotation0.quad, a_swept.rotation1.quad, fraction);
     VectorLength::Normalize4(rotation);
     SetRotation(a_out, rotation);
 
-    hkVector4 center;
-    Interpolate(center, a_swept.centerOfMass0, a_swept.centerOfMass1, fraction);
-    SetTranslation(a_out, center, a_swept.centerOfMassLocal);
+    Interpolate(a_out.translation, a_swept.centerOfMass0.quad, a_swept.centerOfMass1.quad, fraction);
+    MoveToOrigin(a_out, a_swept.centerOfMassLocal);
+}
+
+// Goes from the first rotation to the middle one and from there to the second one, each on a straight line.
+void SampleTransform_c023c0(const hkSweptTransform& a_swept, float a_time, hkTransform& a_out)
+{
+    const float  fraction = (a_time - a_swept.centerOfMass0(3)) * a_swept.centerOfMass1(3);
+    const __m128 to = a_swept.rotation1.quad;
+    const __m128 from = a_swept.rotation0.quad;
+
+    hkVector4 rotation;
+    SetHalfway(rotation, from, to);
+    if (fraction < 0.5f) {
+        Interpolate(rotation, from, rotation.quad, SimdReal(fraction * 2.0f));
+    } else {
+        Interpolate(rotation, rotation.quad, to, SimdReal(fraction * 2.0f - 1.0f));
+    }
+    VectorLength::Normalize4(rotation);
+    SetRotation(a_out, rotation);
+
+    Interpolate(a_out.translation, a_swept.centerOfMass0.quad, a_swept.centerOfMass1.quad, SimdReal(fraction));
+    MoveToOrigin(a_out, a_swept.centerOfMassLocal);
+}
+
+// Adds the offset to the time since the start, which keeps small offsets exact when the time itself is large.
+void SampleTransform_c02580(const hkSweptTransform& a_swept, float a_time, float a_offset, hkTransform& a_out)
+{
+    const float  fraction = ((a_time - a_swept.centerOfMass0(3)) + a_offset) * a_swept.centerOfMass1(3);
+    const __m128 from = a_swept.rotation0.quad;
+    const __m128 to = a_swept.rotation1.quad;
+
+    hkVector4 rotation;
+    SetHalfway(rotation, from, to);
+    if (fraction < 0.5f) {
+        Interpolate(rotation, from, rotation.quad, SimdReal(fraction * 2.0f));
+    } else {
+        Interpolate(rotation, rotation.quad, to, SimdReal(fraction * 2.0f - 1.0f));
+    }
+    VectorLength::Normalize4(rotation);
+    SetRotation(a_out, rotation);
+
+    Interpolate(a_out.translation, a_swept.centerOfMass0.quad, a_swept.centerOfMass1.quad, SimdReal(fraction));
+    MoveToOrigin(a_out, a_swept.centerOfMassLocal);
 }
