@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Object_e2c3a0::~Object_e2c3a0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // TableRef_e2c3a0, Clear, table, lastIndex, entries, key, last, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Table_e2c3a0, TableEntry_e2c3a0, Object_e2c3a0, Member50_e2c3a0, Member108_e2c3a0, Functione2c540, Functione2c480, unk00, unk08, unk10, unk48, unk1F0, ref30, ref38, ref40, member50, member108, member1B0, member1D0, tableRef, kEmptyKey: GUESS(low); names chosen here
+// Table_e2c3a0, TableEntry_e2c3a0, Object_e2c3a0, Member50_e2c3a0, Member108_e2c3a0, unk00, unk08, unk10, unk48, unk1F0, ref30, ref38, ref40, member50, member108, member1B0, member1D0, tableRef, kEmptyKey: GUESS(low); names chosen here
 // GRefCountImplCore, GRefCountImpl, GPtr, g_globalHeap3275ae0, Free: from bscore/MemoryContextImpl_d7d810.h, labelled there
 // Obje25250, Functione25250: from unmapped/support/Obje25250.h, labelled there
 // Obje251c0, Functione251c0: from unmapped/support/Obje251c0.h, labelled there
@@ -22,6 +22,8 @@ constexpr std::int64_t kEmptyKey = -2;
 // What the code uses of an entry: key; the unknown member only keeps the places.
 struct TableEntry_e2c3a0
 {
+    void Clear() { key = kEmptyKey; }
+
     std::int64_t  key;       // 00
     std::uint64_t unk08[5];  // 08
 };
@@ -30,23 +32,22 @@ static_assert(sizeof(TableEntry_e2c3a0) == 0x30, "TableEntry_e2c3a0 size");
 // What the code uses of a table: lastIndex and entries.
 struct Table_e2c3a0
 {
-    std::uint64_t     unk00;       // 00
-    std::uint64_t     lastIndex;   // 08
-    TableEntry_e2c3a0 entries[1];  // 10
+    std::uint64_t      unk00;       // 00
+    std::uint64_t      lastIndex;   // 08
+    TableEntry_e2c3a0  entries[1];  // 10, more follow
 };
 
 // What the code uses of the table's owner: table.
 struct TableRef_e2c3a0
 {
-    // When there is a table, marks every entry up to the last index empty, frees the table and clears the pointer.
-    // NOTE: original marks the entries empty although it frees the table right after.
+    // Clears every entry in use, then gives the storage back to the global heap.
     void Clear()
     {
         if (table) {
             std::uint64_t last = table->lastIndex;
             for (std::uint64_t index = 0; index <= last; ++index) {
-                if (table->entries[index].key != kEmptyKey) {
-                    table->entries[index].key = kEmptyKey;
+                if (table->entries[index].key != kEmptyKey) {  // the entry is in use
+                    table->entries[index].Clear();
                 }
             }
             g_globalHeap3275ae0->Free(table);
@@ -57,25 +58,26 @@ struct TableRef_e2c3a0
     Table_e2c3a0* table;  // 00
 };
 
-// Member at 50. Its layout is not known; only the clean-up call is used.
+// Member at 50. Only its size and its destructor are used.
 struct Member50_e2c3a0
 {
-    void Functione2c540();  // callee at 0xe2c540, not reconstructed here
+    ~Member50_e2c3a0();  // callee at 0xe2c540
     std::uint8_t unk00[0xB8];  // 00
 };
 
-// Member at 108. Its layout is not known; only the clean-up call is used.
+// Member at 108. Only its size and its destructor are used.
 struct Member108_e2c3a0
 {
-    void Functione2c480();  // callee at 0xe2c480, not reconstructed here
+    ~Member108_e2c3a0();  // callee at 0xe2c480
     std::uint8_t unk00[0xA8];  // 00
 };
 
-// Guess: a reference-counted object with three references, four members that are cleared and a table.
+// Guess: a reference-counted object with three references, four members and a table.
 class Object_e2c3a0 : public GRefCountImplCore
 {
 public:
-    // Empties and frees the table, cleans up the four members and drops the three references.
+    // Empties and frees the table and cleans up two members; the other two members and the three references are destroyed
+    // with the object.
     virtual ~Object_e2c3a0();
 
     std::uint8_t          unk10[0x20];  // 10

@@ -6,7 +6,7 @@
 // Adapted bodies: SendPadCommand_ea67c0, from src/f4staging/f4blk_141b30000_8_o2.cpp (0x141b384c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xea67c0 SendPadCommand_ea67c0
 // CI hash: 0xea67c0 ?SendPadCommand_ea67c0@@YAHIPEAUPadCommand_ea3440@@GPEAX@Z
-// bytes, memory, node, head, tail: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
+// bytes, memory, node, head: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #include "FreeFunction_ea67c0.h"
 
 #include "FreeFunction_ea5b60.h"
@@ -19,7 +19,7 @@ int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std:
     const std::size_t bytes = size;
     void* memory = g_malloc3280d98 ? g_malloc3280d98(bytes) : malloc(bytes);
     if (!memory) {
-        return 0x80010004;
+        return kSendFailed_ea67c0;
     }
     std::memcpy(memory, command, bytes);
     EnterCriticalSection(&g_sendLock_3280858);
@@ -37,24 +37,11 @@ int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std:
         } else {
             free(memory);
         }
-        return 0x80010004;
+        return kSendFailed_ea67c0;
     }
-    node->handle = handle;
-    node->data = memory;
-    node->size = size;
-    node->next = nullptr;
-    node->callback = callback;
+    node->Set(handle, memory, size, callback);
     EnterCriticalSection(&g_sendLock_3280858);
-    node->next = nullptr;  // NOTE: original clears next a second time here
-    if (!g_sendQueue_3280d80) {
-        g_sendQueue_3280d80 = node;
-    } else {
-        QueuedSend_ea67c0* tail = g_sendQueue_3280d80;
-        while (tail->next) {
-            tail = tail->next;
-        }
-        tail->next = node;
-    }
+    g_sendQueue_3280d80.Append(node);
     LeaveCriticalSection(&g_sendLock_3280858);
     ReleaseSemaphore(g_sendSemaphore_3280850, 1, nullptr);
     return 0;

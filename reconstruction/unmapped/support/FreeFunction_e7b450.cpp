@@ -11,21 +11,20 @@
 
 #include "PadMotionFilter_e7bba0.h"
 
-// Takes users 1 to 4; type and index have to be 0. guess: 0x80920001 is the code for a bad argument and 0x80920004
-// the one for a pad that is open already.
+// Takes users 1 to 4; type and index have to be 0.
 std::int32_t OpenPad_e7b450(std::uint32_t userId, std::uint32_t type, std::uint32_t index, std::uint32_t param)
 {
     if (!g_isStarted32768f6) {
         return kPadNotStarted;
     }
     if (type != 0) {
-        return 0x80920001;
+        return kPadBadArgument_e7b450;
     }
     if (index != 0) {
-        return 0x80920001;
+        return kPadBadArgument_e7b450;
     }
     if (userId - 1 > 3) {
-        return 0x80920001;
+        return kPadBadArgument_e7b450;
     }
     if (Lockea4a00() != 0) {
         return kPadFailed;
@@ -33,7 +32,7 @@ std::int32_t OpenPad_e7b450(std::uint32_t userId, std::uint32_t type, std::uint3
     std::int32_t handle;
     std::int32_t result = OpenDevicea41f0(userId, &handle);
     if (result < 0) {
-        result = result == 0x80010001 ? 0x80920004 : kPadFailed;
+        result = result == kDeviceAlreadyOpen_e7b450 ? kPadAlreadyOpen_e7b450 : kPadFailed;
     } else {
         result = handle;
     }

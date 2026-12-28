@@ -9,12 +9,11 @@
 // table, last, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #include "Object_e2c3a0.h"
 
-// Empties and frees the table, cleans up the four members and drops the three references.
+// Empties and frees the table and cleans up two members; the other two members and the three references are destroyed
+// with the object.
 Object_e2c3a0::~Object_e2c3a0()
 {
     tableRef.Clear();
     member1D0.Functione25250();
     member1B0.Functione251c0();
-    member108.Functione2c480();
-    member50.Functione2c540();
 }

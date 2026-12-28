@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/bhkAabbPhantom_1083610.h, bshavok/bhkCachingShapePhantom_1096630.h and bshavok/bhkSimpleShapePhantom_1087ba0.h, labelled there, community declarations and through AutoMemContext.h sibling decompilation code and sibling symbol-file names).
-// Code origin: adapted from the merged twin 0x10df370 (bshavok/bhkCharacterRigidBody_10df370) and written from the pinned image listing.
+// Code origin: adapted from the merged twin 0x10df370 (bshavok/bhkCharacterRigidBody_10df370), whose Unk_2B the three bodies follow, and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x10837a0 bhkAabbPhantom::Unk_2B
@@ -8,8 +8,9 @@
 // CI hash: 0x1087cc0 ?Unk_2B@bhkSimpleShapePhantom@@UEAAX_N@Z
 // 0x1096750 bhkCachingShapePhantom::Unk_2B
 // CI hash: 0x1096750 ?Unk_2B@bhkCachingShapePhantom@@UEAAX_N@Z
-// Adapted bodies: the three functions follow bhkCharacterRigidBody_10df370::Unk_2B in bhkCharacterRigidBody_10df370.cpp.
 // a_free, info, context: GUESS(low)
+// kPhantomMemoryContext, GetThreadScrapHeap: GUESS(low)
+// MemoryManager, Instance, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "bhkAabbPhantom_10837a0.h"
 
