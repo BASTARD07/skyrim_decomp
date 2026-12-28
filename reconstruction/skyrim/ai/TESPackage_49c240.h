@@ -9,7 +9,7 @@
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::IsTargetAtSecondLocation, TESPackage::GetLocationWorld, TESPackage::GetLocationCell, TESPackage::GetSecondLocationCoord, TESPackage::GetSecondLocationReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_radius: GUESS(low)
-// TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged skyrim/ai/TESPackage_680db0.h
+// TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged package header of skyrim/ai for 0x680db0 gives this address
 // TESPackage::HasPackFlag, TESPackage::LacksPackFlag, TESPackage::SetPackFlag, TESPackage::SetPackFlagInverted, TESPackage::HasBehaviorFlag, TESPackage::SetBehaviorFlag, a_source, a_bit, a_set, a_clear, mask: GUESS(low); names chosen here
 // IsSameSpace, a_cell, a_world, a_otherCell, a_otherWorld: GUESS(low); f4blk_140710000_c_f5.cpp:198, read after the match, has the same steps written out
 // TESPackageData: EXE_RTTI STANDIN
