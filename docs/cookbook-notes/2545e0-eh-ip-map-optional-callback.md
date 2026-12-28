@@ -41,5 +41,6 @@ void RemoveHead(void (*a_delete)(BSSimpleList*, void*), void* a_data)
 items.RemoveHead(nullptr, nullptr);
 ```
 
-Not tried on them, but the notes for 0x155ee00 and 0x3253b0 describe the same difference: look there for an inline helper that
-takes an optional callback too.
+This is the cause that the note for 0x346700 found, in another function of the list. The merged `bscore/StaticHashMap_3253b0.h`
+uses it for hash maps, together with a `noexcept` callee. So when `n_ip_map` is 0 in the target, look first for an inline helper
+that can take a callback.

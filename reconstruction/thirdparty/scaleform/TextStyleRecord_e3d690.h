@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // TextStyleRecord_e3d690, unk00, unk08, unk10, unk18, style, paragraph, a_place, Construct: GUESS(low) STANDIN; it is not known what the record belongs to
-// TextStyle_e3d690, SharedStyle_e3d690, Image_e3d690, fontName, url, image, shared, color, unk3C, unk3E, unk40, unk42, refCount, AddRef, a_other, a_heap: GUESS(low) STANDIN; as GFxTextStyleKey in the merged GFxTextStyleKey_dfd540.h, whose copy constructor is another function
-// GStringDH, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TextStyle_e3d690, SharedStyle_e3d690, Image_e3d690, fontName, url, image, shared, color, unk3C, unk3E, unk40, unk42, refCount, AddRef, a_other: GUESS(low) STANDIN; as GFxTextStyleKey in the merged GFxTextStyleKey_dfd540.h, whose copy constructor is another function
+// GStringDH, heap, a_heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ParagraphFormat_e3d690, tabStops, SetTabStops, a_tabStops, blockIndent, indent, leading, leftMargin, rightMargin, presentMask: GUESS(low); the merged unmapped/support/Objdfd600.h has the same layout without names
 // GString, GMemoryHeap: from the included header, labelled there
 #pragma once

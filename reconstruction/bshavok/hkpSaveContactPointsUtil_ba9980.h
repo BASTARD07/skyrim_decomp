@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through the included header).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // hkpSaveContactPointsUtil, EntitySelector, hkEntitySelectorListed: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; from the table that the function stores, whose slot 00 is the destructor at 0xbaafc0
-// saveContactPointsOfEntities, saveContactPoints, shouldSave, Input, Island, hkpWorld, hkpEntity, world, entities, EntitySet_ba9980, clear, reserve, insert, clearAndDeallocate, destroy, unk00, unk08, unk0C, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
+// saveContactPointsOfEntities, saveContactPoints, shouldSave, Input, Island, entities, EntitySet_ba9980, clear, reserve, insert, clearAndDeallocate, destroy, unk00, unk08, unk0C, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
+// hkpWorld, hkpEntity, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkReferencedObject, hkMemoryAllocator, hkContainerHeapAllocator: from the included header, labelled there
 #pragma once
 
