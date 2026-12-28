@@ -6,7 +6,7 @@
 // Projectile, Projectile::castingSource, Projectile::range, BGSExplosion, BGSExplosion::spawnProjectile, MagicCaster, MagicCaster::GetCastingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the constructor reads is declared
 // ExplosionCause, ExplosionCauseSlots, asProjectile, ChainExplosionList, kNoSource, Unk_01 to Unk_14: GUESS(low)
 // ExplosionData7e3470::definition, ExplosionData7e3470::target, ExplosionData7e3470::cause, ExplosionData7e3470::unk28, ExplosionData7e3470::caster, ExplosionData7e3470::position, unk08, unk30: GUESS(low)
-// ChainExplosion::Function64c130, position, list, target, projectile, unk188, castingSource, index, scale, strength, active, a_data, a_actor: GUESS(low)
+// ChainExplosion::Function64c130, position, list, target, projectile, unk188, ChainExplosion::castingSource, index, scale, strength, active, a_data, a_actor: GUESS(low)
 // slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData: GUESS(low)
 // Adapted bodies: ChainExplosion::ChainExplosion, from unmapped/support/ChainExplosion_64b370.cpp
 #pragma once
