@@ -10,7 +10,7 @@
 #include "EntryDBBase_20bd20.h"
 #include "EntryDBBase_20bed0.h"
 
-// The database of textures (a guess).
+// guess: the database of textures.
 struct Traits509070
 {
     static void Create(BSResource::StreamPtr& a_stream, const char* a_name, const BSResource::LoadArgs<Traits509070>& a_args, void*& a_data);  // callee at 0xfd5c30

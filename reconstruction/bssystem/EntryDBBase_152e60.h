@@ -87,7 +87,7 @@ struct Traits50e830;
 struct Traits5144f0;
 struct Traits5471e0;
 
-// The database of textures.
+// guess: the database of textures.
 template <>
 struct BSResource::ReleaseQueueCount<Traits509070>
 {

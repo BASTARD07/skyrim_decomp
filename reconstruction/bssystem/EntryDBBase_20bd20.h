@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and one community source file; names of the 2013 linker map; CrashLogger PDB names, none taken; run-time type information; the pinned image listing; Fallout 4 sibling bodies seen only as scan results).
-// Code origin: original reconstruction from the pinned image listing; class names and members after the community headers, reduced to what the compared functions need; two bodies are adapted, see Adapted bodies.
+// Code origin: the bodies named under Adapted bodies are adapted from community source; the rest is read from the pinned image listing; class names and members after the community headers, reduced to what the compared functions need.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource, Location, ErrorCode, kNone, kNotExist, kInvalidPath, kBusy, StreamBase, Stream, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -9,6 +9,7 @@
 // REntryCache, table, tableSize, tombstoneCount, active, misses, cache, rootLocation: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the two templates take a tag instead of the engine's traits
 // Adapted bodies: StreamBase::IncRef and StreamBase::DecRef, treated as adapted: shaped like the members of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp:37 to 55 (MIT). Changes: the interlocked intrinsic in place of the atomic reference, and IncRef returns nothing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141349f00.cpp:43 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142743640.cpp:41 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
@@ -25,6 +26,7 @@
 // a_info, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadEntry: SYMBOLS(tesv-2013-map); the name that the merged unmapped/support/FreeFunction_42eb70.h gives this function
 // LoadArgs, ReleaseQueueCount, value, ExchangeStream, GetStream, a_args: GUESS(low) STANDIN
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 // StreamBase::unk0C, EntryDBBase::unk00: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // EntryDBBase::unk60: GUESS(low)
 // LocationStep, node, seen, steps, indices, depth, LocationCursor::location, tree: GUESS(low) STANDIN; the members as the callees 0xec8700, 0xec9bc0 and 0xecb020 use them

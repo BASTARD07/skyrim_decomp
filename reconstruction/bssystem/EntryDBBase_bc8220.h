@@ -10,7 +10,7 @@
 #include "EntryDBBase_20bd20.h"
 #include "EntryDBBase_20bed0.h"
 
-// The database of Havok files (a guess).
+// guess: the database of Havok files.
 struct Traits5471e0
 {
     static void Create(BSResource::StreamPtr& a_stream, const char* a_name, const BSResource::LoadArgs<Traits5471e0>& a_args, void*& a_data, void*& a_userData);  // callee at 0xbc4800
