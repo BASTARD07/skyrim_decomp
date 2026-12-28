@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EffectSetting::EffectSettingData::Load, a_mod: GUESS(low); declared in EffectSetting_14a050.h
 // EffectSetting, EffectSettingData and its members: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in EffectSetting_14a050.h
+// FormChunkReader29ec80, ReadHalf, ReadReference, ReadWord, SkipByte, TESFile: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
 #pragma once
 
 #include "EffectSetting_14a050.h"

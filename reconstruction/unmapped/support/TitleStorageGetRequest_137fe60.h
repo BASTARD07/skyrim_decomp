@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 // ConvertDownloadData_1412e30, DownloadData_1412e30: from unmapped/support/FreeFunction_1412e30.h, labelled there
 // FindJson_13e6bd0, FindText_13e71d0, Get, JsonText, data, kMissingError: from unmapped/support/JsonText.h, labelled there
+// AsHttpResponse, FinishedResponse, IsError, JsonMessage, LogError, ObjectOwner, ReplyRequest, ServiceReply, Text_1af2d60, Text_1afcd38, bodyLength: from unmapped/support/ReplyRequest.h, labelled there
 #pragma once
 
 #include <cstdint>
