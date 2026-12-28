@@ -14,43 +14,43 @@ void Function9404e0(FxResponseArgsList* a_args, const char* a_allText, bool a_ot
         a_allText = g_sAllItems.data.s;
     }
 
-    a_args->AddValue(a_allText);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kAllCategories, a_otherSide)));
-    a_args->AddValue(true);
+    a_args->Add(a_allText);
+    a_args->Add(static_cast<double>(GetFilterBits(kAllCategories, a_otherSide)));
+    a_args->Add(true);
 
-    a_args->AddValue(g_sWeapons.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kWeapons, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sWeapons.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kWeapons, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sApparel.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kApparel, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sApparel.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kApparel, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sPotions.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kPotions, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sPotions.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kPotions, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sScrolls.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kScrolls, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sScrolls.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kScrolls, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sFood.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kFood, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sFood.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kFood, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sIngredients.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kIngredients, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sIngredients.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kIngredients, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sBooks.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kBooks, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sBooks.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kBooks, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sKeys.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kKeys, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sKeys.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kKeys, a_otherSide)));
+    a_args->Add(false);
 
-    a_args->AddValue(g_sMisc.data.s);
-    a_args->AddValue(static_cast<double>(GetFilterBits(kMisc, a_otherSide)));
-    a_args->AddValue(false);
+    a_args->Add(g_sMisc.data.s);
+    a_args->Add(static_cast<double>(GetFilterBits(kMisc, a_otherSide)));
+    a_args->Add(false);
 }
