@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x409900 ScriptEventSourceHolder::SendTriggerLeaveEvent
-// CI hash: 0x409900 __std_terminate
 // 0x5bf000 ScriptEventSourceHolder::SendActiveEffectApplyRemoveEvent
 // Adapted bodies: none
 #include "ScriptEventSourceHolder_409900.h"
