@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "53eed630789be710062af4a90861325ca6bb770e57ebc5cffd8321d6faab7270",
+        "object_sha256": "91d90f70c2f5fdfb3a0685c12fe2c8c15165cb91fde11127079eebd7a982b558",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/leaves/RecordUpdates.h",
@@ -39,6 +39,7 @@
           "reconstruction/unmapped/support/CreateContentRequest_13500f0.h",
           "reconstruction/unmapped/support/Element13f6cf0.h",
           "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
+          "reconstruction/unmapped/support/FixedString_1349f30.h",
           "reconstruction/unmapped/support/FreeFunction_13e05f0.h",
           "reconstruction/unmapped/support/FreeFunction_1400a60.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
@@ -50,6 +51,8 @@
           "reconstruction/unmapped/support/Obj134d980_134d980.h",
           "reconstruction/unmapped/support/Obj134ddb0_134ddb0.h",
           "reconstruction/unmapped/support/Obj13e0e90.h",
+          "reconstruction/unmapped/support/OptionalText13e7bc0.h",
+          "reconstruction/unmapped/support/RecordText1364860.h",
           "reconstruction/unmapped/support/ReplyRequest.h",
           "reconstruction/unmapped/support/ServiceRequest.h",
           "reconstruction/unmapped/support/ServiceResponse.h",
@@ -62,18 +65,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c44fdc00be55325ae90aa716dce37f93e51a3ba8",
+    "base_sha": "ec216bcc9f5253487629ef70741625299f202837",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "528a5275246aa175d830e1e386b9aa23f78f8d51",
+    "head_sha": "70197e04d7713774b65787e7718013acb5ccd599",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -86,10 +89,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52117162499,
+    "run_id": 52248862165,
     "rva": "0x13500f0",
     "schema": 2,
-    "source_sha256": "b07e3fb2595b53e5d2790b7eb771c43c09b5e6e76b6ed2ae454983b592caf8fb",
+    "source_sha256": "5a04cfae2d429864a7f616f190c8d4f90f8d75346a7d115f64b2ee1547bb7aa3",
     "status": "pass",
     "symbols": [
       "?Read@CreateContentRequest_13500f0@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z"
@@ -118,14 +121,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f3c875fb1db227c10d00b8938e88453e14ce0e6b1568c3b53ed05c08c1129d3b",
           "code_sections": 6,
-          "object_sha256": "53eed630789be710062af4a90861325ca6bb770e57ebc5cffd8321d6faab7270"
+          "object_sha256": "91d90f70c2f5fdfb3a0685c12fe2c8c15165cb91fde11127079eebd7a982b558"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -228,7 +231,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CreateContentRequest_13500f0.cpp",
-          "source_revision": "b07e3fb2595b53e5d2790b7eb771c43c09b5e6e76b6ed2ae454983b592caf8fb"
+          "source_revision": "5a04cfae2d429864a7f616f190c8d4f90f8d75346a7d115f64b2ee1547bb7aa3"
         },
         "symbol_map_sha256": "9123e70619af92a20e3f3c8e9bb96f4ea94332f37f86f6ab8e79f356b6a4c753",
         "target": {
@@ -241,7 +244,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CreateContentRequest_13500f0.cpp",
-    "digest": "b07e3fb2595b53e5d2790b7eb771c43c09b5e6e76b6ed2ae454983b592caf8fb",
+    "digest": "5a04cfae2d429864a7f616f190c8d4f90f8d75346a7d115f64b2ee1547bb7aa3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/leaves/RecordUpdates.h",
@@ -254,6 +257,7 @@
       "reconstruction/unmapped/support/CreateContentRequest_13500f0.h",
       "reconstruction/unmapped/support/Element13f6cf0.h",
       "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
+      "reconstruction/unmapped/support/FixedString_1349f30.h",
       "reconstruction/unmapped/support/FreeFunction_13e05f0.h",
       "reconstruction/unmapped/support/FreeFunction_1400a60.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
@@ -265,6 +269,8 @@
       "reconstruction/unmapped/support/Obj134d980_134d980.h",
       "reconstruction/unmapped/support/Obj134ddb0_134ddb0.h",
       "reconstruction/unmapped/support/Obj13e0e90.h",
+      "reconstruction/unmapped/support/OptionalText13e7bc0.h",
+      "reconstruction/unmapped/support/RecordText1364860.h",
       "reconstruction/unmapped/support/ReplyRequest.h",
       "reconstruction/unmapped/support/ServiceRequest.h",
       "reconstruction/unmapped/support/ServiceResponse.h",

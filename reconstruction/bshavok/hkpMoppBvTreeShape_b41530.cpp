@@ -12,12 +12,12 @@ void hkpMoppBvTreeShape::CastRayWithCollector(const hkpShapeRayCastInput& a_inpu
 {
     hkMonitorStream::GetInstance().AddTimerEvent(g_timerMopp);
     {
-        std::uint8_t buffer[sizeof(hkpMoppCode) + 0x10];
+        std::uint8_t buffer[sizeof(MoppCodeData) + 0x10];
         hkpMoppRayMachine machine;
         hkpCdBody body;
         body.motion = a_body.motion;
         body.parent = &a_body;
-        const hkpMoppCode* code = BuildCode(buffer, *this);
+        const MoppCodeData* code = BuildCode(buffer, *this);
         body.shape = container.child;
         body.shapeKey = 0;
         machine.QueryRayWithCollector(container.child, code, a_input, body, a_collector);

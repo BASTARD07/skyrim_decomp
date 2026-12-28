@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Iterator, Index, a_array, array, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
+// Iterator, Index, a_array, array, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, AskAgain6, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, MemoryManager, Instance, Allocate: from BSTArray_3aa130.h and MemoryManager.h, labelled there
 // CreationsRequest, kDefaultCount, kMostCount, At, a_index, all, FindByName, Create, a_unk, OnNamesFound, a_details, a_result, AskForAll, AskForMore, count, isComplete, limit, present, contents, missing, AskForContent, id, name, event, unk38: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400a15f0.cpp:140 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -98,6 +98,9 @@ public:
     static void OnContents15cf290(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
         std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
         MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // compared: 0x15cf290
+
+    // Takes the request with the number 6 back to unfinished and asks for it again, passing zero.
+    static void AskAgain6();  // compared: 0x15ceab0
 
     // Asks for the part that is still missing.
     void AskForMore()
