@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // TextRecord1452cc0, MovableList1452cc0, Item1452cc0, OptionalNumber1452cc0, hasValue, value: GUESS(low) STANDIN; the original names are unknown
 // clear, destroyLocal, moveLocal, local, heap, count, storage: GUESS(low); as the members of these names in the two merged lists below
-// entries000, unk720, unk728, text730, text7A0, text800, text860, unk8C0, text8C8, text930, textAE0, itemsB28, textBA8, itemsC90, listF48, itemsF60, unk1568, unk1570, unk1578, unk1588, unk1590, unk1591, text000, text048, a_other: GUESS(low)
+// entries000, unk720, unk728, text730, text7A0, text800, text860, unk8C0, text8C8, text930, textAE0, itemsB28, textBA8, itemsC90, listF48, itemsF60, unk1568, unk1570, unk1578, unk1588, unk1590, unk1591, text000, text048, a_other, i: GUESS(low)
 // Entry1452890: from unmapped/support/TextRecord1452890.h, labelled there
 // MovableVector1390360, RecordText1364860: from unmapped/support/TextRecord13fb1e0.h, labelled there
 // Element1451890, Element14511d0, GrowingText, GrowthAllocator: from the headers of these names in unmapped/support, labelled there
@@ -114,8 +114,8 @@ static_assert(sizeof(MovableList1452cc0<Element1451890, 1>) == 0x80, "MovableLis
 static_assert(sizeof(MovableList1452cc0<Element14511d0, 1>) == 0x2B8, "MovableList1452cc0<Element14511d0, 1> size");
 static_assert(sizeof(MovableList1452cc0<Item1452cc0, 3>) == 0x608, "MovableList1452cc0<Item1452cc0, 3> size");
 
-// A number that may be missing. The merged OptionalValue143d140 is the same class, but its header cannot stand beside
-// TextRecord13fb1e0.h: both declare RecordText1364860 and MovableVector1390360.
+// A number that may be missing. The merged class it is adapted from cannot be used here, because its header and
+// TextRecord13fb1e0.h both declare RecordText1364860 and MovableVector1390360.
 template <class T>
 class OptionalNumber1452cc0
 {

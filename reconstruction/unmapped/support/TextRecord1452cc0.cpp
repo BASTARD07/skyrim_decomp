@@ -9,12 +9,12 @@
 
 #include <utility>
 
-// noinline: own body at 0x14531e0, compared by the merged unit unmapped/support/FixedVector13fa000_14531e0.cpp; 0x1452cc0 calls it there.
-extern template MovableVector1390360<Entry1452890, 2>::MovableVector1390360(MovableVector1390360<Entry1452890, 2>&&) noexcept;
-// noinline: own body at 0x1453de0, compared by the merged unit unmapped/support/ItemRow_137e1f0.cpp; 0x1452cc0 calls it there.
+// noinline: own body at 0x14531e0, accepted on main as a function of its own; 0x1452cc0 calls it there.
+extern template MovableVector1390360<Entry1452890, 2>::MovableVector1390360(MovableVector1390360<Entry1452890, 2>&&) noexcept;  // noexcept: as the class declares it
+// noinline: own body at 0x1453de0, accepted on main as a function of its own; 0x1452cc0 calls it there.
 extern template void MovableList1452cc0<Element1451890, 1>::destroyLocal();
-// noinline: own body at 0x1453e60, compared by the merged unit unmapped/support/ItemRow_1453c30.cpp; 0x1452cc0 calls it there.
+// noinline: own body at 0x1453e60, accepted on main as a function of its own; 0x1452cc0 calls it there.
 extern template void MovableList1452cc0<Element14511d0, 1>::destroyLocal();
 
 // Takes over the lists and the texts and copies the numbers.
-TextRecord1452cc0::TextRecord1452cc0(TextRecord1452cc0&& a_other) noexcept = default;
+TextRecord1452cc0::TextRecord1452cc0(TextRecord1452cc0&& a_other) noexcept = default;  // noexcept: as declared in the header
