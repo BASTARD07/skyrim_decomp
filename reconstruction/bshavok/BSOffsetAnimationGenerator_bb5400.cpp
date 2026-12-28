@@ -6,12 +6,12 @@
 // Adapted bodies: none
 #include "BSOffsetAnimationGenerator_bb5400.h"
 
-// Releases the two stored arrays and the member at 0x38, then runs the base cleanup.
+// The deleting destructor that wraps this class (the matched wrapper at 0xbb54b0) calls this entry to
+// clean the object up: it releases the two stored arrays, the node name and the bindable fields.
 void BSOffsetAnimationGenerator::sub_140AD6E10()
 {
     unk88.ClearAndDeallocate();
     unk78.ClearAndDeallocate();
-
-    unk38.~Member38();
-    hkbBindable::sub_1409F5AD0();
+    name.~hkStringPtr();
+    hkbBindable::~hkbBindable();
 }
