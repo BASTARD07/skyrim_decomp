@@ -2,8 +2,9 @@
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // BundleListParams1367a70, contentIds, authorName, authorId, categories, statuses, reviewRevision: GUESS(low) STANDIN; after the names under which the values are sent
-// g_path1af7e30, MakeUrl13d1ff0, MakeBundleListUrl1367a70, a_path, a_params: GUESS(low)
-// ContentFilters13d22f0, RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, bnet::Url: declared and labelled in the included headers
+// g_path1af7e30, MakeUrl13d1ff0, MakeBundleListUrl1367a70, AppendPlainContentIds, a_path, a_params, a_url, a_ids, a_array, a_id, url: GUESS(low)
+// ContentFilters13d22f0, RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, QueryArray1406210, AddText, AddValue, bnet::Url: declared and labelled in the included headers
+// AppendList, AppendCategories, AppendStatuses, AppendOptionalText, AppendOptionalFlag, g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240: declared and labelled in the included headers
 #pragma once
 
 #include "ListQuery1367a70.h"
@@ -13,7 +14,7 @@
 
 extern const char g_path1af7e30[];  // data at 0x1af7e30, a path
 
-// What the caller of the bundle list asks for. The merged ListParams13671e0 is the same object, of which only the start is declared.
+// What the caller of the bundle list asks for. The merged header of the request at 0x13671e0 declares only the start of it.
 struct BundleListParams1367a70 : public ContentFilters13d22f0
 {
     RangeList<const char*, 4>                    contentIds;      // 358
@@ -28,8 +29,16 @@ static_assert(offsetof(BundleListParams1367a70, authorId) == 0x400, "BundleListP
 static_assert(offsetof(BundleListParams1367a70, statuses) == 0x5F0, "BundleListParams1367a70::statuses offset");
 static_assert(offsetof(BundleListParams1367a70, reviewRevision) == 0x630, "BundleListParams1367a70::reviewRevision offset");
 
+// Adds the ids of the content to the query, without quotation marks.
+inline void AppendPlainContentIds(bnet::Url& a_url, const RangeList<const char*, 4>& a_ids)
+{
+    AppendList(a_url, g_name1aed650, a_ids, [](QueryArray1406210& a_array, const char* a_id) {
+        a_array.AddValue(a_id, false);
+    });
+}
+
 // Joins a path and the values that both lists can be asked for.
 bnet::Url MakeUrl13d1ff0(const char* a_path, const ContentFilters13d22f0& a_params);  // callee at 0x13d1ff0
 
-// The merged ListRequest13671e0.h declares this function as MakePath_1367a70, over placeholders for the parameters and the result.
+// The merged header of the request at 0x13671e0 declares this function under another name, over placeholders for the parameters and the result.
 bnet::Url MakeBundleListUrl1367a70(const BundleListParams1367a70& a_params);  // compared: 0x1367a70

@@ -2,8 +2,10 @@
 // Code origin: original, from the pinned image listing; written as the sister of 0x1367a70 (unmapped/support/FreeFunction_1367a70).
 // SPDX-License-Identifier: CC0-1.0
 // DownloadFilters13d2030, download, ContentListParams13694e0, contentIds, legacyContentIds, authorName, authorId, categories, statuses, reviewRevision: GUESS(low) STANDIN; after the names under which the values are sent
-// g_format1af4438, g_name1aed660, g_path1af83f8, MakeUrl13d2030, MakeContentListUrl13694e0, a_path, a_params: GUESS(low)
-// ContentFilters13d22f0, RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, bnet::Url: declared and labelled in the included headers
+// g_format1af4438, g_name1aed660, g_path1af83f8, MakeUrl13d2030, MakeContentListUrl13694e0, AppendContentIds, AppendLegacyContentIds: GUESS(low)
+// a_path, a_params, a_url, a_ids, a_array, a_id, url: GUESS(low)
+// ContentFilters13d22f0, RangeList, OptionalText1334f00, InlineText1334f00, OptionalFlag, Category135f330, QueryArray1406210, AddText, AddValue, bnet::Url: declared and labelled in the included headers
+// AppendList, AppendCategories, AppendStatuses, AppendOptionalText, AppendOptionalFlag, FormattedText1355310, g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240, g_separator1b0fde6: declared and labelled in the included headers
 #pragma once
 
 #include "ListQuery1367a70.h"
@@ -22,7 +24,7 @@ struct DownloadFilters13d2030 : public ContentFilters13d22f0
 };
 static_assert(sizeof(DownloadFilters13d2030) == 0x360, "DownloadFilters13d2030 size");
 
-// What the caller of the content list asks for. The merged ListParams1368f70 is the same object, of which only the start is declared.
+// What the caller of the content list asks for. The merged header of the request at 0x1368f70 declares only the start of it.
 struct ContentListParams13694e0 : public DownloadFilters13d2030
 {
     RangeList<const char*, 4>                    contentIds;        // 360
@@ -38,8 +40,24 @@ static_assert(offsetof(ContentListParams13694e0, authorId) == 0x448, "ContentLis
 static_assert(offsetof(ContentListParams13694e0, statuses) == 0x638, "ContentListParams13694e0::statuses offset");
 static_assert(offsetof(ContentListParams13694e0, reviewRevision) == 0x678, "ContentListParams13694e0::reviewRevision offset");
 
-// Joins a path and the filters. The included BookmarkedContentRequest135f330.h declares the same function for the parameters of another request.
+// Adds the ids of the content to the query.
+inline void AppendContentIds(bnet::Url& a_url, const RangeList<const char*, 4>& a_ids)
+{
+    AppendList(a_url, g_name1aed650, a_ids, [](QueryArray1406210& a_array, const char* a_id) {
+        a_array.AddText(a_id, g_separator1b0fde6);
+    });
+}
+
+// Adds the ids that the content had before to the query; they are numbers and get no quotation marks.
+inline void AppendLegacyContentIds(bnet::Url& a_url, const RangeList<std::uint64_t, 4>& a_ids)
+{
+    AppendList(a_url, g_name1aed660, a_ids, [](QueryArray1406210& a_array, std::uint64_t a_id) {
+        a_array.AddValue(FormattedText1355310(g_format1af4438, a_id).text, false);
+    });
+}
+
+// Joins a path and the filters. A merged header included here declares the same function for the parameters of another request.
 bnet::Url MakeUrl13d2030(const char* a_path, const DownloadFilters13d2030& a_params);  // callee at 0x13d2030
 
-// The merged ListRequest1368f70.h declares this function as MakePath_13694e0, over placeholders for the parameters and the result.
+// The merged header of the request at 0x1368f70 declares this function under another name, over placeholders for the parameters and the result.
 bnet::Url MakeContentListUrl13694e0(const ContentListParams13694e0& a_params);  // compared: 0x13694e0

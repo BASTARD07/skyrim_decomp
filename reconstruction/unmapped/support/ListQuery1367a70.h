@@ -6,7 +6,7 @@
 // g_name1aed630, g_name1aed650, g_name1af81d8, g_name1af8240: GUESS(low); texts of the image, named by address
 // AddAll, AppendArray, AppendList, AppendCategories, AppendStatuses, AppendText, AppendOptionalText, AppendOptionalFlag: GUESS(low)
 // T, Room, AddValue, a_array, a_list, a_addValue, a_url, a_name, a_categories, a_category, a_statuses, a_status, a_text, a_flag, value, array: GUESS(low)
-// ListFilters13671e0, OptionalValue13671e0, FixedText, InlineText1334f00, OptionalText1334f00, OptionalFlag, RangeList, QueryArray1406210, Category135f330, bnet::Url: declared and labelled in the included headers
+// ListFilters13671e0, OptionalValue13671e0, FixedText, InlineText1334f00, OptionalText1334f00, OptionalFlag, RangeList, QueryArray1406210, Open, Close, AddText, AsString, Category135f330, bnet::Url, AppendQuery: declared and labelled in the included headers
 // g_true, g_false, g_name1ae0c78, g_name1af60f0, g_separator1b0fde6, GetStatusName13d2ad0: declared and labelled in the included headers
 #pragma once
 
