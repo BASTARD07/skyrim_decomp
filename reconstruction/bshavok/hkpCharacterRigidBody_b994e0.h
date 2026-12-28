@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; the public Fallout 4, Fallout 3 and New Vegas sibling decompilations; merged neighbour units; through hkpCdBody_b3fce0.h and hkMonitorStream_b413f0.h, the sources named there).
-// Code origin: original reconstruction from the pinned image listing; the vector helpers named under "Adapted bodies" follow merged units.
+// Code origin: original reconstruction from the pinned image listing; the vector helpers named under "Adapted bodies" follow units added in this PR.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCharacterRigidBody: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpSurfaceInfo, supportedState, surfaceNormal, surfaceVelocity, surfaceDistanceExcess, surfaceIsDynamic: CRASHLOGGER_PDB(59818@2026.10.24)

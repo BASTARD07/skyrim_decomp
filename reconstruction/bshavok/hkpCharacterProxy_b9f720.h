@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpCharacterProxy, hkpEntityListener, hkpPhantomListener, hkpEntity, hkpRigidBody, hkpPhantom, hkLifoAllocator, hkpAllCdPointCollector: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpAllCdPointCollector::hits: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkArray_b9f720, hkpRootCdPoint_b9f720, contact, rootCollidableB, shapeKeyB, AddCdPoint, linearVelocity, angularVelocity: CRASHLOGGER_PDB(59818@2026.10.24); suffixed stand-in types follow the PDB hkArray and hkpRootCdPoint names
+// contactAngleSensitivity, maxCharacterSpeedForSolver, GetEntity, _data, _size, _capacityAndFlags: GUESS(low)
 // slabSize, current, end, firstNonLifoEnd: GUESS(low); members of the allocator, after the CrashLogger PDB members SlabSize, Cur, End and FirstNonLifoEnd
 // RemoveEntityListener, RemovePhantomListener, AddListeners, ContactPointAdded, ContactPointRemoved, FindClosestContact, GetContactDifference, AllocateFromNewSlab, BlockFree: GUESS(low); callees named after what they do
 // FastAlloc, FastFree, unk00, unk14, GetStackAllocator, GetBlockSize, localCapacity, WasReallocated, hkArrayBase, DestroyElements, ConstructElements, CopyElements, CopyWords, GetDistance, GetPointVelocity, Sum3: GUESS(low)
