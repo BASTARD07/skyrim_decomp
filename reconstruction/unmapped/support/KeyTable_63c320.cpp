@@ -1,6 +1,6 @@
 // Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h and ScatterTableTraits_63def0.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names, community headers and locations in the FO4 sibling, reported by the origin check and not opened).
-// Code origin: original reconstruction from the pinned image listing; the table is the shared template in BSTScatterTable.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: KeyTable_63c320::TryInsert is adapted from TrySetAt of the MIT-licensed BSTScatterTable (bscore/BSTScatterTable.h); everything else is an original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations and the adapted TryInsert body, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KeyTable_63c320::TryInsert from BSTScatterTable<Traits>::TrySetAt in bscore/BSTScatterTable.h
 // 0x63c320 KeyTable_63c320::SetAt
 // CI hash: 0x63c320 ?SetAt@KeyTable_63c320@@QEAA_NAEBUKey_63def0@@AEBUSetValue@@AEAUNoOpPreviousValueFunctor@@@Z
