@@ -12,9 +12,6 @@
 // CI hash: 0x508860 ?ProcessStatus@?$PooledEntryDBBase@UTraits509070@@@BSResource@@QEAAXPEAV?$Entry@UTraits509070@@@2@@Z
 // 0x514060 BSResource::PooledEntryDBBase<Traits5144f0>::ProcessStatus
 // CI hash: 0x514060 ?ProcessStatus@?$PooledEntryDBBase@UTraits5144f0@@@BSResource@@QEAAXPEAV?$Entry@UTraits5144f0@@@2@@Z
-// value: GUESS(low) STANDIN
-// PooledEntryDBBase, ProcessStatus, NamedLoadArgs, BlockLoadArgs, LoadKind, type, LoadsApart, LoadArgsCount, argsPool: from bssystem/PooledEntryDBBase_42d600.h, labelled there
-// BSResource, LoadArgs: from bssystem/EntryDBBase_20bd20.h, labelled there
 // Traits42ded0, Traits508cc0, Traits5144f0: from bssystem/EntryDBBase_152e60.h, labelled there
 // Traits42e280: from bssystem/EntryDBBase_20bed0.h, labelled there
 // Traits509070: from bssystem/EntryDBBase_fd4ce0.h, labelled there
