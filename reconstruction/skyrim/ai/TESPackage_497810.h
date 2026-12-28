@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source; sibling symbol map of FO4; the pinned image listing; bscore/MemoryManager.h and skyrim/ai/TESPackage_680db0.h, labelled there; member names of the merged headers named below).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source; sibling symbol map of FO4; the pinned image listing; bscore/MemoryManager.h and skyrim/ai/TESPackage_680db0.h, labelled there).
 // Code origin: the cases and their order follow the cited sibling function; operator new is adapted from a merged unit and the other bodies are written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569
@@ -7,7 +7,7 @@
 // Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0); operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
 // TESAmbushPackageData, TESEatPackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseItemPackageData, TESDialoguePackageData, TESUseWeaponPackageData, ploc: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); ploc is the one local its notes list for this function
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
-// pSearchLocation, iFollowPackRadius, fFov, ptopic, pTargetLocation, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType, pAttackTarget, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, pWeapon: SYMBOLS(fo4-pdb); the names the merged headers for 0x4a0970, 0x49fff0 and 0x4a1720 give these members
+// pSearchLocation, iFollowPackRadius, fFov, ptopic, pTargetLocation, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType, pAttackTarget, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, pWeapon: SYMBOLS(fo4-pdb)
 // TESTopic, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // location, distance, searchLocation, flag08, flag09, unk08, unk10, unk18, unk20, unk28, unk30, unk38, operator new, a_size: GUESS(low); location, distance, searchLocation, flag08 and flag09 as in the merged headers for 0x4a0e50, 0x4a13e0 and 0x4a1070
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
