@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc39890 ComputeTensor_c39890
 // CI hash: 0xc39890 ?ComputeTensor_c39890@@YAXAEBUFreeFunction_c38e60@@MMAEAUhkVector4@@PEAU2@@Z
-// Adapted bodies: ComputeTensor_c39890, from the sibling source above
+// Adapted bodies: ComputeTensor_c39890: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #include "FreeFunction_c39890.h"
 
 // Turns the integrals over a body into its center of mass and its inertia tensor about that center.
