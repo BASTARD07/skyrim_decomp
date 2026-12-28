@@ -36,8 +36,8 @@ void RemoveHead(void (*a_delete)(BSSimpleList*, void*) = nullptr, void* a_data =
         delete next;
     }
 }
-// in the destructor
-items.RemoveHead();
+// in the destructor of a class that derives from the list
+RemoveHead();
 ```
 
 This is the cause that the note for 0x346700 found, in another function of the list. The merged `bscore/StaticHashMap_3253b0.h`

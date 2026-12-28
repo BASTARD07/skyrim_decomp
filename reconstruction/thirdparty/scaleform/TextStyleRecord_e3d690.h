@@ -1,37 +1,17 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through GString_cff530.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // TextStyleRecord_e3d690, unk00, unk08, unk10, unk18, style, paragraph, a_place, Construct: GUESS(low) STANDIN; it is not known what the record belongs to
-// TextStyle_e3d690, SharedStyle_e3d690, fontName, url, image, shared, color, unk3C, unk3E, unk40, unk42, refCount, AddRef, Release, a_other: GUESS(low) STANDIN; as GFxTextStyleKey in the merged GFxTextStyleKey_dfd540.h, whose copy constructor is another function
-// GStringDH, heap, a_heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TextStyle_e3d690, fontName, url, image, shared, color, unk3C, unk3E, unk40, unk42, refCount, a_other: GUESS(low) STANDIN; as GFxTextStyleKey in the merged GFxTextStyleKey_dfd540.h, whose copy constructor is another function
 // ParagraphFormat_e3d690, tabStops, SetTabStops, a_tabStops, blockIndent, indent, leading, leftMargin, rightMargin, presentMask: GUESS(low); the merged unmapped/support/Objdfd600.h has the same layout without names
-// GString, GMemoryHeap, GPtr, GRefCountNTSImpl: from the included header, labelled there
+// GString, GStringDH, GMemoryHeap, GPtr, GRefCountNTSImpl, GFxSharedStyle: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "GString_cff530.h"
-
-// A string that keeps its text in a chosen heap.
-class GStringDH : public GString
-{
-public:
-    GStringDH(const GString& a_other, GMemoryHeap* a_heap);  // callee at 0xcfe3d0
-
-    GMemoryHeap* heap;  // 08
-};
-static_assert(sizeof(GStringDH) == 0x10, "GStringDH size");
-
-// Something small that several styles share.
-struct SharedStyle_e3d690
-{
-    void AddRef() { ++refCount; }
-    void Release();  // GPtr needs the declaration; no compared function calls it, and its address is not known
-
-    std::int32_t refCount;  // 00
-};
+#include "GFxTextStyleKey_dfd540.h"
 
 // How a piece of text looks: its font, its link and its sizes.
 class TextStyle_e3d690
@@ -52,16 +32,16 @@ public:
         unk42(a_other.unk42)
     {}
 
-    std::uint32_t            refCount;  // 00
-    GStringDH                fontName;  // 08
-    GStringDH                url;       // 18
-    GPtr<GRefCountNTSImpl>   image;     // 28
-    GPtr<SharedStyle_e3d690> shared;    // 30
-    std::uint32_t            color;     // 38
-    std::int16_t             unk3C;     // 3C
-    std::uint16_t            unk3E;     // 3E
-    std::uint8_t             unk40;     // 40
-    std::uint16_t            unk42;     // 42
+    std::uint32_t          refCount;  // 00
+    GStringDH              fontName;  // 08
+    GStringDH              url;       // 18
+    GPtr<GRefCountNTSImpl> image;     // 28
+    GPtr<GFxSharedStyle>   shared;    // 30
+    std::uint32_t          color;     // 38
+    std::int16_t           unk3C;     // 3C
+    std::uint16_t          unk3E;     // 3E
+    std::uint8_t           unk40;     // 40
+    std::uint16_t          unk42;     // 42
 };
 static_assert(sizeof(TextStyle_e3d690) == 0x48, "TextStyle_e3d690 size");
 

@@ -12,8 +12,8 @@ extern template class BSSimpleList<TESRegionGrassObject*>;  // noinline: target 
 // Empties the list, and deletes the items when they belong to it.
 TESRegionGrassObjectList::~TESRegionGrassObjectList()
 {
-    while (TESRegionGrassObject* item = items.m_item) {
-        items.RemoveHead();
+    while (TESRegionGrassObject* item = m_item) {
+        RemoveHead();
         if (ownsItems) {
             delete item;
         }

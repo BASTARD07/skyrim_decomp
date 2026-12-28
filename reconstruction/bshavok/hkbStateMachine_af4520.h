@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // hkbStateMachine, StateInfo, states, wildcardTransitions, stateIDToIndexMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged hkbStateMachine_af4a30.h, declared again because that header keeps the map constant and has no way to remove an element of the array
-// removeState, detachState, index, IndexMap_af4520, findKey, removeAt, insert, StateArray, moveElements, a_index, a_key, a_place, a_value, a_allocator, a_target, a_source, a_count, _data, _size, _capacityAndFlags, unk00, unk10, kNoState: GUESS(low)
+// removeState, detachState, index, IndexMap_af4520, findKey, removeAt, insert, StateArray, copyWords, a_to, a_from, a_numBytes, offset, a_index, a_key, a_place, a_value, a_allocator, _data, _size, _capacityAndFlags, unk00, unk10, kNoState: GUESS(low)
 // findStateIndex, a_id, idValue: GUESS(low); as in the merged hkbStateMachine_af4a30.h
 // hkReferencedObject, hkContainerHeapAllocator, hkMemoryAllocator: from the included header, labelled there
 #pragma once
@@ -41,14 +41,15 @@ public:
         {
             --_size;
             if (_size != a_index) {
-                moveElements(_data + a_index, _data + _size, 1);
+                copyWords<StateInfo*>(_data + a_index, _data + _size, sizeof(StateInfo*));
             }
         }
-        // The general step of the array; removing one element moves one.
-        static void moveElements(StateInfo** a_target, StateInfo* const* a_source, int a_count)
+        // Copies plain data word by word, as the array of the merged hkbStateMachine_af82d0.h does.
+        template <class T>
+        static void copyWords(T* a_to, const T* a_from, int a_numBytes)
         {
-            for (int i = 0; i < a_count; ++i) {
-                a_target[i] = a_source[i];
+            for (int i = 0, offset = 0; offset < a_numBytes; ++i, offset += static_cast<int>(sizeof(T))) {
+                a_to[i] = a_from[i];
             }
         }
 

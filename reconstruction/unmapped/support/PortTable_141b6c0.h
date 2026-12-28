@@ -69,7 +69,10 @@ public:
     // Returns the end when there is no entry with the name.
     Entry_141b6c0* Find(const char* const& a_name);  // callee at 0x1418a40
 
-    Entry_141b6c0* End() { return first != heapEnd ? first + count : inlineEntries + count; }
+    // Tells whether the entries have moved to a block of their own.
+    bool IsOnHeap() const { return first != heapEnd; }
+
+    Entry_141b6c0* End() { return IsOnHeap() ? first + count : inlineEntries + count; }
 
     Entry_141b6c0* first;             // 00
     Entry_141b6c0* heapEnd;           // 08, the same as first while the entries lie in the map itself

@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// TESRegionObjectList, TESRegionObject: EXE_RTTI STANDIN; the table that the destructor stores names both
+// TESRegionObjectList, TESRegionObject: EXE_RTTI STANDIN; the table that the destructor stores names both, and the list as a base class at 08
 // TESRegionObjectList::~TESRegionObjectList: CRASHLOGGER_PDB(59818@2026.10.24); the names of the constructor and of the deleting destructor in CrashLogger give the class
 // BSSimpleList: from the included header, labelled there
-// ownsItems, unk1C, items: GUESS(low)
+// ownsItems, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,14 +21,13 @@ public:
 };
 
 // The objects that a region can place.
-class TESRegionObjectList
+class TESRegionObjectList : public BSSimpleList<TESRegionObject*>
 {
 public:
     virtual ~TESRegionObjectList();  // 00, compared: 0x258740
 
-    BSSimpleList<TESRegionObject*> items;      // 08
-    bool                           ownsItems;  // 18
-    std::uint32_t                  unk1C;      // 1C
+    bool          ownsItems;  // 18
+    std::uint32_t unk1C;      // 1C
 };
 static_assert(offsetof(TESRegionObjectList, ownsItems) == 0x18, "TESRegionObjectList::ownsItems offset");
 static_assert(sizeof(TESRegionObjectList) == 0x20, "TESRegionObjectList size");

@@ -11,11 +11,12 @@ constexpr std::uint64_t kPresent = 1;
 
 // Adds a copy of the text to the map, or refreshes the entry that is there already, and returns the text in the map.
 // A general helper: its second branch does not run for a caller that has just looked for the text.
-// hot path: the memory tracker passes every type name it meets through this helper
-__forceinline const char* addName(NameMap_abe3e0& a_map, const char* a_text)
+inline const char* addName(NameMap_abe3e0& a_map, const char* a_text)
 {
     const NameMap_abe3e0::Iterator found = a_map.find(a_text);
-    if (!a_map.has(found)) {
+    hkBool isPresent;
+    a_map.isValid(isPresent, found);
+    if (!isPresent) {
         const char* const name = duplicateText_aa5d70(a_text, hkContainerHeapAllocator::getAllocator());
         a_map.insert(name, kPresent);
         return name;
