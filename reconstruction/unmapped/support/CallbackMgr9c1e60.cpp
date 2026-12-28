@@ -9,5 +9,6 @@
 // Adapted bodies: CallbackMgr9c1e60::Save
 #include "CallbackMgr9c1e60.h"
 
+// The two kinds of manager: each writes its registrations with the code in the header.
 template bool CallbackMgr9c1e60<KindA9c1e60>::Save(BSStorage&);
 template bool CallbackMgr9c1e60<KindB9c1e60>::Save(BSStorage&);
