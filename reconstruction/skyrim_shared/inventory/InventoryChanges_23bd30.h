@@ -15,7 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../../reconstruction/skyrim_shared/forms/TESForm_2e1810.h"
+#include "../forms/TESForm_2e1810.h"
 
 class Actor;
 

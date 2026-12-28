@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (sibling symbol map, through a merged header; community declarations, read through declaration lines only; CrashLogger PDB names and layouts; the merged bshavok/bhkRigidBody.h, bshavok/bhkWorld_104fca0.h and bshavok/bhkCharProxyController_1098e90.h, read for the world lock, the world owner and the character flags; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; WorldLock follows the merged bshavok/bhkRigidBody.h
+// neighborCells, cachedCell, boundsMin, boundsMax, marginX, marginY, marginZ, marginW: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiRefObject: from gamebryo/nimain/NiObject_150ed00.h, labelled there; TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadedAreaBound, bhkSerializable, bhkWorld, bhkCharacterController: EXE_RTTI
 // Actor, TESObjectREFR, TESForm, FormType, OBJ_REFR, NiPoint3, Function675310: from the included skyrim_shared/actors/Actor_73c5c0.h, labelled there
 // hkpWorld::broadPhase, hkpBroadPhase, hkpBroadPhase::GetAabb, a_object, a_aabb, hkAabb, min, max, hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,18 +10,20 @@
 // TESHavokUtilities::FindCollidableRef, a_linkedCollidable, hkVector4, quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::GetWorld2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkWorld::LockForRead, bhkWorld::UnlockForRead: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
+// bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
 // ahkpWorld, bhkCharacterController::flags, CHARACTER_FLAGS, kStuckQuad: CRASHLOGGER_PDB(59818@2026.10.24)
-// WorldLock, WorldLockMode, kRead, kReleased, world, mode, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// WorldLock, WorldLockMode, kRead, kWrite, kReleased, world, mode, owner, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // LoadedAreaBound::ReturnCharacters, LoadedAreaBound::PlaceInside, ahkpWorld::GetOwner, hkAabb::Contains, hkAabb::Overlaps, kCharController, GetLayer, a_bound, a_entities, a_actor, a_position, a_out, a_other: GUESS(low)
-// Slot*, LoadedAreaBound::unk00, bhkCharacterController::unk00, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
+// Slot*, LoadedAreaBound::unk48, kNeighborCount, bhkCharacterController::unk00, hkpCollidable::unk20, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../../../reconstruction/skyrim_shared/actors/Actor_73c5c0.h"
+#include "../actors/Actor_73c5c0.h"
+
+class TESObjectCELL;
 
 struct hkVector4
 {
@@ -127,6 +131,8 @@ class bhkWorld
 public:
     void LockForRead();    // callee at 0x104fca0
     void UnlockForRead();  // callee at 0x104fcc0
+    void LockForWrite();   // callee at 0x104fce0
+    void UnlockForWrite();  // callee at 0x104fd00
 };
 
 class bhkSerializable;
@@ -135,7 +141,8 @@ class bhkSerializable;
 class ahkpWorld
 {
 public:
-    bhkSerializable* GetOwner();  // callee at 0x403540
+    // noexcept: the compared exception data opens no state region at this call
+    bhkSerializable* GetOwner() noexcept;  // callee at 0x403540
 
     std::uint64_t  unk000[0x11];   // 000
     hkpBroadPhase* broadPhase;     // 088
@@ -199,23 +206,39 @@ enum class WorldLockMode : std::uint32_t
     kReleased = 2
 };
 
-// Holds the read lock of a physics world for the length of a scope; a missing world is not locked.
+// Holds the lock of a physics world for the length of a scope; a missing world is not locked.
 class WorldLock
 {
 public:
     WorldLock(bhkSerializable* a_world, WorldLockMode a_mode) : mode(a_mode)
     {
         world = a_world ? a_world->GetWorld2() : nullptr;
-        if (world && world->userData) {
-            world->userData->LockForRead();
+        if (world) {
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->LockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->LockForWrite();
+                }
+            }
         }
     }
 
     ~WorldLock()
     {
         if (world) {
-            if (world->userData) {
-                world->userData->UnlockForRead();
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->UnlockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->UnlockForWrite();
+                }
             }
             world = nullptr;
             mode = WorldLockMode::kReleased;
@@ -246,16 +269,29 @@ namespace TESHavokUtilities
     TESObjectREFR* FindCollidableRef(const hkpCollidable& a_linkedCollidable);  // callee at 0x404740
 }
 
-// The space around the loaded cells. Partial view.
-class LoadedAreaBound
+// The space around the loaded cells.
+class LoadedAreaBound : public NiRefObject
 {
 public:
+    static constexpr std::uint32_t kNeighborCount = 6;
+
+    ~LoadedAreaBound() override;  // 00
+
     // Moves each character whose box has left the bound back inside it.
-    void ReturnCharacters(const hkAabb& a_bound, const hkArray<hkpWorldObject*>& a_entities, ahkpWorld* a_world);
+    void ReturnCharacters(const hkAabb& a_bound, const hkArray<hkpWorldObject*>& a_entities, ahkpWorld* a_world);  // compared: 0x401b10
 
     // Finds the place inside the bound for an actor standing at a position.
     void PlaceInside(Actor* a_actor, const NiPoint3& a_position, NiPoint3& a_out);  // callee at 0x4025e0
 
-    std::uint64_t unk00[0x14];  // 00
+    TESObjectCELL* neighborCells[kNeighborCount];  // 10, each cell is held by a counted pointer
+    TESObjectCELL* cachedCell;                     // 40
+    std::uint8_t   unk48[0x30];                    // 48, a table
+    NiPoint3       boundsMin;                      // 78
+    NiPoint3       boundsMax;                      // 84
+    float          marginX;                        // 90
+    float          marginY;                        // 94
+    float          marginZ;                        // 98
+    float          marginW;                        // 9C
 };
-static_assert(160 == sizeof(LoadedAreaBound), "the CrashLogger size of the bound");
+static_assert(offsetof(LoadedAreaBound, boundsMin) == 0x78, "LoadedAreaBound::boundsMin at 0x78");
+static_assert(sizeof(LoadedAreaBound) == 0xA0, "the CrashLogger size of the bound");
