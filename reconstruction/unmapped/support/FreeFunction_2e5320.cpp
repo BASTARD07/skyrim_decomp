@@ -13,8 +13,8 @@ bool Function2e5320(TESObjectREFR* a_ref, std::uint32_t a_formType)
 {
     bool usable = false;
     if (a_ref && !TestBit(a_ref->formFlags, kFormFlagBit5) && !TestBit(a_ref->formFlags, kFormFlagBit14)) {
-        TESForm* const base = a_ref->base;
-        if (base && base->formType == a_formType && (a_ref->formFlags & ((1u << kFormFlagBit5) | (1u << kFormFlagBit14))) == 0) {
+        TESForm* const base = GetUsableBase(a_ref, a_formType);
+        if (base) {
             switch (base->formType) {
             case kFormType26:
             case kFormType27:

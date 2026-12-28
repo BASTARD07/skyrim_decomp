@@ -1,11 +1,13 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layout; community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the layout is the one of the PDB type Dialogue, which every offset in the listing fits
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Dialogue, topicText, unk10, unk11, unk12, responses, parentQuest, parentTopicInfo, parentTopic, currentResponse, unk48, neverSaid, unk50: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveGameBuffer::SaveForm: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESQuest, TESTopicInfo, TESTopic: STANDIN EXE_RTTI; partial views
-// Dialogue::Function5edf30, BGSSaveGameBuffer::Function639b90, g_emptyString1b58020, unk13, unk4A, topicTextLength, TESForm::unk08: GUESS(low)
+// Dialogue::Function5edf30, BGSSaveGameBuffer::Function639b90, g_emptyString1b58020, unk13, unk4A, topicTextLength: GUESS(low)
 // Adapted bodies: none
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +18,13 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 class TESQuest : public TESForm

@@ -4,11 +4,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTempEffectSPG: EXE_RTTI; the merged BSTempEffectSPG.h holds the geometry without a count and does not model the table
 // BSTempEffectSPG::data, BSTempEffectSPG::spg3D, BSTempEffectSPG::unk40, BSTempEffectSPG::unk44, BSTempEffectSPG::unk48, BGSShaderParticleGeometryData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTempEffect, BSTempEffect::~BSTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bytes and the one virtual the destructor needs
+// BSTempEffect, BSTempEffect::~BSTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members and the one virtual the destructor needs
 // BSTempEffectSPG::~BSTempEffectSPG: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSCRC32, BSCRC32::hashValue, ParticleEffectTable, ParticleEffectTable::Erase, ParticleEffectTable::unk00, ParticleEffectTable::capacity, ParticleEffectTable::freeCount, ParticleEffectTable::lastFree, ParticleEffectTable::sentinel, ParticleEffectTable::allocator, ParticleEffectTable::entries, ParticleEffectEntry, ParticleEffectEntry::key, ParticleEffectEntry::value, ParticleEffectEntry::next, g_particleEffects20b2f28, a_key: GUESS(low); as in that twin
-// BSTempEffect::unk08, BSTempEffectSPG::unk49, current, following, hash, previous, table: GUESS(low)
+// BSTempEffect::refCount, BSTempEffect::unk0C, BSTempEffect::unk14, BSTempEffect::unk25, BSTempEffect::unk26, BSTempEffect::unk2C, BSTempEffectSPG::unk49, current, following, hash, previous, table: GUESS(low)
 // NiPointer, NiRefObject: from the merged header gamebryo/nimain/NiPointer.h, labelled there
+// BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -91,12 +92,24 @@ class NiAVObject : public NiRefObject
 {
 };
 
+class TESObjectCELL;
+
 class BSTempEffect
 {
 public:
     virtual ~BSTempEffect();  // external: 0x4a98e0
 
-    std::uint8_t unk08[0x28];  // 08
+    std::uint32_t  refCount;     // 08
+    std::uint32_t  unk0C;        // 0C
+    float          lifetime;     // 10
+    std::uint32_t  unk14;        // 14
+    TESObjectCELL* cell;         // 18
+    float          age;          // 20
+    bool           initialized;  // 24
+    std::uint8_t   unk25;        // 25
+    std::uint16_t  unk26;        // 26
+    std::uint32_t  effectID;     // 28
+    std::uint32_t  unk2C;        // 2C
 };
 static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
 

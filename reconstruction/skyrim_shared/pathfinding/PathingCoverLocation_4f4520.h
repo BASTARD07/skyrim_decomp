@@ -5,8 +5,10 @@
 // BSPathingLocation, BSPathingCell: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLocation::Function11b6cf0, a_location: GUESS(low); the name of the merged unit skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
-// BSPathingLocation::unk00, PathingCellPtr, CoverPathing, CoverPathing::Function4dae30, ::Function4daf00, g_pathing_31df208, CoverActor, CoverActor::unk00, CoverActor::position: GUESS(low) STANDIN
+// PathingCellPtr, CoverPathing, CoverPathing::Function4dae30, ::Function4daf00, g_pathing_31df208, CoverActor, CoverActor::unk00, CoverActor::position: GUESS(low) STANDIN
 // PathingCoverLocation::unk38 to ::unk60, a_actor, a_position, a_source, a_cell: GUESS(low)
+// BSNavmeshInfo, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
+// BSNavmeshInfoArray, BSPathingLocation::unk0C, BSPathingLocation::unk2C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,6 +34,9 @@ struct PathingCellPtr : public BSTSmartPointer<BSPathingCell>
     PathingCellPtr() { ptr = nullptr; }
 };
 
+class BSNavmeshInfo;
+struct BSNavmeshInfoArray;
+
 class BSPathingLocation
 {
 public:
@@ -40,7 +45,15 @@ public:
 
     void Function11b6cf0(const NiPoint3& a_location, const PathingCellPtr& a_cell);  // callee at 0x11b6cf0
 
-    std::uint64_t unk00[6];  // 00
+    NiPoint3            location;          // 00
+    std::uint32_t       unk0C;             // 0C
+    BSNavmeshInfo*      navMeshInfo;       // 10
+    BSNavmeshInfoArray* navMeshInfoArray;  // 18
+    PathingCellPtr      pathingCell;       // 20
+    std::uint16_t       triangle;          // 28
+    std::uint8_t        flags;             // 2A
+    std::uint8_t        clientData;        // 2B
+    std::uint32_t       unk2C;             // 2C
 };
 static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
 

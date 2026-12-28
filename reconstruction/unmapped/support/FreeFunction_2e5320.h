@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formFlags, TESForm::formType, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the function reads
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value
-// Function2e5320, Function2f9fe0, TESForm::Slot00 to TESForm::Slot42, TESForm::unk08, TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::base, kFormFlagBit5, kFormFlagBit14, kFormType22, kFormType26, kFormType27, a_ref, a_formType, a_flags, a_bit: GUESS(low)
+// Function2e5320, Function2f9fe0, TESForm::Slot00 to TESForm::Slot42, TESForm::unk08, TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::base, kFormFlagBit5, kFormFlagBit14, GetUsableBase, kFormType22, kFormType26, kFormType27, a_ref, a_formType, a_flags, a_bit: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -58,6 +58,17 @@ constexpr std::uint8_t kFormType27 = 0x27;
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
+}
+
+// The base form of a reference that has neither flag, if it is of the given type. The check of the flags is part of
+// what this answers, so callers need not have made it.
+inline TESForm* GetUsableBase(const TESObjectREFR* a_ref, std::uint32_t a_formType)
+{
+    TESForm* const base = a_ref->base;
+    if (base && base->formType == a_formType && (a_ref->formFlags & ((1u << kFormFlagBit5) | (1u << kFormFlagBit14))) == 0) {
+        return base;
+    }
+    return nullptr;
 }
 
 // The length of the reference's editor name.

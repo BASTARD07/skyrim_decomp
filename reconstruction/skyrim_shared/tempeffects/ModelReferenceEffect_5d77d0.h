@@ -10,6 +10,7 @@
 // NiAVObject::DeleteThis, NiNode::Slot02 to NiNode::Slot37, Release, a_object, count, a_child, a_task, a_unk, old, g_ioManager331f570, BGSLoadGameSubBuffer::Clear, BGSLoadGameSubBuffer::buffer, a_ptr, unk00, unk0C, unk60: GUESS(low)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_a_o2.cpp:1892 resembles NiPointer::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSAnimationGraphManager, SimpleAnimationGraphManagerLoadingTask, SimpleAnimationGraphManagerHolder::animationGraphManager, SimpleAnimationGraphManagerHolder::loadingTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); both are counted pointers there
 #pragma once
 
 #include <cstddef>
@@ -141,14 +142,21 @@ public:
 
 extern IOManager* g_ioManager331f570;  // data at 0x331f570
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
+
 class SimpleAnimationGraphManagerHolder
 {
 public:
+    virtual ~SimpleAnimationGraphManagerHolder();  // 00
+
     void Function556500();  // callee at 0x556500, declared only
     void Function553eb0();  // callee at 0x553eb0, declared only
 
-    std::uint8_t unk00[0x18];  // 00
+    BSAnimationGraphManager*                animationGraphManager;  // 08
+    SimpleAnimationGraphManagerLoadingTask* loadingTask;            // 10
 };
+static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
 
 // The bytes a saved game holds for an effect; they come from the engine's memory manager.
 struct SubBufferData5d77d0

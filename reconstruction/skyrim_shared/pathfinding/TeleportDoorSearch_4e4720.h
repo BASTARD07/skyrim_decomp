@@ -6,6 +6,9 @@
 // TeleportSmallArrayHeap, TeleportSmallArray, TeleportArrayHeap, TeleportArray, PathingLocation11b65c0: GUESS(low) STANDIN
 // AStarSearch::openList, ::nodePool, ::unk70, ::unk74, ::scratch, ::unk118, ::unk120, ::unk128, ::visitedNodes, ::unk148: GUESS(low); as in the class of that header
 // TeleportDoorSearch::unk150, ::location, ::unk198, ::links, ::unk1D8 and the members of the stand-ins: GUESS(low)
+// BSNavmeshInfo, PathingLocation11b65c0::location, PathingLocation11b65c0::navMeshInfo, PathingLocation11b65c0::navMeshInfoArray, PathingLocation11b65c0::pathingCell, PathingLocation11b65c0::triangle, PathingLocation11b65c0::flags, PathingLocation11b65c0::clientData, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
+// BSNavmeshInfoArray, PathingLocation11b65c0::unk0C, PathingLocation11b65c0::unk2C: GUESS(low)
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -54,13 +57,33 @@ struct TeleportArray : public TeleportArrayHeap, public SearchSmallArrayBase
 };
 static_assert(sizeof(TeleportArray) == 0x18, "TeleportArray size");
 
+class BSPathingCell;
+class BSNavmeshInfo;
+struct BSNavmeshInfoArray;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// Has the constructor and the layout of BSPathingLocation.
 class PathingLocation11b65c0
 {
 public:
     PathingLocation11b65c0();  // callee at 0x11b65c0
     ~PathingLocation11b65c0();
 
-    std::uint64_t unk00[6];  // 00
+    NiPoint3            location;          // 00
+    std::uint32_t       unk0C;             // 0C
+    BSNavmeshInfo*      navMeshInfo;       // 10
+    BSNavmeshInfoArray* navMeshInfoArray;  // 18
+    BSPathingCell*      pathingCell;       // 20
+    std::uint16_t       triangle;          // 28
+    std::uint8_t        flags;             // 2A
+    std::uint8_t        clientData;        // 2B
+    std::uint32_t       unk2C;             // 2C
 };
 static_assert(sizeof(PathingLocation11b65c0) == 0x30, "PathingLocation11b65c0 size");
 

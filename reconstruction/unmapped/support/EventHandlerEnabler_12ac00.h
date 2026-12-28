@@ -32,7 +32,7 @@ namespace MarketplaceEvent
 
     using EventHandler = std::function<void(MARKETPLACE_EVENT_TYPE, std::vector<MarketplaceEventDetail>&, MARKETPLACE_REQUEST_RESULT)>;
 
-    // compared callee: 0x15e4910
+    // callee at 0x15e4910, declared only
     void Function15e4910(MARKETPLACE_EVENT_TYPE a_type, EventHandler a_handler, std::uint32_t a_arg3, EventHandlerEnabler* a_enabler);
 
     // Registers a handler for one event type while the object lives.

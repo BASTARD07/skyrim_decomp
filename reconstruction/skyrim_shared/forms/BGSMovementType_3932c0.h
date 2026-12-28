@@ -5,7 +5,9 @@
 // BGSMovementType, TESForm: EXE_RTTI; the merged BGSMovementType_393410.h declares neither this destructor nor the table that names the types
 // TESForm::ClearData, BSFixedString, BGSMovementType::~BGSMovementType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSCRC32, BSCRC32::hashValue, MovementTypeTable, MovementTypeTable::Erase, MovementTypeTable::unk00, MovementTypeTable::capacity, MovementTypeTable::freeCount, MovementTypeTable::lastFree, MovementTypeTable::sentinel, MovementTypeTable::allocator, MovementTypeTable::entries, MovementTypeEntry, MovementTypeEntry::key, MovementTypeEntry::value, MovementTypeEntry::next, MovementTypeEntry::Free, g_movementTypes209a290, a_key: GUESS(low); as in that twin
-// MovementData, MovementData::kindName, MovementData::unk08, BGSMovementType::movement, BSFixedString::data, TESForm::unk08, current, following, hash, previous, table: GUESS(low)
+// MovementData, MovementData::kindName, MovementData::unk08, BGSMovementType::movement, BSFixedString::data, current, following, hash, previous, table: GUESS(low)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -102,7 +104,13 @@ public:
     virtual ~TESForm();  // external: 0x1e3350
     void ClearData();    // external: 0x1e36b0; a virtual of the class that is called directly here
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

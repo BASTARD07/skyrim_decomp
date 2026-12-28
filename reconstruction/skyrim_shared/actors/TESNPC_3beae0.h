@@ -81,7 +81,7 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    // Objects come from the game heap. The specification is throw() because the target tests the result before it constructs.
+    // Objects come from the game heap. The specification is throw() because the heap answers null when it has no memory, and then no object is made.
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

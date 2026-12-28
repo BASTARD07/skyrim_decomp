@@ -4,9 +4,13 @@
 // ChainExplosion, ChainExplosion::~ChainExplosion, Explosion, Explosion::~Explosion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BeamProjectile64c740, ReferenceForm64c740: STANDIN GUESS(low)
 // BSTEventSink, BeamProjectileImpactEvent, BSTEventSource, BSTEventSource::RemoveEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExplosionPart20, ExplosionPart30, ExplosionPart38, ExplosionPart20::unk08, ExplosionForm, ExplosionForm::unk08, Explosion::unk40, BSTEventSink::Slot01, BeamProjectile64c740::unk30, BeamProjectile64c740::impactSource, ReferenceForm64c740::unk08, ProjectileHandle64c740, ProjectilePointer64c740, ChainExplosion::unk158, ChainExplosion::unk160, ChainExplosion::unk178, ChainExplosion::projectile, ChainExplosion::unk180, a_sink: GUESS(low)
+// ExplosionPart20, ExplosionPart30, ExplosionPart38, ExplosionPart20::unk08, ExplosionForm, Explosion::unk40, BSTEventSink::Slot01, BeamProjectile64c740::unk30, BeamProjectile64c740::impactSource, ProjectileHandle64c740, ProjectilePointer64c740, ChainExplosion::unk158, ChainExplosion::unk160, ChainExplosion::unk178, ChainExplosion::projectile, ChainExplosion::unk180, a_sink: GUESS(low)
 // BSTArray, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the included headers, labelled there
 // Adapted bodies: none
+// ReferenceForm64c740::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// ReferenceForm64c740::unk1B, unk1C: GUESS(low)
+// ExplosionForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// ExplosionForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,7 +45,13 @@ class ExplosionForm
 public:
     virtual ~ExplosionForm();
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 // An explosion in the world.
@@ -80,7 +90,13 @@ class ReferenceForm64c740
 public:
     virtual ~ReferenceForm64c740();
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 
 // A partial view of a beam: the counted reference and the source of its impact events.

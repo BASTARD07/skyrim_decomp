@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: Precipitation::~Precipitation, the body of the merged unit skyrim_shared/sky/Precipitation_4102d0.cpp, which compares the deleting destructor.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Precipitation: CRASHLOGGER_PDB(59818@2026.10.24); the merged Precipitation_4102d0.h releases a member without reading it into a local first, which this function does
+// Precipitation: CRASHLOGGER_PDB(59818@2026.10.24); a short view of the class, which the merged Precipitation_4102d0.h declares in full
 // Precipitation::currentPrecip, Precipitation::lastPrecip, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OcclusionMapData, Precipitation::unk08, Precipitation::occlusion, Precipitation::unk80: STANDIN GUESS(low); as in that merged header
 // SharedNode40ee10, SharedNode40ee10::~SharedNode40ee10, SharedNode40ee10::operator=, SharedNode40ee10::ptr, OcclusionMapData::unk00, object, old, a_object: GUESS(low); a counted pointer to a scene object

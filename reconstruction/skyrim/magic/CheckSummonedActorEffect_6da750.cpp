@@ -10,14 +10,7 @@
 std::int32_t CheckSummonedActorEffect::Visit(ActiveEffect* a_effect)
 {
     if (static_cast<std::int32_t>(g_archetypeInfo[a_effect->GetBaseObject()->archetype].unk10) == kSummonKind) {
-        SummonEffect6da750* summon = static_cast<SummonEffect6da750*>(a_effect);
-        ObjectRefHandle handle;
-        if (summon) {
-            handle = summon->summoned;
-        } else {
-            handle = g_invalidHandle219e55c;
-        }
-        const ReferencePointer6da750 reference(handle);
+        const ReferencePointer6da750 reference(GetSummonedHandle(static_cast<SummonEffect6da750*>(a_effect)));
         if (reference.get() == actor) {
             if (dispel) {
                 a_effect->Dispel(true);

@@ -11,6 +11,6 @@ void ActorValueStorage6e3d00::Function6e3d00(ActorValueBuffer6e3d00* a_buffer)
 {
     ActorValueMemScope   scope(kMemContext);
     ActorValueWriteGuard guard(g_actorValueLock);
-    a_buffer->Function6e4030(&unk00[8], &unk00[0]);
-    a_buffer->Function6e4460(&modifiers, &name10);
+    a_buffer->Function6e4030(&baseValues, &baseName);
+    a_buffer->Function6e4460(&modifiers, &modifierName);
 }

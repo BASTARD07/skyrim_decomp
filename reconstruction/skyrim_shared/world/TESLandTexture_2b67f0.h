@@ -8,8 +8,10 @@
 // TESLandTexture::~TESLandTexture: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSimpleList, BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::RemoveAll: SIBLING(fo4-private@1b765c70, author-permission)
 // TESGrass: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, TESLandTexture::unk20, TESLandTexture::textureGrassList, a_delete, a_data, next: GUESS(low)
+// TESLandTexture::unk20, TESLandTexture::textureGrassList, a_delete, a_data, next: GUESS(low)
 // AutoMemContext: from the merged header bscore/AutoMemContext.h, labelled there
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -51,7 +53,13 @@ class TESForm
 public:
     virtual ~TESForm();  // external: 0x1e3350
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

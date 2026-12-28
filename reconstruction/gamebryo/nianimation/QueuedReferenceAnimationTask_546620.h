@@ -1,18 +1,23 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IAnimationGraphManagerLoadingTask, BShkbHkxDB::QueuedHandles, BSResource::IEntryDB, BSResource::IEntryDB::PostFlushNotify, AnimationSystemUtils::QueuedReferenceAnimationTask: STANDIN EXE_RTTI; declared again because the merged headers give the task no constructor with arguments; the bases between them are left out
+// AnimationSystemUtils::QueuedReferenceAnimationTask: STANDIN EXE_RTTI; declared again because the merged headers give the task no constructor with arguments
+// IAnimationGraphManagerLoadingTask, ProjectPath554c40, ProjectPathArray554c40: from the included header, labelled there
 // TESForm, TESObjectREFR, BSHandleRefObject, BSHandleRefObject::DeleteThis, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GraphReferencePtr, GraphReferencePtr::object, QueuedReferenceAnimationTask::reference, IAnimationGraphManagerHolder::Function553eb0, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, kRefCountMask, refCount: GUESS(low)
-// unk08, unk0C, unk40, a_reference, a_rhs, a_path, a_unk2, a_unk3: GUESS(low)
+// GraphReferencePtr, GraphReferencePtr::object, GraphReferencePtr::Attach, a_object, QueuedReferenceAnimationTask::reference, IAnimationGraphManagerHolder::Function553eb0, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, kRefCountMask, refCount: GUESS(low)
+// unk0C, a_reference, a_rhs, a_paths, a_count, a_priority: GUESS(low)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "IAnimationGraphManagerLoadingTask_554c40.h"
 
 class BSHandleRefObject
 {
@@ -63,7 +68,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -80,14 +91,12 @@ static_assert(sizeof(TESObjectREFR) == 0x40, "the four bases of TESObjectREFR");
 class GraphReferencePtr
 {
 public:
+    // NOTE: a quirk of the original, as in AttachedReference of the merged header bscore/CountedReference.h. The pointer
+    // is set and then attached, which sets it again.
     GraphReferencePtr(const GraphReferencePtr& a_rhs) :
         object(a_rhs.object)
     {
-        TESObjectREFR* const held = a_rhs.object;
-        if (held) {
-            held->IncRefCount();
-        }
-        object = held;
+        Attach(a_rhs.object);
     }
 
     ~GraphReferencePtr()
@@ -97,48 +106,18 @@ public:
         }
     }
 
+    // Takes one more count on the reference and keeps the pointer.
+    void Attach(TESObjectREFR* a_object)
+    {
+        if (a_object) {
+            a_object->IncRefCount();
+        }
+        object = a_object;
+    }
+
     TESObjectREFR* object;  // 00
 };
 static_assert(sizeof(GraphReferencePtr) == 0x8, "GraphReferencePtr size");
-
-namespace BSResource
-{
-    class IEntryDB
-    {
-    public:
-        class PostFlushNotify
-        {
-        public:
-            virtual ~PostFlushNotify();  // 00
-        };
-    };
-}
-
-namespace BShkbHkxDB
-{
-    // Declared with the storage of the bases that are left out.
-    class QueuedHandles
-    {
-    public:
-        virtual ~QueuedHandles();  // 00
-
-        std::uint8_t unk08[0x30];  // 08
-    };
-    static_assert(sizeof(QueuedHandles) == 0x38, "the part in front of the second table");
-}
-
-class IAnimationGraphManagerLoadingTask :
-    public BShkbHkxDB::QueuedHandles,             // 000
-    public BSResource::IEntryDB::PostFlushNotify  // 038
-{
-public:
-    IAnimationGraphManagerLoadingTask(const char* a_path, std::uint32_t a_unk2);                        // callee at 0x554c40
-    IAnimationGraphManagerLoadingTask(const char* a_path, std::uint32_t a_unk2, std::uint32_t a_unk3);  // callee at 0x554d30
-    ~IAnimationGraphManagerLoadingTask() override;                                                      // callee at 0x554780
-
-    std::uint8_t unk40[0x290];  // 040
-};
-static_assert(sizeof(IAnimationGraphManagerLoadingTask) == 0x2D0, "IAnimationGraphManagerLoadingTask size");
 
 namespace AnimationSystemUtils
 {
@@ -146,8 +125,8 @@ namespace AnimationSystemUtils
     class QueuedReferenceAnimationTask : public IAnimationGraphManagerLoadingTask
     {
     public:
-        QueuedReferenceAnimationTask(const GraphReferencePtr& a_reference, const char* a_path, std::uint32_t a_unk2);                        // callee at 0x5465a0
-        QueuedReferenceAnimationTask(const GraphReferencePtr& a_reference, const char* a_path, std::uint32_t a_unk2, std::uint32_t a_unk3);  // compared: 0x546620
+        QueuedReferenceAnimationTask(const GraphReferencePtr& a_reference, const ProjectPathArray554c40& a_paths, std::uint32_t a_priority);                        // callee at 0x5465a0
+        QueuedReferenceAnimationTask(const GraphReferencePtr& a_reference, const ProjectPath554c40* a_paths, std::uint32_t a_count, std::uint32_t a_priority);  // compared: 0x546620
         ~QueuedReferenceAnimationTask() override;
 
         GraphReferencePtr reference;  // 2D0

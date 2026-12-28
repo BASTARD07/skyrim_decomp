@@ -4,7 +4,8 @@
 // BSTempEffectDebris: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffect, TESObjectCELL, NiAVObject, NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectDebris::debris3D, ::debrisFileName, ::unk40, ::unk41: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTempEffect::unk08, BSTempEffectDebris::Initialize, a_cell, a_lifetime, a_fileName, a_arg4 to a_arg10, a_unk40: GUESS(low)
+// BSTempEffect::refCount, BSTempEffect::unk0C, BSTempEffect::unk14, BSTempEffect::unk25, BSTempEffect::unk26, BSTempEffect::unk2C, BSTempEffectDebris::Initialize, a_cell, a_lifetime, a_fileName, a_arg4 to a_arg10, a_unk40: GUESS(low)
+// BSTempEffect::lifetime, BSTempEffect::cell, BSTempEffect::age, BSTempEffect::initialized, BSTempEffect::effectID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +25,17 @@ public:
     BSTempEffect(TESObjectCELL* a_cell, float a_lifetime);  // callee at 0x4a9860
     virtual ~BSTempEffect();                                // 00
 
-    std::uint8_t unk08[0x28];  // 08
+    std::uint32_t  refCount;     // 08
+    std::uint32_t  unk0C;        // 0C
+    float          lifetime;     // 10
+    std::uint32_t  unk14;        // 14
+    TESObjectCELL* cell;         // 18
+    float          age;          // 20
+    bool           initialized;  // 24
+    std::uint8_t   unk25;        // 25
+    std::uint16_t  unk26;        // 26
+    std::uint32_t  effectID;     // 28
+    std::uint32_t  unk2C;        // 2C
 };
 static_assert(sizeof(BSTempEffect) == 0x30, "BSTempEffect size");
 

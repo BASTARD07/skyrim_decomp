@@ -5,7 +5,9 @@
 // BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::ReadFormIdFromBuffer, TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); the last two without the number the name list puts behind them
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // BSHandleRefObject, BSPointerHandle: from BSPointerHandleSmartPointer.h, labelled there
-// RefPlacement, RefPlacement::LoadGame, RefPlacement::reference, RefPlacement::position, RefPlacement::angle, RefPlacement::unk1C, HandleFor, CreateRefHandle17e640, g_nullHandle219e55c, TESForm::unk08, a_*, handle, formID: GUESS(low); the record has the layout of the one the merged 0x192040 writes
+// RefPlacement, RefPlacement::LoadGame, RefPlacement::reference, RefPlacement::position, RefPlacement::angle, RefPlacement::unk1C, HandleFor, CreateRefHandle17e640, g_nullHandle219e55c, a_*, handle, formID: GUESS(low); the record has the layout of the one the merged 0x192040 writes
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +29,13 @@ public:
 
     static TESForm* LookupFormById(std::uint32_t a_formID);  // callee at 0x1e5860
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

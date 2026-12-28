@@ -6,11 +6,12 @@
 // NiNode::NiNode: CRASHLOGGER_PDB(59818@2026.10.24); the constructor at 0xee1940
 // NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::kFlag02, NiAVObject::kFlag20: GUESS(low)
-// SkyObject::GetRoot, NiNode::operator new, NiNode::unk110, NiAVObject::unk10, NiAVObject::unkF8, NiAVObject::Slot02, a_parent, a_child, a_firstAvail, a_arrBufLen, a_size: GUESS(low)
+// SkyObject::GetRoot, NiNode::operator new, NiNodeChildren41a210, NiNodeChildren41a210::~NiNodeChildren41a210, NiAVObject::unk10, NiAVObject::unkF8, NiAVObject::Slot02, a_parent, a_child, a_firstAvail, a_arrBufLen, a_size: GUESS(low)
 // NiPointer, NiRefObject: from the merged header gamebryo/nimain/NiPointer.h, labelled there
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: from the merged header bscore/MemoryManager.h, labelled there
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:32 resembles NiNode::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiNode::children, NiNodeChildren41a210::data, NiNodeChildren41a210::capacity, NiNodeChildren41a210::freeIdx, NiNodeChildren41a210::size, NiNodeChildren41a210::growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after NiTObjectArray
 #pragma once
 
 #include <cstddef>
@@ -84,6 +85,20 @@ public:
 static_assert(offsetof(NiAVObject, flags) == 0xF4, "NiAVObject::flags offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
+// The array a node keeps its children in.
+class NiNodeChildren41a210
+{
+public:
+    virtual ~NiNodeChildren41a210();  // 00
+
+    NiAVObject**  data;        // 08
+    std::uint16_t capacity;    // 10
+    std::uint16_t freeIdx;     // 12
+    std::uint16_t size;        // 14
+    std::uint16_t growthSize;  // 16
+};
+static_assert(sizeof(NiNodeChildren41a210) == 0x18, "NiNodeChildren41a210 size");
+
 class NiNode : public NiAVObject
 {
 public:
@@ -96,7 +111,7 @@ public:
 
     virtual void AttachChild(NiAVObject* a_child, bool a_firstAvail);  // 35
 
-    std::uint8_t unk110[0x18];  // 110
+    NiNodeChildren41a210 children;  // 110
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 

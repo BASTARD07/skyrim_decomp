@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layout; community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the layout is the one of the PDB type Dialogue, which every offset in the listing fits
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5edf30 Dialogue::Function5edf30
 // CI hash: 0x5edf30 ?Function5edf30@Dialogue@@QEAAXPEAVBGSSaveGameBuffer@@@Z
 // Adapted bodies: none

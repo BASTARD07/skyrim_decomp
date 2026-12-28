@@ -8,10 +8,12 @@
 // TESLandTexture, TESForm: EXE_RTTI; the merged TESLandTexture_2b68f0.h has neither this member nor a list that can grow
 // BSSimpleList, BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::AddHead: SIBLING(fo4-private@1b765c70, author-permission)
 // TESGrass: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList::Contains, TESLandTexture::AddGrass, TESForm::unk08, TESLandTexture::unk20, TESLandTexture::textureGrassList, a_item, a_grass, a_size, node: GUESS(low)
+// BSSimpleList::Contains, TESLandTexture::AddGrass, TESLandTexture::unk20, TESLandTexture::textureGrassList, a_item, a_grass, a_size, node: GUESS(low)
 // AutoMemContext, MemoryManager: from the merged headers bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:466 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,7 +31,7 @@ class BSSimpleList
 public:
     explicit BSSimpleList(const T& a_item) : m_item(a_item), m_pkNext(nullptr) {}
 
-    // Objects come from the game heap. The specification is throw() because the target tests the result before it constructs.
+    // Objects come from the game heap. The specification is throw() because the heap answers null when it has no memory, and then no object is made.
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -67,7 +69,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

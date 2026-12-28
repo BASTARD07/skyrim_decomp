@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character: EXE_RTTI
-// Character::Function6a0f50, TESForm::unk08, TESObjectREFR::unk30, Character::unk48: GUESS(low)
+// Character::Function6a0f50, TESObjectREFR::unk30, Character::unk48: GUESS(low)
 // TESForm, TESObjectREFR, TESObjectREFR::objectReference, ObjectRefHandle, TESBoundObject, Character::currentProcess, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess sits 8 bytes later in this version than in RE/A/Actor.h
 // AIProcess::Function725300: GUESS(low); the merged unit skyrim/ai/Unlock725300.h gives the callee this number
 // TESFurniture, TESFurniture::CanSit, TESFurniture::CanSleep, TESFurniture::HasSit28: STANDIN GUESS(low); the names of the merged skyrim_shared/forms/TESFurniture.h, whose TESForm does not fit the one a reference needs here
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x17ed00
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
+// TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,7 +22,13 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

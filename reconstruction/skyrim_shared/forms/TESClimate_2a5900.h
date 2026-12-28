@@ -4,8 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESClimate, TESForm, TESModel, TESTexture: EXE_RTTI; the merged headers of TESClimate do not declare its constructor, nor the constructors of its base and members
 // TESForm::formType, TESClimate::model, TESClimate::skyTextures, TESClimate::Timing, TESClimate::Timing::Interval, TESClimate::Timing::Interval::begin, TESClimate::Timing::Interval::end, TESClimate::Timing::sunrise, TESClimate::Timing::sunset, TESClimate::Timing::volatility, TESClimate::Timing::moonPhaseLength, TESClimate::timing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, TESForm::unk1B, TESModel::unk08, TESTexture::unk08, TESClimate::unk7E, TESClimate::weatherList, kClimateFormType, kDefaultMoonPhaseLength: GUESS(low)
+// TESForm::unk1B, TESForm::unk1C, TESModel::unk24, TESClimate::unk7E, TESClimate::weatherList, kClimateFormType, kDefaultMoonPhaseLength: GUESS(low)
 // WeatherList30a150, WeatherList30a150::unk00, WeatherList30a150::unk08: GUESS(low) STANDIN
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons, TESTexture::textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has string and list classes where a plain pointer stands here
 #pragma once
 
 #include <cstddef>
@@ -17,9 +18,13 @@ public:
     TESForm();           // external: 0x1e3020
     virtual ~TESForm();  // external: 0x1e3350
 
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -30,7 +35,12 @@ public:
     TESModel();           // external: 0x1ea8e0
     virtual ~TESModel();  // external: 0x1ea9e0
 
-    std::uint8_t unk08[0x20];  // 08
+    const char*   model;        // 08
+    void*         textures;     // 10
+    void*         addons;       // 18
+    std::uint16_t numTextures;  // 20
+    std::uint16_t numAddons;    // 22
+    std::uint32_t unk24;        // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
@@ -52,7 +62,7 @@ public:
     TESTexture();           // external: 0x1f2950
     virtual ~TESTexture();  // external: 0x1f2a20
 
-    std::uint8_t unk08[0x8];  // 08
+    const char* textureName;  // 08
 };
 static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
 
