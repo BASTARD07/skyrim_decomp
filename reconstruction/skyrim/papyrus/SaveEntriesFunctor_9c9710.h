@@ -4,6 +4,8 @@
 // SaveEntriesFunctor, SavedTable, Table9c9940, Entry9c9940, Owner9c9b90, WriteInOrder, SaveObject and their members, parameters and locals: GUESS(low) STANDIN
 // WriteFormIDToSave: SIBLING(fo4-private@1b765c70, author-permission); the name only, as in the merged skyrim_shared/saveload/BGSNumericIDIndex_9cf9b0.h
 // BSStorage, WriteBuffer, HashMapTable, BSTHashMap, ScatterTableEntry, BSContainer::ForEachResult, Owner9c86d0, Owner9c92e0, Table9c86d0, Saver9c86d0: from the included headers, labelled there
+// ConstIterator, Count, EntryType, Owner, SaveEntries, WriteKey, a_end, a_formID, a_functor, a_key, a_object, a_start, a_storage, a_value, cur, end, entries, found, functor, it, keysAreForms, last, ok, result, saved, saver, status, storage, to, Owner9c9b90::unk00: GUESS(low)
+// Saver9c86d0::unk00, unk08, unk10, BSStorageDefs, ByteOrder, ErrorCode, Function9c94f0, GameScript, GetKey, Reserve, Swap, Value, Write, bWriteToBuffer, buffer, curPtr, kContinue, kNone, kStop, kStorage, pCurr, pNext, pTable, swapBytes, uiFree, uiSize: from the included headers, labelled there
 // Adapted bodies: SavedTable::Begin, End, FirstUsed and ForEach from BSTHashMap::BeginImpl, EndImpl, GetOccupied and ForEachImpl in bscore/BSTHashMap_3d5c70.h; WriteInOrder from BSStorage::WriteValue in bscore/BSStorage.h; SaveObject from Owner9c86d0::Function9c86d0 in unmapped/support/Owner9c86d0.cpp (all this project).
 #pragma once
 

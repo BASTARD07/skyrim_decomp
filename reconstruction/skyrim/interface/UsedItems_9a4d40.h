@@ -5,6 +5,8 @@
 // ItemCount, ItemCounts, CountedMore, PartitionByCount, SortByCount and their members, parameters and locals: GUESS(low) STANDIN
 // TESObjectWEAP, TESShout: GUESS(low); the callers show a spell between two other kinds of item that have a name
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, MagicItem, MagicSystem::SpellType, Unlockce0f40: from the included headers, labelled there
+// AddNew, Array, At, Entry, Find, Order, Size, Swap, a_array, a_count, a_first, a_high, a_index, a_isAfter, a_item, a_left, a_low, a_right, a_second, count, counts, entries, found, high, index, isAfter, kNotFound, middle, pivot, temp: GUESS(low)
+// AddUninitialized, Functionce0f40, GetSpellType, QAllocSize, QBuffer, _size, kAbility, kLesserPower, kLeveledSpell, kPower, kScroll, kSpell: from the included headers, labelled there
 // Adapted bodies: PartitionByCount and SortByCount from RecordArray90bc40::Partition and Sort in bscore/RecordArray90bc40.h (this project).
 #pragma once
 

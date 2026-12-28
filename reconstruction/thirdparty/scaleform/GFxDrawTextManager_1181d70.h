@@ -10,6 +10,8 @@
 // StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetData, String::GetText, String::GetLength, String::kHeapTypeMask, String::pointer, StringDH::heap: GUESS(low)
 // TextFormat members, kBlack, FontHandle, FontHandle::Release, HtmlImageArray and its members, TextParams and its members, TextSize and its members, DrawTextState and its members: GUESS(low) STANDIN
 // GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, heap, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
+// a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
+// Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr, wchar_t: from the included headers, labelled there
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
 #pragma once
 
