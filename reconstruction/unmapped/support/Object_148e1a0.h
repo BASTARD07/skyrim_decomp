@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // Object, Object::Dtor, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// ObjectTypeInfo, TypeInfoPtr, ScriptVariable, GetTotalNumVariables, Clear, refCount, unk04, ptr, data, unk00, flags, unk04Obj, typeInfo, currentState, taggedRef, unk20, variableData: GUESS(low)
+// ObjectTypeInfo, TypeInfoPtr, ScriptVariable, GetTotalNumVariables, Clear, refCount, unk04, ptr, data, unk00, flags, unk04Obj, typeInfo, currentState, taggedRef, unk20, type, value, Variables: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -44,12 +44,14 @@ struct BSFixedString
 };
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
+// One script variable: which type it has, and its value.
 struct ScriptVariable
 {
     void Clear();
     ~ScriptVariable() { Clear(); }
 
-    std::uint8_t unk00[0x10];  // 0x00
+    std::uintptr_t type;   // 0x00
+    std::uint64_t  value;  // 0x08
 };
 static_assert(sizeof(ScriptVariable) == 0x10, "ScriptVariable size");
 
@@ -63,10 +65,13 @@ public:
     TypeInfoPtr typeInfo;            // 0x08
     BSFixedString currentState;      // 0x10
     std::uintptr_t taggedRef;        // 0x18
-    std::uint8_t unk20[0x10];        // 0x20
-    std::uint8_t variableData[0x10]; // 0x30
+    std::uint64_t unk20[2];          // 0x20
+
+private:
+    // The variables follow the object in the same block; the object's type tells how many there are.
+    ScriptVariable* Variables() { return reinterpret_cast<ScriptVariable*>(this + 1); }
 };
+static_assert(sizeof(Object) == 0x30, "Object size");
 static_assert(offsetof(Object, typeInfo) == 0x08, "typeInfo offset");
 static_assert(offsetof(Object, currentState) == 0x10, "currentState offset");
 static_assert(offsetof(Object, taggedRef) == 0x18, "taggedRef offset");
-static_assert(offsetof(Object, variableData) == 0x30, "variableData offset");

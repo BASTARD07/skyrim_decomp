@@ -14,12 +14,10 @@
 // CI hash: 0x1528a00 ?LoadBinary@BSLightingShaderMaterialMultiLayerParallax@@UEAAXAEAVNiStream@@@Z
 // Code origin: bodies written from local listings of the pinned image; names and declarations follow CommonLibSSE-NG; the reference-count release spelling follows cookbook rule 29.
 #include <cstring>
+#include <new>
 
 #include "BSLightingShaderMaterialMultiLayerParallax.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared.
-#include <new>
 
 BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerParallax() :
 	m_texA0(nullptr),
@@ -53,7 +51,7 @@ BSShaderMaterial* BSLightingShaderMaterialMultiLayerParallax::Create()
 
 
 
-// RVA 0x1528770, 163 bytes.
+// Takes the base values of the root material and fills missing textures with the default ones.
 void BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN, void* a_extra7, void* a_extra8)
 {
 	BaseReceiveValues(this, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, a_extra7, a_extra8);
@@ -164,12 +162,7 @@ void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream& a_stream)
 	a_stream.oStr->write(&m_fC8, 1);
 }
 
-// StreamVersion: GUESS(low); the stream word at +0x08 that LoadBinary compares with 0x4A
-static std::uint32_t StreamVersion(const NiStream& a_stream)
-{
-	return *reinterpret_cast<const std::uint32_t*>(a_stream.unk08);
-}
-
+// Reads the base data and the values of the inner layer; files up to version 0x4A do not hold the last value.
 void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream& a_stream)
 {
 	BSLightingShaderMaterialBase::LoadBinary(a_stream);
@@ -177,7 +170,7 @@ void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream& a_stream)
 	a_stream.iStr->read(&m_fBC, 1);
 	a_stream.iStr->read(&m_fC0, 1);
 	a_stream.iStr->read(&m_fC4, 1);
-	if (StreamVersion(a_stream) > 0x4A) {
+	if (a_stream.version > 0x4A) {
 		a_stream.iStr->read(&m_fC8, 1);
 	}
 	else {

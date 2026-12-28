@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, AIProcess::cachedValues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PROCESS_TYPE, PROCESS_TYPE::kMiddleLow, MiddleHighProcessData, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AIProcess::SetProcessLevelMiddleLow, AIProcess::processLevel, CachedValues: CRASHLOGGER_PDB(59818@2026.10.24)
-// MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, MiddleHighProcessData::~MiddleHighProcessData: CRASHLOGGER_PDB(59818@2026.10.24)
+// PROCESS_TYPE, PROCESS_TYPE::kMiddleHigh, PROCESS_TYPE::kMiddleLow, MiddleHighProcessData, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::SetProcessLevelMiddleHigh, AIProcess::SetProcessLevelMiddleLow, AIProcess::processLevel, CachedValues: CRASHLOGGER_PDB(59818@2026.10.24)
+// MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, MiddleHighProcessData::MiddleHighProcessData, MiddleHighProcessData::~MiddleHighProcessData: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::Instance369a810, g_memoryManager369a810, g_memoryManagerState369ac98, state, byteCount, alignment: GUESS(low)
 // alignedBlock, highBytes, middleHighBytes, cachedBytes, gap18, gap58, gap138: GUESS(low)
@@ -55,6 +55,12 @@ static_assert(sizeof(MiddleLowProcessData) == 0x4, "MiddleLowProcessData size");
 class MiddleHighProcessData
 {
 public:
+    static void* operator new(std::size_t byteCount)
+    {
+        return MemoryManager::Instance369a810()->Allocate(byteCount, 0, false);
+    }
+
+    MiddleHighProcessData();   // callee at 0x732de0
     ~MiddleHighProcessData();  // external
 
     std::uint8_t middleHighBytes[0x338];
@@ -70,6 +76,12 @@ public:
 
 struct CachedValues
 {
+    static void* operator new(std::size_t byteCount)
+    {
+        return MemoryManager::Instance369a810()->Allocate(byteCount, 0, false);
+    }
+
+    CachedValues();   // callee at 0x738640
     ~CachedValues();  // external
 
     std::uint8_t cachedBytes[0x60];
@@ -80,8 +92,12 @@ class AIProcess
 public:
     enum class PROCESS_TYPE : std::uint8_t
     {
+        kMiddleHigh = 1,
         kMiddleLow = 2,
     };
+
+    // Drops the high process data and makes sure the data of the middle-high level and below exists.
+    void SetProcessLevelMiddleHigh();  // compared: 0x6f04f0
 
     // Drops the high and middle-high process data and makes sure middle-low data exists.
     void SetProcessLevelMiddleLow();  // compared: 0x6f0650

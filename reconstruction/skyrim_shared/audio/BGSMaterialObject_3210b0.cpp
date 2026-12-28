@@ -6,10 +6,12 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x321c40 (skyrim_shared/audio/BGSMaterialObject_320fc0).
 // 0x3210b0 BGSMaterialObject::~BGSMaterialObject
 // CI hash: 0x3210b0 ??1BGSMaterialObject@@UEAA@XZ
-#include "BGSMaterialObject_3210b0.h"
+#include "BGSMaterialObject_320fc0.h"
 
-// Calls ClearData before the bases and members are destroyed.
-BGSMaterialObject::~BGSMaterialObject()  // compared: 0x3210b0
+// Frees the raw blocks and lets go of the property list in the memory context of the form type; members and bases follow by themselves.
+BGSMaterialObject::~BGSMaterialObject()
 {
-    BGSMaterialObject::ClearData();
+    AutoMemContext context(0x65);
+    fileData.Clear(true);
+    properties.Clear();
 }

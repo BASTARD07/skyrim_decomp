@@ -3,19 +3,19 @@
 // Code origin: original reconstruction from the pinned image listing.
 // 0x6f04f0 AIProcess::SetProcessLevelMiddleHigh
 // Adapted bodies: none.
-#include "AIProcess_6f04f0.h"
+#include "../../skyrim/ai/AIProcess_6f0650.h"
 
-// Set the middle-high level, creating missing state on promotion or dropping high state on demotion.
+// Moves the process to the middle-high level: coming from below it gets the data it lacks, coming from above it loses the high data.
 void AIProcess::SetProcessLevelMiddleHigh()
 {
-    level = 1;
-    if (!middle) {
-        if (!low) {
-            low = new AIProcessLow();
+    processLevel = PROCESS_TYPE::kMiddleHigh;
+    if (!middleHigh) {
+        if (!middleLow) {
+            middleLow = new MiddleLowProcessData();
         }
-        middle = new AIProcessMiddle();
-        if (!auxiliary) {
-            auxiliary = new AIProcessAuxiliary();
+        middleHigh = new MiddleHighProcessData();
+        if (!cachedValues) {
+            cachedValues = new CachedValues();
         }
     } else if (high) {
         delete high;

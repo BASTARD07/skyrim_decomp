@@ -9,7 +9,7 @@
 // Locks the allocator, delegates buffer reallocation, updates tracking map, and flags cross-thread use.
 void* HkpObj_c77740::BufRealloc(void* ptr, std::int32_t oldSize, std::int32_t& reqSize)
 {
-    EnterCriticalSection(criticalSection);
+    EnterCriticalSection(&criticalSection);
     void* result;
     if (ptr != nullptr) {
         const std::uint64_t idx = allocMap.Find(ptr);
@@ -25,6 +25,6 @@ void* HkpObj_c77740::BufRealloc(void* ptr, std::int32_t oldSize, std::int32_t& r
     } else {
         result = BufAlloc(reqSize);
     }
-    LeaveCriticalSection(criticalSection);
+    LeaveCriticalSection(&criticalSection);
     return result;
 }

@@ -12,7 +12,7 @@ Object::~Object()
     if ((flags & 1u) != 0) {
         const std::uint32_t numVars = typeInfo.ptr->GetTotalNumVariables();
         for (std::uint32_t i = 0; i < numVars; ++i) {
-            reinterpret_cast<ScriptVariable*>(variableData)[i].~ScriptVariable();
+            Variables()[i].~ScriptVariable();
         }
         flags &= ~3u;
     }

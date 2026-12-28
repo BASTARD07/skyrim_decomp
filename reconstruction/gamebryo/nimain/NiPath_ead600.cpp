@@ -48,13 +48,9 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
         if (pcLastDir) {
             pcNextDir += 3;
         } else {
-            // BUG: the original tests a pointer plus a constant, which is always true, so the other arm never runs.
-            if (pcNextDir + 3) {
-                pcNextDir += 4;
-            } else {
-                pcNextDir += 3;
-            }
             pcLastDir = pcPtr;
+            // BUG: original asks for the address behind the two dots, not for the character there, so it always steps over four.
+            pcNextDir += (pcNextDir + 3) ? 4 : 3;
         }
         for (int i = 0; i < pcEndPlusOne - pcNextDir; i++) {
             pcLastDir[i] = pcNextDir[i];

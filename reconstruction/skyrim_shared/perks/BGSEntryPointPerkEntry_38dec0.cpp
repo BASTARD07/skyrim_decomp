@@ -10,7 +10,7 @@
 
 #include "bscore/BSFixedStringCS_14dd760.h"
 
-// The shared empty string. Its own copy is the merged unmapped/leaves/ClassTypeLeaf17eed0; here the compiler expands it.
+// The shared empty string; the merged unmapped/leaves/ClassTypeLeaf17eed0 has the same body.
 inline const BSFixedString& BSFixedStringCS::QClassType()
 {
     // literal: OBSERVED; empty string
