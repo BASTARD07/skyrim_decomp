@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included bscore/BSScrapArray.h; the Fallout 4 sibling cited below; other repository units).
-// Code origin: drafted from the pinned image listing; names as labelled below.
+// Code origin: reconstructed from the pinned image listing with helper bodies adapted from the Fallout 4 sibling and repository units listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSNavmeshTriangle_11e4c50::HasExtraInfo and SetExtraInfo have the bodies of the helpers of the same names in skyrim_shared/pathfinding/BSNavmesh_11e75a0.h; AutoMemContext has the body of the class of the same name in skyrim_shared/pathfinding/BSNavmesh_11df2c0.h; GetEdgeExtraInfo, AddEmptyEdgeExtraInfo and the portal's SetInvalid follow the Fallout 4 sibling below, with the append written through BSTArray::Add
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_4_f4_mbstarray.cpp:142 (BSNavmesh::SetEmptyEdgeExtraInfo and its helpers; CC0-1.0)
@@ -12,7 +12,7 @@
 // AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext::previous, g_memoryContext_tls_0x768, HasExtraInfo, SetExtraInfo, kEdgeCount, kLastEdge, kNoTriangle, kInvalidType, flags, refCount, x, y, z: GUESS(low)
 // a_context, a_triangle, a_edge, a_info: GUESS(low)
-// AddEmptyEdgeExtraInfo, GetEdgeExtraInfo, SetEmptyEdgeExtraInfo, SetInvalid: GUESS(low)
+// AddEmptyEdgeExtraInfo, GetEdgeExtraInfo, SetEmptyEdgeExtraInfo, SetInvalid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>

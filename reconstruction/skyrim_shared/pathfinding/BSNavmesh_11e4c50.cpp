@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through the included bscore/BSScrapArray.h; the Fallout 4 sibling cited below; other repository units).
-// Code origin: drafted from the pinned image listing; names as labelled in the header and below.
+// Code origin: reconstructed from the pinned image listing with bodies adapted from the Fallout 4 sibling listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x11e4c50 BSNavmesh_11e4c50::SetEmptyEdgeExtraInfo

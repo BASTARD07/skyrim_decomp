@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_e_f4.cpp:360 (end, iterator::iterator)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp:230 (GetNext, iterator::operator++)
 // NavMeshInfoMap, BSNavmeshInfoMap, BSNavmeshInfoMap::IVisitor, BSNavmeshInfo, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, SetAltered, Load, InitItemImpl, a_mod, a_set, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// ClearNavMeshInfoMaps: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); as in the merged NavMeshInfoMap_4c3b10.h
+// ClearNavMeshInfoMaps: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NavMeshInfoMap_4c3b10.h
 // NavMeshInfo, NavMeshInfo::~NavMeshInfo, navMeshID, approxLocationX, approxLocationY, approxLocationZ, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, pathingCell, preferredStartIndex, uiFlags: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NavMeshInfoMap_4c5810.h
 // BSNavmesh, BSPathingCell, BSPathingDoor, BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // precomputedNavmeshInfoPathMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init: CRASHLOGGER_PDB(59818@2026.10.24)
