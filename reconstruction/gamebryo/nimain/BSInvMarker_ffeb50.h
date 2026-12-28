@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling source).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling source; the executable's run-time type information through NiObject_150ed00.h).
 // Code origin: original reconstruction from the pinned image listing; the value set follows the matched 0xffed90 (reconstruction/gamebryo/nimain/BSInvMarker_ffed90.cpp), the stream helpers see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197
 // BSInvMarker, BSInvMarker::SaveBinary, zoom, rotationX, rotationY, rotationZ: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiExtraData, NiExtraData::LoadBinary, NiExtraData::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// NiStream, NiBinaryStream, iStr, oStr, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiObject, BSFixedString: from the included headers, labelled there
+// NiExtraData, NiExtraData::LoadBinary, NiExtraData::SaveBinary, NiExtraData::name, NiStream, NiBinaryStream, iStr, oStr, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ReadValue, WriteValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Values, values, Load, Save, ReadFn, WriteFn, componentSize, unk08, unk0C, a_stream, a_value, a_buffer, a_totalBytes, a_componentSizes, a_numComponents: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
@@ -12,6 +12,9 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bscore/BSFixedString.h"
+#include "NiObject_150ed00.h"
 
 class NiBinaryStream
 {
@@ -58,14 +61,14 @@ public:
 static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream::iStr offset");
 static_assert(offsetof(NiStream, oStr) == 0x2A0, "NiStream::oStr offset");
 
-class NiExtraData
+class NiExtraData : public NiObject
 {
 public:
-    virtual ~NiExtraData();                       // 00
-    virtual void LoadBinary(NiStream& a_stream);  // 01
-    virtual void SaveBinary(NiStream& a_stream);  // 02
+    ~NiExtraData() override;                       // 00
+    void LoadBinary(NiStream& a_stream) override;  // 18
+    void SaveBinary(NiStream& a_stream) override;  // 1B
 
-    std::uint8_t unk08[0x10];  // 08
+    BSFixedString name;  // 10
 };
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
@@ -85,7 +88,7 @@ public:
     };
     static_assert(sizeof(Values) == 0xC, "BSInvMarker::Values size");
 
-    void SaveBinary(NiStream& a_stream) override;  // compared: 0xffeee0
+    void SaveBinary(NiStream& a_stream) override;  // 1B; compared: 0xffeee0
 
     Values values;  // 18
 };
