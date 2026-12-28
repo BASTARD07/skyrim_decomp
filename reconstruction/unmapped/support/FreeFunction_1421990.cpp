@@ -10,6 +10,6 @@ void Function1421990(Obj1421990* a_self, const Arg1421990* a_arg)
 {
     void* mem = g_alloc1421990(0x3C0);
     a_self->secondary.Slot00(bnet::UniquePtr<Child1421990>(
-        ConstructChild1421990(mem, a_self->unk1A0, a_self->unk1B0, *a_arg),
+        ConstructChild1421990(mem, &a_self->unk1A0, a_self->unk1B0, *a_arg),
         &DeleteChild1421990));
 }

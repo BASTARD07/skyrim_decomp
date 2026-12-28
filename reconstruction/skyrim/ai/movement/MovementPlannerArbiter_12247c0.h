@@ -1,6 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the image's run-time type information; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: from the pinned image listing and the image's run-time type information; the destructor is the body of the merged unmapped/support/MovementPlannerArbiter_1226d10.cpp, the deleting destructor of the same class; the array and pointer names are the community ones.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // MovementPlannerArbiter, MovementArbiter, IMovementPlannerSetArbitration, IMovementInterface, BSIntrusiveRefCounted: STANDIN EXE_RTTI; the interfaces declare only their destructor
 // MovementAgentNullTracker, IMovementAgentDataTracker, BSTSingletonImplicit: STANDIN EXE_RTTI; only the destructor is declared, the other virtual functions are not
 // IMovementPlannerAgent, MovementPlannerAgentReturnDataSmallDelta: EXE_RTTI; named by the type descriptor of the tracker
@@ -19,10 +21,7 @@ class IMovementState;
 struct IMovementPlannerAgent;
 class MovementPlannerAgentReturnDataSmallDelta;
 
-struct InterfaceName
-{
-    std::uint8_t unk00[0x08];  // 00
-};
+struct InterfaceName;
 
 extern const InterfaceName g_plannerInterfaceName;  // 0x3351000
 

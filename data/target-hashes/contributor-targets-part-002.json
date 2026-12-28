@@ -1,416 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8514624,
-      "size": 634,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8515264,
-      "size": 890,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8516752,
-      "size": 23,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8516784,
-      "size": 23,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8516816,
-      "size": 697,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8518336,
-      "size": 1762,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8520112,
-      "size": 2293,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8522416,
-      "size": 1168,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8523600,
-      "size": 406,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8524768,
-      "size": 77,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8525152,
-      "size": 631,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8526128,
-      "size": 286,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8526432,
-      "size": 622,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8527552,
-      "size": 421,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8528848,
-      "size": 949,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8530432,
-      "size": 292,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8531680,
-      "size": 187,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8532720,
-      "size": 109,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8532848,
-      "size": 238,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8533424,
-      "size": 149,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8534944,
-      "size": 327,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8535280,
-      "size": 240,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8535792,
-      "size": 868,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8536672,
-      "size": 535,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8538320,
-      "size": 286,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8540000,
-      "size": 32,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8540048,
-      "size": 430,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8542464,
-      "size": 1533,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8544016,
-      "size": 2513,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8546544,
-      "size": 164,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8546720,
-      "size": 496,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8547232,
-      "size": 1802,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8549888,
-      "size": 479,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8550848,
-      "size": 392,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8552208,
-      "size": 153,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8553376,
-      "size": 5416,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8559392,
-      "size": 404,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8560432,
-      "size": 451,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8561936,
-      "size": 157,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8563008,
-      "size": 718,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8563728,
-      "size": 569,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8564304,
-      "size": 241,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8564848,
-      "size": 244,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8565216,
-      "size": 387,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8566304,
-      "size": 176,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8566720,
-      "size": 120,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8568544,
-      "size": 87,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8571264,
-      "size": 241,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8573632,
-      "size": 238,
-      "extent_source": "local-function-table",
-      "class": "CombatInventoryItemMelee",
-      "window": true
-    },
-    {
-      "rva": 8578624,
-      "size": 232,
-      "extent_source": "local-function-table",
-      "class": "CombatInventoryItemTorch",
-      "window": true
-    },
-    {
-      "rva": 8579216,
-      "size": 127,
-      "extent_source": "local-function-table",
-      "class": "CombatInventoryItemMagic",
-      "window": true
-    },
-    {
-      "rva": 8579824,
-      "size": 270,
-      "extent_source": "local-function-table",
-      "class": "CombatInventoryItemMagic",
-      "window": true
-    },
-    {
-      "rva": 8580752,
-      "size": 224,
-      "extent_source": "local-function-table",
-      "class": "CombatInventoryItemMagic",
-      "window": true
-    },
-    {
-      "rva": 8596112,
-      "size": 126,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8596768,
-      "size": 422,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8597200,
-      "size": 128,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8597888,
-      "size": 429,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8599136,
-      "size": 279,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCaster",
-      "window": true
-    },
-    {
-      "rva": 8599424,
-      "size": 349,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCaster",
-      "window": true
-    },
-    {
-      "rva": 8600048,
-      "size": 266,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCaster",
-      "window": true
-    },
-    {
-      "rva": 8600832,
-      "size": 208,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCasterOffensive",
-      "window": true
-    },
-    {
-      "rva": 8601056,
-      "size": 314,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCasterOffensive",
-      "window": true
-    },
-    {
-      "rva": 8601376,
-      "size": 203,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCasterOffensive",
-      "window": true
-    },
-    {
-      "rva": 8601600,
-      "size": 201,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCasterOffensive",
-      "window": true
-    },
-    {
-      "rva": 8602752,
-      "size": 318,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCasterWard",
-      "window": true
-    },
-    {
-      "rva": 8603232,
-      "size": 1225,
-      "extent_source": "local-function-table",
-      "class": "CombatMagicCasterWard",
-      "window": true
-    },
-    {
       "rva": 8604464,
       "size": 199,
       "extent_source": "local-function-table",
@@ -845,12 +435,6 @@
       "window": true
     },
     {
-      "rva": 8729200,
-      "size": 304,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8729520,
       "size": 273,
       "extent_source": "local-function-table",
@@ -897,12 +481,6 @@
       "size": 231,
       "extent_source": "local-function-table",
       "class": "BGSSaveGameBuffer",
-      "window": true
-    },
-    {
-      "rva": 8737872,
-      "size": 192,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -1150,12 +728,6 @@
       "size": 482,
       "extent_source": "local-function-table",
       "window": true
-    },
-    {
-      "rva": 8779760,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 8779776,
@@ -2227,22 +1799,10 @@
       "window": true
     },
     {
-      "rva": 9025936,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
       "rva": 9025952,
       "size": 271,
       "extent_source": "local-function-table",
       "window": true
-    },
-    {
-      "rva": 9026224,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 9026240,
@@ -2911,12 +2471,6 @@
       "size": 271,
       "extent_source": "local-function-table",
       "window": true
-    },
-    {
-      "rva": 9179248,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 9179264,
@@ -3638,12 +3192,6 @@
       "window": true
     },
     {
-      "rva": 9334912,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
       "rva": 9334928,
       "size": 271,
       "extent_source": "local-function-table",
@@ -3923,12 +3471,6 @@
       "window": true
     },
     {
-      "rva": 9393168,
-      "size": 11,
-      "extent_source": "reviewed-boundary",
-      "on_demand": true
-    },
-    {
       "rva": 9395264,
       "size": 455,
       "extent_source": "local-function-table",
@@ -3996,13 +3538,6 @@
       "window": true
     },
     {
-      "rva": 9410832,
-      "size": 161,
-      "extent_source": "local-function-table",
-      "class": "PlayerCamera",
-      "window": true
-    },
-    {
       "rva": 9411504,
       "size": 648,
       "extent_source": "local-function-table",
@@ -4042,13 +3577,6 @@
       "size": 769,
       "extent_source": "local-function-table",
       "class": "TESCamera",
-      "window": true
-    },
-    {
-      "rva": 9420544,
-      "size": 496,
-      "extent_source": "local-function-table",
-      "class": "PlayerCamera",
       "window": true
     },
     {
@@ -5767,13 +5295,6 @@
       "window": true
     },
     {
-      "rva": 9772336,
-      "size": 264,
-      "extent_source": "local-function-table",
-      "class": "MagicItemData",
-      "window": true
-    },
-    {
       "rva": 9773184,
       "size": 3140,
       "extent_source": "local-function-table",
@@ -6072,6 +5593,12 @@
       "extent_source": "local-function-table",
       "class": "MessageBoxData",
       "window": true
+    },
+    {
+      "rva": 9842112,
+      "size": 24,
+      "extent_source": "reviewed-boundary",
+      "on_demand": true
     },
     {
       "rva": 9842928,
@@ -8328,12 +7855,6 @@
       "window": true
     },
     {
-      "rva": 10285312,
-      "size": 239,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 10285584,
       "size": 141,
       "extent_source": "local-function-table",
@@ -8467,12 +7988,6 @@
       "extent_source": "local-function-table",
       "class": "SkyrimVM",
       "window": true
-    },
-    {
-      "rva": 10364576,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 10370992,
@@ -10115,12 +9630,6 @@
       "window": true
     },
     {
-      "rva": 10922672,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
       "rva": 10922688,
       "size": 945,
       "extent_source": "local-function-table",
@@ -10499,12 +10008,6 @@
       "window": true
     },
     {
-      "rva": 10980384,
-      "size": 292,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 10980912,
       "size": 83,
       "extent_source": "local-function-table",
@@ -10577,48 +10080,6 @@
       "window": true
     },
     {
-      "rva": 11013184,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 11013200,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 11019920,
-      "size": 303,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11020464,
-      "size": 303,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11025984,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 11037696,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 11040880,
-      "size": 250,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 11042464,
       "size": 31,
       "extent_source": "local-function-table",
@@ -10655,18 +10116,6 @@
       "window": true
     },
     {
-      "rva": 11066352,
-      "size": 293,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11066656,
-      "size": 293,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 11072320,
       "size": 27,
       "extent_source": "local-function-table",
@@ -10674,18 +10123,6 @@
     },
     {
       "rva": 11073424,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 11119520,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 11119776,
       "size": 5,
       "extent_source": "local-function-table",
       "on_demand": true
@@ -10928,12 +10365,6 @@
     {
       "rva": 11172256,
       "size": 169,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11172624,
-      "size": 146,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -11988,12 +11419,6 @@
       "window": true
     },
     {
-      "rva": 11333072,
-      "size": 666,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 11334208,
       "size": 555,
       "extent_source": "local-function-table",
@@ -12184,6 +11609,12 @@
       "size": 577,
       "extent_source": "local-function-table",
       "window": true
+    },
+    {
+      "rva": 11375968,
+      "size": 8,
+      "extent_source": "reviewed-boundary",
+      "on_demand": true
     },
     {
       "rva": 11377024,
@@ -12378,6 +11809,12 @@
       "window": true
     },
     {
+      "rva": 11432800,
+      "size": 4,
+      "extent_source": "reviewed-boundary",
+      "on_demand": true
+    },
+    {
       "rva": 11433312,
       "size": 307,
       "extent_source": "local-function-table",
@@ -12398,12 +11835,6 @@
     {
       "rva": 11434784,
       "size": 1755,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11436560,
-      "size": 909,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -12434,12 +11865,6 @@
     {
       "rva": 11442352,
       "size": 469,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11443040,
-      "size": 455,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -12518,12 +11943,6 @@
     {
       "rva": 11453744,
       "size": 1279,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11455408,
-      "size": 233,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -12722,12 +12141,6 @@
     {
       "rva": 11501152,
       "size": 845,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11502288,
-      "size": 262,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -13506,12 +12919,6 @@
       "window": true
     },
     {
-      "rva": 11669840,
-      "size": 813,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 11670672,
       "size": 616,
       "extent_source": "local-function-table",
@@ -13736,12 +13143,6 @@
     {
       "rva": 11717344,
       "size": 441,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11717792,
-      "size": 498,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -14817,12 +14218,6 @@
       "window": true
     },
     {
-      "rva": 11894912,
-      "size": 195,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 11900928,
       "size": 172,
       "extent_source": "local-function-table",
@@ -14885,12 +14280,6 @@
     {
       "rva": 11911264,
       "size": 192,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11915456,
-      "size": 203,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -15575,12 +14964,6 @@
     {
       "rva": 12051120,
       "size": 185,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 12051312,
-      "size": 375,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -16969,6 +16352,12 @@
       "window": true
     },
     {
+      "rva": 12295152,
+      "size": 4,
+      "extent_source": "reviewed-boundary",
+      "on_demand": true
+    },
+    {
       "rva": 12295568,
       "size": 362,
       "extent_source": "local-function-table",
@@ -18104,24 +17493,6 @@
       "window": true
     },
     {
-      "rva": 12399408,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 12399424,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 12400192,
-      "size": 5,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
       "rva": 12400288,
       "size": 857,
       "extent_source": "local-function-table",
@@ -18380,6 +17751,634 @@
     {
       "rva": 12445616,
       "size": 1126,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12446752,
+      "size": 422,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12447184,
+      "size": 208,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12447408,
+      "size": 416,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12447840,
+      "size": 158,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12448016,
+      "size": 575,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12448608,
+      "size": 61,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12448688,
+      "size": 563,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12449312,
+      "size": 399,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12449728,
+      "size": 596,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12450336,
+      "size": 599,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12450992,
+      "size": 83,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12451552,
+      "size": 71,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12451632,
+      "size": 1177,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12452816,
+      "size": 1015,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12453840,
+      "size": 233,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12454240,
+      "size": 545,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12454800,
+      "size": 343,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12455152,
+      "size": 543,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12455712,
+      "size": 1129,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12456848,
+      "size": 322,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12457184,
+      "size": 647,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12457840,
+      "size": 1142,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12459360,
+      "size": 526,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12460512,
+      "size": 236,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12460752,
+      "size": 529,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12466512,
+      "size": 356,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12466880,
+      "size": 594,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12469584,
+      "size": 673,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12470272,
+      "size": 1011,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12471296,
+      "size": 61,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12471552,
+      "size": 1061,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12472624,
+      "size": 954,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12473584,
+      "size": 1563,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12475152,
+      "size": 355,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12475824,
+      "size": 1672,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12477728,
+      "size": 548,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12481552,
+      "size": 442,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12482000,
+      "size": 514,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12483184,
+      "size": 227,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12483424,
+      "size": 594,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12484032,
+      "size": 333,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12484384,
+      "size": 640,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12485728,
+      "size": 447,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12486976,
+      "size": 409,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12487472,
+      "size": 228,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12487872,
+      "size": 570,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12488496,
+      "size": 413,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12488928,
+      "size": 370,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12489312,
+      "size": 386,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12489936,
+      "size": 572,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12490528,
+      "size": 212,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12490752,
+      "size": 446,
+      "extent_source": "local-function-table",
+      "class": "AnimationFileManagerSingleton",
+      "window": true
+    },
+    {
+      "rva": 12491216,
+      "size": 149,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12491376,
+      "size": 153,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12491536,
+      "size": 878,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12492432,
+      "size": 430,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12492880,
+      "size": 766,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12494688,
+      "size": 545,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12495760,
+      "size": 504,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12499456,
+      "size": 234,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12500288,
+      "size": 32,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 12500624,
+      "size": 673,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12501456,
+      "size": 142,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12501600,
+      "size": 360,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12501968,
+      "size": 360,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12502336,
+      "size": 364,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12503104,
+      "size": 171,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12503296,
+      "size": 171,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12503488,
+      "size": 57,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12503712,
+      "size": 3004,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12506784,
+      "size": 2149,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12509152,
+      "size": 959,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12510144,
+      "size": 474,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12510624,
+      "size": 717,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12511360,
+      "size": 572,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12511952,
+      "size": 1957,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12514016,
+      "size": 175,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12514192,
+      "size": 877,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12515200,
+      "size": 124,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12515328,
+      "size": 776,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12516112,
+      "size": 1675,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12517808,
+      "size": 1216,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12519232,
+      "size": 160,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12519392,
+      "size": 572,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12520192,
+      "size": 169,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12520368,
+      "size": 788,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12521440,
+      "size": 548,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12522112,
+      "size": 390,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12522560,
+      "size": 318,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12522896,
+      "size": 530,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12523440,
+      "size": 368,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12523824,
+      "size": 580,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12524416,
+      "size": 488,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12524912,
+      "size": 495,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12525424,
+      "size": 507,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12526032,
+      "size": 291,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12526400,
+      "size": 257,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12526944,
+      "size": 615,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12527568,
+      "size": 591,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12528320,
+      "size": 541,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12529040,
+      "size": 483,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 12529536,
+      "size": 904,
       "extent_source": "local-function-table",
       "window": true
     }
