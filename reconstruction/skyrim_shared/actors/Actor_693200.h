@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; merged units).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; merged units; Fallout 4 sibling declarations for names).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; the class views follow the merged headers skyrim_shared/actors/Actor_675110.h and bsscript/Actor_675110.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::IsEssential, from IsEssential in the merged skyrim_shared/actors/Actor_676140.cpp; the constructors and the destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject, from the merged bsscript/Actor_675110.h
@@ -28,7 +28,7 @@
 // Function424410, Function68c110, Function164a90, Function233e70: GUESS(low)
 // SetCreatureAwakeSound: GUESS(low); as in the merged skyrim_shared/extradata/ExtraDataList_160da0.h
 // StopMovingSoundOnTarget: GUESS(low); as in the merged bsaudio/BSAudioManager_ccb540.h
-// PlayerCamera::StopBleedoutMode, abWasKnockDown: from the merged skyrim/camera/PlayerCamera_8f9eb0.h, labelled there
+// PlayerCamera::StopBleedoutMode, abWasKnockDown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSoundHandle::soundID, assumeSuccess, state, kInvalidID, GetSingleton, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSource, SendEvent, ScriptEventSourceHolder, TESEnterBleedoutEvent, TESEnterBleedoutEvent::actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptEventSourceHolder::enterBleedoutSource: GUESS(low)

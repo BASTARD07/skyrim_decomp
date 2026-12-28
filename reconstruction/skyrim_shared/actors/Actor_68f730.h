@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the public Fallout 4, Fallout 3, and FNV sibling decompilations; run-time type information; merged units).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, PlayerCharacter, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, TESPackage, DialoguePackage, NiPoint3, ExtraDataList: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
+// Actor, PlayerCharacter, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, TESPackage, DialoguePackage: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
+// NiPoint3, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); non-polymorphic partial views
 // Actor::EndDialogue, Actor::GetCurrentPackage, Actor::updateTargetTimer, Actor::currentProcess, Actor::boolFlags, kInRandomScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flag here as a bit number
 // ActorState::actorState1, ActorState::actorState2, PlayerCharacter::closestConversation, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
 // TESForm, TESObjectREFR, Actor, PlayerCharacter, TESPackage, AlarmPackage, FleePackage, BGSScene, Setting: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// ActorProcess: STANDIN EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ExtraDataList, Crime, PACKAGE_DATA, PackageLocation, ActorState1, TESFaction, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
