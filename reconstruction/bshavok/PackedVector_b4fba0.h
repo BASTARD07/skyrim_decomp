@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PackedVector, SumOfThree, InverseLength, Normalize3, Cross, Perpendicular, g_ones19ba680, g_unitX19ba7e0: GUESS(low)
-// a_product, a_lengthSquared, a_vector, a_first, a_second, xy, sum, isZero, guess, three, half, better, inverse, vector, first, second, withOnes, withAxis, onesLength, axisLength, useAxis: GUESS(low)
+// a_product, a_lengthSquared, a_vector, a_first, a_second, xy, sum, isZero, guess, three, half, better, inverse, first, second, zxy, yzx, withOnes, withAxis, onesLength, axisLength, useAxis: GUESS(low)
 #pragma once
 
 #include <intrin.h>
@@ -39,8 +39,7 @@ struct PackedVector
     // Gives the vector a length of one over its first three lanes.
     static void Normalize3(__m128& a_vector)
     {
-        const __m128 vector = a_vector;
-        a_vector = _mm_mul_ps(InverseLength(SumOfThree(_mm_mul_ps(vector, vector))), vector);  // scales all lanes at once
+        a_vector = _mm_mul_ps(a_vector, InverseLength(SumOfThree(_mm_mul_ps(a_vector, a_vector))));  // scales all lanes at once
     }
 
     // The cross product.
@@ -51,12 +50,16 @@ struct PackedVector
         return _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(first, first, 0xC9), _mm_shuffle_ps(second, second, 0xD2)),  // yz, zx, xy
             _mm_mul_ps(_mm_shuffle_ps(first, first, 0xD2), _mm_shuffle_ps(second, second, 0xC9)));               // zy, xz, yx
     }
+
     // A vector at a right angle to the given one: the longer of the cross products with four ones and with the first axis.
     static __m128 Perpendicular(const __m128& a_vector)
     {
-        const __m128 vector = a_vector;
-        const __m128 withOnes = Cross(vector, g_ones19ba680);
-        const __m128 withAxis = Cross(vector, g_unitX19ba7e0);
+        const __m128 zxy = _mm_shuffle_ps(a_vector, a_vector, 0xD2);  // the lanes in the order z, x, y
+        const __m128 yzx = _mm_shuffle_ps(a_vector, a_vector, 0xC9);  // the lanes in the order y, z, x
+        const __m128 withOnes = _mm_sub_ps(_mm_mul_ps(yzx, _mm_shuffle_ps(g_ones19ba680, g_ones19ba680, 0xD2)),  // yz, zx, xy
+            _mm_mul_ps(zxy, _mm_shuffle_ps(g_ones19ba680, g_ones19ba680, 0xC9)));                                // zy, xz, yx
+        const __m128 withAxis = _mm_sub_ps(_mm_mul_ps(yzx, _mm_shuffle_ps(g_unitX19ba7e0, g_unitX19ba7e0, 0xD2)),  // yz, zx, xy
+            _mm_mul_ps(zxy, _mm_shuffle_ps(g_unitX19ba7e0, g_unitX19ba7e0, 0xC9)));                                // zy, xz, yx
         const __m128 onesLength = SumOfThree(_mm_mul_ps(withOnes, withOnes));  // the square of its length
         const __m128 axisLength = SumOfThree(_mm_mul_ps(withAxis, withAxis));  // the square of its length
         const __m128 useAxis = _mm_cmplt_ps(onesLength, axisLength);           // all lanes the same
