@@ -21,6 +21,9 @@
 // TESFullName::SetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsActor, a_immediate, ActorState1::unk00, ActorState1::unk25, ActorState2::unk00, ActorState2::unk08, unk* and *::unk* fields: GUESS(low)
 // Actor, BGSLoadFormBuffer, BGSSaveFormBuffer, BGSVoiceType, BSAnimationGraphManager, NiAVObject, TESFile, TESObjectREFR, TESWaterForm, FORM, FORM_GROUP, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
+// MagicTarget::DispelEffectsWithArchetype, MagicTarget::GetTargetAsActor: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_type, a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectArchetypes, EffectArchetypes::ArchetypeID, kLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -255,6 +258,15 @@ public:
 };
 static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8, "IAnimationGraphManagerHolder size");
 
+// Only the value used here.
+namespace EffectArchetypes
+{
+    enum class ArchetypeID
+    {
+        kLight = 12
+    };
+}
+
 // Partial view: the slots after the destructor are left out.
 class MagicTarget
 {
@@ -264,6 +276,9 @@ public:
     virtual ~MagicTarget();  // 00
 
     void Dispel(bool a_immediate);  // callee at 0x5d1390
+
+    Actor* GetTargetAsActor();                                                          // callee at 0x5d26e0
+    void   DispelEffectsWithArchetype(EffectArchetypes::ArchetypeID a_type, Actor* a_caster);  // callee at 0x5d12d0
 
     SpellDispelData* postUpdateDispelList;  // 08
     std::uint8_t     flags;                 // 10
