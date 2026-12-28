@@ -28,7 +28,7 @@ public:
     // The one manager of its type. The merged leaves/StaticZeroTable.cpp compares these functions with a stand-in for the manager.
     static BSTCreateFactoryManager* GetSingleton();  // callee at 0x450ac0 for package data and at 0x45d250 for procedures
 
-    // Hashes the bytes of a key: the address that the string holds.
+    // Hashes the bytes of a key, whatever its type, as the sibling does; for a string these are the address that it holds.
     static std::uint32_t Hash(const BSFixedString& a_name)
     {
         std::uint32_t value;
@@ -54,6 +54,7 @@ public:
     }
 
     // Gives the creator that is registered under a name; tells whether there is one.
+    // NOTE: original tests the table here and again in GetEntry.
     bool GetAt(const BSFixedString& a_name, IBSTCreator<Interface>*& a_value) const
     {
         bool                found = false;

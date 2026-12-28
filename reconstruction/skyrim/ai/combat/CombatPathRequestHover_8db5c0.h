@@ -8,7 +8,7 @@
 // BSPathingStreamRead, PathingStreamLoadGame: EXE_RTTI STANDIN; declared again because the merged CombatPathT.h, which has both, brings another BSTArray
 // PathingStreamLoadGame::PathingStreamLoadGame, PathingStreamLoadGame::~PathingStreamLoadGame, PathingStreamLoadGame::buffer, BSPathingStreamRead::Slot00: GUESS(low); as in the merged CombatPathT.h
 // BSPathingGoal, BSPathingGoal::targetPoint, BSPathingGoal::targetAngleTolerance, BSPathingGoal::location, BSPathingGoal::zDelta, BSPathingGoal::goalRadius, BSPathingGoal::normalizeSpeedAtGoal, BSPathingLocation, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because the merged BSPathingLocation.h, which has both, gives the goal neither its start values nor its load function
-// BSPathingGoal::BSPathingGoal, BSPathingGoal::Read, BSPathingGoal::unk4C, BSPathingLocation::BSPathingLocation, BSPathingLocation::~BSPathingLocation, BSPathingLocation::unk00, BSPathingLocation::unk2C, g_zeroPoint331c458, a_stream, a_buffer: GUESS(low)
+// BSPathingGoal::BSPathingGoal, BSPathingGoal::Read, BSPathingGoal::unk4C, BSPathingLocation::BSPathingLocation, BSPathingLocation::~BSPathingLocation, BSPathingLocation::unk00, BSPathingLocation::unk28, BSPathingLocation::unk2A, BSPathingLocation::unk2C, g_zeroPoint331c458, a_stream, a_buffer: GUESS(low)
 #pragma once
 
 #include <cfloat>

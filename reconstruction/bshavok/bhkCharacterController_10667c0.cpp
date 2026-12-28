@@ -18,5 +18,5 @@ const std::uint32_t kHitMemoryContext = 0x32;
 void bhkCharacterController_10667c0::ClearHurtfulHits()
 {
     AutoMemContext context(kHitMemoryContext);
-    damageImpacts.DropAll();
+    damageImpacts.DropAll(DropHit_106a700, false);
 }

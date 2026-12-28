@@ -8,7 +8,7 @@
 // atoms, constraintData, childRuntimeSize, childNumSolverResults, solverResultLimit, removeWhenBroken, revertBackVelocityOnBreak: OBSERVED; names and offsets from the image's reflection data
 // GetRuntimeInfo, RuntimeInfo, sizeOfExternalRuntime, numSolverResults, userData, a_wantRuntime, a_infoOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low); virtual slots this function does not use
-// atomType, unk08, a_owner: GUESS(low)
+// atomType, unk08, hkpBridgeConstraintAtom_10bbd70::unk10, a_owner: GUESS(low)
 #pragma once
 
 #include <cstddef>

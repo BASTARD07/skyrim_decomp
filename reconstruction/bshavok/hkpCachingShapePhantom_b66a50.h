@@ -14,7 +14,7 @@
 // unk08, Cleanup, a_owner, a_numBytes: GUESS(low)
 // hkpWorld, hkpCollidable, shape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of hkpCollidable, only its shape is read
 // hkpCollisionAgent: STANDIN EXE_RTTI; partial view, the slots up to the one called here
-// hkpConstraintOwner: STANDIN EXE_RTTI; declared again because bshavok/hkpConstraintOwner_b660e0.h gives it 0x18 bytes without the constraint sums; the function reserves 0x20 bytes
+// hkpConstraintOwner: STANDIN EXE_RTTI; declared again because bshavok/hkpConstraintOwner_b660e0.h gives it 0x18 bytes without the constraint sums; the object here is 0x20 bytes
 // hkpConstraintInfo, constraintInfo, maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bshavok/hkpSimulationIsland_b7c160.h includes another hkReferencedObject
 // hkArray, hkBool, hkReferencedObject: from bshavok/hkReferencedObject_aac9a0.h and bshavok/hkBool.h, labelled there
 #pragma once

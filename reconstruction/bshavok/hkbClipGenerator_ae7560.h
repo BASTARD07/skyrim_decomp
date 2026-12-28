@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbClipGenerator: EXE_RTTI STANDIN; declared again because bshavok/hkbClipGenerator_ae8210.h, the closest merged one, has neither the default constructor nor the two state functions, and the other merged ones on hkbGenerator lack them too
 // animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd, ignoreStartTime, pingPongBackward, offsetLocalTime, weight, dwdt: OBSERVED; names and offsets as in the class descriptions in the image
-// getInternalState, setInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// getInternalState: GUESS(low); as in bshavok/hkbSequence_b1a510.h
+// setInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kModeLooping: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_state: GUESS(low)
 // Echo: GUESS(low); the name bshavok/hkbClipGenerator_ae8210.h uses

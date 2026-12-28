@@ -12,6 +12,7 @@ void ContentText_125b990::Function125b990(std::uint32_t a_mode, const char* a_na
 {
     // literal: OBSERVED; empty string
     a_out.Set("");
+    // The mode is added in every case; the merged Function125b8e0 does it once, behind its switch.
     switch (kind) {
     case 0:
         a_out.Set10d710(first125b8e0);

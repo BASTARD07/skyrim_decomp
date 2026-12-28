@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StoreTransformed: GUESS(low); the name the merged bshavok/PackedVertices10e6910.h gives its callee at 0xaa7390, used for both transforms
 // hkQTransform, rotation, translation: GUESS(low) STANDIN; declared again because the merged ones (bshavok/VectorMath_aa7300.h, bshavok/hkMatrixTransform_ab6ac0.h) are built on an hkVector4 that defines its own copy operations
-// Rotate, Dot3, Cross3: GUESS(low); passing by value or by reference was chosen by a search over plain parameter types, and the match does not prove it
+// Rotate, Dot3, Cross3: GUESS(low); which parameters go by value and which by reference is a guess that the match does not prove
 // w, straight, along, across, half, product, xy, sum, forward, reverse, scaled, rotated: GUESS(low)
 // a_result, a_transform, a_position, a_rotation, a_vector, a_first, a_second: GUESS(low)
 // hkQsTransform, scale, hkVector4, quad: from the two included headers, labelled there

@@ -20,6 +20,7 @@ bool Function5fe9c0(Text_5fe9c0& a_out, const std::uint8_t*& a_cursor, std::uint
     std::uint16_t             length;
     if (ReadBytes_5fe9c0(&length, sizeof(length), a_cursor, a_remaining) && length != 0) {
         AutoScrapBuffer buffer(length + 1, kScratchAlignment);
+        // NOTE: original starts from true and adds the result of each read, although only one follows.
         bool            complete = true;
         complete &= ReadBytes_5fe9c0(buffer.QPtr(), length, a_cursor, a_remaining);
         if (complete) {

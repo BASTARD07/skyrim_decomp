@@ -132,6 +132,7 @@ class Entry4294b0
 public:
     static constexpr std::uint32_t kStateMask = 0x70000000;
     static constexpr std::uint32_t kStateLoaded = 0x30000000;
+    // guess: a load that failed; an entry that its last holder has queued for release gets the same state
     static constexpr std::uint32_t kStateFailed = 0x40000000;
     static constexpr long          kLoadedLastHolder = 0x30000001;
 

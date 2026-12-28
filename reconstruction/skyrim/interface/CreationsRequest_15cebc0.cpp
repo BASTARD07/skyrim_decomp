@@ -20,9 +20,9 @@ void CreationsEventListener_15cebc0::OnContentChanged(MarketplaceEvent::MARKETPL
     if (!content) {
         return;
     }
-    if (a_event == kEvent_36) {
+    if (a_event == MarketplaceEvent::kEvent_36) {
         AskAgain(CreationsRequest::FindById(kId_2));
-    } else if (a_event == kEvent_2 && content->unkD9) {
+    } else if (a_event == MarketplaceEvent::kEvent_2 && content->unkD9) {
         AskAgain(CreationsRequest::FindById(kId_2));
     }
 }

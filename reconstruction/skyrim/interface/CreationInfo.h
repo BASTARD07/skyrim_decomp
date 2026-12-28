@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceEvent, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail: EXE_RTTI; the names only, out of the names of bound functions
-// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, kNotSet, content, contents, kEvent_5, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
+// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,7 +55,9 @@ namespace MarketplaceEvent
     // Only the kinds used here are listed. Their names are guesses from what the menu does with them.
     enum MARKETPLACE_EVENT_TYPE : std::int32_t
     {
+        kEvent_2 = 0x02,
         kEvent_5 = 0x05,
+        kEvent_36 = 0x36,
         kEvent_3A = 0x3A,
         kEvent_3B = 0x3B,
         kEvent_CollectionDeleted = 0x3C
