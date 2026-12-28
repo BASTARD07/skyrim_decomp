@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // hkpSaveContactPointsUtil, EntitySelector, hkEntitySelectorListed: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; from the table that the function stores, whose slot 00 is the destructor at 0xbaafc0
-// saveContactPointsOfEntities, saveContactPoints, shouldSave, Input, Island, entities, EntitySet_ba9980, clear, reserve, insert, clearAndDeallocate, destroy, unk00, unk08, unk0C, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
+// saveContactPointsOfEntities, saveContactPoints, shouldSave, Input, Island, entities, EntitySet_ba9980, clear, reserve, insert, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
 // hkpWorld, hkpEntity, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// hkReferencedObject, hkMemoryAllocator, hkContainerHeapAllocator: from the included header, labelled there
+// hkPointerMap, hkReferencedObject, hkMemoryAllocator, hkContainerHeapAllocator: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,32 +22,15 @@ public:
     hkpWorld* world;  // 10
 };
 
-// A hash set of objects.
-class EntitySet_ba9980
+// A hash set of objects: a map in which only the keys matter.
+class EntitySet_ba9980 : public hkPointerMap
 {
 public:
-    EntitySet_ba9980() :
-        unk00(nullptr),
-        unk08(0),
-        unk0C(-1)
-    {
-        clear();
-    }
-    ~EntitySet_ba9980()
-    {
-        clearAndDeallocate(hkContainerHeapAllocator::getAllocator());
-        destroy();
-    }
+    EntitySet_ba9980() { clear(); }
 
     void clear();                                                                                // callee at 0xaa6680
     void reserve(hkMemoryAllocator& a_allocator, std::int32_t a_numElements);                    // callee at 0xaa6d10
     void insert(hkMemoryAllocator& a_allocator, const hkpEntity* a_key, std::uint64_t a_value);  // callee at 0xaa6a60
-    void clearAndDeallocate(hkMemoryAllocator& a_allocator);                                     // callee at 0xaa66b0
-    void destroy();                                                                              // callee at 0xaa6510
-
-    void*        unk00;  // 00
-    std::int32_t unk08;  // 08
-    std::int32_t unk0C;  // 0C
 };
 static_assert(sizeof(EntitySet_ba9980) == 0x10, "EntitySet_ba9980 size");
 

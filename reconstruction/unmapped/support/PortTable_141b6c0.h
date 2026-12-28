@@ -2,13 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// PortTable_141b6c0, FindPort, a_name, unk00, lock, ports, Lock_141b6c0, Acquire, Release, LockGuard_141b6c0, PortMap_141b6c0, Entry_141b6c0, Find, End, text, port, unk08, unk10, unk18, inlineText, inlineEntries, OptionalPort_141b6c0, value, hasValue, first, last, count, entry, guard: GUESS(low); the class that owns the function is unknown, and that the number is a port is a guess from its width
+// PortTable_141b6c0, FindPort, a_name, unk00, lock, ports, Lock_141b6c0, Acquire, Release, LockGuard_141b6c0, PortMap_141b6c0, Entry_141b6c0, Find, End, text, port, unk08, unk10, unk18, inlineText, inlineEntries, OptionalPort_141b6c0, value, hasValue, first, count, entry, guard: GUESS(low); the class that owns the function is unknown, and that the number is a port is a guess from its width
 // The entries have the size and the text of Entry_1418a40 in the merged unmapped/support/FreeFunction_1418a40.h, which leaves the part with the number untyped
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
 
 // A lock that several readers can hold together.
 class Lock_141b6c0
@@ -44,7 +43,7 @@ public:
 struct OptionalPort_141b6c0
 {
     OptionalPort_141b6c0() : hasValue(false) {}
-    explicit OptionalPort_141b6c0(std::uint16_t a_value) : hasValue(true) { new (&value) std::uint16_t(a_value); }
+    explicit OptionalPort_141b6c0(std::uint16_t a_value) : hasValue(true) { value = a_value; }
 
     std::uint16_t value;     // 00
     bool          hasValue;  // 02
@@ -62,17 +61,18 @@ struct Entry_141b6c0
 };
 static_assert(sizeof(Entry_141b6c0) == 0xB0, "Entry_141b6c0 size");
 
-// Entries sorted by name. The first four lie in the map itself.
+// Entries sorted by name. The first ones lie in the map itself.
+// guess: there are four of them; nothing here shows the number.
 class PortMap_141b6c0
 {
 public:
     // Returns the end when there is no entry with the name.
     Entry_141b6c0* Find(const char* const& a_name);  // callee at 0x1418a40
 
-    Entry_141b6c0* End() { return first != last ? first + count : inlineEntries + count; }
+    Entry_141b6c0* End() { return first != unk08 ? first + count : inlineEntries + count; }
 
     Entry_141b6c0* first;             // 00
-    Entry_141b6c0* last;              // 08
+    Entry_141b6c0* unk08;             // 08
     Entry_141b6c0* unk10;             // 10
     std::size_t    count;             // 18
     Entry_141b6c0  inlineEntries[4];  // 20

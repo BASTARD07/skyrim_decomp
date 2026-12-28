@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; its run-time type information; CrashLogger PDB names; the merged bscore/BSSimpleList_254e90.h through the included header).
+// Source exposure: mixed (the pinned image listing; its run-time type information; CrashLogger PDB names; sibling declarations of the list through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSSimpleList_2545e0.h"
+#include "bscore/BSSimpleList.h"
 
 // Something that a region can place. Only its destructor is needed here.
 class TESRegionGrassObject

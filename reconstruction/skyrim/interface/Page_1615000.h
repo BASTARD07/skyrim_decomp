@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// Page_1615000, SlideIn, unk68, isSliding, slide, slideDistance, kSlideEasing, kSlideDistance, kScreenWidth, kScreenHeight: GUESS(low); the class that owns the function is unknown. guess: it is a page, because its tween lies behind the members of UI_page
+// Page_1615000, SlideIn, unk68, unk72, isSliding, slide, slideDistance, kSlideEasing, kSlideDistance, kScreenWidth, kScreenHeight: GUESS(low); the class that owns the function is unknown. guess: it is a page, because its tween lies behind the members of UI_page
 // UI_page, UI_element, UIRect, g_unk20db8b8, Tween_15ed2e0: from the included headers, labelled there
 #pragma once
 

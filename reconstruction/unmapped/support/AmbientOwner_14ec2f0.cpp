@@ -20,12 +20,12 @@ void AmbientOwner_14ec2f0::SetUniformAmbient(const NiColor& a_color)
         }
     }
 
-    NiTransform& transform = g_ambientState_14ec2f0.directionalAmbientTransform;
+    NiTransform& transform = g_shaderState_14ec2f0.directionalAmbientTransform;
     transform.rotate = g_identity_14ec2f0;
     transform.translate.x = a_color.red;
     transform.translate.y = a_color.green;
     transform.translate.z = a_color.blue;
     transform.scale = 1.0f;
-    g_ambientState_14ec2f0.ambientSpecular = g_opaqueBlack;
-    g_ambientState_14ec2f0.ambientSpecularEnabled = false;
+    g_shaderState_14ec2f0.ambientSpecular = g_opaqueBlack;
+    g_shaderState_14ec2f0.ambientSpecularEnabled = false;
 }

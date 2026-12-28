@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // TextStyleRecord_e3d690, unk00, unk08, unk10, unk18, style, paragraph, a_place, Construct: GUESS(low) STANDIN; it is not known what the record belongs to
-// TextStyle_e3d690, SharedStyle_e3d690, Image_e3d690, fontName, url, image, shared, color, unk3C, unk3E, unk40, unk42, refCount, AddRef, a_other: GUESS(low) STANDIN; as GFxTextStyleKey in the merged GFxTextStyleKey_dfd540.h, whose copy constructor is another function
+// TextStyle_e3d690, SharedStyle_e3d690, fontName, url, image, shared, color, unk3C, unk3E, unk40, unk42, refCount, AddRef, Release, a_other: GUESS(low) STANDIN; as GFxTextStyleKey in the merged GFxTextStyleKey_dfd540.h, whose copy constructor is another function
 // GStringDH, heap, a_heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ParagraphFormat_e3d690, tabStops, SetTabStops, a_tabStops, blockIndent, indent, leading, leftMargin, rightMargin, presentMask: GUESS(low); the merged unmapped/support/Objdfd600.h has the same layout without names
-// GString, GMemoryHeap: from the included header, labelled there
+// GString, GMemoryHeap, GPtr, GRefCountNTSImpl: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
@@ -24,25 +24,11 @@ public:
 };
 static_assert(sizeof(GStringDH) == 0x10, "GStringDH size");
 
-// A picture in a text, counted by everyone who uses it.
-struct Image_e3d690
-{
-    // Not an atomic step: only one thread uses these objects.
-    void AddRef()
-    {
-        const std::int32_t count = refCount + 1;
-        refCount = count;
-    }
-
-    void* unk00;  // 00
-    // volatile: the original reads the count from memory for each use
-    volatile std::int32_t refCount;  // 08
-};
-
 // Something small that several styles share.
 struct SharedStyle_e3d690
 {
     void AddRef() { ++refCount; }
+    void Release();  // GPtr needs the declaration; no compared function calls it, and its address is not known
 
     std::int32_t refCount;  // 00
 };
@@ -55,33 +41,26 @@ public:
     TextStyle_e3d690(const TextStyle_e3d690& a_other) :
         refCount(1),
         fontName(a_other.fontName, a_other.fontName.heap),
-        url(a_other.url, a_other.fontName.heap)
-    {
-        if (a_other.image) {
-            a_other.image->AddRef();
-        }
-        image = a_other.image;
-        if (a_other.shared) {
-            a_other.shared->AddRef();
-        }
-        shared = a_other.shared;
-        color = a_other.color;
-        unk3C = a_other.unk3C;
-        unk3E = a_other.unk3E;
-        unk40 = a_other.unk40;
-        unk42 = a_other.unk42;
-    }
+        url(a_other.url, a_other.fontName.heap),
+        image(a_other.image),
+        shared(a_other.shared),
+        color(a_other.color),
+        unk3C(a_other.unk3C),
+        unk3E(a_other.unk3E),
+        unk40(a_other.unk40),
+        unk42(a_other.unk42)
+    {}
 
-    std::uint32_t       refCount;  // 00
-    GStringDH           fontName;  // 08
-    GStringDH           url;       // 18
-    Image_e3d690*       image;     // 28
-    SharedStyle_e3d690* shared;    // 30
-    std::uint32_t       color;     // 38
-    std::int16_t        unk3C;     // 3C
-    std::uint16_t       unk3E;     // 3E
-    std::uint8_t        unk40;     // 40
-    std::uint16_t       unk42;     // 42
+    std::uint32_t            refCount;  // 00
+    GStringDH                fontName;  // 08
+    GStringDH                url;       // 18
+    GPtr<GRefCountNTSImpl>   image;     // 28
+    GPtr<SharedStyle_e3d690> shared;    // 30
+    std::uint32_t            color;     // 38
+    std::int16_t             unk3C;     // 3C
+    std::uint16_t            unk3E;     // 3E
+    std::uint8_t             unk40;     // 40
+    std::uint16_t            unk42;     // 42
 };
 static_assert(sizeof(TextStyle_e3d690) == 0x48, "TextStyle_e3d690 size");
 

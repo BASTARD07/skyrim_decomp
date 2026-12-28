@@ -65,6 +65,7 @@ public:
         void Clear();  // callee at 0x1284e80
 
         // Lets go of the present work and takes over what a_other refers to.
+        // noexcept: the exception data of the function that contains this body has a state that ends the program
         void TakeFrom(Link& a_other) noexcept
         {
             Clear();
