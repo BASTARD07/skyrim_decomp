@@ -15,7 +15,7 @@
 class ReferencedObject_aacdf0
 {
 public:
-    // The size tag and the reference count of a Havok object, set by one store of the whole word:
+    // The size tag and the reference count of a Havok object, as one word:
     // no recorded size, one reference.
     ReferencedObject_aacdf0() : sizeAndReferences(0x1FFFF) {}
     virtual ~ReferencedObject_aacdf0();  // 00
@@ -38,6 +38,7 @@ class hkStdioStreamReader : public StreamReader_aacdf0
 {
 public:
     explicit hkStdioStreamReader(const char* a_name);
+    ~hkStdioStreamReader() override;  // 00, compared in the merged hkStdioStreamReader_aace50; the later slots are not declared here
 
     std::FILE* m_handle;  // 18
     hkBool     isOk;      // 20

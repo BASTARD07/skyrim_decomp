@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing); CrashLogger PDB names through the included shared header.
+// Source exposure: mixed (the pinned image listing; run-time type information; CrashLogger PDB names; community declarations through the included shared header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xc7ba40 hkpSymmetricAgentFlipCollector::`scalar deleting destructor'
 // CI hash: 0xc7ba40 ??_GhkpSymmetricAgentFlipCollector@@UEAAPEAXI@Z

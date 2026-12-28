@@ -6,4 +6,4 @@
 
 #include "bshavok/hkSolverAllocator_10e08b0.h"
 
-static_assert(sizeof(hkSolverAllocator) == 0x468, "the size the deleting destructor gives");
+static_assert(sizeof(hkSolverAllocator) == 0x468, "the layout the included header describes");

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// TrackedList_abf0c0, unk08: GUESS(low) STANDIN; the merged NodeBase_abef20.h describes the members, but keeps the class without a vftable
+// TrackedList_abf0c0, unk08: GUESS(low) STANDIN; the merged NodeBase_abef20.h describes the members; it marks its class novtable, so that no vftable is emitted there
 #pragma once
 
 #include <cstddef>
@@ -19,4 +19,4 @@ public:
 
     std::uint8_t unk08[0xF0];  // 08
 };
-static_assert(sizeof(TrackedList_abf0c0) == 0xF8, "the size the deleting destructor gives");
+static_assert(sizeof(TrackedList_abf0c0) == 0xF8, "the layout of the merged unit NodeBase_abef20");
