@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; one FO4 sibling body, named in the header; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (the pinned image listing; a sibling body, named in the header; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; one body in the header is credited to a sibling source.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

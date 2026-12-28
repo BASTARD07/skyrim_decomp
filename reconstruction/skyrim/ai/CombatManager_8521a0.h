@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; one FO4 sibling body, named below; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (the pinned image listing; a sibling body, named below; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except CombatController::operator new, whose body is credited to the sibling source named under Adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: CombatController::operator new, the body of momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d9f8b0.cpp:258 (CC0-1.0)
