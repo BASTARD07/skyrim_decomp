@@ -10,12 +10,18 @@
 
 #include <cstring>
 
+namespace
+{
+    // What stands between the steps of a path.
+    constexpr char kSeparator = '\\';
+}
+
 // Resolves the steps to the same and to the parent directory inside a path, in place.
 void NiPath_ead600::RemoveDotDots(char* pcPath)
 {
     // Steps to the same directory first.
     // literal: OBSERVED; copied inline
-    const char acSlashDotSlash[] = "\\" "." "\\";
+    const char acSlashDotSlash[] = { kSeparator, '.', kSeparator, 0 };
     char* pcNext = strstr(pcPath, acSlashDotSlash);
     while (pcNext) {
         std::size_t uiLen = strlen(pcNext);
