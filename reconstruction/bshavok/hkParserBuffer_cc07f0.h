@@ -1,0 +1,75 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkParserBuffer: EXE_RTTI
+// hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
+// SetUnsignedArraySize, CharArray, streamPosition, current, buffer, reader, unk38: GUESS(low); offsets and sizes are from the listing
+// ReadMore, a_request, Slot01, Slot02, Slot03, Read, a_output, a_count, Expand, a_extra, start, capacity, needed, doubled: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkpCdBody_b3fce0.h"
+
+class hkStreamReader : public hkReferencedObject
+{
+public:
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual int Read(void* a_output, int a_count) = 0;
+};
+
+// Sets the count, after making room when needed. The comparisons are without sign.
+template <class T>
+inline void SetUnsignedArraySize(hkArray<T>& a_array, std::int32_t a_size)
+{
+    const std::uint32_t size = a_size;
+    const std::uint32_t capacity = a_array._capacityAndFlags & 0x3FFFFFFF;
+    if (capacity < size) {
+        const std::uint32_t doubled = capacity * 2;
+        ReserveArray(g_containerHeapAllocator, &a_array, size < doubled ? doubled : size, sizeof(T));
+    }
+    a_array._size = a_size;
+}
+
+// Starts without storage.
+struct CharArray : public hkArray<char>
+{
+    // Return the beginning of the new space after growing the array.
+    char* Expand(int a_extra)
+    {
+        const int start = _size;
+        const int capacity = _capacityAndFlags & 0x3FFFFFFF;
+        const int needed = start + a_extra;
+        if (capacity < needed) {
+            const int doubled = capacity * 2;
+            ReserveArray(g_containerHeapAllocator, this, needed < doubled ? doubled : needed, sizeof(char));
+        }
+        _size += a_extra;
+        return _data + start;
+    }
+
+    // Starts empty.
+    CharArray()
+    {
+        _data = nullptr;
+        _size = 0;
+        _capacityAndFlags = 0x80000000;
+    }
+};
+
+class hkParserBuffer : public hkReferencedObject
+{
+public:
+    explicit hkParserBuffer(hkStreamReader* a_reader);
+    virtual ~hkParserBuffer();
+    int ReadMore(int a_request);
+
+    std::int64_t    streamPosition;  // 10
+    char*           current;         // 18
+    CharArray       buffer;          // 20
+    hkStreamReader* reader;          // 30
+    std::int64_t    unk38;           // 38
+};

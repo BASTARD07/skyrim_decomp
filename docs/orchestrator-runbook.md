@@ -100,8 +100,9 @@ Contributor claims are closed separately: the PR bot runs `claims.sweep` at most
 `python3 tools/claims.py sweep [--dry-run]` does the same by hand. Any open `claim:` issue whose
 functions are all `matched` on `origin/main` gets one closing comment; so does any claim with unmatched
 functions that has seen no activity (its own update, comments, linked pull requests) for 24 hours,
-the claims policy's lapse window. Claims with recent activity stay open. `close-done` closes only the
-fully matched ones.
+the claims policy's lapse window. Claims with recent activity stay open, and so does a claim that an open
+pull request of its owner links, unless that is a draft. The same pass closes a draft idle for 24 hours once
+every claim it links has closed. `close-done` closes only the fully matched ones.
 
 ## The loop
 

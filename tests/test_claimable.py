@@ -69,11 +69,11 @@ class ClaimableTests(Fixture):
         self.assertIsNone(claimable.resolve(self.repo, BUILD, 0x100, {0x100}))
 
     def test_private_table_must_agree_when_present(self):
-        for kind in ('ordinary', 'static-initializer', 'teardown'):
+        for kind in ('ordinary', 'static-initializer', 'teardown', 'thunk', 'import-thunk'):
             with self.subTest(kind=kind):
                 table = {0x200: {'kind': kind, 'size': 20}}
                 self.assertIsNotNone(claimable.resolve(self.repo, BUILD, 0x200, set(), table))
-        for bad in ({}, {0x200: {'kind': 'thunk', 'size': 20}}, {0x200: {'kind': 'teardown', 'size': 21}}):
+        for bad in ({}, {0x200: {'kind': 'eh-funclet', 'size': 20}}, {0x200: {'kind': 'teardown', 'size': 21}}):
             self.assertIsNone(claimable.resolve(self.repo, BUILD, 0x200, set(), bad))
 
     def test_claim_and_start_accept_a_published_function_without_an_entry(self):

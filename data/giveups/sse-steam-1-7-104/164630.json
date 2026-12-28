@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x164630",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline helper on the list",
+        "helper split in two layers",
+        "helper as template",
+        "four lock scopes written out",
+        "explicit true/false at end",
+        "separate if-return per branch",
+        "negated final test",
+        "else branch with one shared test",
+        "last branch tests separately",
+        "second look only if first failed"
+      ],
+      "still_differs": "only the final true and false blocks are merged differently",
+      "suspected_cause": "an inline \"has this type\" helper the original uses four times",
+      "best_similarity": 94.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/164630/2"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Early returns per branch; shared result bool; ternary in else branch; nested if-else with single return; local bool for else branch"
+      ],
+      "still_differs": "Candidate duplicates the true/false epilogue blocks (298/265 bytes) instead of merging the else-branch result test into one shared return tail.",
+      "suspected_cause": "A spelling or inline helper that shares the final boolean test and return epilogue across both arms.",
+      "best_similarity": 93.96,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "claude-sonnet-5.5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

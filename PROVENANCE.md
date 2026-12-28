@@ -23,6 +23,13 @@ Use `findings/TEMPLATE.md` and `specs/TEMPLATE.md`. Public evidence contains sum
 metadata, never byte dumps or raw game-derived exports. Keep the originals locally and disclose
 when a reviewer could not independently reproduce a claim. Preserve failed experiments.
 
+## Compiler of the XAPOBase range
+
+The x64 VS 2005 compiler admitted for 0x1000-0x7870 (`docs/authorizations.md`, #5084) is read by
+`tools/verifier/vs2005_sdk.py` from Microsoft's own download of the Windows SDK Update for Windows Vista, with every
+cabinet and compiler binary pinned by SHA-256. It is a tool, not a source: nothing of that image, and no XAPOBase
+header, sample or library of any Microsoft SDK, is committed or adapted from.
+
 ## External sources
 
 `SOURCES.md` records references used during bootstrap. Before importing anything, pin its
@@ -73,8 +80,15 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 |---|---|---|---|
 | `microsoft/DirectXMath` | `d9639569f69b0c3557ccfeeccca0c84f251555ab` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXMath.txt` |
 | `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
+| `microsoft/DirectXTex` | `8fe9c87dece69b844819e336ee1cb3c7e929fc48` | MIT, Copyright (c) 2015 Microsoft Corp | `licenses/DirectXTex-8fe9c87d.txt` |
 | `open-source-parsers/jsoncpp` | `d84702c9036505d0906b2f3d222ce5498ec65bc6` (`1.6.5`) | MIT, Copyright (c) 2007-2010 Baptiste Lepilleur. Upstream offers public domain or MIT; this project uses the MIT option. | `licenses/jsoncpp.txt` |
 | `nothings/stb` | `21866938dc8288aec83f31bb02e655a0d3847cd7` | MIT, Copyright (c) 2017 Sean Barrett. Upstream offers MIT or public domain; this project uses the MIT option. | `licenses/stb.txt` |
+
+DirectXTex has two records because its licence text changed. `8fe9c87d` (March 2015) is the first revision under MIT;
+`licenses/DirectXTex-8fe9c87d.txt` is its unmodified `MIT.txt`. Compared word by word with `licenses/DirectXTex.txt`,
+the terms are the same; the title, the copyright line and the final full stop differ. Code from either revision carries
+the one DirectXTex line of `MIT_LIBRARIES`, whose copyright wording is also that of the source file headers at
+`8fe9c87d`.
 
 Three more libraries have a licence other than MIT. The same rules apply, each with its own line. What points to them,
 and to JsonCpp, in the image: zlib's version string; source paths of LibTomCrypt; class names with `LZ4Compression`, and
@@ -89,6 +103,22 @@ the frame number and hash primes of LZ4 and xxHash (#4243); `Json::` texts and c
 - LibTomCrypt: label `COMMUNITY(libtom/libtomcrypt@<rev>, public-domain)`, line
   `// SPDX-License-Identifier: LicenseRef-public-domain (LibTomCrypt, Tom St Denis; full text: licenses/LibTomCrypt.txt)`
   Licence text from `LICENSE` at `bbc52b9e1bf4b22ac4616e667b06d217c6ab004e` (`1.17`), a public domain dedication.
+
+gameswf and FaceGenBaseLibrary are recorded by exception (maintainer decision in `docs/authorizations.md`, issue
+#4386). **Neither library is shown to be in the image.** gameswf is related on its author's word only (his page calls
+Scaleform GFx a commercial fork of it); FaceGenBaseLibrary is only a probable later rewrite of the FaceGen code.
+Neither is evidence about the target: only a byte match is acceptance. No lookup table of either is recorded.
+
+- gameswf: label `COMMUNITY(tu-testbed/gameswf@r1714, public-domain)`, line
+  `// SPDX-License-Identifier: LicenseRef-public-domain (gameswf, Thatcher Ulrich; full text: licenses/gameswf-r1714.txt)`
+  Subversion revision r1714 of https://sourceforge.net/p/tu-testbed/code/, folder `trunk/tu-testbed/gameswf`. Each
+  file carries its own dedication. Covered are only the files that `licenses/gameswf-r1714.txt` lists as covered;
+  the files with another contributor's notice, and the one without a notice, are named there as left out.
+- FaceGenBaseLibrary: label `COMMUNITY(singularinversions/FaceGenBaseLibrary@b114073e, MIT)`, line
+  `// SPDX-License-Identifier: MIT (FaceGenBaseLibrary, Copyright (c) 2015 Singular Inversions Inc; full text: licenses/FaceGenBaseLibrary.txt)`
+  Commit `b114073e8d7b90a49198f27049035f966625fea6` of https://github.com/SingularInversions/FaceGenBaseLibrary;
+  licence text from `source/LibFgBase/LICENSE.txt`. Only `source/LibFgBase` is covered, without its five
+  `src/portable_binary_*` files, which carry Robert Ramey's Boost notice.
 
 ### Any other open-source library
 

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a89b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0x3a7580 only",
+        "search loop with a separate result variable, a match assigned inside the loop and a single return"
+      ],
+      "still_differs": "the previous index is kept in a second register across the compare call, and the exit for an empty array is split off",
+      "suspected_cause": "the inlined find of a template that is written differently",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cached count and conditional assignment only on a successful predicate",
+        "conditional expression with either the previous index or the not-found value on failure",
+        "guarded do loop with an explicit empty-array exit and a byte-sized flag read"
+      ],
+      "still_differs": "Measured directly. Both conditional fallbacks folded to the same constant. The best version merged the empty and failed exits and updated the saved index in place. The target copied the prior index before the call and conditionally restored it.",
+      "suspected_cause": "The original loop may have used a separate temporary for the previous result.",
+      "best_similarity": 36.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -6,7 +6,8 @@ Checks, in order:
   LABEL           tools/check_labels.py; a GUESS name a sibling also declares is a note: label it SIBLING only if
                   you took it from there, and never rename it to avoid the note
   ORIGIN          tools/check_origin.py: an undeclared resemblance fails, a declared one is a note
-  LITERAL         string literals outside comments, #include, static_assert and extern "C" (game text is never allowed)
+  LITERAL         tools/literal_policy.py on the lines added since origin/main: the `// literal:` comment, the
+                  limits and no disguised spelling (`extern const char` is the default)
   CRLF            Windows line endings
   GPL             a line shares an 8 token window with the GPL fork (powerof3/CommonLibSSE) and no window
                   with CommonLibSSE-NG: reword it, or, if it really follows that code, label it GPL and
@@ -31,8 +32,6 @@ from _common import BUILD, INDEX, REPO, window_hashes
 
 SIBLING_MIN = 12
 PDB_MAX = 9
-LIT = re.compile(r'"(?:[^"\\]|\\.)*"')
-LINKAGE = re.compile(r'\bextern\s+"C(?:\+\+)?"')  # a linkage specification, not text
 DRAFT_BAD = re.compile(r'\b(?:0x)?14[0-9a-fA-F]{7}\b|\bsub_[0-9A-Fa-f]{5,}\b|\?\?_|\?[A-Za-z_]\w*@@|// CI hash:')
 
 
@@ -82,7 +81,14 @@ if not draft:
     for n in files:
         for p in lint_reconstruction.lint_file('.', n, BUILD, compact=True):
             report('LINT', '', p)
-    for p in contrib_validation.source_problems('.', files, BUILD):
+    base_rev = subprocess.run(['git', 'merge-base', 'origin/main', 'HEAD'], capture_output=True, text=True)
+    fork_point = base_rev.stdout.strip() if base_rev.returncode == 0 and base_rev.stdout.strip() else None
+
+    def _base_text(rel):
+        res = subprocess.run(['git', 'show', f'{fork_point}:{rel}'], capture_output=True)
+        return res.stdout.decode('utf-8', 'replace') if res.returncode == 0 else None
+
+    for p in contrib_validation.source_problems('.', files, BUILD, base_text=_base_text if fork_point else None):
         report('SCREEN', '', p)
     lab = subprocess.run([sys.executable, 'tools/check_labels.py', '--verbose', *files], capture_output=True, text=True)
     for line in (lab.stdout + lab.stderr).splitlines():
@@ -104,6 +110,11 @@ if not draft:
         else:
             report('ORIGIN', 'undeclared', what)
 
+sys.path.insert(0, str(REPO / 'tools'))
+import literal_policy
+for p in literal_policy.check_worktree(REPO, files):
+    report('LITERAL', '', p)
+
 gpl = load('gplonly.u64', 'Q')
 ng = load('ng.u64', 'Q')
 sib = load('sibling.u32', 'I')
@@ -115,16 +126,6 @@ for f in files:
     pair = [Path(f).with_suffix(s) for s in ('.h', '.cpp')]
     gpl_labelled = any(p.is_file() and 'SPDX-License-Identifier: GPL' in p.read_text(encoding='utf-8', errors='replace')
                        for p in pair)
-    nocomment = re.sub(r'/\*.*?\*/', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
-    for no, line in enumerate(nocomment.splitlines(), 1):
-        line = LINKAGE.sub('extern', line)
-        code = re.sub(r'//.*', '', LIT.sub('""', line))
-        if line.strip().startswith('#include') or 'static_assert' in line or '"' not in code:
-            continue
-        for m in LIT.finditer(line):
-            if '//' not in line[:m.start()]:
-                report('LITERAL', f'{f}:{no}', f'string literal of {len(m.group(0)) - 2} characters; '
-                                               'game text is never allowed, use an extern symbol')
     pdb = 0
     for no, line in enumerate(text.splitlines(), 1):
         if line.startswith('//') and 'CRASHLOGGER_PDB' in line:
