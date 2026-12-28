@@ -10,10 +10,7 @@
 // CI hash: 0x1096750 ?Unk_2B@bhkCachingShapePhantom@@UEAAX_N@Z
 // Adapted bodies: the three functions follow bhkCharacterRigidBody_10df370::Unk_2B in bhkCharacterRigidBody_10df370.cpp.
 // a_free, info, context: GUESS(low)
-// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
-// GetThreadScrapHeap: from bshavok/bhkRigidBody_10568d0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// Unk_2B, cinfo, kPhantomMemoryContext: from the three included headers, labelled there
 #include "bhkAabbPhantom_10837a0.h"
 
 #include "../bscore/AutoMemContext.h"

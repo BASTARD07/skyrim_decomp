@@ -4,10 +4,9 @@
 // QueuedSend_ea67c0, handle, data, size, callback, next, g_sendSemaphore_3280850, g_sendLock_3280858, g_sendQueue_3280d80, g_freeSends_3280d88: GUESS(low); names chosen here
 // RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: from bscore/BSCriticalSection_5eec80.h, labelled there
 // SendPadCommand_ea67c0: GUESS(low)
-// PadCommand_ea3440: from unmapped/support/FreeFunction_ea3440.h, labelled there
 // ReleaseSemaphore, a_handle, a_releaseCount, a_previousCount: GUESS(low); the import from Windows
 // bytes, memory, node, head, tail: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// command: from unmapped/support/FreeFunction_ea3440.h, labelled there
+// PadCommand_ea3440, command: from unmapped/support/FreeFunction_ea3440.h, labelled there
 // gCustomFreeFn, free: from unmapped/support/FreeFunction_ea5b60.h, labelled there
 // g_malloc3280d98, malloc: from unmapped/support/FreeFunction_ea9b00.h, labelled there
 #pragma once
