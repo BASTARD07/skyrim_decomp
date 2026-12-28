@@ -25,16 +25,7 @@ bool ConsoleFunctions::PickRefByID(const SCRIPT_PARAMETER* a_paramInfo, ScriptDa
     if (IsReference(reference->formType)) {
         SetPickedRef_90a680(reference->CreateRefHandle());
         if (Script_tls_0x600) {
-            const char*   name;
-            std::uint32_t formID;
-            if (reference) {
-                formID = reference->formID;
-                name = reference->GetFormEditorID();
-            } else {
-                formID = 0;
-                name = g_string1840d70;
-            }
-            g_31dfb70->Function90f1b0(g_format1840d80, name, formID);
+            ReportPickedRef(reference);
         }
     }
     return true;

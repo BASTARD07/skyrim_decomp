@@ -19,19 +19,16 @@ bool ConsoleFunctions::EnableStoryManagerLogging(const SCRIPT_PARAMETER* a_param
                             a_locals, typeName);
     std::int32_t type = kAllEvents;
     if (typeName[0]) {
-        for (std::uint32_t index = 0; type == kAllEvents; ++index) {
-            if (index >= BGSStoryEventManager::GetSingleton()->registeredEvents.size) {
-                if (type == kAllEvents) {
-                    return false;
-                }
-                break;
-            }
+        for (std::uint32_t index = 0; type == kAllEvents && index < BGSStoryEventManager::GetSingleton()->registeredEvents.size; ++index) {
             const BGSRegisteredStoryEvent* const event = GetEvent_5331e0(BGSStoryEventManager::GetSingleton(), index);
             const std::size_t                    length = std::strlen(typeName);
             const char* const                    name = event->GetName_532f30();
             if (_strnicmp(typeName, name, length) == 0) {
                 type = index;
             }
+        }
+        if (type == kAllEvents) {
+            return false;
         }
     }
     const bool enabled = !g_setting20b3b10 || (type != kAllEvents && type != g_setting20b3b28);

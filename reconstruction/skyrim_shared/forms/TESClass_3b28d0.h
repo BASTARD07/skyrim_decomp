@@ -7,9 +7,10 @@
 // TESClass_3b28d0::Load, TESClass_3b28d0::data: GUESS(low); the counterparts of TESClass::Load and TESClass::data in CommonLibSSE-NG
 // TESFile, TESFile::GetFormType, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESFile::formVersion, TESFile::chunkSize, TESFile::swapsBytes, TESFile::unk000, TESFile::unk29A, TESFile::unk2A4, AutoScrapBuffer::ptr, LoadFormFlags_1e6900, LoadScriptData_1e6640, kFormContext, kEditorIDLimit, Subrecord, Subrecord::kObjectBounds, Subrecord::kEditorID, Subrecord::kScriptData, a_alignment, a_form, a_file, SetFormInitialized_1e60b0, kInitializedBit, FlagBit, a_set, a_flags, a_bit, Subrecord::kFullName, Subrecord::kDescription, Subrecord::kData, TESClass_3b28d0, TESFullName::Load_1e83d0, TESFullName::text, TESDescription::Load_1e12f0, TESDescription::unk08, CLASS_DATA::unk05, CLASS_DATA::unk18, CLASS_DATA::unk1C, CLASS_DATA::unk20, SwapData, LoadName, LoadDescription, a_data, kClassForm, kLastSkill, chunk, nameContext, buffer, editorID, a_name, a_description: GUESS(low)
+// TESFile::formVersion, TESFile::chunkSize, TESFile::swapsBytes, TESFile::unk000, TESFile::unk29A, TESFile::unk2A4, AutoScrapBuffer::ptr, LoadFormFlags_1e6900, LoadScriptData_1e6640, kFormContext, kEditorIDLimit, Subrecord, Subrecord::kObjectBounds, Subrecord::kEditorID, Subrecord::kScriptData, a_alignment, a_form, a_file, SetFormInitialized_1e60b0, kInitializedBit, FlagBit, a_set, a_flags, a_bit, Subrecord::kFullName, Subrecord::kDescription, Subrecord::kData, TESClass_3b28d0, TESFullName::Load_1e83d0, TESFullName::text, TESDescription::Load_1e12f0, CLASS_DATA::unk18, CLASS_DATA::unk1C, CLASS_DATA::unk20, SwapData, LoadName, LoadDescription, a_data, kClassForm, kLastSkill, chunk, nameContext, buffer, editorID, a_name, a_description: GUESS(low)
 // a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of TESFile::ReadData there
 // CLASS_DATA::unk00, CLASS_DATA::teaches: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CLASS_DATA::maximumTrainingLevel, CLASS_DATA::skillWeights, TESDescription::fileOffset, TESDescription::descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); skillWeights is a struct of 18 bytes and descriptionText one of 4 there
 #pragma once
 
 #include <cstddef>
@@ -90,7 +91,8 @@ class TESDescription : public BaseFormComponent
 public:
     void Load_1e12f0(TESFile* a_file);  // callee at 0x1e12f0
 
-    std::uint8_t unk08[0x8];  // 08
+    std::uint32_t fileOffset;       // 08
+    std::uint32_t descriptionText;  // 0C
 };
 static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
 
@@ -105,7 +107,8 @@ struct CLASS_DATA
 {
     std::uint32_t unk00;        // 00
     std::uint8_t  teaches;      // 04
-    std::uint8_t  unk05[0x13];  // 05
+    std::uint8_t  maximumTrainingLevel;  // 05
+    std::uint8_t  skillWeights[18];      // 06, one for each skill
     std::uint32_t unk18;        // 18
     std::uint32_t unk1C;        // 1C
     std::uint32_t unk20;        // 20

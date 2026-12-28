@@ -9,8 +9,12 @@
 // BSMultiIndexTriShape::BSMultiIndexTriShape, pAltIndexBuffer, spAdditionalShaderProperty, bUseAdditionalTriList, fMaterialParams, CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSShaderProperty, NiColorA, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // red, green, blue, alpha, a_red, a_green, a_blue, a_alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScopedMemoryContext, previous, g_memoryContext_tls_0x768, unk08, unk151, unk168, unk1CC, a_shape, a_copy, a_context: GUESS(low)
+// ScopedMemoryContext, previous, g_memoryContext_tls_0x768, a_shape, a_copy, a_context: GUESS(low)
 // a_cloning: GUESS(low); a parameter of CopyMembers, CommonLibSSE-NG has the name on CreateClone
+// NiTransform, NiBound, rotate, translate, scale, center, radius, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, modelBound, alphaProperty, shaderProperty, skinInstance, rendererData, vertexDesc, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject, BSGeometry and BSTriShape, here as plain pointers and all in BSGeometry
+// altPrimCount, materialProjection, materialScale, normalDampener: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSMultiIndexTriShape
+// refCount: GUESS(low); _refCount there
+// unk0C, unk2C, unk3C, unk108, unk109, unk10A, unk10C, unk140, unk151, unk152, unk154, unk15C, unk1AC, unk1D4: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -53,6 +57,23 @@ public:
     float alpha;  // C
 };
 
+class NiNode;
+
+struct NiTransform
+{
+    float    rotate[3][3];  // 00
+    NiPoint3 translate;     // 24
+    float    scale;         // 30
+};
+static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
+
+struct NiBound
+{
+    NiPoint3 center;  // 00
+    float    radius;  // 0C
+};
+static_assert(sizeof(NiBound) == 0x10, "NiBound size");
+
 class BSShaderProperty : public NiRefObject
 {
 };
@@ -60,9 +81,41 @@ class BSShaderProperty : public NiRefObject
 class BSGeometry : public NiAVObject
 {
 public:
-    std::uint8_t unk08[0x148];  // 008
-    std::uint8_t type;          // 150
-    std::uint8_t unk151[0x7];   // 151
+    std::uint32_t refCount;                 // 008
+    std::uint32_t unk0C;                    // 00C
+    const char*   name;                     // 010
+    void*         controllers;              // 018
+    void*         extra;                    // 020
+    std::uint16_t extraDataSize;            // 028
+    std::uint16_t maxSize;                  // 02A
+    std::uint32_t unk2C;                    // 02C
+    NiNode*       parent;                   // 030
+    std::uint32_t parentIndex;              // 038
+    std::uint32_t unk3C;                    // 03C
+    void*         collisionObject;          // 040
+    NiTransform   local;                    // 048
+    NiTransform   world;                    // 07C
+    NiTransform   previousWorld;            // 0B0
+    NiBound       worldBound;               // 0E4
+    std::uint32_t flags;                    // 0F4
+    void*         userData;                 // 0F8
+    float         fadeAmount;               // 100
+    std::uint32_t lastUpdatedFrameCounter;  // 104
+    std::uint8_t  unk108;                   // 108
+    std::uint8_t  unk109;                   // 109
+    std::uint16_t unk10A;                   // 10A
+    std::uint32_t unk10C;                   // 10C
+    NiBound       modelBound;               // 110
+    void*         alphaProperty;            // 120
+    void*         shaderProperty;           // 128
+    void*         skinInstance;             // 130
+    void*         rendererData;             // 138
+    void*         unk140;                   // 140
+    std::uint64_t vertexDesc;               // 148
+    std::uint8_t  type;                     // 150
+    std::uint8_t  unk151;                   // 151
+    std::uint16_t unk152;                   // 152
+    std::uint32_t unk154;                   // 154
 };
 static_assert(offsetof(BSGeometry, type) == 0x150, "BSGeometry::type offset");
 
@@ -74,7 +127,9 @@ public:
 
     void CopyMembers(BSTriShape* a_copy, NiCloningProcess& a_cloning);  // callee at 0xef1ba0
 
-    std::uint8_t unk158[0x8];  // 158
+    std::uint16_t triangleCount;  // 158
+    std::uint16_t vertexCount;    // 15A
+    std::uint32_t unk15C;         // 15C
 };
 static_assert(sizeof(BSTriShape) == 0x160, "BSTriShape size");
 
@@ -84,11 +139,15 @@ public:
     explicit BSMultiIndexTriShape(BSTriShape* a_shape);  // compared: 0x1575020
 
     void*                       pAltIndexBuffer;             // 160
-    std::uint8_t                unk168[0x48];                // 168
+    std::uint32_t altPrimCount;              // 168
+    float         materialProjection[4][4];  // 16C
+    std::uint32_t unk1AC;                    // 1AC
     NiPointer<BSShaderProperty> spAdditionalShaderProperty;  // 1B0
     bool                        bUseAdditionalTriList;       // 1B8
     NiColorA                    fMaterialParams;             // 1BC
-    std::uint32_t               unk1CC[3];                   // 1CC
+    float         materialScale;   // 1CC
+    float         normalDampener;  // 1D0
+    std::uint32_t unk1D4;          // 1D4
 };
 static_assert(offsetof(BSMultiIndexTriShape, spAdditionalShaderProperty) == 0x1B0, "BSMultiIndexTriShape::spAdditionalShaderProperty offset");
 static_assert(sizeof(BSMultiIndexTriShape) == 0x1D8, "BSMultiIndexTriShape size");

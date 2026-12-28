@@ -6,8 +6,12 @@
 // Actor::IsOnFlyingMount, Actor::GetMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares location in the OBJ_REFR data of the reference
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// Function762b20, Function762ac0, Function762a20, Function75e250, Function762950, g_flag20b7508, g_flag3244a82, g_point3244c90, g_player3230778, unk08, unk30, a_object, a_value, kNearSquared, TESForm: GUESS(low)
+// Function762b20, Function762ac0, Function762a20, Function75e250, Function762950, g_flag20b7508, g_flag3244a82, g_point3244c90, g_player3230778, a_object, a_value, kNearSquared, TESForm: GUESS(low)
 // Obj762ac0: STANDIN GUESS(low); partial view, only what this function uses
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// objectReference, angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there with location
+// TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
 #pragma once
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -28,15 +32,24 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x24];  // 30
-    NiPoint3     location;     // 54
+    std::uint64_t unk30;            // 30
+    std::uint64_t unk38;            // 38
+    TESForm*      objectReference;  // 40
+    NiPoint3      angle;            // 48
+    NiPoint3      location;         // 54
 };
 static_assert(offsetof(TESObjectREFR, location) == 0x54, "TESObjectREFR::location offset");
 

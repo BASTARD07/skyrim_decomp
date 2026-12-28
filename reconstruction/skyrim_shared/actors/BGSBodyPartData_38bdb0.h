@@ -6,10 +6,12 @@
 // BGSBodyPartData: EXE_RTTI
 // MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_369a810, g_369ac98: GUESS(low); the heap and its state, named by their addresses
-// MemoryManager::SetUpOnce, MemoryManager::GetBlock, TakeBlock, a_state, LookupByID_1e5860, a_id, BGSBodyPartData_38bdb0, BGSBodyPartData_38bdb0::CreateDefaultForms, BGSBodyPartData::unk20, AddForm_1b6a70, a_handler, a_form, kDefaultID, kPlayerID: GUESS(low)
+// MemoryManager::SetUpOnce, MemoryManager::GetBlock, TakeBlock, a_state, LookupByID_1e5860, a_id, BGSBodyPartData_38bdb0, BGSBodyPartData_38bdb0::CreateDefaultForms, AddForm_1b6a70, a_handler, a_form, kDefaultID, kPlayerID: GUESS(low)
 // a_size, a_alignment, a_aligned: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of MemoryManager::Allocate and MemoryManager::Reallocate there
 // g_31e0178, g_31e0180, g_219ded8: GUESS(low); the default form, the player form and the data handler, named by their addresses
 // g_string1853950, g_string1853968: GUESS(low); editor names, named by their addresses
+// BGSBodyPart, BGSRagdoll, parts, ragdoll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSBodyPartData::unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low); the places of the model base and the preload base, which nothing here uses
 #pragma once
 
 #include <cstddef>
@@ -37,6 +39,9 @@ inline void* TakeBlock(std::size_t a_size)
     return g_369a810.GetBlock(a_size, 0, false);
 }
 
+class BGSBodyPart;
+class BGSRagdoll;
+
 // The body parts of a creature.
 class BGSBodyPartData : public TESForm
 {
@@ -45,7 +50,14 @@ public:
 
     static void* operator new(std::size_t a_size) { return TakeBlock(a_size); }
 
-    std::uint8_t unk20[0x68];  // 20
+    std::uint64_t unk20;     // 20
+    std::uint64_t unk28;     // 28
+    std::uint64_t unk30;     // 30
+    std::uint64_t unk38;     // 38
+    std::uint64_t unk40;     // 40
+    std::uint64_t unk48;     // 48
+    BGSBodyPart*  parts[6];  // 50
+    BGSRagdoll*   ragdoll;   // 80
 };
 static_assert(sizeof(BGSBodyPartData) == 0x88, "BGSBodyPartData size");
 

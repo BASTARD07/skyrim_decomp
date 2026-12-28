@@ -18,6 +18,8 @@
 // empty: GUESS(low); the value of an empty place, not the method of that name in CommonLibSSE-NG
 // kVertices, kFaceCenter, kEdgeCenter, kFaceSurface, kEdgeSurface: GUESS(low); EMIT_FROM_VERTICES and so on in the Fallout 4 decompilation
 // kNormals, kRandom, kDirection: GUESS(low); VELOCITY_USE_NORMALS and so on in the Fallout 4 decompilation
+// m_fSpeed, m_fSpeedVar, m_fDeclination, m_fDeclinationVar, m_fPlanarAngle, m_fPlanarAngleVar, m_kInitialColor, m_fInitialRadius, m_fRadiusVar, m_fLifeSpan, m_fLifeSpanVar, m_fScale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit gamebryo/niparticle/NiPSysEmitter_fa03b0.h
+// unk30: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -97,7 +99,7 @@ public:
         data[a_index] = a_element;
     }
 
-    // noinline: the pinned image keeps this method out of line and the constructor calls it.
+    // noinline: own body at 0xfb5080; the constructor calls it out of line
     __declspec(noinline) std::uint32_t SetAtGrow(std::uint32_t a_index, const T& a_element)
     {
         if (a_index >= capacity) {
@@ -133,7 +135,19 @@ public:
         float a_planarAngleVariation, NiColorA a_initialColor, float a_initialRadius, float a_lifeSpan, float a_lifeSpanVariation, float a_radiusVariation);
     ~NiPSysEmitter() override;
 
-    float unk30[16];  // 30
+    float    unk30;              // 30
+    float    m_fSpeed;           // 34
+    float    m_fSpeedVar;        // 38
+    float    m_fDeclination;     // 3C
+    float    m_fDeclinationVar;  // 40
+    float    m_fPlanarAngle;     // 44
+    float    m_fPlanarAngleVar;  // 48
+    NiColorA m_kInitialColor;    // 4C
+    float    m_fInitialRadius;   // 5C
+    float    m_fRadiusVar;       // 60
+    float    m_fLifeSpan;        // 64
+    float    m_fLifeSpanVar;     // 68
+    float    m_fScale;           // 6C
 };
 static_assert(sizeof(NiPSysEmitter) == 0x70, "NiPSysEmitter size");
 

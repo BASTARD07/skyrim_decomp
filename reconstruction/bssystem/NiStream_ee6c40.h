@@ -8,3 +8,5 @@
 #pragma once
 
 #include "bssystem/NiStream_ee3980.h"
+
+extern const char g_missingLoaderText1a47478[];  // the end of the message about a class without a loader

@@ -6,7 +6,10 @@
 // BSLightingShaderProperty::FindPerPixelLighting_Recurse, spProperties: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiNode, NiAVObject, NiObject, NiRTTI, NiProperty, NiTObjectArray, NiPointer, BSGeometry, BSLightingShaderProperty, GetRTTI, AsNode, AsGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // children, _data, _capacity, _size, _freeIdx, _growthSize, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot01, Slot04, Slot05, Slot06, unk08, unk128, g_bsLightingShaderPropertyRTTI, a_node: GUESS(low)
+// Slot01, Slot04, Slot05, Slot06, unk128, g_bsLightingShaderPropertyRTTI, a_node: GUESS(low)
+// NiPoint3, NiTransform, NiBound, x, y, z, rotate, translate, scale, center, radius, modelBound, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET and NiAVObject, here as plain pointers and all in NiAVObject
+// refCount: GUESS(low); _refCount there
+// unk0C, unk2C, unk3C, unk108, unk109, unk10A, unk10C: GUESS(low)
 // Partial declarations of the engine classes for this unit: only what the search reads.
 #pragma once
 
@@ -16,6 +19,29 @@
 class BSGeometry;
 class NiNode;
 struct NiRTTI;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
+
+struct NiTransform
+{
+    float    rotate[3][3];  // 00
+    NiPoint3 translate;     // 24
+    float    scale;         // 30
+};
+static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
+
+struct NiBound
+{
+    NiPoint3 center;  // 00
+    float    radius;  // 0C
+};
+static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 class NiObject
 {
@@ -33,7 +59,30 @@ public:
 class NiAVObject : public NiObject
 {
 public:
-    std::uint8_t unk08[0x108];  // 008
+    std::uint32_t refCount;                 // 008
+    std::uint32_t unk0C;                    // 00C
+    const char*   name;                     // 010
+    void*         controllers;              // 018
+    void*         extra;                    // 020
+    std::uint16_t extraDataSize;            // 028
+    std::uint16_t maxSize;                  // 02A
+    std::uint32_t unk2C;                    // 02C
+    NiNode*       parent;                   // 030
+    std::uint32_t parentIndex;              // 038
+    std::uint32_t unk3C;                    // 03C
+    void*         collisionObject;          // 040
+    NiTransform   local;                    // 048
+    NiTransform   world;                    // 07C
+    NiTransform   previousWorld;            // 0B0
+    NiBound       worldBound;               // 0E4
+    std::uint32_t flags;                    // 0F4
+    void*         userData;                 // 0F8
+    float         fadeAmount;               // 100
+    std::uint32_t lastUpdatedFrameCounter;  // 104
+    std::uint8_t  unk108;                   // 108
+    std::uint8_t  unk109;                   // 109
+    std::uint16_t unk10A;                   // 10A
+    std::uint32_t unk10C;                   // 10C
 };
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
@@ -56,8 +105,8 @@ public:
 
     T*            _data;        // 08
     std::uint16_t _capacity;    // 10
-    std::uint16_t _size;        // 12
-    std::uint16_t _freeIdx;     // 14
+    std::uint16_t _freeIdx;     // 12
+    std::uint16_t _size;        // 14
     std::uint16_t _growthSize;  // 16
 };
 
@@ -71,7 +120,7 @@ static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 class BSGeometry : public NiAVObject
 {
 public:
-    std::uint8_t          unk110[0x10];     // 110
+    NiBound               modelBound;       // 110
     NiPointer<NiProperty> spProperties[2];  // 120
 };
 static_assert(offsetof(BSGeometry, spProperties) == 0x120, "BSGeometry::spProperties offset");

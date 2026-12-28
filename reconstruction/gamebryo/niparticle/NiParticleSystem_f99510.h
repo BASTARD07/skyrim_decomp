@@ -28,13 +28,6 @@ extern const NiRTTI g_psysCtlrRTTI;  // the type record of the particle system c
 class NiPSysCtlr : public NiTimeController
 {
 public:
-    virtual void Unk_28();  // 28
-    virtual void Unk_29();  // 29
-    virtual void Unk_2A();  // 2A
-    virtual void Unk_2B();  // 2B
-    virtual void Unk_2C();  // 2C
-    virtual void Unk_2D();  // 2D
-    virtual void Unk_2E();  // 2E
     virtual void Unk_2F();  // 2F
     virtual void Unk_30();  // 30
     virtual void Unk_31();  // 31

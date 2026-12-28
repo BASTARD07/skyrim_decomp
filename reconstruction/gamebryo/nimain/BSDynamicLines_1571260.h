@@ -5,7 +5,7 @@
 // BSDynamicLines, BSLines: EXE_RTTI
 // BSDynamicLines::BSDynamicLines: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSGeometry, vertexDesc, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SpinLock, SpinLock::SpinLock, owner, count, AllocateBytes, unk08, unk151, lineCount, vertexCount, pad15C, a_vertexDesc, a_vertexCount, a_lineCount, a_dynamicDataSize, a_size: GUESS(low)
+// SpinLock, SpinLock::SpinLock, owner, count, AllocateBytes, unk08, unk151, lineCount, vertexCount, a_vertexDesc, a_vertexCount, a_lineCount, a_dynamicDataSize, a_size: GUESS(low)
 // dynamicDataSize, dynamicDataAccessLock, dynamicData: GUESS(low); the Fallout 4 class calls them uiDynamicDataSize, DynamicDataAccessSpinLock and pDynamicData
 #pragma once
 
@@ -48,7 +48,6 @@ public:
 
     std::uint16_t lineCount;    // 158
     std::uint16_t vertexCount;  // 15A
-    std::uint32_t pad15C;       // 15C
 };
 static_assert(sizeof(BSLines) == 0x160, "BSLines size");
 

@@ -16,7 +16,7 @@
 // ModifyMapMarkerFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedString, UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, InterfaceStrings, InterfaceStrings::mapMenu, BSScrapArrayAllocator, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity, BSTArrayBase, BSTArrayBase::size, BSScrapArray, FormType, TESDataHandler, MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator::allocator: GUESS(low); _allocator in CommonLibSSE-NG
-// BSFixedString::~BSFixedString, BSFixedString::text, GetEmptyString_17eed0, UIMessage::unk0C, UIMessage::unk19, MessageSink, MessageSink::Slot00, MessageSink::Push, MessageSink::unk08, UIMessageQueue::unk000, UIMessageQueue::sink, UIMessageQueue::pooled, UIMessageQueue::unk37C, UIMessageQueue::pool, InterfaceStrings::unk000, kUpdate, kNoType: GUESS(low)
+// BSFixedString::~BSFixedString, BSFixedString::text, GetEmptyString_17eed0, UIMessage::unk0C, UIMessage::unk19, MessageSink, MessageSink::Slot00, MessageSink::Push, UIMessageQueue::unk000, UIMessageQueue::sink, UIMessageQueue::pooled, UIMessageQueue::unk37C, UIMessageQueue::pool, InterfaceStrings::unk000, kUpdate, kNoType: GUESS(low)
 // BSFixedString::Copy: GUESS(low); meh321/AddressLibraryDatabase lists a function of this name; that it is this address was not checked
 // BSScrapArrayAllocator::Free, BSScrapArrayAllocator::unk14, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSScrapArray::~BSScrapArray, ModifyMapMarkerFunctor::markers, ModifyMapMarkerFunctor::showAll, ModifyMapMarkerFunctor::turnOn, ModifyMapMarkerFunctor::enableTravel, TESDataHandler::Function36ce90, MemoryManager::SetUpOnce, MemoryManager::GetBlock, a_other, a_message, a_menu, a_functor, a_state, entry, message, turnOn, enableTravel, showAll, functor: GUESS(low)
 // FormType::MapMarkers: GUESS(low); the value the command passes; CommonLibSSE-NG calls the form type of this value WorldSpace
@@ -25,6 +25,9 @@
 // BSFixedString::BSFixedString, UIMessageQueue::kPoolSize, BSScrapArrayAllocator::BSScrapArrayAllocator, BSTArrayBase::BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_369a810, g_369ac98, g_219ded8, g_21a05c0, g_21a05c8: GUESS(low); the heap, its state, the data handler, the message queue and the menu names, named by their addresses
 // g_format183f228, g_string183f218, g_string183f220: GUESS(low); a message format and its two endings, named by their addresses
+// MessageSink::lock, MessageSink::queueBuffer, MessageSink::numEntries, MessageSink::pushIdx, MessageSink::popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the message queue classes, as in the merged unit unmapped/support/UIMessageQueue_1b47f0.h
+// InterfaceStrings::faderData, InterfaceStrings::hudData, InterfaceStrings::hudCamData, InterfaceStrings::floatingQuestMarkers, InterfaceStrings::consoleData, InterfaceStrings::quantityData, InterfaceStrings::messageBoxData, InterfaceStrings::bsUIScaleformData, InterfaceStrings::bsUIMessageData, InterfaceStrings::bsUIAnalogData, InterfaceStrings::inventoryUpdateData, InterfaceStrings::refHandleUIData, InterfaceStrings::tesFormUIData, InterfaceStrings::loadingMenuData, InterfaceStrings::kinectStateData, InterfaceStrings::kinectUserEventData, InterfaceStrings::inventoryMenu, InterfaceStrings::console, InterfaceStrings::dialogueMenu, InterfaceStrings::hudMenu, InterfaceStrings::mainMenu, InterfaceStrings::messageBoxMenu, InterfaceStrings::cursorMenu, InterfaceStrings::faderMenu, InterfaceStrings::magicMenu, InterfaceStrings::topMenu, InterfaceStrings::overlayMenu, InterfaceStrings::overlayInteractionMenu, InterfaceStrings::loadingMenu, InterfaceStrings::tweenMenu, InterfaceStrings::barterMenu, InterfaceStrings::giftMenu, InterfaceStrings::debugTextMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MessageSink::unk0C, UIMessageQueue::unk348, UIMessageQueue::unk350, UIMessageQueue::unk354, UIMessageQueue::unk358, UIMessageQueue::unk35C, UIMessageQueue::unk360, UIMessageQueue::unk368, UIMessageQueue::unk370: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -97,8 +100,14 @@ public:
     virtual void Slot00();                       // 00
     virtual bool Push(UIMessage*& a_message);  // 01
 
-    std::uint8_t unk08[0x368];  // 08
+    std::uint32_t lock;              // 08
+    std::uint32_t unk0C;             // 0C
+    UIMessage*    queueBuffer[100];  // 10
+    std::uint32_t numEntries;        // 330
+    std::uint32_t pushIdx;           // 334
+    std::uint32_t popIdx;            // 338
 };
+static_assert(sizeof(MessageSink) == 0x340, "MessageSink size");
 
 class UIMessageQueue
 {
@@ -132,6 +141,14 @@ public:
 
     std::uint64_t unk000;           // 000
     MessageSink   sink;             // 008
+    std::uint64_t unk348;           // 348
+    std::uint32_t unk350;           // 350
+    std::uint32_t unk354;           // 354
+    std::uint32_t unk358;           // 358
+    std::uint32_t unk35C;           // 35C
+    void*         unk360;           // 360
+    std::uint64_t unk368;           // 368
+    void*         unk370;           // 370
     std::uint32_t pooled;           // 378
     std::uint32_t unk37C;           // 37C
     UIMessage     pool[kPoolSize];  // 380
@@ -142,8 +159,41 @@ static_assert(offsetof(UIMessageQueue, pool) == 0x380, "UIMessageQueue::pool off
 class InterfaceStrings
 {
 public:
-    std::uint8_t  unk000[0x110];  // 000
-    BSFixedString mapMenu;        // 110
+    std::uint64_t unk000;                  // 000
+    BSFixedString faderData;               // 008
+    BSFixedString hudData;                 // 010
+    BSFixedString hudCamData;              // 018
+    BSFixedString floatingQuestMarkers;    // 020
+    BSFixedString consoleData;             // 028
+    BSFixedString quantityData;            // 030
+    BSFixedString messageBoxData;          // 038
+    BSFixedString bsUIScaleformData;       // 040
+    BSFixedString bsUIMessageData;         // 048
+    BSFixedString bsUIAnalogData;          // 050
+    BSFixedString inventoryUpdateData;     // 058
+    BSFixedString refHandleUIData;         // 060
+    BSFixedString tesFormUIData;           // 068
+    BSFixedString loadingMenuData;         // 070
+    BSFixedString kinectStateData;         // 078
+    BSFixedString kinectUserEventData;     // 080
+    BSFixedString inventoryMenu;           // 088
+    BSFixedString console;                 // 090
+    BSFixedString dialogueMenu;            // 098
+    BSFixedString hudMenu;                 // 0A0
+    BSFixedString mainMenu;                // 0A8
+    BSFixedString messageBoxMenu;          // 0B0
+    BSFixedString cursorMenu;              // 0B8
+    BSFixedString faderMenu;               // 0C0
+    BSFixedString magicMenu;               // 0C8
+    BSFixedString topMenu;                 // 0D0
+    BSFixedString overlayMenu;             // 0D8
+    BSFixedString overlayInteractionMenu;  // 0E0
+    BSFixedString loadingMenu;             // 0E8
+    BSFixedString tweenMenu;               // 0F0
+    BSFixedString barterMenu;              // 0F8
+    BSFixedString giftMenu;                // 100
+    BSFixedString debugTextMenu;           // 108
+    BSFixedString mapMenu;                 // 110
 };
 static_assert(offsetof(InterfaceStrings, mapMenu) == 0x110, "InterfaceStrings::mapMenu offset");
 

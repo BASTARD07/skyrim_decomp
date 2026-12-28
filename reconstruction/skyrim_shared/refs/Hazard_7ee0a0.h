@@ -11,6 +11,10 @@
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // Function7eec90, Function7ee870, Function7edef0, Function274be0, Function7ef290, Function7ef530, GetData, Hazard::Update, kEnding, kExpired, kFadeStep, g_processLists219e570, g_playerHandle, a_delta, a_scale, unk00, unk08, unk14, unk30, unk68, unkA0, unkBC, unkD0, unk98, Slot01..Slot6A: GUESS(low); kExpired is the bit number, powerof3/CommonLibSSE has the mask of the same bit
 // fade, limit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, also in TESObjectCELL and BGSHazard here, sourceFiles is a struct of one pointer there
+// NiTransform, NiBound, NiNode, rotate, translate, scale, center, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, ambient, diffuse, NiLight::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject and NiLight, here as plain values and pointers and all in NiLight
+// fullName, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESObjectCELL
+// unk0C, unk1B, unk1C, unk20, unk28, unk2C, unk38, unk3C, unk40, unk48, unk50, unk58, unk60, unk70, unk78, unk108, unk109, unk10A, unk10C, NiLight::refCount: GUESS(low)
 #pragma once
 
 #include "BSPointerHandleLookup.h"
@@ -42,11 +46,64 @@ extern Setting fBSUnitsPerFoot;  // 0x20a87a8
 
 class TESObjectREFR;
 
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
+
+class NiNode;
+
+struct NiTransform
+{
+    float    rotate[3][3];  // 00
+    NiPoint3 translate;     // 24
+    float    scale;         // 30
+};
+static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
+
+struct NiBound
+{
+    NiPoint3 center;  // 00
+    float    radius;  // 0C
+};
+static_assert(sizeof(NiBound) == 0x10, "NiBound size");
+
 class NiLight
 {
 public:
-    std::uint8_t unk00[0x134];  // 000
-    float        fade;          // 134
+    virtual ~NiLight();
+
+    std::uint32_t refCount;                 // 008
+    std::uint32_t unk0C;                    // 00C
+    const char*   name;                     // 010
+    void*         controllers;              // 018
+    void*         extra;                    // 020
+    std::uint16_t extraDataSize;            // 028
+    std::uint16_t maxSize;                  // 02A
+    std::uint32_t unk2C;                    // 02C
+    NiNode*       parent;                   // 030
+    std::uint32_t parentIndex;              // 038
+    std::uint32_t unk3C;                    // 03C
+    void*         collisionObject;          // 040
+    NiTransform   local;                    // 048
+    NiTransform   world;                    // 07C
+    NiTransform   previousWorld;            // 0B0
+    NiBound       worldBound;               // 0E4
+    std::uint32_t flags;                    // 0F4
+    void*         userData;                 // 0F8
+    float         fadeAmount;               // 100
+    std::uint32_t lastUpdatedFrameCounter;  // 104
+    std::uint8_t  unk108;                   // 108
+    std::uint8_t  unk109;                   // 109
+    std::uint16_t unk10A;                   // 10A
+    std::uint32_t unk10C;                   // 10C
+    float         ambient[3];               // 110
+    float         diffuse[3];               // 11C
+    NiPoint3      radius;                   // 128
+    float         fade;                     // 134
 };
 static_assert(offsetof(NiLight, fade) == 0x134, "NiLight::fade offset");
 
@@ -175,9 +232,13 @@ public:
     virtual void Slot6A();  // 6A
     virtual void Release3DRelatedData();  // 6B
 
-    std::uint8_t  unk08[0x08];  // 08
-    std::uint32_t formFlags;    // 10
-    std::uint8_t  unk14[0x0C];  // 14
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -200,7 +261,26 @@ class BGSHazard
 public:
     const BGSHazardData* GetData() const;  // callee at 0x261fb0, declared only
 
-    std::uint8_t   unk00[0x80];  // 00
+    std::uint64_t unk00;            // 00
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+    std::uint64_t unk20;            // 20
+    std::uint64_t unk28;            // 28
+    std::uint64_t unk30;            // 30
+    std::uint64_t unk38;            // 38
+    std::uint64_t unk40;            // 40
+    std::uint64_t unk48;            // 48
+    std::uint64_t unk50;            // 50
+    std::uint64_t unk58;            // 58
+    std::uint64_t unk60;            // 60
+    std::uint64_t unk68;            // 68
+    std::uint64_t unk70;            // 70
+    std::uint64_t unk78;            // 78
     BGSHazardData  data;         // 80
     void*          unk98;        // 98
     TESObjectLIGH* light;        // A0
@@ -216,8 +296,21 @@ public:
         kAttached = 7
     };
 
-    std::uint8_t unk00[0x44];  // 00
-    CELL_STATE   cellState;    // 44
+    std::uint64_t unk00;            // 00
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+    std::uint64_t unk20;            // 20
+    const char*   fullName;         // 28
+    std::uint64_t grassCreateLock;  // 30
+    std::uint64_t grassTaskLock;    // 38
+    std::uint16_t cellFlags;        // 40
+    std::uint16_t cellGameFlags;    // 42
+    CELL_STATE    cellState;        // 44
 };
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "TESObjectCELL::cellState offset");
 

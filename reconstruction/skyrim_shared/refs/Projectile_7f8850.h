@@ -17,10 +17,14 @@
 // followOffset, movementDirection, velocity, clonePoolKey, projectileFiles, muzzleFlashFile, muzzleFlash, age, damage, blinkTimer, movementDelta, artRequested, animationsLoaded: GUESS(low); the Fallout source has kFollowOffset, MovementDirection, Velocity, pClonePoolKey, spProjectileDBFiles, hMuzzleFlashDBHandle, spMuzzleFlashArt, fAge, fDamage, fBlinkTimer, fMovementDelta, bArtRequested and bAnimationsLoaded; the velocity of NG is the movementDirection here
 // alpha: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); NG calls it transparency
 // ActorCause: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, only what this function uses
-// ProjectileManager::Add, Projectile::StartManaging, g_projectileManager, g_zeroPoint331c458, g_nullHandle, kManagedBit, kCastingSourceNone, ActorCause::DecRef, NiPointer::Release, LightObject, ShapePhantom, PhantomPointer, QueuedFilePointer, ModelHandle, ModelPointer, phantom, ptr, unk00, unk08, unk1B, unk48, unkE4, unkF0, unk118, unk1B0: GUESS(low); the smart pointers are told apart only by the functions that release them
+// ProjectileManager::Add, Projectile::StartManaging, g_projectileManager, g_zeroPoint331c458, g_nullHandle, kManagedBit, kCastingSourceNone, ActorCause::DecRef, NiPointer::Release, LightObject, ShapePhantom, PhantomPointer, QueuedFilePointer, ModelHandle, ModelPointer, phantom, ptr, unk1B, unk48, unkE4, unkF0, unk118, unk1B0: GUESS(low); the smart pointers are told apart only by the functions that release them
 // NiPointer::reset, BSTSmartPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
 // ProjectileManager: STANDIN GUESS(low); partial view, only what this function uses
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// object, extraLists, countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData::unk14: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -217,7 +221,10 @@ class InventoryEntryData
 public:
     ~InventoryEntryData();  // callee at 0x228110, declared only
 
-    std::uint8_t unk00[0x18];  // 00
+    void*         object;      // 00
+    void*         extraLists;  // 08
+    std::int32_t  countDelta;  // 10
+    std::uint32_t unk14;       // 14
 };
 static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
 
@@ -226,9 +233,13 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");

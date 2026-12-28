@@ -13,6 +13,8 @@
 // g_refObjectCount331c620, SharedPointer, ObjectHandle, CreateHandle, MakeHandle, g_nullHandle, ActorKnowledgeEntry, entries, unk00, unk18, time1C, unk20, unk40, time44, ptr: GUESS(low)
 // kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it in BSHandleRefObject
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has these members as _data, _capacity and _size
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESObjectREFR::unk1B, TESObjectREFR::unk1C, TESObjectREFR::unk20: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -25,8 +27,16 @@ class TESObjectREFR
 public:
     static constexpr std::uint32_t kRefCountMask = 0x3FF;
 
-    std::uint8_t  unk00[0x28];  // 00
-    std::uint32_t refCount;     // 28
+    std::uint64_t unk00;            // 00
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
+    std::uint64_t unk20;            // 20
+    std::uint32_t refCount;         // 28
 };
 static_assert(offsetof(TESObjectREFR, refCount) == 0x28, "TESObjectREFR::refCount offset");
 

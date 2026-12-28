@@ -4,12 +4,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPlayerMusicChanger, BSTEventSource, BSTEventSink, BSMusicEvent, BGSActorCellEvent, BGSActorDeathEvent, PlayerCharacter, Actor, TESObjectREFR, BGSMusicType: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIMusicType, flags, musicType, msgType, kAdd, kRemove, BSEventNotifyControl, kContinue, ProcessEvent, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIMusicType::DoUpdate, BSIMusicType::DoPlay, BSIMusicType::DoPause, BSIMusicType::DoFinish, BSIMusicType::DoApplyDuckingAttenuation, BSIMusicType::DoClearDucking, BSIMusicType::DoPrepare: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot order, declared as in skyrim_shared/audio/BGSMusicType.h
+// a_arg1, a_ducking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MESSAGE_TYPE: GUESS(low); NG calls the enumeration MUSIC_MESSAGE_TYPE
 // lastCellMusic: GUESS(low); the Fallout source has pLastCellMusic
 // TESForm, BGSDefaultObjectManager, objects, objectInit: from the shared header skyrim_shared/world/BGSDefaultObjectManager.h, labelled there
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// sourceState, player, actor, kDeathMusicObject, kPlaysOneSound, GetDefaultObjectManager: GUESS(low); the default object number 10 and the first music flag
+// player, actor, kDeathMusicObject, kPlaysOneSound, GetDefaultObjectManager: GUESS(low); the default object number 10 and the first music flag
 // a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sinks, pendingRegisters, pendingUnregisters, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrayStorage, unk0C, unk14, unk48, unk4C, unk51, unk52, unk54: GUESS(low); a BSTArray in NG and the lock of the source
 #pragma once
 
 #include "../refs/BSPointerHandleLookup.h"
@@ -36,7 +40,14 @@ class PlayerCharacter : public Actor
 class BSIMusicType
 {
 public:
-    virtual ~BSIMusicType();
+    virtual void DoUpdate();                                          // 00
+    virtual void DoPlay();                                            // 01
+    virtual void DoPause();                                           // 02
+    virtual void DoFinish(bool a_arg1);                               // 03
+    virtual void DoApplyDuckingAttenuation(std::uint16_t a_ducking);  // 04
+    virtual void DoClearDucking();                                    // 05
+    virtual void DoPrepare();                                         // 06
+    virtual ~BSIMusicType();                                          // 07
 
     std::uint32_t flags;  // 08
 };
@@ -72,13 +83,32 @@ struct BGSActorDeathEvent
     ActorHandle actor;  // 00
 };
 
+// The storage of an engine array.
+struct ArrayStorage
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(ArrayStorage) == 0x18, "ArrayStorage size");
+
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x644ca0 for the music event, declared only
 
-    std::uint64_t sourceState[0x0B];  // 00
+    ArrayStorage  sinks;               // 00
+    ArrayStorage  pendingRegisters;    // 18
+    ArrayStorage  pendingUnregisters;  // 30
+    std::uint32_t unk48;               // 48
+    std::uint32_t unk4C;               // 4C
+    bool          notifying;           // 50
+    std::uint8_t  unk51;               // 51
+    std::uint16_t unk52;               // 52
+    std::uint32_t unk54;               // 54
 };
 
 template <class Event>

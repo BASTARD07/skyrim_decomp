@@ -20,11 +20,6 @@
 #include "gamebryo/nimain/NiPointer_ef9cc0.h"
 #include "gamebryo/nimain/NiQuatTransform.h"
 
-inline bool operator==(const NiPoint3& a_left, const NiPoint3& a_right)
-{
-    return a_left.x == a_right.x && a_left.y == a_right.y && a_left.z == a_right.z;
-}
-
 inline bool operator!=(const NiPoint3& a_left, const NiPoint3& a_right)
 {
     return !(a_left == a_right);

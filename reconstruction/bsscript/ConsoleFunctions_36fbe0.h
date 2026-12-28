@@ -122,7 +122,8 @@ public:
         }
     }
 
-    volatile long refCount;  // 08; volatile: shared between threads
+    // volatile: changed only through the interlocked intrinsics
+    volatile long refCount;  // 08
 };
 static_assert(offsetof(MovementControllerNPC, refCount) == 0x8, "MovementControllerNPC::refCount offset");
 

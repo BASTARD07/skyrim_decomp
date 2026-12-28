@@ -9,9 +9,13 @@
 // TESForm, TESForm::Copy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; the call of the base goes to the empty function at 0x1e6920
 // BSSimpleList, BSSimpleList::AddHead, BSSimpleList::RemoveAll, Crime, crimes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DestroyFn, forceGreet: GUESS(low); the Fallout source has bForceGreet
-// unk08, unk20, a_item, a_delete, a_data: GUESS(low)
+// a_item, a_delete, a_data: GUESS(low)
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// PackageEventAction, idle, topic, data, packLoc, packTarg, procedureType, refCount, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
+// packageFlags, PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -72,14 +76,55 @@ public:
 
     void Copy(TESForm* a_copy);  // callee at 0x1e6920, declared only
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESCombatStyle;
+class TESIdleForm;
+class TESQuest;
+
+// What an actor does when a package begins, ends or changes.
+struct PackageEventAction
+{
+    TESIdleForm*  idle;       // 00
+    std::uint32_t type;       // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t topicType;  // 10
+    std::uint32_t unk14;      // 14
+    void*         topic;      // 18
+};
+static_assert(sizeof(PackageEventAction) == 0x20, "PackageEventAction size");
 
 class TESPackage : public TESForm
 {
 public:
-    std::uint8_t unk20[0xC0];  // 20
+    std::uint32_t      packageFlags;    // 20
+    std::uint32_t      unk24;           // 24
+    std::uint32_t      unk28;           // 28
+    std::uint32_t      unk2C;           // 2C
+    void*              data;            // 30
+    void*              packLoc;         // 38
+    void*              packTarg;        // 40
+    void*              idleCollection;  // 48
+    std::uint32_t      unk50;           // 50
+    std::uint32_t      unk54;           // 54
+    std::uint32_t      unk58;           // 58
+    std::uint32_t      unk5C;           // 5C
+    void*              packConditions;  // 60
+    TESCombatStyle*    combatStyle;     // 68
+    TESQuest*          ownerQuest;      // 70
+    PackageEventAction onBegin;         // 78
+    PackageEventAction onEnd;           // 98
+    PackageEventAction onChange;        // B8
+    std::uint32_t      procedureType;   // D8
+    std::uint32_t      refCount;        // DC
 };
 static_assert(sizeof(TESPackage) == 0xE0, "TESPackage size");
 

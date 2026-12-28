@@ -14,6 +14,12 @@
 // CreateRefHandle, kNullHandle, a_actor: GUESS(low); the callee at 0x17e4b0 and the empty handle at 0x219e55c, as in the merged unit skyrim_shared/actors/Actor_6a50d0.h
 // Actor::Slot04..Actor::Slot98, unk30, unkA0: GUESS(low)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header BSPointerHandleLookup.h, labelled there
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
+// TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
+// unk70, unk78, unk80, unk88, unk90, unk9C: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "BSPointerHandleLookup.h"
@@ -47,6 +53,17 @@ enum class FIGHT_REACTION : std::uint32_t
     kNeutral = 0,
     kEnemy = 1
 };
+
+struct LOADED_REF_DATA;
+class TESObjectCELL;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class TESForm
 {
@@ -206,14 +223,35 @@ public:
     virtual void Slot98();  // 98
     virtual bool IsDead(bool a_notEssential) const;  // 99
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t    unk30;            // 30
+    std::uint64_t    unk38;            // 38
+    TESForm*         objectReference;  // 40
+    NiPoint3         angle;            // 48
+    NiPoint3         location;         // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    std::uint64_t    unk70;            // 70
+    std::uint64_t    unk78;            // 78
+    std::uint64_t    unk80;            // 80
+    std::uint64_t    unk88;            // 88
+    std::uint64_t    unk90;            // 90
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

@@ -11,6 +11,8 @@
 // SetPriority, IsKindOf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TypeRecord, baseType, CompareNoCase, text, kPriorityWordLength, g_geometryType331d7c8, g_userTextName1802f88, g_nonAccumName1a52928, g_priorityWord1a52938: GUESS(low)
 // priority: GUESS(low); an unnamed byte of InterpArrayItem in CommonLibSSE-NG
+// controllers, extra, extraDataSize, maxSize, interpolator, interpCtlr, blendInterp, blendIdx, propertyType, ctlrType, ctlrID, interpolatorID, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the smart pointers and names there are plain pointers and 8-byte values here
+// unk1A, unk1C, unk2C, unk34, unk5C, unk7C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,7 +21,11 @@
 #include "bscore/BSFixedString.h"
 #include "gamebryo/nimain/NiObject.h"
 
+class NiBlendInterpolator;
+class NiInterpController;
+class NiInterpolator;
 class NiNode;
+class NiTimeController;
 class NiUpdateData;
 class PerformOpFunc;
 
@@ -60,7 +66,12 @@ class NiObjectNET : public NiObject
 public:
     NiExtraData* GetExtraData(const BSFixedString& a_name) const;
 
-    std::uint64_t unk10[4];  // 10
+    std::uint64_t     name;           // 10
+    NiTimeController* controllers;    // 18
+    NiExtraData**     extra;          // 20
+    std::uint16_t     extraDataSize;  // 28
+    std::uint16_t     maxSize;        // 2A
+    std::uint32_t     unk2C;          // 2C
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
@@ -83,16 +94,23 @@ class NiControllerSequence : public NiObject
 public:
     struct InterpArrayItem
     {
-        std::uint8_t unk00[0x19];  // 00
-        std::uint8_t priority;     // 19
-        std::uint8_t unk1A[6];     // 1A
+        NiInterpolator*      interpolator;  // 00
+        NiInterpController*  interpCtlr;    // 08
+        NiBlendInterpolator* blendInterp;   // 10
+        std::uint8_t         blendIdx;      // 18
+        std::uint8_t         priority;      // 19
+        std::uint16_t        unk1A;         // 1A
+        std::uint32_t        unk1C;         // 1C
     };
     static_assert(sizeof(InterpArrayItem) == 0x20, "InterpArrayItem size");
 
     struct IDTag
     {
         BSFixedString avObjectName;  // 00
-        std::uint64_t unk08[4];      // 08
+        std::uint64_t propertyType;  // 08
+        std::uint64_t ctlrType;      // 10
+        std::uint64_t ctlrID;        // 18
+        std::uint64_t interpolatorID; // 20
     };
     static_assert(sizeof(IDTag) == 0x28, "IDTag size");
 
@@ -103,7 +121,26 @@ public:
     std::uint32_t    arrayGrowBy;  // 1C
     InterpArrayItem* interpArray;  // 20
     IDTag*           idTagArray;   // 28
-    std::uint64_t    unk30[12];    // 30
+    float                 seqWeight;         // 30
+    std::uint32_t         unk34;             // 34
+    void*                 textKeys;          // 38
+    std::uint32_t         cycleType;         // 40
+    float                 frequency;         // 44
+    float                 beginKeyTime;      // 48
+    float                 endKeyTime;        // 4C
+    float                 lastTime;          // 50
+    float                 weightedLastTime;  // 54
+    float                 lastScaledTime;    // 58
+    std::uint32_t         unk5C;             // 5C
+    NiControllerManager*  owner;             // 60
+    std::uint32_t         state;             // 68
+    float                 offset;            // 6C
+    float                 startTime;         // 70
+    float                 endTime;           // 74
+    float                 destFrame;         // 78
+    std::uint32_t         unk7C;             // 7C
+    NiControllerSequence* partnerSequence;   // 80
+    std::uint64_t         accumRootName;     // 88
     NiAVObject*      accumRoot;    // 90
 };
 static_assert(offsetof(NiControllerSequence, accumRoot) == 0x90, "accumRoot offset");

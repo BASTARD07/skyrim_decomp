@@ -9,13 +9,32 @@
 // actor, targetActor, genericSecondLocation, headTrackActor, createdPackage, eventWaitTimer, listenTimer, sceneGenerated, a_actor, a_target, a_created: GUESS(low); the Fallout source has hActor, hTargetActor, hGenericSecondLoc, bActorHeadTrack, bCreatedPack, fEventWaitTimer, fListenTimer, bSceneGenerated, ahAct, ahTarg and abCreated
 // TESForm, TESObjectREFR, Actor, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// HandleManager18ff80, genericLocation, g_player3230778, packageFlags, unk08, unk24, unk30, unk40, unk48, Slot01..Slot86: GUESS(low)
+// HandleManager18ff80, genericLocation, g_player3230778, packageFlags, unk24, unk30, unk40, Slot01..Slot86: GUESS(low)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
+// TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
+// unk70, unk78, unk80, unk88, unk90, unk9C: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PackageEventAction, idle, topic, data, packLoc, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
+// PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C, unkDC: GUESS(low)
 #pragma once
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 #include <cstddef>
 #include <cstdint>
+
+struct LOADED_REF_DATA;
+class TESObjectCELL;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class TESForm
 {
@@ -157,14 +176,35 @@ public:
     virtual void Slot86();  // 86
     virtual void PauseCurrentDialogue(bool a_pause);  // 87
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t    unk30;            // 30
+    std::uint64_t    unk38;            // 38
+    TESForm*         objectReference;  // 40
+    NiPoint3         angle;            // 48
+    NiPoint3         location;         // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    std::uint64_t    unk70;            // 70
+    std::uint64_t    unk78;            // 78
+    std::uint64_t    unk80;            // 80
+    std::uint64_t    unk88;            // 88
+    std::uint64_t    unk90;            // 90
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
 
 class Actor : public TESObjectREFR
@@ -188,6 +228,22 @@ public:
 using ReferencePointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 using ActorPointer = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 
+class TESCombatStyle;
+class TESIdleForm;
+class TESQuest;
+
+// What an actor does when a package begins, ends or changes.
+struct PackageEventAction
+{
+    TESIdleForm*  idle;       // 00
+    std::uint32_t type;       // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t topicType;  // 10
+    std::uint32_t unk14;      // 14
+    void*         topic;      // 18
+};
+static_assert(sizeof(PackageEventAction) == 0x20, "PackageEventAction size");
+
 class TESPackage
 {
 public:
@@ -196,12 +252,33 @@ public:
 
     void SetProcedureType(std::uint32_t a_type);  // callee at 0x497810, declared only
 
-    std::uint8_t  unk08[0x18];   // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
     std::uint32_t packageFlags;  // 20
-    std::uint8_t  unk24[0x1C];   // 24
+    std::uint32_t unk24;    // 24
+    std::uint32_t unk28;    // 28
+    std::uint32_t unk2C;    // 2C
+    void*         data;     // 30
+    void*         packLoc;  // 38
     void*         unk40;         // 40
-    std::uint8_t  unk48[0x90];   // 48
+    void*              idleCollection;  // 48
+    std::uint32_t      unk50;           // 50
+    std::uint32_t      unk54;           // 54
+    std::uint32_t      unk58;           // 58
+    std::uint32_t      unk5C;           // 5C
+    void*              packConditions;  // 60
+    TESCombatStyle*    combatStyle;     // 68
+    TESQuest*          ownerQuest;      // 70
+    PackageEventAction onBegin;         // 78
+    PackageEventAction onEnd;           // 98
+    PackageEventAction onChange;        // B8
     std::uint32_t procedure;     // D8
+    std::uint32_t unkDC;         // DC
 };
 static_assert(offsetof(TESPackage, packageFlags) == 0x20, "TESPackage::packageFlags offset");
 static_assert(offsetof(TESPackage, procedure) == 0xD8, "TESPackage::procedure offset");

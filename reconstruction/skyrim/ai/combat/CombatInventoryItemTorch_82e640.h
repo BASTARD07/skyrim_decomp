@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_f_f4.cpp:1571
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatInventoryItemTorch: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, CombatInventoryItem::CheckShouldEquip, item, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the shared header CombatInventoryItem.h stops at slot 0B and has no members, item and a_controller are declared there in the base CombatInventoryItem
+// CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, CombatInventoryItem::CheckShouldEquip, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the shared header CombatInventoryItem.h stops at slot 0B
 // AIProcess, AIProcess::GetEquippedLeftHand, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess is declared there in Actor
 // CombatController_82e640, Actor_82e640: GUESS(low); views of the merged CombatController and Actor of CombatActorRef.h, which declare neither these two calls nor the process pointer
 // IsFleeing, CalculateDarkEnoughForTorch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callees at 0x561300 and 0x691050, the source declares them in CombatController and Actor
@@ -43,7 +43,5 @@ public:
     virtual CombatInventoryItem* Clone();                                           // 0D
     virtual bool                 CheckBusy(CombatController* a_controller);         // 0E
     virtual bool                 CheckShouldEquip(CombatController* a_controller);  // 0F
-
-    TESForm* item;  // 10
 };
 static_assert(offsetof(CombatInventoryItemTorch, item) == 0x10, "CombatInventoryItemTorch::item offset");

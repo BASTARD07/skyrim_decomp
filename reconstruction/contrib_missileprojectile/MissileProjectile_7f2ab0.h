@@ -12,6 +12,9 @@
 // impacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG gives 098 and 0A0 for it, here it is at 0A0
 // Function7fbfa0, BSSimpleList, IsEmpty, IsFlagSet, kHitScan, kPassedThrough, kFrameTime, g_vats31a5720, unk00, unk0B0, unk19C, unk1A8, unk1CC, unk1D8, a_flag, a_projectile: GUESS(low); kHitScan, unk00 and unk1A8 are not the members of those names in NG
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
+// commandList, mode, cameraShotQueue, cameraShot, safetyTime, cameraTime, castingAfterKillDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of VATS
+// data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the array classes
+// ArrayStorage, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,15 +34,33 @@ public:
 
 struct ImpactData;
 
+// The storage of an engine array.
+struct ArrayStorage
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(ArrayStorage) == 0x18, "ArrayStorage size");
+
 class VATS
 {
 public:
     void SetFirstProjectile(Projectile* a_projectile);  // callee at 0x8080c0, declared only
     void SetLastProjectile(Projectile* a_projectile);   // callee at 0x808140, declared only
 
-    std::uint8_t unk00[0x48];      // 00
-    Projectile*  firstProjectile;  // 48
-    Projectile*  lastProjectile;   // 50
+    std::uint64_t unk00;                  // 00
+    ArrayStorage  commandList;            // 08
+    std::uint32_t mode;                   // 20
+    void*         cameraShotQueue;        // 28
+    void*         cameraShot;             // 30
+    float         safetyTime;             // 38
+    float         cameraTime;             // 3C
+    float         castingAfterKillDelay;  // 40
+    Projectile*   firstProjectile;        // 48
+    Projectile*   lastProjectile;         // 50
 };
 static_assert(offsetof(VATS, firstProjectile) == 0x48, "VATS::firstProjectile offset");
 

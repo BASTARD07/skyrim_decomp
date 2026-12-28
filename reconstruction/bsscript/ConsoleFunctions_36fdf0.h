@@ -17,6 +17,7 @@
 // ObjectRefHandle::nativeHandle, TESForm::Slot00..Slot31, TESForm::unk08, TESForm::unk18, TESForm::unk1B, IsReference, g_219e55c, SetPickedRef_90a680, a_handle, a_type, name, reference: GUESS(low)
 // formID: GUESS(low); a local variable
 // g_format1840d80, g_string1840d70: GUESS(low); a message format and the name printed for no reference, named by their addresses
+// ReportPickedRef, a_reference: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -127,6 +128,21 @@ extern const char    g_string1840d70[];
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog* g_31dfb70;
 extern const char  g_format1840d80[];
+
+// Names the picked reference on the console, or says that there is none.
+inline void ReportPickedRef(const TESObjectREFR* a_reference)
+{
+    const char*   name;
+    std::uint32_t formID;
+    if (a_reference) {
+        formID = a_reference->formID;
+        name = a_reference->GetFormEditorID();
+    } else {
+        formID = 0;
+        name = g_string1840d70;
+    }
+    g_31dfb70->Function90f1b0(g_format1840d80, name, formID);
+}
 
 class Script
 {

@@ -11,7 +11,7 @@
 // the first child of a node. When there is none, the whole tree below the node is searched.
 BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode* a_node)
 {
-    const std::uint16_t childCount = a_node->children._size;
+    const std::uint16_t childCount = a_node->children._freeIdx;
     if (childCount == 0) {
         return nullptr;
     }
@@ -22,7 +22,7 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
         if (child) {
             NiNode* childNode = child->AsNode();
             BSGeometry* geometry = child->AsGeometry();
-            if (childNode && !geometry && childNode->children._size > 0) {
+            if (childNode && !geometry && childNode->children._freeIdx > 0) {
                 NiAVObject* firstChild = childNode->children._data[0]._ptr;
                 if (firstChild) {
                     geometry = firstChild->AsGeometry();

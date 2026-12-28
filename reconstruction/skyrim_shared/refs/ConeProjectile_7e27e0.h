@@ -17,6 +17,9 @@
 // ConeCollision, g_vats31a5720, kPlaybackMode, kHitScan, kFullGravityBit, kUsesGravity, kDegToRad, BGSProjectile::IsHitScan, BSTArrayHeapAllocator::Free, unk20, unk88, a_flag, a_set, unk00, unk08, unk1B, unk48, unkA0, unk1D8: GUESS(low)
 // BSTArray::clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has these members as _data, _capacity and _size
+// commandList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a BSTArray there
+// data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the array classes
+// ArrayStorage, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -100,9 +103,21 @@ public:
 static_assert(offsetof(BGSProjectile, flags) == 0x80, "BGSProjectile::flags offset");
 static_assert(offsetof(BGSProjectile, coneSpread) == 0xE8, "BGSProjectile::coneSpread offset");
 
+// The storage of an engine array.
+struct ArrayStorage
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(ArrayStorage) == 0x18, "ArrayStorage size");
+
 struct VATS
 {
-    std::uint8_t  unk00[0x20];  // 00
+    std::uint64_t unk00;        // 00
+    ArrayStorage  commandList;  // 08
     std::uint32_t mode;         // 20
 };
 static_assert(offsetof(VATS, mode) == 0x20, "VATS::mode offset");

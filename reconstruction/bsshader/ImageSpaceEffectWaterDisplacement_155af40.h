@@ -6,8 +6,10 @@
 // ImageSpaceEffect: CRASHLOGGER_PDB(59818@2026.10.24); ImageSpaceEffect::ctor
 // ImageSpaceEffectWaterDisplacement::ImageSpaceEffectWaterDisplacement, textures, spPartialScreenTriShape, fTime, fLastTime, fTimeBetweenRipples, fTimeFromLastRipple, fTimeBetweenSimulations, fTimeFromLastSimulation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TextureArray, RippleSettings, unk00, unk04, unk08, unk0C, unk58, g_waterDisplacementEffect, g_rippleTimer, g_rainRipples, g_wadeRipples: GUESS(low)
+// TextureArray, RippleSettings, unk00, unk04, unk08, unk0C, g_waterDisplacementEffect, g_rippleTimer, g_rainRipples, g_wadeRipples: GUESS(low)
 // SetSize: GUESS(low); the call that sizes the member textures in Fallout 4, where its type is an engine array
+// active, effects, effectParams, effectInputs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of ImageSpaceEffect
+// data, capacity, freeIdx, size, PrimitiveArray, growBy, unk09, unk0A, unk0C, unk70, unk88, unk89, unk8A, unk8C: GUESS(low); PrimitiveArray is an NiTPrimitiveArray there
 #pragma once
 
 #include <cstddef>
@@ -15,12 +17,25 @@
 
 #include "gamebryo/nimain/NiPointer.h"
 
-class TextureArray
+// An engine array of plain values.
+template <class T>
+class PrimitiveArray
+{
+public:
+    virtual ~PrimitiveArray();
+
+    T*            data;      // 08
+    std::uint16_t capacity;  // 10
+    std::uint16_t freeIdx;   // 12
+    std::uint16_t size;      // 14
+    std::uint16_t growBy;    // 16
+};
+static_assert(sizeof(PrimitiveArray<void*>) == 0x18, "PrimitiveArray size");
+
+class TextureArray : public PrimitiveArray<void*>
 {
 public:
     void SetSize(std::uint32_t a_size);  // callee at 0x150b8f0
-
-    std::uint8_t unk00[0x18];
 };
 
 class ImageSpaceEffect
@@ -29,9 +44,19 @@ public:
     ImageSpaceEffect();  // callee at 0x1553950
     virtual ~ImageSpaceEffect();
 
-    std::uint8_t unk08[0x38];
-    TextureArray textures;  // 40
-    std::uint8_t unk58[0x38];
+    bool                         active;        // 08
+    std::uint8_t                 unk09;         // 09
+    std::uint16_t                unk0A;         // 0A
+    std::uint32_t                unk0C;         // 0C
+    PrimitiveArray<void*>        effects;       // 10
+    PrimitiveArray<void*>        effectParams;  // 28
+    TextureArray                 textures;      // 40
+    PrimitiveArray<void*>        effectInputs;  // 58
+    PrimitiveArray<std::int32_t> unk70;         // 70
+    bool                         unk88;         // 88
+    std::uint8_t                 unk89;         // 89
+    std::uint16_t                unk8A;         // 8A
+    std::uint32_t                unk8C;         // 8C
 };
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
 

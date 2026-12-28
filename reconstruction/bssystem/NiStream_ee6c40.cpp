@@ -10,8 +10,6 @@
 
 #include <string.h>
 
-extern const char g_missingLoaderText1a47478[];  // the end of the message about a class without a loader
-
 // Reads a class name, creates an object of that class and lets it load itself.
 bool NiStream::LoadObject()
 {

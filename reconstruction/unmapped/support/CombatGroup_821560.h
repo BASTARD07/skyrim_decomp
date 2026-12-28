@@ -13,8 +13,14 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // fCombatDetectionFleeingLostRemoveTime, fCombatDetectionLostRemoveTime, fCombatDetectionLostRemoveDistanceTime, fCombatDetectionLostRemoveDistance, fCombatStealthPointMax: OBSERVED; the setting names in the image
-// HandleManager18ff80, MemberArray, kLost, kGoneMask, g_currentAITime, targetFlags, data, capacity, size, unk00, unk04, unk08, unk0C, unk14, unk30, unk38, unkA0, unkDC, stateBits, Slot01..Slot98: GUESS(low); unk0C is not the member of that name in NG
+// HandleManager18ff80, MemberArray, kLost, kGoneMask, g_currentAITime, targetFlags, data, capacity, size, unk00, unk04, unk08, unk0C, unk30, unk38, unkA0, unkDC, stateBits, Slot01..Slot98: GUESS(low); unk0C is not the member of that name in NG
 // members: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
+// TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
+// unk70, unk78, unk80, unk88, unk90, unk9C: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -49,6 +55,17 @@ extern Setting fCombatDetectionLostRemoveDistance;      // 0x20a39b0
 extern Setting fCombatStealthPointMax;                  // 0x20a37e8
 
 extern const float g_currentAITime;  // 0x324430c
+
+struct LOADED_REF_DATA;
+class TESObjectCELL;
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class TESForm
 {
@@ -210,9 +227,13 @@ public:
     virtual void Slot98();  // 98
     virtual bool IsDead(bool a_notEssential) const;  // 99
 
-    std::uint8_t  unk08[0x08];  // 08
-    std::uint32_t formFlags;    // 10
-    std::uint8_t  unk14[0x0C];  // 14
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -234,7 +255,22 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     BGSWorldLocation GetReferencePositionInSpace() const;  // callee at 0x2f0b70, declared only
 
-    std::uint8_t unk30[0x70];  // 30
+    std::uint64_t    unk30;            // 30
+    std::uint64_t    unk38;            // 38
+    TESForm*         objectReference;  // 40
+    NiPoint3         angle;            // 48
+    NiPoint3         location;         // 54
+    TESObjectCELL*   parentCell;       // 60
+    LOADED_REF_DATA* loadedData;       // 68
+    std::uint64_t    unk70;            // 70
+    std::uint64_t    unk78;            // 78
+    std::uint64_t    unk80;            // 80
+    std::uint64_t    unk88;            // 88
+    std::uint64_t    unk90;            // 90
+    std::uint16_t    refScale;         // 98
+    std::int8_t      modelState;       // 9A
+    bool             preDestroyed;     // 9B
+    std::uint32_t    unk9C;            // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 

@@ -12,10 +12,14 @@
 // BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only what this function uses
 // BSSimpleList, BSSimpleList::AddHead, Crime, crimes, LoadVariableSizedValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // forceGreet, crimeType, crimeIndex, a_loadGameBuffer: GUESS(low); the Fallout source has bForceGreet, ccrimeType, icrimeIndex and apLoadGameBuffer
-// g_processLists219e570, unk08, a_item, a_swapSize, a_type, a_index: GUESS(low)
+// g_processLists219e570, a_item, a_swapSize, a_type, a_index: GUESS(low)
 // a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares LoadDataEndian with them in BGSLoadGameBuffer, a_size as the last parameter there
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESPackage, sourceFiles is a struct of one pointer there
+// PackageEventAction, idle, topic, data, packLoc, packTarg, procedureType, refCount, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
+// packageFlags, PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C: GUESS(low)
+// unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -68,6 +72,22 @@ public:
 
 extern ProcessLists* g_processLists219e570;  // 0x219e570
 
+class TESCombatStyle;
+class TESIdleForm;
+class TESQuest;
+
+// What an actor does when a package begins, ends or changes.
+struct PackageEventAction
+{
+    TESIdleForm*  idle;       // 00
+    std::uint32_t type;       // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t topicType;  // 10
+    std::uint32_t unk14;      // 14
+    void*         topic;      // 18
+};
+static_assert(sizeof(PackageEventAction) == 0x20, "PackageEventAction size");
+
 class TESPackage
 {
 public:
@@ -75,7 +95,33 @@ public:
 
     void LoadGame(BGSLoadFormBuffer* a_loadGameBuffer);  // callee at 0x49d600, declared only
 
-    std::uint8_t unk08[0xD8];  // 08
+    void*              sourceFiles;      // 08
+    std::uint32_t      formFlags;        // 10
+    std::uint32_t      formID;           // 14
+    std::uint16_t      inGameFormFlags;  // 18
+    std::uint8_t       formType;         // 1A
+    std::uint8_t       unk1B;            // 1B
+    std::uint32_t      unk1C;            // 1C
+    std::uint32_t      packageFlags;     // 20
+    std::uint32_t      unk24;            // 24
+    std::uint32_t      unk28;            // 28
+    std::uint32_t      unk2C;            // 2C
+    void*              data;             // 30
+    void*              packLoc;          // 38
+    void*              packTarg;         // 40
+    void*              idleCollection;   // 48
+    std::uint32_t      unk50;            // 50
+    std::uint32_t      unk54;            // 54
+    std::uint32_t      unk58;            // 58
+    std::uint32_t      unk5C;            // 5C
+    void*              packConditions;   // 60
+    TESCombatStyle*    combatStyle;      // 68
+    TESQuest*          ownerQuest;       // 70
+    PackageEventAction onBegin;          // 78
+    PackageEventAction onEnd;            // 98
+    PackageEventAction onChange;         // B8
+    std::uint32_t      procedureType;    // D8
+    std::uint32_t      refCount;         // DC
 };
 static_assert(sizeof(TESPackage) == 0xE0, "TESPackage size");
 

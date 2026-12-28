@@ -12,6 +12,8 @@
 // AddUninitialized, Add, AllocatorFunctor, allocator, unk00, unk04, unk08, unk0C, unk134, kGeometryOffsetName, kDefaultShaderText, a_fxpFilename, a_allocator, a_capacity, a_itemSize, a_count, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
 // unk120, unk130, unk138, unk150, unk168, unk180, unk1A0: GUESS(low); placeholders at the offsets of the CommonLibSSE-NG ones, but of other types
 // a_value: GUESS(low); a parameter of Add, which CommonLibSSE-NG does not have
+// active, effects, effectParams, effectTextures, effectInputs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of ImageSpaceEffect
+// freeIdx, PrimitiveArray, growBy, unk09, unk0A, unk0C, unk70, unk88, unk89, unk8A, unk8C: GUESS(low); PrimitiveArray is an NiTPrimitiveArray there
 #pragma once
 
 #include <cstddef>
@@ -88,13 +90,40 @@ public:
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
+// An engine array of plain values.
+template <class T>
+class PrimitiveArray
+{
+public:
+    virtual ~PrimitiveArray();
+
+    T*            data;      // 08
+    std::uint16_t capacity;  // 10
+    std::uint16_t freeIdx;   // 12
+    std::uint16_t size;      // 14
+    std::uint16_t growBy;    // 16
+};
+static_assert(sizeof(PrimitiveArray<void*>) == 0x18, "PrimitiveArray size");
+
 class ImageSpaceEffect
 {
 public:
     ImageSpaceEffect();  // callee at 0x1553950
     virtual ~ImageSpaceEffect();
 
-    std::uint8_t unk08[0x88];  // 08
+    bool                         active;          // 08
+    std::uint8_t                 unk09;           // 09
+    std::uint16_t                unk0A;           // 0A
+    std::uint32_t                unk0C;           // 0C
+    PrimitiveArray<void*>        effects;         // 10
+    PrimitiveArray<void*>        effectParams;    // 28
+    PrimitiveArray<void*>        effectTextures;  // 40
+    PrimitiveArray<void*>        effectInputs;    // 58
+    PrimitiveArray<std::int32_t> unk70;           // 70
+    bool                         unk88;           // 88
+    std::uint8_t                 unk89;           // 89
+    std::uint16_t                unk8A;           // 8A
+    std::uint32_t                unk8C;           // 8C
 };
 static_assert(sizeof(ImageSpaceEffect) == 0x90, "ImageSpaceEffect size");
 

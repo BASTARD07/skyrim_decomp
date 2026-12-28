@@ -12,12 +12,22 @@
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
 // fCombatRangedDistance, fCombatInventoryRangedScoreMult: OBSERVED; the settings' own names in the image
-// CombatMagicItemData::Evaluate, CombatMagicItemData::score, target, caster, unk00, unk34, unk3C, CombatController_82eaf0, combatStyle, a_item, a_type: GUESS(low)
+// CombatMagicItemData::Evaluate, CombatMagicItemData::score, target, caster, unk00, CombatController_82eaf0, combatStyle, a_item, a_type: GUESS(low)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header BSPointerHandleLookup.h, labelled there
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, rangedScoreMult, unarmedScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the general data of the combat style there
+// combatGroup, state, inventory, blackboard, behaviorController, attackerHandle, targetHandle, previousTargetHandle, startedCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
+// unk08, unk10, unk18, unk30, unk34, unk36, unk37, unk38, unk40: GUESS(low)
 #pragma once
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
+struct CombatBehaviorController;
+struct CombatBlackboard;
+struct CombatGroup;
+struct CombatInventory;
+struct CombatState;
 class MagicItem;
 
 class TESForm
@@ -25,7 +35,13 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -56,14 +72,18 @@ class SettingT : public Setting
 extern SettingT<GameSettingCollection> fCombatRangedDistance;
 extern SettingT<GameSettingCollection> fCombatInventoryRangedScoreMult;
 
-struct TESCombatStyle
+class TESCombatStyle : public TESForm
 {
-    std::uint8_t  unk00[0x30];     // 00
-    float         magicScoreMult;  // 30
-    std::uint32_t unk34;           // 34
-    float         shoutScoreMult;  // 38
-    std::uint32_t unk3C;           // 3C
-    float         staffScoreMult;  // 40
+public:
+    float offensiveMult;       // 20
+    float defensiveMult;       // 24
+    float groupOffensiveMult;  // 28
+    float meleeScoreMult;      // 2C
+    float magicScoreMult;      // 30
+    float rangedScoreMult;     // 34
+    float shoutScoreMult;      // 38
+    float unarmedScoreMult;    // 3C
+    float staffScoreMult;      // 40
 };
 static_assert(offsetof(TESCombatStyle, magicScoreMult) == 0x30, "TESCombatStyle::magicScoreMult offset");
 static_assert(offsetof(TESCombatStyle, shoutScoreMult) == 0x38, "TESCombatStyle::shoutScoreMult offset");
@@ -72,8 +92,19 @@ static_assert(offsetof(TESCombatStyle, staffScoreMult) == 0x40, "TESCombatStyle:
 // A partial view of the combat controller.
 struct CombatController_82eaf0
 {
-    std::uint8_t    unk00[0x38];  // 00
-    TESCombatStyle* combatStyle;  // 38
+    CombatGroup*              combatGroup;           // 00
+    CombatState*              state;                 // 08
+    CombatInventory*          inventory;             // 10
+    CombatBlackboard*         blackboard;            // 18
+    CombatBehaviorController* behaviorController;    // 20
+    std::uint32_t             attackerHandle;        // 28
+    std::uint32_t             targetHandle;          // 2C
+    std::uint32_t             previousTargetHandle;  // 30
+    std::uint8_t              unk34;                 // 34
+    bool                      startedCombat;         // 35
+    std::uint8_t              unk36;                 // 36
+    std::uint8_t              unk37;                 // 37
+    TESCombatStyle*           combatStyle;           // 38
 };
 static_assert(offsetof(CombatController_82eaf0, combatStyle) == 0x38, "CombatController_82eaf0::combatStyle offset");
 
@@ -85,10 +116,15 @@ public:
 
     bool Evaluate();  // callee at 0x832b20, declared only
 
-    std::uint8_t             unk00[0x20];  // 00
+    std::uint64_t            unk00;        // 00
+    std::uint64_t            unk08;        // 08
+    std::uint64_t            unk10;        // 10
+    std::uint64_t            unk18;        // 18
     NiPointer<TESObjectREFR> caster;       // 20
     NiPointer<TESObjectREFR> target;       // 28
-    std::uint8_t             unk30[0x18];  // 30
+    std::uint64_t            unk30;        // 30
+    std::uint64_t            unk38;        // 38
+    std::uint64_t            unk40;        // 40
     float                    score;        // 48
 };
 static_assert(offsetof(CombatMagicItemData, caster) == 0x20, "CombatMagicItemData::caster offset");

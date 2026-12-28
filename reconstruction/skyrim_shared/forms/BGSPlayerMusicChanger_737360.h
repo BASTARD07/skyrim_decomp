@@ -5,14 +5,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPlayerMusicChanger, BSTEventSource, BSTEventSink, BSMusicEvent, BGSActorCellEvent, BGSActorDeathEvent, PlayerCharacter, Actor, TESObjectREFR, BGSMusicType: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIMusicType, flags, musicType, msgType, kAdd, kRemove, BSEventNotifyControl, kContinue, ProcessEvent, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIMusicType::DoUpdate, BSIMusicType::DoPlay, BSIMusicType::DoPause, BSIMusicType::DoFinish, BSIMusicType::DoApplyDuckingAttenuation, BSIMusicType::DoClearDucking, BSIMusicType::DoPrepare: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot order, declared as in skyrim_shared/audio/BGSMusicType.h
+// a_arg1, a_ducking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MESSAGE_TYPE: GUESS(low); NG calls the enumeration MUSIC_MESSAGE_TYPE
 // TESForm, TESForm::formType, TESForm::LookupByID, TESObjectCELL, BGSActorCellEvent::cellID, CellFlag, kEnter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetMusicType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastCellMusic: GUESS(low); the Fallout source has pLastCellMusic
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// sourceState, player, eventFlags, unk08, unk1B, kCellForm: GUESS(low)
+// player, eventFlags, unk1B, kCellForm: GUESS(low)
 // actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it in the base BGSActorEvent
 // a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// sinks, pendingRegisters, pendingUnregisters, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrayStorage, unk0C, unk14, unk48, unk4C, unk51, unk52, unk54: GUESS(low); a BSTArray in NG and the lock of the source
 #pragma once
 
 #include "../refs/BSPointerHandleLookup.h"
@@ -29,9 +35,13 @@ public:
 
     static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860, declared only
 
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x05];  // 1B
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -54,7 +64,14 @@ class PlayerCharacter : public Actor
 class BSIMusicType
 {
 public:
-    virtual ~BSIMusicType();
+    virtual void DoUpdate();                                          // 00
+    virtual void DoPlay();                                            // 01
+    virtual void DoPause();                                           // 02
+    virtual void DoFinish(bool a_arg1);                               // 03
+    virtual void DoApplyDuckingAttenuation(std::uint16_t a_ducking);  // 04
+    virtual void DoClearDucking();                                    // 05
+    virtual void DoPrepare();                                         // 06
+    virtual ~BSIMusicType();                                          // 07
 
     std::uint32_t flags;  // 08
 };
@@ -104,13 +121,32 @@ struct BGSActorCellEvent
 };
 static_assert(offsetof(BGSActorCellEvent, eventFlags) == 0x08, "BGSActorCellEvent::eventFlags offset");
 
+// The storage of an engine array.
+struct ArrayStorage
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(ArrayStorage) == 0x18, "ArrayStorage size");
+
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x644ca0 for the music event, declared only
 
-    std::uint64_t sourceState[0x0B];  // 00
+    ArrayStorage  sinks;               // 00
+    ArrayStorage  pendingRegisters;    // 18
+    ArrayStorage  pendingUnregisters;  // 30
+    std::uint32_t unk48;               // 48
+    std::uint32_t unk4C;               // 4C
+    bool          notifying;           // 50
+    std::uint8_t  unk51;               // 51
+    std::uint16_t unk52;               // 52
+    std::uint32_t unk54;               // 54
 };
 
 template <class Event>

@@ -1,9 +1,12 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; the pinned image listing; the Fallout 4 sibling decompilation).
+// Source exposure: mixed (CommonLibSSE-NG declarations; the pinned image listing; the Fallout 4 sibling decompilation; the New Vegas sibling decompilation).
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_3_o2.cpp:578
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiOBBRoot, NiOBBNode, NiOBBLeaf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiOBBTree, tree, deltaTime, velocity, transform, transformChanged, changeStamp, unk00, unkA0: GUESS(low)
+// NiOBBTree, tree, deltaTime, velocity, transform, transformChanged, changeStamp: GUESS(low)
+// NiOBBox, m_center, m_basis, m_extent, m_wCenter, m_wBasis, m_wExtent, m_pRoot: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the layout of the merged unit gamebryo/nimain/NiOBBox_f4e330.h, which has an NiPoint3 of its own
+// m_box, m_pLeft, m_pRight, m_uiChangeStamp: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the layout of the merged unit gamebryo/nimain/NiOBBNode_f3f2d0.h
+// m_pWorldVertex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -14,6 +17,20 @@
 
 class NiOBBRoot;
 
+// An oriented box in model space and in world space.
+class NiOBBox
+{
+public:
+    NiPoint3   m_center;      // 00
+    NiPoint3   m_basis[3];    // 0C
+    float      m_extent[3];   // 30
+    NiPoint3   m_wCenter;     // 3C
+    NiPoint3   m_wBasis[3];   // 48
+    float      m_wExtent[3];  // 6C
+    NiOBBRoot* m_pRoot;       // 78
+};
+static_assert(sizeof(NiOBBox) == 0x80, "NiOBBox size");
+
 class NiOBBTree
 {
 public:
@@ -22,7 +39,12 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    std::uint8_t unk00[0xA0];  // 00
+    virtual ~NiOBBTree();  // 00
+
+    NiOBBox      m_box;            // 08
+    NiOBBTree*   m_pLeft;          // 88
+    NiOBBTree*   m_pRight;         // 90
+    std::int32_t m_uiChangeStamp;  // 98
 };
 
 class NiOBBNode : public NiOBBTree
@@ -37,7 +59,7 @@ class NiOBBLeaf : public NiOBBTree
 public:
     NiOBBLeaf(NiOBBRoot* a_root, const std::uint16_t* a_triangles, const NiPoint3* a_vertices, const NiPoint3* a_worldVertices, std::uint16_t a_triangle);
 
-    std::uint8_t unkA0[0x18];  // A0
+    const NiPoint3* m_pWorldVertex[3];  // A0
 };
 static_assert(sizeof(NiOBBLeaf) == 0xB8, "NiOBBLeaf size");
 

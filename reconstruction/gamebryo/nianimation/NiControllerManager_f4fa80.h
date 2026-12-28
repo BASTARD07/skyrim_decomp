@@ -8,6 +8,8 @@
 // NiTimeController::Start, ::Stop, ::Update, ::SetTarget, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SequenceArrayBase, SequenceArray, SequenceStorage, SequenceSet, BlendSequenceSet, kManagerCapacity, SequenceEntry, SequenceMap, Allocate, Reserve, sequences, sequence, name, data, capacity, firstFree, count, growBy, freeCount, lastFree, sentinel, entries, g_sequenceSentinel20cf20c, unk00, unk08, unk20, SequenceEntry::next: GUESS(low)
 // NiControllerManager::NiControllerManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// receivers, BSAnimReceiverType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReceiverArray: GUESS(low); an NiTPrimitiveArray there
 #pragma once
 
 #include <cstddef>
@@ -46,6 +48,22 @@ public:
 static_assert(offsetof(NiTimeController, flags) == 0x10, "NiTimeController flags offset");
 static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 
+struct BSAnimReceiverType;
+
+// The array of the receivers a listener tells about notes.
+class ReceiverArray
+{
+public:
+    virtual ~ReceiverArray();
+
+    BSAnimReceiverType** data;       // 08
+    std::uint16_t        capacity;   // 10
+    std::uint16_t        firstFree;  // 12
+    std::uint16_t        count;      // 14
+    std::uint16_t        growBy;     // 16
+};
+static_assert(sizeof(ReceiverArray) == 0x18, "ReceiverArray size");
+
 class BSAnimNoteListener
 {
 public:
@@ -56,7 +74,7 @@ public:
 
     BSAnimNoteListener();
 
-    std::uint64_t unk00[3];  // 00
+    ReceiverArray receivers;  // 00
 };
 static_assert(sizeof(BSAnimNoteListener) == 0x18, "BSAnimNoteListener size");
 

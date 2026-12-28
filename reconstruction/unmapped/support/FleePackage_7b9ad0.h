@@ -13,9 +13,14 @@
 // fleePoint, fleeTimer, teleportDoor, fleeToReference, evaluatePoint, combatMode, fleeSucceeded, knowsTarget, useHorse, SetTargetType: GUESS(low); the Fallout source has pFleePoint, fFleeTimer, hTeleportDoor, hRefFleeTo, bEvaluatePoint, bCombatMode, bFleeSucceeded, bknowstarget and busehorse
 // PackageLocation, PackageLocation::SetLocReference, PackageTarget, PackageTarget::SetTargReference, TESPackage::SetIsCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, TESObjectREFR, TESObjectCELL, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function4a3710, g_zeroPoint331c458, FleeEntry, entries, kFleeProcedure, kFleePackageType, kDefaultFlags, kReference, packageFlags, packageTarget, a_size, unk08, unk00, unk24, unk48, handle: GUESS(low); a cell is given to 0x4a3710
+// Function4a3710, g_zeroPoint331c458, FleeEntry, entries, kFleeProcedure, kFleePackageType, kDefaultFlags, kReference, packageFlags, packageTarget, a_size, unk24, handle: GUESS(low); a cell is given to 0x4a3710
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has these members as _data, _capacity and _size
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
+// PackageEventAction, idle, topic, data, packLoc, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
+// PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C, unkDC: GUESS(low)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESPackage, sourceFiles is a struct of one pointer there
+// locType, rad, targType, target, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of PackageLocation and PackageTarget, data and target are unions of 8 bytes there
+// unk01, unk02, unk04, unk09, unk0A, unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -58,7 +63,11 @@ public:
     void SetLocReference(TESObjectREFR* a_reference);  // callee at 0x4a36b0, declared only
     void Function4a3710(TESObjectCELL* a_cell);        // callee at 0x4a3710, declared only
 
-    std::uint8_t unk08[0x10];  // 08
+    std::uint8_t  locType;  // 08
+    std::uint8_t  unk09;    // 09
+    std::uint16_t unk0A;    // 0A
+    std::uint32_t rad;      // 0C
+    void*         data;     // 10
 };
 static_assert(sizeof(PackageLocation) == 0x18, "PackageLocation size");
 
@@ -76,7 +85,13 @@ public:
     void SetTargetType(std::uint8_t a_type);            // callee at 0x4a5bd0, declared only
     void SetTargReference(TESObjectREFR* a_reference);  // callee at 0x4a5c40, declared only
 
-    std::uint8_t unk00[0x18];  // 00
+    std::int8_t   targType;  // 00
+    std::uint8_t  unk01;     // 01
+    std::uint16_t unk02;     // 02
+    std::uint32_t unk04;     // 04
+    void*         target;    // 08
+    std::int32_t  value;     // 10
+    std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
 
@@ -108,6 +123,22 @@ public:
     ~BSTArray();  // callee at 0x29c850, declared only
 };
 
+class TESCombatStyle;
+class TESIdleForm;
+class TESQuest;
+
+// What an actor does when a package begins, ends or changes.
+struct PackageEventAction
+{
+    TESIdleForm*  idle;       // 00
+    std::uint32_t type;       // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t topicType;  // 10
+    std::uint32_t unk14;      // 14
+    void*         topic;      // 18
+};
+static_assert(sizeof(PackageEventAction) == 0x20, "PackageEventAction size");
+
 class TESPackage
 {
 public:
@@ -119,12 +150,33 @@ public:
     void SetPackageTarget(PackageTarget* a_target);        // callee at 0x4982d0, declared only
     void SetIsCreated(bool a_created);                     // callee at 0x497370, declared only
 
-    std::uint8_t  unk08[0x18];   // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
     std::uint32_t packageFlags;  // 20
-    std::uint8_t  unk24[0x1C];   // 24
+    std::uint32_t unk24;    // 24
+    std::uint32_t unk28;    // 28
+    std::uint32_t unk2C;    // 2C
+    void*         data;     // 30
+    void*         packLoc;  // 38
     PackageTarget* packageTarget; // 40
-    std::uint8_t  unk48[0x90];   // 48
+    void*              idleCollection;  // 48
+    std::uint32_t      unk50;           // 50
+    std::uint32_t      unk54;           // 54
+    std::uint32_t      unk58;           // 58
+    std::uint32_t      unk5C;           // 5C
+    void*              packConditions;  // 60
+    TESCombatStyle*    combatStyle;     // 68
+    TESQuest*          ownerQuest;      // 70
+    PackageEventAction onBegin;         // 78
+    PackageEventAction onEnd;           // 98
+    PackageEventAction onChange;        // B8
     std::uint32_t procedure;     // D8
+    std::uint32_t unkDC;         // DC
 };
 static_assert(offsetof(TESPackage, packageFlags) == 0x20, "TESPackage::packageFlags offset");
 static_assert(offsetof(TESPackage, procedure) == 0xD8, "TESPackage::procedure offset");

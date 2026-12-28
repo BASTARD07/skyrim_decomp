@@ -14,6 +14,8 @@
 // BSTEventSource::SendEvent, kModPoisonDoseCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCreatedObjectManager: STANDIN GUESS(low); partial view, only what this function uses
 // BSTEventSource: STANDIN GUESS(low); partial view, only what this function uses
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
+// TESForm::unk1B, TESForm::unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +32,13 @@ public:
 
     bool IsCreated() const;  // callee at 0x1e6010, declared only
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

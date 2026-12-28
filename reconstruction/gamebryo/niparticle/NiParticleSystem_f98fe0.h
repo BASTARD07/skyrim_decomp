@@ -171,7 +171,7 @@ public:
         ++allocator.count;
     }
 
-    // noinline: the pinned image keeps this method out of line at every call site of the system.
+    // noinline: own body at 0xf9a190; the functions of the particle system call it out of line
     __declspec(noinline) void AddTail(const NiPointer<NiPSysModifier>& a_element)
     {
         ModifierItem* item = NewItem();

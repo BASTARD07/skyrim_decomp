@@ -4,15 +4,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_4_f4.cpp:667
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// CombatMagicCaster::CheckTargetValid, CombatInventoryItemMagic, CombatInventoryItemMagic::effect: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatMagicCaster::CheckTargetValid, CombatInventoryItemMagic, minRange, maxRange, tacticalDuration, power, currentAV, CombatInventoryItemMagic::effect: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatMagicCaster: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, only what this function uses
-// Effect, Effect::GetMagnitude, Effect::baseEffect, EffectSetting, MagicItem, CombatInventoryItemMagic::GetMagic: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetMagic is slot 16
+// Effect, Effect::GetMagnitude, Effect::magnitude, area, duration, Effect::baseEffect, EffectSetting, MagicItem, CombatInventoryItemMagic::GetMagic: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetMagic is slot 16; magnitude, area and duration are the members of EffectItem there
 // EffectSetting::CheckConditions, ActiveEffectFactory::CheckTargetArgs, ActiveEffectFactory::CheckTargetOverride: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_checkTarget: GUESS(low)
 // ActiveEffectFactory: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, only what this function uses
 // magicItem, status: GUESS(low); the values the caller stores in the argument block; status is the field the merged unit unmapped/support/FreeFunction_5d3e30.h reads, the two are spell and failReason in powerof3/CommonLibSSE
 // target, caster, magnitude, effectSetting: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the members of CheckTargetArgs at 00, 08, 10 and 18
-// CombatInventoryItemMagic::Slot0C..Slot15, unk10, unk00, unk28, a_controller, a_item: GUESS(low)
+// CombatInventoryItemMagic::Slot0C..Slot15, unk44, unk0C, unk28, a_controller, a_item: GUESS(low)
 // a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatActorRef, CombatActorLock, CombatController, Actor: from the shared header CombatActorRef.h, labelled there
 #pragma once
@@ -33,8 +33,11 @@ class Effect
 public:
     float GetMagnitude() const;  // callee at 0x1488a0, declared only
 
-    std::uint8_t   unk00[0x10];  // 00
-    EffectSetting* baseEffect;   // 10
+    float          magnitude;   // 00
+    std::uint32_t  area;        // 04
+    std::uint32_t  duration;    // 08
+    std::uint32_t  unk0C;       // 0C
+    EffectSetting* baseEffect;  // 10
 };
 static_assert(offsetof(Effect, baseEffect) == 0x10, "Effect::baseEffect offset");
 
@@ -76,8 +79,13 @@ public:
     virtual void       Slot15();    // 15
     virtual MagicItem* GetMagic();  // 16
 
-    std::uint8_t unk10[0x38];  // 10
-    Effect*      effect;       // 48
+    float         minRange;          // 30
+    float         maxRange;          // 34
+    float         tacticalDuration;  // 38
+    float         power;             // 3C
+    float         currentAV;         // 40
+    std::uint32_t unk44;             // 44
+    Effect*       effect;            // 48
 };
 static_assert(offsetof(CombatInventoryItemMagic, effect) == 0x48, "CombatInventoryItemMagic::effect offset");
 

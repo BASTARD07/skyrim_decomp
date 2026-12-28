@@ -16,6 +16,11 @@
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
 // AutoMemContext: from the shared header bscore/AutoMemContext.h, labelled there
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESQuest, sourceFiles is a struct of one pointer there
+// fullName, instanceData, currentInstanceID, aliases, refAliasMap, questDelayTime, capacity, free, good, sentinel, entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESQuest, of its data and of its tables
+// TESQuest::unk1B, TESQuest::unk1C, TESQuest::unk20, TESQuest::unk28, TESQuest::unk54, TESQuest::unkA0, TESQuest::unkD0, TESQuest::unkD4, TableStorage, TableStorage::unk00, TableStorage::unk08, TableStorage::unk20: GUESS(low)
+// data, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the array classes
+// ArrayStorage, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -51,6 +56,31 @@ public:
     BSSimpleList* next;  // 08
 };
 
+// The storage of an engine array.
+struct ArrayStorage
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(ArrayStorage) == 0x18, "ArrayStorage size");
+
+// The storage of an engine hash table.
+struct TableStorage
+{
+    std::uint64_t unk00;     // 00
+    std::uint32_t unk08;     // 08
+    std::uint32_t capacity;  // 0C
+    std::uint32_t free;      // 10
+    std::uint32_t good;      // 14
+    void*         sentinel;  // 18
+    std::uint64_t unk20;     // 20
+    void*         entries;   // 28
+};
+static_assert(sizeof(TableStorage) == 0x30, "TableStorage size");
+
 class TESQuest
 {
 public:
@@ -62,8 +92,27 @@ public:
     bool IsRunning() const { return (flags & kRunning) != 0; }
     bool CanRepeatStages() const { return (static_cast<std::uint8_t>(flags >> kRepeatStages) & 1) != 0; }
 
-    std::uint8_t unk00[0xDC];  // 00
-    std::uint16_t flags;        // DC
+    std::uint64_t unk00;              // 00
+    void*         sourceFiles;        // 08
+    std::uint32_t formFlags;          // 10
+    std::uint32_t formID;             // 14
+    std::uint16_t inGameFormFlags;    // 18
+    std::uint8_t  formType;           // 1A
+    std::uint8_t  unk1B;              // 1B
+    std::uint32_t unk1C;              // 1C
+    std::uint64_t unk20;              // 20
+    std::uint64_t unk28;              // 28
+    const char*   fullName;           // 30
+    ArrayStorage  instanceData;       // 38
+    std::uint32_t currentInstanceID;  // 50
+    std::uint32_t unk54;              // 54
+    ArrayStorage  aliases;            // 58
+    TableStorage  refAliasMap;        // 70
+    TableStorage  unkA0;              // A0
+    std::uint32_t unkD0;              // D0
+    std::uint32_t unkD4;              // D4
+    float         questDelayTime;     // D8
+    std::uint16_t flags;              // DC
 };
 static_assert(offsetof(TESQuest, flags) == 0xDC, "TESQuest::flags offset");
 

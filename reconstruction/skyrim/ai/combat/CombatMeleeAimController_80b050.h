@@ -11,12 +11,14 @@
 // CombatUtilities: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, only what this function uses
 // NiPoint3, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount: GUESS(low); NG has the count as _refCount
-// CombatAimController::Slot01..CombatAimController::Slot07, CombatAimController::Update, CombatAimController::GetAttackerRef, CombatAimController::GetTargetRef, kAiming, g_currentAITime, unk00: GUESS(low); Update is slot 8
+// CombatAimController::Slot01..CombatAimController::Slot07, CombatAimController::Update, CombatAimController::GetAttackerRef, CombatAimController::GetTargetRef, kAiming, g_currentAITime: GUESS(low); Update is slot 8
 // CombatActorRef, CombatActorLock, CombatController, Actor: from the shared header CombatActorRef.h, labelled there
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
 // fCombatAimMeleeUpdateTime, fCombatAimMeleeHighPriorityUpdateTime: OBSERVED; the settings' own names in the image
 // PRIORITY::kHighest, kNullHandle, g_playerHandle, CombatMeleeAimController::GetTargetHandle: GUESS(low); the empty handle at 0x219e55c and the handle of the player at 0x3230774
+// CombatEquipment, combatGroup, state, parentController, inventoryItems, raceEquipSlots, equippedItems, equippedTimer, items, slot, maxRange, optimalRange, minRange, score, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrayStorage, unk0C, unk14, unk2C, unk0B0, unk0C8, unk0E8, unk0F0, unk0F4, unk0F8, unk0FC, unk100, unk108, unk110, unk118, unk148, unk190, unk19C, unk1A0, unk1A4: GUESS(low)
 #pragma once
 
 #include "CombatActorRef.h"
@@ -70,10 +72,56 @@ struct CombatUtilities
     static float CalculateDistanceSquared(const Actor* a_attacker, const Actor* a_target);  // callee at 0x86a730, declared only
 };
 
+struct CombatGroup;
+struct CombatState;
+
+// The storage of an engine array.
+struct ArrayStorage
+{
+    void*         data;      // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::uint32_t size;      // 10
+    std::uint32_t unk14;     // 14
+};
+static_assert(sizeof(ArrayStorage) == 0x18, "ArrayStorage size");
+
+struct CombatEquipment
+{
+    ArrayStorage  items;         // 00
+    std::uint32_t slot;          // 18
+    float         maxRange;      // 1C
+    float         optimalRange;  // 20
+    float         minRange;      // 24
+    float         score;         // 28
+    std::uint32_t unk2C;         // 2C
+};
+static_assert(sizeof(CombatEquipment) == 0x30, "CombatEquipment size");
+
 struct CombatInventory
 {
-    std::uint8_t unk00[0x1A8];  // 000
-    float        reach;         // 1A8
+    CombatController* parentController;   // 000
+    ArrayStorage      inventoryItems[7];  // 008
+    ArrayStorage      unk0B0;             // 0B0
+    ArrayStorage      unk0C8;             // 0C8
+    void*             raceEquipSlots;     // 0E0
+    std::uint64_t     unk0E8;             // 0E8
+    std::uint32_t     unk0F0;             // 0F0
+    std::uint32_t     unk0F4;             // 0F4
+    std::uint32_t     unk0F8;             // 0F8
+    std::uint32_t     unk0FC;             // 0FC
+    std::uint64_t     unk100;             // 100
+    std::uint64_t     unk108;             // 108
+    std::uint64_t     unk110;             // 110
+    CombatEquipment   unk118;             // 118
+    CombatEquipment   unk148;             // 148
+    ArrayStorage      equippedItems;      // 178
+    std::int32_t      unk190;             // 190
+    AITimer           equippedTimer;      // 194
+    std::uint32_t     unk19C;             // 19C
+    std::uint32_t     unk1A0;             // 1A0
+    std::uint32_t     unk1A4;             // 1A4
+    float             reach;              // 1A8
 };
 static_assert(offsetof(CombatInventory, reach) == 0x1A8, "CombatInventory::reach offset");
 
@@ -81,7 +129,8 @@ static_assert(offsetof(CombatInventory, reach) == 0x1A8, "CombatInventory::reach
 class CombatController_80b050
 {
 public:
-    std::uint8_t     unk00[0x10];  // 00
+    CombatGroup*     combatGroup;  // 00
+    CombatState*     state;        // 08
     CombatInventory* inventory;    // 10
 };
 static_assert(offsetof(CombatController_80b050, inventory) == 0x10, "CombatController_80b050::inventory offset");

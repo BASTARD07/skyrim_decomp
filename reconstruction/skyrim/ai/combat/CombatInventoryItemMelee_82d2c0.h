@@ -6,18 +6,23 @@
 // CombatInventoryItemMelee: CRASHLOGGER_PDB(59818@2026.10.24)
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
-// CombatInventoryItem::CalculateScore, item, itemScore, itemSlot, CombatInventoryItemSlot, CombatInventoryItemSlot::equipSlot, CombatInventoryItemSlot::slot, TESCombatStyle, BGSEquipSlot, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the shared header CombatInventoryItem.h stops at slot 0B and has no members, item, itemScore, itemSlot and a_controller are declared there in the base CombatInventoryItem
+// CombatInventoryItem::CalculateScore, TESCombatStyle, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CalculateScore is declared here because the shared header CombatInventoryItem.h stops at slot 0B
 // fCombatInventoryDualWieldScorePenalty: OBSERVED; the setting's own name in the image
 // BGSDefaultObjectManager, GetLeftHandEquip: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); partial view, only the static member the merged header skyrim_shared/world/BGSDefaultObjectManager.h declares
 // CombatFormulas, CombatFormulas::CalcCombatWeaponDPS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names are a guess for the callee at 0x41edd0, which takes the same four values
 // a_attacker, a_weapon, a_ammo, a_combatStyle: GUESS(low)
-// CombatController_82d2c0, combatStyle, unk1C: GUESS(low); the merged CombatController in CombatActorRef.h keeps the combat style at +0x38 inside a gap
+// CombatController_82d2c0: GUESS(low); the merged CombatController in CombatActorRef.h keeps the combat style at +0x38 inside a gap
+// combatGroup, state, inventory, blackboard, behaviorController, attackerHandle, targetHandle, previousTargetHandle, unk34, startedCombat, unk36, unk37, combatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
 // CombatActorRef, CombatActorLock, CombatController, Actor: from the shared header CombatActorRef.h, labelled there
 #pragma once
 
 #include "CombatActorRef.h"
 #include "CombatInventoryItem.h"
 
+class CombatBehaviorController;
+class CombatBlackboard;
+class CombatInventory;
+class CombatState;
 class TESAmmo;
 class TESCombatStyle;
 
@@ -59,26 +64,26 @@ public:
 class CombatController_82d2c0
 {
 public:
-    std::uint8_t    unk00[0x38];  // 00
-    TESCombatStyle* combatStyle;  // 38
+    CombatGroup*              combatGroup;           // 00
+    CombatState*              state;                 // 08
+    CombatInventory*          inventory;             // 10
+    CombatBlackboard*         blackboard;            // 18
+    CombatBehaviorController* behaviorController;    // 20
+    ActorHandle               attackerHandle;        // 28
+    ActorHandle               targetHandle;          // 2C
+    ActorHandle               previousTargetHandle;  // 30
+    std::uint8_t              unk34;                 // 34
+    bool                      startedCombat;         // 35
+    std::uint8_t              unk36;                 // 36
+    std::uint8_t              unk37;                 // 37
+    TESCombatStyle*           combatStyle;           // 38
 };
 static_assert(offsetof(CombatController_82d2c0, combatStyle) == 0x38, "CombatController_82d2c0::combatStyle offset");
-
-struct CombatInventoryItemSlot
-{
-    BGSEquipSlot* equipSlot;  // 00
-    std::uint32_t slot;       // 08
-};
 
 class CombatInventoryItemMelee : public CombatInventoryItem
 {
 public:
     virtual float CalculateScore(CombatController* a_controller);  // 0C
-
-    TESForm*                item;       // 10
-    float                   itemScore;  // 18
-    std::uint32_t           unk1C;      // 1C
-    CombatInventoryItemSlot itemSlot;   // 20
 };
 static_assert(offsetof(CombatInventoryItemMelee, item) == 0x10, "CombatInventoryItemMelee::item offset");
 static_assert(offsetof(CombatInventoryItemMelee, itemSlot) == 0x20, "CombatInventoryItemMelee::itemSlot offset");
