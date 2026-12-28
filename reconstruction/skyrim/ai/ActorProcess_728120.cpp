@@ -40,6 +40,7 @@ void ActorProcess::AddPerkEntry(BGSPerkEntry* a_entry)
                     index = low;
                 }
             }
+            // NOTE: original: an index is always set here. The test is probably left from a search helper that can fail.
             if (index != BSTArrayBase::kNoIndex) {
                 entries.InsertAt(index, a_entry);
             }

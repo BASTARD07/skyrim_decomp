@@ -47,7 +47,7 @@ static_assert(sizeof(MountInteraction) == 0x38, "MountInteraction size");
 class Actor
 {
 public:
-    bool IsBeingRidden();                                                    // callee at 0x6be200
+    bool IsBeingRidden() const;                                              // callee at 0x6be200
     bool GetMountInteraction(BSTSmartPointer<RefrInteraction>& a_interaction);  // callee at 0x2e6710
     void Function686420(bool a_flag);                                        // callee at 0x686420
 

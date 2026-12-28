@@ -100,6 +100,6 @@ static_assert(offsetof(DamageNodeData, records) == 0x08, "DamageNodeData::record
 class Explosion
 {
 public:
-    // Records the damage node of the hit on the actor of the data, keeping the list at two places.
+    // Records the damage node of the hit on the actor of the data.
     void Function7e86d0(DamageNodeData* a_data, NiAVObject* a_hit, float a_time);  // compared: 0x7e86d0
 };

@@ -34,7 +34,8 @@ inline float RandomWindOffset(float a_direction, float a_range)
     return 0.0f;
 }
 
-// Blends the wind speed of the two weathers and, when it changed, picks a new wind direction.
+// Blends the wind speed of the two weathers and keeps the old wind when it changed. Picks a new wind direction when one
+// of the two low flags or the flag of the save system is set.
 void Sky::UpdateWind()
 {
     constexpr float kByteToUnit = 1.0f / 255.0f;

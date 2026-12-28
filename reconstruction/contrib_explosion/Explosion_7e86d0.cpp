@@ -9,8 +9,8 @@
 constexpr std::int32_t  kNoDamageNode = -1;
 constexpr std::uint32_t kDamageContext = 0x60;
 
-// Marks the damage node that the explosion hit on the actor of the data. The list keeps two records. When both are in
-// use, only a hit with a time before both is taken, and it replaces a record.
+// Marks the damage node that the explosion hit on the actor of the data. A hit is taken while fewer than two records
+// exist, or when its time comes before all of them. It replaces a record once two have been looked at, else it adds one.
 void Explosion::Function7e86d0(DamageNodeData* a_data, NiAVObject* a_hit, float a_time)
 {
     if (!a_data) {

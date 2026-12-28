@@ -9,6 +9,7 @@
 // BGSArtObjectCloneTask, BSLight, BGSLoadGameSubBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BGSLoadGameSubBuffer::Clear, FreeBlock, ActorMagicCaster::Function5c0a40, CasterNumbers20b4880, g_casterNumbers20b4880, RemoveCasterNumber5c3020, g_actor31df300: GUESS(low)
 // BGSLoadGameSubBuffer::buffer, Actor::IsPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SimpleAnimationGraphManagerHolder::animationGraphManager, SimpleAnimationGraphManagerHolder::loadingTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster: from MagicCaster_5d0240.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:95 (similar body: FreeBlock, found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
 #pragma once

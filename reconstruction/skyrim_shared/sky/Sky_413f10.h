@@ -4,6 +4,7 @@
 // Sky, TESWeather: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // currentWeather, lastWeather, windSpeed, windAngle, currentWeatherPct, Sky::Mode, Sky::Mode::kFull, mode, flags, data, windDirection, windDirectionRange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSRandom, BSRandom::Get, BSRandom::Next, a_generator: GUESS(low) STANDIN
+// RandomBetween, RandomWindOffset: GUESS(low)
 // GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadGame: STANDIN GUESS(low); only the flag word the update tests
 // IsSecondFlagSet, globalFlags, g_saveLoadGame3223e18, g_windSpeed20d6818, g_windAngle33d3d20, unk000, unk058, unk194, unk1C0, unk665, a_limit: GUESS(low)
