@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; the executable's run-time type information; sibling and community names through the merged pathing units and the included headers; the sibling function cited in the merged Pathing.h counts as read).
-// Code origin: declarations follow the peer skyrim_shared/pathfinding/Pathing_11bda50 (added in this PR).h and Pathing.h; offsets follow the CrashLogger layout
+// Code origin: declarations follow the peer skyrim_shared/pathfinding/Pathing_11bda50.h (added in this PR) and Pathing.h; offsets follow the CrashLogger layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPoint3::operator+ and NiPoint3::operator- follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), by way of the merged BSPathingLocation.h; NiPoint3::operator* has the same form as the one in that file; UnitCross has the body of the merged unit unmapped/support/NiPoint3_56f9e0.cpp; HasLineOfSight has the body of the one in the peer unit Pathing_11bda50 (added in this PR).h; the included headers name their own
+// Adapted bodies: NiPoint3::operator+ and NiPoint3::operator- follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), by way of the peer BSPathingLocation.h; NiPoint3::operator* has the same form as the one in that file; UnitCross has the body of the peer unit unmapped/support/NiPoint3_56f9e0.cpp; HasLineOfSight has the body of the one in the peer unit Pathing_11bda50.h (added in this PR); the included headers name their own
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_f_f2_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:71 (CheckCastSphere, a different function that also checks two side lines; read for the shape of HasLineOfSight and of the side points)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- and, on the next line, NiPoint3::operator+ (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -16,7 +16,7 @@
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h; BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 // NiPoint3, x, y, z, operator+, operator-, operator*, UnitCross, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kUnitizeEpsilon, a_scale, a_point, cross, length, inverse: GUESS(low); as in the merged unit unmapped/support/NiPoint3_56f9e0.h
-// g_unitZ20ced68, g_instance31ec8d8: GUESS(low); as in the merged units Pathing_11bda50.h and Pathing_11be520.h
+// g_unitZ20ced68, g_instance31ec8d8: GUESS(low); as in the peer and peer units Pathing_11bda50.h and Pathing_11be520.h
 // Function11bae60, Function11bb220, HasLineOfSight, kPathingMemContext, unk0C, unk2C: GUESS(low)
 // a_from, a_to, a_radius, a_locationOut, a_sightFilter, a_centerFilter, a_sideFilter, a_location, a_source, context: GUESS(low)
 #pragma once

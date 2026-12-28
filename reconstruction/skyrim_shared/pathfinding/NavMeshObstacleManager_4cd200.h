@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling sources through the included headers and merged units; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
-// Code origin: declarations; the lookup and the entry removal follow the merged units named under Adapted bodies; names as labelled below
+// Code origin: declarations; the lookup and the entry removal follow the repository and peer units named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FindEntry from the merged skyrim_shared/pathfinding/NavMeshObstacleManager_4cade0.h; RemoveKey from the peer skyrim_shared/pathfinding/NavMeshObstacleManager_4ceea0.h (added in this PR), which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957
