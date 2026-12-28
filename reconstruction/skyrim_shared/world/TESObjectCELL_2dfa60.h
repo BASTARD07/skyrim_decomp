@@ -11,8 +11,11 @@
 // TESObjectCELL, cellFlags, worldSpace, IsInteriorCell, kIsInteriorCell, GetbhkWorld, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // IsSkyCell, GetWorldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function2c4b80, a_point: GUESS(low); as in the merged unit unmapped/support/Obj2c4b80.h
-// kSkyCellBit, unk30, unk42: GUESS(low)
+// TESObjectCELL::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_size, kSkyCellBit, unk30, unk42, unk130, AttachReference, Function2bb150, RemoveReference, a_reference, a_arg2, a_value: GUESS(low)
+// CreateCellData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/world/TESWorldSpace_311640.h
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// TESObjectREFR: from skyrim_shared/forms/TESForm_180a90.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -30,6 +33,15 @@ public:
     static constexpr std::uint32_t kSkyCellBit = 13;
     static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
 
+    TESObjectCELL();  // callee at 0x2b7ce0
+
+    static void* operator new(std::size_t a_size);  // defined in the header of the unit that uses it
+
+    void AttachReference(TESObjectREFR* a_reference, bool a_arg2);  // callee at 0x2d6f80
+    void CreateCellData();                                         // callee at 0x2bbc80
+    void Function2bb150(bool a_value);                             // callee at 0x2bb150
+    void RemoveReference(TESObjectREFR* a_reference);              // callee at 0x2bfe20
+
     bhkWorld* GetbhkWorld() const;                        // callee at 0x2be9b0
     bool      Function2c4b80(const NiPoint3& a_point) const;  // callee at 0x2c4b80
 
@@ -46,6 +58,8 @@ public:
     std::uint16_t  cellFlags;    // 040
     std::uint8_t   unk42[0xE6];  // 042
     TESWorldSpace* worldSpace;   // 128
+    std::uint64_t  unk130[3];    // 130
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
+static_assert(sizeof(TESObjectCELL) == 0x148, "TESObjectCELL size");
