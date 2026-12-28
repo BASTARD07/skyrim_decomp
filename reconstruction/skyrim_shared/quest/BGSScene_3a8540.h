@@ -124,7 +124,7 @@ public:
     std::uint8_t  unkA0[0x58];     // 0A0
     AIProcess*    currentProcess;  // 0F8
     std::uint8_t  unk100[0x180];   // 100
-    volatile long lock280;         // 280; volatile: other threads change it
+    volatile long lock280;         // volatile: the interlocked intrinsics the target uses take a volatile long
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, lock280) == 0x280, "Actor::lock280 offset");
