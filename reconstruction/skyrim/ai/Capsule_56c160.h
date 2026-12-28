@@ -9,11 +9,10 @@
 #pragma once
 
 #include "Sphere_56ba40.h"
+#include "SweptShape_56b580.h"
 
 namespace CombatMathUtilities
 {
-class Capsule;
-
 // Overlap test of two shapes that stand still.
 template <class Shape1, class Shape2>
 bool CheckIntersection(const Shape1& a_shape1, const Shape2& a_shape2);

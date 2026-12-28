@@ -2,6 +2,7 @@
 // Code origin: explicit instantiation of the node-naming template in reconstruction/skyrim/ai/combat/CombatBehaviorTreeBlock_8809c0.h.
 // SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorTreeBlock: EXE_RTTI STANDIN
+// BlockAttackerChance, BlockPairChance, a_name, a_chance, a_node: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
