@@ -116,6 +116,11 @@
 // AIProcess::ClearTarget, AIProcess::hourLastProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::LockPackage, AIProcess::EndAlarm, AIProcess::IsDueForUpdate: GUESS(low)
 // AIProcess::unk4C: GUESS(low); purpose unknown
+// AIProcess::IsGreetingPlayer: CRASHLOGGER_PDB(59818@2026.10.24); there a member of ActorProcess
+// AIProcess::SetGreetingPlayer: GUESS(low); the name of the merged skyrim/ai/ActorProcess_6f5120.h
+// AIProcess::ProcessGreet, DIALOGUE_SUBTYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim/ai/AIProcess_6f4820.h takes the part as DIALOGUE_DATA::Subtype
+// DIALOGUE_TYPE, BGSDialogueBranch, Actor::StopMoving: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_subtype, a_branch, a_forceSubtitle, a_stop, a_queue, a_sayCallback, a_delta: GUESS(low)
 // BSTObjectSet, BSTObjectSet::Entry::value, BSTObjectSet::Iterator, BSTObjectSet::Iterator::SkipEmpty, BSTObjectSet::Iterator::operator*, BSTObjectSet::Iterator::operator++, BSTObjectSet::Iterator::operator!=, BSTObjectSet::Iterator::entry, BSTObjectSet::Iterator::end, BSTObjectSet::Begin, BSTObjectSet::End, BSTObjectSet::ForEach, BSTObjectSet::capacity, BSTObjectSet::entries: GUESS(low)
 // BSTObjectSet::Entry, BSTObjectSet::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTObjectSet::unk00, BSTObjectSet::unk08, BSTObjectSet::unk28: GUESS(low); purpose unknown
@@ -168,6 +173,12 @@ class RefrInteraction;
 class NiAVObject;
 class TESFaction;
 class TESObjectCELL;
+class BGSDialogueBranch;
+
+// Kinds of dialogue and their parts; a unit that names their values lists them.
+enum class DIALOGUE_TYPE : std::uint32_t;
+enum class DIALOGUE_SUBTYPE : std::uint32_t;
+
 enum class ForEachResult : std::uint32_t
 {
     kStop = 0,
@@ -895,6 +906,13 @@ public:
     void            SetCrimeReaction(Crime* a_crime);            // callee at 0x701320
     void            SetSkippedLastUpdate(bool a_skipped);      // callee at 0x7025e0
 
+    bool            IsGreetingPlayer() const;                  // callee at 0x6f5250
+    void            SetGreetingPlayer(bool a_set);             // callee at 0x6f5270
+
+    // Lets the actor say a line of the given kind to the target; callee at 0x6f45c0.
+    bool ProcessGreet(Actor* a_actor, DIALOGUE_TYPE a_type, DIALOGUE_SUBTYPE a_subtype, TESObjectREFR* a_target, BGSDialogueBranch* a_branch,
+                      bool a_forceSubtitle, bool a_stop, bool a_queue, bool a_sayCallback);
+
     // Whether three tenths of an hour of real time went by since the last turn; a clock that was set back counts too.
     bool IsDueForUpdate(float a_hour) const;
 
@@ -1188,6 +1206,7 @@ public:
     ObjectRefHandle               GetCurrentTarget();                                     // callee at 0x67f470
     void                          Function69fea0(Actor* a_target, float a_radius);        // callee at 0x69fea0
     void                          StopMovement();                                       // callee at 0x6a61f0
+    void                          StopMoving(float a_delta);                            // callee at 0x6a6050
     std::int32_t                  Function6790a0();                                       // callee at 0x6790a0
     void                          Function687080(bool a_arg);                             // callee at 0x687080
     std::int32_t                  GetDetectionCalculatedValue(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2520
