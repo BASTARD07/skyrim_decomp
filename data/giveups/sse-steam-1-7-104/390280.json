@@ -9,7 +9,7 @@
         "about fifteen spellings of the extra parts case",
         "ten random case orders"
       ],
-      "still_differs": "the case that adds an extra part stores one more four-byte value on the stack than the draft does, which moves the rest",
+      "still_differs": "the case that adds an extra part keeps one more local number than the draft does",
       "suspected_cause": "The list insert probably keeps one more local value, such as a size or an index.",
       "best_similarity": 73.4,
       "similarity_basis": "aligned matching bytes (unverified)",

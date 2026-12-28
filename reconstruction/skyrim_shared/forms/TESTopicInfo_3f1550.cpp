@@ -109,7 +109,7 @@ bool TESTopicInfo::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
-            TESNPC* speaker;
+            TESNPC* speaker = nullptr;
             FormIDStorage::Store(speaker, formID);
             SetSpeaker(speaker);
             break;
@@ -144,7 +144,7 @@ bool TESTopicInfo::Load(TESFile* a_mod)
                 ByteOrder::Swap(formID);
             }
             if (read) {
-                BGSSoundOutput* output;
+                BGSSoundOutput* output = nullptr;
                 FormIDStorage::Store(output, formID);
                 SetSoundOutput(output);
             }
@@ -157,7 +157,7 @@ bool TESTopicInfo::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
-            TESTopicInfo* info;
+            TESTopicInfo* info = nullptr;
             FormIDStorage::Store(info, formID);
             AddLinkedInfo(info);
             break;
@@ -169,7 +169,7 @@ bool TESTopicInfo::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
-            TESTopic* topic;
+            TESTopic* topic = nullptr;
             FormIDStorage::Store(topic, formID);
             SetWalkAwayTopic(topic);
             break;

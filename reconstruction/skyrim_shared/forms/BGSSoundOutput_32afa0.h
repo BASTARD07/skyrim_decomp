@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/audio/BGSSoundOutput_32b910.h; the pinned image listing).
 // Code origin: declarations and small inline members
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSSoundOutput, InitItemImpl, ClearData, Load, data, type, attenuation, speakerOutputs, DynamicAttenuationCharacteristics, GetMaxDistance, GetMinDistance, GetCurveValue, minDistance, maxDistance, curve, SpeakerArrays, Channel, l, r, c, lfe, rl, rr, bl, br, channels, BSISoundOutputModel, BSIAttenuationCharacteristics, DoGetUsesHRTF, DoGetHasSpeakerBias, DoGetSpeakerBias, DoGetAttenuatesWithDistance, DoGetAudibility, DoGetSupportedInputChannels, DoGetAttenuation, DoGetReverbSendLevel, DoGetSupportsMonitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kDefaultOutputSettings, CopyValues, a_from, a_size, a_idx, a_distance, a_arg1, a_arg2, a_arg3, kCurveSize: GUESS(low)
+// OutputSettings, values, kDefaultOutputSettings: GUESS(low); declared as in the merged skyrim_shared/audio/BGSSoundOutput_32b910.h, which cannot be included here because it has a smaller view of BGSSoundOutput
+// CopyValues, a_from, a_size, a_idx, a_distance, a_arg1, a_arg2, a_arg3, kCurveSize: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -48,9 +49,13 @@ public:
     virtual bool                                 DoGetSupportsMonitor(std::uint32_t a_arg1) const = 0;                           // 09
 };
 
-// The shares a speaker array starts with: three rows of eight bytes. The merged audio/BGSSoundOutput_32b910.h declares the
-// same data as six numbers.
-extern const std::uint8_t kDefaultOutputSettings[0x18];
+// The shares a speaker array starts with, kept as six numbers.
+struct OutputSettings
+{
+    std::uint32_t values[6];
+};
+
+extern const OutputSettings kDefaultOutputSettings;
 
 class BGSSoundOutput :
     public TESForm,             // 00
@@ -103,7 +108,7 @@ public:
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         // Starts with the default shares.
-        SpeakerArrays() { memcpy_s(channels, sizeof(channels), kDefaultOutputSettings, sizeof(channels)); }  // callee at 0x32b910
+        SpeakerArrays() { memcpy_s(channels, sizeof(channels), &kDefaultOutputSettings, sizeof(channels)); }  // callee at 0x32b910
 
         Channel channels[3];  // 00
     };

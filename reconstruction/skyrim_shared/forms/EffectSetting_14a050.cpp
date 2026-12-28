@@ -118,7 +118,7 @@ bool EffectSetting::Load(TESFile* a_mod)
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(formID);
             }
-            // NOTE: the bytes are turned around a second time here, as in the image.
+            // NOTE: this turns the id back; presumably reading an id already turns it around, and the loader does so once more.
             if (a_mod->isBigEndian) {
                 ByteOrder::Swap(formID);
             }

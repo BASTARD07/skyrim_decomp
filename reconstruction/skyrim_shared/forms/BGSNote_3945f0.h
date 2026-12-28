@@ -6,7 +6,7 @@
 // BGSNote, InitializeData, ClearData, Load, LoadGame, Revert, InitItemImpl, Activate, a_buf, TESTopic, TESActorBase, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetNoteType, NOTE_TYPE, aeVal, cType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NoteText, NotePicture: STANDIN GUESS(low); TESDescription and TESTexture with their constructors, which the shared declarations leave out
-// TESTexture::IsTextureChunk, a_chunkID: GUESS(low)
+// NotePicture::IsTextureChunk, a_chunkID: GUESS(low)
 // kSound, kText, kPicture, kVoice, sound, text, picture, topic, speaker, quests, unkB1, SetSound, SetTopic, SetSpeaker, LoadPicture, LoadText, a_mod, a_sound, a_topic, a_speaker, a_size: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/magic/EffectSetting_14a630.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers, bshavok/bhkSerializable_10828c0.h and skyrim_shared/magic/EffectSetting_14a630.h; the pinned image listing).
 // Code origin: declarations and small inline members
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none

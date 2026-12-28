@@ -11,7 +11,7 @@
         "the reactions case as an inlined function, as a member and with other scopes",
         "other reader, list and allocation helpers"
       ],
-      "still_differs": "in the case that reads a reaction, the address of the memory context is formed with its two parts in the other order; everything else is the same",
+      "still_differs": "a detail of how the memory context is reached in the case that reads a reaction; everything else is the same",
       "suspected_cause": "Something in how the case is written decides the order of the two parts; it was not found.",
       "best_similarity": 99.6,
       "similarity_basis": "aligned matching bytes (unverified)",
