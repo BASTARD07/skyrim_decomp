@@ -36,8 +36,8 @@ public:
         return static_cast<hkAabbTreeNodePool_1137d80&>(a_manager);
     }
 
-    // The node with this number. Callees at 0x1135e50 and 0x1135e90, one for each node size; both are compared in
-    // skyrim_shared/pathfinding, Unlock1135e50.cpp and Unlock1135e90.cpp.
+    // The node with this number. Callees at 0x1135e50 and 0x1135e90, one for each node size; each has a compared
+    // unit of its own in skyrim_shared/pathfinding, named after that address.
     Node* GetNode(std::int32_t a_index);
 
     // Makes room for a_count nodes, builds the new ones and puts their numbers on the free list. The nodes may move, so a pointer to one of
