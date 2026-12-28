@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// 32 bytes that are copied together. guess: eight values of four bytes; only the size shows.
+// A block that is copied as one. guess: eight 32-bit values; only its extent shows.
 struct Values_1187220
 {
     std::uint32_t unk00;  // 00

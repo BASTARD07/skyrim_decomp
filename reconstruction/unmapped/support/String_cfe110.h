@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::String_cfe110::AssignString, DataDesc, AddRef, Release, GetHeapType, GetData, SetData, GetHeap, AllocData, HeapType, HT_Global, HT_Local, HT_Dynamic, HT_Mask, Size, RefCount, Data, pData, HeapTypeBits, pHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // Scaleform, String_cfe110, MemoryHeap_cfe110, g_globalHeap_cfe110, g_emptyStringData_cfe110: GUESS(low); replaces a Scaleform string buffer with a copy of a UTF-8 text range
-// InitStruct, InitString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in src/f4global/f4g_142081630.cpp:446
-// a_source, a_dest, a_size, size: GUESS(low)
+// InitStruct, InitString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the form of src/f4global/f4g_142081630.cpp:446
+// a_source, a_dest, a_size, size, src: GUESS(low)
 // flags, thisPtr, pdesc, putf8str, pheap, lengthIsSize, dst, poldData, pnewData: GUESS(low)
 #pragma once
 
