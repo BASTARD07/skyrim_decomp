@@ -67,26 +67,6 @@ public:
     std::uint32_t Function2fec00(std::uint64_t a_size);
     bool Function148e6d0(const BSScript::IVMSaveLoadInterface& a_context);
 
-    template <class T>
-    __forceinline std::uint32_t WriteValue(T a_value)
-    {
-        if (swapBytes) {
-            ByteOrder::Swap(a_value);
-        }
-        std::uint32_t status;
-        if (bWriteToBuffer && buffer) {
-            status = Function2fec00(sizeof(a_value));
-            if (status == 0) {
-                WriteBuffer* const to = buffer;
-                std::memcpy(to->head, &a_value, sizeof(a_value));
-                to->head += sizeof(a_value);
-            }
-        } else {
-            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(a_value)), &a_value));
-        }
-        return status;
-    }
-
 private:
     // FlushBuffer: GUESS(low); name invented for the flush step the caller performs inline
     std::uint32_t FlushBuffer(std::uintptr_t a_tail, std::uintptr_t a_head)
