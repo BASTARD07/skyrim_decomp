@@ -11,6 +11,7 @@
 
 #include "bshavok/VectorLength.h"
 #include "bshavok/hkMotionState_b4f6a0.h"
+#include "bshavok/hkpCdBody_b3fce0.h"
 
 extern const __m128 g_vectorOne;  // external: 0x183dd50; four times 1.0
 
@@ -23,6 +24,7 @@ inline void Interpolate(hkVector4& a_out, const __m128& a_from, const __m128& a_
     a_out.quad = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(g_vectorOne, fraction), a_from), _mm_mul_ps(a_to, fraction));  // all four lanes at once
 }
 
+// Takes the second vector away from the first one.
 inline void Subtract(hkVector4& a_vector, const hkVector4& a_other)
 {
     a_vector.quad = _mm_sub_ps(a_vector.quad, a_other.quad);  // all four lanes at once
