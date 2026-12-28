@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f442f88bd46749fbf072744e2431c941ab8d26310067267c42b85fd4593ff888",
+        "object_sha256": "a04b4d478ffe85481df2f5b463b844d9fc8776bba05b2840b573ea80b6d12b82",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/ArrayAllocatorFunctorLayout.h",
@@ -47,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b41e49f0f0578e0176d6d0cc45d24e0d5a39580",
+    "base_sha": "be3dbd5c9c93ccfe6e9d48d03e0d1be144a83090",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "aa34954e035e4067382b55b40f5b07e025c1568c",
+    "head_sha": "023c5fb4745f3dfb4006af0c2994cdb83a4a9192",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52142457201,
+    "run_id": 52206852723,
     "rva": "0x5f9ac0",
     "schema": 2,
-    "source_sha256": "db46f29f9cce4c6def8167fe6e614001543ba4e66105820449dd8dcd83e3b097",
+    "source_sha256": "bfc0e8744dae088663f4b65a60bb837a29e7c606204b5ab807b03fa0d91d8490",
     "status": "pass",
     "symbols": [
       "?Function5f9ac0@@YAXAEAVBNETRequester@@IAEBURequest@1@AEBV?$CopiedList_5fa200@VBSUserContentCollection@BSPlatform@@@@@Z"
@@ -110,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "e0170a7e79cb06143ef9c1bb4b968d648af551fc924edadf6acf727d7f5bb0fd",
           "code_sections": 2,
-          "object_sha256": "f442f88bd46749fbf072744e2431c941ab8d26310067267c42b85fd4593ff888"
+          "object_sha256": "a04b4d478ffe85481df2f5b463b844d9fc8776bba05b2840b573ea80b6d12b82"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_5f9ac0.cpp",
-          "source_revision": "db46f29f9cce4c6def8167fe6e614001543ba4e66105820449dd8dcd83e3b097"
+          "source_revision": "bfc0e8744dae088663f4b65a60bb837a29e7c606204b5ab807b03fa0d91d8490"
         },
         "symbol_map_sha256": "7b616db2c7a2b41c1d66e23b0f6284e58b56ef9f0d64c9a08c0b0c63db9b7c6f",
         "target": {
@@ -199,7 +199,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_5f9ac0.cpp",
-    "digest": "db46f29f9cce4c6def8167fe6e614001543ba4e66105820449dd8dcd83e3b097",
+    "digest": "bfc0e8744dae088663f4b65a60bb837a29e7c606204b5ab807b03fa0d91d8490",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/ArrayAllocatorFunctorLayout.h",

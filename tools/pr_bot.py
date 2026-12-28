@@ -7011,7 +7011,10 @@ class Bot:
                 tried = pool.map(attempt, (retry for *_, retry in retries))
                 for (task, info, fn, rva, report_path, retry), done in zip(retries, tried):
                     if done.returncode not in COMPARE_EXITS:
-                        raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})',
+                        lines = tool_error_lines(done.stderr, done.stdout)
+                        raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name}): '
+                                          f'{" | ".join(lines)[:TOOL_ERROR_LIMIT] if lines else "no error text"}',
+                                          public=f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})',
                                           error=self.publishable_error(done.stderr, done.stdout))
                     if done.returncode:
                         shutil.rmtree(retry)
@@ -7041,7 +7044,10 @@ class Bot:
                 tried = pool.map(attempt, (retry for *_, retry in helpers))
                 for (task, info, fn, rva, report_path, retry), done in zip(helpers, tried):
                     if done.returncode not in COMPARE_EXITS:
-                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
+                        lines = tool_error_lines(done.stderr, done.stdout)
+                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name}): '
+                                          f'{" | ".join(lines)[:TOOL_ERROR_LIMIT] if lines else "no error text"}',
+                                          public=f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
                                           error=self.publishable_error(done.stderr, done.stdout))
                     try:
                         report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
