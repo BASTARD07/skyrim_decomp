@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe90e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Release split into Find and Reprioritize helpers",
+        "pointer, reference and by value key parameters",
+        "item reference with the priority written back",
+        "key locals at function scope and late",
+        "handle reference local and else if form"
+      ],
+      "still_differs": "The target stores the key pointer in its home slot at entry and reads the current handle first; the candidate stores it only on the queue path, and the unwind coverage check fails.",
+      "suspected_cause": "A home slot reservation from how the key is passed by reference, plus register scheduling.",
+      "best_similarity": 88.92,
+      "similarity_basis": "similar bytes of the best align 329/370",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/be90e0.cpp"
+      }
+    }
+  ]
+}
