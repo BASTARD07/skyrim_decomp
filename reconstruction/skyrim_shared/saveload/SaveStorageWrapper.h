@@ -18,7 +18,8 @@ struct WriteBuffer
 };
 static_assert(sizeof(WriteBuffer) == 0x18, "WriteBuffer size");
 
-class BSStorage
+// imported class: the observed base vtable entries are import slots
+class __declspec(dllimport) BSStorage
 {
 public:
     virtual ~BSStorage();
@@ -26,8 +27,7 @@ public:
     virtual std::uint32_t GetPosition() const;
     virtual int Seek();
     virtual int Read();
-    // imported: the observed call goes through the import slot for this method
-    __declspec(dllimport) virtual int Write(int a_numBytes, void* a_bytes);
+    virtual int Write(int a_numBytes, void* a_bytes);
 
     std::uint32_t refCount;        // 08
     bool          swapBytes;       // 0C
