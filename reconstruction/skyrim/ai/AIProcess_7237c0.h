@@ -32,7 +32,7 @@
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::UpdateMovementDirection, ActorState::Function11d5f80, a_direction, a_flag, FixedStrings::unk4A0: GUESS(low)
 // FixedStrings::movementDirection, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorState::IsFlying: GUESS(medium); the public Fallout 4 sibling has an Actor function of that name
+// ActorState::IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body was written from the listing
 // IAnimationGraphManagerHolder::SetGraphVariable: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
