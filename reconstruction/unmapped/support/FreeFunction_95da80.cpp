@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; FO4 PDB name Instance through bscore/MemoryManager.h, labelled there; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
-// Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h), which is an original reconstruction from the pinned image listing; everything else is one too. No text of CommonLibSSE-NG stands in this file.
+// Code origin: original reconstruction from the pinned image listing, on the declarations of the included headers, which carry their own labels and licence lines; String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h), itself an original reconstruction from the listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x95da80 ShowLoadingNetwork_95da80
@@ -14,7 +14,7 @@ void ShowLoadingNetwork_95da80()
 {
     if (!g_messageBox3258218) {
         g_messageBox3258218 = new MessageBoxData_5b5470();
-        // literal: OBSERVED; length folded. A key of the interface's translation files. The assignment calls String_5b5470::Set, defined in FreeFunction_95da80.h, which takes the length of the text; with extern const char the length is not known here and the code does not match.
+        // literal: OBSERVED; length folded. A key of the interface's translation files. The assignment calls String_5b5470::Set, defined in FreeFunction_95da80.h, which takes the length of the text. The extern const char form was tried and did not match: the length is then counted when the game runs.
         g_messageBox3258218->bodyText = "$LoadingNetwork";
         g_messageBox3258218->buttons.Add(g_button20abcc0);
         g_messageBox3258218->unk38 = 0x19;
@@ -29,7 +29,7 @@ void ShowModsNotMounted_95dd00()
 {
     if (!g_messageBox3258218) {
         g_messageBox3258218 = new MessageBoxData_5b5470();
-        // literal: OBSERVED; length folded. A key of the interface's translation files. The assignment calls String_5b5470::Set, defined in FreeFunction_95da80.h, which takes the length of the text; with extern const char the length is not known here and the code does not match.
+        // literal: OBSERVED; length folded. A key of the interface's translation files. The assignment calls String_5b5470::Set, defined in FreeFunction_95da80.h, which takes the length of the text. The extern const char form was tried and did not match: the length is then counted when the game runs.
         g_messageBox3258218->bodyText = "$ModsNotMounted";
         g_messageBox3258218->buttons.Add(g_button20abcc0);
         g_messageBox3258218->unk38 = 0x19;
