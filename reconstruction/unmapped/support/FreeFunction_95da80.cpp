@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and FO4 PDB name through bscore/MemoryManager.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and FO4 PDB name through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -8,7 +8,7 @@
 // CI hash: 0x95da80 ?ShowLoadingNetwork_95da80@@YAXXZ
 // CI hash: 0x95dd00 ?ShowModsNotMounted_95dd00@@YAXXZ
 // CI hash: 0x6064d0 ?ShowWaitingForData_6064d0@@YAXXZ
-// Adapted bodies: none.
+// Adapted bodies: String_5b5470::Set, from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h).
 #include "FreeFunction_95da80.h"
 
 // Shows the box for the network that is still loading, unless a box is up.

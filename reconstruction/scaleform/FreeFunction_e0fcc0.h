@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:174 and :371 (the two filters, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:174
-// Scaleform, Render, ResizeImageRow, ImageFilterLut, ImageFilterConstants and its enumerators: from FreeFunction_e106a0.h, labelled there
-// PixelFilterRGB24, PixelFilterRGB24toRGBA32, CopySrcPixel, Filter, SourceBytes, TargetBytes, output, input, table, phase, tapCount, total, factor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Scaleform, Render, ImageFilterLut, ImageFilterConstants, GetDiameter, GetStart, GetWeightArray, ImgFilterScale, ImgFilterShift, ImgMaxFilterRadius, ImgSubpixelMask, ImgSubpixelScale, ImgSubpixelShift, PixelFilter, column, dstInc, dstWidth, filter, first, lut, pDst, pSrc, position, sourceColumn, srcCoordX, srcWidth, tap, taps, tmpSrc, windowStart: from FreeFunction_e106a0.h, labelled there
+// ResizeImageRow, PixelFilterRGB24, PixelFilterRGB24toRGBA32, CopySrcPixel, Filter, SourceBytes, TargetBytes, output, input, table, phase, tapCount, total, factor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: PixelFilterRGB24::CopySrcPixel, PixelFilterRGB24::Filter, PixelFilterRGB24toRGBA32::CopySrcPixel and PixelFilterRGB24toRGBA32::Filter, from src/f4staging/f4blk_142420000_c_gs.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
 
@@ -129,5 +129,11 @@ struct PixelFilterRGB24toRGBA32
         output[3] = 255;
     }
 };
+
+// The two instances; the source file makes them.
+extern template void ResizeImageRow(unsigned char*, unsigned int, int, const unsigned char*, unsigned int, const int*,
+    const PixelFilterRGB24&, const ImageFilterLut&);  // 0xe0fcc0
+extern template void ResizeImageRow(unsigned char*, unsigned int, int, const unsigned char*, unsigned int, const int*,
+    const PixelFilterRGB24toRGBA32&, const ImageFilterLut&);  // 0xe101b0
 }  // namespace Render
 }  // namespace Scaleform

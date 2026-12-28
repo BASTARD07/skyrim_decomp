@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and FO4 PDB name through bscore/MemoryManager.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and FO4 PDB name through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
 // Code origin: original reconstruction from the pinned image listing; String_5b5470::Set follows the merged String_610d20::Set in FreeFunction_610d20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: String_5b5470::Set, from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h).
 // BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback, doDownloads, waitingCallback: EXE_RTTI
-// String_5b5470, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470: from FreeFunction_5b5470.h, labelled there
-// MemoryManager: from bscore/MemoryManager.h, labelled there; Function10c1d0, Function10c240: from FreeFunction_10c1d0.h and FreeFunction_10c240.h, labelled there
+// String_5b5470, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, capacity, data, size, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
+// MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
+// Function10c1d0: from unmapped/support/FreeFunction_10c1d0.h, labelled there
+// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 // g_messageBox3258218, g_messageBox32207b0, g_button20abcc0: GUESS(low); named after the addresses
 // FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, ShowWaitingForData_6064d0: GUESS(low)
 // a_block, a_length, a_size, a_out, a_text, a_maxLen, count, limit, needed, room, oldData, oldCapacity, current: GUESS(low); parameters and locals
@@ -38,7 +40,7 @@ inline std::uint32_t AllocateText_95da80(std::uint32_t a_size, char*& a_out)
 }
 
 // Copies a text, or its first a_maxLen characters when that is not zero, and takes a larger block when the old one is
-// too small. Returns whether the string holds any character. FreeFunction_5b5470.h declares it.
+// too small. Returns whether the string holds any character.
 inline bool String_5b5470::Set(const char* a_text, std::uint32_t a_maxLen)  // 0x10d710
 {
     std::uint32_t count = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;
