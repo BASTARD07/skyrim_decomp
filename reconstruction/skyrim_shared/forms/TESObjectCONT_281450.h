@@ -85,7 +85,7 @@ public:
     void HandleClose(TESObjectREFR* a_target, TESObjectREFR* a_activator) override;  // 02 of BGSOpenCloseForm
 
     // Makes the array for the given number of items, all empty; an array that is there already stays.
-    // forceinline: the original has it expanded in the loader.
+    // hot path: a part of the reader below, which the engine inlines in the loaders of containers and recipes
     __forceinline void AllocateNewContainerArray(std::uint32_t a_count)
     {
         if (a_count != 0 && !containerObjects) {
@@ -96,7 +96,7 @@ public:
     }
 
     // Reads one record of a container: the number of its items, one item, or the owner data of the item read last.
-    // forceinline: as in the cited sibling; the original has it expanded in the loader.
+    // hot path: runs for every item record in the data files; the engine inlines it in the loaders of containers and recipes
     __forceinline void LoadContainerChunk(TESFile* a_file)
     {
         AutoMemContext context(kContainerMemoryContext);

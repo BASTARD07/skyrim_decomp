@@ -91,7 +91,7 @@ public:
     LEVELED_OBJECT* AddEntry(std::uint16_t a_level, std::uint16_t a_count, TESForm* a_form, ContainerItemExtra* a_extra);  // callee at 0x1e8a60
 
     // Makes the list of empty entries, once.
-    // forceinline: the original has it expanded in the loaders of both leveled lists.
+    // hot path: a part of reading a leveled list, which the engine inlines in the loader of each kind of list
     __forceinline void ReserveEntries(std::uint8_t a_count)
     {
         if (!entries) {

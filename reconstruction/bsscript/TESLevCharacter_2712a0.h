@@ -30,7 +30,7 @@ public:
     bool GetCanContainFormsOfType(FormType a_type) const override;  // 07 of TESLeveledList
 
     // Reads one record of the leveled list: the number of its entries, one entry, or the owner data of the entry read last.
-    // forceinline: the original has it expanded in the loader.
+    // hot path: runs for every entry of a leveled list in the data files; the engine inlines it in the loader of each kind of list
     __forceinline void LoadLeveledListChunk(TESFile* a_file)
     {
         switch (a_file->GetCurrentSubRecordType()) {
