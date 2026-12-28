@@ -1,8 +1,8 @@
-// Source exposure: mixed (the public FNV sibling decompilation; CrashLogger PDB names; community declarations through the included header; the pinned image listing).
+// Source exposure: mixed (the public FNV sibling decompilation; a name from the 2013 symbol map of this game; CrashLogger PDB names; community declarations through the included header; the pinned image listing).
 // Code origin: written from the pinned image listing with the cited sibling body at hand; the steps agree.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes.cpp:1544
-// TES::AddToExteriorBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TES::AddToExteriorBuffer: SYMBOLS(tesv-2013-map); the cited sibling body has another name
 // TESDataHandler::UnloadCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_dataHandler219ded8, a_cell: GUESS(low)
 // TESDataHandler: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only what is used here is declared

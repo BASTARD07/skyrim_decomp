@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSStoryEventManager, BGSStoryEvent, BGSStoryEvent::id, BGSStoryEvent::index, BGSStoryEvent::members, events, eventArrayLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of this class use another BSTArray
-// BGSStoryEventManager::unk00, a_index, a_eventData, a_place, place, result, context, StoryEventArray::GetEvent, Function532a60, StoryEventArray, StoryEventArray::AddEvent, StoryEventArray::ConstructItems, a_first, a_count, item, kStoryEventContext: GUESS(low)
+// a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStoryEventManager::unk00, a_eventData, a_place, place, result, context, StoryEventArray::GetEvent, Function532a60, StoryEventArray, StoryEventArray::AddEvent, StoryEventArray::ConstructItems, a_first, a_count, item, kStoryEventContext: GUESS(low)
 // BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, SpinLock6437f0, AutoMemContext: from the included headers, labelled there
 #pragma once
 

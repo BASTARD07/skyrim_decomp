@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; a name from the public FNV sibling decompilation; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; a name from the 2013 symbol map of this game; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, TESObjectCELL: EXE_RTTI
@@ -7,7 +7,7 @@
 // TES::PromoteBufferedCellsNearQueuedGrid, g_exteriorBufferSize2077768, g_gridsToLoad2079eb0, cellX, cellY, slot, half, insertAt, cell, offsetX, offsetY, unk000: GUESS(low)
 // cellState, kAttached, a_cell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kAttaching, IsVisible, unk00: GUESS(low)
-// TES::AddToExteriorBuffer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TES::AddToExteriorBuffer: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include <cstddef>

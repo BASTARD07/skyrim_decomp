@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess::Function701cf0, ActorProcess::Function6f2c20: GUESS(low); declared in ActorProcess_6f1190.h
-// Actor, Actor::actorState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the state is a base class in the image
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the state is a base class in the image
 // WEAPON_STATE, kDrawn, Actor::IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::unk00, HasEquipmentChanged, a_process, a_always, changed, leftType, rightType, guard: GUESS(low)
+// Actor::actorState, Actor::unk00, HasEquipmentChanged, a_process, a_always, changed, leftType, rightType, guard: GUESS(low)
 // ActorState: from skyrim_shared/actors/ActorState_6e1460.h, labelled there
 #pragma once
 

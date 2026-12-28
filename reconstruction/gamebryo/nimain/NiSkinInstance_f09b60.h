@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_e_f4.cpp:102
 // NiSkinInstance: EXE_RTTI STANDIN; declared again because the merged gamebryo/nimain/NiSkinInstance_f09600.h brings another NiAVObject than the bone reference header
-// NiSkinInstance::GetFlattenedBoneReference, auiBone, arOutBoneRef, found, bone, worldTransform, previous, current: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger calls the function BSDismemberSkinInstance::sub_140C7E030, but it reads members of NiSkinInstance only
+// NiSkinInstance::GetFlattenedBoneReference, auiBone, arOutBoneRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger calls the function BSDismemberSkinInstance::sub_140C7E030, but it reads members of NiSkinInstance only
+// found, bone, worldTransform, previous, current: GUESS(low)
 // skinData, skinPartition, rootParent, bones, boneWorldTransforms, NiSkinData, NiSkinPartition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFlattenedBoneRef, FindBoneByTransformVisitor, BSVisit, NiAVObject, NiObject, NiPointer, NiTransform: from the included headers, labelled there
 #pragma once

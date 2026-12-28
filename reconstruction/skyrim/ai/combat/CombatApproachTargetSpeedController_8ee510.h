@@ -6,7 +6,8 @@
 // CombatApproachTargetSpeedController, CombatPathSpeedController, CombatObject: EXE_RTTI; the class table of the image has the compared function in slot 04
 // CombatApproachTargetSpeedController::LoadGame, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name CombatObject declares for this slot
 // BSHandleRefObject, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSHandleRefObject::refCount, kRefCountMask, ActorHandle::handle: GUESS(low)
+// BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::refCount, ActorHandle::handle: GUESS(low)
 // targetHandle, unk14, unk18, unk1C, unk20, timer, unk2C, formID, a_actor, a_rhs: GUESS(low)
 // LookupFormByID, CreateRefHandle17e4b0, GetActorHandle, g_invalidHandle219e55c: GUESS(low); named as in merged units
 // TESForm: STANDIN EXE_RTTI; partial view

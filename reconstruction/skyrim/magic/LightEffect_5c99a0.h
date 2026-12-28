@@ -6,7 +6,7 @@
 // LightEffect::CheckTarget: GUESS(medium); the function LightEffect::Initialize registers for testing a target, named as in the merged skyrim/magic/DetectLifeEffect_5c5900.h
 // MagicItem, MagicItem::GetDelivery, MagicSystem::Delivery, kSelf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::Unk53, MagicItem::Unk54, MagicItem::Unk55, MagicItem::Unk56, a_args: GUESS(low)
-// actor, currentLightTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// actor, currentLightTarget: GUESS(low); shortened from the cited sibling body
 // ActiveEffectFactory, CheckTargetArgs: from ActiveEffectFactory_5d0880.h; ActorRefPtr: from HandleManager18ff80_18ff80.h; Actor, MagicTarget, PlayerCharacter, g_player3230778, EffectArchetypes: from the headers it includes; labelled there
 #pragma once
 
