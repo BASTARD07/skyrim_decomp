@@ -6,6 +6,25 @@
     {
       "category": "eh-frame",
       "tried": [
+        "callback class with a constructor taking the form id",
+        "event in its own scope",
+        "id read first",
+        "array member form"
+      ],
+      "still_differs": "code identical except one short read order; the target has two more unwind states before the callback holder",
+      "suspected_cause": "the callback construction or its bases add two states, or a nested scope not reproduced",
+      "best_similarity": 94.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
         "user-provided inline base constructor for the callback",
         "smart pointer built from the new-expression",
         "matching class operator delete",
