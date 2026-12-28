@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; sibling names and bodies, through merged units; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: original declarations from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveKey, from the merged NavMeshObstacleManager_4ceea0.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0); BSTArrayIterator, QItemPtr, QBegin, QEnd, IndexOf and RemoveFast, from the merged bscore/BSTArray_ce0980.h, which credits src/f4staging/f4blk_140180000_4_f4.cpp:623 and f4blk_141410000_e_f4_mbstarray.cpp:277 there (CC0-1.0), here as free functions; AddUnchecked, from the merged NavMeshObstacleManager_4cdfb0.h; NiRefObject::IncRefCount and DecRefCount, from the merged gamebryo/nimain/NiRefObject_435d30.h, and the NiRefObject constructor, from the merged gamebryo/nimain/NiRefObject_263330.h
+// Adapted bodies: RemoveKey, from the peer NavMeshObstacleManager_4ceea0.h (added in this PR), which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0); BSTArrayIterator, QItemPtr, QBegin, QEnd, IndexOf and RemoveFast, from the merged bscore/BSTArray_ce0980.h, which credits src/f4staging/f4blk_140180000_4_f4.cpp:623 and f4blk_141410000_e_f4_mbstarray.cpp:277 there (CC0-1.0), here as free functions; AddUnchecked, from the merged NavMeshObstacleManager_4cdfb0.h; NiRefObject::IncRefCount and DecRefCount, from the merged gamebryo/nimain/NiRefObject_435d30.h, and the NiRefObject constructor, from the merged gamebryo/nimain/NiRefObject_263330.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_f4.cpp:623
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141410000_e_f4_mbstarray.cpp:277
@@ -23,7 +23,7 @@
 // g_refObjectCount331c620: GUESS(low); as in the merged gamebryo/nimain/NiRefObject_263330.h
 // GetTaskData4ce6f0, AddOperation4d5680, FindNavMeshes4d42d0, GetInfo11deea0, HashKeyce2570, MoveItemsce0980: GUESS(low); the number is an address
 // ObstacleOperationType4cd4f0, kAddClosedDoor: GUESS(low); the value is from the image, the meaning from where it is used
-// rigidBody: GUESS(low); as in the merged NavMeshObstacleManager_4ceea0.h. The sibling names the table that has it as key after a collision object
+// rigidBody: GUESS(low); as in the peer NavMeshObstacleManager_4ceea0.h (added in this PR). The sibling names the table that has it as key after a collision object
 // InsertValue, RemoveKey, AddUnchecked, IndexOf, RebuildObstacles, ObstaclePointer, ReferenceArrayPointer, ReferenceMap, ObstacleMap, BSNavmeshReferenceObstacleArray::formID, navmeshInfos, inWorldSpace, hash, entry, previous, next, index, tail, moved: GUESS(low)
 // aPos, a_map, a_key, a_value, a_out, a_array, a_item, a_items, a_to, a_from, a_count, a_elemSize, a_itemSize, a_info, a_obstacle, a_obstacles, a_operation, a_navmeshes, a_inWorldSpace, a_ref, a_size: GUESS(low)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, NiRefObject::unk0C, unk08, unk10, unk14, unk18, unk20, unkB8: GUESS(low); placeholders, purpose unknown

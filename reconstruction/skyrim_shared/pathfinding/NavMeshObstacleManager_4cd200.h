@@ -1,12 +1,12 @@
 // Source exposure: mixed (sibling sources through the included headers and merged units; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: declarations; the lookup and the entry removal follow the merged units named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: FindEntry from the merged skyrim_shared/pathfinding/NavMeshObstacleManager_4cade0.h; RemoveKey from the merged skyrim_shared/pathfinding/NavMeshObstacleManager_4ceea0.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0)
+// Adapted bodies: FindEntry from the merged skyrim_shared/pathfinding/NavMeshObstacleManager_4cade0.h; RemoveKey from the peer skyrim_shared/pathfinding/NavMeshObstacleManager_4ceea0.h (added in this PR), which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957
 // NavMeshObstacleManager, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, CellAttachDetachEvent: EXE_RTTI STANDIN; partial views
 // NavMeshObstacleManager::ProcessOpenDoors, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged NavMeshObstacleManager_4c9920.h and NavMeshObstacleManager_4c9450.h
 // BSNavmeshInfo, navMeshID: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in the merged ObstacleTaskData_4d6110.h
-// NavMeshObstacleManager::GetTask4ce6f0, ObstacleTaskData::QueueObstacle4d5680, ObstacleChange, navmeshInfos: GUESS(low); as in the merged NavMeshObstacleManager_4ceea0.h
+// NavMeshObstacleManager::GetTask4ce6f0, ObstacleTaskData::QueueObstacle4d5680, ObstacleChange, navmeshInfos: GUESS(low); as in the peer NavMeshObstacleManager_4ceea0.h (added in this PR)
 // kDoorOpened: GUESS(low); the value is from the image, the meaning from where it is used
 // DoorObstacleMapTraits4cd200, DoorObstacleMap4cd200, DoorObstacleMap4cd200::ConditionalGetAt, DoorObstacleMap4cd200::GetAt, DoorObstacleMap4cd200::SetAt, DoorObstacleMap4cd200::RemoveAt, KeyType, ValueType, EntryType, HashPolicy, StorageType, table, ObstaclePointer, ObstacleArrayPointer, FindEntry, RemoveKey, DestructEntry, a_table, a_key, a_value, a_entry, a_info, a_obstacle, a_change, a_functor, extract, found, hash, entry, previous, next: GUESS(low)
 // BSNavmeshReferenceObstacleArray::unk10, BSNavmeshObstacleData::unk10, BSNavmeshObstacleData::unkB8, NavMeshObstacleManager::unk008, NavMeshObstacleManager::unk118, DoorObstacleMap4cd200::unk00: GUESS(low); placeholders, purpose unknown
