@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; skyrim/ai/combat/CombatAimController_80a650.h and bsscript/Actor_6c5220.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; skyrim/ai/combat/CombatAimController_80a650.h, bsscript/Actor_6c5220.h, labelled there).
 // Code origin: adapted from the merged unit skyrim/ai/combat/CombatAimController_80a650.cpp and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

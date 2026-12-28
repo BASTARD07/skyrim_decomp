@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; Fallout 4 PDB names; declarations of skyrim/ai/SweptShape_56b580.h, labelled there; the pinned image listing; declarations of skyrim/ai/Sphere_56ba40.h, labelled there).
+// Source exposure: mixed (community headers; FO4 PDB names; declarations of skyrim/ai/SweptShape_56b580.h, labelled there; the pinned image listing; declarations of skyrim/ai/Sphere_56ba40.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, Capsule, Cone: SYMBOLS(fo4-pdb)
