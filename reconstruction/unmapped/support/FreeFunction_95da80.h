@@ -5,10 +5,8 @@
 // BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback, doDownloads, waitingCallback: EXE_RTTI
 // String_5b5470, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, capacity, data, size, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
-// Function10c1d0: from unmapped/support/FreeFunction_10c1d0.h, labelled there
-// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
-// g_messageBox3258218, g_messageBox32207b0, g_button20abcc0, FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, ShowWaitingForData_6064d0: GUESS(low); numbers are addresses
-// a_block, a_length, a_size, a_out, a_text, a_maxLen, count, limit, needed, room, oldData, oldCapacity, current: GUESS(low); parameters and locals
+// Function10c1d0, Function10c240: from unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h in that order, labelled there
+// g_messageBox3258218, g_messageBox32207b0, g_button20abcc0, FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, ShowWaitingForData_6064d0, a_block, a_length, a_size, a_out, a_text, a_maxLen, count, limit, needed, room, oldData, oldCapacity, current: GUESS(low); numbers in names are addresses
 #pragma once
 
 #include <cstddef>
@@ -20,6 +18,7 @@
 #include "FreeFunction_5b5470.h"
 
 // Gives a text's memory back.
+// noexcept: the target's exception data has a terminate state covering this call
 inline void FreeText_95da80(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);
