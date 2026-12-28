@@ -6,12 +6,12 @@
 - Label: GUESS(low)
 - Outcome: unsolved
 - Cause: float-codegen
-- Best score: 187/208 aligned matching bytes
+- Best score: 184/208 aligned matching bytes
 - Attempts: 4
 
 ## What differed
 
-Both origins use the correct factor. The candidate reads the factor twice rather than keeping it for the second multiplication.
+The saved draft converts both pivots with one source factor and is one byte short. A redundant null test after the first use of the pointer was removed during review.
 
 ## Spellings tried that did not help
 

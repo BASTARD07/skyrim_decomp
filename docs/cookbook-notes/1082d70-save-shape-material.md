@@ -11,7 +11,7 @@
 
 ## What differed
 
-The first byte swap reuses the value just stored. The target reads it again from the settings. The shape and settings also occupy different registers.
+The candidate reuses the material across the first byte swap. Copying it through an enum did not resolve the difference.
 
 ## Spellings tried that did not help
 

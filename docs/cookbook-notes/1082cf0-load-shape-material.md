@@ -11,7 +11,7 @@
 
 ## What differed
 
-The compiler carries the material through the byte swap and removes the separate empty-material test and the intermediate store.
+The candidate carries the material through the byte swap. Direct assignment gave the same score as the redundant empty-material test and is used in the draft.
 
 ## Spellings tried that did not help
 

@@ -24,10 +24,10 @@
         "Passed a single vector factor to both pivot conversions by const reference.",
         "A named external scale vector shortened the result but matched fewer bytes. Reversing the product in a frame helper tied the original."
       ],
-      "still_differs": "Both origins use the correct factor. The candidate reads the factor twice rather than keeping it for the second multiplication.",
+      "still_differs": "The saved draft converts both pivots with one source factor and is one byte short. A redundant null test after the first use of the pointer was removed during review.",
       "suspected_cause": "The original conversion may share a scale across the frames through a different vector operation.",
-      "best_similarity": 89.9,
-      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "best_similarity": 88.46,
+      "similarity_basis": "aligned matching bytes for the saved draft after review (unverified)",
       "model": "gpt-6.3-astra",
       "harness": "sr.cmd",
       "lane": "contributor",

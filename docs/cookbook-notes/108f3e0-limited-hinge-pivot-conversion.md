@@ -11,7 +11,7 @@
 
 ## What differed
 
-The first pivot multiplication reads the factor directly and the second reads it again. The target reuses one loaded factor for both.
+The candidate reads the scale separately for each pivot even with a shared conversion factor. Its body is four bytes longer.
 
 ## Spellings tried that did not help
 

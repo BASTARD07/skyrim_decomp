@@ -12,5 +12,5 @@ const float kOldLengthScale = 0.1f;
 // Apply the length conversion used by constraint files before version 47.
 inline void ScaleConstraintPivot(__m128& a_pivot, const VectorFactor& a_factor)
 {
-    a_pivot = _mm_mul_ps(a_pivot, a_factor.lanes);  // Havok pivots use all four vector lanes
+    a_pivot = _mm_mul_ps(a_pivot, a_factor.lanes);  // Apply the same scale to the packed components.
 }

@@ -1,4 +1,4 @@
-// Near miss: 89.9% | register-schedule
+// Near miss: 88.46% | register-schedule
 // Source exposure: mixed (pinned image listing and run-time type information, community declarations, map, sibling and PDB names through included headers).
 // Code origin: original reconstruction from the pinned listing following hkPrismaticConstraintCinfo::LoadBinary and hkHingeConstraintCinfo::SaveBinary.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -20,7 +20,7 @@ void hkHingeConstraintCinfo::LoadBinary(NiStream& a_stream)
         SwapTransform(data->transforms.transformB);
     }
 
-    if (a_stream.bsVersion < kVersionLengthScale && data) {
+    if (a_stream.bsVersion < kVersionLengthScale) {
         const VectorFactor factor(kOldLengthScale);
         ScaleConstraintPivot(data->transforms.transformA.origin, factor);
         ScaleConstraintPivot(data->transforms.transformB.origin, factor);

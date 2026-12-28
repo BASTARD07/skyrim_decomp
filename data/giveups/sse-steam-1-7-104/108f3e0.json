@@ -24,7 +24,7 @@
         "Read both frames with the shared stream types and convert their origins with one vector factor passed by const reference.",
         "The bounded search yielded eleven distinct objects and did not improve the four-byte size difference."
       ],
-      "still_differs": "The first pivot multiplication reads the factor directly and the second reads it again. The target reuses one loaded factor for both.",
+      "still_differs": "The candidate reads the scale separately for each pivot even with a shared conversion factor. Its body is four bytes longer.",
       "suspected_cause": "The scope of the conversion factor may differ between the hinge readers and the ragdoll reader.",
       "best_similarity": 96.25,
       "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",

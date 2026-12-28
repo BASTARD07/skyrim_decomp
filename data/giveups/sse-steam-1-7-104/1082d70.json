@@ -23,7 +23,7 @@
         "Store the material and swap it on both sides of the base save for files of the other byte order.",
         "Copying through the material enum and writing through a value object both tied the direct assignment."
       ],
-      "still_differs": "The first byte swap reuses the value just stored. The target reads it again from the settings. The shape and settings also occupy different registers.",
+      "still_differs": "The candidate reuses the material across the first byte swap. Copying it through an enum did not resolve the difference.",
       "suspected_cause": "The original material accessor may give the compiler different information about which writes can affect the settings.",
       "best_similarity": 55.74,
       "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",

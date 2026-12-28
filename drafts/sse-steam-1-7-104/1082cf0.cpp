@@ -17,7 +17,6 @@ void bhkShape::LoadBinary(NiStream& a_stream)
         SwapEndian(info->materialID);
     }
 
-    const std::uint32_t material = info->materialID;
-    materialID = material != 0 ? material : 0;
+    materialID = info->materialID;
     info->materialID = 0;
 }
