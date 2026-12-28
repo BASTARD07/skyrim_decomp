@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers, skyrim_shared/perks/BGSPerk_397260.h and skyrim_shared/perks/BGSPerkEntry_395990.cpp; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation through the merged unit MakePerkEntry is from; merged units of this project: the included headers, skyrim_shared/perks/BGSPerk_397260.h and skyrim_shared/perks/BGSPerkEntry_395990.cpp; the pinned image listing).
 // Code origin: Find, GetInsertIndex, InsertAt and AddEntry adapted from skyrim_shared/perks/BGSPerk_397260.h and its .cpp, MakePerkEntry from skyrim_shared/perks/BGSPerkEntry_395990.cpp; the rest are declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Find, GetInsertIndex, InsertAt, from skyrim_shared/perks/BGSPerk_397260.h; AddEntry, from skyrim_shared/perks/BGSPerk_397260.cpp (BGSPerk::Function397260); MakePerkEntry, from skyrim_shared/perks/BGSPerkEntry_395990.cpp (BGSPerkEntry::CreatePerkEntryOfType)
+// Adapted bodies: Find, GetInsertIndex, InsertAt, from skyrim_shared/perks/BGSPerk_397260.h; AddEntry, from skyrim_shared/perks/BGSPerk_397260.cpp (BGSPerk::Function397260); MakePerkEntry, from skyrim_shared/perks/BGSPerkEntry_395990.cpp (BGSPerkEntry::CreatePerkEntryOfType), which follows the sibling source below (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14056f3c0.cpp:1
 // BGSPerk, InitializeData, ClearData, Load, InitItemImpl, data, perkConditions, perkEntries, nextPerk, PerkData, trait, level, numRanks, playable, hidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PerkEntryList, Find, GetInsertIndex, InsertAt, kInvalidIndex, found, count, low, high, middle, order, index, ComparePerkEntries, AddEntry, MakePerkEntry, unk55, PerkDataSize3, PerkDataSize4, PerkEntryHeader, a_entry, a_other, a_index, a_type, a_perk: GUESS(low)
 // Every other name comes from an included header and is labelled there.

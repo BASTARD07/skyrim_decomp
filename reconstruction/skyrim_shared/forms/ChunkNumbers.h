@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ChunkNumbers, HasBytes, ReadNumber, ReadFormID, ReadByte, SkipByte, a_reader, a_size, a_value, a_form, formID: GUESS(low)
-// ChunkReader, FormIDStorage: from the included headers, labelled there. The members of ChunkReader copy a value out
-// first; these read it in place.
+// ChunkNumbers, HasBytes, ReadNumber, ReadFormID, ReadByte, a_reader, a_size, a_value, a_form, formID: GUESS(low)
+// ChunkReader, FormIDStorage: from the included headers, labelled there. The members of ChunkReader copy a number out
+// first; these read it in place. ReadByte does the same as the member of ChunkReader and belongs to the set.
 #pragma once
 
 #include <cstddef>
@@ -56,14 +56,6 @@ struct ChunkNumbers
         if (HasBytes(a_reader, sizeof(a_value))) {
             a_value = *a_reader.next;
             a_reader.next += sizeof(a_value);
-        }
-    }
-
-    // Leaves one byte out.
-    static void SkipByte(ChunkReader& a_reader)
-    {
-        if (HasBytes(a_reader, 1)) {
-            a_reader.next += 1;
         }
     }
 };

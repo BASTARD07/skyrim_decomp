@@ -111,9 +111,9 @@ bool BGSSoundOutput::Load(TESFile* a_mod)
             for (std::uint32_t i = 0; i < DynamicAttenuationCharacteristics::kCurveSize; ++i) {
                 ChunkNumbers::ReadByte(reader, values.curve[i]);
             }
-            ChunkNumbers::SkipByte(reader);
-            ChunkNumbers::SkipByte(reader);
-            ChunkNumbers::SkipByte(reader);
+            reader.SkipByte();
+            reader.SkipByte();
+            reader.SkipByte();
             attenuation->CopyValues(values);
             break;
         }

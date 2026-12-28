@@ -1,13 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers, bshavok/bhkSerializable_10828c0.h and skyrim_shared/magic/EffectSetting_14a630.h; the pinned image listing).
-// Code origin: declarations and small inline members
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers, bshavok/bhkSerializable_10828c0.h, skyrim_shared/magic/EffectSetting_14a630.h and skyrim_shared/magic/EffectSetting_14b570.cpp; the pinned image listing).
+// Code origin: declarations and small inline members; GetSound is adapted from the merged unit named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: EffectSetting::GetSound, from skyrim_shared/magic/EffectSetting_14b570.cpp
 // EffectSetting, ClearData, Load, InitItemImpl, Copy, GetObjectTypeName, a_srcForm, BGSMenuDisplayObject, menuDispObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSettingData and its members, SoundPair, id, sound, filterValidationFunction, filterValidationItem, data, counterEffects, effectSounds, magicItemDescription, effectLoadedCount, associatedItemLoadedCount, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); enumerations are kept as plain integers
 // BGSArtObject, BGSDualCastData, BGSExplosion, BGSImpactDataSet, BGSPerk, BGSProjectile, BGSReferenceEffect, SpellItem, TESEffectShader, TESImageSpaceModifier, TESObjectLIGH: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddCompileIndexTo, LookupFormByID, a_formID, a_file: GUESS(low); the names merged units give these functions
 // ThreadScrapHeap, Instance, GetScrapHeap, a_index: STANDIN GUESS(low); as in bshavok/bhkSerializable_10828c0.h
-// GetSound, a_id: GUESS(low)
+// EffectSetting::GetSound: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// a_id: GUESS(low)
 // EffectSettingData::Load, EffectSetting::SetFlagBit6, a_on, ReadFormID: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once

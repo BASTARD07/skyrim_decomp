@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // BGSRagdoll, InitializeData, ClearData, Load, InitItemImpl, BGSBodyPartData, TESActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RagdollData, dynamicBoneCount, count2, count4, count6, flag0A, flag0B, flag0C, FeedbackData, PoseMatchingData, unk00 to unk38, SwapBytes: GUESS(low)
-// RagdollArray39ec80, RagdollArray39ee30, RagdollArray39ed60, SetSize, a_size: STANDIN GUESS(low); arrays whose elements are not known here
+// RagdollArray39ec80, RagdollArray39ee30, RagdollArray39ed60, SetSize, a_size: STANDIN GUESS(low); arrays that are only resized here; bscore/BSTArray_39ed60.h and unmapped/support/ResizeArray_29e120.h describe the elements of the last and of the second
 // feedbackEnabled, feedback, dynamicBones, dynamicBonesEnabled, array0D0 to array158, flag100, flag138, flag170, deathPose, poseMatching, bodyPartData, actor, unk048, unk050, unk0B8, unk1A0: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
