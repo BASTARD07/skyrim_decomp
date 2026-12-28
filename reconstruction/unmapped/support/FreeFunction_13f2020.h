@@ -102,6 +102,7 @@ public:
     }
 
     // Moves the elements held in place to the heap.
+    // NOTE: original leaves the moved elements in place and never destroys them; the element type here needs no destructor.
     void moveToHeap(std::size_t a_capacity)
     {
         warnCapacityExceeded();

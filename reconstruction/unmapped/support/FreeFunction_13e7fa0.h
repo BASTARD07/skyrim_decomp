@@ -19,9 +19,9 @@
 // The converted records: up to six in place, more in the vector.
 using Records13e7fa0 = bnet::impl::FixedVector<Element1404af0, 6, 1, 1, GrowthAllocator<Element1404af0>>;
 
-// noinline: the game has this member of the standard library out of line at 0x1405e20, and Function13e7fa0 calls it there.
-template <>
-void std::vector<Element1404af0, GrowthAllocator<Element1404af0>>::reserve(const std::size_t);  // callee at 0x1405e20
+// noinline: the game calls this member out of line at 0x1405e20; a merged unit under std/ compares that body,
+// for an element of the same size.
+extern template void std::vector<Element1404af0, GrowthAllocator<Element1404af0>>::reserve(std::size_t);  // compared: 0x1405e20
 
 // Replaces the text of a record.
 inline void AssignText13e7fa0(GrowingText<64, 2>& a_text, const char* a_characters, std::size_t a_length)
