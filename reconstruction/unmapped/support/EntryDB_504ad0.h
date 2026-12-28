@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and type information, EXE_RTTI, community declarations, sibling, symbol and CrashLogger names via bssystem/EntryDB_242720.h; the included bscore/AutoMemContext.h and unmapped/support/FreeFunction_510340.h, labelled there).
+// Source exposure: mixed (pinned image listing and type information (run-time type names), community declarations, sibling, symbol and CrashLogger names via bssystem/EntryDB_242720.h; the included bscore/AutoMemContext.h and unmapped/support/FreeFunction_510340.h, labelled there).
 // Code origin: adapted from unmapped/support/EntryDB_5106b0 and written from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through bssystem/EntryDB_242720.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: the pool follows that of unmapped/support/EntryDB_5106b0.
