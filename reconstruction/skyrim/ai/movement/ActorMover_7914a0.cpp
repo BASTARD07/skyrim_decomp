@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the executable's run-time type information; the pinned image listing).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x7914a0 ActorMover::UpdateRotateActorToPoint
 // CI hash: 0x7914a0 ?UpdateRotateActorToPoint@ActorMover@@QEAA_NAEBVNiPoint3@@MAEBV?$BSTSmartPointer@VBSPathingRequest@@@@@Z

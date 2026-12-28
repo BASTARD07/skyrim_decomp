@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x790400 ActorMover::RequestStopMoving
 // CI hash: 0x790400 ?RequestStopMoving@ActorMover@@QEAAXM@Z

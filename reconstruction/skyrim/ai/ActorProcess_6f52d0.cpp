@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; names in merged units of this repository; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the search call follows the shape of the merged skyrim/ai/AIProcess_6ed650.cpp
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6f52d0 ActorProcess::FindObjectToAcquire
 // CI hash: 0x6f52d0 ?FindObjectToAcquire@ActorProcess@@QEAAPEAVInventoryEntryData@@PEAVActor@@H@Z
