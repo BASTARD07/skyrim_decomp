@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; bscore/BSTScatterTable.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community declarations; run-time type names; bscore/BSTScatterTable.h, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // Adapted bodies: the HashKey for a faction, StolenItemValueTable::Find and StolenItemValueTable::SetAt, from skyrim_shared/actors/PlayerCharacter_758e70.h; the four Get and Set helpers, from PlayerCharacter_759680.cpp, PlayerCharacter_759720.cpp and PlayerCharacter_7598e0.cpp in the same folder
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

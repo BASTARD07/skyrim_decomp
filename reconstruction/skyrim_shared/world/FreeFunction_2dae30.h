@@ -22,6 +22,7 @@ extern FormGroups296650* g_loadedReferences31a5730;  // data at 0x31a5730
 // Hands one reference to the groups.
 struct AddToFormGroups
 {
+    // Skips an empty reference.
     void operator()(NiPointer<TESObjectREFR> reference) const
     {
         if (reference) {
