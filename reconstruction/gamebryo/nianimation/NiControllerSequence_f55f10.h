@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; the pinned image listing; bscore/BSFixedString.h and gamebryo/nimain/NiPointer_f55f10.h, labelled there).
 // Code origin: adapted in part from the sibling bodies cited below, the rest from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_6_f4.cpp:91 NiControllerSequence::remove (CC0-1.0)

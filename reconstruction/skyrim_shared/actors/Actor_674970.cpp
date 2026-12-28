@@ -8,7 +8,7 @@
 // Adapted bodies: Actor::Function674970, from src/f4staging/f4blk_140d70000_2_o2.cpp (0x140d72c90) of momusdigital/f4_decomp@ac7151ed, CC0-1.0;
 // TestBit, from the header of the merged unit for 0x675040 (skyrim_shared/actors), treated as adapted from the other two sibling bodies cited above (CC0-1.0).
 // Actor::Function674970: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named above
-// TestBit, a_flags, a_bit: GUESS(low)
+// TestBit, a_flags, a_bit, a_flagIndex, allowed, package: GUESS(low)
 // 0x674970 Actor::Function674970
 // CI hash: 0x674970 ?Function674970@Actor@@QEAA_NH@Z
 #include "Actor_674970.h"

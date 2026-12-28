@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x496fb0 TESPackage::CopyAllFlags
 // CI hash: 0x496fb0 ?CopyAllFlags@TESPackage@@QEAAXAEBV1@@Z
-// Labels: TESPackage_49c240.h.
 // TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged skyrim/ai/TESPackage_680db0.h, body adapted from the file named below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_7_o2.cpp:879
 // Adapted bodies: TESPackage::CopyAllFlags, from src/f4staging/f4blk_140710000_7_o2.cpp (0x1407179d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
