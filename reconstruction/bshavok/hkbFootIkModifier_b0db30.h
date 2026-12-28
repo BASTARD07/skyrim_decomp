@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkModifier_b0db30: EXE_RTTI STANDIN; hkbFootIkModifier as far as these functions need it; the merged classes of that name stand on other headers
-// hkbRaycastInterface, unk00, alignWithGroundRotation, AlignToGround, FindGroundNormal, FitDirection: GUESS(low); offsets are from the listing
+// hkbRaycastInterface, unk00, alignWithGroundRotation, AlignToGround, FindGroundNormal: GUESS(low); offsets are from the listing
 #pragma once
 
 #include <cstddef>
@@ -20,8 +20,6 @@ class hkbFootIkModifier_b0db30
 public:
     // Turns the model so that its up axis follows the ground under the feet.
     void AlignToGround(const hkbContext& a_context, hkbRaycastInterface* a_raycast, hkbGeneratorOutput& a_output, float a_share);  // compared: 0xb0db30
-    // The direction in the plane of two axes that fits a set of points best; false when the points do not give one.
-    bool FitDirection(const hkVector4* a_points, std::int32_t a_numPoints, const hkVector4& a_forward, const hkVector4& a_up, hkVector4& a_direction);  // compared: 0xb0f310
     void FindGroundNormal(const hkbContext& a_context, const hkQsTransform& a_worldFromModel, hkbRaycastInterface* a_raycast, hkVector4& a_normal);  // callee at 0xb0de50
 
     std::uint8_t unk00[0xB0];              // 00
