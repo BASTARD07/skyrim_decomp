@@ -1,46 +1,58 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation; merged units of this project: the included headers and skyrim_shared/forms/BGSConstructibleObject_25dec0.cpp; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the inline members and the global array new adapted as said below
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: LoadContainerChunk and AllocateNewContainerArray: structure from momusdigital/f4_decomp@ac7151ed (CC0-1.0), statements from the merged skyrim_shared/forms/BGSConstructibleObject_25dec0.cpp (BGSConstructibleObject::Load); operator new[] from the merged skyrim_shared/forms/BGSIdleCollection_1d8000.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_4_f4_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:94 (LoadContainerChunk)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140319620.cpp:38 (AllocateNewContainerArray)
-// LoadContainerChunk, AllocateNewContainerArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of TESContainer there
-// kCNTO, kCOCT, kCOED, a_count, a_file, a_size, context, count, entry, extra, g_lastContainerObject31a5608: GUESS(low)
-// TESObjectCONT::~TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger list calls 0x281450 a constructor, this is the destructor
+// TESObjectCONT, data, openSound, closeSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCONT::~TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger calls 0x281450 TESObjectCONT::ctor, but the body destroys the bases in reverse order, so it is the destructor
 // CONT_DATA, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCONT, data, openSound, closeSound, TESObjectCONT::Load, a_mod, HandleOpen, HandleClose, a_target, a_activator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundAnimObject, TESContainer, TESWeightForm, TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ContainerObject, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
+// containerObjects, numContainerObjects, allowStolenItems, weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InitializeDataComponent, ClearDataComponent, CopyComponent, HandleOpen, HandleClose, a_rhs, a_target, a_activator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot03: GUESS(low); a virtual slot whose name is unknown
-// unkBA, unkBC: GUESS(low); the community header treats these as padding
-// Every other name comes from an included header and is labelled there.
+// TESWeightForm::unk0C, unkBA, unkBC: GUESS(low); the community header treats these as padding
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
+#include "BGSMovableStatic_263f70.h"
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/ByteOrder.h"
-#include "bscore/MemoryManager.h"
-#include "skyrim_shared/forms/ContainerItemExtra_25dec0.h"
-#include "skyrim_shared/forms/ContainerObject_1e0610.h"
-#include "skyrim_shared/forms/TESFile_262b20.h"
-#include "skyrim_shared/forms/TESBoundObject_3c8410.h"
-#include "skyrim_shared/forms/TESFullName_3c8410.h"
-#include "skyrim_shared/forms/TESObjectBOOK_280760.h"
+class TESObjectREFR;
+struct ContainerObject;
 
-// The game's global array new.
-inline void* operator new[](std::size_t a_size)
+class TESBoundAnimObject : public TESBoundObject
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}
+public:
+    TESBoundAnimObject();
+    ~TESBoundAnimObject() override;  // callee at 0x279110
+};
+static_assert(sizeof(TESBoundAnimObject) == 0x30, "TESBoundAnimObject size");
 
-// The entry read last; the owner data that follows it in the file belongs to it.
-extern ContainerObject* g_lastContainerObject31a5608;
+class TESContainer : public BaseFormComponent
+{
+public:
+    TESContainer();
+    ~TESContainer() override;                               // 00, callee at 0x1e0000
+    void InitializeDataComponent() override;                // 01
+    void ClearDataComponent() override;                     // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-constexpr std::int32_t kCNTO = 0x4F544E43;  // four letters, first one lowest
-constexpr std::int32_t kCOCT = 0x54434F43;  // four letters, first one lowest
-constexpr std::int32_t kCOED = 0x44454F43;  // four letters, first one lowest
+    ContainerObject** containerObjects;  // 08
+    std::uint32_t numContainerObjects;   // 10
+    bool allowStolenItems;               // 14
+};
+static_assert(sizeof(TESContainer) == 0x18, "TESContainer size");
+
+class TESWeightForm : public BaseFormComponent
+{
+public:
+    TESWeightForm();
+    ~TESWeightForm() override;                              // 00, callee at 0x1f3720
+    void InitializeDataComponent() override;                // 01
+    void ClearDataComponent() override;                     // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+
+    float weight;         // 08
+    std::uint32_t unk0C;  // 0C
+};
+static_assert(sizeof(TESWeightForm) == 0x10, "TESWeightForm size");
 
 class TESMagicCasterForm
 {
@@ -68,70 +80,20 @@ struct CONT_DATA
 static_assert(sizeof(CONT_DATA) == 0x1, "CONT_DATA size");
 
 class TESObjectCONT :
-    public TESBoundAnimObject,         // 00
-    public TESContainer,               // 30
-    public TESFullName,                // 48
-    public TESModelTextureSwap,        // 58
-    public TESWeightForm,              // 90
-    public TESMagicCasterForm,         // B8
-    public TESMagicTargetForm,         // B9
-    public BGSDestructibleObjectForm,  // A0
-    public BGSOpenCloseForm            // B0
+    public TESBoundAnimObject,
+    public TESContainer,
+    public TESFullName,
+    public TESModelTextureSwap,
+    public TESWeightForm,
+    public TESMagicCasterForm,
+    public TESMagicTargetForm,
+    public BGSDestructibleObjectForm,
+    public BGSOpenCloseForm
 {
 public:
-    ~TESObjectCONT() override;                                                       // 00, compared: 0x281450
-    bool Load(TESFile* a_mod) override;                                              // 06, compared: 0x281550
-    void HandleOpen(TESObjectREFR* a_target, TESObjectREFR* a_activator) override;   // 01 of BGSOpenCloseForm
-    void HandleClose(TESObjectREFR* a_target, TESObjectREFR* a_activator) override;  // 02 of BGSOpenCloseForm
-
-    // Makes the array for the given number of items, all empty; an array that is there already stays.
-    // hot path: a step of the reader below; forced, because the compiler leaves it as a call otherwise
-    __forceinline void AllocateNewContainerArray(std::uint32_t a_count)
-    {
-        if (a_count != 0 && !containerObjects) {
-            containerObjects = new ContainerObject*[a_count];
-            std::memset(containerObjects, 0, a_count * sizeof(ContainerObject*));
-            numContainerObjects = a_count;
-        }
-    }
-
-    // Reads one record of a container: the number of its items, one item, or the owner data of the item read last.
-    // hot path: runs for every item record while the data files load; forced, because a function of this size stays a call otherwise
-    __forceinline void LoadContainerChunk(TESFile* a_file)
-    {
-        AutoMemContext context(kContainerMemoryContext);
-        switch (a_file->GetCurrentSubRecordType()) {
-        case kCOCT:
-        {
-            std::uint32_t count = 0;
-            a_file->ReadData(&count, sizeof(count));
-            if (a_file->isBigEndian) {
-                ByteOrder::Swap(count);
-            }
-            AllocateNewContainerArray(count);
-            break;
-        }
-        case kCNTO:
-        {
-            CONTAINER_OBJECT_FILE entry = {};
-            a_file->ReadData(&entry, sizeof(entry));
-            if (a_file->isBigEndian) {
-                ByteOrder::Swap(entry.objectID);
-                ByteOrder::Swap(entry.count);
-            }
-            g_lastContainerObject31a5608 = AddObject(&entry);
-            break;
-        }
-        case kCOED:
-            if (g_lastContainerObject31a5608) {
-                ContainerItemExtra* extra = new ContainerItemExtra;
-                g_lastContainerObject31a5608->extra = extra;
-                extra->Load(a_file);
-                g_lastContainerObject31a5608 = nullptr;
-            }
-            break;
-        }
-    }
+    ~TESObjectCONT() override;  // compared: 0x281450
+    void HandleOpen(TESObjectREFR* a_target, TESObjectREFR* a_activator) override;   // 01
+    void HandleClose(TESObjectREFR* a_target, TESObjectREFR* a_activator) override;  // 02
 
     CONT_DATA data;                      // B9
     std::uint16_t unkBA;                 // BA
