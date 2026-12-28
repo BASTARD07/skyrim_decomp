@@ -6,6 +6,7 @@
 // CI hash: 0xe36170 ?Functione36170@@YAXPEAXPEAUStyledParagraphse36170@@PEBUStyleTokense35bf0@@@Z
 // Adapted bodies: the form of the body of Functione36170, from unmapped/support/FreeFunction_e35bf0.cpp (Functione35bf0).
 // Functione36170: GUESS(low)
+// index, token, value: GUESS(low)
 #include "FreeFunction_e36170.h"
 
 // Handles a style value for the alignment: each of the four words sets it for every paragraph; other values change nothing.

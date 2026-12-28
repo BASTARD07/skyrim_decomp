@@ -1,12 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and from a merged unit of this repository; through the included header, community headers; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: AIProcess::ProcessFollow_MiddleHigh, after AIProcess::ProcessFollowOneHour_MiddleHigh of AIProcess_709000.cpp and the sibling body named below.
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: AIProcess::ProcessFollow_MiddleHigh, after AIProcess::ProcessFollowOneHour_MiddleHigh of skyrim/ai/AIProcess_709000.cpp and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_e_o2.cpp:104 (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x72d040 AIProcess::ProcessFollow_MiddleHigh
 // CI hash: 0x72d040 ?ProcessFollow_MiddleHigh@AIProcess@@AEAAXPEAVActor@@_NH@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_e_o2.cpp:104 (ProcessFollow_MiddleHigh)
 // AIProcess, ProcessFollow_MiddleHigh, sptarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// aiMoveMode, abInterateIndex: GUESS(low); after the names of the sibling
+// apActor, aiMoveMode, abInterateIndex: GUESS(low); names chosen here
 // pPackage, fDistanceSq, fRadius, delta, iMaxFollowers, pCell, pWorldSpace, kNoExtraRadius, kFirstOtherLocType: GUESS(low); as in AIProcess_709000.cpp
 #include "AIProcess_72d040.h"
 
