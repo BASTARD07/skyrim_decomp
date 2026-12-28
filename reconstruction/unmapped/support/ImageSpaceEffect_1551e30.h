@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FNV sibling and Fallout 4 sibling, named for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The origin check reports NiTMallocInterface::Deallocate as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTCollection.h:40 (MIT) and its fork powerof3/CommonLibSSE@654e55f (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/nivbset.cpp:369 resembles NiTMallocInterface::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_e_f4.cpp:308 resembles NiTMallocInterface::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
