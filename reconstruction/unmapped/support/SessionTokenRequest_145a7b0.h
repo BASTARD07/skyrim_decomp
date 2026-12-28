@@ -5,7 +5,7 @@
 // Function145ad10, Function1430270, unk23040, unk23041, Text_1b1aa90, kNoContentResult_145a7b0, kRefusedResult_145a7b0, kReportedResult_145a7b0, a_json, a_value, a_state, a_message, a_format, a_reply, json, message, result, state, value, Text_1b06fe8: GUESS(low) STANDIN
 // Adapted bodies: none.
 // ConvertInternalAuthResult_142fb20, InternalAuthResult_142fb20: from unmapped/support/FreeFunction_142fb20.h, labelled there
-// AsHttpResponse, FinishedResponse, Function13401a0, Get, IsError, JsonMessage, LogError, MakeOwned, ObjectOwner, ReplyRequest, ServiceReply, Text_1af2d60: from unmapped/support/ReplyRequest.h, labelled there
+// AsHttpResponse, FinishedResponse, Function13401a0, Get, IsError, JsonMessage, LogError, MakeOwned, ObjectOwner, ReplyRequest, ServiceReply, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
 #pragma once
 
 #include <cstdint>
