@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class tables from the image's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget, MagicTarget::CheckResistance, MagicTarget::CheckAbsorb, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValueOwner::ModActorValue, Effect, Effect::GetCost, Actor, BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicTarget::AddTarget, MagicTarget::GetTargetStatsObject, MagicTarget::MagicTargetIsActor, MagicTarget::IsInvulnerable, MagicTarget::InvalidateCommandedActorEffect, MagicTarget::CanAddActiveEffect, MagicTarget::GetActiveEffectList, MagicTarget::EffectAdded, MagicTarget::EffectRemoved, TESForm::formType, Actor::currentProcess, TESObjectREFR, Actor and its base classes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicItem, TESForm, AIProcess::GetAbsorbTimer, AIProcess::SetAbsorbTimer, Actor::Function6af250, Function1ea850, Function36d190, g_absorbDuration, pad08, unk0C0, pad00: GUESS(low)
+// Actor::CheckAbsorb: EXE_RTTI; Actor's table for its MagicTarget base holds 0x6d5210 where MagicTarget's own table holds 0x5d2ff0; the CrashLogger PDB names both MagicTarget::CheckAbsorb
+// MagicItem, TESForm, AIProcess::GetAbsorbTimer, AIProcess::SetAbsorbTimer, Actor::Function6af250, Function1ea850, Function36d190, g_absorbDuration, pad08, unk008, unk0C0, pad00: GUESS(low)
 // ACTOR_VALUE_MODIFIER, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess, a_av, a_value, a_delta, a_modifier, a_caster, a_targetData, a_effect, a_magicItem, a_object, a_actor, a_item, a_index, a_rng, a_max, a_target, a_form, a_flag1, a_flag2, a_arg, a_flag3: GUESS(low)
 #pragma once
@@ -97,7 +98,7 @@ class TESObjectREFR
 public:
     virtual ~TESObjectREFR();  // 00
 
-    std::uint8_t pad08[0x98];  // 08
+    std::uint8_t unk008[0x98];  // 08
 };
 
 // Actor is a reference, a magic target and an owner of actor values; only what CheckAbsorb uses is declared.

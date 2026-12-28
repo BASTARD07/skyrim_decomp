@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class tables from the image's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x6d5210 Actor::CheckAbsorb
@@ -7,8 +7,8 @@
 // a_actor, a_effect, rng, roll, form, duration: GUESS(low)
 #include "MagicTarget_6d5210.h"
 
-// Rolls 0 to 99 against actor value 0x53 (guess: the chance to absorb). On success the cost of the effect is added to
-// actor value 0x19, and for an actor of process level 0 with no timer running a default object is put on it for a set time.
+// Rolls 0 to 99 against actor value 0x53 (guess: the chance to absorb). On success the cost of the effect goes into
+// the damage modifier of actor value 0x19, and for an actor of process level 0 with no timer running a default object is put on it for a set time.
 bool Actor::CheckAbsorb(Actor* a_actor, MagicItem*, const Effect* a_effect)
 {
     void* rng = Function1ea850();
