@@ -399,7 +399,8 @@ template <class F>
 typename BSTScatterTable<Traits>::InsertResult BSTScatterTable<Traits>::TrySetAt(std::uint32_t auiHash, const KeyType& arKey, const ValueType& arValue, F& arMayReplace)
 {
     if (EntryType* const pEntries = kStorage.pTable) {
-        EntryType* pEntry = &pEntries[auiHash & (this->uiSize - 1)];
+        const std::uint32_t uiMask = this->uiSize - 1;
+        EntryType* pEntry = &pEntries[auiHash & uiMask];
         if (!pEntry->pNext) {
             Construct(pEntry, pSentinel, arKey, arValue);
             --this->uiFree;
@@ -419,7 +420,7 @@ typename BSTScatterTable<Traits>::InsertResult BSTScatterTable<Traits>::TrySetAt
         if (EntryType* const pFree = this->GetNewEntry(pEntries)) {
             std::uint32_t uiIdeal;
             Traits::HashPolicy::Generate(uiIdeal, pEntry->GetKey());
-            EntryType* pIdeal = &pEntries[uiIdeal & (this->uiSize - 1)];
+            EntryType* pIdeal = &pEntries[uiIdeal & uiMask];
             if (pEntry == pIdeal) {
                 Construct(pFree, pEntry->pNext, arKey, arValue);
                 pEntry->pNext = pFree;
@@ -507,7 +508,7 @@ void BSTScatterTable<Traits>::Rehash()
 {
     std::uint32_t uiOldSize = this->uiSize;
     EntryType* const pOldTable = kStorage.pTable;
-    const std::uint32_t uiNewSize = uiOldSize ? uiOldSize * 2 : Traits::StorageType::kFirstSize;
+    std::uint32_t uiNewSize = uiOldSize ? uiOldSize * 2 : Traits::StorageType::kFirstSize;
 
     EntryType* const pNewTable = kStorage.Allocate(uiNewSize);
     kStorage.pTable = pNewTable;
@@ -516,7 +517,7 @@ void BSTScatterTable<Traits>::Rehash()
     this->uiLastFree = uiNewSize;
     if (pNewTable) {
         EntryType* pInit = pNewTable;
-        for (std::uint32_t i = uiNewSize; i != 0; --i) {
+        for (; uiNewSize != 0; --uiNewSize) {
             pInit->pNext = nullptr;
             ++pInit;
         }

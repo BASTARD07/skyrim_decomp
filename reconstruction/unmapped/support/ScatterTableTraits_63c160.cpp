@@ -1,0 +1,8 @@
+// Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
+// SPDX-License-Identifier: CC0-1.0
+// 0x63c160 BSTScatterTable<ScatterTableTraits_63c160>::ConditionalSetAt
+#include "ScatterTableTraits_63c160.h"
+
+// Stores the value under the key, over a value that is already there. Its Rehash is 0x63dc90, which is not compared here.
+template bool BSTScatterTable<ScatterTableTraits_63c160>::ConditionalSetAt<ReplaceValueFunctor>(const KeyType&, const ValueType&, ReplaceValueFunctor&);
