@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community declarations and through AutoMemContext.h sibling decompilation code and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/bhkAabbPhantom_1083610.h, bshavok/bhkCachingShapePhantom_1096630.h and bshavok/bhkSimpleShapePhantom_1087ba0.h, labelled there, community declarations and through AutoMemContext.h sibling decompilation code and sibling symbol-file names).
 // Code origin: adapted from the merged twin 0x10df370 (bshavok/bhkCharacterRigidBody_10df370) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -9,7 +9,18 @@
 // 0x1096750 bhkCachingShapePhantom::Unk_2B
 // CI hash: 0x1096750 ?Unk_2B@bhkCachingShapePhantom@@UEAAX_N@Z
 // Adapted bodies: the three functions follow bhkCharacterRigidBody_10df370::Unk_2B in bhkCharacterRigidBody_10df370.cpp.
-#include "bhkAabbPhantom_10837a0.h"
+// bhkAabbPhantom, bhkSimpleShapePhantom, bhkCachingShapePhantom: EXE_RTTI; declared and labelled in the included headers
+// a_free, info, context: GUESS(low)
+// bhkAabbPhantomCinfo: from bshavok/bhkAabbPhantom_1083610.h, labelled there
+// bhkCachingShapePhantomCinfo: from bshavok/bhkCachingShapePhantom_1096630.h, labelled there
+// bhkSimpleShapePhantomCinfo: from bshavok/bhkSimpleShapePhantom_1087ba0.h, labelled there
+// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
+// GetThreadScrapHeap: from bshavok/bhkRigidBody_10568d0.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// Unk_2B, cinfo, kPhantomMemoryContext: from the three included headers, labelled there
+#include "bhkAabbPhantom_1083610.h"
+#include "bhkCachingShapePhantom_1096630.h"
+#include "bhkSimpleShapePhantom_1087ba0.h"
 
 #include "../bscore/AutoMemContext.h"
 
