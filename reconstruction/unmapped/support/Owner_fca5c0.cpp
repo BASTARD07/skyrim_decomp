@@ -11,7 +11,7 @@
 
 // Deletes the items; the table is then destroyed as a member.
 // NOTE: original walks the emptied table a second time in that destructor, although no item is left to show to
-// IgnoreItem; unmapped/support/FreeFunction_42a910.cpp, 0x42a910, does the same.
+// IgnoreItem; the function at 0x42a910 does the same.
 Owner_fca5c0::~Owner_fca5c0()
 {
     items.ClearItems();

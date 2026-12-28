@@ -27,7 +27,7 @@ void DeleteRequest_13b02a0(Request1434fd0* a_request);  // callee at 0x13b02a0
 // Destroys the handler of this login in the callback that keeps it.
 void DestroyHandler_13b0c60(LoginReplyHandler* a_handler);  // callee at 0x13b0c60
 
-// A login with one text. unmapped/support/FreeFunction_13203c0.h calls this constructor with types of its own.
+// A login with one text.
 class Login13b04f0 : public Login1431f40
 {
 public:

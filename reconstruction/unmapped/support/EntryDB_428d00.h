@@ -2,7 +2,8 @@
 // Code origin: adapted from unmapped/support/EntryDB_5106b0 and written from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through bssystem/EntryDB_242720.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: the pools follow that of unmapped/support/EntryDB_5106b0.
-// DBTraits428d00A, DBTraits428d00B, RegisterDatabases_428d00, LoadArgs428d00, unk00, g_storage31e43e0, g_storage31e1190, g_extension31e115c, g_extension31e116c: GUESS(low)
+// DBTraits428d00A, DBTraits428d00B, RegisterDatabases_428d00, LoadArgs428d00A, LoadArgs428d00B, unk00, g_storage31e43e0, g_storage31e1190, g_extension31e115c, g_extension31e116c: GUESS(low)
+// a_extension, a_location, a_storage, i, kReleaseQueues, RegisterOne_428d00, Traits: GUESS(low)
 // EntryPool, kCapacity, items, freeItems, freeCount: from unmapped/support/EntryDB_5106b0.h, labelled there
 #pragma once
 

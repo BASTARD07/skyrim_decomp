@@ -12,8 +12,7 @@
 #include "LoginRequest1437000.h"
 #include "RequestJob1446840.h"
 
-// The request that this login sends. bssystem/CreateQuickAccountRequest1434be0.h declares the class of this constructor with
-// parameter types of its own.
+// The request that this login sends.
 class Request1434be0 : public JsonServiceRequest
 {
 public:

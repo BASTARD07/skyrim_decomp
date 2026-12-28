@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through bssystem/EntryDB_242720.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: the pool follows that of unmapped/support/EntryDB_5106b0.
 // BGSBtoDB, DBTraits504ad0, RegisterObjects, LoadArgs504ad0, unk00, g_storage31eeb90, g_extension31eeab4: GUESS(low)
+// i, kReleaseQueues: GUESS(low)
 // EntryPool, kCapacity, items, freeItems, freeCount: from unmapped/support/EntryDB_5106b0.h, labelled there
 #pragma once
 

@@ -1,9 +1,13 @@
-// Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via the included headers).
-// Code origin: adapted from the merged 0x510440 (unmapped/support/TerrainLoad_510440) and written from the pinned image listing.
+// Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TerrainLoad_510440, TerrainChunk510440, OpenTerrain: from unmapped/support/TerrainLoad_510440.h, labelled there
+// BSResource: declared through unmapped/support/TerrainLoad_510440.h, labelled there
 // Adapted bodies: none.
 // TerrainLoader513320, TerrainResult513320, chunk, unk00, a_input, a_path, a_args, a_result: GUESS(low)
 #pragma once
+
+#include <cstddef>
 
 #include "TerrainLoad_510440.h"
 

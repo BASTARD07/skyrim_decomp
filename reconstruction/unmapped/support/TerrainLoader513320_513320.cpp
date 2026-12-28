@@ -1,11 +1,11 @@
-// Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via the included headers).
+// Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
 // Code origin: adapted from the merged 0x510440 (unmapped/support/TerrainLoad_510440) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: OpenTerrain follows unmapped/support/TerrainLoad_510440.
 // 0x513320 TerrainLoader513320::OpenTerrain
 // CI hash: 0x513320 ?OpenTerrain@TerrainLoader513320@@QEAAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAUTerrainResult513320@@@Z
 // kTerrainContext, context, input, stream, chunk, target, resultChunk: GUESS(low)
-#include "TerrainLoad_513320.h"
+#include "TerrainLoader513320_513320.h"
 
 // Open a terrain resource and hand the chunk back in a result record.
 void TerrainLoader513320::OpenTerrain(BSResource::Stream* const& a_input, const char* a_path,

@@ -1,10 +1,16 @@
-// Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via the included headers).
-// Code origin: adapted from the merged 0x510440 (unmapped/support/TerrainLoad_510440) and written from the pinned image listing.
+// Source exposure: mixed (pinned image listing, CrashLogger names; community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // BTOChunk5048a0, BTOResult507880, BTOLoader507880, target, loaded, chunk, unk00, unk08, a_input, a_path, a_args, a_result: GUESS(low)
+// BSShaderResourceManager, ProcessModel, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, NiAVObject, g_pShaderResourceManager: GUESS(low); spelled as in bsmain/BSModelDB_fc86e0.h
+// a_object, a_faceGenModel, a_size, a_target, a_stream: GUESS(low)
+// TerrainLoad_510440, TerrainTarget510440, TerrainStream510440, TerrainInput510440, Load, Set, first, second: from unmapped/support/TerrainLoad_510440.h, labelled there
+// NiObject, MemoryManager, BSResource: declared through unmapped/support/TerrainLoad_510440.h, labelled there
 #pragma once
+
+#include <cstddef>
 
 #include "TerrainLoad_510440.h"
 
@@ -12,8 +18,8 @@ class NiAVObject : public NiObject
 {
 };
 
-// The shader resource manager, declared as far as the one call reaches; the slots follow bsmain/BSModelDB_fc86e0.h,
-// whose own stream and object classes cannot stand beside the ones used here.
+// The shader resource manager, declared as far as the call of its slot 0x0C reaches. The stream and object classes of
+// the model database header cannot stand beside the ones used here.
 class BSShaderResourceManager
 {
 public:

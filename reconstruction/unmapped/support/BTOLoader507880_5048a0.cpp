@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via the included headers).
+// Source exposure: mixed (pinned image listing, CrashLogger names; community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
 // Code origin: adapted from the merged 0x510440 (unmapped/support/TerrainLoad_510440) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: both functions follow OpenTerrain of unmapped/support/TerrainLoad_510440.
@@ -8,7 +8,7 @@
 // CI hash: 0x507880 ?LoadBTOMesh@BTOLoader507880@@QEAAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAUBTOResult507880@@@Z
 // LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // kMeshContext, context, input, stream, chunk, resultChunk: GUESS(low)
-#include "BTOLoad_5048a0.h"
+#include "BTOLoader507880_5048a0.h"
 
 // Open a block mesh resource directly.
 void LoadBTOMesh(BSResource::Stream* const& a_input, const char* a_path, TerrainLoad_510440& a_args,
