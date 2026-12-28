@@ -19,9 +19,8 @@ public:
     virtual void BufFree(void* data, std::int32_t size);
 };
 
-struct AllocatorStorage7e9b40
+struct AllocatorStorage7e9b40 : hkMemoryAllocator
 {
-    void* allocatorVftable;
 };
 extern AllocatorStorage7e9b40 gArrayAllocatorStorage7e9b40;  // external: 0x20bce08
 
