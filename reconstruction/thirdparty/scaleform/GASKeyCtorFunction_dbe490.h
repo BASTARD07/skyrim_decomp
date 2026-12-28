@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations labelled below; CrashLogger PDB names and CommonLibSSE-NG declarations through the included header).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations labelled below; CrashLogger PDB names and CommonLibSSE-NG declarations through the included thirdparty/scaleform/GASPrototypeBase.h, labelled there).
 // Code origin: written from the pinned image listing after the merged thirdparty/scaleform/GASStageCtorFunction_daff60.h; no Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASKeyCtorFunction, GASKeyCtorFunction::GASKeyCtorFunction: CRASHLOGGER_PDB(59818@2026.10.24)
