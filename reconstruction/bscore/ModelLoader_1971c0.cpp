@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the body and the names from the sibling).
+// Source exposure: mixed (the pinned image listing; the body and the names from the sibling; CrashLogger PDB names).
 // Code origin: adapted from fo4-private@1b765c70 src/Shared/FileIO/ModelLoader.cpp:244 (author-permission); checked against the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
