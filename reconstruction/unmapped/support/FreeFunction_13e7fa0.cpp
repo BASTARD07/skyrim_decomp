@@ -3,6 +3,8 @@
 // Code origin: adapted from this project's reconstruction of 0x13e8b80 (unmapped/support/FreeFunction_13e8b80.cpp).
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
+// Clear, HeapBlock, length, text: from unmapped/support/ServiceRequest.h, labelled there
+// JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // Recipe: reconstruction/recipes/o2-fpfast-gs-reconstruction.json
 // 0x13e7fa0 Function13e7fa0
 // CI hash: 0x13e7fa0 ?Function13e7fa0@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDPEAV?$FixedVector@UElement1404af0@@$05$00$00V?$GrowthAllocator@UElement1404af0@@@@@impl@bnet@@_N3@Z
