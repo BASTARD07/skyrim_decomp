@@ -21,6 +21,7 @@
 #include "InstanceCounted_1307e30.h"
 #include "LockedTime_13092b0.h"
 #include "Obj1386700.h"
+#include "StdAllocator.h"
 #include "UniquePtr.h"
 
 // The size of a download session. The merged DownloadSession only declares the start of its last member.
