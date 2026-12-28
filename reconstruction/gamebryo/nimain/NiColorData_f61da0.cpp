@@ -1,35 +1,51 @@
-// Source exposure: mixed (CrashLogger PDB names; names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: IsEqual is adapted from the sibling decompilation; adapted bodies: NiColorData::IsEqual.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Code origin: adapted from the sibling decompilation; adapted bodies: Func00a3cd40_cls::Func00a3cd40.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:290
+// 0xf61da0 Func00a3cd40_cls::Func00a3cd40
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:159
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:165
-// 0xf61da0 NiColorData::IsEqual
-// CI hash: 0xf61da0 ?IsEqual@NiColorData@@QEAA_NPEAV1@@Z
+// Adapted helpers: Write, GetWriter
 // 0xf61ff0 NiColorData::SetKeys
 // CI hash: 0xf61ff0 ?SetKeys@NiColorData@@QEAAXPEAUNiColorKey@@IH@Z
 #include "NiColorData_f61da0.h"
 
-// Tells whether the other data has the same kind of keys and each key equals the one here.
-bool NiColorData::IsEqual(NiColorData* a_other)
+bool Func00a3cd40_cls::Func00a3cd40(NiFloatData* other)
 {
-    if (!NiObject::IsEqual(a_other)) {
+    if (!IsSameAs(other))
+    {
         return false;
     }
-    if (numKeys != a_other->numKeys || type != a_other->type || keySize != a_other->keySize) {
+    if (m_uiNumKeys != other->m_uiNumKeys)
+    {
         return false;
     }
-
-    const KeyCompareFunction compare = g_colorKeyCompare[type];
-    for (std::uint32_t i = 0; i < numKeys; ++i) {
-        if (!compare(KeyAt(keys, i, keySize), KeyAt(a_other->keys, i, keySize))) {
-            return false;
-        }
+    if (m_eRequestType != other->m_eRequestType)
+    {
+        return false;
+    }
+    if (m_ucKeyDataSize != other->m_ucKeyDataSize)
+    {
+        return false;
+    }
+    Func00a3cd40_KeyCmp cmp = Data011f3ae0[m_eRequestType];
+    unsigned int iKeyIndex = 0;
+    if (m_uiNumKeys > 0)
+    {
+        do
+        {
+            void* a = (char*)other->m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
+            void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
+            if (!cmp(n, a))
+            {
+                return false;
+            }
+            ++iKeyIndex;
+        } while (iKeyIndex < m_uiNumKeys);
     }
     return true;
 }
 
-// Takes over an array of keys, or drops the present one when no keys are given.
+// NiColorData::SetKeys: the listing stores the key array, count, type and the table's key size.
 void NiColorData::SetKeys(NiColorKey* a_keys, unsigned int a_numKeys, int a_type)
 {
     if (a_keys == nullptr || a_numKeys == 0) {

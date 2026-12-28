@@ -1,55 +1,93 @@
-// Source exposure: mixed (CrashLogger PDB names; names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: IsEqual is adapted from the sibling decompilation named in the .cpp; the rest is written from the pinned image listing.
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Code origin: adapted from the sibling decompilation named in the .cpp; stand-in declarations come from it too.
 // SPDX-License-Identifier: CC0-1.0
-// NiColorData, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24); offsets from the PDB layout
-// NiObject: STANDIN GUESS(low); the start of the class, as far as the compared functions need it
-// NiColorData::IsEqual: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the method of NiFloatData in nifloatdata.cpp, from which it is adapted
-// SetKeys, NiObject::IsEqual, NiColorKey, KeyCompareFunction, KeyAt, g_colorKeyCompare, g_colorKeySize, refCount, a_other, a_keys, a_numKeys, a_type, a_index: GUESS(low)
+// Func00a3cd40_cls: GUESS(low); placeholder name
+// Func00a3cd40_cls::Func00a3cd40: GUESS(low); placeholder name
+// NiColorData: GUESS(low); placeholder name
 #pragma once
-
-#include <cstddef>
 #include <cstdint>
 
-// The start of a key; how long a key is depends on its type.
-struct NiColorKey
+struct NiFloatData;
+struct NiStream;
+struct TimedAnimationKey;
+struct WriteStream;
+
+class AnimationKey
 {
-    float time;  // 00
+  public:
+    enum KeyType
+    {
+        NiAnimationKey__KeyType_NOINTERP = 0,
+        NiAnimationKey__KeyType_LINKEY = 1,
+        NiAnimationKey__KeyType_BEZKEY = 2,
+        NiAnimationKey__KeyType_TCBKEY = 3,
+        NiAnimationKey__KeyType_EULERKEY = 4,
+        NiAnimationKey__KeyType_STEPKEY = 5,
+        NiAnimationKey__KeyType_NUMKEYTYPES = 6
+    };
+};
+
+struct WriteStream
+{
+    void* data00;
+    unsigned int position04;
+    unsigned int unk08;
+    unsigned int(* write0c)(WriteStream*, const void*, unsigned int, unsigned int*, int);
+    inline void Write(const void* data)
+    {
+        unsigned int size = 4;
+        position04 += write0c(this, data, 4, &size, 1);
+    }
+};
+
+struct NiStream
+{
+    WriteStream* GetWriter()
+    {
+        return *reinterpret_cast<WriteStream**>((char*)this + 0x250);
+    }
 };
 
 class NiObject
 {
-public:
-    virtual ~NiObject();
-    bool IsEqual(NiObject* a_other);  // callee at 0xedc7e0, declared only
-
-    std::uint32_t refCount;  // 08
+  public:
+    virtual void LoadBinary(NiStream&);
+    unsigned int refCount;
 };
 
-class NiColorData : public NiObject
+class NiFloatData : public NiObject
 {
-public:
-    bool IsEqual(NiColorData* a_other);                                     // compared: 0xf61da0
-    void SetKeys(NiColorKey* a_keys, unsigned int a_numKeys, int a_type);  // compared: 0xf61ff0
-
-    // Returns a key of an array whose keys are a_keySize bytes long.
-    static NiColorKey* KeyAt(NiColorKey* a_keys, std::uint32_t a_index, std::uint8_t a_keySize)
-    {
-        return reinterpret_cast<NiColorKey*>(reinterpret_cast<char*>(a_keys) + a_index * a_keySize);
-    }
-
-    std::uint32_t numKeys;  // 10
-    NiColorKey* keys;       // 18
-    int type;               // 20
-    std::uint8_t keySize;   // 24
+  public:
+    unsigned int m_uiNumKeys;
+    TimedAnimationKey* m_pKeyArray;
+    AnimationKey::KeyType m_eRequestType;
+    unsigned char m_ucKeyDataSize;
+    void SetColorKeys(TimedAnimationKey*, unsigned int, AnimationKey::KeyType);
+    virtual void LoadBinary(NiStream&);
 };
-static_assert(offsetof(NiColorData, numKeys) == 0x10, "numKeys offset");
-static_assert(offsetof(NiColorData, keys) == 0x18, "keys offset");
-static_assert(offsetof(NiColorData, type) == 0x20, "type offset");
-static_assert(offsetof(NiColorData, keySize) == 0x24, "keySize offset");
 
-// Compares two keys of one type.
-using KeyCompareFunction = bool (*)(NiColorKey*, NiColorKey*);
 
-// The comparison and the size of a key, by the type of the keys.
-extern KeyCompareFunction g_colorKeyCompare[];
-extern const std::uint8_t g_colorKeySize[];
+typedef bool(* Func00a3cd40_KeyCmp)(void*, void*);
+extern Func00a3cd40_KeyCmp Data011f3ae0[];
+
+struct Func00a3cd40_cls : public NiFloatData
+{
+    bool IsSameAs(NiFloatData* other);
+    bool Func00a3cd40(NiFloatData* other);
+};
+
+// NiColorData, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24); offsets from the PDB layout
+// SetKeys: GUESS(low); the setter the listing outlines
+extern const unsigned char g_colorKeySize[];
+struct NiColorKey;
+struct NiColorData
+{
+    std::uint8_t pad00[0x10];     // 00
+    unsigned int numKeys;         // 10
+    std::uint8_t pad14[0x4];      // 14
+    NiColorKey*  keys;            // 18
+    int type;                     // 20
+    unsigned char keySize;        // 24
+    std::uint8_t pad25[0x3];      // 25
+    void SetKeys(NiColorKey* a_keys, unsigned int a_numKeys, int a_type);
+};
