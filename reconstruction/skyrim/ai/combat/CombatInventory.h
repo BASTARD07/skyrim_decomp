@@ -327,7 +327,7 @@ public:
     static bool CheckTargetValid(CombatController* a_controller, Actor* a_target, CombatInventoryItemMagic* a_item);  // callee at 0x833780
     static bool CheckAlreadyCast(Actor* a_target, MagicItem* a_magicItem);  // callee at 0x8338f0
 
-    bool CheckCost(CombatController* a_controller) const;  // callee at 0x8339f0
+    bool CheckCost(CombatController* a_controller) const;  // compared: 0x8339f0
     bool CheckTargetValid(CombatController* a_controller) const;  // callee at 0x833b00
     bool CheckAlreadyCast(CombatController* a_controller) const;  // callee at 0x833bb0
 

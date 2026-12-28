@@ -92,6 +92,8 @@
 // BSTSingletonImplicit, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: STANDIN EXE_RTTI
 // DetectionListener, IAnimationStreamWrite: EXE_RTTI
 // BSTSingletonImplicit::QInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Character::Function6a6dd0, Character::Function6ae740, a_speeds: GUESS(low); the number is an address
+// Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cmath>
@@ -324,6 +326,7 @@ namespace BSResource
 
 namespace Movement
 {
+    struct MaxSpeeds;
     struct TypeData;
 }
 
@@ -1093,6 +1096,8 @@ class Character : public Actor
 public:
     bool Function3b92f0(const TESIdleForm* a_idle, NiPoint3& a_translation, NiPoint3& a_rotation, float& a_endTime, std::uint32_t a_mode);  // compared: 0x3b92f0
     void Function6b5240();  // compared: 0x6b5240
+    std::uint32_t Function6a6dd0() const;  // callee at 0x6a6dd0, the place of the movement type for the way the character moves
+    bool Function6ae740(Movement::MaxSpeeds* a_speeds);  // compared: 0x6ae740
     void SetSelectedPower(TESForm* a_newPower);  // compared: 0x6d6e90
 };
 

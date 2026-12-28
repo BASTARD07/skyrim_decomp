@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "388670b7e87c49620a5da577948f1bb73510c9a29ff48f067f88184a0983ed40",
+        "object_sha256": "1efc2ed0faa48502e9ad10b23b758ee8c9437d80c047a284f70acc6d6915f948",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GMemoryHeap.h",
@@ -42,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "636972d2814ae6cb82ec6fb19041bd76796a552e",
+    "base_sha": "a8616cea1aaadcabd8ed200690711c4963fce238",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "48718bf0f5b3c137ca35b8a46d882e8d1d5cf853",
+    "head_sha": "3d068453f09dd56dd3f8bb45a133108313ab7497",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "929086d8f29db0b424a0df7b40092b0ffcf094dfb2f78936f3f3c6a0a4d75f6b",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52190180191,
+    "run_id": 52318014156,
     "rva": "0xd4f710",
     "schema": 2,
-    "source_sha256": "5b3819c2b75483216d6366bc5a9031d2157fc199e6da3877c2ef1f1072d95f0d",
+    "source_sha256": "d638c9885956c5d75ee7a1e4c79ed2de29e2cf9bb40d2aa33da394e0a874ee1c",
     "status": "pass",
     "symbols": [
       "?SetFocusWithEvents@GFxMovieRoot_d4f710@@QEAAXPEAUFocusCharacter_d4f710@@PEAXII@Z"
@@ -98,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f21e122e262a7d53b66deb42bfcbce42445087834c8111cc1a44d728c4509dab",
           "code_sections": 1,
-          "object_sha256": "388670b7e87c49620a5da577948f1bb73510c9a29ff48f067f88184a0983ed40"
+          "object_sha256": "1efc2ed0faa48502e9ad10b23b758ee8c9437d80c047a284f70acc6d6915f948"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/GFxMovieRoot_d4f710.cpp",
-          "source_revision": "5b3819c2b75483216d6366bc5a9031d2157fc199e6da3877c2ef1f1072d95f0d"
+          "source_revision": "d638c9885956c5d75ee7a1e4c79ed2de29e2cf9bb40d2aa33da394e0a874ee1c"
         },
         "symbol_map_sha256": "c179c2d13a4ee7e0eb7a100238eb1d010b6af59c14f03eef2b4cf8b3b609e616",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/GFxMovieRoot_d4f710.cpp",
-    "digest": "5b3819c2b75483216d6366bc5a9031d2157fc199e6da3877c2ef1f1072d95f0d",
+    "digest": "d638c9885956c5d75ee7a1e4c79ed2de29e2cf9bb40d2aa33da394e0a874ee1c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GMemoryHeap.h",

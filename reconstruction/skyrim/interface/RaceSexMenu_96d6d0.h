@@ -33,6 +33,8 @@
 // RaceMenuArray, HeadPartArray, ScrapHeadParts, RaceMenuSliders, HeadPartOrder, HeadPartCollector, Iterator, pItem, Begin, End, PositionOf, position, Clear, HasPartOfType, IsForSex, FindPart, MaxPlayerColor, Current, Sliders: GUESS(low)
 // value, GetDefaultColor, GetDefaultValue, CountTints, CountPresets, GetTintAssetIndex, GetHairColors, GetNumFaceDetails, GetDefaultHairColor, GetDefaultFaceDetail, GetFaceDetailIndex, GetMorph, GetHairColor, GetFaceDetail, npcRace, matchCount, result, face, assets, asset, sex, parts: GUESS(low)
 // a_asset, a_color, a_count, a_detail, a_first, a_high, a_index, a_item, a_items, a_kind, a_left, a_low, a_mask, a_menu, a_new, a_npc, a_old, a_order, a_other, a_part, a_parts, a_race, a_reset, a_right, a_second, a_sex, a_slider, a_tint, a_type, a_value, i, it, T, A, unk00, unk000, unk03, unk030, unk04, unk08, unk0E8, unk160, unk170, unk190, unk1D0, unk200: GUESS(low)
+// BSFaceGenNiNode, GetFaceNodeSkinned, TESNPC::SetHairColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::Slot00 to PlayerCharacter::Slot60, SetFaceMorph, GetFaceParameter, Function43d460, NiColor::NiColor, a_packed, a_color: GUESS(low); the names of the merged units of these functions
 #pragma once
 #include <cfloat>
 #include <cstddef>
@@ -43,6 +45,7 @@
 #include "skyrim/interface/IMenu_945050.h"
 
 class BGSHeadPart;
+class BSFaceGenNiNode;
 class BGSTextureSet;
 class TESNPC;
 class TESRace;
@@ -128,6 +131,12 @@ struct NiColor
 {
     // Starts black.
     NiColor() : red(0.0f), green(0.0f), blue(0.0f) {}
+    // Takes the three lowest bytes of a packed colour, red first; half of the range counts as 1.
+    explicit NiColor(std::uint32_t a_packed) :
+        red(static_cast<std::uint8_t>(a_packed) * (1.0f / 127.5f)),
+        green(static_cast<std::uint8_t>(static_cast<std::uint16_t>(a_packed) >> 8) * (1.0f / 127.5f)),
+        blue(static_cast<std::uint8_t>(a_packed >> 16) * (1.0f / 127.5f))
+    {}
 
     float red;    // 00
     float green;  // 04
@@ -350,6 +359,9 @@ public:
     BGSHeadPart** GetBaseOverlays();  // callee at 0x3c8d00
     std::uint32_t GetNumBaseOverlays();  // callee at 0x3c8d90
     float GetFaceMorph(std::int32_t a_index) const;  // callee at 0x3bf300
+    void SetFaceMorph(std::int32_t a_index, float a_value);  // callee at 0x3bf230
+    void SetHairColor(BGSColorForm* a_color);  // callee at 0x3bf6d0
+    static const char* GetFaceParameter(std::int32_t a_index, float a_value);  // callee at 0x3bf460, the name of the morph for one direction
     std::int32_t GetFacePart(std::int32_t a_index) const;  // callee at 0x3bf400
     void Function3bfe40(NiColor* a_color, TintMask* a_mask, bool a_first, bool a_second);  // callee at 0x3bfe40
 
@@ -436,6 +448,28 @@ struct TintMaskLists
 class PlayerCharacter
 {
 public:
+    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
+    virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
+    virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E();
+    virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13();
+    virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
+    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D();
+    virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22();
+    virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
+    virtual void Slot28(); virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C();
+    virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31();
+    virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
+    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A(); virtual void Slot3B();
+    virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F(); virtual void Slot40();
+    virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45();
+    virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot4A();
+    virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E(); virtual void Slot4F();
+    virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53(); virtual void Slot54();
+    virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59();
+    virtual void Slot5A(); virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D(); virtual void Slot5E();
+    virtual void Slot5F(); virtual void Slot60();
+    virtual BSFaceGenNiNode* GetFaceNodeSkinned();  // 61
+
     // The sex of the actor.
     std::int32_t Function675bc0();  // callee at 0x675bc0
     TESNPC* GetActorBase();  // callee at 0x69dcd0
@@ -444,8 +478,9 @@ public:
     std::uint32_t GetNumTints(std::uint32_t a_type);  // callee at 0x75d060
     TintMask* GetTintMask(std::uint32_t a_type, std::uint32_t a_index);  // callee at 0x75ceb0
     void Function43d430(NiColor* a_color);  // callee at 0x43d430
+    void Function43d460(NiColor* a_color);  // callee at 0x43d460, tints the hair of the player's model
 
-    std::uint8_t unk00[0x1F8];  // 000
+    std::uint8_t unk008[0x1F0];  // 008
     TESRace*     race;          // 1F8
     std::uint8_t  unk200[0x920];  // 200
     TintMaskLists tintLists;  // B20
@@ -580,10 +615,10 @@ public:
     void LoadSliders(TESNPC* a_npc, bool a_reset);
     void ApplyHeadPartVariant(std::uint32_t a_index, std::uint32_t a_slider, BGSHeadPart** a_old, BGSHeadPart** a_new);  // callee at 0x96c230
     void sub_1408B4580(std::uint32_t a_value, std::uint32_t a_slider);  // callee at 0x96c340
-    void Function96c470(float a_value, std::uint32_t a_slider);  // callee at 0x96c470
+    void Function96c470(float a_value, std::uint32_t a_slider);  // compared: 0x96c470
     void Function96c5e0(float a_value, std::uint32_t a_slider);  // callee at 0x96c5e0
     void sub_1408B4A70(unsigned a_value, unsigned a_slider);  // callee at 0x96c830
-    void Function96ca90(std::uint32_t a_value, std::uint32_t a_slider);  // callee at 0x96ca90
+    void Function96ca90(std::uint32_t a_value, std::uint32_t a_slider);  // compared: 0x96ca90
     // The PDB's name of this step. The menu calls it for the sliders of the masks.
     void DoubleMorphCallback(float a_value, unsigned a_slider);  // callee at 0x96cbd0
     void Function96cdc0(std::uint32_t a_value, std::uint32_t a_slider);  // callee at 0x96cdc0
