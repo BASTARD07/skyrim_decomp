@@ -44756,6 +44756,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Actor743d40` | `PlayerCharacter::Function743d40` (GUESS) | `sse-steam-1-7-104` / `0x743d40` / 238 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x743d40.json` | matched | full | - |
 | `unmapped/leaves/Leaf743e40` | `Leaf743e40::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x743e40` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x743e40.json` | matched | family | open |
 | `skyrim_shared/actors/PlayerCharacter_743e50` | `PlayerCharacter::Function743e50` (GUESS) | `sse-steam-1-7-104` / `0x743e50` / 146 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x743e50.json` | matched | full | - |
+| `skyrim_shared/actors/Actor_743ef0` | `Actor::Function743ef0` (GUESS) | `sse-steam-1-7-104` / `0x743ef0` / 1054 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x743ef0.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_744320` | `Actor::Function744320` (GUESS) | `sse-steam-1-7-104` / `0x744320` / 719 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x744320.json` | matched | full | - |
 | `skyrim_shared/actors/PlayerCharacter_744600` | `Actor::Function744600` (GUESS) | `sse-steam-1-7-104` / `0x744600` / 2727 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x744600.json` | matched | full | - |
 | `unmapped/support/FreeFunction_7450b0` | `Function7450b0` (GUESS) | `sse-steam-1-7-104` / `0x7450b0` / 330 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7450b0.json` | matched | full | - |
