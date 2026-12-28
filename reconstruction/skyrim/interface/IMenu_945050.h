@@ -9,8 +9,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:198 resembles GFxValue::IsManaged (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The script values, the movie and the menu base that several menu units use, each declared once. Partial views: slots and members that no unit uses are named by number.
 // Adapted bodies: GFxValue's constructors, GetType, IsObject, IsDisplayObject, GetMember and Invoke (CommonLibSSE-NG src/RE/G/GFxValue.cpp:462, 480, 691, 708, 818 and 829, MIT); GFxValue::~GFxValue and IsManaged (the merged bsscaleform/GFxValue.h); GArrayDataBase::~GArrayDataBase (CommonLibSSE-NG include/RE/G/GArrayDataBase.h, MIT); FxResponseArgsList's constructor (the merged unmapped/support/Owner9725e0.cpp)
-// GFxValue, GFxValue::GFxValue, GFxValue::ObjectInterface, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::Invoke, GFxValue::ValueType, ValueType::kNull, ValueType::kBoolean, ValueType::kNumber, ValueType::kString, ValueType::kObject, ValueType::kArray, ValueType::kDisplayObject, GFxValue::ValueUnion, ValueUnion::obj, ValueUnion::number, ValueUnion::boolean, ValueUnion::string, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::GetMember, GFxValue::Invoke, a_value, a_data, a_name, a_result, a_args, a_numArgs, a_isDObj, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue, GFxValue::GFxValue, GFxValue::ObjectInterface, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::Invoke, GFxValue::ValueType, ValueType::kUndefined, ValueType::kNull, ValueType::kBoolean, ValueType::kNumber, ValueType::kString, ValueType::kObject, ValueType::kArray, ValueType::kDisplayObject, GFxValue::ValueUnion, ValueUnion::obj, ValueUnion::number, ValueUnion::boolean, ValueUnion::string, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::GetMember, GFxValue::GetArraySize, GFxValue::GetElement, GFxValue::GetNumber, ObjectInterface::GetArraySize, ObjectInterface::GetElement, a_idx, GFxValue::Invoke, a_value, a_data, a_name, a_result, a_args, a_numArgs, a_isDObj, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GPtr, GPtr::get, GPtr::_ptr, GArray, GArray::PushBack, GArrayDataBase, GArrayDataBase::data, GArrayDataBase::size, FxResponseArgsBase, FxResponseArgsBase::GetValues, FxResponseArgsList, FxDelegate, FxDelegate::Invoke, a_params, a_movieView, a_methodName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovie, GFxMovie::GetVariable, GFxMovieView, GFxMovieView::SetMouseCursorCount, a_pathToVar, a_count, FxDelegateHandler, IMenu, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext, IMenu::fxDelegate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GFxValue::kManagedShift, GFxValue::IsManaged, GFxValue::unk0C, DestructItems, a_items, a_object, a_item, GArrayDataBase::capacity, FxResponseArgsList::args, FxResponseArgsList::Add, GFxMovie::Slot01 to GFxMovie::Slot18, GFxMovieView::Slot19 to GFxMovieView::Slot37, FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24: GUESS(low)
@@ -32,11 +32,14 @@ public:
     public:
         void ObjectRelease(GFxValue* a_value, void* a_object);  // callee at 0xcf6890
         bool GetMember(void* a_data, const char* a_name, GFxValue* a_value, bool a_isDObj) const;  // callee at 0xcf5a40
+        std::uint32_t GetArraySize(void* a_data) const;  // callee at 0xcf54a0
+        bool GetElement(void* a_data, std::uint32_t a_idx, GFxValue* a_val) const;  // callee at 0xcf5820
         bool Invoke(void* a_data, GFxValue* a_result, const char* a_name, const GFxValue* a_args, std::uint64_t a_numArgs, bool a_isDObj);  // callee at 0xcf6160
     };
 
     enum class ValueType : std::uint32_t
     {
+        kUndefined = 0,
         kNull = 1,
         kBoolean = 2,
         kNumber = 3,
@@ -59,6 +62,8 @@ public:
 
     // Starts as the null value.
     GFxValue(std::nullptr_t) : _objectInterface(nullptr), _type(ValueType::kNull) { _value.string = nullptr; }
+    // Starts as the undefined value.
+    GFxValue() : _objectInterface(nullptr), _type(ValueType::kUndefined) {}
     // Starts as a number.
     GFxValue(double a_rhs) : _objectInterface(nullptr), _type(ValueType::kNumber) { _value.number = a_rhs; }
     // Starts as a truth value.
@@ -101,6 +106,15 @@ public:
     {
         return _objectInterface->GetMember(_value.obj, a_name, a_val, IsDisplayObject());
     }
+
+    // The number of elements of this script array.
+    std::uint32_t GetArraySize() const { return _objectInterface->GetArraySize(_value.obj); }
+
+    // Reads one element of this script array into a_val.
+    bool GetElement(std::uint32_t a_idx, GFxValue* a_val) const { return _objectInterface->GetElement(_value.obj, a_idx, a_val); }
+
+    // The number that the value holds.
+    double GetNumber() const { return _value.number; }
 
     // Calls a function of the object.
     bool Invoke(const char* a_name, GFxValue* a_result, const GFxValue* a_args, std::uint64_t a_numArgs)
