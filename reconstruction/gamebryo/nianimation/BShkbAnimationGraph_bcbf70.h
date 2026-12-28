@@ -5,9 +5,9 @@
 // Adapted bodies: BShkbAnimationGraph::UpdateControllerTargetsbcc140 from an unnamed function, f4_decomp f4blk_141610000_d_o2.cpp:171 (CC0-1.0), as in the merged unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_d_o2.cpp:171
 // NonTransControllerUpdater, pOutput, a_output: GUESS(low)
-// apController, finder, skeleton: GUESS(low)
+// finder, skeleton: GUESS(low)
 // BSContainer, ForEach, ForEachResult, kContinue: from bscore/BSTArray_3ac6e0.h, labelled there
-// animationSkeleton, hkaSkeleton, hkRefPtr, BShkNonTransformController, Unk_02, NonTransControllerTargetFinder: from gamebryo/nianimation/BShkbAnimationGraph_bcc140.h, labelled there
+// animationSkeleton, hkaSkeleton, hkRefPtr, BShkNonTransformController, Unk_02, NonTransControllerTargetFinder, apController: from gamebryo/nianimation/BShkbAnimationGraph_bcc140.h, labelled there
 // BShkbAnimationGraph, UpdateControllerTargetsbcc140, UpdateControllersbcbf70, characterInstance, setup, fadeControllers, rootNode, targetsDirty, hkbGeneratorOutput: from gamebryo/nianimation/BShkbAnimationGraph_7dd8c0.h, labelled there
 #pragma once
 
