@@ -10,7 +10,7 @@
 // section, m_semaphore, m_thread: from the merged headers named at the classes, labelled there
 // Start, threadId, a_startAddress, a_argument, a_name, a_stackSize: GUESS(low); as in the merged bshavok/hkThread_ab3680.h
 // hkResult: from generated/crashlogger_pdb/types/hkResult.h, labelled there
-// hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/hkpSimulationIsland_b7ba70.h
+// hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/hkpSimulationIsland_b7ba70.h, but the base ContainerArray, the destructor, Fill and SetSize are this project's
 // hkOwningArray: from bshavok/hkOwningArray.h, labelled there
 // EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // acquire, kEndThreadJob, kMaxSemaphoreCount, StartRoutine, SetSize, Fill, a_count, a_block, a_section, a_size, a_spinCount, a_initialCount, a_maxCount, a_numThreads, a_queue, a_to, a_value: GUESS(low)
@@ -147,7 +147,8 @@ public:
 
 private:
     // What each thread of the queue runs; the argument is the queue. The merged unmapped/support/FreeFunction_1162a00.h declares
-    // it as the free function Function1162a00.
+    // it as the free function Function1162a00 that returns int, and the sibling returns a pointer; the type here is the one
+    // that StartRoutine has.
     static std::uint32_t __stdcall threadStart(void* a_queue);  // callee at 0x1162a00
 };
 static_assert(offsetof(hkgpJobQueue, m_jobsLock) == 0x50, "m_jobsLock offset");
