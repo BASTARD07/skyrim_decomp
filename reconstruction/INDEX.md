@@ -55820,6 +55820,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Owner9a8d80_9a8d80` | `Function9a8d80` (GUESS) | `sse-steam-1-7-104` / `0x9a8d80` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9a8d80.json` | matched | full | - |
 | `bscore/BSTArrayElement9a8da0` | `Function9a8da0` (GUESS) | `sse-steam-1-7-104` / `0x9a8da0` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9a8da0.json` | matched | full | - |
 | `skyrim/interface/Journal_SystemTab_9a81d0` | `Function9a8dd0` (GUESS) | `sse-steam-1-7-104` / `0x9a8dd0` / 337 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9a8dd0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_9a8f30` | `Function9a8f30` (GUESS) | `sse-steam-1-7-104` / `0x9a8f30` / 4528 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x9a8f30.json` | matched | full | - |
 | `unmapped/support/FreeFunction_9aa0f0` | `Function9aa0f0` (GUESS) | `sse-steam-1-7-104` / `0x9aa0f0` / 3695 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9aa0f0.json` | matched | full | - |
 | `bsscaleform/ScriptValueHolder_9ab870` | `Function9ab870` (GUESS) | `sse-steam-1-7-104` / `0x9ab870` / 58 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x9ab870.json` | matched | full | - |
 | `unmapped/support/JournalMenu_9abcb0` | `Function9abcb0` (GUESS) | `sse-steam-1-7-104` / `0x9abcb0` / 372 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x9abcb0.json` | matched | full | - |
