@@ -8,7 +8,7 @@
 // NiExtraData::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSBoneLODExtraData::CopyMembers, a_dest: GUESS(low); named after the base routine it calls first
-// BoneLODEntry, key, lodName, lods: GUESS(low)
+// BoneLODEntry, key, lodName, lods, i: GUESS(low)
 // BSFixedString, BSTArray, NiObject: from the included headers, labelled there
 // InsertSorted, size: from bscore/BSTArray_3ac6e0.h, labelled there
 #pragma once

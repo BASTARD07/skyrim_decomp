@@ -25,7 +25,7 @@
 // IAIWorldLocationHandle with AllocateLocation, GetAsPackageLocation and IsRefAtLocation: from TESPackage_49c240.h; Actor, TESObjectREFR, FormType: from bsscript/Actor_6c5220.h; labelled there
 // Actor, ActorCharacter, FormType, formType, IsDisabled, TESBoundObject, TESObjectREFR: from bsscript/Actor_6c5220.h, labelled there
 // AIWorldLocationContext, IAIWorldLocation, IAIWorldLocationHandle, PackageLocation, RefrPointer: from skyrim/ai/TESPackage_49c240.h, labelled there
-// a_actor, kTargetParam, item, end: GUESS(low)
+// a_actor, kTargetParam, item, end, actor, items, target, watcher: GUESS(low)
 #pragma once
 
 #include <cstddef>

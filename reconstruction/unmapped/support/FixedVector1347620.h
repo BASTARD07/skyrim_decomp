@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // FixedVector1347620: CRASHLOGGER_PDB(59818@2026.10.24); an instance of bnet::_impl::FixedVector there
-// moveToHeap, local, heap, count, Item1347620, a_capacity: GUESS(low); the item type is unknown
+// moveToHeap, local, heap, count, Item1347620, a_capacity, i: GUESS(low); the item type is unknown
 #pragma once
 
 #include <cstddef>

@@ -6,7 +6,7 @@
 // BShkbAnimationGraph, BShkbAnimationGraph::SetGraphVariableBool, BSFixedString: from the included gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h and bscore/BSFixedString.h, labelled there
 // BSFixedStringCS, BSFixedStringCS::QClassType: from bscore/BSFixedStringCS_14dd760.h, labelled there
 // typeString: from unmapped/leaves/ClassTypeLeaf17eed0.cpp, labelled there
-// graph: GUESS(low)
+// graph, i: GUESS(low)
 #pragma once
 
 #include <cstdint>
