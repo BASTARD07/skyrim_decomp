@@ -25,7 +25,8 @@
 // a_outPos, a_outRot, a_outWorldOrCell, a_fallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiFormType, uiFormID, newChanges, oldChanges, pCell, pWorld, pSpace, editorLocation, editorAngle, unrevertible, auiCompressedSize: GUESS(low)
 // BGSConstructFormsInAllFilesMap::AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, GetUnrevertibleChanges, GetChangeBuffer, Insert, BGSSaveLoadReferencesMap, a_referenceID, unk08, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
-// BGSChangeFlags::IsSet, BGSSaveLoadReferencesMap::AddReference, BGSSaveLoadReferencesMap::AddMovedReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the included headers, defined here
+// BGSChangeFlags::IsSet, auiBit, BGSSaveLoadReferencesMap::AddReference, BGSSaveLoadReferencesMap::AddMovedReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names and the bodies
+// a_cell: GUESS(low)
 // TESWorldSpace, GetCellByPosition, AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton: from skyrim_shared/saveload/TESWorldSpace_30e860.h, skyrim_shared/forms/TESForm.h, labelled there
 // BSHandleRefObject, Function632d80: from skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
 // BGSSaveLoadGame::CheckInitialData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
