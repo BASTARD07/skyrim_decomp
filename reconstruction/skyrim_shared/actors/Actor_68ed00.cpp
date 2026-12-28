@@ -1,0 +1,101 @@
+// Source exposure: see Actor_68ed00.h
+// Code origin: see Actor_68ed00.h; names as labelled there and below
+// SPDX-License-Identifier: MIT
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Actor::InitiateDialogue, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kMemContextActor, kMemContextMover, kHeadLimb, kDialogueProcedure, kDetectionPriority, kSeatDistance: GUESS(low)
+// CI hash: 0x68ed00 ?InitiateDialogue@Actor@@UEAA_NPEAV1@PEAVPackageLocation@@1@Z
+// 0x68ed00 Actor::InitiateDialogue
+#include "Actor_68ed00.h"
+
+namespace
+{
+    constexpr std::uint32_t kMemContextActor = 0x70;
+    constexpr std::uint32_t kMemContextMover = 0x4E;
+    constexpr std::uint32_t kHeadLimb = 1;
+    constexpr std::uint32_t kDialogueProcedure = 10;
+    constexpr std::int32_t  kDetectionPriority = 3;
+    constexpr std::int32_t  kSeatDistance = 20;
+}
+
+// Sends the actor off to talk to somebody: both get one new package, which says where each of them stands and how near they
+// have to come. Returns whether the talk could be arranged.
+bool Actor::InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLocation* a_loc2)
+{
+    AutoMemContext    context(kMemContextActor);
+    bool              started = true;
+    TESPackage* const previous = currentProcess->currentPackage.package;
+    if (GetCurrentScene() || !a_target || !a_target->currentProcess || a_target->IsTryingToEnterFurniture() || a_target->GetCurrentScene()) {
+        started = false;
+    }
+    if (IsDead(false) && IsLimbGone(kHeadLimb)) {
+        started = false;
+    }
+    if (started) {
+        currentProcess->ClearRunOncePackage(this);
+
+        TESPackage* const package = new DialoguePackage(ActorHandleOf(this), ActorHandleOf(a_target), true);
+        if (previous) {
+            package->CopyAllFlags(previous);
+        }
+        package->SetPackageType(kInGameDialogue);
+        package->packData.packFlags |= PACKAGE_DATA::kPackageFlag1 | PACKAGE_DATA::kMustComplete;
+
+        PackageLocation location;
+        if (a_loc1) {
+            location.Copy(*a_loc1, true);
+        }
+        location.SetLocReference(this);
+        package->SetPackageLocation(&location);
+
+        PackageLocation secondLocation;
+        if (a_loc2) {
+            secondLocation.Copy(*a_loc2, true);
+        }
+        const float extraRange = g_sandBoxExtraDialogueRange.data.f;
+        secondLocation.SetRadius(static_cast<std::uint32_t>(extraRange + package->GetLocationRadius(this)));
+        package->SetPackageSecondLocation(&secondLocation);
+
+        PackageTarget target;
+        package->SetPackageTarget(&target);
+        package->procedureType = kDialogueProcedure;
+        package->packTarg->SetTargType(0);
+        package->packTarg->SetTargReference(a_target);
+
+        std::int32_t distance = g_aiSocialDistanceToTriggerEvent.data.i;
+        if (!GetActorMover()->Function791c00()) {
+            ActorKnowledge* knowledge = nullptr;
+            Target7c3eb0*   detection = nullptr;
+            if ((GetProcessLevel() == PROCESS_TYPE::kHigh && (knowledge = currentProcess->Function6ff550(this, a_target)) != nullptr &&
+                 (detection = knowledge->sub_1407186C0(kDetectionPriority)) != nullptr && detection->unk15) ||
+                (!IsOnMount() && IsSittingOrSleeping() && !a_target->IsOnMount() && a_target->IsSittingOrSleeping())) {
+                distance = g_aiMaxSocialDistanceToTriggerEvent.data.i;
+            }
+        }
+        if (actorState1.sitSleepState == static_cast<std::uint32_t>(SIT_SLEEP_STATE::kIsSitting)) {
+            package->packTarg->SetTargValue(distance + kSeatDistance);
+        } else {
+            package->packTarg->SetTargValue(distance);
+        }
+
+        currentProcess->ComputeLastTimeProcessed();
+        currentProcess->Function6f72a0(0);
+        currentProcess->Function6eab20(this);
+
+        const ObjectRefHandlePtr furniture(a_target->currentProcess->GetTarget());
+        if (furniture) {
+            furniture->SetMarkerReserved(0, a_target, true, false);
+        }
+
+        PutCreatedPackage(package, false, true);
+        dialogueItemTarget = a_target->GetHandle();
+        a_target->PutCreatedPackage(package, false, true);
+        a_target->currentProcess->AdvanceProcedureIndex(2);
+        currentProcess->Function6f2730();
+        currentProcess->Function6f2750();
+
+        AutoMemContext moverContext(kMemContextMover);
+        GetActorMover()->Function790790();
+    }
+    return started;
+}

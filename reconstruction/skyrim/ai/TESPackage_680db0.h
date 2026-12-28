@@ -13,6 +13,8 @@
 // a_type, a_location, a_target: GUESS(low)
 // a_packageType, a_owner, a_other, unk01, unk02, unk04, unk07, unk0C, unk14, unk2C, unk5C: GUESS(low)
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// PackageTarget::SetTargReference: CRASHLOGGER_PDB(59818@2026.10.24); PackageTarget::SetTargValue, TESPackage::GetLocationRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units skyrim/ai/ActorProcess_6f3370.h and skyrim/ai/AIProcess_7197d0.h
+// PACKAGE_DATA::kPackageFlag1, a_ref: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,6 +47,8 @@ public:
 
     std::int32_t GetTargType() const;              // callee at 0x4a5b10
     void         SetTargType(std::int32_t a_type);  // callee at 0x4a5bd0
+    void         SetTargReference(TESObjectREFR* a_ref);  // callee at 0x4a5c40
+    void         SetTargValue(std::int32_t a_value);      // callee at 0x4a5cf0
     void         Copy(const PackageTarget& a_other);  // callee at 0x4a5d10
 
     std::int8_t   targType;  // 00
@@ -89,6 +93,7 @@ enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
 
 struct PACKAGE_DATA
 {
+    static constexpr std::uint32_t kPackageFlag1 = 1 << 1;
     static constexpr std::uint32_t kMustComplete = 1 << 2;
     static constexpr std::uint32_t kWeaponDrawn = 1 << 23;
 
@@ -173,6 +178,7 @@ public:
     void             SetPackageLocation(const PackageLocation* a_location);        // the function at 0x497dd0
     void             SetPackageSecondLocation(const PackageLocation* a_location);  // callee at 0x497e90
     PackageLocation* GetPackageSecondLocation() const;                             // callee at 0x497530
+    std::uint32_t    GetLocationRadius(Actor* a_actor);                            // callee at 0x49a4b0
     void             SetPackageTarget(const PackageTarget* a_target);              // the function at 0x4982d0
 
     PACKAGE_DATA       packData;        // 20

@@ -8,6 +8,8 @@
 // SaveGame, a_buffer, Unk10, Unk11, unk09, unk0A, a_other, a_arg2: GUESS(low)
 // PackageLocation::Copy: GUESS(low); after PackageTarget::Copy of the merged unit for 0x4a5d10
 // BGSSaveGameBuffer, TESForm, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// PackageLocation::SetLocReference: CRASHLOGGER_PDB(59818@2026.10.24); a_ref: GUESS(low)
+// PackageLocation::SetRadius, a_radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same function in its actor.cpp
 #pragma once
 
 #include <cstddef>
@@ -72,6 +74,8 @@ public:
 
     void SaveGame(BGSSaveGameBuffer* a_buffer) const;  // the function at 0x4a5300
     void Copy(const PackageLocation& a_other, bool a_arg2);  // callee at 0x4a37a0
+    void SetLocReference(TESObjectREFR* a_ref);              // callee at 0x4a36b0
+    void SetRadius(std::uint32_t a_radius);                  // callee at 0x4a3530
 
     std::int8_t   locType;  // 08
     std::uint8_t  unk09;    // 09

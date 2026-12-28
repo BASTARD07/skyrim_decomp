@@ -1,0 +1,93 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source fnv_decomp; the pinned image listing).
+// Code origin: written from the pinned image listing; the steps that build the package follow the merged unit skyrim_shared/actors/Actor_690780
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:75050 resembles Actor::InitiateDialogue (CC0-1.0); read for the names of the steps, its body is not taken over
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none
+// Actor, ActorState, TESPackage, PackageLocation, PackageTarget, ActorMover, ActorKnowledge, Target7c3eb0, SettingT and AutoMemContext: from the included headers, labelled there
+// DialoguePackage, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DialoguePackage::speaker, DialoguePackage::target, a_speaker, a_target, a_arg3, unkE0, unkE4, unkF0, unkF1, unkF4, unkF8, unkFC: GUESS(low)
+// g_aiSocialDistanceToTriggerEvent, g_aiMaxSocialDistanceToTriggerEvent, g_sandBoxExtraDialogueRange: GUESS(low); after the names the settings have in the game
+// ActorHandleOf, a_actor: GUESS(low); CommonLibSSE-NG gives BSPointerHandle itself such a constructor
+// CompareState, a_state, a_other: GUESS(low); as in the merged unit skyrim_shared/actors/Character_6a1120.h
+// operator new, a_size: GUESS(low); the function at 0x10b9f0 has this body
+// ActorHandle, AdvanceProcedureIndex, Allocate, BSHandleRefObject, ClearRunOncePackage, ComputeLastTimeProcessed, Copy, CopyAllFlags, CreateRefHandle17e4b0, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, Function6ff550, Function790790, Function791c00, GameSettingCollection, GetActorMover, GetCurrentScene, GetHandle, GetLocationRadius, GetProcessLevel, GetTarget, Instance, IsDead, IsLimbGone, IsOnMount, IsTryingToEnterFurniture, MemoryManager, ObjectRefHandle, ObjectRefHandlePtr, PACKAGE_DATA, PROCESS_TYPE, PutCreatedPackage, SetLocReference, SetMarkerReserved, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageType, SetRadius, SetTargReference, SetTargType, SetTargValue, a_loc1, a_loc2, currentPackage, currentProcess, data, dialogueItemTarget, g_invalidHandle219e55c, handle, kHigh, kInGameDialogue, kMustComplete, kPackageFlag1, kRefCountMask, packData, packFlags, packTarg, procedureType, refCount, sub_1407186C0, unk15, IsSittingOrSleeping, actorState1, sitSleepState: from the included headers, labelled there
+// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, location, moverContext, previous, secondLocation, started: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/AutoMemContext.h"
+#include "bscore/MemoryManager.h"
+#include "bsmain/Setting_86b5d0.h"
+#include "skyrim/ai/TESPackage_680db0.h"
+#include "skyrim_shared/actors/ActorMover_78fc60.h"
+#include "skyrim_shared/actors/Actor_180a90.h"
+#include "unmapped/support/ActorKnowledge_7c3eb0.h"
+
+// The game's own operator new, which stands by itself at 0x10b9f0.
+inline void* operator new(std::size_t a_size)
+{
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
+
+// The package of somebody who talks to somebody else.
+class DialoguePackage : public TESPackage
+{
+public:
+    DialoguePackage(const ActorHandle& a_speaker, const ActorHandle& a_target, bool a_arg3);  // callee at 0x7b8d70
+    ~DialoguePackage() override;  // 00
+
+    std::uint32_t   unkE0;    // E0
+    ObjectRefHandle unkE4;    // E4
+    ActorHandle     speaker;  // E8
+    ActorHandle     target;   // EC
+    bool            unkF0;    // F0
+    bool            unkF1;    // F1
+    std::uint32_t   unkF4;    // F4
+    std::uint32_t   unkF8;    // F8
+    bool            unkFC;    // FC
+};
+static_assert(sizeof(DialoguePackage) == 0x100, "DialoguePackage size");
+
+extern SettingT<GameSettingCollection> g_aiSocialDistanceToTriggerEvent;     // object at 0x209f900
+extern SettingT<GameSettingCollection> g_aiMaxSocialDistanceToTriggerEvent;  // object at 0x209f918
+extern SettingT<GameSettingCollection> g_sandBoxExtraDialogueRange;          // object at 0x20a08f0
+
+// The handle of an actor, made in place: the empty one once nothing holds the actor any more. The shared handle itself has
+// no constructor.
+class ActorHandleOf : public ActorHandle
+{
+public:
+    explicit ActorHandleOf(Actor* a_actor)
+    {
+        if (a_actor && (a_actor->refCount & BSHandleRefObject::kRefCountMask) == 0) {
+            handle = g_invalidHandle219e55c;
+        } else {
+            CreateRefHandle17e4b0(this, a_actor);
+        }
+    }
+};
+static_assert(sizeof(ActorHandleOf) == 0x4, "ActorHandleOf size");
+
+// How far an actor is with sitting down, sleeping or getting up.
+enum class SIT_SLEEP_STATE : std::uint32_t
+{
+    kNormal = 0,
+    kIsSitting = 3,
+    kIsSleeping = 7
+};
+
+// The signed difference of two states, as in the merged unit skyrim_shared/actors/Character_6a1120.
+inline std::int32_t CompareState(std::uint32_t a_state, SIT_SLEEP_STATE a_other)
+{
+    return static_cast<std::int32_t>(a_state) - static_cast<std::int32_t>(a_other);
+}
+
+inline bool ActorState::IsSittingOrSleeping() const
+{
+    // NOTE: original: the state is compared with the normal one first, although the two tests after it leave that out as well
+    return CompareState(actorState1.sitSleepState, SIT_SLEEP_STATE::kNormal) != 0 &&
+           (CompareState(actorState1.sitSleepState, SIT_SLEEP_STATE::kIsSitting) == 0 ||
+            CompareState(actorState1.sitSleepState, SIT_SLEEP_STATE::kIsSleeping) == 0);
+}
