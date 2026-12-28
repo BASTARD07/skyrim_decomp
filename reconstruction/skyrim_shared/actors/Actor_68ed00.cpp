@@ -2,8 +2,8 @@
 // Code origin: see Actor_68ed00.h; names as labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:75050 resembles Actor::InitiateDialogue (CC0-1.0); read for the names of the steps, its body is not taken over
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; CC0-1.0)
-// Adapted bodies: operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (CC0-1.0); nothing was adapted from it
+// Adapted bodies: operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h; Actor::IsSittingOrSleeping, from the merged skyrim_shared/actors/Actor_679460.cpp
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x68ed00 ?InitiateDialogue@Actor@@UEAA_NPEAV1@PEAVPackageLocation@@1@Z
 // 0x68ed00 Actor::InitiateDialogue
@@ -57,6 +57,7 @@ bool Actor::InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLo
         secondLocation.SetRadius(static_cast<std::uint32_t>(extraRange + package->GetLocationRadius(this)));
         package->SetPackageSecondLocation(&secondLocation);
 
+        // The package keeps a copy of the target; whom to talk to is set on that copy.
         PackageTarget target;
         package->SetPackageTarget(&target);
         package->procedureType = kDialogueProcedure;
@@ -69,11 +70,11 @@ bool Actor::InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLo
             Target7c3eb0*   detection = nullptr;
             if ((GetProcessLevel() == PROCESS_TYPE::kHigh && (knowledge = currentProcess->Function6ff550(this, a_target)) != nullptr &&
                  (detection = knowledge->sub_1407186C0(kDetectionPriority)) != nullptr && detection->unk15) ||
-                (!IsOnMount() && IsSittingOrSleeping() && !a_target->IsOnMount() && a_target->IsSittingOrSleeping())) {
+                (IsSittingOrSleeping(false) && a_target->IsSittingOrSleeping(false))) {
                 distance = iAIMaxSocialDistanceToTriggerEvent.data.i;
             }
         }
-        if (actorState1.sitSleepState == static_cast<std::uint32_t>(SIT_SLEEP_STATE::kIsSitting)) {
+        if (static_cast<SIT_SLEEP_STATE>(actorState1.sitSleepState) == SIT_SLEEP_STATE::kIsSitting) {
             package->packTarg->SetTargValue(distance + kSeatDistance);
         } else {
             package->packTarg->SetTargValue(distance);

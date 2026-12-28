@@ -2,8 +2,8 @@
 // Code origin: the cases and their order follow the cited sibling function; operator new is adapted from a merged unit and the other bodies are written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (CC0-1.0); nothing was adapted from it
 // Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0); operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
 // TESAmbushPackageData, TESEatPackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseItemPackageData, TESDialoguePackageData, TESUseWeaponPackageData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)

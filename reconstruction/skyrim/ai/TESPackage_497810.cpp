@@ -5,8 +5,8 @@
 // 0x497810 TESPackage::SetPackageType
 // CI hash: 0x497810 ?SetPackageType@TESPackage@@QEAAXH@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (CC0-1.0); nothing was adapted from it
 // Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0); operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
 #include "TESPackage_497810.h"
 
@@ -135,6 +135,7 @@ void TESPackage::SetPackageType(std::int32_t a_type)
             packData.packageSpecificFlags = 0;
             packData.packType = static_cast<std::int8_t>(a_type);
             if (a_type == kAmbush && !GetPackageSecondLocation()) {
+                // The package keeps a copy of the place, so the one made here is deleted again.
                 PackageLocation* location = new PackageLocation();
                 SetPackageSecondLocation(location);
                 delete location;

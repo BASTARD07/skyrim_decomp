@@ -99,7 +99,7 @@ struct PACKAGE_DATA
     static constexpr std::uint32_t kWeaponDrawn = 1 << 23;
 
     std::uint32_t packFlags;              // 00
-    std::int8_t   packType;               // 04
+    std::int8_t   packType;               // 04; signed, as in the merged TESPackage_497580.h
     std::uint8_t  interruptOverrideType;  // 05
     std::uint8_t  maxSpeed;               // 06
     std::uint8_t  unk07;                  // 07

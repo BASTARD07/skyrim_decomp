@@ -40,7 +40,7 @@
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // Actor::InitiateDialogue, a_target, a_loc1, a_loc2, GetHeading, a_ignoreRaceSettings, SetPosition, a_pos, a_updateCharController, PROCESS_TYPE::kHigh, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorState::IsSittingOrSleeping: GUESS(low)
+// Actor::IsSittingOrSleeping, a_ignoreMount: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_679460.h
 // ClearRunOncePackage, ComputeLastTimeProcessed, GetActorMover, IsLimbGone, ActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same test in its actor.cpp
 // AdvanceProcedureIndex, delta: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
@@ -171,9 +171,6 @@ public:
 
     // Where the actor is between ground and air.
     FLY_STATE GetFlyState() const { return actorState1.flyState; }
-
-    // Whether the actor has settled on a seat or in a bed; defined in Actor_68ed00.h.
-    bool IsSittingOrSleeping() const;
 
     ActorState1   actorState1;  // 08
     std::uint32_t actorState2;  // 0C
@@ -348,6 +345,7 @@ public:
 
     ActorMover* GetActorMover();                       // callee at 0x6a5540
     bool        IsLimbGone(std::uint32_t a_limb);      // callee at 0x2ef760
+    bool        IsSittingOrSleeping(bool a_ignoreMount) const;  // the function at 0x679460
     bool        IsTryingToEnterFurniture() const;      // callee at 0x6a1120
 
     // The process that runs the actor, if any.
