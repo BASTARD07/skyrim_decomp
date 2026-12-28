@@ -709,13 +709,12 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 BGSAction* GetDefaultAction154440(std::uint32_t index);  // external: 0x154440
 
 // Holds one reference to a game object. The class of the same name in the merged script header that its label line
-// names counts through AddRef and Release, which a game object does not have.
+// names counts through AddRef and Release, which the TESObjectREFR included here does not have.
 template <class T>
 class ReferencePtr
 {
 public:
-    // Takes a reference of its own to the object of another holder, as the copy constructor of NiPointer in the merged
-    // bsscript/ScriptEventSourceHolder_409900.h does. ActionInput declares that holder as a plain pointer.
+    // Takes a reference of its own to the object of another holder. ActionInput declares that holder as a plain pointer.
     // NOTE: original sets the pointer again here.
     explicit ReferencePtr(T* const& a_rhs) : ptr(a_rhs)
     {
