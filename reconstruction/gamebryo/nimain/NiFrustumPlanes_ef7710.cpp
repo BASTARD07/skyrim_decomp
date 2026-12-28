@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the sibling decompilation momusdigital/f4_decomp@ac7151ed).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the sibling decompilation momusdigital/f4_decomp@ac7151ed).
 // Code origin: adapted from the cited sibling body; the arithmetic and the copies of the points are checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: NiFrustumPlanes::Set, from src/f4staging/f4blk_141ba0000_b_f2.cpp (0x141bab570) of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_b_f2.cpp:7
 // eye, direction, up, right, point: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// inverse, normal: GUESS(low)
+// inverse, sideNormal: GUESS(low)
 // 0xef7710 NiFrustumPlanes::Set
 // CI hash: 0xef7710 ?Set@NiFrustumPlanes@@QEAAXAEBUNiFrustum@@AEBVNiTransform@@@Z
 #include "NiFrustumPlanes_ef7710.h"
@@ -52,25 +52,25 @@ void NiFrustumPlanes::Set(const NiFrustum& a_frustum, const NiTransform& a_world
         point += eye;
         cullingPlanes[kBottom] = NiPlane(up, point);
     } else {
-        NiPoint3 normal;
+        NiPoint3 sideNormal;
         float inverse = 1.0f / sqrtf(a_frustum.fLeft * a_frustum.fLeft + 1.0f);
-        normal = direction * -(a_frustum.fLeft * inverse);
-        normal += right * inverse;
-        cullingPlanes[kLeft] = NiPlane(normal, eye);
+        sideNormal = direction * -(a_frustum.fLeft * inverse);
+        sideNormal += right * inverse;
+        cullingPlanes[kLeft] = NiPlane(sideNormal, eye);
 
         inverse = 1.0f / sqrtf(a_frustum.fRight * a_frustum.fRight + 1.0f);
-        normal = direction * (a_frustum.fRight * inverse);
-        normal += right * -inverse;
-        cullingPlanes[kRight] = NiPlane(normal, eye);
+        sideNormal = direction * (a_frustum.fRight * inverse);
+        sideNormal += right * -inverse;
+        cullingPlanes[kRight] = NiPlane(sideNormal, eye);
 
         inverse = 1.0f / sqrtf(a_frustum.fTop * a_frustum.fTop + 1.0f);
-        normal = direction * (a_frustum.fTop * inverse);
-        normal += up * -inverse;
-        cullingPlanes[kTop] = NiPlane(normal, eye);
+        sideNormal = direction * (a_frustum.fTop * inverse);
+        sideNormal += up * -inverse;
+        cullingPlanes[kTop] = NiPlane(sideNormal, eye);
 
         inverse = 1.0f / sqrtf(a_frustum.fBottom * a_frustum.fBottom + 1.0f);
-        normal = direction * -(a_frustum.fBottom * inverse);
-        normal += up * inverse;
-        cullingPlanes[kBottom] = NiPlane(normal, eye);
+        sideNormal = direction * -(a_frustum.fBottom * inverse);
+        sideNormal += up * inverse;
+        cullingPlanes[kBottom] = NiPlane(sideNormal, eye);
     }
 }
