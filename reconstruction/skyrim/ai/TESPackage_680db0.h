@@ -13,6 +13,12 @@
 // Endian, SetPackageType, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageSchedule: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSIdleCollection::Load, PackageSchedule::Copy, TESCondition::Load, PackageEventAction::Load, PackageTargetRecord, ShortPackageTargetRecord, a_file, a_record, a_data, a_type, a_location, a_target, a_schedule: GUESS(low)
 // PackageTarget::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name in the merged unit for 0x4a5d10
+// kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kFind2, kPackage, kPackageTemplate, kWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetPackageSecondLocation: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetTargType, SetTargType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names in the merged unit for 0x6ed650
+// PackageTarget::SetTargReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// PackageTarget::SetTargValue, TESPackage::GetLocationRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units skyrim/ai/ActorProcess_6f3370.h and skyrim/ai/AIProcess_7197d0.h
+// PACKAGE_DATA::kPackageFlag1, a_reference, a_value, a_actor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -60,6 +66,10 @@ public:
     explicit PackageTarget(const ShortPackageTargetRecord& a_record);  // callee at 0x4a5930
     ~PackageTarget();                                             // callee at 0x4a5a20
 
+    std::int32_t GetTargType() const;                          // callee at 0x4a5b10
+    void         SetTargType(std::int32_t a_type);             // callee at 0x4a5bd0
+    void         SetTargReference(TESObjectREFR* a_reference);  // callee at 0x4a5c40
+    void         SetTargValue(std::int32_t a_value);           // callee at 0x4a5cf0
     void Copy(const PackageTarget& a_other);  // callee at 0x4a5d10
 
     std::int8_t   targType;  // 00
@@ -75,8 +85,26 @@ static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
 // Only the values the units use are listed; a package's data stores the type in one byte.
 enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
 {
+    kFind = 0,
+    kFollow = 1,
+    kEscort = 2,
+    kEat = 3,
+    kSleep = 4,
+    kWander = 5,
+    kTravel = 6,
+    kAccompany = 7,
+    kUseItemAt = 8,
+    kAmbush = 9,
+    kFleeNotCombat = 10,
+    kCastMagic = 11,
+    kSandbox = 12,
+    kPatrol = 13,
+    kGuard = 14,
     kDialogue = 15,
     kUseWeapon = 16,
+    kFind2 = 17,
+    kPackage = 18,
+    kPackageTemplate = 19,
     kAlarm = 21,
     kTrespass = 23,
     kSpectator = 24,
@@ -86,7 +114,9 @@ enum PACKAGE_PROCEDURE_TYPE : std::uint32_t
 
 struct PACKAGE_DATA
 {
+    static constexpr std::uint32_t kPackageFlag1 = 1 << 1;
     static constexpr std::uint32_t kMustComplete = 1 << 2;
+    static constexpr std::uint32_t kWeaponDrawn = 1 << 23;
 
     void Endian();  // defined in TESPackage_4989d0.h
 
@@ -178,8 +208,10 @@ public:
     void SetPackageType(std::int32_t a_type);                          // callee at 0x497810
     void SetPackageLocation(const PackageLocation* a_location);        // the function at 0x497dd0; defined in TESPackage_4989d0.h
     void SetPackageSecondLocation(const PackageLocation* a_location);  // callee at 0x497e90
+    PackageLocation* GetPackageSecondLocation() const;                 // callee at 0x497530
     void SetPackageTarget(const PackageTarget* a_target);              // the function at 0x4982d0; defined in TESPackage_4989d0.h
     void SetPackageSchedule(const PackageSchedule* a_schedule);        // the function at 0x498390; defined in TESPackage_4989d0.h
+    std::uint32_t GetLocationRadius(Actor* a_actor);                   // callee at 0x49a4b0
 
     PACKAGE_DATA       packData;        // 20
     std::uint32_t      unk2C;           // 2C
