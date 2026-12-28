@@ -1,9 +1,9 @@
-// Source exposure: mixed (pinned image listing; the sources of the included headers).
+// Source exposure: mixed (pinned image listing; the sources of the included bsscript/SkyrimVM_9e4760.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none in this file; SkyrimVM_9e4760.h names those of its lock and its tables
-// From the included header, labelled there: SkyrimVM, SkyrimVM::Function9e3fb0, AutoMemContext, BSSpinLockGuard, VMHandle, InventoryEventFilterLists, SkyrimScript::Logger, kScriptMemoryContext (SkyrimVM_9e4760.h)
-// DeleteUserLog, a_log, DestroyInventoryFilter, a_handle, a_lists, Functiona329a0, context, guard, functor: GUESS(low)
+// Adapted bodies: none in this file; bsscript/SkyrimVM_9e4760.h names those of its lock and its tables
+// From the included headers, labelled there: SkyrimVM, Function9e3fb0, AutoMemContext, BSSpinLockGuard, VMHandle, InventoryEventFilterLists, SkyrimScript::Logger, ClearEachImpl, DropAllRunningData, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, queuedLOSEventCheckLock, queuedLOSEventChecks, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents, renderSafeQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueLock, postRenderQueueToReadFrom, postRenderQueueToWriteTo, userLogMapLock, userLogMap, InventoryEventFilterMapLock, InventoryEventFilterMap, objectBindPolicy, profiler, saveLoadInterface, handlePolicy (bsscript/SkyrimVM_9e4760.h); Clear (bscore/BSTArray_3c39c0.h); DestroyKey14fa20 (bscore/KeyTable_14fa20.h); BSFixedString (bscore/BSFixedString.h); BSTSmartPointer, DelayFunctorPtr, Pop (bsscript/BSTCommonLLMessageQueue_9ec440.h)
+// DeleteUserLog, a_log, DestroyInventoryFilter, a_handle, a_lists, Functiona329a0, kScriptMemoryContext, context, guard, functor: GUESS(low)
 #pragma once
 
 #include "SkyrimVM_9e4760.h"

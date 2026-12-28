@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9404e0 Function9404e0
+// CI hash: 0x9404e0 ?Function9404e0@@YAXPEAVFxResponseArgsList@@PEBD_N@Z
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
 #include "FreeFunction_9404e0.h"
 
