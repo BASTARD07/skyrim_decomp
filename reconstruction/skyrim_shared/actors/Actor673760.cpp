@@ -16,13 +16,13 @@ bool Actor673760::CanPlayIdle673760(TESIdleForm* a_idle)
         }
         IdleRoots673760* roots = g_registry66f700->Function3b8da0(baseObject);
         if (roots) {
-            for (std::uint32_t i = 0; i < roots->idles00.sparseCount; ++i) {
-                if (roots->idles00.GetAt(i) == a_idle) {
+            for (std::uint32_t i = 0; i < roots->idles00.used; ++i) {
+                if (roots->idles00.GetFormAt(i) == a_idle) {
                     return true;
                 }
             }
-            for (std::uint32_t i = 0; i < roots->idles20.sparseCount; ++i) {
-                if (roots->idles20.GetAt(i) == a_idle) {
+            for (std::uint32_t i = 0; i < roots->idles20.used; ++i) {
+                if (roots->idles20.GetFormAt(i) == a_idle) {
                     return true;
                 }
             }
