@@ -10,7 +10,9 @@
 // PackageSchedule, month, dayOfWeek, date, hour, minute, duration, packSched, packConditions, packData, packFlags, kOncePerDay, extraList, IsTrue, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLocType, GetTargReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // actionRef, targetRef, quest, questStartEvent, packageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESPackage::IsItDayOfTheWeek, GetStartHour, GetMonth, GetDayOfWeek, GetDate, GetDuration, HasFlag, IsNeverRun, IsOncePerDay, IsSandboxAroundLinkedRef, kNeverRun, pPackData, pTemplateParent, g_calendar21a05d0, a_flag: GUESS(low)
+// TESPackage::IsItDayOfTheWeek, GetStartHour, GetMonth, GetDayOfWeek, GetDate, GetDuration, HasFlag, IsNeverRun, IsOncePerDay, IsSandboxAroundLinkedRef, kNeverRun, pPackData, g_calendar21a05d0, a_flag: GUESS(low)
+// PACKAGE_TYPE, kTravel, kSandbox, kPatrol, kPackage, kPackageTemplate, kNearLinkedReference, templateParent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sandboxLinkedRef: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -127,7 +129,7 @@ class TESCustomPackageData
 {
 public:
     std::uint8_t unk00[0x30];      // 00
-    TESPackage*  pTemplateParent;  // 30
+    TESPackage*  templateParent;  // 30
 };
 
 class TESPackage : public TESForm

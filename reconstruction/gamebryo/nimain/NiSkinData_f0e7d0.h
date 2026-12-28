@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; the pinned image listing).
 // Code origin: adapted from the Fallout 4 sibling body of NiSkinData::ComputeBoneBounds; offsets from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiSkinData, BoneData, BoneVertData, NiTransform, NiMatrix3, rootParentToSkin, rotate, translate, scale, entry, skinToBone, bound, vert, weight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiSkinData::ComputeBoneBounds, boneData, boneVertData, verts, bones: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// UpdateBound, unk44, a_vertices, a_point, a_result, a_bound, a_transform, points, vertCount, i, j: GUESS(low)
+// NiObject, NiSkinData, BoneData, BoneVertData, NiTransform, NiMatrix3, NiSkinPartition, skinPartition, rootParentToSkin, boneData, boneVertData, verts, bones, rotate, translate, scale, entry, skinToBone, bound, vert, weight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSkinData::ComputeBoneBounds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// UpdateBound, a_vertices, a_point, a_result, a_bound, a_transform, points, vertCount, i, j: GUESS(low)
 // NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 // BSScrapArray: from bscore/BSScrapArray.h, labelled there
 // NiBound, NiPoint3: from gamebryo/nimain/NiBound_efe640.h and NiPoint3_f274e0.h, labelled there
@@ -46,6 +46,8 @@ class NiObject : public NiRefObject
 {
 };
 
+class NiSkinPartition;
+
 class NiSkinData : public NiObject
 {
 public:
@@ -66,10 +68,11 @@ public:
     // Fits the bound of every bone around its vertices, in the space of the bone.
     void ComputeBoneBounds(const NiPoint3* a_vertices);  // compared: 0xf0e7d0
 
-    NiTransform   rootParentToSkin;  // 10
-    std::uint8_t  unk44[0xC];        // 44
-    BoneData*     boneData;          // 50
-    std::uint32_t bones;             // 58
+    NiPointer<NiSkinPartition> skinPartition;     // 10
+    NiTransform                rootParentToSkin;  // 18
+    BoneData*                  boneData;          // 50
+    std::uint32_t              bones;             // 58
 };
 static_assert(sizeof(NiSkinData::BoneData) == 0x58, "NiSkinData::BoneData size");
+static_assert(offsetof(NiSkinData, rootParentToSkin) == 0x18, "NiSkinData::rootParentToSkin offset");
 static_assert(offsetof(NiSkinData, boneData) == 0x50, "NiSkinData::boneData offset");

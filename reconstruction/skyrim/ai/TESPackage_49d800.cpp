@@ -18,6 +18,7 @@ inline bool TestHour(float a_startHour, std::int32_t a_duration, float a_current
     if (endHour >= 24.0f) {
         const float nextDayEndHour = endHour - 24.0f;
         if (a_currentHour > a_startHour || a_currentHour < nextDayEndHour) {
+            // NOTE: original: always true here, since the end hour is 24 or more; the sibling has the same test.
             if (a_currentHour < endHour) {
                 return true;
             }
@@ -97,8 +98,8 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
             if (packConditions.IsTrue(paramdata)) {
                 bQualify = true;
                 if (packData.packType == kPackage || packData.packType == kPackageTemplate) {
-                    if (pPackData && pPackData->pTemplateParent) {
-                        if (!pPackData->pTemplateParent->packConditions.IsTrue(paramdata)) {
+                    if (pPackData && pPackData->templateParent) {
+                        if (!pPackData->templateParent->packConditions.IsTrue(paramdata)) {
                             bQualify = false;
                         }
                     }
