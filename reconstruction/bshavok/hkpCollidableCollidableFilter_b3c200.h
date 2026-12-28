@@ -2,10 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// hkpCollidableCollidableFilter, hkpRayCollidableFilter: EXE_RTTI
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter: EXE_RTTI
 // hkBool: from the included header, labelled there
-// isCollisionEnabled, FilteredObject, FilteredRay, ReferencedPart, ShapeFilterPart, filterInfo, unk00, unk08, a_first, a_second, a_ray, a_object: GUESS(low)
-// the bases between the two named ones are reduced to their size
+// isCollisionEnabled, FilteredObject, FilteredRay, ReferencedPart, Slot00, filterInfo, unk00, unk08, a_first, a_second, a_ray, a_object: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -41,12 +40,18 @@ public:
     virtual hkBool isCollisionEnabled(const FilteredObject& a_first, const FilteredObject& a_second) const = 0;  // 01
 };
 
-class ShapeFilterPart
+// Decides about the members of two shape collections. Partial view.
+class hkpShapeCollectionFilter
 {
 public:
-    virtual ~ShapeFilterPart();  // 00
+    virtual void Slot00();  // 00
+};
 
-    std::uint64_t unk08;  // 08
+// Decides about a ray and the members of a shape collection. Partial view.
+class hkpRayShapeCollectionFilter
+{
+public:
+    virtual void Slot00();  // 00
 };
 
 class hkpRayCollidableFilter

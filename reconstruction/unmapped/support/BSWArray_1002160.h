@@ -32,8 +32,8 @@ public:
         value = nullptr;
     }
 
-    std::uint64_t  size;   // 18
-    std::uint32_t* value;  // 20
+    std::uint32_t size;   // 18
+    std::int32_t* value;  // 20
 };
 static_assert(sizeof(NiIntegersExtraData) == 0x28, "NiIntegersExtraData size");
 

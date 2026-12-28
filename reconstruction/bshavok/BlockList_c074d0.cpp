@@ -7,14 +7,15 @@
 // Adapted bodies: none.
 #include "BlockList_c074d0.h"
 
-constexpr std::int32_t kElementSize = 0x50;
+// guess: elements are measured in steps of this size.
+constexpr std::int32_t kUnitSize = 0x50;
 
 // Always takes the element at the end of the last block.
 void BlockList_c074d0::RemoveAll(void* a_first, void* a_second)
 {
     while (!blocks.IsEmpty()) {
         char* lastBlock = blocks.GetLast();
-        const std::uint32_t usedByElements = used - freeElements * kElementSize;
-        Remove(lastBlock + usedByElements, a_first, a_second);
+        const std::uint32_t lastElement = used - elementUnits * kUnitSize;
+        Remove(lastBlock + lastElement, a_first, a_second);
     }
 }

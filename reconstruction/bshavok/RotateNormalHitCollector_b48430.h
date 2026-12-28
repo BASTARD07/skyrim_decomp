@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // RotateNormalHitCollector: EXE_RTTI; the image keeps it in an unnamed namespace
+// hitFraction, shapeKey: from hkpShapeRayCastCollectorOutput in bshavok/hkpRayHitCollector_b47050.h, labelled there
 // QuadVector, QuadTransform: from the included header, labelled there
-// hkpRayHitCollector, addRayHit, Body_b48430, RayHit_b48430, transform, normal, unk10, unk00, unk08, collector, a_body, a_hit, hit: GUESS(low)
+// hkpRayHitCollector, addRayHit, Body_b48430, RayHit_b48430, transform, normal, unk18, unk00, unk08, collector, a_body, a_hit, hit: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -21,8 +22,10 @@ struct Body_b48430
 // What is known about the place that was hit.
 struct RayHit_b48430
 {
-    QuadVector normal;  // 00
-    QuadVector unk10;   // 10
+    QuadVector    normal;       // 00
+    float         hitFraction;  // 10
+    std::uint32_t shapeKey;     // 14
+    std::uint64_t unk18;        // 18
 };
 
 // Is told about every hit of a ray.

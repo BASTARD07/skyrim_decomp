@@ -4,7 +4,7 @@
 // Adapted bodies: none.
 // BSTriShape, BSGeometry: EXE_RTTI
 // rendererData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DerivedTriShapeef24d0, GeometryRenderer331d7c0, ReleaseGeometry, g_geometryRenderer331d7c0, Slot00 to Slot04, a_block, unk08, unk140: GUESS(low)
+// DerivedTriShapeef24d0, GeometryRenderer331d7c0, ReleaseBuffers, g_geometryRenderer331d7c0, Slot00 to Slot04, a_block, unk08, unk140: GUESS(low)
 // that the function belongs to a class derived from BSTriShape is a guess
 #pragma once
 
@@ -14,12 +14,12 @@
 class GeometryRenderer331d7c0
 {
 public:
-    virtual void Slot00();                        // 00
-    virtual void Slot01();                        // 01
-    virtual void Slot02();                        // 02
-    virtual void Slot03();                        // 03
-    virtual void Slot04();                        // 04
-    virtual void ReleaseGeometry(void* a_block);  // 05
+    virtual void Slot00();                       // 00
+    virtual void Slot01();                       // 01
+    virtual void Slot02();                       // 02
+    virtual void Slot03();                       // 03
+    virtual void Slot04();                       // 04
+    virtual void ReleaseBuffers(void* a_block);  // 05
 };
 extern GeometryRenderer331d7c0* g_geometryRenderer331d7c0;  // external: 0x331d7c0
 
@@ -40,7 +40,7 @@ public:
     ~BSTriShape() override
     {
         if (rendererData) {
-            g_geometryRenderer331d7c0->ReleaseGeometry(rendererData);
+            g_geometryRenderer331d7c0->ReleaseBuffers(rendererData);
             rendererData = nullptr;
         }
     }

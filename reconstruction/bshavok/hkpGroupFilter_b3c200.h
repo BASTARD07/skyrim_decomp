@@ -15,7 +15,8 @@
 class hkpGroupFilter :
     public ReferencedPart,                 // 00
     public hkpCollidableCollidableFilter,  // 10
-    public ShapeFilterPart,                // 18
+    public hkpShapeCollectionFilter,       // 18
+    public hkpRayShapeCollectionFilter,    // 20
     public hkpRayCollidableFilter          // 28
 {
 public:

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// BlockList_c074d0, RemoveAll, Remove, kElementSize, used, freeElements, blocks, unk03, BlockArray_c074d0, IsEmpty, GetLast, data, size, a_element, a_first, a_second, lastBlock, usedByElements: GUESS(low)
+// BlockList_c074d0, RemoveAll, Remove, kUnitSize, used, elementUnits, blocks, unk03, BlockArray_c074d0, IsEmpty, GetLast, data, size, a_element, a_first, a_second, lastBlock, lastElement: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,7 +28,7 @@ public:
     void RemoveAll(void* a_first, void* a_second);  // compared: 0xc074d0
 
     std::uint16_t     used;          // 00
-    std::uint8_t      freeElements;  // 02
+    std::uint8_t      elementUnits;  // 02, the size of an element in units of kUnitSize
     std::uint8_t      unk03[0x5];    // 03
     BlockArray_c074d0 blocks;        // 08
 };

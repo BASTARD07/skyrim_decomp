@@ -10,7 +10,7 @@
 constexpr std::uint32_t kManagerReady = 2;  // the state of a manager that has been set up
 constexpr std::uint32_t kBlockAlignment = 16;
 
-// NOTE: original passes the arguments in an order that the shared CurrentScrapHeap() does not give, so its steps are written out here.
+// guess: the original writes these steps out instead of calling the shared CurrentScrapHeap().
 // Takes the block from the scrap heap of the thread, and sets the memory manager up first when that has not been done.
 void* bhkLifoAllocator::BlockAlloc(std::int32_t a_numBytes)
 {
