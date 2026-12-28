@@ -10,6 +10,7 @@
 // Projectile::Init3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Projectile_SpawnMuzzleFlash (Projectile::SpawnMuzzleFlash here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the function the New Vegas body of ResetExpirationTimer calls in the same place, unverified for this address
 // ImpactData::~ImpactData, unk0B0, unk1D8: GUESS(low); the merged unit of 0x7f6c40 names it Function_7f6c40
+// Projectile::RemoveImpacts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged Projectile_864600.h
 #pragma once
 
 #include <cstddef>
@@ -65,6 +66,7 @@ public:
 
     void Init3D();            // 0x7f9e80
     void SpawnMuzzleFlash();  // callee at 0x802230
+    void RemoveImpacts();     // compared: 0x6d1e90
 
     BSSimpleList<ImpactData*> impacts;        // 0A0
     std::uint8_t              unk0B0[0x120];  // 0B0
