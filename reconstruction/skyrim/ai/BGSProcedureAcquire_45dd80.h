@@ -1,7 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; the executable's run-time type information; community declarations; sibling names through the merged headers named below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the procedure, its context and the running state follow the merged BGSProcedureAcquire_45e000.h and BGSProcedureAcquireExecState_45e110.h; the target classes follow the merged IAITarget_485e60.h and BGSPackageDataRef_4539e0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureAcquire, BGSProcedureAcquire::sub_1403FC560, BGSProcessContext, BGSProcedureActivateExecState::sub_1403FD960, BGSProcedureActivateExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSProcedureAcquire, BGSProcessContext, BGSProcedureActivateExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
+// ProcedureDataSlot45c070, slots, unk08, count, unk14, directPointers, uid: GUESS(low); the names of BGSProcedureBase_45c070.h
+// Function45f280, Function45e000: GUESS(low); the second is the callee the merged BGSProcedureAcquire_45e000.h defines
 // BGSProcedureBase, BGSProcedureAcquireExecState, BGSProcedureActivateExecState, IProcedureTreeExecState, BGSPackageDataRef, BGSPackageDataPointerTemplate, BGSNamedPackageData, IPackageData, IAITarget, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle: EXE_RTTI
 // IAIWorldLocation, AllocateLocation, IsRefAtLocation, PackageTarget, data, pointer, a_context, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIWorldLocationContext: GUESS(medium); CommonLibSSE-NG only forward-declares a type of this name as the argument of AllocateLocation
@@ -143,10 +145,11 @@ public:
     bool                     unk12;      // 12
 };
 
+// final: no class derives from it here; inferred from the direct (non-virtual) call to Process on a child of this type.
 class BGSProcedureActivateExecState final : public IProcedureTreeExecState
 {
 public:
-    void sub_1403FD960(IAITarget* a_item, std::int32_t a_count, TESBoundObject* a_object, const IAIWorldLocation* a_location, bool a_flag);  // callee at 0x45f280
+    void Function45f280(IAITarget* a_item, std::int32_t a_count, TESBoundObject* a_object, const IAIWorldLocation* a_location, bool a_flag);  // callee at 0x45f280
     virtual void Process(BGSProcessContext& a_context);  // callee at 0x45f430
 };
 
@@ -182,6 +185,15 @@ public:
 static_assert(offsetof(BGSProcedureAcquireExecState, child) == 0x20, "child offset");
 static_assert(offsetof(BGSProcedureAcquireExecState, targetData) == 0x28, "targetData offset");
 
+// One parameter of a procedure: the datum itself, or the id it has in the package's list. As ProcedureDataSlot45c070
+// in BGSProcedureBase_45c070.h, which cannot be included here (its location classes differ from the ones above).
+union ProcedureDataSlot45c070
+{
+    IPackageData* data;  // 00
+    std::uint8_t  uid;   // 00
+};
+
+// The data a procedure takes as its parameters. Members as ProcedureDataSlots45c070 in BGSProcedureBase_45c070.h.
 class ProcedureParams
 {
 public:
@@ -194,8 +206,14 @@ public:
         return static_cast<T*>(Function45c380(a_index, a_packageData));
     }
 
-    std::uint8_t unk00[0x20];  // 00
+    ProcedureDataSlot45c070* slots;           // 00
+    std::uint64_t            unk08;           // 08
+    std::uint32_t            count;           // 10
+    std::uint32_t            unk14;           // 14
+    bool                     directPointers;  // 18
 };
+static_assert(offsetof(ProcedureParams, directPointers) == 0x18, "directPointers offset");
+static_assert(sizeof(ProcedureParams) == 0x20, "ProcedureParams size");
 
 class BGSProcedureBase
 {
@@ -211,5 +229,5 @@ public:
     // Starts the activation of the next target when none is under way, then runs it one step.
     void Function45dd80(BGSProcessContext& a_context);
 
-    void sub_1403FC560(BGSProcessContext& a_context, bool a_acquired);  // callee at 0x45e000
+    void Function45e000(BGSProcessContext& a_context, bool a_acquired);  // callee at 0x45e000
 };

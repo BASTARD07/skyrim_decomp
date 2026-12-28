@@ -19,7 +19,7 @@ void BGSProcedureAcquire::Function45dd80(BGSProcessContext& a_context)
             }
             state->child = static_cast<BGSProcedureActivateExecState*>(created);
             IAITarget* const target = params.GetParam<IAITarget>(0, a_context.run->packageData);
-            state->child->sub_1403FD960(&state->targetData, target->GetCount(), state->unk18, location, false);
+            state->child->Function45f280(&state->targetData, target->GetCount(), state->unk18, location, false);
         } else {
             return;
         }
@@ -27,6 +27,6 @@ void BGSProcedureAcquire::Function45dd80(BGSProcessContext& a_context)
     BGSProcessContext childContext(a_context.run, state->child);
     state->child->Process(childContext);
     if (childContext.finished) {
-        sub_1403FC560(a_context, childContext.succeeded);
+        Function45e000(a_context, childContext.succeeded);
     }
 }

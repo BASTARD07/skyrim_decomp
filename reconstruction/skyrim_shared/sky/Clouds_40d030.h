@@ -7,7 +7,7 @@
 // Sky::currentWeather, TESWeather::cloudTextures, TESWeather::cloudLayerDisabledBits, TESTexture::textureName, kTotalLayers, DEFAULT_OBJECT, kWorldMapWeather, BGSDefaultObjectManager::objects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::objectInit, BGSDefaultObjectManager::IsObjectInitialized, a_idx, BSFixedString::length, BSFixedString::c_str, BSFixedString::empty, _data, a_rhs, a_sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTObjectArena, BSTObjectArena::Block, BSTObjectArena::aItems, BSTObjectArena::pNext, BSTObjectArena::pHead, BSTObjectArena::ppTail, BSTObjectArena::pCurr, BSTObjectArena::pAvail, BSTObjectArena::pCurrAddPos, BSTObjectArena::pCurrHeadPos, BSTObjectArena::Size: GUESS(low); the names of the merged bscore/BSTObjectArena1250680.h, which labels them as Fallout 4 sibling names
-// BSTObjectArenaHeapAlloc, BSTObjectArenaHeapAlloc::Allocate, BSTObjectArena::Allocate, Clouds::QueueTextures, kDefaultObjectCount, a_textures, a_size, a_text, memory: GUESS(low)
+// BSTObjectArenaHeapAlloc, BSTObjectArenaHeapAlloc::Allocate, BSTObjectArena::Allocate, Clouds::QueueTextures, QueueTexturePath, a_texture, kDefaultObjectCount, a_textures, a_size, a_text, memory: GUESS(low)
 // TESForm::unk08, Sky::unk08, TESWeather::unk00, TESWeather::unk220, TESWeather::unk664, Clouds::unk008, BGSDefaultObjectManager::unkD34, BSTObjectArenaHeapAlloc::unk00: GUESS(low)
 #pragma once
 

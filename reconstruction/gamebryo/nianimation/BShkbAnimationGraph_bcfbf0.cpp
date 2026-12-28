@@ -19,7 +19,8 @@ bool BShkbAnimationGraph::Functionbcfbf0(const BSScrapArray<BSFixedString>& a_ev
             }
         }
         if (a_events.size() == ids.size()) {
-            result = characterInstance.Functionbdfd10(ids, a_context);
+            // a_context is the clip array the callee fills.
+            result = CollectEventClipsbdfd10(&characterInstance, &ids, static_cast<BSScrapArray<ActiveClip>*>(a_context));
         }
     }
     return result;

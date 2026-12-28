@@ -6,8 +6,8 @@
 // Explosion: EXE_RTTI
 // Explosion::FindTargets: CRASHLOGGER_PDB(59818@2026.10.24); the caller, named here only
 // BSSimpleList, BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, one class here for the list and its node
-// Function7e5d00, ExplosionTarget7e5d00, ExplosionTarget7e5d00::handle, ExplosionTarget7e5d00::flags, ExplosionTarget7e5d00::hits, HitRecord7e5d00, IsFlagSet, SetFlag, kFirstFlag, kSecondFlag, kMemoryContext, Explosion::targets, BSSimpleList::IsEmptyNode, a_ref, a_first, a_second, a_index, a_set, a_item, a_size, Explosion::unkA0, Explosion::unkCC, Explosion::unkA0, Explosion::unkD8: GUESS(low)
-// BSSimpleList::PushFront: GUESS(low); its body is the AddHead of the merged bscore/BSSimpleList.h, which that header adapted from fo4-private@1b765c70 (author-permission); see Adapted bodies
+// Function7e5d00, ExplosionTarget7e5d00, ExplosionTarget7e5d00::handle, ExplosionTarget7e5d00::flags, ExplosionTarget7e5d00::hits, HitRecord7e5d00, IsFlagSet, SetFlag, kFirstFlag, kSecondFlag, kMemoryContext, Explosion::targets, BSSimpleList::IsEmptyNode, a_ref, a_first, a_second, a_index, a_set, a_item, a_size, Explosion::unkA0, Explosion::unkCC, Explosion::unkD8: GUESS(low)
+// BSSimpleList::PushFront: SIBLING(fo4-private@1b765c70, author-permission); the body is the AddHead of the merged bscore/BSSimpleList.h, see Adapted bodies; the name PushFront is a guess
 // TESObjectREFR, ObjectRefHandle, MakeRefHandle, BSPointerHandle, MemoryManager: from skyrim_shared/refs/TESObjectREFR_194880.h and the headers it includes, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // 0x7e5d00 Explosion::Function7e5d00

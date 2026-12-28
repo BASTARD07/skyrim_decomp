@@ -5,7 +5,10 @@
 // BSIRagdollDriver, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
 // ProjectDBData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BShkbAnimationGraph_7dd8c0.h
 // BSTEventSource, BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members as in the merged BSTEventSource_2e1810.h
-// Functionbcfbf0, Functionbdfd10, CharacterView_bcfbf0, ProjectDBData::unk000, ProjectDBData::unk070Map, eventIDsByName, ProjectDBData::unk0D0, CharacterView_bcfbf0::unk00, BShkbAnimationGraph::unk160, BShkbAnimationGraph::unk208, a_events, a_eventIDs, a_context, ids, eventID, result, i: GUESS(low)
+// hkbCharacter, nearbyCharacters, currentLOD, numTracksInLOD, name, ragdollDriver, characterControllerDriver, footIkDriver, handIkDriver, setup, hkbCharacterSetup, behaviorGraph, hkbBehaviorGraph, projectData, animationBindingSet, raycastInterface, world, eventQueue, worldFromModel, poseLocal, numPoseLocal, deleteWorldFromModel, deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BShkbAnimationGraph_7dd8c0.h
+// CollectEventClipsbdfd10, ActiveClip: GUESS(low) STANDIN; as in the merged bshavok/FreeFunction_bdfd10.h
+// hkReferencedObject: from the included header, labelled there
+// Functionbcfbf0, ProjectDBData::unk000, ProjectDBData::unk070Map, eventIDsByName, ProjectDBData::unk0D0, hkbCharacter::unk24, unk9E, nearbyCharactersSize, nearbyCharactersCapacity, BShkbAnimationGraph::unk160, BShkbAnimationGraph::unk208, a_events, a_eventIDs, a_context, ids, eventID, result, i: GUESS(low)
 // BSFixedString, BSIntrusiveRefCounted, BSTArray, BSTHashMap, Find, BSScrapArray, Add, data, size, BSSpinLock: from the included headers, labelled there
 #pragma once
 
@@ -16,8 +19,12 @@
 #include "bscore/BSScrapArray.h"
 #include "bscore/BSSpinLock.h"
 #include "bscore/BSTHashMap_3d5c70.h"
+#include "bshavok/hkReferencedObject_aa26b0.h"
 
 class BSTransformDeltaEvent;
+class hkbBehaviorGraph;
+class hkbCharacterSetup;
+struct ActiveClip;
 struct BSAnimationGraphEvent;
 
 template <class Event>
@@ -51,16 +58,40 @@ struct ProjectDBData
 };
 static_assert(offsetof(ProjectDBData, eventIDsByName) == 0xA0, "ProjectDBData::eventIDsByName offset");
 
-// The character a graph drives; only the call made here is declared.
-class CharacterView_bcfbf0
+// The character a graph drives. Members as in the merged BShkbAnimationGraph_7dd8c0.h.
+class hkbCharacter : public hkReferencedObject
 {
 public:
-    // guess: gives the character the events of a_eventIDs; false when that failed. Callee at 0xbdfd10.
-    bool Functionbdfd10(BSScrapArray<std::uint32_t>& a_eventIDs, void* a_context);
-
-    std::uint64_t unk00[0x14];  // 00
+    void*              nearbyCharacters;           // 10; the data of an array
+    std::int32_t       nearbyCharactersSize;       // 18
+    std::int32_t       nearbyCharactersCapacity;   // 1C
+    std::int16_t       currentLOD;                 // 20
+    std::int16_t       numTracksInLOD;             // 22
+    std::uint32_t      unk24;                      // 24
+    const char*        name;                       // 28
+    void*              ragdollDriver;              // 30
+    void*              characterControllerDriver;  // 38
+    void*              footIkDriver;               // 40
+    void*              handIkDriver;               // 48
+    hkbCharacterSetup* setup;                      // 50
+    hkbBehaviorGraph*  behaviorGraph;              // 58
+    void*              projectData;                // 60
+    void*              animationBindingSet;        // 68
+    void*              raycastInterface;           // 70
+    void*              world;                      // 78
+    void*              eventQueue;                 // 80
+    void*              worldFromModel;             // 88
+    const void**       poseLocal;                  // 90
+    std::int32_t       numPoseLocal;               // 98
+    bool               deleteWorldFromModel;       // 9C
+    bool               deletePoseLocal;            // 9D
+    std::uint16_t      unk9E;                      // 9E
 };
-static_assert(sizeof(CharacterView_bcfbf0) == 0xA0, "CharacterView_bcfbf0 size");
+static_assert(sizeof(hkbCharacter) == 0xA0, "hkbCharacter size");
+
+// Collects the clips that the character's graph can play for the events; false without a graph. Callee at 0xbdfd10,
+// declared as in the merged bshavok/FreeFunction_bdfd10.h, whose own hkbCharacter cannot be used beside this one.
+bool CollectEventClipsbdfd10(hkbCharacter* a_character, BSScrapArray<std::uint32_t>* a_eventIDs, BSScrapArray<ActiveClip>* a_clips);
 
 // Partial view: the slots after the destructor are left out.
 class BSIRagdollDriver
@@ -80,10 +111,10 @@ public:
     // guess: turns the event names into the project's event ids and hands them to the character when every name is known.
     bool Functionbcfbf0(const BSScrapArray<BSFixedString>& a_events, void* a_context);  // compared: 0xbcfbf0
 
-    CharacterView_bcfbf0 characterInstance;  // 0C0
-    std::uint64_t        unk160[0x14];       // 160
-    ProjectDBData*       projectDBData;      // 200
-    std::uint64_t        unk208[0x9];        // 208
+    hkbCharacter   characterInstance;  // 0C0
+    std::uint64_t  unk160[0x14];       // 160
+    ProjectDBData* projectDBData;      // 200
+    std::uint64_t  unk208[0x9];        // 208
 };
 static_assert(offsetof(BShkbAnimationGraph, characterInstance) == 0xC0, "BShkbAnimationGraph::characterInstance offset");
 static_assert(offsetof(BShkbAnimationGraph, projectDBData) == 0x200, "BShkbAnimationGraph::projectDBData offset");

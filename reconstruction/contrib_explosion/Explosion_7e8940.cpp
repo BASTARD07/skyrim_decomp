@@ -5,9 +5,10 @@
 // 0x7e8940 Explosion::Function7e8940
 #include "Explosion_7e8940.h"
 
-// Records a value for a key. Once the list holds two or more entries and the key is not in it,
-// the entry with the lowest value takes the new key and value; the key's own entry takes the new
-// value; otherwise a new entry goes in front of the list.
+// Records a value for a key. The walk picks a slot to reuse, the first entry and then any later one
+// with a lower value, and ends early only when the slot holds the key. If it passed two or more
+// entries, the slot takes the key and value; otherwise a new entry goes in front of the list, so a
+// key held by the first entry, or by an entry that was never picked, can end up listed twice.
 void Explosion::Function7e8940(KeyedValueList7e8940* a_records, std::int32_t a_key, float a_value)
 {
     AutoMemContext context(kMemoryContext);
@@ -22,6 +23,8 @@ void Explosion::Function7e8940(KeyedValueList7e8940* a_records, std::int32_t a_k
         ++count;
         KeyedValue7e8940* entry = node->item;
         node = node->next;
+        // BUG: original tests the slot's key where the new entry's key was surely meant; the loop head has already left when
+        // the slot holds the key, so this part is always true and the key's own entry is picked only for a lower value.
         if (!(slot && slot->value <= entry->value && slot->key != a_key)) {
             slot = entry;
         }
