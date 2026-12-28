@@ -5,7 +5,8 @@
 // BGSLoadGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers lack one of the three functions
 // LoadVariableSizedValue, LoadFormID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_data, a_size, a_swapSize, a_formID, kLocationContext, kNoSwap: GUESS(low)
+// a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_swapSize, a_formID, kLocationContext, kNoSwap: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h; BGSLocation, the table and its lock: from skyrim_shared/world/BGSLocation_29b540.h; labelled there
 #pragma once
 
