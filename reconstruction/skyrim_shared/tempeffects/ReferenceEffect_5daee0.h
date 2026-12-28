@@ -34,7 +34,7 @@ public:
 
     ~ReferenceEffect() override;
 
-    // The engine heap. The specification is throw() because the target tests the result before it constructs.
+    // The engine heap. It returns null when it has no room, which throw() states, so a failed request constructs nothing.
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

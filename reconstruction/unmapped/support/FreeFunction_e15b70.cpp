@@ -8,8 +8,8 @@
 #include <cstring>
 
 // The two characters that separate the parts of a path.
-constexpr char kBackslash = 0x5C;
-constexpr char kSlash = 0x2F;
+constexpr char kBackslash = '\\';
+constexpr char kSlash = '/';
 
 // Return what follows the last slash or backslash in a_path, or all of a_path without one.
 // NOTE: original never tests the first character, so a path whose only separator stands there is returned whole.

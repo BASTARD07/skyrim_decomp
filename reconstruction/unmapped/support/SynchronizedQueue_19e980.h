@@ -51,8 +51,8 @@ public:
     {
     public:
 
-        // A removed node has given up its value, so the room of the value holds the link of the delete list. A null link is
-        // the same as an empty value, which the destructor may then destroy.
+        // A removed node has given up its value, so the room of the value holds the link of the delete list. guess: a null
+        // link then stands for an empty value, which can be destroyed with the node.
         LockFreeQueueNode* GetNextDelete() { return *reinterpret_cast<LockFreeQueueNode**>(&value); }
         void SetNextDelete(LockFreeQueueNode* a_node) { *reinterpret_cast<LockFreeQueueNode**>(&value) = a_node; }
 
