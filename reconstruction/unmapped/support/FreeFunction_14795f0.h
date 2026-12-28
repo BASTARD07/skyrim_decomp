@@ -8,7 +8,7 @@
 
 #include "FreeFunction_1479400.h"
 
-// Releases a handle and the job it keeps.
+// guess: releases a handle and the job it keeps.
 void ReleaseHandle1479060(SocketHandle1479400* a_handle);  // callee at 0x1479060
 
 bnet::UniquePtr<SocketHandle1479400> Function14795f0(SecondaryBase130a390& a_owner, CallbackQueue1479400* const& a_queue,

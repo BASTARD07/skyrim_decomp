@@ -7,7 +7,7 @@
 // Adapted bodies: Function14795f0
 #include "FreeFunction_14795f0.h"
 
-// Starts a socket job for the owner and returns the handle that keeps the job.
+// guess: starts a socket job for the owner and returns the handle that keeps the job.
 bnet::UniquePtr<SocketHandle1479400> Function14795f0(SecondaryBase130a390& a_owner, CallbackQueue1479400* const& a_queue,
     const ConnectCallback1479180& a_callback)
 {

@@ -11,6 +11,6 @@
 #include "FreeFunction_7d9dc0.h"
 
 bool CollectFiles7d9f90(AnimationFileSource31e09f8*, AnimationProvider7d9dc0*, const BSFixedString&,
-    AnimationGraph7d9dc0*, AnimationFileList7da400&);
+    AnimationGraph7d9dc0*, AnimationFileList7da400&);  // callee at 0x543c10
 void* RequestAnimationWithResult7d9f90(AnimationActor7d9dc0* actor, const int* action, AnimationGraph7d9dc0* graph,
     unsigned int priority, unsigned int flags, void* context, void* callback, void* a_result, bool queued);

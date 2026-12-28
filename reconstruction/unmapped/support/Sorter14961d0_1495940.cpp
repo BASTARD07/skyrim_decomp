@@ -24,7 +24,7 @@ void Sorter14961d0::SortRange_1495940(Item14961d0* a_items, std::uint32_t a_coun
     SwapNamedEntries14952c0(a_items[0].state, middle->state);
 
     Item14961d0* left = a_items + 1;
-    Item14961d0* right = (a_items - 1) + a_count;
+    Item14961d0* right = a_items + a_count - 1;
     for (;;) {
         while (_stricmp(pivot, right->state.name.entry.data) < 0) {
             --right;
@@ -35,7 +35,13 @@ void Sorter14961d0::SortRange_1495940(Item14961d0* a_items, std::uint32_t a_coun
         if (left >= right) {
             break;
         }
-        ExchangeStates14961d0(left->state, right->state);
+        NamedStateInfo14952c0 kept(right->state);
+        right->state.name = left->state.name;
+        right->state.memberFunctionCount = left->state.memberFunctionCount;
+        right->state.memberFunctionOffset = left->state.memberFunctionOffset;
+        left->state.name = kept.name;
+        left->state.memberFunctionCount = kept.memberFunctionCount;
+        left->state.memberFunctionOffset = kept.memberFunctionOffset;
     }
 
     SwapNamedEntries14952c0(a_items[0].state, right->state);

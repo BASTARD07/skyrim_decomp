@@ -8,7 +8,7 @@
 // Adapted bodies: ExtraDataList::SetHealth
 #include "ExtraDataList_160630.h"
 
-// Sets, removes (at -1) or adds the health entry of the list under memory context 0x61 and the list's write lock.
+// guess: -1 stands for no health. Sets, removes or adds the health entry of the list under memory context 0x61 and the list's write lock.
 void ExtraDataList::SetHealth(float a_health)
 {
     AutoMemContext   context(0x61);

@@ -23,17 +23,19 @@ inline void GrowthAllocator<Obj126ff30>::destroy<Obj126ff30>(Obj126ff30* a_objec
     }
 }
 
-// Functions of the library that the image has as functions of their own. They are declared here so that they are called, and are
-// not written in this unit.
+// noinline: the game calls this copy out of line at 0x12742e0, from the growth check of _Assign_range.
 template <>
 void std::vector<Obj126ff30, GrowthAllocator<Obj126ff30>>::_Xlength();  // callee at 0x12742e0
 
+// noinline: the game calls this copy out of line at 0x1273760, from the new block that _Assign_range asks for.
 template <>
 bool std::vector<Obj126ff30, GrowthAllocator<Obj126ff30>>::_Buy(const std::size_t);  // callee at 0x1273760
 
+// noinline: the game calls this copy out of line at 0x1268ca0, from the copy construction of the items in _Assign_range.
 template <>
 template <>
 Obj126ff30* std::vector<Obj126ff30, GrowthAllocator<Obj126ff30>>::_Ucopy<const Obj126ff30*>(const Obj126ff30*, const Obj126ff30*, Obj126ff30*);  // callee at 0x1268ca0
 
+// noinline: the game calls this copy out of line at 0x1264d00, from the assignment over the items already there in _Assign_range.
 template <>
 Obj126ff30* std::_Copy_unchecked<const Obj126ff30*, Obj126ff30*>(const Obj126ff30*, const Obj126ff30*, Obj126ff30*);  // callee at 0x1264d00

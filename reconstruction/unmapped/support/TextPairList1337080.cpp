@@ -9,13 +9,14 @@
 #include "TextPairList1337080.h"
 
 // Replaces the list with a copy of the other one, in the vector or in the inline storage as the other one holds it.
+// NOTE: original does not guard against assigning a list to itself, which empties it.
 TextPairList1337080& TextPairList1337080::operator=(const TextPairList1337080& a_other)
 {
     clear();
     heap = a_other.heap;
     if (a_other.heap.empty()) {
         for (std::size_t i = 0; i < a_other.count; ++i) {
-            new (&local()[i]) TextPair1337080(a_other.local()[i]);
+            new (&items[i]) TextPair1337080(a_other.items[i]);
         }
     }
     count = a_other.count;

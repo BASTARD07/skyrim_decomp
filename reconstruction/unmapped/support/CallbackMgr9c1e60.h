@@ -28,6 +28,7 @@ template <class Kind>
 class Table9c1e60
 {
 public:
+    // The number of registrations in the table.
     std::uint32_t GetSize() const { return capacity - freeCount; }
 
     void Visit(SaveVisitor9c1e60& a_visitor) const;  // callees at 0x9c2500 and 0x9cdcb0, declared only
