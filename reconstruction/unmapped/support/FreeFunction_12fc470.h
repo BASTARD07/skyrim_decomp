@@ -11,7 +11,8 @@
 
 struct Key12fc470;
 struct Val12fc470;
-struct Mutex12fc470;
+// Only the address of the final member is used. Its internal layout is unknown.
+struct Mutex12fc470 {};
 
 void LockMutex12fc470(Mutex12fc470* a_mutex);    // callee at 0x13821f0
 void UnlockMutex12fc470(Mutex12fc470* a_mutex);  // callee at 0x1382250
@@ -50,10 +51,10 @@ struct ServiceRoot12fc470
 {
     std::uint8_t    unk0000[0x1A58];  // 0000
     ValueMap12fc470 values;           // 1A58
-    std::uint8_t    mutexStorage[1];  // 1A68
+    Mutex12fc470    mutex;  // 1A68
 };
 static_assert(offsetof(ServiceRoot12fc470, values) == 0x1A58, "ServiceRoot12fc470::values offset");
-static_assert(offsetof(ServiceRoot12fc470, mutexStorage) == 0x1A68, "ServiceRoot12fc470::mutexStorage offset");
+static_assert(offsetof(ServiceRoot12fc470, mutex) == 0x1A68, "ServiceRoot12fc470::mutex offset");
 
 extern ServiceRoot12fc470*         g_serviceRoot12fc470;  // external: 0x3356608
 extern std::shared_ptr<Val12fc470> g_defaultVal12fc470;   // external: 0x3356628
