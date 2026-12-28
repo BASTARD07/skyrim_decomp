@@ -67,8 +67,8 @@ struct PadDevice_ea3440
 };
 
 PadDevice_ea3440* FindPad_ea47c0(int userId, int index);  // callee at 0xea47c0
-int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std::uint32_t size, void* callback);  // callee at 0xea67c0
-void OnPadCommandSent_ea3a10();  // address taken: 0xea3a10
+int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std::uint16_t size, void* callback);  // callee at 0xea67c0
+void OnPadCommandSent_ea3a10(void* context, void* param, std::int32_t deviceId);  // compared: 0xea3a10
 std::uint64_t GetPadTime_ea43d0();  // callee at 0xea43d0
 
 int SetPadVibration_ea3440(int userId, std::uint8_t largeMotor, std::uint8_t smallMotor);

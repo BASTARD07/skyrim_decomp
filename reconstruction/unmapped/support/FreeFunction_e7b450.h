@@ -1,0 +1,13 @@
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; unmapped/support/PadMotionFilter_e7bba0.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// OpenPad_e7b450: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// OpenDevicea41f0, a_userId, a_handle: GUESS(low); names chosen here
+#pragma once
+
+#include <cstdint>
+
+std::int32_t OpenDevicea41f0(std::uint32_t a_userId, std::int32_t* a_handle);  // callee at 0xea41f0
+
+// Opens the pad of a user and returns its handle, or an error code.
+std::int32_t OpenPad_e7b450(std::uint32_t userId, std::uint32_t type, std::uint32_t index, std::uint32_t param);  // compared: 0xe7b450
