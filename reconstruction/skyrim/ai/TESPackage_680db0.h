@@ -13,7 +13,8 @@
 // a_type, a_location, a_packageTarget, a_value, a_actor: GUESS(low)
 // a_packageType, a_owner, a_other, unk01, unk02, unk04, unk07, unk0C, unk14, unk2C, unk5C: GUESS(low)
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
-// PackageTarget::SetTargReference: CRASHLOGGER_PDB(59818@2026.10.24); PackageTarget::SetTargValue, TESPackage::GetLocationRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units skyrim/ai/ActorProcess_6f3370.h and skyrim/ai/AIProcess_7197d0.h
+// PackageTarget::SetTargReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// PackageTarget::SetTargValue, TESPackage::GetLocationRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units skyrim/ai/ActorProcess_6f3370.h and skyrim/ai/AIProcess_7197d0.h
 // PACKAGE_DATA::kPackageFlag1, a_reference: GUESS(low)
 #pragma once
 

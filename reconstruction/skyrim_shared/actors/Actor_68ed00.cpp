@@ -1,6 +1,6 @@
-// Source exposure: see Actor_68ed00.h
+// Source exposure: mixed (community declarations and the sources of Actor_68ed00.h, labelled there; CrashLogger PDB names; sibling source fnv_decomp; the pinned image listing).
 // Code origin: see Actor_68ed00.h; names as labelled there
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x68ed00 ?InitiateDialogue@Actor@@UEAA_NPEAV1@PEAVPackageLocation@@1@Z
 // 0x68ed00 Actor::InitiateDialogue
